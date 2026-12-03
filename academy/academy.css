@@ -43,7 +43,8 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}td,th{bord
 .kan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.kan>div{background:#f3f4f8;border-radius:10px;padding:8px;min-height:80px}.kan .it{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0;font-size:14px}
 .emoji button{font-size:28px}
 .sr{position:absolute;left:-9999px}
-.numbox{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.numbox .keys{display:inline-flex;gap:6px}.numbox .key{min-width:44px;min-height:44px;border:1px solid #c9ccd6;background:#fff;border-radius:10px;font:inherit;font-size:20px;font-weight:700;cursor:pointer;color:inherit}.numbox .key:active{background:#eef0f4}
+.numbox{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.numbox .keys{display:inline-flex;gap:6px}.numbox .key{min-width:44px;min-height:44px;border:1px solid #c9ccd6;background:#fff;border-radius:10px;font:inherit;font-size:20px;font-weight:700;cursor:pointer;color:inherit}.numbox .key:active,.txtbox .key:active{background:#eef0f4}
+.txtbox .keys{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.txtbox .key{min-width:40px;min-height:40px;border:1px solid #c9ccd6;background:#fff;border-radius:10px;font:inherit;font-size:18px;cursor:pointer;color:inherit}.numbox .keys{flex-wrap:wrap}
 .ex{background:#f4f7fd;border-left:4px solid #111;border-radius:12px;padding:12px 16px;margin:12px 0}.try{background:#f2fbf5;border-left:4px solid var(--ok);border-radius:12px;padding:12px 16px;margin:12px 0}.tip{background:#fff8e6;border-radius:12px;padding:10px 16px;margin:12px 0}
 .bar{display:flex;gap:4px;margin:12px 0;max-width:560px}.bar span{background:#dbe5fb;border:2px solid #7ea0e8;border-radius:6px;padding:8px 6px;text-align:center;font-weight:700}.bar span.b2{background:#fde2e4;border-color:#ef9aa5}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}

@@ -88,6 +88,9 @@ test('2. baseline with sample answers → scores, Mastered/Shaky/Gap map, follow
 
 test('2b. numeric answers accept equivalent forms', () => {
   assert.equal(canonNum('3/2'), canonNum('1.5')); assert.equal(canonNum('−2'), '-2'); assert.equal(canonNum('$60'), '60'); assert.equal(canonNum('74,1'), '74.1'); assert.equal(canonNum('abc'), null);
+  assert.equal(canonNum('4 1/2'), '4.5', 'mixed number'); assert.equal(canonNum('1,000'), '1000'); assert.equal(canonNum('0,25'), '0.25');
+  assert.equal(canonNum('2^3'), '8'); assert.equal(canonNum('√49'), '7'); assert.equal(canonNum('(2+1)/4'), '0.75'); assert.equal(canonNum('3π'), '9.424778');
+  assert.equal(canonNum('60 mph'), '60'); assert.equal(canonNum('alert(1)'), null, 'typed text is never run as code'); assert.equal(canonNum('1/0'), null);
 });
 
 function sampleRecord() {

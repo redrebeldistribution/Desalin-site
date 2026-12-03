@@ -199,7 +199,7 @@ async function student() {
     }
     const stretches = plan.blocks.filter((b) => b.stretch);
     body += `<div class="card c"><h3>🏔 ${t('challenge')}</h3><div class="opts">${stretches.map((b, i) => `<label class="opt"><input type="radio" name="ch" value="${i}" ${d.challenge?.subject === b.subject ? 'checked' : ''}> <span><b>${esc(subjName(b.subject))}</b>: ${esc(b.stretch)}</span></label>`).join('')}</div>
-      <textarea id="chw" placeholder="${L(['Your work…', 'Ton travail…'])}">${esc(d.challenge?.text || '')}</textarea><button class="btn" id="chs">${t('save')}</button></div>`;
+      ${txtBox(`<textarea id="chw" placeholder="${L(['Your work…', 'Ton travail…'])}">${esc(d.challenge?.text || '')}</textarea>`)}<button class="btn" id="chs">${t('save')}</button></div>`;
     if (plan.cadence) body += `<div class="notice">📅 ${plan.cadence.map(esc).join(' · ')}</div>`;
   }
   body += progressCard();
@@ -262,10 +262,10 @@ async function test(id) {
     const it = sec.items[i], v = B.responses[it.id];
     let input = '';
     if (it.type === 'mc') input = `<div class="opts">${it.o.map((o, k) => `<label class="opt ${String(k) === v ? 'sel' : ''}"><input type="radio" name="a" value="${k}" ${String(k) === v ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>`;
-    else if (it.type === 'num') input = numBox(`<input id="a" type="text" inputmode="decimal" autocomplete="off" value="${esc(v || '')}" placeholder="${L(['number or fraction', 'nombre ou fraction', 'nonm oswa fraksyon'])}" style="max-width:240px">`);
+    else if (it.type === 'num') input = numBox(`<input id="a" type="text" inputmode="decimal" autocomplete="off" value="${esc(v || '')}" placeholder="${L(['e.g. 1.5 · 3/2 · 1 1/2', 'ex. 1,5 · 3/2 · 1 1/2', 'egz. 1,5 · 3/2 · 1 1/2'])}" style="max-width:240px">`);
     else if (it.type === 'typing') input = typingUI(it);
     else if (it.type === 'speak') input = `<p><button class="btn" id="rec">🎙 ${L(['Record', 'Enregistrer'])}</button><button class="btn ghost" id="stop" disabled>■</button></p>${B.audio[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : ''}`;
-    else input = `${it.timed ? `<p class="notice" id="timer"></p>` : ''}<textarea id="a">${esc(typeof v === 'string' ? v : '')}</textarea>`;
+    else input = `${it.timed ? `<p class="notice" id="timer"></p>` : ''}${txtBox(`<textarea id="a">${esc(typeof v === 'string' ? v : '')}</textarea>`, id === 'french' ? 'fr' : id === 'spanish' ? 'es' : ['english', 'math', 'science', 'world', 'digital'].includes(id) || id.startsWith('stretch-') || id.startsWith('F6') ? 'none' : null)}`;
     app.innerHTML = `<div class="card"><p class="mut small">${esc(sec.title)} · ${i + 1}/${sec.items.length} ${it.calc ? '· 🧮 ' + L(['calculator allowed', 'calculatrice permise']) : '· ' + L(['no calculator', 'sans calculatrice'])}</p>${bar((i / sec.items.length) * 100)}
       ${i === 0 && sec.note ? `<p class="notice">${esc(sec.note)}</p>` + watchNotice() : ''}
       ${it.passage ? `<details ${['L1', 'L2', 'I1', 'I2', 'WSRC'].includes(it.passage) || true ? 'open' : ''}><summary>${esc(P[it.passage].title)}</summary><div class="passage">${esc(P[it.passage].text)}</div></details>` : ''}
@@ -380,7 +380,7 @@ async function discover(id) {
   const D = (S.rec.discovery[id] ||= {}); const started = Date.now();
   let h = `<div class="card"><h2>${esc(L(a.title))}</h2><p class="notice">${esc(L(a.why))}</p>`;
   const scaleItems = (items, key) => items.map((it, k) => `<p>${esc(pick(it[2], it[3], it[4]))}</p>${scale(`${key}:${k}`, D[key]?.[k], 5)}`).join('');
-  if (id === 'interview') h += a.prompts.map(([k, en, fr, ht]) => `<label for="i-${k}">${esc(pick(en, fr, ht))}</label><textarea id="i-${k}" data-k="${k}" style="min-height:70px">${esc(D.answers?.[k] || '')}</textarea>`).join('');
+  if (id === 'interview') h += a.prompts.map(([k, en, fr, ht]) => `<label for="i-${k}">${esc(pick(en, fr, ht))}</label>${txtBox(`<textarea id="i-${k}" data-k="${k}" style="min-height:70px">${esc(D.answers?.[k] || '')}</textarea>`)}`).join('');
   if (id === 'interests') {
     h += `<h3>${L(['Rate each topic (1 = not for me, 5 = love it)', 'Note chaque sujet (1 = pas pour moi, 5 = j\'adore)'])}</h3>` + Object.entries(S.C.hooks.interests).map(([k, v]) => `<p>${esc(v.label)}</p>${scale('rate:' + k, D.ratings?.[k], 5)}`).join('');
     h += `<h3>${L(['How much would you like to…', 'Aimerais-tu…'])}</h3>` + a.riasec.map((it, k) => `<p>${esc(pick(it[1], it[2], it[3]))}</p>${scale('riasec:' + k, D.riasec?.[k], 5)}`).join('') + `<p class="mut small">${esc(L(a.riasecNote))}</p>`;
@@ -390,7 +390,7 @@ async function discover(id) {
   if (id === 'habits') h += `<label>${esc(L(a.focusMinutes.q))}</label><select id="fm"><option value=""></option>${a.focusMinutes.opts.map((m) => `<option ${D.focusMinutes === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
   if (id === 'wellbeing') h += `<label>${esc(L(a.sleep.q))}</label><select id="sl"><option value=""></option>${a.sleep.opts.map((m) => `<option ${D.sleep === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
   if (id === 'mindset') {
-    h += scaleItems(a.items, 'answers') + `<label>${esc(L(a.talk))}</label><textarea id="talk" style="min-height:60px">${esc(D.talk || '')}</textarea>`;
+    h += scaleItems(a.items, 'answers') + `<label>${esc(L(a.talk))}</label>${txtBox(`<textarea id="talk" style="min-height:60px">${esc(D.talk || '')}</textarea>`)}`;
     h += a.subjects.map((s) => `<h3>${esc(subjName(s))}</h3>` + a.ev.map(([k, en, fr, ht]) => `<p>${esc(pick(en, fr, ht).replace('{s}', subjName(s)))}</p>${scale(`ev:${s}:${k}`, D.ev?.[s]?.[k], 5)}`).join('')).join('');
   }
   if (id === 'choice') h += `<div class="opts">${a.tasks.map(([k, en, fr, den, dfr, ht, dht]) => `<div class="opt" style="display:block"><b>${esc(pick(en, fr, ht))}</b> — ${esc(pick(den, dfr, dht))}<br><button class="btn sm" data-task="${k}">${(D.running === k) ? '⏹ ' + L(['Stop timer', 'Arrêter']) : '▶ ' + L(['Start', 'Commencer'])}</button> ${(D.done || []).filter((x) => x.id === k).map((x) => `<span class="tag ok">${x.minutes}′ · ${x.rating}/5</span>`).join('')}</div>`).join('')}</div><div id="rate"></div>`;
@@ -426,15 +426,27 @@ function rebuildProfile() {
   S.rec.profile = buildProfile(d, S.C.discovery, S.C.hooks, S.rec.baseline.report);
 }
 
-// Phone number keypads have no "/" (and often no "−"): add small keys next to every number answer.
-const numBox = (inputHtml) => `<span class="numbox">${inputHtml}<span class="keys">${[['/', '/'], ['−', '-'], ['.', '.']].map(([label, ch]) => `<button type="button" class="key" data-ins="${ch}" aria-label="${L(['Type', 'Taper', 'Tape'])} ${label}">${label}</button>`).join('')}</span></span>`;
+// Extra keys. Phone number keypads have no "/", space, brackets, powers, roots or π; US keyboards have no
+// French / Spanish / Kreyòl accents. The scorer (canonNum) understands every math key offered here.
+const MATH_KEYS = [['/', '/'], ['−', '-'], ['.', '.'], ['␣', ' ', ['space (mixed number: 1 1/2)', 'espace (nombre mixte : 1 1/2)', 'espas (nonm melanje : 1 1/2)']], ['(', '('], [')', ')'], ['^', '^', ['power', 'puissance', 'pisans']], ['√', '√', ['square root', 'racine carrée', 'rasin kare']], ['π', 'π']];
+const ACCENTS = {
+  fr: ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û', 'ü', 'œ', 'É', 'À', '«', '»'],
+  es: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', 'Á', 'É', 'Ñ', '¿', '¡'],
+  ht: ['è', 'ò', 'à', 'È', 'Ò'],
+};
+const keyBtn = ([label, ch, name]) => `<button type="button" class="key" data-ins="${esc(ch)}" aria-label="${esc(name ? L(name) : L(['Type', 'Taper', 'Tape']) + ' ' + label)}" title="${esc(name ? L(name) : label)}">${esc(label)}</button>`;
+const numBox = (inputHtml) => `<span class="numbox">${inputHtml}<span class="keys">${MATH_KEYS.map(keyBtn).join('')}</span></span>`;
+// accent row for a text box: explicit set ('fr' | 'es' | 'ht'), else the interface language (none for English)
+const accentSet = (set) => set || (lang() === 'fr' ? 'fr' : lang() === 'ht' ? 'ht' : null);
+const txtBox = (textareaHtml, set) => { const k = ACCENTS[accentSet(set)]; return `<div class="txtbox">${textareaHtml}${k ? `<div class="keys" role="group" aria-label="${L(['Accents', 'Accents', 'Aksan'])}">${k.map((c) => keyBtn([c, c])).join('')}</div>` : ''}</div>`; };
+document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-ins]')) e.preventDefault(); });   // keep the cursor in the box
 document.addEventListener('click', (e) => {
   const k = e.target.closest('[data-ins]'); if (!k) return;
   e.preventDefault();
-  const inp = k.closest('.numbox')?.querySelector('input'); if (!inp) return;
-  const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a;
-  inp.value = inp.value.slice(0, a) + k.dataset.ins + inp.value.slice(b);
-  inp.focus(); inp.setSelectionRange(a + 1, a + 1);
+  const inp = k.closest('.numbox, .txtbox')?.querySelector('input, textarea'); if (!inp || inp.readOnly || inp.disabled) return;
+  const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a, ch = k.dataset.ins;
+  inp.value = inp.value.slice(0, a) + ch + inp.value.slice(b);
+  inp.focus(); inp.setSelectionRange(a + ch.length, a + ch.length);
   inp.dispatchEvent(new Event('input', { bubbles: true }));
 });
 // ---------- a subject block: lesson, practice, stretch, mastery check ----------
@@ -495,7 +507,7 @@ async function block(subject) {
 }
 const gradeSubject = (s) => (s === 'studio' ? 'ai' : s);
 const skillName = (id) => Object.values(S.C.skillmap.grade7).flat().concat(Object.values(S.C.skillmap.grade8).flat()).find((x) => x.id === id)?.name || id;
-function experimentHtml(x) { return `<div class="card c"><h3>🧪 ${esc(x.title)}</h3><p><b>${esc(x.question)}</b></p><p class="small">${L(['Materials', 'Matériel'])}: ${x.materials.map(esc).join(', ')}</p><p class="notice">⚠️ ${esc(x.safety)}</p><ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><details><summary>${L(['After the experiment: what to expect', 'Après : ce qu\'on attend'])}</summary><p>${esc(x.expected)}</p></details><label for="lab">${L(['Lab report (table, graph description, conclusion, one source of error)', 'Compte rendu'])}</label><textarea id="lab"></textarea><button class="btn" id="labsave">${t('save')}</button></div>`; }
+function experimentHtml(x) { return `<div class="card c"><h3>🧪 ${esc(x.title)}</h3><p><b>${esc(x.question)}</b></p><p class="small">${L(['Materials', 'Matériel'])}: ${x.materials.map(esc).join(', ')}</p><p class="notice">⚠️ ${esc(x.safety)}</p><ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><details><summary>${L(['After the experiment: what to expect', 'Après : ce qu\'on attend'])}</summary><p>${esc(x.expected)}</p></details><label for="lab">${L(['Lab report (table, graph description, conclusion, one source of error)', 'Compte rendu'])}</label>${txtBox(`<textarea id="lab"></textarea>`)}<button class="btn" id="labsave">${t('save')}</button></div>`; }
 async function unitHtml(ref, b) {
   const u = await learnUnit(ref); if (!u) return '';
   return `<div class="card"><h3>📘 ${esc(u.t)}</h3><p class="mut">${esc(u.s)}</p><div class="small"><b>Goals:</b> ${u.goals.map(esc).join(' · ')}</div><div class="body">${u.body}</div><p class="small">💬 ${esc(u.explain)}</p></div>`;   // first-party lesson HTML from /learn (validated by tools/check.js)
@@ -544,7 +556,7 @@ async function feedback() {
   const subs = (plan.blocks || []).map((b) => b.subject).filter((s) => s !== 'movement');
   const F = d.feedback || { subjects: {} };
   app.innerHTML = `<div class="card"><h2>${t('feedback')}</h2>${subs.map((s) => `<h3>${esc(subjName(s))}</h3><p class="small">${t('difficulty')}</p>${scale(`d:${s}`, F.subjects[s]?.difficulty)}<p class="small">${t('interest')}</p>${scale(`i:${s}`, F.subjects[s]?.interest)}`).join('')}
-    <label for="cf">${t('confused')}</label><textarea id="cf" style="min-height:60px">${esc(F.confused || '')}</textarea><label for="mo">${t('more')}</label><textarea id="mo" style="min-height:60px">${esc(F.more || '')}</textarea><label for="bo">${t('boring')}</label><textarea id="bo" style="min-height:60px">${esc(F.boring || '')}</textarea>
+    <label for="cf">${t('confused')}</label>${txtBox(`<textarea id="cf" style="min-height:60px">${esc(F.confused || '')}</textarea>`)}<label for="mo">${t('more')}</label>${txtBox(`<textarea id="mo" style="min-height:60px">${esc(F.more || '')}</textarea>`)}<label for="bo">${t('boring')}</label>${txtBox(`<textarea id="bo" style="min-height:60px">${esc(F.boring || '')}</textarea>`)}
     <p><b>${t('feel')}</b></p><div class="emoji">${scale('mood', F.mood, 5, ['😢', '🙁', '😐', '🙂', '😄'])}</div><p><button class="btn red" id="go">${t('submit')}</button></p><div id="msg"></div></div>`;
   bindScales(app, (n, v) => { const [k, s] = n.split(':'); if (k === 'mood') F.mood = v; else ((F.subjects[s] ||= {})[k === 'd' ? 'difficulty' : 'interest'] = v); });
   $('#go').onclick = async () => {
