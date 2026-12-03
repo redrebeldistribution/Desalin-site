@@ -4810,6 +4810,1457 @@
    }
   ]
  },
+ "rootmap": {
+  "about": "Prerequisite chains for the math root finder. 'skills' lists the earlier skills each 7th-grade skill depends on; each node lists the earlier skills it depends on in turn. The root finder tests a node (3 short questions), and if it is weak, steps down to its 'needs'. A root is a weak node whose own needs are solid (or that has none).",
+  "nodes": {
+   "R.MULT": {
+    "grade": 4,
+    "needs": [],
+    "name": {
+     "en": "Multi-digit multiplication and division",
+     "fr": "Multiplication et division de grands nombres",
+     "ht": "Miltiplikasyon ak divizyon gwo nonm"
+    }
+   },
+   "R.ORDER": {
+    "grade": 5,
+    "needs": [
+     "R.MULT"
+    ],
+    "name": {
+     "en": "Order of operations",
+     "fr": "Priorités des opérations",
+     "ht": "Lòd operasyon yo"
+    }
+   },
+   "R.FRAC": {
+    "grade": 4,
+    "needs": [
+     "R.MULT"
+    ],
+    "name": {
+     "en": "Equivalent fractions and comparing fractions",
+     "fr": "Fractions égales et comparaison de fractions",
+     "ht": "Fraksyon ekivalan ak konpare fraksyon"
+    }
+   },
+   "R.FRACOP": {
+    "grade": 5,
+    "needs": [
+     "R.FRAC"
+    ],
+    "name": {
+     "en": "Adding and subtracting fractions and mixed numbers",
+     "fr": "Additionner et soustraire des fractions et des nombres mixtes",
+     "ht": "Adisyone ak soustrè fraksyon ak nonm melanje"
+    }
+   },
+   "R.FRACMUL": {
+    "grade": 5,
+    "needs": [
+     "R.FRAC"
+    ],
+    "name": {
+     "en": "Multiplying and dividing fractions",
+     "fr": "Multiplier et diviser des fractions",
+     "ht": "Miltipliye ak divize fraksyon"
+    }
+   },
+   "R.DEC": {
+    "grade": 5,
+    "needs": [
+     "R.MULT"
+    ],
+    "name": {
+     "en": "Decimal place value and decimal calculations",
+     "fr": "Valeur des chiffres et calculs avec les décimaux",
+     "ht": "Valè chif yo ak kalkil ak desimal"
+    }
+   },
+   "R.INT": {
+    "grade": 6,
+    "needs": [],
+    "name": {
+     "en": "Negative numbers: comparing, adding and subtracting",
+     "fr": "Nombres négatifs : comparer, additionner, soustraire",
+     "ht": "Nonm negatif: konpare, adisyone, soustrè"
+    }
+   },
+   "R.INTMUL": {
+    "grade": 7,
+    "needs": [
+     "R.INT"
+    ],
+    "name": {
+     "en": "Sign rules for multiplying and dividing",
+     "fr": "Règle des signes pour multiplier et diviser",
+     "ht": "Règ siy pou miltipliye ak divize"
+    }
+   },
+   "R.RATIO": {
+    "grade": 6,
+    "needs": [
+     "R.MULT"
+    ],
+    "name": {
+     "en": "Ratios and unit rates",
+     "fr": "Ratios et prix unitaires",
+     "ht": "Rapò ak pri pou chak inite"
+    }
+   },
+   "R.PCT": {
+    "grade": 6,
+    "needs": [
+     "R.DEC",
+     "R.FRACMUL"
+    ],
+    "name": {
+     "en": "Percent of a quantity",
+     "fr": "Pourcentage d'une quantité",
+     "ht": "Pousantaj yon kantite"
+    }
+   },
+   "R.EXPR": {
+    "grade": 6,
+    "needs": [
+     "R.ORDER"
+    ],
+    "name": {
+     "en": "Writing and evaluating expressions with variables",
+     "fr": "Écrire et calculer des expressions avec des lettres",
+     "ht": "Ekri ak kalkile ekspresyon ak lèt"
+    }
+   },
+   "R.DIST": {
+    "grade": 6,
+    "needs": [
+     "R.EXPR"
+    ],
+    "name": {
+     "en": "Distributive property and combining like terms",
+     "fr": "Distributivité et réduction d'expressions",
+     "ht": "Distribiye ak rasanble tèm ki sanble"
+    }
+   },
+   "R.EQ1": {
+    "grade": 6,
+    "needs": [
+     "R.EXPR"
+    ],
+    "name": {
+     "en": "One-step equations (inverse operations)",
+     "fr": "Équations à une étape (opérations inverses)",
+     "ht": "Ekwasyon yon etap (operasyon envès)"
+    }
+   },
+   "R.COORD": {
+    "grade": 6,
+    "needs": [
+     "R.INT"
+    ],
+    "name": {
+     "en": "Coordinates in all four quadrants",
+     "fr": "Coordonnées dans les quatre quadrants",
+     "ht": "Kowòdone nan kat kadran yo"
+    }
+   },
+   "R.AREA": {
+    "grade": 6,
+    "needs": [
+     "R.MULT"
+    ],
+    "name": {
+     "en": "Area of rectangles, triangles and parallelograms",
+     "fr": "Aire des rectangles, triangles et parallélogrammes",
+     "ht": "Sifas rektang, triyang ak paralelogram"
+    }
+   },
+   "R.VOL": {
+    "grade": 5,
+    "needs": [
+     "R.MULT"
+    ],
+    "name": {
+     "en": "Volume of rectangular boxes",
+     "fr": "Volume des pavés droits",
+     "ht": "Volim bwat rektangilè"
+    }
+   },
+   "R.FACT": {
+    "grade": 4,
+    "needs": [
+     "R.MULT"
+    ],
+    "name": {
+     "en": "Factors, multiples and primes",
+     "fr": "Diviseurs, multiples et nombres premiers",
+     "ht": "Divizè, miltip ak nonm premye"
+    }
+   },
+   "R.EXP": {
+    "grade": 6,
+    "needs": [
+     "R.MULT"
+    ],
+    "name": {
+     "en": "Whole-number exponents",
+     "fr": "Puissances entières",
+     "ht": "Ekspozan nonm antye"
+    }
+   },
+   "R.STAT": {
+    "grade": 6,
+    "needs": [
+     "R.ORDER"
+    ],
+    "name": {
+     "en": "Mean and median",
+     "fr": "Moyenne et médiane",
+     "ht": "Mwayèn ak medyàn"
+    }
+   },
+   "R.PROB": {
+    "grade": 7,
+    "needs": [
+     "R.FRAC"
+    ],
+    "name": {
+     "en": "Simple probability as a fraction",
+     "fr": "Probabilité simple sous forme de fraction",
+     "ht": "Pwobabilite senp an fraksyon"
+    }
+   },
+   "R.ANG": {
+    "grade": 4,
+    "needs": [],
+    "name": {
+     "en": "Angle types, angles on a line and around a point",
+     "fr": "Types d'angles, angles sur une droite et autour d'un point",
+     "ht": "Kalite ang, ang sou yon liy ak otou yon pwen"
+    }
+   }
+  },
+  "skills": {
+   "M7.RP1": [
+    "R.RATIO",
+    "R.FRACMUL",
+    "R.DEC"
+   ],
+   "M7.RP2": [
+    "R.RATIO",
+    "R.COORD"
+   ],
+   "M7.RP3": [
+    "R.PCT"
+   ],
+   "M7.NS1": [
+    "R.INT",
+    "R.FRACOP"
+   ],
+   "M7.NS2": [
+    "R.INTMUL",
+    "R.FRACMUL",
+    "R.DEC"
+   ],
+   "M7.NS3": [
+    "R.FACT",
+    "R.EXP"
+   ],
+   "M7.NS4": [
+    "R.DEC"
+   ],
+   "M7.EE1": [
+    "R.DIST",
+    "R.INT"
+   ],
+   "M7.EE2": [
+    "R.EQ1",
+    "R.DIST",
+    "R.INT",
+    "R.FRACOP"
+   ],
+   "M7.EE3": [
+    "R.EQ1",
+    "R.INT"
+   ],
+   "M7.EE4": [
+    "R.EXPR",
+    "R.MULT"
+   ],
+   "M7.EE5": [
+    "R.COORD",
+    "R.EXPR"
+   ],
+   "M7.G1": [
+    "R.RATIO",
+    "R.DEC"
+   ],
+   "M7.G2": [
+    "R.ANG"
+   ],
+   "M7.G3": [
+    "R.ANG"
+   ],
+   "M7.G4": [
+    "R.DEC",
+    "R.EXP"
+   ],
+   "M7.G5": [
+    "R.AREA"
+   ],
+   "M7.G6": [
+    "R.VOL",
+    "R.AREA"
+   ],
+   "M7.G7": [
+    "R.COORD"
+   ],
+   "M7.SP1": [
+    "R.PCT",
+    "R.RATIO"
+   ],
+   "M7.SP2": [
+    "R.STAT"
+   ],
+   "M7.SP3": [
+    "R.PROB"
+   ],
+   "M7.SP4": [
+    "R.PROB",
+    "R.MULT"
+   ],
+   "M7.PS": [
+    "R.RATIO",
+    "R.FRACOP"
+   ]
+  }
+ },
+ "roots": {
+  "R.MULT": [
+   {
+    "id": "z01",
+    "skill": "R.MULT",
+    "type": "num",
+    "q": "Calculate 36 × 24.",
+    "h": [
+     "5p0VEcvUNR4i12otTm6DVxDLlqwCSkWAMr/LDnNHsD4="
+    ],
+    "mis": [
+     [
+      "ymoWkatoki+ji5upYckNOS3TeU4wWSfPOB5/XuHiRbU=",
+      "forgot the place value of the tens digit (did not shift when multiplying by 2 tens)"
+     ]
+    ]
+   },
+   {
+    "id": "z02",
+    "skill": "R.MULT",
+    "type": "num",
+    "q": "Calculate 864 ÷ 24.",
+    "h": [
+     "oc/bPpIhB8OQXz/3Ek6vamWdRUgFCKBsBrZErEPtCZc="
+    ],
+    "mis": []
+   },
+   {
+    "id": "z03",
+    "skill": "R.MULT",
+    "type": "num",
+    "q": "Calculate 12 × 15.",
+    "h": [
+     "v2L1Jcuc+Dh1Hi01Rqk/fyA28nv4uDIaWVHruPSHO6o="
+    ],
+    "mis": [
+     [
+      "5+nPI5vnzo5d5vQTwci+F4OVKQJC/LPhT80OwQOizvY=",
+      "added instead of multiplying"
+     ]
+    ]
+   }
+  ],
+  "R.ORDER": [
+   {
+    "id": "z04",
+    "skill": "R.ORDER",
+    "type": "num",
+    "q": "Calculate 3 + 4 × 5.",
+    "h": [
+     "jZNiI15zULmkIq3Zcu4GrjV8pnPRQA0OiXdXu8VSFU4="
+    ],
+    "mis": [
+     [
+      "88x35n0a2Fb86RYGNIjxcnKtPJ37dHKGPfACjG5KXuU=",
+      "worked left to right instead of multiplying first"
+     ]
+    ]
+   },
+   {
+    "id": "z05",
+    "skill": "R.ORDER",
+    "type": "num",
+    "q": "Calculate (8 − 2) × 3 + 4².",
+    "h": [
+     "g1X3xbbxkT6dsBXddXhS1oddmyBzTawEggtFWkf5iA8="
+    ],
+    "mis": [
+     [
+      "04Rg14ljO542dwOv7VHcoL5Abc4CKjwdxenYEZHdA+c=",
+      "treated 4² as 4 × 2"
+     ]
+    ]
+   },
+   {
+    "id": "z06",
+    "skill": "R.ORDER",
+    "type": "num",
+    "q": "Calculate 20 − 12 ÷ 4.",
+    "h": [
+     "uSBIjbICeP0oMdg6lfsctG2AYXUMf0t8ogPwfYDyOpk="
+    ],
+    "mis": [
+     [
+      "TivePkmIwCHcl1PdfQBfvmo1QBDHayq7I0nRfsdo438=",
+      "subtracted before dividing"
+     ]
+    ]
+   }
+  ],
+  "R.FRAC": [
+   {
+    "id": "z07",
+    "skill": "R.FRAC",
+    "type": "mc",
+    "q": "Which fraction is equal to 6/8?",
+    "o": [
+     "2/3",
+     "3/4",
+     "8/6",
+     "12/14"
+    ],
+    "h": [
+     "qVHfE918s5nLXar9dhouWlpxZNpvUieyo2qnlDArgS8="
+    ],
+    "mis": [
+     [
+      "nBym8S1Y0SLKnTdN8ydJgVIgB0vq7ETG1M23qLQSE60=",
+      "flipped the fraction"
+     ],
+     [
+      "P9CoHdMBqalgBBebREdQ18nBQ3n9WCddxNesfa9BRAk=",
+      "added the same number to the top and bottom (that changes the value)"
+     ]
+    ]
+   },
+   {
+    "id": "z08",
+    "skill": "R.FRAC",
+    "type": "num",
+    "q": "Simplify 18/24.",
+    "h": [
+     "7cSpeD3DRf2al3UjVLu36valVkDpp1KQCIcUX9xGdyo="
+    ],
+    "mis": []
+   },
+   {
+    "id": "z09",
+    "skill": "R.FRAC",
+    "type": "mc",
+    "q": "Which is greater, 3/5 or 2/3?",
+    "o": [
+     "They are equal",
+     "2/3",
+     "3/5"
+    ],
+    "h": [
+     "N7u9IWjLB655mJNqm4kvxLhH5bnbb/gi55ZeAMDMq8M="
+    ],
+    "mis": [
+     [
+      "ElxYotbMSe3VQIJj9A48zY5se4bxSJg2m/VmKTy2Lig=",
+      "compared the numerators or denominators instead of the size of the fractions"
+     ]
+    ]
+   }
+  ],
+  "R.FRACOP": [
+   {
+    "id": "z10",
+    "skill": "R.FRACOP",
+    "type": "num",
+    "q": "Calculate 1/2 + 1/3. Give your answer as a fraction.",
+    "h": [
+     "mElSk43d9RZo0SQD4/Q7yTcZD1ZZ2tV3nOD7HDePA18="
+    ],
+    "mis": [
+     [
+      "Ywg3L7Wv3brNiVYrGUOKd8LBILJ+0JDuuGgaHmJzer0=",
+      "added the tops and added the bottoms"
+     ]
+    ]
+   },
+   {
+    "id": "z11",
+    "skill": "R.FRACOP",
+    "type": "num",
+    "q": "Calculate 3/4 − 1/6. Give your answer as a fraction.",
+    "h": [
+     "W+yT9p1GnV8GRpD0SN53kZv6xOBn2dB3ndr5P3EMIDU="
+    ],
+    "mis": []
+   },
+   {
+    "id": "z12",
+    "skill": "R.FRACOP",
+    "type": "num",
+    "q": "Calculate 2 1/2 + 1 3/4. Give your answer as a mixed number or a decimal.",
+    "h": [
+     "7XEnpSC7CvLT6J595sSiLQ3cY7LYb5GwwxeoCjtUfr0=",
+     "7XEnpSC7CvLT6J595sSiLQ3cY7LYb5GwwxeoCjtUfr0="
+    ],
+    "mis": [
+     [
+      "fBtPp/q+CuM3ORR0+JglwWegTljaHqKMVTN7JdLTTR8=",
+      "added the tops and added the bottoms"
+     ]
+    ]
+   }
+  ],
+  "R.FRACMUL": [
+   {
+    "id": "z13",
+    "skill": "R.FRACMUL",
+    "type": "num",
+    "q": "Calculate 2/3 × 3/4. Give your answer as a fraction.",
+    "h": [
+     "wpviOQADDAMw9U/KpOhIzC8EPIZlN5OG/34k3/Li6B4="
+    ],
+    "mis": [
+     [
+      "8vXf7ibXmEN9GKOEPY0353/XdtA3gIoaKaHKnl2FOZA=",
+      "cross-multiplied (that is a method for comparing, not multiplying)"
+     ]
+    ]
+   },
+   {
+    "id": "z14",
+    "skill": "R.FRACMUL",
+    "type": "num",
+    "q": "Calculate 3/4 ÷ 1/2.",
+    "h": [
+     "Fs3CBQiBRRSDldnkNeWzGNYr5s+1SugmrLGCtf0jyhg=",
+     "Fs3CBQiBRRSDldnkNeWzGNYr5s+1SugmrLGCtf0jyhg="
+    ],
+    "mis": [
+     [
+      "LSURje2IjxjuimGGGHAEAkVitpYgP4FFg67/mXCDmJY=",
+      "multiplied instead of dividing (did not flip the second fraction)"
+     ]
+    ]
+   },
+   {
+    "id": "z15",
+    "skill": "R.FRACMUL",
+    "type": "num",
+    "q": "What is 2/5 of 30?",
+    "h": [
+     "uol9PqMDzbfzRUm185fv1n1O5NCnmMRfX8uDtmqbuKY="
+    ],
+    "mis": [
+     [
+      "YYW19Efajm6hJ6w0qOC73dyiepQSFClrFs6YXd3GM9o=",
+      "divided by 2/5 instead of multiplying"
+     ]
+    ]
+   }
+  ],
+  "R.DEC": [
+   {
+    "id": "z16",
+    "skill": "R.DEC",
+    "type": "num",
+    "q": "Calculate 3.7 + 0.45.",
+    "h": [
+     "E3nFIP2Emu5XlmcXe+gaS/ZOm+LwvFqaSKxMPtBt7w4="
+    ],
+    "mis": [
+     [
+      "qp5CI4UzW5q+pIOdsb7wo1x/+Iyco5k3MfAXtTim5I8=",
+      "lined up the last digits instead of the decimal points"
+     ]
+    ]
+   },
+   {
+    "id": "z17",
+    "skill": "R.DEC",
+    "type": "num",
+    "q": "Calculate 0.6 × 0.3.",
+    "h": [
+     "T0OvUx4rNbdHNr/m/MuHyrCg0YimZFQW92QuUlLASKw="
+    ],
+    "mis": [
+     [
+      "f4Xw3LVCuTcA9QgaGBUDhI9kUOE/+QMYP1DfzE3xC6U=",
+      "put the decimal point in the wrong place"
+     ],
+     [
+      "QaWzxPiWS82gbOOgsUT2FdFx057OAg8peRCY3hAIVh8=",
+      "added instead of multiplying"
+     ]
+    ]
+   },
+   {
+    "id": "z18",
+    "skill": "R.DEC",
+    "type": "mc",
+    "q": "Which number is the largest?",
+    "o": [
+     "0.65",
+     "0.099",
+     "0.7",
+     "0.08"
+    ],
+    "h": [
+     "YXAD4dcswyC8g27ik+KaDEyv0j+gKIdybx0AXmiUWTE="
+    ],
+    "mis": [
+     [
+      "5/DMU2A3gp2B7eS1esmwOyHd+0EWWDhFu4YWqAwQuLA=",
+      "thought a decimal with more digits is bigger"
+     ],
+     [
+      "q+lI1aQ5griF0ly9dOy7GwwPSGQ1zHv3HLqG9I1Jje8=",
+      "thought a decimal with more digits is bigger"
+     ]
+    ]
+   }
+  ],
+  "R.INT": [
+   {
+    "id": "z19",
+    "skill": "R.INT",
+    "type": "mc",
+    "q": "Which number is smaller, −7 or −2?",
+    "o": [
+     "−2",
+     "−7"
+    ],
+    "h": [
+     "U3Gtrp+GAX9ISbCzduyeA4U2mvlLRc1Vl9xC6JriYbA="
+    ],
+    "mis": [
+     [
+      "ouwBmA1ds5NfPHuLqnywe2hYtTEWIQdlUTcrwiUOxzE=",
+      "compared negative numbers like positive ones (thought −2 is smaller because 2 < 7)"
+     ]
+    ]
+   },
+   {
+    "id": "z20",
+    "skill": "R.INT",
+    "type": "num",
+    "q": "Calculate −5 + 8.",
+    "h": [
+     "CJE7ios/g+t4WW2BvdNwD0VKB4LBBbCjVEsmVVqzczs="
+    ],
+    "mis": [
+     [
+      "TmBZOLRwgTjj+Y0DjzRH6Z0qE38gSwcvOdFB5TeIIuM=",
+      "added the sizes and kept the negative sign"
+     ],
+     [
+      "d1pSZXR4nVD1D53XUo+Lq4DGV3jJAkp3e6R76VYvHgg=",
+      "got the sign wrong when the positive number is bigger"
+     ]
+    ]
+   },
+   {
+    "id": "z21",
+    "skill": "R.INT",
+    "type": "num",
+    "q": "Calculate 4 − (−6).",
+    "h": [
+     "M0HYtYPksTEfiBSpygiWTcAWLycaFc8kW4R5SQHMnJ4="
+    ],
+    "mis": [
+     [
+      "SQIu6MvmjiQCmzBH36Z2IByacCXtofueCqdtrQcCo64=",
+      "treated subtracting a negative as subtracting a positive"
+     ]
+    ]
+   }
+  ],
+  "R.INTMUL": [
+   {
+    "id": "z22",
+    "skill": "R.INTMUL",
+    "type": "num",
+    "q": "Calculate −3 × −4.",
+    "h": [
+     "nYert7/Jmd/nI+VTLYkLnXGn6DcbDhJibRKYiTCRLOM="
+    ],
+    "mis": [
+     [
+      "7B1kfNqY8i/C1xUUrTiNPfm4uQI4czKwOqcbfCC5hcU=",
+      "thought negative × negative is negative"
+     ],
+     [
+      "PLQTqJ0StqWdOVKACRkrP1aXh9YLDcD4ayIGiAHV1lo=",
+      "added instead of multiplying"
+     ]
+    ]
+   },
+   {
+    "id": "z23",
+    "skill": "R.INTMUL",
+    "type": "num",
+    "q": "Calculate −20 ÷ 5.",
+    "h": [
+     "OytG7H/khQY9eVmMpzqpvVA4iToUD0nFlfVBP369MmI="
+    ],
+    "mis": [
+     [
+      "g4Lh4XfuWxlQyeAiw6oP9FbJtO5+0ax0UAJBx3pGjBQ=",
+      "dropped the negative sign"
+     ]
+    ]
+   },
+   {
+    "id": "z24",
+    "skill": "R.INTMUL",
+    "type": "num",
+    "q": "Calculate (−2)³.",
+    "h": [
+     "P1MAuZ+ctyEikz322NTk2VRnMYZq/jCU3om8f1Lp2Qc="
+    ],
+    "mis": [
+     [
+      "8gskoHuJp8Bh0wUXqo8R/qgIzfVr7SyCbiaNl9TKRoA=",
+      "forgot that an odd number of negative factors gives a negative"
+     ],
+     [
+      "OX3DjrfVKhZFlff5zFxnKv2ok0YZPbRwTO4KLpAS59Y=",
+      "multiplied the base by the exponent"
+     ]
+    ]
+   }
+  ],
+  "R.RATIO": [
+   {
+    "id": "z25",
+    "skill": "R.RATIO",
+    "type": "num",
+    "q": "3 notebooks cost $7.50. How much does 1 notebook cost, in dollars?",
+    "h": [
+     "ny4GM7x0AxXgkVoy7pet8Tyi0YPOi8vPcDohgzTbG5Q="
+    ],
+    "mis": [
+     [
+      "YpeclzWANhUnc5kXGm15bqNbH/YB4U0rlQouiOe2Y9I=",
+      "multiplied instead of dividing"
+     ]
+    ]
+   },
+   {
+    "id": "z26",
+    "skill": "R.RATIO",
+    "type": "mc",
+    "q": "A recipe uses 2 cups of flour for every 3 cups of milk. How much milk goes with 6 cups of flour?",
+    "o": [
+     "7 cups",
+     "12 cups",
+     "4 cups",
+     "9 cups"
+    ],
+    "h": [
+     "CjcPl/tCBr4IzWYLbUCi5nQhHkCK7BHgTa8AztCg/Dc="
+    ],
+    "mis": [
+     [
+      "OtSia3WVPPXkFadB4S9aeyuW5tWhT8UsMzLN9Wgz0i8=",
+      "added 4 to both parts instead of multiplying (additive thinking)"
+     ]
+    ]
+   },
+   {
+    "id": "z27",
+    "skill": "R.RATIO",
+    "type": "num",
+    "q": "The ratio 15 : 25 is equal to 3 : ?",
+    "h": [
+     "F/c+xHGZPpkE43KMQFkoBDHU+5yMjao7W4A2lkSY/ww="
+    ],
+    "mis": [
+     [
+      "f3+DdAiwD7RLd6k6edd1TgbUTanjQj/zJJV35vOOklk=",
+      "subtracted 12 from both parts instead of dividing"
+     ]
+    ]
+   }
+  ],
+  "R.PCT": [
+   {
+    "id": "z28",
+    "skill": "R.PCT",
+    "type": "num",
+    "q": "What is 25% of 80?",
+    "h": [
+     "RxprO35PT9Nm5cx+nWTGpywtPeWV7A5CaLeF6rj1MS8="
+    ],
+    "mis": [
+     [
+      "KmPwg+AxSOCCoQs7s18XRmyJlzakEOCICgTJzvHXaqI=",
+      "divided 80 by 25"
+     ]
+    ]
+   },
+   {
+    "id": "z29",
+    "skill": "R.PCT",
+    "type": "num",
+    "q": "Write 3/5 as a percent.",
+    "h": [
+     "I5xALcdp7Jr2HNcuMUfGpl9asuFF1K2hwmyoP5UYvjg="
+    ],
+    "mis": [
+     [
+      "ZKezCPMAg3kiXKPVR9bNxVcowlPlZddbnkmpgEIEdfM=",
+      "wrote the two digits side by side"
+     ]
+    ]
+   },
+   {
+    "id": "z30",
+    "skill": "R.PCT",
+    "type": "num",
+    "q": "12 is what percent of 48?",
+    "h": [
+     "95RLGNPv8c6kn1I3C7sNvcsC7G+fS3VI8trADa4uMR8="
+    ],
+    "mis": [
+     [
+      "0PgnV8QjQZ1n0AhbGjAlUF1ordR7ZHNypM5BPrie4Cw=",
+      "divided the wrong way round (48 ÷ 12)"
+     ]
+    ]
+   }
+  ],
+  "R.EXPR": [
+   {
+    "id": "z31",
+    "skill": "R.EXPR",
+    "type": "num",
+    "q": "Find the value of 4x + 3 when x = 5.",
+    "h": [
+     "L4UK3x/YI2oiD28KsMCc/1tzPqnPs28YjUxTQcqyu7M="
+    ],
+    "mis": [
+     [
+      "peCPBZ6UNDwskiGBjX2hmBUr8uA/Q663uwpnk2q9xfc=",
+      "read 4x as the digits 4 and 5 side by side (45)"
+     ]
+    ]
+   },
+   {
+    "id": "z32",
+    "skill": "R.EXPR",
+    "type": "mc",
+    "q": "Which expression means \"7 less than a number n\"?",
+    "o": [
+     "7n",
+     "n − 7",
+     "7 − n",
+     "n + 7"
+    ],
+    "h": [
+     "c7zlHsA1oMdlyIukHu5rIN2S+cH4rX0qlgVf4FZubNg="
+    ],
+    "mis": [
+     [
+      "agb2brS7nFb+AjzETR410sSRoIhmlliizTlSMTde6D4=",
+      "reversed the order for \"less than\""
+     ]
+    ]
+   },
+   {
+    "id": "z33",
+    "skill": "R.EXPR",
+    "type": "num",
+    "q": "Find the value of x² − 2x when x = 3.",
+    "h": [
+     "W9WsyNh445UVLimD4eJ7nKtli5JBxK7JfAlKq3/ijN0="
+    ],
+    "mis": [
+     [
+      "ys5J8hX5EZ/2Q+F6FO6i8oghe/XByxJntSd729kbIvQ=",
+      "treated x² as 2x"
+     ]
+    ]
+   }
+  ],
+  "R.DIST": [
+   {
+    "id": "z34",
+    "skill": "R.DIST",
+    "type": "mc",
+    "q": "Expand: 3(x + 4)",
+    "o": [
+     "3x + 7",
+     "3x + 12",
+     "3x + 4",
+     "x + 12"
+    ],
+    "h": [
+     "hGzC7IPiyFJrsMxK+1IQGmRyGFN04Lvmr+/RRLwScq4="
+    ],
+    "mis": [
+     [
+      "QE21hs1U7P2g2dBPtJIld3lKwYUxZVnDGJnKrecRDTw=",
+      "multiplied only the first term by 3"
+     ]
+    ]
+   },
+   {
+    "id": "z35",
+    "skill": "R.DIST",
+    "type": "mc",
+    "q": "Simplify: 4a + 2 + 3a − 5",
+    "o": [
+     "7a − 3",
+     "7a + 7",
+     "12a",
+     "4a − 3"
+    ],
+    "h": [
+     "+e17+4N/o6cmnZRnTgxFWZUkEf86odEiZ7FjK+sAC1c="
+    ],
+    "mis": [
+     [
+      "k2RVkw7yY5pVypJnkzufV8Aiu9PaMQCv27TOEUJZtaI=",
+      "lost the minus sign in front of the 5"
+     ],
+     [
+      "Ar1k4Y9ca9JCBfdCe8u6BbOCtx9q0/BNLx4POzvUh2Y=",
+      "combined numbers with letter terms (unlike terms)"
+     ]
+    ]
+   },
+   {
+    "id": "z36",
+    "skill": "R.DIST",
+    "type": "mc",
+    "q": "Expand: −2(x − 5)",
+    "o": [
+     "−2x − 5",
+     "−2x − 10",
+     "2x + 10",
+     "−2x + 10"
+    ],
+    "h": [
+     "qhPVFCKkjscua50Ww5J2WFSspFDlT+lqAmE5526h4IE="
+    ],
+    "mis": [
+     [
+      "lIuHR/haIQFX8r4P7vxeUl4BfvqlB01qOm0VzX5UfR8=",
+      "multiplied only the first term"
+     ],
+     [
+      "Xoz3fY2blvSt9hjbEsfC617HH7NrhaJ3gjeb8sHQaw8=",
+      "forgot that negative × negative is positive"
+     ]
+    ]
+   }
+  ],
+  "R.EQ1": [
+   {
+    "id": "z37",
+    "skill": "R.EQ1",
+    "type": "num",
+    "q": "Solve: x + 9 = 4.  x = ?",
+    "h": [
+     "kRctS21w1xC7DqaD7OK0ek3aWvSw7RbWwRC/qf7lTfI="
+    ],
+    "mis": [
+     [
+      "kEK4TLoKTWgVgxke1X3e/dWAIpG1pnIZFyUAyVpzRw0=",
+      "got the sign wrong"
+     ],
+     [
+      "mD5JxzJmnAHW6K278KjIDbgPl5z9aUPHF7exSqc8oAE=",
+      "added 9 instead of subtracting it"
+     ]
+    ]
+   },
+   {
+    "id": "z38",
+    "skill": "R.EQ1",
+    "type": "num",
+    "q": "Solve: 6x = 42.  x = ?",
+    "h": [
+     "2Eqle45nG0OK6RF2MsuE8SjTJ4Qos3vKzlqSqlrz9o4="
+    ],
+    "mis": [
+     [
+      "fqgDG4g6V4WCM4JPjC40AuUksalTl4u8eLSN/rVoHAI=",
+      "subtracted 6 instead of dividing"
+     ]
+    ]
+   },
+   {
+    "id": "z39",
+    "skill": "R.EQ1",
+    "type": "num",
+    "q": "Solve: x/4 = 3.  x = ?",
+    "h": [
+     "MufiBkLlhLToX6mKTn5xMPCuEAKy08PojOw5oI3dXZE="
+    ],
+    "mis": [
+     [
+      "1pkmUBwh08hDyBP71zHTPNGqv9/qcBGbsSXhGt4vMMU=",
+      "divided instead of multiplying"
+     ]
+    ]
+   }
+  ],
+  "R.COORD": [
+   {
+    "id": "z40",
+    "skill": "R.COORD",
+    "type": "mc",
+    "q": "Which point is in the top-left quadrant (2nd quadrant)?",
+    "o": [
+     "(−3, 2)",
+     "(−3, −2)",
+     "(3, 2)",
+     "(3, −2)"
+    ],
+    "h": [
+     "TvTYdHYSF/51N1QJdic6Gr1yqBEHBZortjdAjVL1L3E="
+    ],
+    "mis": [
+     [
+      "KT8J4qIzbXtg50FR45achjnOR4g4o4hHI3fALe6ChdY=",
+      "swapped which coordinate is left/right and which is up/down"
+     ]
+    ]
+   },
+   {
+    "id": "z41",
+    "skill": "R.COORD",
+    "type": "num",
+    "q": "How far apart are the points (−4, 1) and (2, 1)?",
+    "h": [
+     "qFwbovfLE0s8Iz5nMDI3HgKIxyDz7LSUUz193WG0OWk="
+    ],
+    "mis": [
+     [
+      "VJ+6a91bYo1C9whAujxRJbx74lW+y5qAb0FaN3Wowas=",
+      "ignored the negative sign"
+     ]
+    ]
+   },
+   {
+    "id": "z42",
+    "skill": "R.COORD",
+    "type": "mc",
+    "q": "To plot the point (5, −3) from the origin, you go…",
+    "o": [
+     "5 left, 3 up",
+     "3 right, 5 down",
+     "5 right, 3 down",
+     "3 down, 5 left"
+    ],
+    "h": [
+     "QYCuqtRdfzAXYQ8IID4eOjYeK7MsWKCznDa2mquSc3Y="
+    ],
+    "mis": [
+     [
+      "O7aFhXLMcn0NpOtn7bIIONAL5y14VjImt9NROLaut4g=",
+      "reversed both directions"
+     ],
+     [
+      "lHrP9n/V0ZJQGrNQAxZGvDhjL8w+tCOOeINKiCrsEXQ=",
+      "swapped x and y"
+     ]
+    ]
+   }
+  ],
+  "R.AREA": [
+   {
+    "id": "z43",
+    "skill": "R.AREA",
+    "type": "num",
+    "q": "A rectangle is 9 ft by 4 ft. What is its area in square feet?",
+    "h": [
+     "c+oZC+MjsZ/n85BEWJOzOVtzWrjtPxKUEOulJMCe1qU="
+    ],
+    "mis": [
+     [
+      "pR6rVQKgIzl2lFeS92wfo35KMVzknFlpLwtqwhpIl6M=",
+      "added the sides"
+     ],
+     [
+      "WQOrouJUpQF+MQCMTePTRE8otIYb38+/TEJVTCrDfVc=",
+      "found the perimeter instead of the area"
+     ]
+    ]
+   },
+   {
+    "id": "z44",
+    "skill": "R.AREA",
+    "type": "num",
+    "q": "A triangle has base 10 in and height 6 in. What is its area in square inches?",
+    "h": [
+     "YRcZZqDym+ZF/yr7UzeW5T86ycZrRniU4fKW7++clbA="
+    ],
+    "mis": [
+     [
+      "ElUsI0dRTLmY34fxasDO6nimne7l9tmhzIhT72YCAXs=",
+      "forgot to halve (a triangle is half a rectangle)"
+     ]
+    ]
+   },
+   {
+    "id": "z45",
+    "skill": "R.AREA",
+    "type": "num",
+    "q": "A parallelogram has base 8 cm, height 5 cm and slanted side 6 cm. What is its area in square centimeters?",
+    "h": [
+     "zMwECwtfKisvhMv0zsPx4q9VpSzD59MRVwsOtqrMRxM="
+    ],
+    "mis": [
+     [
+      "tMqYg6WicgDx1yQTa4v0kmQnM+we6HTKq7Plcr14uf4=",
+      "used the slanted side instead of the height"
+     ]
+    ]
+   }
+  ],
+  "R.VOL": [
+   {
+    "id": "z46",
+    "skill": "R.VOL",
+    "type": "num",
+    "q": "A box is 3 in by 4 in by 5 in. What is its volume in cubic inches?",
+    "h": [
+     "hjMCjjf5xGZBDFZQ7ln5LZSgbzOgNUa8lSJ3kAG2yiM="
+    ],
+    "mis": [
+     [
+      "F028Bw+7uvLTJWDT0HsdhFwkU2JzOSP2eE5JZtwomc4=",
+      "added the edges instead of multiplying"
+     ]
+    ]
+   },
+   {
+    "id": "z47",
+    "skill": "R.VOL",
+    "type": "num",
+    "q": "How many 1-inch cubes fill a box that is 2 in by 2 in by 6 in?",
+    "h": [
+     "UbkkAp/sx7RQ+TuY6PZZxr/8TZHpKceQ6F81Tzu3Bak="
+    ],
+    "mis": [
+     [
+      "BFXqHHaUcSFNG4tdMSj1d6fbeAiJxABBFqbfmyCUa28=",
+      "added the edges instead of multiplying"
+     ]
+    ]
+   },
+   {
+    "id": "z48",
+    "skill": "R.VOL",
+    "type": "mc",
+    "q": "Volume is measured in…",
+    "o": [
+     "pounds",
+     "square units, like in²",
+     "inches",
+     "cubic units, like in³"
+    ],
+    "h": [
+     "tqMvSbFDRRq4heth5FCw+cx98bIozAr5G92J4hMZH60="
+    ],
+    "mis": [
+     [
+      "C9BgIS4xY+7tnOZhivla2pIGzwAofPsmpp2YLaxW1EQ=",
+      "mixed up area units and volume units"
+     ]
+    ]
+   }
+  ],
+  "R.FACT": [
+   {
+    "id": "z49",
+    "skill": "R.FACT",
+    "type": "mc",
+    "q": "Which of these is a prime number?",
+    "o": [
+     "39",
+     "29",
+     "27",
+     "21"
+    ],
+    "h": [
+     "pvh5I+WsHYb+P+rfhHxlvx7tn8nSp4ibdM5Hu8EG0PM="
+    ],
+    "mis": [
+     [
+      "9+xJ4CZ9A8Q4UobBldicCCBICrXYsahVa/pNGGxsWxI=",
+      "thought odd numbers are prime (39 = 3 × 13)"
+     ],
+     [
+      "9+i7r59IuA4vfvY+VUimO1deksx3J3Ee5/TMxRiksLw=",
+      "thought odd numbers are prime (27 = 3 × 9)"
+     ],
+     [
+      "BxXYwNTkMuFfM5NfQwDWd9YkLXF8gAfBoJzN5MhevVM=",
+      "thought odd numbers are prime (21 = 3 × 7)"
+     ]
+    ]
+   },
+   {
+    "id": "z50",
+    "skill": "R.FACT",
+    "type": "num",
+    "q": "What is the greatest common factor of 12 and 20?",
+    "h": [
+     "pMdPI8FTnnkIJxgWVCBDQ9rG5ybqp4S8Dsi0L9rl1yk="
+    ],
+    "mis": [
+     [
+      "rbi1NFwO6P0JC4XUHpVtre4rqaF1QZ/AOF1c/3TznUQ=",
+      "found a common factor, but not the greatest"
+     ],
+     [
+      "PpfJ49HSpCc6lXEVX5LbadUDm+htelrMwLCmxkkZqrw=",
+      "found the least common multiple instead"
+     ]
+    ]
+   },
+   {
+    "id": "z51",
+    "skill": "R.FACT",
+    "type": "num",
+    "q": "What is the least common multiple of 4 and 6?",
+    "h": [
+     "cCDtfRSqQGGPt2vsESiXodouSoWs3W/isgI3N5J9vbE="
+    ],
+    "mis": [
+     [
+      "Bphs3UUP+Pu1Yrc5pRtrCnsoCqi407jxe1VxgCn7V1k=",
+      "found the greatest common factor instead"
+     ],
+     [
+      "BmLR+sqNTB2T/Nyrsf4kSbTgz4zXzm9sRYiHaOfN3dI=",
+      "multiplied the numbers (a common multiple, but not the least)"
+     ]
+    ]
+   }
+  ],
+  "R.EXP": [
+   {
+    "id": "z52",
+    "skill": "R.EXP",
+    "type": "num",
+    "q": "What is 2⁵?",
+    "h": [
+     "E3Fxl4uLHeIM1N096cfWDzGuv/gmWPUouCHhz45wXKg="
+    ],
+    "mis": [
+     [
+      "uYyod8X/LCjxDHqidWwiYPc1Xws4M7jEPkVZ8CIbhWU=",
+      "multiplied the base by the exponent"
+     ]
+    ]
+   },
+   {
+    "id": "z53",
+    "skill": "R.EXP",
+    "type": "num",
+    "q": "What is 10³?",
+    "h": [
+     "tBqku/+Qy26WfT2p0C52xdTeZEIvjOzp9dDiQBzY9No="
+    ],
+    "mis": [
+     [
+      "SSwcUswxaDWsOvsUsAA6zFqUWp/G+OCyCXelXEyPvjg=",
+      "multiplied the base by the exponent"
+     ]
+    ]
+   },
+   {
+    "id": "z54",
+    "skill": "R.EXP",
+    "type": "num",
+    "q": "Calculate 3² + 4².",
+    "h": [
+     "9gcWurK2+fKlLmZm1Q2G6b38URoTp9y1R5da1T2gheM="
+    ],
+    "mis": [
+     [
+      "PrZjvfVQxsPhjGZbGDQtb1YEbF1ACIiHhNH7GtdHGdg=",
+      "multiplied the base by the exponent"
+     ],
+     [
+      "MGyhht3/f1QffQ0jDilNV6q7bqOu3FKQwYjO+TP40Fk=",
+      "added before squaring"
+     ]
+    ]
+   }
+  ],
+  "R.STAT": [
+   {
+    "id": "z55",
+    "skill": "R.STAT",
+    "type": "num",
+    "q": "Find the mean of 6, 8 and 10.",
+    "h": [
+     "Bg46LpZTM0vcaC6z4y9xn3sIySDci9Qt6TC/ObsZF88="
+    ],
+    "mis": [
+     [
+      "9mPnRpt0kTEf0L6YyWDvp9t9rb93N8MmGl6/VF5SIKI=",
+      "forgot to divide by how many numbers there are"
+     ]
+    ]
+   },
+   {
+    "id": "z56",
+    "skill": "R.STAT",
+    "type": "num",
+    "q": "Find the median of 9, 2, 7, 4, 5.",
+    "h": [
+     "wKN0HZ9RTFd57Cbuql9DW9MAxuHNmYiQofVa7ic3rGU="
+    ],
+    "mis": [
+     [
+      "5tMnCIFTv+4sohNOeTHwi7mZcR3QnXGw39azjRodBC0=",
+      "took the middle number without putting the list in order first"
+     ]
+    ]
+   },
+   {
+    "id": "z57",
+    "skill": "R.STAT",
+    "type": "num",
+    "q": "Find the mean of 3, 5 and 10.",
+    "h": [
+     "7hKUJ56OVGBvDmiw3wPsxBPmeK/ZmDWKjA4NY/PkJkg="
+    ],
+    "mis": [
+     [
+      "QucGfrCPta6HzhFYJRUdg86kIUGmiW4Yb3tDzuIP7MQ=",
+      "gave the median instead of the mean"
+     ],
+     [
+      "9YfrsK8JYI2R0ZZwBJYZNPZ3/bbVHu92tPTa6+KKIl0=",
+      "forgot to divide by how many numbers there are"
+     ]
+    ]
+   }
+  ],
+  "R.PROB": [
+   {
+    "id": "z58",
+    "skill": "R.PROB",
+    "type": "num",
+    "q": "A bag has 3 red and 7 blue counters. One is taken at random. What is the probability it is red? Give your answer as a fraction.",
+    "h": [
+     "Fphxzh7cGtgefoDW1DWxfNMKyd2BMOeiTnsBwU9f+9I="
+    ],
+    "mis": [
+     [
+      "LtyNQn7FAzsNoNc22t1JbVAp0mMj6n6Xomx6ECw//64=",
+      "compared red to blue instead of red to the total"
+     ]
+    ]
+   },
+   {
+    "id": "z59",
+    "skill": "R.PROB",
+    "type": "mc",
+    "q": "What is the probability of an event that is impossible?",
+    "o": [
+     "1",
+     "1/2",
+     "−1",
+     "0"
+    ],
+    "h": [
+     "HWKGHjS8QzvzC6GWbLyp1b2AKe2hj6nyLZHylRjqCaY="
+    ],
+    "mis": [
+     [
+      "4DZjnPQl+c+R9Lom9xqjPPd2ITMoUqzcY87V9Nr0bT8=",
+      "mixed up impossible (0) and certain (1)"
+     ],
+     [
+      "IR2YODuW9ZuayvdYpkJTRgcf8BqnbdWjP8Y/CjCnshc=",
+      "thought probabilities can be negative"
+     ]
+    ]
+   },
+   {
+    "id": "z60",
+    "skill": "R.PROB",
+    "type": "num",
+    "q": "A fair six-sided die is rolled. What is the probability of an even number? Give your answer as a fraction.",
+    "h": [
+     "70NfnFyz8AVssKayhdT7CMf08t4bsJZaa+vEt9qBm98=",
+     "70NfnFyz8AVssKayhdT7CMf08t4bsJZaa+vEt9qBm98="
+    ],
+    "mis": []
+   }
+  ],
+  "R.ANG": [
+   {
+    "id": "z61",
+    "skill": "R.ANG",
+    "type": "num",
+    "q": "Two angles sit on a straight line. One is 125°. What is the other, in degrees?",
+    "h": [
+     "iJ81xoyb/38e3TY+8xFau1NWy/oSD08FJZkYLptegGI="
+    ],
+    "mis": [
+     [
+      "07eMhGLp5kbRzPzdKLolrxijbx65T6rI1VyooCELy+c=",
+      "used 360° (a full turn) instead of 180° (a straight line)"
+     ]
+    ]
+   },
+   {
+    "id": "z62",
+    "skill": "R.ANG",
+    "type": "num",
+    "q": "Three angles meet around a point: 90°, 150° and x. What is x, in degrees?",
+    "h": [
+     "N+b4DH9IoB8PE2JY+kBk2hRm/YMMkIyvQsw04NP7aik="
+    ],
+    "mis": []
+   },
+   {
+    "id": "z63",
+    "skill": "R.ANG",
+    "type": "mc",
+    "q": "An angle of 100° is…",
+    "o": [
+     "right",
+     "acute",
+     "obtuse",
+     "reflex"
+    ],
+    "h": [
+     "q2bq1BXlPooSLOsFqTy1yaywJOad6FMBP8xg5loS/4Y="
+    ],
+    "mis": [
+     [
+      "TsPT5RU4M4kUuuwwJ5/NkIvKpVLgZ096bmwn6ecv2w4=",
+      "mixed up acute (less than 90°) and obtuse (between 90° and 180°)"
+     ]
+    ]
+   }
+  ]
+ },
  "stretch": {
   "math": [
    {

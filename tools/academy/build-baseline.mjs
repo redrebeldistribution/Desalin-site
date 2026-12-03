@@ -14,7 +14,10 @@ let salt = randomCode(16);
 try { if (!process.env.FRESH_SALT) salt = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/baseline/tests.json', import.meta.url))).salt || salt; } catch {}
 const AUTO = new Set(['mc', 'num']);
 const map = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/skillmap.json', import.meta.url)));
-const skills = new Set(Object.values(map.grade7).flat().map((s) => s.id).concat(Object.values(map.grade8).flat().map((s) => s.id), Object.keys(S.followups)));
+const rootmap = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/baseline/rootmap.json', import.meta.url)));
+const skills = new Set(Object.values(map.grade7).flat().map((s) => s.id).concat(Object.values(map.grade8).flat().map((s) => s.id), Object.keys(S.followups), Object.keys(rootmap.nodes)));
+for (const [sk, nodes] of Object.entries(rootmap.skills)) { if (!skills.has(sk)) throw new Error('rootmap: unknown skill ' + sk); for (const n of nodes) if (!rootmap.nodes[n]) throw new Error('rootmap: unknown node ' + n); }
+for (const [n, v] of Object.entries(rootmap.nodes)) for (const x of v.needs) if (!rootmap.nodes[x]) throw new Error(`rootmap: ${n} needs unknown ${x}`);
 
 let key = `# Desalin Academy — 7th-grade baseline: PRIVATE answer key and rubrics\n\nBuild salt: ${salt}. Keep this file away from the student.\n`;
 const ids = new Set();
@@ -29,6 +32,15 @@ async function item([id, skill, type, q, o, a, extra = {}]) {
     const c = canonNum(extra.check), keys = type === 'num' ? a.map(canonNum) : [canonNum(o[a])];
     if (c === null || !keys.includes(c)) throw new Error(`${id}: key does not match its check ${extra.check}`);
     if (type === 'mc' && o.some((x, k) => k !== a && canonNum(x) === c)) throw new Error(`${id}: two options match the check`);
+  }
+  if (extra.mis) {                           // common wrong answers → mistake label, stored as hashes (the values stay private)
+    out.mis = [];
+    for (const [v, label] of Object.entries(extra.mis)) {
+      const canon = type === 'num' ? canonNum(v) : String(v);
+      if (canon === null) throw new Error(`${id}: unreadable wrong answer ${v}`);
+      if (type === 'mc' ? Number(v) === a : a.map(canonNum).includes(canon)) throw new Error(`${id}: "${v}" is tagged as a mistake but is the right answer`);
+      out.mis.push([await answerHash(salt, id, canon), label]);
+    }
   }
   for (const k of ['calc', 'passage', 'tts', 'timed']) if (extra[k] !== undefined) out[k] = extra[k];
   if (extra.rubric) out.rubric = extra.rubric.map(([c, m]) => [c, m]);
@@ -53,9 +65,13 @@ function shuffled([id, skill, type, q, o, a, extra]) {
   let h = 2166136261; for (const c of id + salt) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const idx = [...o.keys()];
   for (let i = idx.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-  return [id, skill, type, q, idx.map((i) => o[i]), idx.indexOf(a), extra];
+  const mis = extra?.mis && Object.fromEntries(Object.entries(extra.mis).map(([k, v]) => [idx.indexOf(Number(k)), v]));
+  return [id, skill, type, q, idx.map((i) => o[i]), idx.indexOf(a), mis ? { ...extra, mis } : extra];
 }
 for (const [k, list] of Object.entries(S.rechecks || {})) { if (list.length !== 4) throw new Error(k + ': a re-check needs 4 items'); rc[k] = await Promise.all(list.map((x) => item(shuffled(x)))); }
+const rt = {};
+key += `\n## Root finder (3 questions per earlier skill)\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
+for (const n of Object.keys(rootmap.nodes)) { const list = S.roots?.[n]; if (!list || list.length !== 3) throw new Error(n + ': the root finder needs 3 items'); rt[n] = await Promise.all(list.map((x) => item(shuffled(x)))); }
 const st = {};
 key += `\n## 8th-grade stretch\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
 for (const [k, list] of Object.entries(S.stretch)) st[k] = await Promise.all(list.map(item));
@@ -66,8 +82,8 @@ for (const s of outSections) for (const it of s.items) count[it.skill] = (count[
 const missing = Object.values(map.grade7).flat().filter((s) => (count[s.id] || 0) < (s.id === 'D7.T' || s.id === 'FR.W' || s.id === 'FR.S' || s.id === 'ES.W' || s.id === 'E7.W1' ? 1 : 2));
 if (missing.length) throw new Error('skills with < 2 items: ' + missing.map((s) => s.id).join(', '));
 
-const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, rechecks: rc, stretch: st, typingPassage: S.typingPassage };
+const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, rechecks: rc, rootmap, roots: rt, stretch: st, typingPassage: S.typingPassage };
 writeFileSync(new URL('../../academy/content/baseline/tests.json', import.meta.url), JSON.stringify(pub, null, 1));
 writeFileSync(keyOut, key);
 const n = outSections.reduce((a, s) => a + s.items.length, 0);
-console.log(`built ${n} test items in ${outSections.length} sections, ${Object.values(fu).flat().length} follow-up, ${Object.values(rc).flat().length} re-check, ${Object.values(st).flat().length} stretch; every grade-7 skill covered; key → ${keyOut}`);
+console.log(`built ${n} test items in ${outSections.length} sections, ${Object.values(fu).flat().length} follow-up, ${Object.values(rc).flat().length} re-check, ${Object.values(rt).flat().length} root-finder, ${Object.values(st).flat().length} stretch; every grade-7 skill covered; key → ${keyOut}`);

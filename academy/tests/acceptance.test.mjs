@@ -72,14 +72,15 @@ test('2. baseline with sample answers → scores, Mastered/Shaky/Gap map, follow
   assert.equal(st('M7.PS'), 'mastered');
   assert.equal(st('D7.T'), 'shaky');
   assert.equal(st('S7.SP1'), 'pending', 'unscored rubric is pending, not zero');
-  assert.deepEqual(r.followupNeed['F6.EE'], ['M7.EE2']);
-  assert.equal(r.roots['M7.EE2'].startsAt, 'grade 6'); assert.equal(r.roots['E7.RL4'].startsAt, 'unknown');
+  assert.ok(!r.followupNeed['F6.EE'], 'math gaps go to the root finder, not the old 4-question check');
+  assert.deepEqual(r.rootSearch.next.sort(), ['R.DIST', 'R.EQ1', 'R.FRACOP', 'R.INT'], 'first round: the skills directly under M7.EE2');
+  assert.equal(r.roots['M7.EE2'].startsAt, 'unknown'); assert.equal(r.roots['E7.RL4'].startsAt, 'unknown');
   assert.equal(r.subjects.math.summary.incomplete, 1);
   assert.ok(r.subjects.math.summary.pct > 90 && r.subjects.math.summary.pct < 100);
-  // repair: M7.EE2 → before M8.A1 (math week 2), 4 sessions because the root is grade 6
+  // repair: M7.EE2 → before M8.A1 (math week 2); 3 sessions until the root finder has run
   const fix = r.repair.find((x) => x.skill === 'M7.EE2');
-  assert.equal(fix.beforeLesson, 'math W2D1'); assert.equal(fix.sessions, 4); assert.equal(fix.kind, 'repair');
-  assert.deepEqual(fix.slots.map((x) => `${x.week}.${x.day}.${x.when}`), ['1.5.before', '2.1.before', '2.2.alongside', '2.3.alongside']);
+  assert.equal(fix.beforeLesson, 'math W2D1'); assert.equal(fix.sessions, 3); assert.equal(fix.kind, 'repair');
+  assert.deepEqual(fix.slots.map((x) => `${x.week}.${x.day}.${x.when}`), ['1.5.before', '2.1.before', '2.2.alongside']);
   const shaky = r.repair.find((x) => x.skill === 'E7.W1');
   assert.equal(shaky.kind, 'review'); assert.equal(shaky.beforeLesson, 'english W3D1');
   assert.ok(!r.repair.find((x) => x.skill === 'M7.RP1'), 'mastered skills are not repaired');
@@ -113,12 +114,51 @@ test('2c. one wrong out of two → "needs a check"; the 4-question re-check deci
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
   assert.equal(r.skills['M7.RP3'].status, 'mastered'); assert.equal(r.skills['M7.RP3'].pct, 83); assert.ok(r.skills['M7.RP3'].rechecked);
   assert.equal(r.skills['M7.NS3'].status, 'gap'); assert.equal(r.skills['M7.NS3'].pct, 33);
-  assert.deepEqual(r.followupNeed['F6.NS'], ['M7.NS3']);
+  assert.ok(['R.EXP', 'R.FACT'].every((n) => r.rootSearch.next.includes(n)), 'a confirmed gap goes to the root finder');
   assert.ok(!r.recheckNeed.math, 'nothing left to re-check');
   // a blank re-check answer is never guessed
   delete resp[tests.rechecks['M7.RP3'][0].id];
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
   assert.equal(r.skills['M7.RP3'].status, 'incomplete');
+});
+
+test('2d. root finder steps down to the earliest weak skill and names the mistake', { skip: !process.env.BASELINE_SRC && 'set BASELINE_SRC to the private answer source' }, async () => {
+  const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
+  const { answerHash } = await import('../js/crypto.js');
+  const key = {}; for (const sec of S.sections) for (const it of sec.items) key[it[0]] = it;
+  const src = {}; for (const l of Object.values(S.roots)) for (const it of l) src[it[0]] = it;
+  const right = (id) => (key[id][2] === 'mc' ? String(key[id][5]) : key[id][5][0]);
+  const wrong = (id) => (key[id][2] === 'mc' ? String((key[id][5] + 1) % key[id][4].length) : '999999');
+  const nodeRight = async (it) => { if (it.type === 'num') return src[it.id][5][0]; for (let k = 0; k < it.o.length; k++) if (it.h.includes(await answerHash(tests.salt, it.id, String(k)))) return String(k); };
+  const answerNode = async (resp, n, nRight) => { const items = tests.roots[n]; for (const [i, it] of items.entries()) resp[it.id] = i < nRight ? await nodeRight(it) : it.type === 'num' ? '999999' : String((Number(await nodeRight(it)) + 1) % it.o.length); };
+  const resp = {};
+  for (const sec of tests.sections) for (const it of sec.items) if (it.type === 'mc' || it.type === 'num') resp[it.id] = right(it.id);
+  resp.m17 = wrong('m17'); resp.m18 = wrong('m18');                   // M7.EE2 gap
+  // round 1: equations weak (with the classic "added instead of subtracting" mistake), the rest solid
+  await answerNode(resp, 'R.EQ1', 1); resp.z37 = '13';
+  await answerNode(resp, 'R.DIST', 3); await answerNode(resp, 'R.INT', 3); await answerNode(resp, 'R.FRACOP', 2);
+  let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.deepEqual(r.rootSearch.next, ['R.EXPR'], 'weak R.EQ1 → step down to expressions');
+  assert.equal(r.rootSearch.nodes['R.EQ1'].status, 'weak');
+  assert.ok(r.rootSearch.nodes['R.EQ1'].mistakes.some((m) => /added 9 instead of subtracting/.test(m.label)), 'mistake named from the wrong answer');
+  assert.equal(r.roots['M7.EE2'].startsAt, 'unknown');
+  // round 2: expressions weak too → step down to order of operations
+  await answerNode(resp, 'R.EXPR', 1);
+  r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.deepEqual(r.rootSearch.next, ['R.ORDER']);
+  // round 3: order of operations solid → the root is R.EXPR (grade 6); repair = 3 + 2 weak skills
+  await answerNode(resp, 'R.ORDER', 3);
+  r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.ok(r.rootSearch.done);
+  assert.deepEqual(r.rootSearch.roots, ['R.EXPR']);
+  assert.deepEqual([...r.rootSearch.perSkill['M7.EE2'].weak].sort(), ['R.EQ1', 'R.EXPR']);
+  assert.equal(r.roots['M7.EE2'].startsAt, 'grade 6');
+  const fix = r.repair.find((x) => x.skill === 'M7.EE2');
+  assert.equal(fix.sessions, 5); assert.deepEqual(fix.fixFirst.sort(), ['R.EQ1', 'R.EXPR']);
+  // a half-answered node is never guessed
+  delete resp[tests.roots['R.ORDER'][0].id];
+  r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.equal(r.rootSearch.nodes['R.ORDER'].status, 'incomplete'); assert.deepEqual(r.rootSearch.roots, []);
 });
 
 test('2b. numeric answers accept equivalent forms', () => {
