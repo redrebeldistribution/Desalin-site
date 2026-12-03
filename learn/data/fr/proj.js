@@ -38,10 +38,10 @@ DATA.proj = {
 <div class="tip"><b>Conseil :</b> Si quelque chose en ligne te semble anormal (un inconnu demande des photos, de l'argent ou un rendez-vous), arrête, ne réponds pas et préviens ton adulte partenaire. Ce n'est jamais « avoir des ennuis » : c'est être prudent et intelligent.</div>`,
       quiz: [
         ["Pourquoi un adulte doit-il gérer le compte et les revenus de la chaîne ?", ["Les plateformes exigent normalement un titulaire adulte pour gagner de l'argent", "Les adultes font de meilleures vidéos", "C'est une simple décoration", "Les enfants n'ont pas le droit de regarder des vidéos"], 0, "Gagner de l'argent exige normalement un titulaire adulte, et la plupart des plateformes demandent au moins 13 ans."],
-        ["Quel détail peut-on montrer sans risque dans une vidéo ?", ["Le nom de ton école", "La plaque de ta rue", "Un mur uni en arrière-plan", "Ton numéro de téléphone"], 2, "Un fond uni ne révèle rien sur l'endroit où tu vis."],
-        ["Avant de filmer un jeune cousin, il faut…", ["rien, c'est la famille", "l'autorisation de son parent ou tuteur", "l'autorisation de tes amis", "une licence payante"], 1, "C'est le parent ou tuteur de l'enfant qui autorise."],
+        ["Quel détail peut-on montrer sans risque dans une vidéo ?", ["Le nom de ton école", "La plaque de ta rue", "Ton numéro de téléphone", "Un mur uni en arrière-plan"], 3, "Un fond uni ne révèle rien sur l'endroit où tu vis."],
+        ["Avant de filmer un jeune cousin, il faut…", ["rien, c'est la famille", "l'autorisation de tes amis", "l'autorisation de son parent ou tuteur", "une licence payante"], 2, "C'est le parent ou tuteur de l'enfant qui autorise."],
         ["Une chaîne conçue pour les jeunes enfants doit…", ["demander aux enfants d'envoyer leurs photos", "ne jamais recueillir d'informations personnelles sur les enfants", "demander l'adresse des enfants pour envoyer des cadeaux", "demander aux enfants d'écrire leur âge"], 1, "Les données des enfants sont protégées ; ne les recueille jamais."],
-        ["Qui doit aider à modérer les commentaires ?", ["Personne", "N'importe quel inconnu qui se propose", "Ton adulte partenaire", "Les spectateurs"], 2, "Ton adulte partenaire aide à filtrer et retirer les mauvais commentaires."]
+        ["Qui doit aider à modérer les commentaires ?", ["Ton adulte partenaire", "N'importe quel inconnu qui se propose", "Personne", "Les spectateurs"], 0, "Ton adulte partenaire aide à filtrer et retirer les mauvais commentaires."]
       ],
       explain: "Explique à un ami qui veut lancer une chaîne les trois règles de sécurité les plus importantes et pourquoi chacune compte."
     },
@@ -79,10 +79,10 @@ DATA.proj = {
 </ul></div>
 <div class="tip"><b>Conseil :</b> Choisis un sujet dont tu parlerais avec plaisir même sans caméra. Ton enthousiasme est la première chose que les enfants ressentent.</div>`,
       quiz: [
-        ["Quelle niche est la plus précise ?", ["Des vidéos pour tout le monde", "Des trucs amusants", "Des comptines pour compter en créole pour les 3 à 5 ans", "Des extraits au hasard"], 2, "Elle précise le sujet, la langue et l'âge."],
-        ["Qui décide en général quelle chaîne regarde un jeune enfant ?", ["L'enfant seul", "Les parents", "Seulement la plateforme", "Les annonceurs"], 1, "Les parents choisissent : il faut gagner leur confiance."],
-        ["Qu'apporte la touche humaine que l'IA ne remplace pas ?", ["Taper plus vite", "Une vraie voix, une culture et de l'attention pour l'enfant", "Des images illimitées", "Une orthographe parfaite"], 1, "La chaleur, la culture et le jugement viennent de toi."],
-        ["Tu ne trouves que 3 idées de sujets pour ta niche. Qu'est-ce que cela suggère ?", ["La niche est peut-être trop étroite", "Tu es prêt", "Il te faut plus de caméras", "Le public est trop âgé"], 0, "Il faut assez de matière pour continuer à publier."],
+        ["Quelle niche est la plus précise ?", ["Des vidéos pour tout le monde", "Des comptines pour compter en créole pour les 3 à 5 ans", "Des trucs amusants", "Des extraits au hasard"], 1, "Elle précise le sujet, la langue et l'âge."],
+        ["Qui décide en général quelle chaîne regarde un jeune enfant ?", ["Les parents", "L'enfant seul", "Seulement la plateforme", "Les annonceurs"], 0, "Les parents choisissent : il faut gagner leur confiance."],
+        ["Qu'apporte la touche humaine que l'IA ne remplace pas ?", ["Taper plus vite", "Une orthographe parfaite", "Des images illimitées", "Une vraie voix, une culture et de l'attention pour l'enfant"], 3, "La chaleur, la culture et le jugement viennent de toi."],
+        ["Tu ne trouves que 3 idées de sujets pour ta niche. Qu'est-ce que cela suggère ?", ["Il te faut plus de caméras", "Tu es prêt", "La niche est peut-être trop étroite", "Le public est trop âgé"], 2, "Il faut assez de matière pour continuer à publier."],
         ["Les contes de Bouki et Ti Malis doivent être racontés…", ["en copiant la vidéo d'une autre chaîne", "avec tes propres mots", "avec les noms de vrais enfants", "sans aucune leçon"], 1, "Raconte les histoires traditionnelles avec tes mots et ton style."]
       ],
       explain: "Explique la niche et le public que tu as choisis, et pourquoi des parents choisiraient ta chaîne plutôt qu'une chaîne entièrement faite par l'IA."
@@ -116,11 +116,11 @@ DATA.proj = {
 </ul></div>
 <div class="tip"><b>Conseil :</b> Ne tape jamais d'informations privées (ton nom, ton adresse, ton école ou des informations sur d'autres personnes) dans un chatbot.</div>`,
       quiz: [
-        ["Quelle est la meilleure façon d'utiliser un chatbot pour ton script ?", ["Copier sa réponse telle quelle", "L'utiliser pour des idées, puis réécrire et vérifier les faits", "Ne jamais l'utiliser", "Lui demander de publier la vidéo"], 1, "L'IA est un assistant : c'est toi qui réécris et vérifies."],
-        ["Quel prompt donnera le résultat le plus utile ?", ["Écris quelque chose", "Idées de vidéos", "10 titres pour une vidéo de 4 minutes en créole pour les 4 à 6 ans sur le brossage des dents", "Fais-le bien"], 2, "Il précise le public, la durée, la langue et le sujet."],
-        ["Un chatbot te donne un fait. Tu dois…", ["le croire, c'est un ordinateur", "le vérifier dans une source fiable", "ajouter d'autres faits", "supprimer tout le script"], 1, "Les chatbots peuvent inventer des faits qui semblent vrais."],
-        ["Pourquoi lire ton script à voix haute ?", ["Pour vérifier qu'il te ressemble et qu'il est simple pour les petits", "Pour l'allonger", "Ce n'est pas utile", "Pour trouver plus de publicités"], 0, "La lecture à voix haute montre s'il est naturel et simple."],
-        ["Quelle information ne faut-il jamais taper dans un chatbot ?", ["Le sujet de la vidéo", "Ton adresse", "L'âge de ton public", "La durée de la vidéo"], 1, "Les informations privées restent privées."]
+        ["Quelle est la meilleure façon d'utiliser un chatbot pour ton script ?", ["Copier sa réponse telle quelle", "Ne jamais l'utiliser", "L'utiliser pour des idées, puis réécrire et vérifier les faits", "Lui demander de publier la vidéo"], 2, "L'IA est un assistant : c'est toi qui réécris et vérifies."],
+        ["Quel prompt donnera le résultat le plus utile ?", ["Écris quelque chose", "10 titres pour une vidéo de 4 minutes en créole pour les 4 à 6 ans sur le brossage des dents", "Idées de vidéos", "Fais-le bien"], 1, "Il précise le public, la durée, la langue et le sujet."],
+        ["Un chatbot te donne un fait. Tu dois…", ["le vérifier dans une source fiable", "le croire, c'est un ordinateur", "ajouter d'autres faits", "supprimer tout le script"], 0, "Les chatbots peuvent inventer des faits qui semblent vrais."],
+        ["Pourquoi lire ton script à voix haute ?", ["Pour trouver plus de publicités", "Pour l'allonger", "Ce n'est pas utile", "Pour vérifier qu'il te ressemble et qu'il est simple pour les petits"], 3, "La lecture à voix haute montre s'il est naturel et simple."],
+        ["Quelle information ne faut-il jamais taper dans un chatbot ?", ["Le sujet de la vidéo", "L'âge de ton public", "Ton adresse", "La durée de la vidéo"], 2, "Les informations privées restent privées."]
       ],
       explain: "Explique les étapes que tu suis pour transformer le brouillon d'un chatbot en un script exact qui te ressemble."
     },
@@ -165,11 +165,11 @@ DATA.proj = {
 </ul></div>
 <div class="tip"><b>Conseil :</b> Ta première vidéo ne sera pas parfaite, et c'est normal. Termine-la. On apprend plus en finissant une vidéo qu'en en planifiant dix.</div>`,
       quiz: [
-        ["Qu'est-ce qu'un scénarimage ?", ["Une liste de spectateurs", "Un plan des prises de vue avec petits dessins et notes", "Un type de micro", "La miniature de la vidéo"], 1, "Il prépare chaque plan avant le tournage."],
-        ["Où doit se trouver la lumière principale quand tu te filmes ?", ["Derrière toi", "Devant toi, comme une fenêtre face à toi", "Nulle part", "Seulement sous le téléphone"], 1, "La lumière devant éclaire ton visage ; derrière, elle crée une ombre."],
+        ["Qu'est-ce qu'un scénarimage ?", ["Une liste de spectateurs", "La miniature de la vidéo", "Un type de micro", "Un plan des prises de vue avec petits dessins et notes"], 3, "Il prépare chaque plan avant le tournage."],
+        ["Où doit se trouver la lumière principale quand tu te filmes ?", ["Derrière toi", "Nulle part", "Devant toi, comme une fenêtre face à toi", "Seulement sous le téléphone"], 2, "La lumière devant éclaire ton visage ; derrière, elle crée une ombre."],
         ["Tu as trouvé une chanson populaire en ligne. Peux-tu la mettre dans ta vidéo ?", ["Oui, tout est gratuit en ligne", "Seulement si tu as le droit de l'utiliser", "Oui, si la vidéo est courte", "Oui, si tu cites seulement le chanteur"], 1, "Il faut une permission ou une licence qui l'autorise."],
-        ["Faire une fausse vidéo où un chanteur célèbre semble vanter ta chaîne, c'est…", ["du bon marketing", "un hypertrucage : nuisible et malhonnête", "permis si c'est drôle", "exigé par les plateformes"], 1, "Ne fais jamais d'hypertrucage de personnes réelles."],
-        ["Qu'est-ce qui améliore le plus le son gratuitement ?", ["Filmer près d'un ventilateur", "Filmer dans une pièce calme, plus près du téléphone", "Crier", "Filmer dans la rue"], 1, "Un lieu calme et une courte distance donnent un son clair."]
+        ["Faire une fausse vidéo où un chanteur célèbre semble vanter ta chaîne, c'est…", ["un hypertrucage : nuisible et malhonnête", "du bon marketing", "permis si c'est drôle", "exigé par les plateformes"], 0, "Ne fais jamais d'hypertrucage de personnes réelles."],
+        ["Qu'est-ce qui améliore le plus le son gratuitement ?", ["Filmer près d'un ventilateur", "Filmer dans la rue", "Crier", "Filmer dans une pièce calme, plus près du téléphone"], 3, "Un lieu calme et une courte distance donnent un son clair."]
       ],
       explain: "Explique comment tu rendras ta vidéo belle et claire avec seulement un téléphone, et les règles que tu suis en utilisant des outils d'IA."
     },
@@ -210,11 +210,11 @@ DATA.proj = {
 </ul></div>
 <div class="tip"><b>Conseil :</b> Teste avec un vrai enfant. S'il détourne les yeux, ce passage est trop long ou trop difficile. Les enfants sont des critiques honnêtes.</div>`,
       quiz: [
-        ["Un bon objectif d'apprentissage pour une vidéo d'enfants est…", ["Tout apprendre sur les animaux", "Après cette vidéo, l'enfant sait nommer 5 animaux de la ferme", "Regarder jusqu'à la fin", "Avoir beaucoup de vues"], 1, "C'est un objectif unique, clair et vérifiable."],
-        ["Pourquoi faire une pause après une question au spectateur ?", ["Pour économiser la batterie", "Pour laisser aux enfants le temps de répondre", "Parce que la vidéo est trop courte", "C'est une erreur"], 1, "Les enfants répondent chez eux pendant la pause."],
-        ["Qu'est-ce qui aide le mieux les petits à retenir ?", ["Dire l'idée une seule fois", "La répétition et les chansons", "De longues explications", "Parler très vite"], 1, "La répétition et le rythme aident la mémoire."],
-        ["Qu'est-ce qui rend une vidéo plus accessible ?", ["Des sous-titres et une parole claire", "Un texte minuscule", "Une musique forte par-dessus la voix", "Parler très vite"], 0, "Les sous-titres et une parole claire aident beaucoup de spectateurs."],
-        ["Un plan a des parties de 45 s, 90 s, 60 s et 45 s. Durée totale ?", ["3 minutes", "4 minutes", "4 min 30 s", "5 minutes"], 1, "45 + 90 + 60 + 45 = 240 s = 4 minutes."]
+        ["Un bon objectif d'apprentissage pour une vidéo d'enfants est…", ["Après cette vidéo, l'enfant sait nommer 5 animaux de la ferme", "Tout apprendre sur les animaux", "Regarder jusqu'à la fin", "Avoir beaucoup de vues"], 0, "C'est un objectif unique, clair et vérifiable."],
+        ["Pourquoi faire une pause après une question au spectateur ?", ["Pour économiser la batterie", "C'est une erreur", "Parce que la vidéo est trop courte", "Pour laisser aux enfants le temps de répondre"], 3, "Les enfants répondent chez eux pendant la pause."],
+        ["Qu'est-ce qui aide le mieux les petits à retenir ?", ["Dire l'idée une seule fois", "De longues explications", "La répétition et les chansons", "Parler très vite"], 2, "La répétition et le rythme aident la mémoire."],
+        ["Qu'est-ce qui rend une vidéo plus accessible ?", ["Un texte minuscule", "Des sous-titres et une parole claire", "Une musique forte par-dessus la voix", "Parler très vite"], 1, "Les sous-titres et une parole claire aident beaucoup de spectateurs."],
+        ["Un plan a des parties de 45 s, 90 s, 60 s et 45 s. Durée totale ?", ["4 minutes", "3 minutes", "4 min 30 s", "5 minutes"], 0, "45 + 90 + 60 + 45 = 240 s = 4 minutes."]
       ],
       explain: "Explique trois techniques qui rendent une vidéo à la fois instructive et amusante pour un enfant de 5 ans, avec un exemple pour chacune."
     },
@@ -251,9 +251,9 @@ DATA.proj = {
 <div class="tip"><b>Conseil :</b> Au début, presque toutes les chaînes grandissent lentement. Compare tes progrès avec ta vidéo précédente, pas avec les chaînes célèbres.</div>`,
       quiz: [
         ["Quel calendrier de publication est le meilleur ?", ["10 vidéos en une semaine, puis rien pendant 2 mois", "Une vidéo chaque samedi, que tu peux tenir", "Seulement quand tu en as envie", "Toutes les heures"], 1, "Un rythme régulier et tenable construit la confiance."],
-        ["Quel titre est honnête ?", ["SECRET CHOQUANT !!!", "Compter jusqu'à 10 en français, pour les 4 à 6 ans", "Tu vas pleurer à la fin", "La vidéo que tout le monde interdit"], 1, "Il dit exactement ce que contient la vidéo."],
-        ["Une vidéo de 6 minutes a une durée moyenne de visionnage de 3 minutes. Quelle part est regardée ?", ["30 %", "50 %", "60 %", "20 %"], 1, "3 ÷ 6 = 0,5 = 50 %."],
-        ["Beaucoup de spectateurs partent à 1:00, pendant une longue introduction. Que tester ?", ["Une introduction plus longue", "Une introduction plus courte", "Pas de sous-titres", "Un titre piège à clics"], 1, "Coupe ce qui fait partir les gens, puis compare."],
+        ["Quel titre est honnête ?", ["Compter jusqu'à 10 en français, pour les 4 à 6 ans", "SECRET CHOQUANT !!!", "Tu vas pleurer à la fin", "La vidéo que tout le monde interdit"], 0, "Il dit exactement ce que contient la vidéo."],
+        ["Une vidéo de 6 minutes a une durée moyenne de visionnage de 3 minutes. Quelle part est regardée ?", ["30 %", "20 %", "60 %", "50 %"], 3, "3 ÷ 6 = 0,5 = 50 %."],
+        ["Beaucoup de spectateurs partent à 1:00, pendant une longue introduction. Que tester ?", ["Une introduction plus longue", "Pas de sous-titres", "Une introduction plus courte", "Un titre piège à clics"], 2, "Coupe ce qui fait partir les gens, puis compare."],
         ["Les meilleurs retours sur une vidéo pour enfants viennent…", ["de ta seule opinion", "de vrais enfants et de leurs parents", "de faux comptes", "de personne"], 1, "Les vrais spectateurs montrent ce qui marche."]
       ],
       explain: "Explique comment tu lanceras ta chaîne et comment tu utiliseras les retours et les statistiques pour que chaque vidéo soit meilleure que la précédente."
@@ -298,11 +298,11 @@ Un solde négatif veut dire que de l'argent a été avancé (ici par l'adulte pa
 <details><summary>Réponse</summary>Vérification : avec les coûts de l'exemple 1, un troisième mois comme le mois 2 porte le bénéfice total à 2 500 + 3 000 = 5 500 HTG sur 3 mois.</details></div>
 <div class="tip"><b>Conseil :</b> Ne dépense pas avant de gagner. Commence avec le téléphone que tu as, des applications gratuites et la lumière naturelle. N'achète du matériel que lorsque la chaîne en a vraiment besoin.</div>`,
       quiz: [
-        ["Qui doit gérer le compte qui reçoit les revenus ?", ["Un ami", "Ton adulte partenaire (parent ou tuteur)", "Un inconnu qui propose son aide", "Personne"], 1, "Gagner de l'argent exige normalement un titulaire de compte adulte."],
+        ["Qui doit gérer le compte qui reçoit les revenus ?", ["Un ami", "Un inconnu qui propose son aide", "Ton adulte partenaire (parent ou tuteur)", "Personne"], 2, "Gagner de l'argent exige normalement un titulaire de compte adulte."],
         ["Revenus 3 000 HTG, coûts 3 800 HTG. Résultat ?", ["Bénéfice de 800 HTG", "Perte de 800 HTG", "Bénéfice de 6 800 HTG", "Zéro"], 1, "3 000 − 3 800 = −800 HTG : une perte."],
-        ["Quand une entreprise sponsorise une vidéo pour enfants, tu dois…", ["le cacher", "dire clairement que c'est sponsorisé et choisir seulement des produits sûrs pour les enfants", "demander aux enfants de l'acheter", "faire croire que tu l'as payé"], 1, "Transparence claire et produits sûrs pour les enfants seulement."],
-        ["Lequel est un coût unique ?", ["Les données internet mensuelles", "Un trépied", "L'impression chaque mois", "La recharge de téléphone mensuelle"], 1, "On achète un trépied une seule fois."],
-        ["Tu vends 25 fiches d'activités à 80 HTG. Recettes ?", ["2 000 HTG", "105 HTG", "1 800 HTG", "2 500 HTG"], 0, "25 × 80 = 2 000 HTG."]
+        ["Quand une entreprise sponsorise une vidéo pour enfants, tu dois…", ["dire clairement que c'est sponsorisé et choisir seulement des produits sûrs pour les enfants", "le cacher", "demander aux enfants de l'acheter", "faire croire que tu l'as payé"], 0, "Transparence claire et produits sûrs pour les enfants seulement."],
+        ["Lequel est un coût unique ?", ["Les données internet mensuelles", "La recharge de téléphone mensuelle", "L'impression chaque mois", "Un trépied"], 3, "On achète un trépied une seule fois."],
+        ["Tu vends 25 fiches d'activités à 80 HTG. Recettes ?", ["1 800 HTG", "105 HTG", "2 000 HTG", "2 500 HTG"], 2, "25 × 80 = 2 000 HTG."]
       ],
       explain: "Explique comment ta chaîne pourrait gagner de l'argent honnêtement, ce qu'elle coûte, et pourquoi tenir les registres avec ton adulte partenaire est important."
     },
@@ -349,11 +349,11 @@ Vérification : 2 min 24 s = 144 s ; 4 min = 240 s ; 144 ÷ 240 = 0,6 = 60 %. Le
 </ul></div>
 <div class="tip"><b>Conseil :</b> Les erreurs dans ton portfolio ne sont pas des faiblesses. Montrer ce qu'elles t'ont appris, c'est exactement ce que recherchent les enseignants et les futurs employeurs.</div>`,
       quiz: [
-        ["Qu'est-ce qu'un portfolio de projet ?", ["Une liste d'abonnés", "Un dossier qui montre ton travail, ta démarche et tes résultats", "Ton compte bancaire", "Un type de vidéo"], 1, "Il montre ce que tu as fait et appris."],
+        ["Qu'est-ce qu'un portfolio de projet ?", ["Une liste d'abonnés", "Un type de vidéo", "Ton compte bancaire", "Un dossier qui montre ton travail, ta démarche et tes résultats"], 3, "Il montre ce que tu as fait et appris."],
         ["Quel objectif est SMART ?", ["M'améliorer", "Devenir célèbre", "Faire passer la durée moyenne de visionnage de 40 % à 50 % sur les 4 prochaines vidéos", "Faire beaucoup de vidéos"], 2, "Il est précis, mesurable et limité dans le temps."],
-        ["Une vidéo de 5 minutes est regardée en moyenne 3 minutes. Part regardée ?", ["35 %", "50 %", "60 %", "30 %"], 2, "3 ÷ 5 = 0,6 = 60 %."],
-        ["Dans un tableau de résultats, il faut utiliser…", ["des chiffres inventés qui font bonne impression", "de vrais chiffres, même s'ils sont faibles", "seulement des suppositions", "les chiffres d'une autre chaîne"], 1, "N'invente jamais de données ; les vrais chiffres montrent le vrai progrès."],
-        ["Pourquoi réfléchir à ce qui n'a pas marché ?", ["Pour se sentir mal", "Pour apprendre et faire mieux la prochaine fois", "Ce n'est pas utile", "Pour accuser les autres"], 1, "Le bilan transforme les erreurs en leçons."]
+        ["Une vidéo de 5 minutes est regardée en moyenne 3 minutes. Part regardée ?", ["35 %", "60 %", "50 %", "30 %"], 1, "3 ÷ 5 = 0,6 = 60 %."],
+        ["Dans un tableau de résultats, il faut utiliser…", ["de vrais chiffres, même s'ils sont faibles", "des chiffres inventés qui font bonne impression", "seulement des suppositions", "les chiffres d'une autre chaîne"], 0, "N'invente jamais de données ; les vrais chiffres montrent le vrai progrès."],
+        ["Pourquoi réfléchir à ce qui n'a pas marché ?", ["Pour se sentir mal", "Pour accuser les autres", "Ce n'est pas utile", "Pour apprendre et faire mieux la prochaine fois"], 3, "Le bilan transforme les erreurs en leçons."]
       ],
       explain: "Présente ton projet avec tes mots : ce que tu as fait, ce que tu as appris, où ta touche humaine a compté, et ton prochain objectif."
     }

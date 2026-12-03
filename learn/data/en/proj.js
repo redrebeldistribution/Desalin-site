@@ -38,10 +38,10 @@ DATA.proj = {
 <div class="tip"><b>Tip:</b> If something online ever feels wrong (a stranger asks for photos, money, or to meet), stop, do not answer, and tell your adult partner. That is never "getting in trouble"; it is being smart.</div>`,
       quiz: [
         ["Why must an adult manage the channel's account and earnings?", ["Platforms normally require an adult account holder for earning money", "Adults make better videos", "It is optional decoration", "Children are not allowed to watch videos"], 0, "Earning money normally requires an adult account holder, and most platforms require users to be at least 13."],
-        ["Which detail is safe to show in your video?", ["Your school's name", "Your street sign", "A plain wall background", "Your phone number"], 2, "A plain background reveals nothing about where you live."],
-        ["Before filming a younger cousin, you need…", ["nothing, they are family", "permission from their parent or guardian", "permission from your friends", "a paid licence"], 1, "A child's parent or guardian must give permission."],
+        ["Which detail is safe to show in your video?", ["Your school's name", "Your street sign", "Your phone number", "A plain wall background"], 3, "A plain background reveals nothing about where you live."],
+        ["Before filming a younger cousin, you need…", ["nothing, they are family", "permission from your friends", "permission from their parent or guardian", "a paid licence"], 2, "A child's parent or guardian must give permission."],
         ["A channel made for young children should…", ["ask kids to send their photos", "never collect children's personal information", "ask kids for their address to send gifts", "require kids to comment their age"], 1, "Children's data is protected; never collect it."],
-        ["Who should help moderate comments?", ["Nobody", "Any stranger who offers", "Your adult partner", "The viewers"], 2, "Your adult partner helps filter and remove bad comments."]
+        ["Who should help moderate comments?", ["Your adult partner", "Any stranger who offers", "Nobody", "The viewers"], 0, "Your adult partner helps filter and remove bad comments."]
       ],
       explain: "Explain to a friend who wants to start a channel the three most important safety rules and why each one matters."
     },
@@ -79,10 +79,10 @@ DATA.proj = {
 </ul></div>
 <div class="tip"><b>Tip:</b> Choose something you would happily talk about even with no camera. Your enthusiasm is what children feel first.</div>`,
       quiz: [
-        ["Which is the best-focused niche?", ["Videos for everybody", "Fun stuff", "Counting songs in Kreyòl for children 3 to 5", "Random clips"], 2, "It names the topic, language and age."],
-        ["Who usually decides which channel a young child watches?", ["The child alone", "The parents", "The platform only", "Advertisers"], 1, "Parents choose, so you must earn their trust."],
-        ["What can the human touch bring that AI cannot replace?", ["Faster typing", "A real voice, culture and care for the child", "Unlimited pictures", "Perfect spelling"], 1, "Warmth, culture, and judgment come from you."],
-        ["You find only 3 topic ideas for your niche. What does it suggest?", ["The niche may be too narrow", "You are ready", "You need more cameras", "The audience is too old"], 0, "You need enough material to keep posting."],
+        ["Which is the best-focused niche?", ["Videos for everybody", "Counting songs in Kreyòl for children 3 to 5", "Fun stuff", "Random clips"], 1, "It names the topic, language and age."],
+        ["Who usually decides which channel a young child watches?", ["The parents", "The child alone", "The platform only", "Advertisers"], 0, "Parents choose, so you must earn their trust."],
+        ["What can the human touch bring that AI cannot replace?", ["Faster typing", "Perfect spelling", "Unlimited pictures", "A real voice, culture and care for the child"], 3, "Warmth, culture, and judgment come from you."],
+        ["You find only 3 topic ideas for your niche. What does it suggest?", ["You need more cameras", "You are ready", "The niche may be too narrow", "The audience is too old"], 2, "You need enough material to keep posting."],
         ["Retelling Bouki and Ti Malis tales should be done…", ["by copying another channel's video", "in your own words", "with real children's names", "without any lesson"], 1, "Tell traditional stories in your own words and style."]
       ],
       explain: "Explain your chosen niche and audience, and why parents would choose your channel instead of a fully AI-made one."
@@ -116,11 +116,11 @@ DATA.proj = {
 </ul></div>
 <div class="tip"><b>Tip:</b> Never put private information (your name, address, school, or anything about other people) into a chatbot.</div>`,
       quiz: [
-        ["What is the best way to use a chatbot for your script?", ["Copy its answer exactly", "Use it for ideas, then rewrite and check facts", "Never use it", "Ask it to upload the video"], 1, "AI is an assistant: you rewrite and verify."],
-        ["Which prompt will give the most useful result?", ["Write something", "Video ideas", "10 titles for a 4-minute Kreyòl video for children 4 to 6 about brushing teeth", "Make it good"], 2, "It gives audience, length, language and topic."],
-        ["A chatbot gives you a fact. You should…", ["trust it, it is a computer", "check it in a trusted source", "add more facts", "delete the whole script"], 1, "Chatbots can invent facts that sound true."],
-        ["Why read your script aloud?", ["To check it sounds like you and is easy for small children", "To make it longer", "It is not needed", "To find more ads"], 0, "Reading aloud shows if it is natural and simple."],
-        ["Which information should you never type into a chatbot?", ["The topic of the video", "Your home address", "The age of your audience", "The length of the video"], 1, "Keep private information private."]
+        ["What is the best way to use a chatbot for your script?", ["Copy its answer exactly", "Never use it", "Use it for ideas, then rewrite and check facts", "Ask it to upload the video"], 2, "AI is an assistant: you rewrite and verify."],
+        ["Which prompt will give the most useful result?", ["Write something", "10 titles for a 4-minute Kreyòl video for children 4 to 6 about brushing teeth", "Video ideas", "Make it good"], 1, "It gives audience, length, language and topic."],
+        ["A chatbot gives you a fact. You should…", ["check it in a trusted source", "trust it, it is a computer", "add more facts", "delete the whole script"], 0, "Chatbots can invent facts that sound true."],
+        ["Why read your script aloud?", ["To find more ads", "To make it longer", "It is not needed", "To check it sounds like you and is easy for small children"], 3, "Reading aloud shows if it is natural and simple."],
+        ["Which information should you never type into a chatbot?", ["The topic of the video", "The age of your audience", "Your home address", "The length of the video"], 2, "Keep private information private."]
       ],
       explain: "Explain the steps you follow to turn a chatbot's draft into a script that is accurate and sounds like you."
     },
@@ -165,11 +165,11 @@ DATA.proj = {
 </ul></div>
 <div class="tip"><b>Tip:</b> Your first video will not be perfect, and that is normal. Finish it. You will learn more from finishing one video than from planning ten.</div>`,
       quiz: [
-        ["What is a storyboard?", ["A list of viewers", "A plan of shots with small drawings and notes", "A type of microphone", "The video's thumbnail"], 1, "It plans each shot before filming."],
-        ["Where should the main light be when you film yourself?", ["Behind you", "In front of you, like a window you face", "Nowhere", "Under the phone only"], 1, "Light in front of you lights your face; light behind makes a shadow."],
+        ["What is a storyboard?", ["A list of viewers", "The video's thumbnail", "A type of microphone", "A plan of shots with small drawings and notes"], 3, "It plans each shot before filming."],
+        ["Where should the main light be when you film yourself?", ["Behind you", "Nowhere", "In front of you, like a window you face", "Under the phone only"], 2, "Light in front of you lights your face; light behind makes a shadow."],
         ["You found a popular song online. Can you put it in your video?", ["Yes, everything online is free", "Only if you have the right to use it", "Yes, if the video is short", "Yes, if you credit the singer only"], 1, "You need permission or a licence that allows it."],
-        ["Making a fake video where a famous singer seems to praise your channel is…", ["good marketing", "a deepfake: harmful and dishonest", "allowed if it is funny", "required by platforms"], 1, "Never make deepfakes of real people."],
-        ["Which improves sound the most for free?", ["Filming near a fan", "Filming in a quiet room, closer to the phone", "Shouting", "Filming in the street"], 1, "Quiet place and short distance give clear sound."]
+        ["Making a fake video where a famous singer seems to praise your channel is…", ["a deepfake: harmful and dishonest", "good marketing", "allowed if it is funny", "required by platforms"], 0, "Never make deepfakes of real people."],
+        ["Which improves sound the most for free?", ["Filming near a fan", "Filming in the street", "Shouting", "Filming in a quiet room, closer to the phone"], 3, "Quiet place and short distance give clear sound."]
       ],
       explain: "Explain how you will make your video look and sound good with only a phone, and the rules you follow when using AI tools."
     },
@@ -210,11 +210,11 @@ DATA.proj = {
 </ul></div>
 <div class="tip"><b>Tip:</b> Test with a real child. If they look away, that part is too long or too hard. Children are honest reviewers.</div>`,
       quiz: [
-        ["A good learning goal for a children's video is…", ["Learn everything about animals", "After this video, the child can name 5 farm animals", "Watch until the end", "Get many views"], 1, "It is one clear, checkable goal."],
-        ["Why pause after asking the viewer a question?", ["To save battery", "To give children time to answer", "Because the video is too short", "It is a mistake"], 1, "Children answer at home during the pause."],
-        ["Which helps young children remember best?", ["Saying the idea once", "Repetition and songs", "Long explanations", "Very fast speech"], 1, "Repetition and rhythm help memory."],
-        ["Which makes a video more accessible?", ["Subtitles and clear speech", "Tiny text", "Loud background music over the voice", "Speaking very fast"], 0, "Subtitles and clear speech help many viewers."],
-        ["A plan has parts of 45 s, 90 s, 60 s and 45 s. Total length?", ["3 minutes", "4 minutes", "4 min 30 s", "5 minutes"], 1, "45 + 90 + 60 + 45 = 240 s = 4 minutes."]
+        ["A good learning goal for a children's video is…", ["After this video, the child can name 5 farm animals", "Learn everything about animals", "Watch until the end", "Get many views"], 0, "It is one clear, checkable goal."],
+        ["Why pause after asking the viewer a question?", ["To save battery", "It is a mistake", "Because the video is too short", "To give children time to answer"], 3, "Children answer at home during the pause."],
+        ["Which helps young children remember best?", ["Saying the idea once", "Long explanations", "Repetition and songs", "Very fast speech"], 2, "Repetition and rhythm help memory."],
+        ["Which makes a video more accessible?", ["Tiny text", "Subtitles and clear speech", "Loud background music over the voice", "Speaking very fast"], 1, "Subtitles and clear speech help many viewers."],
+        ["A plan has parts of 45 s, 90 s, 60 s and 45 s. Total length?", ["4 minutes", "3 minutes", "4 min 30 s", "5 minutes"], 0, "45 + 90 + 60 + 45 = 240 s = 4 minutes."]
       ],
       explain: "Explain three techniques that make a video both educational and fun for a 5-year-old, with an example of each."
     },
@@ -251,9 +251,9 @@ DATA.proj = {
 <div class="tip"><b>Tip:</b> Growth is slow at first for almost every channel. Measure your progress against your own last video, not against famous channels.</div>`,
       quiz: [
         ["Which upload schedule is best?", ["10 videos in one week, then nothing for 2 months", "One video every Saturday that you can keep", "Only when you feel like it", "Every hour"], 1, "A steady schedule you can keep builds trust."],
-        ["Which title is honest?", ["SHOCKING SECRET!!!", "Counting to 10 in French, for ages 4 to 6", "You will cry at the end", "The video everyone is banning"], 1, "It says exactly what the video contains."],
-        ["A 6-minute video has an average view duration of 3 minutes. What share is watched?", ["30%", "50%", "60%", "20%"], 1, "3 ÷ 6 = 0.5 = 50%."],
-        ["Many viewers leave at 1:00 during a long introduction. What should you test?", ["A longer introduction", "A shorter introduction", "No subtitles", "A clickbait title"], 1, "Cut what makes viewers leave, then compare."],
+        ["Which title is honest?", ["Counting to 10 in French, for ages 4 to 6", "SHOCKING SECRET!!!", "You will cry at the end", "The video everyone is banning"], 0, "It says exactly what the video contains."],
+        ["A 6-minute video has an average view duration of 3 minutes. What share is watched?", ["30%", "20%", "60%", "50%"], 3, "3 ÷ 6 = 0.5 = 50%."],
+        ["Many viewers leave at 1:00 during a long introduction. What should you test?", ["A longer introduction", "No subtitles", "A shorter introduction", "A clickbait title"], 2, "Cut what makes viewers leave, then compare."],
         ["The best feedback on a children's video comes from…", ["only your own opinion", "real children and their parents", "fake accounts", "nobody"], 1, "Real viewers show what works."]
       ],
       explain: "Explain how you will launch your channel and how you will use feedback and analytics to make each video better than the last."
@@ -298,11 +298,11 @@ A negative balance means money was advanced (here by the adult partner) and must
 <details><summary>Answer</summary>Practice check: with the costs of Example 1, a third month like month 2 brings total profit to 2,500 + 3,000 = 5,500 HTG over 3 months.</details></div>
 <div class="tip"><b>Tip:</b> Do not spend before you earn. Start with the phone you have, free apps and natural light. Buy equipment only when the channel shows it needs it.</div>`,
       quiz: [
-        ["Who should manage the account that receives earnings?", ["A friend", "Your adult partner (parent or guardian)", "A stranger who offers help", "Nobody"], 1, "Earning normally requires an adult account holder."],
+        ["Who should manage the account that receives earnings?", ["A friend", "A stranger who offers help", "Your adult partner (parent or guardian)", "Nobody"], 2, "Earning normally requires an adult account holder."],
         ["Income 3,000 HTG, costs 3,800 HTG. Result?", ["Profit of 800 HTG", "Loss of 800 HTG", "Profit of 6,800 HTG", "Zero"], 1, "3,000 − 3,800 = −800 HTG, a loss."],
-        ["When a company sponsors a children's video, you must…", ["hide it", "say clearly that it is sponsored and choose only child-safe products", "ask children to buy it", "pretend you paid for it"], 1, "Honest, clear disclosure and child-safe products only."],
-        ["Which is a one-time cost?", ["Monthly internet data", "A tripod", "Printing each month", "Monthly phone credit"], 1, "You buy a tripod once."],
-        ["You sell 25 activity sheets at 80 HTG. Revenue?", ["2,000 HTG", "105 HTG", "1,800 HTG", "2,500 HTG"], 0, "25 × 80 = 2,000 HTG."]
+        ["When a company sponsors a children's video, you must…", ["say clearly that it is sponsored and choose only child-safe products", "hide it", "ask children to buy it", "pretend you paid for it"], 0, "Honest, clear disclosure and child-safe products only."],
+        ["Which is a one-time cost?", ["Monthly internet data", "Monthly phone credit", "Printing each month", "A tripod"], 3, "You buy a tripod once."],
+        ["You sell 25 activity sheets at 80 HTG. Revenue?", ["1,800 HTG", "105 HTG", "2,000 HTG", "2,500 HTG"], 2, "25 × 80 = 2,000 HTG."]
       ],
       explain: "Explain how your channel could earn money honestly, what it costs, and why keeping records with your adult partner matters."
     },
@@ -349,11 +349,11 @@ Check: 2 min 24 s = 144 s; 4 min = 240 s; 144 ÷ 240 = 0.6 = 60%. The numbers sh
 </ul></div>
 <div class="tip"><b>Tip:</b> Mistakes in your portfolio are not weaknesses. Showing what you learned from them is exactly what teachers and future employers look for.</div>`,
       quiz: [
-        ["What is a project portfolio?", ["A list of followers", "A folder showing your work, process and results", "Your bank account", "A type of video"], 1, "It shows what you did and learned."],
+        ["What is a project portfolio?", ["A list of followers", "A type of video", "Your bank account", "A folder showing your work, process and results"], 3, "It shows what you did and learned."],
         ["Which goal is SMART?", ["Get better", "Be famous", "Raise average view duration from 40% to 50% in the next 4 videos", "Make many videos"], 2, "It is specific, measurable and has a time limit."],
-        ["A video of 5 minutes is watched on average for 3 minutes. Share watched?", ["35%", "50%", "60%", "30%"], 2, "3 ÷ 5 = 0.6 = 60%."],
-        ["In a results table, you should use…", ["invented numbers that look good", "real numbers, even if they are low", "only your best guess", "numbers from another channel"], 1, "Never invent data; real numbers show real progress."],
-        ["Why reflect on what did not work?", ["To feel bad", "To learn and improve next time", "It is not useful", "To blame others"], 1, "Reflection turns mistakes into lessons."]
+        ["A video of 5 minutes is watched on average for 3 minutes. Share watched?", ["35%", "60%", "50%", "30%"], 1, "3 ÷ 5 = 0.6 = 60%."],
+        ["In a results table, you should use…", ["real numbers, even if they are low", "invented numbers that look good", "only your best guess", "numbers from another channel"], 0, "Never invent data; real numbers show real progress."],
+        ["Why reflect on what did not work?", ["To feel bad", "To blame others", "It is not useful", "To learn and improve next time"], 3, "Reflection turns mistakes into lessons."]
       ],
       explain: "Present your project in your own words: what you made, what you learned, where your human touch mattered, and your next goal."
     }
