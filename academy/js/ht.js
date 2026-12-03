@@ -61,7 +61,7 @@ export const HT = {
   "Materials": "Materyèl",
   "After the experiment: what to expect": "Apre eksperyans lan : sa pou ou atann",
   "Lab report (table, graph description, conclusion, one source of error)": "Rapò laboratwa (tablo, deskripsyon grafik, konklizyon, yon sous erè)",
-  "Extra lesson from AI (checked against the skill map)": "Leson anplis ak IA (verifye ak kat konpetans yo)",
+  
   "The AI lesson did not pass the checks, so it is not shown.": "Leson IA a pa t pase verifikasyon yo, kidonk nou pa montre l.",
   "Pick how you felt.": "Chwazi kijan ou te santi ou.",
   "Thanks!": "Mèsi !",

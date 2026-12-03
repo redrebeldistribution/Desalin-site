@@ -11,20 +11,40 @@ export const PROVIDERS = {
 export function lessonPrompt({ skill, skillName, subject, hook, level, format }) {
   return `You write one lesson for a 13–14 year old. Skill ${skill}: ${skillName}. Subject: ${subject}. Level: ${level}. Format: ${format}.
 Use this interest hook in the introduction and in at least one example: "${hook}".
-Return ONLY JSON: {"skill":"${skill}","title":"...","hook":"...","explain":"<=250 words, plain text","example":"a fully worked example","practice":[{"q":"...","o":["...","...","...","..."],"a":0,"why":"..."} x5],"stretch":"one harder problem"}.
+Return ONLY one JSON object and stop right after its closing brace:
+{"skill":"${skill}","title":"...","hook":"...","explain":"at most 150 words, plain text","example":"one fully worked example","practice":[{"q":"...","o":["...","...","...","..."],"a":0,"why":"..."}],"stretch":"one harder problem"}
+"practice" must have exactly 4 questions with 4 options each; "a" is the 0-based index of the one correct option. Work out every answer before writing it.
 World perspective, accurate facts, no links, no personal questions.`;
 }
 
-export async function generateLesson(cfg, req, fetchFn = globalThis.fetch) {
+// JSON mode forces valid JSON; max_tokens stops small local models from running on until their context is full
+// (seen with llama3.2:3b on a CPU-only laptop: 5+ minutes and broken JSON without these). Gives up after timeoutMs.
+export const AI_TIMEOUT_MS = 240000, AI_MAX_TOKENS = 1400;
+// Ollama accepts a JSON schema, which locks the lesson's shape (tested: llama3.2:3b otherwise folded all 4 practice
+// questions into one object with repeated keys). Other OpenAI-compatible providers get plain JSON mode.
+export function lessonSchema(skill) {
+  const str = { type: 'string' };
+  return { type: 'object', required: ['skill', 'title', 'hook', 'explain', 'example', 'practice', 'stretch'], properties: {
+    skill: { type: 'string', enum: [skill] }, title: str, hook: str, explain: str, example: str, stretch: str,
+    practice: { type: 'array', minItems: 4, maxItems: 4, items: { type: 'object', required: ['q', 'o', 'a', 'why'], properties: {
+      q: str, o: { type: 'array', minItems: 4, maxItems: 4, items: str }, a: { type: 'integer', minimum: 0, maximum: 3 }, why: str } } } } };
+}
+export async function generateLesson(cfg, req, fetchFn = globalThis.fetch, timeoutMs = AI_TIMEOUT_MS) {
   if (!cfg || cfg.provider === 'curated') return null;
   const p = PROVIDERS[cfg.provider]; if (!p) throw new Error('unknown provider');
   const url = cfg.url || p.url, model = cfg.model || p.model;
-  const r = await fetchFn(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(cfg.key ? { Authorization: 'Bearer ' + cfg.key } : {}) },
-    body: JSON.stringify({ model, temperature: 0.4, messages: [{ role: 'user', content: lessonPrompt(req) }] }) });
-  if (!r.ok) throw new Error('AI provider error ' + r.status);
-  const j = await r.json(); const text = j.choices?.[0]?.message?.content || '';
-  const m = text.match(/\{[\s\S]*\}/); if (!m) throw new Error('AI returned no JSON');
-  return JSON.parse(m[0]);
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetchFn(url, { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', ...(cfg.key ? { Authorization: 'Bearer ' + cfg.key } : {}) },
+      body: JSON.stringify({ model, temperature: 0.3, max_tokens: AI_MAX_TOKENS, response_format: cfg.provider === 'ollama' ? { type: 'json_schema', json_schema: { name: 'lesson', schema: lessonSchema(req.skill) } } : { type: 'json_object' }, messages: [{ role: 'user', content: lessonPrompt(req) }] }) });
+    if (!r.ok) throw new Error('AI provider error ' + r.status);
+    const j = await r.json(); const text = j.choices?.[0]?.message?.content || '';
+    const m = text.match(/\{[\s\S]*\}/); if (!m) throw new Error('AI returned no lesson');
+    try { return JSON.parse(m[0]); } catch { throw new Error('AI lesson was cut off or malformed'); }
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error(`AI took longer than ${Math.round(timeoutMs / 60000)} minutes and was stopped`);
+    throw e;
+  } finally { clearTimeout(timer); }
 }
 
 // Gate: an AI lesson is shown only if it passes every check against the skill map.
