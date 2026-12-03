@@ -1,0 +1,166 @@
+// Module 2 — Today's Plan + feedback + adaptation engine. Every change is logged with its reason.
+export const RULES = {
+  RETEACH: 'mastery check under 70% → reteach in a new way next day',
+  ADVANCE: 'over 90% twice in a row → advance and add a harder challenge',
+  REFORMAT: 'interest under 3 → change the context or format',
+  LIGHT: 'low mood several days in a row → lighter day + flag for the parent',
+};
+const FORMATS = ['worked examples', 'video', 'project', 'game', 'debate', 'build', 'story', 'experiment'];
+// Share of the day by subject (sums ≈ 1). Spanish only on its 3 days; minutes are redistributed otherwise.
+const SHARE = { math: 0.2, english: 0.16, french: 0.12, science: 0.13, world: 0.12, spanish: 0.08, studio: 0.08, finance: 0.04, movement: 0.07 };
+const BLOCK_PARTS = [['warmup', 0.12], ['core', 0.38], ['practice', 0.25], ['stretch', 0.13], ['check', 0.12]];
+
+export function newAdaptState() {
+  return Object.fromEntries(Object.keys(SHARE).map((s) => [s, { level: 'core', format: 'worked examples', reteach: null, streak90: 0, hookIdx: 0 }]));
+}
+
+// school-day counter from the student's schedule (days of week chosen at onboarding)
+export function schoolDayIndex(startISO, dateISO, days) {
+  const start = new Date(startISO + 'T12:00:00'), end = new Date(dateISO + 'T12:00:00');
+  if (end < start) return -1;
+  let n = 0;
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) if (days.includes(d.getDay())) n++;
+  return days.includes(end.getDay()) ? n : -1;    // -1 = not a school day
+}
+export function weekDay(index) { return { week: Math.floor((index - 1) / 5) + 1, day: ((index - 1) % 5) + 1 }; }
+
+export function buildPlan(rec, cur, dateISO) {
+  const s = rec.settings, prof = rec.profile, st = (rec.adapt ||= newAdaptState());
+  const idx = schoolDayIndex(rec.startDate, dateISO, s.schedule.days);
+  if (idx < 1) return { date: dateISO, schoolDay: false };
+  const { week, day } = weekDay(idx);
+  const light = !!rec.lightNext && rec.lightNext === dateISO;
+  let total = Math.round(s.schedule.hoursPerDay * 60 * (light ? 0.7 : 1));
+  const plan = { date: dateISO, schoolDay: true, index: idx, week, day, light, minutes: total, blocks: [], choice: null, notes: [] };
+  if (light) plan.notes.push('Lighter day (see adaptation log).');
+  if (week === 1) {
+    plan.week1 = cur.week1.find((d) => d.day === day)?.blocks || [];
+    plan.repair = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === 1 && x.day === day)).map((r) => ({ skill: r.skill, kind: r.kind, root: r.root }));
+    return plan;
+  }
+  if (!cur.weeks.find((w) => w.week === week)) plan.notes.push(`Week ${week}: content beyond the written weeks — use the outline and the AI/curated lesson generator, checked against the skill map.`);
+
+  const W = cur.weeks.find((w) => w.week === week);
+  const spanishDay = [1, 3, 5].includes(day) && s.languages.spanish?.track;
+  const subjects = Object.keys(SHARE).filter((k) => (k !== 'spanish' || spanishDay) && (k !== 'french' || s.languages.french?.track) && (k !== 'finance' || [2, 4].includes(day)));
+  const shareSum = subjects.reduce((a, k) => a + SHARE[k], 0);
+  const focus = prof?.focus?.minutes || 25;
+
+  for (const subj of subjects) {
+    const mins = Math.max(10, Math.round((SHARE[subj] / shareSum) * total / 5) * 5);
+    const a = st[subj];
+    const block = { subject: subj, minutes: mins, level: a.level, format: a.format, parts: [] };
+    const src = W && (W[subj === 'studio' ? 'ai' : subj] || null);
+    if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
+    if (subj === 'french' || subj === 'spanish') {
+      const lvl = subj === 'french' ? frenchTrack(rec) : 'A1';
+      const L = cur.languages[subj]?.[lvl]?.find?.((x) => x.week === week);
+      block.track = lvl; block.lesson = L ? { theme: L.theme, grammar: L.grammar, vocab: L.vocab, listen: L.listen, speak: L.speak, write: L.write } : { ref: 'learn:fr:lang:lfr' + Math.min(8, week - 1) };
+    } else if (src) {
+      block.title = src.title; block.skills8 = src.skills8; block.core = src.core;
+      const dd = src.days?.find((x) => x.day === day);
+      if (dd) { block.focus = dd.focus; block.world = dd.world; }
+      if (src.experiment && day === 2) block.experiment = src.experiment;
+      if (src.task) block.task = src.task;
+      if (src.stretch) { const i = (day - 1 + (a.level === 'advanced' ? 1 : 0)) % src.stretch.length; block.stretch = src.stretch[i]; if (a.level === 'advanced' && src.stretch[i + 1]) block.stretchExtra = src.stretch[(i + 1) % src.stretch.length]; }
+    }
+    // hook from the Learner Profile (rotates daily)
+    const hk = prof?.hooks?.[subj === 'french' || subj === 'spanish' ? 'languages' : subj];
+    if (hk?.length) { block.hook = hk[(a.hookIdx + day) % hk.length]; }
+    // reteach and repair
+    if (a.reteach) { block.reteach = a.reteach; block.notes = [`Reteach of ${a.reteach.topic} using ${a.format}`]; }
+    const rp = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === week && x.day === day) && subjOf(r.skill) === subj);
+    if (rp.length) block.repair = rp.map((r) => ({ skill: r.skill, kind: r.kind, root: r.root }));
+    // split into parts, chunked to the focus span
+    for (const [p, f] of BLOCK_PARTS) block.parts.push({ part: p, minutes: Math.max(3, Math.round(mins * f)) });
+    if (mins > focus) block.breakAfter = focus;
+    plan.blocks.push(block);
+  }
+  // world connection + interest hook guaranteed; one real choice every day
+  const order = ['order', 'format', 'stretch', 'topic'][(idx - 1) % 4];
+  plan.choice = order === 'order' ? { kind: 'order', text: 'Choose the order of your subjects today.' }
+    : order === 'format' ? { kind: 'format', subject: plan.blocks[0]?.subject, options: FORMATS.slice(0, 4), text: 'Pick how you want to learn the first lesson.' }
+    : order === 'stretch' ? { kind: 'stretch', text: 'Pick any one stretch challenge as your "boss level".' }
+    : { kind: 'topic', text: 'Choose the hook topic for today\'s writing or project.' };
+  // cadence
+  if (day === 5) plan.cadence = ['Friday review quiz', 'Portfolio pick', '10-minute student–parent check-in'];
+  if (isLastSchoolDayOfMonth(dateISO, s.schedule.days)) (plan.cadence ||= []).push('Monthly cumulative test (every subject)');
+  if (idx % 60 === 0) (plan.cadence ||= []).push('Quarterly re-test + interest, motivation and wellbeing re-check');
+  return plan;
+}
+
+export function subjOf(skill) {
+  const p = skill.split('.')[0];
+  return { M7: 'math', M8: 'math', E7: 'english', E8: 'english', S7: 'science', S8: 'science', W7: 'world', W8: 'world', FR: 'french', ES: 'spanish', D7: 'studio', F8: 'finance', AI8: 'studio', H8: 'movement' }[p] || 'math';
+}
+
+export function frenchTrack(rec) {
+  const c = rec.settings?.languages?.french?.confirmed;
+  if (!c) return 'A1';
+  return c === 'pre-A1' ? 'A1' : c === 'A1' ? 'A2' : 'B1';
+}
+
+function isLastSchoolDayOfMonth(iso, days) {
+  const d = new Date(iso + 'T12:00:00'), m = d.getMonth();
+  for (let n = new Date(d); ; ) { n.setDate(n.getDate() + 1); if (n.getMonth() !== m) return true; if (days.includes(n.getDay())) return false; }
+}
+
+// Apply the end-of-day feedback + mastery checks. Returns the list of changes (also appended to rec.adaptLog).
+// results: {subject: {check: % or null}}, feedback: {subjects: {subject: {difficulty, interest}}, mood 1–5, confused, more, boring}
+export function applyDay(rec, dateISO, results, feedback, nextSchoolDayISO) {
+  const st = (rec.adapt ||= newAdaptState()), changes = [];
+  const log = (rule, subject, from, to, reason) => { const c = { date: dateISO, rule, subject, from, to, reason }; changes.push(c); rec.adaptLog.push(c); };
+  for (const [subj, r] of Object.entries(results || {})) {
+    const a = st[subj]; if (!a || typeof r.check !== 'number') continue;   // no check = no change (never guessed)
+    if (r.check < 70) {
+      const from = a.format, to = nextFormat(a.format, feedback?.subjects?.[subj]?.preferred);
+      a.reteach = { topic: r.topic || subj, since: dateISO }; a.format = to; a.streak90 = 0;
+      log('RETEACH', subj, from, to, `mastery check ${r.check}% (< 70%) on ${r.topic || subj}`);
+    } else {
+      if (a.reteach) { log('RETEACH', subj, 'reteach', 'cleared', `reteach passed with ${r.check}%`); a.reteach = null; }
+      a.streak90 = r.check > 90 ? a.streak90 + 1 : 0;
+      if (a.streak90 >= 2) {
+        const from = a.level; a.level = 'advanced'; a.streak90 = 0;
+        log('ADVANCE', subj, from, 'advanced', `mastery check over 90% twice in a row (latest ${r.check}%): harder challenge added`);
+      }
+    }
+  }
+  for (const [subj, f] of Object.entries(feedback?.subjects || {})) {
+    const a = st[subj]; if (!a || typeof f.interest !== 'number') continue;
+    if (f.interest < 3) {
+      const from = a.format, to = nextFormat(a.format, f.preferred);
+      a.format = to; a.hookIdx++;
+      log('REFORMAT', subj, `${from} / hook ${a.hookIdx - 1}`, `${to} / hook ${a.hookIdx}`, `interest ${f.interest}/5 (< 3)${feedback.boring ? ` — "boring": ${String(feedback.boring).slice(0, 80)}` : ''}`);
+    }
+  }
+  // mood: last 3 school days with feedback all ≤ 2 → lighter next day + flag
+  const moods = rec.days.filter((d) => typeof d.feedback?.mood === 'number').map((d) => d.feedback.mood);
+  if (typeof feedback?.mood === 'number') moods.push(feedback.mood);
+  if (moods.length >= 3 && moods.slice(-3).every((m) => m <= 2) && nextSchoolDayISO && rec.lightNext !== nextSchoolDayISO) {
+    rec.lightNext = nextSchoolDayISO;
+    rec.flags.push({ date: dateISO, kind: 'wellbeing', msg: 'Low mood reported 3 school days in a row. Tomorrow is a lighter day. Please check in kindly.' });
+    log('LIGHT', 'all', 'normal day', 'light day (−30%)', `mood ${moods.slice(-3).join(', ')} on the last 3 days`);
+  }
+  return changes;
+}
+
+function nextFormat(cur, preferred) {
+  if (preferred && FORMATS.includes(preferred) && preferred !== cur) return preferred;
+  return FORMATS[(FORMATS.indexOf(cur) + 1) % FORMATS.length];
+}
+
+// Weekly student–parent check-in prompts generated from the week's data.
+export function checkinPrompts(rec, week) {
+  const days = rec.days.filter((d) => d.plan?.week === week);
+  const out = [];
+  const best = []; const hard = [];
+  for (const d of days) for (const [s, r] of Object.entries(d.results || {})) { if (r.check >= 90) best.push(s); if (r.check < 70) hard.push(s); }
+  if (best.length) out.push(`You scored 90%+ in ${[...new Set(best)].join(', ')}. What strategy worked?`);
+  if (hard.length) out.push(`${[...new Set(hard)].join(', ')} felt hard this week. What would help next week?`);
+  const more = days.map((d) => d.feedback?.more).filter(Boolean);
+  if (more.length) out.push(`You asked for more of: "${more[more.length - 1]}". How should we add it?`);
+  const changes = rec.adaptLog.filter((c) => days.some((d) => d.date === c.date));
+  if (changes.length) out.push(`The plan changed ${changes.length} time(s) this week (see the log). Did the changes help?`);
+  out.push('Which piece of work goes in the portfolio this week, and why?');
+  return out;
+}

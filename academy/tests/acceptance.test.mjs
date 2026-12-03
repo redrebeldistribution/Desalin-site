@@ -1,0 +1,219 @@
+// Acceptance checks from the build spec. Run: node --test academy/tests/
+// Uses the real engine modules, a fast key-derivation setting (iter) and an in-memory store.
+// Check 2 needs the PRIVATE answer source (not in the repo): set BASELINE_SRC=/path/to/baseline-src.mjs.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { Store, MemoryKV, ROLES } from '../js/store.js';
+import { settingsFromAnswers, visibleSteps, validateStep } from '../js/engine/settings.js';
+import { scoreBaseline, canonNum } from '../js/engine/scoring.js';
+import { buildProfile } from '../js/engine/profile.js';
+import { buildPlan, applyDay, newAdaptState } from '../js/engine/adapt.js';
+import { addGrade, subjectGrade, logTime, addLedger, ledgerTotals, benchmarks, addEvidence } from '../js/engine/records.js';
+import { lessonIndex } from '../js/engine/curriculum.js';
+import { validateLesson } from '../js/ai.js';
+
+const J = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
+const onboarding = J('../content/onboarding.json'), discovery = J('../content/discovery.json'), hooks = J('../content/hooks.json');
+const skillmap = J('../content/skillmap.json'), cur = J('../content/curriculum/weeks.json'), tests = J('../content/baseline/tests.json');
+const store = () => new Store(new MemoryKV(), { iter: 1000 });
+
+async function admin(s) { await s.adminSetup('correct horse battery'); return s.adminLogin('correct horse battery'); }
+const ANSWERS = { display: 'Tési', grade: '8', ageRange: '13', country: 'HT', homeLangs: ['ht', 'fr'], uiLang: 'fr', days: ['1', '2', '3', '4', '5'], hours: '4.5', bestTime: 'morning', devices: ['phone', 'win'], internet: 'most', ram: '8-16', gpu: 'no', learnLangs: ['fr', 'es'], frSelf: '2', esSelf: '0' };
+
+test('1. student number → onboarding fills every setting with no manual entry', async () => {
+  const s = store(), a = await admin(s);
+  const { num, setupCode } = await s.createStudent(a);
+  assert.match(num, /^DA-\d{4}$/); assert.equal(setupCode.length, 8);
+  const { session, parentCode } = await s.activate(num, setupCode, '482913');
+  assert.equal(parentCode.length, 10);
+  const steps = visibleSteps(onboarding.steps, ANSWERS);
+  for (const st of steps) assert.ok(validateStep(st, ANSWERS[st.key]), 'answer for ' + st.key);
+  const settings = settingsFromAnswers(ANSWERS);
+  await s.update(session, (r) => { r.settings = settings; r.onboarding = { answers: ANSWERS, done: true }; });
+  await s.saveIdentity(session, { display: ANSWERS.display, legal: null });
+  const rec = await s.load(session);
+  const walk = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? walk(v, p + k + '.') : [[p + k, v]]));
+  const empty = walk(rec.settings).filter(([k, v]) => (v === undefined || v === null || v === '') && !k.endsWith('confirmed'));
+  assert.deepEqual(empty, [], 'every setting filled');
+  assert.equal(rec.settings.hardware.tier, 'local-cpu');
+  assert.equal(rec.settings.languages.kreyol.heritage, true);
+  // the parent links with number + parent code and sees the same record
+  const p = await s.login(num, parentCode, ROLES.PARENT);
+  assert.equal((await s.load(p)).settings.schedule.hoursPerDay, 4.5);
+  assert.equal((await s.loadIdentity(p)).display, 'Tési');
+});
+
+test('2. baseline with sample answers → scores, Mastered/Shaky/Gap map, follow-ups and repair plan', { skip: !process.env.BASELINE_SRC && 'set BASELINE_SRC to the private answer source' }, async () => {
+  const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
+  const key = {}; for (const sec of S.sections) for (const it of sec.items) key[it[0]] = it;
+  for (const l of Object.values(S.followups)) for (const it of l) key[it[0]] = it;
+  const right = (id) => (key[id][2] === 'mc' ? String(key[id][5]) : key[id][5][0]);
+  const wrong = (id) => (key[id][2] === 'mc' ? String((key[id][5] + 1) % key[id][4].length) : '999999');
+  const resp = {}, rub = {};
+  for (const sec of tests.sections) for (const it of sec.items) if (it.type === 'mc' || it.type === 'num') resp[it.id] = right(it.id);
+  // planned sample: M7.EE2 both wrong (Gap), M7.NS4 one blank (incomplete), E7.RL4 one wrong (Gap, 50%), typing measured
+  resp.m17 = wrong('m17'); resp.m18 = wrong('m18'); delete resp.m14; resp.e08 = wrong('e08');
+  resp.d16 = { wpm: 31, acc: 93 };
+  // rubric tasks: essay scored 14/20 → 70% (Shaky on E7.W1); others left unscored (pending)
+  resp.e43 = 'essay text…'; rub.e43 = { 'Claim and focus': 3, 'Evidence and reasoning': 3, 'Counterclaim and rebuttal': 2, 'Organisation and transitions': 3, 'Language and conventions': 3 };
+  resp.m49 = 'work'; resp.m50 = 'work'; resp.s31 = 'my design…'; // s31 answered but not yet scored by the parent
+   rub.m49 = { 'Correct method for both providers': 2, 'Accurate calculation': 2, 'Clear answer with comparison and units': 2 }; rub.m50 = { 'Bar model or equivalent representation': 2, 'Correct reasoning about the difference': 2, 'Correct answer (72)': 2 };
+  // follow-up for M7.EE2's family F6.EE: 1 of 4 right → root gap at grade 6
+  for (const it of tests.followups['F6.EE']) resp[it.id] = wrong(it.id); resp.x09 = right('x09');
+  const r = await scoreBaseline(tests, resp, rub, skillmap, lessonIndex(cur));
+  const st = (k) => r.skills[k].status;
+  assert.equal(st('M7.RP1'), 'mastered'); assert.equal(r.skills['M7.RP1'].pct, 100);
+  assert.equal(st('M7.EE2'), 'gap'); assert.equal(r.skills['M7.EE2'].pct, 0);
+  assert.equal(st('M7.NS4'), 'incomplete', 'blank is never scored');
+  assert.equal(st('E7.RL4'), 'gap'); assert.equal(r.skills['E7.RL4'].pct, 50);
+  assert.equal(st('E7.W1'), 'shaky'); assert.equal(r.skills['E7.W1'].pct, 70);
+  assert.equal(st('M7.PS'), 'mastered');
+  assert.equal(st('D7.T'), 'shaky');
+  assert.equal(st('S7.SP1'), 'pending', 'unscored rubric is pending, not zero');
+  assert.deepEqual(r.followupNeed['F6.EE'], ['M7.EE2']);
+  assert.equal(r.roots['M7.EE2'].startsAt, 'grade 6'); assert.equal(r.roots['E7.RL4'].startsAt, 'unknown');
+  assert.equal(r.subjects.math.summary.incomplete, 1);
+  assert.ok(r.subjects.math.summary.pct > 90 && r.subjects.math.summary.pct < 100);
+  // repair: M7.EE2 → before M8.A1 (math week 2), 4 sessions because the root is grade 6
+  const fix = r.repair.find((x) => x.skill === 'M7.EE2');
+  assert.equal(fix.beforeLesson, 'math W2D1'); assert.equal(fix.sessions, 4); assert.equal(fix.kind, 'repair');
+  assert.deepEqual(fix.slots.map((x) => `${x.week}.${x.day}.${x.when}`), ['1.5.before', '2.1.before', '2.2.alongside', '2.3.alongside']);
+  const shaky = r.repair.find((x) => x.skill === 'E7.W1');
+  assert.equal(shaky.kind, 'review'); assert.equal(shaky.beforeLesson, 'english W3D1');
+  assert.ok(!r.repair.find((x) => x.skill === 'M7.RP1'), 'mastered skills are not repaired');
+  assert.ok(r.flags.some((f) => f.skill === 'M7.NS4'));
+});
+
+test('2b. numeric answers accept equivalent forms', () => {
+  assert.equal(canonNum('3/2'), canonNum('1.5')); assert.equal(canonNum('−2'), '-2'); assert.equal(canonNum('$60'), '60'); assert.equal(canonNum('74,1'), '74.1'); assert.equal(canonNum('abc'), null);
+});
+
+function sampleRecord() {
+  const rec = { settings: settingsFromAnswers(ANSWERS), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], grades: [], attendance: [], ledger: [], mastery: {}, parent: { weights: { test: 40, project: 30, daily: 20, participation: 10 } }, adapt: newAdaptState() };
+  const d = {
+    interview: { answers: { flow: 'I edit videos for my YouTube channel and play Minecraft', dislike: 'sitting still copying notes', fix: 'clean water' } },
+    interests: { ratings: { film: 5, games: 4, history: 4, animals: 2 }, riasec: discovery.activities[1].riasec.map((x) => ({ A: 5, I: 4, E: 4 }[x[0]] || 2)) },
+    strengths: { top5: ['Creativity', 'Curiosity', 'Humor', 'Perseverance', 'Kindness'] },
+    motivation: { answers: [4, 2, 4, 2, 4, 2, 5, 1, 5] },
+    mindset: { answers: [4, 4, 2, 3], talk: 'ugh again', ev: { math: { can: 2, worth: 4 }, english: { can: 5, worth: 3 } } },
+    habits: { answers: [3, 2, 3, 3, 3], focusMinutes: 20 },
+    wellbeing: { answers: [4, 3, 4], sleep: 8 },
+    choice: { done: [{ id: 'video', minutes: 28, rating: 5 }, { id: 'puzzle', minutes: 12, rating: 3 }] },
+    _settings: { schedule: { bestTime: 'morning' } },
+  };
+  const baseline = { subjects: { math: { summary: { pct: 88 } }, english: { summary: { pct: 55 } } }, skills: {} };
+  rec.profile = buildProfile(d, discovery, hooks, baseline);
+  return rec;
+}
+
+test('3. sample Learner Profile → lessons use its interests and hooks', () => {
+  const rec = sampleRecord(), p = rec.profile;
+  assert.equal(p.interests[0].id, 'film', 'behaviour + words + ratings rank film first');
+  assert.equal(p.riasec.code.length, 3); assert.equal(p.riasec.code[0], 'A');
+  assert.equal(p.weakestNeed.need, 'competence');
+  assert.match(p.confidence.math.note, /Low confidence, strong skill/);
+  assert.match(p.confidence.english.note, /High confidence/);
+  assert.equal(p.focus.source.startsWith('observed'), true);
+  for (const s of ['math', 'english', 'science', 'world', 'languages', 'studio', 'finance']) assert.equal(p.hooks[s].length, 3);
+  const plan = buildPlan(rec, cur, '2027-01-11');       // school day 6 → week 2 day 1
+  assert.equal(plan.week, 2); assert.equal(plan.day, 1);
+  const top3 = p.interests.slice(0, 3).map((i) => i.id);
+  const withHook = plan.blocks.filter((b) => b.hook);
+  assert.ok(withHook.length >= 5);
+  for (const b of withHook) assert.ok(top3.includes(b.hook.interest), `${b.subject} hook from top interests`);
+  assert.ok(plan.blocks.some((b) => b.world), 'world connection');
+  assert.ok(plan.choice?.text, 'a real choice every day');
+  assert.ok(plan.blocks.every((b) => b.subject === 'movement' || !b.breakAfter || b.breakAfter === p.focus.minutes));
+});
+
+test('4. five days of feedback → the plan adapts and every change is logged', () => {
+  const rec = sampleRecord();
+  const days = ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15'], next = (i) => days[i + 1] || '2027-01-18';
+  const sim = [
+    { results: { math: { check: 60, topic: 'equations both sides' }, english: { check: 95 } }, fb: { mood: 4, subjects: { science: { interest: 2 } }, boring: 'reading the lab text' } },
+    { results: { math: { check: 85 }, english: { check: 92 } }, fb: { mood: 2, subjects: {} } },
+    { results: { math: { check: 80 }, english: { check: 80 } }, fb: { mood: 2, subjects: {} } },
+    { results: { math: { check: 75 } }, fb: { mood: 1, subjects: { world: { interest: 1, preferred: 'debate' } } } },
+    { results: { math: { check: null } }, fb: { mood: 4, subjects: {} } },
+  ];
+  sim.forEach((s, i) => {
+    const plan = buildPlan(rec, cur, days[i]);
+    applyDay(rec, days[i], s.results, s.fb, next(i));
+    rec.days.push({ date: days[i], plan, results: s.results, feedback: s.fb });
+  });
+  const rules = rec.adaptLog.map((c) => `${c.rule}:${c.subject}`);
+  assert.ok(rules.includes('RETEACH:math')); assert.ok(rules.includes('ADVANCE:english')); assert.ok(rules.includes('REFORMAT:science'));
+  assert.ok(rules.includes('REFORMAT:world')); assert.equal(rec.adapt.world.format, 'debate');
+  assert.ok(rules.includes('LIGHT:all')); assert.ok(rec.flags.some((f) => f.kind === 'wellbeing'));
+  for (const c of rec.adaptLog) assert.ok(c.date && c.rule && c.subject && c.reason, 'every change has a reason');
+  assert.equal(rec.adapt.english.level, 'advanced');
+  const light = buildPlan(rec, cur, rec.lightNext);
+  assert.equal(light.light, true); assert.ok(light.minutes < 4.5 * 60);
+  // reteach shows up in the next day's math block
+  rec.adapt.math.reteach = { topic: 'x', since: 'y' };
+  assert.ok(buildPlan(rec, cur, '2027-01-18').blocks.find((b) => b.subject === 'math').reteach);
+  // a missing check (null) changes nothing and is never guessed
+  assert.ok(!rec.adaptLog.some((c) => c.date === '2027-01-15' && c.subject === 'math'));
+});
+
+test('5. no grade, hour or revenue figure without a real source entry', () => {
+  const rec = sampleRecord();
+  assert.equal(subjectGrade(rec, 'math').pct, null, 'blank, not zero');
+  assert.throws(() => addGrade(rec, { subject: 'math', category: 'test', score: 9, max: 10, date: '2027-01-11' }), /source/);
+  assert.throws(() => addGrade(rec, { subject: 'math', category: 'daily', score: 4, max: 5, date: '2027-01-11', source: { kind: 'check', ref: { date: '2027-01-11', subject: 'math' } } }), /not found/);
+  rec.days.push({ date: '2027-01-11', results: { math: { check: 80, items: ['q1', 'q2', 'q3', 'q4', 'q5'] } } });
+  addGrade(rec, { subject: 'math', category: 'daily', title: 'check', score: 4, max: 5, date: '2027-01-11', source: { kind: 'check', ref: { date: '2027-01-11', subject: 'math' } } });
+  assert.equal(subjectGrade(rec, 'math').pct, 80); assert.match(subjectGrade(rec, 'math').flag, /renormalised/);
+  assert.throws(() => addGrade(rec, { subject: 'math', category: 'daily', score: 6, max: 5, date: '2027-01-11', source: { kind: 'check', ref: { date: '2027-01-11', subject: 'math' } } }), /between/);
+  assert.throws(() => logTime(rec, { date: '2027-01-11', subject: 'math', minutes: 60 }), /measured/);
+  assert.equal(logTime(rec, { date: '2027-01-11', subject: 'math', startedAt: '2027-01-11T09:00:00Z', endedAt: '2027-01-11T09:47:00Z' }), 47);
+  assert.throws(() => addLedger(rec, { type: 'income', amount: 25, currency: 'USD', document: 'inv-1' }, { role: 'student' }), /parent/);
+  assert.throws(() => addLedger(rec, { type: 'income', amount: 25, currency: 'USD' }, { role: 'parent' }), /document/);
+  assert.deepEqual(ledgerTotals(rec), {});
+  addLedger(rec, { date: '2027-02-01', type: 'income', amount: 25, currency: 'USD', document: 'invoice 0001', desc: 'video for a bakery' }, { role: 'parent' });
+  assert.equal(ledgerTotals(rec).USD.profit, 25);
+  const b = benchmarks(rec, skillmap, 3);
+  assert.ok(b.filter((x) => !x.cefr).every((x) => x.status === null || typeof x.status === 'string'));
+  assert.equal(b.find((x) => x.id === 'SG').status, null, 'no evidence → blank');
+  addEvidence(rec, 'M8.A1', '2027-01-12', 95, 'check'); addEvidence(rec, 'M8.A1', '2027-01-13', 92, 'check');
+  assert.equal(rec.mastery['M8.A1'].level, 'mastered');
+  assert.notEqual(benchmarks(rec, skillmap, 3).find((x) => x.id === 'SG').status, null);
+});
+
+test('6. noindex, login-protected, and one student can never read another student\'s data', async () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex, nofollow, noarchive">/);
+  assert.doesNotMatch(html, /google-analytics|gtag\(|googletagmanager|plausible|clarity\.ms/i, 'no third-party analytics');
+  const s = store(), a = await admin(s);
+  const A = await s.createStudent(a), B = await s.createStudent(a);
+  const sa = (await s.activate(A.num, A.setupCode, '111111')).session;
+  const sb = (await s.activate(B.num, B.setupCode, '222222')).session;
+  await s.update(sa, (r) => { r.profile = { secret: 'A only' }; });
+  await assert.rejects(s.load(null), /no access/);
+  await assert.rejects(s.login(A.num, '222222'), /wrong/);                       // B's PIN can't open A
+  await assert.rejects(s.login(A.num, A.setupCode), /wrong/);                    // setup code is one-time
+  await assert.rejects(s.activate(A.num, A.setupCode, '333333'), /not available/);
+  await assert.rejects(s.save(sb, { num: A.num }), /another student/);           // B can't write A
+  const forged = { ...sb, num: A.num };                                          // B forges A's number with B's key
+  await assert.rejects(s.load(forged));                                          // AES-GCM decryption fails
+  const raw = JSON.stringify(await s.kv.get('v:' + A.num));
+  assert.doesNotMatch(raw, /A only/, 'stored data is ciphertext');
+  const list = await s.listStudents(a);
+  assert.deepEqual(Object.keys(list[0]).sort(), ['created', 'lastActive', 'num', 'parentLinked', 'status']);
+  await assert.rejects(s.load(a), /no access/, 'admin cannot read profiles');
+  await assert.rejects(s.listStudents(sa), /admin only/);
+  // PIN reset: admin issues a reset code, the new PIN needs the parent code too
+  const { resetCode } = await s.adminResetPin(a, A.num);
+  const pcode = (await s.reg()).students[A.num].parent; assert.ok(pcode);
+});
+
+test('AI lessons are only shown if they pass the skill-map check', () => {
+  const good = { skill: 'M8.A1', title: 'Balancing film budgets', hook: 'film budgets', explain: 'An equation is a balance used for film budgets.', example: '2x+3=x+9 → x=6', stretch: 'x/2+3=x−1',
+    practice: Array.from({ length: 5 }, (_, i) => ({ q: 'q' + i, o: ['a', 'b', 'c', 'd'], a: i % 4, why: 'w' })) };
+  assert.equal(validateLesson(good, { skill: 'M8.A1', hook: 'film budgets and how creators earn' }, skillmap).ok, true);
+  const bad = { ...good, skill: 'M9.ZZ', explain: 'see https://x.y and send me a photo' };
+  const v = validateLesson(bad, { skill: 'M8.A1', hook: 'film budgets' }, skillmap);
+  assert.equal(v.ok, false); assert.ok(v.errors.length >= 3);
+});

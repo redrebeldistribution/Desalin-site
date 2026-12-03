@@ -1,0 +1,746 @@
+// Desalin Academy — single-page app (no build step, no third-party code, works offline).
+import { Store, IdbKV, ROLES } from './store.js';
+import { Remote } from './sync.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
+import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, subjName, LANGS } from './ui.js';
+import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
+import { scoreBaseline, canonNum, isBlank, subjectSummary } from './engine/scoring.js';
+import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
+import { buildPlan, applyDay, checkinPrompts, schoolDayIndex } from './engine/adapt.js';
+import { addGrade, subjectGrade, addEvidence, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
+import { lessonIndex, parseRef } from './engine/curriculum.js';
+import { PROVIDERS, generateLesson, validateLesson } from './ai.js';
+import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
+
+const app = $('#app');
+const S = { store: new Store(new IdbKV(), { remote: SUPABASE_URL ? new Remote(SUPABASE_URL, SUPABASE_ANON_KEY) : null }), session: null, admin: null, rec: null, ident: null, C: {} };
+const save = async () => { if (S.session) await S.store.save(S.session, S.rec); };
+const go = (h) => { location.hash = h; };
+const err = (e) => `<div class="err" role="alert">${esc(e.message || e)}</div>`;
+
+async function loadContent() {
+  const get = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
+  const [skillmap, onboarding, discovery, hooks, cur, tests, studio] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json'].map(get));
+  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, idx: lessonIndex(cur) };
+}
+
+// ---------- /learn unit loader (reuses desalin.org/learn lesson files) ----------
+const learnCache = {}; let learnChain = Promise.resolve();
+function loadLearn(lang_, subject) {
+  const key = lang_ + ':' + subject;
+  if (learnCache[key]) return Promise.resolve(learnCache[key]);
+  learnChain = learnChain.then(() => new Promise((res, rej) => {
+    window.DATA = window.DATA || {}; delete window.DATA[subject];
+    const s = document.createElement('script'); s.src = `/learn/data/${lang_}/${subject}.js`;
+    s.onload = () => { learnCache[key] = window.DATA[subject]; s.remove(); res(learnCache[key]); }; s.onerror = () => rej(new Error('lesson file unavailable offline: ' + s.src));
+    document.head.appendChild(s);
+  }));
+  return learnChain;
+}
+async function learnUnit(ref) { const r = parseRef(ref); if (!r) return null; const d = await loadLearn(r.lang, r.subject); return d?.units.find((u) => u.id === r.id) || null; }
+
+// ---------- header ----------
+function header() {
+  const who = S.session ? `${esc(S.ident?.display || S.session.num)} · ${S.session.role === 'parent' ? t('parent') : t('student')}` : S.admin ? t('admin') : '';
+  const st = S.store.syncState, badge = st === 'device-only' ? '' : `<span class="small" title="sync">${st === 'synced' ? '☁️✓' : st === 'offline' ? '☁️ offline — saved on this device' : '☁️'}</span> `;
+  $('#hdr-right').innerHTML = badge + `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}${LANGS.map((l) => `<button class="langbtn" data-lang="${l}" aria-pressed="${lang() === l}" ${lang() === l ? 'style="background:#c8102e;border-color:#c8102e"' : ''}>${{ en: 'EN', fr: 'FR', ht: 'KR' }[l]}</button>`).join(' ')}`;
+  $('#tagline').textContent = t('tagline');
+  const ft = document.querySelector('footer'); if (ft) ft.textContent = L(['desalin.org · Academy — private, not indexed, no trackers. Data is encrypted.', 'desalin.org · Academy — privé, non indexé, sans traceurs. Données chiffrées.', 'desalin.org · Academy — prive, pa endekse, pa gen traseur. Done yo chifre.']);
+  $$('[data-lang]').forEach((b) => b.onclick = async () => { setLang(b.dataset.lang); if (S.session && S.rec?.settings) { S.rec.settings.uiLang = b.dataset.lang; await save(); } route(); });
+  if ($('#lo')) $('#lo').onclick = () => { SW.stop(); S.session = S.rec = S.ident = S.admin = null; go('#/'); };
+}
+
+
+// ---------- leaving the learning page: warn the student and log it for the parent ----------
+// The student is told up front. Browsers cannot see what other apps or tabs show, so we record when and how long.
+const Focus = { where: null, leftAt: null };
+function watchFocus(where) { Focus.where = where; }
+function stopWatch() { Focus.where = null; Focus.leftAt = null; SW.stopAway(); }
+const SW = new ScreenWatch();
+async function addCapture(img, n) {
+  const list = pruneCaptures(await S.store.loadCaptures(S.session));
+  list.push({ id: 'c-' + Date.now().toString(36) + '-' + n, at: new Date().toISOString(), where: Focus.where, n, img });
+  await S.store.saveCaptures(S.session, pruneCaptures(list));
+}
+async function onLeave() {
+  if (!Focus.where || S.session?.role !== 'student' || Focus.leftAt) return;
+  Focus.leftAt = Date.now(); Focus.shots = 0;
+  if (SW.active) SW.startAway(async (img, n) => { Focus.shots++; await addCapture(img, n); });
+}
+async function onReturn() {
+  if (!Focus.where || !Focus.leftAt || !S.rec) return;
+  SW.stopAway();
+  const seconds = Math.round((Date.now() - Focus.leftAt) / 1000); Focus.leftAt = null;
+  if (seconds < 2) return;
+  (S.rec.focusLog ||= []).push({ date: today(), at: new Date().toISOString(), seconds, where: Focus.where, captures: Focus.shots || 0 });
+  await save();
+  const box = document.createElement('div'); box.className = 'err'; box.setAttribute('role', 'alert');
+  box.innerHTML = `⚠️ ${L(['You left the learning page for', 'Tu as quitté la page pendant'])} ${seconds} s. ${L(['This is recorded and your parent can see it. Stay on this page until you finish.', 'C\'est enregistré et ton parent peut le voir. Reste sur cette page jusqu\'à la fin.'])}`;
+  app.prepend(box); box.scrollIntoView({ block: 'center' });
+}
+document.addEventListener('visibilitychange', () => (document.hidden ? onLeave() : onReturn()));
+addEventListener('blur', onLeave); addEventListener('focus', onReturn);
+const watchNotice = () => `<p class="notice small">👁 ${L(['While you work here, leaving this page (another tab or app) is recorded for your parent.', 'Pendant ce travail, quitter cette page (autre onglet ou appli) est enregistré pour ton parent.'])}</p>`;
+
+const LEARN = ['student', 'test', 'block', 'lesson', 'discover', 'feedback', 'studio', 'report'];
+// ---------- routes ----------
+async function route() {
+  header(); stopWatch();
+  const [path, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
+  const arg = decodeURIComponent(rest.join('/'));
+  if (!LEARN.includes(path) || S.session?.role !== 'student') SW.stop();
+  const needStudent = ['student', 'test', 'discover', 'block', 'lesson', 'feedback', 'studio', 'report', 'onboard'];
+  if (needStudent.includes(path) && !S.session) return go('#/');
+  if (path === 'parent' && S.session?.role !== 'parent') return go('#/');
+  try {
+    const V = { '': home, setup, onboard, student, test, discover, block, lesson, feedback, studio, report, parent, admin }[path] || home;
+    await V(arg);
+  } catch (e) { console.error(e); app.innerHTML = err(e); }
+  app.focus();
+}
+
+// ---------- home / login ----------
+async function home() {
+  app.innerHTML = `<div class="grid">
+   <form class="card c" id="fs"><h3>${t('student')}</h3><label for="sn">${t('number')}</label><input id="sn" type="text" autocomplete="username" placeholder="DA-0001"><label for="sp">PIN</label><input id="sp" type="password" inputmode="numeric" autocomplete="current-password"><br><button class="btn red">${t('login')}</button></form>
+   <form class="card c" id="fp"><h3>${t('parent')}</h3><label for="pn">${t('number')}</label><input id="pn" type="text" placeholder="DA-0001"><label for="pc">${t('parentCode')}</label><input id="pc" type="password" autocomplete="off"><br><button class="btn">${t('login')}</button></form>
+   <div class="card"><h3>${t('firstTime')}</h3><p class="mut">${L(['You need the student number and one-time setup code from the site owner.', 'Il te faut le numéro d\'élève et le code d\'activation donnés par le responsable du site.'])}</p><a class="btn ghost" href="#/setup">${L(['Set up', 'Activer'])}</a><hr><a href="#/admin" class="small">${t('admin')}</a></div>
+  </div><div id="msg"></div>`;
+  $('#fs').onsubmit = (e) => { e.preventDefault(); doLogin($('#sn').value, $('#sp').value, ROLES.STUDENT); };
+  $('#fp').onsubmit = (e) => { e.preventDefault(); doLogin($('#pn').value, $('#pc').value, ROLES.PARENT); };
+}
+async function doLogin(num, secret, role) {
+  try {
+    $('#msg').innerHTML = '<p class="mut">…</p>';
+    S.session = await S.store.login(num, secret, role); await openRecord();
+    go(role === ROLES.PARENT ? '#/parent/overview' : S.rec.onboarding.done ? '#/student' : '#/onboard');
+  } catch (e) { $('#msg').innerHTML = err(e.message === 'wrong code' ? L(['Number or code not recognised.', 'Numéro ou code non reconnu.']) : e); }
+}
+async function openRecord() { S.rec = await S.store.load(S.session); S.ident = await S.store.loadIdentity(S.session); if (S.rec.settings?.uiLang) setLang(S.rec.settings.uiLang); }
+
+async function setup() {
+  app.innerHTML = `<form class="card" id="f"><h2>${L(['Set up your Academy account', 'Active ton compte Academy'])}</h2>
+   <label for="n">${t('number')}</label><input id="n" type="text" placeholder="DA-0001"><label for="c">${t('setupCode')}</label><input id="c" type="text" autocomplete="off">
+   <label for="p1">${t('pin')}</label><input id="p1" type="password" inputmode="numeric"><label for="p2">${t('pin2')}</label><input id="p2" type="password" inputmode="numeric">
+   <p class="mut small">${L(['Choose a PIN nobody can guess (not your birthday). Your data is locked with it.', 'Choisis un PIN difficile à deviner (pas ta date de naissance).'])}</p><button class="btn red">${t('next')}</button><div id="msg"></div></form>`;
+  $('#f').onsubmit = async (e) => {
+    e.preventDefault();
+    if ($('#p1').value !== $('#p2').value) return ($('#msg').innerHTML = err(L(['PINs do not match.', 'Les PIN ne correspondent pas.'])));
+    try {
+      $('#msg').innerHTML = '<p class="mut">…</p>';
+      const r = await S.store.activate($('#n').value, $('#c').value, $('#p1').value);
+      S.session = r.session; await openRecord();
+      app.innerHTML = `<div class="card"><h2>${L(['Your parent code', 'Ton code parent'])}</h2><p>${t('parentCodeShow')}</p><p><span class="code">${esc(r.parentCode)}</span></p><button class="btn ghost no-print" id="pr">Print</button><button class="btn red" id="ok">${t('printed')}</button></div>`;
+      $('#pr').onclick = () => print(); $('#ok').onclick = () => go('#/onboard');
+    } catch (x) { $('#msg').innerHTML = err(x); }
+  };
+}
+
+// ---------- Module A: onboarding (student first; parent can redo it through the same questions) ----------
+async function onboard() {
+  const A = (S.rec.onboarding.answers ||= {});
+  let i = 0;
+  const draw = () => {
+    const steps = visibleSteps(S.C.onboarding.steps, A), st = steps[i];
+    if (!st) return finish();
+    const v = A[st.key];
+    let field = '';
+    if (st.type === 'text') field = `<input id="v" type="text" maxlength="${st.max || 60}" value="${esc(v || (st.key === 'display' ? S.ident?.display || '' : ''))}">`;
+    else field = `<div class="opts">${st.opts.map(([val, lab]) => { const on = st.type === 'many' ? (v || []).includes(val) : v === val; return `<label class="opt ${on ? 'sel' : ''}"><input type="${st.type === 'many' ? 'checkbox' : 'radio'}" name="o" value="${esc(val)}" ${on ? 'checked' : ''}> ${esc(lab)}</label>`; }).join('')}</div>`;
+    app.innerHTML = `<div class="card"><p class="mut small">${L(['Getting to know you', 'Faisons connaissance'])} · ${i + 1}/${steps.length}</p>${bar(((i) / steps.length) * 100)}
+      <h2>${esc(L(st.q))}</h2>${st.why ? `<p class="mut">${esc(L(st.why))}</p>` : ''}${field}<div id="msg"></div>
+      <p><button class="btn ghost" id="b" ${i ? '' : 'disabled'}>${t('back')}</button><button class="btn red" id="n">${t('next')}</button></p></div>`;
+    $$('.opt input').forEach((x) => x.onchange = () => $$('.opt').forEach((o) => o.classList.toggle('sel', $('input', o).checked)));
+    $('#b').onclick = () => { i--; draw(); };
+    $('#n').onclick = async () => {
+      const val = st.type === 'text' ? $('#v').value.trim() : st.type === 'many' ? $$('.opt input:checked').map((x) => x.value) : $('.opt input:checked')?.value;
+      if (!validateStep(st, val)) return ($('#msg').innerHTML = err(L(['Please answer to continue.', 'Réponds pour continuer.'])));
+      A[st.key] = val; await save(); i++; draw();
+    };
+  };
+  const finish = async () => {
+    S.rec.settings = settingsFromAnswers(A); S.rec.onboarding.done = true;
+    if (!S.rec.startDate) { const days = S.rec.settings.schedule.days; let d = new Date(today() + 'T12:00:00'); while (!days.includes(d.getDay())) d.setDate(d.getDate() + 1); S.rec.startDate = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    S.ident.display = A.display; await S.store.saveIdentity(S.session, S.ident); await save(); setLang(S.rec.settings.uiLang);
+    go(S.session.role === 'parent' ? '#/parent/overview' : '#/student');
+  };
+  draw();
+}
+
+// ---------- student dashboard ----------
+const dayRec = (date = today()) => { let d = S.rec.days.find((x) => x.date === date); if (!d) { d = { date, results: {} }; S.rec.days.push(d); } return d; };
+function streak() {
+  const done = new Set(S.rec.days.filter((d) => d.feedback).map((d) => d.date)), days = S.rec.settings.schedule.days;
+  let n = 0; const d = new Date(today() + 'T12:00:00'); if (!done.has(today())) d.setDate(d.getDate() - 1);
+  for (let k = 0; k < 60; k++) { const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); if (days.includes(d.getDay())) { if (done.has(iso)) n++; else break; } d.setDate(d.getDate() - 1); }
+  return n;
+}
+async function student() {
+  const R = S.rec, plan = buildPlan(R, S.C.cur, today()), d = dayRec();
+  watchFocus('dashboard');
+  d.plan = plan; await save();
+  let body = `<h2>${L(['Hi', 'Salut'])} ${esc(S.ident.display)} 👋</h2>
+   <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
+   <div class="card"><b>${t('week')} ${plan.week || '—'} · ${t('day')} ${plan.day || '—'}</b>${plan.light ? ` · <span class="tag warn">${t('lighter')}</span>` : ''}</div>
+   <div class="card"><a href="#/studio">🎬 ${t('studio')}</a> · <a href="#/feedback">📝 ${L(['Feedback', 'Bilan'])}</a>${R.baseline.released ? ` · <a href="#/report">📊 ${L(['My baseline', 'Mon bilan'])}</a>` : ''}</div></div>`;
+  if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
+  else if (plan.week === 1) body += week1(plan);
+  else {
+    if (plan.choice) body += `<div class="card c"><h3>🎯 ${t('choice')}</h3><p>${esc(plan.choice.text)}</p>${plan.choice.kind === 'format' ? `<div class="opts">${plan.choice.options.map((o) => `<label class="opt"><input type="radio" name="fmt" value="${esc(o)}" ${d.choiceMade === o ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>` : ''}</div>`;
+    body += `<h2>${t('plan')} · ${plan.minutes} ${t('minutes')}</h2>`;
+    for (const b of plan.blocks) {
+      const r = d.results[b.subject];
+      body += `<div class="card block"><h3>${esc(subjName(b.subject))} · ${b.minutes} ${t('minutes')} ${r?.check != null ? tag(r.check >= 80 ? 'ok' : r.check >= 70 ? 'warn' : 'bad', `✓ ${r.check}%`) : ''} ${b.level === 'advanced' ? '<span class="tag at">⬆ advanced</span>' : ''}</h3>
+        ${b.title ? `<p><b>${esc(b.title)}</b>${b.focus ? ' — ' + esc(b.focus) : ''}</p>` : ''}${b.lesson?.theme ? `<p><b>${esc(b.lesson.theme)}</b> — ${esc(b.lesson.grammar)}</p>` : ''}
+        ${b.hook ? `<p class="small">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p class="small">🌍 ${esc(b.world)}</p>` : ''}
+        ${b.repair?.length ? `<p class="small">🧩 ${L(['Warm-up repair', 'Réparation en échauffement'])}: ${b.repair.map((x) => esc(x.skill)).join(', ')}</p>` : ''}${b.reteach ? `<p class="small">🔁 ${L(['Reteach in a new way', 'Réexpliqué autrement'])}: ${esc(b.format)}</p>` : ''}
+        <p class="parts">${(b.parts || []).map((p) => `<span>${esc(t(p.part))} ${p.minutes}′</span>`).join('')}${b.breakAfter ? `<span>☕ ${L(['break after', 'pause après'])} ${b.breakAfter}′</span>` : ''}</p>
+        <a class="btn sm" href="#/block/${b.subject}">${r?.check != null ? L(['Open', 'Ouvrir']) : t('start')}</a></div>`;
+    }
+    const stretches = plan.blocks.filter((b) => b.stretch);
+    body += `<div class="card c"><h3>🏔 ${t('challenge')}</h3><div class="opts">${stretches.map((b, i) => `<label class="opt"><input type="radio" name="ch" value="${i}" ${d.challenge?.subject === b.subject ? 'checked' : ''}> <span><b>${esc(subjName(b.subject))}</b>: ${esc(b.stretch)}</span></label>`).join('')}</div>
+      <textarea id="chw" placeholder="${L(['Your work…', 'Ton travail…'])}">${esc(d.challenge?.text || '')}</textarea><button class="btn" id="chs">${t('save')}</button></div>`;
+    if (plan.cadence) body += `<div class="notice">📅 ${plan.cadence.map(esc).join(' · ')}</div>`;
+  }
+  body += progressCard();
+  app.innerHTML = body;
+  $$('input[name=fmt]').forEach((x) => x.onchange = async () => { d.choiceMade = x.value; R.adapt[plan.choice.subject].format = x.value; R.adaptLog.push({ date: today(), rule: 'CHOICE', subject: plan.choice.subject, from: '', to: x.value, reason: 'student chose the format' }); await save(); });
+  if ($('#chs')) $('#chs').onclick = async () => {
+    const i = $('input[name=ch]:checked')?.value; if (i === undefined) return;
+    const b = stretches[i]; d.challenge = { subject: b.subject, prompt: b.stretch, text: $('#chw').value };
+    if (d.challenge.text.trim()) upsertWork({ id: `stretch-${today()}`, kind: 'stretch', category: 'daily', subject: b.subject, title: b.stretch, text: d.challenge.text, date: today() });
+    await save(); $('#chs').textContent = '✓';
+  };
+}
+function upsertWork(w) { S.rec.work ||= []; const i = S.rec.work.findIndex((x) => x.id === w.id); if (i >= 0) S.rec.work[i] = { ...S.rec.work[i], ...w }; else S.rec.work.push(w); }
+function progressCard() {
+  const rows = ['math', 'english', 'science', 'world', 'finance', 'ai'].map((s) => {
+    const sk = S.C.skillmap.grade8[s]; const n = sk.filter((x) => ['proficient', 'mastered'].includes(S.rec.mastery[x.id]?.level)).length;
+    return `<tr><td>${esc(subjName(s === 'ai' ? 'studio' : s))}</td><td style="width:50%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>`;
+  }).join('');
+  return `<div class="card"><h3>📈 ${t('progress')} (${L(['8th-grade skills', 'compétences de 4e', 'konpetans 8yèm ane'])})</h3><table>${rows}</table></div>`;
+}
+function week1(plan) {
+  const B = S.rec.baseline, secs = S.C.tests.sections;
+  const done = (id) => B.sections?.[id]?.submittedAt;
+  const map = { 'baseline:math': ['math'], 'baseline:english': ['english'], 'baseline:science': ['science'], 'baseline:world': ['world'], 'baseline:french': ['french'], 'baseline:spanish': ['spanish'], 'baseline:digital': ['digital'] };
+  let h = `<div class="notice">${L(['Week 1: we find out what you already know (a challenge, not a punishment) and get to know you. No scores until the whole test is done.', 'Semaine 1 : on découvre ce que tu sais déjà (un défi, pas une punition). Pas de note avant la fin.'])}</div><div class="grid">`;
+  const allSecs = secs.map((s) => s.id);
+  for (const b of plan.week1) {
+    if (map[b]) for (const id of map[b]) { const s = secs.find((x) => x.id === id); if (!s) continue; const skip = (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track); h += `<div class="card c"><h3>📝 ${esc(s.title)}</h3><p class="mut small">~${s.minutes} ${t('minutes')}${skip ? ' · ' + L(['optional (not chosen at onboarding)', 'facultatif']) : ''}</p>${done(id) ? tag('ok', '✓') : `<a class="btn red" href="#/test/${id}">${t('start')}</a>`}</div>`; }
+    else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === plan.day)) h += `<div class="card c"><h3>🔎 ${esc(L(a.title))}</h3><p class="mut small">${esc(L(a.why))}</p>${S.rec.discovery[a.id]?.done ? tag('ok', '✓') : `<a class="btn" href="#/discover/${a.id}">${t('start')}</a>`}</div>`;
+    else if (b === 'baseline:followups+stretch') {
+      const ready = allSecs.every((id) => done(id) || (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track));
+      h += `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires'])}</h3>${ready ? (B.extra?.length ? B.extra.map((x) => `<a class="btn sm" href="#/test/${x}">${esc(x)}</a>`).join('') + (B.extraDone ? tag('ok', '✓') : '') : `<p class="mut">${L(['Nothing extra needed.', 'Rien de plus à faire.'])}</p>`) : `<p class="mut">${L(['After all test days.', 'Après tous les tests.'])}</p>`}</div>`;
+    } else if (b === 'movement') h += `<div class="card"><h3>🏃 ${subjName('movement')}</h3><p class="small">20 ${t('minutes')}: ${L(['walk, dance or bodyweight circuit — your choice', 'marche, danse ou circuit — à toi de choisir'])}</p></div>`;
+    else if (b === 'studio:p1') h += `<div class="card"><h3>🎬 ${t('studio')}</h3><a href="#/studio">${L(['Meet the studio', 'Découvre le studio'])}</a></div>`;
+    else if (b === 'tool:flashcards-setup') h += `<div class="card"><h3>🃏 ${L(['Build your flashcard app', 'Construis ton appli de cartes'])}</h3><a href="tools/flashcards/GUIDE.md" target="_blank" rel="noopener">${L(['Guide', 'Guide'])}</a> · <a href="tools/flashcards/starter.html" target="_blank" rel="noopener">Starter</a></div>`;
+    else if (b === 'checkin') h += `<div class="card"><h3>👪 ${L(['Friday check-in with your parent', 'Point du vendredi avec ton parent'])}</h3></div>`;
+  }
+  if (plan.repair?.length) h += `<div class="card">🧩 ${L(['Warm-up repair', 'Réparation'])}: ${plan.repair.map((x) => esc(x.skill)).join(', ')}</div>`;
+  return h + '</div>';
+}
+
+// ---------- Module 1: baseline test runner ----------
+function sectionItems(id) {
+  const T = S.C.tests; const sec = T.sections.find((s) => s.id === id);
+  if (sec) return { title: sec.title, note: sec.note, items: sec.items };
+  if (T.followups[id]) return { title: L(['Follow-up check', 'Vérification']) + ' ' + id, note: L(['A short check to see where to start.', 'Un petit test pour savoir où commencer.']), items: T.followups[id] };
+  const m = /^stretch-(\w+)$/.exec(id); if (m && T.stretch[m[1]]) return { title: L(['Stretch: 8th-grade questions', 'Défi : questions de 4e']) + ' · ' + m[1], note: L(['Only because you did so well. Try your best — blanks are fine.', 'Parce que tu as très bien réussi. Les blancs sont permis.']), items: T.stretch[m[1]] };
+  return null;
+}
+async function test(id) {
+  const B = S.rec.baseline; B.responses ||= {}; B.sections ||= {}; B.audio ||= {};
+  const sec = sectionItems(id); if (!sec) throw new Error('unknown test section');
+  const meta = (B.sections[id] ||= { startedAt: new Date().toISOString() }); await save();
+  if (meta.submittedAt) { app.innerHTML = `<div class="card">${tag('ok', '✓')} ${t('testDone')}</div><a class="btn" href="#/student">${t('back')}</a>`; return; }
+  const P = S.C.tests.passages;
+  let i = meta.pos || 0;
+  if (!(await captureGate())) return;
+  watchFocus('test:' + id);
+  const draw = () => {
+    const it = sec.items[i], v = B.responses[it.id];
+    let input = '';
+    if (it.type === 'mc') input = `<div class="opts">${it.o.map((o, k) => `<label class="opt ${String(k) === v ? 'sel' : ''}"><input type="radio" name="a" value="${k}" ${String(k) === v ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>`;
+    else if (it.type === 'num') input = `<input id="a" type="text" inputmode="decimal" value="${esc(v || '')}" placeholder="${L(['number or fraction', 'nombre ou fraction'])}" style="max-width:240px">`;
+    else if (it.type === 'typing') input = typingUI(it);
+    else if (it.type === 'speak') input = `<p><button class="btn" id="rec">🎙 ${L(['Record', 'Enregistrer'])}</button><button class="btn ghost" id="stop" disabled>■</button></p>${B.audio[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : ''}`;
+    else input = `${it.timed ? `<p class="notice" id="timer"></p>` : ''}<textarea id="a">${esc(typeof v === 'string' ? v : '')}</textarea>`;
+    app.innerHTML = `<div class="card"><p class="mut small">${esc(sec.title)} · ${i + 1}/${sec.items.length} ${it.calc ? '· 🧮 ' + L(['calculator allowed', 'calculatrice permise']) : '· ' + L(['no calculator', 'sans calculatrice'])}</p>${bar((i / sec.items.length) * 100)}
+      ${i === 0 && sec.note ? `<p class="notice">${esc(sec.note)}</p>` + watchNotice() : ''}
+      ${it.passage ? `<details ${['L1', 'L2', 'I1', 'I2', 'WSRC'].includes(it.passage) || true ? 'open' : ''}><summary>${esc(P[it.passage].title)}</summary><div class="passage">${esc(P[it.passage].text)}</div></details>` : ''}
+      ${it.tts ? `<p><button class="btn" id="tts">▶ ${L(['Listen', 'Écouter'])}</button></p>` : ''}
+      <p class="q">${esc(it.q)}</p>${input}<div id="msg"></div>
+      <p><button class="btn ghost" id="pv" ${i ? '' : 'disabled'}>${t('back')}</button><button class="btn" id="nx">${i < sec.items.length - 1 ? t('next') : L(['Review & finish', 'Vérifier et terminer'])}</button></p></div>`;
+    $$('.opt input').forEach((x) => x.onchange = () => $$('.opt').forEach((o) => o.classList.toggle('sel', $('input', o).checked)));
+    if (it.tts) { let plays = 0; $('#tts').onclick = () => { if (plays++ < 2) speak(it.tts[0], it.tts[1]); if (plays >= 2) $('#tts').disabled = true; }; }
+    if (it.type === 'speak') recorder(it, draw);
+    if (it.type === 'typing') typingBind(it);
+    if (it.timed) essayTimer(it, meta);
+    const store_ = async () => {
+      if (it.type === 'mc') { const c = $('.opt input:checked'); if (c) B.responses[it.id] = c.value; }
+      else if (it.type === 'num' || ['text', 'essay', 'task'].includes(it.type)) { const a = $('#a'); if (a && !a.readOnly) B.responses[it.id] = a.value; else if (a) B.responses[it.id] = a.value; }
+      meta.pos = i; await save();
+    };
+    $('#pv').onclick = async () => { await store_(); i--; draw(); };
+    $('#nx').onclick = async () => { await store_(); if (i < sec.items.length - 1) { i++; draw(); } else review(); };
+  };
+  const review = () => {
+    const blanks = sec.items.filter((it) => isBlank(B.responses[it.id]) && !B.audio[it.id]).length;
+    app.innerHTML = `<div class="card"><h2>${esc(sec.title)}</h2>${blanks ? `<p class="notice">${blanks} ${t('blankWarn')}</p>` : ''}
+      <button class="btn ghost" id="bk">${t('back')}</button><button class="btn red" id="fin">${t('finish')}</button></div>`;
+    $('#bk').onclick = () => { i = sec.items.length - 1; draw(); };
+    $('#fin').onclick = async () => {
+      meta.submittedAt = new Date().toISOString();
+      try { logTime(S.rec, { date: today(), subject: sectionSubject(id), startedAt: meta.startedAt, endedAt: meta.submittedAt }); } catch { /* implausible (e.g. >8h across days): not logged, flagged */ S.rec.flags.push({ date: today(), kind: 'time', msg: `Test section ${id}: duration not logged (spanned days or > 8 h).` }); }
+      await afterSection(); await save(); go('#/student');
+    };
+  };
+  draw();
+}
+
+// Screen sharing while learning: asked once, stays on across all learning pages until logout.
+// The parent can turn the requirement off in Settings. Phones/tablets cannot share a screen from a web page.
+async function captureGate() {
+  if (S.session?.role !== 'student' || S.rec.parent.captureRequired === false || SW.active) return true;
+  const log = async (event) => { (S.rec.focusLog ||= []).push({ date: today(), at: new Date().toISOString(), seconds: 0, where: location.hash.slice(2), event }); await save(); };
+  if (!captureSupported()) {
+    if (S.rec.captureNoteDate !== today()) { S.rec.captureNoteDate = today(); await log('screen capture not possible on this device (phone/tablet browser)'); }
+    return true;
+  }
+  SW.onEnded = async () => { await log('screen sharing stopped'); route(); };
+  return new Promise((resolve) => {
+    const draw = (msg) => {
+      app.innerHTML = `<div class="card"><h2>🖥 ${L(['Before you start: share your screen', 'Avant de commencer : partage ton écran', 'Anvan ou kòmanse : pataje ekran ou'])}</h2>
+        <p>${L(['While you learn here, this page can see your whole screen. If you leave your learning (another tab or app), pictures of your screen are taken every few seconds until you come back. Only your parent can see them, and they are deleted after 30 days.', 'Pendant que tu apprends ici, cette page voit tout ton écran. Si tu quittes ton travail (autre onglet ou appli), des photos de ton écran sont prises toutes les quelques secondes jusqu\'à ton retour. Seul ton parent peut les voir ; elles sont effacées après 30 jours.', 'Pandan w ap aprann isit la, paj sa a ka wè tout ekran ou. Si ou kite travay ou (yon lòt onglè oswa yon lòt aplikasyon), y ap pran foto ekran ou chak kèk segonn jiskaske ou tounen. Se paran ou sèlman ki ka wè yo, epi y ap efase apre 30 jou.'])}</p>
+        <p class="notice">${L(['Close private messages and anything you don\'t want seen first. In the browser window, choose "Entire screen". Sharing stays on until you log out.', 'Ferme d\'abord tes messages privés. Dans la fenêtre du navigateur, choisis « Écran entier ». Le partage reste actif jusqu\'à la déconnexion.', 'Fèmen mesaj prive ou yo anvan. Nan fenèt navigatè a, chwazi « Tout ekran an ». Pataj la rete aktif jiskaske ou dekonekte.'])}</p>
+        ${msg ? err(msg) : ''}<button class="btn red" id="share">${L(['Share my screen and start', 'Partager mon écran et commencer', 'Pataje ekran mwen epi kòmanse'])}</button> <a class="btn ghost" href="#/student">${t('back')}</a></div>`;
+      $('#share').onclick = async () => {
+        const r = await SW.start();
+        if (r.ok) { await log('screen sharing started'); resolve(true); return; }
+        if (r.reason === 'declined') { await log('student declined screen sharing'); draw(L(['Sharing was not allowed. Learning pages need screen sharing — talk to your parent if there is a problem.', 'Partage refusé. Les pages d\'apprentissage demandent le partage d\'écran — parle à ton parent en cas de problème.', 'Ou pa t pèmèt pataj la. Paj aprantisaj yo bezwen pataj ekran — pale ak paran ou si gen yon pwoblèm.'])); }
+        else if (r.reason === 'not-entire-screen') draw(L(['Please choose "Entire screen", not a window or a tab.', 'Choisis « Écran entier », pas une fenêtre ni un onglet.', 'Tanpri chwazi « Tout ekran an », pa yon fenèt ni yon onglè.']));
+        else draw(r.detail || 'error');
+      };
+    };
+    draw();
+  });
+}
+
+const sectionSubject = (id) => (S.C.tests.sections.find((s) => s.id === id)?.subject) || (id.startsWith('stretch-') ? id.slice(8) : 'baseline');
+async function afterSection() {
+  const B = S.rec.baseline, L_ = S.rec.settings.languages, need = S.C.tests.sections.filter((s) => !((s.id === 'french' && !L_.french.track) || (s.id === 'spanish' && !L_.spanish.track)));
+  if (!need.every((s) => B.sections[s.id]?.submittedAt)) return;
+  // all main sections done: compute which follow-ups / stretch sections to offer (scores stay hidden from the student)
+  const r = await scoreBaseline(S.C.tests, B.responses, B.rubrics || {}, S.C.skillmap, S.C.idx);
+  const extra = Object.keys(r.followupNeed);
+  for (const [subj, s] of Object.entries(r.subjects)) if (s.summary.stretchEligible && S.C.tests.stretch[subj]) extra.push('stretch-' + subj);
+  B.extra = extra; B.mainDoneAt ||= new Date().toISOString();
+  B.extraDone = extra.every((x) => B.sections[x]?.submittedAt);
+  B.done = B.extraDone;
+}
+function typingUI(it) { return `<div class="passage" id="tp">${esc(S.C.tests.typingPassage)}</div><p class="mut small">${L(['Timer starts at your first key. 60 seconds.', 'Le chrono démarre à la première touche. 60 secondes.'])}</p><textarea id="ty" autocomplete="off" spellcheck="false"></textarea><p id="tr"></p>`; }
+function typingBind(it) {
+  const ta = $('#ty'), target = S.C.tests.typingPassage; let t0 = null, timer;
+  const prev = S.rec.baseline.responses[it.id]; if (prev?.wpm) { ta.disabled = true; $('#tr').textContent = `✓ ${L(['Recorded', 'Enregistré'])}`; return; }
+  ta.addEventListener('input', () => {
+    if (!t0) { t0 = Date.now(); timer = setTimeout(async () => {
+      ta.disabled = true; const typed = ta.value; let ok = 0; for (let k = 0; k < typed.length; k++) if (typed[k] === target[k]) ok++;
+      const res = { wpm: Math.round(ok / 5), acc: typed.length ? Math.round((ok / typed.length) * 100) : 0, measuredAt: new Date().toISOString() };
+      if (typed.length) { S.rec.baseline.responses[it.id] = res; await save(); }
+      $('#tr').textContent = `✓ ${L(['Recorded', 'Enregistré'])}`;
+    }, 60000); }
+  });
+}
+function recorder(it, redraw) {
+  if (!navigator.mediaDevices?.getUserMedia) { $('#rec').disabled = true; $('#msg').innerHTML = err(L(['Recording not available here — the parent can mark this item for a live speaking check.', 'Enregistrement indisponible ici.'])); return; }
+  let mr, chunks = [];
+  $('#rec').onclick = async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mr = new MediaRecorder(stream); chunks = [];
+    mr.ondataavailable = (e) => chunks.push(e.data);
+    mr.onstop = () => { stream.getTracks().forEach((x) => x.stop()); const fr = new FileReader(); fr.onload = async () => { S.rec.baseline.audio[it.id] = fr.result; S.rec.baseline.responses[it.id] = { audio: true }; await save(); redraw(); }; fr.readAsDataURL(new Blob(chunks, { type: mr.mimeType })); };
+    mr.start(); $('#rec').disabled = true; $('#stop').disabled = false; setTimeout(() => mr.state === 'recording' && mr.stop(), 120000);
+  };
+  $('#stop').onclick = () => mr?.state === 'recording' && mr.stop();
+}
+function essayTimer(it, meta) {
+  meta.timers ||= {}; meta.timers[it.id] ||= Date.now(); save();
+  const end = meta.timers[it.id] + it.timed * 60000, ta = $('#a');
+  const tick = () => { const left = end - Date.now(); if (!$('#timer')) return; if (left <= 0) { $('#timer').textContent = L(['Time is up — your essay is saved.', 'Temps écoulé — ton texte est enregistré.']); ta.readOnly = true; S.rec.baseline.responses[it.id] = ta.value; save(); return; } $('#timer').textContent = `⏱ ${Math.floor(left / 60000)}:${String(Math.floor((left % 60000) / 1000)).padStart(2, '0')}`; setTimeout(tick, 1000); };
+  tick();
+}
+
+// ---------- Module 0: discovery activities ----------
+const pick = (en, fr, ht) => (lang() === 'fr' ? fr : lang() === 'ht' ? ht ?? fr : en);
+async function discover(id) {
+  const a = S.C.discovery.activities.find((x) => x.id === id); if (!a) throw new Error('unknown activity');
+  if (!(await captureGate())) return;
+  watchFocus('discover:' + id);
+  const D = (S.rec.discovery[id] ||= {}); const started = Date.now();
+  let h = `<div class="card"><h2>${esc(L(a.title))}</h2><p class="notice">${esc(L(a.why))}</p>`;
+  const scaleItems = (items, key) => items.map((it, k) => `<p>${esc(pick(it[2], it[3], it[4]))}</p>${scale(`${key}:${k}`, D[key]?.[k], 5)}`).join('');
+  if (id === 'interview') h += a.prompts.map(([k, en, fr, ht]) => `<label for="i-${k}">${esc(pick(en, fr, ht))}</label><textarea id="i-${k}" data-k="${k}" style="min-height:70px">${esc(D.answers?.[k] || '')}</textarea>`).join('');
+  if (id === 'interests') {
+    h += `<h3>${L(['Rate each topic (1 = not for me, 5 = love it)', 'Note chaque sujet (1 = pas pour moi, 5 = j\'adore)'])}</h3>` + Object.entries(S.C.hooks.interests).map(([k, v]) => `<p>${esc(v.label)}</p>${scale('rate:' + k, D.ratings?.[k], 5)}`).join('');
+    h += `<h3>${L(['How much would you like to…', 'Aimerais-tu…'])}</h3>` + a.riasec.map((it, k) => `<p>${esc(pick(it[1], it[2], it[3]))}</p>${scale('riasec:' + k, D.riasec?.[k], 5)}`).join('') + `<p class="mut small">${esc(L(a.riasecNote))}</p>`;
+  }
+  if (id === 'strengths') h += `<p>${esc(L(a.via.note))} <a href="${a.via.url}" target="_blank" rel="noopener">viacharacter.org</a></p><div class="opts">${a.via.list.map((s) => `<label class="opt"><input type="checkbox" value="${esc(s)}" ${(D.top5 || []).includes(s) ? 'checked' : ''}> ${esc(s)}</label>`).join('')}</div>`;
+  if (id === 'motivation' || id === 'habits' || id === 'wellbeing') h += scaleItems(a.items, 'answers');
+  if (id === 'habits') h += `<label>${esc(L(a.focusMinutes.q))}</label><select id="fm"><option value=""></option>${a.focusMinutes.opts.map((m) => `<option ${D.focusMinutes === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
+  if (id === 'wellbeing') h += `<label>${esc(L(a.sleep.q))}</label><select id="sl"><option value=""></option>${a.sleep.opts.map((m) => `<option ${D.sleep === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
+  if (id === 'mindset') {
+    h += scaleItems(a.items, 'answers') + `<label>${esc(L(a.talk))}</label><textarea id="talk" style="min-height:60px">${esc(D.talk || '')}</textarea>`;
+    h += a.subjects.map((s) => `<h3>${esc(subjName(s))}</h3>` + a.ev.map(([k, en, fr, ht]) => `<p>${esc(pick(en, fr, ht).replace('{s}', subjName(s)))}</p>${scale(`ev:${s}:${k}`, D.ev?.[s]?.[k], 5)}`).join('')).join('');
+  }
+  if (id === 'choice') h += `<div class="opts">${a.tasks.map(([k, en, fr, den, dfr, ht, dht]) => `<div class="opt" style="display:block"><b>${esc(pick(en, fr, ht))}</b> — ${esc(pick(den, dfr, dht))}<br><button class="btn sm" data-task="${k}">${(D.running === k) ? '⏹ ' + L(['Stop timer', 'Arrêter']) : '▶ ' + L(['Start', 'Commencer'])}</button> ${(D.done || []).filter((x) => x.id === k).map((x) => `<span class="tag ok">${x.minutes}′ · ${x.rating}/5</span>`).join('')}</div>`).join('')}</div><div id="rate"></div>`;
+  h += `<p><button class="btn red" id="sv">${t('done')}</button></p></div>`;
+  app.innerHTML = h;
+  bindScales(app, (name, v) => {
+    const [kind, a1, a2] = name.split(':');
+    if (kind === 'rate') (D.ratings ||= {})[a1] = v; else if (kind === 'riasec') (D.riasec ||= [])[+a1] = v;
+    else if (kind === 'answers') (D.answers ||= [])[+a1] = v; else if (kind === 'ev') ((D.ev ||= {})[a1] ||= {})[a2] = v;
+  });
+  $$('[data-task]').forEach((b) => b.onclick = async () => {
+    const k = b.dataset.task;
+    if (D.running === k) {
+      const minutes = Math.round((Date.now() - D.runStart) / 60000); D.running = null;
+      $('#rate').innerHTML = `<div class="card"><p>${L(['How much did you enjoy it?', 'Tu as aimé ?'])}</p>${scale('task', null, 5)}</div>`;
+      bindScales($('#rate'), async (_, v) => { (D.done ||= []).push({ id: k, minutes, rating: v, at: new Date().toISOString() }); await save(); discover(id); });
+    } else { D.running = k; D.runStart = Date.now(); await save(); discover(id); }
+  });
+  $('#sv').onclick = async () => {
+    if (id === 'interview') { D.answers = {}; $$('textarea[data-k]').forEach((x) => (D.answers[x.dataset.k] = x.value.trim())); }
+    if (id === 'strengths') { const c = $$('.opt input:checked').map((x) => x.value); if (c.length && c.length !== 5) return alert(L(['Choose exactly 5 (or none for now).', 'Choisis exactement 5.'])); D.top5 = c; }
+    if (id === 'habits') D.focusMinutes = Number($('#fm').value) || null;
+    if (id === 'wellbeing') D.sleep = Number($('#sl').value) || null;
+    if (id === 'mindset') D.talk = $('#talk').value;
+    D.done = id === 'choice' ? D.done : true; if (id === 'choice') D.finished = true;
+    S.rec.discovery[id] = D; S.rec.discovery[id].done = true;
+    const mins = Math.round((Date.now() - started) / 60000); if (mins >= 1) try { logTime(S.rec, { date: today(), subject: 'profile', startedAt: new Date(started).toISOString(), endedAt: new Date().toISOString() }); } catch {}
+    rebuildProfile(); await save(); go('#/student');
+  };
+}
+function rebuildProfile() {
+  const d = { ...S.rec.discovery, _settings: S.rec.settings, _v: S.rec.profile?.version || 0, choice: S.rec.discovery.choice, observed: S.rec.observed };
+  S.rec.profile = buildProfile(d, S.C.discovery, S.C.hooks, S.rec.baseline.report);
+}
+
+// ---------- a subject block: lesson, practice, stretch, mastery check ----------
+function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, [opts], idx]; language checks: [q, [opts], idx]
+  if (p[0] === 'num') return { id: k, type: 'num', q: p[1], a: p[2] };
+  if (p[0] === 'mc') return { id: k, type: 'mc', q: p[1], o: p[2], a: p[3] };
+  if (Array.isArray(p[1]) && typeof p[2] === 'number') return { id: k, type: 'mc', q: p[0], o: p[1], a: p[2], why: p[3] };
+  return null;
+}
+async function block(subject) {
+  const d = dayRec(), plan = d.plan || buildPlan(S.rec, S.C.cur, today()), b = plan.blocks?.find((x) => x.subject === subject);
+  if (!b) return go('#/student');
+  const res = (d.results[subject] ||= { topic: b.title || b.lesson?.theme || subject });
+  if (!(await captureGate())) return;
+  res.startedAt ||= new Date().toISOString(); await save(); watchFocus('block:' + subject);
+  const W = S.C.cur.weeks.find((w) => w.week === plan.week);
+  const src = W?.[subject === 'studio' ? 'ai' : subject];
+  let pool = [], lessonsHtml = '';
+  if (subject === 'french' || subject === 'spanish') {
+    const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === plan.week);
+    if (Ls) { pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)); lessonsHtml = `<div class="card"><h3>${esc(Ls.theme)}</h3><p><b>${L(['Grammar', 'Grammaire'])}:</b> ${esc(Ls.grammar)}</p><p><b>${L(['Words', 'Mots'])}:</b> ${Ls.vocab.map(esc).join(' · ')}</p>${Ls.listen ? `<p>🎧 ${esc(Ls.listen)}</p>` : ''}<p>🗣 ${esc(Ls.speak)}</p>${Ls.write ? `<p>✍️ ${esc(Ls.write)}</p>` : ''}<p class="small">${L(['Add the words to your flashcard app.', 'Ajoute les mots à ton appli de cartes.'])}</p></div>`; }
+    else if (b.lesson?.ref) lessonsHtml = await unitHtml(b.lesson.ref, b);
+  } else if (b.core) {
+    for (const ref of b.core) if (ref.startsWith('learn:')) lessonsHtml += await unitHtml(ref, b);
+    if (src?.practice) pool = src.practice.map((p, k) => normItem(p, `${subject}-w${plan.week}-p${k}`));
+    const u = b.core.find((r) => r.startsWith('learn:')); const unit = u && await learnUnit(u);
+    if (unit) pool = pool.concat(unit.quiz.map((q, k) => ({ id: `${u}-q${k}`, type: 'mc', q: q[0], o: q[1], a: q[2], why: q[3] })));
+  }
+  pool = pool.filter(Boolean); lastPool = pool;
+  // 5 check items rotating through the pool by day; the rest are practice
+  const start = ((plan.day - 1) * 3) % Math.max(1, pool.length), check = Array.from({ length: Math.min(5, pool.length) }, (_, k) => pool[(start + k) % pool.length]);
+  const practice = pool.filter((x) => !check.includes(x)).slice(0, 6);
+  let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
+    ${b.hook ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
+    ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
+    ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root === 'grade 6' ? ` <span class="tag warn">${L(['starts at grade 6', 'commence en 6e'])}</span>` : ''}</p>`).join('')}</div>` : ''}
+    ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p></div>` : ''}
+    ${watchNotice()}${lessonsHtml}${aiLessonSlot(b)}`;
+  if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
+  if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}</div>`;
+  if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= 80 ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
+  else h += `<button class="btn red" id="fin">${t('finish')}</button>`;
+  app.innerHTML = h;
+  bindPractice();
+  if ($('#ckgo')) $('#ckgo').onclick = async () => {
+    let right = 0, answered = 0;
+    for (const it of check) { const v = answerOf(it, 'c'); if (!isBlank(v)) { answered++; if (isRight(it, v)) right++; } }
+    if (answered < check.length && !confirm(L([`${check.length - answered} blank — submit anyway? Blanks count as not correct for today's check.`, `${check.length - answered} vide(s) — envoyer quand même ?`]))) return;
+    res.check = Math.round((right / check.length) * 100); res.items = check.map((x) => x.id); res.endedAt = new Date().toISOString();
+    try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {}
+    addGrade(S.rec, { date: today(), subject: gradeSubject(subject), category: plan.day === 5 ? 'test' : 'daily', title: `${plan.day === 5 ? 'Friday review' : 'Mastery check'} W${plan.week}D${plan.day}: ${res.topic}`, score: right, max: check.length, source: { kind: 'check', ref: { date: today(), subject } } });
+    for (const sk of b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`);
+    await save(); block(subject);
+  };
+  if ($('#fin')) $('#fin').onclick = async () => { res.endedAt = new Date().toISOString(); try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {} await save(); go('#/student'); };
+  if ($('#labsave')) $('#labsave').onclick = async () => { upsertWork({ id: `lab-${today()}-${subject}`, kind: 'lab report', category: 'project', subject: gradeSubject(subject), title: b.experiment.title, text: $('#lab').value, date: today() }); await save(); $('#labsave').textContent = '✓'; };
+  if ($('#aigo')) $('#aigo').onclick = () => aiLesson(b);
+}
+const gradeSubject = (s) => (s === 'studio' ? 'ai' : s);
+const skillName = (id) => Object.values(S.C.skillmap.grade7).flat().concat(Object.values(S.C.skillmap.grade8).flat()).find((x) => x.id === id)?.name || id;
+function experimentHtml(x) { return `<div class="card c"><h3>🧪 ${esc(x.title)}</h3><p><b>${esc(x.question)}</b></p><p class="small">${L(['Materials', 'Matériel'])}: ${x.materials.map(esc).join(', ')}</p><p class="notice">⚠️ ${esc(x.safety)}</p><ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><details><summary>${L(['After the experiment: what to expect', 'Après : ce qu\'on attend'])}</summary><p>${esc(x.expected)}</p></details><label for="lab">${L(['Lab report (table, graph description, conclusion, one source of error)', 'Compte rendu'])}</label><textarea id="lab"></textarea><button class="btn" id="labsave">${t('save')}</button></div>`; }
+async function unitHtml(ref, b) {
+  const u = await learnUnit(ref); if (!u) return '';
+  return `<div class="card"><h3>📘 ${esc(u.t)}</h3><p class="mut">${esc(u.s)}</p><div class="small"><b>Goals:</b> ${u.goals.map(esc).join(' · ')}</div><div class="body">${u.body}</div><p class="small">💬 ${esc(u.explain)}</p></div>`;   // first-party lesson HTML from /learn (validated by tools/check.js)
+}
+function itemHtml(it, p) {
+  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}"><p class="q">${esc(it.q)}</p>${it.type === 'mc' ? `<div class="opts">${it.o.map((o, k) => `<label class="opt"><input type="radio" name="${p}-${esc(it.id)}" value="${k}"> ${esc(o)}</label>`).join('')}</div>` : `<input type="text" inputmode="decimal" name="${p}-${esc(it.id)}" style="max-width:220px">`}${p === 'p' ? `<button class="btn sm ghost" data-chk>✓</button><span class="fb"></span>` : ''}</div>`;
+}
+const answerOf = (it, p) => it.type === 'mc' ? $(`input[name="${p}-${CSS.escape(it.id)}"]:checked`)?.value : $(`input[name="${p}-${CSS.escape(it.id)}"]`)?.value;
+const isRight = (it, v) => (it.type === 'mc' ? Number(v) === it.a : canonNum(v) !== null && canonNum(v) === canonNum(it.a));
+function bindPractice() {
+  $$('[data-chk]').forEach((btn) => btn.onclick = () => {
+    const card = btn.closest('[data-item]'), it = { id: card.dataset.item };
+    const inp = $('input:checked', card) || $('input[type=text]', card); const fb = $('.fb', card);
+    const mc = !!$('input[type=radio]', card);
+    const src = practiceLookup[card.dataset.item]; if (!src || !inp?.value) return;
+    const ok = isRight(src, inp.value); fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = ok ? ' ✓' : ` ✗ ${src.why ? '— ' + src.why : ''}`;
+  });
+}
+const practiceLookup = new Proxy({}, { get: (_, id) => lastPool.find((x) => x.id === id) });
+let lastPool = [];
+function aiLessonSlot(b) { const cfg = S.rec.aiCfg; return cfg && cfg.provider !== 'curated' && b.skills8?.length ? `<p><button class="btn ghost sm" id="aigo">✨ ${L(['Extra lesson from AI (checked against the skill map)', 'Leçon IA supplémentaire (vérifiée)'])}</button></p><div id="ai"></div>` : ''; }
+async function aiLesson(b) {
+  const req = { skill: b.skills8[0], skillName: skillName(b.skills8[0]), subject: b.subject, hook: b.hook?.text || '', level: b.level, format: b.format };
+  $('#ai').innerHTML = '<p class="mut">…</p>';
+  try {
+    const les = await generateLesson(S.rec.aiCfg, req); const v = validateLesson(les, req, S.C.skillmap);
+    if (!v.ok) { S.rec.flags.push({ date: today(), kind: 'ai', msg: 'AI lesson rejected: ' + v.errors.join('; ') }); await save(); $('#ai').innerHTML = err(L(['The AI lesson did not pass the checks, so it is not shown.', 'La leçon IA n\'a pas passé les contrôles.'])); return; }
+    $('#ai').innerHTML = `<div class="card"><span class="tag at">AI-generated · checked</span><h3>${esc(les.title)}</h3><p>${esc(les.explain)}</p><div class="ex">${esc(les.example)}</div><p>🏔 ${esc(les.stretch)}</p></div>`;
+  } catch (e) { $('#ai').innerHTML = err(e); }
+}
+
+
+// ---------- a /learn unit on its own (with its quiz as practice) ----------
+async function lesson(ref) {
+  const u = await learnUnit(ref); if (!u) throw new Error('lesson not found: ' + ref);
+  lastPool = u.quiz.map((q, k) => ({ id: `${ref}-q${k}`, type: 'mc', q: q[0], o: q[1], a: q[2], why: q[3] }));
+  if (!(await captureGate())) return;
+  watchFocus('lesson:' + ref);
+  app.innerHTML = `<a href="#/student">← ${t('back')}</a>${watchNotice()}${await unitHtml(ref)}<div class="card"><h3>${t('practice')}</h3>${lastPool.map((it) => itemHtml(it, 'p')).join('')}</div>`;
+  bindPractice();
+}
+
+// ---------- end-of-day feedback ----------
+async function feedback() {
+  const d = dayRec(), plan = d.plan || buildPlan(S.rec, S.C.cur, today());
+  const subs = (plan.blocks || []).map((b) => b.subject).filter((s) => s !== 'movement');
+  const F = d.feedback || { subjects: {} };
+  app.innerHTML = `<div class="card"><h2>${t('feedback')}</h2>${subs.map((s) => `<h3>${esc(subjName(s))}</h3><p class="small">${t('difficulty')}</p>${scale(`d:${s}`, F.subjects[s]?.difficulty)}<p class="small">${t('interest')}</p>${scale(`i:${s}`, F.subjects[s]?.interest)}`).join('')}
+    <label for="cf">${t('confused')}</label><textarea id="cf" style="min-height:60px">${esc(F.confused || '')}</textarea><label for="mo">${t('more')}</label><textarea id="mo" style="min-height:60px">${esc(F.more || '')}</textarea><label for="bo">${t('boring')}</label><textarea id="bo" style="min-height:60px">${esc(F.boring || '')}</textarea>
+    <p><b>${t('feel')}</b></p><div class="emoji">${scale('mood', F.mood, 5, ['😢', '🙁', '😐', '🙂', '😄'])}</div><p><button class="btn red" id="go">${t('submit')}</button></p><div id="msg"></div></div>`;
+  bindScales(app, (n, v) => { const [k, s] = n.split(':'); if (k === 'mood') F.mood = v; else ((F.subjects[s] ||= {})[k === 'd' ? 'difficulty' : 'interest'] = v); });
+  $('#go').onclick = async () => {
+    if (typeof F.mood !== 'number') return ($('#msg').innerHTML = err(L(['Pick how you felt.', 'Choisis comment tu t\'es senti(e).'])));
+    Object.assign(F, { confused: $('#cf').value, more: $('#mo').value, boring: $('#bo').value, at: new Date().toISOString() });
+    const first = !d.feedback; d.feedback = F;
+    const days = S.rec.settings.schedule.days; const n = new Date(today() + 'T12:00:00'); do n.setDate(n.getDate() + 1); while (!days.includes(n.getDay()));
+    const changes = applyDay(S.rec, today(), d.results, F, new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+    if (first) addGrade(S.rec, { date: today(), subject: 'participation', category: 'participation', title: 'Daily feedback', score: 1, max: 1, source: { kind: 'feedback', ref: today() } });
+    await save();
+    app.innerHTML = `<div class="card"><h2>🙏 ${L(['Thanks!', 'Merci !'])}</h2>${changes.length ? `<p>${L(['Tomorrow\'s plan changed:', 'Le plan de demain change :'])}</p><ul>${changes.map((c) => `<li>${esc(subjName(c.subject))}: ${esc(c.reason)}</li>`).join('')}</ul>` : ''}<a class="btn" href="#/student">${t('back')}</a></div>`;
+  };
+}
+
+// ---------- AI Studio ----------
+async function studio() {
+  const St = S.C.studio, tier = S.rec.settings.hardware.tier, board = S.rec.studio.board;
+  const cols = St.board;
+  app.innerHTML = `<a href="#/student">← ${t('back')}</a><h2>🎬 ${t('studio')}</h2>
+   <div class="card"><h3>${L(['Safety rules', 'Règles de sécurité'])}</h3><ul>${St.safety.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+   ${St.phases.map((p) => `<div class="card c"><h3>${L(['Phase', 'Phase'])} ${p.phase}: ${esc(p.title)} <span class="mut small">(${L(['weeks', 'semaines'])} ${esc(p.weeks)})</span></h3><ul>${p.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul><p class="small">${L(['Deliverables', 'À produire'])}: ${p.deliverables.map(esc).join(' · ')}</p></div>`).join('')}
+   <div class="card"><h3>${L(['Your toolkit', 'Tes outils'])} <span class="tag at">${esc(tier)}</span></h3><p class="small mut">${esc(S.rec.settings.hardware.reason)}. ${esc(St.toolkit.note)}</p><table><tr><th>Job</th><th>Tools</th></tr>${St.toolkit.rows.map((r) => `<tr><td>${esc(r.job)}</td><td>${r.tiers.includes(tier) ? esc(r.tools) : `<span class="mut">${esc(r.fallback || L(['not on this hardware yet', 'pas sur ce matériel']))}</span>`}</td></tr>`).join('')}</table></div>
+   <div class="card"><h3>🛠 ${L(['Build your own tools', 'Construis tes outils'])}</h3>${Object.entries(St.tools).map(([k, x]) => `<p><b>${esc(x.title)}</b> (${esc(x.language)}) — <a href="${esc(x.guide)}" target="_blank" rel="noopener">guide</a> · <a href="${esc(x.starter)}" target="_blank" rel="noopener">starter</a></p>`).join('')}</div>
+   <div class="card"><h3>📋 ${L(['Project board', 'Tableau de projet'])}</h3><form id="nw"><input id="ttl" type="text" placeholder="${L(['New video idea…', 'Nouvelle idée…'])}" style="max-width:360px"> <button class="btn sm">+</button></form>
+   <div class="kan">${cols.map((c, ci) => `<div><b class="small">${esc(c)}</b>${board.filter((x) => x.col === ci).map((x) => `<div class="it">${esc(x.title)}${ci < 4 ? ` <button class="btn sm ghost" data-mv="${x.id}">→</button>` : ''}</div>`).join('')}</div>`).join('')}</div>
+   <p class="small mut">${L(['"Parent review" → "Approved" → "Published" can only be moved by your parent.', 'Seul ton parent peut approuver et publier.'])}</p></div>`;
+  $('#nw').onsubmit = async (e) => { e.preventDefault(); const v = $('#ttl').value.trim(); if (!v) return; board.push({ id: 'v' + Date.now(), title: v, col: 0, created: today() }); await save(); studio(); };
+  $$('[data-mv]').forEach((b) => b.onclick = async () => { const x = board.find((y) => y.id === b.dataset.mv); x.col++; if (x.col === 4) S.rec.approvals.push({ kind: 'video', id: x.id, title: x.title, at: new Date().toISOString() }); await save(); studio(); });
+}
+
+// ---------- baseline report (student sees it only after the parent releases it) ----------
+async function report() {
+  const R = S.rec.baseline.report;
+  if (!R || (S.session.role === 'student' && !S.rec.baseline.released)) { app.innerHTML = `<div class="card">${t('testDone')}</div>`; return; }
+  app.innerHTML = `<a href="#/${S.session.role === 'parent' ? 'parent/baseline' : 'student'}">← ${t('back')}</a>` + reportHtml(R, S.session.role === 'parent');
+}
+function reportHtml(R, full) {
+  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
+  for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
+  h += `</table></div><div class="card"><h3>${L(['Skill map', 'Carte des compétences'])}</h3><table>${Object.values(R.skills).map((k) => `<tr><td class="small">${esc(k.skill)}</td><td>${esc(skillName(k.skill))}</td><td>${tag(k.status)}</td><td class="small">${k.typing ? `${k.typing.wpm} wpm · ${k.typing.acc}%` : k.pct ?? ''}${R.roots[k.skill] ? ` · root: ${esc(R.roots[k.skill].startsAt)}` : ''}</td></tr>`).join('')}</table></div>`;
+  if (full) {
+    h += `<div class="card"><h3>${L(['Repair plan (weeks 1–9)', 'Plan de réparation'])}</h3><table><tr><th>Skill</th><th></th><th>${L(['Before', 'Avant'])}</th><th>${L(['Sessions', 'Séances'])}</th></tr>${R.repair.map((r) => `<tr><td>${esc(r.skill)}</td><td>${tag(r.status)}</td><td>${esc(r.beforeLesson || r.note)}</td><td>${r.slots ? r.slots.map((s) => `W${s.week}D${s.day}`).join(', ') : r.sessions}</td></tr>`).join('')}</table></div>`;
+    h += `<div class="card"><h3>${L(['Strengths', 'Points forts'])}</h3><p>${R.strengths.map((s) => esc(skillName(s))).join(' · ') || '—'}</p><h3>${L(['Stretch (8th grade)', 'Défi (4e)'])}</h3><p>${Object.entries(R.stretch).map(([s, x]) => `${esc(subjName(s))}: ${x.taken ? `${x.correct}/${x.total}` : L(['offered, not taken', 'proposé, non fait'])}`).join(' · ') || '—'}</p>${R.flags.length ? `<h3>${L(['Flags', 'Signalements'])}</h3><ul>${R.flags.map((f) => `<li>${esc(f.skill)}: ${esc(f.msg)}</li>`).join('')}</ul>` : ''}</div>`;
+  }
+  return h;
+}
+
+// ---------- parent dashboard ----------
+const PTABS = ['overview', 'baseline', 'profile', 'grades', 'log', 'benchmarks', 'records', 'ledger', 'work', 'exports', 'settings'];
+async function parent(tab = 'overview') {
+  const R = S.rec;
+  const labels = { overview: ['Approvals', 'Approbations', 'Apwobasyon'], baseline: ['Baseline', 'Bilan', 'Bilan depa'], profile: ['Learner Profile', 'Profil', 'Pwofil'], grades: ['Gradebook', 'Notes', 'Nòt'], log: ['Adaptation log', 'Journal', 'Jounal'], benchmarks: ['Benchmarks', 'Repères', 'Referans'], records: ['Attendance & hours', 'Présence & heures', 'Prezans ak èdtan'], ledger: ['Revenue ledger', 'Registre', 'Rejis'], work: ['Work to score', 'À noter', 'Pou bay nòt'], exports: ['Exports', 'Exports', 'Ekspòtasyon'], settings: ['Settings & AI', 'Réglages & IA', 'Paramèt ak IA'] };
+  let h = `<div class="tabs no-print" role="tablist">${PTABS.map((k) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-t="${k}">${esc(L(labels[k]))}</button>`).join('')}</div>`;
+  const wk = Math.max(1, Math.ceil(Math.max(1, schoolDayIndex(R.startDate || today(), today(), R.settings?.schedule.days || [1, 2, 3, 4, 5])) / 5));
+  if (tab === 'overview') {
+    h += `<div class="card"><h2>${esc(S.ident.display || R.num)} · ${esc(R.num)}</h2>${R.parent.linked ? tag('ok', L(['details confirmed', 'détails confirmés'])) : `<p>${L(['Please confirm the details your child entered.', 'Confirmez les informations saisies.'])}</p>`}
+      <table>${R.settings ? Object.entries({ grade: R.settings.grade, age: R.settings.ageRange, country: R.settings.country, 'home languages': R.settings.homeLangs.join(', '), days: R.settings.schedule.days.join(', '), 'hours/day': R.settings.schedule.hoursPerDay, 'best time': R.settings.schedule.bestTime, devices: R.settings.devices.join(', '), internet: R.settings.internet, 'AI tool tier': R.settings.hardware.tier, French: R.settings.languages.french.track ? (R.settings.languages.french.confirmed || R.settings.languages.french.self) : '—', Spanish: R.settings.languages.spanish.track ? (R.settings.languages.spanish.confirmed || R.settings.languages.spanish.self) : '—' }).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') : `<tr><td>${L(['Onboarding not done yet.', 'Pas encore fait.'])}</td></tr>`}</table>
+      <button class="btn" id="conf">${L(['Confirm details', 'Confirmer'])}</button><a class="btn ghost" href="#/onboard">${L(['Change answers (same questions)', 'Modifier (mêmes questions)'])}</a></div>`;
+    h += `<div class="card"><h3>${L(['Approvals waiting', 'En attente'])}</h3>${R.approvals.length ? R.approvals.map((a, k) => `<p>🎬 ${esc(a.title)} <button class="btn sm" data-ap="${k}">${L(['Approve', 'Approuver'])}</button><button class="btn sm ghost" data-rj="${k}">${L(['Send back', 'Renvoyer'])}</button></p>`).join('') : '<p class="mut">—</p>'}</div>`;
+    h += `<div class="card"><h3>${L(['Flags for you', 'Signalements'])}</h3>${R.flags.slice(-10).reverse().map((f) => `<p class="small">${esc(f.date || '')} · ${esc(f.msg)}</p>`).join('') || '<p class="mut">—</p>'}</div>`;
+    h += `<div class="card"><h3>${L(['Weekly check-in prompts', 'Questions du point hebdo'])}</h3><ul>${checkinPrompts(R, wk).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
+  }
+  if (tab === 'baseline') {
+    const B = R.baseline, all = S.C.tests.sections.flatMap((s) => s.items).concat(Object.values(S.C.tests.followups).flat()), rub = all.filter((it) => it.rubric && (!isBlank(B.responses?.[it.id]) || B.audio?.[it.id]));
+    h += `<div class="card"><h2>${L(['Score the written and spoken work', 'Noter les productions'])}</h2><p class="mut">${L(['Use the private answer key (sent to you separately). Leave a criterion empty if you have not scored it yet — it stays "pending", never zero.', 'Utilisez le corrigé privé.'])}</p>
+      ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
+      ${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
+      <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel" ${B.released ? 'disabled' : ''}>${B.released ? '✓ ' + L(['Released', 'Partagé']) : L(['Release to student', 'Montrer à l\'élève'])}</button>` : ''}</div>`;
+    if (B.report) h += reportHtml(B.report, true);
+  }
+  if (tab === 'profile') {
+    const P = R.profile;
+    h += P ? `<div class="card"><h2>${L(['Learner Profile', 'Profil d\'apprentissage'])} <span class="mut small">v${P.version} · ${esc(P.at.slice(0, 10))}</span></h2>${P.missing.length ? `<p class="notice">${L(['Still to complete', 'À compléter'])}: ${P.missing.map(esc).join(', ')}</p>` : ''}
+      <p><b>${L(['Top interests', 'Intérêts'])}:</b> ${P.interests.slice(0, 5).map((i) => `${esc(i.label)} <span class="small mut">(${esc(i.evidence.join('; '))})</span>`).join(' · ')}</p>
+      <p><b>RIASEC:</b> ${esc(P.riasec?.code || '—')} · <b>VIA top 5:</b> ${esc((P.strengths || []).join(', ') || '—')}</p>
+      <p><b>${L(['Weakest need', 'Besoin le plus faible'])}:</b> ${esc(P.weakestNeed?.need || '—')} — ${esc(P.weakestNeed?.strategy || '')}</p>
+      <p><b>${L(['Motivates', 'Motive'])}:</b> ${P.motivators.map(esc).join(' · ') || '—'}<br><b>${L(['Drains', 'Épuise'])}:</b> ${P.drains.map(esc).join(' · ') || '—'}</p>
+      <p><b>Focus:</b> ${P.focus ? `${P.focus.minutes} min (${esc(P.focus.source)})` : '—'} · <b>${L(['Best time', 'Meilleur moment'])}:</b> ${esc(P.bestTime || '—')}</p>
+      <table><tr><th></th><th>${L(['Can I do it?', 'Je peux ?'])}</th><th>${L(['Worth it?', 'Utile ?'])}</th><th>${L(['Baseline %', 'Bilan %'])}</th><th></th></tr>${Object.entries(P.confidence).map(([s, c]) => `<tr><td>${esc(subjName(s))}</td><td>${c.can ?? '—'}</td><td>${c.worth ?? '—'}</td><td>${c.actualPct ?? '—'}</td><td class="small">${esc(c.note || '')}</td></tr>`).join('')}</table>
+      <h3>${L(['Hooks', 'Accroches'])}</h3>${SUBJECT_KEYS.map((s) => `<p class="small"><b>${esc(subjName(s))}:</b> ${P.hooks[s].map((x) => esc(x.text)).join(' · ')}</p>`).join('')}
+      <h3>${L(['Support strategies', 'Stratégies'])}</h3><ul>${P.supports.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>${L(['Notes for you (patterns, never labels)', 'Notes (tendances, jamais d\'étiquettes)'])}</h3>${P.parentNotes.length ? `<ul>${P.parentNotes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="mut">—</p>'}
+      <button class="btn" id="rb">${L(['Rebuild from latest data', 'Mettre à jour'])}</button></div>` : `<div class="card"><p>${L(['The profile appears as discovery activities are completed in week 1.', 'Le profil apparaît pendant la semaine 1.'])}</p></div>`;
+  }
+  if (tab === 'grades') {
+    const subs = ['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance', 'participation'];
+    h += `<div class="card"><h2>${L(['Gradebook', 'Notes'])}</h2><p class="small mut">${L(['Weights (edit):', 'Pondérations :'])} ${CATEGORIES.map((c) => `${c} <input type="number" min="0" max="100" data-w="${c}" value="${R.parent.weights[c]}" style="width:70px">`).join(' ')} <button class="btn sm" id="ws">${t('save')}</button></p>
+      <table><tr><th></th><th>%</th><th></th><th>${L(['By category', 'Par catégorie'])}</th><th></th></tr>${subs.map((s) => { const g = subjectGrade(R, s); return `<tr><td>${esc(subjName(s === 'ai' ? 'studio' : s) || s)}</td><td>${g.pct ?? ''}</td><td>${g.letter}</td><td class="small">${Object.entries(g.categories).map(([c, x]) => `${c}: ${x.pct}% (${x.n})`).join(' · ')}</td><td class="small mut">${esc(g.flag || '')}</td></tr>`; }).join('')}</table>
+      <h3>${L(['All entries', 'Toutes les notes'])}</h3><table><tr><th>Date</th><th></th><th></th><th></th><th>Score</th><th>Source</th></tr>${R.grades.slice().reverse().map((g) => `<tr><td>${esc(g.date)}</td><td>${esc(g.subject)}</td><td>${esc(g.category)}</td><td class="small">${esc(g.title)}</td><td>${g.score}/${g.max}</td><td class="small mut">${esc(g.source.kind)}</td></tr>`).join('')}</table></div>`;
+    h += `<div class="card"><h3>${L(['Mastery by skill', 'Maîtrise par compétence'])}</h3><table>${Object.entries(R.mastery).map(([k, m]) => `<tr><td class="small">${esc(k)}</td><td>${esc(skillName(k))}</td><td>${tag(m.level)}</td><td class="small mut">${m.evidence.length} ${L(['entries', 'preuves'])}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
+  }
+  if (tab === 'log') h += `<div class="card"><h2>${L(['Adaptation log', 'Journal des adaptations'])}</h2><table><tr><th>Date</th><th>Rule</th><th></th><th>${L(['Change', 'Changement'])}</th><th>${L(['Reason', 'Raison'])}</th></tr>${R.adaptLog.slice().reverse().map((c) => `<tr><td>${esc(c.date)}</td><td>${esc(c.rule)}</td><td>${esc(c.subject)}</td><td class="small">${esc(c.from)} → ${esc(c.to)}</td><td class="small">${esc(c.reason)}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
+  if (tab === 'benchmarks') h += `<div class="card"><h2>${L(['World benchmarks', 'Repères internationaux'])}</h2><p class="small mut">${L(['Share of each program\'s 8th-grade skills at proficient or mastered, against the share expected by week', 'Part des compétences acquises vs attendu en semaine'])} ${wk}/36. ${L(['Blank = no evidence yet (never estimated).', 'Vide = pas encore de preuve.'])}</p><table>${benchmarks(R, S.C.skillmap, wk).map((b) => `<tr><td>${esc(b.name)}</td><td>${b.status ? tag(b.status === 'at level' ? 'at' : b.status, b.status) : tag(null)}</td><td class="small">${b.donePct != null ? `${b.donePct}% / ${b.expectedPct}%` : b.level || ''}</td><td class="small">${esc(b.plan)}</td></tr>`).join('')}</table></div>`;
+  if (tab === 'records') {
+    const hrs = hoursBySubject(R), tot = Object.values(hrs).reduce((a, x) => a + x, 0);
+    h += `<div class="card"><h2>${L(['Attendance & hours', 'Présence & heures'])}</h2><p>${L(['School days with logged work', 'Jours avec travail enregistré'])}: <b>${R.attendance.length}</b> · ${L(['Total hours', 'Heures totales'])}: <b>${Math.round(tot * 10) / 10}</b></p><table>${Object.entries(hrs).map(([s, x]) => `<tr><td>${esc(s)}</td><td>${x} h</td></tr>`).join('')}</table>
+      <h3>${L(['Time away from learning pages', 'Temps hors des pages'])}</h3>${(R.focusLog || []).length ? `<table><tr><th>Date</th><th>${L(['Where', 'Où'])}</th><th>${L(['Seconds away', 'Secondes'])}</th></tr>${R.focusLog.slice(-50).reverse().map((f) => `<tr><td class="small">${esc(new Date(f.at).toLocaleString())}</td><td>${esc(f.where)}${f.event ? ' · ' + esc(f.event) : ''}</td><td>${f.event ? '' : f.seconds}${f.captures ? ` · 📷 ${f.captures}` : ''}</td></tr>`).join('')}</table>` : '<p class="mut">—</p>'}
+      <h3>📷 ${L(['Screen captures (taken only while the student was away from learning; deleted after 30 days)', 'Captures d\'écran (seulement quand l\'élève a quitté son travail ; effacées après 30 jours)', 'Kaptir ekran (sèlman lè elèv la te kite travay li ; efase apre 30 jou)'])}</h3><div id="caps" class="grid"><p class="mut">…</p></div>
+      <h3>${L(['Add offline work (parent-attested)', 'Ajouter un travail hors ligne (attesté)'])}</h3><input type="date" id="od" value="${today()}" style="max-width:180px"> <select id="os" style="max-width:180px">${['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance', 'movement'].map((s) => `<option>${s}</option>`).join('')}</select> <input type="number" id="om" placeholder="min" style="max-width:100px"><input type="text" id="odesc" placeholder="${L(['What was done (required)', 'Ce qui a été fait (obligatoire)'])}"><br><button class="btn sm" id="oadd">+</button><div id="msg"></div></div>`;
+  }
+  if (tab === 'ledger') {
+    const tt = ledgerTotals(R);
+    h += `<div class="card"><h2>${L(['AI Studio revenue ledger', 'Registre des revenus'])}</h2><p class="mut small">${L(['Only real, documented money. You are the account holder; every entry needs a payout statement, invoice or receipt number.', 'Seulement de l\'argent réel et documenté.'])}</p>
+      <p>${Object.entries(tt).map(([c, x]) => `<b>${esc(c)}</b>: income ${x.income} · costs ${x.cost} · profit ${x.profit}`).join('<br>') || L(['No entries yet — the ledger stays empty until there is real money.', 'Vide tant qu\'il n\'y a pas d\'argent réel.'])}</p>
+      <table>${R.ledger.map((e) => `<tr><td>${esc(e.date)}</td><td>${esc(e.type)}</td><td>${e.amount} ${esc(e.currency)}</td><td class="small">${esc(e.desc)}</td><td class="small">${esc(e.document)}</td></tr>`).join('')}</table>
+      <input type="date" id="ld" value="${today()}" style="max-width:180px"> <select id="lt" style="max-width:120px"><option>income</option><option>cost</option></select> <input type="number" id="la" step="0.01" placeholder="amount" style="max-width:120px"> <input type="text" id="lc" placeholder="USD / HTD / EUR" style="max-width:120px"><input type="text" id="ldoc" placeholder="${L(['Document (statement/invoice/receipt no.)', 'Pièce justificative'])}"><input type="text" id="lde" placeholder="${L(['Description', 'Description'])}"><br><button class="btn sm" id="ladd">+</button><div id="msg"></div></div>`;
+  }
+  if (tab === 'work') {
+    const W = (R.work || []).filter((w) => !w.scoredBy);
+    h += `<div class="card"><h2>${L(['Work to score', 'Travaux à noter'])}</h2>${W.map((w) => `<div class="card" data-w="${esc(w.id)}"><p class="small mut">${esc(w.date)} · ${esc(w.subject)} · ${esc(w.kind)} → ${esc(w.category)}</p><p><b>${esc(w.title)}</b></p><div class="passage" style="font-family:inherit;font-size:15px">${esc(w.text)}</div><label>Score (0–4)</label><input type="number" min="0" max="4" class="ws" style="max-width:90px"> <button class="btn sm" data-sc>${t('save')}</button></div>`).join('') || '<p class="mut">—</p>'}</div>`;
+  }
+  if (tab === 'exports') {
+    h += `<div class="card"><h2>${L(['Exports', 'Exports'])}</h2><p>
+      <button class="btn" id="x-tr">${L(['Transcript (print → PDF)', 'Relevé (imprimer → PDF)'])}</button><button class="btn" id="x-ap">${L(['Annual progress report', 'Rapport annuel'])}</button><button class="btn" id="x-rc">${L(['Quarterly report card', 'Bulletin trimestriel'])}</button></p><p>
+      <button class="btn ghost" id="x-g">grades.csv</button><button class="btn ghost" id="x-a">attendance.csv</button><button class="btn ghost" id="x-l">ledger.csv</button></p>
+      <h3>${L(['Backup', 'Sauvegarde'])}</h3><p class="small mut">${L(['The backup file is encrypted — it can only be opened with the PIN or parent code. Keep a copy somewhere safe (USB key, family cloud drive). Do this weekly.', 'Fichier chiffré. Faites-le chaque semaine.'])}</p><button class="btn red" id="x-b">${L(['Download encrypted backup', 'Télécharger la sauvegarde'])}</button>
+      <label>${L(['Legal name for transcripts (optional, parent only)', 'Nom légal pour les relevés (facultatif)'])}</label><input type="text" id="legal" value="${esc(S.ident.legal || '')}"> <button class="btn sm" id="lsave">${t('save')}</button></div>
+      <div class="card"><h3>${L(['Annual report: your assessment per subject', 'Rapport annuel : votre appréciation'])}</h3>${['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance'].map((s) => `<label>${esc(subjName(s === 'ai' ? 'studio' : s))}</label><textarea data-nar="${s}" style="min-height:70px">${esc(R.parent.narrative?.[s] || '')}</textarea>`).join('')}<button class="btn" id="nsave">${t('save')}</button></div>`;
+  }
+  if (tab === 'settings') {
+    const cfg = R.aiCfg || { provider: 'curated' };
+    h += `<div class="card"><h2>${L(['New PIN for your child', 'Nouveau PIN'])}</h2><input type="password" id="np" inputmode="numeric" placeholder="6+ digits" style="max-width:200px"> <button class="btn sm" id="nps">${t('save')}</button><div id="msg"></div></div>
+     <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label></div>
+     <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. Only the skill and interest hook are sent — never names or answers. Generated lessons are shown only after they pass the skill-map check.', 'Par défaut : leçons vérifiées seulement.'])}</p>
+     <select id="ap" style="max-width:420px">${Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}" ${cfg.provider === k ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><input type="text" id="au" placeholder="Endpoint URL (OpenAI-compatible)" value="${esc(cfg.url || '')}"><input type="text" id="am" placeholder="Model" value="${esc(cfg.model || '')}"><input type="password" id="ak" placeholder="API key (stored encrypted in this record)" value="${esc(cfg.key || '')}"><br><button class="btn sm" id="asave">${t('save')}</button></div>`;
+  }
+  app.innerHTML = h;
+  $$('[data-t]').forEach((b) => b.onclick = () => go('#/parent/' + b.dataset.t));
+  const on = (id, fn) => $(id) && ($(id).onclick = async () => { try { await fn(); } catch (e) { ($('#msg') || app).insertAdjacentHTML('beforeend', err(e)); } });
+  on('#conf', async () => { R.parent.linked = true; R.parent.confirmedAt = new Date().toISOString(); await save(); parent('overview'); });
+  $$('[data-ap]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.ap, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 5; await save(); parent('overview'); });
+  $$('[data-rj]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.rj, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 3; await save(); parent('overview'); });
+  on('#comp', async () => {
+    const B = R.baseline; B.rubrics ||= {};
+    $$('[data-rub]').forEach((c) => { const id = c.dataset.rub, o = {}; $$('input[data-c]', c).forEach((i) => { if (i.value !== '') o[i.dataset.c] = Number(i.value); }); B.rubrics[id] = o; });
+    B.report = await scoreBaseline(S.C.tests, B.responses || {}, B.rubrics, S.C.skillmap, S.C.idx); B.repair = B.report.repair;
+    for (const k of Object.values(B.report.skills)) if (['mastered', 'shaky', 'gap'].includes(k.status)) addEvidence(R, k.skill, B.mainDoneAt?.slice(0, 10) || today(), k.pct ?? (k.status === 'mastered' ? 85 : k.status === 'shaky' ? 70 : 40), 'baseline');
+    for (const st of Object.values(B.report.stretch)) for (const k of Object.values(st.skills8 || {})) if (k.pct != null) addEvidence(R, k.skill, today(), k.pct, 'baseline stretch');
+    const cefr = (ids) => ids.filter((i) => B.report.skills[i]?.status === 'mastered').length;
+    if (R.settings.languages.french.track && B.sections.french?.submittedAt) R.settings.languages.french.confirmed = cefr(['FR.R1', 'FR.L1', 'FR.G1', 'FR.V1']) >= 3 ? (cefr(['FR.R2', 'FR.L2', 'FR.G2', 'FR.V2']) >= 3 ? 'A2' : 'A1') : 'pre-A1';
+    if (R.settings.languages.spanish.track && B.sections.spanish?.submittedAt) R.settings.languages.spanish.confirmed = cefr(['ES.R1', 'ES.L1', 'ES.G1', 'ES.V1']) >= 3 ? 'A1' : 'pre-A1';
+    rebuildProfile(); await save(); parent('baseline');
+  });
+  on('#rel', async () => { R.baseline.released = true; await save(); parent('baseline'); });
+  on('#rb', async () => { rebuildProfile(); await save(); parent('profile'); });
+  on('#ws', async () => { const w = {}; $$('[data-w]').forEach((i) => (w[i.dataset.w] = Number(i.value))); if (Object.values(w).reduce((a, x) => a + x, 0) !== 100) throw new Error(L(['Weights must add up to 100.', 'Le total doit faire 100.'])); R.parent.weights = w; await save(); parent('grades'); });
+  if ($('#caps')) (async () => {
+    const list = pruneCaptures(await S.store.loadCaptures(S.session));
+    $('#caps').innerHTML = list.length ? list.slice().reverse().map((c) => `<figure class="card" style="margin:0"><img src="${c.img}" alt="screen capture" style="width:100%;border-radius:8px"><figcaption class="small">${esc(new Date(c.at).toLocaleString())} · ${esc(c.where)} <button class="btn sm ghost" data-del="${esc(c.id)}" aria-label="delete">🗑</button></figcaption></figure>`).join('') : '<p class="mut">—</p>';
+    $$('[data-del]').forEach((b) => b.onclick = async () => { await S.store.saveCaptures(S.session, list.filter((c) => c.id !== b.dataset.del)); parent('records'); });
+  })();
+  on('#oadd', async () => { logTime(R, { date: $('#od').value, subject: $('#os').value, minutes: Number($('#om').value), description: $('#odesc').value.trim(), attestedBy: 'parent' }); await save(); parent('records'); });
+  on('#ladd', async () => { addLedger(R, { date: $('#ld').value, type: $('#lt').value, amount: Number($('#la').value), currency: $('#lc').value.trim().toUpperCase(), document: $('#ldoc').value.trim(), desc: $('#lde').value.trim() }, S.session); await save(); parent('ledger'); });
+  $$('[data-sc]').forEach((b) => b.onclick = async () => { const c = b.closest('[data-w]'), w = R.work.find((x) => x.id === c.dataset.w), v = Number($('.ws', c).value); if (!(v >= 0 && v <= 4) || $('.ws', c).value === '') return; w.scoredBy = 'parent'; w.score = v; addGrade(R, { date: w.date, subject: w.subject, category: w.category, title: w.title.slice(0, 80), score: v, max: 4, source: { kind: 'parent-rubric', ref: w.id } }); await save(); parent('work'); });
+  on('#x-g', () => download('grades.csv', gradesCSV(R), 'text/csv')); on('#x-a', () => download('attendance.csv', attendanceCSV(R), 'text/csv')); on('#x-l', () => download('ledger.csv', ledgerCSV(R), 'text/csv'));
+  on('#x-b', async () => download(`desalin-academy-${R.num}-${today()}.json`, JSON.stringify(await S.store.exportBackup(S.session)), 'application/json'));
+  on('#lsave', async () => { S.ident.legal = $('#legal').value.trim() || null; await S.store.saveIdentity(S.session, S.ident); });
+  on('#nsave', async () => { R.parent.narrative ||= {}; $$('[data-nar]').forEach((x) => (R.parent.narrative[x.dataset.nar] = x.value)); await save(); });
+  on('#x-tr', () => printDoc('transcript')); on('#x-ap', () => printDoc('annual')); on('#x-rc', () => printDoc('card'));
+  on('#nps', async () => { await S.store.parentSetPin(S.session, $('#np').value); $('#msg').innerHTML = '<p class="fb ok">✓</p>'; });
+  if ($('#capreq')) $('#capreq').onchange = async () => { R.parent.captureRequired = $('#capreq').checked; await save(); };
+  on('#asave', async () => { R.aiCfg = { provider: $('#ap').value, url: $('#au').value.trim() || undefined, model: $('#am').value.trim() || undefined, key: $('#ak').value || undefined }; await save(); });
+}
+function printDoc(kind) {
+  const R = S.rec, subs = ['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance'], hrs = hoursBySubject(R);
+  const name = esc(S.ident.legal || S.ident.display), nar = R.parent.narrative || {};
+  const rows = subs.map((s) => { const g = subjectGrade(R, s); return `<tr><td>${esc(subjName(s === 'ai' ? 'studio' : s))}</td><td>${g.pct ?? ''}</td><td>${g.letter}</td><td>${hrs[s] ?? ''}</td>${kind === 'annual' ? `<td class="small">${esc(nar[s] || '[parent assessment not written yet]')}</td>` : ''}</tr>`; }).join('');
+  const base = R.baseline.report ? Object.entries(R.baseline.report.subjects).map(([s, x]) => `${esc(subjName(s))}: ${x.summary.pct ?? '—'}%`).join(' · ') : 'not completed';
+  const title = { transcript: 'Academic transcript', annual: 'Annual progress report', card: 'Quarterly report card' }[kind];
+  app.innerHTML = `<div class="card"><button class="btn no-print" id="p">Print / Save as PDF</button><a class="btn ghost no-print" href="#/parent/exports">${t('back')}</a>
+   <h2>Desalin Academy — ${title}</h2><p>Student: <b>${name}</b> · Number: ${esc(R.num)} · Grade: ${esc(R.settings.grade)} · Program start: ${esc(R.startDate || '')} · Generated: ${today()}</p>
+   <p class="small">Grades are weighted (tests ${R.parent.weights.test}%, projects ${R.parent.weights.project}%, daily work ${R.parent.weights.daily}%, participation ${R.parent.weights.participation}%) and computed only from recorded work; blank cells mean no recorded work yet. Hours come from timed sessions and parent-attested entries.</p>
+   <table><tr><th>Subject</th><th>%</th><th>Grade</th><th>Hours</th>${kind === 'annual' ? '<th>Instructor\'s assessment</th>' : ''}</tr>${rows}</table>
+   <p>Days with logged school work: <b>${R.attendance.length}</b> · Total hours: <b>${Math.round(Object.values(hrs).reduce((a, x) => a + x, 0) * 10) / 10}</b></p>
+   <p>Baseline (7th-grade skills, ${esc(R.baseline.report?.at?.slice(0, 10) || '')}): ${base}</p>
+   <h3>8th-grade skills mastered</h3><p class="small">${Object.entries(R.mastery).filter(([k, m]) => m.level === 'mastered' && /^(M8|E8|S8|W8|F8|AI8)/.test(k)).map(([k]) => esc(skillName(k))).join(' · ') || '—'}</p>
+   <h3>Languages (CEFR)</h3><p>French: ${esc(R.settings.languages.french.confirmed || '—')} · Spanish: ${esc(R.settings.languages.spanish.confirmed || '—')}</p>
+   <h3>Benchmarks</h3><p class="small">${benchmarks(R, S.C.skillmap, 36).map((b) => `${esc(b.name)}: ${esc(b.status || 'no evidence yet')}`).join(' · ')}</p>
+   <p class="small" style="margin-top:30px">Parent/guardian signature: ______________________ Date: __________</p></div>`;
+  $('#p').onclick = () => print();
+}
+
+// ---------- admin ----------
+async function admin() {
+  if (!(await S.store.adminExists())) {
+    app.innerHTML = `<form class="card" id="f"><h2>${L(['Create the admin passphrase (this device)', 'Créer la phrase de passe admin'])}</h2>${S.store.remote ? `<label for="tk">${L(['One-time setup token', 'Jeton de configuration (une fois)', 'Jeton konfigirasyon (yon sèl fwa)'])}</label><input type="password" id="tk" autocomplete="off">` : ''}<label for="p">${L(['Passphrase (10+ characters)', 'Phrase de passe (10+ caractères)', 'Fraz sekrè (10 karaktè oswa plis)'])}</label><input type="password" id="p"><button class="btn red">${t('save')}</button><div id="msg"></div></form>`;
+    $('#f').onsubmit = async (e) => { e.preventDefault(); try { await S.store.adminSetup($('#p').value, $('#tk')?.value || ''); S.admin = await S.store.adminLogin($('#p').value); admin(); } catch (x) { $('#msg').innerHTML = err(x); } };
+    return;
+  }
+  if (!S.admin) {
+    app.innerHTML = `<form class="card" id="f"><h2>${t('admin')}</h2><input type="password" id="p" autocomplete="current-password"><button class="btn">${t('login')}</button><div id="msg"></div></form>`;
+    $('#f').onsubmit = async (e) => { e.preventDefault(); try { S.admin = await S.store.adminLogin($('#p').value); header(); admin(); } catch (x) { $('#msg').innerHTML = err(x); } };
+    return;
+  }
+  header(); const list = await S.store.listStudents(S.admin);
+  app.innerHTML = `<div class="card"><h2>${L(['Students', 'Élèves'])}</h2><button class="btn red" id="new">+ ${L(['Create student number', 'Créer un numéro'])}</button><div id="out"></div>
+    <table><tr><th>${t('number')}</th><th>Status</th><th>${L(['Last active', 'Dernière activité'])}</th><th>${t('parent')}</th><th></th></tr>${list.map((s) => `<tr><td>${esc(s.num)}</td><td>${tag(s.status === 'active' ? 'ok' : 'pending', s.status)}</td><td class="small">${esc(s.lastActive?.slice(0, 16).replace('T', ' ') || '—')}</td><td>${s.parentLinked ? '✓' : '—'}</td><td>${s.status === 'active' ? `<button class="btn sm ghost" data-r="${esc(s.num)}">${L(['Reset PIN', 'Réinitialiser PIN'])}</button>` : ''}</td></tr>`).join('')}</table>
+    <p class="small mut">${L(['Admins see numbers and activity only. Learner Profiles and grades are encrypted with the student\'s and parent\'s codes.', 'L\'admin ne voit que les numéros et l\'activité.'])}</p></div>`;
+  $('#new').onclick = async () => { const r = await S.store.createStudent(S.admin); $('#out').innerHTML = `<div class="card"><p>${L(['Shown once — print or copy it for the family:', 'Affiché une seule fois :'])}</p><p>${t('number')}: <span class="code">${esc(r.num)}</span></p><p>${t('setupCode')}: <span class="code">${esc(r.setupCode)}</span></p><p class="small">desalin.org/academy → ${esc(L(['Set up', 'Activer']))}</p><button class="btn ghost no-print" id="pr">Print</button></div>`; $('#pr').onclick = () => print(); };
+  $$('[data-r]').forEach((b) => b.onclick = async () => { const r = await S.store.adminResetPin(S.admin, b.dataset.r); $('#out').innerHTML = `<div class="card"><p>${L(['Reset code (the new PIN also needs the parent code — or the parent can set a PIN from their dashboard):', 'Code de réinitialisation (il faut aussi le code parent) :'])}</p><span class="code">${esc(r.resetCode)}</span></div>`; });
+}
+
+// ---------- boot ----------
+(async () => {
+  try { await loadContent(); } catch (e) { app.innerHTML = err('Content could not load (offline before first visit?). ' + e.message); return; }
+  setLang((navigator.language || 'en').startsWith('fr') ? 'fr' : 'en');
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  addEventListener('hashchange', route); route();
+  addEventListener('online', async () => { if (S.session) { try { await S.store.flush(S.session); } catch {} header(); } });
+})();

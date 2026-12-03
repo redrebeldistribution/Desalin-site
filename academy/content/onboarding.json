@@ -1,0 +1,478 @@
+{
+ "about": "Onboarding questions. Every answer maps to a setting automatically (key). Nothing is typed in by the admin or parent. Labels are [en, fr, ht].",
+ "steps": [
+  {
+   "key": "display",
+   "type": "text",
+   "max": 30,
+   "q": [
+    "What should we call you? (first name or nickname)",
+    "Comment veux-tu qu'on t'appelle ? (prénom ou surnom)",
+    "Kijan ou vle nou rele ou ? (non oswa ti non jwèt)"
+   ],
+   "why": [
+    "Shown on your dashboard only. No last name needed.",
+    "Affiché seulement sur ton tableau de bord. Pas besoin de nom de famille.",
+    "Li parèt sèlman sou tablo ou. Pa bezwen siyati."
+   ]
+  },
+  {
+   "key": "grade",
+   "type": "one",
+   "q": [
+    "Which grade are you starting?",
+    "En quelle classe commences-tu ?",
+    "Nan ki klas w ap kòmanse ?"
+   ],
+   "opts": [
+    [
+     "7",
+     "7th grade / 5e"
+    ],
+    [
+     "8",
+     "8th grade / 4e"
+    ],
+    [
+     "9",
+     "9th grade / 3e"
+    ]
+   ]
+  },
+  {
+   "key": "ageRange",
+   "type": "one",
+   "q": [
+    "How old are you?",
+    "Quel âge as-tu ?",
+    "Ki laj ou ?"
+   ],
+   "opts": [
+    [
+     "11-12",
+     "11–12"
+    ],
+    [
+     "13",
+     "13"
+    ],
+    [
+     "14",
+     "14"
+    ],
+    [
+     "15+",
+     "15+"
+    ]
+   ]
+  },
+  {
+   "key": "country",
+   "type": "one",
+   "other": true,
+   "q": [
+    "Which country do you live in?",
+    "Dans quel pays habites-tu ?",
+    "Nan ki peyi ou rete ?"
+   ],
+   "opts": [
+    [
+     "HT",
+     "Haïti"
+    ],
+    [
+     "US",
+     "USA"
+    ],
+    [
+     "CA",
+     "Canada"
+    ],
+    [
+     "FR",
+     "France"
+    ],
+    [
+     "DO",
+     "República Dominicana"
+    ],
+    [
+     "other",
+     "Other / Autre"
+    ]
+   ],
+   "why": [
+    "Used for time zone, examples and which records a family might need — never shown publicly.",
+    "Pour le fuseau horaire et les exemples — jamais affiché publiquement.",
+    "Pou lè a, egzanp yo ak papye yon fanmi ta ka bezwen — li pa janm parèt piblikman."
+   ]
+  },
+  {
+   "key": "homeLangs",
+   "type": "many",
+   "other": true,
+   "q": [
+    "Which languages are spoken at home?",
+    "Quelles langues parle-t-on à la maison ?",
+    "Ki lang yo pale lakay ou ?"
+   ],
+   "opts": [
+    [
+     "ht",
+     "Kreyòl"
+    ],
+    [
+     "fr",
+     "Français"
+    ],
+    [
+     "en",
+     "English"
+    ],
+    [
+     "es",
+     "Español"
+    ],
+    [
+     "other",
+     "Other / Autre"
+    ]
+   ]
+  },
+  {
+   "key": "uiLang",
+   "type": "one",
+   "q": [
+    "Which language do you want the site in?",
+    "Dans quelle langue veux-tu le site ?",
+    "Nan ki lang ou vle sit la ?"
+   ],
+   "opts": [
+    [
+     "en",
+     "English"
+    ],
+    [
+     "fr",
+     "Français"
+    ],
+    [
+     "ht",
+     "Kreyòl"
+    ]
+   ]
+  },
+  {
+   "key": "days",
+   "type": "many",
+   "min": 3,
+   "q": [
+    "Which days do you want to do school?",
+    "Quels jours veux-tu faire l'école ?",
+    "Ki jou ou vle fè lekòl ?"
+   ],
+   "opts": [
+    [
+     "1",
+     "Mon / Lun"
+    ],
+    [
+     "2",
+     "Tue / Mar"
+    ],
+    [
+     "3",
+     "Wed / Mer"
+    ],
+    [
+     "4",
+     "Thu / Jeu"
+    ],
+    [
+     "5",
+     "Fri / Ven"
+    ],
+    [
+     "6",
+     "Sat / Sam"
+    ],
+    [
+     "0",
+     "Sun / Dim"
+    ]
+   ]
+  },
+  {
+   "key": "hours",
+   "type": "one",
+   "q": [
+    "How many hours of school a day?",
+    "Combien d'heures d'école par jour ?",
+    "Konbyen èdtan lekòl pa jou ?"
+   ],
+   "opts": [
+    [
+     "3",
+     "3"
+    ],
+    [
+     "4",
+     "4"
+    ],
+    [
+     "4.5",
+     "4½"
+    ],
+    [
+     "5",
+     "5"
+    ],
+    [
+     "6",
+     "6"
+    ]
+   ],
+   "why": [
+    "Includes movement and breaks.",
+    "Mouvement et pauses compris.",
+    "Mouvman ak poz ladan l."
+   ]
+  },
+  {
+   "key": "bestTime",
+   "type": "one",
+   "q": [
+    "When do you learn best?",
+    "Quand apprends-tu le mieux ?",
+    "Ki lè ou aprann pi byen ?"
+   ],
+   "opts": [
+    [
+     "early",
+     "Early morning / Tôt le matin"
+    ],
+    [
+     "morning",
+     "Late morning / Fin de matinée"
+    ],
+    [
+     "afternoon",
+     "Afternoon / Après-midi"
+    ],
+    [
+     "evening",
+     "Evening / Soir"
+    ]
+   ]
+  },
+  {
+   "key": "devices",
+   "type": "many",
+   "min": 1,
+   "q": [
+    "Which devices can you use for school?",
+    "Quels appareils peux-tu utiliser ?",
+    "Ki aparèy ou ka sèvi pou lekòl ?"
+   ],
+   "opts": [
+    [
+     "phone",
+     "Phone / Téléphone"
+    ],
+    [
+     "tablet",
+     "Tablet / Tablette"
+    ],
+    [
+     "win",
+     "Windows computer"
+    ],
+    [
+     "mac",
+     "Mac"
+    ],
+    [
+     "chromebook",
+     "Chromebook"
+    ],
+    [
+     "linux",
+     "Linux computer"
+    ]
+   ]
+  },
+  {
+   "key": "internet",
+   "type": "one",
+   "q": [
+    "How reliable is your internet?",
+    "Ta connexion internet est…",
+    "Kijan entènèt ou ye ?"
+   ],
+   "opts": [
+    [
+     "always",
+     "Almost always on / Presque toujours"
+    ],
+    [
+     "most",
+     "Most days / La plupart des jours"
+    ],
+    [
+     "some",
+     "Sometimes / Parfois"
+    ],
+    [
+     "rare",
+     "Rarely / Rarement"
+    ]
+   ]
+  },
+  {
+   "key": "ram",
+   "type": "one",
+   "q": [
+    "How much memory (RAM) does your best computer have? (ask a parent, or 'I don't know')",
+    "Quelle mémoire (RAM) a ton meilleur ordinateur ?",
+    "Konbyen memwa (RAM) pi bon òdinatè ou genyen ? (mande yon paran, oswa « Mwen pa konnen »)"
+   ],
+   "opts": [
+    [
+     "unknown",
+     "I don't know / Je ne sais pas"
+    ],
+    [
+     "lt4",
+     "Less than 4 GB"
+    ],
+    [
+     "4-8",
+     "4–8 GB"
+    ],
+    [
+     "8-16",
+     "8–16 GB"
+    ],
+    [
+     "16+",
+     "16 GB or more"
+    ]
+   ]
+  },
+  {
+   "key": "gpu",
+   "type": "one",
+   "q": [
+    "Does that computer have a graphics card (e.g. NVIDIA)?",
+    "Cet ordinateur a-t-il une carte graphique (ex. NVIDIA) ?",
+    "Èske òdinatè sa a gen yon kat grafik (egzanp NVIDIA) ?"
+   ],
+   "opts": [
+    [
+     "unknown",
+     "I don't know / Je ne sais pas"
+    ],
+    [
+     "no",
+     "No / Non"
+    ],
+    [
+     "yes",
+     "Yes / Oui"
+    ]
+   ]
+  },
+  {
+   "key": "learnLangs",
+   "type": "many",
+   "q": [
+    "Which languages do you want to learn or improve?",
+    "Quelles langues veux-tu apprendre ou améliorer ?",
+    "Ki lang ou vle aprann oswa amelyore ?"
+   ],
+   "opts": [
+    [
+     "fr",
+     "Français"
+    ],
+    [
+     "es",
+     "Español"
+    ],
+    [
+     "ht",
+     "Kreyòl"
+    ],
+    [
+     "en",
+     "English"
+    ]
+   ]
+  },
+  {
+   "key": "frSelf",
+   "type": "one",
+   "if": {
+    "learnLangs": "fr"
+   },
+   "q": [
+    "How is your French right now?",
+    "Ton français maintenant ?",
+    "Kijan franse ou ye kounye a ?"
+   ],
+   "opts": [
+    [
+     "0",
+     "I'm a beginner / Débutant"
+    ],
+    [
+     "1",
+     "A few words and phrases / Quelques mots"
+    ],
+    [
+     "2",
+     "I can talk about everyday things / Le quotidien"
+    ],
+    [
+     "3",
+     "I'm comfortable / À l'aise"
+    ]
+   ],
+   "why": [
+    "Your own guess. The test on day 4 confirms it.",
+    "Ton estimation. Le test du jour 4 la confirme.",
+    "Se estimasyon pa ou. Tès jou 4 la ap konfime l."
+   ]
+  },
+  {
+   "key": "esSelf",
+   "type": "one",
+   "if": {
+    "learnLangs": "es"
+   },
+   "q": [
+    "How is your Spanish right now?",
+    "Ton espagnol maintenant ?",
+    "Kijan panyòl ou ye kounye a ?"
+   ],
+   "opts": [
+    [
+     "0",
+     "Beginner"
+    ],
+    [
+     "1",
+     "A few words"
+    ],
+    [
+     "2",
+     "Everyday things"
+    ],
+    [
+     "3",
+     "Comfortable"
+    ]
+   ]
+  }
+ ]
+}

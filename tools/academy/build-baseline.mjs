@@ -1,0 +1,55 @@
+// Build the public baseline test (answers replaced by salted hashes) + a PRIVATE answer key for the parent.
+// Usage: node tools/academy/build-baseline.mjs <private-src.mjs> [private-key-out.md]
+// The private source and key must never be committed (the repo is public).
+import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { answerHash, randomCode } from '../../academy/js/crypto.js';
+import { canonNum } from '../../academy/js/engine/scoring.js';
+
+const [src, keyOut = 'Baseline-Answer-Key.md'] = process.argv.slice(2);
+if (!src) { console.error('usage: build-baseline.mjs <src.mjs> [key.md]'); process.exit(1); }
+const S = await import(pathToFileURL(src).href);
+const salt = randomCode(16);
+const AUTO = new Set(['mc', 'num']);
+const map = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/skillmap.json', import.meta.url)));
+const skills = new Set(Object.values(map.grade7).flat().map((s) => s.id).concat(Object.values(map.grade8).flat().map((s) => s.id), Object.keys(S.followups)));
+
+let key = `# Desalin Academy — 7th-grade baseline: PRIVATE answer key and rubrics\n\nBuild salt: ${salt}. Keep this file away from the student.\n`;
+const ids = new Set();
+async function item([id, skill, type, q, o, a, extra = {}]) {
+  if (ids.has(id)) throw new Error('duplicate id ' + id); ids.add(id);
+  if (!skills.has(skill)) throw new Error(`${id}: unknown skill ${skill}`);
+  const out = { id, skill, type, q };
+  if (o) out.o = o;
+  if (type === 'mc') { if (!(a >= 0 && a < o.length)) throw new Error(id + ': bad answer index'); out.h = [await answerHash(salt, id, String(a))]; }
+  else if (type === 'num') { out.h = await Promise.all(a.map((x) => answerHash(salt, id, canonNum(x)))); if (out.h.includes(null)) throw new Error(id); }
+  for (const k of ['calc', 'passage', 'tts', 'timed']) if (extra[k] !== undefined) out[k] = extra[k];
+  if (extra.rubric) out.rubric = extra.rubric.map(([c, m]) => [c, m]);
+  if (!AUTO.has(type) && type !== 'typing' && !extra.rubric) throw new Error(id + ': non-auto item needs rubric');
+  const shown = type === 'mc' ? `${String.fromCharCode(65 + a)} — ${o[a]}` : Array.isArray(a) ? a.join(' or ') : a;
+  key += `| ${id} | ${skill} | ${shown}${extra.rubric ? ' — rubric: ' + extra.rubric.map(([c, m]) => `${c} (/${m})`).join('; ') : ''} |\n`;
+  return out;
+}
+const outSections = [];
+for (const s of S.sections) {
+  key += `\n## Day ${s.day} — ${s.title}\n\n| Item | Skill | Answer / scoring |\n|---|---|---|\n`;
+  outSections.push({ ...s, items: await Promise.all(s.items.map(item)) });
+}
+const fu = {};
+key += `\n## 6th-grade follow-up checks\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
+for (const [k, list] of Object.entries(S.followups)) fu[k] = await Promise.all(list.map(item));
+const st = {};
+key += `\n## 8th-grade stretch\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
+for (const [k, list] of Object.entries(S.stretch)) st[k] = await Promise.all(list.map(item));
+
+// coverage: every grade-7 skill tested by >= 2 items
+const count = {};
+for (const s of outSections) for (const it of s.items) count[it.skill] = (count[it.skill] || 0) + 1;
+const missing = Object.values(map.grade7).flat().filter((s) => (count[s.id] || 0) < (s.id === 'D7.T' || s.id === 'FR.W' || s.id === 'FR.S' || s.id === 'ES.W' || s.id === 'E7.W1' ? 1 : 2));
+if (missing.length) throw new Error('skills with < 2 items: ' + missing.map((s) => s.id).join(', '));
+
+const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, stretch: st, typingPassage: S.typingPassage };
+writeFileSync(new URL('../../academy/content/baseline/tests.json', import.meta.url), JSON.stringify(pub, null, 1));
+writeFileSync(keyOut, key);
+const n = outSections.reduce((a, s) => a + s.items.length, 0);
+console.log(`built ${n} test items in ${outSections.length} sections, ${Object.values(fu).flat().length} follow-up, ${Object.values(st).flat().length} stretch; every grade-7 skill covered; key → ${keyOut}`);

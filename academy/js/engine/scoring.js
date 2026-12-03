@@ -1,0 +1,174 @@
+// Baseline scoring by skill, Baseline Report, and the 7th-grade repair plan.
+// Honest-records rules: a blank answer stays blank (never 0, never guessed); a rubric item the parent has
+// not scored yet is "pending"; a skill with any blank or pending item gets no status until it is complete.
+import { answerHash } from '../crypto.js';
+
+export const BANDS = { mastered: 80, shaky: 60 };   // ≥80 Mastered · 60–79 Shaky · <60 Gap
+export const RUBRIC_WEIGHT = 2;                       // a rubric task counts like two questions
+
+export function canonNum(x) {
+  if (x === null || x === undefined) return null;
+  let s = String(x).trim().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^\$/, '').replace(/(cm²|cm³|cm|km\/h|km|m|°|%|l|litres|g|s|pa|v)$/i, '');
+  if (/^-?\d+,\d+$/.test(s)) s = s.replace(',', '.');
+  s = s.replace(/,(?=\d{3}(\D|$))/g, '');
+  let v;
+  const f = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if (f) { if (+f[2] === 0) return null; v = +f[1] / +f[2]; }
+  else if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) v = +s;
+  else return null;
+  return String(+v.toFixed(6));
+}
+
+export function isBlank(v) { return v === undefined || v === null || (typeof v === 'string' && v.trim() === ''); }
+
+export function statusOf(pct) { return pct >= BANDS.mastered ? 'mastered' : pct >= BANDS.shaky ? 'shaky' : 'gap'; }
+
+// Typing is measured, not marked: words per minute + accuracy → band.
+export function typingResult(t) {
+  if (!t || !t.wpm) return null;
+  const { wpm, acc } = t;
+  const status = wpm >= 35 && acc >= 95 ? 'mastered' : wpm >= 25 && acc >= 90 ? 'shaky' : 'gap';
+  return { status, wpm, acc };
+}
+
+// Score one item. resp = student response; rub = {criterion: score} entered by the parent.
+export async function scoreItem(salt, it, resp, rub) {
+  if (it.type === 'mc' || it.type === 'num') {
+    if (isBlank(resp)) return { id: it.id, skill: it.skill, state: 'blank', earned: null, max: 1 };
+    const val = it.type === 'num' ? canonNum(resp) : String(resp);
+    const ok = val !== null && it.h.includes(await answerHash(salt, it.id, val));
+    return { id: it.id, skill: it.skill, state: ok ? 'correct' : 'wrong', earned: ok ? 1 : 0, max: 1 };
+  }
+  if (it.type === 'typing') {
+    const r = typingResult(resp);
+    return r ? { id: it.id, skill: it.skill, state: 'measured', typing: r, earned: null, max: 0 } : { id: it.id, skill: it.skill, state: 'blank', earned: null, max: 0 };
+  }
+  // rubric items (task, text, essay, speak)
+  if (isBlank(resp) && !(resp && resp.audio)) return { id: it.id, skill: it.skill, state: 'blank', earned: null, max: RUBRIC_WEIGHT };
+  const total = it.rubric.reduce((a, [, m]) => a + m, 0);
+  if (!rub || it.rubric.some(([c]) => typeof rub[c] !== 'number')) return { id: it.id, skill: it.skill, state: 'pending', earned: null, max: RUBRIC_WEIGHT };
+  const got = it.rubric.reduce((a, [c, m]) => a + Math.max(0, Math.min(m, rub[c])), 0);
+  return { id: it.id, skill: it.skill, state: 'scored', earned: (got / total) * RUBRIC_WEIGHT, max: RUBRIC_WEIGHT, rubric: { got, total } };
+}
+
+export async function scoreItems(salt, items, responses = {}, rubrics = {}) {
+  return Promise.all(items.map((it) => scoreItem(salt, it, responses[it.id], rubrics[it.id])));
+}
+
+// Aggregate item scores into skills.
+export function bySkill(scored) {
+  const out = {};
+  for (const s of scored) {
+    const k = (out[s.skill] ||= { skill: s.skill, earned: 0, max: 0, answered: 0, blanks: 0, pending: 0, items: [] });
+    k.items.push(s.id);
+    if (s.state === 'blank') k.blanks++;
+    else if (s.state === 'pending') k.pending++;
+    else if (s.state === 'measured') { k.typing = s.typing; k.answered++; }
+    else { k.earned += s.earned; k.max += s.max; k.answered++; }
+  }
+  for (const k of Object.values(out)) {
+    k.pct = k.max ? Math.round((k.earned / k.max) * 100) : null;
+    if (k.typing) k.status = k.typing.status;
+    else if (k.blanks) k.status = 'incomplete';
+    else if (k.pending) k.status = 'pending';
+    else k.status = statusOf(k.pct);
+  }
+  return out;
+}
+
+export function subjectSummary(skills) {
+  const list = Object.values(skills), n = (st) => list.filter((k) => k.status === st).length;
+  const scored = list.filter((k) => ['mastered', 'shaky', 'gap'].includes(k.status));
+  const earned = list.reduce((a, k) => a + (k.status === 'incomplete' || k.status === 'pending' ? 0 : k.earned), 0);
+  const max = list.reduce((a, k) => a + (k.status === 'incomplete' || k.status === 'pending' ? 0 : k.max), 0);
+  return {
+    skills: list.length, mastered: n('mastered'), shaky: n('shaky'), gap: n('gap'), incomplete: n('incomplete'), pending: n('pending'),
+    pct: max ? Math.round((earned / max) * 100) : null,
+    complete: n('incomplete') + n('pending') === 0,
+    stretchEligible: scored.length > 0 && n('incomplete') === 0 && n('mastered') / list.length >= 0.75,
+  };
+}
+
+// Which 6th-grade follow-up sets are needed (one per pre6 family of each Gap skill).
+export function followupsNeeded(skills, skillIndex) {
+  const need = {};
+  for (const k of Object.values(skills)) if (k.status === 'gap' && skillIndex[k.skill]?.pre6) (need[skillIndex[k.skill].pre6] ||= []).push(k.skill);
+  return need;
+}
+
+// Root gap: if the 6th-grade family is also below 60 %, the gap starts at grade 6.
+export function rootGaps(skills, followupSkills, skillIndex) {
+  const roots = {};
+  for (const k of Object.values(skills)) {
+    if (k.status !== 'gap') continue;
+    const fam = skillIndex[k.skill]?.pre6, f = fam && followupSkills[fam];
+    roots[k.skill] = !f ? { startsAt: 'unknown', note: 'follow-up check not taken yet' }
+      : f.status === 'incomplete' ? { startsAt: 'unknown', note: 'follow-up check incomplete' }
+      : f.pct < BANDS.shaky ? { startsAt: 'grade 6', family: fam, pct: f.pct } : { startsAt: 'grade 7', family: fam, pct: f.pct };
+  }
+  return roots;
+}
+
+// Repair plan: place every Gap/Shaky 7th skill right before the first 8th-grade lesson that needs it.
+// curriculum.lessons: [{week, day, subject, skills8:[...]}] in teaching order (weeks 2..9).
+export function repairPlan(skills, roots, skillmap, curriculum) {
+  const needers = {};
+  for (const s of Object.values(skillmap.grade8).flat()) for (const n of s.needs || []) (needers[n] ||= []).push(s.id);
+  const plan = [];
+  for (const k of Object.values(skills)) {
+    if (k.status !== 'gap' && k.status !== 'shaky') continue;
+    const targets = needers[k.skill] || [];
+    const first = curriculum.lessons.find((l) => l.skills8.some((s) => targets.includes(s)));
+    const kind = k.status === 'gap' ? 'repair' : 'review';
+    const base = { skill: k.skill, status: k.status, kind, pct: k.pct, root: roots[k.skill]?.startsAt || null };
+    if (!first) { plan.push({ ...base, week: null, day: null, beforeLesson: null, sessions: kind === 'repair' ? 3 : 1, note: 'no 8th-grade lesson in weeks 2–9 depends on it: schedule as a standalone review slot in weeks 6–9' }); continue; }
+    const sessions = kind === 'repair' ? (roots[k.skill]?.startsAt === 'grade 6' ? 4 : 3) : 1;
+    // repair sessions occupy the warm-up slots of the days immediately before the lesson
+    // walk back from the lesson day (earliest allowed: week 1 day 5, after the test); if there is no room
+    // (lessons in week 2), the remaining sessions become warm-ups on the following days of that same week.
+    const slots = [];
+    let w = first.week, d = first.day;
+    while (slots.length < sessions && (w > 1 || d >= 5)) { slots.unshift({ week: w, day: d, when: 'before' }); d--; if (d < 1) { w--; d = 5; } }
+    for (let dd = first.day + 1; slots.length < sessions && dd <= 5; dd++) slots.push({ week: first.week, day: dd, when: 'alongside' });
+    plan.push({ ...base, beforeLesson: `${first.subject} W${first.week}D${first.day}`, needs: first.skills8.filter((s) => targets.includes(s)), week: first.week, day: first.day, sessions, slots });
+  }
+  return plan.sort((a, b) => (a.week ?? 99) - (b.week ?? 99) || (a.day ?? 9) - (b.day ?? 9));
+}
+
+// Full baseline: sections + responses + parent rubric scores → report pieces.
+export async function scoreBaseline(tests, responses, rubrics, skillmap, curriculum, extra = {}) {
+  const idx = Object.fromEntries(Object.values(skillmap.grade7).flat().map((s) => [s.id, s]));
+  const subjects = {}, allSkills = {};
+  for (const sec of tests.sections) {
+    const scored = await scoreItems(tests.salt, sec.items, responses, rubrics);
+    const sk = bySkill(scored);
+    const sub = (subjects[sec.subject] ||= { skills: {}, items: [] });
+    Object.assign(sub.skills, sk); sub.items.push(...scored); Object.assign(allSkills, sk);
+  }
+  for (const s of Object.values(subjects)) s.summary = subjectSummary(s.skills);
+  // follow-ups
+  const fuNeed = followupsNeeded(allSkills, idx), fuSkills = {};
+  for (const fam of Object.keys(fuNeed)) {
+    const items = tests.followups[fam] || [];
+    const answered = items.some((it) => !isBlank(responses[it.id]));
+    if (answered) Object.assign(fuSkills, bySkill(await scoreItems(tests.salt, items, responses, rubrics)));
+  }
+  const roots = rootGaps(allSkills, fuSkills, idx);
+  // stretch (8th grade) only for eligible subjects that were attempted
+  const stretch = {};
+  for (const [subj, s] of Object.entries(subjects)) {
+    const items = tests.stretch[subj]; if (!items || !s.summary.stretchEligible) continue;
+    if (!items.some((it) => !isBlank(responses[it.id]))) { stretch[subj] = { offered: true, taken: false }; continue; }
+    const sc = await scoreItems(tests.salt, items, responses, rubrics);
+    const correct = sc.filter((x) => x.state === 'correct').length, answered = sc.filter((x) => x.state !== 'blank').length;
+    stretch[subj] = { offered: true, taken: true, correct, answered, total: items.length, skills8: bySkill(sc) };
+  }
+  const repair = repairPlan(allSkills, roots, skillmap, curriculum);
+  const strengths = Object.values(allSkills).filter((k) => k.status === 'mastered' && k.pct === 100).map((k) => k.skill);
+  const flags = [];
+  for (const k of Object.values(allSkills)) {
+    if (k.status === 'incomplete') flags.push({ skill: k.skill, msg: `${k.blanks} blank answer(s): no status given — not guessed` });
+    if (k.status === 'pending') flags.push({ skill: k.skill, msg: 'rubric not scored by parent yet' });
+  }
+  return { at: extra.at || new Date().toISOString(), subjects, skills: allSkills, followupNeed: fuNeed, followupSkills: fuSkills, roots, stretch, repair, strengths, flags };
+}
