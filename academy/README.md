@@ -23,9 +23,10 @@ Math and everyday problems use US customary units (inches, feet, miles, pounds, 
 
 1. Create a free project at supabase.com (the account belongs to the site owner).
 2. In its **SQL editor**, paste and run `academy/supabase/schema.sql`.
-3. In *Project settings → API*, copy the **Project URL** and the **anon public** key into `academy/config.js`, then commit. The anon key is public by design; the database only answers the locked-down functions.
-4. **Right away**, open `/academy/#/admin` and create the admin passphrase. The first passphrase created claims the admin role, so do this before sharing the link.
-5. Accounts created *before* sync was turned on stay on their device. Restore their encrypted backup on a synced device, or create new numbers.
+3. In the project's API settings, copy the **Project URL** and the **publishable key** (`sb_publishable_…`; older projects call it the "anon" key) into `academy/config.js`, then commit. It is public by design. **Never use the secret key** (`sb_secret_…`) in the site.
+4. Supabase pauses free projects after about a week with no database activity. During the school year daily use keeps it awake; over long breaks, open the Supabase dashboard once a week, or restore the project from the dashboard when needed (data is kept).
+5. **Right away**, open `/academy/#/admin` and create the admin passphrase. The first passphrase created claims the admin role, so do this before sharing the link.
+6. Accounts created *before* sync was turned on stay on their device. Restore their encrypted backup on a synced device, or create new numbers.
 
 Without sync, everything works on one device (the default).
 

@@ -2,9 +2,11 @@
 // Only ciphertext and key-locks travel; every call is one of the locked-down functions in supabase/schema.sql.
 export class Remote {
   constructor(url, anonKey, fetchFn = globalThis.fetch.bind(globalThis)) { this.url = url.replace(/\/$/, ''); this.key = anonKey; this.fetch = fetchFn; }
+  // New publishable keys (sb_publishable_…) are not JWTs: send them only as "apikey". Legacy anon JWTs also go in Authorization.
+  headers() { return { apikey: this.key, 'Content-Type': 'application/json', ...(this.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + this.key }) }; }
   async rpc(fn, args = {}) {
     const r = await this.fetch(`${this.url}/rest/v1/rpc/${fn}`, { method: 'POST',
-      headers: { apikey: this.key, Authorization: 'Bearer ' + this.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+      headers: this.headers(), body: JSON.stringify(args) });
     if (!r.ok) throw Object.assign(new Error(`sync ${fn}: ${r.status} ${await r.text()}`), { remote: r.status < 500 });
     return r.json();
   }
