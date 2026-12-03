@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Flashcards — starter</title>
+<style>body{font-family:system-ui,sans-serif;max-width:700px;margin:20px auto;padding:0 16px}.card{border:1px solid #ddd;border-radius:12px;padding:20px;font-size:24px;text-align:center;margin:12px 0}button{padding:8px 14px;margin:4px;border-radius:8px;border:0;background:#111;color:#fff;font:inherit;cursor:pointer}.ok{color:#15803d}.no{color:#b91c1c}</style>
+</head><body>
+<h1>My flashcards</h1>
+<form id="add"><input id="front" placeholder="French / Spanish / Kreyòl"> <input id="back" placeholder="Meaning"> <button>Add</button></form>
+<div class="card" id="show">No cards due.</div>
+<button id="reveal">Show answer</button><button id="yes">I knew it</button><button id="no">I didn't</button>
+<button id="test">Run checks</button><ul id="checks"></ul>
+<script>
+const DAY = 86400000;
+let cards = JSON.parse(localStorage.getItem('cards') || '[]');
+const today = () => new Date().toISOString().slice(0, 10);
+const save = () => localStorage.setItem('cards', JSON.stringify(cards));
+
+// TODO: return the date string (YYYY-MM-DD) when a card in this box is next due, counting from fromDate
+function nextDue(box, fromDate) {
+  // box 1 → +1 day, 2 → +2, 3 → +4, 4 → +8, 5 → +16
+  return '';
+}
+// TODO: update the card after an answer (correct: box up to max 5; wrong: box 1) and set card.due
+function grade(card, correct, fromDate) {
+  return card;
+}
+
+// --- given ---
+let current = null;
+function nextCard() { current = cards.find((c) => c.due <= today()) || null; document.getElementById('show').textContent = current ? current.front : 'No cards due. 🎉'; }
+document.getElementById('add').onsubmit = (e) => { e.preventDefault(); cards.push({ front: front.value, back: back.value, box: 1, due: today() }); front.value = back.value = ''; save(); nextCard(); };
+document.getElementById('reveal').onclick = () => { if (current) document.getElementById('show').textContent = current.front + ' — ' + current.back; };
+document.getElementById('yes').onclick = () => { if (current) { grade(current, true, today()); save(); nextCard(); } };
+document.getElementById('no').onclick = () => { if (current) { grade(current, false, today()); save(); nextCard(); } };
+nextCard();
+document.getElementById('test').onclick = () => {
+  const t = [['nextDue(1,"2027-01-10")', nextDue(1, '2027-01-10'), '2027-01-11'], ['nextDue(5,"2027-01-10")', nextDue(5, '2027-01-10'), '2027-01-26'],
+    ['grade right', grade({ box: 2 }, true, '2027-01-10').box, 3], ['grade wrong', grade({ box: 4 }, false, '2027-01-10').box, 1], ['max box', grade({ box: 5 }, true, '2027-01-10').box, 5]];
+  checks.innerHTML = '';
+  for (const [n, g, w] of t) { const li = document.createElement('li'); li.className = g === w ? 'ok' : 'no'; li.textContent = (g === w ? '✓ ' : '✗ ') + n + (g === w ? '' : ` — got ${JSON.stringify(g)}`); checks.appendChild(li); }
+};
+</script>
+</body></html>

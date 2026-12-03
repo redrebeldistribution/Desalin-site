@@ -1,0 +1,37 @@
+{
+  "version": "2026.12.1",
+  "safety": [
+    "The linked parent opens and owns every platform, payment and payout account (most platforms require 18+ for monetisation).",
+    "Every AI-assisted video is clearly labelled as AI-assisted.",
+    "No deepfakes and no voice clones of real people — ever.",
+    "No copyrighted music, characters or footage. Use your own work, public-domain or properly licensed (e.g. CC BY with credit) material.",
+    "Your face, full name and location are never public without parent approval.",
+    "The parent approves every video before it is published. The Academy never publishes anything by itself."
+  ],
+  "phases": [
+    {"phase":1,"title":"AI foundations and ethics","weeks":"2–4","goals":["Explain in your own words how a model learns from data and predicts","Show 3 ways AI gets things wrong and how to check","Write the studio's AI rules: disclosure, consent, copyright, privacy"],
+     "lessons":["learn:en:ai:a1","learn:en:ai:a2","learn:en:ai:a3","learn:en:ai:a4","learn:en:ai:a5","learn:en:ai:a6","learn:en:ai:a7","learn:en:proj:p1"],
+     "deliverables":["'AI or not?' poster","Chatbot error log (5 questions you already know the answers to)","Studio AI Rules page signed by student and parent"]},
+    {"phase":2,"title":"Free toolkit + first tool","weeks":"5–6","goals":["Choose tools that run on YOUR hardware","Record and edit a 30-second clip with your own voice","Build the Subtitle Maker and use it on your clip"],
+     "lessons":["learn:en:proj:p2","studio:toolkit","tool:subtitle-maker"],
+     "deliverables":["Toolkit plan (from the table below, filtered by your hardware tier)","A 30-second clip (private, for practice)","Working Subtitle Maker + an .srt file for your clip"]}
+  ],
+  "toolkit": {
+    "note": "All listed tools had a free option when this list was written (Dec 2026). Check each is still free before teaching it; if a free tier ends, swap in the open-source alternative in the same row.",
+    "rows": [
+      {"job":"Video editing","tools":"Kdenlive (open source) · DaVinci Resolve (free edition)","tiers":["light","local-cpu","local-gpu"],"mobile":"CapCut-free alternatives are not recommended (account/age terms); use a computer when possible"},
+      {"job":"Audio recording and cleanup","tools":"Audacity (open source)","tiers":["light","local-cpu","local-gpu"]},
+      {"job":"Screen recording","tools":"OBS Studio (open source)","tiers":["light","local-cpu","local-gpu"]},
+      {"job":"Graphics and thumbnails","tools":"Canva (free tier, parent account) · Krita or GIMP (open source)","tiers":["mobile","light","local-cpu","local-gpu"]},
+      {"job":"Speech → subtitles","tools":"Whisper (open source; small models on CPU, larger on GPU) · or Google Colab free tier","tiers":["local-cpu","local-gpu"],"fallback":"Google Colab notebook (free tier, parent's Google account)"},
+      {"job":"Text → voice (your own scripts)","tools":"Piper TTS (open source, runs on modest CPUs)","tiers":["light","local-cpu","local-gpu"]},
+      {"job":"Images (your own prompts, labelled AI)","tools":"Stable Diffusion via ComfyUI (open source; needs a GPU)","tiers":["local-gpu"],"fallback":"Google Colab free tier, when available"},
+      {"job":"Coding your own tools","tools":"Any browser + a text editor (VS Code or VSCodium, free) · Python (free)","tiers":["light","local-cpu","local-gpu"]}
+    ]
+  },
+  "board": ["Idea","Script","Record","Edit","Parent review","Approved","Published"],
+  "tools": {
+    "subtitle-maker": {"title":"Build your own tool #1 — Subtitle Maker","language":"JavaScript (runs in any browser, offline)","guide":"tools/subtitle-maker/GUIDE.md","starter":"tools/subtitle-maker/starter.html","replaces":"paid subtitle apps","later":"Phase 3 connects it to Whisper output to time subtitles automatically."},
+    "flashcards": {"title":"Build your own tool — Spaced-repetition flashcards","language":"JavaScript","guide":"tools/flashcards/GUIDE.md","starter":"tools/flashcards/starter.html","replaces":"flashcard subscription apps"}
+  }
+}
