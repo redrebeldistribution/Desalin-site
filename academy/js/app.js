@@ -262,7 +262,7 @@ async function test(id) {
     const it = sec.items[i], v = B.responses[it.id];
     let input = '';
     if (it.type === 'mc') input = `<div class="opts">${it.o.map((o, k) => `<label class="opt ${String(k) === v ? 'sel' : ''}"><input type="radio" name="a" value="${k}" ${String(k) === v ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>`;
-    else if (it.type === 'num') input = `<input id="a" type="text" inputmode="decimal" value="${esc(v || '')}" placeholder="${L(['number or fraction', 'nombre ou fraction'])}" style="max-width:240px">`;
+    else if (it.type === 'num') input = numBox(`<input id="a" type="text" inputmode="decimal" autocomplete="off" value="${esc(v || '')}" placeholder="${L(['number or fraction', 'nombre ou fraction', 'nonm oswa fraksyon'])}" style="max-width:240px">`);
     else if (it.type === 'typing') input = typingUI(it);
     else if (it.type === 'speak') input = `<p><button class="btn" id="rec">🎙 ${L(['Record', 'Enregistrer'])}</button><button class="btn ghost" id="stop" disabled>■</button></p>${B.audio[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : ''}`;
     else input = `${it.timed ? `<p class="notice" id="timer"></p>` : ''}<textarea id="a">${esc(typeof v === 'string' ? v : '')}</textarea>`;
@@ -426,6 +426,17 @@ function rebuildProfile() {
   S.rec.profile = buildProfile(d, S.C.discovery, S.C.hooks, S.rec.baseline.report);
 }
 
+// Phone number keypads have no "/" (and often no "−"): add small keys next to every number answer.
+const numBox = (inputHtml) => `<span class="numbox">${inputHtml}<span class="keys">${[['/', '/'], ['−', '-'], ['.', '.']].map(([label, ch]) => `<button type="button" class="key" data-ins="${ch}" aria-label="${L(['Type', 'Taper', 'Tape'])} ${label}">${label}</button>`).join('')}</span></span>`;
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('[data-ins]'); if (!k) return;
+  e.preventDefault();
+  const inp = k.closest('.numbox')?.querySelector('input'); if (!inp) return;
+  const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a;
+  inp.value = inp.value.slice(0, a) + k.dataset.ins + inp.value.slice(b);
+  inp.focus(); inp.setSelectionRange(a + 1, a + 1);
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+});
 // ---------- a subject block: lesson, practice, stretch, mastery check ----------
 function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, [opts], idx]; language checks: [q, [opts], idx]
   if (p[0] === 'num') return { id: k, type: 'num', q: p[1], a: p[2] };
@@ -490,7 +501,7 @@ async function unitHtml(ref, b) {
   return `<div class="card"><h3>📘 ${esc(u.t)}</h3><p class="mut">${esc(u.s)}</p><div class="small"><b>Goals:</b> ${u.goals.map(esc).join(' · ')}</div><div class="body">${u.body}</div><p class="small">💬 ${esc(u.explain)}</p></div>`;   // first-party lesson HTML from /learn (validated by tools/check.js)
 }
 function itemHtml(it, p) {
-  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}"><p class="q">${esc(it.q)}</p>${it.type === 'mc' ? `<div class="opts">${it.o.map((o, k) => `<label class="opt"><input type="radio" name="${p}-${esc(it.id)}" value="${k}"> ${esc(o)}</label>`).join('')}</div>` : `<input type="text" inputmode="decimal" name="${p}-${esc(it.id)}" style="max-width:220px">`}${p === 'p' ? `<button class="btn sm ghost" data-chk>✓</button><span class="fb"></span>` : ''}</div>`;
+  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}"><p class="q">${esc(it.q)}</p>${it.type === 'mc' ? `<div class="opts">${it.o.map((o, k) => `<label class="opt"><input type="radio" name="${p}-${esc(it.id)}" value="${k}"> ${esc(o)}</label>`).join('')}</div>` : numBox(`<input type="text" inputmode="decimal" autocomplete="off" name="${p}-${esc(it.id)}" style="max-width:220px">`)}${p === 'p' ? `<button class="btn sm ghost" data-chk>✓</button><span class="fb"></span>` : ''}</div>`;
 }
 const answerOf = (it, p) => it.type === 'mc' ? $(`input[name="${p}-${CSS.escape(it.id)}"]:checked`)?.value : $(`input[name="${p}-${CSS.escape(it.id)}"]`)?.value;
 const isRight = (it, v) => (it.type === 'mc' ? Number(v) === it.a : canonNum(v) !== null && canonNum(v) === canonNum(it.a));
