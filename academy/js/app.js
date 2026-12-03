@@ -528,14 +528,14 @@ function bindPractice() {
 }
 const practiceLookup = new Proxy({}, { get: (_, id) => lastPool.find((x) => x.id === id) });
 let lastPool = [];
-function aiLessonSlot(b) { const cfg = S.rec.aiCfg; return cfg && cfg.provider !== 'curated' && b.skills8?.length ? `<p><button class="btn ghost sm" id="aigo">✨ ${L(['Extra lesson from AI (checked against the skill map)', 'Leçon IA supplémentaire (vérifiée)'])}</button></p><div id="ai"></div>` : ''; }
+function aiLessonSlot(b) { const cfg = S.rec.aiCfg; return cfg && cfg.provider !== 'curated' && b.skills8?.length ? `<p><button class="btn ghost sm" id="aigo">✨ ${L(['Extra lesson from AI', 'Leçon IA supplémentaire', 'Leson siplemantè IA'])}</button></p><div id="ai"></div>` : ''; }
 async function aiLesson(b) {
   const req = { skill: b.skills8[0], skillName: skillName(b.skills8[0]), subject: b.subject, hook: b.hook?.text || '', level: b.level, format: b.format };
-  $('#ai').innerHTML = '<p class="mut">…</p>';
+  $('#ai').innerHTML = `<p class="mut">⏳ ${L(['Writing your lesson… on a computer without a graphics card this can take 1–3 minutes. You can keep working below.', 'Écriture de ta leçon… sans carte graphique, cela peut prendre 1 à 3 minutes. Tu peux continuer en dessous.', 'N ap ekri leson ou… san kat grafik sa ka pran 1 a 3 minit. Ou ka kontinye travay anba a.'])}</p>`; if ($('#aigo')) $('#aigo').disabled = true;
   try {
     const les = await generateLesson(S.rec.aiCfg, req); const v = validateLesson(les, req, S.C.skillmap);
     if (!v.ok) { S.rec.flags.push({ date: today(), kind: 'ai', msg: 'AI lesson rejected: ' + v.errors.join('; ') }); await save(); $('#ai').innerHTML = err(L(['The AI lesson did not pass the checks, so it is not shown.', 'La leçon IA n\'a pas passé les contrôles.'])); return; }
-    $('#ai').innerHTML = `<div class="card"><span class="tag at">AI-generated · checked</span><h3>${esc(les.title)}</h3><p>${esc(les.explain)}</p><div class="ex">${esc(les.example)}</div><p>🏔 ${esc(les.stretch)}</p></div>`;
+    $('#ai').innerHTML = `<div class="card"><span class="tag at">${L(['AI-generated · not checked by a teacher', 'Écrit par l\'IA · non vérifié par un enseignant', 'IA ekri l · pwofesè pa verifye l'])}</span><p class="small mut">${L(['AI can make mistakes, especially in math. If something looks wrong, tell your parent.', 'L\'IA peut se tromper, surtout en maths. Si quelque chose semble faux, dis-le à ton parent.', 'IA ka fè erè, sitou nan matematik. Si yon bagay sanble pa bon, di paran ou.'])}</p><h3>${esc(les.title)}</h3><p>${esc(les.explain)}</p><div class="ex">${esc(les.example)}</div><p>🏔 ${esc(les.stretch)}</p></div>`;
   } catch (e) { $('#ai').innerHTML = err(e); }
 }
 
