@@ -9,7 +9,13 @@ ht: {title:"Kiyès ki kiyès : istwa Ayiti", sub:"Depi Tayino yo jouk jodi a : f
  tags:{liberator:"Liberatè",leader:"Dirijan",woman:"Fanm",culture:"Kilti",foreign:"Etranje",resistance:"Rezistans",intellectual:"Entelektyèl",religious:"Relijyon"}, note:"Tèks la poko fin revize. Si w wè yon erè, ekri info@redrebel.us."},
 en: {title:"Who's who: the history of Haiti", sub:"From the Taíno to today: the women and men who made Haiti, what they did and how it all connects.", home:"/en/", hist:"/en/history/",
  search:"Search a name, place or word…", all:"All periods", people:"people", timeline:"Full timeline", back:"← Back", born:"Born", died:"Died", did:"What they did", links:"Connections", era:"Period", same:"Same period", events:"Events", none:"No results.", map:"Connection map", linkedFrom:"mentioned by",
- tags:{liberator:"Liberators",leader:"Leaders",woman:"Women",culture:"Culture",foreign:"Foreign actors",resistance:"Resistance",intellectual:"Thinkers",religious:"Religion"}, note:"Content under review. Report a mistake to info@redrebel.us."}
+ tags:{liberator:"Liberators",leader:"Leaders",woman:"Women",culture:"Culture",foreign:"Foreign actors",resistance:"Resistance",intellectual:"Thinkers",religious:"Religion"}, note:"Content under review. Report a mistake to info@redrebel.us."},
+es: {title:"Quién es quién: la historia de Haití", sub:"De los taínos a hoy: las mujeres y los hombres que hicieron Haití, lo que hicieron y cómo todo está conectado.", home:"/es/", hist:"/es/historia/",
+ search:"Buscar un nombre, un lugar, una palabra…", all:"Todos los períodos", people:"personas", timeline:"Cronología completa", back:"← Volver", born:"Nació", died:"Murió", did:"Lo que hizo", links:"Conexiones con otras personas", era:"Período", same:"En el mismo período", events:"Acontecimientos", none:"Sin resultados.", map:"Mapa de conexiones", linkedFrom:"mencionado por",
+ tags:{liberator:"Libertadores",leader:"Dirigentes",woman:"Mujeres",culture:"Cultura",foreign:"Actores extranjeros",resistance:"Resistencia",intellectual:"Pensadores",religious:"Religión"}, note:"Contenido en revisión. Informe un error a info@redrebel.us."},
+pt: {title:"Quem é quem: a história do Haiti", sub:"Dos taínos até hoje: as mulheres e os homens que fizeram o Haiti, o que fizeram e como tudo se conecta.", home:"/pt/", hist:"/pt/historia/",
+ search:"Buscar um nome, um lugar, uma palavra…", all:"Todos os períodos", people:"pessoas", timeline:"Cronologia completa", back:"← Voltar", born:"Nasceu", died:"Morreu", did:"O que fez", links:"Conexões com outras pessoas", era:"Período", same:"No mesmo período", events:"Acontecimentos", none:"Nenhum resultado.", map:"Mapa de conexões", linkedFrom:"citado por",
+ tags:{liberator:"Libertadores",leader:"Líderes",woman:"Mulheres",culture:"Cultura",foreign:"Atores estrangeiros",resistance:"Resistência",intellectual:"Pensadores",religious:"Religião"}, note:"Conteúdo em revisão. Informe um erro para info@redrebel.us."}
 };
 var L = window.LANG || "fr", T = U[L], ERAS = [], PEOPLE = [], EVENTS = [], BY = {}, BACK = {};
 ["A","B","C","D","E"].forEach(function (k) { var d = (window.DATA || {})["hist_" + k]; if (!d) return;
@@ -26,9 +32,7 @@ var V, state = { era: "", tag: "", q: "" };
 
 function shell() {
   document.body.insertAdjacentHTML("afterbegin",
-    '<header class="hd"><div class="wrap"><div class="hrow"><a href="' + T.home + '">← desalin.org</a><span>' +
-    [["fr","FR","/histoire/"],["ht","KR","/ht/istwa/"],["en","EN","/en/history/"]].map(function (x) { return x[0] === L ? "<b>" + x[1] + "</b>" : '<a href="' + x[2] + location.hash + '">' + x[1] + "</a>" }).join(" · ") +
-    '</span></div><h1>' + T.title + '</h1><p>' + T.sub + '</p></div></header><nav class="eras"><div class="wrap" id="eras"></div></nav><main><div class="wrap" id="v"></div></main><footer>' + T.note + '</footer>');
+    '<header class="hd"><div class="wrap">' + SITE.bar("history", L) + '<h1>' + T.title + '</h1><p>' + T.sub + '</p></div></header><nav class="eras"><div class="wrap" id="eras"></div></nav><main><div class="wrap" id="v"></div></main><footer>' + T.note + '</footer>');
   V = document.getElementById("v");
   var w = document.getElementById("eras");
   w.appendChild(chip(T.all, "", function () { location.hash = "" }));
