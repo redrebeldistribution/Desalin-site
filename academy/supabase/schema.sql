@@ -1,111 +1,144 @@
 -- Desalin Academy — Supabase (free tier) schema for multi-device sync.
 -- The server stores ONLY ciphertext and key-wrapping material. It never sees names, answers,
--- profiles or grades. Tables are closed to direct access (RLS on, no policies); clients go through
--- the SECURITY DEFINER functions below, which check a verifier and rate-limit wrong attempts.
--- Run once in the Supabase SQL editor. Then put the project URL + anon key in academy/config.js.
+-- profiles or grades. Tables are closed to direct access (RLS on, no policies); clients use the
+-- SECURITY DEFINER functions below, which check a verifier and lock a number for 15 minutes after
+-- 5 wrong codes. Functions return {"ok":false,"error":...} instead of raising, so the failed-attempt
+-- counter is never rolled back.
+-- Run once in the Supabase SQL editor, then fill academy/config.js and set up the admin from the app.
 
-create extension if not exists pgcrypto;
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists academy_students (
-  num          text primary key,                    -- DA-0001
-  entry        jsonb not null,                      -- registry entry: salts, wrapped keys, status (no names)
-  pin_check    text,                                -- sha256 of client PIN verifier
-  parent_check text,                                -- sha256 of client parent-code verifier
+  num          text primary key,
+  entry        jsonb not null,               -- registry entry: salts, wrapped keys, status (no names)
+  pin_check    text,                         -- sha256(student verifier); before activation: sha256(setup-code verifier)
+  parent_check text,                         -- sha256(parent-code verifier)
   fails        int  not null default 0,
   locked_until timestamptz,
   updated_at   timestamptz not null default now()
 );
 create table if not exists academy_blobs (
   num        text references academy_students(num) on delete cascade,
-  k          text not null,                         -- 'v' (learning record) or 'id' (identity)
-  box        jsonb not null,                        -- {iv, ct} AES-GCM ciphertext
+  k          text not null check (k in ('v','id')),
+  box        jsonb not null,                 -- {iv, ct} AES-GCM ciphertext
   rev        int not null default 1,
   updated_at timestamptz not null default now(),
   primary key (num, k)
 );
-create table if not exists academy_admin (id int primary key default 1, check_hash text not null);
+create table if not exists academy_admin (id int primary key default 1 check (id = 1), salt text not null, check_hash text not null);
 
 alter table academy_students enable row level security;
 alter table academy_blobs    enable row level security;
 alter table academy_admin    enable row level security;
--- no policies = anon/authenticated roles cannot select/insert/update directly.
 
--- salts only (needed to compute a verifier client-side); never wrapped keys
+create or replace function _academy_h(t text) returns text language sql immutable set search_path = public, extensions
+  as $$ select encode(extensions.digest(t, 'sha256'), 'hex') $$;
+
+-- public: salts needed to compute a verifier on the device (never wrapped keys or verifiers)
 create or replace function academy_salts(p_num text) returns jsonb
-language sql security definer set search_path = public as $$
-  select jsonb_build_object('pin', entry->'pin'->>'salt', 'parent', entry->'parent'->>'salt', 'status', entry->>'status')
+language sql security definer set search_path = public, extensions as $$
+  select jsonb_build_object('status', entry->>'status', 'setup', entry->'setup'->>'salt',
+    'student', entry->'pin'->>'salt', 'parent', entry->'parent'->>'salt', 'reset', entry->'reset'->>'salt')
   from academy_students where num = upper(p_num);
 $$;
 
-create or replace function _academy_check(p_num text, p_role text, p_verifier text) returns academy_students
-language plpgsql security definer set search_path = public as $$
+-- role: 'student' (or 'setup' before activation, same column) | 'parent'
+create or replace function _academy_check(p_num text, p_role text, p_verifier text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
 declare s academy_students; ok boolean;
 begin
   select * into s from academy_students where num = upper(p_num) for update;
-  if not found then raise exception 'unknown'; end if;
-  if s.locked_until is not null and s.locked_until > now() then raise exception 'locked, try later'; end if;
-  ok := encode(digest(p_verifier, 'sha256'), 'hex') = case when p_role = 'parent' then s.parent_check else s.pin_check end;
+  if not found then return jsonb_build_object('ok', false, 'error', 'unknown number'); end if;
+  if s.locked_until is not null and s.locked_until > now() then return jsonb_build_object('ok', false, 'error', 'locked: too many wrong codes, try again in 15 minutes'); end if;
+  ok := _academy_h(p_verifier) = case when p_role = 'parent' then s.parent_check else s.pin_check end;
   if not ok then
     update academy_students set fails = fails + 1,
       locked_until = case when fails + 1 >= 5 then now() + interval '15 minutes' else null end where num = s.num;
-    raise exception 'wrong code';
+    return jsonb_build_object('ok', false, 'error', 'wrong code');
   end if;
   update academy_students set fails = 0, locked_until = null where num = s.num;
-  return s;
+  return jsonb_build_object('ok', true, 'num', s.num);
 end $$;
 
--- returns the registry entry + ciphertext blobs for one student, after the verifier matches
 create or replace function academy_pull(p_num text, p_role text, p_verifier text) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare s academy_students;
+language plpgsql security definer set search_path = public, extensions as $$
+declare c jsonb;
 begin
-  s := _academy_check(p_num, p_role, p_verifier);
-  return jsonb_build_object('entry', s.entry,
-    'blobs', (select coalesce(jsonb_object_agg(k, jsonb_build_object('box', box, 'rev', rev)), '{}'::jsonb) from academy_blobs where num = s.num));
+  c := _academy_check(p_num, p_role, p_verifier); if not (c->>'ok')::boolean then return c; end if;
+  return jsonb_build_object('ok', true, 'entry', (select entry from academy_students where num = c->>'num'),
+    'blobs', (select coalesce(jsonb_object_agg(k, jsonb_build_object('box', box, 'rev', rev)), '{}'::jsonb) from academy_blobs where num = c->>'num'));
 end $$;
 
-create or replace function academy_push(p_num text, p_role text, p_verifier text, p_k text, p_box jsonb, p_rev int) returns int
-language plpgsql security definer set search_path = public as $$
-declare s academy_students; cur int;
+-- optimistic concurrency: p_rev must equal the server's current rev (0 for a new blob)
+create or replace function academy_push(p_num text, p_role text, p_verifier text, p_k text, p_box jsonb, p_rev int) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare c jsonb; cur int;
 begin
-  s := _academy_check(p_num, p_role, p_verifier);
-  if p_k not in ('v','id') then raise exception 'bad key'; end if;
-  select rev into cur from academy_blobs where num = s.num and k = p_k;
-  if cur is not null and p_rev <> cur then raise exception 'conflict %', cur; end if;  -- client must pull + merge
-  insert into academy_blobs(num,k,box,rev) values (s.num,p_k,p_box,coalesce(cur,0)+1)
-    on conflict (num,k) do update set box = excluded.box, rev = excluded.rev, updated_at = now();
-  return coalesce(cur,0)+1;
+  c := _academy_check(p_num, p_role, p_verifier); if not (c->>'ok')::boolean then return c; end if;
+  if p_k not in ('v','id') then return jsonb_build_object('ok', false, 'error', 'bad key'); end if;
+  select rev into cur from academy_blobs where num = c->>'num' and k = p_k for update;
+  if coalesce(cur, 0) <> p_rev then return jsonb_build_object('ok', false, 'error', 'conflict', 'rev', coalesce(cur, 0)); end if;
+  insert into academy_blobs(num, k, box, rev) values (c->>'num', p_k, p_box, coalesce(cur, 0) + 1)
+    on conflict (num, k) do update set box = excluded.box, rev = excluded.rev, updated_at = now();
+  return jsonb_build_object('ok', true, 'rev', coalesce(cur, 0) + 1);
 end $$;
 
--- student/parent re-lock (PIN change, activation): writes the new entry + checks
-create or replace function academy_set_entry(p_num text, p_role text, p_verifier text, p_entry jsonb, p_pin_check text, p_parent_check text) returns void
-language plpgsql security definer set search_path = public as $$
-declare s academy_students;
+-- activation / PIN change / parent re-lock: replace the entry and the stored checks
+create or replace function academy_set_entry(p_num text, p_role text, p_verifier text, p_entry jsonb, p_student_ver text, p_parent_ver text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare c jsonb;
 begin
-  s := _academy_check(p_num, p_role, p_verifier);
-  update academy_students set entry = p_entry, pin_check = coalesce(p_pin_check, pin_check),
-    parent_check = coalesce(p_parent_check, parent_check), updated_at = now() where num = s.num;
+  c := _academy_check(p_num, p_role, p_verifier); if not (c->>'ok')::boolean then return c; end if;
+  update academy_students set entry = p_entry,
+    pin_check = case when p_student_ver is null then pin_check else _academy_h(p_student_ver) end,
+    parent_check = case when p_parent_ver is null then parent_check else _academy_h(p_parent_ver) end,
+    updated_at = now() where num = c->>'num';
+  return jsonb_build_object('ok', true);
 end $$;
 
--- admin: create number with setup-code check, list numbers/activity, issue reset
-create or replace function academy_admin_create(p_admin text, p_num text, p_entry jsonb, p_setup_check text) returns void
-language plpgsql security definer set search_path = public as $$
+-- admin: first-time setup is only possible while no admin exists (do it right after deploying)
+create or replace function academy_admin_salt() returns text language sql security definer set search_path = public as $$ select salt from academy_admin where id = 1 $$;
+create or replace function academy_admin_init(p_salt text, p_verifier text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
 begin
-  if not exists (select 1 from academy_admin where check_hash = encode(digest(p_admin,'sha256'),'hex')) then raise exception 'admin only'; end if;
-  insert into academy_students(num, entry, pin_check) values (upper(p_num), p_entry, p_setup_check);  -- setup code acts as first "PIN"
+  if exists (select 1 from academy_admin) then return jsonb_build_object('ok', false, 'error', 'admin already set'); end if;
+  insert into academy_admin(id, salt, check_hash) values (1, p_salt, _academy_h(p_verifier));
+  return jsonb_build_object('ok', true);
+end $$;
+create or replace function _academy_is_admin(p_admin text) returns boolean language sql security definer set search_path = public, extensions
+  as $$ select exists (select 1 from academy_admin where check_hash = _academy_h(p_admin)) $$;
+
+create or replace function academy_admin_create(p_admin text, p_num text, p_entry jsonb, p_setup_ver text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not _academy_is_admin(p_admin) then return jsonb_build_object('ok', false, 'error', 'admin only'); end if;
+  if exists (select 1 from academy_students where num = upper(p_num)) then return jsonb_build_object('ok', false, 'error', 'number exists'); end if;
+  insert into academy_students(num, entry, pin_check) values (upper(p_num), p_entry, _academy_h(p_setup_ver));
+  return jsonb_build_object('ok', true);
 end $$;
 
-create or replace function academy_admin_list(p_admin text) returns table(num text, status text, last_active text, parent_linked boolean)
-language plpgsql security definer set search_path = public as $$
+-- admin reset: writes only the reset lock into the entry (the new PIN still needs the parent code)
+create or replace function academy_admin_reset(p_admin text, p_num text, p_reset jsonb) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
 begin
-  if not exists (select 1 from academy_admin where check_hash = encode(digest(p_admin,'sha256'),'hex')) then raise exception 'admin only'; end if;
-  return query select s.num, s.entry->>'status', s.entry->>'lastActive', (s.entry->'parent') is not null and s.entry->'parent' <> 'null'::jsonb from academy_students s order by s.num;
+  if not _academy_is_admin(p_admin) then return jsonb_build_object('ok', false, 'error', 'admin only'); end if;
+  update academy_students set entry = jsonb_set(entry, '{reset}', p_reset), updated_at = now() where num = upper(p_num);
+  return jsonb_build_object('ok', found);
 end $$;
 
-revoke all on function _academy_check(text,text,text) from public, anon, authenticated;
+-- admin sees numbers and activity only — never wrapped keys or verifiers
+create or replace function academy_admin_list(p_admin text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not _academy_is_admin(p_admin) then return jsonb_build_object('ok', false, 'error', 'admin only'); end if;
+  return jsonb_build_object('ok', true, 'students', (select coalesce(jsonb_agg(jsonb_build_object('num', num, 'status', entry->>'status',
+    'created', entry->>'created', 'lastActive', entry->>'lastActive', 'parentLinked', (entry->'parent') is not null and entry->'parent' <> 'null'::jsonb) order by num), '[]'::jsonb)
+    from academy_students));
+end $$;
+
+revoke all on all tables in schema public from anon, authenticated;
+revoke all on function _academy_check(text,text,text), _academy_is_admin(text), _academy_h(text) from public, anon, authenticated;
 grant execute on function academy_salts(text), academy_pull(text,text,text), academy_push(text,text,text,text,jsonb,int),
-  academy_set_entry(text,text,text,jsonb,text,text), academy_admin_create(text,text,jsonb,text), academy_admin_list(text) to anon;
-
--- one-time admin setup (run by hand, replacing the value with the SHA-256 hex of your admin verifier,
--- which the Admin screen shows under "Sync setup"):
--- insert into academy_admin(id, check_hash) values (1, '<hex from admin screen>');
+  academy_set_entry(text,text,text,jsonb,text,text), academy_admin_salt(), academy_admin_init(text,text),
+  academy_admin_create(text,text,jsonb,text), academy_admin_reset(text,text,jsonb), academy_admin_list(text) to anon;

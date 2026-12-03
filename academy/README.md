@@ -13,15 +13,25 @@ A private, adaptive 8th-grade homeschool program on desalin.org. Not indexed (`n
 | Content | Versioned JSON in `academy/content/`: `skillmap.json` (combined international 7th/8th-grade skill map), `baseline/tests.json` (test with **hashed** answers), `curriculum/weeks.json` (weeks 1–5 in full, 6–9 outlined), `onboarding.json`, `discovery.json`, `hooks.json`, `studio/studio.json`. Lessons reuse `/learn` units. |
 | Engines | `js/engine/`: `scoring.js` (Mastered / Shaky / Gap, follow-ups, repair plan), `profile.js` (Learner Profile), `adapt.js` (daily plan + adaptation rules + log), `records.js` (gradebook, mastery, benchmarks, hours, ledger, exports), `settings.js` (onboarding → settings). |
 | AI | `js/ai.js`. The default is curated lessons only. A parent can turn on a free provider: Ollama on the family computer, or any OpenAI-compatible free tier. Generated lessons are shown only if they pass the skill-map check. Only the skill and the interest hook are sent, never names or answers. |
-| Sync | `supabase/schema.sql` + `js/sync.js` prepare free-tier Supabase sync. The server would only ever store ciphertext. **This is not yet wired into login**, so today every account lives on the device where it was set up (see "Limits"). |
+| Sync | Optional, free-tier Supabase (`supabase/schema.sql` + `js/sync.js`). It is off until `config.js` is filled in; then a student, parent or admin can use any device. The server stores only ciphertext and key-locks. Every call goes through locked-down functions; direct table access is refused. Five wrong codes lock a number for 15 minutes. Offline saves are queued and pushed when the device is back online. Edits made on two devices at once are merged, not overwritten. |
 
 ## Units
 
 Math and everyday problems use US customary units (inches, feet, miles, pounds, gallons, °F), with regular conversion practice to and from metric. Science uses SI units, as US science classes do.
 
+## Turning on multi-device sync (free, about 10 minutes)
+
+1. Create a free project at supabase.com (the account belongs to the site owner).
+2. In its **SQL editor**, paste and run `academy/supabase/schema.sql`.
+3. In *Project settings → API*, copy the **Project URL** and the **anon public** key into `academy/config.js`, then commit. The anon key is public by design; the database only answers the locked-down functions.
+4. **Right away**, open `/academy/#/admin` and create the admin passphrase. The first passphrase created claims the admin role, so do this before sharing the link.
+5. Accounts created *before* sync was turned on stay on their device. Restore their encrypted backup on a synced device, or create new numbers.
+
+Without sync, everything works on one device (the default).
+
 ## Admin (site owner)
 
-1. Open `desalin.org/academy/#/admin` **on the device the student will use**. Create the admin passphrase (10+ characters) the first time.
+1. Open `desalin.org/academy/#/admin`. Without sync, use the device the student will use; with sync, any device. Create the admin passphrase (10+ characters) the first time.
 2. Click **Create student number**. You get e.g. `DA-0001` plus a one-time setup code. It is shown once, so print it or copy it for the family. You enter nothing else.
 3. **Reset PIN**: gives a reset code. The new PIN also needs the parent code. Parents can also set a new PIN themselves under *Settings & AI*.
 4. You see numbers, status and last activity only. Profiles, grades and answers are encrypted, and you cannot open them.
@@ -55,12 +65,12 @@ Log in with the student number + parent code.
 
 - Edit the JSON files in `academy/content/` and commit. Each has a `version`.
 - Baseline test: the plaintext source with answers lives **outside the repo** (`baseline-src.mjs`). Rebuild with `node tools/academy/build-baseline.mjs /path/baseline-src.mjs /path/answer-key.md`. It fails if any 7th-grade skill has fewer than 2 items.
-- Tests: `BASELINE_SRC=/path/baseline-src.mjs node --test academy/tests/*.mjs` runs the six acceptance checks.
+- Tests: `BASELINE_SRC=/path/baseline-src.mjs node --test academy/tests/*.mjs` runs the six acceptance checks. With a throwaway PostgreSQL and the `pg` package, `SYNC_TEST_PG=postgres://… node --test academy/tests/sync.integration.test.mjs` runs the multi-device checks.
 - The skill-map `src` codes point at each program's framework. Check them against the current published versions before showing them to an outside school.
 
 ## Limits (honest list)
 
-- **One device per account until sync is wired.** The schema and client are written, but login does not yet pull from Supabase. Next step: connect `academy_pull` and `academy_push` in the login and activation flows, then test against a real free Supabase project.
-- **Answer keys are hashed, not secret.** A determined student with browser developer tools could try each multiple-choice option against the hash. Server-side scoring is only possible once sync exists.
+- **Sync has been tested against PostgreSQL 16 running the exact schema** (`tests/sync.integration.test.mjs`), with a small stand-in for Supabase's API. It has not yet been run against a live Supabase project; do one test student first after setup.
+- **Answer keys are hashed, not secret.** A determined student with browser developer tools could try each multiple-choice option against the hash. Moving scoring to the server (now possible with sync) would close this.
 - **PIN strength.** On a stolen device, a 6-digit PIN can be brute-forced offline in hours to days. Use a longer PIN, and keep the device locked.
 - Curriculum is written in full for weeks 1–5. Weeks 6–9 are outlined (skills + `/learn` units). Later weeks need writing, or the AI generator with its checks.

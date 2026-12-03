@@ -1,5 +1,7 @@
 // Module 7 — gradebook, mastery, benchmarks, attendance/hours, revenue ledger, report cards and transcript.
 // Honest records: every number must point to a real source entry. Missing data stays blank and is flagged.
+// ids stay unique when two devices add entries offline and are merged later
+export const uid = (p) => `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 export const CATEGORIES = ['test', 'project', 'daily', 'participation'];
 export const LEVELS = ['not started', 'learning', 'proficient', 'mastered'];
 
@@ -9,7 +11,7 @@ export function addGrade(rec, g) {
   if (!CATEGORIES.includes(g.category)) throw new Error('grade rejected: unknown category');
   if (!(typeof g.score === 'number' && typeof g.max === 'number' && g.max > 0 && g.score >= 0 && g.score <= g.max)) throw new Error('grade rejected: score must be a real number between 0 and max');
   if (!sourceExists(rec, g.source)) throw new Error('grade rejected: source entry not found in the record');
-  const entry = { id: `g${rec.grades.length + 1}`, date: g.date, subject: g.subject, category: g.category, title: g.title, score: g.score, max: g.max, source: g.source };
+  const entry = { id: uid('g'), date: g.date, subject: g.subject, category: g.category, title: g.title, score: g.score, max: g.max, source: g.source };
   rec.grades.push(entry); return entry;
 }
 export function sourceExists(rec, src) {
@@ -90,7 +92,7 @@ export function addLedger(rec, e, parentSession) {
   if (!['income', 'cost'].includes(e.type)) throw new Error('ledger: type must be income or cost');
   if (!(typeof e.amount === 'number' && e.amount > 0)) throw new Error('ledger: amount must be a real positive number');
   if (!e.currency || !e.document) throw new Error('ledger: currency and a source document (payout statement, invoice or receipt number) are required');
-  const entry = { id: `L${rec.ledger.length + 1}`, date: e.date, type: e.type, amount: Math.round(e.amount * 100) / 100, currency: e.currency, desc: e.desc || '', document: e.document, approvedBy: 'parent', at: new Date().toISOString() };
+  const entry = { id: uid('L'), date: e.date, type: e.type, amount: Math.round(e.amount * 100) / 100, currency: e.currency, desc: e.desc || '', document: e.document, approvedBy: 'parent', at: new Date().toISOString() };
   rec.ledger.push(entry); return entry;
 }
 export function ledgerTotals(rec) {

@@ -1,5 +1,7 @@
 // Desalin Academy — single-page app (no build step, no third-party code, works offline).
 import { Store, IdbKV, ROLES } from './store.js';
+import { Remote } from './sync.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
 import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, subjName } from './ui.js';
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
 import { scoreBaseline, canonNum, isBlank, subjectSummary } from './engine/scoring.js';
@@ -10,7 +12,7 @@ import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson } from './ai.js';
 
 const app = $('#app');
-const S = { store: new Store(new IdbKV()), session: null, admin: null, rec: null, ident: null, C: {} };
+const S = { store: new Store(new IdbKV(), { remote: SUPABASE_URL ? new Remote(SUPABASE_URL, SUPABASE_ANON_KEY) : null }), session: null, admin: null, rec: null, ident: null, C: {} };
 const save = async () => { if (S.session) await S.store.save(S.session, S.rec); };
 const go = (h) => { location.hash = h; };
 const err = (e) => `<div class="err" role="alert">${esc(e.message || e)}</div>`;
@@ -39,7 +41,8 @@ async function learnUnit(ref) { const r = parseRef(ref); if (!r) return null; co
 // ---------- header ----------
 function header() {
   const who = S.session ? `${esc(S.ident?.display || S.session.num)} · ${S.session.role === 'parent' ? t('parent') : t('student')}` : S.admin ? t('admin') : '';
-  $('#hdr-right').innerHTML = `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}<button class="langbtn" id="lg" aria-label="Language">${lang() === 'en' ? 'FR' : 'EN'}</button>`;
+  const st = S.store.syncState, badge = st === 'device-only' ? '' : `<span class="small" title="sync">${st === 'synced' ? '☁️✓' : st === 'offline' ? '☁️ offline — saved on this device' : '☁️'}</span> `;
+  $('#hdr-right').innerHTML = badge + `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}<button class="langbtn" id="lg" aria-label="Language">${lang() === 'en' ? 'FR' : 'EN'}</button>`;
   $('#tagline').textContent = t('tagline');
   $('#lg').onclick = () => { setLang(lang() === 'en' ? 'fr' : 'en'); route(); };
   if ($('#lo')) $('#lo').onclick = () => { S.session = S.rec = S.ident = S.admin = null; go('#/'); };
@@ -679,4 +682,5 @@ async function admin() {
   setLang((navigator.language || 'en').startsWith('fr') ? 'fr' : 'en');
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   addEventListener('hashchange', route); route();
+  addEventListener('online', async () => { if (S.session) { try { await S.store.flush(S.session); } catch {} header(); } });
 })();
