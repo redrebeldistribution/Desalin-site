@@ -86,6 +86,41 @@ test('2. baseline with sample answers → scores, Mastered/Shaky/Gap map, follow
   assert.ok(r.flags.some((f) => f.skill === 'M7.NS4'));
 });
 
+test('2c. one wrong out of two → "needs a check"; the 4-question re-check decides', { skip: !process.env.BASELINE_SRC && 'set BASELINE_SRC to the private answer source' }, async () => {
+  const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
+  const key = {}; for (const sec of S.sections) for (const it of sec.items) key[it[0]] = it;
+  // recheck options are shuffled at build time: read the right answer back from the hashes
+  const { answerHash } = await import('../js/crypto.js');
+  const rcRight = async (it) => { if (it.type === 'num') return key[it.id] ? null : S.rechecks[it.skill].find((x) => x[0] === it.id)[5][0];
+    for (let k = 0; k < it.o.length; k++) if (it.h.includes(await answerHash(tests.salt, it.id, String(k)))) return String(k); };
+  const right = (id) => (key[id][2] === 'mc' ? String(key[id][5]) : key[id][5][0]);
+  const wrong = (id) => (key[id][2] === 'mc' ? String((key[id][5] + 1) % key[id][4].length) : '999999');
+  const resp = {};
+  for (const sec of tests.sections) for (const it of sec.items) if (it.type === 'mc' || it.type === 'num') resp[it.id] = right(it.id);
+  resp.m05 = wrong('m05');            // M7.RP3: 1 of 2
+  resp.m11 = wrong('m11');            // M7.NS3: 1 of 2
+  resp.m17 = wrong('m17'); resp.m18 = wrong('m18');   // M7.EE2: 0 of 2 stays a real Gap
+  let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.equal(r.skills['M7.RP3'].status, 'check'); assert.equal(r.skills['M7.EE2'].status, 'gap');
+  assert.deepEqual(r.recheckNeed.math.sort(), ['M7.NS3', 'M7.RP3']);
+  assert.ok(!r.followupNeed['F6.RP'], 'no grade-6 follow-up until the re-check confirms a gap');
+  assert.equal(r.repair.find((x) => x.skill === 'M7.RP3').kind, 'review');
+  assert.equal(r.subjects.math.summary.check, 2);
+  // re-check: RP3 all 4 right → 5/6 = 83% mastered; NS3 only 1 of 4 right → 2/6 = 33% gap (+ grade-6 follow-up)
+  for (const it of tests.rechecks['M7.RP3']) resp[it.id] = await rcRight(it);
+  const ns3 = tests.rechecks['M7.NS3'];
+  resp[ns3[0].id] = await rcRight(ns3[0]); for (const it of ns3.slice(1)) resp[it.id] = it.type === 'mc' ? String((Number(await rcRight(it)) + 1) % it.o.length) : '999999';
+  r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.equal(r.skills['M7.RP3'].status, 'mastered'); assert.equal(r.skills['M7.RP3'].pct, 83); assert.ok(r.skills['M7.RP3'].rechecked);
+  assert.equal(r.skills['M7.NS3'].status, 'gap'); assert.equal(r.skills['M7.NS3'].pct, 33);
+  assert.deepEqual(r.followupNeed['F6.NS'], ['M7.NS3']);
+  assert.ok(!r.recheckNeed.math, 'nothing left to re-check');
+  // a blank re-check answer is never guessed
+  delete resp[tests.rechecks['M7.RP3'][0].id];
+  r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.equal(r.skills['M7.RP3'].status, 'incomplete');
+});
+
 test('2b. numeric answers accept equivalent forms', () => {
   assert.equal(canonNum('3/2'), canonNum('1.5')); assert.equal(canonNum('−2'), '-2'); assert.equal(canonNum('$60'), '60'); assert.equal(canonNum('74,1'), '74.1'); assert.equal(canonNum('abc'), null);
   assert.equal(canonNum('4 1/2'), '4.5', 'mixed number'); assert.equal(canonNum('1,000'), '1000'); assert.equal(canonNum('0,25'), '0.25');

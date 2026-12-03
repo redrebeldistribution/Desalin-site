@@ -178,6 +178,7 @@ function streak() {
 async function student() {
   const R = S.rec, plan = buildPlan(R, S.C.cur, today()), d = dayRec();
   watchFocus('dashboard');
+  if (R.baseline.mainDoneAt) { try { await afterSection(); } catch (e) { console.error(e); } }   // picks up new re-check / follow-up sets
   d.plan = plan; await save();
   let body = `<h2>${L(['Hi', 'Salut'])} ${esc(S.ident.display)} 👋</h2>
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
@@ -186,6 +187,7 @@ async function student() {
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += week1(plan);
   else {
+    if (R.baseline.mainDoneAt && !R.baseline.extraDone) body += extrasCard();
     if (plan.choice) body += `<div class="card c"><h3>🎯 ${t('choice')}</h3><p>${esc(plan.choice.text)}</p>${plan.choice.kind === 'format' ? `<div class="opts">${plan.choice.options.map((o) => `<label class="opt"><input type="radio" name="fmt" value="${esc(o)}" ${d.choiceMade === o ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>` : ''}</div>`;
     body += `<h2>${t('plan')} · ${plan.minutes} ${t('minutes')}</h2>`;
     for (const b of plan.blocks) {
@@ -231,7 +233,7 @@ function week1(plan) {
     else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === plan.day)) h += `<div class="card c"><h3>🔎 ${esc(L(a.title))}</h3><p class="mut small">${esc(L(a.why))}</p>${S.rec.discovery[a.id]?.done ? tag('ok', '✓') : `<a class="btn" href="#/discover/${a.id}">${t('start')}</a>`}</div>`;
     else if (b === 'baseline:followups+stretch') {
       const ready = allSecs.every((id) => done(id) || (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track));
-      h += `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires'])}</h3>${ready ? (B.extra?.length ? B.extra.map((x) => `<a class="btn sm" href="#/test/${x}">${esc(x)}</a>`).join('') + (B.extraDone ? tag('ok', '✓') : '') : `<p class="mut">${L(['Nothing extra needed.', 'Rien de plus à faire.'])}</p>`) : `<p class="mut">${L(['After all test days.', 'Après tous les tests.'])}</p>`}</div>`;
+      h += ready ? extrasCard() : `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires', 'Lòt ti tès'])}</h3><p class="mut">${L(['After all test days.', 'Après tous les tests.'])}</p></div>`;
     } else if (b === 'movement') h += `<div class="card"><h3>🏃 ${subjName('movement')}</h3><p class="small">20 ${t('minutes')}: ${L(['walk, dance or bodyweight circuit — your choice', 'marche, danse ou circuit — à toi de choisir'])}</p></div>`;
     else if (b === 'studio:p1') h += `<div class="card"><h3>🎬 ${t('studio')}</h3><a href="#/studio">${L(['Meet the studio', 'Découvre le studio'])}</a></div>`;
     else if (b === 'tool:flashcards-setup') h += `<div class="card"><h3>🃏 ${L(['Build your flashcard app', 'Construis ton appli de cartes'])}</h3><a href="tools/flashcards/GUIDE.md" target="_blank" rel="noopener">${L(['Guide', 'Guide'])}</a> · <a href="tools/flashcards/starter.html" target="_blank" rel="noopener">Starter</a></div>`;
@@ -246,6 +248,8 @@ function sectionItems(id) {
   const T = S.C.tests; const sec = T.sections.find((s) => s.id === id);
   if (sec) return { title: sec.title, note: sec.note, items: sec.items };
   if (T.followups[id]) return { title: L(['Follow-up check', 'Vérification']) + ' ' + id, note: L(['A short check to see where to start.', 'Un petit test pour savoir où commencer.']), items: T.followups[id] };
+  const rc = /^recheck-(\w+)$/.exec(id);
+  if (rc && S.rec.baseline.recheck?.[rc[1]]) return { title: L(['Re-check', 'Vérification', 'Re-verifikasyon']) + ' · ' + subjName(rc[1]), note: L(['A few more questions on skills where one question went wrong, so one slip does not decide anything.', 'Quelques questions de plus sur les compétences où une seule réponse était fausse, pour qu\'une erreur ne décide de rien.', 'Kèk kesyon anplis sou konpetans kote yon sèl repons te fo, pou yon ti erè pa deside anyen.']), items: S.rec.baseline.recheck[rc[1]].flatMap((sk) => T.rechecks?.[sk] || []) };
   const m = /^stretch-(\w+)$/.exec(id); if (m && T.stretch[m[1]]) return { title: L(['Stretch: 8th-grade questions', 'Défi : questions de 4e']) + ' · ' + m[1], note: L(['Only because you did so well. Try your best — blanks are fine.', 'Parce que tu as très bien réussi. Les blancs sont permis.']), items: T.stretch[m[1]] };
   return null;
 }
@@ -327,13 +331,22 @@ async function captureGate() {
   });
 }
 
-const sectionSubject = (id) => (S.C.tests.sections.find((s) => s.id === id)?.subject) || (id.startsWith('stretch-') ? id.slice(8) : 'baseline');
+const sectionSubject = (id) => (S.C.tests.sections.find((s) => s.id === id)?.subject) || (id.startsWith('stretch-') ? id.slice(8) : id.startsWith('recheck-') ? id.slice(8) : 'baseline');
+const extraLabel = (x) => x.startsWith('recheck-') ? '🔁 ' + L(['Re-check', 'Vérification', 'Re-verifikasyon']) + ' · ' + subjName(x.slice(8)) : x.startsWith('stretch-') ? '🏔 ' + L(['Stretch', 'Défi', 'Defi']) + ' · ' + subjName(x.slice(8)) : '🧭 ' + x;
+function extrasCard() {
+  const B = S.rec.baseline, done = (id) => B.sections?.[id]?.submittedAt;
+  return `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires', 'Lòt ti tès'])}</h3>${B.extra?.length ? B.extra.map((x) => done(x) ? `<span class="btn sm ghost" aria-disabled="true">${esc(extraLabel(x))} ✓</span>` : `<a class="btn sm" href="#/test/${x}">${esc(extraLabel(x))}</a>`).join('') + (B.extraDone ? tag('ok', '✓') : '') : `<p class="mut">${L(['Nothing extra needed.', 'Rien de plus à faire.'])}</p>`}</div>`;
+}
 async function afterSection() {
   const B = S.rec.baseline, L_ = S.rec.settings.languages, need = S.C.tests.sections.filter((s) => !((s.id === 'french' && !L_.french.track) || (s.id === 'spanish' && !L_.spanish.track)));
   if (!need.every((s) => B.sections[s.id]?.submittedAt)) return;
   // all main sections done: compute which follow-ups / stretch sections to offer (scores stay hidden from the student)
   const r = await scoreBaseline(S.C.tests, B.responses, B.rubrics || {}, S.C.skillmap, S.C.idx);
-  const extra = Object.keys(r.followupNeed);
+  // re-checks first (a 1-of-2 skill gets 4 more questions); a started re-check keeps its skill list
+  B.recheck ||= {};
+  for (const [subj, list] of Object.entries(r.recheckNeed || {})) if (!B.sections['recheck-' + subj]) B.recheck[subj] = list;
+  const extra = Object.keys(B.recheck).filter((subj) => B.recheck[subj].length).map((subj) => 'recheck-' + subj);
+  extra.push(...Object.keys(r.followupNeed));
   for (const [subj, s] of Object.entries(r.subjects)) if (s.summary.stretchEligible && S.C.tests.stretch[subj]) extra.push('stretch-' + subj);
   B.extra = extra; B.mainDoneAt ||= new Date().toISOString();
   B.extraDone = extra.every((x) => B.sections[x]?.submittedAt);
@@ -594,8 +607,8 @@ async function report() {
   app.innerHTML = `<a href="#/${S.session.role === 'parent' ? 'parent/baseline' : 'student'}">← ${t('back')}</a>` + reportHtml(R, S.session.role === 'parent');
 }
 function reportHtml(R, full) {
-  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
-  for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
+  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Needs a check', 'À vérifier', 'Pou verifye'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
+  for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.check || ''}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
   h += `</table></div><div class="card"><h3>${L(['Skill map', 'Carte des compétences'])}</h3><table>${Object.values(R.skills).map((k) => `<tr><td class="small">${esc(k.skill)}</td><td>${esc(skillName(k.skill))}</td><td>${tag(k.status)}</td><td class="small">${k.typing ? `${k.typing.wpm} wpm · ${k.typing.acc}%` : k.pct ?? ''}${R.roots[k.skill] ? ` · root: ${esc(R.roots[k.skill].startsAt)}` : ''}</td></tr>`).join('')}</table></div>`;
   if (full) {
     h += `<div class="card"><h3>${L(['Repair plan (weeks 1–9)', 'Plan de réparation'])}</h3><table><tr><th>Skill</th><th></th><th>${L(['Before', 'Avant'])}</th><th>${L(['Sessions', 'Séances'])}</th></tr>${R.repair.map((r) => `<tr><td>${esc(r.skill)}</td><td>${tag(r.status)}</td><td>${esc(r.beforeLesson || r.note)}</td><td>${r.slots ? r.slots.map((s) => `W${s.week}D${s.day}`).join(', ') : r.sessions}</td></tr>`).join('')}</table></div>`;

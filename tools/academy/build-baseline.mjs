@@ -9,7 +9,9 @@ import { canonNum } from '../../academy/js/engine/scoring.js';
 const [src, keyOut = 'Baseline-Answer-Key.md'] = process.argv.slice(2);
 if (!src) { console.error('usage: build-baseline.mjs <src.mjs> [key.md]'); process.exit(1); }
 const S = await import(pathToFileURL(src).href);
-const salt = randomCode(16);
+// keep the existing salt so stored answers and the parent's printed key stay valid (FRESH_SALT=1 to rotate)
+let salt = randomCode(16);
+try { if (!process.env.FRESH_SALT) salt = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/baseline/tests.json', import.meta.url))).salt || salt; } catch {}
 const AUTO = new Set(['mc', 'num']);
 const map = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/skillmap.json', import.meta.url)));
 const skills = new Set(Object.values(map.grade7).flat().map((s) => s.id).concat(Object.values(map.grade8).flat().map((s) => s.id), Object.keys(S.followups)));
@@ -23,6 +25,11 @@ async function item([id, skill, type, q, o, a, extra = {}]) {
   if (o) out.o = o;
   if (type === 'mc') { if (!(a >= 0 && a < o.length)) throw new Error(id + ': bad answer index'); out.h = [await answerHash(salt, id, String(a))]; }
   else if (type === 'num') { out.h = await Promise.all(a.map((x) => answerHash(salt, id, canonNum(x)))); if (out.h.includes(null)) throw new Error(id); }
+  if (extra.check !== undefined) {           // independent calculation must equal the key (never published)
+    const c = canonNum(extra.check), keys = type === 'num' ? a.map(canonNum) : [canonNum(o[a])];
+    if (c === null || !keys.includes(c)) throw new Error(`${id}: key does not match its check ${extra.check}`);
+    if (type === 'mc' && o.some((x, k) => k !== a && canonNum(x) === c)) throw new Error(`${id}: two options match the check`);
+  }
   for (const k of ['calc', 'passage', 'tts', 'timed']) if (extra[k] !== undefined) out[k] = extra[k];
   if (extra.rubric) out.rubric = extra.rubric.map(([c, m]) => [c, m]);
   if (!AUTO.has(type) && type !== 'typing' && !extra.rubric) throw new Error(id + ': non-auto item needs rubric');
@@ -38,6 +45,17 @@ for (const s of S.sections) {
 const fu = {};
 key += `\n## 6th-grade follow-up checks\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
 for (const [k, list] of Object.entries(S.followups)) fu[k] = await Promise.all(list.map(item));
+const rc = {};
+key += `\n## Re-checks (4 more questions when a 2-question skill scored 1 of 2)\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
+// re-check options are written with the right answer first; shuffle them here with a seed from the item id
+function shuffled([id, skill, type, q, o, a, extra]) {
+  if (type !== 'mc') return [id, skill, type, q, o, a, extra];
+  let h = 2166136261; for (const c of id + salt) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const idx = [...o.keys()];
+  for (let i = idx.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return [id, skill, type, q, idx.map((i) => o[i]), idx.indexOf(a), extra];
+}
+for (const [k, list] of Object.entries(S.rechecks || {})) { if (list.length !== 4) throw new Error(k + ': a re-check needs 4 items'); rc[k] = await Promise.all(list.map((x) => item(shuffled(x)))); }
 const st = {};
 key += `\n## 8th-grade stretch\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
 for (const [k, list] of Object.entries(S.stretch)) st[k] = await Promise.all(list.map(item));
@@ -48,8 +66,8 @@ for (const s of outSections) for (const it of s.items) count[it.skill] = (count[
 const missing = Object.values(map.grade7).flat().filter((s) => (count[s.id] || 0) < (s.id === 'D7.T' || s.id === 'FR.W' || s.id === 'FR.S' || s.id === 'ES.W' || s.id === 'E7.W1' ? 1 : 2));
 if (missing.length) throw new Error('skills with < 2 items: ' + missing.map((s) => s.id).join(', '));
 
-const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, stretch: st, typingPassage: S.typingPassage };
+const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, rechecks: rc, stretch: st, typingPassage: S.typingPassage };
 writeFileSync(new URL('../../academy/content/baseline/tests.json', import.meta.url), JSON.stringify(pub, null, 1));
 writeFileSync(keyOut, key);
 const n = outSections.reduce((a, s) => a + s.items.length, 0);
-console.log(`built ${n} test items in ${outSections.length} sections, ${Object.values(fu).flat().length} follow-up, ${Object.values(st).flat().length} stretch; every grade-7 skill covered; key → ${keyOut}`);
+console.log(`built ${n} test items in ${outSections.length} sections, ${Object.values(fu).flat().length} follow-up, ${Object.values(rc).flat().length} re-check, ${Object.values(st).flat().length} stretch; every grade-7 skill covered; key → ${keyOut}`);
