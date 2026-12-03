@@ -7,7 +7,7 @@ A private, adaptive 8th-grade homeschool program on desalin.org. Not indexed (`n
 | Piece | What it is |
 |---|---|
 | Hosting | Static files in this repo → GitHub Pages (free). No build step. |
-| App | `academy/index.html` + plain JavaScript modules in `academy/js/`. Works offline after the first visit (service worker). Mobile-first, English/French interface. |
+| App | `academy/index.html` + plain JavaScript modules in `academy/js/`. Works offline after the first visit (service worker). Mobile-first; interface in English, French and Kreyòl (EN / FR / KR buttons; the student's choice is saved). Kreyòl strings live in `js/ht.js` and in the third column of `onboarding.json` / `discovery.json`; have a Kreyòl-speaking teacher review them. Test questions stay in their subject's language. |
 | Data | Stored in the browser's IndexedDB, **encrypted** (AES-256). Each student has a random data key, locked by the student's PIN and, separately, by the parent code. The admin never holds it. |
 | Records | `reg` = student numbers, status, locked keys (no names, no learning data). `v:<number>` = encrypted learning record. `id:<number>` = encrypted name record, kept apart from learning data. |
 | Content | Versioned JSON in `academy/content/`: `skillmap.json` (combined international 7th/8th-grade skill map), `baseline/tests.json` (test with **hashed** answers), `curriculum/weeks.json` (weeks 1–5 in full, 6–9 outlined), `onboarding.json`, `discovery.json`, `hooks.json`, `studio/studio.json`. Lessons reuse `/learn` units. |
@@ -40,7 +40,12 @@ Without sync, everything works on one device (the default).
 
 *Set up* → number + setup code → choose a 6+ digit PIN → write down the **parent code** (shown once) → the onboarding questions fill in every setting → week 1: the 4-day baseline test plus discovery activities.
 
-While a test, lesson or check is open, leaving the page (another tab or app) shows a warning on return and is logged for the parent. The student is told this on screen. Browsers cannot see what other tabs or apps show, so the log records **when and for how long**, not content.
+**Screen sharing while learning.** The first time a student opens a lesson, test, check or activity, a screen explains (in their language) that the page will see their whole screen. The browser then asks permission, and the student chooses "Entire screen". Sharing stays on across all learning pages until they log out. The browser shows its own "sharing" indicator the whole time.
+- If the student leaves their learning (another tab or app), pictures of the screen are taken about 1 second after leaving, then every 10 seconds (at most 6) until they return. On return they see a warning.
+- Pictures are encrypted with the student's key, shown **only to the parent** (*Attendance & hours*), and deleted after 30 days. The parent can delete any picture earlier.
+- The log also records: sharing started, sharing stopped (which asks the student to share again), sharing declined, and "not possible on this device".
+- Phones and most tablets cannot share their screen from a web page. There, learning continues without pictures, the time-away log still works, and the parent's log says so.
+- The parent can turn the requirement off in *Settings & AI*.
 
 ## Parent / guardian
 

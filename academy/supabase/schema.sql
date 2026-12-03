@@ -20,13 +20,16 @@ create table if not exists academy_students (
 );
 create table if not exists academy_blobs (
   num        text references academy_students(num) on delete cascade,
-  k          text not null check (k in ('v','id')),
+  k          text not null,                  -- 'v' learning record, 'id' identity, 'cap' screen captures
   box        jsonb not null,                 -- {iv, ct} AES-GCM ciphertext
   rev        int not null default 1,
   updated_at timestamptz not null default now(),
   primary key (num, k)
 );
 create table if not exists academy_admin (id int primary key default 1 check (id = 1), salt text not null, check_hash text not null);
+
+alter table academy_blobs drop constraint if exists academy_blobs_k_check;
+alter table academy_blobs add constraint academy_blobs_k_check check (k in ('v','id','cap'));
 
 alter table academy_students enable row level security;
 alter table academy_blobs    enable row level security;
@@ -76,7 +79,7 @@ language plpgsql security definer set search_path = public, extensions as $$
 declare c jsonb; cur int;
 begin
   c := _academy_check(p_num, p_role, p_verifier); if not (c->>'ok')::boolean then return c; end if;
-  if p_k not in ('v','id') then return jsonb_build_object('ok', false, 'error', 'bad key'); end if;
+  if p_k not in ('v','id','cap') then return jsonb_build_object('ok', false, 'error', 'bad key'); end if;
   select rev into cur from academy_blobs where num = c->>'num' and k = p_k for update;
   if coalesce(cur, 0) <> p_rev then return jsonb_build_object('ok', false, 'error', 'conflict', 'rev', coalesce(cur, 0)); end if;
   insert into academy_blobs(num, k, box, rev) values (c->>'num', p_k, p_box, coalesce(cur, 0) + 1)

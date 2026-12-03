@@ -2,7 +2,7 @@
 import { Store, IdbKV, ROLES } from './store.js';
 import { Remote } from './sync.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
-import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, subjName } from './ui.js';
+import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, subjName, LANGS } from './ui.js';
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
 import { scoreBaseline, canonNum, isBlank, subjectSummary } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
@@ -10,6 +10,7 @@ import { buildPlan, applyDay, checkinPrompts, schoolDayIndex } from './engine/ad
 import { addGrade, subjectGrade, addEvidence, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson } from './ai.js';
+import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
 
 const app = $('#app');
 const S = { store: new Store(new IdbKV(), { remote: SUPABASE_URL ? new Remote(SUPABASE_URL, SUPABASE_ANON_KEY) : null }), session: null, admin: null, rec: null, ident: null, C: {} };
@@ -42,10 +43,11 @@ async function learnUnit(ref) { const r = parseRef(ref); if (!r) return null; co
 function header() {
   const who = S.session ? `${esc(S.ident?.display || S.session.num)} · ${S.session.role === 'parent' ? t('parent') : t('student')}` : S.admin ? t('admin') : '';
   const st = S.store.syncState, badge = st === 'device-only' ? '' : `<span class="small" title="sync">${st === 'synced' ? '☁️✓' : st === 'offline' ? '☁️ offline — saved on this device' : '☁️'}</span> `;
-  $('#hdr-right').innerHTML = badge + `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}<button class="langbtn" id="lg" aria-label="Language">${lang() === 'en' ? 'FR' : 'EN'}</button>`;
+  $('#hdr-right').innerHTML = badge + `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}${LANGS.map((l) => `<button class="langbtn" data-lang="${l}" aria-pressed="${lang() === l}" ${lang() === l ? 'style="background:#c8102e;border-color:#c8102e"' : ''}>${{ en: 'EN', fr: 'FR', ht: 'KR' }[l]}</button>`).join(' ')}`;
   $('#tagline').textContent = t('tagline');
-  $('#lg').onclick = () => { setLang(lang() === 'en' ? 'fr' : 'en'); route(); };
-  if ($('#lo')) $('#lo').onclick = () => { S.session = S.rec = S.ident = S.admin = null; go('#/'); };
+  const ft = document.querySelector('footer'); if (ft) ft.textContent = L(['desalin.org · Academy — private, not indexed, no trackers. Data is encrypted.', 'desalin.org · Academy — privé, non indexé, sans traceurs. Données chiffrées.', 'desalin.org · Academy — prive, pa endekse, pa gen traseur. Done yo chifre.']);
+  $$('[data-lang]').forEach((b) => b.onclick = async () => { setLang(b.dataset.lang); if (S.session && S.rec?.settings) { S.rec.settings.uiLang = b.dataset.lang; await save(); } route(); });
+  if ($('#lo')) $('#lo').onclick = () => { SW.stop(); S.session = S.rec = S.ident = S.admin = null; go('#/'); };
 }
 
 
@@ -53,13 +55,24 @@ function header() {
 // The student is told up front. Browsers cannot see what other apps or tabs show, so we record when and how long.
 const Focus = { where: null, leftAt: null };
 function watchFocus(where) { Focus.where = where; }
-function stopWatch() { Focus.where = null; Focus.leftAt = null; }
-async function onLeave() { if (Focus.where && S.session?.role === 'student' && !Focus.leftAt) Focus.leftAt = Date.now(); }
+function stopWatch() { Focus.where = null; Focus.leftAt = null; SW.stopAway(); }
+const SW = new ScreenWatch();
+async function addCapture(img, n) {
+  const list = pruneCaptures(await S.store.loadCaptures(S.session));
+  list.push({ id: 'c-' + Date.now().toString(36) + '-' + n, at: new Date().toISOString(), where: Focus.where, n, img });
+  await S.store.saveCaptures(S.session, pruneCaptures(list));
+}
+async function onLeave() {
+  if (!Focus.where || S.session?.role !== 'student' || Focus.leftAt) return;
+  Focus.leftAt = Date.now(); Focus.shots = 0;
+  if (SW.active) SW.startAway(async (img, n) => { Focus.shots++; await addCapture(img, n); });
+}
 async function onReturn() {
   if (!Focus.where || !Focus.leftAt || !S.rec) return;
+  SW.stopAway();
   const seconds = Math.round((Date.now() - Focus.leftAt) / 1000); Focus.leftAt = null;
   if (seconds < 2) return;
-  (S.rec.focusLog ||= []).push({ date: today(), at: new Date().toISOString(), seconds, where: Focus.where });
+  (S.rec.focusLog ||= []).push({ date: today(), at: new Date().toISOString(), seconds, where: Focus.where, captures: Focus.shots || 0 });
   await save();
   const box = document.createElement('div'); box.className = 'err'; box.setAttribute('role', 'alert');
   box.innerHTML = `⚠️ ${L(['You left the learning page for', 'Tu as quitté la page pendant'])} ${seconds} s. ${L(['This is recorded and your parent can see it. Stay on this page until you finish.', 'C\'est enregistré et ton parent peut le voir. Reste sur cette page jusqu\'à la fin.'])}`;
@@ -69,11 +82,13 @@ document.addEventListener('visibilitychange', () => (document.hidden ? onLeave()
 addEventListener('blur', onLeave); addEventListener('focus', onReturn);
 const watchNotice = () => `<p class="notice small">👁 ${L(['While you work here, leaving this page (another tab or app) is recorded for your parent.', 'Pendant ce travail, quitter cette page (autre onglet ou appli) est enregistré pour ton parent.'])}</p>`;
 
+const LEARN = ['student', 'test', 'block', 'lesson', 'discover', 'feedback', 'studio', 'report'];
 // ---------- routes ----------
 async function route() {
   header(); stopWatch();
   const [path, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
   const arg = decodeURIComponent(rest.join('/'));
+  if (!LEARN.includes(path) || S.session?.role !== 'student') SW.stop();
   const needStudent = ['student', 'test', 'discover', 'block', 'lesson', 'feedback', 'studio', 'report', 'onboard'];
   if (needStudent.includes(path) && !S.session) return go('#/');
   if (path === 'parent' && S.session?.role !== 'parent') return go('#/');
@@ -162,6 +177,7 @@ function streak() {
 }
 async function student() {
   const R = S.rec, plan = buildPlan(R, S.C.cur, today()), d = dayRec();
+  watchFocus('dashboard');
   d.plan = plan; await save();
   let body = `<h2>${L(['Hi', 'Salut'])} ${esc(S.ident.display)} 👋</h2>
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
@@ -202,7 +218,7 @@ function progressCard() {
     const sk = S.C.skillmap.grade8[s]; const n = sk.filter((x) => ['proficient', 'mastered'].includes(S.rec.mastery[x.id]?.level)).length;
     return `<tr><td>${esc(subjName(s === 'ai' ? 'studio' : s))}</td><td style="width:50%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>`;
   }).join('');
-  return `<div class="card"><h3>📈 ${t('progress')} (8th-grade skills)</h3><table>${rows}</table></div>`;
+  return `<div class="card"><h3>📈 ${t('progress')} (${L(['8th-grade skills', 'compétences de 4e', 'konpetans 8yèm ane'])})</h3><table>${rows}</table></div>`;
 }
 function week1(plan) {
   const B = S.rec.baseline, secs = S.C.tests.sections;
@@ -239,7 +255,9 @@ async function test(id) {
   const meta = (B.sections[id] ||= { startedAt: new Date().toISOString() }); await save();
   if (meta.submittedAt) { app.innerHTML = `<div class="card">${tag('ok', '✓')} ${t('testDone')}</div><a class="btn" href="#/student">${t('back')}</a>`; return; }
   const P = S.C.tests.passages;
-  let i = meta.pos || 0; watchFocus('test:' + id);
+  let i = meta.pos || 0;
+  if (!(await captureGate())) return;
+  watchFocus('test:' + id);
   const draw = () => {
     const it = sec.items[i], v = B.responses[it.id];
     let input = '';
@@ -280,6 +298,35 @@ async function test(id) {
   };
   draw();
 }
+
+// Screen sharing while learning: asked once, stays on across all learning pages until logout.
+// The parent can turn the requirement off in Settings. Phones/tablets cannot share a screen from a web page.
+async function captureGate() {
+  if (S.session?.role !== 'student' || S.rec.parent.captureRequired === false || SW.active) return true;
+  const log = async (event) => { (S.rec.focusLog ||= []).push({ date: today(), at: new Date().toISOString(), seconds: 0, where: location.hash.slice(2), event }); await save(); };
+  if (!captureSupported()) {
+    if (S.rec.captureNoteDate !== today()) { S.rec.captureNoteDate = today(); await log('screen capture not possible on this device (phone/tablet browser)'); }
+    return true;
+  }
+  SW.onEnded = async () => { await log('screen sharing stopped'); route(); };
+  return new Promise((resolve) => {
+    const draw = (msg) => {
+      app.innerHTML = `<div class="card"><h2>🖥 ${L(['Before you start: share your screen', 'Avant de commencer : partage ton écran', 'Anvan ou kòmanse : pataje ekran ou'])}</h2>
+        <p>${L(['While you learn here, this page can see your whole screen. If you leave your learning (another tab or app), pictures of your screen are taken every few seconds until you come back. Only your parent can see them, and they are deleted after 30 days.', 'Pendant que tu apprends ici, cette page voit tout ton écran. Si tu quittes ton travail (autre onglet ou appli), des photos de ton écran sont prises toutes les quelques secondes jusqu\'à ton retour. Seul ton parent peut les voir ; elles sont effacées après 30 jours.', 'Pandan w ap aprann isit la, paj sa a ka wè tout ekran ou. Si ou kite travay ou (yon lòt onglè oswa yon lòt aplikasyon), y ap pran foto ekran ou chak kèk segonn jiskaske ou tounen. Se paran ou sèlman ki ka wè yo, epi y ap efase apre 30 jou.'])}</p>
+        <p class="notice">${L(['Close private messages and anything you don\'t want seen first. In the browser window, choose "Entire screen". Sharing stays on until you log out.', 'Ferme d\'abord tes messages privés. Dans la fenêtre du navigateur, choisis « Écran entier ». Le partage reste actif jusqu\'à la déconnexion.', 'Fèmen mesaj prive ou yo anvan. Nan fenèt navigatè a, chwazi « Tout ekran an ». Pataj la rete aktif jiskaske ou dekonekte.'])}</p>
+        ${msg ? err(msg) : ''}<button class="btn red" id="share">${L(['Share my screen and start', 'Partager mon écran et commencer', 'Pataje ekran mwen epi kòmanse'])}</button> <a class="btn ghost" href="#/student">${t('back')}</a></div>`;
+      $('#share').onclick = async () => {
+        const r = await SW.start();
+        if (r.ok) { await log('screen sharing started'); resolve(true); return; }
+        if (r.reason === 'declined') { await log('student declined screen sharing'); draw(L(['Sharing was not allowed. Learning pages need screen sharing — talk to your parent if there is a problem.', 'Partage refusé. Les pages d\'apprentissage demandent le partage d\'écran — parle à ton parent en cas de problème.', 'Ou pa t pèmèt pataj la. Paj aprantisaj yo bezwen pataj ekran — pale ak paran ou si gen yon pwoblèm.'])); }
+        else if (r.reason === 'not-entire-screen') draw(L(['Please choose "Entire screen", not a window or a tab.', 'Choisis « Écran entier », pas une fenêtre ni un onglet.', 'Tanpri chwazi « Tout ekran an », pa yon fenèt ni yon onglè.']));
+        else draw(r.detail || 'error');
+      };
+    };
+    draw();
+  });
+}
+
 const sectionSubject = (id) => (S.C.tests.sections.find((s) => s.id === id)?.subject) || (id.startsWith('stretch-') ? id.slice(8) : 'baseline');
 async function afterSection() {
   const B = S.rec.baseline, L_ = S.rec.settings.languages, need = S.C.tests.sections.filter((s) => !((s.id === 'french' && !L_.french.track) || (s.id === 'spanish' && !L_.spanish.track)));
@@ -325,15 +372,18 @@ function essayTimer(it, meta) {
 }
 
 // ---------- Module 0: discovery activities ----------
+const pick = (en, fr, ht) => (lang() === 'fr' ? fr : lang() === 'ht' ? ht ?? fr : en);
 async function discover(id) {
   const a = S.C.discovery.activities.find((x) => x.id === id); if (!a) throw new Error('unknown activity');
+  if (!(await captureGate())) return;
+  watchFocus('discover:' + id);
   const D = (S.rec.discovery[id] ||= {}); const started = Date.now();
   let h = `<div class="card"><h2>${esc(L(a.title))}</h2><p class="notice">${esc(L(a.why))}</p>`;
-  const scaleItems = (items, key) => items.map((it, k) => `<p>${esc(lang() === 'fr' ? it[3] ?? it[2] : it[2])}</p>${scale(`${key}:${k}`, D[key]?.[k], 5)}`).join('');
-  if (id === 'interview') h += a.prompts.map(([k, en, fr]) => `<label for="i-${k}">${esc(lang() === 'fr' ? fr : en)}</label><textarea id="i-${k}" data-k="${k}" style="min-height:70px">${esc(D.answers?.[k] || '')}</textarea>`).join('');
+  const scaleItems = (items, key) => items.map((it, k) => `<p>${esc(pick(it[2], it[3], it[4]))}</p>${scale(`${key}:${k}`, D[key]?.[k], 5)}`).join('');
+  if (id === 'interview') h += a.prompts.map(([k, en, fr, ht]) => `<label for="i-${k}">${esc(pick(en, fr, ht))}</label><textarea id="i-${k}" data-k="${k}" style="min-height:70px">${esc(D.answers?.[k] || '')}</textarea>`).join('');
   if (id === 'interests') {
     h += `<h3>${L(['Rate each topic (1 = not for me, 5 = love it)', 'Note chaque sujet (1 = pas pour moi, 5 = j\'adore)'])}</h3>` + Object.entries(S.C.hooks.interests).map(([k, v]) => `<p>${esc(v.label)}</p>${scale('rate:' + k, D.ratings?.[k], 5)}`).join('');
-    h += `<h3>${L(['How much would you like to…', 'Aimerais-tu…'])}</h3>` + a.riasec.map((it, k) => `<p>${esc(lang() === 'fr' ? it[2] : it[1])}</p>${scale('riasec:' + k, D.riasec?.[k], 5)}`).join('') + `<p class="mut small">${esc(L(a.riasecNote))}</p>`;
+    h += `<h3>${L(['How much would you like to…', 'Aimerais-tu…'])}</h3>` + a.riasec.map((it, k) => `<p>${esc(pick(it[1], it[2], it[3]))}</p>${scale('riasec:' + k, D.riasec?.[k], 5)}`).join('') + `<p class="mut small">${esc(L(a.riasecNote))}</p>`;
   }
   if (id === 'strengths') h += `<p>${esc(L(a.via.note))} <a href="${a.via.url}" target="_blank" rel="noopener">viacharacter.org</a></p><div class="opts">${a.via.list.map((s) => `<label class="opt"><input type="checkbox" value="${esc(s)}" ${(D.top5 || []).includes(s) ? 'checked' : ''}> ${esc(s)}</label>`).join('')}</div>`;
   if (id === 'motivation' || id === 'habits' || id === 'wellbeing') h += scaleItems(a.items, 'answers');
@@ -341,9 +391,9 @@ async function discover(id) {
   if (id === 'wellbeing') h += `<label>${esc(L(a.sleep.q))}</label><select id="sl"><option value=""></option>${a.sleep.opts.map((m) => `<option ${D.sleep === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
   if (id === 'mindset') {
     h += scaleItems(a.items, 'answers') + `<label>${esc(L(a.talk))}</label><textarea id="talk" style="min-height:60px">${esc(D.talk || '')}</textarea>`;
-    h += a.subjects.map((s) => `<h3>${esc(subjName(s))}</h3>` + a.ev.map(([k, en, fr]) => `<p>${esc((lang() === 'fr' ? fr : en).replace('{s}', subjName(s)))}</p>${scale(`ev:${s}:${k}`, D.ev?.[s]?.[k], 5)}`).join('')).join('');
+    h += a.subjects.map((s) => `<h3>${esc(subjName(s))}</h3>` + a.ev.map(([k, en, fr, ht]) => `<p>${esc(pick(en, fr, ht).replace('{s}', subjName(s)))}</p>${scale(`ev:${s}:${k}`, D.ev?.[s]?.[k], 5)}`).join('')).join('');
   }
-  if (id === 'choice') h += `<div class="opts">${a.tasks.map(([k, en, fr, den, dfr]) => `<div class="opt" style="display:block"><b>${esc(lang() === 'fr' ? fr : en)}</b> — ${esc(lang() === 'fr' ? dfr : den)}<br><button class="btn sm" data-task="${k}">${(D.running === k) ? '⏹ ' + L(['Stop timer', 'Arrêter']) : '▶ ' + L(['Start', 'Commencer'])}</button> ${(D.done || []).filter((x) => x.id === k).map((x) => `<span class="tag ok">${x.minutes}′ · ${x.rating}/5</span>`).join('')}</div>`).join('')}</div><div id="rate"></div>`;
+  if (id === 'choice') h += `<div class="opts">${a.tasks.map(([k, en, fr, den, dfr, ht, dht]) => `<div class="opt" style="display:block"><b>${esc(pick(en, fr, ht))}</b> — ${esc(pick(den, dfr, dht))}<br><button class="btn sm" data-task="${k}">${(D.running === k) ? '⏹ ' + L(['Stop timer', 'Arrêter']) : '▶ ' + L(['Start', 'Commencer'])}</button> ${(D.done || []).filter((x) => x.id === k).map((x) => `<span class="tag ok">${x.minutes}′ · ${x.rating}/5</span>`).join('')}</div>`).join('')}</div><div id="rate"></div>`;
   h += `<p><button class="btn red" id="sv">${t('done')}</button></p></div>`;
   app.innerHTML = h;
   bindScales(app, (name, v) => {
@@ -387,6 +437,7 @@ async function block(subject) {
   const d = dayRec(), plan = d.plan || buildPlan(S.rec, S.C.cur, today()), b = plan.blocks?.find((x) => x.subject === subject);
   if (!b) return go('#/student');
   const res = (d.results[subject] ||= { topic: b.title || b.lesson?.theme || subject });
+  if (!(await captureGate())) return;
   res.startedAt ||= new Date().toISOString(); await save(); watchFocus('block:' + subject);
   const W = S.C.cur.weeks.find((w) => w.week === plan.week);
   const src = W?.[subject === 'studio' ? 'ai' : subject];
@@ -470,6 +521,7 @@ async function aiLesson(b) {
 async function lesson(ref) {
   const u = await learnUnit(ref); if (!u) throw new Error('lesson not found: ' + ref);
   lastPool = u.quiz.map((q, k) => ({ id: `${ref}-q${k}`, type: 'mc', q: q[0], o: q[1], a: q[2], why: q[3] }));
+  if (!(await captureGate())) return;
   watchFocus('lesson:' + ref);
   app.innerHTML = `<a href="#/student">← ${t('back')}</a>${watchNotice()}${await unitHtml(ref)}<div class="card"><h3>${t('practice')}</h3>${lastPool.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   bindPractice();
@@ -519,7 +571,7 @@ async function report() {
   app.innerHTML = `<a href="#/${S.session.role === 'parent' ? 'parent/baseline' : 'student'}">← ${t('back')}</a>` + reportHtml(R, S.session.role === 'parent');
 }
 function reportHtml(R, full) {
-  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>Mastered</th><th>Shaky</th><th>Gap</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
+  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
   for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
   h += `</table></div><div class="card"><h3>${L(['Skill map', 'Carte des compétences'])}</h3><table>${Object.values(R.skills).map((k) => `<tr><td class="small">${esc(k.skill)}</td><td>${esc(skillName(k.skill))}</td><td>${tag(k.status)}</td><td class="small">${k.typing ? `${k.typing.wpm} wpm · ${k.typing.acc}%` : k.pct ?? ''}${R.roots[k.skill] ? ` · root: ${esc(R.roots[k.skill].startsAt)}` : ''}</td></tr>`).join('')}</table></div>`;
   if (full) {
@@ -533,7 +585,7 @@ function reportHtml(R, full) {
 const PTABS = ['overview', 'baseline', 'profile', 'grades', 'log', 'benchmarks', 'records', 'ledger', 'work', 'exports', 'settings'];
 async function parent(tab = 'overview') {
   const R = S.rec;
-  const labels = { overview: ['Approvals', 'Approbations'], baseline: ['Baseline', 'Bilan'], profile: ['Learner Profile', 'Profil'], grades: ['Gradebook', 'Notes'], log: ['Adaptation log', 'Journal'], benchmarks: ['Benchmarks', 'Repères'], records: ['Attendance & hours', 'Présence & heures'], ledger: ['Revenue ledger', 'Registre'], work: ['Work to score', 'À noter'], exports: ['Exports', 'Exports'], settings: ['Settings & AI', 'Réglages & IA'] };
+  const labels = { overview: ['Approvals', 'Approbations', 'Apwobasyon'], baseline: ['Baseline', 'Bilan', 'Bilan depa'], profile: ['Learner Profile', 'Profil', 'Pwofil'], grades: ['Gradebook', 'Notes', 'Nòt'], log: ['Adaptation log', 'Journal', 'Jounal'], benchmarks: ['Benchmarks', 'Repères', 'Referans'], records: ['Attendance & hours', 'Présence & heures', 'Prezans ak èdtan'], ledger: ['Revenue ledger', 'Registre', 'Rejis'], work: ['Work to score', 'À noter', 'Pou bay nòt'], exports: ['Exports', 'Exports', 'Ekspòtasyon'], settings: ['Settings & AI', 'Réglages & IA', 'Paramèt ak IA'] };
   let h = `<div class="tabs no-print" role="tablist">${PTABS.map((k) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-t="${k}">${esc(L(labels[k]))}</button>`).join('')}</div>`;
   const wk = Math.max(1, Math.ceil(Math.max(1, schoolDayIndex(R.startDate || today(), today(), R.settings?.schedule.days || [1, 2, 3, 4, 5])) / 5));
   if (tab === 'overview') {
@@ -578,7 +630,8 @@ async function parent(tab = 'overview') {
   if (tab === 'records') {
     const hrs = hoursBySubject(R), tot = Object.values(hrs).reduce((a, x) => a + x, 0);
     h += `<div class="card"><h2>${L(['Attendance & hours', 'Présence & heures'])}</h2><p>${L(['School days with logged work', 'Jours avec travail enregistré'])}: <b>${R.attendance.length}</b> · ${L(['Total hours', 'Heures totales'])}: <b>${Math.round(tot * 10) / 10}</b></p><table>${Object.entries(hrs).map(([s, x]) => `<tr><td>${esc(s)}</td><td>${x} h</td></tr>`).join('')}</table>
-      <h3>${L(['Time away from learning pages', 'Temps hors des pages'])}</h3>${(R.focusLog || []).length ? `<table><tr><th>Date</th><th>${L(['Where', 'Où'])}</th><th>${L(['Seconds away', 'Secondes'])}</th></tr>${R.focusLog.slice(-50).reverse().map((f) => `<tr><td class="small">${esc(new Date(f.at).toLocaleString())}</td><td>${esc(f.where)}</td><td>${f.seconds}</td></tr>`).join('')}</table>` : '<p class="mut">—</p>'}
+      <h3>${L(['Time away from learning pages', 'Temps hors des pages'])}</h3>${(R.focusLog || []).length ? `<table><tr><th>Date</th><th>${L(['Where', 'Où'])}</th><th>${L(['Seconds away', 'Secondes'])}</th></tr>${R.focusLog.slice(-50).reverse().map((f) => `<tr><td class="small">${esc(new Date(f.at).toLocaleString())}</td><td>${esc(f.where)}${f.event ? ' · ' + esc(f.event) : ''}</td><td>${f.event ? '' : f.seconds}${f.captures ? ` · 📷 ${f.captures}` : ''}</td></tr>`).join('')}</table>` : '<p class="mut">—</p>'}
+      <h3>📷 ${L(['Screen captures (taken only while the student was away from learning; deleted after 30 days)', 'Captures d\'écran (seulement quand l\'élève a quitté son travail ; effacées après 30 jours)', 'Kaptir ekran (sèlman lè elèv la te kite travay li ; efase apre 30 jou)'])}</h3><div id="caps" class="grid"><p class="mut">…</p></div>
       <h3>${L(['Add offline work (parent-attested)', 'Ajouter un travail hors ligne (attesté)'])}</h3><input type="date" id="od" value="${today()}" style="max-width:180px"> <select id="os" style="max-width:180px">${['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance', 'movement'].map((s) => `<option>${s}</option>`).join('')}</select> <input type="number" id="om" placeholder="min" style="max-width:100px"><input type="text" id="odesc" placeholder="${L(['What was done (required)', 'Ce qui a été fait (obligatoire)'])}"><br><button class="btn sm" id="oadd">+</button><div id="msg"></div></div>`;
   }
   if (tab === 'ledger') {
@@ -603,6 +656,7 @@ async function parent(tab = 'overview') {
   if (tab === 'settings') {
     const cfg = R.aiCfg || { provider: 'curated' };
     h += `<div class="card"><h2>${L(['New PIN for your child', 'Nouveau PIN'])}</h2><input type="password" id="np" inputmode="numeric" placeholder="6+ digits" style="max-width:200px"> <button class="btn sm" id="nps">${t('save')}</button><div id="msg"></div></div>
+     <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label></div>
      <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. Only the skill and interest hook are sent — never names or answers. Generated lessons are shown only after they pass the skill-map check.', 'Par défaut : leçons vérifiées seulement.'])}</p>
      <select id="ap" style="max-width:420px">${Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}" ${cfg.provider === k ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><input type="text" id="au" placeholder="Endpoint URL (OpenAI-compatible)" value="${esc(cfg.url || '')}"><input type="text" id="am" placeholder="Model" value="${esc(cfg.model || '')}"><input type="password" id="ak" placeholder="API key (stored encrypted in this record)" value="${esc(cfg.key || '')}"><br><button class="btn sm" id="asave">${t('save')}</button></div>`;
   }
@@ -626,6 +680,11 @@ async function parent(tab = 'overview') {
   on('#rel', async () => { R.baseline.released = true; await save(); parent('baseline'); });
   on('#rb', async () => { rebuildProfile(); await save(); parent('profile'); });
   on('#ws', async () => { const w = {}; $$('[data-w]').forEach((i) => (w[i.dataset.w] = Number(i.value))); if (Object.values(w).reduce((a, x) => a + x, 0) !== 100) throw new Error(L(['Weights must add up to 100.', 'Le total doit faire 100.'])); R.parent.weights = w; await save(); parent('grades'); });
+  if ($('#caps')) (async () => {
+    const list = pruneCaptures(await S.store.loadCaptures(S.session));
+    $('#caps').innerHTML = list.length ? list.slice().reverse().map((c) => `<figure class="card" style="margin:0"><img src="${c.img}" alt="screen capture" style="width:100%;border-radius:8px"><figcaption class="small">${esc(new Date(c.at).toLocaleString())} · ${esc(c.where)} <button class="btn sm ghost" data-del="${esc(c.id)}" aria-label="delete">🗑</button></figcaption></figure>`).join('') : '<p class="mut">—</p>';
+    $$('[data-del]').forEach((b) => b.onclick = async () => { await S.store.saveCaptures(S.session, list.filter((c) => c.id !== b.dataset.del)); parent('records'); });
+  })();
   on('#oadd', async () => { logTime(R, { date: $('#od').value, subject: $('#os').value, minutes: Number($('#om').value), description: $('#odesc').value.trim(), attestedBy: 'parent' }); await save(); parent('records'); });
   on('#ladd', async () => { addLedger(R, { date: $('#ld').value, type: $('#lt').value, amount: Number($('#la').value), currency: $('#lc').value.trim().toUpperCase(), document: $('#ldoc').value.trim(), desc: $('#lde').value.trim() }, S.session); await save(); parent('ledger'); });
   $$('[data-sc]').forEach((b) => b.onclick = async () => { const c = b.closest('[data-w]'), w = R.work.find((x) => x.id === c.dataset.w), v = Number($('.ws', c).value); if (!(v >= 0 && v <= 4) || $('.ws', c).value === '') return; w.scoredBy = 'parent'; w.score = v; addGrade(R, { date: w.date, subject: w.subject, category: w.category, title: w.title.slice(0, 80), score: v, max: 4, source: { kind: 'parent-rubric', ref: w.id } }); await save(); parent('work'); });
@@ -635,6 +694,7 @@ async function parent(tab = 'overview') {
   on('#nsave', async () => { R.parent.narrative ||= {}; $$('[data-nar]').forEach((x) => (R.parent.narrative[x.dataset.nar] = x.value)); await save(); });
   on('#x-tr', () => printDoc('transcript')); on('#x-ap', () => printDoc('annual')); on('#x-rc', () => printDoc('card'));
   on('#nps', async () => { await S.store.parentSetPin(S.session, $('#np').value); $('#msg').innerHTML = '<p class="fb ok">✓</p>'; });
+  if ($('#capreq')) $('#capreq').onchange = async () => { R.parent.captureRequired = $('#capreq').checked; await save(); };
   on('#asave', async () => { R.aiCfg = { provider: $('#ap').value, url: $('#au').value.trim() || undefined, model: $('#am').value.trim() || undefined, key: $('#ak').value || undefined }; await save(); });
 }
 function printDoc(kind) {

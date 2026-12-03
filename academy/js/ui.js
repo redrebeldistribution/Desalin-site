@@ -1,10 +1,12 @@
-// Small UI helpers + English/French interface strings. All user text goes through esc().
+// Small UI helpers + English / French / Kreyòl interface strings. All user text goes through esc().
+import { HT } from './ht.js';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 export function download(name, text, type = 'text/plain') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-export const tag = (status, label) => status ? `<span class="tag ${esc(String(status).split(' ')[0])}">${esc(label || status)}</span>` : '<span class="tag blank">—</span>';
+const STATUS = { mastered: ['mastered', 'maîtrisé', 'metrize'], shaky: ['shaky', 'fragile', 'fragil'], gap: ['gap', 'lacune', 'twou'], incomplete: ['incomplete', 'incomplet', 'pa fini'], pending: ['pending', 'en attente', 'an atant'], proficient: ['proficient', 'compétent', 'konpetan'], learning: ['learning', 'en cours', 'ap aprann'], 'not started': ['not started', 'pas commencé', 'poko kòmanse'], ahead: ['ahead', 'en avance', 'an avans'], behind: ['behind', 'en retard', 'an reta'], 'at level': ['at level', 'au niveau', 'nan nivo a'], active: ['active', 'actif', 'aktif'], new: ['new', 'nouveau', 'nouvo'] };
+export const tag = (status, label) => status ? `<span class="tag ${esc(String(status).split(' ')[0])}">${esc(label || (STATUS[status] ? L(STATUS[status]) : status))}</span>` : '<span class="tag blank">—</span>';
 export const bar = (pct) => `<div class="pb" role="progressbar" aria-valuenow="${pct ?? 0}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0, Math.min(100, pct ?? 0))}%"></i></div>`;
 export function scale(name, val, n = 5, labels) {
   return `<div class="scale" role="radiogroup" data-scale="${esc(name)}">${Array.from({ length: n }, (_, i) => i + 1).map((v) => `<button type="button" role="radio" aria-checked="${val === v}" class="${val === v ? 'on' : ''}" data-v="${v}">${labels ? labels[v - 1] : v}</button>`).join('')}</div>`;
@@ -42,11 +44,23 @@ const T = {
     streak: 'jours d\'affilée', progress: 'Progrès', studio: 'Studio IA', challenge: 'Choisis ton défi', submit: 'Envoyer', blankWarn: 'question(s) sans réponse. Elles restent vides — c\'est normal, on ne devine jamais.',
     testDone: 'Test terminé ! Bravo pour l\'effort. Ton parent voit les résultats d\'abord, puis toi.', minutes: 'min', lighter: 'Journée allégée',
   },
+  ht: {
+    tagline: 'Pwogram lekòl lakay prive · 8yèm ane', student: 'Elèv', parent: 'Paran / responsab', admin: 'Admin', firstTime: 'Premye fwa ? Aktive nimewo ou',
+    number: 'Nimewo elèv', pin: 'PIN (6 chif oswa plis)', pin2: 'Repete PIN nan', setupCode: 'Kòd aktivasyon (yon sèl fwa)', parentCode: 'Kòd paran', login: 'Konekte', logout: 'Dekonekte', next: 'Swivan', back: 'Retounen', save: 'Anrejistre', done: 'Fini',
+    parentCodeShow: 'Bay paran ou oswa responsab ou kòd paran sa a. Li parèt yon sèl fwa. Li ka debloke kont ou tou si ou bliye PIN ou.',
+    printed: 'Mwen ekri l', today: 'Jodi a', plan: 'Plan jodi a', week: 'Semèn', day: 'Jou', notSchoolDay: 'Pa gen lekòl jodi a nan orè ou. Repoze ou byen !',
+    start: 'Kòmanse', finish: 'Fini', check: 'Tès metriz', practice: 'Egzèsis', stretch: 'Defi', warmup: 'Chofe', core: 'Leson', hook: 'Sa k ap enterese w', world: 'Koneksyon ak mond lan', choice: 'Chwa ou jodi a',
+    feedback: 'Bilan fen jounen an (2 min)', difficulty: 'Difikilte', interest: 'Enterè', confused: 'Kisa ki te mele m ?', more: 'Kisa m ta renmen plis ?', boring: 'Kisa ki te raz ?', feel: 'Kijan m te santi m jodi a ?',
+    streak: 'jou youn dèyè lòt', progress: 'Pwogrè', studio: 'Estidyo IA', challenge: 'Chwazi defi ou', submit: 'Voye', blankWarn: 'kesyon san repons. Yo rete vid — pa gen pwoblèm, nou pa janm devine.',
+    testDone: 'Tès la fini ! Bravo pou efò a. Paran ou ap wè rezilta yo anvan, apre sa ou menm.', minutes: 'min', lighter: 'Jounen pi lejè',
+  },
 };
 let LANG = 'en';
-export function setLang(l) { LANG = T[l] ? l : 'en'; document.documentElement.lang = LANG; }
+export const LANGS = ['en', 'fr', 'ht'];
+export function setLang(l) { LANG = T[l] ? l : 'en'; if (globalThis.document) document.documentElement.lang = LANG; }
 export const lang = () => LANG;
 export const t = (k) => T[LANG][k] ?? T.en[k] ?? k;
-export const L = (pair) => (Array.isArray(pair) ? (LANG === 'fr' ? pair[1] ?? pair[0] : pair[0]) : pair);
-export const SUBJ = { math: ['Math', 'Maths'], english: ['English', 'Anglais'], science: ['Science', 'Sciences'], world: ['World studies', 'Monde'], french: ['French', 'Français'], spanish: ['Spanish', 'Espagnol'], studio: ['AI Studio', 'Studio IA'], finance: ['Money & business', 'Argent & entreprise'], movement: ['Movement', 'Mouvement'], digital: ['Digital & AI', 'Numérique & IA'], languages: ['Languages', 'Langues'] };
+// [en, fr, ht?] — Kreyòl uses the 3rd entry, else the Kreyòl dictionary, else French.
+export const L = (pair) => (!Array.isArray(pair) ? pair : LANG === 'fr' ? pair[1] ?? pair[0] : LANG === 'ht' ? pair[2] ?? HT[pair[0]] ?? pair[1] ?? pair[0] : pair[0]);
+export const SUBJ = { math: ['Math', 'Maths', 'Matematik'], english: ['English', 'Anglais', 'Angle'], science: ['Science', 'Sciences', 'Syans'], world: ['World studies', 'Monde', 'Etid sou mond lan'], french: ['French', 'Français', 'Franse'], spanish: ['Spanish', 'Espagnol', 'Panyòl'], studio: ['AI Studio', 'Studio IA', 'Estidyo IA'], finance: ['Money & business', 'Argent & entreprise', 'Lajan ak biznis'], movement: ['Movement', 'Mouvement', 'Mouvman'], digital: ['Digital & AI', 'Numérique & IA', 'Nimerik ak IA'], languages: ['Languages', 'Langues', 'Lang'], participation: ['Participation', 'Participation', 'Patisipasyon'], ai: ['AI Studio', 'Studio IA', 'Estidyo IA'] };
 export const subjName = (s) => L(SUBJ[s] || [s]);

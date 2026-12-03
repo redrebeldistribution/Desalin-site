@@ -3,6 +3,7 @@
 //   reg                 registry (not secret): student numbers, status, key-locks, verifiers. No names, no learning data.
 //   v:<num>             encrypted learning record (settings, profile, baseline, days, grades, logs…)
 //   id:<num>            encrypted identity record (display name, optional legal name) — kept apart from learning data
+//   cap:<num>           encrypted screen captures taken while the student left a test (parent-only view, 30 days)
 // Keys
 //   Each student has a random AES data key (DK), stored only "locked" by the student PIN and by the parent code.
 //   The admin never holds DK, so cannot read profiles. A student session only unlocks its own DK, so one student
@@ -135,13 +136,14 @@ export class Store {
     return { ver, blobs: d.blobs || {} };
   }
   async _absorbBlobs(session, blobs) {        // server copy + any unsynced local edits → merged local copy
-    for (const k of ['v', 'id']) {
+    for (const k of ['v', 'id', 'cap']) {
       const remote = blobs[k]; if (!remote) continue;
       const key = `${k}:${session.num}`, dirty = (await this.kv.get('dirty')) || {};
       const local = await this.kv.get(key);
       if (local && dirty[key]) {
         const a = await K.open(local, session.key), b = await K.open(remote.box, session.key);
-        await this.kv.set(key, await K.seal(k === 'v' ? mergeRecords(a, b, masteryLevel) : { ...b, ...a }, session.key));
+        const merged = k === 'v' ? mergeRecords(a, b, masteryLevel) : k === 'cap' ? { list: [...new Map([...(b.list || []), ...(a.list || [])].map((c) => [c.id, c])).values()].sort((x, y) => x.at.localeCompare(y.at)) } : { ...b, ...a };
+        await this.kv.set(key, await K.seal(merged, session.key));
       } else await this.kv.set(key, remote.box);
       await this._setRev(key, remote.rev);
     }
@@ -229,13 +231,18 @@ export class Store {
     this._own(session); await this.kv.set('id:' + session.num, await K.seal(idrec, session.key)); await this._markDirty('id:' + session.num, true);
     await this.flush(session);
   }
+  async loadCaptures(session) { this._own(session); const b = await this.kv.get('cap:' + session.num); return b ? (await K.open(b, session.key)).list : []; }
+  async saveCaptures(session, list) {
+    this._own(session); await this.kv.set('cap:' + session.num, await K.seal({ list }, session.key)); await this._markDirty('cap:' + session.num, true);
+    await this.flush(session);
+  }
   async update(session, fn) { const rec = await this.load(session); const out = await fn(rec); await this.save(session, rec); return out; }
 
   // Push unsynced records. On a conflict (another device saved first): pull, merge, push again.
   async flush(session) {
     if (!this.remote || !session?.ver) return;
     const dirty = (await this.kv.get('dirty')) || {};
-    for (const k of ['v', 'id']) {
+    for (const k of ['v', 'id', 'cap']) {
       const key = `${k}:${session.num}`; if (!dirty[key]) continue;
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
@@ -253,12 +260,12 @@ export class Store {
 
   async exportBackup(session) {
     this._own(session); const r = await this.reg();
-    return { kind: 'desalin-academy-backup', v: 1, num: session.num, at: new Date().toISOString(), reg: r.students[session.num], v_: await this.kv.get('v:' + session.num), id_: await this.kv.get('id:' + session.num) };
+    return { kind: 'desalin-academy-backup', v: 1, num: session.num, at: new Date().toISOString(), reg: r.students[session.num], v_: await this.kv.get('v:' + session.num), id_: await this.kv.get('id:' + session.num), cap_: await this.kv.get('cap:' + session.num) };
   }
   async importBackup(b) {
     if (b.kind !== 'desalin-academy-backup') throw new Error('not a backup');
     const r = await this.reg(); r.students[b.num] = b.reg;
     const n = parseInt(b.num.slice(3), 10); if (n >= r.next) r.next = n + 1;
-    await this._saveReg(r); await this.kv.set('v:' + b.num, b.v_); await this.kv.set('id:' + b.num, b.id_);
+    await this._saveReg(r); await this.kv.set('v:' + b.num, b.v_); await this.kv.set('id:' + b.num, b.id_); if (b.cap_) await this.kv.set('cap:' + b.num, b.cap_);
   }
 }

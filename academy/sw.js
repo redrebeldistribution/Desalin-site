@@ -1,6 +1,6 @@
 // Offline: cache the app shell, content and the /learn lessons it uses. Student data lives in IndexedDB (encrypted).
-const V = 'academy-v2';
-const SHELL = ['./', 'index.html', 'academy.css', 'manifest.json', 'config.js', 'js/app.js', 'js/ui.js', 'js/crypto.js', 'js/store.js', 'js/sync.js', 'js/ai.js',
+const V = 'academy-v3';
+const SHELL = ['./', 'index.html', 'academy.css', 'manifest.json', 'config.js', 'js/app.js', 'js/ui.js', 'js/crypto.js', 'js/store.js', 'js/sync.js', 'js/ai.js', 'js/capture.js',
   'js/engine/scoring.js', 'js/engine/settings.js', 'js/engine/profile.js', 'js/engine/adapt.js', 'js/engine/records.js', 'js/engine/curriculum.js',
   'content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json',
   ...['math', 'lang', 'sci', 'world', 'ai', 'biz', 'proj'].flatMap((s) => ['en', 'fr', 'ht'].map((l) => `/learn/data/${l}/${s}.js`))];

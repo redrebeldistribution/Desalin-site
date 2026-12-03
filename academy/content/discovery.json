@@ -1,51 +1,578 @@
 {
-  "about": "Module 0 discovery activities (20–30 min a day in week 1). Each activity says WHY it exists, so it feels like discovering yourself, not being examined. All items are original wording; scales are 1–5. No learning-style sorting, no personality types, no diagnosis.",
-  "activities": [
-    {"id":"interview","day":1,"minutes":25,"title":["Interview: tell us about you","Entretien : parle-nous de toi"],"why":["There are no right answers. We use your words to make lessons about things you care about.","Pas de bonnes ou mauvaises réponses. On utilise tes mots pour des leçons sur ce qui compte pour toi."],
-     "prompts":[
-      ["proud","What is something you did that you are proud of?","De quoi es-tu fier ou fière ?"],
-      ["flow","What do you do where you lose track of time?","Qu'est-ce qui te fait perdre la notion du temps ?"],
-      ["media","Favourite channels, games, books or music?","Tes chaînes, jeux, livres ou musiques préférés ?"],
-      ["admire","Who do you admire, and why?","Qui admires-tu, et pourquoi ?"],
-      ["fix","If you could build or fix one thing in the world, what would it be?","Si tu pouvais construire ou réparer une chose dans le monde, laquelle ?"],
-      ["roots","Which family or cultural connections matter to you?","Quels liens familiaux ou culturels comptent pour toi ?"],
-      ["dislike","What do you dislike about school (or how school usually works)?","Qu'est-ce que tu n'aimes pas à l'école ?"]
-     ]},
-    {"id":"interests","day":2,"minutes":15,"title":["What are you into?","Qu'est-ce qui t'intéresse ?"],"why":["Your top interests become the examples in your lessons.","Tes intérêts deviennent les exemples de tes leçons."],"topics":"hooks","riasec":[
-      ["R","Fix a broken bike or machine","Réparer un vélo ou une machine"],["R","Build something with real tools","Construire avec de vrais outils"],["R","Work outdoors with plants or animals","Travailler dehors avec des plantes ou des animaux"],
-      ["I","Find out how something works by experimenting","Découvrir comment une chose marche en expérimentant"],["I","Solve a hard puzzle or maths problem","Résoudre une énigme ou un problème difficile"],["I","Read about scientific discoveries","Lire sur des découvertes scientifiques"],
-      ["A","Draw, paint or design","Dessiner, peindre ou créer"],["A","Write stories or songs","Écrire des histoires ou des chansons"],["A","Act, perform or make videos","Jouer, faire des vidéos"],
-      ["S","Help a friend with a problem","Aider un ami"],["S","Teach younger children","Enseigner à des plus jeunes"],["S","Volunteer to help people","Faire du bénévolat"],
-      ["E","Lead a team or group project","Diriger une équipe"],["E","Sell something or convince people","Vendre ou convaincre"],["E","Start my own business","Créer mon entreprise"],
-      ["C","Organise collections or files neatly","Organiser des collections ou des fichiers"],["C","Keep track of money or records","Suivre l'argent ou des registres"],["C","Follow a clear plan step by step","Suivre un plan étape par étape"]
-     ],"riasecNote":["Original 18-item version based on Holland's RIASEC model. The free O*NET Interest Profiler (mynextmove.org) can be taken too; enter its code in the parent view if you do.","Version originale inspirée du modèle RIASEC de Holland."]},
-    {"id":"strengths","day":3,"minutes":15,"title":["Your character strengths","Tes forces de caractère"],"why":["Strengths are how you are at your best. We use them to plan projects.","Tes forces : comment tu es à ton meilleur."],
-     "via":{"url":"https://www.viacharacter.org/","note":["Take the free VIA Youth Survey (ages 10–17) with a parent, then choose your top 5 below.","Fais le questionnaire gratuit VIA Youth (10–17 ans) avec un parent, puis choisis tes 5 premières forces."],
-      "list":["Creativity","Curiosity","Judgment","Love of Learning","Perspective","Bravery","Perseverance","Honesty","Zest","Love","Kindness","Social Intelligence","Teamwork","Fairness","Leadership","Forgiveness","Humility","Prudence","Self-Regulation","Appreciation of Beauty & Excellence","Gratitude","Hope","Humor","Spirituality"]}},
-    {"id":"motivation","day":3,"minutes":8,"title":["What keeps you going","Ce qui te motive"],"why":["We want school to give you choice, confidence and connection.","On veut que l'école te donne du choix, de la confiance et des liens."],
-     "items":[
-      ["autonomy",1,"In my learning I get to make real choices.","Dans mon apprentissage, je fais de vrais choix."],["autonomy",-1,"I feel pushed to do things I don't see the point of.","Je me sens obligé(e) de faire des choses inutiles."],["autonomy",1,"I can learn things in my own way.","Je peux apprendre à ma façon."],
-      ["competence",1,"I feel capable of learning hard things.","Je me sens capable d'apprendre des choses difficiles."],["competence",-1,"I often feel I'm not good enough at schoolwork.","Je me sens souvent pas assez bon(ne)."],["competence",1,"I can see myself getting better.","Je vois que je progresse."],
-      ["relatedness",1,"I feel connected to people who care about my learning.","Je me sens proche de gens qui s'intéressent à mes études."],["relatedness",-1,"I feel alone when I study.","Je me sens seul(e) quand j'étudie."],["relatedness",1,"I like sharing what I learn with others.","J'aime partager ce que j'apprends."]
-     ]},
-    {"id":"mindset","day":3,"minutes":7,"title":["Mistakes and confidence","Erreurs et confiance"],"why":["How you think about mistakes changes how fast you learn.","Ta façon de voir les erreurs change ta vitesse d'apprentissage."],
-     "items":[["grow",1,"If I practise, I can get a lot better at maths.","Si je m'entraîne, je peux beaucoup progresser en maths."],["grow",1,"Mistakes help me learn.","Les erreurs m'aident à apprendre."],["grow",-1,"Some people are just smart and others aren't.","Certains sont intelligents, d'autres non."],["grow",-1,"When something is hard, I want to quit.","Quand c'est dur, j'ai envie d'abandonner."]],
-     "talk":["What do you usually say to yourself when you make a mistake?","Que te dis-tu quand tu fais une erreur ?"],
-     "subjects":["math","english","science","world","french","spanish","digital"],
-     "ev":[["can","How sure are you that you can do well in {s}?","Es-tu sûr(e) de réussir en {s} ?"],["worth","How important or useful is {s} to you?","{s} est-il important ou utile pour toi ?"]]},
-    {"id":"habits","day":4,"minutes":8,"title":["How you work","Ta façon de travailler"],"why":["So we can size your lessons and breaks to fit you.","Pour adapter la durée des leçons et des pauses."],
-     "items":[["start",1,"I can start my work without being reminded.","Je commence sans qu'on me le rappelle."],["plan",1,"I plan what I'll do before I start.","Je planifie avant de commencer."],["organise",1,"I keep my things and files organised.","Mes affaires et fichiers sont rangés."],["frustration",1,"I keep going when something is frustrating.","Je continue même quand c'est frustrant."],["focus",-1,"I lose focus after a few minutes.","Je perds ma concentration après quelques minutes."]],
-     "focusMinutes":{"q":["How many minutes can you usually focus before you need a break?","Combien de minutes peux-tu te concentrer avant une pause ?"],"opts":[5,10,15,20,30,45]}},
-    {"id":"wellbeing","day":4,"minutes":4,"title":["Quick check-in","Petit point"],"why":["Just a baseline so we notice if things change. Not a test.","Juste un point de départ. Pas un test."],
-     "items":[["energy",1,"I usually have energy during the day.","J'ai de l'énergie dans la journée."],["stress",-1,"I often feel stressed.","Je me sens souvent stressé(e)."],["social",1,"I have people my age I enjoy spending time with.","J'ai des amis de mon âge avec qui j'aime passer du temps."]],
-     "sleep":{"q":["How many hours do you usually sleep?","Combien d'heures dors-tu d'habitude ?"],"opts":[6,7,8,9,10]}},
-    {"id":"choice","day":5,"minutes":30,"title":["Choose a challenge","Choisis un défi"],"why":["Pick what looks fun. We watch what you choose and how long you stay with it — that tells us more than any survey.","Choisis ce qui te plaît. Ce que tu choisis nous en dit plus qu'un questionnaire."],
-     "tasks":[
-      ["build","Build","Construire","Build the tallest tower from 10 sheets of paper and tape that can hold up a book.","Construis la tour la plus haute avec 10 feuilles et du scotch, qui porte un livre."],
-      ["write","Write","Écrire","Write a story of 6–10 sentences that starts: \"The map was drawn on the back of a receipt…\"","Écris une histoire qui commence par : « La carte était dessinée au dos d'un reçu… »"],
-      ["puzzle","Puzzle","Énigme","A farmer must cross a river with a goat, a wolf and a cabbage. The boat holds the farmer and one thing. The wolf can't be left with the goat, nor the goat with the cabbage. How does everyone cross?","Un fermier doit traverser une rivière avec une chèvre, un loup et un chou…"],
-      ["video","Video","Vidéo","Storyboard a 30-second video teaching something you're good at (4 frames: sketch + what is said).","Prépare le storyboard d'une vidéo de 30 s (4 images)."],
-      ["experiment","Experiment","Expérience","Which absorbs more water: paper towel or a cotton cloth? Design a fair test and try it.","Qu'est-ce qui absorbe le plus d'eau : essuie-tout ou tissu ? Fais un test équitable."]
-     ]}
-  ]
+ "about": "Module 0 discovery activities (20–30 min a day in week 1). Each activity says WHY it exists, so it feels like discovering yourself, not being examined. All items are original wording; scales are 1–5. No learning-style sorting, no personality types, no diagnosis.",
+ "activities": [
+  {
+   "id": "interview",
+   "day": 1,
+   "minutes": 25,
+   "title": [
+    "Interview: tell us about you",
+    "Entretien : parle-nous de toi",
+    "Antretyen : pale nou de ou"
+   ],
+   "why": [
+    "There are no right answers. We use your words to make lessons about things you care about.",
+    "Pas de bonnes ou mauvaises réponses. On utilise tes mots pour des leçons sur ce qui compte pour toi.",
+    "Pa gen bon ni move repons. Nou sèvi ak pawòl ou pou fè leson sou sa ki enpòtan pou ou."
+   ],
+   "prompts": [
+    [
+     "proud",
+     "What is something you did that you are proud of?",
+     "De quoi es-tu fier ou fière ?",
+     "Kisa ou te fè ki fè ou fyè ?"
+    ],
+    [
+     "flow",
+     "What do you do where you lose track of time?",
+     "Qu'est-ce qui te fait perdre la notion du temps ?",
+     "Kisa ou fè ki fè ou bliye lè a ?"
+    ],
+    [
+     "media",
+     "Favourite channels, games, books or music?",
+     "Tes chaînes, jeux, livres ou musiques préférés ?",
+     "Chèn, jwèt, liv oswa mizik ou pi renmen ?"
+    ],
+    [
+     "admire",
+     "Who do you admire, and why?",
+     "Qui admires-tu, et pourquoi ?",
+     "Ki moun ou admire, e poukisa ?"
+    ],
+    [
+     "fix",
+     "If you could build or fix one thing in the world, what would it be?",
+     "Si tu pouvais construire ou réparer une chose dans le monde, laquelle ?",
+     "Si ou te ka konstwi oswa repare yon bagay nan mond lan, kisa l t ap ye ?"
+    ],
+    [
+     "roots",
+     "Which family or cultural connections matter to you?",
+     "Quels liens familiaux ou culturels comptent pour toi ?",
+     "Ki lyen fanmi oswa kiltirèl ki enpòtan pou ou ?"
+    ],
+    [
+     "dislike",
+     "What do you dislike about school (or how school usually works)?",
+     "Qu'est-ce que tu n'aimes pas à l'école ?",
+     "Kisa ou pa renmen nan lekòl (oswa nan jan lekòl konn mache) ?"
+    ]
+   ]
+  },
+  {
+   "id": "interests",
+   "day": 2,
+   "minutes": 15,
+   "title": [
+    "What are you into?",
+    "Qu'est-ce qui t'intéresse ?",
+    "Kisa ki enterese w ?"
+   ],
+   "why": [
+    "Your top interests become the examples in your lessons.",
+    "Tes intérêts deviennent les exemples de tes leçons.",
+    "Sa ki enterese w yo ap tounen egzanp nan leson ou yo."
+   ],
+   "topics": "hooks",
+   "riasec": [
+    [
+     "R",
+     "Fix a broken bike or machine",
+     "Réparer un vélo ou une machine",
+     "Repare yon bekàn oswa yon machin"
+    ],
+    [
+     "R",
+     "Build something with real tools",
+     "Construire avec de vrais outils",
+     "Konstwi yon bagay ak vre zouti"
+    ],
+    [
+     "R",
+     "Work outdoors with plants or animals",
+     "Travailler dehors avec des plantes ou des animaux",
+     "Travay deyò ak plant oswa bèt"
+    ],
+    [
+     "I",
+     "Find out how something works by experimenting",
+     "Découvrir comment une chose marche en expérimentant",
+     "Dekouvri kijan yon bagay mache lè w fè eksperyans"
+    ],
+    [
+     "I",
+     "Solve a hard puzzle or maths problem",
+     "Résoudre une énigme ou un problème difficile",
+     "Rezoud yon devinèt oswa yon pwoblèm matematik difisil"
+    ],
+    [
+     "I",
+     "Read about scientific discoveries",
+     "Lire sur des découvertes scientifiques",
+     "Li sou dekouvèt syantifik"
+    ],
+    [
+     "A",
+     "Draw, paint or design",
+     "Dessiner, peindre ou créer",
+     "Desinen, pentire oswa kreye"
+    ],
+    [
+     "A",
+     "Write stories or songs",
+     "Écrire des histoires ou des chansons",
+     "Ekri istwa oswa chante"
+    ],
+    [
+     "A",
+     "Act, perform or make videos",
+     "Jouer, faire des vidéos",
+     "Jwe teyat, fè espektak oswa fè videyo"
+    ],
+    [
+     "S",
+     "Help a friend with a problem",
+     "Aider un ami",
+     "Ede yon zanmi ki gen yon pwoblèm"
+    ],
+    [
+     "S",
+     "Teach younger children",
+     "Enseigner à des plus jeunes",
+     "Anseye timoun ki pi piti"
+    ],
+    [
+     "S",
+     "Volunteer to help people",
+     "Faire du bénévolat",
+     "Fè volontarya pou ede moun"
+    ],
+    [
+     "E",
+     "Lead a team or group project",
+     "Diriger une équipe",
+     "Dirije yon ekip oswa yon pwojè gwoup"
+    ],
+    [
+     "E",
+     "Sell something or convince people",
+     "Vendre ou convaincre",
+     "Vann yon bagay oswa konvenk moun"
+    ],
+    [
+     "E",
+     "Start my own business",
+     "Créer mon entreprise",
+     "Kreye pwòp biznis mwen"
+    ],
+    [
+     "C",
+     "Organise collections or files neatly",
+     "Organiser des collections ou des fichiers",
+     "Ranje koleksyon oswa fichye byen"
+    ],
+    [
+     "C",
+     "Keep track of money or records",
+     "Suivre l'argent ou des registres",
+     "Swiv lajan oswa rejis"
+    ],
+    [
+     "C",
+     "Follow a clear plan step by step",
+     "Suivre un plan étape par étape",
+     "Swiv yon plan klè etap pa etap"
+    ]
+   ],
+   "riasecNote": [
+    "Original 18-item version based on Holland's RIASEC model. The free O*NET Interest Profiler (mynextmove.org) can be taken too; enter its code in the parent view if you do.",
+    "Version originale inspirée du modèle RIASEC de Holland.",
+    "Vèsyon orijinal 18 kesyon ki baze sou modèl RIASEC Holland la."
+   ]
+  },
+  {
+   "id": "strengths",
+   "day": 3,
+   "minutes": 15,
+   "title": [
+    "Your character strengths",
+    "Tes forces de caractère",
+    "Fòs karaktè ou"
+   ],
+   "why": [
+    "Strengths are how you are at your best. We use them to plan projects.",
+    "Tes forces : comment tu es à ton meilleur.",
+    "Fòs ou se jan ou ye lè ou nan pi bon fòm ou. Nou sèvi ak yo pou planifye pwojè."
+   ],
+   "via": {
+    "url": "https://www.viacharacter.org/",
+    "note": [
+     "Take the free VIA Youth Survey (ages 10–17) with a parent, then choose your top 5 below.",
+     "Fais le questionnaire gratuit VIA Youth (10–17 ans) avec un parent, puis choisis tes 5 premières forces.",
+     "Fè kesyonè gratis VIA Youth la (10–17 an) ak yon paran, epi chwazi 5 premye fòs ou anba a."
+    ],
+    "list": [
+     "Creativity",
+     "Curiosity",
+     "Judgment",
+     "Love of Learning",
+     "Perspective",
+     "Bravery",
+     "Perseverance",
+     "Honesty",
+     "Zest",
+     "Love",
+     "Kindness",
+     "Social Intelligence",
+     "Teamwork",
+     "Fairness",
+     "Leadership",
+     "Forgiveness",
+     "Humility",
+     "Prudence",
+     "Self-Regulation",
+     "Appreciation of Beauty & Excellence",
+     "Gratitude",
+     "Hope",
+     "Humor",
+     "Spirituality"
+    ]
+   }
+  },
+  {
+   "id": "motivation",
+   "day": 3,
+   "minutes": 8,
+   "title": [
+    "What keeps you going",
+    "Ce qui te motive",
+    "Sa ki fè ou kontinye"
+   ],
+   "why": [
+    "We want school to give you choice, confidence and connection.",
+    "On veut que l'école te donne du choix, de la confiance et des liens.",
+    "Nou vle lekòl ba ou chwa, konfyans ak lyen ak lòt moun."
+   ],
+   "items": [
+    [
+     "autonomy",
+     1,
+     "In my learning I get to make real choices.",
+     "Dans mon apprentissage, je fais de vrais choix.",
+     "Nan aprantisaj mwen, mwen fè vre chwa."
+    ],
+    [
+     "autonomy",
+     -1,
+     "I feel pushed to do things I don't see the point of.",
+     "Je me sens obligé(e) de faire des choses inutiles.",
+     "Mwen santi yo fòse m fè bagay mwen pa wè itilite yo."
+    ],
+    [
+     "autonomy",
+     1,
+     "I can learn things in my own way.",
+     "Je peux apprendre à ma façon.",
+     "Mwen ka aprann bagay yo nan pwòp fason pa m."
+    ],
+    [
+     "competence",
+     1,
+     "I feel capable of learning hard things.",
+     "Je me sens capable d'apprendre des choses difficiles.",
+     "Mwen santi m kapab aprann bagay difisil."
+    ],
+    [
+     "competence",
+     -1,
+     "I often feel I'm not good enough at schoolwork.",
+     "Je me sens souvent pas assez bon(ne).",
+     "Souvan mwen santi m pa bon ase nan travay lekòl."
+    ],
+    [
+     "competence",
+     1,
+     "I can see myself getting better.",
+     "Je vois que je progresse.",
+     "Mwen ka wè m ap pwogrese."
+    ],
+    [
+     "relatedness",
+     1,
+     "I feel connected to people who care about my learning.",
+     "Je me sens proche de gens qui s'intéressent à mes études.",
+     "Mwen santi m pre moun ki enterese nan etid mwen."
+    ],
+    [
+     "relatedness",
+     -1,
+     "I feel alone when I study.",
+     "Je me sens seul(e) quand j'étudie.",
+     "Mwen santi m pou kont mwen lè m ap etidye."
+    ],
+    [
+     "relatedness",
+     1,
+     "I like sharing what I learn with others.",
+     "J'aime partager ce que j'apprends.",
+     "Mwen renmen pataje sa m aprann ak lòt moun."
+    ]
+   ]
+  },
+  {
+   "id": "mindset",
+   "day": 3,
+   "minutes": 7,
+   "title": [
+    "Mistakes and confidence",
+    "Erreurs et confiance",
+    "Erè ak konfyans"
+   ],
+   "why": [
+    "How you think about mistakes changes how fast you learn.",
+    "Ta façon de voir les erreurs change ta vitesse d'apprentissage.",
+    "Jan ou wè erè chanje jan ou aprann vit."
+   ],
+   "items": [
+    [
+     "grow",
+     1,
+     "If I practise, I can get a lot better at maths.",
+     "Si je m'entraîne, je peux beaucoup progresser en maths.",
+     "Si mwen pratike, mwen ka vin pi bon anpil nan matematik."
+    ],
+    [
+     "grow",
+     1,
+     "Mistakes help me learn.",
+     "Les erreurs m'aident à apprendre.",
+     "Erè ede m aprann."
+    ],
+    [
+     "grow",
+     -1,
+     "Some people are just smart and others aren't.",
+     "Certains sont intelligents, d'autres non.",
+     "Gen moun ki entelijan, gen lòt ki pa entelijan."
+    ],
+    [
+     "grow",
+     -1,
+     "When something is hard, I want to quit.",
+     "Quand c'est dur, j'ai envie d'abandonner.",
+     "Lè yon bagay difisil, mwen anvi abandone."
+    ]
+   ],
+   "talk": [
+    "What do you usually say to yourself when you make a mistake?",
+    "Que te dis-tu quand tu fais une erreur ?",
+    "Kisa ou konn di tèt ou lè ou fè yon erè ?"
+   ],
+   "subjects": [
+    "math",
+    "english",
+    "science",
+    "world",
+    "french",
+    "spanish",
+    "digital"
+   ],
+   "ev": [
+    [
+     "can",
+     "How sure are you that you can do well in {s}?",
+     "Es-tu sûr(e) de réussir en {s} ?",
+     "Èske ou sèten ou ka reyisi nan {s} ?"
+    ],
+    [
+     "worth",
+     "How important or useful is {s} to you?",
+     "{s} est-il important ou utile pour toi ?",
+     "Èske {s} enpòtan oswa itil pou ou ?"
+    ]
+   ]
+  },
+  {
+   "id": "habits",
+   "day": 4,
+   "minutes": 8,
+   "title": [
+    "How you work",
+    "Ta façon de travailler",
+    "Jan ou travay"
+   ],
+   "why": [
+    "So we can size your lessons and breaks to fit you.",
+    "Pour adapter la durée des leçons et des pauses.",
+    "Pou nou ka adapte longè leson ak poz yo pou ou."
+   ],
+   "items": [
+    [
+     "start",
+     1,
+     "I can start my work without being reminded.",
+     "Je commence sans qu'on me le rappelle.",
+     "Mwen ka kòmanse travay mwen san moun pa raple m."
+    ],
+    [
+     "plan",
+     1,
+     "I plan what I'll do before I start.",
+     "Je planifie avant de commencer.",
+     "Mwen planifye sa m pral fè anvan m kòmanse."
+    ],
+    [
+     "organise",
+     1,
+     "I keep my things and files organised.",
+     "Mes affaires et fichiers sont rangés.",
+     "Afè m ak fichye m yo byen ranje."
+    ],
+    [
+     "frustration",
+     1,
+     "I keep going when something is frustrating.",
+     "Je continue même quand c'est frustrant.",
+     "Mwen kontinye menm lè yon bagay ap fè m fache."
+    ],
+    [
+     "focus",
+     -1,
+     "I lose focus after a few minutes.",
+     "Je perds ma concentration après quelques minutes.",
+     "Mwen pèdi konsantrasyon apre kèk minit."
+    ]
+   ],
+   "focusMinutes": {
+    "q": [
+     "How many minutes can you usually focus before you need a break?",
+     "Combien de minutes peux-tu te concentrer avant une pause ?",
+     "Konbyen minit ou ka konsantre anvan ou bezwen yon poz ?"
+    ],
+    "opts": [
+     5,
+     10,
+     15,
+     20,
+     30,
+     45
+    ]
+   }
+  },
+  {
+   "id": "wellbeing",
+   "day": 4,
+   "minutes": 4,
+   "title": [
+    "Quick check-in",
+    "Petit point",
+    "Ti pwen rapid"
+   ],
+   "why": [
+    "Just a baseline so we notice if things change. Not a test.",
+    "Juste un point de départ. Pas un test.",
+    "Se jis yon pwen depa pou nou remake si bagay yo chanje. Se pa yon tès."
+   ],
+   "items": [
+    [
+     "energy",
+     1,
+     "I usually have energy during the day.",
+     "J'ai de l'énergie dans la journée.",
+     "Anjeneral mwen gen enèji pandan jounen an."
+    ],
+    [
+     "stress",
+     -1,
+     "I often feel stressed.",
+     "Je me sens souvent stressé(e).",
+     "Souvan mwen santi m estrese."
+    ],
+    [
+     "social",
+     1,
+     "I have people my age I enjoy spending time with.",
+     "J'ai des amis de mon âge avec qui j'aime passer du temps.",
+     "Mwen gen moun laj mwen mwen renmen pase tan avè yo."
+    ]
+   ],
+   "sleep": {
+    "q": [
+     "How many hours do you usually sleep?",
+     "Combien d'heures dors-tu d'habitude ?",
+     "Konbyen èdtan ou konn dòmi ?"
+    ],
+    "opts": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "id": "choice",
+   "day": 5,
+   "minutes": 30,
+   "title": [
+    "Choose a challenge",
+    "Choisis un défi",
+    "Chwazi yon defi"
+   ],
+   "why": [
+    "Pick what looks fun. We watch what you choose and how long you stay with it — that tells us more than any survey.",
+    "Choisis ce qui te plaît. Ce que tu choisis nous en dit plus qu'un questionnaire.",
+    "Chwazi sa ki sanble amizan. Nou gade sa ou chwazi ak konbyen tan ou rete ladan l — sa di nou plis pase nenpòt kesyonè."
+   ],
+   "tasks": [
+    [
+     "build",
+     "Build",
+     "Construire",
+     "Build the tallest tower from 10 sheets of paper and tape that can hold up a book.",
+     "Construis la tour la plus haute avec 10 feuilles et du scotch, qui porte un livre.",
+     "Konstwi",
+     "Konstwi pi wo tou ou ka fè ak 10 fèy papye ak tep, ki ka kenbe yon liv."
+    ],
+    [
+     "write",
+     "Write",
+     "Écrire",
+     "Write a story of 6–10 sentences that starts: \"The map was drawn on the back of a receipt…\"",
+     "Écris une histoire qui commence par : « La carte était dessinée au dos d'un reçu… »",
+     "Ekri",
+     "Ekri yon istwa 6 a 10 fraz ki kòmanse konsa : « Kat la te desinen sou do yon resi… »"
+    ],
+    [
+     "puzzle",
+     "Puzzle",
+     "Énigme",
+     "A farmer must cross a river with a goat, a wolf and a cabbage. The boat holds the farmer and one thing. The wolf can't be left with the goat, nor the goat with the cabbage. How does everyone cross?",
+     "Un fermier doit traverser une rivière avec une chèvre, un loup et un chou…",
+     "Devinèt",
+     "Yon kiltivatè dwe travèse yon rivyè ak yon kabrit, yon lou ak yon chou. Kannòt la ka pote kiltivatè a ak yon sèl bagay. Ou pa ka kite lou a ak kabrit la, ni kabrit la ak chou a. Kijan tout moun travèse ?"
+    ],
+    [
+     "video",
+     "Video",
+     "Vidéo",
+     "Storyboard a 30-second video teaching something you're good at (4 frames: sketch + what is said).",
+     "Prépare le storyboard d'une vidéo de 30 s (4 images).",
+     "Videyo",
+     "Prepare storyboard yon videyo 30 segonn pou anseye yon bagay ou konn fè byen (4 imaj : desen + sa w ap di)."
+    ],
+    [
+     "experiment",
+     "Experiment",
+     "Expérience",
+     "Which absorbs more water: paper towel or a cotton cloth? Design a fair test and try it.",
+     "Qu'est-ce qui absorbe le plus d'eau : essuie-tout ou tissu ? Fais un test équitable.",
+     "Eksperyans",
+     "Kisa ki absòbe plis dlo : papye sèvyèt oswa yon moso twal koton ? Fè yon tès ki jis epi eseye l."
+    ]
+   ]
+  }
+ ]
 }
