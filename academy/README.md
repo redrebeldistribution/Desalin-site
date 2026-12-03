@@ -13,7 +13,7 @@ A private, adaptive 8th-grade homeschool program on desalin.org. Not indexed (`n
 | Content | Versioned JSON in `academy/content/`: `skillmap.json` (combined international 7th/8th-grade skill map), `baseline/tests.json` (test with **hashed** answers), `curriculum/weeks.json` (weeks 1–5 in full, 6–9 outlined), `onboarding.json`, `discovery.json`, `hooks.json`, `studio/studio.json`. Lessons reuse `/learn` units. |
 | Engines | `js/engine/`: `scoring.js` (Mastered / Shaky / Gap, follow-ups, repair plan), `profile.js` (Learner Profile), `adapt.js` (daily plan + adaptation rules + log), `records.js` (gradebook, mastery, benchmarks, hours, ledger, exports), `settings.js` (onboarding → settings). |
 | AI | `js/ai.js`. The default is curated lessons only. A parent can turn on a free provider: Ollama on the family computer, or any OpenAI-compatible free tier. Generated lessons are shown only if they pass the skill-map check. Only the skill and the interest hook are sent, never names or answers. |
-| Sync | Optional, free-tier Supabase (`supabase/schema.sql` + `js/sync.js`). It is off until `config.js` is filled in; then a student, parent or admin can use any device. The server stores only ciphertext and key-locks. Every call goes through locked-down functions; direct table access is refused. Five wrong codes lock a number for 15 minutes. Offline saves are queued and pushed when the device is back online. Edits made on two devices at once are merged, not overwritten. |
+| Sync | Free-tier Supabase (project "Desalin Project", connected in `config.js`) (`supabase/schema.sql` + `js/sync.js`). It is off until `config.js` is filled in; then a student, parent or admin can use any device. The server stores only ciphertext and key-locks. Every call goes through locked-down functions; direct table access is refused. Five wrong codes lock a number for 15 minutes. Offline saves are queued and pushed when the device is back online. Edits made on two devices at once are merged, not overwritten. |
 
 ## Units
 
@@ -25,8 +25,9 @@ Math and everyday problems use US customary units (inches, feet, miles, pounds, 
 2. In its **SQL editor**, paste and run `academy/supabase/schema.sql`.
 3. In the project's API settings, copy the **Project URL** and the **publishable key** (`sb_publishable_…`; older projects call it the "anon" key) into `academy/config.js`, then commit. It is public by design. **Never use the secret key** (`sb_secret_…`) in the site.
 4. Supabase pauses free projects after about a week with no database activity. During the school year daily use keeps it awake; over long breaks, open the Supabase dashboard once a week, or restore the project from the dashboard when needed (data is kept).
-5. **Right away**, open `/academy/#/admin` and create the admin passphrase. The first passphrase created claims the admin role, so do this before sharing the link.
-6. Accounts created *before* sync was turned on stay on their device. Restore their encrypted backup on a synced device, or create new numbers.
+5. Create a one-time **admin setup token** and store only its hash, in the SQL editor: `insert into academy_init_token(token_hash) values (encode(extensions.digest('YOUR-TOKEN', 'sha256'), 'hex'));`
+6. Open `/academy/#/admin`, enter the token and choose the admin passphrase. The token works once; without it nobody can claim the admin role.
+7. Accounts created *before* sync was turned on stay on their device. Restore their encrypted backup on a synced device, or create new numbers.
 
 Without sync, everything works on one device (the default).
 

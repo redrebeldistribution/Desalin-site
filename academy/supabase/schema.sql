@@ -27,6 +27,9 @@ create table if not exists academy_blobs (
   primary key (num, k)
 );
 create table if not exists academy_admin (id int primary key default 1 check (id = 1), salt text not null, check_hash text not null);
+-- one-time admin setup token (sha256 hex). Insert it by hand right after running this script, e.g.:
+--   insert into academy_init_token(token_hash) values (encode(extensions.digest('<your token>', 'sha256'), 'hex'));
+create table if not exists academy_init_token (token_hash text primary key);
 
 alter table academy_blobs drop constraint if exists academy_blobs_k_check;
 alter table academy_blobs add constraint academy_blobs_k_check check (k in ('v','id','cap'));
@@ -34,6 +37,7 @@ alter table academy_blobs add constraint academy_blobs_k_check check (k in ('v',
 alter table academy_students enable row level security;
 alter table academy_blobs    enable row level security;
 alter table academy_admin    enable row level security;
+alter table academy_init_token enable row level security;
 
 create or replace function _academy_h(t text) returns text language sql immutable set search_path = public, extensions
   as $$ select encode(extensions.digest(t, 'sha256'), 'hex') $$;
@@ -102,10 +106,13 @@ end $$;
 
 -- admin: first-time setup is only possible while no admin exists (do it right after deploying)
 create or replace function academy_admin_salt() returns text language sql security definer set search_path = public as $$ select salt from academy_admin where id = 1 $$;
-create or replace function academy_admin_init(p_salt text, p_verifier text) returns jsonb
+drop function if exists academy_admin_init(text, text);
+create or replace function academy_admin_init(p_salt text, p_verifier text, p_token text) returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
 begin
   if exists (select 1 from academy_admin) then return jsonb_build_object('ok', false, 'error', 'admin already set'); end if;
+  delete from academy_init_token where token_hash = _academy_h(p_token);
+  if not found then return jsonb_build_object('ok', false, 'error', 'wrong setup token'); end if;
   insert into academy_admin(id, salt, check_hash) values (1, p_salt, _academy_h(p_verifier));
   return jsonb_build_object('ok', true);
 end $$;
@@ -143,5 +150,9 @@ end $$;
 revoke all on all tables in schema public from anon, authenticated;
 revoke all on function _academy_check(text,text,text), _academy_is_admin(text), _academy_h(text) from public, anon, authenticated;
 grant execute on function academy_salts(text), academy_pull(text,text,text), academy_push(text,text,text,text,jsonb,int),
-  academy_set_entry(text,text,text,jsonb,text,text), academy_admin_salt(), academy_admin_init(text,text),
+  academy_set_entry(text,text,text,jsonb,text,text), academy_admin_salt(), academy_admin_init(text,text,text),
   academy_admin_create(text,text,jsonb,text), academy_admin_reset(text,text,jsonb), academy_admin_list(text) to anon;
+-- the app never uses Supabase Auth: signed-in users get nothing extra
+revoke execute on function academy_salts(text), academy_pull(text,text,text), academy_push(text,text,text,text,jsonb,int),
+  academy_set_entry(text,text,text,jsonb,text,text), academy_admin_salt(), academy_admin_init(text,text,text),
+  academy_admin_create(text,text,jsonb,text), academy_admin_reset(text,text,jsonb), academy_admin_list(text) from public, authenticated;

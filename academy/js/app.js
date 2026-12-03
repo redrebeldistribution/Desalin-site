@@ -719,8 +719,8 @@ function printDoc(kind) {
 // ---------- admin ----------
 async function admin() {
   if (!(await S.store.adminExists())) {
-    app.innerHTML = `<form class="card" id="f"><h2>${L(['Create the admin passphrase (this device)', 'Créer la phrase de passe admin'])}</h2><input type="password" id="p" placeholder="10+ characters"><button class="btn red">${t('save')}</button><div id="msg"></div></form>`;
-    $('#f').onsubmit = async (e) => { e.preventDefault(); try { await S.store.adminSetup($('#p').value); S.admin = await S.store.adminLogin($('#p').value); admin(); } catch (x) { $('#msg').innerHTML = err(x); } };
+    app.innerHTML = `<form class="card" id="f"><h2>${L(['Create the admin passphrase (this device)', 'Créer la phrase de passe admin'])}</h2>${S.store.remote ? `<label for="tk">${L(['One-time setup token', 'Jeton de configuration (une fois)', 'Jeton konfigirasyon (yon sèl fwa)'])}</label><input type="password" id="tk" autocomplete="off">` : ''}<label for="p">${L(['Passphrase (10+ characters)', 'Phrase de passe (10+ caractères)', 'Fraz sekrè (10 karaktè oswa plis)'])}</label><input type="password" id="p"><button class="btn red">${t('save')}</button><div id="msg"></div></form>`;
+    $('#f').onsubmit = async (e) => { e.preventDefault(); try { await S.store.adminSetup($('#p').value, $('#tk')?.value || ''); S.admin = await S.store.adminLogin($('#p').value); admin(); } catch (x) { $('#msg').innerHTML = err(x); } };
     return;
   }
   if (!S.admin) {

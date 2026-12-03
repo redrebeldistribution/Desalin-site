@@ -66,11 +66,11 @@ export class Store {
     if (this.remote) try { return !!(await this.remote.rpc('academy_admin_salt')); } catch (e) { /* offline */ }
     return false;
   }
-  async adminSetup(passphrase) {
+  async adminSetup(passphrase, token = '') {
     if (!passphrase || passphrase.length < 10) throw new Error('admin passphrase must be 10+ characters');
     const r = await this.reg(); if (r.admin) throw new Error('admin already set');
     const salt = K.b64.to(K.randomBytes(16)), ver = await K.verifier(passphrase, salt, this.iter);
-    if (this.remote) await this.remote.call('academy_admin_init', { p_salt: salt, p_verifier: ver });
+    if (this.remote) await this.remote.call('academy_admin_init', { p_salt: salt, p_verifier: ver, p_token: String(token).trim() });
     r.admin = { salt, ver }; await this._saveReg(r); return true;
   }
   async adminLogin(passphrase) {

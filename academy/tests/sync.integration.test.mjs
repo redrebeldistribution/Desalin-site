@@ -16,7 +16,7 @@ const skip = !URL_ && 'set SYNC_TEST_PG to a throwaway PostgreSQL database';
 test('multi-device sync on the real schema', { skip }, async (t) => {
   const { Client } = createRequire(import.meta.url)('pg');
   const db = new Client({ connectionString: URL_ }); await db.connect();
-  await db.query('drop table if exists academy_blobs, academy_students, academy_admin cascade');
+  await db.query('drop table if exists academy_blobs, academy_students, academy_admin, academy_init_token cascade'); await db.query('drop function if exists academy_admin_init(text,text,text)');
   await db.query(`do $$ begin if not exists (select 1 from pg_roles where rolname='anon') then create role anon nologin; end if; end $$`);
   await db.query(readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8'));
   let online = true;
@@ -36,7 +36,10 @@ test('multi-device sync on the real schema', { skip }, async (t) => {
   const A = device(), B = device(), C = device(), D = device(), E = device();
 
   await t.test('admin on two devices, unique numbers', async () => {
-    await A.adminSetup('correct horse battery'); const a = await A.adminLogin('correct horse battery');
+    await db.query("insert into academy_init_token(token_hash) values (encode(extensions.digest('T0KEN-1', 'sha256'), 'hex'))");
+    await assert.rejects(new Store(new MemoryKV(), { iter: 1000, remote: new Remote('https://x.supabase.co', 'anon', fetchFn) }).adminSetup('attacker passphrase', 'guess'), /wrong setup token/);
+    await A.adminSetup('correct horse battery', 'T0KEN-1'); const a = await A.adminLogin('correct horse battery');
+    await assert.rejects(D.adminSetup('another passphrase', 'T0KEN-1'), /already set/);
     const s1 = await A.createStudent(a);
     const b = await B.adminLogin('correct horse battery');                 // new device: no local admin record
     const s2 = await B.createStudent(b);
