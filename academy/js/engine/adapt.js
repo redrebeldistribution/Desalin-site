@@ -38,7 +38,8 @@ export function buildPlan(rec, cur, dateISO) {
     plan.repair = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === 1 && x.day === day)).map((r) => ({ skill: r.skill, kind: r.kind, root: r.root }));
     return plan;
   }
-  if (!cur.weeks.find((w) => w.week === week)) plan.notes.push(`Week ${week}: content beyond the written weeks — use the outline and the AI/curated lesson generator, checked against the skill map.`);
+  const OL = cur.outline?.find((o) => o.week === week);
+  if (!cur.weeks.find((w) => w.week === week) && !OL) plan.notes.push(`Week ${week}: beyond the written weeks and the outline — no curated lessons yet.`);
 
   const W = cur.weeks.find((w) => w.week === week);
   const spanishDay = [1, 3, 5].includes(day) && s.languages.spanish?.track;
@@ -63,6 +64,8 @@ export function buildPlan(rec, cur, dateISO) {
       if (src.experiment && day === 2) block.experiment = src.experiment;
       if (src.task) block.task = src.task;
       if (src.stretch) { const i = (day - 1 + (a.level === 'advanced' ? 1 : 0)) % src.stretch.length; block.stretch = src.stretch[i]; if (a.level === 'advanced' && src.stretch[i + 1]) block.stretchExtra = src.stretch[(i + 1) % src.stretch.length]; }
+    } else if (OL?.[subj === 'studio' ? 'ai' : subj]) {
+      block.skills8 = OL[subj === 'studio' ? 'ai' : subj]; block.curated = true;   // lesson text comes from content/lessons/<skill>.json
     }
     // hook from the Learner Profile (rotates daily)
     const hk = prof?.hooks?.[subj === 'french' || subj === 'spanish' ? 'languages' : subj];

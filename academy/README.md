@@ -81,3 +81,13 @@ Log in with the student number + parent code.
 - **Answer keys are hashed, not secret.** A determined student with browser developer tools could try each multiple-choice option against the hash. Moving scoring to the server (now possible with sync) would close this.
 - **PIN strength.** On a stolen device, a 6-digit PIN can be brute-forced offline in hours to days. Use a longer PIN, and keep the device locked.
 - Curriculum is written in full for weeks 1–5. Weeks 6–9 are outlined (skills + `/learn` units). Later weeks need writing, or the AI generator with its checks.
+
+## Curated lessons
+
+Weeks without a full written plan (week 6 on) use curated lessons from `content/lessons/<skill>.json`, one per skill,
+in English, French and Kreyòl: explanation, worked examples, a focus for each of the 5 days, 10+ practice items,
+stretch problems and a task. Practice items feed the daily mastery check, and answer options are shuffled per question.
+
+Before publishing, run `node tools/academy/build-lessons.mjs`. It refuses a lesson if any language is missing, an
+option list differs between languages, a math answer does not equal its independent calculation (`calc`), or a
+code snippet (`run`) does not print its answer. It then rewrites `content/lessons/index.json`.

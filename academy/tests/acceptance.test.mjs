@@ -220,3 +220,20 @@ test('AI lessons are only shown if they pass the skill-map check', () => {
   const v = validateLesson(bad, { skill: 'M8.A1', hook: 'film budgets' }, skillmap);
   assert.equal(v.ok, false); assert.ok(v.errors.length >= 3);
 });
+
+test('7. curated lessons: every lesson passes the answer checks, and outline weeks use them', async () => {
+  const { buildIndex } = await import('../../tools/academy/build-lessons.mjs');
+  const { skills, errors } = buildIndex();
+  assert.deepEqual(errors, [], 'no lesson problems');
+  const index = J('../content/lessons/index.json');
+  assert.deepEqual(Object.keys(index.skills).sort(), Object.keys(skills).sort(), 'index.json is up to date (run tools/academy/build-lessons.mjs)');
+  const rec = sampleRecord();
+  const plan = buildPlan(rec, cur, '2027-02-09');        // week 6, day 2 (a finance day)
+  assert.equal(plan.week, 6); assert.equal(plan.day, 2);
+  const want = { math: 'M8.N1', english: 'E8.INFO', science: 'S8.ELE', world: 'W8.IND', finance: 'F8.5', studio: 'AI8.4' };
+  for (const [subj, id] of Object.entries(want)) {
+    const b = plan.blocks.find((x) => x.subject === subj);
+    assert.ok(b, `${subj} block planned`); assert.ok(b.curated, `${subj} is curated`); assert.deepEqual(b.skills8, [id]);
+    assert.ok(index.skills[id], `${id} has a written lesson`);
+  }
+});

@@ -1,0 +1,536 @@
+{
+ "skill": "AI8.4",
+ "subject": "ai",
+ "v": 1,
+ "title": {
+  "en": "Build your own tools: first programs in Python and JavaScript",
+  "fr": "Crée tes propres outils : premiers programmes en Python et JavaScript",
+  "ht": "Bati pwòp zouti pa w: premye pwogram an Python ak JavaScript"
+ },
+ "goals": {
+  "en": [
+   "Read and predict short programs",
+   "Use variables, if/else, loops and functions",
+   "Plan a tool: problem, inputs, steps, outputs",
+   "Test with normal and unusual inputs and fix bugs"
+  ],
+  "fr": [
+   "Lire de courts programmes et prédire leur résultat",
+   "Utiliser variables, si/sinon, boucles et fonctions",
+   "Planifier un outil : problème, entrées, étapes, sorties",
+   "Tester avec des entrées normales et inhabituelles et corriger les bugs"
+  ],
+  "ht": [
+   "Li ti pwogram kout epi predi sa yo bay",
+   "Sèvi ak varyab, si/sinon, bouk ak fonksyon",
+   "Planifye yon zouti: pwoblèm, done k ap antre, etap, rezilta",
+   "Teste ak done nòmal ak done ki pa nòmal epi korije erè (bug)"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A program is a list of exact instructions a computer follows in order. Computers do exactly what you write — not what you meant — so small details like quotes, brackets and spelling matter.",
+   "A variable is a named box that holds a value: price = 4 stores 4 under the name price. You can change it later: price = price * 2 makes it 8.",
+   "Decisions use if/else: if age >= 13 the program does one thing, otherwise (else) another. Loops repeat: for i in range(1, 5) runs with i = 1, 2, 3, 4 (the end number is not included).",
+   "A function is a named, reusable recipe that takes inputs and returns an output: def to_kg(pounds): return pounds * 0.4536. Then to_kg(100) gives 45.36. Good tools are built from small functions you can test one at a time.",
+   "Before coding, plan: what problem does the tool solve, what goes in (inputs), what comes out (outputs), and what are the steps? Then build a little, test a little. Test with normal inputs and strange ones (0, negative numbers, empty text) — that is where bugs hide.",
+   "Where to practise: your parent can set up a code editor, or you can use your browser's console (press F12, then Console) for JavaScript. Ask first: the Academy logs time spent away from the lesson page."
+  ],
+  "fr": [
+   "Un programme est une liste d'instructions précises que l'ordinateur suit dans l'ordre. L'ordinateur fait exactement ce que tu écris — pas ce que tu voulais dire —, donc les petits détails comme les guillemets, les parenthèses et l'orthographe comptent.",
+   "Une variable est une boîte nommée qui contient une valeur : prix = 4 range 4 sous le nom prix. On peut la changer ensuite : prix = prix * 2 la fait passer à 8.",
+   "Les décisions utilisent si/sinon (if/else) : si age >= 13, le programme fait une chose, sinon (else) une autre. Les boucles répètent : for i in range(1, 5) s'exécute avec i = 1, 2, 3, 4 (le nombre de fin n'est pas inclus).",
+   "Une fonction est une recette nommée et réutilisable qui prend des entrées et renvoie une sortie : def en_kg(livres): return livres * 0.4536. Ensuite, en_kg(100) donne 45,36. Les bons outils sont faits de petites fonctions que l'on teste une par une.",
+   "Avant de coder, planifie : quel problème l'outil résout-il, qu'est-ce qui entre (les entrées), qu'est-ce qui sort (les sorties), et quelles sont les étapes ? Puis construis un peu, teste un peu. Teste avec des entrées normales et bizarres (0, nombres négatifs, texte vide) : c'est là que se cachent les bugs.",
+   "Où s'entraîner : ton parent peut installer un éditeur de code, ou tu peux utiliser la console du navigateur (touche F12, puis Console) pour le JavaScript. Demande d'abord : l'Académie enregistre le temps passé hors de la page de leçon."
+  ],
+  "ht": [
+   "Yon pwogram se yon lis enstriksyon egzat yon òdinatè swiv youn apre lòt. Òdinatè a fè egzakteman sa ou ekri — pa sa ou te vle di — kidonk ti detay tankou gimè, parantèz ak òtograf enpòtan.",
+   "Yon varyab se yon bwat ki gen non ki kenbe yon valè: pri = 4 mete 4 anba non pri. Ou ka chanje l pita: pri = pri * 2 fè l tounen 8.",
+   "Desizyon sèvi ak si/sinon (if/else): si laj >= 13 pwogram nan fè yon bagay, sinon (else) li fè yon lòt. Bouk yo repete: for i in range(1, 5) mache ak i = 1, 2, 3, 4 (dènye nonm nan pa ladan l).",
+   "Yon fonksyon se yon resèt ki gen non ou ka itilize plizyè fwa, li pran done epi li bay yon rezilta: def an_kg(liv): return liv * 0.4536. Apre sa an_kg(100) bay 45.36. Bon zouti fèt ak ti fonksyon ou ka teste youn pa youn.",
+   "Anvan ou kode, fè plan: ki pwoblèm zouti a rezoud, kisa k ap antre (done), kisa k ap soti (rezilta), e ki etap yo? Apre sa bati yon ti kras, teste yon ti kras. Teste ak done nòmal ak done etranj (0, nonm negatif, tèks vid) — se la erè yo kache.",
+   "Ki kote pou pratike: paran w ka enstale yon editè kòd, oswa ou ka sèvi ak konsòl navigatè a (peze F12, apre sa Console) pou JavaScript. Mande anvan: Akademi an anrejistre tan ou pase lwen paj leson an."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Plan and write a pounds-to-kilograms converter in Python.",
+    "fr": "Planifie et écris un convertisseur de livres en kilogrammes en Python.",
+    "ht": "Planifye epi ekri yon konvètisè liv an kilogram an Python."
+   },
+   "code": "def to_kg(pounds):\n    return pounds * 0.4536\n\nweight = float(input(\"Weight in pounds: \"))\nif weight < 0:\n    print(\"A weight cannot be negative.\")\nelse:\n    print(weight, \"lb =\", round(to_kg(weight), 1), \"kg\")",
+   "steps": {
+    "en": [
+     "Problem: US scales show pounds, but science and most countries use kilograms.",
+     "Input: a weight in pounds. Output: the same weight in kilograms.",
+     "Step: kilograms = pounds × 0.4536 (1 lb = 0.45359237 kg exactly).",
+     "The function to_kg does the maths, so it can be reused and tested on its own.",
+     "The if/else refuses negative weights — an unusual input caught before it causes a silly answer.",
+     "Test: 100 lb → 45.4 kg; 0 lb → 0 kg; −5 → the warning message."
+    ],
+    "fr": [
+     "Problème : les balances américaines affichent des livres, mais la science et la plupart des pays utilisent les kilogrammes.",
+     "Entrée : un poids en livres. Sortie : le même poids en kilogrammes.",
+     "Étape : kilogrammes = livres × 0,4536 (1 lb = 0,45359237 kg exactement).",
+     "La fonction to_kg fait le calcul ; on peut donc la réutiliser et la tester seule.",
+     "Le if/else refuse les poids négatifs : une entrée inhabituelle est arrêtée avant de donner une réponse absurde.",
+     "Test : 100 lb → 45,4 kg ; 0 lb → 0 kg ; −5 → le message d'alerte."
+    ],
+    "ht": [
+     "Pwoblèm: balans Ozetazini montre liv, men syans ak pifò peyi sèvi ak kilogram.",
+     "Done k ap antre: yon pwa an liv. Rezilta: menm pwa a an kilogram.",
+     "Etap: kilogram = liv × 0.4536 (1 lb = 0.45359237 kg egzakteman).",
+     "Fonksyon to_kg la fè kalkil la, kidonk ou ka itilize l ankò epi teste l apa.",
+     "if/else la refize pwa negatif — yon done etranj nou kenbe anvan li bay yon repons ki pa gen sans.",
+     "Tès: 100 lb → 45.4 kg; 0 lb → 0 kg; −5 → mesaj avètisman an."
+    ]
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "What a program is: variables and output",
+    "fr": "Ce qu'est un programme : variables et affichage",
+    "ht": "Kisa yon pwogram ye: varyab ak sa li montre"
+   },
+   "world": {
+    "en": "In 1843 Ada Lovelace published notes on Charles Babbage's Analytical Engine, including a step-by-step method for it to calculate numbers — often called the first published computer program.",
+    "fr": "En 1843, Ada Lovelace publie des notes sur la machine analytique de Charles Babbage, avec une méthode pas à pas pour lui faire calculer des nombres — souvent considérée comme le premier programme informatique publié.",
+    "ht": "An 1843, Ada Lovelace te pibliye nòt sou Machin Analitik Charles Babbage, ak yon metòd etap pa etap pou l kalkile nonm — yo souvan rele l premye pwogram òdinatè ki te pibliye."
+   }
+  },
+  {
+   "focus": {
+    "en": "Input and decisions: if / else",
+    "fr": "Entrées et décisions : si / sinon",
+    "ht": "Done k ap antre ak desizyon: si / sinon"
+   },
+   "world": {
+    "en": "Katherine Johnson's calculations at NASA helped plan John Glenn's orbit of the Earth in 1962; Glenn asked for her to check the computer's numbers.",
+    "fr": "Les calculs de Katherine Johnson à la NASA ont aidé à préparer le tour de la Terre de John Glenn en 1962 ; Glenn a demandé qu'elle vérifie les chiffres de l'ordinateur.",
+    "ht": "Kalkil Katherine Johnson nan NASA te ede planifye vwayaj John Glenn fè wonn Latè an 1962; Glenn te mande pou se li ki verifye chif òdinatè a."
+   }
+  },
+  {
+   "focus": {
+    "en": "Loops and lists: repeat without copying",
+    "fr": "Boucles et listes : répéter sans recopier",
+    "ht": "Bouk ak lis: repete san kopye"
+   },
+   "world": {
+    "en": "Python was created by Guido van Rossum in the Netherlands and first released in 1991; JavaScript was created by Brendan Eich in the US in 1995.",
+    "fr": "Python a été créé par Guido van Rossum aux Pays-Bas et publié pour la première fois en 1991 ; JavaScript a été créé par Brendan Eich aux États-Unis en 1995.",
+    "ht": "Se Guido van Rossum ki te kreye Python nan Peyiba, premye vèsyon an te soti an 1991; se Brendan Eich ki te kreye JavaScript Ozetazini an 1995."
+   }
+  },
+  {
+   "focus": {
+    "en": "Functions: build a unit converter (pounds ↔ kg, miles ↔ km)",
+    "fr": "Fonctions : construire un convertisseur (livres ↔ kg, miles ↔ km)",
+    "ht": "Fonksyon: bati yon konvètisè (liv ↔ kg, mil ↔ km)"
+   },
+   "world": {
+    "en": "Since a 1959 international agreement, the pound has been defined as exactly 0.45359237 kg.",
+    "fr": "Depuis un accord international de 1959, la livre est définie comme exactement 0,45359237 kg.",
+    "ht": "Depi yon akò entènasyonal an 1959, yo defini liv la kòm egzakteman 0.45359237 kg."
+   }
+  },
+  {
+   "focus": {
+    "en": "Debugging and testing; demo your tool",
+    "fr": "Débogage et tests ; présente ton outil",
+    "ht": "Korije erè ak teste; montre zouti w la"
+   },
+   "world": {
+    "en": "In 1947 Grace Hopper's team found a moth stuck in the Harvard Mark II computer and taped it into their logbook as the 'first actual case of bug being found'.",
+    "fr": "En 1947, l'équipe de Grace Hopper trouve une mite coincée dans l'ordinateur Harvard Mark II et la colle dans son journal comme « premier vrai cas de bug trouvé ».",
+    "ht": "An 1947, ekip Grace Hopper te jwenn yon papiyon kole nan òdinatè Harvard Mark II epi yo te kole l nan kaye yo kòm « premye vrè ka bug yo jwenn »."
+   }
+  }
+ ],
+ "task": {
+  "en": "Build one small tool that solves a real problem at home — a unit converter, a budget calculator, or a quiz. First write the plan (problem, inputs, steps, outputs). Then test it with five inputs, including at least one unusual one, write down what happened, fix any bug, and demo it to a parent.",
+  "fr": "Construis un petit outil qui résout un vrai problème à la maison — un convertisseur d'unités, un calculateur de budget ou un quiz. Écris d'abord le plan (problème, entrées, étapes, sorties). Puis teste-le avec cinq entrées, dont au moins une inhabituelle, note ce qui s'est passé, corrige les bugs et présente-le à un parent.",
+  "ht": "Bati yon ti zouti ki rezoud yon vrè pwoblèm lakay — yon konvètisè inite, yon kalkilatris bidjè, oswa yon kesyonè. Anvan, ekri plan an (pwoblèm, done k ap antre, etap, rezilta). Apre sa teste l ak senk done, ladan yo omwen youn ki pa nòmal, ekri sa k te pase, korije erè yo epi montre l bay yon paran."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "What does this Python program print?",
+    "fr": "Qu'affiche ce programme Python ?",
+    "ht": "Kisa pwogram Python sa a montre?"
+   },
+   "code": "x = 3\nx = x * 2 + 1\nprint(x)",
+   "a": "7",
+   "calc": "3*2+1",
+   "why": {
+    "en": "x starts at 3, then becomes 3 × 2 + 1 = 7.",
+    "fr": "x vaut d'abord 3, puis 3 × 2 + 1 = 7.",
+    "ht": "x kòmanse a 3, apre sa li vin 3 × 2 + 1 = 7."
+   },
+   "run": "py"
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What does this Python program print?",
+    "fr": "Qu'affiche ce programme Python ?",
+    "ht": "Kisa pwogram Python sa a montre?"
+   },
+   "code": "total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)",
+   "a": "10",
+   "calc": "1+2+3+4",
+   "why": {
+    "en": "range(1, 5) gives 1, 2, 3, 4 (not 5), and 1 + 2 + 3 + 4 = 10.",
+    "fr": "range(1, 5) donne 1, 2, 3, 4 (pas 5), et 1 + 2 + 3 + 4 = 10.",
+    "ht": "range(1, 5) bay 1, 2, 3, 4 (pa 5), epi 1 + 2 + 3 + 4 = 10."
+   },
+   "run": "py"
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What does this Python program print?",
+    "fr": "Qu'affiche ce programme Python ?",
+    "ht": "Kisa pwogram Python sa a montre?"
+   },
+   "code": "def double(n):\n    return n * 2\n\nprint(double(double(3)))",
+   "a": "12",
+   "calc": "3*2*2",
+   "why": {
+    "en": "The inner call gives double(3) = 6, then double(6) = 12.",
+    "fr": "L'appel intérieur donne double(3) = 6, puis double(6) = 12.",
+    "ht": "Apèl anndan an bay double(3) = 6, apre sa double(6) = 12."
+   },
+   "run": "py"
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What does this JavaScript print?",
+    "fr": "Qu'affiche ce JavaScript ?",
+    "ht": "Kisa JavaScript sa a montre?"
+   },
+   "code": "let score = 0;\nfor (let i = 0; i < 3; i++) {\n  score += 5;\n}\nconsole.log(score);",
+   "a": "15",
+   "calc": "3*5",
+   "why": {
+    "en": "The loop runs for i = 0, 1, 2 — three times — adding 5 each time: 15.",
+    "fr": "La boucle tourne pour i = 0, 1, 2 — trois fois — en ajoutant 5 à chaque fois : 15.",
+    "ht": "Bouk la mache pou i = 0, 1, 2 — twa fwa — li ajoute 5 chak fwa: 15."
+   },
+   "run": "js"
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What does this JavaScript print? (% gives the remainder after division.)",
+    "fr": "Qu'affiche ce JavaScript ? (% donne le reste de la division.)",
+    "ht": "Kisa JavaScript sa a montre? (% bay rès divizyon an.)"
+   },
+   "code": "let a = 10;\nlet b = 4;\nconsole.log(a % b);",
+   "a": "2",
+   "calc": "10-2*4",
+   "why": {
+    "en": "10 ÷ 4 = 2 remainder 2, so 10 % 4 is 2.",
+    "fr": "10 ÷ 4 = 2 reste 2, donc 10 % 4 vaut 2.",
+    "ht": "10 ÷ 4 = 2 epi rès 2, kidonk 10 % 4 bay 2."
+   },
+   "run": "js"
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What does this Python program print?",
+    "fr": "Qu'affiche ce programme Python ?",
+    "ht": "Kisa pwogram Python sa a montre?"
+   },
+   "code": "scores = [4, 8, 15, 16]\nprint(len(scores))",
+   "a": "4",
+   "why": {
+    "en": "len gives the number of items in the list: there are 4.",
+    "fr": "len donne le nombre d'éléments de la liste : il y en a 4.",
+    "ht": "len bay kantite eleman ki nan lis la: gen 4."
+   },
+   "run": "py"
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Using kilograms = pounds × 0.4536, how many kilograms is 100 pounds?",
+    "fr": "Avec kilogrammes = livres × 0,4536, combien de kilogrammes font 100 livres ?",
+    "ht": "Ak kilogram = liv × 0.4536, konbyen kilogram 100 liv fè?"
+   },
+   "a": "45.36",
+   "calc": "100*0.4536",
+   "why": {
+    "en": "100 × 0.4536 = 45.36 kg.",
+    "fr": "100 × 0,4536 = 45,36 kg.",
+    "ht": "100 × 0.4536 = 45.36 kg."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does this JavaScript print?",
+    "fr": "Qu'affiche ce JavaScript ?",
+    "ht": "Kisa JavaScript sa a montre?"
+   },
+   "code": "console.log(\"5\" + \"5\");",
+   "o": {
+    "en": [
+     "55",
+     "10",
+     "an error",
+     "5 5"
+    ],
+    "fr": [
+     "55",
+     "10",
+     "une erreur",
+     "5 5"
+    ],
+    "ht": [
+     "55",
+     "10",
+     "yon erè",
+     "5 5"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "\"5\" in quotes is text, and + joins text: \"55\". To add numbers, convert first: Number(\"5\") + Number(\"5\") is 10.",
+    "fr": "\"5\" entre guillemets est du texte, et + colle les textes : \"55\". Pour additionner, il faut convertir : Number(\"5\") + Number(\"5\") vaut 10.",
+    "ht": "\"5\" ant gimè se tèks, epi + kole tèks yo: \"55\". Pou adisyone, fòk ou konvèti anvan: Number(\"5\") + Number(\"5\") bay 10."
+   },
+   "run": "js"
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why does this line cause an error?",
+    "fr": "Pourquoi cette ligne provoque-t-elle une erreur ?",
+    "ht": "Poukisa liy sa a bay yon erè?"
+   },
+   "code": "print(\"Hello)",
+   "o": {
+    "en": [
+     "The closing quotation mark is missing",
+     "print is spelled wrong",
+     "Hello must be in capitals",
+     "There are too many brackets"
+    ],
+    "fr": [
+     "Le guillemet fermant manque",
+     "print est mal écrit",
+     "Hello doit être en majuscules",
+     "Il y a trop de parenthèses"
+    ],
+    "ht": [
+     "Gimè ki fèmen an manke",
+     "print mal ekri",
+     "Hello dwe an majiskil",
+     "Gen twòp parantèz"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Text must start and end with a quotation mark: print(\"Hello\").",
+    "fr": "Un texte doit commencer et finir par un guillemet : print(\"Hello\").",
+    "ht": "Yon tèks dwe kòmanse epi fini ak yon gimè: print(\"Hello\")."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is a valid variable name in Python?",
+    "fr": "Lequel est un nom de variable valide en Python ?",
+    "ht": "Kilès ki yon non varyab ki valab an Python?"
+   },
+   "o": {
+    "en": [
+     "total_price",
+     "2price",
+     "total price",
+     "total-price"
+    ],
+    "fr": [
+     "total_price",
+     "2price",
+     "total price",
+     "total-price"
+    ],
+    "ht": [
+     "total_price",
+     "2price",
+     "total price",
+     "total-price"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Names cannot start with a digit or contain spaces or hyphens. Use underscores to join words.",
+    "fr": "Un nom ne peut pas commencer par un chiffre ni contenir d'espace ou de tiret. On relie les mots avec un tiret bas.",
+    "ht": "Yon non pa ka kòmanse ak yon chif ni gen espas oswa tirè ladan l. Sèvi ak tirè anba pou kole mo yo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does this line check?",
+    "fr": "Que vérifie cette ligne ?",
+    "ht": "Kisa liy sa a verifye?"
+   },
+   "code": "if age >= 13:",
+   "o": {
+    "en": [
+     "Whether age is 13 or more",
+     "Whether age is less than 13",
+     "Whether age is exactly 13 only",
+     "It sets age to 13"
+    ],
+    "fr": [
+     "Si age vaut 13 ou plus",
+     "Si age est inférieur à 13",
+     "Si age vaut exactement 13 seulement",
+     "Elle donne la valeur 13 à age"
+    ],
+    "ht": [
+     "Si laj la se 13 oswa plis",
+     "Si laj la mwens pase 13",
+     "Si laj la se egzakteman 13 sèlman",
+     "Li mete laj la a 13"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": ">= means 'greater than or equal to'. A single = sets a value; == tests for equality.",
+    "fr": ">= veut dire « supérieur ou égal à ». Un seul = donne une valeur ; == teste l'égalité.",
+    "ht": ">= vle di « pi gran oswa egal ». Yon sèl = bay yon valè; == teste si de bagay egal."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is a function?",
+    "fr": "Qu'est-ce qu'une fonction ?",
+    "ht": "Kisa yon fonksyon ye?"
+   },
+   "o": {
+    "en": [
+     "A named block of code you can reuse with different inputs",
+     "A mistake in the code",
+     "A kind of computer screen",
+     "A list of numbers"
+    ],
+    "fr": [
+     "Un bloc de code nommé que l'on peut réutiliser avec différentes entrées",
+     "Une erreur dans le code",
+     "Un type d'écran",
+     "Une liste de nombres"
+    ],
+    "ht": [
+     "Yon blòk kòd ki gen non ou ka itilize ankò ak diferan done",
+     "Yon erè nan kòd la",
+     "Yon kalite ekran òdinatè",
+     "Yon lis nonm"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Functions let you write a step once and use it many times, which also makes testing easier.",
+    "fr": "Une fonction permet d'écrire une étape une fois et de l'utiliser souvent, ce qui facilite aussi les tests.",
+    "ht": "Fonksyon pèmèt ou ekri yon etap yon sèl fwa epi itilize l anpil fwa, sa fè tès yo pi fasil tou."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What should you do first when building a tool?",
+    "fr": "Que faut-il faire en premier quand on construit un outil ?",
+    "ht": "Kisa pou w fè an premye lè w ap bati yon zouti?"
+   },
+   "o": {
+    "en": [
+     "Describe the problem, the inputs and the outputs",
+     "Write as much code as possible",
+     "Choose the colours",
+     "Share it online"
+    ],
+    "fr": [
+     "Décrire le problème, les entrées et les sorties",
+     "Écrire le plus de code possible",
+     "Choisir les couleurs",
+     "Le partager en ligne"
+    ],
+    "ht": [
+     "Dekri pwoblèm nan, done k ap antre ak rezilta yo",
+     "Ekri plis kòd posib",
+     "Chwazi koulè yo",
+     "Pataje l sou entènèt"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A clear plan tells you what to build and how to test that it works.",
+    "fr": "Un plan clair dit quoi construire et comment vérifier que ça marche.",
+    "ht": "Yon plan klè di w kisa pou bati ak kijan pou teste si li mache."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why test a converter with inputs like 0 or −5?",
+    "fr": "Pourquoi tester un convertisseur avec des entrées comme 0 ou −5 ?",
+    "ht": "Poukisa teste yon konvètisè ak done tankou 0 oswa −5?"
+   },
+   "o": {
+    "en": [
+     "Unusual inputs reveal bugs before users find them",
+     "To make the program slower",
+     "Because normal numbers never work",
+     "It is not useful"
+    ],
+    "fr": [
+     "Les entrées inhabituelles révèlent les bugs avant les utilisateurs",
+     "Pour ralentir le programme",
+     "Parce que les nombres normaux ne marchent jamais",
+     "Ce n'est pas utile"
+    ],
+    "ht": [
+     "Done ki pa nòmal fè erè yo parèt anvan itilizatè yo jwenn yo",
+     "Pou fè pwogram nan pi lan",
+     "Paske nonm nòmal pa janm mache",
+     "Sa pa itil"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Edge cases are where programs most often break; a good tool handles them or gives a clear message.",
+    "fr": "Les cas limites sont là où les programmes cassent le plus ; un bon outil les gère ou affiche un message clair.",
+    "ht": "Ka ki nan limit yo se la pwogram yo pi souvan kraze; yon bon zouti jere yo oswa li bay yon mesaj klè."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Extend the converter with a menu: 1 = pounds → kg, 2 = kg → pounds, 3 = miles → km (1 mile = 1.609344 km). Test each choice with three values.",
+   "fr": "Ajoute un menu au convertisseur : 1 = livres → kg, 2 = kg → livres, 3 = miles → km (1 mile = 1,609344 km). Teste chaque choix avec trois valeurs.",
+   "ht": "Ajoute yon meni nan konvètisè a: 1 = liv → kg, 2 = kg → liv, 3 = mil → km (1 mil = 1.609344 km). Teste chak chwa ak twa valè."
+  },
+  {
+   "en": "Build a 10-question flashcard quiz that keeps score and, at the end, lists the questions you got wrong.",
+   "fr": "Crée un quiz de 10 cartes qui compte les points et, à la fin, affiche les questions ratées.",
+   "ht": "Bati yon kesyonè 10 kat ki kenbe nòt epi, nan fen an, montre kesyon ou te rate yo."
+  },
+  {
+   "en": "Write a function that takes a list of prices and returns the total and the average. What should it do if the list is empty? Make it handle that case.",
+   "fr": "Écris une fonction qui prend une liste de prix et renvoie le total et la moyenne. Que doit-elle faire si la liste est vide ? Fais-lui gérer ce cas.",
+   "ht": "Ekri yon fonksyon ki pran yon lis pri epi ki bay total la ak mwayèn nan. Kisa li dwe fè si lis la vid? Fè l jere ka sa a."
+  }
+ ]
+}
