@@ -1,0 +1,8159 @@
+{
+"version": "2026.12.k12.1",
+"rule": "Each skill merges the matching expectations of Singapore (Sec 1/Sec 2), Cambridge Lower Secondary (Stage 8/Stage 9), IB MYP (year 2/year 3), France (5e/4e-3e) and US Common Core (grade 7/grade 8). Where they differ, the skill states the most demanding version, named in 'bar'. Codes in 'src' are pointers for reviewers; verify against each program's current published framework before formal use.",
+"grades": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"subjects": [
+"math",
+"english",
+"science",
+"world"
+],
+"aliases": {
+"R.MULT": "M4.OA1",
+"R.FACT": "M4.OA3",
+"R.FRAC": "M4.NF1",
+"R.ANG": "M4.G1",
+"R.DEC": "M5.NBT1",
+"R.FRACOP": "M5.NF1",
+"R.FRACMUL": "M5.NF2",
+"R.ORDER": "M5.OA1",
+"R.VOL": "M5.MD1",
+"R.RATIO": "M6.RP1",
+"R.PCT": "M6.RP2",
+"R.INT": "M6.NS2",
+"R.COORD": "M6.NS3",
+"R.EXP": "M6.EE1",
+"R.EXPR": "M6.EE2",
+"R.DIST": "M6.EE3",
+"R.EQ1": "M6.EE4",
+"R.AREA": "M6.G1",
+"R.STAT": "M6.SP1",
+"R.PROB": "M6.PR1",
+"R.INTMUL": "M7.NS2"
+},
+"skills": {
+"MK.CC1": {
+"id": "MK.CC1",
+"grade": 0,
+"strand": "N",
+"needs": [],
+"name": {
+"en": "Count to 100 by ones and by tens",
+"fr": "Compter jusqu’à 100 de un en un et de dix en dix",
+"ht": "Konte jiska 100 youn pa youn ak dis pa dis"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.NBT1"
+]
+},
+"MK.CC2": {
+"id": "MK.CC2",
+"grade": 0,
+"strand": "N",
+"needs": [],
+"name": {
+"en": "Count objects to 20 (one number for each object)",
+"fr": "Dénombrer jusqu’à 20 objets",
+"ht": "Konte jiska 20 objè (yon nonm pou chak objè)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"MK.CC3",
+"MK.NBT1",
+"MK.OA1"
+]
+},
+"MK.CC3": {
+"id": "MK.CC3",
+"grade": 0,
+"strand": "N",
+"needs": [
+"MK.CC2"
+],
+"name": {
+"en": "Compare numbers and groups up to 10",
+"fr": "Comparer des nombres et des collections jusqu’à 10",
+"ht": "Konpare nonm ak gwoup jiska 10"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.DA1"
+]
+},
+"MK.NBT1": {
+"id": "MK.NBT1",
+"grade": 0,
+"strand": "N",
+"needs": [
+"MK.CC2"
+],
+"name": {
+"en": "Teen numbers as ten and some ones",
+"fr": "Les nombres de 11 à 19 : une dizaine et des unités",
+"ht": "Nonm 11 a 19: yon dizèn ak kèk inite"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.NBT2"
+]
+},
+"MK.OA1": {
+"id": "MK.OA1",
+"grade": 0,
+"strand": "A",
+"needs": [
+"MK.CC2"
+],
+"name": {
+"en": "Add and subtract within 10 with objects and drawings",
+"fr": "Additionner et soustraire jusqu’à 10 avec objets et dessins",
+"ht": "Adisyone ak soustrè jiska 10 ak objè ak desen"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"MK.OA2",
+"M1.OA1"
+]
+},
+"MK.OA2": {
+"id": "MK.OA2",
+"grade": 0,
+"strand": "A",
+"needs": [
+"MK.OA1"
+],
+"name": {
+"en": "Number bonds: pairs that make 10",
+"fr": "Les compléments à 10",
+"ht": "Pè nonm ki fè 10"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.OA1"
+]
+},
+"MK.MD1": {
+"id": "MK.MD1",
+"grade": 0,
+"strand": "G",
+"needs": [],
+"name": {
+"en": "Compare length, height and weight",
+"fr": "Comparer longueurs, hauteurs et masses",
+"ht": "Konpare longè, wotè ak pwa"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.MD1"
+]
+},
+"MK.G1": {
+"id": "MK.G1",
+"grade": 0,
+"strand": "G",
+"needs": [],
+"name": {
+"en": "Name flat and solid shapes",
+"fr": "Nommer les figures planes et les solides",
+"ht": "Nonmen fòm plat ak fòm solid"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.G1",
+"M4.G1"
+]
+},
+"MK.G2": {
+"id": "MK.G2",
+"grade": 0,
+"strand": "G",
+"needs": [],
+"name": {
+"en": "Position words: above, below, beside, behind",
+"fr": "Se repérer : au-dessus, en dessous, à côté, derrière",
+"ht": "Mo pozisyon: anlè, anba, bò kote, dèyè"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M1.NBT1": {
+"id": "M1.NBT1",
+"grade": 1,
+"strand": "N",
+"needs": [
+"MK.CC1"
+],
+"name": {
+"en": "Count, read and write numbers to 120",
+"fr": "Compter, lire et écrire les nombres jusqu’à 120",
+"ht": "Konte, li ak ekri nonm jiska 120"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.MD3",
+"M5.G1",
+"M6.NS2"
+]
+},
+"M1.NBT2": {
+"id": "M1.NBT2",
+"grade": 1,
+"strand": "N",
+"needs": [
+"MK.NBT1"
+],
+"name": {
+"en": "Place value: tens and ones",
+"fr": "Valeur de position : dizaines et unités",
+"ht": "Valè pozisyon: dizèn ak inite"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.NBT3",
+"M2.NBT1"
+]
+},
+"M1.OA1": {
+"id": "M1.OA1",
+"grade": 1,
+"strand": "A",
+"needs": [
+"MK.OA1",
+"MK.OA2"
+],
+"name": {
+"en": "Add and subtract within 20 fluently",
+"fr": "Additionner et soustraire avec aisance jusqu’à 20",
+"ht": "Adisyone ak soustrè fasilman jiska 20"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M1.OA2",
+"M1.OA3",
+"M1.NBT3",
+"M2.OA1"
+]
+},
+"M1.OA2": {
+"id": "M1.OA2",
+"grade": 1,
+"strand": "P",
+"needs": [
+"M1.OA1"
+],
+"name": {
+"en": "Word problems within 20 (with bar models)",
+"fr": "Problèmes jusqu’à 20 (avec schémas en barres)",
+"ht": "Pwoblèm jiska 20 (ak modèl ba)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.OA2"
+]
+},
+"M1.OA3": {
+"id": "M1.OA3",
+"grade": 1,
+"strand": "A",
+"needs": [
+"M1.OA1"
+],
+"name": {
+"en": "The equal sign and missing numbers (8 + ? = 11)",
+"fr": "Le signe égal et les nombres manquants (8 + ? = 11)",
+"ht": "Siy egal ak nonm ki manke (8 + ? = 11)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M1.NBT3": {
+"id": "M1.NBT3",
+"grade": 1,
+"strand": "A",
+"needs": [
+"M1.NBT2",
+"M1.OA1"
+],
+"name": {
+"en": "Add within 100 using tens and ones",
+"fr": "Additionner jusqu’à 100 avec dizaines et unités",
+"ht": "Adisyone jiska 100 ak dizèn ak inite"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.NBT2"
+]
+},
+"M1.MD1": {
+"id": "M1.MD1",
+"grade": 1,
+"strand": "G",
+"needs": [
+"MK.MD1"
+],
+"name": {
+"en": "Measure length with units",
+"fr": "Mesurer des longueurs avec une unité",
+"ht": "Mezire longè ak inite"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.MD1"
+]
+},
+"M1.MD2": {
+"id": "M1.MD2",
+"grade": 1,
+"strand": "G",
+"needs": [],
+"name": {
+"en": "Tell time to the hour and half hour",
+"fr": "Lire l’heure (heures et demi-heures)",
+"ht": "Li lè (lè pile ak edmi)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.MD2"
+]
+},
+"M1.MD3": {
+"id": "M1.MD3",
+"grade": 1,
+"strand": "G",
+"needs": [
+"M1.NBT1"
+],
+"name": {
+"en": "Coins and their values (US money)",
+"fr": "Les pièces de monnaie et leur valeur",
+"ht": "Pyès monnen ak valè yo"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.MD3"
+]
+},
+"M1.G1": {
+"id": "M1.G1",
+"grade": 1,
+"strand": "G",
+"needs": [
+"MK.G1"
+],
+"name": {
+"en": "Halves and quarters of shapes",
+"fr": "Moitiés et quarts de figures",
+"ht": "Mwatye ak ka nan fòm yo"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.G1",
+"M3.NF1"
+]
+},
+"M1.DA1": {
+"id": "M1.DA1",
+"grade": 1,
+"strand": "D",
+"needs": [
+"MK.CC3"
+],
+"name": {
+"en": "Read and make picture graphs and tally charts",
+"fr": "Lire et faire des pictogrammes et des tableaux de comptage",
+"ht": "Li ak fè grafik imaj ak tablo konte"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.DA1"
+]
+},
+"M2.NBT1": {
+"id": "M2.NBT1",
+"grade": 2,
+"strand": "N",
+"needs": [
+"M1.NBT2"
+],
+"name": {
+"en": "Place value to 1,000",
+"fr": "Valeur de position jusqu’à 1 000",
+"ht": "Valè pozisyon jiska 1 000"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.NBT2",
+"M3.NBT1"
+]
+},
+"M2.NBT2": {
+"id": "M2.NBT2",
+"grade": 2,
+"strand": "A",
+"needs": [
+"M2.NBT1",
+"M1.NBT3"
+],
+"name": {
+"en": "Add and subtract within 1,000 with regrouping",
+"fr": "Additionner et soustraire jusqu’à 1 000 avec retenues",
+"ht": "Adisyone ak soustrè jiska 1 000 ak retni"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.OA2",
+"M2.MD3",
+"M3.NBT2"
+]
+},
+"M2.OA1": {
+"id": "M2.OA1",
+"grade": 2,
+"strand": "A",
+"needs": [
+"M1.OA1"
+],
+"name": {
+"en": "Mental facts within 20 and within 100",
+"fr": "Calcul mental jusqu’à 20 et jusqu’à 100",
+"ht": "Kalkil mantal jiska 20 ak jiska 100"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.OA3"
+]
+},
+"M2.OA2": {
+"id": "M2.OA2",
+"grade": 2,
+"strand": "P",
+"needs": [
+"M1.OA2",
+"M2.NBT2"
+],
+"name": {
+"en": "Two-step word problems within 100",
+"fr": "Problèmes en deux étapes jusqu’à 100",
+"ht": "Pwoblèm de etap jiska 100"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M3.OA3"
+]
+},
+"M2.OA3": {
+"id": "M2.OA3",
+"grade": 2,
+"strand": "A",
+"needs": [
+"M2.OA1"
+],
+"name": {
+"en": "Equal groups, arrays, odd and even (start of multiplication)",
+"fr": "Groupes égaux, quadrillages, pairs et impairs (début de la multiplication)",
+"ht": "Gwoup egal, ranje, pè ak enpè (kòmansman miltiplikasyon)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M2.MU1",
+"M3.OA1"
+]
+},
+"M2.MU1": {
+"id": "M2.MU1",
+"grade": 2,
+"strand": "A",
+"needs": [
+"M2.OA3"
+],
+"name": {
+"en": "Times tables for 2, 3, 4, 5 and 10",
+"fr": "Tables de 2, 3, 4, 5 et 10",
+"ht": "Tab miltiplikasyon 2, 3, 4, 5 ak 10"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M3.OA2"
+]
+},
+"M2.MD1": {
+"id": "M2.MD1",
+"grade": 2,
+"strand": "G",
+"needs": [
+"M1.MD1"
+],
+"name": {
+"en": "Measure in inches, feet, centimeters and meters",
+"fr": "Mesurer en pouces, pieds, centimètres et mètres",
+"ht": "Mezire an pous, pye, santimèt ak mèt"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M3.MD2",
+"M3.MD3"
+]
+},
+"M2.MD2": {
+"id": "M2.MD2",
+"grade": 2,
+"strand": "G",
+"needs": [
+"M1.MD2"
+],
+"name": {
+"en": "Tell time to 5 minutes",
+"fr": "Lire l’heure à 5 minutes près",
+"ht": "Li lè a 5 minit pre"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M3.MD3"
+]
+},
+"M2.MD3": {
+"id": "M2.MD3",
+"grade": 2,
+"strand": "P",
+"needs": [
+"M1.MD3",
+"M2.NBT2"
+],
+"name": {
+"en": "Money word problems with dollars and cents",
+"fr": "Problèmes d’argent en dollars et cents",
+"ht": "Pwoblèm lajan ak dola ak santim"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M2.G1": {
+"id": "M2.G1",
+"grade": 2,
+"strand": "G",
+"needs": [
+"M1.G1"
+],
+"name": {
+"en": "Shapes: sides, corners; split rectangles into equal parts",
+"fr": "Figures : côtés, sommets ; partager des rectangles en parts égales",
+"ht": "Fòm: bò, kwen; separe rektang an pati egal"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M4.G2"
+]
+},
+"M2.DA1": {
+"id": "M2.DA1",
+"grade": 2,
+"strand": "D",
+"needs": [
+"M1.DA1"
+],
+"name": {
+"en": "Bar graphs and line plots",
+"fr": "Diagrammes en barres et diagrammes à points",
+"ht": "Grafik ba ak grafik pwen"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M3.DA1"
+]
+},
+"M3.OA1": {
+"id": "M3.OA1",
+"grade": 3,
+"strand": "A",
+"needs": [
+"M2.OA3"
+],
+"name": {
+"en": "Meaning of multiplication and division",
+"fr": "Sens de la multiplication et de la division",
+"ht": "Sa miltiplikasyon ak divizyon vle di"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M3.OA2",
+"M3.NF1"
+]
+},
+"M3.OA2": {
+"id": "M3.OA2",
+"grade": 3,
+"strand": "A",
+"needs": [
+"M3.OA1",
+"M2.MU1"
+],
+"name": {
+"en": "Times tables to 10 × 10, fluently",
+"fr": "Tables de multiplication jusqu’à 10 × 10, avec aisance",
+"ht": "Tab miltiplikasyon jiska 10 × 10, fasilman"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M3.OA3",
+"M3.MD1",
+"M3.DA1",
+"M4.OA1",
+"M4.OA3",
+"M4.NF1",
+"M4.NF3",
+"M5.OA2",
+"M6.EE1",
+"M7.SP4"
+]
+},
+"M3.OA3": {
+"id": "M3.OA3",
+"grade": 3,
+"strand": "P",
+"needs": [
+"M3.OA2",
+"M2.OA2"
+],
+"name": {
+"en": "Two-step word problems with all four operations",
+"fr": "Problèmes en deux étapes avec les quatre opérations",
+"ht": "Pwoblèm de etap ak kat operasyon yo"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M3.NBT1": {
+"id": "M3.NBT1",
+"grade": 3,
+"strand": "N",
+"needs": [
+"M2.NBT1"
+],
+"name": {
+"en": "Rounding to the nearest 10 and 100",
+"fr": "Arrondir à la dizaine et à la centaine",
+"ht": "Awondi a dizèn ak santèn ki pi pre"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M4.NBT1"
+]
+},
+"M3.NBT2": {
+"id": "M3.NBT2",
+"grade": 3,
+"strand": "A",
+"needs": [
+"M2.NBT2"
+],
+"name": {
+"en": "Add and subtract within 10,000",
+"fr": "Additionner et soustraire jusqu’à 10 000",
+"ht": "Adisyone ak soustrè jiska 10 000"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M4.OA1"
+]
+},
+"M3.NF1": {
+"id": "M3.NF1",
+"grade": 3,
+"strand": "F",
+"needs": [
+"M1.G1",
+"M3.OA1"
+],
+"name": {
+"en": "Fractions as numbers and on a number line",
+"fr": "Les fractions comme nombres et sur une droite graduée",
+"ht": "Fraksyon kòm nonm ak sou yon liy nimewo"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M3.NF2"
+]
+},
+"M3.NF2": {
+"id": "M3.NF2",
+"grade": 3,
+"strand": "F",
+"needs": [
+"M3.NF1"
+],
+"name": {
+"en": "Simple equivalent fractions and comparing fractions",
+"fr": "Fractions égales simples et comparaison de fractions",
+"ht": "Fraksyon ekivalan senp ak konpare fraksyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M4.NF1"
+]
+},
+"M3.MD1": {
+"id": "M3.MD1",
+"grade": 3,
+"strand": "G",
+"needs": [
+"M3.OA2"
+],
+"name": {
+"en": "Area by counting squares and by multiplying",
+"fr": "Aire en comptant les carreaux et en multipliant",
+"ht": "Sifas lè w konte kare ak lè w miltipliye"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M4.MD2"
+]
+},
+"M3.MD2": {
+"id": "M3.MD2",
+"grade": 3,
+"strand": "G",
+"needs": [
+"M2.MD1"
+],
+"name": {
+"en": "Perimeter of shapes",
+"fr": "Périmètre des figures",
+"ht": "Perimèt fòm yo"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M4.MD2"
+]
+},
+"M3.MD3": {
+"id": "M3.MD3",
+"grade": 3,
+"strand": "G",
+"needs": [
+"M2.MD2",
+"M2.MD1"
+],
+"name": {
+"en": "Time intervals; weight (lb, oz, g, kg) and liquid volume",
+"fr": "Durées ; masses (lb, oz, g, kg) et contenances",
+"ht": "Entèval tan; pwa (lb, oz, g, kg) ak volim likid"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M4.MD1"
+]
+},
+"M3.DA1": {
+"id": "M3.DA1",
+"grade": 3,
+"strand": "D",
+"needs": [
+"M2.DA1",
+"M3.OA2"
+],
+"name": {
+"en": "Scaled bar graphs and picture graphs",
+"fr": "Diagrammes en barres avec échelle",
+"ht": "Grafik ba ak echèl"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.DA1"
+]
+},
+"M4.NBT1": {
+"id": "M4.NBT1",
+"grade": 4,
+"strand": "N",
+"needs": [
+"M3.NBT1"
+],
+"name": {
+"en": "Place value to 1,000,000 and rounding",
+"fr": "Valeur de position jusqu’à 1 000 000 et arrondis",
+"ht": "Valè pozisyon jiska 1 000 000 ak awondi"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.NBT1"
+]
+},
+"M4.OA1": {
+"id": "M4.OA1",
+"grade": 4,
+"strand": "A",
+"needs": [
+"M3.OA2",
+"M3.NBT2"
+],
+"name": {
+"en": "Multi-digit multiplication",
+"fr": "Multiplication de grands nombres",
+"ht": "Miltiplikasyon gwo nonm"
+},
+"aliases": [
+"R.MULT"
+],
+"subject": "math",
+"leadsTo": [
+"M4.OA2",
+"M4.MD1",
+"M5.OA1",
+"M5.MD1",
+"M6.RP1"
+]
+},
+"M4.OA2": {
+"id": "M4.OA2",
+"grade": 4,
+"strand": "A",
+"needs": [
+"M4.OA1"
+],
+"name": {
+"en": "Long division with remainders",
+"fr": "Division posée avec reste",
+"ht": "Divizyon long ak rès"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.NBT2"
+]
+},
+"M4.OA3": {
+"id": "M4.OA3",
+"grade": 4,
+"strand": "N",
+"needs": [
+"M3.OA2"
+],
+"name": {
+"en": "Factors, multiples and prime numbers",
+"fr": "Diviseurs, multiples et nombres premiers",
+"ht": "Divizè, miltip ak nonm premye"
+},
+"aliases": [
+"R.FACT"
+],
+"subject": "math",
+"leadsTo": [
+"M6.NS4"
+]
+},
+"M4.NF1": {
+"id": "M4.NF1",
+"grade": 4,
+"strand": "F",
+"needs": [
+"M3.NF2",
+"M3.OA2"
+],
+"name": {
+"en": "Equivalent fractions and comparing any fractions",
+"fr": "Fractions égales et comparaison de fractions",
+"ht": "Fraksyon ekivalan ak konpare nenpòt fraksyon"
+},
+"aliases": [
+"R.FRAC"
+],
+"subject": "math",
+"leadsTo": [
+"M4.NF2",
+"M4.NF3",
+"M4.NF4",
+"M6.PR1"
+]
+},
+"M4.NF2": {
+"id": "M4.NF2",
+"grade": 4,
+"strand": "F",
+"needs": [
+"M4.NF1"
+],
+"name": {
+"en": "Add and subtract fractions with like denominators; mixed numbers",
+"fr": "Additionner et soustraire des fractions de même dénominateur ; nombres mixtes",
+"ht": "Adisyone ak soustrè fraksyon ki gen menm denominatè; nonm melanje"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.NF1"
+]
+},
+"M4.NF3": {
+"id": "M4.NF3",
+"grade": 4,
+"strand": "F",
+"needs": [
+"M4.NF1",
+"M3.OA2"
+],
+"name": {
+"en": "Multiply a fraction by a whole number",
+"fr": "Multiplier une fraction par un entier",
+"ht": "Miltipliye yon fraksyon pa yon nonm antye"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.NF2"
+]
+},
+"M4.NF4": {
+"id": "M4.NF4",
+"grade": 4,
+"strand": "F",
+"needs": [
+"M4.NF1"
+],
+"name": {
+"en": "Decimals: tenths and hundredths",
+"fr": "Les décimaux : dixièmes et centièmes",
+"ht": "Desimal: dizyèm ak santyèm"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.NBT1"
+]
+},
+"M4.MD1": {
+"id": "M4.MD1",
+"grade": 4,
+"strand": "G",
+"needs": [
+"M3.MD3",
+"M4.OA1"
+],
+"name": {
+"en": "Converting units (ft–in, lb–oz, m–cm, hours–minutes)",
+"fr": "Conversions d’unités (pieds–pouces, lb–oz, m–cm, heures–minutes)",
+"ht": "Konvèti inite (pye–pous, lb–oz, m–cm, èdtan–minit)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.MD2"
+]
+},
+"M4.MD2": {
+"id": "M4.MD2",
+"grade": 4,
+"strand": "G",
+"needs": [
+"M3.MD1",
+"M3.MD2"
+],
+"name": {
+"en": "Area and perimeter formulas for rectangles",
+"fr": "Formules d’aire et de périmètre du rectangle",
+"ht": "Fòmil sifas ak perimèt rektang"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.MD1",
+"M6.G1"
+]
+},
+"M4.G1": {
+"id": "M4.G1",
+"grade": 4,
+"strand": "G",
+"needs": [
+"MK.G1"
+],
+"name": {
+"en": "Angles: types, measuring with a protractor, angles on a line",
+"fr": "Angles : types, mesure au rapporteur, angles sur une droite",
+"ht": "Ang: kalite, mezire ak yon rapòtè, ang sou yon liy"
+},
+"aliases": [
+"R.ANG"
+],
+"subject": "math",
+"leadsTo": [
+"M5.G2",
+"M7.G2",
+"M7.G3"
+]
+},
+"M4.G2": {
+"id": "M4.G2",
+"grade": 4,
+"strand": "G",
+"needs": [
+"M2.G1"
+],
+"name": {
+"en": "Parallel and perpendicular lines, symmetry, classifying shapes",
+"fr": "Droites parallèles et perpendiculaires, symétrie, classement des figures",
+"ht": "Liy paralèl ak pèpandikilè, simetri, klase fòm"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.G2"
+]
+},
+"M5.NBT1": {
+"id": "M5.NBT1",
+"grade": 5,
+"strand": "F",
+"needs": [
+"M4.NF4",
+"M4.NBT1"
+],
+"name": {
+"en": "Decimals to thousandths: place value and all four operations",
+"fr": "Décimaux jusqu’aux millièmes : valeur de position et quatre opérations",
+"ht": "Desimal jiska milyèm: valè pozisyon ak kat operasyon"
+},
+"aliases": [
+"R.DEC"
+],
+"subject": "math",
+"leadsTo": [
+"M5.MD2",
+"M6.RP2",
+"M7.RP1",
+"M7.NS2",
+"M7.NS4",
+"M7.G1",
+"M7.G4"
+]
+},
+"M5.NBT2": {
+"id": "M5.NBT2",
+"grade": 5,
+"strand": "A",
+"needs": [
+"M4.OA2"
+],
+"name": {
+"en": "Division with two-digit divisors",
+"fr": "Division par un nombre à deux chiffres",
+"ht": "Divizyon pa yon nonm de chif"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M5.DA1"
+]
+},
+"M5.NF1": {
+"id": "M5.NF1",
+"grade": 5,
+"strand": "F",
+"needs": [
+"M4.NF2"
+],
+"name": {
+"en": "Add and subtract fractions with unlike denominators",
+"fr": "Additionner et soustraire des fractions de dénominateurs différents",
+"ht": "Adisyone ak soustrè fraksyon ki gen denominatè diferan"
+},
+"aliases": [
+"R.FRACOP"
+],
+"subject": "math",
+"leadsTo": [
+"M7.NS1",
+"M7.EE2",
+"M7.PS"
+]
+},
+"M5.NF2": {
+"id": "M5.NF2",
+"grade": 5,
+"strand": "F",
+"needs": [
+"M4.NF3"
+],
+"name": {
+"en": "Multiply and divide fractions",
+"fr": "Multiplier et diviser des fractions",
+"ht": "Miltipliye ak divize fraksyon"
+},
+"aliases": [
+"R.FRACMUL"
+],
+"subject": "math",
+"leadsTo": [
+"M6.RP1",
+"M6.RP2",
+"M6.NS1",
+"M7.RP1",
+"M7.NS2"
+]
+},
+"M5.OA1": {
+"id": "M5.OA1",
+"grade": 5,
+"strand": "A",
+"needs": [
+"M4.OA1"
+],
+"name": {
+"en": "Order of operations with brackets",
+"fr": "Priorités opératoires avec parenthèses",
+"ht": "Lòd operasyon ak parantèz"
+},
+"aliases": [
+"R.ORDER"
+],
+"subject": "math",
+"leadsTo": [
+"M6.EE2",
+"M6.SP1"
+]
+},
+"M5.OA2": {
+"id": "M5.OA2",
+"grade": 5,
+"strand": "A",
+"needs": [
+"M3.OA2"
+],
+"name": {
+"en": "Number patterns and rules",
+"fr": "Suites de nombres et règles",
+"ht": "Modèl nonm ak règ"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M7.EE4"
+]
+},
+"M5.MD1": {
+"id": "M5.MD1",
+"grade": 5,
+"strand": "G",
+"needs": [
+"M4.MD2",
+"M4.OA1"
+],
+"name": {
+"en": "Volume of rectangular boxes",
+"fr": "Volume du pavé droit",
+"ht": "Volim bwat rektangilè"
+},
+"aliases": [
+"R.VOL"
+],
+"subject": "math",
+"leadsTo": [
+"M6.G2",
+"M7.G6"
+]
+},
+"M5.MD2": {
+"id": "M5.MD2",
+"grade": 5,
+"strand": "P",
+"needs": [
+"M4.MD1",
+"M5.NBT1"
+],
+"name": {
+"en": "Multi-step measurement problems with unit conversion",
+"fr": "Problèmes de mesure en plusieurs étapes avec conversions",
+"ht": "Pwoblèm mezi plizyè etap ak konvèsyon inite"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M5.G1": {
+"id": "M5.G1",
+"grade": 5,
+"strand": "G",
+"needs": [
+"M1.NBT1"
+],
+"name": {
+"en": "Coordinate plane (first quadrant)",
+"fr": "Repère du plan (premier quadrant)",
+"ht": "Plan kowòdone (premye kadran)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M6.NS3",
+"W5.4"
+]
+},
+"M5.G2": {
+"id": "M5.G2",
+"grade": 5,
+"strand": "G",
+"needs": [
+"M4.G2",
+"M4.G1"
+],
+"name": {
+"en": "Classify triangles and quadrilaterals by properties",
+"fr": "Classer triangles et quadrilatères selon leurs propriétés",
+"ht": "Klase triyang ak katkote dapre pwopriyete yo"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M7.G3"
+]
+},
+"M5.DA1": {
+"id": "M5.DA1",
+"grade": 5,
+"strand": "D",
+"needs": [
+"M3.DA1",
+"M5.NBT2"
+],
+"name": {
+"en": "Line graphs and the average (mean)",
+"fr": "Graphiques en ligne et moyenne",
+"ht": "Grafik liy ak mwayèn"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M6.SP1",
+"S6.SP2"
+]
+},
+"M6.RP1": {
+"id": "M6.RP1",
+"grade": 6,
+"strand": "A",
+"needs": [
+"M5.NF2",
+"M4.OA1"
+],
+"name": {
+"en": "Ratios and unit rates",
+"fr": "Ratios et prix unitaires",
+"ht": "Rapò ak pri pou chak inite"
+},
+"aliases": [
+"R.RATIO"
+],
+"subject": "math",
+"leadsTo": [
+"M7.RP1",
+"M7.RP2",
+"M7.G1",
+"M7.PS"
+]
+},
+"M6.RP2": {
+"id": "M6.RP2",
+"grade": 6,
+"strand": "A",
+"needs": [
+"M5.NBT1",
+"M5.NF2"
+],
+"name": {
+"en": "Percent of a quantity; percent as a rate per 100",
+"fr": "Pourcentage d’une quantité ; pourcentage comme taux sur 100",
+"ht": "Pousantaj yon kantite; pousantaj kòm to sou 100"
+},
+"aliases": [
+"R.PCT"
+],
+"subject": "math",
+"leadsTo": [
+"M7.RP3",
+"M7.SP1"
+]
+},
+"M6.NS1": {
+"id": "M6.NS1",
+"grade": 6,
+"strand": "F",
+"needs": [
+"M5.NF2"
+],
+"name": {
+"en": "Dividing fractions by fractions in context",
+"fr": "Diviser une fraction par une fraction en situation",
+"ht": "Divize fraksyon pa fraksyon nan sitiyasyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M6.NS2": {
+"id": "M6.NS2",
+"grade": 6,
+"strand": "N",
+"needs": [
+"M1.NBT1"
+],
+"name": {
+"en": "Negative numbers: number line, comparing, adding and subtracting",
+"fr": "Nombres négatifs : droite graduée, comparaison, addition et soustraction",
+"ht": "Nonm negatif: liy nimewo, konpare, adisyone ak soustrè"
+},
+"aliases": [
+"R.INT"
+],
+"subject": "math",
+"leadsTo": [
+"M6.NS3",
+"M7.NS1"
+]
+},
+"M6.NS3": {
+"id": "M6.NS3",
+"grade": 6,
+"strand": "G",
+"needs": [
+"M5.G1",
+"M6.NS2"
+],
+"name": {
+"en": "Coordinates in all four quadrants",
+"fr": "Coordonnées dans les quatre quadrants",
+"ht": "Kowòdone nan kat kadran yo"
+},
+"aliases": [
+"R.COORD"
+],
+"subject": "math",
+"leadsTo": [
+"M7.RP2",
+"M7.EE5",
+"M7.G7"
+]
+},
+"M6.NS4": {
+"id": "M6.NS4",
+"grade": 6,
+"strand": "N",
+"needs": [
+"M4.OA3"
+],
+"name": {
+"en": "Greatest common factor and least common multiple",
+"fr": "PGCD et PPCM",
+"ht": "PGKD ak PPKM (pi gwo divizè komen, pi piti miltip komen)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M7.NS3"
+]
+},
+"M6.EE1": {
+"id": "M6.EE1",
+"grade": 6,
+"strand": "N",
+"needs": [
+"M3.OA2"
+],
+"name": {
+"en": "Whole-number exponents and square numbers",
+"fr": "Puissances entières et carrés",
+"ht": "Ekspozan nonm antye ak nonm kare"
+},
+"aliases": [
+"R.EXP"
+],
+"subject": "math",
+"leadsTo": [
+"M7.NS3",
+"M7.G4"
+]
+},
+"M6.EE2": {
+"id": "M6.EE2",
+"grade": 6,
+"strand": "A",
+"needs": [
+"M5.OA1"
+],
+"name": {
+"en": "Write and evaluate expressions with variables",
+"fr": "Écrire et calculer des expressions avec des lettres",
+"ht": "Ekri ak kalkile ekspresyon ak lèt"
+},
+"aliases": [
+"R.EXPR"
+],
+"subject": "math",
+"leadsTo": [
+"M6.EE3",
+"M6.EE4",
+"M7.EE4",
+"M7.EE5"
+]
+},
+"M6.EE3": {
+"id": "M6.EE3",
+"grade": 6,
+"strand": "A",
+"needs": [
+"M6.EE2"
+],
+"name": {
+"en": "Equivalent expressions: distributive property, like terms",
+"fr": "Expressions égales : distributivité, termes semblables",
+"ht": "Ekspresyon ekivalan: distribiye, tèm ki sanble"
+},
+"aliases": [
+"R.DIST"
+],
+"subject": "math",
+"leadsTo": [
+"M7.EE1",
+"M7.EE2"
+]
+},
+"M6.EE4": {
+"id": "M6.EE4",
+"grade": 6,
+"strand": "A",
+"needs": [
+"M6.EE2"
+],
+"name": {
+"en": "One-step equations and inequalities",
+"fr": "Équations et inéquations à une étape",
+"ht": "Ekwasyon ak inekwasyon yon etap"
+},
+"aliases": [
+"R.EQ1"
+],
+"subject": "math",
+"leadsTo": [
+"M7.EE2",
+"M7.EE3"
+]
+},
+"M6.G1": {
+"id": "M6.G1",
+"grade": 6,
+"strand": "G",
+"needs": [
+"M4.MD2"
+],
+"name": {
+"en": "Area of triangles, parallelograms, trapezoids and polygons",
+"fr": "Aire des triangles, parallélogrammes, trapèzes et polygones",
+"ht": "Sifas triyang, paralelogram, trapèz ak poligòn"
+},
+"aliases": [
+"R.AREA"
+],
+"subject": "math",
+"leadsTo": [
+"M6.G2",
+"M7.G5"
+]
+},
+"M6.G2": {
+"id": "M6.G2",
+"grade": 6,
+"strand": "G",
+"needs": [
+"M5.MD1",
+"M6.G1"
+],
+"name": {
+"en": "Surface area from nets; volume with fractional edges",
+"fr": "Aire totale avec des patrons ; volume avec des arêtes fractionnaires",
+"ht": "Sifas total ak patwon; volim ak arèt an fraksyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M7.G6"
+]
+},
+"M6.SP1": {
+"id": "M6.SP1",
+"grade": 6,
+"strand": "D",
+"needs": [
+"M5.DA1",
+"M5.OA1"
+],
+"name": {
+"en": "Mean, median, mode and range",
+"fr": "Moyenne, médiane, mode et étendue",
+"ht": "Mwayèn, medyàn, mòd ak etandi"
+},
+"aliases": [
+"R.STAT"
+],
+"subject": "math",
+"leadsTo": [
+"M6.SP2",
+"M7.SP2"
+]
+},
+"M6.SP2": {
+"id": "M6.SP2",
+"grade": 6,
+"strand": "D",
+"needs": [
+"M6.SP1"
+],
+"name": {
+"en": "Statistical questions, dot plots, histograms and box plots",
+"fr": "Questions statistiques, diagrammes à points, histogrammes et boîtes à moustaches",
+"ht": "Kesyon estatistik, grafik pwen, istogram ak bwat a moustach"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M7.SP1"
+]
+},
+"M6.PR1": {
+"id": "M6.PR1",
+"grade": 6,
+"strand": "D",
+"needs": [
+"M4.NF1"
+],
+"name": {
+"en": "Simple probability as a fraction",
+"fr": "Probabilité simple sous forme de fraction",
+"ht": "Pwobabilite senp an fraksyon"
+},
+"aliases": [
+"R.PROB"
+],
+"subject": "math",
+"leadsTo": [
+"M7.SP3",
+"M7.SP4"
+]
+},
+"M7.RP1": {
+"id": "M7.RP1",
+"grade": 7,
+"strand": "A",
+"needs": [
+"M6.RP1",
+"M5.NF2",
+"M5.NBT1"
+],
+"name": {
+"en": "Unit rates, including with fractions",
+"fr": "Taux unitaires, y compris avec des fractions",
+"ht": "To pa inite, menm ak fraksyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.A2"
+]
+},
+"M7.RP2": {
+"id": "M7.RP2",
+"grade": 7,
+"strand": "A",
+"needs": [
+"M6.RP1",
+"M6.NS3"
+],
+"name": {
+"en": "Proportional relationships: tables, graphs, y = kx",
+"fr": "Proportionnalité : tableaux, graphiques, y = kx",
+"ht": "Relasyon pwopòsyonèl: tablo, grafik, y = kx"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.A2",
+"M8.A3"
+]
+},
+"M7.RP3": {
+"id": "M7.RP3",
+"grade": 7,
+"strand": "A",
+"needs": [
+"M6.RP2"
+],
+"name": {
+"en": "Percent: increase/decrease, reverse percent, simple interest",
+"fr": "Pourcentages : augmentation, baisse, pourcentage inverse, intérêts simples",
+"ht": "Pousantaj: ogmantasyon, diminisyon, pousantaj envès, enterè senp"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.PS"
+]
+},
+"M7.NS1": {
+"id": "M7.NS1",
+"grade": 7,
+"strand": "N",
+"needs": [
+"M6.NS2",
+"M5.NF1"
+],
+"name": {
+"en": "Add and subtract integers and rational numbers",
+"fr": "Additionner et soustraire des relatifs et des rationnels",
+"ht": "Adisyone ak soustrè nonm relatif ak rasyonèl"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M7.NS2",
+"M7.EE1",
+"M7.EE2",
+"M7.EE3"
+]
+},
+"M7.NS2": {
+"id": "M7.NS2",
+"grade": 7,
+"strand": "N",
+"needs": [
+"M7.NS1",
+"M5.NF2",
+"M5.NBT1"
+],
+"name": {
+"en": "Multiply and divide rational numbers; terminating/repeating decimals",
+"fr": "Multiplier et diviser des rationnels ; décimaux finis et périodiques",
+"ht": "Miltipliye ak divize nonm rasyonèl; desimal fini ak desimal ki repete"
+},
+"aliases": [
+"R.INTMUL"
+],
+"subject": "math",
+"leadsTo": [
+"M8.N2"
+]
+},
+"M7.NS3": {
+"id": "M7.NS3",
+"grade": 7,
+"strand": "N",
+"needs": [
+"M6.NS4",
+"M6.EE1"
+],
+"name": {
+"en": "Primes, HCF/LCM by prime factorisation, squares/cubes and roots, index notation",
+"fr": "Nombres premiers, PGCD/PPCM par décomposition, carrés, cubes et racines",
+"ht": "Nonm premye, PGKD/PPKM ak dekonpozisyon, kare, kib ak rasin"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.N1",
+"M8.N2",
+"M8.G1"
+]
+},
+"M7.NS4": {
+"id": "M7.NS4",
+"grade": 7,
+"strand": "N",
+"needs": [
+"M5.NBT1"
+],
+"name": {
+"en": "Rounding, significant figures, estimation, standard form",
+"fr": "Arrondis, chiffres significatifs, estimation, écriture scientifique",
+"ht": "Awondi, chif enpòtan, estimasyon, fòm estanda"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.N1"
+]
+},
+"M7.EE1": {
+"id": "M7.EE1",
+"grade": 7,
+"strand": "A",
+"needs": [
+"M6.EE3",
+"M7.NS1"
+],
+"name": {
+"en": "Simplify, expand and factorise linear expressions",
+"fr": "Réduire, développer et factoriser des expressions du premier degré",
+"ht": "Senplifye, devlope ak faktorize ekspresyon lineyè"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.A1",
+"M8.A5",
+"M8.A6"
+]
+},
+"M7.EE2": {
+"id": "M7.EE2",
+"grade": 7,
+"strand": "A",
+"needs": [
+"M6.EE4",
+"M6.EE3",
+"M7.NS1",
+"M5.NF1"
+],
+"name": {
+"en": "Linear equations, including brackets and fractions",
+"fr": "Équations du premier degré, avec parenthèses et fractions",
+"ht": "Ekwasyon lineyè, ak parantèz ak fraksyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.A1",
+"M8.A4"
+]
+},
+"M7.EE3": {
+"id": "M7.EE3",
+"grade": 7,
+"strand": "A",
+"needs": [
+"M6.EE4",
+"M7.NS1"
+],
+"name": {
+"en": "Linear inequalities: solve and graph",
+"fr": "Inéquations du premier degré : résoudre et représenter",
+"ht": "Inekwasyon lineyè: rezoud ak reprezante"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.A7"
+]
+},
+"M7.EE4": {
+"id": "M7.EE4",
+"grade": 7,
+"strand": "A",
+"needs": [
+"M6.EE2",
+"M5.OA2"
+],
+"name": {
+"en": "Sequences and the nth term",
+"fr": "Suites et terme de rang n",
+"ht": "Sekans ak tèm nyèm nan"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A3"
+]
+},
+"M7.EE5": {
+"id": "M7.EE5",
+"grade": 7,
+"strand": "A",
+"needs": [
+"M6.NS3",
+"M6.EE2"
+],
+"name": {
+"en": "Coordinates and graphs of linear functions (y = mx + c)",
+"fr": "Coordonnées et graphiques des fonctions affines (y = mx + p)",
+"ht": "Kowòdone ak grafik fonksyon lineyè (y = mx + c)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.A3",
+"M8.A4",
+"M8.A6"
+]
+},
+"M7.G1": {
+"id": "M7.G1",
+"grade": 7,
+"strand": "G",
+"needs": [
+"M6.RP1",
+"M5.NBT1"
+],
+"name": {
+"en": "Scale drawings and map scales",
+"fr": "Dessins à l’échelle et échelles de cartes",
+"ht": "Desen a echèl ak echèl kat"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.G2"
+]
+},
+"M7.G2": {
+"id": "M7.G2",
+"grade": 7,
+"strand": "G",
+"needs": [
+"M4.G1"
+],
+"name": {
+"en": "Angle facts, parallel lines, triangle and polygon angle sums",
+"fr": "Angles, droites parallèles, somme des angles du triangle et des polygones",
+"ht": "Ang, liy paralèl, sòm ang triyang ak poligòn"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.G1",
+"M8.G4"
+]
+},
+"M7.G3": {
+"id": "M7.G3",
+"grade": 7,
+"strand": "G",
+"needs": [
+"M4.G1",
+"M5.G2"
+],
+"name": {
+"en": "Triangle construction and conditions (triangle inequality)",
+"fr": "Construction de triangles et inégalité triangulaire",
+"ht": "Konstriksyon triyang ak kondisyon (inegalite triyangilè)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M7.G4": {
+"id": "M7.G4",
+"grade": 7,
+"strand": "G",
+"needs": [
+"M5.NBT1",
+"M6.EE1"
+],
+"name": {
+"en": "Circles: circumference and area",
+"fr": "Cercles : périmètre et aire",
+"ht": "Sèk: sikonferans ak sifas"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.G3",
+"M10.G5"
+]
+},
+"M7.G5": {
+"id": "M7.G5",
+"grade": 7,
+"strand": "G",
+"needs": [
+"M6.G1"
+],
+"name": {
+"en": "Area of composite 2D shapes",
+"fr": "Aire de figures composées",
+"ht": "Sifas fòm konpoze"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M7.G6": {
+"id": "M7.G6",
+"grade": 7,
+"strand": "G",
+"needs": [
+"M5.MD1",
+"M6.G2"
+],
+"name": {
+"en": "Volume and surface area of prisms and cylinders",
+"fr": "Volume et aire des prismes et des cylindres",
+"ht": "Volim ak sifas pris ak silend"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.G3"
+]
+},
+"M7.G7": {
+"id": "M7.G7",
+"grade": 7,
+"strand": "G",
+"needs": [
+"M6.NS3"
+],
+"name": {
+"en": "Transformations: reflect, rotate, translate, enlarge",
+"fr": "Transformations : symétrie, rotation, translation, agrandissement",
+"ht": "Transfòmasyon: refleksyon, wotasyon, translasyon, agrandisman"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.G2"
+]
+},
+"M7.SP1": {
+"id": "M7.SP1",
+"grade": 7,
+"strand": "D",
+"needs": [
+"M6.RP2",
+"M6.SP2"
+],
+"name": {
+"en": "Sampling and inference from samples",
+"fr": "Échantillonnage et inférence",
+"ht": "Echantiyonaj ak konklizyon apati echantiyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M7.SP2": {
+"id": "M7.SP2",
+"grade": 7,
+"strand": "D",
+"needs": [
+"M6.SP1"
+],
+"name": {
+"en": "Averages, range and comparing distributions",
+"fr": "Moyennes, étendue et comparaison de séries",
+"ht": "Mwayèn, etandi ak konpare distribisyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.S1"
+]
+},
+"M7.SP3": {
+"id": "M7.SP3",
+"grade": 7,
+"strand": "D",
+"needs": [
+"M6.PR1"
+],
+"name": {
+"en": "Probability: theoretical and experimental",
+"fr": "Probabilités théoriques et expérimentales",
+"ht": "Pwobabilite teyorik ak eksperimantal"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.S2"
+]
+},
+"M7.SP4": {
+"id": "M7.SP4",
+"grade": 7,
+"strand": "D",
+"needs": [
+"M6.PR1",
+"M3.OA2"
+],
+"name": {
+"en": "Compound events: lists, tables, tree diagrams",
+"fr": "Événements composés : listes, tableaux, arbres",
+"ht": "Evènman konpoze: lis, tablo, pye bwa"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.S2"
+]
+},
+"M7.PS": {
+"id": "M7.PS",
+"grade": 7,
+"strand": "P",
+"needs": [
+"M6.RP1",
+"M5.NF1"
+],
+"name": {
+"en": "Multi-step problem solving and reasoning (bar models, heuristics)",
+"fr": "Résolution de problèmes en plusieurs étapes (schémas en barres, stratégies)",
+"ht": "Rezoud pwoblèm plizyè etap (modèl ba, estrateji)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M8.PS"
+]
+},
+"M8.N1": {
+"id": "M8.N1",
+"grade": 8,
+"strand": "N",
+"needs": [
+"M7.NS3",
+"M7.NS4"
+],
+"name": {
+"en": "Laws of indices including zero and negative; standard form calculations",
+"fr": "Puissances (exposants nuls et négatifs) ; écriture scientifique",
+"ht": "Lwa pisans (ekspozan zewo ak negatif); kalkil an fòm estanda"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A5",
+"M9.A8"
+]
+},
+"M8.N2": {
+"id": "M8.N2",
+"grade": 8,
+"strand": "N",
+"needs": [
+"M7.NS2",
+"M7.NS3"
+],
+"name": {
+"en": "Real numbers: irrationals, surds intro, approximating roots",
+"fr": "Nombres réels : irrationnels, radicaux, approximation des racines",
+"ht": "Nonm reyèl: irasyonèl, rasin, apwoksimasyon rasin"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A5"
+]
+},
+"M8.A1": {
+"id": "M8.A1",
+"grade": 8,
+"strand": "A",
+"needs": [
+"M7.EE1",
+"M7.EE2"
+],
+"name": {
+"en": "Linear equations with variables on both sides; changing the subject",
+"fr": "Équations avec l’inconnue des deux côtés ; transformer une formule",
+"ht": "Ekwasyon ak varyab sou de bò; chanje sijè yon fòmil"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A1"
+]
+},
+"M8.A2": {
+"id": "M8.A2",
+"grade": 8,
+"strand": "A",
+"needs": [
+"M7.RP2",
+"M7.RP1"
+],
+"name": {
+"en": "Direct and inverse proportion",
+"fr": "Proportionnalité directe et inverse",
+"ht": "Pwopòsyon dirèk ak envès"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M8.A3": {
+"id": "M8.A3",
+"grade": 8,
+"strand": "A",
+"needs": [
+"M7.EE5",
+"M7.RP2"
+],
+"name": {
+"en": "Functions; slope as rate of change; y = mx + c from points and graphs",
+"fr": "Fonctions ; pente comme taux de variation ; y = mx + p",
+"ht": "Fonksyon; pant kòm to chanjman; y = mx + c"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A2",
+"M9.A3"
+]
+},
+"M8.A4": {
+"id": "M8.A4",
+"grade": 8,
+"strand": "A",
+"needs": [
+"M7.EE2",
+"M7.EE5"
+],
+"name": {
+"en": "Simultaneous linear equations (graphical, substitution, elimination)",
+"fr": "Systèmes de deux équations (graphique, substitution, combinaison)",
+"ht": "Sistèm ekwasyon lineyè (grafik, sibstitisyon, eliminasyon)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A4"
+]
+},
+"M8.A5": {
+"id": "M8.A5",
+"grade": 8,
+"strand": "A",
+"needs": [
+"M7.EE1"
+],
+"name": {
+"en": "Expansion and factorisation of quadratics; algebraic fractions",
+"fr": "Développement et factorisation du second degré ; fractions algébriques",
+"ht": "Devlope ak faktorize ekspresyon kare; fraksyon aljebrik"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A6"
+]
+},
+"M8.A6": {
+"id": "M8.A6",
+"grade": 8,
+"strand": "A",
+"needs": [
+"M7.EE5",
+"M7.EE1"
+],
+"name": {
+"en": "Quadratic graphs and solving by factorising",
+"fr": "Courbes du second degré et résolution par factorisation",
+"ht": "Grafik kare ak rezoud pa faktorizasyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A7"
+]
+},
+"M8.A7": {
+"id": "M8.A7",
+"grade": 8,
+"strand": "A",
+"needs": [
+"M7.EE3"
+],
+"name": {
+"en": "Linear inequalities in context",
+"fr": "Inéquations en situation",
+"ht": "Inekwasyon lineyè nan sitiyasyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A1"
+]
+},
+"M8.G1": {
+"id": "M8.G1",
+"grade": 8,
+"strand": "G",
+"needs": [
+"M7.G2",
+"M7.NS3"
+],
+"name": {
+"en": "Pythagoras' theorem and its converse; distance between points",
+"fr": "Théorème de Pythagore et sa réciproque ; distance entre deux points",
+"ht": "Teyorèm Pitagò ak resipwòk li; distans ant de pwen"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M10.G3",
+"M10.G6"
+]
+},
+"M8.G2": {
+"id": "M8.G2",
+"grade": 8,
+"strand": "G",
+"needs": [
+"M7.G7",
+"M7.G1"
+],
+"name": {
+"en": "Congruence and similarity; transformations",
+"fr": "Figures égales et semblables ; transformations",
+"ht": "Fòm egal ak fòm sanble; transfòmasyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M10.G2",
+"M10.G3",
+"M10.G8"
+]
+},
+"M8.G3": {
+"id": "M8.G3",
+"grade": 8,
+"strand": "G",
+"needs": [
+"M7.G6",
+"M7.G4"
+],
+"name": {
+"en": "Volume and surface area: pyramids, cones, spheres",
+"fr": "Volume et aire : pyramides, cônes, boules",
+"ht": "Volim ak sifas: piramid, kòn, esfè"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M10.G7"
+]
+},
+"M8.G4": {
+"id": "M8.G4",
+"grade": 8,
+"strand": "G",
+"needs": [
+"M7.G2"
+],
+"name": {
+"en": "Angle and polygon reasoning with proofs",
+"fr": "Raisonnement et démonstrations sur les angles et polygones",
+"ht": "Rezònman ak demonstrasyon sou ang ak poligòn"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M10.G1"
+]
+},
+"M8.S1": {
+"id": "M8.S1",
+"grade": 8,
+"strand": "D",
+"needs": [
+"M7.SP2"
+],
+"name": {
+"en": "Bivariate data: scatter plots, association, line of best fit",
+"fr": "Données à deux variables : nuages de points, droite d’ajustement",
+"ht": "Done de varyab: nwaj pwen, asosyasyon, liy ki pi byen ajiste"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.S1"
+]
+},
+"M8.S2": {
+"id": "M8.S2",
+"grade": 8,
+"strand": "D",
+"needs": [
+"M7.SP3",
+"M7.SP4"
+],
+"name": {
+"en": "Probability of combined events; relative frequency",
+"fr": "Probabilités d’événements combinés ; fréquence relative",
+"ht": "Pwobabilite evènman konbine; frekans relatif"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M10.S1"
+]
+},
+"M8.PS": {
+"id": "M8.PS",
+"grade": 8,
+"strand": "P",
+"needs": [
+"M7.PS",
+"M7.RP3"
+],
+"name": {
+"en": "Non-routine multi-step problems and justification",
+"fr": "Problèmes non routiniers en plusieurs étapes et justification",
+"ht": "Pwoblèm ki pa abityèl plizyè etap ak jistifikasyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.P1"
+]
+},
+"M9.A1": {
+"id": "M9.A1",
+"grade": 9,
+"strand": "A",
+"needs": [
+"M8.A1",
+"M8.A7"
+],
+"name": {
+"en": "Linear equations, inequalities and literal formulas",
+"fr": "Équations, inéquations et formules littérales",
+"ht": "Ekwasyon, inekwasyon ak fòmil ak lèt"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A4",
+"M10.G8",
+"S10.CH3"
+]
+},
+"M9.A2": {
+"id": "M9.A2",
+"grade": 9,
+"strand": "A",
+"needs": [
+"M8.A3"
+],
+"name": {
+"en": "Functions: notation, domain, range and graphs",
+"fr": "Fonctions : notation, ensemble de définition, image et courbes",
+"ht": "Fonksyon: notasyon, domèn, imaj ak grafik"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A8",
+"M10.A1",
+"M11.A1"
+]
+},
+"M9.A3": {
+"id": "M9.A3",
+"grade": 9,
+"strand": "A",
+"needs": [
+"M8.A3",
+"M7.EE4"
+],
+"name": {
+"en": "Linear models and arithmetic sequences",
+"fr": "Modèles linéaires et suites arithmétiques",
+"ht": "Modèl lineyè ak sekans aritmetik"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.P1",
+"M10.G6",
+"M11.A5",
+"W10.ECO"
+]
+},
+"M9.A4": {
+"id": "M9.A4",
+"grade": 9,
+"strand": "A",
+"needs": [
+"M8.A4",
+"M9.A1"
+],
+"name": {
+"en": "Systems of equations and inequalities (linear programming intro)",
+"fr": "Systèmes d’équations et d’inéquations (initiation à la programmation linéaire)",
+"ht": "Sistèm ekwasyon ak inekwasyon (entwodiksyon pwogramasyon lineyè)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M9.A5": {
+"id": "M9.A5",
+"grade": 9,
+"strand": "N",
+"needs": [
+"M8.N1",
+"M8.N2"
+],
+"name": {
+"en": "Rational exponents and simplifying surds",
+"fr": "Exposants rationnels et simplification de radicaux",
+"ht": "Ekspozan rasyonèl ak senplifye rasin"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.A4"
+]
+},
+"M9.A6": {
+"id": "M9.A6",
+"grade": 9,
+"strand": "A",
+"needs": [
+"M8.A5"
+],
+"name": {
+"en": "Polynomials: operations and factoring",
+"fr": "Polynômes : opérations et factorisation",
+"ht": "Polinòm: operasyon ak faktorizasyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M9.A7",
+"M11.A2",
+"M11.A7"
+]
+},
+"M9.A7": {
+"id": "M9.A7",
+"grade": 9,
+"strand": "A",
+"needs": [
+"M8.A6",
+"M9.A6"
+],
+"name": {
+"en": "Quadratic equations: factoring, completing the square, the formula",
+"fr": "Équations du second degré : factorisation, forme canonique, formule",
+"ht": "Ekwasyon kare: faktorize, konplete kare a, fòmil la"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M10.A1",
+"M11.A6",
+"S11.PH1"
+]
+},
+"M9.A8": {
+"id": "M9.A8",
+"grade": 9,
+"strand": "A",
+"needs": [
+"M9.A2",
+"M8.N1"
+],
+"name": {
+"en": "Exponential functions, growth and decay, geometric sequences",
+"fr": "Fonctions exponentielles, croissance et décroissance, suites géométriques",
+"ht": "Fonksyon eksponansyèl, kwasans ak dekwasans, sekans jewometrik"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.A4",
+"M11.A5"
+]
+},
+"M9.S1": {
+"id": "M9.S1",
+"grade": 9,
+"strand": "D",
+"needs": [
+"M8.S1"
+],
+"name": {
+"en": "Two-way tables, standard deviation and linear regression",
+"fr": "Tableaux croisés, écart type et régression linéaire",
+"ht": "Tablo de antre, ekar tip ak regresyon lineyè"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.S1",
+"M12.S2",
+"S9.INQ"
+]
+},
+"M9.P1": {
+"id": "M9.P1",
+"grade": 9,
+"strand": "P",
+"needs": [
+"M9.A3",
+"M8.PS"
+],
+"name": {
+"en": "Modelling real situations with functions",
+"fr": "Modéliser des situations réelles par des fonctions",
+"ht": "Modelize sitiyasyon reyèl ak fonksyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M10.G1": {
+"id": "M10.G1",
+"grade": 10,
+"strand": "G",
+"needs": [
+"M8.G4"
+],
+"name": {
+"en": "Proof, logic and geometric constructions",
+"fr": "Démonstration, logique et constructions géométriques",
+"ht": "Demonstrasyon, lojik ak konstriksyon jewometrik"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M10.G2",
+"M10.G5"
+]
+},
+"M10.G2": {
+"id": "M10.G2",
+"grade": 10,
+"strand": "G",
+"needs": [
+"M8.G2",
+"M10.G1"
+],
+"name": {
+"en": "Congruence and similarity proofs",
+"fr": "Démonstrations d’égalité et de similitude",
+"ht": "Demonstrasyon fòm egal ak fòm sanble"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M10.G3": {
+"id": "M10.G3",
+"grade": 10,
+"strand": "G",
+"needs": [
+"M8.G1",
+"M8.G2"
+],
+"name": {
+"en": "Right-triangle trigonometry",
+"fr": "Trigonométrie du triangle rectangle",
+"ht": "Trigonometri triyang rektang"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M10.G4",
+"M11.T1"
+]
+},
+"M10.G4": {
+"id": "M10.G4",
+"grade": 10,
+"strand": "G",
+"needs": [
+"M10.G3"
+],
+"name": {
+"en": "Sine rule, cosine rule and area = ½ab sin C",
+"fr": "Loi des sinus, loi des cosinus et aire = ½ab sin C",
+"ht": "Règ sinis, règ kosinis ak sifas = ½ab sin C"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M10.G5": {
+"id": "M10.G5",
+"grade": 10,
+"strand": "G",
+"needs": [
+"M7.G4",
+"M10.G1"
+],
+"name": {
+"en": "Circle theorems, arcs and sectors",
+"fr": "Théorèmes du cercle, arcs et secteurs",
+"ht": "Teyorèm sèk, ak ak sektè"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.T1"
+]
+},
+"M10.G6": {
+"id": "M10.G6",
+"grade": 10,
+"strand": "G",
+"needs": [
+"M8.G1",
+"M9.A3"
+],
+"name": {
+"en": "Coordinate geometry: lines, midpoints, distances, circles",
+"fr": "Géométrie analytique : droites, milieux, distances, cercles",
+"ht": "Jewometri analitik: liy, mitan, distans, sèk"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M10.G7": {
+"id": "M10.G7",
+"grade": 10,
+"strand": "G",
+"needs": [
+"M8.G3"
+],
+"name": {
+"en": "Solids: volume, surface area and cross-sections",
+"fr": "Solides : volume, aire et sections",
+"ht": "Solid: volim, sifas ak koup"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M10.G8": {
+"id": "M10.G8",
+"grade": 10,
+"strand": "G",
+"needs": [
+"M8.G2",
+"M9.A1"
+],
+"name": {
+"en": "Vectors and transformations in the plane",
+"fr": "Vecteurs et transformations du plan",
+"ht": "Vektè ak transfòmasyon nan plan an"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.V1"
+]
+},
+"M10.A1": {
+"id": "M10.A1",
+"grade": 10,
+"strand": "A",
+"needs": [
+"M9.A7",
+"M9.A2"
+],
+"name": {
+"en": "Quadratic functions: vertex form and graph transformations",
+"fr": "Fonctions du second degré : forme canonique et transformations de courbes",
+"ht": "Fonksyon kare: fòm somè ak transfòmasyon grafik"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.A1"
+]
+},
+"M10.S1": {
+"id": "M10.S1",
+"grade": 10,
+"strand": "D",
+"needs": [
+"M8.S2"
+],
+"name": {
+"en": "Conditional probability, independence and Venn diagrams",
+"fr": "Probabilités conditionnelles, indépendance et diagrammes de Venn",
+"ht": "Pwobabilite kondisyonèl, endepandans ak dyagram Venn"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.S2"
+]
+},
+"M11.A1": {
+"id": "M11.A1",
+"grade": 11,
+"strand": "A",
+"needs": [
+"M9.A2",
+"M10.A1"
+],
+"name": {
+"en": "Composite and inverse functions; transformations",
+"fr": "Fonctions composées et réciproques ; transformations",
+"ht": "Fonksyon konpoze ak fonksyon envès; transfòmasyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.C1"
+]
+},
+"M11.A2": {
+"id": "M11.A2",
+"grade": 11,
+"strand": "A",
+"needs": [
+"M9.A6"
+],
+"name": {
+"en": "Polynomial functions; remainder and factor theorems",
+"fr": "Fonctions polynômes ; théorèmes du reste et du facteur",
+"ht": "Fonksyon polinòm; teyorèm rès ak teyorèm faktè"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.A3"
+]
+},
+"M11.A3": {
+"id": "M11.A3",
+"grade": 11,
+"strand": "A",
+"needs": [
+"M11.A2"
+],
+"name": {
+"en": "Rational functions and asymptotes",
+"fr": "Fonctions rationnelles et asymptotes",
+"ht": "Fonksyon rasyonèl ak asenptòt"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.C1"
+]
+},
+"M11.A4": {
+"id": "M11.A4",
+"grade": 11,
+"strand": "A",
+"needs": [
+"M9.A8",
+"M9.A5"
+],
+"name": {
+"en": "Exponentials and logarithms; laws of logarithms",
+"fr": "Exponentielles et logarithmes ; propriétés des logarithmes",
+"ht": "Eksponansyèl ak logaritm; lwa logaritm"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.C2",
+"M12.F1"
+]
+},
+"M11.A5": {
+"id": "M11.A5",
+"grade": 11,
+"strand": "A",
+"needs": [
+"M9.A3",
+"M9.A8"
+],
+"name": {
+"en": "Sequences and series; sigma notation",
+"fr": "Suites et séries ; notation sigma",
+"ht": "Sekans ak seri; notasyon sigma"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.F1"
+]
+},
+"M11.A6": {
+"id": "M11.A6",
+"grade": 11,
+"strand": "N",
+"needs": [
+"M9.A7"
+],
+"name": {
+"en": "Complex numbers",
+"fr": "Nombres complexes",
+"ht": "Nonm konplèks"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M11.A7": {
+"id": "M11.A7",
+"grade": 11,
+"strand": "A",
+"needs": [
+"M9.A6"
+],
+"name": {
+"en": "Binomial expansion",
+"fr": "Développement du binôme",
+"ht": "Devlopman binòm"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.S2"
+]
+},
+"M11.T1": {
+"id": "M11.T1",
+"grade": 11,
+"strand": "G",
+"needs": [
+"M10.G3",
+"M10.G5"
+],
+"name": {
+"en": "Trigonometric functions, the unit circle and radians",
+"fr": "Fonctions trigonométriques, cercle trigonométrique et radians",
+"ht": "Fonksyon trigonometrik, sèk inite ak radyan"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M11.T2",
+"M12.C2",
+"M12.V1",
+"S11.PH5"
+]
+},
+"M11.T2": {
+"id": "M11.T2",
+"grade": 11,
+"strand": "G",
+"needs": [
+"M11.T1"
+],
+"name": {
+"en": "Trigonometric identities and equations",
+"fr": "Identités et équations trigonométriques",
+"ht": "Idantite ak ekwasyon trigonometrik"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M11.S1": {
+"id": "M11.S1",
+"grade": 11,
+"strand": "D",
+"needs": [
+"M9.S1"
+],
+"name": {
+"en": "Normal distribution and sampling",
+"fr": "Loi normale et échantillonnage",
+"ht": "Distribisyon nòmal ak echantiyonaj"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.S1"
+]
+},
+"M11.S2": {
+"id": "M11.S2",
+"grade": 11,
+"strand": "D",
+"needs": [
+"M10.S1",
+"M11.A7"
+],
+"name": {
+"en": "Discrete random variables and the binomial distribution",
+"fr": "Variables aléatoires discrètes et loi binomiale",
+"ht": "Varyab aleyatwa disrè ak distribisyon binomyal"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M12.C1": {
+"id": "M12.C1",
+"grade": 12,
+"strand": "A",
+"needs": [
+"M11.A3",
+"M11.A1"
+],
+"name": {
+"en": "Limits and continuity",
+"fr": "Limites et continuité",
+"ht": "Limit ak kontinwite"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.C2"
+]
+},
+"M12.C2": {
+"id": "M12.C2",
+"grade": 12,
+"strand": "A",
+"needs": [
+"M12.C1",
+"M11.A4",
+"M11.T1"
+],
+"name": {
+"en": "Differentiation: rules, chain, product and quotient",
+"fr": "Dérivation : règles, fonctions composées, produit et quotient",
+"ht": "Derivasyon: règ, chèn, pwodui ak kosyan"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.C3",
+"M12.C4"
+]
+},
+"M12.C3": {
+"id": "M12.C3",
+"grade": 12,
+"strand": "P",
+"needs": [
+"M12.C2"
+],
+"name": {
+"en": "Applications of derivatives: optimisation and motion",
+"fr": "Applications de la dérivée : optimisation et mouvement",
+"ht": "Aplikasyon derive: optimize ak mouvman"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.P1"
+]
+},
+"M12.C4": {
+"id": "M12.C4",
+"grade": 12,
+"strand": "A",
+"needs": [
+"M12.C2"
+],
+"name": {
+"en": "Integration: antiderivatives and definite integrals",
+"fr": "Intégration : primitives et intégrales",
+"ht": "Entegrasyon: primitiv ak entegral defini"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.C5"
+]
+},
+"M12.C5": {
+"id": "M12.C5",
+"grade": 12,
+"strand": "P",
+"needs": [
+"M12.C4"
+],
+"name": {
+"en": "Applications of integration: area, volume, accumulation",
+"fr": "Applications de l’intégrale : aires, volumes, cumul",
+"ht": "Aplikasyon entegral: sifas, volim, akimilasyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M12.V1": {
+"id": "M12.V1",
+"grade": 12,
+"strand": "G",
+"needs": [
+"M10.G8",
+"M11.T1"
+],
+"name": {
+"en": "Vectors in two and three dimensions",
+"fr": "Vecteurs du plan et de l’espace",
+"ht": "Vektè nan de ak twa dimansyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M12.S1": {
+"id": "M12.S1",
+"grade": 12,
+"strand": "D",
+"needs": [
+"M11.S1"
+],
+"name": {
+"en": "Confidence intervals and hypothesis testing",
+"fr": "Intervalles de confiance et tests d’hypothèse",
+"ht": "Entèval konfyans ak tès ipotèz"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"M12.S2",
+"M12.P1"
+]
+},
+"M12.S2": {
+"id": "M12.S2",
+"grade": 12,
+"strand": "D",
+"needs": [
+"M12.S1",
+"M9.S1"
+],
+"name": {
+"en": "Correlation and regression inference",
+"fr": "Corrélation et inférence sur la régression",
+"ht": "Korelasyon ak konklizyon sou regresyon"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"M12.F1": {
+"id": "M12.F1",
+"grade": 12,
+"strand": "P",
+"needs": [
+"M11.A4",
+"M11.A5"
+],
+"name": {
+"en": "Financial maths: compound interest, loans and annuities",
+"fr": "Mathématiques financières : intérêts composés, prêts et annuités",
+"ht": "Matematik finans: enterè konpoze, prè ak anwite"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": [
+"W12.FIN"
+]
+},
+"M12.P1": {
+"id": "M12.P1",
+"grade": 12,
+"strand": "P",
+"needs": [
+"M12.C3",
+"M12.S1"
+],
+"name": {
+"en": "Independent mathematical investigation (IB-style exploration)",
+"fr": "Investigation mathématique personnelle (type IB)",
+"ht": "Rechèch matematik endepandan (tankou IB)"
+},
+"aliases": [],
+"subject": "math",
+"leadsTo": []
+},
+"EK.FS1": {
+"id": "EK.FS1",
+"grade": 0,
+"strand": "FS",
+"needs": [],
+"name": {
+"en": "Letter names and sounds",
+"fr": "Noms et sons des lettres",
+"ht": "Non lèt yo ak son yo"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"EK.FS3",
+"EK.FS4",
+"EK.W1"
+]
+},
+"EK.FS2": {
+"id": "EK.FS2",
+"grade": 0,
+"strand": "FS",
+"needs": [],
+"name": {
+"en": "Rhymes and syllables (hearing sounds in words)",
+"fr": "Rimes et syllabes (entendre les sons des mots)",
+"ht": "Rim ak silab (tande son nan mo yo)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"EK.FS3"
+]
+},
+"EK.FS3": {
+"id": "EK.FS3",
+"grade": 0,
+"strand": "FS",
+"needs": [
+"EK.FS1",
+"EK.FS2"
+],
+"name": {
+"en": "Blend sounds to read short words (cat, sun)",
+"fr": "Fusionner les sons pour lire des mots courts",
+"ht": "Mete son yo ansanm pou li ti mo (chat, solèy)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E1.FS1"
+]
+},
+"EK.FS4": {
+"id": "EK.FS4",
+"grade": 0,
+"strand": "FS",
+"needs": [
+"EK.FS1"
+],
+"name": {
+"en": "Common sight words",
+"fr": "Mots-outils fréquents",
+"ht": "Mo yo wè souvan"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E1.FS2"
+]
+},
+"EK.RL1": {
+"id": "EK.RL1",
+"grade": 0,
+"strand": "RL",
+"needs": [],
+"name": {
+"en": "Retell a story with key details",
+"fr": "Raconter une histoire avec les détails importants",
+"ht": "Rakonte yon istwa ak detay enpòtan yo"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E1.RL1"
+]
+},
+"EK.RI1": {
+"id": "EK.RI1",
+"grade": 0,
+"strand": "RI",
+"needs": [],
+"name": {
+"en": "Ask and answer questions about a text read aloud",
+"fr": "Poser et répondre à des questions sur un texte lu",
+"ht": "Poze ak reponn kesyon sou yon tèks yo li fò"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E1.RI1"
+]
+},
+"EK.W1": {
+"id": "EK.W1",
+"grade": 0,
+"strand": "W",
+"needs": [
+"EK.FS1"
+],
+"name": {
+"en": "Write letters, own name and simple words with drawings",
+"fr": "Écrire les lettres, son prénom et des mots simples avec des dessins",
+"ht": "Ekri lèt, non pa w ak ti mo senp ak desen"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E1.W1",
+"E1.L1"
+]
+},
+"EK.SL1": {
+"id": "EK.SL1",
+"grade": 0,
+"strand": "SL",
+"needs": [],
+"name": {
+"en": "Listen and speak in full sentences",
+"fr": "Écouter et parler en phrases complètes",
+"ht": "Koute epi pale ak fraz konplè"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E1.SL1"
+]
+},
+"E1.FS1": {
+"id": "E1.FS1",
+"grade": 1,
+"strand": "FS",
+"needs": [
+"EK.FS3"
+],
+"name": {
+"en": "Phonics: digraphs, blends, silent e",
+"fr": "Correspondances graphie–son : digrammes, groupes de consonnes, e muet",
+"ht": "Fonetik: de lèt yon son, gwoup konsòn, e bèbè"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E1.FS2",
+"E2.FS1"
+]
+},
+"E1.FS2": {
+"id": "E1.FS2",
+"grade": 1,
+"strand": "FS",
+"needs": [
+"E1.FS1",
+"EK.FS4"
+],
+"name": {
+"en": "Read first-grade texts accurately",
+"fr": "Lire avec exactitude des textes de CP",
+"ht": "Li tèks premye ane kòrèkteman"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E2.FS2"
+]
+},
+"E1.RL1": {
+"id": "E1.RL1",
+"grade": 1,
+"strand": "RL",
+"needs": [
+"EK.RL1"
+],
+"name": {
+"en": "Characters, setting and main events",
+"fr": "Personnages, lieu et événements principaux",
+"ht": "Pèsonaj, kote ak evènman prensipal yo"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E2.RL1"
+]
+},
+"E1.RI1": {
+"id": "E1.RI1",
+"grade": 1,
+"strand": "RI",
+"needs": [
+"EK.RI1"
+],
+"name": {
+"en": "Main topic and key details",
+"fr": "Sujet principal et détails importants",
+"ht": "Sijè prensipal ak detay enpòtan"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E2.RI1"
+]
+},
+"E1.W1": {
+"id": "E1.W1",
+"grade": 1,
+"strand": "W",
+"needs": [
+"EK.W1"
+],
+"name": {
+"en": "Write simple stories and opinions in sentences",
+"fr": "Écrire de petits récits et avis en phrases",
+"ht": "Ekri ti istwa ak opinyon an fraz"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E2.W1"
+]
+},
+"E1.L1": {
+"id": "E1.L1",
+"grade": 1,
+"strand": "L",
+"needs": [
+"EK.W1"
+],
+"name": {
+"en": "Capital letters, end punctuation, complete sentences",
+"fr": "Majuscules, ponctuation finale, phrases complètes",
+"ht": "Majiskil, ponktiyasyon nan fen, fraz konplè"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E2.W1",
+"E2.L1"
+]
+},
+"E1.SL1": {
+"id": "E1.SL1",
+"grade": 1,
+"strand": "SL",
+"needs": [
+"EK.SL1"
+],
+"name": {
+"en": "Describe people, places and events clearly",
+"fr": "Décrire clairement personnes, lieux et événements",
+"ht": "Dekri moun, kote ak evènman klèman"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E3.SL1"
+]
+},
+"E2.FS1": {
+"id": "E2.FS1",
+"grade": 2,
+"strand": "FS",
+"needs": [
+"E1.FS1"
+],
+"name": {
+"en": "Phonics: vowel teams and two-syllable words",
+"fr": "Graphies complexes et mots de deux syllabes",
+"ht": "Fonetik: gwoup vwayèl ak mo de silab"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E2.L2",
+"E3.FS1"
+]
+},
+"E2.FS2": {
+"id": "E2.FS2",
+"grade": 2,
+"strand": "FS",
+"needs": [
+"E1.FS2"
+],
+"name": {
+"en": "Read aloud fluently with expression",
+"fr": "Lire à voix haute avec fluidité et expression",
+"ht": "Li fò fasilman ak ekspresyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E3.FS2"
+]
+},
+"E2.RL1": {
+"id": "E2.RL1",
+"grade": 2,
+"strand": "RL",
+"needs": [
+"E1.RL1"
+],
+"name": {
+"en": "Lesson or moral of a story; how characters respond",
+"fr": "Morale d’une histoire ; réactions des personnages",
+"ht": "Leson yon istwa; kijan pèsonaj yo reyaji"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E3.RL1"
+]
+},
+"E2.RI1": {
+"id": "E2.RI1",
+"grade": 2,
+"strand": "RI",
+"needs": [
+"E1.RI1"
+],
+"name": {
+"en": "Main idea of paragraphs; text features (headings, captions)",
+"fr": "Idée principale des paragraphes ; éléments du texte (titres, légendes)",
+"ht": "Lide prensipal paragraf yo; eleman tèks (tit, lejann)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E3.RI1"
+]
+},
+"E2.W1": {
+"id": "E2.W1",
+"grade": 2,
+"strand": "W",
+"needs": [
+"E1.W1",
+"E1.L1"
+],
+"name": {
+"en": "A paragraph: topic sentence and details",
+"fr": "Un paragraphe : phrase d’introduction et détails",
+"ht": "Yon paragraf: fraz sijè ak detay"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E3.W1",
+"E3.W2"
+]
+},
+"E2.L1": {
+"id": "E2.L1",
+"grade": 2,
+"strand": "L",
+"needs": [
+"E1.L1"
+],
+"name": {
+"en": "Nouns, verbs, adjectives; plurals; past tense",
+"fr": "Noms, verbes, adjectifs ; pluriels ; passé",
+"ht": "Non, vèb, adjektif; pliryèl; tan pase"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E3.L1"
+]
+},
+"E2.L2": {
+"id": "E2.L2",
+"grade": 2,
+"strand": "L",
+"needs": [
+"E2.FS1"
+],
+"name": {
+"en": "Spelling patterns",
+"fr": "Régularités orthographiques",
+"ht": "Modèl òtograf"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E7.G5"
+]
+},
+"E3.FS1": {
+"id": "E3.FS1",
+"grade": 3,
+"strand": "FS",
+"needs": [
+"E2.FS1"
+],
+"name": {
+"en": "Multisyllable words, prefixes and suffixes",
+"fr": "Mots de plusieurs syllabes, préfixes et suffixes",
+"ht": "Mo plizyè silab, prefiks ak sifiks"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E3.V1"
+]
+},
+"E3.FS2": {
+"id": "E3.FS2",
+"grade": 3,
+"strand": "FS",
+"needs": [
+"E2.FS2"
+],
+"name": {
+"en": "Fluent silent reading with stamina",
+"fr": "Lecture silencieuse fluide et endurance",
+"ht": "Li an silans fasilman, san bouke"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E4.R1"
+]
+},
+"E3.RL1": {
+"id": "E3.RL1",
+"grade": 3,
+"strand": "RL",
+"needs": [
+"E2.RL1"
+],
+"name": {
+"en": "Central message and character traits",
+"fr": "Message central et traits de caractère",
+"ht": "Mesaj prensipal ak karaktè pèsonaj yo"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E4.RL1",
+"E4.RL2"
+]
+},
+"E3.RI1": {
+"id": "E3.RI1",
+"grade": 3,
+"strand": "RI",
+"needs": [
+"E2.RI1"
+],
+"name": {
+"en": "Main idea and supporting details; sequence",
+"fr": "Idée principale et détails ; chronologie",
+"ht": "Lide prensipal ak detay ki sipòte l; lòd evènman"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E4.RI1",
+"E4.RI2"
+]
+},
+"E3.W1": {
+"id": "E3.W1",
+"grade": 3,
+"strand": "W",
+"needs": [
+"E2.W1"
+],
+"name": {
+"en": "Opinion and informative paragraphs with reasons",
+"fr": "Paragraphes argumentatifs et informatifs avec des raisons",
+"ht": "Paragraf opinyon ak enfòmasyon ak rezon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E4.W1",
+"E4.W2"
+]
+},
+"E3.W2": {
+"id": "E3.W2",
+"grade": 3,
+"strand": "W",
+"needs": [
+"E2.W1"
+],
+"name": {
+"en": "Narratives with a clear sequence",
+"fr": "Récits avec une chronologie claire",
+"ht": "Istwa ak yon lòd klè"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E3.L1": {
+"id": "E3.L1",
+"grade": 3,
+"strand": "L",
+"needs": [
+"E2.L1"
+],
+"name": {
+"en": "Sentence types, compound sentences, verb tenses",
+"fr": "Types de phrases, phrases composées, temps des verbes",
+"ht": "Kalite fraz, fraz konpoze, tan vèb yo"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E4.L1"
+]
+},
+"E3.V1": {
+"id": "E3.V1",
+"grade": 3,
+"strand": "L",
+"needs": [
+"E3.FS1"
+],
+"name": {
+"en": "Context clues and using a dictionary",
+"fr": "Indices du contexte et usage du dictionnaire",
+"ht": "Endis nan kontèks ak itilize yon diksyonè"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E4.RL3",
+"E4.V1",
+"E7.V1"
+]
+},
+"E3.SL1": {
+"id": "E3.SL1",
+"grade": 3,
+"strand": "SL",
+"needs": [
+"E1.SL1"
+],
+"name": {
+"en": "Present a short report",
+"fr": "Présenter un court exposé",
+"ht": "Prezante yon ti rapò"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E6.SL1"
+]
+},
+"E4.RL1": {
+"id": "E4.RL1",
+"grade": 4,
+"strand": "RL",
+"needs": [
+"E3.RL1"
+],
+"name": {
+"en": "Inferences about literature, with evidence",
+"fr": "Inférences sur un texte littéraire, avec preuves",
+"ht": "Dediksyon sou literati, ak prèv"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.RL2",
+"E6.RL1"
+]
+},
+"E4.RL2": {
+"id": "E4.RL2",
+"grade": 4,
+"strand": "RL",
+"needs": [
+"E3.RL1"
+],
+"name": {
+"en": "Theme and summary of a story",
+"fr": "Thème et résumé d’une histoire",
+"ht": "Tèm ak rezime yon istwa"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.RL1"
+]
+},
+"E4.RL3": {
+"id": "E4.RL3",
+"grade": 4,
+"strand": "RL",
+"needs": [
+"E3.V1"
+],
+"name": {
+"en": "Figurative language: simile and metaphor",
+"fr": "Langage figuré : comparaison et métaphore",
+"ht": "Langaj imaj: konparezon ak metafò"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.V1"
+]
+},
+"E4.RI1": {
+"id": "E4.RI1",
+"grade": 4,
+"strand": "RI",
+"needs": [
+"E3.RI1"
+],
+"name": {
+"en": "Inferences about informational texts, with evidence",
+"fr": "Inférences sur un texte informatif, avec preuves",
+"ht": "Dediksyon sou tèks enfòmatif, ak prèv"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.RI1"
+]
+},
+"E4.RI2": {
+"id": "E4.RI2",
+"grade": 4,
+"strand": "RI",
+"needs": [
+"E3.RI1"
+],
+"name": {
+"en": "Text structures: cause–effect, compare–contrast, problem–solution",
+"fr": "Structures de texte : cause–effet, comparaison, problème–solution",
+"ht": "Estrikti tèks: kòz–efè, konpare, pwoblèm–solisyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.RI2",
+"E7.RI3"
+]
+},
+"E4.W1": {
+"id": "E4.W1",
+"grade": 4,
+"strand": "W",
+"needs": [
+"E3.W1"
+],
+"name": {
+"en": "Multi-paragraph opinion essays",
+"fr": "Textes argumentatifs de plusieurs paragraphes",
+"ht": "Redaksyon opinyon plizyè paragraf"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.W1"
+]
+},
+"E4.W2": {
+"id": "E4.W2",
+"grade": 4,
+"strand": "W",
+"needs": [
+"E3.W1"
+],
+"name": {
+"en": "Informative reports using research",
+"fr": "Rapports informatifs à partir de recherches",
+"ht": "Rapò enfòmatif ak rechèch"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.W2"
+]
+},
+"E4.L1": {
+"id": "E4.L1",
+"grade": 4,
+"strand": "L",
+"needs": [
+"E3.L1"
+],
+"name": {
+"en": "Complex sentences and relative pronouns",
+"fr": "Phrases complexes et pronoms relatifs",
+"ht": "Fraz konplèks ak pwonon relatif"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.L1"
+]
+},
+"E4.V1": {
+"id": "E4.V1",
+"grade": 4,
+"strand": "L",
+"needs": [
+"E3.V1"
+],
+"name": {
+"en": "Greek and Latin affixes",
+"fr": "Préfixes et suffixes grecs et latins",
+"ht": "Prefiks ak sifiks grèk ak laten"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E5.V1",
+"E7.V2"
+]
+},
+"E4.R1": {
+"id": "E4.R1",
+"grade": 4,
+"strand": "FS",
+"needs": [
+"E3.FS2"
+],
+"name": {
+"en": "Independent reading of chapter books",
+"fr": "Lecture autonome de romans à chapitres",
+"ht": "Li liv a chapit poukont ou"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E5.RL1": {
+"id": "E5.RL1",
+"grade": 5,
+"strand": "RL",
+"needs": [
+"E4.RL2"
+],
+"name": {
+"en": "Compare characters and themes across stories",
+"fr": "Comparer personnages et thèmes entre récits",
+"ht": "Konpare pèsonaj ak tèm nan plizyè istwa"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E6.RL2",
+"E6.W2",
+"E7.RL6"
+]
+},
+"E5.RL2": {
+"id": "E5.RL2",
+"grade": 5,
+"strand": "RL",
+"needs": [
+"E4.RL1"
+],
+"name": {
+"en": "Narrator and point of view",
+"fr": "Narrateur et point de vue",
+"ht": "Naratè ak pwen de vi"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E6.RL1",
+"E7.RL5"
+]
+},
+"E5.RI1": {
+"id": "E5.RI1",
+"grade": 5,
+"strand": "RI",
+"needs": [
+"E4.RI1"
+],
+"name": {
+"en": "Combine information from several sources",
+"fr": "Combiner les informations de plusieurs sources",
+"ht": "Mete enfòmasyon plizyè sous ansanm"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E6.RI1",
+"E7.RI6"
+]
+},
+"E5.RI2": {
+"id": "E5.RI2",
+"grade": 5,
+"strand": "RI",
+"needs": [
+"E4.RI2"
+],
+"name": {
+"en": "How authors use reasons and evidence",
+"fr": "Comment l’auteur utilise raisons et preuves",
+"ht": "Kijan otè yo sèvi ak rezon ak prèv"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E6.RI2",
+"E7.RI4"
+]
+},
+"E5.W1": {
+"id": "E5.W1",
+"grade": 5,
+"strand": "W",
+"needs": [
+"E4.W1"
+],
+"name": {
+"en": "Five-paragraph essay: claim, reasons, evidence",
+"fr": "Dissertation en cinq paragraphes : thèse, raisons, preuves",
+"ht": "Redaksyon senk paragraf: pozisyon, rezon, prèv"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E6.W1",
+"E6.W2"
+]
+},
+"E5.W2": {
+"id": "E5.W2",
+"grade": 5,
+"strand": "W",
+"needs": [
+"E4.W2"
+],
+"name": {
+"en": "Research projects with listed sources",
+"fr": "Projets de recherche avec sources citées",
+"ht": "Pwojè rechèch ak sous ki site"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E5.L1": {
+"id": "E5.L1",
+"grade": 5,
+"strand": "L",
+"needs": [
+"E4.L1"
+],
+"name": {
+"en": "Commas, conjunctions and consistent verb tense",
+"fr": "Virgules, conjonctions et cohérence des temps",
+"ht": "Vigil, konjonksyon ak tan vèb ki koyeran"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E6.L1"
+]
+},
+"E5.V1": {
+"id": "E5.V1",
+"grade": 5,
+"strand": "L",
+"needs": [
+"E4.V1",
+"E4.RL3"
+],
+"name": {
+"en": "Word relationships and idioms",
+"fr": "Relations entre les mots et expressions idiomatiques",
+"ht": "Relasyon ant mo ak ekspresyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E6.V1",
+"E7.RL4"
+]
+},
+"E6.RL1": {
+"id": "E6.RL1",
+"grade": 6,
+"strand": "RL",
+"needs": [
+"E5.RL2",
+"E4.RL1"
+],
+"name": {
+"en": "Cite textual evidence for inferences",
+"fr": "Citer le texte pour justifier ses inférences",
+"ht": "Site tèks la pou sipòte dediksyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E7.RL1"
+]
+},
+"E6.RL2": {
+"id": "E6.RL2",
+"grade": 6,
+"strand": "RL",
+"needs": [
+"E5.RL1"
+],
+"name": {
+"en": "Plot structure and character development",
+"fr": "Structure de l’intrigue et évolution des personnages",
+"ht": "Estrikti istwa a ak devlopman pèsonaj"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E7.RL2",
+"E7.RL3"
+]
+},
+"E6.RI1": {
+"id": "E6.RI1",
+"grade": 6,
+"strand": "RI",
+"needs": [
+"E5.RI1"
+],
+"name": {
+"en": "Central idea and objective summary",
+"fr": "Idée centrale et résumé objectif",
+"ht": "Lide santral ak rezime objektif"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E7.RI1",
+"E7.RI2"
+]
+},
+"E6.RI2": {
+"id": "E6.RI2",
+"grade": 6,
+"strand": "RI",
+"needs": [
+"E5.RI2"
+],
+"name": {
+"en": "Trace and evaluate an argument",
+"fr": "Suivre et évaluer une argumentation",
+"ht": "Swiv epi evalye yon agiman"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E7.RI5"
+]
+},
+"E6.W1": {
+"id": "E6.W1",
+"grade": 6,
+"strand": "W",
+"needs": [
+"E5.W1"
+],
+"name": {
+"en": "Argument essays with claims and evidence",
+"fr": "Textes argumentatifs avec thèse et preuves",
+"ht": "Redaksyon agiman ak pozisyon ak prèv"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E7.G4",
+"E7.W1"
+]
+},
+"E6.W2": {
+"id": "E6.W2",
+"grade": 6,
+"strand": "W",
+"needs": [
+"E5.W1",
+"E5.RL1"
+],
+"name": {
+"en": "Literary analysis paragraph (claim–evidence–explanation)",
+"fr": "Paragraphe d’analyse littéraire (idée–citation–explication)",
+"ht": "Paragraf analiz literè (pozisyon–prèv–eksplikasyon)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E6.L1": {
+"id": "E6.L1",
+"grade": 6,
+"strand": "L",
+"needs": [
+"E5.L1"
+],
+"name": {
+"en": "Pronoun use, sentence variety, punctuating extra information",
+"fr": "Pronoms, variété des phrases, ponctuation des incises",
+"ht": "Pwonon, divès fraz, ponktiye enfòmasyon anplis"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E7.G1",
+"E7.G2",
+"E7.G3"
+]
+},
+"E6.V1": {
+"id": "E6.V1",
+"grade": 6,
+"strand": "L",
+"needs": [
+"E5.V1"
+],
+"name": {
+"en": "Connotation and word roots",
+"fr": "Connotation et racines des mots",
+"ht": "Konotasyon ak rasin mo"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E7.V3",
+"E7.V4"
+]
+},
+"E6.SL1": {
+"id": "E6.SL1",
+"grade": 6,
+"strand": "SL",
+"needs": [
+"E3.SL1"
+],
+"name": {
+"en": "Collaborative discussion using evidence",
+"fr": "Discussion collective appuyée sur des preuves",
+"ht": "Diskisyon an gwoup ak prèv"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.SPK"
+]
+},
+"E7.RL1": {
+"id": "E7.RL1",
+"grade": 7,
+"strand": "RL",
+"needs": [
+"E6.RL1"
+],
+"name": {
+"en": "Literature: cite evidence, make inferences",
+"fr": "Littérature : citer le texte, faire des inférences",
+"ht": "Literati: site prèv, fè dediksyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.LIT"
+]
+},
+"E7.RL2": {
+"id": "E7.RL2",
+"grade": 7,
+"strand": "RL",
+"needs": [
+"E6.RL2"
+],
+"name": {
+"en": "Literature: theme and objective summary",
+"fr": "Littérature : thème et résumé objectif",
+"ht": "Literati: tèm ak rezime objektif"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.LIT"
+]
+},
+"E7.RL3": {
+"id": "E7.RL3",
+"grade": 7,
+"strand": "RL",
+"needs": [
+"E6.RL2"
+],
+"name": {
+"en": "Literature: how setting, plot and character interact",
+"fr": "Littérature : interactions entre lieu, intrigue et personnages",
+"ht": "Literati: kijan kote, istwa ak pèsonaj aji youn sou lòt"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.LIT"
+]
+},
+"E7.RL4": {
+"id": "E7.RL4",
+"grade": 7,
+"strand": "RL",
+"needs": [
+"E5.V1"
+],
+"name": {
+"en": "Literature: figurative language and its effect",
+"fr": "Littérature : langage figuré et son effet",
+"ht": "Literati: langaj imaj ak efè li"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.CRAFT"
+]
+},
+"E7.RL5": {
+"id": "E7.RL5",
+"grade": 7,
+"strand": "RL",
+"needs": [
+"E5.RL2"
+],
+"name": {
+"en": "Literature: structure and point of view",
+"fr": "Littérature : structure et point de vue",
+"ht": "Literati: estrikti ak pwen de vi"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.CRAFT"
+]
+},
+"E7.RL6": {
+"id": "E7.RL6",
+"grade": 7,
+"strand": "RL",
+"needs": [
+"E5.RL1"
+],
+"name": {
+"en": "Literature: comparing texts and perspectives across cultures",
+"fr": "Littérature : comparer des textes et des regards de cultures différentes",
+"ht": "Literati: konpare tèks ak pwen de vi nan kilti diferan"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E7.RI1": {
+"id": "E7.RI1",
+"grade": 7,
+"strand": "RI",
+"needs": [
+"E6.RI1"
+],
+"name": {
+"en": "Informational: cite evidence, make inferences",
+"fr": "Textes informatifs : citer, faire des inférences",
+"ht": "Tèks enfòmatif: site prèv, fè dediksyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.RES"
+]
+},
+"E7.RI2": {
+"id": "E7.RI2",
+"grade": 7,
+"strand": "RI",
+"needs": [
+"E6.RI1"
+],
+"name": {
+"en": "Informational: central ideas and summary",
+"fr": "Textes informatifs : idées centrales et résumé",
+"ht": "Tèks enfòmatif: lide santral ak rezime"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.RES"
+]
+},
+"E7.RI3": {
+"id": "E7.RI3",
+"grade": 7,
+"strand": "RI",
+"needs": [
+"E4.RI2"
+],
+"name": {
+"en": "Informational: text structure and organisation",
+"fr": "Textes informatifs : structure et organisation",
+"ht": "Tèks enfòmatif: estrikti ak òganizasyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E7.RI4": {
+"id": "E7.RI4",
+"grade": 7,
+"strand": "RI",
+"needs": [
+"E5.RI2"
+],
+"name": {
+"en": "Informational: author's purpose and point of view",
+"fr": "Textes informatifs : intention et point de vue de l’auteur",
+"ht": "Tèks enfòmatif: entansyon ak pwen de vi otè a"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.INFO"
+]
+},
+"E7.RI5": {
+"id": "E7.RI5",
+"grade": 7,
+"strand": "RI",
+"needs": [
+"E6.RI2"
+],
+"name": {
+"en": "Informational: evaluate claims and evidence",
+"fr": "Textes informatifs : évaluer affirmations et preuves",
+"ht": "Tèks enfòmatif: evalye afimasyon ak prèv"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.INFO",
+"E8.ARG"
+]
+},
+"E7.RI6": {
+"id": "E7.RI6",
+"grade": 7,
+"strand": "RI",
+"needs": [
+"E5.RI1"
+],
+"name": {
+"en": "Informational: interpret data and visuals with text",
+"fr": "Textes informatifs : interpréter données et images avec le texte",
+"ht": "Tèks enfòmatif: entèprete done ak imaj ak tèks la"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E7.V1": {
+"id": "E7.V1",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E3.V1"
+],
+"name": {
+"en": "Vocabulary: context clues",
+"fr": "Vocabulaire : indices du contexte",
+"ht": "Vokabilè: endis nan kontèks"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.VOC"
+]
+},
+"E7.V2": {
+"id": "E7.V2",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E4.V1"
+],
+"name": {
+"en": "Vocabulary: Greek and Latin roots and affixes",
+"fr": "Vocabulaire : racines et affixes grecs et latins",
+"ht": "Vokabilè: rasin ak afiks grèk ak laten"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.VOC"
+]
+},
+"E7.V3": {
+"id": "E7.V3",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E6.V1"
+],
+"name": {
+"en": "Vocabulary: connotation and denotation",
+"fr": "Vocabulaire : connotation et dénotation",
+"ht": "Vokabilè: konotasyon ak denotasyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.VOC"
+]
+},
+"E7.V4": {
+"id": "E7.V4",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E6.V1"
+],
+"name": {
+"en": "Vocabulary: academic and multiple-meaning words",
+"fr": "Vocabulaire : mots savants et polysémiques",
+"ht": "Vokabilè: mo akademik ak mo ki gen plizyè sans"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E7.G1": {
+"id": "E7.G1",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E6.L1"
+],
+"name": {
+"en": "Phrases, clauses and sentence types; misplaced modifiers",
+"fr": "Groupes, propositions et types de phrases ; modificateurs mal placés",
+"ht": "Gwoup mo, pwopozisyon ak kalite fraz; modifikatè ki mal plase"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.GRAM"
+]
+},
+"E7.G2": {
+"id": "E7.G2",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E6.L1"
+],
+"name": {
+"en": "Punctuation: commas, coordinate adjectives, semicolons",
+"fr": "Ponctuation : virgules, adjectifs coordonnés, points-virgules",
+"ht": "Ponktiyasyon: vigil, adjektif kowòdone, pwen-vigil"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.GRAM"
+]
+},
+"E7.G3": {
+"id": "E7.G3",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E6.L1"
+],
+"name": {
+"en": "Verb tense, subject–verb agreement, pronouns",
+"fr": "Temps verbaux, accord sujet–verbe, pronoms",
+"ht": "Tan vèb, akò sijè–vèb, pwonon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.GRAM"
+]
+},
+"E7.G4": {
+"id": "E7.G4",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E6.W1"
+],
+"name": {
+"en": "Concise, precise word choice (no wordiness)",
+"fr": "Choix de mots concis et précis",
+"ht": "Chwazi mo kout ak presi (san repetisyon)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E7.G5": {
+"id": "E7.G5",
+"grade": 7,
+"strand": "L",
+"needs": [
+"E2.L2"
+],
+"name": {
+"en": "Spelling and commonly confused words",
+"fr": "Orthographe et homophones",
+"ht": "Òtograf ak mo yo konn konfonn"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E7.W1": {
+"id": "E7.W1",
+"grade": 7,
+"strand": "W",
+"needs": [
+"E6.W1"
+],
+"name": {
+"en": "Argument writing: claim, evidence, reasoning, counterclaim",
+"fr": "Écrit argumentatif : thèse, preuves, raisonnement, contre-argument",
+"ht": "Ekri agiman: pozisyon, prèv, rezònman, kont-agiman"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E8.ARG"
+]
+},
+"E8.LIT": {
+"id": "E8.LIT",
+"grade": 8,
+"strand": "RL",
+"needs": [
+"E7.RL1",
+"E7.RL2",
+"E7.RL3"
+],
+"name": {
+"en": "Analyse a full-length world-literature work (theme, character, craft)",
+"fr": "Analyser une œuvre complète de littérature mondiale",
+"ht": "Analize yon liv konplè literati mondyal"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E9.LIT"
+]
+},
+"E8.CRAFT": {
+"id": "E8.CRAFT",
+"grade": 8,
+"strand": "RL",
+"needs": [
+"E7.RL4",
+"E7.RL5"
+],
+"name": {
+"en": "Analyse language, structure and their effect on readers",
+"fr": "Analyser la langue, la structure et leur effet sur le lecteur",
+"ht": "Analize langaj, estrikti ak efè yo sou lektè a"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E9.LIT"
+]
+},
+"E8.INFO": {
+"id": "E8.INFO",
+"grade": 8,
+"strand": "RI",
+"needs": [
+"E7.RI5",
+"E7.RI4"
+],
+"name": {
+"en": "Analyse arguments, evidence and bias in non-fiction and media",
+"fr": "Analyser arguments, preuves et parti pris dans les textes et les médias",
+"ht": "Analize agiman, prèv ak patipri nan tèks ak medya"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E9.RHET"
+]
+},
+"E8.ARG": {
+"id": "E8.ARG",
+"grade": 8,
+"strand": "W",
+"needs": [
+"E7.W1",
+"E7.RI5"
+],
+"name": {
+"en": "Argumentative essay with counterclaim and rebuttal",
+"fr": "Dissertation argumentative avec contre-argument et réfutation",
+"ht": "Redaksyon agiman ak kont-agiman ak refitasyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E9.ARG"
+]
+},
+"E8.RES": {
+"id": "E8.RES",
+"grade": 8,
+"strand": "W",
+"needs": [
+"E7.RI1",
+"E7.RI2"
+],
+"name": {
+"en": "Research writing: sources, citation, synthesis",
+"fr": "Écrit de recherche : sources, citations, synthèse",
+"ht": "Ekri rechèch: sous, sitasyon, sentèz"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E9.RES"
+]
+},
+"E8.SPK": {
+"id": "E8.SPK",
+"grade": 8,
+"strand": "SL",
+"needs": [
+"E6.SL1"
+],
+"name": {
+"en": "Public speaking: structured talk, evidence, delivery",
+"fr": "Prise de parole : exposé structuré, preuves, élocution",
+"ht": "Pale an piblik: diskou òganize, prèv, fason pou pale"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E9.SPK"
+]
+},
+"E8.GRAM": {
+"id": "E8.GRAM",
+"grade": 8,
+"strand": "L",
+"needs": [
+"E7.G1",
+"E7.G2",
+"E7.G3"
+],
+"name": {
+"en": "Verbals, active/passive voice, mood; advanced punctuation",
+"fr": "Formes non conjuguées, voix active/passive, modes ; ponctuation avancée",
+"ht": "Fòm vèb ki pa konjige, vwa aktif/pasif, mòd; ponktiyasyon avanse"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E9.LANG"
+]
+},
+"E8.VOC": {
+"id": "E8.VOC",
+"grade": 8,
+"strand": "L",
+"needs": [
+"E7.V1",
+"E7.V2",
+"E7.V3"
+],
+"name": {
+"en": "Academic vocabulary, etymology, nuance",
+"fr": "Vocabulaire savant, étymologie, nuances",
+"ht": "Vokabilè akademik, orijin mo, nyans"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E9.VOC"
+]
+},
+"E9.LIT": {
+"id": "E9.LIT",
+"grade": 9,
+"strand": "RL",
+"needs": [
+"E8.LIT",
+"E8.CRAFT"
+],
+"name": {
+"en": "Literature: theme development and complex characters (incl. Shakespeare)",
+"fr": "Littérature : développement du thème et personnages complexes (dont Shakespeare)",
+"ht": "Literati: devlopman tèm ak pèsonaj konplèks (ladan l Shakespeare)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E10.LIT",
+"E10.NARR"
+]
+},
+"E9.RHET": {
+"id": "E9.RHET",
+"grade": 9,
+"strand": "RI",
+"needs": [
+"E8.INFO"
+],
+"name": {
+"en": "Rhetorical analysis of non-fiction",
+"fr": "Analyse rhétorique de textes non fictionnels",
+"ht": "Analiz retorik tèks ki pa fiksyon"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E10.RHET",
+"E10.MED"
+]
+},
+"E9.ARG": {
+"id": "E9.ARG",
+"grade": 9,
+"strand": "W",
+"needs": [
+"E8.ARG"
+],
+"name": {
+"en": "Argument essays with nuanced, qualified claims",
+"fr": "Dissertations argumentatives avec des thèses nuancées",
+"ht": "Redaksyon agiman ak pozisyon ki gen nyans"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E10.SYN"
+]
+},
+"E9.RES": {
+"id": "E9.RES",
+"grade": 9,
+"strand": "W",
+"needs": [
+"E8.RES"
+],
+"name": {
+"en": "Research paper with formal citation (MLA)",
+"fr": "Mémoire de recherche avec citations normalisées (MLA)",
+"ht": "Papye rechèch ak sitasyon fòmèl (MLA)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E10.SYN"
+]
+},
+"E9.LANG": {
+"id": "E9.LANG",
+"grade": 9,
+"strand": "L",
+"needs": [
+"E8.GRAM"
+],
+"name": {
+"en": "Grammar for style: parallelism, clauses, colons and semicolons",
+"fr": "Grammaire et style : parallélisme, propositions, deux-points et points-virgules",
+"ht": "Gramè pou estil: paralelis, pwopozisyon, de pwen ak pwen-vigil"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E10.NARR",
+"E12.STY"
+]
+},
+"E9.SPK": {
+"id": "E9.SPK",
+"grade": 9,
+"strand": "SL",
+"needs": [
+"E8.SPK"
+],
+"name": {
+"en": "Formal presentations and debate",
+"fr": "Exposés formels et débat",
+"ht": "Prezantasyon fòmèl ak deba"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E11.SPK"
+]
+},
+"E9.VOC": {
+"id": "E9.VOC",
+"grade": 9,
+"strand": "L",
+"needs": [
+"E8.VOC"
+],
+"name": {
+"en": "Advanced academic vocabulary",
+"fr": "Vocabulaire académique avancé",
+"ht": "Vokabilè akademik avanse"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E10.LIT": {
+"id": "E10.LIT",
+"grade": 10,
+"strand": "RL",
+"needs": [
+"E9.LIT"
+],
+"name": {
+"en": "Comparative literature across cultures and periods",
+"fr": "Littérature comparée entre cultures et époques",
+"ht": "Literati konparatif ant kilti ak epòk"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E11.LIT",
+"E11.CRIT"
+]
+},
+"E10.RHET": {
+"id": "E10.RHET",
+"grade": 10,
+"strand": "RI",
+"needs": [
+"E9.RHET"
+],
+"name": {
+"en": "Analyse seminal documents and speeches",
+"fr": "Analyser des textes fondateurs et de grands discours",
+"ht": "Analize dokiman fondatè ak gwo diskou"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E11.AP",
+"E12.THE"
+]
+},
+"E10.SYN": {
+"id": "E10.SYN",
+"grade": 10,
+"strand": "W",
+"needs": [
+"E9.RES",
+"E9.ARG"
+],
+"name": {
+"en": "Synthesis essays from multiple sources",
+"fr": "Essais de synthèse à partir de plusieurs sources",
+"ht": "Redaksyon sentèz apati plizyè sous"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E11.AP",
+"E11.RES"
+]
+},
+"E10.NARR": {
+"id": "E10.NARR",
+"grade": 10,
+"strand": "W",
+"needs": [
+"E9.LIT",
+"E9.LANG"
+],
+"name": {
+"en": "Creative and narrative writing with craft",
+"fr": "Écriture créative et narrative travaillée",
+"ht": "Ekriti kreyatif ak naratif ki byen travay"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E10.MED": {
+"id": "E10.MED",
+"grade": 10,
+"strand": "RI",
+"needs": [
+"E9.RHET"
+],
+"name": {
+"en": "Media and visual text analysis",
+"fr": "Analyse des médias et des images",
+"ht": "Analiz medya ak imaj"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E11.LIT": {
+"id": "E11.LIT",
+"grade": 11,
+"strand": "RL",
+"needs": [
+"E10.LIT"
+],
+"name": {
+"en": "American, Caribbean and Haitian literature and literary periods",
+"fr": "Littératures américaine, caribéenne et haïtienne ; périodes littéraires",
+"ht": "Literati ameriken, karayibeyen ak ayisyen; epòk literè"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E12.LIT"
+]
+},
+"E11.CRIT": {
+"id": "E11.CRIT",
+"grade": 11,
+"strand": "RL",
+"needs": [
+"E10.LIT"
+],
+"name": {
+"en": "Literary criticism and critical lenses",
+"fr": "Critique littéraire et grilles de lecture",
+"ht": "Kritik literè ak lantiy kritik"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E12.LIT",
+"E12.THE"
+]
+},
+"E11.AP": {
+"id": "E11.AP",
+"grade": 11,
+"strand": "W",
+"needs": [
+"E10.SYN",
+"E10.RHET"
+],
+"name": {
+"en": "Timed analytical essays (AP / IB Paper style)",
+"fr": "Commentaires et dissertations en temps limité (type AP / IB)",
+"ht": "Redaksyon analitik nan tan limite (tankou AP / IB)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E12.ESS",
+"E12.STY"
+]
+},
+"E11.RES": {
+"id": "E11.RES",
+"grade": 11,
+"strand": "W",
+"needs": [
+"E10.SYN"
+],
+"name": {
+"en": "Extended research essay (4,000 words, IB style)",
+"fr": "Mémoire de recherche approfondi (4 000 mots, type IB)",
+"ht": "Gwo redaksyon rechèch (4 000 mo, tankou IB)"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E12.CAP"
+]
+},
+"E11.SPK": {
+"id": "E11.SPK",
+"grade": 11,
+"strand": "SL",
+"needs": [
+"E9.SPK"
+],
+"name": {
+"en": "Persuasive speaking and leading seminars",
+"fr": "Parole persuasive et animation de séminaires",
+"ht": "Pale pou konvenk ak dirije seminè"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"E12.CAP"
+]
+},
+"E12.LIT": {
+"id": "E12.LIT",
+"grade": 12,
+"strand": "RL",
+"needs": [
+"E11.LIT",
+"E11.CRIT"
+],
+"name": {
+"en": "Independent study of complex world literature",
+"fr": "Étude autonome d’œuvres complexes de littérature mondiale",
+"ht": "Etid endepandan liv konplèks literati mondyal"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E12.ESS": {
+"id": "E12.ESS",
+"grade": 12,
+"strand": "W",
+"needs": [
+"E11.AP"
+],
+"name": {
+"en": "College admission and professional writing",
+"fr": "Écrits d’admission universitaire et professionnels",
+"ht": "Ekri pou admisyon inivèsite ak travay"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E12.THE": {
+"id": "E12.THE",
+"grade": 12,
+"strand": "RI",
+"needs": [
+"E11.CRIT",
+"E10.RHET"
+],
+"name": {
+"en": "Theory of knowledge: how do we know what we know?",
+"fr": "Théorie de la connaissance : comment savons-nous ce que nous savons ?",
+"ht": "Teyori konesans: kijan nou konnen sa nou konnen?"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": [
+"W12.PHI"
+]
+},
+"E12.CAP": {
+"id": "E12.CAP",
+"grade": 12,
+"strand": "W",
+"needs": [
+"E11.RES",
+"E11.SPK"
+],
+"name": {
+"en": "Capstone: independent research presented in public",
+"fr": "Projet final : recherche personnelle présentée en public",
+"ht": "Pwojè final: rechèch endepandan prezante an piblik"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"E12.STY": {
+"id": "E12.STY",
+"grade": 12,
+"strand": "L",
+"needs": [
+"E9.LANG",
+"E11.AP"
+],
+"name": {
+"en": "Revising for voice, concision and rhythm",
+"fr": "Réviser pour la voix, la concision et le rythme",
+"ht": "Revize pou vwa, konsizyon ak ritm"
+},
+"aliases": [],
+"subject": "english",
+"leadsTo": []
+},
+"SK.LS1": {
+"id": "SK.LS1",
+"grade": 0,
+"strand": "LS",
+"needs": [],
+"name": {
+"en": "Living and non-living things; what plants and animals need",
+"fr": "Vivant et non-vivant ; besoins des plantes et des animaux",
+"ht": "Bagay vivan ak bagay ki pa vivan; sa plant ak bèt bezwen"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"SK.ENV",
+"S1.LS1",
+"S1.LS2"
+]
+},
+"SK.PS1": {
+"id": "SK.PS1",
+"grade": 0,
+"strand": "PS",
+"needs": [],
+"name": {
+"en": "Pushes and pulls",
+"fr": "Pousser et tirer",
+"ht": "Pouse ak rale"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S3.PS1"
+]
+},
+"SK.PS2": {
+"id": "SK.PS2",
+"grade": 0,
+"strand": "PS",
+"needs": [],
+"name": {
+"en": "Sunlight warms the Earth",
+"fr": "Le Soleil réchauffe la Terre",
+"ht": "Solèy la chofe Latè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"SK.ES1": {
+"id": "SK.ES1",
+"grade": 0,
+"strand": "ES",
+"needs": [],
+"name": {
+"en": "Weather and seasons",
+"fr": "La météo et les saisons",
+"ht": "Tan ki fè ak sezon yo"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S1.ES1",
+"S2.ES1"
+]
+},
+"SK.ENV": {
+"id": "SK.ENV",
+"grade": 0,
+"strand": "ES",
+"needs": [
+"SK.LS1"
+],
+"name": {
+"en": "People and the environment: reduce, reuse, recycle",
+"fr": "L’humain et l’environnement : réduire, réutiliser, recycler",
+"ht": "Moun ak anviwònman: diminye, reyitilize, resikle"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S1.LS1": {
+"id": "S1.LS1",
+"grade": 1,
+"strand": "LS",
+"needs": [
+"SK.LS1"
+],
+"name": {
+"en": "Parts of plants and animals and what they do",
+"fr": "Parties des plantes et des animaux et leur rôle",
+"ht": "Pati plant ak bèt ak sa yo fè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S2.LS1",
+"S2.LS2",
+"S4.LS1"
+]
+},
+"S1.LS2": {
+"id": "S1.LS2",
+"grade": 1,
+"strand": "LS",
+"needs": [
+"SK.LS1"
+],
+"name": {
+"en": "Parents and their young",
+"fr": "Les parents et leurs petits",
+"ht": "Paran ak pitit yo"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S3.LS1",
+"S3.LS2"
+]
+},
+"S1.PS1": {
+"id": "S1.PS1",
+"grade": 1,
+"strand": "PS",
+"needs": [],
+"name": {
+"en": "Light and sound (vibrations)",
+"fr": "La lumière et le son (vibrations)",
+"ht": "Limyè ak son (vibrasyon)"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S4.PS2"
+]
+},
+"S1.ES1": {
+"id": "S1.ES1",
+"grade": 1,
+"strand": "ES",
+"needs": [
+"SK.ES1"
+],
+"name": {
+"en": "Patterns of the Sun, Moon and stars",
+"fr": "Régularités du Soleil, de la Lune et des étoiles",
+"ht": "Modèl Solèy, Lalin ak zetwal yo"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S5.ES2"
+]
+},
+"S2.PS1": {
+"id": "S2.PS1",
+"grade": 2,
+"strand": "PS",
+"needs": [],
+"name": {
+"en": "Properties of materials; heating and cooling",
+"fr": "Propriétés des matériaux ; chauffer et refroidir",
+"ht": "Pwopriyete materyo; chofe ak refwadi"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S5.PS1"
+]
+},
+"S2.LS1": {
+"id": "S2.LS1",
+"grade": 2,
+"strand": "LS",
+"needs": [
+"S1.LS1"
+],
+"name": {
+"en": "Habitats and the variety of life",
+"fr": "Milieux de vie et diversité du vivant",
+"ht": "Abita ak divèsite lavi"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S3.LS3",
+"S5.LS1"
+]
+},
+"S2.LS2": {
+"id": "S2.LS2",
+"grade": 2,
+"strand": "LS",
+"needs": [
+"S1.LS1"
+],
+"name": {
+"en": "Plants need water and light; seeds and pollination",
+"fr": "Les plantes ont besoin d’eau et de lumière ; graines et pollinisation",
+"ht": "Plant bezwen dlo ak limyè; grenn ak polinizasyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S5.LS2"
+]
+},
+"S2.ES1": {
+"id": "S2.ES1",
+"grade": 2,
+"strand": "ES",
+"needs": [
+"SK.ES1"
+],
+"name": {
+"en": "Landforms, erosion and water on Earth",
+"fr": "Reliefs, érosion et eau sur Terre",
+"ht": "Fòm tè, ewozyon ak dlo sou Latè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S3.ES1",
+"S4.ES1",
+"S5.ES1"
+]
+},
+"S3.LS1": {
+"id": "S3.LS1",
+"grade": 3,
+"strand": "LS",
+"needs": [
+"S1.LS2"
+],
+"name": {
+"en": "Life cycles",
+"fr": "Cycles de vie",
+"ht": "Sik lavi"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S3.LS2": {
+"id": "S3.LS2",
+"grade": 3,
+"strand": "LS",
+"needs": [
+"S1.LS2"
+],
+"name": {
+"en": "Inherited traits and the environment",
+"fr": "Caractères hérités et environnement",
+"ht": "Karakteristik eritaj ak anviwònman"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.GN"
+]
+},
+"S3.LS3": {
+"id": "S3.LS3",
+"grade": 3,
+"strand": "LS",
+"needs": [
+"S2.LS1"
+],
+"name": {
+"en": "Adaptation, survival and fossils",
+"fr": "Adaptation, survie et fossiles",
+"ht": "Adaptasyon, siviv ak fosil"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S4.LS1",
+"S7.EV"
+]
+},
+"S3.PS1": {
+"id": "S3.PS1",
+"grade": 3,
+"strand": "PS",
+"needs": [
+"SK.PS1"
+],
+"name": {
+"en": "Forces, balanced and unbalanced; magnets",
+"fr": "Forces équilibrées et non équilibrées ; aimants",
+"ht": "Fòs ki ekilibre ak ki pa ekilibre; leman"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S4.PS1",
+"S5.PS2"
+]
+},
+"S3.ES1": {
+"id": "S3.ES1",
+"grade": 3,
+"strand": "ES",
+"needs": [
+"S2.ES1"
+],
+"name": {
+"en": "Weather data, climate and natural hazards (hurricanes, floods)",
+"fr": "Données météo, climat et risques naturels (cyclones, inondations)",
+"ht": "Done tan, klima ak danje natirèl (siklòn, inondasyon)"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S5.ES1"
+]
+},
+"S4.PS1": {
+"id": "S4.PS1",
+"grade": 4,
+"strand": "PS",
+"needs": [
+"S3.PS1"
+],
+"name": {
+"en": "Energy: speed, collisions and transfer",
+"fr": "Énergie : vitesse, collisions et transferts",
+"ht": "Enèji: vitès, kolizyon ak transfè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S4.ES2",
+"S6.PS2",
+"S7.PE"
+]
+},
+"S4.PS2": {
+"id": "S4.PS2",
+"grade": 4,
+"strand": "PS",
+"needs": [
+"S1.PS1"
+],
+"name": {
+"en": "Waves, light and how we see",
+"fr": "Ondes, lumière et vision",
+"ht": "Onn, limyè ak kijan nou wè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S4.LS1": {
+"id": "S4.LS1",
+"grade": 4,
+"strand": "LS",
+"needs": [
+"S1.LS1",
+"S3.LS3"
+],
+"name": {
+"en": "Structures that help living things survive; senses",
+"fr": "Structures qui aident les êtres vivants à survivre ; les sens",
+"ht": "Estrikti ki ede bèt ak plant siviv; sans yo"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S6.LS1",
+"S7.BS"
+]
+},
+"S4.ES1": {
+"id": "S4.ES1",
+"grade": 4,
+"strand": "ES",
+"needs": [
+"S2.ES1"
+],
+"name": {
+"en": "Rock layers, weathering, earthquakes and volcanoes",
+"fr": "Couches rocheuses, altération, séismes et volcans",
+"ht": "Kouch wòch, ewozyon, tranblemanntè ak vòlkan"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S6.ES1"
+]
+},
+"S4.ES2": {
+"id": "S4.ES2",
+"grade": 4,
+"strand": "ES",
+"needs": [
+"S4.PS1"
+],
+"name": {
+"en": "Energy resources: renewable and non-renewable",
+"fr": "Ressources énergétiques renouvelables et non renouvelables",
+"ht": "Resous enèji ki renouvlab ak ki pa renouvlab"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S5.PS1": {
+"id": "S5.PS1",
+"grade": 5,
+"strand": "PS",
+"needs": [
+"S2.PS1"
+],
+"name": {
+"en": "Matter is made of particles; mixtures; conservation of weight",
+"fr": "La matière est faite de particules ; mélanges ; conservation de la masse",
+"ht": "Matyè fèt ak patikil; melanj; pwa a pa chanje"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S5.LS2",
+"S6.PS1",
+"S7.M2",
+"S7.M3"
+]
+},
+"S5.PS2": {
+"id": "S5.PS2",
+"grade": 5,
+"strand": "PS",
+"needs": [
+"S3.PS1"
+],
+"name": {
+"en": "Gravity pulls objects toward Earth",
+"fr": "La gravité attire les objets vers la Terre",
+"ht": "Gravite rale objè yo vin sou Latè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S5.ES2",
+"S6.PS2"
+]
+},
+"S5.LS1": {
+"id": "S5.LS1",
+"grade": 5,
+"strand": "LS",
+"needs": [
+"S2.LS1"
+],
+"name": {
+"en": "Food chains, decomposers and the cycling of matter",
+"fr": "Chaînes alimentaires, décomposeurs et cycle de la matière",
+"ht": "Chèn manje, dekonpozè ak sik matyè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.EC1"
+]
+},
+"S5.LS2": {
+"id": "S5.LS2",
+"grade": 5,
+"strand": "LS",
+"needs": [
+"S2.LS2",
+"S5.PS1"
+],
+"name": {
+"en": "Plants make food from air, water and light",
+"fr": "Les plantes fabriquent leur matière avec l’air, l’eau et la lumière",
+"ht": "Plant fè manje yo ak lè, dlo ak limyè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.C2"
+]
+},
+"S5.ES1": {
+"id": "S5.ES1",
+"grade": 5,
+"strand": "ES",
+"needs": [
+"S2.ES1",
+"S3.ES1"
+],
+"name": {
+"en": "Earth systems: land, water, air and life",
+"fr": "Les enveloppes de la Terre : sol, eau, air et vivant",
+"ht": "Sistèm Latè: tè, dlo, lè ak lavi"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S6.ES2",
+"S7.EC2"
+]
+},
+"S5.ES2": {
+"id": "S5.ES2",
+"grade": 5,
+"strand": "ES",
+"needs": [
+"S1.ES1",
+"S5.PS2"
+],
+"name": {
+"en": "Sun and stars, shadows, day and night",
+"fr": "Soleil et étoiles, ombres, jour et nuit",
+"ht": "Solèy ak zetwal, lonbraj, lajounen ak lannwit"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S6.SPACE"
+]
+},
+"S5.SP1": {
+"id": "S5.SP1",
+"grade": 5,
+"strand": "SP",
+"needs": [],
+"name": {
+"en": "Fair tests and careful measurement",
+"fr": "Expériences équitables et mesures soignées",
+"ht": "Tès jis ak mezi ki fèt ak swen"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S6.SP1",
+"S6.SP2"
+]
+},
+"S6.LS1": {
+"id": "S6.LS1",
+"grade": 6,
+"strand": "LS",
+"needs": [
+"S4.LS1"
+],
+"name": {
+"en": "Cells and microscopes (introduction)",
+"fr": "Cellules et microscope (introduction)",
+"ht": "Selil ak mikwoskòp (entwodiksyon)"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.C1",
+"S7.BS"
+]
+},
+"S6.PS1": {
+"id": "S6.PS1",
+"grade": 6,
+"strand": "PS",
+"needs": [
+"S5.PS1"
+],
+"name": {
+"en": "Particle model, states of matter and heat transfer",
+"fr": "Modèle particulaire, états de la matière et transferts thermiques",
+"ht": "Modèl patikil, eta matyè ak transfè chalè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.PE",
+"S7.M1"
+]
+},
+"S6.PS2": {
+"id": "S6.PS2",
+"grade": 6,
+"strand": "PS",
+"needs": [
+"S4.PS1",
+"S5.PS2"
+],
+"name": {
+"en": "Forces and motion (introduction)",
+"fr": "Forces et mouvement (introduction)",
+"ht": "Fòs ak mouvman (entwodiksyon)"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.PF"
+]
+},
+"S6.ES1": {
+"id": "S6.ES1",
+"grade": 6,
+"strand": "ES",
+"needs": [
+"S4.ES1"
+],
+"name": {
+"en": "Plate tectonics and the rock cycle",
+"fr": "Tectonique des plaques et cycle des roches",
+"ht": "Tektonik plak ak sik wòch"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.ES"
+]
+},
+"S6.ES2": {
+"id": "S6.ES2",
+"grade": 6,
+"strand": "ES",
+"needs": [
+"S5.ES1"
+],
+"name": {
+"en": "Atmosphere, weather and the water cycle",
+"fr": "Atmosphère, météo et cycle de l’eau",
+"ht": "Atmosfè, tan ak sik dlo"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.ES"
+]
+},
+"S6.SPACE": {
+"id": "S6.SPACE",
+"grade": 6,
+"strand": "ES",
+"needs": [
+"S5.ES2"
+],
+"name": {
+"en": "Solar system, seasons and phases of the Moon",
+"fr": "Système solaire, saisons et phases de la Lune",
+"ht": "Sistèm solè, sezon ak faz Lalin"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.ES"
+]
+},
+"S6.SP1": {
+"id": "S6.SP1",
+"grade": 6,
+"strand": "SP",
+"needs": [
+"S5.SP1"
+],
+"name": {
+"en": "Variables and hypotheses",
+"fr": "Variables et hypothèses",
+"ht": "Varyab ak ipotèz"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.SP1"
+]
+},
+"S6.SP2": {
+"id": "S6.SP2",
+"grade": 6,
+"strand": "SP",
+"needs": [
+"S5.SP1",
+"M5.DA1"
+],
+"name": {
+"en": "Tables, graphs and reading data",
+"fr": "Tableaux, graphiques et lecture de données",
+"ht": "Tablo, grafik ak li done"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.SP2"
+]
+},
+"S7.C1": {
+"id": "S7.C1",
+"grade": 7,
+"strand": "LS",
+"needs": [
+"S6.LS1"
+],
+"name": {
+"en": "Cells: structure, organelles, plant vs animal, microscopes",
+"fr": "Cellules : structure, organites, végétales et animales, microscope",
+"ht": "Selil: estrikti, òganit, plant ak bèt, mikwoskòp"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.C2",
+"S8.BIO",
+"S9.BIO2"
+]
+},
+"S7.C2": {
+"id": "S7.C2",
+"grade": 7,
+"strand": "LS",
+"needs": [
+"S5.LS2",
+"S7.C1"
+],
+"name": {
+"en": "Photosynthesis and respiration",
+"fr": "Photosynthèse et respiration",
+"ht": "Fotosentèz ak respirasyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S9.BIO1"
+]
+},
+"S7.GN": {
+"id": "S7.GN",
+"grade": 7,
+"strand": "LS",
+"needs": [
+"S3.LS2"
+],
+"name": {
+"en": "Genetics and heredity: genes, alleles, simple inheritance",
+"fr": "Génétique et hérédité : gènes, allèles, transmission simple",
+"ht": "Jenetik ak eredite: jèn, alèl, transmisyon senp"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.GEN"
+]
+},
+"S7.EC1": {
+"id": "S7.EC1",
+"grade": 7,
+"strand": "LS",
+"needs": [
+"S5.LS1"
+],
+"name": {
+"en": "Ecosystems: food webs, energy flow, interdependence",
+"fr": "Écosystèmes : réseaux alimentaires, flux d’énergie, interdépendance",
+"ht": "Ekosistèm: rezo manje, koule enèji, depandans"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S7.EC2"
+]
+},
+"S7.EC2": {
+"id": "S7.EC2",
+"grade": 7,
+"strand": "LS",
+"needs": [
+"S7.EC1",
+"S5.ES1"
+],
+"name": {
+"en": "Cycles of matter and human impact on ecosystems",
+"fr": "Cycles de la matière et impact humain sur les écosystèmes",
+"ht": "Sik matyè ak enpak moun sou ekosistèm"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.EAR",
+"S9.BIO5"
+]
+},
+"S7.EV": {
+"id": "S7.EV",
+"grade": 7,
+"strand": "LS",
+"needs": [
+"S3.LS3"
+],
+"name": {
+"en": "Variation, adaptation and natural selection",
+"fr": "Variation, adaptation et sélection naturelle",
+"ht": "Varyasyon, adaptasyon ak seleksyon natirèl"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.EVO"
+]
+},
+"S7.BS": {
+"id": "S7.BS",
+"grade": 7,
+"strand": "LS",
+"needs": [
+"S6.LS1",
+"S4.LS1"
+],
+"name": {
+"en": "Human body systems and how they work together",
+"fr": "Les systèmes du corps humain et leur coopération",
+"ht": "Sistèm kò moun ak kijan yo travay ansanm"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.BIO"
+]
+},
+"S7.PF": {
+"id": "S7.PF",
+"grade": 7,
+"strand": "PS",
+"needs": [
+"S6.PS2"
+],
+"name": {
+"en": "Forces and motion: speed, balanced/unbalanced forces",
+"fr": "Forces et mouvement : vitesse, forces équilibrées ou non",
+"ht": "Fòs ak mouvman: vitès, fòs ki ekilibre oswa non"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.FOR"
+]
+},
+"S7.PE": {
+"id": "S7.PE",
+"grade": 7,
+"strand": "PS",
+"needs": [
+"S4.PS1",
+"S6.PS1"
+],
+"name": {
+"en": "Energy: stores, transfers, conservation",
+"fr": "Énergie : réservoirs, transferts, conservation",
+"ht": "Enèji: rezèv, transfè, konsèvasyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.ENE",
+"S8.WAV",
+"S8.ELE"
+]
+},
+"S7.M1": {
+"id": "S7.M1",
+"grade": 7,
+"strand": "PS",
+"needs": [
+"S6.PS1"
+],
+"name": {
+"en": "Particle model: states of matter, changes of state",
+"fr": "Modèle particulaire : états et changements d’état",
+"ht": "Modèl patikil: eta matyè ak chanjman eta"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.MAT",
+"S11.PH4"
+]
+},
+"S7.M2": {
+"id": "S7.M2",
+"grade": 7,
+"strand": "PS",
+"needs": [
+"S5.PS1"
+],
+"name": {
+"en": "Elements, compounds, mixtures and separation",
+"fr": "Éléments, composés, mélanges et séparation",
+"ht": "Eleman, konpoze, melanj ak separasyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.MAT"
+]
+},
+"S7.M3": {
+"id": "S7.M3",
+"grade": 7,
+"strand": "PS",
+"needs": [
+"S5.PS1"
+],
+"name": {
+"en": "Physical vs chemical change; conservation of mass",
+"fr": "Transformations physiques et chimiques ; conservation de la masse",
+"ht": "Chanjman fizik ak chimik; konsèvasyon mas"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.MAT",
+"S8.RXN"
+]
+},
+"S7.ES": {
+"id": "S7.ES",
+"grade": 7,
+"strand": "ES",
+"needs": [
+"S6.ES1",
+"S6.ES2"
+],
+"name": {
+"en": "Earth systems: rock cycle, plate tectonics, water cycle, atmosphere",
+"fr": "Systèmes terrestres : roches, tectonique, cycle de l’eau, atmosphère",
+"ht": "Sistèm Latè: sik wòch, tektonik, sik dlo, atmosfè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.EAR"
+]
+},
+"S7.SP1": {
+"id": "S7.SP1",
+"grade": 7,
+"strand": "SP",
+"needs": [
+"S6.SP1"
+],
+"name": {
+"en": "Experiment design: variables, fair tests, hypotheses",
+"fr": "Concevoir une expérience : variables, tests équitables, hypothèses",
+"ht": "Fè plan yon eksperyans: varyab, tès jis, ipotèz"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.INQ"
+]
+},
+"S7.SP2": {
+"id": "S7.SP2",
+"grade": 7,
+"strand": "SP",
+"needs": [
+"S6.SP2"
+],
+"name": {
+"en": "Data analysis: tables, graphs, patterns, conclusions",
+"fr": "Analyse de données : tableaux, graphiques, tendances, conclusions",
+"ht": "Analiz done: tablo, grafik, modèl, konklizyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S8.INQ"
+]
+},
+"S8.INQ": {
+"id": "S8.INQ",
+"grade": 8,
+"strand": "SP",
+"needs": [
+"S7.SP1",
+"S7.SP2"
+],
+"name": {
+"en": "Full investigations: hypothesis, controls, uncertainty, evaluation",
+"fr": "Investigations complètes : hypothèse, témoins, incertitude, évaluation",
+"ht": "Envestigasyon konplè: ipotèz, kontwòl, ensètitid, evalyasyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S9.INQ",
+"S10.INQ"
+]
+},
+"S8.MAT": {
+"id": "S8.MAT",
+"grade": 8,
+"strand": "PS",
+"needs": [
+"S7.M1",
+"S7.M2",
+"S7.M3"
+],
+"name": {
+"en": "Atoms, periodic table, bonding basics, chemical equations (word/symbol)",
+"fr": "Atomes, tableau périodique, liaisons, équations de réaction",
+"ht": "Atòm, tablo peryodik, lyezon, ekwasyon chimik"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S9.BIO1",
+"S10.CH1"
+]
+},
+"S8.RXN": {
+"id": "S8.RXN",
+"grade": 8,
+"strand": "PS",
+"needs": [
+"S7.M3"
+],
+"name": {
+"en": "Reactions: acids and bases, rates, conservation of mass",
+"fr": "Réactions : acides et bases, vitesses, conservation de la masse",
+"ht": "Reyaksyon: asid ak baz, vitès, konsèvasyon mas"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S10.CH4",
+"S10.CH5"
+]
+},
+"S8.FOR": {
+"id": "S8.FOR",
+"grade": 8,
+"strand": "PS",
+"needs": [
+"S7.PF"
+],
+"name": {
+"en": "Forces, pressure, moments; Newton's laws",
+"fr": "Forces, pression, moments ; lois de Newton",
+"ht": "Fòs, presyon, moman; lwa Newton"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S11.PH1",
+"S11.PH2"
+]
+},
+"S8.ENE": {
+"id": "S8.ENE",
+"grade": 8,
+"strand": "PS",
+"needs": [
+"S7.PE"
+],
+"name": {
+"en": "Energy calculations, efficiency, power",
+"fr": "Calculs d’énergie, rendement, puissance",
+"ht": "Kalkil enèji, efikasite, pisans"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S11.PH3",
+"S11.PH4"
+]
+},
+"S8.WAV": {
+"id": "S8.WAV",
+"grade": 8,
+"strand": "PS",
+"needs": [
+"S7.PE"
+],
+"name": {
+"en": "Waves: sound and light",
+"fr": "Ondes : son et lumière",
+"ht": "Onn: son ak limyè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S11.PH5"
+]
+},
+"S8.ELE": {
+"id": "S8.ELE",
+"grade": 8,
+"strand": "PS",
+"needs": [
+"S7.PE"
+],
+"name": {
+"en": "Electricity: circuits, current, voltage, resistance (Ohm's law)",
+"fr": "Électricité : circuits, intensité, tension, résistance (loi d’Ohm)",
+"ht": "Elektrisite: sikui, kouran, vòltaj, rezistans (lwa Ohm)"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S11.PH6"
+]
+},
+"S8.GEN": {
+"id": "S8.GEN",
+"grade": 8,
+"strand": "LS",
+"needs": [
+"S7.GN"
+],
+"name": {
+"en": "Genetics: DNA, mutation, inheritance patterns",
+"fr": "Génétique : ADN, mutations, modes de transmission",
+"ht": "Jenetik: ADN, mitasyon, modèl eritaj"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S9.BIO3"
+]
+},
+"S8.EVO": {
+"id": "S8.EVO",
+"grade": 8,
+"strand": "LS",
+"needs": [
+"S7.EV"
+],
+"name": {
+"en": "Evolution evidence and natural selection",
+"fr": "Preuves de l’évolution et sélection naturelle",
+"ht": "Prèv evolisyon ak seleksyon natirèl"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S9.BIO4"
+]
+},
+"S8.BIO": {
+"id": "S8.BIO",
+"grade": 8,
+"strand": "LS",
+"needs": [
+"S7.BS",
+"S7.C1"
+],
+"name": {
+"en": "Body systems, health, disease and immunity",
+"fr": "Systèmes du corps, santé, maladies et immunité",
+"ht": "Sistèm kò, lasante, maladi ak iminite"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S9.BIO6"
+]
+},
+"S8.EAR": {
+"id": "S8.EAR",
+"grade": 8,
+"strand": "ES",
+"needs": [
+"S7.ES",
+"S7.EC2"
+],
+"name": {
+"en": "Earth and climate science: climate change evidence, resources",
+"fr": "Climat : preuves du changement climatique, ressources",
+"ht": "Syans Latè ak klima: prèv chanjman klima, resous"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.ENV"
+]
+},
+"S9.BIO1": {
+"id": "S9.BIO1",
+"grade": 9,
+"strand": "LS",
+"needs": [
+"S8.MAT",
+"S7.C2"
+],
+"name": {
+"en": "Biochemistry: molecules of life and enzymes",
+"fr": "Biochimie : molécules du vivant et enzymes",
+"ht": "Byochimi: molekil lavi ak anzim"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S9.BIO2": {
+"id": "S9.BIO2",
+"grade": 9,
+"strand": "LS",
+"needs": [
+"S7.C1"
+],
+"name": {
+"en": "Cell biology: membranes, transport, mitosis and meiosis",
+"fr": "Biologie cellulaire : membranes, échanges, mitose et méiose",
+"ht": "Byoloji selil: manbràn, transpò, mitoz ak meyoz"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S9.BIO3"
+]
+},
+"S9.BIO3": {
+"id": "S9.BIO3",
+"grade": 9,
+"strand": "LS",
+"needs": [
+"S8.GEN",
+"S9.BIO2"
+],
+"name": {
+"en": "Molecular genetics: DNA, protein synthesis, inheritance",
+"fr": "Génétique moléculaire : ADN, synthèse des protéines, hérédité",
+"ht": "Jenetik molekilè: ADN, fabrikasyon pwoteyin, eritaj"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.BIO7"
+]
+},
+"S9.BIO4": {
+"id": "S9.BIO4",
+"grade": 9,
+"strand": "LS",
+"needs": [
+"S8.EVO"
+],
+"name": {
+"en": "Evolution and classification",
+"fr": "Évolution et classification",
+"ht": "Evolisyon ak klasifikasyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S9.BIO5": {
+"id": "S9.BIO5",
+"grade": 9,
+"strand": "LS",
+"needs": [
+"S7.EC2"
+],
+"name": {
+"en": "Ecology: populations, cycles and conservation",
+"fr": "Écologie : populations, cycles et conservation",
+"ht": "Ekoloji: popilasyon, sik ak konsèvasyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.ENV"
+]
+},
+"S9.BIO6": {
+"id": "S9.BIO6",
+"grade": 9,
+"strand": "LS",
+"needs": [
+"S8.BIO"
+],
+"name": {
+"en": "Human physiology",
+"fr": "Physiologie humaine",
+"ht": "Fizyoloji moun"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.BIO7"
+]
+},
+"S9.INQ": {
+"id": "S9.INQ",
+"grade": 9,
+"strand": "SP",
+"needs": [
+"S8.INQ",
+"M9.S1"
+],
+"name": {
+"en": "Biology investigations with statistics",
+"fr": "Investigations en biologie avec statistiques",
+"ht": "Envestigasyon byoloji ak estatistik"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.RES"
+]
+},
+"S10.CH1": {
+"id": "S10.CH1",
+"grade": 10,
+"strand": "PS",
+"needs": [
+"S8.MAT"
+],
+"name": {
+"en": "Atomic structure and electron configuration",
+"fr": "Structure de l’atome et configuration électronique",
+"ht": "Estrikti atòm ak konfigirasyon elektwon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S10.CH2",
+"S10.CH3",
+"S12.PH8"
+]
+},
+"S10.CH2": {
+"id": "S10.CH2",
+"grade": 10,
+"strand": "PS",
+"needs": [
+"S10.CH1"
+],
+"name": {
+"en": "Bonding and structure",
+"fr": "Liaisons et structure",
+"ht": "Lyezon ak estrikti"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S10.CH6"
+]
+},
+"S10.CH3": {
+"id": "S10.CH3",
+"grade": 10,
+"strand": "PS",
+"needs": [
+"S10.CH1",
+"M9.A1"
+],
+"name": {
+"en": "The mole and stoichiometry",
+"fr": "La mole et la stœchiométrie",
+"ht": "Mòl la ak estekyometri"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S10.CH4",
+"S10.CH5"
+]
+},
+"S10.CH4": {
+"id": "S10.CH4",
+"grade": 10,
+"strand": "PS",
+"needs": [
+"S8.RXN",
+"S10.CH3"
+],
+"name": {
+"en": "Energetics, reaction rates and equilibrium",
+"fr": "Énergétique, vitesse de réaction et équilibre",
+"ht": "Enèjetik, vitès reyaksyon ak ekilib"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.CH7"
+]
+},
+"S10.CH5": {
+"id": "S10.CH5",
+"grade": 10,
+"strand": "PS",
+"needs": [
+"S8.RXN",
+"S10.CH3"
+],
+"name": {
+"en": "Acids, bases and redox",
+"fr": "Acides, bases et oxydoréduction",
+"ht": "Asid, baz ak oksidorediksyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.CH7"
+]
+},
+"S10.CH6": {
+"id": "S10.CH6",
+"grade": 10,
+"strand": "PS",
+"needs": [
+"S10.CH2"
+],
+"name": {
+"en": "Organic chemistry",
+"fr": "Chimie organique",
+"ht": "Chimi òganik"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S10.INQ": {
+"id": "S10.INQ",
+"grade": 10,
+"strand": "SP",
+"needs": [
+"S8.INQ"
+],
+"name": {
+"en": "Lab technique, safety and measurement uncertainty",
+"fr": "Techniques de laboratoire, sécurité et incertitude de mesure",
+"ht": "Teknik laboratwa, sekirite ak ensètitid mezi"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S11.INQ"
+]
+},
+"S11.PH1": {
+"id": "S11.PH1",
+"grade": 11,
+"strand": "PS",
+"needs": [
+"S8.FOR",
+"M9.A7"
+],
+"name": {
+"en": "Kinematics: motion graphs and equations",
+"fr": "Cinématique : graphiques et équations du mouvement",
+"ht": "Sinematik: grafik ak ekwasyon mouvman"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S11.PH2"
+]
+},
+"S11.PH2": {
+"id": "S11.PH2",
+"grade": 11,
+"strand": "PS",
+"needs": [
+"S8.FOR",
+"S11.PH1"
+],
+"name": {
+"en": "Newton’s laws and momentum",
+"fr": "Lois de Newton et quantité de mouvement",
+"ht": "Lwa Newton ak kantite mouvman"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S11.PH3",
+"S11.PH7"
+]
+},
+"S11.PH3": {
+"id": "S11.PH3",
+"grade": 11,
+"strand": "PS",
+"needs": [
+"S8.ENE",
+"S11.PH2"
+],
+"name": {
+"en": "Work, energy and power",
+"fr": "Travail, énergie et puissance",
+"ht": "Travay, enèji ak pisans"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S11.PH4": {
+"id": "S11.PH4",
+"grade": 11,
+"strand": "PS",
+"needs": [
+"S7.M1",
+"S8.ENE"
+],
+"name": {
+"en": "Thermal physics and the gas laws",
+"fr": "Physique thermique et lois des gaz",
+"ht": "Fizik tèmik ak lwa gaz yo"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S11.PH5": {
+"id": "S11.PH5",
+"grade": 11,
+"strand": "PS",
+"needs": [
+"S8.WAV",
+"M11.T1"
+],
+"name": {
+"en": "Waves and optics",
+"fr": "Ondes et optique",
+"ht": "Onn ak optik"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S11.PH6": {
+"id": "S11.PH6",
+"grade": 11,
+"strand": "PS",
+"needs": [
+"S8.ELE"
+],
+"name": {
+"en": "Electricity and magnetism",
+"fr": "Électricité et magnétisme",
+"ht": "Elektrisite ak mayetis"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.PH8"
+]
+},
+"S11.PH7": {
+"id": "S11.PH7",
+"grade": 11,
+"strand": "PS",
+"needs": [
+"S11.PH2"
+],
+"name": {
+"en": "Circular motion and gravitation",
+"fr": "Mouvement circulaire et gravitation",
+"ht": "Mouvman sikilè ak gravitasyon"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.ES"
+]
+},
+"S11.INQ": {
+"id": "S11.INQ",
+"grade": 11,
+"strand": "SP",
+"needs": [
+"S10.INQ"
+],
+"name": {
+"en": "Physics investigations and error analysis",
+"fr": "Investigations en physique et analyse des erreurs",
+"ht": "Envestigasyon fizik ak analiz erè"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": [
+"S12.RES"
+]
+},
+"S12.PH8": {
+"id": "S12.PH8",
+"grade": 12,
+"strand": "PS",
+"needs": [
+"S10.CH1",
+"S11.PH6"
+],
+"name": {
+"en": "Nuclear and modern physics",
+"fr": "Physique nucléaire et moderne",
+"ht": "Fizik nikleyè ak modèn"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S12.CH7": {
+"id": "S12.CH7",
+"grade": 12,
+"strand": "PS",
+"needs": [
+"S10.CH4",
+"S10.CH5"
+],
+"name": {
+"en": "Advanced chemistry: equilibrium constants and electrochemistry",
+"fr": "Chimie avancée : constantes d’équilibre et électrochimie",
+"ht": "Chimi avanse: konstan ekilib ak elektwochimi"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S12.BIO7": {
+"id": "S12.BIO7",
+"grade": 12,
+"strand": "LS",
+"needs": [
+"S9.BIO3",
+"S9.BIO6"
+],
+"name": {
+"en": "Advanced biology: immunology, neurobiology, biotechnology",
+"fr": "Biologie avancée : immunologie, neurobiologie, biotechnologies",
+"ht": "Byoloji avanse: iminoloji, newobyoloji, byoteknoloji"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S12.ENV": {
+"id": "S12.ENV",
+"grade": 12,
+"strand": "ES",
+"needs": [
+"S9.BIO5",
+"S8.EAR"
+],
+"name": {
+"en": "Environmental systems and societies",
+"fr": "Systèmes environnementaux et sociétés",
+"ht": "Sistèm anviwònman ak sosyete"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S12.ES": {
+"id": "S12.ES",
+"grade": 12,
+"strand": "ES",
+"needs": [
+"S11.PH7",
+"S6.SPACE"
+],
+"name": {
+"en": "Astronomy and cosmology",
+"fr": "Astronomie et cosmologie",
+"ht": "Astwonomi ak kosmoloji"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"S12.RES": {
+"id": "S12.RES",
+"grade": 12,
+"strand": "SP",
+"needs": [
+"S11.INQ",
+"S9.INQ"
+],
+"name": {
+"en": "Independent scientific research project",
+"fr": "Projet de recherche scientifique personnel",
+"ht": "Pwojè rechèch syantifik endepandan"
+},
+"aliases": [],
+"subject": "science",
+"leadsTo": []
+},
+"WK.1": {
+"id": "WK.1",
+"grade": 0,
+"strand": "H",
+"needs": [],
+"name": {
+"en": "Me, my family and my community",
+"fr": "Moi, ma famille et ma communauté",
+"ht": "Mwen, fanmi m ak kominote m"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W1.1"
+]
+},
+"WK.2": {
+"id": "WK.2",
+"grade": 0,
+"strand": "C",
+"needs": [],
+"name": {
+"en": "Rules and why we have them",
+"fr": "Les règles et pourquoi elles existent",
+"ht": "Règ yo ak poukisa yo egziste"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W1.3"
+]
+},
+"WK.3": {
+"id": "WK.3",
+"grade": 0,
+"strand": "G",
+"needs": [],
+"name": {
+"en": "Maps and globes: land and water",
+"fr": "Cartes et globes : terres et mers",
+"ht": "Kat ak glòb: tè ak dlo"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W1.2"
+]
+},
+"WK.4": {
+"id": "WK.4",
+"grade": 0,
+"strand": "HS",
+"needs": [],
+"name": {
+"en": "Then and now: past and present",
+"fr": "Autrefois et aujourd’hui",
+"ht": "Lontan ak kounye a"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W1.5",
+"W2.3"
+]
+},
+"WK.5": {
+"id": "WK.5",
+"grade": 0,
+"strand": "E",
+"needs": [],
+"name": {
+"en": "Needs and wants",
+"fr": "Besoins et envies",
+"ht": "Bezwen ak anvi"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W1.4"
+]
+},
+"W1.1": {
+"id": "W1.1",
+"grade": 1,
+"strand": "H",
+"needs": [
+"WK.1"
+],
+"name": {
+"en": "Family traditions around the world",
+"fr": "Traditions familiales dans le monde",
+"ht": "Tradisyon fanmi toupatou sou latè"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W2.1"
+]
+},
+"W1.2": {
+"id": "W1.2",
+"grade": 1,
+"strand": "G",
+"needs": [
+"WK.3"
+],
+"name": {
+"en": "Map basics: directions and symbols",
+"fr": "Bases de la carte : directions et symboles",
+"ht": "Baz kat: direksyon ak senbòl"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W2.2"
+]
+},
+"W1.3": {
+"id": "W1.3",
+"grade": 1,
+"strand": "C",
+"needs": [
+"WK.2"
+],
+"name": {
+"en": "Good citizens: helping, rules and voting",
+"fr": "Le bon citoyen : entraide, règles et vote",
+"ht": "Bon sitwayen: ede, règ ak vòt"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W3.3"
+]
+},
+"W1.4": {
+"id": "W1.4",
+"grade": 1,
+"strand": "E",
+"needs": [
+"WK.5"
+],
+"name": {
+"en": "Goods and services",
+"fr": "Biens et services",
+"ht": "Byen ak sèvis"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W2.4"
+]
+},
+"W1.5": {
+"id": "W1.5",
+"grade": 1,
+"strand": "H",
+"needs": [
+"WK.4"
+],
+"name": {
+"en": "Symbols and holidays of Haiti and the United States",
+"fr": "Symboles et fêtes d’Haïti et des États-Unis",
+"ht": "Senbòl ak fèt Ayiti ak Etazini"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W2.5"
+]
+},
+"W2.1": {
+"id": "W2.1",
+"grade": 2,
+"strand": "G",
+"needs": [
+"W1.1"
+],
+"name": {
+"en": "Communities: city, suburb and countryside",
+"fr": "Communautés : ville, banlieue et campagne",
+"ht": "Kominote: lavil, banlye ak andeyò"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W3.1"
+]
+},
+"W2.2": {
+"id": "W2.2",
+"grade": 2,
+"strand": "G",
+"needs": [
+"W1.2"
+],
+"name": {
+"en": "Continents and oceans",
+"fr": "Continents et océans",
+"ht": "Kontinan ak oseyan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W3.2"
+]
+},
+"W2.3": {
+"id": "W2.3",
+"grade": 2,
+"strand": "HS",
+"needs": [
+"WK.4"
+],
+"name": {
+"en": "Timelines and change over time",
+"fr": "Frises chronologiques et évolution dans le temps",
+"ht": "Liy tan ak chanjman ak tan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W3.1",
+"W3.5",
+"W4.4",
+"W6.5"
+]
+},
+"W2.4": {
+"id": "W2.4",
+"grade": 2,
+"strand": "E",
+"needs": [
+"W1.4"
+],
+"name": {
+"en": "Producers, consumers and trade",
+"fr": "Producteurs, consommateurs et échanges",
+"ht": "Pwodiktè, konsomatè ak komès"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W3.4"
+]
+},
+"W2.5": {
+"id": "W2.5",
+"grade": 2,
+"strand": "H",
+"needs": [
+"W1.5"
+],
+"name": {
+"en": "People who made a difference, in Haiti and the world",
+"fr": "Des personnes qui ont changé les choses, en Haïti et dans le monde",
+"ht": "Moun ki te fè yon diferans, an Ayiti ak nan mond lan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W3.1": {
+"id": "W3.1",
+"grade": 3,
+"strand": "H",
+"needs": [
+"W2.3",
+"W2.1"
+],
+"name": {
+"en": "Local history: Georgia and the regions of Haiti",
+"fr": "Histoire locale : la Géorgie et les départements d’Haïti",
+"ht": "Istwa lokal: Jòji ak depatman Ayiti yo"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W4.1",
+"W4.2"
+]
+},
+"W3.2": {
+"id": "W3.2",
+"grade": 3,
+"strand": "G",
+"needs": [
+"W2.2"
+],
+"name": {
+"en": "Landforms, climate and natural resources",
+"fr": "Reliefs, climats et ressources naturelles",
+"ht": "Fòm tè, klima ak resous natirèl"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W4.3"
+]
+},
+"W3.3": {
+"id": "W3.3",
+"grade": 3,
+"strand": "C",
+"needs": [
+"W1.3"
+],
+"name": {
+"en": "Local, state and national government",
+"fr": "Gouvernement local, de l’État et national",
+"ht": "Gouvènman lokal, eta ak nasyonal"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W5.5"
+]
+},
+"W3.4": {
+"id": "W3.4",
+"grade": 3,
+"strand": "E",
+"needs": [
+"W2.4"
+],
+"name": {
+"en": "Scarcity, choices and money",
+"fr": "Rareté, choix et monnaie",
+"ht": "Rate, chwa ak lajan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W4.5"
+]
+},
+"W3.5": {
+"id": "W3.5",
+"grade": 3,
+"strand": "H",
+"needs": [
+"W2.3"
+],
+"name": {
+"en": "Indigenous peoples of the Americas: Taíno, Cherokee, Muscogee (Creek)",
+"fr": "Peuples autochtones des Amériques : Taïnos, Cherokees, Muscogees (Creeks)",
+"ht": "Pèp endijèn Amerik yo: Tayino, Cherokee, Muscogee (Creek)"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W4.1",
+"W4.2",
+"W7.H5"
+]
+},
+"W4.1": {
+"id": "W4.1",
+"grade": 4,
+"strand": "H",
+"needs": [
+"W3.5",
+"W3.1"
+],
+"name": {
+"en": "US history: colonies to the American Revolution",
+"fr": "Histoire des États-Unis : des colonies à la Révolution américaine",
+"ht": "Istwa Etazini: koloni rive Revolisyon ameriken an"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W5.1"
+]
+},
+"W4.2": {
+"id": "W4.2",
+"grade": 4,
+"strand": "H",
+"needs": [
+"W3.1",
+"W3.5"
+],
+"name": {
+"en": "Saint-Domingue, slavery and the Haitian Revolution (1791–1804)",
+"fr": "Saint-Domingue, l’esclavage et la Révolution haïtienne (1791–1804)",
+"ht": "Sendomeng, esklavaj ak Revolisyon ayisyen an (1791–1804)"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W5.2",
+"W5.3"
+]
+},
+"W4.3": {
+"id": "W4.3",
+"grade": 4,
+"strand": "G",
+"needs": [
+"W3.2"
+],
+"name": {
+"en": "Regions of the United States and the Caribbean",
+"fr": "Régions des États-Unis et des Caraïbes",
+"ht": "Rejyon Etazini ak Karayib la"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W5.4"
+]
+},
+"W4.4": {
+"id": "W4.4",
+"grade": 4,
+"strand": "HS",
+"needs": [
+"W2.3"
+],
+"name": {
+"en": "Using primary sources",
+"fr": "Utiliser des sources primaires",
+"ht": "Sèvi ak sous primè"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W6.1",
+"W6.5"
+]
+},
+"W4.5": {
+"id": "W4.5",
+"grade": 4,
+"strand": "E",
+"needs": [
+"W3.4"
+],
+"name": {
+"en": "Trade, markets and starting a small business",
+"fr": "Échanges, marchés et créer une petite entreprise",
+"ht": "Komès, mache ak lanse yon ti biznis"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W6.3"
+]
+},
+"W5.1": {
+"id": "W5.1",
+"grade": 5,
+"strand": "H",
+"needs": [
+"W4.1"
+],
+"name": {
+"en": "US history: the Constitution to the Civil War and Reconstruction",
+"fr": "Histoire des États-Unis : de la Constitution à la guerre de Sécession et à la Reconstruction",
+"ht": "Istwa Etazini: Konstitisyon rive Lagè Sivil ak Rekonstriksyon"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W10.US1"
+]
+},
+"W5.2": {
+"id": "W5.2",
+"grade": 5,
+"strand": "H",
+"needs": [
+"W4.2"
+],
+"name": {
+"en": "Haiti after independence: 1804–1915",
+"fr": "Haïti après l’indépendance : 1804–1915",
+"ht": "Ayiti apre endepandans: 1804–1915"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W9.HAI"
+]
+},
+"W5.3": {
+"id": "W5.3",
+"grade": 5,
+"strand": "H",
+"needs": [
+"W4.2"
+],
+"name": {
+"en": "Independence movements in Latin America and the Caribbean",
+"fr": "Indépendances en Amérique latine et dans les Caraïbes",
+"ht": "Mouvman endepandans an Amerik Latin ak Karayib la"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W5.4": {
+"id": "W5.4",
+"grade": 5,
+"strand": "G",
+"needs": [
+"W4.3",
+"M5.G1"
+],
+"name": {
+"en": "Latitude, longitude and map scale (introduction)",
+"fr": "Latitude, longitude et échelle (introduction)",
+"ht": "Latitid, lonjitid ak echèl kat (entwodiksyon)"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W6.2",
+"W7.G1"
+]
+},
+"W5.5": {
+"id": "W5.5",
+"grade": 5,
+"strand": "C",
+"needs": [
+"W3.3"
+],
+"name": {
+"en": "Rights, responsibilities and constitutions",
+"fr": "Droits, devoirs et constitutions",
+"ht": "Dwa, responsablite ak konstitisyon"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W6.4"
+]
+},
+"W6.1": {
+"id": "W6.1",
+"grade": 6,
+"strand": "H",
+"needs": [
+"W4.4"
+],
+"name": {
+"en": "Prehistory and the beginnings of farming and cities",
+"fr": "Préhistoire, débuts de l’agriculture et des villes",
+"ht": "Preyistwa ak kòmansman agrikilti ak vil"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W6.6",
+"W7.H1",
+"W7.H2",
+"W7.H3",
+"W7.H4",
+"W7.H5"
+]
+},
+"W6.2": {
+"id": "W6.2",
+"grade": 6,
+"strand": "G",
+"needs": [
+"W5.4"
+],
+"name": {
+"en": "World regions and cultures",
+"fr": "Régions et cultures du monde",
+"ht": "Rejyon ak kilti nan mond lan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W7.G2",
+"W7.G3",
+"W7.H7"
+]
+},
+"W6.3": {
+"id": "W6.3",
+"grade": 6,
+"strand": "E",
+"needs": [
+"W4.5"
+],
+"name": {
+"en": "Markets, supply and demand (introduction)",
+"fr": "Marchés, offre et demande (introduction)",
+"ht": "Mache, òf ak demann (entwodiksyon)"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W7.C2"
+]
+},
+"W6.4": {
+"id": "W6.4",
+"grade": 6,
+"strand": "C",
+"needs": [
+"W5.5"
+],
+"name": {
+"en": "Forms of government (introduction)",
+"fr": "Formes de gouvernement (introduction)",
+"ht": "Fòm gouvènman (entwodiksyon)"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W7.C1"
+]
+},
+"W6.5": {
+"id": "W6.5",
+"grade": 6,
+"strand": "HS",
+"needs": [
+"W4.4",
+"W2.3"
+],
+"name": {
+"en": "Chronology, sources and cause–consequence",
+"fr": "Chronologie, sources et causes–conséquences",
+"ht": "Kwonoloji, sous ak kòz–konsekans"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W7.HS"
+]
+},
+"W6.6": {
+"id": "W6.6",
+"grade": 6,
+"strand": "H",
+"needs": [
+"W6.1"
+],
+"name": {
+"en": "World religions and belief systems",
+"fr": "Religions et croyances du monde",
+"ht": "Relijyon ak kwayans nan mond lan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W7.H3",
+"W7.H6"
+]
+},
+"W7.G1": {
+"id": "W7.G1",
+"grade": 7,
+"strand": "G",
+"needs": [
+"W5.4"
+],
+"name": {
+"en": "Map skills: latitude/longitude, scale, projections",
+"fr": "Lecture de cartes : latitude, longitude, échelle, projections",
+"ht": "Konpetans kat: latitid/lonjitid, echèl, pwojeksyon"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W7.G2": {
+"id": "W7.G2",
+"grade": 7,
+"strand": "G",
+"needs": [
+"W6.2"
+],
+"name": {
+"en": "Physical geography and climate zones of every continent",
+"fr": "Géographie physique et zones climatiques de chaque continent",
+"ht": "Jewografi fizik ak zòn klima chak kontinan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.NOW"
+]
+},
+"W7.G3": {
+"id": "W7.G3",
+"grade": 7,
+"strand": "G",
+"needs": [
+"W6.2"
+],
+"name": {
+"en": "Human geography: population, migration, cities",
+"fr": "Géographie humaine : population, migrations, villes",
+"ht": "Jewografi moun: popilasyon, migrasyon, vil"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.NOW"
+]
+},
+"W7.H1": {
+"id": "W7.H1",
+"grade": 7,
+"strand": "H",
+"needs": [
+"W6.1"
+],
+"name": {
+"en": "Early river civilisations: Mesopotamia, Egypt, Indus, China",
+"fr": "Premières civilisations des fleuves : Mésopotamie, Égypte, Indus, Chine",
+"ht": "Premye sivilizasyon bò rivyè: Mezopotami, Ejip, Endis, Lachin"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W7.H2": {
+"id": "W7.H2",
+"grade": 7,
+"strand": "H",
+"needs": [
+"W6.1"
+],
+"name": {
+"en": "Africa to 1500: Kush, Aksum, Ghana, Mali, Songhai, Great Zimbabwe, Swahili coast",
+"fr": "L’Afrique jusqu’en 1500 : Koush, Aksoum, Ghana, Mali, Songhaï, Grand Zimbabwe, côte swahilie",
+"ht": "Afrik jiska 1500: Kouch, Aksoum, Gana, Mali, Songay, Gran Zimbabwe, kòt Swayili"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.EXC"
+]
+},
+"W7.H3": {
+"id": "W7.H3",
+"grade": 7,
+"strand": "H",
+"needs": [
+"W6.1",
+"W6.6"
+],
+"name": {
+"en": "Asia to 1500: Maurya/Gupta India, Chinese dynasties, Silk Roads",
+"fr": "L’Asie jusqu’en 1500 : Inde Maurya/Gupta, dynasties chinoises, routes de la soie",
+"ht": "Azi jiska 1500: End Maurya/Gupta, dinasti chinwa, Wout Swa"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W7.H4": {
+"id": "W7.H4",
+"grade": 7,
+"strand": "H",
+"needs": [
+"W6.1"
+],
+"name": {
+"en": "Europe to 1500: Greece, Rome, medieval Europe",
+"fr": "L’Europe jusqu’en 1500 : Grèce, Rome, Moyen Âge",
+"ht": "Ewòp jiska 1500: Lagrès, Wòm, Mwayennaj"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W7.H5": {
+"id": "W7.H5",
+"grade": 7,
+"strand": "H",
+"needs": [
+"W3.5",
+"W6.1"
+],
+"name": {
+"en": "Americas to 1500: Olmec, Maya, Aztec, Inca, Taíno",
+"fr": "Les Amériques jusqu’en 1500 : Olmèques, Mayas, Aztèques, Incas, Taïnos",
+"ht": "Amerik yo jiska 1500: Olmèk, Maya, Aztèk, Enka, Tayino"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.EXC"
+]
+},
+"W7.H6": {
+"id": "W7.H6",
+"grade": 7,
+"strand": "H",
+"needs": [
+"W6.6"
+],
+"name": {
+"en": "Islamic world and trade networks: trans-Saharan, Indian Ocean",
+"fr": "Le monde islamique et les réseaux d’échanges : transsaharien, océan Indien",
+"ht": "Mond izlamik ak rezo komès: travès Sahara, Oseyan Endyen"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.EXC"
+]
+},
+"W7.H7": {
+"id": "W7.H7",
+"grade": 7,
+"strand": "H",
+"needs": [
+"W6.2"
+],
+"name": {
+"en": "Oceania and the Pacific: Polynesian navigation and settlement",
+"fr": "Océanie et Pacifique : navigation et peuplement polynésiens",
+"ht": "Oseyani ak Pasifik: navigasyon ak etablisman polinezyen"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W7.C1": {
+"id": "W7.C1",
+"grade": 7,
+"strand": "C",
+"needs": [
+"W6.4"
+],
+"name": {
+"en": "Government types, rights and citizenship",
+"fr": "Types de gouvernement, droits et citoyenneté",
+"ht": "Kalite gouvènman, dwa ak sitwayènte"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.REV",
+"W8.CIV"
+]
+},
+"W7.C2": {
+"id": "W7.C2",
+"grade": 7,
+"strand": "E",
+"needs": [
+"W6.3"
+],
+"name": {
+"en": "Economics: scarcity, trade, specialisation, money",
+"fr": "Économie : rareté, échanges, spécialisation, monnaie",
+"ht": "Ekonomi: rate, komès, espesyalizasyon, lajan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.IND",
+"W8.ECO"
+]
+},
+"W7.HS": {
+"id": "W7.HS",
+"grade": 7,
+"strand": "HS",
+"needs": [
+"W6.5"
+],
+"name": {
+"en": "Historical thinking: sources, chronology, cause and consequence",
+"fr": "Pensée historique : sources, chronologie, causes et conséquences",
+"ht": "Panse istorik: sous, kwonoloji, kòz ak konsekans"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.REV",
+"W8.C20",
+"W8.MED",
+"W8.HS"
+]
+},
+"W8.EXC": {
+"id": "W8.EXC",
+"grade": 8,
+"strand": "H",
+"needs": [
+"W7.H2",
+"W7.H5",
+"W7.H6"
+],
+"name": {
+"en": "Encounters 1450–1750: exploration, Columbian exchange, Atlantic slave trade",
+"fr": "Rencontres 1450–1750 : explorations, échange colombien, traite atlantique",
+"ht": "Rankont 1450–1750: eksplorasyon, echanj kolonbyen, trèt atlantik"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W8.IND",
+"W9.WH1"
+]
+},
+"W8.REV": {
+"id": "W8.REV",
+"grade": 8,
+"strand": "H",
+"needs": [
+"W7.C1",
+"W7.HS"
+],
+"name": {
+"en": "Age of revolutions: American, French, Haitian, Latin American",
+"fr": "L’âge des révolutions : américaine, française, haïtienne, latino-américaines",
+"ht": "Epòk revolisyon yo: ameriken, franse, ayisyen, Amerik Latin"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W9.HAI"
+]
+},
+"W8.IND": {
+"id": "W8.IND",
+"grade": 8,
+"strand": "H",
+"needs": [
+"W7.C2",
+"W8.EXC"
+],
+"name": {
+"en": "Industrial Revolution and imperialism (Africa, Asia)",
+"fr": "Révolution industrielle et impérialisme (Afrique, Asie)",
+"ht": "Revolisyon endistriyèl ak enperyalis (Afrik, Azi)"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W9.WH1"
+]
+},
+"W8.C20": {
+"id": "W8.C20",
+"grade": 8,
+"strand": "H",
+"needs": [
+"W7.HS"
+],
+"name": {
+"en": "20th century: world wars, decolonisation, Cold War",
+"fr": "Le XXe siècle : guerres mondiales, décolonisation, guerre froide",
+"ht": "Ventyèm syèk: lagè mondyal, dekolonizasyon, Lagè Fwad"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W10.WH2"
+]
+},
+"W8.NOW": {
+"id": "W8.NOW",
+"grade": 8,
+"strand": "G",
+"needs": [
+"W7.G2",
+"W7.G3"
+],
+"name": {
+"en": "Today's world: globalisation, development, migration, climate",
+"fr": "Le monde actuel : mondialisation, développement, migrations, climat",
+"ht": "Mond jodi a: globalizasyon, devlopman, migrasyon, klima"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W9.GEO",
+"W10.GLB"
+]
+},
+"W8.CIV": {
+"id": "W8.CIV",
+"grade": 8,
+"strand": "C",
+"needs": [
+"W7.C1"
+],
+"name": {
+"en": "Civics: constitutions, rights, democracy, international institutions",
+"fr": "Éducation civique : constitutions, droits, démocratie, institutions internationales",
+"ht": "Edikasyon sivik: konstitisyon, dwa, demokrasi, enstitisyon entènasyonal"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W9.CIV",
+"W10.GLB"
+]
+},
+"W8.ECO": {
+"id": "W8.ECO",
+"grade": 8,
+"strand": "E",
+"needs": [
+"W7.C2"
+],
+"name": {
+"en": "Economics: markets, trade, development indicators",
+"fr": "Économie : marchés, commerce, indicateurs de développement",
+"ht": "Ekonomi: mache, komès, endikatè devlopman"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W10.ECO"
+]
+},
+"W8.MED": {
+"id": "W8.MED",
+"grade": 8,
+"strand": "HS",
+"needs": [
+"W7.HS"
+],
+"name": {
+"en": "Media literacy: sources, bias, misinformation",
+"fr": "Éducation aux médias : sources, parti pris, désinformation",
+"ht": "Edikasyon medya: sous, patipri, fo enfòmasyon"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W8.HS": {
+"id": "W8.HS",
+"grade": 8,
+"strand": "HS",
+"needs": [
+"W7.HS"
+],
+"name": {
+"en": "Historical inquiry: compare sources, build an argument",
+"fr": "Enquête historique : comparer des sources, construire une argumentation",
+"ht": "Ankèt istorik: konpare sous, bati yon agiman"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W9.HS"
+]
+},
+"W9.WH1": {
+"id": "W9.WH1",
+"grade": 9,
+"strand": "H",
+"needs": [
+"W8.EXC",
+"W8.IND"
+],
+"name": {
+"en": "World history 1450–1914 in depth",
+"fr": "Histoire du monde 1450–1914 approfondie",
+"ht": "Istwa mond 1450–1914 an pwofondè"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W10.WH2"
+]
+},
+"W9.GEO": {
+"id": "W9.GEO",
+"grade": 9,
+"strand": "G",
+"needs": [
+"W8.NOW"
+],
+"name": {
+"en": "Human geography: population, culture, urbanisation, development",
+"fr": "Géographie humaine : population, culture, urbanisation, développement",
+"ht": "Jewografi moun: popilasyon, kilti, ibanizasyon, devlopman"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W9.CIV": {
+"id": "W9.CIV",
+"grade": 9,
+"strand": "C",
+"needs": [
+"W8.CIV"
+],
+"name": {
+"en": "US government and politics",
+"fr": "Gouvernement et vie politique des États-Unis",
+"ht": "Gouvènman ak politik Etazini"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W10.US1",
+"W12.GOV"
+]
+},
+"W9.HAI": {
+"id": "W9.HAI",
+"grade": 9,
+"strand": "H",
+"needs": [
+"W8.REV",
+"W5.2"
+],
+"name": {
+"en": "Haitian history and society in depth",
+"fr": "Histoire et société haïtiennes approfondies",
+"ht": "Istwa ak sosyete ayisyen an pwofondè"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W11.CAR"
+]
+},
+"W9.HS": {
+"id": "W9.HS",
+"grade": 9,
+"strand": "HS",
+"needs": [
+"W8.HS"
+],
+"name": {
+"en": "Document-based essays (DBQ)",
+"fr": "Dissertations à partir de documents (DBQ)",
+"ht": "Redaksyon apati dokiman (DBQ)"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W11.HS"
+]
+},
+"W10.WH2": {
+"id": "W10.WH2",
+"grade": 10,
+"strand": "H",
+"needs": [
+"W8.C20",
+"W9.WH1"
+],
+"name": {
+"en": "World history 1914 to the present",
+"fr": "Histoire du monde de 1914 à nos jours",
+"ht": "Istwa mond depi 1914 rive jodi a"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W11.CAR"
+]
+},
+"W10.US1": {
+"id": "W10.US1",
+"grade": 10,
+"strand": "H",
+"needs": [
+"W5.1",
+"W9.CIV"
+],
+"name": {
+"en": "US history to 1877",
+"fr": "Histoire des États-Unis jusqu’en 1877",
+"ht": "Istwa Etazini jiska 1877"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W11.US2"
+]
+},
+"W10.ECO": {
+"id": "W10.ECO",
+"grade": 10,
+"strand": "E",
+"needs": [
+"W8.ECO",
+"M9.A3"
+],
+"name": {
+"en": "Microeconomics: markets, firms and prices",
+"fr": "Microéconomie : marchés, entreprises et prix",
+"ht": "Mikwoekonomi: mache, konpayi ak pri"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W11.MAC"
+]
+},
+"W10.GLB": {
+"id": "W10.GLB",
+"grade": 10,
+"strand": "C",
+"needs": [
+"W8.CIV",
+"W8.NOW"
+],
+"name": {
+"en": "Global politics: power, rights and development",
+"fr": "Politique mondiale : pouvoir, droits et développement",
+"ht": "Politik mondyal: pouvwa, dwa ak devlopman"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W12.GOV"
+]
+},
+"W11.US2": {
+"id": "W11.US2",
+"grade": 11,
+"strand": "H",
+"needs": [
+"W10.US1"
+],
+"name": {
+"en": "US history 1877 to the present, including civil rights",
+"fr": "Histoire des États-Unis de 1877 à nos jours, droits civiques compris",
+"ht": "Istwa Etazini depi 1877 rive jodi a, ladan l dwa sivik"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W11.CAR": {
+"id": "W11.CAR",
+"grade": 11,
+"strand": "H",
+"needs": [
+"W9.HAI",
+"W10.WH2"
+],
+"name": {
+"en": "Caribbean and Latin American history",
+"fr": "Histoire des Caraïbes et de l’Amérique latine",
+"ht": "Istwa Karayib ak Amerik Latin"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W11.MAC": {
+"id": "W11.MAC",
+"grade": 11,
+"strand": "E",
+"needs": [
+"W10.ECO"
+],
+"name": {
+"en": "Macroeconomics: GDP, inflation, money and trade",
+"fr": "Macroéconomie : PIB, inflation, monnaie et commerce",
+"ht": "Makwoekonomi: PIB, enflasyon, lajan ak komès"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W12.FIN"
+]
+},
+"W11.HS": {
+"id": "W11.HS",
+"grade": 11,
+"strand": "HS",
+"needs": [
+"W9.HS"
+],
+"name": {
+"en": "Historiography and historical research",
+"fr": "Historiographie et recherche historique",
+"ht": "Istoryografi ak rechèch istorik"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": [
+"W12.PHI",
+"W12.CAP"
+]
+},
+"W12.GOV": {
+"id": "W12.GOV",
+"grade": 12,
+"strand": "C",
+"needs": [
+"W9.CIV",
+"W10.GLB"
+],
+"name": {
+"en": "Comparative government and law",
+"fr": "Gouvernements comparés et droit",
+"ht": "Gouvènman konpare ak lalwa"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W12.PHI": {
+"id": "W12.PHI",
+"grade": 12,
+"strand": "C",
+"needs": [
+"W11.HS",
+"E12.THE"
+],
+"name": {
+"en": "Philosophy and ethics",
+"fr": "Philosophie et éthique",
+"ht": "Filozofi ak etik"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W12.FIN": {
+"id": "W12.FIN",
+"grade": 12,
+"strand": "E",
+"needs": [
+"W11.MAC",
+"M12.F1"
+],
+"name": {
+"en": "Personal finance and economic decisions",
+"fr": "Finances personnelles et décisions économiques",
+"ht": "Finans pèsonèl ak desizyon ekonomik"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+},
+"W12.CAP": {
+"id": "W12.CAP",
+"grade": 12,
+"strand": "HS",
+"needs": [
+"W11.HS"
+],
+"name": {
+"en": "Independent historical investigation",
+"fr": "Enquête historique personnelle",
+"ht": "Ankèt istorik endepandan"
+},
+"aliases": [],
+"subject": "world",
+"leadsTo": []
+}
+}
+}
