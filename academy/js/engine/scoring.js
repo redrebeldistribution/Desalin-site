@@ -6,17 +6,49 @@ import { answerHash } from '../crypto.js';
 export const BANDS = { mastered: 80, shaky: 60 };   // ≥80 Mastered · 60–79 Shaky · <60 Gap
 export const RUBRIC_WEIGHT = 2;                       // a rubric task counts like two questions
 
+// Read a typed number answer. Accepts: 1.5 · 3/2 · 1 1/2 (mixed number) · −2 · 74,1 (decimal comma) · 1,000 ·
+// 75% / 12 in / 60 mph (units dropped) · and simple expressions: ( ) ^ √ π × ÷ + −  e.g. 2^3, √49, 3π, (2+1)/4.
+// A small hand-written parser — typed text is never run as code. Returns a canonical string or null.
 export function canonNum(x) {
   if (x === null || x === undefined) return null;
-  let s = String(x).trim().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^\$/, '').replace(/(cm²|cm³|cm|km\/h|km|m|°|%|l|litres|g|s|pa|v)$/i, '');
-  if (/^-?\d+,\d+$/.test(s)) s = s.replace(',', '.');
+  let s = String(x).trim().toLowerCase()
+    .replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/^\$/, '').replace(/\s*(cm²|cm³|in²|in³|sq\.? ?in|sq\.? ?ft|square (inches|feet)|cubic (inches|feet)|cm|km\/h|km|mph|miles?|mi|feet|foot|ft|inches|inch|in|lbs?|pounds?|kg|gallons?|gal|litres?|liters?|°[cf]?|%|degrees?|g|s|pa|v|m)$/i, '');
+  if (/^-?\d+,(\d{1,2}|\d{4,})$/.test(s.trim())) s = s.replace(',', '.');   // 74,1 → 74.1 (but 1,000 stays a thousands separator)
   s = s.replace(/,(?=\d{3}(\D|$))/g, '');
+  const mixed = s.trim().match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);          // 4 1/2 → 4.5 (spaces matter here)
   let v;
-  const f = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
-  if (f) { if (+f[2] === 0) return null; v = +f[1] / +f[2]; }
-  else if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) v = +s;
-  else return null;
+  if (mixed) { if (+mixed[4] === 0) return null; v = (+mixed[2] + +mixed[3] / +mixed[4]) * (mixed[1] ? -1 : 1); }
+  else v = evalMath(s.replace(/\s+/g, ''));
+  if (v === null || !Number.isFinite(v)) return null;
   return String(+v.toFixed(6));
+}
+
+function evalMath(src) {
+  let i = 0;
+  const peek = () => src[i], eat = (c) => (src[i] === c ? (i++, true) : false);
+  const isAtomStart = (c) => c !== undefined && (/[\d.(π√]/.test(c) || src.startsWith('pi', i) || src.startsWith('sqrt', i));
+  function expr() { let v = term(); while (v !== null && (peek() === '+' || peek() === '-')) { const op = src[i++], r = term(); if (r === null) return null; v = op === '+' ? v + r : v - r; } return v; }
+  function term() {
+    let v = unary();
+    while (v !== null) {
+      if (peek() === '*' || peek() === '/') { const op = src[i++], r = unary(); if (r === null || (op === '/' && r === 0)) return null; v = op === '*' ? v * r : v / r; }
+      else if (isAtomStart(peek())) { const r = power(); if (r === null) return null; v *= r; }   // implicit: 3π, 2(4), 2√9
+      else break;
+    }
+    return v;
+  }
+  function unary() { if (eat('-')) { const v = unary(); return v === null ? null : -v; } if (eat('+')) return unary(); return power(); }
+  function power() { const b = atom(); if (b === null) return null; if (eat('^')) { const e = unary(); return e === null ? null : Math.pow(b, e); } return b; }
+  function atom() {
+    if (eat('(')) { const v = expr(); return eat(')') ? v : null; }
+    if (eat('π') || (src.startsWith('pi', i) && (i += 2))) return Math.PI;
+    if (eat('√') || (src.startsWith('sqrt', i) && (i += 4))) { const v = power(); return v === null || v < 0 ? null : Math.sqrt(v); }
+    const m = /^(\d+\.?\d*|\.\d+)/.exec(src.slice(i)); if (!m) return null; i += m[0].length; return parseFloat(m[0]);
+  }
+  if (!src) return null;
+  const v = expr();
+  return i === src.length ? v : null;
 }
 
 export function isBlank(v) { return v === undefined || v === null || (typeof v === 'string' && v.trim() === ''); }
