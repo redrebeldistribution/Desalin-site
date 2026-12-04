@@ -210,7 +210,7 @@ function streak() {
 }
 async function student() {
   const R = S.rec, plan = buildPlan(R, S.C.cur, today()), d = dayRec();
-  watchFocus('dashboard');
+  if (R.baseline.mainDoneAt) { try { await afterSection(); } catch (e) { console.error(e); } }   // picks up new re-check / follow-up sets
   d.plan = plan; await save();
   let body = `<h2>${L(['Hi', 'Salut'])} ${esc(S.ident.display)} 👋</h2>
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
@@ -219,6 +219,7 @@ async function student() {
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += week1(plan);
   else {
+    if (R.baseline.mainDoneAt && !R.baseline.extraDone) body += extrasCard();
     if (plan.choice) body += `<div class="card c"><h3>🎯 ${t('choice')}</h3><p>${esc(plan.choice.text)}</p>${plan.choice.kind === 'format' ? `<div class="opts">${plan.choice.options.map((o) => `<label class="opt"><input type="radio" name="fmt" value="${esc(o)}" ${d.choiceMade === o ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>` : ''}</div>`;
     body += `<h2>${t('plan')} · ${plan.minutes} ${t('minutes')}</h2>`;
     for (const b of plan.blocks) {
@@ -253,6 +254,18 @@ function progressCard() {
   }).join('');
   return `<div class="card"><h3>📈 ${t('progress')} (${L(['8th-grade skills', 'compétences de 4e', 'konpetans 8yèm ane'])})</h3><table>${rows}</table></div>`;
 }
+// Week 1 lists today's items; once they are done the student can start the next days' items early.
+function aheadCard(plan, map, done) {
+  const langOff = (id) => (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track);
+  const later = (S.C.cur.week1 || []).filter((d) => d.day > plan.day);
+  const links = [];
+  for (const d of later) for (const b of d.blocks) {
+    if (map[b]) for (const id of map[b]) { const s = S.C.tests.sections.find((x) => x.id === id); if (s && !done(id) && !langOff(id)) links.push(`<a class="btn sm" href="#/test/${id}">📝 ${esc(s.title)} <span class="small">~${s.minutes}′</span></a>`); }
+    else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === d.day)) if (!S.rec.discovery[a.id]?.done) links.push(`<a class="btn sm ghost" href="#/discover/${a.id}">🔎 ${esc(L(a.title))}</a>`);
+  }
+  if (!links.length) return '';
+  return `<div class="card c"><h3>⏭ ${L(['Ready for more?', 'Envie de continuer ?', 'Ou vle kontinye?'])}</h3><p class="mut small">${L(['Finished today\'s work? You can start the next ones now — or stop for today. Both are fine.', 'Tu as fini pour aujourd\'hui ? Tu peux commencer la suite maintenant, ou t\'arrêter. Les deux sont bien.', 'Ou fini travay jodi a? Ou ka kòmanse pwochen yo kounye a — oswa kanpe la pou jodi a. Tou de bon.'])}</p><p>${links.join(' ')}</p></div>`;
+}
 function week1(plan) {
   const B = S.rec.baseline, secs = S.C.tests.sections;
   const done = (id) => B.sections?.[id]?.submittedAt;
@@ -264,13 +277,14 @@ function week1(plan) {
     else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === plan.day)) h += `<div class="card c"><h3>🔎 ${esc(L(a.title))}</h3><p class="mut small">${esc(L(a.why))}</p>${S.rec.discovery[a.id]?.done ? tag('ok', '✓') : `<a class="btn" href="#/discover/${a.id}">${t('start')}</a>`}</div>`;
     else if (b === 'baseline:followups+stretch') {
       const ready = allSecs.every((id) => done(id) || (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track));
-      h += `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires'])}</h3>${ready ? (B.extra?.length ? B.extra.map((x) => `<a class="btn sm" href="#/test/${x}">${esc(x)}</a>`).join('') + (B.extraDone ? tag('ok', '✓') : '') : `<p class="mut">${L(['Nothing extra needed.', 'Rien de plus à faire.'])}</p>`) : `<p class="mut">${L(['After all test days.', 'Après tous les tests.'])}</p>`}</div>`;
+      h += ready ? extrasCard() : `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires', 'Lòt ti tès'])}</h3><p class="mut">${L(['After all test days.', 'Après tous les tests.'])}</p></div>`;
     } else if (b === 'movement') h += `<div class="card"><h3>🏃 ${subjName('movement')}</h3><p class="small">20 ${t('minutes')}: ${L(['walk, dance or bodyweight circuit — your choice', 'marche, danse ou circuit — à toi de choisir'])}</p></div>`;
     else if (b === 'studio:p1') h += `<div class="card"><h3>🎬 ${t('studio')}</h3><a href="#/studio">${L(['Meet the studio', 'Découvre le studio'])}</a></div>`;
     else if (b === 'tool:flashcards-setup') h += `<div class="card"><h3>🃏 ${L(['Build your flashcard app', 'Construis ton appli de cartes'])}</h3><a href="tools/flashcards/GUIDE.md" target="_blank" rel="noopener">${L(['Guide', 'Guide'])}</a> · <a href="tools/flashcards/starter.html" target="_blank" rel="noopener">Starter</a></div>`;
     else if (b === 'checkin') h += `<div class="card"><h3>👪 ${L(['Friday check-in with your parent', 'Point du vendredi avec ton parent'])}</h3></div>`;
   }
   if (plan.repair?.length) h += `<div class="card">🧩 ${L(['Warm-up repair', 'Réparation'])}: ${plan.repair.map((x) => esc(x.skill)).join(', ')}</div>`;
+  h += aheadCard(plan, map, done);
   return h + '</div>';
 }
 
@@ -279,6 +293,10 @@ function sectionItems(id) {
   const T = S.C.tests; const sec = T.sections.find((s) => s.id === id);
   if (sec) return { title: sec.title, note: sec.note, items: sec.items };
   if (T.followups[id]) return { title: L(['Follow-up check', 'Vérification']) + ' ' + id, note: L(['A short check to see where to start.', 'Un petit test pour savoir où commencer.']), items: T.followups[id] };
+  const rr = /^roots-(\d+)$/.exec(id), round = rr && S.rec.baseline.rootRounds?.[rr[1] - 1];
+  if (round) return { title: L(['Root finder', 'Recherche des racines', 'Chèche rasin yo']) + ' · ' + L(['part', 'partie', 'pati']) + ' ' + rr[1], note: L(['Short questions on earlier skills, to find exactly where to start. Some are easy on purpose.', 'Des questions courtes sur des notions plus anciennes, pour savoir exactement où commencer. Certaines sont faciles exprès.', 'Ti kesyon kout sou konpetans ki pi ansyen, pou konnen egzakteman ki kote pou kòmanse. Gen ladan yo ki fasil espre.']), items: round.flatMap((n) => T.roots?.[n] || []) };
+  const rc = /^recheck-(\w+)$/.exec(id);
+  if (rc && S.rec.baseline.recheck?.[rc[1]]) return { title: L(['Re-check', 'Vérification', 'Re-verifikasyon']) + ' · ' + subjName(rc[1]), note: L(['A few more questions on skills where one question went wrong, so one slip does not decide anything.', 'Quelques questions de plus sur les compétences où une seule réponse était fausse, pour qu\'une erreur ne décide de rien.', 'Kèk kesyon anplis sou konpetans kote yon sèl repons te fo, pou yon ti erè pa deside anyen.']), items: S.rec.baseline.recheck[rc[1]].flatMap((sk) => T.rechecks?.[sk] || []) };
   const m = /^stretch-(\w+)$/.exec(id); if (m && T.stretch[m[1]]) return { title: L(['Stretch: 8th-grade questions', 'Défi : questions de 4e']) + ' · ' + m[1], note: L(['Only because you did so well. Try your best — blanks are fine.', 'Parce que tu as très bien réussi. Les blancs sont permis.']), items: T.stretch[m[1]] };
   return null;
 }
@@ -360,13 +378,30 @@ async function captureGate() {
   });
 }
 
-const sectionSubject = (id) => (S.C.tests.sections.find((s) => s.id === id)?.subject) || (id.startsWith('stretch-') ? id.slice(8) : 'baseline');
+const sectionSubject = (id) => (S.C.tests.sections.find((s) => s.id === id)?.subject) || (id.startsWith('stretch-') ? id.slice(8) : id.startsWith('recheck-') ? id.slice(8) : id.startsWith('roots-') ? 'math' : 'baseline');
+const nodeName = (id) => { const n = S.C.tests.rootmap?.nodes?.[id]; return n ? `${L([n.name.en, n.name.fr, n.name.ht])} (${L(['grade', 'niveau', 'klas'])} ${n.grade})` : id; };
+const extraLabel = (x) => x.startsWith('roots-') ? '🌱 ' + L(['Root finder', 'Recherche des racines', 'Chèche rasin yo']) + ' · ' + x.slice(6) : x.startsWith('recheck-') ? '🔁 ' + L(['Re-check', 'Vérification', 'Re-verifikasyon']) + ' · ' + subjName(x.slice(8)) : x.startsWith('stretch-') ? '🏔 ' + L(['Stretch', 'Défi', 'Defi']) + ' · ' + subjName(x.slice(8)) : '🧭 ' + x;
+function extrasCard() {
+  const B = S.rec.baseline, done = (id) => B.sections?.[id]?.submittedAt;
+  return `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires', 'Lòt ti tès'])}</h3>${B.extra?.length ? B.extra.map((x) => done(x) ? `<span class="btn sm ghost" aria-disabled="true">${esc(extraLabel(x))} ✓</span>` : `<a class="btn sm" href="#/test/${x}">${esc(extraLabel(x))}</a>`).join('') + (B.extraDone ? tag('ok', '✓') : '') : `<p class="mut">${L(['Nothing extra needed.', 'Rien de plus à faire.'])}</p>`}</div>`;
+}
 async function afterSection() {
   const B = S.rec.baseline, L_ = S.rec.settings.languages, need = S.C.tests.sections.filter((s) => !((s.id === 'french' && !L_.french.track) || (s.id === 'spanish' && !L_.spanish.track)));
   if (!need.every((s) => B.sections[s.id]?.submittedAt)) return;
   // all main sections done: compute which follow-ups / stretch sections to offer (scores stay hidden from the student)
   const r = await scoreBaseline(S.C.tests, B.responses, B.rubrics || {}, S.C.skillmap, S.C.idx);
-  const extra = Object.keys(r.followupNeed);
+  // re-checks first (a 1-of-2 skill gets 4 more questions); a started re-check keeps its skill list
+  B.recheck ||= {};
+  for (const [subj, list] of Object.entries(r.recheckNeed || {})) if (!B.sections['recheck-' + subj]) B.recheck[subj] = list;
+  const extra = Object.keys(B.recheck).filter((subj) => B.recheck[subj].length).map((subj) => 'recheck-' + subj);
+  // root finder: after the re-checks, short rounds that step down under each confirmed math gap
+  B.rootRounds ||= [];
+  if (r.rootSearch && extra.every((x) => B.sections[x]?.submittedAt)) {
+    const open = B.rootRounds.length && !B.sections['roots-' + B.rootRounds.length]?.submittedAt;
+    if (!open && r.rootSearch.next.length && B.rootRounds.length < 8) B.rootRounds.push(r.rootSearch.next);
+  }
+  B.rootRounds.forEach((_, i) => extra.push('roots-' + (i + 1)));
+  extra.push(...Object.keys(r.followupNeed));
   for (const [subj, s] of Object.entries(r.subjects)) if (s.summary.stretchEligible && S.C.tests.stretch[subj]) extra.push('stretch-' + subj);
   B.extra = extra; B.mainDoneAt ||= new Date().toISOString();
   B.extraDone = extra.every((x) => B.sections[x]?.submittedAt);
@@ -524,7 +559,7 @@ async function block(subject) {
   let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
     ${b.hook ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
     ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
-    ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root === 'grade 6' ? ` <span class="tag warn">${L(['starts at grade 6', 'commence en 6e'])}</span>` : ''}</p>`).join('')}</div>` : ''}
+    ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p></div>` : ''}
     ${watchNotice()}${lessonsHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
@@ -636,21 +671,71 @@ async function report() {
   app.innerHTML = `<a href="#/${S.session.role === 'parent' ? 'parent/baseline' : 'student'}">← ${t('back')}</a>` + reportHtml(R, S.session.role === 'parent');
 }
 function reportHtml(R, full) {
-  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
-  for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
+  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Needs a check', 'À vérifier', 'Pou verifye'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
+  for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.check || ''}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
   h += `</table></div><div class="card"><h3>${L(['Skill map', 'Carte des compétences'])}</h3><table>${Object.values(R.skills).map((k) => `<tr><td class="small">${esc(k.skill)}</td><td>${esc(skillName(k.skill))}</td><td>${tag(k.status)}</td><td class="small">${k.typing ? `${k.typing.wpm} wpm · ${k.typing.acc}%` : k.pct ?? ''}${R.roots[k.skill] ? ` · root: ${esc(R.roots[k.skill].startsAt)}` : ''}</td></tr>`).join('')}</table></div>`;
   if (full) {
-    h += `<div class="card"><h3>${L(['Repair plan (weeks 1–9)', 'Plan de réparation'])}</h3><table><tr><th>Skill</th><th></th><th>${L(['Before', 'Avant'])}</th><th>${L(['Sessions', 'Séances'])}</th></tr>${R.repair.map((r) => `<tr><td>${esc(r.skill)}</td><td>${tag(r.status)}</td><td>${esc(r.beforeLesson || r.note)}</td><td>${r.slots ? r.slots.map((s) => `W${s.week}D${s.day}`).join(', ') : r.sessions}</td></tr>`).join('')}</table></div>`;
+    h += `<div class="card"><h3>${L(['Repair plan (weeks 1–9)', 'Plan de réparation'])}</h3><table><tr><th>Skill</th><th></th><th>${L(['Before', 'Avant'])}</th><th>${L(['Sessions', 'Séances'])}</th></tr>${R.repair.map((r) => `<tr><td>${esc(r.skill)}</td><td>${tag(r.status)}</td><td>${esc(r.beforeLesson || r.note)}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['first', 'd\'abord', 'anvan'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</td><td>${r.slots ? r.slots.map((s) => `W${s.week}D${s.day}`).join(', ') : r.sessions}</td></tr>`).join('')}</table></div>`;
+    if (R.rootSearch && Object.keys(R.rootSearch.perSkill).length) h += rootMapHtml(R.rootSearch);
     h += `<div class="card"><h3>${L(['Strengths', 'Points forts'])}</h3><p>${R.strengths.map((s) => esc(skillName(s))).join(' · ') || '—'}</p><h3>${L(['Stretch (8th grade)', 'Défi (4e)'])}</h3><p>${Object.entries(R.stretch).map(([s, x]) => `${esc(subjName(s))}: ${x.taken ? `${x.correct}/${x.total}` : L(['offered, not taken', 'proposé, non fait'])}`).join(' · ') || '—'}</p>${R.flags.length ? `<h3>${L(['Flags', 'Signalements'])}</h3><ul>${R.flags.map((f) => `<li>${esc(f.skill)}: ${esc(f.msg)}</li>`).join('')}</ul>` : ''}</div>`;
   }
   return h;
 }
 
+function rootMapHtml(RS) {
+  const st = (id) => RS.nodes[id]?.status, mist = (id) => [...new Set((RS.nodes[id]?.mistakes || []).map((m) => m.label).filter(Boolean))];
+  const rows = Object.entries(RS.perSkill).map(([sk, p]) => {
+    const chain = p.weak.length ? p.weak.map((n) => `<li>${RS.roots.includes(n) ? '🌱 <b>' : ''}${esc(nodeName(n))}${RS.roots.includes(n) ? '</b> — ' + L(['start here', 'commencer ici', 'kòmanse la']) : ''} · ${RS.nodes[n].right}/${RS.nodes[n].total}${mist(n).length ? `<br><span class="small mut">${L(['Mistake seen', 'Erreur repérée', 'Erè nou wè'])}: ${mist(n).map(esc).join('; ')}</span>` : ''}</li>`).join('') : `<li class="mut">${p.pending ? L(['Root finder not finished yet.', 'Recherche pas encore terminée.']) : L(['Earlier skills are solid: the gap is in this 7th-grade skill itself.', 'Les bases sont solides : la lacune est dans la compétence de 5e elle-même.'])}</li>`;
+    const inc = p.incomplete.length ? `<p class="small">⚠️ ${L(['Not fully answered (not guessed)', 'Pas entièrement répondu (rien n\'est deviné)'])}: ${p.incomplete.map((n) => esc(nodeName(n))).join(', ')}</p>` : '';
+    return `<div class="ex"><p><b>${esc(sk)}</b> — ${esc(skillName(sk))} · ${tag(p.pending ? 'pending' : 'gap', p.startsAt)}</p><ol>${chain}</ol>${inc}</div>`;
+  }).join('');
+  return `<div class="card"><h3>🌱 ${L(['Where the gaps start', 'D\'où viennent les lacunes', 'Ki kote twou yo kòmanse'])}</h3><p class="small mut">${L(['For each math gap, the earlier skills that are also weak, lowest grade first. Repair starts with the 🌱 root.', 'Pour chaque lacune, les notions plus anciennes aussi fragiles, de la plus ancienne à la plus récente. La réparation commence par la racine 🌱.'])}</p>${rows}${RS.next.length ? `<p class="small">${L(['Still to test', 'Reste à tester'])}: ${RS.next.map((n) => esc(nodeName(n))).join(', ')}</p>` : ''}</div>`;
+}
+
+// ---------- K–12 skill map (parent): every skill, what it needs, what it leads to, and this child's status ----------
+let mapSubject = 'math';
+async function k12() { return (S.C.k12 ||= await fetch('content/k12/skills.json').then((r) => r.json())); }
+function k12Status(R, K, id) {
+  const rep = R.baseline?.report?.skills?.[id]?.status; if (rep) return rep;
+  const lv = R.mastery?.[id]?.level; if (lv && lv !== 'not started') return lv;
+  const rs = R.baseline?.report?.rootSearch;
+  for (const [a, sid] of Object.entries(K.aliases)) if (sid === id && rs?.nodes?.[a]) { const st = rs.nodes[a].status; return st === 'solid' ? 'mastered' : st === 'weak' ? 'gap' : st === 'incomplete' ? 'incomplete' : null; }
+  return null;
+}
+const gradeLabel = (g) => (g === 0 ? 'K' : String(g));
+async function k12MapHtml(R) {
+  const K = await k12(), subj = mapSubject, nm = (s) => L([s.name.en, s.name.fr, s.name.ht]);
+  const list = Object.values(K.skills).filter((s) => s.subject === subj);
+  let h = `<div class="card"><h2>${L(['K–12 skill map', 'Carte des compétences K–12', 'Kat konpetans K–12'])}</h2>
+    <p class="small mut">${L(['Every skill from kindergarten to 12th grade, linked to what it needs and what it leads to. Colours show this child\'s results where the Academy has evidence; blank means not measured yet (never guessed). Tap a skill to see both directions.', 'Toutes les compétences de la maternelle à la terminale, reliées à leurs prérequis et à leurs suites. Les couleurs montrent les résultats de l\'enfant quand il y a des preuves ; vide = pas encore mesuré (jamais deviné). Touchez une compétence pour voir les deux sens.', 'Tout konpetans depi kindègadenn rive 12yèm ane, ak sa yo bezwen ak sa yo mennen. Koulè yo montre rezilta pitit la kote Akademi an gen prèv; vid vle di poko mezire (nou pa janm devine). Peze yon konpetans pou wè de bò yo.'])}</p>
+    <p class="no-print">${K.subjects.map((x) => `<button class="btn sm ${x === subj ? '' : 'ghost'}" data-msub="${x}">${esc(subjName(x))}</button>`).join(' ')}</p><div id="mpick"></div></div>`;
+  for (let g = 12; g >= 0; g--) {
+    const row = list.filter((s) => s.grade === g); if (!row.length) continue;
+    const st = row.map((s) => k12Status(R, K, s.id)), done = st.filter((x) => x === 'mastered' || x === 'proficient').length, gaps = st.filter((x) => x === 'gap').length;
+    h += `<div class="card"><h3>${L(['Grade', 'Niveau', 'Klas'])} ${gradeLabel(g)} <span class="small mut">· ${row.length} ${L(['skills', 'compétences', 'konpetans'])}${done || gaps ? ` · ✓ ${done} · ✗ ${gaps}` : ''}</span></h3>${row.map((s, i) => `<p class="small" style="margin:4px 0"><button class="btn sm ghost" data-mskill="${esc(s.id)}">${esc(s.id)}</button> ${esc(nm(s))} ${st[i] ? tag(st[i]) : ''}</p>`).join('')}</div>`;
+  }
+  return h;
+}
+function k12MapBind(R) {
+  $$('[data-msub]').forEach((b) => b.onclick = () => { mapSubject = b.dataset.msub; parent('map'); });
+  const show = async (id) => {
+    const K = await k12(), s = K.skills[id], nm = (x) => L([x.name.en, x.name.fr, x.name.ht]);
+    const chip = (x) => { const k = K.skills[x], st = k12Status(R, K, x); return `<li><button class="btn sm ghost" data-mskill="${esc(x)}">${esc(x)}</button> ${esc(nm(k))} <span class="small mut">(${L(['grade', 'niveau', 'klas'])} ${gradeLabel(k.grade)})</span> ${st ? tag(st) : ''}</li>`; };
+    const own = k12Status(R, K, id);
+    $('#mpick').innerHTML = `<div class="ex"><p><b>${esc(id)}</b> — ${esc(nm(s))} · ${L(['grade', 'niveau', 'klas'])} ${gradeLabel(s.grade)} ${own ? tag(own) : ''}</p>
+      <p class="small"><b>⬇ ${L(['Needs first', 'Prérequis', 'Bezwen anvan'])}</b></p><ul>${s.needs.map(chip).join('') || '<li class="mut">—</li>'}</ul>
+      <p class="small"><b>⬆ ${L(['Leads to', 'Mène à', 'Mennen nan'])}</b></p><ul>${s.leadsTo.map(chip).join('') || '<li class="mut">—</li>'}</ul></div>`;
+    $('#mpick').scrollIntoView({ block: 'nearest' });
+    $$('#mpick [data-mskill]').forEach((b) => b.onclick = () => show(b.dataset.mskill));
+  };
+  $$('[data-mskill]').forEach((b) => b.onclick = () => show(b.dataset.mskill));
+}
+
 // ---------- parent dashboard ----------
-const PTABS = ['overview', 'baseline', 'profile', 'grades', 'log', 'benchmarks', 'records', 'ledger', 'work', 'exports', 'settings'];
+const PTABS = ['overview', 'baseline', 'map', 'profile', 'grades', 'log', 'benchmarks', 'records', 'ledger', 'work', 'exports', 'settings'];
 async function parent(tab = 'overview') {
   const R = S.rec;
-  const labels = { overview: ['Approvals', 'Approbations', 'Apwobasyon'], baseline: ['Baseline', 'Bilan', 'Bilan depa'], profile: ['Learner Profile', 'Profil', 'Pwofil'], grades: ['Gradebook', 'Notes', 'Nòt'], log: ['Adaptation log', 'Journal', 'Jounal'], benchmarks: ['Benchmarks', 'Repères', 'Referans'], records: ['Attendance & hours', 'Présence & heures', 'Prezans ak èdtan'], ledger: ['Revenue ledger', 'Registre', 'Rejis'], work: ['Work to score', 'À noter', 'Pou bay nòt'], exports: ['Exports', 'Exports', 'Ekspòtasyon'], settings: ['Settings & AI', 'Réglages & IA', 'Paramèt ak IA'] };
+  const labels = { overview: ['Approvals', 'Approbations', 'Apwobasyon'], baseline: ['Baseline', 'Bilan', 'Bilan depa'], map: ['K–12 map', 'Carte K–12', 'Kat K–12'], profile: ['Learner Profile', 'Profil', 'Pwofil'], grades: ['Gradebook', 'Notes', 'Nòt'], log: ['Adaptation log', 'Journal', 'Jounal'], benchmarks: ['Benchmarks', 'Repères', 'Referans'], records: ['Attendance & hours', 'Présence & heures', 'Prezans ak èdtan'], ledger: ['Revenue ledger', 'Registre', 'Rejis'], work: ['Work to score', 'À noter', 'Pou bay nòt'], exports: ['Exports', 'Exports', 'Ekspòtasyon'], settings: ['Settings & AI', 'Réglages & IA', 'Paramèt ak IA'] };
   let h = `<div class="tabs no-print" role="tablist">${PTABS.map((k) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-t="${k}">${esc(L(labels[k]))}</button>`).join('')}</div>`;
   const wk = Math.max(1, Math.ceil(Math.max(1, schoolDayIndex(R.startDate || today(), today(), R.settings?.schedule.days || [1, 2, 3, 4, 5])) / 5));
   if (tab === 'overview') {
@@ -691,6 +776,7 @@ async function parent(tab = 'overview') {
     h += `<div class="card"><h3>${L(['Mastery by skill', 'Maîtrise par compétence'])}</h3><table>${Object.entries(R.mastery).map(([k, m]) => `<tr><td class="small">${esc(k)}</td><td>${esc(skillName(k))}</td><td>${tag(m.level)}</td><td class="small mut">${m.evidence.length} ${L(['entries', 'preuves'])}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
   }
   if (tab === 'log') h += `<div class="card"><h2>${L(['Adaptation log', 'Journal des adaptations'])}</h2><table><tr><th>Date</th><th>Rule</th><th></th><th>${L(['Change', 'Changement'])}</th><th>${L(['Reason', 'Raison'])}</th></tr>${R.adaptLog.slice().reverse().map((c) => `<tr><td>${esc(c.date)}</td><td>${esc(c.rule)}</td><td>${esc(c.subject)}</td><td class="small">${esc(c.from)} → ${esc(c.to)}</td><td class="small">${esc(c.reason)}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
+  if (tab === 'map') h += await k12MapHtml(R);
   if (tab === 'benchmarks') h += `<div class="card"><h2>${L(['World benchmarks', 'Repères internationaux'])}</h2><p class="small mut">${L(['Share of each program\'s 8th-grade skills at proficient or mastered, against the share expected by week', 'Part des compétences acquises vs attendu en semaine'])} ${wk}/36. ${L(['Blank = no evidence yet (never estimated).', 'Vide = pas encore de preuve.'])}</p><table>${benchmarks(R, S.C.skillmap, wk).map((b) => `<tr><td>${esc(b.name)}</td><td>${b.status ? tag(b.status === 'at level' ? 'at' : b.status, b.status) : tag(null)}</td><td class="small">${b.donePct != null ? `${b.donePct}% / ${b.expectedPct}%` : b.level || ''}</td><td class="small">${esc(b.plan)}</td></tr>`).join('')}</table></div>`;
   if (tab === 'records') {
     const hrs = hoursBySubject(R), tot = Object.values(hrs).reduce((a, x) => a + x, 0);
@@ -727,6 +813,7 @@ async function parent(tab = 'overview') {
   }
   app.innerHTML = h;
   $$('[data-t]').forEach((b) => b.onclick = () => go('#/parent/' + b.dataset.t));
+  if (tab === 'map') k12MapBind(R);
   const on = (id, fn) => $(id) && ($(id).onclick = async () => { try { await fn(); } catch (e) { ($('#msg') || app).insertAdjacentHTML('beforeend', err(e)); } });
   on('#conf', async () => { R.parent.linked = true; R.parent.confirmedAt = new Date().toISOString(); await save(); parent('overview'); });
   $$('[data-ap]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.ap, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 5; await save(); parent('overview'); });
