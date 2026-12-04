@@ -650,11 +650,50 @@ function rootMapHtml(RS) {
   return `<div class="card"><h3>🌱 ${L(['Where the gaps start', 'D\'où viennent les lacunes', 'Ki kote twou yo kòmanse'])}</h3><p class="small mut">${L(['For each math gap, the earlier skills that are also weak, lowest grade first. Repair starts with the 🌱 root.', 'Pour chaque lacune, les notions plus anciennes aussi fragiles, de la plus ancienne à la plus récente. La réparation commence par la racine 🌱.'])}</p>${rows}${RS.next.length ? `<p class="small">${L(['Still to test', 'Reste à tester'])}: ${RS.next.map((n) => esc(nodeName(n))).join(', ')}</p>` : ''}</div>`;
 }
 
+// ---------- K–12 skill map (parent): every skill, what it needs, what it leads to, and this child's status ----------
+let mapSubject = 'math';
+async function k12() { return (S.C.k12 ||= await fetch('content/k12/skills.json').then((r) => r.json())); }
+function k12Status(R, K, id) {
+  const rep = R.baseline?.report?.skills?.[id]?.status; if (rep) return rep;
+  const lv = R.mastery?.[id]?.level; if (lv && lv !== 'not started') return lv;
+  const rs = R.baseline?.report?.rootSearch;
+  for (const [a, sid] of Object.entries(K.aliases)) if (sid === id && rs?.nodes?.[a]) { const st = rs.nodes[a].status; return st === 'solid' ? 'mastered' : st === 'weak' ? 'gap' : st === 'incomplete' ? 'incomplete' : null; }
+  return null;
+}
+const gradeLabel = (g) => (g === 0 ? 'K' : String(g));
+async function k12MapHtml(R) {
+  const K = await k12(), subj = mapSubject, nm = (s) => L([s.name.en, s.name.fr, s.name.ht]);
+  const list = Object.values(K.skills).filter((s) => s.subject === subj);
+  let h = `<div class="card"><h2>${L(['K–12 skill map', 'Carte des compétences K–12', 'Kat konpetans K–12'])}</h2>
+    <p class="small mut">${L(['Every skill from kindergarten to 12th grade, linked to what it needs and what it leads to. Colours show this child\'s results where the Academy has evidence; blank means not measured yet (never guessed). Tap a skill to see both directions.', 'Toutes les compétences de la maternelle à la terminale, reliées à leurs prérequis et à leurs suites. Les couleurs montrent les résultats de l\'enfant quand il y a des preuves ; vide = pas encore mesuré (jamais deviné). Touchez une compétence pour voir les deux sens.', 'Tout konpetans depi kindègadenn rive 12yèm ane, ak sa yo bezwen ak sa yo mennen. Koulè yo montre rezilta pitit la kote Akademi an gen prèv; vid vle di poko mezire (nou pa janm devine). Peze yon konpetans pou wè de bò yo.'])}</p>
+    <p class="no-print">${K.subjects.map((x) => `<button class="btn sm ${x === subj ? '' : 'ghost'}" data-msub="${x}">${esc(subjName(x))}</button>`).join(' ')}</p><div id="mpick"></div></div>`;
+  for (let g = 12; g >= 0; g--) {
+    const row = list.filter((s) => s.grade === g); if (!row.length) continue;
+    const st = row.map((s) => k12Status(R, K, s.id)), done = st.filter((x) => x === 'mastered' || x === 'proficient').length, gaps = st.filter((x) => x === 'gap').length;
+    h += `<div class="card"><h3>${L(['Grade', 'Niveau', 'Klas'])} ${gradeLabel(g)} <span class="small mut">· ${row.length} ${L(['skills', 'compétences', 'konpetans'])}${done || gaps ? ` · ✓ ${done} · ✗ ${gaps}` : ''}</span></h3>${row.map((s, i) => `<p class="small" style="margin:4px 0"><button class="btn sm ghost" data-mskill="${esc(s.id)}">${esc(s.id)}</button> ${esc(nm(s))} ${st[i] ? tag(st[i]) : ''}</p>`).join('')}</div>`;
+  }
+  return h;
+}
+function k12MapBind(R) {
+  $$('[data-msub]').forEach((b) => b.onclick = () => { mapSubject = b.dataset.msub; parent('map'); });
+  const show = async (id) => {
+    const K = await k12(), s = K.skills[id], nm = (x) => L([x.name.en, x.name.fr, x.name.ht]);
+    const chip = (x) => { const k = K.skills[x], st = k12Status(R, K, x); return `<li><button class="btn sm ghost" data-mskill="${esc(x)}">${esc(x)}</button> ${esc(nm(k))} <span class="small mut">(${L(['grade', 'niveau', 'klas'])} ${gradeLabel(k.grade)})</span> ${st ? tag(st) : ''}</li>`; };
+    const own = k12Status(R, K, id);
+    $('#mpick').innerHTML = `<div class="ex"><p><b>${esc(id)}</b> — ${esc(nm(s))} · ${L(['grade', 'niveau', 'klas'])} ${gradeLabel(s.grade)} ${own ? tag(own) : ''}</p>
+      <p class="small"><b>⬇ ${L(['Needs first', 'Prérequis', 'Bezwen anvan'])}</b></p><ul>${s.needs.map(chip).join('') || '<li class="mut">—</li>'}</ul>
+      <p class="small"><b>⬆ ${L(['Leads to', 'Mène à', 'Mennen nan'])}</b></p><ul>${s.leadsTo.map(chip).join('') || '<li class="mut">—</li>'}</ul></div>`;
+    $('#mpick').scrollIntoView({ block: 'nearest' });
+    $$('#mpick [data-mskill]').forEach((b) => b.onclick = () => show(b.dataset.mskill));
+  };
+  $$('[data-mskill]').forEach((b) => b.onclick = () => show(b.dataset.mskill));
+}
+
 // ---------- parent dashboard ----------
-const PTABS = ['overview', 'baseline', 'profile', 'grades', 'log', 'benchmarks', 'records', 'ledger', 'work', 'exports', 'settings'];
+const PTABS = ['overview', 'baseline', 'map', 'profile', 'grades', 'log', 'benchmarks', 'records', 'ledger', 'work', 'exports', 'settings'];
 async function parent(tab = 'overview') {
   const R = S.rec;
-  const labels = { overview: ['Approvals', 'Approbations', 'Apwobasyon'], baseline: ['Baseline', 'Bilan', 'Bilan depa'], profile: ['Learner Profile', 'Profil', 'Pwofil'], grades: ['Gradebook', 'Notes', 'Nòt'], log: ['Adaptation log', 'Journal', 'Jounal'], benchmarks: ['Benchmarks', 'Repères', 'Referans'], records: ['Attendance & hours', 'Présence & heures', 'Prezans ak èdtan'], ledger: ['Revenue ledger', 'Registre', 'Rejis'], work: ['Work to score', 'À noter', 'Pou bay nòt'], exports: ['Exports', 'Exports', 'Ekspòtasyon'], settings: ['Settings & AI', 'Réglages & IA', 'Paramèt ak IA'] };
+  const labels = { overview: ['Approvals', 'Approbations', 'Apwobasyon'], baseline: ['Baseline', 'Bilan', 'Bilan depa'], map: ['K–12 map', 'Carte K–12', 'Kat K–12'], profile: ['Learner Profile', 'Profil', 'Pwofil'], grades: ['Gradebook', 'Notes', 'Nòt'], log: ['Adaptation log', 'Journal', 'Jounal'], benchmarks: ['Benchmarks', 'Repères', 'Referans'], records: ['Attendance & hours', 'Présence & heures', 'Prezans ak èdtan'], ledger: ['Revenue ledger', 'Registre', 'Rejis'], work: ['Work to score', 'À noter', 'Pou bay nòt'], exports: ['Exports', 'Exports', 'Ekspòtasyon'], settings: ['Settings & AI', 'Réglages & IA', 'Paramèt ak IA'] };
   let h = `<div class="tabs no-print" role="tablist">${PTABS.map((k) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-t="${k}">${esc(L(labels[k]))}</button>`).join('')}</div>`;
   const wk = Math.max(1, Math.ceil(Math.max(1, schoolDayIndex(R.startDate || today(), today(), R.settings?.schedule.days || [1, 2, 3, 4, 5])) / 5));
   if (tab === 'overview') {
@@ -695,6 +734,7 @@ async function parent(tab = 'overview') {
     h += `<div class="card"><h3>${L(['Mastery by skill', 'Maîtrise par compétence'])}</h3><table>${Object.entries(R.mastery).map(([k, m]) => `<tr><td class="small">${esc(k)}</td><td>${esc(skillName(k))}</td><td>${tag(m.level)}</td><td class="small mut">${m.evidence.length} ${L(['entries', 'preuves'])}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
   }
   if (tab === 'log') h += `<div class="card"><h2>${L(['Adaptation log', 'Journal des adaptations'])}</h2><table><tr><th>Date</th><th>Rule</th><th></th><th>${L(['Change', 'Changement'])}</th><th>${L(['Reason', 'Raison'])}</th></tr>${R.adaptLog.slice().reverse().map((c) => `<tr><td>${esc(c.date)}</td><td>${esc(c.rule)}</td><td>${esc(c.subject)}</td><td class="small">${esc(c.from)} → ${esc(c.to)}</td><td class="small">${esc(c.reason)}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
+  if (tab === 'map') h += await k12MapHtml(R);
   if (tab === 'benchmarks') h += `<div class="card"><h2>${L(['World benchmarks', 'Repères internationaux'])}</h2><p class="small mut">${L(['Share of each program\'s 8th-grade skills at proficient or mastered, against the share expected by week', 'Part des compétences acquises vs attendu en semaine'])} ${wk}/36. ${L(['Blank = no evidence yet (never estimated).', 'Vide = pas encore de preuve.'])}</p><table>${benchmarks(R, S.C.skillmap, wk).map((b) => `<tr><td>${esc(b.name)}</td><td>${b.status ? tag(b.status === 'at level' ? 'at' : b.status, b.status) : tag(null)}</td><td class="small">${b.donePct != null ? `${b.donePct}% / ${b.expectedPct}%` : b.level || ''}</td><td class="small">${esc(b.plan)}</td></tr>`).join('')}</table></div>`;
   if (tab === 'records') {
     const hrs = hoursBySubject(R), tot = Object.values(hrs).reduce((a, x) => a + x, 0);
@@ -731,6 +771,7 @@ async function parent(tab = 'overview') {
   }
   app.innerHTML = h;
   $$('[data-t]').forEach((b) => b.onclick = () => go('#/parent/' + b.dataset.t));
+  if (tab === 'map') k12MapBind(R);
   const on = (id, fn) => $(id) && ($(id).onclick = async () => { try { await fn(); } catch (e) { ($('#msg') || app).insertAdjacentHTML('beforeend', err(e)); } });
   on('#conf', async () => { R.parent.linked = true; R.parent.confirmedAt = new Date().toISOString(); await save(); parent('overview'); });
   $$('[data-ap]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.ap, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 5; await save(); parent('overview'); });

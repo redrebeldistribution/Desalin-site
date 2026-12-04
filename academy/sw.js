@@ -2,7 +2,7 @@
 const V = 'academy-v6';
 const SHELL = ['./', 'index.html', 'academy.css', 'manifest.json', 'config.js', 'js/app.js', 'js/ui.js', 'js/crypto.js', 'js/store.js', 'js/sync.js', 'js/ai.js', 'js/capture.js',
   'js/engine/scoring.js', 'js/engine/settings.js', 'js/engine/profile.js', 'js/engine/adapt.js', 'js/engine/records.js', 'js/engine/curriculum.js',
-  'content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json',
+  'content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json', 'content/k12/skills.json',
   ...['math', 'lang', 'sci', 'world', 'ai', 'biz', 'proj'].flatMap((s) => ['en', 'fr', 'ht'].map((l) => `/learn/data/${l}/${s}.js`))];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
