@@ -177,7 +177,6 @@ function streak() {
 }
 async function student() {
   const R = S.rec, plan = buildPlan(R, S.C.cur, today()), d = dayRec();
-  watchFocus('dashboard');
   d.plan = plan; await save();
   let body = `<h2>${L(['Hi', 'Salut'])} ${esc(S.ident.display)} 👋</h2>
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
@@ -220,6 +219,18 @@ function progressCard() {
   }).join('');
   return `<div class="card"><h3>📈 ${t('progress')} (${L(['8th-grade skills', 'compétences de 4e', 'konpetans 8yèm ane'])})</h3><table>${rows}</table></div>`;
 }
+// Week 1 lists today's items; once they are done the student can start the next days' items early.
+function aheadCard(plan, map, done) {
+  const langOff = (id) => (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track);
+  const later = (S.C.cur.week1 || []).filter((d) => d.day > plan.day);
+  const links = [];
+  for (const d of later) for (const b of d.blocks) {
+    if (map[b]) for (const id of map[b]) { const s = S.C.tests.sections.find((x) => x.id === id); if (s && !done(id) && !langOff(id)) links.push(`<a class="btn sm" href="#/test/${id}">📝 ${esc(s.title)} <span class="small">~${s.minutes}′</span></a>`); }
+    else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === d.day)) if (!S.rec.discovery[a.id]?.done) links.push(`<a class="btn sm ghost" href="#/discover/${a.id}">🔎 ${esc(L(a.title))}</a>`);
+  }
+  if (!links.length) return '';
+  return `<div class="card c"><h3>⏭ ${L(['Ready for more?', 'Envie de continuer ?', 'Ou vle kontinye?'])}</h3><p class="mut small">${L(['Finished today\'s work? You can start the next ones now — or stop for today. Both are fine.', 'Tu as fini pour aujourd\'hui ? Tu peux commencer la suite maintenant, ou t\'arrêter. Les deux sont bien.', 'Ou fini travay jodi a? Ou ka kòmanse pwochen yo kounye a — oswa kanpe la pou jodi a. Tou de bon.'])}</p><p>${links.join(' ')}</p></div>`;
+}
 function week1(plan) {
   const B = S.rec.baseline, secs = S.C.tests.sections;
   const done = (id) => B.sections?.[id]?.submittedAt;
@@ -238,6 +249,7 @@ function week1(plan) {
     else if (b === 'checkin') h += `<div class="card"><h3>👪 ${L(['Friday check-in with your parent', 'Point du vendredi avec ton parent'])}</h3></div>`;
   }
   if (plan.repair?.length) h += `<div class="card">🧩 ${L(['Warm-up repair', 'Réparation'])}: ${plan.repair.map((x) => esc(x.skill)).join(', ')}</div>`;
+  h += aheadCard(plan, map, done);
   return h + '</div>';
 }
 
