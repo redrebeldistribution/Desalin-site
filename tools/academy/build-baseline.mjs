@@ -72,6 +72,16 @@ for (const [k, list] of Object.entries(S.rechecks || {})) { if (list.length !== 
 const rt = {};
 key += `\n## Root finder (3 questions per earlier skill)\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
 for (const n of Object.keys(rootmap.nodes)) { const list = S.roots?.[n]; if (!list || list.length !== 3) throw new Error(n + ': the root finder needs 3 items'); rt[n] = await Promise.all(list.map((x) => item(shuffled(x)))); }
+const fm = {};
+for (const [sid, vers] of Object.entries(S.forms || {})) {
+  const base = S.sections.find((x) => x.id === sid); if (!base) throw new Error('form for unknown section ' + sid);
+  const sig = (l) => l.map((x) => x[1] + ':' + x[2]).sort().join(',');
+  for (const [v, f] of Object.entries(vers)) {
+    if (sig(f.items) !== sig(base.items)) throw new Error(`${sid} version ${v}: skills/types differ from the original section`);
+    key += `\n## ${f.title} (alternate version ${v}, used after a reset)\n\n| Item | Skill | Answer / scoring |\n|---|---|---|\n`;
+    (fm[sid] ||= {})[v] = { id: sid, day: base.day, subject: base.subject, title: f.title, minutes: f.minutes, note: f.note, items: await Promise.all(f.items.map((x) => item(shuffled(x)))) };
+  }
+}
 const st = {};
 key += `\n## 8th-grade stretch\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
 for (const [k, list] of Object.entries(S.stretch)) st[k] = await Promise.all(list.map(item));
@@ -82,7 +92,7 @@ for (const s of outSections) for (const it of s.items) count[it.skill] = (count[
 const missing = Object.values(map.grade7).flat().filter((s) => (count[s.id] || 0) < (s.id === 'D7.T' || s.id === 'FR.W' || s.id === 'FR.S' || s.id === 'ES.W' || s.id === 'E7.W1' ? 1 : 2));
 if (missing.length) throw new Error('skills with < 2 items: ' + missing.map((s) => s.id).join(', '));
 
-const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, rechecks: rc, rootmap, roots: rt, stretch: st, typingPassage: S.typingPassage };
+const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, rechecks: rc, rootmap, roots: rt, forms: fm, stretch: st, typingPassage: S.typingPassage };
 writeFileSync(new URL('../../academy/content/baseline/tests.json', import.meta.url), JSON.stringify(pub, null, 1));
 writeFileSync(keyOut, key);
 const n = outSections.reduce((a, s) => a + s.items.length, 0);

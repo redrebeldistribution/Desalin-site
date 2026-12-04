@@ -161,6 +161,29 @@ test('2d. root finder steps down to the earliest weak skill and names the mistak
   assert.equal(r.rootSearch.nodes['R.ORDER'].status, 'incomplete'); assert.deepEqual(r.rootSearch.roots, []);
 });
 
+test('2e. after a reset, the retake is scored on version B and the old answers do not count', { skip: !process.env.BASELINE_SRC && 'set BASELINE_SRC to the private answer source' }, async () => {
+  const { answerHash } = await import('../js/crypto.js');
+  const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
+  const key = {}; for (const sec of S.sections) for (const it of sec.items) key[it[0]] = it;
+  const rightMc = async (it) => { for (let k = 0; k < it.o.length; k++) if (it.h.includes(await answerHash(tests.salt, it.id, String(k)))) return String(k); };
+  const resp = {};
+  const world = tests.sections.find((x) => x.id === 'world');
+  for (const it of world.items) if (it.type === 'mc') resp[it.id] = String(key[it.id][5]);
+  let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.equal(r.skills['W7.H2'].status, 'mastered');
+  // parent resets: version A answers leave the live responses → the skills are no longer measured
+  for (const it of world.items) delete resp[it.id];
+  r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.notEqual(r.skills['W7.H2'].status, 'mastered', 'withdrawn results are not shown as mastered');
+  // retake on version B: right on Africa (W7.H2), wrong on Asia (W7.H3)
+  const B = tests.forms.world.B.items, f = (sk) => B.filter((it) => it.skill === sk);
+  assert.ok(B.every((it) => !world.items.some((a) => a.id === it.id)), 'version B has its own question ids');
+  for (const it of f('W7.H2')) resp[it.id] = await rightMc(it);
+  for (const it of f('W7.H3')) resp[it.id] = String((Number(await rightMc(it)) + 1) % it.o.length);
+  r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
+  assert.equal(r.skills['W7.H2'].status, 'mastered'); assert.equal(r.skills['W7.H3'].status, 'gap');
+});
+
 test('2b. numeric answers accept equivalent forms', () => {
   assert.equal(canonNum('3/2'), canonNum('1.5')); assert.equal(canonNum('−2'), '-2'); assert.equal(canonNum('$60'), '60'); assert.equal(canonNum('74,1'), '74.1'); assert.equal(canonNum('abc'), null);
   assert.equal(canonNum('4 1/2'), '4.5', 'mixed number'); assert.equal(canonNum('1,000'), '1000'); assert.equal(canonNum('0,25'), '0.25');

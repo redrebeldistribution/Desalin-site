@@ -179,7 +179,10 @@ export async function scoreBaseline(tests, responses, rubrics, skillmap, curricu
   const idx = Object.fromEntries(Object.values(skillmap.grade7).flat().map((s) => [s.id, s]));
   const subjects = {}, allSkills = {};
   for (const sec of tests.sections) {
-    const scored = await scoreItems(tests.salt, sec.items, responses, rubrics);
+    // after a reset the student answers an alternate version: score whichever version has answers (the newest one)
+    let items = sec.items;
+    for (const f of Object.values(tests.forms?.[sec.id] || {})) if (f.items.some((it) => !isBlank(responses[it.id]))) items = f.items;
+    const scored = await scoreItems(tests.salt, items, responses, rubrics);
     const sk = bySkill(scored);
     const sub = (subjects[sec.subject] ||= { skills: {}, items: [] });
     Object.assign(sub.skills, sk); sub.items.push(...scored); Object.assign(allSkills, sk);
