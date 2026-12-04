@@ -35,7 +35,7 @@ export function buildPlan(rec, cur, dateISO) {
   if (light) plan.notes.push('Lighter day (see adaptation log).');
   if (week === 1) {
     plan.week1 = cur.week1.find((d) => d.day === day)?.blocks || [];
-    plan.repair = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === 1 && x.day === day)).map((r) => ({ skill: r.skill, kind: r.kind, root: r.root }));
+    plan.repair = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === 1 && x.day === day)).map((r) => ({ skill: r.skill, kind: r.kind, root: r.root, fixFirst: r.fixFirst || [] }));
     return plan;
   }
   if (!cur.weeks.find((w) => w.week === week)) plan.notes.push(`Week ${week}: content beyond the written weeks — use the outline and the AI/curated lesson generator, checked against the skill map.`);
@@ -70,7 +70,7 @@ export function buildPlan(rec, cur, dateISO) {
     // reteach and repair
     if (a.reteach) { block.reteach = a.reteach; block.notes = [`Reteach of ${a.reteach.topic} using ${a.format}`]; }
     const rp = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === week && x.day === day) && subjOf(r.skill) === subj);
-    if (rp.length) block.repair = rp.map((r) => ({ skill: r.skill, kind: r.kind, root: r.root }));
+    if (rp.length) block.repair = rp.map((r) => ({ skill: r.skill, kind: r.kind, root: r.root, fixFirst: r.fixFirst || [] }));
     // split into parts, chunked to the focus span
     for (const [p, f] of BLOCK_PARTS) block.parts.push({ part: p, minutes: Math.max(3, Math.round(mins * f)) });
     if (mins > focus) block.breakAfter = focus;
