@@ -1,0 +1,85 @@
+// Checks every curated lesson in academy/content/lessons/ and writes lessons/index.json.
+//   node tools/academy/build-lessons.mjs        (fails with a list of problems if any lesson is wrong)
+// A math item may carry "calc": an independent expression for the answer. The checker evaluates it with the
+// same parser the Academy uses to mark answers and refuses the lesson if it does not equal the answer key.
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { canonNum } from '../../academy/js/engine/scoring.js';
+import { execFileSync } from 'node:child_process';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../academy/content');
+const LANGS = ['en', 'fr', 'ht'];
+
+export function checkLesson(les, skillmap) {
+  const errs = [], E = (m) => errs.push(`${les?.skill || '?'}: ${m}`);
+  const all = Object.values(skillmap.grade8).flat().concat(Object.values(skillmap.grade7).flat());
+  if (!all.find((s) => s.id === les.skill)) E('skill not in the skill map');
+  const tri = (o, where, isList = false) => {
+    if (!o || typeof o !== 'object') return E(`${where}: missing`);
+    for (const l of LANGS) {
+      const v = o[l];
+      if (isList ? !(Array.isArray(v) && v.length && v.every((x) => typeof x === 'string' && x.trim())) : !(typeof v === 'string' && v.trim())) E(`${where}: missing ${l}`);
+    }
+    if (isList && LANGS.some((l) => o[l]?.length !== o.en?.length)) E(`${where}: languages have different lengths`);
+  };
+  tri(les.title, 'title'); tri(les.explain, 'explain', true); if (les.goals) tri(les.goals, 'goals', true); if (les.task) tri(les.task, 'task');
+  if (!Array.isArray(les.days) || les.days.length !== 5) E('needs 5 days');
+  (les.days || []).forEach((d, i) => { tri(d.focus, `day ${i + 1} focus`); if (d.world) tri(d.world, `day ${i + 1} world`); });
+  (les.examples || []).forEach((x, i) => { tri(x.q, `example ${i + 1}`); tri(x.steps, `example ${i + 1} steps`, true); if (x.answer) tri(x.answer, `example ${i + 1} answer`); });
+  if (!les.examples?.length) E('needs a worked example');
+  if (!Array.isArray(les.stretch) || les.stretch.length < 2) E('needs at least 2 stretch problems');
+  (les.stretch || []).forEach((x, i) => tri(x, `stretch ${i + 1}`));
+  if (!Array.isArray(les.practice) || les.practice.length < 10) E('needs at least 10 practice items');
+  (les.practice || []).forEach((p, i) => {
+    const w = `practice ${i + 1}`; tri(p.q, w); tri(p.why, w + ' why');
+    if (p.type === 'num') {
+      const a = canonNum(p.a); if (a === null) E(`${w}: answer "${p.a}" is not a readable number`);
+      if (p.calc !== undefined && canonNum(p.calc) !== a) E(`${w}: answer ${p.a} ≠ independent calculation ${p.calc} = ${canonNum(p.calc)}`);
+    } else if (p.type === 'mc') {
+      tri(p.o, w + ' options', true);
+      const n = p.o?.en?.length || 0;
+      if (n < 3) E(`${w}: needs 3+ options`);
+      if (!(Number.isInteger(p.a) && p.a >= 0 && p.a < n)) E(`${w}: answer index out of range`);
+      for (const l of LANGS) if (new Set(p.o?.[l] || []).size !== (p.o?.[l] || []).length) E(`${w}: repeated option (${l})`);
+      if (p.calc !== undefined) {
+        const c = canonNum(p.calc), vals = (p.o?.en || []).map(canonNum);
+        if (vals[p.a] !== c) E(`${w}: marked option "${p.o.en[p.a]}" ≠ independent calculation ${p.calc}`);
+        if (vals.filter((v, k) => k !== p.a && v !== null && v === c).length) E(`${w}: another option is also correct`);
+      }
+    } else E(`${w}: type must be num or mc`);
+  });
+  // items with "run": "py" | "js" are executed; what they print must be the answer key
+  (les.practice || []).forEach((p, i) => {
+    if (!p.run) return;
+    let out;
+    try { out = execFileSync(p.run === 'js' ? 'node' : 'python3', [p.run === 'js' ? '-e' : '-c', p.code], { timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); }
+    catch { return E(`practice ${i + 1}: code did not run`); }
+    const key = p.type === 'mc' ? p.o.en[p.a] : p.a;
+    if (out !== String(key)) E(`practice ${i + 1}: code prints ${JSON.stringify(out)} but the key is ${JSON.stringify(key)}`);
+  });
+  const blob = JSON.stringify(les);
+  if (/https?:\/\//i.test(blob)) E('contains a link');
+  if (/<script|onerror=|javascript:/i.test(blob)) E('contains markup');
+  return errs;
+}
+
+export function buildIndex() {
+  const skillmap = JSON.parse(readFileSync(join(ROOT, 'skillmap.json'), 'utf8'));
+  const dir = join(ROOT, 'lessons'), files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json').sort();
+  const skills = {}, errors = [];
+  for (const f of files) {
+    const les = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    if (f !== les.skill + '.json') errors.push(`${f}: file name must be ${les.skill}.json`);
+    errors.push(...checkLesson(les, skillmap));
+    skills[les.skill] = { subject: les.subject, title: les.title, items: les.practice.length };
+  }
+  return { skills, errors };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { skills, errors } = buildIndex();
+  if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+  writeFileSync(join(ROOT, 'lessons/index.json'), JSON.stringify({ version: 1, skills }, null, 1) + '\n');
+  console.log(`${Object.keys(skills).length} lessons checked, index written`);
+}

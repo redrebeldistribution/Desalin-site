@@ -20,8 +20,41 @@ const err = (e) => `<div class="err" role="alert">${esc(e.message || e)}</div>`;
 
 async function loadContent() {
   const get = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
-  const [skillmap, onboarding, discovery, hooks, cur, tests, studio] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json'].map(get));
-  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, idx: lessonIndex(cur) };
+  const [skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json', 'content/lessons/index.json'].map(get));
+  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, idx: lessonIndex(cur) };
+  setTimeout(() => Object.keys(lessons.skills).forEach((id) => fetch(`content/lessons/${id}.json`).catch(() => null)), 3000);   // warm the offline cache
+}
+
+// ---------- curated lessons (content/lessons/<skill>.json, written and answer-checked ahead of time) ----------
+const Lx = (o) => (o == null ? '' : typeof o === 'string' ? o : L([o.en, o.fr, o.ht]));
+const curatedCache = {};
+async function curated(id) {
+  if (!S.C.lessons?.skills?.[id]) return null;
+  return (curatedCache[id] ||= fetch(`content/lessons/${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+}
+const curatedTitle = (b) => (b.skills8 || []).map((id) => Lx(S.C.lessons?.skills?.[id]?.title)).filter(Boolean).join(' · ');
+// Options are shuffled with a seed from the item id: the same order on every visit, but the right answer is not always first.
+function seededOrder(n, seed) {
+  let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const idx = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+function curatedItems(les) {
+  return les.practice.map((p, k) => {
+    const id = `les:${les.skill}:${k}`, it = { id, type: p.type, q: Lx(p.q), code: p.code, a: p.a, why: Lx(p.why) };
+    if (p.type === 'mc') { const o = Lx(p.o), ord = seededOrder(o.length, id); it.o = ord.map((i) => o[i]); it.a = ord.indexOf(p.a); }
+    return it;
+  });
+}
+function curatedHtml(les, day) {
+  const D = les.days?.[(day - 1) % (les.days.length || 1)];
+  return `<div class="card"><span class="tag ok">${L(['Curated lesson · answers checked', 'Leçon préparée · réponses vérifiées', 'Leson prepare · repons yo verifye'])}</span><h3>📘 ${esc(Lx(les.title))}</h3>
+    ${D ? `<p><b>${t('today')}:</b> ${esc(Lx(D.focus))}</p>${D.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(Lx(D.world))}</p>` : ''}` : ''}
+    ${les.goals ? `<div class="small"><b>${L(['Goals', 'Objectifs', 'Objektif'])}:</b> ${Lx(les.goals).map(esc).join(' · ')}</div>` : ''}
+    ${Lx(les.explain).map((p) => `<p>${esc(p)}</p>`).join('')}
+    ${(les.examples || []).map((x) => `<div class="ex"><p><b>${L(['Worked example', 'Exemple corrigé', 'Egzanp rezoud'])}:</b> ${esc(Lx(x.q))}</p>${x.code ? `<pre class="codeblk"><code>${esc(x.code)}</code></pre>` : ''}<ol>${Lx(x.steps).map((st) => `<li>${esc(st)}</li>`).join('')}</ol>${x.answer ? `<p><b>${esc(Lx(x.answer))}</b></p>` : ''}</div>`).join('')}
+    ${les.task ? `<div class="notice"><b>${L(['Task', 'Tâche', 'Travay'])}:</b> ${esc(Lx(les.task))}</div>` : ''}</div>`;
 }
 
 // ---------- /learn unit loader (reuses desalin.org/learn lesson files) ----------
@@ -192,7 +225,7 @@ async function student() {
     for (const b of plan.blocks) {
       const r = d.results[b.subject];
       body += `<div class="card block"><h3>${esc(subjName(b.subject))} · ${b.minutes} ${t('minutes')} ${r?.check != null ? tag(r.check >= 80 ? 'ok' : r.check >= 70 ? 'warn' : 'bad', `✓ ${r.check}%`) : ''} ${b.level === 'advanced' ? '<span class="tag at">⬆ advanced</span>' : ''}</h3>
-        ${b.title ? `<p><b>${esc(b.title)}</b>${b.focus ? ' — ' + esc(b.focus) : ''}</p>` : ''}${b.lesson?.theme ? `<p><b>${esc(b.lesson.theme)}</b> — ${esc(b.lesson.grammar)}</p>` : ''}
+        ${b.title || b.curated ? `<p><b>${esc(b.title || curatedTitle(b))}</b>${b.focus ? ' — ' + esc(b.focus) : ''}</p>` : ''}${b.lesson?.theme ? `<p><b>${esc(b.lesson.theme)}</b> — ${esc(b.lesson.grammar)}</p>` : ''}
         ${b.hook ? `<p class="small">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p class="small">🌍 ${esc(b.world)}</p>` : ''}
         ${b.repair?.length ? `<p class="small">🧩 ${L(['Warm-up repair', 'Réparation en échauffement'])}: ${b.repair.map((x) => esc(x.skill)).join(', ')}</p>` : ''}${b.reteach ? `<p class="small">🔁 ${L(['Reteach in a new way', 'Réexpliqué autrement'])}: ${esc(b.format)}</p>` : ''}
         <p class="parts">${(b.parts || []).map((p) => `<span>${esc(t(p.part))} ${p.minutes}′</span>`).join('')}${b.breakAfter ? `<span>☕ ${L(['break after', 'pause après'])} ${b.breakAfter}′</span>` : ''}</p>
@@ -492,7 +525,7 @@ function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, 
   return null;
 }
 async function block(subject) {
-  const d = dayRec(), plan = d.plan || buildPlan(S.rec, S.C.cur, today()), b = plan.blocks?.find((x) => x.subject === subject);
+  const d = dayRec(), plan = d.plan || buildPlan(S.rec, S.C.cur, today()); let b = plan.blocks?.find((x) => x.subject === subject);
   if (!b) return go('#/student');
   const res = (d.results[subject] ||= { topic: b.title || b.lesson?.theme || subject });
   if (!(await captureGate())) return;
@@ -504,12 +537,21 @@ async function block(subject) {
     const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === plan.week);
     if (Ls) { pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)); lessonsHtml = `<div class="card"><h3>${esc(Ls.theme)}</h3><p><b>${L(['Grammar', 'Grammaire'])}:</b> ${esc(Ls.grammar)}</p><p><b>${L(['Words', 'Mots'])}:</b> ${Ls.vocab.map(esc).join(' · ')}</p>${Ls.listen ? `<p>🎧 ${esc(Ls.listen)}</p>` : ''}<p>🗣 ${esc(Ls.speak)}</p>${Ls.write ? `<p>✍️ ${esc(Ls.write)}</p>` : ''}<p class="small">${L(['Add the words to your flashcard app.', 'Ajoute les mots à ton appli de cartes.'])}</p></div>`; }
     else if (b.lesson?.ref) lessonsHtml = await unitHtml(b.lesson.ref, b);
+  } else if (b.curated && b.skills8?.length) {
+    for (const id of b.skills8) {
+      const les = await curated(id); if (!les) continue;
+      lessonsHtml += curatedHtml(les, plan.day); pool = pool.concat(curatedItems(les));
+      if (!b.stretch && les.stretch?.length) { const i = (plan.day - 1 + (b.level === 'advanced' ? 1 : 0)) % les.stretch.length; b = { ...b, stretch: Lx(les.stretch[i]), stretchExtra: b.level === 'advanced' ? Lx(les.stretch[(i + 1) % les.stretch.length]) : undefined }; }
+    }
+    if (!b.title) b = { ...b, title: curatedTitle(b) };
+    if (!lessonsHtml) lessonsHtml = `<div class="card"><p class="mut">${L(['This lesson is not written yet. Use your /learn units and the stretch list, or ask your parent.', 'Cette leçon n\'est pas encore écrite.', 'Leson sa a poko ekri.'])}</p></div>`;
   } else if (b.core) {
     for (const ref of b.core) if (ref.startsWith('learn:')) lessonsHtml += await unitHtml(ref, b);
     if (src?.practice) pool = src.practice.map((p, k) => normItem(p, `${subject}-w${plan.week}-p${k}`));
     const u = b.core.find((r) => r.startsWith('learn:')); const unit = u && await learnUnit(u);
     if (unit) pool = pool.concat(unit.quiz.map((q, k) => ({ id: `${u}-q${k}`, type: 'mc', q: q[0], o: q[1], a: q[2], why: q[3] })));
   }
+  if (b.curated && b.title && res.topic === subject) res.topic = b.title;
   pool = pool.filter(Boolean); lastPool = pool;
   // 5 check items rotating through the pool by day; the rest are practice
   const start = ((plan.day - 1) * 3) % Math.max(1, pool.length), check = Array.from({ length: Math.min(5, pool.length) }, (_, k) => pool[(start + k) % pool.length]);
@@ -548,7 +590,7 @@ async function unitHtml(ref, b) {
   return `<div class="card"><h3>📘 ${esc(u.t)}</h3><p class="mut">${esc(u.s)}</p><div class="small"><b>Goals:</b> ${u.goals.map(esc).join(' · ')}</div><div class="body">${u.body}</div><p class="small">💬 ${esc(u.explain)}</p></div>`;   // first-party lesson HTML from /learn (validated by tools/check.js)
 }
 function itemHtml(it, p) {
-  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}"><p class="q">${esc(it.q)}</p>${it.type === 'mc' ? `<div class="opts">${it.o.map((o, k) => `<label class="opt"><input type="radio" name="${p}-${esc(it.id)}" value="${k}"> ${esc(o)}</label>`).join('')}</div>` : numBox(`<input type="text" inputmode="decimal" autocomplete="off" name="${p}-${esc(it.id)}" style="max-width:220px">`)}${p === 'p' ? `<button class="btn sm ghost" data-chk>✓</button><span class="fb"></span>` : ''}</div>`;
+  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}"><p class="q">${esc(it.q)}</p>${it.code ? `<pre class="codeblk"><code>${esc(it.code)}</code></pre>` : ''}${it.type === 'mc' ? `<div class="opts">${it.o.map((o, k) => `<label class="opt"><input type="radio" name="${p}-${esc(it.id)}" value="${k}"> ${esc(o)}</label>`).join('')}</div>` : numBox(`<input type="text" inputmode="decimal" autocomplete="off" name="${p}-${esc(it.id)}" style="max-width:220px">`)}${p === 'p' ? `<button class="btn sm ghost" data-chk>✓</button><span class="fb"></span>` : ''}</div>`;
 }
 const answerOf = (it, p) => it.type === 'mc' ? $(`input[name="${p}-${CSS.escape(it.id)}"]:checked`)?.value : $(`input[name="${p}-${CSS.escape(it.id)}"]`)?.value;
 const isRight = (it, v) => (it.type === 'mc' ? Number(v) === it.a : canonNum(v) !== null && canonNum(v) === canonNum(it.a));
