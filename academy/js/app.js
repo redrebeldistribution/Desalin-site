@@ -7,7 +7,7 @@ import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settin
 import { scoreBaseline, canonNum, isBlank, subjectSummary } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex } from './engine/adapt.js';
-import { addGrade, subjectGrade, addEvidence, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
+import { addGrade, subjectGrade, addEvidence, masteryLevel, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson } from './ai.js';
 import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
@@ -217,8 +217,9 @@ async function student() {
    <div class="card"><b>${t('week')} ${plan.week || '—'} · ${t('day')} ${plan.day || '—'}</b>${plan.light ? ` · <span class="tag warn">${t('lighter')}</span>` : ''}</div>
    <div class="card"><a href="#/studio">🎬 ${t('studio')}</a> · <a href="#/feedback">📝 ${L(['Feedback', 'Bilan'])}</a>${R.baseline.released ? ` · <a href="#/report">📊 ${L(['My baseline', 'Mon bilan'])}</a>` : ''}</div></div>`;
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
-  else if (plan.week === 1) body += week1(plan);
+  else if (plan.week === 1) body += retakeCard() + week1(plan);
   else {
+    body += retakeCard();
     if (R.baseline.mainDoneAt && !R.baseline.extraDone) body += extrasCard();
     if (plan.choice) body += `<div class="card c"><h3>🎯 ${t('choice')}</h3><p>${esc(plan.choice.text)}</p>${plan.choice.kind === 'format' ? `<div class="opts">${plan.choice.options.map((o) => `<label class="opt"><input type="radio" name="fmt" value="${esc(o)}" ${d.choiceMade === o ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>` : ''}</div>`;
     body += `<h2>${t('plan')} · ${plan.minutes} ${t('minutes')}</h2>`;
@@ -291,7 +292,7 @@ function week1(plan) {
 // ---------- Module 1: baseline test runner ----------
 function sectionItems(id) {
   const T = S.C.tests; const sec = T.sections.find((s) => s.id === id);
-  if (sec) return { title: sec.title, note: sec.note, items: sec.items };
+  if (sec) { const v = S.rec.baseline.form?.[id], alt = v && T.forms?.[id]?.[v]; return alt ? { title: alt.title, note: alt.note, items: alt.items, minutes: alt.minutes } : { title: sec.title, note: sec.note, items: sec.items, minutes: sec.minutes }; }
   if (T.followups[id]) return { title: L(['Follow-up check', 'Vérification']) + ' ' + id, note: L(['A short check to see where to start.', 'Un petit test pour savoir où commencer.']), items: T.followups[id] };
   const rr = /^roots-(\d+)$/.exec(id), round = rr && S.rec.baseline.rootRounds?.[rr[1] - 1];
   if (round) return { title: L(['Root finder', 'Recherche des racines', 'Chèche rasin yo']) + ' · ' + L(['part', 'partie', 'pati']) + ' ' + rr[1], note: L(['Short questions on earlier skills, to find exactly where to start. Some are easy on purpose.', 'Des questions courtes sur des notions plus anciennes, pour savoir exactement où commencer. Certaines sont faciles exprès.', 'Ti kesyon kout sou konpetans ki pi ansyen, pou konnen egzakteman ki kote pou kòmanse. Gen ladan yo ki fasil espre.']), items: round.flatMap((n) => T.roots?.[n] || []) };
@@ -343,6 +344,8 @@ async function test(id) {
     $('#bk').onclick = () => { i = sec.items.length - 1; draw(); };
     $('#fin').onclick = async () => {
       meta.submittedAt = new Date().toISOString();
+      const mins = (Date.parse(meta.submittedAt) - Date.parse(meta.startedAt)) / 60000;
+      if (sec.minutes && mins < sec.minutes * 0.4) S.rec.flags.push({ date: today(), kind: 'pace', msg: `"${sec.title}" was finished in ${Math.round(mins)} min (planned about ${sec.minutes}). Worth a look.` });
       try { logTime(S.rec, { date: today(), subject: sectionSubject(id), startedAt: meta.startedAt, endedAt: meta.submittedAt }); } catch { /* implausible (e.g. >8h across days): not logged, flagged */ S.rec.flags.push({ date: today(), kind: 'time', msg: `Test section ${id}: duration not logged (spanned days or > 8 h).` }); }
       await afterSection(); await save(); go('#/student');
     };
@@ -692,6 +695,49 @@ function rootMapHtml(RS) {
   return `<div class="card"><h3>🌱 ${L(['Where the gaps start', 'D\'où viennent les lacunes', 'Ki kote twou yo kòmanse'])}</h3><p class="small mut">${L(['For each math gap, the earlier skills that are also weak, lowest grade first. Repair starts with the 🌱 root.', 'Pour chaque lacune, les notions plus anciennes aussi fragiles, de la plus ancienne à la plus récente. La réparation commence par la racine 🌱.'])}</p>${rows}${RS.next.length ? `<p class="small">${L(['Still to test', 'Reste à tester'])}: ${RS.next.map((n) => esc(nodeName(n))).join(', ')}</p>` : ''}</div>`;
 }
 
+// ---------- baseline integrity: test log, reset with an honest record, retake with a new version ----------
+function testLogHtml(R) {
+  const B = R.baseline, T = S.C.tests;
+  const ids = T.sections.map((s) => s.id).concat((B.extra || []).filter((x) => !T.sections.some((s) => s.id === x)));
+  const rows = ids.map((id) => {
+    const m = B.sections?.[id], info = sectionItems(id), planned = info.minutes;
+    const mins = m?.startedAt && m?.submittedAt ? Math.round((Date.parse(m.submittedAt) - Date.parse(m.startedAt)) / 60000) : null;
+    const away = m?.startedAt ? (R.focusLog || []).filter((f) => f.where?.includes('test/' + id) && f.at >= m.startedAt && (!m.submittedAt || f.at <= m.submittedAt)).length : 0;
+    const fast = mins != null && planned && mins < planned * 0.4;
+    const main = T.sections.some((s) => s.id === id);
+    return `<tr><td>${esc(info.title)}${B.form?.[id] ? ` <span class="small">(${L(['version', 'version', 'vèsyon'])} ${esc(B.form[id])})</span>` : ''}</td><td class="small">${m?.startedAt ? esc(new Date(m.startedAt).toLocaleString()) : '—'}</td><td class="small">${m?.submittedAt ? esc(new Date(m.submittedAt).toLocaleString()) : '—'}</td><td>${mins ?? '—'}${planned ? ` / ${planned}` : ''}${fast ? ` <span class="tag gap">${L(['very fast', 'très rapide', 'twò vit'])}</span>` : ''}</td><td>${away || ''}</td>
+      <td>${main && m?.submittedAt ? `<button class="btn sm ghost" data-reset="${esc(id)}">${L(['Reset…', 'Réinitialiser…', 'Rekòmanse…'])}</button><div id="rs-${esc(id)}" hidden class="ex"><label>${L(['Reason', 'Raison', 'Rezon'])}</label><select id="rr-${esc(id)}"><option value="integrity">${L(['Not the student\'s own work (looked up / helped)', 'Pas le travail de l\'élève (recherches / aide)', 'Se pa travay elèv la (chèche / èd)'])}</option><option value="technical">${L(['Technical problem', 'Problème technique', 'Pwoblèm teknik'])}</option><option value="other">${L(['Other', 'Autre', 'Lòt'])}</option></select><input id="rn-${esc(id)}" placeholder="${L(['Note (optional)', 'Note (facultatif)', 'Nòt (si ou vle)'])}"><p class="small">${L(['His answers are moved to the record (not deleted), the section\'s baseline results are withdrawn, and he retakes it', 'Ses réponses sont archivées (pas effacées), les résultats sont retirés et il repasse la section', 'Repons li yo ale nan dosye a (yo pa efase), rezilta yo retire, epi l ap refè seksyon an'])}${T.forms?.[id] ? L([' with new questions.', ' avec de nouvelles questions.', ' ak nouvo kesyon.']) : '.'}</p><button class="btn red sm" data-reset-go="${esc(id)}">${L(['Confirm reset', 'Confirmer', 'Konfime'])}</button></div>` : ''}</td></tr>`;
+  }).join('');
+  const hist = (B.resets || []).map((r) => `<li class="small">${esc(r.at.slice(0, 10))} · ${esc(sectionTitle(r.section))} (${L(['version', 'version', 'vèsyon'])} ${esc(r.form)}) · ${esc(r.reason)}${r.note ? ' — ' + esc(r.note) : ''} · ${Object.keys(r.responses || {}).length} ${L(['answers kept in the record', 'réponses conservées', 'repons kenbe nan dosye a'])}</li>`).join('');
+  return `<div class="card"><h3>🧾 ${L(['Test log', 'Journal des tests', 'Jounal tès yo'])}</h3><p class="small mut">${L(['When each section was started and finished, minutes taken against the planned time, and how many times the student left the test page. "Very fast" means under 40% of the planned time.', 'Début et fin de chaque section, minutes prises par rapport au temps prévu, et nombre de sorties de la page. « Très rapide » = moins de 40 % du temps prévu.', 'Kilè chak seksyon te kòmanse ak fini, konbyen minit sa pran konpare ak tan ki te prevwa, ak konbyen fwa elèv la te kite paj tès la. « Twò vit » vle di mwens pase 40% tan ki te prevwa.'])}</p>
+    <table><tr><th></th><th>${L(['Started', 'Début', 'Kòmanse'])}</th><th>${L(['Finished', 'Fin', 'Fini'])}</th><th>${L(['Min', 'Min', 'Min'])}</th><th>${L(['Left page', 'Sorties', 'Kite paj'])}</th><th></th></tr>${rows}</table>
+    ${hist ? `<h3>${L(['Resets', 'Réinitialisations', 'Rekòmansman'])}</h3><ul>${hist}</ul>` : ''}</div>`;
+}
+const sectionTitle = (id) => S.C.tests.sections.find((s) => s.id === id)?.title || id;
+async function resetSection(id, reason, note) {
+  const R = S.rec, B = R.baseline, T = S.C.tests, meta = B.sections?.[id] || {}, items = sectionItems(id).items;
+  const form = B.form?.[id] || 'A', used = (B.resets || []).filter((r) => r.section === id).map((r) => r.form).concat([form]);
+  const next = ['A', ...Object.keys(T.forms?.[id] || {})].find((v) => !used.includes(v)) || 'A';
+  const responses = {}, rubrics = {};
+  for (const it of items) {
+    if (it.id in (B.responses || {})) { responses[it.id] = B.responses[it.id]; delete B.responses[it.id]; }
+    if (B.rubrics?.[it.id]) { rubrics[it.id] = B.rubrics[it.id]; delete B.rubrics[it.id]; }
+    if (B.audio?.[it.id]) delete B.audio[it.id];
+  }
+  for (const sk of new Set(items.map((it) => it.skill))) { const m = R.mastery?.[sk]; if (m) { m.evidence = m.evidence.filter((e) => !String(e.source).startsWith('baseline')); m.level = masteryLevel(m.evidence); } }
+  (B.resets ||= []).push({ section: id, form, at: new Date().toISOString(), by: 'parent', reason, note: note || '', startedAt: meta.startedAt || null, submittedAt: meta.submittedAt || null, responses, rubrics });
+  delete B.sections[id]; (B.form ||= {})[id] = next;
+  delete B.mainDoneAt; B.extraDone = false; B.done = false;
+  if (B.report) { B.report = await scoreBaseline(T, B.responses || {}, B.rubrics || {}, S.C.skillmap, S.C.idx); B.repair = B.report.repair; }
+  R.flags.push({ date: today(), kind: 'reset', msg: `Baseline "${sectionTitle(id)}" reset by parent (${reason}${note ? ': ' + note : ''}). Earlier answers kept in the record; results withdrawn; retake uses version ${next}.` });
+  await save();
+}
+function retakeCard() {
+  const B = S.rec.baseline, open = Object.keys(B.form || {}).filter((id) => !B.sections?.[id]?.submittedAt);
+  if (!open.length) return '';
+  return `<div class="card c"><h3>🔁 ${L(['Retake', 'À refaire', 'Pou refè'])}</h3><p class="small mut">${L(['Your parent asked you to take this section again. Closed book: no phone or other device nearby.', 'Ton parent t\'a demandé de refaire cette section. Sans aide : pas de téléphone ni d\'autre appareil à côté.', 'Paran w mande w refè seksyon sa a. San èd: pa gen telefòn ni lòt aparèy bò kote w.'])}</p>${open.map((id) => `<a class="btn" href="#/test/${id}">📝 ${esc(sectionItems(id).title)}</a>`).join(' ')}</div>`;
+}
+
 // ---------- K–12 skill map (parent): every skill, what it needs, what it leads to, and this child's status ----------
 let mapSubject = 'math';
 async function k12() { return (S.C.k12 ||= await fetch('content/k12/skills.json').then((r) => r.json())); }
@@ -747,12 +793,13 @@ async function parent(tab = 'overview') {
     h += `<div class="card"><h3>${L(['Weekly check-in prompts', 'Questions du point hebdo'])}</h3><ul>${checkinPrompts(R, wk).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
   }
   if (tab === 'baseline') {
-    const B = R.baseline, all = S.C.tests.sections.flatMap((s) => s.items).concat(Object.values(S.C.tests.followups).flat()), rub = all.filter((it) => it.rubric && (!isBlank(B.responses?.[it.id]) || B.audio?.[it.id]));
+    const B = R.baseline, all = S.C.tests.sections.flatMap((s) => s.items).concat(Object.values(S.C.tests.forms || {}).flatMap((f) => Object.values(f).flatMap((x) => x.items)), Object.values(S.C.tests.followups).flat()), rub = all.filter((it) => it.rubric && (!isBlank(B.responses?.[it.id]) || B.audio?.[it.id]));
     h += `<div class="card"><h2>${L(['Score the written and spoken work', 'Noter les productions'])}</h2><p class="mut">${L(['Use the private answer key (sent to you separately). Leave a criterion empty if you have not scored it yet — it stays "pending", never zero.', 'Utilisez le corrigé privé.'])}</p>
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
       <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel" ${B.released ? 'disabled' : ''}>${B.released ? '✓ ' + L(['Released', 'Partagé']) : L(['Release to student', 'Montrer à l\'élève'])}</button>` : ''}</div>`;
     if (B.report) h += reportHtml(B.report, true);
+    h += testLogHtml(R);
   }
   if (tab === 'profile') {
     const P = R.profile;
@@ -829,6 +876,8 @@ async function parent(tab = 'overview') {
     if (R.settings.languages.spanish.track && B.sections.spanish?.submittedAt) R.settings.languages.spanish.confirmed = cefr(['ES.R1', 'ES.L1', 'ES.G1', 'ES.V1']) >= 3 ? 'A1' : 'pre-A1';
     rebuildProfile(); await save(); parent('baseline');
   });
+  $$('[data-reset]').forEach((b) => b.onclick = () => { const box = $(`#rs-${b.dataset.reset}`); box.hidden = !box.hidden; });
+  $$('[data-reset-go]').forEach((b) => b.onclick = async () => { const id = b.dataset.resetGo; await resetSection(id, $(`#rr-${id}`).value, $(`#rn-${id}`).value.trim()); parent('baseline'); });
   on('#rel', async () => { R.baseline.released = true; await save(); parent('baseline'); });
   on('#rb', async () => { rebuildProfile(); await save(); parent('profile'); });
   on('#ws', async () => { const w = {}; $$('[data-w]').forEach((i) => (w[i.dataset.w] = Number(i.value))); if (Object.values(w).reduce((a, x) => a + x, 0) !== 100) throw new Error(L(['Weights must add up to 100.', 'Le total doit faire 100.'])); R.parent.weights = w; await save(); parent('grades'); });
