@@ -184,6 +184,17 @@ test('2e. after a reset, the retake is scored on version B and the old answers d
   assert.equal(r.skills['W7.H2'].status, 'mastered'); assert.equal(r.skills['W7.H3'].status, 'gap');
 });
 
+test('2f. answers saved in a section that was never submitted do not count', { skip: !process.env.BASELINE_SRC && 'set BASELINE_SRC to the private answer source' }, async () => {
+  const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
+  const resp = {}; for (const sec of S.sections) for (const it of sec.items) if (it[2] === 'mc') resp[it[0]] = String(it[5]); else if (it[2] === 'num') resp[it[0]] = it[5][0];
+  const sections = Object.fromEntries(tests.sections.map((s) => [s.id, { startedAt: '2027-01-05T10:00:00Z', submittedAt: '2027-01-05T11:00:00Z' }]));
+  let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur), { sections });
+  assert.equal(r.skills['W7.H2'].status, 'mastered');
+  sections.world = { startedAt: '2027-01-05T10:00:00Z' };                     // started, never finished
+  r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur), { sections });
+  assert.equal(r.skills['W7.H2'].status, 'incomplete'); assert.equal(r.skills['M7.RP2'].status, 'mastered', 'other sections unaffected');
+});
+
 test('2b. numeric answers accept equivalent forms', () => {
   assert.equal(canonNum('3/2'), canonNum('1.5')); assert.equal(canonNum('−2'), '-2'); assert.equal(canonNum('$60'), '60'); assert.equal(canonNum('74,1'), '74.1'); assert.equal(canonNum('abc'), null);
   assert.equal(canonNum('4 1/2'), '4.5', 'mixed number'); assert.equal(canonNum('1,000'), '1000'); assert.equal(canonNum('0,25'), '0.25');
