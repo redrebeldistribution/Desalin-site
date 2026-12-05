@@ -578,7 +578,7 @@ async function block(subject) {
     res.check = Math.round((right / check.length) * 100); res.items = check.map((x) => x.id); res.endedAt = new Date().toISOString();
     try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {}
     addGrade(S.rec, { date: today(), subject: gradeSubject(subject), category: plan.day === 5 ? 'test' : 'daily', title: `${plan.day === 5 ? 'Friday review' : 'Mastery check'} W${plan.week}D${plan.day}: ${res.topic}`, score: right, max: check.length, source: { kind: 'check', ref: { date: today(), subject } } });
-    for (const sk of b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`);
+    for (const sk of b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`, check.map((x) => x.id));
     await save(); block(subject);
   };
   if ($('#fin')) $('#fin').onclick = async () => { res.endedAt = new Date().toISOString(); try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {} await save(); go('#/student'); };
@@ -674,8 +674,8 @@ async function report() {
   app.innerHTML = `<a href="#/${S.session.role === 'parent' ? 'parent/baseline' : 'student'}">← ${t('back')}</a>` + reportHtml(R, S.session.role === 'parent');
 }
 function reportHtml(R, full) {
-  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Needs a check', 'À vérifier', 'Pou verifye'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
-  for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.check || ''}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
+  let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Looks solid', 'Semble acquis', 'Sanble solid'])}</th><th>${L(['Needs a check', 'À vérifier', 'Pou verifye'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
+  for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.likely || ''}</td><td>${x.summary.check || ''}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
   h += `</table></div><div class="card"><h3>${L(['Skill map', 'Carte des compétences'])}</h3><table>${Object.values(R.skills).map((k) => `<tr><td class="small">${esc(k.skill)}</td><td>${esc(skillName(k.skill))}</td><td>${tag(k.status)}</td><td class="small">${k.typing ? `${k.typing.wpm} wpm · ${k.typing.acc}%` : k.pct ?? ''}${R.roots[k.skill] ? ` · root: ${esc(R.roots[k.skill].startsAt)}` : ''}</td></tr>`).join('')}</table></div>`;
   if (full) {
     h += `<div class="card"><h3>${L(['Repair plan (weeks 1–9)', 'Plan de réparation'])}</h3><table><tr><th>Skill</th><th></th><th>${L(['Before', 'Avant'])}</th><th>${L(['Sessions', 'Séances'])}</th></tr>${R.repair.map((r) => `<tr><td>${esc(r.skill)}</td><td>${tag(r.status)}</td><td>${esc(r.beforeLesson || r.note)}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['first', 'd\'abord', 'anvan'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</td><td>${r.slots ? r.slots.map((s) => `W${s.week}D${s.day}`).join(', ') : r.sessions}</td></tr>`).join('')}</table></div>`;
@@ -873,7 +873,7 @@ async function parent(tab = 'overview') {
     B.report = await scoreBaseline(S.C.tests, B.responses || {}, B.rubrics, S.C.skillmap, S.C.idx, { sections: B.sections }); B.repair = B.report.repair;
     // baseline evidence is rebuilt from this report each time (never piled up, never kept from withdrawn or unfinished work)
     for (const m of Object.values(R.mastery || {})) { m.evidence = m.evidence.filter((e) => !String(e.source).startsWith('baseline')); m.level = masteryLevel(m.evidence); }
-    for (const k of Object.values(B.report.skills)) if (['mastered', 'shaky', 'gap'].includes(k.status)) addEvidence(R, k.skill, B.mainDoneAt?.slice(0, 10) || today(), k.pct ?? (k.status === 'mastered' ? 85 : k.status === 'shaky' ? 70 : 40), 'baseline');
+    for (const k of Object.values(B.report.skills)) if (['mastered', 'likely', 'shaky', 'gap'].includes(k.status)) addEvidence(R, k.skill, B.mainDoneAt?.slice(0, 10) || today(), k.pct ?? (k.status === 'mastered' ? 85 : k.status === 'shaky' ? 70 : 40), 'baseline', k.items);
     for (const st of Object.values(B.report.stretch)) for (const k of Object.values(st.skills8 || {})) if (k.pct != null) addEvidence(R, k.skill, today(), k.pct, 'baseline stretch');
     const cefr = (ids) => ids.filter((i) => B.report.skills[i]?.status === 'mastered').length;
     if (R.settings.languages.french.track && B.sections.french?.submittedAt) R.settings.languages.french.confirmed = cefr(['FR.R1', 'FR.L1', 'FR.G1', 'FR.V1']) >= 3 ? (cefr(['FR.R2', 'FR.L2', 'FR.G2', 'FR.V2']) >= 3 ? 'A2' : 'A1') : 'pre-A1';

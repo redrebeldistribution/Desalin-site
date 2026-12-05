@@ -89,6 +89,7 @@ export async function scoreItems(salt, items, responses = {}, rubrics = {}) {
 }
 
 // Aggregate item scores into skills.
+export const MIN_FOR_MASTERY = 3;   // questions on a skill before a baseline score can say "mastered"
 export function bySkill(scored) {
   const out = {};
   for (const s of scored) {
@@ -105,24 +106,27 @@ export function bySkill(scored) {
     else if (k.blanks) k.status = 'incomplete';
     else if (k.pending) k.status = 'pending';
     else k.status = statusOf(k.pct);
+    // too few questions to call it mastered: a mastered score on fewer than 3 questions only "looks solid"
+    if (k.status === 'mastered' && k.answered < MIN_FOR_MASTERY) k.status = 'likely';
   }
   return out;
 }
 
 // "check": a 2-question skill scored 1 of 2. One slip should not decide a Gap, so the student is offered
 // a 4-question re-check; the combined result (6 questions) then gives the real status.
-export function isCheck(k, rechecks) { return !!rechecks?.[k.skill] && k.status === 'gap' && k.max === 2 && k.earned === 1 && !k.blanks && !k.pending; }
+// a 2-question skill with 1 of 2 (could be a slip) or 2 of 2 (too few to call mastered) gets a 4-question re-check
+export function isCheck(k, rechecks) { return !!rechecks?.[k.skill] && k.max === 2 && !k.blanks && !k.pending && ((k.status === 'gap' && k.earned === 1) || (k.status === 'likely' && k.earned === 2)); }
 
 export function subjectSummary(skills) {
   const list = Object.values(skills), n = (st) => list.filter((k) => k.status === st).length;
-  const scored = list.filter((k) => ['mastered', 'shaky', 'gap'].includes(k.status));
+  const scored = list.filter((k) => ['mastered', 'likely', 'shaky', 'gap'].includes(k.status));
   const earned = list.reduce((a, k) => a + (k.status === 'incomplete' || k.status === 'pending' ? 0 : k.earned), 0);
   const max = list.reduce((a, k) => a + (k.status === 'incomplete' || k.status === 'pending' ? 0 : k.max), 0);
   return {
-    skills: list.length, mastered: n('mastered'), shaky: n('shaky'), gap: n('gap'), check: n('check'), incomplete: n('incomplete'), pending: n('pending'),
+    skills: list.length, mastered: n('mastered'), likely: n('likely'), shaky: n('shaky'), gap: n('gap'), check: n('check'), incomplete: n('incomplete'), pending: n('pending'),
     pct: max ? Math.round((earned / max) * 100) : null,
     complete: n('incomplete') + n('pending') + n('check') === 0,
-    stretchEligible: scored.length > 0 && n('incomplete') === 0 && n('mastered') / list.length >= 0.75,
+    stretchEligible: scored.length > 0 && n('incomplete') === 0 && (n('mastered') + n('likely')) / list.length >= 0.75,   // offering harder questions is low-stakes
   };
 }
 
@@ -153,7 +157,8 @@ export function repairPlan(skills, roots, skillmap, curriculum, rootSearch = nul
   for (const s of Object.values(skillmap.grade8).flat()) for (const n of s.needs || []) (needers[n] ||= []).push(s.id);
   const plan = [];
   for (const k of Object.values(skills)) {
-    if (k.status !== 'gap' && k.status !== 'shaky' && k.status !== 'check') continue;   // "check" gets a review slot until the re-check confirms it
+    if (k.status !== 'gap' && k.status !== 'shaky' && k.status !== 'check') continue;
+    if (k.status === 'check' && k.earned === k.max) continue;           // 2 of 2 waiting for confirmation: nothing to repair   // "check" gets a review slot until the re-check confirms it
     const targets = needers[k.skill] || [];
     const first = curriculum.lessons.find((l) => l.skills8.some((s) => targets.includes(s)));
     const kind = k.status === 'gap' ? 'repair' : 'review';
@@ -228,7 +233,7 @@ export async function scoreBaseline(tests, responses, rubrics, skillmap, curricu
   for (const k of Object.values(allSkills)) {
     if (k.status === 'incomplete') flags.push({ skill: k.skill, msg: `${k.blanks} blank answer(s): no status given — not guessed` });
     if (k.status === 'pending') flags.push({ skill: k.skill, msg: 'rubric not scored by parent yet' });
-    if (k.status === 'check') flags.push({ skill: k.skill, msg: '1 of 2 questions wrong — a 4-question re-check is waiting for the student' });
+    if (k.status === 'check') flags.push({ skill: k.skill, msg: k.earned === k.max ? '2 of 2 right — too few questions to call mastered; a 4-question re-check is waiting' : '1 of 2 questions wrong — a 4-question re-check is waiting for the student' });
   }
   return { at: extra.at || new Date().toISOString(), subjects, skills: allSkills, recheckNeed, rootSearch, followupNeed: fuNeed, followupSkills: fuSkills, roots, stretch, repair, strengths, flags };
 }

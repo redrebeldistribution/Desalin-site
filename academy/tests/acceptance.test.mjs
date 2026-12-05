@@ -103,10 +103,12 @@ test('2c. one wrong out of two → "needs a check"; the 4-question re-check deci
   resp.m17 = wrong('m17'); resp.m18 = wrong('m18');   // M7.EE2: 0 of 2 stays a real Gap
   let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
   assert.equal(r.skills['M7.RP3'].status, 'check'); assert.equal(r.skills['M7.EE2'].status, 'gap');
-  assert.deepEqual(r.recheckNeed.math.sort(), ['M7.NS3', 'M7.RP3']);
+  assert.ok(['M7.NS3', 'M7.RP3'].every((x) => r.recheckNeed.math.includes(x)), '1-of-2 skills are re-checked');
+  assert.equal(r.skills['M7.RP2'].status, 'check', '2 of 2 is too few to call mastered: re-checked too');
+  assert.ok(r.recheckNeed.math.includes('M7.RP2')); assert.ok(!r.repair.some((x) => x.skill === 'M7.RP2'), 'nothing to repair while confirming 2 of 2');
   assert.ok(!r.followupNeed['F6.RP'], 'no grade-6 follow-up until the re-check confirms a gap');
   assert.equal(r.repair.find((x) => x.skill === 'M7.RP3').kind, 'review');
-  assert.equal(r.subjects.math.summary.check, 2);
+  assert.equal(r.subjects.math.summary.check, r.recheckNeed.math.length);
   // re-check: RP3 all 4 right → 5/6 = 83% mastered; NS3 only 1 of 4 right → 2/6 = 33% gap (+ grade-6 follow-up)
   for (const it of tests.rechecks['M7.RP3']) resp[it.id] = await rcRight(it);
   const ns3 = tests.rechecks['M7.NS3'];
@@ -115,7 +117,7 @@ test('2c. one wrong out of two → "needs a check"; the 4-question re-check deci
   assert.equal(r.skills['M7.RP3'].status, 'mastered'); assert.equal(r.skills['M7.RP3'].pct, 83); assert.ok(r.skills['M7.RP3'].rechecked);
   assert.equal(r.skills['M7.NS3'].status, 'gap'); assert.equal(r.skills['M7.NS3'].pct, 33);
   assert.ok(['R.EXP', 'R.FACT'].every((n) => r.rootSearch.next.includes(n)), 'a confirmed gap goes to the root finder');
-  assert.ok(!r.recheckNeed.math, 'nothing left to re-check');
+  assert.ok(!(r.recheckNeed.math || []).some((x) => x === 'M7.RP3' || x === 'M7.NS3'), 'those two are no longer waiting');
   // a blank re-check answer is never guessed
   delete resp[tests.rechecks['M7.RP3'][0].id];
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
@@ -170,18 +172,18 @@ test('2e. after a reset, the retake is scored on version B and the old answers d
   const world = tests.sections.find((x) => x.id === 'world');
   for (const it of world.items) if (it.type === 'mc') resp[it.id] = String(key[it.id][5]);
   let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
-  assert.equal(r.skills['W7.H2'].status, 'mastered');
+  assert.equal(r.skills['W7.H2'].status, 'likely', '2 of 2 looks solid but is not called mastered');
   // parent resets: version A answers leave the live responses → the skills are no longer measured
   for (const it of world.items) delete resp[it.id];
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
-  assert.notEqual(r.skills['W7.H2'].status, 'mastered', 'withdrawn results are not shown as mastered');
+  assert.equal(r.skills['W7.H2'].status, 'incomplete', 'withdrawn results are not shown');
   // retake on version B: right on Africa (W7.H2), wrong on Asia (W7.H3)
   const B = tests.forms.world.B.items, f = (sk) => B.filter((it) => it.skill === sk);
   assert.ok(B.every((it) => !world.items.some((a) => a.id === it.id)), 'version B has its own question ids');
   for (const it of f('W7.H2')) resp[it.id] = await rightMc(it);
   for (const it of f('W7.H3')) resp[it.id] = String((Number(await rightMc(it)) + 1) % it.o.length);
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
-  assert.equal(r.skills['W7.H2'].status, 'mastered'); assert.equal(r.skills['W7.H3'].status, 'gap');
+  assert.equal(r.skills['W7.H2'].status, 'likely'); assert.equal(r.skills['W7.H3'].status, 'gap');
 });
 
 test('2f. answers saved in a section that was never submitted do not count', { skip: !process.env.BASELINE_SRC && 'set BASELINE_SRC to the private answer source' }, async () => {
@@ -189,10 +191,10 @@ test('2f. answers saved in a section that was never submitted do not count', { s
   const resp = {}; for (const sec of S.sections) for (const it of sec.items) if (it[2] === 'mc') resp[it[0]] = String(it[5]); else if (it[2] === 'num') resp[it[0]] = it[5][0];
   const sections = Object.fromEntries(tests.sections.map((s) => [s.id, { startedAt: '2027-01-05T10:00:00Z', submittedAt: '2027-01-05T11:00:00Z' }]));
   let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur), { sections });
-  assert.equal(r.skills['W7.H2'].status, 'mastered');
+  assert.equal(r.skills['W7.H2'].status, 'likely');
   sections.world = { startedAt: '2027-01-05T10:00:00Z' };                     // started, never finished
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur), { sections });
-  assert.equal(r.skills['W7.H2'].status, 'incomplete'); assert.equal(r.skills['M7.RP2'].status, 'mastered', 'other sections unaffected');
+  assert.equal(r.skills['W7.H2'].status, 'incomplete'); assert.equal(r.skills['M7.RP1'].status, 'mastered', 'other sections unaffected (4 questions)');
 });
 
 test('2b. numeric answers accept equivalent forms', () => {
@@ -289,7 +291,12 @@ test('5. no grade, hour or revenue figure without a real source entry', () => {
   const b = benchmarks(rec, skillmap, 3);
   assert.ok(b.filter((x) => !x.cefr).every((x) => x.status === null || typeof x.status === 'string'));
   assert.equal(b.find((x) => x.id === 'SG').status, null, 'no evidence → blank');
-  addEvidence(rec, 'M8.A1', '2027-01-12', 95, 'check'); addEvidence(rec, 'M8.A1', '2027-01-13', 92, 'check');
+  // mastered = 80%+ on 3 separate days across at least 6 different questions
+  addEvidence(rec, 'M8.A1', '2027-01-12', 95, 'check', ['q1', 'q2', 'q3']); addEvidence(rec, 'M8.A1', '2027-01-13', 92, 'check', ['q4', 'q5']);
+  assert.equal(rec.mastery['M8.A1'].level, 'proficient', 'two days are not enough');
+  addEvidence(rec, 'M8.A2', '2027-01-12', 100, 'check', ['a1', 'a2']); addEvidence(rec, 'M8.A2', '2027-01-13', 100, 'check', ['a1', 'a2']); addEvidence(rec, 'M8.A2', '2027-01-14', 100, 'check', ['a1', 'a2']);
+  assert.equal(rec.mastery['M8.A2'].level, 'proficient', 'the same two questions three times do not make mastery');
+  addEvidence(rec, 'M8.A1', '2027-01-14', 85, 'check', ['q6', 'q7']);
   assert.equal(rec.mastery['M8.A1'].level, 'mastered');
   assert.notEqual(benchmarks(rec, skillmap, 3).find((x) => x.id === 'SG').status, null);
 });
