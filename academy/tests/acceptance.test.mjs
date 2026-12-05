@@ -67,14 +67,14 @@ test('2. baseline with sample answers → scores, Mastered/Shaky/Gap map, follow
   assert.equal(st('M7.RP1'), 'mastered'); assert.equal(r.skills['M7.RP1'].pct, 100);
   assert.equal(st('M7.EE2'), 'gap'); assert.equal(r.skills['M7.EE2'].pct, 0);
   assert.equal(st('M7.NS4'), 'incomplete', 'blank is never scored');
-  assert.equal(st('E7.RL4'), 'gap'); assert.equal(r.skills['E7.RL4'].pct, 50);
+  assert.equal(st('E7.RL4'), 'check', '1 of 2 in English now goes to a re-check too'); assert.equal(r.skills['E7.RL4'].pct, 50);
   assert.equal(st('E7.W1'), 'shaky'); assert.equal(r.skills['E7.W1'].pct, 70);
   assert.equal(st('M7.PS'), 'mastered');
   assert.equal(st('D7.T'), 'shaky');
   assert.equal(st('S7.SP1'), 'pending', 'unscored rubric is pending, not zero');
   assert.ok(!r.followupNeed['F6.EE'], 'math gaps go to the root finder, not the old 4-question check');
   assert.deepEqual(r.rootSearch.next.sort(), ['R.DIST', 'R.EQ1', 'R.FRACOP', 'R.INT'], 'first round: the skills directly under M7.EE2');
-  assert.equal(r.roots['M7.EE2'].startsAt, 'unknown'); assert.equal(r.roots['E7.RL4'].startsAt, 'unknown');
+  assert.equal(r.roots['M7.EE2'].startsAt, 'unknown');
   assert.equal(r.subjects.math.summary.incomplete, 1);
   assert.ok(r.subjects.math.summary.pct > 90 && r.subjects.math.summary.pct < 100);
   // repair: M7.EE2 → before M8.A1 (math week 2); 3 sessions until the root finder has run
@@ -172,7 +172,7 @@ test('2e. after a reset, the retake is scored on version B and the old answers d
   const world = tests.sections.find((x) => x.id === 'world');
   for (const it of world.items) if (it.type === 'mc') resp[it.id] = String(key[it.id][5]);
   let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
-  assert.equal(r.skills['W7.H2'].status, 'likely', '2 of 2 looks solid but is not called mastered');
+  assert.equal(r.skills['W7.H2'].status, 'check', '2 of 2 is not called mastered: it goes to a re-check');
   // parent resets: version A answers leave the live responses → the skills are no longer measured
   for (const it of world.items) delete resp[it.id];
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
@@ -183,7 +183,7 @@ test('2e. after a reset, the retake is scored on version B and the old answers d
   for (const it of f('W7.H2')) resp[it.id] = await rightMc(it);
   for (const it of f('W7.H3')) resp[it.id] = String((Number(await rightMc(it)) + 1) % it.o.length);
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur));
-  assert.equal(r.skills['W7.H2'].status, 'likely'); assert.equal(r.skills['W7.H3'].status, 'gap');
+  assert.equal(r.skills['W7.H2'].status, 'check'); assert.equal(r.skills['W7.H3'].status, 'gap');
 });
 
 test('2f. answers saved in a section that was never submitted do not count', { skip: !process.env.BASELINE_SRC && 'set BASELINE_SRC to the private answer source' }, async () => {
@@ -191,7 +191,7 @@ test('2f. answers saved in a section that was never submitted do not count', { s
   const resp = {}; for (const sec of S.sections) for (const it of sec.items) if (it[2] === 'mc') resp[it[0]] = String(it[5]); else if (it[2] === 'num') resp[it[0]] = it[5][0];
   const sections = Object.fromEntries(tests.sections.map((s) => [s.id, { startedAt: '2027-01-05T10:00:00Z', submittedAt: '2027-01-05T11:00:00Z' }]));
   let r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur), { sections });
-  assert.equal(r.skills['W7.H2'].status, 'likely');
+  assert.equal(r.skills['W7.H2'].status, 'check');
   sections.world = { startedAt: '2027-01-05T10:00:00Z' };                     // started, never finished
   r = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur), { sections });
   assert.equal(r.skills['W7.H2'].status, 'incomplete'); assert.equal(r.skills['M7.RP1'].status, 'mastered', 'other sections unaffected (4 questions)');
