@@ -52,7 +52,7 @@ DATA.docs_L = {
       date: "6 May 1826", year: 1826,
       by: "President Jean-Pierre Boyer and the legislature",
       status: "repealed",
-      summary: `<p>The <b>Code rural</b> of 1826 regulated life and work in the Haitian countryside. It was voted by the Chamber in April 1826, by the Senate on 4 May and promulgated on 6 May 1826. With about 202 articles, it covered almost every aspect of rural workers' lives.</p><p>The context was the 1825 agreement with France, by which Haiti accepted a huge indemnity in exchange for recognition. Boyer's government wanted export crops to pay this debt and keep the state running. The code therefore obliged rural people without another recognised occupation to work the land, required contracts between cultivators and landowners, limited movement off the estates and into towns, and punished "vagrancy". A rural police enforced it.</p><p>In practice the code largely failed: peasants kept their own small farms and community life and resisted plantation discipline. It fell with Boyer's government in 1843. Later rural codes (notably a code of the 1860s and the Code rural François Duvalier of 1962) replaced it. It remains a key text for understanding the history of the Haitian peasantry.</p>`,
+      summary: `<p>The <b>Code rural</b> of 1826 regulated life and work in the Haitian countryside. It was voted by the Chamber in April 1826, by the Senate on 4 May and promulgated on 6 May 1826. With about 202 articles, it covered almost every aspect of rural workers' lives.</p><p>The context was the 1825 agreement with France, by which Haiti accepted a huge indemnity in exchange for recognition. Boyer's government wanted export crops to pay this debt and keep the state running. The code therefore obliged rural people without another recognised occupation to work the land, required contracts between cultivators and landowners, limited movement off the estates and into towns, and punished "vagrancy". A rural police enforced it.</p><p>In practice the code largely failed: peasants kept their own small farms and community life and resisted plantation discipline. It fell with Boyer's government in 1843. A new <b>Code rural of 1864</b>, adopted under President Fabre Geffrard, replaced it and stayed in force for almost a century: the preamble of the Code rural François Duvalier of 1962 states that the code it replaced dated from 1864. It remains a key text for understanding the history of the Haitian peasantry.</p>`,
       key: [
         "About 202 articles regulating rural labour",
         "Farm work compulsory for rural people without another recognised occupation",
@@ -65,7 +65,8 @@ DATA.docs_L = {
         { label: "Les six codes d'Haïti, 1828 (scan, Library of Congress)", url: "https://www.loc.gov/item/31016965", kind: "scan", lang: "fr" },
         { label: "English copy printed for the British Parliament, 1827 (Biodiversity Heritage Library)", url: "https://biodiversitylibrary.org/bibliography/62594", kind: "scan", lang: "en" },
         { label: "Freedom and Sovereignty: notes on the 1826 Rural Code (Global History)", url: "https://globalhistory.org.uk/2021/04/freedom-and-sovereignty/", kind: "info", lang: "en" },
-        { label: "Researching Haitian Law (GlobaLex, NYU)", url: "https://www.nyulawglobal.org/globalex/Haiti1.html", kind: "info", lang: "en" }
+        { label: "Researching Haitian Law (GlobaLex, NYU)", url: "https://www.nyulawglobal.org/globalex/Haiti1.html", kind: "info", lang: "en" },
+        { label: "Code rural of 1962, with its preamble (UNEP LEAP)", url: "https://leap.unep.org/en/countries/ht/national-legislation/nouveau-code-rural", kind: "info", lang: "fr" }
       ]
     },
     {
