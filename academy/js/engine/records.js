@@ -37,16 +37,21 @@ export function subjectGrade(rec, subject) {
   return { pct: Math.round(pct * 10) / 10, letter: letter(pct), categories: Object.fromEntries(present.map((c) => [c, { pct: Math.round((cats[c].s / cats[c].m) * 1000) / 10, n: cats[c].n }])), flag: missing.length ? `no ${missing.join('/')} entries yet: weights renormalised` : null };
 }
 
-// Mastery per skill from dated evidence: mastered = ≥80% on 3 separate days or ≥90% on 2 separate days.
-export function addEvidence(rec, skill, date, pct, source) {
+// Mastery per skill from dated evidence. Mastered = 80% or more on 3 separate days, across at least 6 different
+// questions (the same few questions answered again do not count twice). Evidence recorded before question ids were
+// kept counts as 2 questions per entry.
+export const MASTERY_DAYS = 3, MASTERY_ITEMS = 6;
+export function addEvidence(rec, skill, date, pct, source, items = []) {
   if (typeof pct !== 'number') return;
   const m = (rec.mastery[skill] ||= { level: 'not started', evidence: [] });
-  m.evidence.push({ date, pct, source }); m.level = masteryLevel(m.evidence);
+  m.evidence.push({ date, pct, source, items: [...new Set(items)] }); m.level = masteryLevel(m.evidence);
 }
 export function masteryLevel(ev) {
   if (!ev.length) return 'not started';
-  const days = (min) => new Set(ev.filter((e) => e.pct >= min).map((e) => e.date)).size;
-  if (days(90) >= 2 || days(80) >= 3) return 'mastered';
+  const good = ev.filter((e) => e.pct >= 80);
+  const days = new Set(good.map((e) => e.date)).size;
+  const items = new Set(good.flatMap((e) => e.items || [])).size + 2 * good.filter((e) => !e.items?.length).length;
+  if (days >= MASTERY_DAYS && items >= MASTERY_ITEMS) return 'mastered';
   return ev[ev.length - 1].pct >= 80 ? 'proficient' : 'learning';
 }
 
