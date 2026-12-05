@@ -353,3 +353,25 @@ test('7. curated lessons: every lesson passes the answer checks, and outline wee
     assert.ok(index.skills[id], `${id} has a written lesson`);
   }
 });
+
+test('8. two devices: a parent reset on one device survives a merge with the other device\'s older copy', async () => {
+  const { mergeRecords } = await import('../js/sync.js');
+  const { masteryLevel } = await import('../js/engine/records.js');
+  const phone = { updatedAt: '2026-12-05T19:00:00Z', mastery: { 'W7.G1': { level: 'mastered', evidence: [{ date: '2026-12-04', pct: 100, source: 'baseline' }] } },
+    baseline: { sections: { world: { startedAt: '2026-12-04T20:22:00Z', pos: 27 }, math: { startedAt: '2026-12-01T14:00:00Z', submittedAt: '2026-12-01T15:00:00Z' } }, responses: { w01: '1', m01: '2' }, mainDoneAt: '2026-12-04T21:00:00Z', done: true, report: { at: '2026-12-04T21:05:00Z', old: true } } };
+  const computer = { updatedAt: '2026-12-05T18:00:00Z', mastery: { 'W7.G1': { level: 'none', evidence: [] } },
+    baseline: { sections: { math: { startedAt: '2026-12-01T14:00:00Z', submittedAt: '2026-12-01T15:00:00Z' } }, responses: { m01: '2' }, form: { world: 'B' }, done: false, report: { at: '2026-12-05T18:00:00Z', old: false },
+      resets: [{ section: 'world', form: 'A', next: 'B', at: '2026-12-05T18:00:00Z', responses: { w01: '1' }, skills: ['W7.G1'] }] } };
+  const m = mergeRecords(phone, computer, masteryLevel);       // the phone saved last, with its stale copy
+  assert.equal(m.baseline.sections.world, undefined, 'old attempt stays removed');
+  assert.equal(m.baseline.responses.w01, undefined, 'old answers stay removed');
+  assert.equal(m.baseline.responses.m01, '2');
+  assert.equal(m.baseline.form.world, 'B');
+  assert.equal(m.baseline.done, false); assert.equal(m.baseline.mainDoneAt, undefined);
+  assert.equal(m.baseline.report.old, false, 'the report computed after the reset wins');
+  assert.equal(m.mastery['W7.G1'].evidence.length, 0, 'withdrawn baseline evidence does not come back');
+  // once retaken, the new attempt is kept
+  m.baseline.sections.world = { startedAt: '2026-12-05T20:00:00Z', form: 'B', pos: 3 }; m.baseline.responses.wb01 = '2'; m.updatedAt = '2026-12-05T20:01:00Z';
+  const m2 = mergeRecords(computer, m, masteryLevel);
+  assert.equal(m2.baseline.sections.world.pos, 3); assert.equal(m2.baseline.responses.wb01, '2');
+});

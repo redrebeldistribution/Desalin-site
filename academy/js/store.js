@@ -145,6 +145,7 @@ export class Store {
         const merged = k === 'v' ? mergeRecords(a, b, masteryLevel) : k === 'cap' ? { list: [...new Map([...(b.list || []), ...(a.list || [])].map((c) => [c.id, c])).values()].sort((x, y) => x.at.localeCompare(y.at)) } : { ...b, ...a };
         await this.kv.set(key, await K.seal(merged, session.key));
       } else await this.kv.set(key, remote.box);
+      if (k === 'v' && remote.rev !== await this._rev(key)) this.changed = true;   // the app must reload its in-memory copy
       await this._setRev(key, remote.rev);
     }
   }
@@ -236,6 +237,16 @@ export class Store {
     this._own(session); await this.kv.set('cap:' + session.num, await K.seal({ list }, session.key)); await this._markDirty('cap:' + session.num, true);
     await this.flush(session);
   }
+  // Bring in edits made on another device (e.g. a parent's reset on the computer while the phone stays open).
+  async refresh(session) {
+    if (!this.remote || !session?.ver) return;
+    try {
+      await this.flush(session);
+      const d = await this.remote.call('academy_pull', { p_num: session.num, p_role: session.role, p_verifier: session.ver });
+      await this._absorbBlobs(session, d.blobs || {});
+    } catch (e) { if (offline(e)) { this.syncState = 'offline'; return; } throw e; }
+  }
+  takeChanged() { const c = !!this.changed; this.changed = false; return c; }
   async update(session, fn) { const rec = await this.load(session); const out = await fn(rec); await this.save(session, rec); return out; }
 
   // Push unsynced records. On a conflict (another device saved first): pull, merge, push again.

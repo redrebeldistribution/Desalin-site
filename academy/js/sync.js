@@ -45,6 +45,26 @@ export function mergeRecords(x, y, masteryLevel) {
     const ev = byKey(older.mastery?.[s]?.evidence, newer.mastery?.[s]?.evidence, json).sort((a, b) => a.date.localeCompare(b.date));
     out.mastery[s] = { level: masteryLevel ? masteryLevel(ev) : newer.mastery?.[s]?.level || older.mastery?.[s]?.level, evidence: ev };
   }
+  applyResets(out, older, newer);
   out.updatedAt = newer.updatedAt;
   return out;
+}
+
+// A parent's reset deletes answers; a plain merge would bring them back from a device that still had them.
+// Re-apply every reset unless the student has started the section again since.
+function applyResets(out, older, newer) {
+  const B = out.baseline; if (!B?.resets?.length) return;
+  const pick = (k) => { const a = older.baseline?.[k], b = newer.baseline?.[k]; const at = (x) => x?.at || ''; return at(a) >= at(b) ? a : b; };
+  if (older.baseline?.report || newer.baseline?.report) { const r = pick('report'); B.report = r; B.repair = r === older.baseline?.report ? older.baseline?.repair : newer.baseline?.repair; }
+  const latest = {};
+  for (const r of B.resets) if (!latest[r.section] || (r.at || '') > (latest[r.section].at || '')) latest[r.section] = r;
+  for (const [id, r] of Object.entries(latest)) {
+    const m = B.sections?.[id];
+    if (m && m.startedAt && m.startedAt > (r.at || '')) continue;             // retaken since the reset: keep it
+    if (B.sections) delete B.sections[id];
+    for (const r2 of B.resets.filter((x) => x.section === id)) for (const q of Object.keys(r2.responses || {})) { if (B.responses) delete B.responses[q]; if (B.rubrics) delete B.rubrics[q]; if (B.audio) delete B.audio[q]; }
+    if (r.next) (B.form ||= {})[id] = r.next;
+    if (!B.mainDoneAt || B.mainDoneAt <= (r.at || '')) { delete B.mainDoneAt; B.done = false; B.extraDone = false; }
+    for (const sk of r.skills || []) { const ms = out.mastery?.[sk]; if (ms) ms.evidence = ms.evidence.filter((e) => !(String(e.source).startsWith('baseline') && (e.date || '') <= (r.at || '').slice(0, 10))); }
+  }
 }

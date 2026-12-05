@@ -14,14 +14,27 @@ import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
 
 const app = $('#app');
 const S = { store: new Store(new IdbKV(), { remote: SUPABASE_URL ? new Remote(SUPABASE_URL, SUPABASE_ANON_KEY) : null }), session: null, admin: null, rec: null, ident: null, C: {} };
-const save = async () => { if (S.session) await S.store.save(S.session, S.rec); };
+const save = async () => { if (!S.session) return; await S.store.save(S.session, S.rec); if (S.store.takeChanged()) await reloadRecord(); };
+// Copy a fresher record into S.rec without replacing its objects, so code holding S.rec.baseline etc. keeps working.
+function syncInto(t, src) {
+  for (const k of Object.keys(t)) if (!(k in src)) delete t[k];
+  for (const [k, v] of Object.entries(src)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && t[k] && typeof t[k] === 'object' && !Array.isArray(t[k])) syncInto(t[k], v); else t[k] = v;
+  }
+}
+async function reloadRecord() { const fresh = await S.store.load(S.session); if (fresh && S.rec) syncInto(S.rec, fresh); }
+async function freshen() {            // other devices' edits + new site content, at most every 20 s / 10 min
+  const now = Date.now();
+  if (S.session && now - (S.pulledAt || 0) > 20000) { S.pulledAt = now; try { await S.store.refresh(S.session); if (S.store.takeChanged()) await reloadRecord(); } catch (e) { console.warn('refresh', e); } }
+  if (now - (S.contentAt || now) > 600000) { try { await loadContent(); } catch { /* keep the copy we have */ } }
+}
 const go = (h) => { location.hash = h; };
 const err = (e) => `<div class="err" role="alert">${esc(e.message || e)}</div>`;
 
 async function loadContent() {
   const get = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
   const [skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json', 'content/lessons/index.json'].map(get));
-  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, idx: lessonIndex(cur) };
+  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, idx: lessonIndex(cur) }; S.contentAt = Date.now();
   setTimeout(() => Object.keys(lessons.skills).forEach((id) => fetch(`content/lessons/${id}.json`).catch(() => null)), 3000);   // warm the offline cache
 }
 
@@ -126,6 +139,7 @@ async function route() {
   if (needStudent.includes(path) && !S.session) return go('#/');
   if (path === 'parent' && S.session?.role !== 'parent') return go('#/');
   try {
+    await freshen();
     const V = { '': home, setup, onboard, student, test, discover, block, lesson, feedback, studio, report, parent, admin }[path] || home;
     await V(arg);
   } catch (e) { console.error(e); app.innerHTML = err(e); }
@@ -303,11 +317,14 @@ function sectionItems(id) {
 }
 async function test(id) {
   const B = S.rec.baseline; B.responses ||= {}; B.sections ||= {}; B.audio ||= {};
-  const sec = sectionItems(id); if (!sec) throw new Error('unknown test section');
-  const meta = (B.sections[id] ||= { startedAt: new Date().toISOString() }); await save();
+  let sec = sectionItems(id);
+  if (!sec?.items?.length) { await loadContent(); sec = sectionItems(id); }      // the page may hold older content than the record expects
+  if (!sec?.items?.length) { app.innerHTML = `<div class="card"><p>${L(['This part is not ready on this device yet. Reload the page; if it still shows this, tell your parent.', 'Cette partie n\'est pas encore prête sur cet appareil. Recharge la page ; si ce message revient, préviens ton parent.', 'Pati sa a poko pare sou aparèy sa a. Rechaje paj la; si mesaj la tounen, di paran w.'])}</p><a class="btn" href="#/student">${t('back')}</a></div>`; return; }
+  const form = B.form?.[id] || 'A';
+  const meta = (B.sections[id] ||= { startedAt: new Date().toISOString(), form }); if (meta.form && meta.form !== form) { meta.pos = 0; meta.form = form; } await save();
   if (meta.submittedAt) { app.innerHTML = `<div class="card">${tag('ok', '✓')} ${t('testDone')}</div><a class="btn" href="#/student">${t('back')}</a>`; return; }
   const P = S.C.tests.passages;
-  let i = meta.pos || 0;
+  let i = Math.min(Math.max(0, meta.pos || 0), sec.items.length - 1);
   if (!(await captureGate())) return;
   watchFocus('test:' + id);
   const draw = () => {
@@ -727,7 +744,7 @@ async function resetSection(id, reason, note) {
     if (B.audio?.[it.id]) delete B.audio[it.id];
   }
   for (const sk of new Set(items.map((it) => it.skill))) { const m = R.mastery?.[sk]; if (m) { m.evidence = m.evidence.filter((e) => !String(e.source).startsWith('baseline')); m.level = masteryLevel(m.evidence); } }
-  (B.resets ||= []).push({ section: id, form, at: new Date().toISOString(), by: 'parent', reason, note: note || '', startedAt: meta.startedAt || null, submittedAt: meta.submittedAt || null, responses, rubrics });
+  (B.resets ||= []).push({ section: id, form, at: new Date().toISOString(), by: 'parent', reason, note: note || '', startedAt: meta.startedAt || null, submittedAt: meta.submittedAt || null, responses, rubrics, next, skills: [...new Set(items.map((it) => it.skill))] });
   delete B.sections[id]; (B.form ||= {})[id] = next;
   delete B.mainDoneAt; B.extraDone = false; B.done = false;
   if (B.report) { B.report = await scoreBaseline(T, B.responses || {}, B.rubrics || {}, S.C.skillmap, S.C.idx, { sections: B.sections }); B.repair = B.report.repair; }
