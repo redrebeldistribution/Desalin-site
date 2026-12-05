@@ -52,7 +52,7 @@ DATA.docs_L = {
       date: "6 me 1826", year: 1826,
       by: "Prezidan Jean-Pierre Boyer ak lejislati a",
       status: "repealed",
-      summary: `<p><b>Kòd riral</b> 1826 la te regle lavi ak travay nan andeyò Ayiti. Chanm nan te vote l an avril 1826, Sena a te vote l 4 me, e yo te pwomilge l 6 me 1826. Ak anviwon 202 atik, li te touche prèske tout bò nan lavi travayè andeyò yo.</p><p>Kontèks la se akò 1825 ak Lafrans, kote Ayiti te aksepte peye yon gwo dedomajman pou Lafrans rekonèt endepandans li. Gouvènman Boyer te vle kilti pou ekspòtasyon pou peye dèt sa a e fè Leta mache. Se konsa kòd la te oblije moun andeyò ki pa t gen lòt okipasyon rekonèt pou yo travay latè, li te mande kontra ant kiltivatè ak pwopriyetè, li te limite deplasman moun deyò abitasyon yo ak nan vil yo, e li te pini « vagabonday ». Yon polis riral te fè l aplike.</p><p>An reyalite, kòd la pa t reyisi pi fò: peyizan yo te kenbe ti jaden pa yo ak lavi kominotè yo e yo te reziste kont disiplin plantasyon an. Li tonbe ak gouvènman Boyer an 1843. Lòt kòd riral te ranplase l (sitou yon kòd nan ane 1860 yo ak Kòd riral François Duvalier 1962 la). Li rete yon tèks kle pou konprann istwa peyizan ayisyen yo.</p>`,
+      summary: `<p><b>Kòd riral</b> 1826 la te regle lavi ak travay nan andeyò Ayiti. Chanm nan te vote l an avril 1826, Sena a te vote l 4 me, e yo te pwomilge l 6 me 1826. Ak anviwon 202 atik, li te touche prèske tout bò nan lavi travayè andeyò yo.</p><p>Kontèks la se akò 1825 ak Lafrans, kote Ayiti te aksepte peye yon gwo dedomajman pou Lafrans rekonèt endepandans li. Gouvènman Boyer te vle kilti pou ekspòtasyon pou peye dèt sa a e fè Leta mache. Se konsa kòd la te oblije moun andeyò ki pa t gen lòt okipasyon rekonèt pou yo travay latè, li te mande kontra ant kiltivatè ak pwopriyetè, li te limite deplasman moun deyò abitasyon yo ak nan vil yo, e li te pini « vagabonday ». Yon polis riral te fè l aplike.</p><p>An reyalite, kòd la pa t reyisi pi fò: peyizan yo te kenbe ti jaden pa yo ak lavi kominotè yo e yo te reziste kont disiplin plantasyon an. Li tonbe ak gouvènman Boyer an 1843. Yon nouvo <b>Kòd riral 1864</b>, ki te adopte anba prezidan Fabre Geffrard, te ranplase l e li te rete an vigè prèske yon syèk: preyanbil Kòd riral François Duvalier 1962 la di kòd li ranplase a te soti an 1864. Li rete yon tèks kle pou konprann istwa peyizan ayisyen yo.</p>`,
       key: [
         "Anviwon 202 atik sou travay andeyò",
         "Travay latè obligatwa pou moun andeyò ki pa gen lòt okipasyon rekonèt",
@@ -65,7 +65,8 @@ DATA.docs_L = {
         { label: "Les six codes d'Haïti, 1828 (kopi orijinal, Library of Congress)", url: "https://www.loc.gov/item/31016965", kind: "scan", lang: "fr" },
         { label: "Kopi an angle enprime pou Palman Britanik, 1827 (Biodiversity Heritage Library)", url: "https://biodiversitylibrary.org/bibliography/62594", kind: "scan", lang: "en" },
         { label: "Freedom and Sovereignty: nòt sou Kòd riral 1826 la (Global History)", url: "https://globalhistory.org.uk/2021/04/freedom-and-sovereignty/", kind: "info", lang: "en" },
-        { label: "Researching Haitian Law (GlobaLex, NYU)", url: "https://www.nyulawglobal.org/globalex/Haiti1.html", kind: "info", lang: "en" }
+        { label: "Researching Haitian Law (GlobaLex, NYU)", url: "https://www.nyulawglobal.org/globalex/Haiti1.html", kind: "info", lang: "en" },
+        { label: "Kòd riral 1962 la ak preyanbil li (PNUE LEAP)", url: "https://leap.unep.org/en/countries/ht/national-legislation/nouveau-code-rural", kind: "info", lang: "fr" }
       ]
     },
     {

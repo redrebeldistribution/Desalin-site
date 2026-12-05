@@ -152,10 +152,10 @@ DATA.topic_monde = {
     {
       id: "african_union", section: "orgs",
       title: "Inyon Afriken", sub: "Obsèvatè, pa manm", year: "2012",
-      body: `<p>Lyen istorik Ayiti ak Afrik fò, e Inyon Afriken rele dyaspora afriken an «sizyèm rejyon» li. An 2012, Ayiti jwenn <b>estati obsèvatè</b> nan Inyon Afriken e li mande pou l vin manm asosye. Yo pa t janm apwouve demann sa a.</p><p>An 2016, gen nouvèl ki te sikile ki di Ayiti t ap vin 55yèm manm Inyon Afriken. Inyon Afriken dementi sa, li raple selon dokiman fondasyon l, <b>se sèlman Leta afriken ki ka manm</b>. Kidonk Ayiti pa manm Inyon Afriken. Relasyon l ak peyi afriken yo kontinye youn ak lòt dirèkteman ak nan OEACP, e kèk Leta afriken te fè jès solidarite, tankou Senegal ki te ofri an 2010 pou resevwa Ayisyen apre tranblemanntè a. Nou pa t ka konfime sitiyasyon Ayiti jodi a nan Inyon Afriken ak yon sous ofisyèl Inyon Afriken pou paj sa a.</p>`,
+      body: `<p>Lyen istorik Ayiti ak Afrik fò, e Inyon Afriken rele dyaspora afriken an «sizyèm rejyon» li. An 2012, Ayiti jwenn <b>estati obsèvatè</b> nan Inyon Afriken e li mande pou l vin manm asosye. Yo pa t janm apwouve demann sa a.</p><p>An 2016, gen nouvèl ki te sikile ki di Ayiti t ap vin 55yèm manm Inyon Afriken. Inyon Afriken dementi sa, li raple selon dokiman fondasyon l, <b>se sèlman Leta afriken ki ka manm</b>. Kidonk Ayiti pa manm Inyon Afriken. Relasyon l ak peyi afriken yo kontinye youn ak lòt dirèkteman ak nan OEACP, e kèk Leta afriken te fè jès solidarite, tankou Senegal ki te ofri an 2010 pou resevwa Ayisyen apre tranblemanntè a. Nan kominike 18 me 2016 li a, Inyon Afriken konfime Ayiti kenbe <b>estati obsèvatè</b> li e l ap travay ak Inyon an atravè pwogram dyaspora a. Nou pa jwenn okenn lòt desizyon Inyon Afriken ki chanje estati sa a pou paj sa a.</p>`,
       facts: ["Estati obsèvatè an 2012", "Règ Inyon Afriken: se sèlman Leta afriken ki ka manm", "Inyon Afriken rele dyaspora a «sizyèm rejyon»"],
       people: [],
-      links: [ { label: "PBS NewsHour, 20 me 2016", url: "https://www.pbs.org/newshour/world/despite-reports-haiti-not-joining-the-african-union" } ]
+      links: [ { label: "PBS NewsHour, 20 me 2016", url: "https://www.pbs.org/newshour/world/despite-reports-haiti-not-joining-the-african-union" } , { label: "Kominike Inyon Afriken, 18 me 2016", url: "https://au.int/en/node/30342" } ]
     },
     {
       id: "interpol", section: "orgs",
@@ -167,11 +167,11 @@ DATA.topic_monde = {
     },
     {
       id: "petrocaribe", section: "orgs",
-      title: "PetroCaribe", sub: "Sitiyasyon: pa aktif pou Ayiti", year: "2006",
-      body: `<p><b>PetroCaribe</b> se te yon akò enèji Venezyela te lanse an 2005, ki te pèmèt peyi Karayib yo achte petwòl e peye yon pati sou 25 ane ak ti enterè. Ayiti siyen l 14 me 2006, e premye chajman an rive an mas 2008. Lajan peyi a te ekonomize a te dwe finanse pwojè devlopman.</p><p>Livrezon yo prèske kanpe nèt alantou 2018-2019, lè pwodiksyon petwòl Venezyela te tonbe e sanksyon Etazini yo te antre an vigè. An Ayiti, odit Kou Siperyè Kont yo (Cour supérieure des comptes) sou jan yo te sèvi ak lajan PetroCaribe a te ankouraje gwo mouvman pwotestasyon 2018-2019 la («Kot kòb PetroCaribe a?»). An fevriye 2024, Venezyela anonse li te rekipere anviwon 500 milyon dola ameriken nan dèt PetroCaribe Ayiti a, e de gouvènman yo di y ap negosye rès la. Rive desanm 2026, pa t gen okenn konfimasyon livrezon rekòmanse pou Ayiti.</p>`,
-      facts: ["Akò siyen 14 me 2006", "Premye chajman an mas 2008", "Pa aktif pou Ayiti depi anviwon 2019"],
+      title: "PetroCaribe", sub: "Fini; dèt la regle an 2024", year: "2006",
+      body: `<p><b>PetroCaribe</b> se te yon akò enèji Venezyela te lanse an 2005, ki te pèmèt peyi Karayib yo achte petwòl e peye yon pati sou 25 ane ak ti enterè. Ayiti siyen l 14 me 2006, e premye chajman an rive an mas 2008. Lajan peyi a te ekonomize a te dwe finanse pwojè devlopman.</p><p>Livrezon yo prèske kanpe nèt alantou 2018-2019, lè pwodiksyon petwòl Venezyela te tonbe e sanksyon Etazini yo te antre an vigè. An Ayiti, odit Kou Siperyè Kont yo (Cour supérieure des comptes) sou jan yo te sèvi ak lajan PetroCaribe a te ankouraje gwo mouvman pwotestasyon 2018-2019 la («Kot kòb PetroCaribe a?»). An fevriye 2024, Ayiti peye Venezyela <b>500 milyon dola ameriken</b>; dapre Reuters, ki site Bloomberg, peman sa a te regle yon dèt anviwon 2,3 milya dola. An janvye 2026, Forbes México, ki site done Bank Mondyal, di obligasyon PetroCaribe Ayiti yo (anviwon 2,2 milya dola) <b>fini</b>, paske yo te efase 1,7 milya ki te rete a. Rive desanm 2026, pa t gen okenn konfimasyon livrezon rekòmanse pou Ayiti.</p>`,
+      facts: ["Akò siyen 14 me 2006", "Premye chajman an mas 2008", "Pa aktif pou Ayiti depi anviwon 2019", "500 milyon dola peye an 2024; yo di dèt la regle"],
       people: [],
-      links: [ { label: "HaitiLibre, 24 fevriye 2024", url: "https://www.haitilibre.com/en/news-41739-haiti-flash-haiti-pays-a-debt-of-usd-$500-to-venezuela-linked-to-the-petrocaribe-program.html" } ]
+      links: [ { label: "HaitiLibre, 24 fevriye 2024", url: "https://www.haitilibre.com/en/news-41739-haiti-flash-haiti-pays-a-debt-of-usd-$500-to-venezuela-linked-to-the-petrocaribe-program.html" } , { label: "Reuters sou AOL, 23 fevriye 2024", url: "https://www.aol.com/news/venezuela-receives-500-million-payment-212424095.html" }, { label: "Forbes México, 7 janvye 2026 (an panyòl)", url: "https://forbes.com.mx/?p=1365870" } ]
     },
     {
       id: "charter_genocide", section: "treaties",
