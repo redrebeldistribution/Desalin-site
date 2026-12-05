@@ -178,11 +178,14 @@ export function repairPlan(skills, roots, skillmap, curriculum, rootSearch = nul
 export async function scoreBaseline(tests, responses, rubrics, skillmap, curriculum, extra = {}) {
   const idx = Object.fromEntries(Object.values(skillmap.grade7).flat().map((s) => [s.id, s]));
   const subjects = {}, allSkills = {};
+  // a main section only counts once it was submitted (extra.sections = baseline.sections); answers saved while a
+  // section is still in progress are ignored, so its skills stay "incomplete" rather than scored early
+  const finished = (id) => !extra.sections || !!extra.sections[id]?.submittedAt;
   for (const sec of tests.sections) {
     // after a reset the student answers an alternate version: score whichever version has answers (the newest one)
     let items = sec.items;
     for (const f of Object.values(tests.forms?.[sec.id] || {})) if (f.items.some((it) => !isBlank(responses[it.id]))) items = f.items;
-    const scored = await scoreItems(tests.salt, items, responses, rubrics);
+    const scored = await scoreItems(tests.salt, items, finished(sec.id) ? responses : {}, finished(sec.id) ? rubrics : {});
     const sk = bySkill(scored);
     const sub = (subjects[sec.subject] ||= { skills: {}, items: [] });
     Object.assign(sub.skills, sk); sub.items.push(...scored); Object.assign(allSkills, sk);
