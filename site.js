@@ -8,7 +8,7 @@ var P = {
   cuisine:  { fr: "/cuisine/", ht: "/ht/manje/", en: "/en/cuisine/", es: "/es/cocina/", pt: "/pt/culinaria/" },
   world:    { fr: "/monde/", ht: "/ht/mond/", en: "/en/world/", es: "/es/mundo/", pt: "/pt/mundo/" },
   vodou:    { fr: "/vodou/", ht: "/ht/vodou/", en: "/en/vodou/", es: "/es/vudu/", pt: "/pt/vodu/" },
-  learn:    { fr: "/learn/", ht: "/learn/ht/", en: "/learn/en/", es: "/learn/en/", pt: "/learn/en/" }
+  learn:    { fr: "/academy/", ht: "/academy/", en: "/academy/", es: "/academy/", pt: "/academy/" }
 };
 var N = {
   history: { fr: "Qui est qui", ht: "Kiyès ki kiyès", en: "Who's who", es: "Quién es quién", pt: "Quem é quem" },
