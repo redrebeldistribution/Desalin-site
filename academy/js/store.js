@@ -62,9 +62,15 @@ export class Store {
 
   // ----- admin -----
   async adminExists() {
-    if ((await this.reg()).admin) return true;
-    if (this.remote) try { return !!(await this.remote.rpc('academy_admin_salt')); } catch (e) { /* offline */ }
-    return false;
+    const r = await this.reg();
+    if (this.remote) {
+      let salt;
+      try { salt = await this.remote.rpc('academy_admin_salt'); } catch (e) { return !!r.admin; }   // offline: trust this device
+      // the server is the source of truth: an admin reset there (or a new passphrase) replaces this device's copy
+      if (r.admin && r.admin.salt !== salt) { r.admin = null; await this._saveReg(r); }
+      return !!salt;
+    }
+    return !!r.admin;
   }
   async adminSetup(passphrase, token = '') {
     if (!passphrase || passphrase.length < 10) throw new Error('admin passphrase must be 10+ characters');
