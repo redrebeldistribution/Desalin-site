@@ -801,12 +801,19 @@ function bindPractice() {
 }
 const practiceLookup = new Proxy({}, { get: (_, id) => lastPool.find((x) => x.id === id) });
 let lastPool = [];
-function aiLessonSlot(b) { const cfg = S.rec.aiCfg; return cfg && cfg.provider !== 'curated' && b.skills8?.length ? `<p><button class="btn ghost sm" id="aigo">✨ ${L(['Extra lesson from AI', 'Leçon IA supplémentaire', 'Leson siplemantè IA'])}</button></p><div id="ai"></div>` : ''; }
+// The parent's AI connection is shared by all their students (owner, Dec 6 2026). Each student's record is encrypted
+// with that student's own codes, so the family copy lives on the parent's device and is copied into each record they open.
+const FAMILY_AI = 'desalin.academy.aiCfg';
+function familyAi() { try { const c = JSON.parse(localStorage.getItem(FAMILY_AI) || 'null'); return c?.provider ? c : null; } catch { return null; } }
+function setFamilyAi(c) { try { localStorage.setItem(FAMILY_AI, JSON.stringify(c)); } catch { /* storage blocked: record copy still works */ } }
+const usable = (c) => !!(c?.provider && c.provider !== 'curated');
+function aiCfg() { const own = S.rec?.aiCfg; return usable(own) ? own : familyAi() || own || null; }
+function aiLessonSlot(b) { const cfg = aiCfg(); return cfg && cfg.provider !== 'curated' && b.skills8?.length ? `<p><button class="btn ghost sm" id="aigo">✨ ${L(['Extra lesson from AI', 'Leçon IA supplémentaire', 'Leson siplemantè IA'])}</button></p><div id="ai"></div>` : ''; }
 async function aiLesson(b) {
   const req = { skill: b.skills8[0], skillName: skillName(b.skills8[0]), subject: b.subject, hook: b.hook?.text || '', level: b.level, format: b.format };
   $('#ai').innerHTML = `<p class="mut">⏳ ${L(['Writing your lesson… on a computer without a graphics card this can take 1–3 minutes. You can keep working below.', 'Écriture de ta leçon… sans carte graphique, cela peut prendre 1 à 3 minutes. Tu peux continuer en dessous.', 'N ap ekri leson ou… san kat grafik sa ka pran 1 a 3 minit. Ou ka kontinye travay anba a.'])}</p>`; if ($('#aigo')) $('#aigo').disabled = true;
   try {
-    const les = await generateLesson(S.rec.aiCfg, req); const v = validateLesson(les, req, S.C.skillmap);
+    const les = await generateLesson(aiCfg(), req); const v = validateLesson(les, req, S.C.skillmap);
     if (!v.ok) { S.rec.flags.push({ date: today(), kind: 'ai', msg: 'AI lesson rejected: ' + v.errors.join('; ') }); await save(); $('#ai').innerHTML = err(L(['The AI lesson did not pass the checks, so it is not shown.', 'La leçon IA n\'a pas passé les contrôles.'])); return; }
     $('#ai').innerHTML = `<div class="card"><span class="tag at">${L(['AI-generated · not checked by a teacher', 'Écrit par l\'IA · non vérifié par un enseignant', 'IA ekri l · pwofesè pa verifye l'])}</span><p class="small mut">${L(['AI can make mistakes, especially in math. If something looks wrong, tell your parent.', 'L\'IA peut se tromper, surtout en maths. Si quelque chose semble faux, dis-le à ton parent.', 'IA ka fè erè, sitou nan matematik. Si yon bagay sanble pa bon, di paran ou.'])}</p><h3>${esc(les.title)}</h3><p>${esc(les.explain)}</p><div class="ex">${esc(les.example)}</div><p>🏔 ${esc(les.stretch)}</p></div>`;
   } catch (e) { $('#ai').innerHTML = err(e); }
@@ -1058,7 +1065,7 @@ function checkScores(R, d) {
 function claudeCard() {
   return `<div class="card"><h3>🤖 ${L(['Score written work with Claude', 'Noter les productions avec Claude', 'Nòt travay ekri ak Claude'])}</h3>
     <p class="small">${L(['1. Download the written answers. 2. Send the file to Claude in your chat. 3. Claude sends back a scores file with a reason for every score. 4. Open it here, check the scores, then apply. Nothing is saved until you click Apply.', '1. Téléchargez les réponses écrites. 2. Envoyez le fichier à Claude dans votre conversation. 3. Claude renvoie un fichier de notes avec une raison pour chaque note. 4. Ouvrez-le ici, vérifiez, puis appliquez. Rien n\'est enregistré avant « Appliquer ».', '1. Telechaje repons ekri yo. 2. Voye fichye a bay Claude nan konvèsasyon an. 3. Claude voye yon fichye nòt ak yon rezon pou chak nòt. 4. Louvri l isit la, verifye, epi aplike. Anyen pa anrejistre anvan ou klike Aplike.'])}</p>
-    ${S.rec.aiCfg?.provider === 'claude' && S.rec.aiCfg?.key ? `<button class="btn red" id="cnow">✨ ${L(['Score with Claude now', 'Noter avec Claude maintenant', 'Fè Claude bay nòt kounye a'])}</button> ` : `<p class="small mut">${L(['Or connect Claude in Settings & AI to score with one click.', 'Ou connectez Claude dans Réglages & IA pour noter en un clic.', 'Oswa konekte Claude nan Paramèt & IA pou bay nòt ak yon sèl klik.'])}</p>`}
+    ${aiCfg()?.provider === 'claude' && aiCfg()?.key ? `<button class="btn red" id="cnow">✨ ${L(['Score with Claude now', 'Noter avec Claude maintenant', 'Fè Claude bay nòt kounye a'])}</button> ` : `<p class="small mut">${L(['Or connect Claude in Settings & AI to score with one click.', 'Ou connectez Claude dans Réglages & IA pour noter en un clic.', 'Oswa konekte Claude nan Paramèt & IA pou bay nòt ak yon sèl klik.'])}</p>`}
     <button class="btn" id="cexp">📤 ${L(['Download written answers', 'Télécharger les réponses écrites', 'Telechaje repons ekri yo'])}</button>
     <label class="btn ghost" style="cursor:pointer">📥 ${L(['Open scores from Claude', 'Ouvrir les notes de Claude', 'Louvri nòt Claude yo'])}<input type="file" id="cimp" accept=".json,application/json" hidden></label>
     <div id="cprev"></div>${notesStatus()}</div>`;
@@ -1078,7 +1085,7 @@ function claudeBind(R) {
   };
   if ($('#cnow')) $('#cnow').onclick = async () => {
     const b = $('#cnow'), label = b.textContent; b.disabled = true; b.textContent = L(['Claude is reading the work… (up to 2 minutes)', 'Claude lit les travaux… (jusqu\'à 2 minutes)', 'Claude ap li travay yo… (jiska 2 minit)']);
-    try { showScores(await scoreWithClaude(S.rec.aiCfg, writtenExport(R))); }
+    try { showScores(await scoreWithClaude(aiCfg(), writtenExport(R))); }
     catch (e) { $('#cprev').innerHTML = err(e); }
     finally { b.disabled = false; b.textContent = label; }
   };
@@ -1194,6 +1201,8 @@ function k12MapBind(R) {
 const PTABS = ['overview', 'baseline', 'map', 'profile', 'grades', 'log', 'benchmarks', 'records', 'ledger', 'work', 'exports', 'settings'];
 async function parent(tab = 'overview') {
   const R = S.rec;
+  if (!usable(R.aiCfg) && familyAi()) { R.aiCfg = familyAi(); await save(); }      // a student added later gets the family connection
+  else if (usable(R.aiCfg) && !familyAi()) setFamilyAi(R.aiCfg);                   // a connection saved before this change becomes the family one
   const labels = { overview: ['Approvals', 'Approbations', 'Apwobasyon'], baseline: ['Baseline', 'Bilan', 'Bilan depa'], map: ['K–12 map', 'Carte K–12', 'Kat K–12'], profile: ['Learner Profile', 'Profil', 'Pwofil'], grades: ['Gradebook', 'Notes', 'Nòt'], log: ['Adaptation log', 'Journal', 'Jounal'], benchmarks: ['Benchmarks', 'Repères', 'Referans'], records: ['Attendance & hours', 'Présence & heures', 'Prezans ak èdtan'], ledger: ['Revenue ledger', 'Registre', 'Rejis'], work: ['Work to score', 'À noter', 'Pou bay nòt'], exports: ['Exports', 'Exports', 'Ekspòtasyon'], settings: ['Settings & AI', 'Réglages & IA', 'Paramèt ak IA'] };
   let h = `<div class="tabs no-print" role="tablist">${PTABS.map((k) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-t="${k}">${esc(L(labels[k]))}</button>`).join('')}</div>`;
   const wk = Math.max(1, Math.ceil(Math.max(1, schoolDayIndex(R.startDate || today(), today(), R.settings?.schedule.days || [1, 2, 3, 4, 5])) / 5));
@@ -1268,7 +1277,7 @@ async function parent(tab = 'overview') {
       <div class="card"><h3>${L(['Annual report: your assessment per subject', 'Rapport annuel : votre appréciation'])}</h3>${['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance'].map((s) => `<label>${esc(subjName(s === 'ai' ? 'studio' : s))}</label><textarea data-nar="${s}" style="min-height:70px">${esc(R.parent.narrative?.[s] || '')}</textarea>`).join('')}<button class="btn" id="nsave">${t('save')}</button></div>`;
   }
   if (tab === 'settings') {
-    const cfg = R.aiCfg || { provider: 'curated' };
+    const cfg = aiCfg() || { provider: 'curated' };
     h += `<div class="card"><h2>${L(['New PIN for your child', 'Nouveau PIN'])}</h2><input type="password" id="np" inputmode="numeric" placeholder="6+ digits" style="max-width:200px"> <button class="btn sm" id="nps">${t('save')}</button><div id="msg"></div></div>
      <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label></div>
      <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. For lessons, only the skill and interest hook are sent, never names or answers; generated lessons are shown only after they pass the skill-map check. Written-work scoring sends the questions and his written answers (no name) only when you click "Score with Claude now".', 'Par défaut : leçons vérifiées seulement. Pour les leçons, seuls la compétence et le centre d\'intérêt sont envoyés. La notation envoie les questions et ses réponses écrites (sans nom) seulement quand vous cliquez « Noter avec Claude ».', 'Pa defo: sèlman leson ki verifye. Pou leson yo, se sèlman konpetans lan ak enterè a ki voye. Pou nòt, kesyon yo ak repons ekri l yo (san non) voye sèlman lè ou klike « Fè Claude bay nòt ».'])}</p>
@@ -1347,7 +1356,7 @@ async function parent(tab = 'overview') {
   on('#nps', async () => { await S.store.parentSetPin(S.session, $('#np').value); $('#msg').innerHTML = '<p class="fb ok">✓</p>'; });
   if ($('#capreq')) $('#capreq').onchange = async () => { R.parent.captureRequired = $('#capreq').checked; await save(); };
   if ($('#schreq')) $('#schreq').onchange = async () => { R.parent.scheduleRequired = $('#schreq').checked; await save(); };
-  on('#asave', async () => { R.aiCfg = { provider: $('#ap').value, url: $('#au').value.trim() || undefined, model: $('#am').value.trim() || undefined, key: $('#ak').value.trim() || undefined }; await save(); $('#asave').textContent = '✓ ' + t('save'); });
+  on('#asave', async () => { R.aiCfg = { provider: $('#ap').value, url: $('#au').value.trim() || undefined, model: $('#am').value.trim() || undefined, key: $('#ak').value.trim() || undefined }; setFamilyAi(R.aiCfg); await save(); $('#asave').textContent = '✓ ' + t('save'); });
 }
 function printDoc(kind) {
   const R = S.rec, subs = ['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance'], hrs = hoursBySubject(R);
