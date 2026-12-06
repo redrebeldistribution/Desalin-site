@@ -341,7 +341,7 @@ function week1(plan) {
 function sectionItems(id) {
   const T = S.C.tests; const sec = T.sections.find((s) => s.id === id);
   const pm = /^place-(\w+)-(\d+)$/.exec(id);
-  if (pm && T.placement?.[pm[1]]?.[pm[2]]) return { title: `📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])} · ${subjName(pm[1])} · ${L(['part', 'partie', 'pati', 'parte'])} ${(S.rec.placement?.[pm[1]]?.order?.length || 0) + 1}`, note: L(['A few short questions to find the right level for you. Some will feel easy and some hard: that is how it works. Do your best, no help.', 'Quelques questions pour trouver ton niveau. Certaines seront faciles, d\'autres difficiles : c\'est normal. Fais de ton mieux, sans aide.', 'Kèk kesyon pou jwenn bon nivo pou ou. Gen ladan yo k ap fasil, gen lòt k ap difisil: se konsa sa mache. Fè pi byen ou kapab, san èd.', 'Unas preguntas cortas para encontrar tu nivel. Algunas te parecerán fáciles y otras difíciles: así funciona. Haz tu mejor esfuerzo, sin ayuda.']), items: localItems(T.placement[pm[1]][pm[2]], lang()), minutes: 6 };
+  if (pm && T.placement?.[pm[1]]?.[pm[2]]) return { title: `📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])} · ${subjName(pm[1])} · ${L(['part', 'partie', 'pati', 'parte'])} ${(S.rec.placement?.[pm[1]]?.order?.length || 0) + 1}`, note: L(['A few short questions to find the right level for you. Some will feel easy and some hard: that is how it works. Do your best, no help.', 'Quelques questions pour trouver ton niveau. Certaines seront faciles, d\'autres difficiles : c\'est normal. Fais de ton mieux, sans aide.', 'Kèk kesyon pou jwenn bon nivo pou ou. Gen ladan yo k ap fasil, gen lòt k ap difisil: se konsa sa mache. Fè pi byen ou kapab, san èd.', 'Unas preguntas cortas para encontrar tu nivel. Algunas te parecerán fáciles y otras difíciles: así funciona. Haz tu mejor esfuerzo, sin ayuda.']), items: localItems(T.placement[pm[1]][pm[2]], lang()), minutes: 6, ...(pm[1] === 'reading' && lang() === 'es' ? { note: 'Esta parte mide tu inglés, así que las preguntas y las respuestas están en inglés. La línea 💬 en español solo te dice qué hacer. Haz tu mejor esfuerzo, sin ayuda y sin traductor.' } : {}) };
   if (sec) { const v = S.rec.baseline.form?.[id], alt = v && T.forms?.[id]?.[v]; return alt ? { title: alt.title, note: alt.note, items: alt.items, minutes: alt.minutes } : { title: sec.title, note: sec.note, items: sec.items, minutes: sec.minutes }; }
   if (T.followups[id]) return { title: L(['Follow-up check', 'Vérification']) + ' ' + id, note: L(['A short check to see where to start.', 'Un petit test pour savoir où commencer.']), items: T.followups[id] };
   const rr = /^roots-(\d+)$/.exec(id), round = rr && S.rec.baseline.rootRounds?.[rr[1] - 1];
@@ -393,7 +393,7 @@ async function test(id) {
       ${i === 0 && sec.note ? `<p class="notice">${esc(sec.note)}</p>` + watchNotice() : ''}
       ${it.passage ? `<details ${['L1', 'L2', 'I1', 'I2', 'WSRC'].includes(it.passage) || true ? 'open' : ''}><summary>${esc(P[it.passage].title)}</summary><div class="passage">${esc(P[it.passage].text)}</div></details>` : ''}
       ${it.tts ? `<p><button class="btn" id="tts">▶ ${L(['Listen', 'Écouter'])}</button></p>` : ''}
-      <p class="q">${esc(it.q)}</p>${input}${howtoInline(it.q)}<div id="msg"></div>
+      ${typeof it.help === 'string' ? `<p class="small mut" lang="es">💬 ${esc(it.help)}</p>` : ''}<p class="q"${it.lang ? ` lang="${it.lang}"` : ''}>${esc(it.q)}</p>${input}${howtoInline(it.q)}<div id="msg"></div>
       <p><button class="btn ghost" id="pv" ${i ? '' : 'disabled'}>${t('back')}</button><button class="btn" id="nx">${i < sec.items.length - 1 ? t('next') : L(['Review & finish', 'Vérifier et terminer'])}</button></p></div>`;
     $$('.opt input').forEach((x) => x.onchange = () => $$('.opt').forEach((o) => o.classList.toggle('sel', $('input', o).checked)));
     if (it.tts) { let plays = 0; $('#tts').onclick = () => { if (plays++ < 2) speak(it.tts[0], it.tts[1]); if (plays >= 2) $('#tts').disabled = true; }; }
@@ -464,7 +464,7 @@ const plSubjects = (R = S.rec) => placementSubjects(R?.settings || {}, S.C.tests
 // On by default only for a new student: one who already took baseline tests (e.g. Jake, even during a retake) skips it.
 function placementOn() { const R = S.rec, B = R.baseline || {}; const tookTests = !!B.mainDoneAt || (B.resets || []).length > 0 || Object.entries(B.sections || {}).some(([id, m]) => m?.submittedAt && !id.startsWith("place-"));
   return !!S.C.tests.placement && (R.parent?.placementRequired === true || (R.parent?.placementRequired !== false && !tookTests)); }
-function placeState(subj) { const P = (S.rec.placement ||= {}); return (P[subj] ||= { start: startLevel(S.rec.settings), levels: {}, order: [] }); }
+function placeState(subj) { const P = (S.rec.placement ||= {}); return (P[subj] ||= { start: startLevel(S.rec.settings, subj), levels: {}, order: [] }); }
 function placeNextId(subj) { const st = placeState(subj); if (st.done) return null; const r = placeStep(st); return r.next != null ? `place-${subj}-${r.next}` : null; }
 async function placementAdvance(id) {
   const [, subj, g] = /^place-(\w+)-(\d+)$/.exec(id), items = S.C.tests.placement[subj][g], B = S.rec.baseline;

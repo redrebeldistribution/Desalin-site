@@ -466,3 +466,27 @@ test('12. languages: primary language from home languages, screen language and c
     }
   }
 });
+
+test('13. English reading for a Spanish speaker stays in English (it measures English), with a Spanish line that only says what to do, and starts a grade lower', async () => {
+  const P = await import('../js/engine/placement.js');
+  for (let g = 0; g <= 12; g++) for (const it of tests.placement.reading[g]) {
+    assert.equal(it.es, undefined, it.id + ': the English-reading question is never translated');
+    assert.ok(it.help?.es?.trim(), it.id + ' has a Spanish line saying what to do');
+    assert.match(it.help.es, /[áéíóúñ¿«]|\b(el|la|lee|elige|en|que)\b/i, it.id + ': the help line is in Spanish');
+    assert.match(it.help.es, /inglés|inglesa|«/, it.id + ': the help line points to the English text instead of translating it');
+  }
+  const set = tests.placement.reading[4], es = P.localItems(set, 'es'), en = P.localItems(set, 'en');
+  assert.deepEqual(en, set, 'English student: unchanged, no Spanish line');
+  es.forEach((it, k) => { assert.equal(it.q, set[k].q, 'question stays English'); assert.deepEqual(it.o, set[k].o, 'options stay English, same order'); assert.deepEqual(it.h, set[k].h); assert.equal(it.help, set[k].help.es); assert.equal(it.lang, 'en'); });
+  // the Spanish-language-arts bank and the other subjects are unaffected by the help line
+  for (const subj of ['math', 'science', 'world', 'esreading']) for (const lv of Object.values(tests.placement[subj] || {})) for (const it of lv) assert.equal(it.help, undefined, it.id);
+  // start: one grade lower than usual for English as a second language, unchanged for an English speaker
+  const ana = { grade: '4', ageRange: '9', homeLangs: ['es'], uiLang: 'es', country: 'DO' }, jake = { grade: '8', ageRange: '13', homeLangs: ['en'], uiLang: 'en', country: 'US' };
+  assert.equal(P.startLevel(ana, 'math'), 3); assert.equal(P.startLevel(ana, 'esreading'), 3); assert.equal(P.startLevel(ana, 'reading'), 2);
+  assert.equal(P.startLevel(jake, 'reading'), 7); assert.equal(P.startLevel(jake), 7);
+  assert.equal(P.startLevel({ grade: 'K', homeLangs: ['es'], uiLang: 'es' }, 'reading'), 0, 'never below K');
+  if (!process.env.BASELINE_SRC) return;
+  // no help line names the right option
+  const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
+  for (const [g, list] of Object.entries(S.placement.reading)) for (const x of list) if (x[2] === 'mc' && x[4][x[5]].length >= 3) assert.ok(!S.placementEsHelp[x[0]].toLowerCase().includes(x[4][x[5]].toLowerCase()), x[0] + ': the help line does not give the answer');
+});
