@@ -439,7 +439,9 @@ async function test(id) {
 // Screen sharing while learning: asked once, stays on across all learning pages until logout.
 // The parent can turn the requirement off in Settings. Phones/tablets cannot share a screen from a web page.
 // ---------- placement (any grade) ----------
-function placementOn() { const R = S.rec; return !!S.C.tests.placement && (R.parent?.placementRequired === true || (R.parent?.placementRequired !== false && !R.baseline?.mainDoneAt)); }
+// On by default only for a new student: one who already took baseline tests (e.g. Jake, even during a retake) skips it.
+function placementOn() { const R = S.rec, B = R.baseline || {}; const tookTests = !!B.mainDoneAt || (B.resets || []).length > 0 || Object.entries(B.sections || {}).some(([id, m]) => m?.submittedAt && !id.startsWith("place-"));
+  return !!S.C.tests.placement && (R.parent?.placementRequired === true || (R.parent?.placementRequired !== false && !tookTests)); }
 function placeState(subj) { const P = (S.rec.placement ||= {}); return (P[subj] ||= { start: startLevel(S.rec.settings), levels: {}, order: [] }); }
 function placeNextId(subj) { const st = placeState(subj); if (st.done) return null; const r = placeStep(st); return r.next != null ? `place-${subj}-${r.next}` : null; }
 async function placementAdvance(id) {
@@ -1039,7 +1041,7 @@ function writtenExport(R) {
   return {
     format: 'desalin-written-work/1', student: R.num, grade: R.settings?.grade || null, exportedAt: new Date().toISOString(),
     studentLanguage: ({ en: 'English', fr: 'French', ht: 'Haitian Creole (Kreyòl)', es: 'Spanish' })[R.settings?.uiLang] || 'English',
-    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4. Write a parent note and a feedback message to the student (in studentLanguage, as a kind, honest human teacher, words a 13-year-old surely understands) for every item. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"for the parent"},"feedback":{"<id>":"to the student"}}.',
+    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4. Write a parent note and a feedback message to the student (in studentLanguage, as a kind, honest human teacher, words a child of the student\'s age surely understands) for every item. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"for the parent"},"feedback":{"<id>":"to the student"}}.',
     baseline: writtenItems(R).map((it) => ({ id: it.id, skill: it.skill, skillName: skillName(it.skill), question: it.q, passage: it.passage ? P[it.passage]?.text || null : null, rubric: Object.fromEntries(it.rubric), answer: B.audio?.[it.id] ? null : B.responses[it.id], spoken: !!B.audio?.[it.id], current: B.rubrics?.[it.id] || {} })),
     work: (R.work || []).map((w) => ({ id: w.id, date: w.date, subject: w.subject, kind: w.kind, title: w.title, text: w.text, scale: '0-4', current: w.score ?? null, scoredBy: w.scoredBy || null })),
   };
@@ -1085,7 +1087,7 @@ function claudeBind(R) {
   };
   if ($('#cnow')) $('#cnow').onclick = async () => {
     const b = $('#cnow'), label = b.textContent; b.disabled = true; b.textContent = L(['Claude is reading the work… (up to 2 minutes)', 'Claude lit les travaux… (jusqu\'à 2 minutes)', 'Claude ap li travay yo… (jiska 2 minit)']);
-    try { showScores(await scoreWithClaude(aiCfg(), writtenExport(R))); }
+    try { showScores(await scoreWithClaude(aiCfg(), writtenExport(R), (i, n) => { b.textContent = `${L(['Claude is reading the work', 'Claude lit les travaux', 'Claude ap li travay yo', 'Claude está leyendo el trabajo'])}… ${i}/${n}`; })); }
     catch (e) { $('#cprev').innerHTML = err(e); }
     finally { b.disabled = false; b.textContent = label; }
   };
@@ -1095,6 +1097,8 @@ function claudeBind(R) {
     const fbRow = (id) => `<tr><td colspan="3"><label class="small">💬 ${L(['Message to the student (you can edit it)', 'Message à l\'élève (modifiable)', 'Mesaj pou elèv la (ou ka chanje l)'])}</label><textarea data-fb="${esc(id)}" style="min-height:70px">${esc(feedback[id] || '')}</textarea></td></tr>`;
     const rows = Object.entries(ok.baseline).map(([id, o]) => `<tr><td class="small">${esc(id)}<br><span class="mut">${esc(skillName(items[id].skill))}</span></td><td class="small">${Object.entries(o).map(([c, v]) => `${esc(c)} <b>${v}</b>/${Object.fromEntries(items[id].rubric)[c]}`).join('<br>')}</td><td class="small">${esc(notes[id] || '')}</td></tr>${fbRow(id)}`)
       .concat(Object.entries(ok.work).map(([id, v]) => { const w = R.work.find((x) => x.id === id); return `<tr><td class="small">${esc(w.title)}<br><span class="mut">${esc(w.date)} · ${esc(w.subject)}</span></td><td class="small"><b>${v}</b>/4</td><td class="small">${esc(notes[id] || '')}</td></tr>${fbRow(id)}`; }));
+    const nItems = Object.keys(ok.baseline).length + Object.keys(ok.work).length, nFb = Object.keys(feedback).length;
+    if (nItems && nFb < nItems) probs.push(L([`Claude wrote ${nFb} student messages for ${nItems} items. Missing ones: type a message in the box, or run it again.`, `Claude a écrit ${nFb} messages pour ${nItems} éléments. Pour ceux qui manquent : écrivez un message dans la case, ou relancez.`, `Claude ekri ${nFb} mesaj pou ${nItems} travay. Pou sa ki manke yo: ekri yon mesaj nan bwat la, oswa rekòmanse.`, `Claude escribió ${nFb} mensajes para ${nItems} elementos. Para los que faltan: escribe un mensaje en la casilla o vuelve a intentarlo.`]));
     $('#cprev').innerHTML = (probs.length ? `<div class="err">${probs.map(esc).join('<br>')}</div>` : '') + (rows.length ? `<table><tr><th></th><th>${L(['Score', 'Note', 'Nòt'])}</th><th>${L(['Why', 'Pourquoi', 'Poukisa'])}</th></tr>${rows.join('')}</table>${already ? `<label class="opt" style="max-width:560px"><input type="checkbox" id="ckeep" checked> ${L(['Keep the scores I already saved; only add the messages for the student', 'Garder les notes déjà enregistrées ; ajouter seulement les messages pour l\'élève', 'Kenbe nòt mwen te deja anrejistre yo; ajoute sèlman mesaj pou elèv la'])}</label>` : ''}<button class="btn red" id="capply">✓ ${L(['Apply', 'Appliquer', 'Aplike'])}</button>` : '');
     if ($('#capply')) $('#capply').onclick = async () => {
       const B = R.baseline; B.rubrics ||= {}; B.rubricNotes ||= {}; B.feedback ||= {};

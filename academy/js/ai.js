@@ -35,13 +35,27 @@ For every item give a note of at most 30 words a parent can read: what earned th
 Also write "feedback" for every item: a message straight to the student, the way a kind, honest human teacher talks to a child of the student's age (the "grade" field: grade N is about N + 5 years old; no grade = 13).
 - Write in the language named in "studentLanguage". Use short sentences and everyday words a child of that age surely understands (for a young child, very short sentences and the simplest words); explain any subject word you must use.
 - Talk to him as "you". 3 to 5 sentences: one specific thing he did well (quote or point to it), the one most important thing to fix with a tiny example of how, and one sentence of real encouragement.
-- He answers on a PHONE (sometimes a Chromebook): never tell him to draw, sketch, print or use paper. Only suggest tools his "How to show your work" page teaches (typing math, bar models with blocks, the built-in grapher, the built-in sheet, the built-in circuit tester, cause → consequence lines); never send him to an outside website, and name that part of the page, e.g. "see Bar models with blocks on your How-to page". For a model or diagram, tell him to TYPE it, e.g. a bar model as blocks "Kemi: [u][u][u]  Luc: [u]" (or uuu / 🟦🟦🟦), a graph with Desmos or Google Sheets, a diagram as "cause → consequence" lines.
+- He answers on a PHONE (sometimes a Chromebook): never tell him to draw, sketch, print or use paper. Only suggest tools his "How to show your work" page teaches (typing math, bar models with blocks, the built-in grapher, the built-in sheet, the built-in circuit tester, cause → consequence lines); never send him to an outside website, and name that part of the page, e.g. "see Bar models with blocks on your How-to page". For a model or diagram, tell him to TYPE it, e.g. a bar model as blocks "Kemi: [u][u][u]  Luc: [u]" (or uuu / 🟦🟦🟦), a graph with the built-in grapher, a table or chart with the built-in sheet, a diagram as "cause → consequence" lines.
 - Be honest: if the answer is weak, blank or looks copied, say so kindly and tell him exactly what to do next time. No empty praise. Never mention the score numbers, rubric names or other students.
 Skip items marked "spoken": true. Return ONLY one JSON object, nothing before or after it.`;
-export async function scoreWithClaude(cfg, exported) {
-  const ask = { ...exported, baseline: exported.baseline.filter((x) => !x.spoken) };
-  const text = await callClaude(cfg, SCORING_SYSTEM, `${exported.instructions}\nUse "student": "${exported.student}".\n\n${JSON.stringify(ask)}`, { maxTokens: 6000 });
-  return firstJSON(text);
+// Items go in small batches so no reply is cut off (a long reply lost every student message before).
+export const SCORE_BATCH = 6;
+export async function scoreWithClaude(cfg, exported, onProgress = () => {}) {
+  const jobs = [];
+  const base = exported.baseline.filter((x) => !x.spoken), work = exported.work || [];
+  for (let i = 0; i < base.length; i += SCORE_BATCH) jobs.push({ baseline: base.slice(i, i + SCORE_BATCH), work: [] });
+  for (let i = 0; i < work.length; i += SCORE_BATCH) jobs.push({ baseline: [], work: work.slice(i, i + SCORE_BATCH) });
+  const out = { format: 'desalin-scores/1', student: exported.student, baseline: {}, work: {}, notes: {}, feedback: {} };
+  let n = 0;
+  for (const j of jobs) {
+    onProgress(++n, jobs.length);
+    const ask = { ...exported, ...j };
+    const text = await callClaude(cfg, SCORING_SYSTEM, `${exported.instructions}\nUse "student": "${exported.student}". Every item needs a "feedback" message.\n\n${JSON.stringify(ask)}`, { maxTokens: 8000 });
+    const d = firstJSON(text);
+    for (const k of ['baseline', 'work', 'notes']) Object.assign(out[k], d[k] || {});
+    for (const [id, f] of Object.entries(d.feedback || {})) { const t = typeof f === 'string' ? f : f?.text || f?.message || ''; if (t) out.feedback[id] = t; }
+  }
+  return out;
 }
 
 export function lessonPrompt({ skill, skillName, subject, hook, level, format }) {
