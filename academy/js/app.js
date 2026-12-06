@@ -227,11 +227,11 @@ async function student() {
   const R = S.rec, plan = buildPlan(R, S.C.cur, today()), d = dayRec();
   if (R.baseline.mainDoneAt) { try { await afterSection(); } catch (e) { console.error(e); } }   // picks up new re-check / follow-up sets
   d.plan = plan; await save();
-  let body = `<h2>${L(['Hi', 'Salut'])} ${esc(S.ident.display)} 👋</h2>
+  let body = `<h2>${L(['Hi', 'Salut'])} ${esc(S.ident.display)} 👋</h2>${teacherNotesCard()}
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
    <div class="card"><b>${t('week')} ${plan.week || '—'} · ${t('day')} ${plan.day || '—'}</b>${plan.light ? ` · <span class="tag warn">${t('lighter')}</span>` : ''}</div>
    <div class="card"><a href="#/studio">🎬 ${t('studio')}</a> · <a href="#/feedback">📝 ${L(['Feedback', 'Bilan'])}</a>${R.baseline.released ? ` · <a href="#/report">📊 ${L(['My baseline', 'Mon bilan'])}</a>` : ''}</div></div>`;
-  body += scheduleCard() + teacherNotesCard() + howtoCard();
+  body += scheduleCard() + howtoCard();
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += retakeCard() + week1(plan);
   else {
@@ -850,27 +850,40 @@ async function howto() {
 function teacherNotes() {
   const R = S.rec, B = R.baseline || {}, out = [];
   const items = Object.fromEntries(writtenItems(R).map((it) => [it.id, it]));
-  if (B.released) for (const [id, f] of Object.entries(B.feedback || {})) out.push({ key: 'b:' + id, title: items[id]?.q || id, text: f.text, at: f.at, seen: f.seenAt });
-  for (const w of R.work || []) if (w.feedback?.text) out.push({ key: 'w:' + w.id, title: w.title, text: w.feedback.text, at: w.feedback.at, seen: w.feedback.seenAt });
+  for (const [id, f] of Object.entries(B.feedback || {})) out.push({ key: 'b:' + id, title: items[id]?.q || id, text: f.text, at: f.at, seen: f.seenAt, read: f.readAt });   // written-work notes show whether or not the report is released
+  for (const w of R.work || []) if (w.feedback?.text) out.push({ key: 'w:' + w.id, title: w.title, text: w.feedback.text, at: w.feedback.at, seen: w.feedback.seenAt, read: w.feedback.readAt });
   return out.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
 }
 function teacherNotesCard() {
   const all = teacherNotes(), fresh = all.filter((n) => !n.seen);
   if (!all.length) return '';
-  return `<div class="card" style="border-left:4px solid #2e7d32"><h3>💬 ${L(['From your teacher', 'De ton professeur', 'Men sa pwofesè w di'])}${fresh.length ? ` <span class="tag ok">${fresh.length} ${L(['new', 'nouveau', 'nouvo'])}</span>` : ''}</h3>${fresh.slice(0, 3).map(noteHtml).join('') || `<p class="small mut">${L(['No new notes.', 'Pas de nouveau message.', 'Pa gen nouvo mesaj.'])}</p>`}<a class="btn sm ghost" href="#/notes">${L(['All notes', 'Tous les messages', 'Tout mesaj yo'])} (${all.length})</a></div>`;
+  return `<div class="card" style="border-left:6px solid #2e7d32"><h3>💬 ${L(['From your teacher', 'De ton professeur', 'Men sa pwofesè w di'])}${fresh.length ? ` <span class="tag ok">${fresh.length} ${L(['to read', 'à lire', 'pou li'])}</span>` : ''}</h3>
+    ${fresh.length ? `<p class="small">${L(['Open each note, read it carefully, then tap "I understood". The notes stay here until you do.', 'Ouvre chaque message, lis-le bien, puis touche « J\'ai compris ». Les messages restent ici jusque-là.', 'Louvri chak mesaj, li l byen, epi touche "M konprann". Mesaj yo rete la jiskaske ou fè sa.'])}</p>${fresh.map(noteHtml).join('')}` : `<p class="small mut">✓ ${L(['You have read and understood every note.', 'Tu as lu et compris tous les messages.', 'Ou li e ou konprann tout mesaj yo.'])}</p>`}
+    <a class="btn sm ghost" href="#/notes">${L(['All notes', 'Tous les messages', 'Tout mesaj yo'])} (${all.length})</a></div>`;
 }
-const noteHtml = (n) => `<div class="ex" data-note="${esc(n.key)}"><p class="small mut" style="margin:0">${esc(String(n.title).slice(0, 110))}${String(n.title).length > 110 ? '…' : ''}</p><p style="margin:6px 0">${esc(n.text)}</p>${n.seen ? '' : `<button class="btn sm" data-seen="${esc(n.key)}">👍 ${L(['Got it', 'Compris', 'M konprann'])}</button>`}</div>`;
+const noteHtml = (n) => {
+  const title = `${esc(String(n.title).slice(0, 110))}${String(n.title).length > 110 ? '…' : ''}`;
+  if (n.seen) return `<div class="ex"><p class="small mut" style="margin:0">${title}</p><p style="margin:6px 0">${esc(n.text)}</p><p class="small mut">✅ ${L(['Understood', 'Compris', 'Konprann'])} · ${esc(new Date(n.seen).toLocaleDateString())}</p></div>`;
+  return `<div class="ex" data-note="${esc(n.key)}"><p class="small mut" style="margin:0">${title}</p>
+    <div data-body hidden><p style="margin:6px 0;font-size:1.05em">${esc(n.text)}</p><button class="btn sm red" data-seen="${esc(n.key)}">✅ ${L(['I understood', 'J\'ai compris', 'M konprann'])}</button></div>
+    <button class="btn sm" data-open="${esc(n.key)}">📖 ${L(['Open and read', 'Ouvrir et lire', 'Louvri epi li'])}</button></div>`;
+};
 async function notes() {
   if (S.session?.role !== 'student') return go('#/');
   const all = teacherNotes();
   app.innerHTML = `<a href="#/student">← ${t('back')}</a><div class="card"><h2>💬 ${L(['From your teacher', 'De ton professeur', 'Men sa pwofesè w di'])}</h2>${all.map(noteHtml).join('') || '<p class="mut">—</p>'}</div>`;
   bindSeen();
 }
+const noteRef = (key) => { const kind = key.slice(0, 1), id = key.slice(2); return kind === 'b' ? S.rec.baseline.feedback?.[id] : (S.rec.work || []).find((x) => x.id === id)?.feedback; };
 function bindSeen() {
+  $$('[data-open]').forEach((b) => b.onclick = async () => {
+    const box = b.closest('[data-note]'); $('[data-body]', box).hidden = false; b.remove();
+    const f = noteRef(box.dataset.note); if (f && !f.readAt) { f.readAt = new Date().toISOString(); await save(); }
+  });
   $$('[data-seen]').forEach((b) => b.onclick = async () => {
     const [kind, id] = [b.dataset.seen.slice(0, 1), b.dataset.seen.slice(2)], at = new Date().toISOString();
     if (kind === 'b') { const f = S.rec.baseline.feedback?.[id]; if (f) f.seenAt = at; } else { const w = (S.rec.work || []).find((x) => x.id === id); if (w?.feedback) w.feedback.seenAt = at; }
-    await save(); b.replaceWith(Object.assign(document.createElement('span'), { className: 'small mut', textContent: '✓' }));
+    await save(); b.replaceWith(Object.assign(document.createElement('span'), { className: 'small', textContent: '✅ ' + L(['Thank you!', 'Merci !', 'Mèsi!']) }));
   });
 }
 async function report() {
@@ -986,7 +999,12 @@ function claudeCard() {
     ${S.rec.aiCfg?.provider === 'claude' && S.rec.aiCfg?.key ? `<button class="btn red" id="cnow">✨ ${L(['Score with Claude now', 'Noter avec Claude maintenant', 'Fè Claude bay nòt kounye a'])}</button> ` : `<p class="small mut">${L(['Or connect Claude in Settings & AI to score with one click.', 'Ou connectez Claude dans Réglages & IA pour noter en un clic.', 'Oswa konekte Claude nan Paramèt & IA pou bay nòt ak yon sèl klik.'])}</p>`}
     <button class="btn" id="cexp">📤 ${L(['Download written answers', 'Télécharger les réponses écrites', 'Telechaje repons ekri yo'])}</button>
     <label class="btn ghost" style="cursor:pointer">📥 ${L(['Open scores from Claude', 'Ouvrir les notes de Claude', 'Louvri nòt Claude yo'])}<input type="file" id="cimp" accept=".json,application/json" hidden></label>
-    <div id="cprev"></div></div>`;
+    <div id="cprev"></div>${notesStatus()}</div>`;
+}
+function notesStatus() {
+  const all = teacherNotes(); if (!all.length) return `<p class="small mut">💬 ${L(['No feedback for the student yet. It is created when you apply scores from Claude.', 'Pas encore de message pour l\'élève : il est créé quand vous appliquez les notes de Claude.', 'Poko gen mesaj pou elèv la: li kreye lè ou aplike nòt Claude yo.'])}</p>`;
+  const done = all.filter((n) => n.seen).length, read = all.filter((n) => n.read && !n.seen).length;
+  return `<p class="small">💬 ${L(['Feedback for the student', 'Messages pour l\'élève', 'Mesaj pou elèv la'])}: <b>${all.length}</b> · ✅ ${done} ${L(['understood', 'compris', 'konprann'])} · 📖 ${read} ${L(['opened, not yet confirmed', 'ouverts, pas encore confirmés', 'louvri, poko konfime'])} · ⏳ ${all.length - done - read} ${L(['not opened', 'pas ouverts', 'pa louvri'])}</p>`;
 }
 function claudeBind(R) {
   if (!$('#cexp')) return;
