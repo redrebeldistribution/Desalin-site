@@ -4,7 +4,7 @@ import { Remote } from './sync.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
 import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, subjName, LANGS } from './ui.js';
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
-import { scoreBaseline, canonNum, isBlank, subjectSummary } from './engine/scoring.js';
+import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex } from './engine/adapt.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
@@ -317,11 +317,16 @@ function sectionItems(id) {
 }
 async function test(id) {
   const B = S.rec.baseline; B.responses ||= {}; B.sections ||= {}; B.audio ||= {};
+  if (S.session?.role === 'student' && S.rec.parent.captureRequired !== false && !captureSupported() && !B.sections[id]?.submittedAt) {
+    app.innerHTML = `<div class="card"><h2>💻 ${L(['Tests are taken on a computer', 'Les tests se passent sur un ordinateur', 'Tès yo fèt sou yon òdinatè'])}</h2><p>${L(['This device can\'t share its screen, so tests can\'t start here. Open desalin.org/academy on a computer, log in, and start the test there. Daily lessons still work on this device.', 'Cet appareil ne peut pas partager son écran : les tests ne peuvent pas commencer ici. Ouvre desalin.org/academy sur un ordinateur, connecte-toi et commence le test là-bas. Les leçons du jour marchent toujours ici.', 'Aparèy sa a pa ka pataje ekran li, kidonk tès yo pa ka kòmanse la a. Louvri desalin.org/academy sou yon òdinatè, konekte, epi kòmanse tès la la. Leson chak jou yo toujou mache sou aparèy sa a.'])}</p><a class="btn" href="#/student">${t('back')}</a></div>`;
+    return;
+  }
   let sec = sectionItems(id);
   if (!sec?.items?.length) { await loadContent(); sec = sectionItems(id); }      // the page may hold older content than the record expects
   if (!sec?.items?.length) { app.innerHTML = `<div class="card"><p>${L(['This part is not ready on this device yet. Reload the page; if it still shows this, tell your parent.', 'Cette partie n\'est pas encore prête sur cet appareil. Recharge la page ; si ce message revient, préviens ton parent.', 'Pati sa a poko pare sou aparèy sa a. Rechaje paj la; si mesaj la tounen, di paran w.'])}</p><a class="btn" href="#/student">${t('back')}</a></div>`; return; }
   const form = B.form?.[id] || 'A';
-  const meta = (B.sections[id] ||= { startedAt: new Date().toISOString(), form }); if (meta.form && meta.form !== form) { meta.pos = 0; meta.form = form; } await save();
+  const meta = (B.sections[id] ||= { startedAt: new Date().toISOString(), form, order: shuffledOrder(sec.items) }); if (meta.form && meta.form !== form) { meta.pos = 0; meta.form = form; meta.order = shuffledOrder(sec.items); } await save();
+  if (meta.order) { const pos = new Map(meta.order.map((x, k) => [x, k])); sec = { ...sec, items: sec.items.map((it, k) => [it, pos.has(it.id) ? pos.get(it.id) : 1e6 + k]).sort((a, b) => a[1] - b[1]).map((x) => x[0]) }; }
   if (meta.submittedAt) { app.innerHTML = `<div class="card">${tag('ok', '✓')} ${t('testDone')}</div><a class="btn" href="#/student">${t('back')}</a>`; return; }
   const P = S.C.tests.passages;
   let i = Math.min(Math.max(0, meta.pos || 0), sec.items.length - 1);
@@ -372,6 +377,14 @@ async function test(id) {
 
 // Screen sharing while learning: asked once, stays on across all learning pages until logout.
 // The parent can turn the requirement off in Settings. Phones/tablets cannot share a screen from a web page.
+// A fresh question order for every attempt. Questions on the same reading passage stay together, in their order.
+function shuffledOrder(items) {
+  const units = [];
+  for (const it of items) { const last = units[units.length - 1]; if (it.passage && last && last[0].passage === it.passage) last.push(it); else units.push([it]); }
+  const r = new Uint32Array(units.length); crypto.getRandomValues(r);
+  for (let k = units.length - 1; k > 0; k--) { const j = r[k] % (k + 1); [units[k], units[j]] = [units[j], units[k]]; }
+  return units.flat().map((it) => it.id);
+}
 async function captureGate() {
   if (S.session?.role !== 'student' || S.rec.parent.captureRequired === false || SW.active) return true;
   const log = async (event) => { (S.rec.focusLog ||= []).push({ date: today(), at: new Date().toISOString(), seconds: 0, where: location.hash.slice(2), event }); await save(); };
@@ -713,8 +726,52 @@ function rootMapHtml(RS) {
 }
 
 // ---------- baseline integrity: test log, reset with an honest record, retake with a new version ----------
+// Test said "mastered" or "looks solid", daily work says weak: the clearest sign of copying.
+function mismatches(R) {
+  const out = [], rep = R.baseline?.report; if (!rep) return out;
+  for (const k of Object.values(rep.skills || {})) {
+    if (!['mastered', 'likely'].includes(k.status)) continue;
+    const daily = (R.mastery?.[k.skill]?.evidence || []).filter((e) => !String(e.source).startsWith('baseline') && e.pct != null);
+    if (daily.length < 2) continue;
+    const avg = Math.round(daily.reduce((a, e) => a + e.pct, 0) / daily.length);
+    if (avg < 60) out.push({ skill: k.skill, test: k.pct, daily: avg, n: daily.length, section: skillSection(k.skill) });
+  }
+  return out;
+}
+function skillSection(sk) {
+  const T = S.C.tests;
+  return T.sections.find((s) => s.items.some((it) => it.skill === sk) || Object.values(T.forms?.[s.id] || {}).some((f) => f.items.some((it) => it.skill === sk)))?.id || null;
+}
+function mismatchCard(R) {
+  const mm = mismatches(R); if (!mm.length) return '';
+  return `<div class="card" style="border-left:4px solid #c8102e"><h3>⚠ ${L(['Doesn\'t add up', 'Ça ne colle pas', 'Sa pa koresponn'])}</h3><p class="small">${L(['These skills scored high on the test but low in daily lessons. That often means the test answers were looked up or helped. Use the spoken check on that section in the Test log.', 'Ces compétences ont eu un bon score au test mais des résultats faibles dans les leçons du jour : souvent signe que les réponses du test ont été cherchées ou soufflées. Faites la vérification orale de cette section dans le journal des tests.', 'Konpetans sa yo te bay bon nòt nan tès la men nòt ki ba nan leson chak jou yo. Sa souvan vle di yo te chèche oswa yo te ede l pou repons tès la. Fè verifikasyon oral la pou seksyon sa a nan jounal tès yo.'])}</p><table><tr><th></th><th>${L(['Test', 'Test', 'Tès'])}</th><th>${L(['Daily', 'Quotidien', 'Chak jou'])}</th><th></th></tr>${mm.map((m) => `<tr><td>${esc(skillName(m.skill))} <span class="small mut">${esc(m.skill)}</span></td><td>${m.test ?? '—'}%</td><td><b>${m.daily}%</b> <span class="small mut">(${m.n})</span></td><td class="small">${m.section ? esc(sectionTitle(m.section)) : ''}</td></tr>`).join('')}</table></div>`;
+}
+
+// Spoken check: 3 questions he got right; he explains each out loud. Needs no answer key: his own (correct) answer is shown.
+async function oralPick(R, id) {
+  const B = R.baseline, items = sectionItems(id).items.filter((it) => ['mc', 'num', 'short'].includes(it.type) && !isBlank(B.responses?.[it.id]));
+  const scored = await scoreItems(S.C.tests.salt, items, B.responses || {}, B.rubrics || {});
+  const right = items.filter((it, k) => scored[k].max > 0 && scored[k].earned === scored[k].max);
+  const weak = new Set(mismatches(R).map((m) => m.skill)), picked = [], seen = new Set();
+  const pool = [...right].sort(() => Math.random() - 0.5).sort((a, b) => (weak.has(b.skill) ? 1 : 0) - (weak.has(a.skill) ? 1 : 0));
+  for (const it of pool) if (picked.length < 3 && !seen.has(it.skill)) { picked.push(it); seen.add(it.skill); }
+  for (const it of pool) if (picked.length < 3 && !picked.includes(it)) picked.push(it);
+  return picked;
+}
+function oralHtml(R, id, picked) {
+  const B = R.baseline, P = S.C.tests.passages || {};
+  if (!picked.length) return `<p class="small">${L(['No correct answers to check in this section.', 'Aucune bonne réponse à vérifier dans cette section.', 'Pa gen bon repons pou verifye nan seksyon sa a.'])}</p>`;
+  const ans = (it) => { const r = B.responses[it.id]; return it.type === 'mc' && it.o ? it.o[+r] ?? r : r; };
+  return `<p class="small">${L(['Ask him each question with the page away from him. He answered it correctly on the test; now he explains how he got the answer, in his own words. Mark what you hear.', 'Posez-lui chaque question sans qu\'il voie l\'écran. Il y a bien répondu au test ; il doit maintenant expliquer comment il a trouvé, avec ses mots. Notez ce que vous entendez.', 'Poze l chak kesyon san li pa wè ekran an. Li te reponn li byen nan tès la; kounye a li eksplike kijan li jwenn repons lan, ak pwòp mo pa l. Make sa w tande.'])}</p>` +
+    picked.map((it, k) => `<div class="ex" data-oq="${esc(it.id)}"><p style="margin:0"><b>${k + 1}.</b> ${it.passage && P[it.passage] ? `<span class="small mut">(${esc(P[it.passage].title || '')}) </span>` : ''}${esc(it.q)}</p><p class="small" style="margin:4px 0">${L(['His answer', 'Sa réponse', 'Repons li'])}: <b>${esc(String(ans(it)))}</b> · ${L(['Ask: "How did you get that? Why is it right?"', 'Demandez : « Comment as-tu trouvé ? Pourquoi c\'est juste ? »', 'Mande: "Kijan ou jwenn sa? Poukisa li bon?"'])}</p><button class="btn sm" data-ok="1">✓ ${L(['Explained it', 'A su expliquer', 'Li eksplike l'])}</button> <button class="btn sm ghost" data-ok="0">✗ ${L(['Couldn\'t', 'N\'a pas su', 'Li pa t kapab'])}</button></div>`).join('');
+}
+function oralResult(o) {
+  if (!o) return '';
+  const bad = o.items.filter((x) => !x.ok).length;
+  return `<span class="small"> · 🗣 ${esc(o.at.slice(0, 10))}: ${o.items.length - bad}/${o.items.length} ${L(['explained', 'expliquées', 'eksplike'])}${bad >= 2 ? ` — <b style="color:#c8102e">${L(['consider a reset', 'envisagez une réinitialisation', 'konsidere yon rekòmansman'])}</b>` : ''}</span>`;
+}
 function testLogHtml(R) {
-  const B = R.baseline, T = S.C.tests;
+  const B = R.baseline, T = S.C.tests, MM = mismatches(R);
   const ids = T.sections.map((s) => s.id).concat((B.extra || []).filter((x) => !T.sections.some((s) => s.id === x)));
   const rows = ids.map((id) => {
     const m = B.sections?.[id], info = sectionItems(id), planned = info.minutes;
@@ -722,10 +779,13 @@ function testLogHtml(R) {
     const away = m?.startedAt ? (R.focusLog || []).filter((f) => f.where?.includes('test/' + id) && f.at >= m.startedAt && (!m.submittedAt || f.at <= m.submittedAt)).length : 0;
     const fast = mins != null && planned && mins < planned * 0.4;
     const main = T.sections.some((s) => s.id === id);
+    const phone = m?.startedAt && (R.focusLog || []).some((f) => String(f.event || '').startsWith('screen capture not possible') && f.at >= m.startedAt.slice(0, 10) && (!m.submittedAt || f.at <= m.submittedAt));
+    const flagged = fast || away >= 2 || phone || MM.some((x) => x.section === id);
+    const oral = main && m?.submittedAt ? `<button class="btn sm ${flagged ? 'red' : 'ghost'}" data-oral="${esc(id)}">🗣 ${L(['Spoken check', 'Vérification orale', 'Verifikasyon oral'])}</button>${oralResult(B.oral?.[id])}<div id="oral-${esc(id)}" hidden class="ex"></div> ` : '';
     const when = (x) => x ? esc(new Date(x).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) : '—';
     return `<div class="ex" style="margin:8px 0"><p style="margin:0"><b>${esc(info.title)}</b>${B.form?.[id] && !info.title.includes(B.form[id] + ')') ? ` <span class="small">(${L(['version', 'version', 'vèsyon'])} ${esc(B.form[id])})</span>` : ''}${fast ? ` <span class="tag gap">${L(['very fast', 'très rapide', 'twò vit'])}</span>` : ''}</p>
       <p class="small" style="margin:4px 0">${m?.submittedAt ? `${when(m.startedAt)} → ${when(m.submittedAt)} · <b>${mins ?? '—'}</b>${planned ? ` / ${planned}` : ''} min${away ? ` · ${L(['left the page', 'a quitté la page', 'kite paj la'])} ${away}×` : ''}` : m?.startedAt ? L(['Started, not finished', 'Commencé, pas terminé', 'Kòmanse, poko fini']) + ' · ' + when(m.startedAt) : L(['Not taken yet', 'Pas encore passé', 'Poko fèt'])}</p>
-      <div>${main && (m?.startedAt || m?.submittedAt || info.items.some((it) => it.id in (B.responses || {}))) ? `<button class="btn sm ghost" data-reset="${esc(id)}">${L(['Reset…', 'Réinitialiser…', 'Rekòmanse…'])}</button><div id="rs-${esc(id)}" hidden class="ex"><label>${L(['Reason', 'Raison', 'Rezon'])}</label><select id="rr-${esc(id)}"><option value="integrity">${L(['Not the student\'s own work (looked up / helped)', 'Pas le travail de l\'élève (recherches / aide)', 'Se pa travay elèv la (chèche / èd)'])}</option><option value="technical">${L(['Technical problem', 'Problème technique', 'Pwoblèm teknik'])}</option><option value="other">${L(['Other', 'Autre', 'Lòt'])}</option></select><input id="rn-${esc(id)}" placeholder="${L(['Note (optional)', 'Note (facultatif)', 'Nòt (si ou vle)'])}"><p class="small">${L(['His answers are moved to the record (not deleted), the section\'s baseline results are withdrawn, and he retakes it', 'Ses réponses sont archivées (pas effacées), les résultats sont retirés et il repasse la section', 'Repons li yo ale nan dosye a (yo pa efase), rezilta yo retire, epi l ap refè seksyon an'])}${T.forms?.[id] ? L([' with new questions.', ' avec de nouvelles questions.', ' ak nouvo kesyon.']) : '.'}</p><button class="btn red sm" data-reset-go="${esc(id)}">${L(['Confirm reset', 'Confirmer', 'Konfime'])}</button></div>` : ''}</div></div>`;
+      <div>${oral}${main && (m?.startedAt || m?.submittedAt || info.items.some((it) => it.id in (B.responses || {}))) ? `<button class="btn sm ghost" data-reset="${esc(id)}">${L(['Reset…', 'Réinitialiser…', 'Rekòmanse…'])}</button><div id="rs-${esc(id)}" hidden class="ex"><label>${L(['Reason', 'Raison', 'Rezon'])}</label><select id="rr-${esc(id)}"><option value="integrity">${L(['Not the student\'s own work (looked up / helped)', 'Pas le travail de l\'élève (recherches / aide)', 'Se pa travay elèv la (chèche / èd)'])}</option><option value="technical">${L(['Technical problem', 'Problème technique', 'Pwoblèm teknik'])}</option><option value="other">${L(['Other', 'Autre', 'Lòt'])}</option></select><input id="rn-${esc(id)}" placeholder="${L(['Note (optional)', 'Note (facultatif)', 'Nòt (si ou vle)'])}"><p class="small">${L(['His answers are moved to the record (not deleted), the section\'s baseline results are withdrawn, and he retakes it', 'Ses réponses sont archivées (pas effacées), les résultats sont retirés et il repasse la section', 'Repons li yo ale nan dosye a (yo pa efase), rezilta yo retire, epi l ap refè seksyon an'])}${T.forms?.[id] ? L([' with new questions.', ' avec de nouvelles questions.', ' ak nouvo kesyon.']) : '.'}</p><button class="btn red sm" data-reset-go="${esc(id)}">${L(['Confirm reset', 'Confirmer', 'Konfime'])}</button></div>` : ''}</div></div>`;
   }).join('');
   const hist = (B.resets || []).map((r) => `<li class="small">${esc(r.at.slice(0, 10))} · ${esc(sectionTitle(r.section))} (${L(['version', 'version', 'vèsyon'])} ${esc(r.form)}) · ${esc(r.reason)}${r.note ? ' — ' + esc(r.note) : ''} · ${Object.keys(r.responses || {}).length} ${L(['answers kept in the record', 'réponses conservées', 'repons kenbe nan dosye a'])}</li>`).join('');
   return `<div class="card"><h3>🧾 ${L(['Test log', 'Journal des tests', 'Jounal tès yo'])}</h3><p class="small mut">${L(['When each section was started and finished, minutes taken against the planned time, and how many times the student left the test page. "Very fast" means under 40% of the planned time.', 'Début et fin de chaque section, minutes prises par rapport au temps prévu, et nombre de sorties de la page. « Très rapide » = moins de 40 % du temps prévu.', 'Kilè chak seksyon te kòmanse ak fini, konbyen minit sa pran konpare ak tan ki te prevwa, ak konbyen fwa elèv la te kite paj tès la. « Twò vit » vle di mwens pase 40% tan ki te prevwa.'])}</p>
@@ -808,6 +868,7 @@ async function parent(tab = 'overview') {
       <table>${R.settings ? Object.entries({ grade: R.settings.grade, age: R.settings.ageRange, country: R.settings.country, 'home languages': R.settings.homeLangs.join(', '), days: R.settings.schedule.days.join(', '), 'hours/day': R.settings.schedule.hoursPerDay, 'best time': R.settings.schedule.bestTime, devices: R.settings.devices.join(', '), internet: R.settings.internet, 'AI tool tier': R.settings.hardware.tier, French: R.settings.languages.french.track ? (R.settings.languages.french.confirmed || R.settings.languages.french.self) : '—', Spanish: R.settings.languages.spanish.track ? (R.settings.languages.spanish.confirmed || R.settings.languages.spanish.self) : '—' }).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') : `<tr><td>${L(['Onboarding not done yet.', 'Pas encore fait.'])}</td></tr>`}</table>
       <button class="btn" id="conf">${L(['Confirm details', 'Confirmer'])}</button><a class="btn ghost" href="#/onboard">${L(['Change answers (same questions)', 'Modifier (mêmes questions)'])}</a></div>`;
     h += `<div class="card"><h3>${L(['Approvals waiting', 'En attente'])}</h3>${R.approvals.length ? R.approvals.map((a, k) => `<p>🎬 ${esc(a.title)} <button class="btn sm" data-ap="${k}">${L(['Approve', 'Approuver'])}</button><button class="btn sm ghost" data-rj="${k}">${L(['Send back', 'Renvoyer'])}</button></p>`).join('') : '<p class="mut">—</p>'}</div>`;
+    h += mismatchCard(R);
     h += `<div class="card"><h3>${L(['Flags for you', 'Signalements'])}</h3>${R.flags.slice(-10).reverse().map((f) => `<p class="small">${esc(f.date || '')} · ${esc(f.msg)}</p>`).join('') || '<p class="mut">—</p>'}</div>`;
     h += `<div class="card"><h3>${L(['Weekly check-in prompts', 'Questions du point hebdo'])}</h3><ul>${checkinPrompts(R, wk).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
   }
@@ -817,7 +878,7 @@ async function parent(tab = 'overview') {
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
       <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel">${B.released ? L(['Hide from student', 'Cacher à l\'élève', 'Kache l pou elèv la']) : L(['Release to student', 'Montrer à l\'élève', 'Montre elèv la'])}</button>${B.released ? ` <span class="small mut">✓ ${L(['Student can see it', 'L\'élève peut le voir', 'Elèv la ka wè l'])}${B.releasedAt ? ' · ' + esc(new Date(B.releasedAt).toLocaleString()) : ''}</span>` : ''}` : ''}</div>`;
-    h += testLogHtml(R);
+    h += mismatchCard(R) + testLogHtml(R);
     if (B.report) h += reportHtml(B.report, true);
   }
   if (tab === 'profile') {
@@ -906,6 +967,16 @@ async function parent(tab = 'overview') {
     rebuildProfile(); await save();
   }
   $$('[data-reset]').forEach((b) => b.onclick = () => { const box = $(`#rs-${b.dataset.reset}`); box.hidden = !box.hidden; });
+  $$('[data-oral]').forEach((b) => b.onclick = async () => {
+    const id = b.dataset.oral, box = $(`#oral-${id}`); if (!box.hidden) { box.hidden = true; return; }
+    const picked = await oralPick(R, id); box.innerHTML = oralHtml(R, id, picked); box.hidden = false;
+    const marks = {};
+    $$('[data-oq] button', box).forEach((x) => x.onclick = async () => {
+      const q = x.closest('[data-oq]'); marks[q.dataset.oq] = x.dataset.ok === '1';
+      $$('button', q).forEach((y) => y.disabled = true); x.classList.remove('ghost');
+      if (Object.keys(marks).length === picked.length) { (R.baseline.oral ||= {})[id] = { at: new Date().toISOString(), items: picked.map((it) => ({ id: it.id, skill: it.skill, ok: marks[it.id] })) }; await save(); parent('baseline'); }
+    });
+  });
   $$('[data-reset-go]').forEach((b) => b.onclick = async () => { const id = b.dataset.resetGo; await resetSection(id, $(`#rr-${id}`).value, $(`#rn-${id}`).value.trim()); parent('baseline'); });
   on('#rel', async () => { const B = R.baseline; B.released = !B.released; if (B.released) B.releasedAt = new Date().toISOString(); else delete B.releasedAt; await save(); parent('baseline'); });
   on('#rb', async () => { rebuildProfile(); await save(); parent('profile'); });
