@@ -12,7 +12,7 @@ import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
 import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
 import { graphTool, sheetTool, circuitTool } from './tools.js';
-import { PL_SUBJECTS, startLevel, step as placeStep, placementFlags, gradeLabel } from './engine/placement.js';
+import { PL_SUBJECTS, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade } from './engine/placement.js';
 
 const app = $('#app');
 const S = { store: new Store(new IdbKV(), { remote: SUPABASE_URL ? new Remote(SUPABASE_URL, SUPABASE_ANON_KEY) : null }), session: null, admin: null, rec: null, ident: null, C: {} };
@@ -92,7 +92,8 @@ function header() {
   const who = S.session ? `${esc(S.ident?.display || S.session.num)} · ${S.session.role === 'parent' ? t('parent') : t('student')}` : S.admin ? t('admin') : '';
   const st = S.store.syncState, badge = st === 'device-only' ? '' : `<span class="small" title="sync">${st === 'synced' ? '☁️✓' : st === 'offline' ? '☁️ offline — saved on this device' : '☁️'}</span> `;
   $('#hdr-right').innerHTML = badge + `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}${LANGS.map((l) => `<button class="langbtn" data-lang="${l}" aria-pressed="${lang() === l}" ${lang() === l ? 'style="background:#c8102e;border-color:#c8102e"' : ''}>${{ en: 'EN', fr: 'FR', ht: 'KR', es: 'ES' }[l]}</button>`).join(' ')}`;
-  $('#tagline').textContent = t('tagline');
+  const g = S.session ? parseGrade(S.rec?.settings?.grade) : null;
+  $('#tagline').textContent = t('tagline') + (g != null ? ` · ${L(['grade', 'classe', 'klas', 'grado'])} ${gradeLabel(g)}` : '');
   const ft = document.querySelector('footer'); if (ft) ft.textContent = L(['desalin.org · Academy — private, not indexed, no trackers. Data is encrypted.', 'desalin.org · Academy — privé, non indexé, sans traceurs. Données chiffrées.', 'desalin.org · Academy — prive, pa endekse, pa gen traseur. Done yo chifre.']);
   $$('[data-lang]').forEach((b) => b.onclick = async () => { setLang(b.dataset.lang); if (S.session && S.rec?.settings) { S.rec.settings.uiLang = b.dataset.lang; await save(); } route(); });
   if ($('#lo')) $('#lo').onclick = () => { SW.stop(); S.session = S.rec = S.ident = S.admin = null; go('#/'); };
@@ -446,7 +447,7 @@ function placementResults(R) {
   const rows = PL_SUBJECTS.map((subj) => { const st = R.placement?.[subj]; if (!st) return `<tr><td>${esc(subjName(subj === 'reading' ? 'english' : subj))}</td><td colspan="3" class="mut small">${L(['not started', 'pas commencé', 'poko kòmanse', 'sin empezar'])}</td></tr>`;
     const path = (st.order || []).map((g) => `${gradeLabel(g)}: ${st.levels[g]}/4`).join(' → ');
     return `<tr><td>${esc(subjName(subj === 'reading' ? 'english' : subj))}</td><td>${st.done ? `<b>${L(['solid at grade', 'solide en', 'solid nan klas', 'sólido en grado'])} ${gradeLabel(st.solid)}</b>` : L(['in progress', 'en cours', 'ap fèt', 'en curso'])}</td><td>${st.done ? `${L(['start grade', 'commencer en', 'kòmanse nan klas', 'empezar en grado'])} <b>${gradeLabel(st.startGrade)}</b>` : ''}</td><td class="small">${esc(path)}</td></tr>`; }).join('');
-  return `<div class="card"><h3>📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])}</h3><p class="small mut">${L(['Grade entered at setup', 'Classe indiquée', 'Klas yo te bay', 'Grado indicado'])}: <b>${esc(gradeLabel(+R.settings?.grade || 0))}</b> · ${L(['age', 'âge', 'laj', 'edad'])}: <b>${esc(R.settings?.ageRange || '—')}</b>. ${L(['Each part is 4 questions at one grade; 3 or 4 right = solid, then one grade up; otherwise one grade down.', 'Chaque partie = 4 questions d\'une classe ; 3 ou 4 justes = solide, puis une classe au-dessus ; sinon une classe en dessous.', 'Chak pati = 4 kesyon nan yon klas; 3 oswa 4 bon = solid, apre sa yon klas pi wo; sinon yon klas pi ba.', 'Cada parte = 4 preguntas de un grado; 3 o 4 bien = sólido y sube un grado; si no, baja un grado.'])}</p><table>${rows}</table>
+  return `<div class="card"><h3>📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])}</h3><p class="small mut">${L(['Grade entered at setup', 'Classe indiquée', 'Klas yo te bay', 'Grado indicado'])}: <select id="plgrade">${Array.from({ length: 13 }, (_, g) => `<option value="${g}" ${parseGrade(R.settings?.grade) === g ? 'selected' : ''}>${gradeLabel(g)}</option>`).join('')}</select> · ${L(['age', 'âge', 'laj', 'edad'])}: <b>${esc(R.settings?.ageRange || '—')}</b>. ${L(['Each part is 4 questions at one grade; 3 or 4 right = solid, then one grade up; otherwise one grade down.', 'Chaque partie = 4 questions d\'une classe ; 3 ou 4 justes = solide, puis une classe au-dessus ; sinon une classe en dessous.', 'Chak pati = 4 kesyon nan yon klas; 3 oswa 4 bon = solid, apre sa yon klas pi wo; sinon yon klas pi ba.', 'Cada parte = 4 preguntas de un grado; 3 o 4 bien = sólido y sube un grado; si no, baja un grado.'])}</p><table>${rows}</table>
     <p><label class="opt" style="max-width:560px"><input type="checkbox" id="plreq" ${placementOn() ? 'checked' : ''}> ${L(['Ask for placement (on by default for a new student)', 'Demander le placement (activé par défaut pour un nouvel élève)', 'Mande plasman (aktive pou yon nouvo elèv)', 'Pedir la ubicación (activada por defecto para un alumno nuevo)'])}</label></p></div>`;
 }
 
@@ -1286,6 +1287,11 @@ async function parent(tab = 'overview') {
     if (R.settings.languages.spanish.track && B.sections.spanish?.submittedAt) R.settings.languages.spanish.confirmed = cefr(['ES.R1', 'ES.L1', 'ES.G1', 'ES.V1']) >= 3 ? 'A1' : 'pre-A1';
     rebuildProfile(); await save();
   }
+  if ($('#plgrade')) $('#plgrade').onchange = async () => {
+    R.settings = R.settings || {}; R.settings.grade = $('#plgrade').value;
+    for (const x of PL_SUBJECTS) if (R.placement?.[x] && !R.placement[x].order?.length) delete R.placement[x];   // not started yet: start from the new grade
+    await save(); parent('baseline');
+  };
   if ($('#plreq')) $('#plreq').onchange = async () => { R.parent.placementRequired = $('#plreq').checked; await save(); parent('baseline'); };
   if ($('#schsave')) $('#schsave').onclick = async () => { R.parent.testSchedule ||= {}; $$('[data-sched]').forEach((x) => { if (x.value) R.parent.testSchedule[x.dataset.sched] = x.value; else delete R.parent.testSchedule[x.dataset.sched]; }); await save(); await parent('baseline'); $('#schsave').textContent = '✓ ' + t('save'); };
   $$('[data-reset]').forEach((b) => b.onclick = () => { const box = $(`#rs-${b.dataset.reset}`); box.hidden = !box.hidden; });
