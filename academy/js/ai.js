@@ -35,6 +35,7 @@ For every item give a note of at most 30 words a parent can read: what earned th
 Also write "feedback" for every item: a message straight to the student, the way a kind, honest human teacher talks to a 13-year-old.
 - Write in the language named in "studentLanguage". Use short sentences and everyday words a 13-year-old surely understands; explain any subject word you must use.
 - Talk to him as "you". 3 to 5 sentences: one specific thing he did well (quote or point to it), the one most important thing to fix with a tiny example of how, and one sentence of real encouragement.
+- He answers on a PHONE (sometimes a Chromebook): never tell him to draw, sketch, print or use paper. For a model or diagram, tell him to TYPE it, e.g. a bar model as blocks "Kemi: [u][u][u]  Luc: [u]" (or uuu / 🟦🟦🟦), a graph with Desmos or Google Sheets, a diagram as "cause → consequence" lines.
 - Be honest: if the answer is weak, blank or looks copied, say so kindly and tell him exactly what to do next time. No empty praise. Never mention the score numbers, rubric names or other students.
 Skip items marked "spoken": true. Return ONLY one JSON object, nothing before or after it.`;
 export async function scoreWithClaude(cfg, exported) {
