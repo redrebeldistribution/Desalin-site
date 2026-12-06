@@ -140,7 +140,7 @@ async function route() {
   if (path === 'parent' && S.session?.role !== 'parent') return go('#/');
   try {
     await freshen();
-    const V = { '': home, setup, onboard, student, test, discover, block, lesson, feedback, studio, report, parent, admin }[path] || home;
+    const V = { '': home, setup, onboard, student, test, discover, block, lesson, feedback, studio, report, notes, parent, admin }[path] || home;
     await V(arg);
   } catch (e) { console.error(e); app.innerHTML = err(e); }
   app.focus();
@@ -230,6 +230,7 @@ async function student() {
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
    <div class="card"><b>${t('week')} ${plan.week || '—'} · ${t('day')} ${plan.day || '—'}</b>${plan.light ? ` · <span class="tag warn">${t('lighter')}</span>` : ''}</div>
    <div class="card"><a href="#/studio">🎬 ${t('studio')}</a> · <a href="#/feedback">📝 ${L(['Feedback', 'Bilan'])}</a>${R.baseline.released ? ` · <a href="#/report">📊 ${L(['My baseline', 'Mon bilan'])}</a>` : ''}</div></div>`;
+  body += teacherNotesCard();
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += retakeCard() + week1(plan);
   else {
@@ -253,6 +254,7 @@ async function student() {
   }
   body += progressCard();
   app.innerHTML = body;
+  bindSeen();
   $$('input[name=fmt]').forEach((x) => x.onchange = async () => { d.choiceMade = x.value; R.adapt[plan.choice.subject].format = x.value; R.adaptLog.push({ date: today(), rule: 'CHOICE', subject: plan.choice.subject, from: '', to: x.value, reason: 'student chose the format' }); await save(); });
   if ($('#chs')) $('#chs').onclick = async () => {
     const i = $('input[name=ch]:checked')?.value; if (i === undefined) return;
@@ -699,6 +701,33 @@ async function studio() {
 }
 
 // ---------- baseline report (student sees it only after the parent releases it) ----------
+// ---------- feedback from the teacher (written by Claude after scoring, checked by the parent) ----------
+function teacherNotes() {
+  const R = S.rec, B = R.baseline || {}, out = [];
+  const items = Object.fromEntries(writtenItems(R).map((it) => [it.id, it]));
+  if (B.released) for (const [id, f] of Object.entries(B.feedback || {})) out.push({ key: 'b:' + id, title: items[id]?.q || id, text: f.text, at: f.at, seen: f.seenAt });
+  for (const w of R.work || []) if (w.feedback?.text) out.push({ key: 'w:' + w.id, title: w.title, text: w.feedback.text, at: w.feedback.at, seen: w.feedback.seenAt });
+  return out.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+}
+function teacherNotesCard() {
+  const all = teacherNotes(), fresh = all.filter((n) => !n.seen);
+  if (!all.length) return '';
+  return `<div class="card" style="border-left:4px solid #2e7d32"><h3>💬 ${L(['From your teacher', 'De ton professeur', 'Men sa pwofesè w di'])}${fresh.length ? ` <span class="tag ok">${fresh.length} ${L(['new', 'nouveau', 'nouvo'])}</span>` : ''}</h3>${fresh.slice(0, 3).map(noteHtml).join('') || `<p class="small mut">${L(['No new notes.', 'Pas de nouveau message.', 'Pa gen nouvo mesaj.'])}</p>`}<a class="btn sm ghost" href="#/notes">${L(['All notes', 'Tous les messages', 'Tout mesaj yo'])} (${all.length})</a></div>`;
+}
+const noteHtml = (n) => `<div class="ex" data-note="${esc(n.key)}"><p class="small mut" style="margin:0">${esc(String(n.title).slice(0, 110))}${String(n.title).length > 110 ? '…' : ''}</p><p style="margin:6px 0">${esc(n.text)}</p>${n.seen ? '' : `<button class="btn sm" data-seen="${esc(n.key)}">👍 ${L(['Got it', 'Compris', 'M konprann'])}</button>`}</div>`;
+async function notes() {
+  if (S.session?.role !== 'student') return go('#/');
+  const all = teacherNotes();
+  app.innerHTML = `<a href="#/student">← ${t('back')}</a><div class="card"><h2>💬 ${L(['From your teacher', 'De ton professeur', 'Men sa pwofesè w di'])}</h2>${all.map(noteHtml).join('') || '<p class="mut">—</p>'}</div>`;
+  bindSeen();
+}
+function bindSeen() {
+  $$('[data-seen]').forEach((b) => b.onclick = async () => {
+    const [kind, id] = [b.dataset.seen.slice(0, 1), b.dataset.seen.slice(2)], at = new Date().toISOString();
+    if (kind === 'b') { const f = S.rec.baseline.feedback?.[id]; if (f) f.seenAt = at; } else { const w = (S.rec.work || []).find((x) => x.id === id); if (w?.feedback) w.feedback.seenAt = at; }
+    await save(); b.replaceWith(Object.assign(document.createElement('span'), { className: 'small mut', textContent: '✓' }));
+  });
+}
 async function report() {
   const R = S.rec.baseline.report;
   if (!R || (S.session.role === 'student' && !S.rec.baseline.released)) { app.innerHTML = `<div class="card">${t('testDone')}</div>`; return; }
@@ -782,7 +811,8 @@ function writtenExport(R) {
   const B = R.baseline || {}, P = S.C.tests.passages || {};
   return {
     format: 'desalin-written-work/1', student: R.num, grade: R.settings?.grade || null, exportedAt: new Date().toISOString(),
-    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"why"}}.',
+    studentLanguage: ({ en: 'English', fr: 'French', ht: 'Haitian Creole (Kreyòl)' })[R.settings?.uiLang] || 'English',
+    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4. Write a parent note and a feedback message to the student (in studentLanguage, as a kind, honest human teacher, words a 13-year-old surely understands) for every item. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"for the parent"},"feedback":{"<id>":"to the student"}}.',
     baseline: writtenItems(R).map((it) => ({ id: it.id, skill: it.skill, skillName: skillName(it.skill), question: it.q, passage: it.passage ? P[it.passage]?.text || null : null, rubric: Object.fromEntries(it.rubric), answer: B.audio?.[it.id] ? null : B.responses[it.id], spoken: !!B.audio?.[it.id], current: B.rubrics?.[it.id] || {} })),
     work: (R.work || []).map((w) => ({ id: w.id, date: w.date, subject: w.subject, kind: w.kind, title: w.title, text: w.text, scale: '0-4', current: w.score ?? null, scoredBy: w.scoredBy || null })),
   };
@@ -801,7 +831,9 @@ function checkScores(R, d) {
     const w = (R.work || []).find((x) => x.id === id); if (!w) { probs.push(`${id}: ${L(['not in this record', 'absent du dossier', 'pa nan dosye a'])}`); continue; }
     if (!Number.isInteger(v) || v < 0 || v > 4) probs.push(`${id}: ${v} (0–4)`); else ok.work[id] = v;
   }
-  return { probs, ok, notes: d.notes || {} };
+  const feedback = {};
+  for (const [id, f] of Object.entries(d.feedback || {})) if ((id in ok.baseline || id in ok.work) && typeof f === 'string' && f.trim()) feedback[id] = f.replace(/<[^>]*>/g, '').trim().slice(0, 900);
+  return { probs, ok, notes: d.notes || {}, feedback };
 }
 function claudeCard() {
   return `<div class="card"><h3>🤖 ${L(['Score written work with Claude', 'Noter les productions avec Claude', 'Nòt travay ekri ak Claude'])}</h3>
@@ -826,12 +858,15 @@ function claudeBind(R) {
     finally { b.disabled = false; b.textContent = label; }
   };
   function showScores(d) {
-    const { probs, ok, notes = {} } = checkScores(R, d), items = Object.fromEntries(writtenItems(R).map((it) => [it.id, it]));
-    const rows = Object.entries(ok.baseline).map(([id, o]) => `<tr><td class="small">${esc(id)}<br><span class="mut">${esc(skillName(items[id].skill))}</span></td><td class="small">${Object.entries(o).map(([c, v]) => `${esc(c)} <b>${v}</b>/${Object.fromEntries(items[id].rubric)[c]}`).join('<br>')}</td><td class="small">${esc(notes[id] || '')}</td></tr>`)
-      .concat(Object.entries(ok.work).map(([id, v]) => { const w = R.work.find((x) => x.id === id); return `<tr><td class="small">${esc(w.title)}<br><span class="mut">${esc(w.date)} · ${esc(w.subject)}</span></td><td class="small"><b>${v}</b>/4</td><td class="small">${esc(notes[id] || '')}</td></tr>`; }));
+    const { probs, ok, notes = {}, feedback = {} } = checkScores(R, d), items = Object.fromEntries(writtenItems(R).map((it) => [it.id, it]));
+    const fbRow = (id) => `<tr><td colspan="3"><label class="small">💬 ${L(['Message to the student (you can edit it)', 'Message à l\'élève (modifiable)', 'Mesaj pou elèv la (ou ka chanje l)'])}</label><textarea data-fb="${esc(id)}" style="min-height:70px">${esc(feedback[id] || '')}</textarea></td></tr>`;
+    const rows = Object.entries(ok.baseline).map(([id, o]) => `<tr><td class="small">${esc(id)}<br><span class="mut">${esc(skillName(items[id].skill))}</span></td><td class="small">${Object.entries(o).map(([c, v]) => `${esc(c)} <b>${v}</b>/${Object.fromEntries(items[id].rubric)[c]}`).join('<br>')}</td><td class="small">${esc(notes[id] || '')}</td></tr>${fbRow(id)}`)
+      .concat(Object.entries(ok.work).map(([id, v]) => { const w = R.work.find((x) => x.id === id); return `<tr><td class="small">${esc(w.title)}<br><span class="mut">${esc(w.date)} · ${esc(w.subject)}</span></td><td class="small"><b>${v}</b>/4</td><td class="small">${esc(notes[id] || '')}</td></tr>${fbRow(id)}`; }));
     $('#cprev').innerHTML = (probs.length ? `<div class="err">${probs.map(esc).join('<br>')}</div>` : '') + (rows.length ? `<table><tr><th></th><th>${L(['Score', 'Note', 'Nòt'])}</th><th>${L(['Why', 'Pourquoi', 'Poukisa'])}</th></tr>${rows.join('')}</table><button class="btn red" id="capply">✓ ${L(['Apply these scores', 'Appliquer ces notes', 'Aplike nòt sa yo'])}</button>` : '');
     if ($('#capply')) $('#capply').onclick = async () => {
-      const B = R.baseline; B.rubrics ||= {}; B.rubricNotes ||= {};
+      const B = R.baseline; B.rubrics ||= {}; B.rubricNotes ||= {}; B.feedback ||= {};
+      const fb = Object.fromEntries($$('[data-fb]').map((t) => [t.dataset.fb, t.value.trim()]).filter(([, v]) => v)), at = new Date().toISOString();
+      for (const [id, text] of Object.entries(fb)) { if (id in ok.baseline) B.feedback[id] = { text, at }; else { const w = R.work.find((x) => x.id === id); if (w) w.feedback = { text, at }; } }
       for (const [id, o] of Object.entries(ok.baseline)) { B.rubrics[id] = { ...(B.rubrics[id] || {}), ...o }; B.rubricBy = { ...(B.rubricBy || {}), [id]: 'Claude, approved by parent' }; if (notes[id]) B.rubricNotes[id] = notes[id]; }
       for (const [id, v] of Object.entries(ok.work)) {
         const w = R.work.find((x) => x.id === id), had = w.scoredBy; w.score = v; w.scoredBy = 'Claude, approved by parent'; if (notes[id]) w.note = notes[id];

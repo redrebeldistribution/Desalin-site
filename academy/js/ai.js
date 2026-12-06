@@ -32,6 +32,10 @@ export const SCORING_SYSTEM = `You are a careful, fair teacher scoring a homesch
 Score only what is written. Whole numbers from 0 to each criterion's maximum; work items are scored 0-4 (4 = fully meets grade-level expectations).
 Judge at the student's grade level. Do not reward length for its own sake. A blank, off-topic or copied-looking answer earns low scores; say so in the note.
 For every item give a note of at most 30 words a parent can read: what earned the points and the single most useful next step.
+Also write "feedback" for every item: a message straight to the student, the way a kind, honest human teacher talks to a 13-year-old.
+- Write in the language named in "studentLanguage". Use short sentences and everyday words a 13-year-old surely understands; explain any subject word you must use.
+- Talk to him as "you". 3 to 5 sentences: one specific thing he did well (quote or point to it), the one most important thing to fix with a tiny example of how, and one sentence of real encouragement.
+- Be honest: if the answer is weak, blank or looks copied, say so kindly and tell him exactly what to do next time. No empty praise. Never mention the score numbers, rubric names or other students.
 Skip items marked "spoken": true. Return ONLY one JSON object, nothing before or after it.`;
 export async function scoreWithClaude(cfg, exported) {
   const ask = { ...exported, baseline: exported.baseline.filter((x) => !x.spoken) };
