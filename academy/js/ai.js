@@ -16,7 +16,7 @@ export async function callClaude(cfg, system, user, { maxTokens = 2000, timeoutM
   try {
     const r = await fetchFn(String(cfg.url || '').startsWith('https://api.anthropic.com/') ? cfg.url : PROVIDERS.claude.url, { method: 'POST', signal: ctrl.signal,
       headers: { 'content-type': 'application/json', 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: cfg.model || PROVIDERS.claude.model, max_tokens: maxTokens, temperature: 0.2, system, messages: [{ role: 'user', content: user }] }) });
+      body: JSON.stringify({ model: cfg.model || PROVIDERS.claude.model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }] }) });
     if (!r.ok) { let m = ''; try { m = (await r.json()).error?.message || ''; } catch { /* no body */ } throw new Error(`Claude API error ${r.status}${m ? ': ' + m : ''}`); }
     const j = await r.json();
     return (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
