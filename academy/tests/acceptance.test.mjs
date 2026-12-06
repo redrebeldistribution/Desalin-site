@@ -434,3 +434,35 @@ test('11. Spanish placement: math, science and world have Spanish text with the 
     if (x[2] === 'mc') assert.equal(pub.es.o[pub.o.indexOf(x[4][x[5]])], tr[1][x[5]], x[0] + ': the right answer is the same in Spanish');
   }
 });
+
+test('12. languages: primary language from home languages, screen language and country; a Spanish speaker is placed in Spanish reading and in English as a second language', async () => {
+  const Lg = await import('../js/engine/language.js');
+  // Jake: English at home and on screen, in the US → English primary, no change to his placement subjects
+  const jake = { homeLangs: ['en', 'ht'], uiLang: 'en', country: 'US', learnLangs: ['fr', 'es'] };
+  assert.equal(Lg.langProfile(jake).primary, 'en');
+  assert.deepEqual(Lg.placementSubjects(jake, tests.placement), ['math', 'reading', 'science', 'world']);
+  // Spanish at home and on screen → Spanish primary, English second; both reading banks, Spanish first
+  const ana = { homeLangs: ['es'], uiLang: 'es', country: 'DO' };
+  assert.deepEqual(Lg.langProfile(ana), { primary: 'es', secondary: ['en'], country: 'DO', home: ['es'], ui: 'es' });
+  assert.deepEqual(Lg.placementSubjects(ana, tests.placement), ['math', 'esreading', 'reading', 'science', 'world']);
+  assert.ok(Lg.englishIsSecond(ana)); assert.ok(!Lg.englishIsSecond(jake));
+  // screen in English but Spanish at home in a Spanish-speaking country → still Spanish primary
+  assert.equal(Lg.langProfile({ homeLangs: ['es'], uiLang: 'en', country: 'MX' }).primary, 'es');
+  // two home languages: the one spoken where the student lives wins when the screen language is neither
+  assert.equal(Lg.langProfile({ homeLangs: ['en', 'es'], uiLang: 'fr', country: 'CO' }).primary, 'es');
+  // the Spanish reading bank: K–12, 4 per grade, Spanish text, hashes only
+  for (let g = 0; g <= 12; g++) {
+    const list = tests.placement.esreading?.[g]; assert.equal(list?.length, 4, `esreading grade ${g}`);
+    for (const it of list) { assert.equal(it.skill, `PL.esreading.${g}`); assert.ok(it.h?.length); assert.equal(it.a, undefined); assert.match(it.q, /[áéíóúñ¿«]|\b(el|la|los|las|de|un|una|es)\b/i, it.id + ' is in Spanish'); }
+  }
+  if (!process.env.BASELINE_EXTRA) return;
+  const { answerHash } = await import('../js/crypto.js');
+  for (const f of process.env.BASELINE_EXTRA.split(',')) {
+    const E = await import(pathToFileURL(f).href);
+    for (const [subj, lv] of Object.entries(E.placement)) for (const [g, list] of Object.entries(lv)) for (const x of list) {
+      const pub = tests.placement[subj][g].find((it) => it.id === x[0]);
+      const val = x[2] === 'mc' ? String(pub.o.indexOf(x[4][x[5]])) : canonNum(x[5][0]);
+      assert.ok(pub.h.includes(await answerHash(tests.salt, x[0], val)), x[0] + ': private key matches the public hash');
+    }
+  }
+});

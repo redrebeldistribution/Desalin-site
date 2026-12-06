@@ -76,4 +76,10 @@ export const t = (k) => T[LANG][k] ?? T.en[k] ?? k;
 export const L = (pair) => (!Array.isArray(pair) ? pair : LANG === 'fr' ? pair[1] ?? pair[0] : LANG === 'ht' ? pair[2] ?? HT[pair[0]] ?? pair[1] ?? pair[0] : LANG === 'es' ? pair[3] ?? ES[pair[0]] ?? pair[0] : pair[0]);
 export const tr = (en) => (LANG === 'es' ? ES[en] ?? en : en);   // a single English string from content (e.g. a strength name)
 export const SUBJ = { math: ['Math', 'Maths', 'Matematik'], english: ['English', 'Anglais', 'Angle'], science: ['Science', 'Sciences', 'Syans'], world: ['World studies', 'Monde', 'Etid sou mond lan'], french: ['French', 'Français', 'Franse'], spanish: ['Spanish', 'Espagnol', 'Panyòl'], studio: ['AI Studio', 'Studio IA', 'Estidyo IA'], finance: ['Money & business', 'Argent & entreprise', 'Lajan ak biznis'], movement: ['Movement', 'Mouvement', 'Mouvman'], digital: ['Digital & AI', 'Numérique & IA', 'Nimerik ak IA'], languages: ['Languages', 'Langues', 'Lang'], participation: ['Participation', 'Participation', 'Patisipasyon'], ai: ['AI Studio', 'Studio IA', 'Estidyo IA'] };
-export const subjName = (s) => L(SUBJ[s] || [s]);
+SUBJ.lengua = ['Spanish language arts', 'Espagnol (langue première)', 'Panyòl (premye lang)', 'Lengua y lectura (español)'];
+SUBJ.esreading = SUBJ.lengua; SUBJ.reading = SUBJ.english;
+// The student's languages decide how English is named: for a student whose primary language is not English,
+// English is the second language (engine/language.js). app.js sets this when a record is opened.
+export const SUBJ_CTX = { englishSecond: false };
+const EN2 = ['English (second language)', 'Anglais (langue seconde)', 'Angle (dezyèm lang)', 'Inglés (segunda lengua)'];
+export const subjName = (s) => L(((s === 'english' || s === 'reading') && SUBJ_CTX.englishSecond ? EN2 : SUBJ[s]) || [s]);

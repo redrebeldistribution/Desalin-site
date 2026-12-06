@@ -8,14 +8,25 @@ import { canonNum } from '../../academy/js/engine/scoring.js';
 
 const [src, keyOut = 'Baseline-Answer-Key.md'] = process.argv.slice(2);
 if (!src) { console.error('usage: build-baseline.mjs <src.mjs> [key.md]'); process.exit(1); }
-const S = await import(pathToFileURL(src).href);
+const S0 = await import(pathToFileURL(src).href);
+// More private sources (BASELINE_EXTRA=a.mjs,b.mjs) may add placement banks, e.g. the Spanish-reading bank kept in
+// claude/academy-private/esreading-src.mjs. Their banks and Spanish texts are merged into the main source.
+const S = { ...S0, placement: { ...(S0.placement || {}) }, placementEs: { ...(S0.placementEs || {}) } };
+for (const extra of (process.env.BASELINE_EXTRA || '').split(',').filter(Boolean)) {
+  const E = await import(pathToFileURL(extra).href);
+  for (const [subj, lv] of Object.entries(E.placement || {})) { if (S.placement[subj]) throw new Error(`${extra}: placement bank "${subj}" already exists`); S.placement[subj] = lv; }
+  Object.assign(S.placementEs, E.placementEs || {});
+}
+// PLACEMENT_ONLY=1: the source holds only placement banks; rebuild just those banks inside the existing public file
+// (same salt), leaving every other part of tests.json as it is.
+const ONLY = !!process.env.PLACEMENT_ONLY;
 // keep the existing salt so stored answers and the parent's printed key stay valid (FRESH_SALT=1 to rotate)
 let salt = randomCode(16);
 try { if (!process.env.FRESH_SALT) salt = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/baseline/tests.json', import.meta.url))).salt || salt; } catch {}
 const AUTO = new Set(['mc', 'num']);
 const map = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/skillmap.json', import.meta.url)));
 const rootmap = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/baseline/rootmap.json', import.meta.url)));
-const skills = new Set(Object.values(map.grade7).flat().map((s) => s.id).concat(Object.values(map.grade8).flat().map((s) => s.id), Object.keys(S.followups), Object.keys(rootmap.nodes)));
+const skills = new Set(Object.values(map.grade7).flat().map((s) => s.id).concat(Object.values(map.grade8).flat().map((s) => s.id), Object.keys(S.followups || {}), Object.keys(rootmap.nodes)));
 for (const [subj, lv] of Object.entries(S.placement || {})) for (const g of Object.keys(lv)) skills.add(`PL.${subj}.${g}`);
 for (const [sk, nodes] of Object.entries(rootmap.skills)) { if (!skills.has(sk)) throw new Error('rootmap: unknown skill ' + sk); for (const n of nodes) if (!rootmap.nodes[n]) throw new Error('rootmap: unknown node ' + n); }
 for (const [n, v] of Object.entries(rootmap.nodes)) for (const x of v.needs) if (!rootmap.nodes[x]) throw new Error(`rootmap: ${n} needs unknown ${x}`);
@@ -58,13 +69,13 @@ async function item([id, skill, type, q, o, a, extra = {}]) {
   return out;
 }
 const outSections = [];
-for (const s of S.sections) {
+for (const s of ONLY ? [] : S.sections) {
   key += `\n## Day ${s.day} — ${s.title}\n\n| Item | Skill | Answer / scoring |\n|---|---|---|\n`;
   outSections.push({ ...s, items: await Promise.all(s.items.map(item)) });
 }
 const fu = {};
 key += `\n## 6th-grade follow-up checks\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
-for (const [k, list] of Object.entries(S.followups)) fu[k] = await Promise.all(list.map(item));
+for (const [k, list] of Object.entries(ONLY ? {} : S.followups)) fu[k] = await Promise.all(list.map(item));
 const rc = {};
 key += `\n## Re-checks (4 more questions when a 2-question skill scored 1 of 2)\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
 // re-check options are written with the right answer first; shuffle them here with a seed from the item id
@@ -78,12 +89,12 @@ function shuffled([id, skill, type, q, o, a, extra]) {
   if (ex?.es?.[1]) ex = { ...ex, es: [ex.es[0], idx.map((i) => ex.es[1][i])] };   // Spanish options follow the same shuffle
   return [id, skill, type, q, idx.map((i) => o[i]), idx.indexOf(a), ex];
 }
-for (const [k, list] of Object.entries(S.rechecks || {})) { if (list.length !== 4) throw new Error(k + ': a re-check needs 4 items'); rc[k] = await Promise.all(list.map((x) => item(shuffled(x)))); }
+for (const [k, list] of Object.entries(ONLY ? {} : S.rechecks || {})) { if (list.length !== 4) throw new Error(k + ': a re-check needs 4 items'); rc[k] = await Promise.all(list.map((x) => item(shuffled(x)))); }
 const rt = {};
 key += `\n## Root finder (3 questions per earlier skill)\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
-for (const n of Object.keys(rootmap.nodes)) { const list = S.roots?.[n]; if (!list || list.length !== 3) throw new Error(n + ': the root finder needs 3 items'); rt[n] = await Promise.all(list.map((x) => item(shuffled(x)))); }
+for (const n of ONLY ? [] : Object.keys(rootmap.nodes)) { const list = S.roots?.[n]; if (!list || list.length !== 3) throw new Error(n + ': the root finder needs 3 items'); rt[n] = await Promise.all(list.map((x) => item(shuffled(x)))); }
 const fm = {};
-for (const [sid, vers] of Object.entries(S.forms || {})) {
+for (const [sid, vers] of Object.entries(ONLY ? {} : S.forms || {})) {
   const base = S.sections.find((x) => x.id === sid); if (!base) throw new Error('form for unknown section ' + sid);
   const sig = (l) => l.map((x) => x[1] + ':' + x[2]).sort().join(',');
   for (const [v, f] of Object.entries(vers)) {
@@ -102,8 +113,19 @@ for (const [subj, lv] of Object.entries(S.placement || {})) {
 for (const id of Object.keys(S.placementEs || {})) if (!Object.values(S.placement || {}).some((lv) => Object.values(lv).some((l) => l.some((x) => x[0] === id)))) throw new Error('Spanish text for unknown placement item ' + id);
 const st = {};
 key += `\n## 8th-grade stretch\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
-for (const [k, list] of Object.entries(S.stretch)) st[k] = await Promise.all(list.map(item));
+for (const [k, list] of Object.entries(ONLY ? {} : S.stretch)) st[k] = await Promise.all(list.map(item));
 
+if (ONLY) {
+  const fs = await import('node:fs'), file = new URL('../../academy/content/baseline/tests.json', import.meta.url);
+  const pub = JSON.parse(fs.readFileSync(file, 'utf8')), taken = new Set();
+  const walk = (x) => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if (typeof x.id === 'string' && x.skill) taken.add(x.id); Object.values(x).forEach(walk); } };
+  for (const [k, v] of Object.entries(pub)) if (k !== 'placement' || true) walk(k === 'placement' ? Object.fromEntries(Object.entries(v).filter(([sj]) => !pl[sj])) : v);
+  for (const id of ids) if (taken.has(id)) throw new Error(`${id}: this id is already used in tests.json`);
+  pub.placement = { ...(pub.placement || {}), ...pl }; pub.built = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(file, JSON.stringify(pub, null, 1)); writeFileSync(keyOut, key);
+  console.log(`placement only: rebuilt ${Object.keys(pl).join(', ')} (${Object.values(pl).flatMap((lv) => Object.values(lv).flat()).length} items) inside tests.json; key → ${keyOut}`);
+  process.exit(0);
+}
 // coverage: every grade-7 skill tested by >= 2 items
 const count = {};
 for (const s of outSections) for (const it of s.items) count[it.skill] = (count[it.skill] || 0) + 1;

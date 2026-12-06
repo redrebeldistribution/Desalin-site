@@ -2,7 +2,8 @@
 import { Store, IdbKV, ROLES } from './store.js';
 import { Remote } from './sync.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
-import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, tr, subjName, LANGS } from './ui.js';
+import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, tr, subjName, LANGS, SUBJ_CTX } from './ui.js';
+import { langProfile, placementSubjects, englishIsSecond, LANG_NAMES as LANG_FULL } from './engine/language.js';
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
 import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
@@ -92,6 +93,7 @@ function header() {
   const who = S.session ? `${esc(S.ident?.display || S.session.num)} · ${S.session.role === 'parent' ? t('parent') : t('student')}` : S.admin ? t('admin') : '';
   const st = S.store.syncState, badge = st === 'device-only' ? '' : `<span class="small" title="sync">${st === 'synced' ? '☁️✓' : st === 'offline' ? '☁️ offline — saved on this device' : '☁️'}</span> `;
   $('#hdr-right').innerHTML = badge + `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}${LANGS.map((l) => `<button class="langbtn" data-lang="${l}" aria-pressed="${lang() === l}" ${lang() === l ? 'style="background:#c8102e;border-color:#c8102e"' : ''}>${{ en: 'EN', fr: 'FR', ht: 'KR', es: 'ES' }[l]}</button>`).join(' ')}`;
+  SUBJ_CTX.englishSecond = !!(S.session && S.rec?.settings && englishIsSecond(S.rec.settings));
   const g = S.session ? parseGrade(S.rec?.settings?.grade) : null;
   $('#tagline').textContent = t('tagline') + (g != null ? ` · ${L(['grade', 'classe', 'klas', 'grado'])} ${gradeLabel(g)}` : '');
   const ft = document.querySelector('footer'); if (ft) ft.textContent = L(['desalin.org · Academy — private, not indexed, no trackers. Data is encrypted.', 'desalin.org · Academy — privé, non indexé, sans traceurs. Données chiffrées.', 'desalin.org · Academy — prive, pa endekse, pa gen traseur. Done yo chifre.']);
@@ -290,7 +292,7 @@ function progressCard(K) {
 }
 // Week 1 lists today's items; once they are done the student can start the next days' items early.
 function aheadCard(plan, map, done) {
-  const langOff = (id) => (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track);
+  const langOff = (id) => sectionOff(id);
   const later = (S.C.cur.week1 || []).filter((d) => d.day > plan.day);
   const links = [];
   for (const d of later) for (const b of d.blocks) {
@@ -300,17 +302,30 @@ function aheadCard(plan, map, done) {
   if (!links.length) return '';
   return `<div class="card c"><h3>⏭ ${L(['Ready for more?', 'Envie de continuer ?', 'Ou vle kontinye?'])}</h3><p class="mut small">${L(['Finished today\'s work? You can start the next ones now — or stop for today. Both are fine.', 'Tu as fini pour aujourd\'hui ? Tu peux commencer la suite maintenant, ou t\'arrêter. Les deux sont bien.', 'Ou fini travay jodi a? Ou ka kòmanse pwochen yo kounye a — oswa kanpe la pou jodi a. Tou de bon.'])}</p><p>${links.join(' ')}</p></div>`;
 }
+// Which main baseline sections this student takes (owner, Dec 6 2026). The main baseline checks 7th-grade skills
+// on the way into 8th grade: a student placed at grade 5 or below takes the placement only. The foreign-language
+// sections are skipped for a student whose primary language they are (a Spanish speaker is measured by the Spanish
+// reading placement instead), and when the family did not choose that language.
+function sectionOff(id, R = S.rec) {
+  const st = R.settings || {}, Lg = st.languages || {}, p = langProfile(st).primary, g = parseGrade(st.grade);
+  if (!S.C.tests.sections.some((x) => x.id === id)) return false;
+  if (g != null && g <= 5) return true;
+  if (id === 'french') return !Lg.french?.track || p === 'fr';
+  if (id === 'spanish') return !Lg.spanish?.track || p === 'es';
+  return false;
+}
 function week1(plan) {
   const B = S.rec.baseline, secs = S.C.tests.sections;
   const done = (id) => B.sections?.[id]?.submittedAt;
   const map = { 'baseline:math': ['math'], 'baseline:english': ['english'], 'baseline:science': ['science'], 'baseline:world': ['world'], 'baseline:french': ['french'], 'baseline:spanish': ['spanish'], 'baseline:digital': ['digital'] };
   let h = `<div class="notice">${L(['Week 1: we find out what you already know (a challenge, not a punishment) and get to know you. No scores until the whole test is done.', 'Semaine 1 : on découvre ce que tu sais déjà (un défi, pas une punition). Pas de note avant la fin.'])}</div><div class="grid">`;
   const allSecs = secs.map((s) => s.id);
+  if (allSecs.every((id) => sectionOff(id))) h += `<div class="card c"><h3>📍 ${L(['Your placement is your starting test', 'Ton placement est ton test de départ', 'Plasman ou se tès depa ou', 'Tu ubicación es tu prueba de inicio'])}</h3><p class="small">${L(['Do the placement sets above. Your lessons start from where you are strong.', 'Fais les séries de placement ci-dessus. Tes leçons partent de là où tu es solide.', 'Fè seri plasman yo anwo a. Leson ou yo ap kòmanse kote ou solid.', 'Haz las series de ubicación de arriba. Tus lecciones empiezan donde eres fuerte.'])}</p></div>`;
   for (const b of plan.week1) {
-    if (map[b]) for (const id of map[b]) { const s = secs.find((x) => x.id === id); if (!s) continue; const skip = (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track); h += `<div class="card c"><h3>📝 ${esc(s.title)}</h3><p class="mut small">~${s.minutes} ${t('minutes')}${skip ? ' · ' + L(['optional (not chosen at onboarding)', 'facultatif']) : ''}</p>${done(id) ? tag('ok', '✓') : `<a class="btn red" href="#/test/${id}">${t('start')}</a>`}</div>`; }
+    if (map[b]) for (const id of map[b]) { const s = secs.find((x) => x.id === id); if (!s) continue; if (sectionOff(id)) continue; h += `<div class="card c"><h3>📝 ${esc(s.title)}</h3><p class="mut small">~${s.minutes} ${t('minutes')}</p>${done(id) ? tag('ok', '✓') : `<a class="btn red" href="#/test/${id}">${t('start')}</a>`}</div>`; }
     else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === plan.day)) h += `<div class="card c"><h3>🔎 ${esc(L(a.title))}</h3><p class="mut small">${esc(L(a.why))}</p>${discDone(a.id) ? tag('ok', '✓') : `<a class="btn" href="#/discover/${a.id}">${t('start')}</a>`}</div>`;
     else if (b === 'baseline:followups+stretch') {
-      const ready = allSecs.every((id) => done(id) || (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track));
+      const ready = allSecs.every((id) => done(id) || sectionOff(id));
       h += ready ? extrasCard() : `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires', 'Lòt ti tès'])}</h3><p class="mut">${L(['After all test days.', 'Après tous les tests.'])}</p></div>`;
     } else if (b === 'movement') h += `<div class="card"><h3>🏃 ${subjName('movement')}</h3><p class="small">20 ${t('minutes')}: ${L(['walk, dance or bodyweight circuit — your choice', 'marche, danse ou circuit — à toi de choisir'])}</p></div>`;
     else if (b === 'studio:p1') h += `<div class="card"><h3>🎬 ${t('studio')}</h3><a href="#/studio">${L(['Meet the studio', 'Découvre le studio'])}</a></div>`;
@@ -326,7 +341,7 @@ function week1(plan) {
 function sectionItems(id) {
   const T = S.C.tests; const sec = T.sections.find((s) => s.id === id);
   const pm = /^place-(\w+)-(\d+)$/.exec(id);
-  if (pm && T.placement?.[pm[1]]?.[pm[2]]) return { title: `📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])} · ${subjName(pm[1] === 'reading' ? 'english' : pm[1])} · ${L(['part', 'partie', 'pati', 'parte'])} ${(S.rec.placement?.[pm[1]]?.order?.length || 0) + 1}`, note: L(['A few short questions to find the right level for you. Some will feel easy and some hard: that is how it works. Do your best, no help.', 'Quelques questions pour trouver ton niveau. Certaines seront faciles, d\'autres difficiles : c\'est normal. Fais de ton mieux, sans aide.', 'Kèk kesyon pou jwenn bon nivo pou ou. Gen ladan yo k ap fasil, gen lòt k ap difisil: se konsa sa mache. Fè pi byen ou kapab, san èd.', 'Unas preguntas cortas para encontrar tu nivel. Algunas te parecerán fáciles y otras difíciles: así funciona. Haz tu mejor esfuerzo, sin ayuda.']), items: localItems(T.placement[pm[1]][pm[2]], lang()), minutes: 6 };
+  if (pm && T.placement?.[pm[1]]?.[pm[2]]) return { title: `📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])} · ${subjName(pm[1])} · ${L(['part', 'partie', 'pati', 'parte'])} ${(S.rec.placement?.[pm[1]]?.order?.length || 0) + 1}`, note: L(['A few short questions to find the right level for you. Some will feel easy and some hard: that is how it works. Do your best, no help.', 'Quelques questions pour trouver ton niveau. Certaines seront faciles, d\'autres difficiles : c\'est normal. Fais de ton mieux, sans aide.', 'Kèk kesyon pou jwenn bon nivo pou ou. Gen ladan yo k ap fasil, gen lòt k ap difisil: se konsa sa mache. Fè pi byen ou kapab, san èd.', 'Unas preguntas cortas para encontrar tu nivel. Algunas te parecerán fáciles y otras difíciles: así funciona. Haz tu mejor esfuerzo, sin ayuda.']), items: localItems(T.placement[pm[1]][pm[2]], lang()), minutes: 6 };
   if (sec) { const v = S.rec.baseline.form?.[id], alt = v && T.forms?.[id]?.[v]; return alt ? { title: alt.title, note: alt.note, items: alt.items, minutes: alt.minutes } : { title: sec.title, note: sec.note, items: sec.items, minutes: sec.minutes }; }
   if (T.followups[id]) return { title: L(['Follow-up check', 'Vérification']) + ' ' + id, note: L(['A short check to see where to start.', 'Un petit test pour savoir où commencer.']), items: T.followups[id] };
   const rr = /^roots-(\d+)$/.exec(id), round = rr && S.rec.baseline.rootRounds?.[rr[1] - 1];
@@ -443,6 +458,9 @@ async function test(id) {
 // Screen sharing while learning: asked once, stays on across all learning pages until logout.
 // The parent can turn the requirement off in Settings. Phones/tablets cannot share a screen from a web page.
 // ---------- placement (any grade) ----------
+// Placement subjects follow the student's languages: a Spanish speaker is placed in Spanish reading (primary
+// language) and in English reading as a second language (engine/language.js).
+const plSubjects = (R = S.rec) => placementSubjects(R?.settings || {}, S.C.tests.placement || {});
 // On by default only for a new student: one who already took baseline tests (e.g. Jake, even during a retake) skips it.
 function placementOn() { const R = S.rec, B = R.baseline || {}; const tookTests = !!B.mainDoneAt || (B.resets || []).length > 0 || Object.entries(B.sections || {}).some(([id, m]) => m?.submittedAt && !id.startsWith("place-"));
   return !!S.C.tests.placement && (R.parent?.placementRequired === true || (R.parent?.placementRequired !== false && !tookTests)); }
@@ -460,17 +478,23 @@ async function placementAdvance(id) {
 }
 function placementCard() {
   if (!placementOn()) return '';
-  const rows = PL_SUBJECTS.filter((x) => S.C.tests.placement[x]).map((subj) => { const st = placeState(subj), nx = placeNextId(subj);
-    return `<p>${esc(subjName(subj === 'reading' ? 'english' : subj))} · ${st.done ? `✅ ${L(['done', 'terminé', 'fini', 'terminado'])}` : `<a class="btn sm red" href="#/test/${nx}">${st.order.length ? L(['Continue', 'Continuer', 'Kontinye', 'Continuar']) : L(['Start', 'Commencer', 'Kòmanse', 'Empezar'])}</a> <span class="small mut">${L(['part', 'partie', 'pati', 'parte'])} ${st.order.length + 1}</span>`}</p>`; }).join('');
-  if (PL_SUBJECTS.every((x) => S.rec.placement?.[x]?.done)) return '';
+  const rows = plSubjects().map((subj) => { const st = placeState(subj), nx = placeNextId(subj);
+    return `<p>${esc(subjName(subj))} · ${st.done ? `✅ ${L(['done', 'terminé', 'fini', 'terminado'])}` : `<a class="btn sm red" href="#/test/${nx}">${st.order.length ? L(['Continue', 'Continuer', 'Kontinye', 'Continuar']) : L(['Start', 'Commencer', 'Kòmanse', 'Empezar'])}</a> <span class="small mut">${L(['part', 'partie', 'pati', 'parte'])} ${st.order.length + 1}</span>`}</p>`; }).join('');
+  if (plSubjects().every((x) => S.rec.placement?.[x]?.done)) return '';
   return `<div class="card" style="border-left:6px solid #6a1b9a"><h3>📍 ${L(['Placement: find your level', 'Placement : trouve ton niveau', 'Plasman: jwenn nivo ou', 'Ubicación: encuentra tu nivel'])}</h3><p class="small">${L(['Short sets of 4 questions. After each set you move up or down a level until we find where you are strong. Do it before the other tests.', 'Des séries de 4 questions. Après chaque série, tu montes ou descends d\'un niveau jusqu\'à trouver où tu es solide. Fais-le avant les autres tests.', 'Ti seri 4 kesyon. Apre chak seri ou monte oswa desann yon nivo jiskaske nou jwenn kote ou solid. Fè l anvan lòt tès yo.', 'Series cortas de 4 preguntas. Después de cada serie subes o bajas un nivel hasta encontrar dónde estás fuerte. Hazlo antes de las otras pruebas.'])}</p>${rows}</div>`;
+}
+function langCard(R) {
+  const st = R.settings || {}, pr = langProfile(st), auto = langProfile({ ...st, primaryLang: null }).primary;
+  return `<p class="small">🗣 ${L(['Primary language (reading and writing are taught and tested in it)', 'Langue première (lecture et écriture enseignées et testées dans cette langue)', 'Premye lang (lekti ak ekriti anseye e teste nan lang sa a)', 'Lengua principal (la lectura y la escritura se enseñan y evalúan en ella)'])}: <select id="plprim"><option value="">${L(['automatic', 'automatique', 'otomatik', 'automático'])} (${LANG_FULL[auto]})</option>${Object.entries(LANG_FULL).map(([k, v]) => `<option value="${k}" ${st.primaryLang === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    · ${L(['second', 'seconde', 'dezyèm', 'segunda'])}: <b>${pr.secondary.map((x) => LANG_FULL[x]).join(', ') || '—'}</b> · ${L(['country', 'pays', 'peyi', 'país'])}: <b>${esc(st.country || '—')}</b></p>`;
 }
 function placementResults(R) {
   if (!R.placement && !placementOn()) return '';
-  const rows = PL_SUBJECTS.map((subj) => { const st = R.placement?.[subj]; if (!st) return `<tr><td>${esc(subjName(subj === 'reading' ? 'english' : subj))}</td><td colspan="3" class="mut small">${L(['not started', 'pas commencé', 'poko kòmanse', 'sin empezar'])}</td></tr>`;
+  const rows = plSubjects(R).map((subj) => { const st = R.placement?.[subj]; if (!st) return `<tr><td>${esc(subjName(subj))}</td><td colspan="3" class="mut small">${L(['not started', 'pas commencé', 'poko kòmanse', 'sin empezar'])}</td></tr>`;
     const path = (st.order || []).map((g) => `${gradeLabel(g)}: ${st.levels[g]}/4`).join(' → ');
-    return `<tr><td>${esc(subjName(subj === 'reading' ? 'english' : subj))}</td><td>${st.done ? `<b>${L(['solid at grade', 'solide en', 'solid nan klas', 'sólido en grado'])} ${gradeLabel(st.solid)}</b>` : L(['in progress', 'en cours', 'ap fèt', 'en curso'])}</td><td>${st.done ? `${L(['start grade', 'commencer en', 'kòmanse nan klas', 'empezar en grado'])} <b>${gradeLabel(st.startGrade)}</b>` : ''}</td><td class="small">${esc(path)}</td></tr>`; }).join('');
+    return `<tr><td>${esc(subjName(subj))}</td><td>${st.done ? `<b>${L(['solid at grade', 'solide en', 'solid nan klas', 'sólido en grado'])} ${gradeLabel(st.solid)}</b>` : L(['in progress', 'en cours', 'ap fèt', 'en curso'])}</td><td>${st.done ? `${L(['start grade', 'commencer en', 'kòmanse nan klas', 'empezar en grado'])} <b>${gradeLabel(st.startGrade)}</b>` : ''}</td><td class="small">${esc(path)}</td></tr>`; }).join('');
   return `<div class="card"><h3>📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])}</h3><p class="small mut">${L(['Grade entered at setup', 'Classe indiquée', 'Klas yo te bay', 'Grado indicado'])}: <select id="plgrade">${Array.from({ length: 13 }, (_, g) => `<option value="${g}" ${parseGrade(R.settings?.grade) === g ? 'selected' : ''}>${gradeLabel(g)}</option>`).join('')}</select> · ${L(['age', 'âge', 'laj', 'edad'])}: <b>${esc(R.settings?.ageRange || '—')}</b>. ${L(['Each part is 4 questions at one grade; 3 or 4 right = solid, then one grade up; otherwise one grade down.', 'Chaque partie = 4 questions d\'une classe ; 3 ou 4 justes = solide, puis une classe au-dessus ; sinon une classe en dessous.', 'Chak pati = 4 kesyon nan yon klas; 3 oswa 4 bon = solid, apre sa yon klas pi wo; sinon yon klas pi ba.', 'Cada parte = 4 preguntas de un grado; 3 o 4 bien = sólido y sube un grado; si no, baja un grado.'])}</p><table>${rows}</table>
+    ${langCard(R)}
     <p><label class="opt" style="max-width:560px"><input type="checkbox" id="plreq" ${placementOn() ? 'checked' : ''}> ${L(['Ask for placement (on by default for a new student)', 'Demander le placement (activé par défaut pour un nouvel élève)', 'Mande plasman (aktive pou yon nouvo elèv)', 'Pedir la ubicación (activada por defecto para un alumno nuevo)'])}</label></p></div>`;
 }
 
@@ -479,8 +503,8 @@ function placementResults(R) {
 const OPEN_BEFORE = 10 * 60000, OPEN_AFTER = 2 * 3600000;
 function openTests() {
   const B = S.rec.baseline || {}, T = S.C.tests, sub = (id) => B.sections?.[id]?.submittedAt;
-  const place = placementOn() ? PL_SUBJECTS.filter((x) => S.C.tests.placement?.[x] && !S.rec.placement?.[x]?.done).map((x) => 'place-' + x) : [];
-  return place.concat(T.sections.map((s) => s.id).concat(B.extra || []).filter((id, k, a) => a.indexOf(id) === k && !sub(id) && sectionItems(id)?.items?.length));
+  const place = placementOn() ? plSubjects().filter((x) => !S.rec.placement?.[x]?.done).map((x) => 'place-' + x) : [];
+  return place.concat(T.sections.map((s) => s.id).concat(B.extra || []).filter((id, k, a) => a.indexOf(id) === k && !sub(id) && !sectionOff(id) && sectionItems(id)?.items?.length));
 }
 function testWindow(id) {
   const at = S.rec.parent?.testSchedule?.[id]; if (!at) return { state: 'none' };
@@ -587,8 +611,8 @@ function extrasCard() {
   return `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires', 'Lòt ti tès'])}</h3>${B.extra?.length ? B.extra.map((x) => done(x) ? `<span class="btn sm ghost" aria-disabled="true">${esc(extraLabel(x))} ✓</span>` : `<a class="btn sm" href="#/test/${x}">${esc(extraLabel(x))}</a>`).join('') + (B.extraDone ? tag('ok', '✓') : '') : `<p class="mut">${L(['Nothing extra needed.', 'Rien de plus à faire.'])}</p>`}</div>`;
 }
 async function afterSection() {
-  const B = S.rec.baseline, L_ = S.rec.settings.languages, need = S.C.tests.sections.filter((s) => !((s.id === 'french' && !L_.french.track) || (s.id === 'spanish' && !L_.spanish.track)));
-  if (!need.every((s) => B.sections[s.id]?.submittedAt)) return;
+  const B = S.rec.baseline, need = S.C.tests.sections.filter((s) => !sectionOff(s.id));
+  if (!need.length || !need.every((s) => B.sections[s.id]?.submittedAt)) return;
   // all main sections done: compute which follow-ups / stretch sections to offer (scores stay hidden from the student)
   const r = await scoreBaseline(S.C.tests, B.responses, B.rubrics || {}, S.C.skillmap, S.C.idx, { sections: B.sections });
   // re-checks first (a 1-of-2 skill gets 4 more questions); a started re-check keeps its skill list
@@ -1150,7 +1174,7 @@ function testLogHtml(R) {
     ${rows}
     ${hist ? `<h3>${L(['Resets', 'Réinitialisations', 'Rekòmansman'])}</h3><ul>${hist}</ul>` : ''}</div>`;
 }
-const sectionTitle = (id) => /^place-\w+$/.test(id) ? `📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])} · ${subjName(id.slice(6) === 'reading' ? 'english' : id.slice(6))}` : S.C.tests.sections.find((s) => s.id === id)?.title || (typeof extraLabel === 'function' && !S.C.tests.sections.some((s) => s.id === id) ? extraLabel(id) : id);
+const sectionTitle = (id) => /^place-\w+$/.test(id) ? `📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])} · ${subjName(id.slice(6))}` : S.C.tests.sections.find((s) => s.id === id)?.title || (typeof extraLabel === 'function' && !S.C.tests.sections.some((s) => s.id === id) ? extraLabel(id) : id);
 async function resetSection(id, reason, note) {
   const R = S.rec, B = R.baseline, T = S.C.tests, meta = B.sections?.[id] || {}, items = sectionItems(id).items;
   const form = B.form?.[id] || 'A', used = (B.resets || []).filter((r) => r.section === id).map((r) => r.form).concat([form]);
@@ -1338,9 +1362,13 @@ async function parent(tab = 'overview') {
     if (R.settings.languages.spanish.track && B.sections.spanish?.submittedAt) R.settings.languages.spanish.confirmed = cefr(['ES.R1', 'ES.L1', 'ES.G1', 'ES.V1']) >= 3 ? 'A1' : 'pre-A1';
     rebuildProfile(); await save();
   }
+  if ($('#plprim')) $('#plprim').onchange = async () => {
+    R.settings ||= {}; if ($('#plprim').value) R.settings.primaryLang = $('#plprim').value; else delete R.settings.primaryLang;
+    await save(); parent('baseline');
+  };
   if ($('#plgrade')) $('#plgrade').onchange = async () => {
     R.settings = R.settings || {}; R.settings.grade = $('#plgrade').value;
-    for (const x of PL_SUBJECTS) if (R.placement?.[x] && !R.placement[x].order?.length) delete R.placement[x];   // not started yet: start from the new grade
+    for (const x of Object.keys(R.placement || {})) if (!R.placement[x].order?.length) delete R.placement[x];   // not started yet: start from the new grade
     await save(); parent('baseline');
   };
   if ($('#plreq')) $('#plreq').onchange = async () => { R.parent.placementRequired = $('#plreq').checked; await save(); parent('baseline'); };
