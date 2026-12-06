@@ -892,18 +892,11 @@ async function report() {
   app.innerHTML = `<a href="#/${S.session.role === 'parent' ? 'parent/baseline' : 'student'}">← ${t('back')}</a>` + reportHtml(R, S.session.role === 'parent');
 }
 function reportHtml(R, full) {
+  if (!full) {      // the student sees only his percentage per subject
+    return `<div class="card"><h2>${L(['My baseline', 'Mon bilan', 'Rezilta tès depa mwen'])}</h2><table>${Object.entries(R.subjects).map(([s, x]) => `<tr><td>${esc(subjName(s))}</td><td style="width:45%">${x.summary.pct != null ? bar(x.summary.pct) : ''}</td><td><b>${x.summary.pct ?? '—'}${x.summary.pct != null ? '%' : ''}</b></td></tr>`).join('')}</table></div>`;
+  }
   let h = `<div class="card"><h2>${L(['Baseline report', 'Bilan de départ'])}</h2><p class="mut small">${esc(R.at.slice(0, 10))}</p><table><tr><th>${L(['Subject', 'Matière'])}</th><th>%</th><th>${L(['Mastered', 'Maîtrisé', 'Metrize'])}</th><th>${L(['Shaky', 'Fragile', 'Fragil'])}</th><th>${L(['Gap', 'Lacune', 'Twou'])}</th><th>${L(['Looks solid', 'Semble acquis', 'Sanble solid'])}</th><th>${L(['Needs a check', 'À vérifier', 'Pou verifye'])}</th><th>${L(['Not yet scored', 'Pas encore noté'])}</th></tr>`;
   for (const [s, x] of Object.entries(R.subjects)) h += `<tr><td>${esc(subjName(s))}</td><td>${x.summary.pct ?? '—'}</td><td>${x.summary.mastered}</td><td>${x.summary.shaky}</td><td>${x.summary.gap}</td><td>${x.summary.likely || ''}</td><td>${x.summary.check || ''}</td><td>${x.summary.incomplete + x.summary.pending || ''}</td></tr>`;
-  if (!full) {      // the student sees a short summary in plain words, not the skill map
-    const ks = Object.values(R.skills), nm = (k) => esc(skillName(k.skill));
-    const good = ks.filter((k) => k.status === 'mastered').sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0)).slice(0, 3);
-    const next = (R.repair || []).map((r) => ks.find((k) => k.skill === r.skill)).filter(Boolean).slice(0, 3);
-    const nextList = next.length ? next : ks.filter((k) => ['gap', 'shaky'].includes(k.status)).sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0)).slice(0, 3);
-    h += `</table></div><div class="card"><h3>💪 ${L(['You do these well', 'Tu fais bien ceci', 'Ou fè sa yo byen'])}</h3><ul>${good.map((k) => `<li>${nm(k)}</li>`).join('') || `<li class="mut">${L(['Keep going: your strengths will show here.', 'Continue : tes points forts apparaîtront ici.', 'Kontinye: pwen fò ou yo ap parèt la.'])}</li>`}</ul>
-      <h3>🎯 ${L(['What we will work on next', 'Ce qu\'on va travailler ensuite', 'Sa nou pral travay apre'])}</h3><ul>${nextList.map((k) => `<li>${nm(k)}</li>`).join('') || '<li class="mut">—</li>'}</ul>
-      <p class="small mut">${L(['Your daily lessons already include these. Ask your parent if you want to see more.', 'Tes leçons du jour les incluent déjà. Demande à ton parent si tu veux en voir plus.', 'Leson chak jou ou yo gentan gen sa yo. Mande paran w si ou vle wè plis.'])}</p></div>`;
-    return h;
-  }
   h += `</table></div><div class="card"><h3>${L(['Skill map', 'Carte des compétences'])}</h3><table>${Object.values(R.skills).map((k) => `<tr><td class="small">${esc(k.skill)}</td><td>${esc(skillName(k.skill))}</td><td>${tag(k.status)}</td><td class="small">${k.typing ? `${k.typing.wpm} wpm · ${k.typing.acc}%` : k.pct ?? ''}${R.roots[k.skill] ? ` · root: ${esc(R.roots[k.skill].startsAt)}` : ''}</td></tr>`).join('')}</table></div>`;
   if (full) {
     h += `<div class="card"><h3>${L(['Repair plan (weeks 1–9)', 'Plan de réparation'])}</h3><table><tr><th>Skill</th><th></th><th>${L(['Before', 'Avant'])}</th><th>${L(['Sessions', 'Séances'])}</th></tr>${R.repair.map((r) => `<tr><td>${esc(r.skill)}</td><td>${tag(r.status)}</td><td>${esc(r.beforeLesson || r.note)}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['first', 'd\'abord', 'anvan'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</td><td>${r.slots ? r.slots.map((s) => `W${s.week}D${s.day}`).join(', ') : r.sessions}</td></tr>`).join('')}</table></div>`;
