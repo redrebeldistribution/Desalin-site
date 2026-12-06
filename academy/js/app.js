@@ -33,8 +33,8 @@ const err = (e) => `<div class="err" role="alert">${esc(e.message || e)}</div>`;
 
 async function loadContent() {
   const get = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
-  const [skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json', 'content/lessons/index.json'].map(get));
-  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, idx: lessonIndex(cur) }; S.contentAt = Date.now();
+  const [skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json', 'content/lessons/index.json', 'content/howto.json'].map(get));
+  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto, idx: lessonIndex(cur) }; S.contentAt = Date.now();
   setTimeout(() => Object.keys(lessons.skills).forEach((id) => fetch(`content/lessons/${id}.json`).catch(() => null)), 3000);   // warm the offline cache
 }
 
@@ -140,7 +140,7 @@ async function route() {
   if (path === 'parent' && S.session?.role !== 'parent') return go('#/');
   try {
     await freshen();
-    const V = { '': home, setup, onboard, student, test, discover, block, lesson, feedback, studio, report, notes, parent, admin }[path] || home;
+    const V = { '': home, setup, onboard, student, test, discover, block, lesson, feedback, studio, report, notes, howto, parent, admin }[path] || home;
     await V(arg);
   } catch (e) { console.error(e); app.innerHTML = err(e); }
   app.focus();
@@ -230,7 +230,7 @@ async function student() {
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
    <div class="card"><b>${t('week')} ${plan.week || '—'} · ${t('day')} ${plan.day || '—'}</b>${plan.light ? ` · <span class="tag warn">${t('lighter')}</span>` : ''}</div>
    <div class="card"><a href="#/studio">🎬 ${t('studio')}</a> · <a href="#/feedback">📝 ${L(['Feedback', 'Bilan'])}</a>${R.baseline.released ? ` · <a href="#/report">📊 ${L(['My baseline', 'Mon bilan'])}</a>` : ''}</div></div>`;
-  body += teacherNotesCard();
+  body += teacherNotesCard() + howtoCard();
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += retakeCard() + week1(plan);
   else {
@@ -346,7 +346,7 @@ async function test(id) {
       ${i === 0 && sec.note ? `<p class="notice">${esc(sec.note)}</p>` + watchNotice() : ''}
       ${it.passage ? `<details ${['L1', 'L2', 'I1', 'I2', 'WSRC'].includes(it.passage) || true ? 'open' : ''}><summary>${esc(P[it.passage].title)}</summary><div class="passage">${esc(P[it.passage].text)}</div></details>` : ''}
       ${it.tts ? `<p><button class="btn" id="tts">▶ ${L(['Listen', 'Écouter'])}</button></p>` : ''}
-      <p class="q">${esc(it.q)}</p>${input}<div id="msg"></div>
+      <p class="q">${esc(it.q)}</p>${input}${howtoInline(it.q)}<div id="msg"></div>
       <p><button class="btn ghost" id="pv" ${i ? '' : 'disabled'}>${t('back')}</button><button class="btn" id="nx">${i < sec.items.length - 1 ? t('next') : L(['Review & finish', 'Vérifier et terminer'])}</button></p></div>`;
     $$('.opt input').forEach((x) => x.onchange = () => $$('.opt').forEach((o) => o.classList.toggle('sel', $('input', o).checked)));
     if (it.tts) { let plays = 0; $('#tts').onclick = () => { if (plays++ < 2) speak(it.tts[0], it.tts[1]); if (plays >= 2) $('#tts').disabled = true; }; }
@@ -596,10 +596,10 @@ async function block(subject) {
     ${b.hook ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
     ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
     ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
-    ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p></div>` : ''}
+    ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
     ${watchNotice()}${lessonsHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
-  if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}</div>`;
+  if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
   if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= 80 ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
   else h += `<button class="btn red" id="fin">${t('finish')}</button>`;
   app.innerHTML = h;
@@ -701,6 +701,33 @@ async function studio() {
 }
 
 // ---------- baseline report (student sees it only after the parent releases it) ----------
+// ---------- How to show your work on a phone (content/howto.json) ----------
+const howtoSteps = (sec) => `<ol class="small">${Lx(sec.steps).map((x) => `<li style="white-space:pre-line;margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>`;
+// Help that opens inside a question or task that needs one of the tools, so the student never has to leave the page.
+function howtoInline(text) {
+  const H = S.C.howto; if (!H || !text) return '';
+  return H.sections.filter((sec) => sec.id !== 'symbols' && new RegExp(sec.match, 'i').test(text)).map((sec) => `<details class="ex small"><summary>🧰 ${L(['How to do this on your phone', 'Comment faire sur ton téléphone', 'Kijan pou fè sa sou telefòn ou'])}: ${esc(Lx(sec.title))}</summary>${howtoSteps(sec)}</details>`).join('');
+}
+function howtoCard() {
+  const H = S.C.howto; if (!H) return '';
+  const done = H.sections.filter((sec) => S.rec.howto?.[sec.id]).length;
+  if (done === H.sections.length) return '';
+  return `<div class="card" style="border-left:4px solid #1565c0"><h3>🧰 ${esc(Lx(H.title))}</h3><p class="small">${L(['Learn these first: they show you how to type models, graphs, tables and circuits on your phone.', 'Apprends ceci d\'abord : comment taper modèles, graphiques, tableaux et circuits sur ton téléphone.', 'Aprann sa yo anvan: kijan pou tape modèl, graf, tablo ak sikui sou telefòn ou.'])} <b>${done}/${H.sections.length}</b></p><a class="btn" href="#/howto">${L(['Start', 'Commencer', 'Kòmanse'])}</a></div>`;
+}
+async function howto() {
+  const H = S.C.howto, back = S.session?.role === 'parent' ? 'parent/overview' : 'student';
+  app.innerHTML = `<a href="#/${back}">← ${t('back')}</a><div class="card"><h2>🧰 ${esc(Lx(H.title))}</h2><p>${esc(Lx(H.intro))}</p></div>` + H.sections.map((sec) => {
+    const ok = S.rec.howto?.[sec.id];
+    return `<div class="card" id="h-${sec.id}"><h3>${sec.icon} ${esc(Lx(sec.title))} ${ok ? tag('ok', '✓') : ''}</h3>${howtoSteps(sec)}
+      <div class="ex"><p><b>${L(['Quick check', 'Petite vérification', 'Ti tès rapid'])}:</b> ${esc(Lx(sec.check.q))}</p><div class="opts">${sec.check.o.map((o, k) => [o, k]).sort(() => Math.random() - 0.5).map(([o, k]) => `<button class="btn ghost sm" data-hc="${sec.id}" data-k="${k}" style="display:block;margin:4px 0;text-align:left">${esc(Lx(o))}</button>`).join('')}</div><p class="small" id="hr-${sec.id}"></p></div></div>`;
+  }).join('');
+  $$('[data-hc]').forEach((b) => b.onclick = async () => {
+    const sec = H.sections.find((x) => x.id === b.dataset.hc), right = +b.dataset.k === sec.check.a, out = $(`#hr-${sec.id}`);
+    out.innerHTML = (right ? '✅ ' : '❌ ' + L(['Not quite. ', 'Pas tout à fait. ', 'Pa tout afè. '])) + esc(Lx(sec.check.why));
+    if (right && S.session?.role === 'student' && !S.rec.howto?.[sec.id]) { (S.rec.howto ||= {})[sec.id] = new Date().toISOString(); await save(); $(`#h-${sec.id} h3`).insertAdjacentHTML('beforeend', ' ' + tag('ok', '✓')); }
+  });
+}
+
 // ---------- feedback from the teacher (written by Claude after scoring, checked by the parent) ----------
 function teacherNotes() {
   const R = S.rec, B = R.baseline || {}, out = [];
