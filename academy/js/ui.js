@@ -26,7 +26,7 @@ export function speak(lang, text) {
 
 const T = {
   en: {
-    tagline: 'Private homeschool program · 8th grade', student: 'Student', parent: 'Parent / guardian', admin: 'Admin', firstTime: 'First time? Set up with your number',
+    tagline: 'Private homeschool program · K–12', student: 'Student', parent: 'Parent / guardian', admin: 'Admin', firstTime: 'First time? Set up with your number',
     number: 'Student number', pin: 'PIN (6+ digits)', pin2: 'Repeat PIN', setupCode: 'One-time setup code', parentCode: 'Parent code', login: 'Log in', logout: 'Log out', next: 'Next', back: 'Back', save: 'Save', done: 'Done',
     parentCodeShow: 'Give this parent code to your parent or guardian. It is shown only once. It also unlocks your account if you forget your PIN.',
     printed: 'I have written it down', today: 'Today', plan: "Today's plan", week: 'Week', day: 'Day', notSchoolDay: 'No school today in your schedule. Rest well!',
@@ -36,7 +36,7 @@ const T = {
     testDone: 'Test complete! Great effort. Your parent reviews the results first, then you will see them.', minutes: 'min', lighter: 'Lighter day',
   },
   fr: {
-    tagline: 'Programme privé d\'école à la maison · 4e (8th grade)', student: 'Élève', parent: 'Parent / tuteur', admin: 'Admin', firstTime: 'Première fois ? Active ton numéro',
+    tagline: 'Programme privé d\'école à la maison · maternelle à terminale', student: 'Élève', parent: 'Parent / tuteur', admin: 'Admin', firstTime: 'Première fois ? Active ton numéro',
     number: 'Numéro d\'élève', pin: 'Code PIN (6 chiffres ou plus)', pin2: 'Répète le PIN', setupCode: 'Code d\'activation (une seule fois)', parentCode: 'Code parent', login: 'Se connecter', logout: 'Se déconnecter', next: 'Suivant', back: 'Retour', save: 'Enregistrer', done: 'Terminé',
     parentCodeShow: 'Donne ce code parent à ton parent ou tuteur. Il n\'est affiché qu\'une fois. Il débloque aussi ton compte si tu oublies ton PIN.',
     printed: 'Je l\'ai noté', today: 'Aujourd\'hui', plan: 'Plan du jour', week: 'Semaine', day: 'Jour', notSchoolDay: 'Pas d\'école aujourd\'hui dans ton emploi du temps. Repose-toi !',
@@ -46,7 +46,7 @@ const T = {
     testDone: 'Test terminé ! Bravo pour l\'effort. Ton parent voit les résultats d\'abord, puis toi.', minutes: 'min', lighter: 'Journée allégée',
   },
   ht: {
-    tagline: 'Pwogram lekòl lakay prive · 8yèm ane', student: 'Elèv', parent: 'Paran / responsab', admin: 'Admin', firstTime: 'Premye fwa ? Aktive nimewo ou',
+    tagline: 'Pwogram lekòl lakay prive · K–12', student: 'Elèv', parent: 'Paran / responsab', admin: 'Admin', firstTime: 'Premye fwa ? Aktive nimewo ou',
     number: 'Nimewo elèv', pin: 'PIN (6 chif oswa plis)', pin2: 'Repete PIN nan', setupCode: 'Kòd aktivasyon (yon sèl fwa)', parentCode: 'Kòd paran', login: 'Konekte', logout: 'Dekonekte', next: 'Swivan', back: 'Retounen', save: 'Anrejistre', done: 'Fini',
     parentCodeShow: 'Bay paran ou oswa responsab ou kòd paran sa a. Li parèt yon sèl fwa. Li ka debloke kont ou tou si ou bliye PIN ou.',
     printed: 'Mwen ekri l', today: 'Jodi a', plan: 'Plan jodi a', week: 'Semèn', day: 'Jou', notSchoolDay: 'Pa gen lekòl jodi a nan orè ou. Repoze ou byen !',
@@ -56,7 +56,7 @@ const T = {
     testDone: 'Tès la fini ! Bravo pou efò a. Paran ou ap wè rezilta yo anvan, apre sa ou menm.', minutes: 'min', lighter: 'Jounen pi lejè',
   },
   es: {
-    tagline: 'Programa privado de educación en casa · 8.º grado', student: 'Alumno', parent: 'Padre / madre / tutor', admin: 'Admin', firstTime: '¿Primera vez? Activa tu número',
+    tagline: 'Programa privado de educación en casa · K–12', student: 'Alumno', parent: 'Padre / madre / tutor', admin: 'Admin', firstTime: '¿Primera vez? Activa tu número',
     number: 'Número de alumno', pin: 'PIN (6 dígitos o más)', pin2: 'Repite el PIN', setupCode: 'Código de activación (un solo uso)', parentCode: 'Código de padre/madre', login: 'Entrar', logout: 'Salir', next: 'Siguiente', back: 'Atrás', save: 'Guardar', done: 'Listo',
     parentCodeShow: 'Da este código a tu padre, madre o tutor. Se muestra una sola vez. También desbloquea tu cuenta si olvidas tu PIN.',
     printed: 'Ya lo anoté', today: 'Hoy', plan: 'Plan de hoy', week: 'Semana', day: 'Día', notSchoolDay: 'Hoy no hay clase en tu horario. ¡Descansa bien!',
