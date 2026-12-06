@@ -12,7 +12,7 @@ import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
 import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
 import { graphTool, sheetTool, circuitTool } from './tools.js';
-import { PL_SUBJECTS, PL_LABEL, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade } from './engine/placement.js';
+import { PL_SUBJECTS, PL_LABEL, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade, localItems } from './engine/placement.js';
 
 const app = $('#app');
 const S = { store: new Store(new IdbKV(), { remote: SUPABASE_URL ? new Remote(SUPABASE_URL, SUPABASE_ANON_KEY) : null }), session: null, admin: null, rec: null, ident: null, C: {} };
@@ -322,7 +322,7 @@ function week1(plan) {
 function sectionItems(id) {
   const T = S.C.tests; const sec = T.sections.find((s) => s.id === id);
   const pm = /^place-(\w+)-(\d+)$/.exec(id);
-  if (pm && T.placement?.[pm[1]]?.[pm[2]]) return { title: `📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])} · ${subjName(pm[1] === 'reading' ? 'english' : pm[1])} · ${L(['part', 'partie', 'pati', 'parte'])} ${(S.rec.placement?.[pm[1]]?.order?.length || 0) + 1}`, note: L(['A few short questions to find the right level for you. Some will feel easy and some hard: that is how it works. Do your best, no help.', 'Quelques questions pour trouver ton niveau. Certaines seront faciles, d\'autres difficiles : c\'est normal. Fais de ton mieux, sans aide.', 'Kèk kesyon pou jwenn bon nivo pou ou. Gen ladan yo k ap fasil, gen lòt k ap difisil: se konsa sa mache. Fè pi byen ou kapab, san èd.', 'Unas preguntas cortas para encontrar tu nivel. Algunas te parecerán fáciles y otras difíciles: así funciona. Haz tu mejor esfuerzo, sin ayuda.']), items: T.placement[pm[1]][pm[2]], minutes: 6 };
+  if (pm && T.placement?.[pm[1]]?.[pm[2]]) return { title: `📍 ${L(['Placement', 'Placement', 'Plasman', 'Ubicación'])} · ${subjName(pm[1] === 'reading' ? 'english' : pm[1])} · ${L(['part', 'partie', 'pati', 'parte'])} ${(S.rec.placement?.[pm[1]]?.order?.length || 0) + 1}`, note: L(['A few short questions to find the right level for you. Some will feel easy and some hard: that is how it works. Do your best, no help.', 'Quelques questions pour trouver ton niveau. Certaines seront faciles, d\'autres difficiles : c\'est normal. Fais de ton mieux, sans aide.', 'Kèk kesyon pou jwenn bon nivo pou ou. Gen ladan yo k ap fasil, gen lòt k ap difisil: se konsa sa mache. Fè pi byen ou kapab, san èd.', 'Unas preguntas cortas para encontrar tu nivel. Algunas te parecerán fáciles y otras difíciles: así funciona. Haz tu mejor esfuerzo, sin ayuda.']), items: localItems(T.placement[pm[1]][pm[2]], lang()), minutes: 6 };
   if (sec) { const v = S.rec.baseline.form?.[id], alt = v && T.forms?.[id]?.[v]; return alt ? { title: alt.title, note: alt.note, items: alt.items, minutes: alt.minutes } : { title: sec.title, note: sec.note, items: sec.items, minutes: sec.minutes }; }
   if (T.followups[id]) return { title: L(['Follow-up check', 'Vérification']) + ' ' + id, note: L(['A short check to see where to start.', 'Un petit test pour savoir où commencer.']), items: T.followups[id] };
   const rr = /^roots-(\d+)$/.exec(id), round = rr && S.rec.baseline.rootRounds?.[rr[1] - 1];

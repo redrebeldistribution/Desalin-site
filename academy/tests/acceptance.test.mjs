@@ -413,3 +413,24 @@ test('10. placement covers math, reading, science and world, grades K–12, 4 qu
     assert.ok(pub.h.includes(await answerHash(tests.salt, x[0], val)), x[0] + ': private key matches the public hash');
   }
 });
+
+test('11. Spanish placement: math, science and world have Spanish text with the same ids, keys and option order, and a Spanish student sees it', async () => {
+  const P = await import('../js/engine/placement.js');
+  for (const subj of ['math', 'science', 'world']) for (let g = 0; g <= 12; g++) for (const it of tests.placement[subj][g]) {
+    assert.ok(it.es?.q?.trim(), it.id + ' has Spanish text');
+    if (it.type === 'mc') { assert.equal(it.es.o?.length, it.o.length, it.id + ': one Spanish option per option'); assert.equal(new Set(it.es.o).size, it.o.length, it.id + ': Spanish options differ'); }
+    else assert.equal(it.es.o, undefined, it.id + ': no options on a number question');
+  }
+  const set = tests.placement.science[3], es = P.localItems(set, 'es'), en = P.localItems(set, 'en');
+  assert.deepEqual(en, set, 'English student: unchanged');
+  es.forEach((it, k) => { assert.equal(it.id, set[k].id); assert.deepEqual(it.h, set[k].h, 'same answer hashes'); assert.equal(it.q, set[k].es.q); });
+  if (!process.env.BASELINE_SRC) return;
+  // the Spanish option at each position is the translation of the English option at that position
+  const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
+  for (const [subj, lv] of Object.entries(S.placement)) for (const [g, list] of Object.entries(lv)) for (const x of list) {
+    const tr = S.placementEs?.[x[0]]; if (!tr) continue;
+    const pub = tests.placement[subj][g].find((it) => it.id === x[0]);
+    if (x[2] === 'mc') pub.o.forEach((o, k) => assert.equal(pub.es.o[k], tr[1][x[4].indexOf(o)], `${x[0]} option ${k}`));
+    if (x[2] === 'mc') assert.equal(pub.es.o[pub.o.indexOf(x[4][x[5]])], tr[1][x[5]], x[0] + ': the right answer is the same in Spanish');
+  }
+});

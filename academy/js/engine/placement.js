@@ -39,3 +39,11 @@ export function placementFlags(subject, solid, settings) {
   if (a != null && Math.abs(start - a) >= 3) out.push(`${subject}: start grade ${gradeLabel(start)} is ${start > a ? 'well above' : 'well below'} what is usual for this age (grade ${gradeLabel(a)}). Worth a talk and a spoken check.`);
   return out;
 }
+
+// The student's language version of a placement set (owner, Dec 6 2026: a Spanish speaker reads the questions in
+// Spanish). Same ids, same answer hashes, same option order: only the text changes. Items without that language
+// stay as they are.
+export function localItems(items, lang) {
+  if (lang !== 'es') return items;
+  return (items || []).map((it) => (it.es ? { ...it, q: it.es.q, o: it.es.o || it.o, lang: 'es' } : it));
+}
