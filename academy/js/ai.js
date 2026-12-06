@@ -6,7 +6,38 @@ export const PROVIDERS = {
   curated: { label: 'Curated lessons only (no AI)', needsKey: false },
   ollama: { label: 'Ollama on this computer (free, offline)', url: 'http://localhost:11434/v1/chat/completions', model: 'llama3.1:8b', needsKey: false },
   openai_compatible: { label: 'OpenAI-compatible endpoint with a free tier (parent supplies URL + key)', needsKey: true },
+  claude: { label: 'Claude (Anthropic API — parent pastes their own API key; paid per use)', url: 'https://api.anthropic.com/v1/messages', model: 'claude-sonnet-5-5', needsKey: true },
 };
+
+// Claude's Messages API, called straight from the browser with the parent's own key.
+export async function callClaude(cfg, system, user, { maxTokens = 2000, timeoutMs = AI_TIMEOUT_MS, fetchFn = globalThis.fetch } = {}) {
+  if (!cfg?.key) throw new Error('Add your Anthropic API key in Settings & AI first.');
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetchFn(String(cfg.url || '').startsWith('https://api.anthropic.com/') ? cfg.url : PROVIDERS.claude.url, { method: 'POST', signal: ctrl.signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: cfg.model || PROVIDERS.claude.model, max_tokens: maxTokens, temperature: 0.2, system, messages: [{ role: 'user', content: user }] }) });
+    if (!r.ok) { let m = ''; try { m = (await r.json()).error?.message || ''; } catch { /* no body */ } throw new Error(`Claude API error ${r.status}${m ? ': ' + m : ''}`); }
+    const j = await r.json();
+    return (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error(`Claude took longer than ${Math.round(timeoutMs / 60000)} minutes and was stopped`);
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+const firstJSON = (text) => { const m = String(text).match(/\{[\s\S]*\}/); if (!m) throw new Error('Claude returned no JSON'); return JSON.parse(m[0]); };
+
+// Score written work: one call for everything in the export; the app checks every number before the parent applies it.
+export const SCORING_SYSTEM = `You are a careful, fair teacher scoring a homeschooled student's written work against the rubric you are given.
+Score only what is written. Whole numbers from 0 to each criterion's maximum; work items are scored 0-4 (4 = fully meets grade-level expectations).
+Judge at the student's grade level. Do not reward length for its own sake. A blank, off-topic or copied-looking answer earns low scores; say so in the note.
+For every item give a note of at most 30 words a parent can read: what earned the points and the single most useful next step.
+Skip items marked "spoken": true. Return ONLY one JSON object, nothing before or after it.`;
+export async function scoreWithClaude(cfg, exported) {
+  const ask = { ...exported, baseline: exported.baseline.filter((x) => !x.spoken) };
+  const text = await callClaude(cfg, SCORING_SYSTEM, `${exported.instructions}\nUse "student": "${exported.student}".\n\n${JSON.stringify(ask)}`, { maxTokens: 6000 });
+  return firstJSON(text);
+}
 
 export function lessonPrompt({ skill, skillName, subject, hook, level, format }) {
   return `You write one lesson for a 13–14 year old. Skill ${skill}: ${skillName}. Subject: ${subject}. Level: ${level}. Format: ${format}.
@@ -32,6 +63,7 @@ export function lessonSchema(skill) {
 export async function generateLesson(cfg, req, fetchFn = globalThis.fetch, timeoutMs = AI_TIMEOUT_MS) {
   if (!cfg || cfg.provider === 'curated') return null;
   const p = PROVIDERS[cfg.provider]; if (!p) throw new Error('unknown provider');
+  if (cfg.provider === 'claude') { try { return firstJSON(await callClaude(cfg, 'You write accurate lessons for a homeschool program.', lessonPrompt(req), { maxTokens: AI_MAX_TOKENS * 2, fetchFn, timeoutMs })); } catch (e) { if (e instanceof SyntaxError) throw new Error('AI lesson was cut off or malformed'); throw e; } }
   const url = cfg.url || p.url, model = cfg.model || p.model;
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {

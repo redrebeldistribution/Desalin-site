@@ -9,7 +9,7 @@ import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex } from './engine/adapt.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
-import { PROVIDERS, generateLesson, validateLesson } from './ai.js';
+import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
 import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
 
 const app = $('#app');
@@ -770,6 +770,77 @@ function oralResult(o) {
   const bad = o.items.filter((x) => !x.ok).length;
   return `<span class="small"> · 🗣 ${esc(o.at.slice(0, 10))}: ${o.items.length - bad}/${o.items.length} ${L(['explained', 'expliquées', 'eksplike'])}${bad >= 2 ? ` — <b style="color:#c8102e">${L(['consider a reset', 'envisagez une réinitialisation', 'konsidere yon rekòmansman'])}</b>` : ''}</span>`;
 }
+// ---------- Scoring written work with Claude: the parent exports, sends the file to Claude, imports the scores ----------
+function writtenItems(R) {
+  const B = R.baseline || {}, T = S.C.tests;
+  const all = T.sections.flatMap((s) => s.items).concat(Object.values(T.forms || {}).flatMap((f) => Object.values(f).flatMap((x) => x.items)), Object.values(T.followups || {}).flat(), Object.values(T.rechecks || {}).flat());
+  const seen = new Set();
+  return all.filter((it) => it.rubric && !seen.has(it.id) && seen.add(it.id) && (!isBlank(B.responses?.[it.id]) || B.audio?.[it.id]));
+}
+function writtenExport(R) {
+  const B = R.baseline || {}, P = S.C.tests.passages || {};
+  return {
+    format: 'desalin-written-work/1', student: R.num, grade: R.settings?.grade || null, exportedAt: new Date().toISOString(),
+    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"why"}}.',
+    baseline: writtenItems(R).map((it) => ({ id: it.id, skill: it.skill, skillName: skillName(it.skill), question: it.q, passage: it.passage ? P[it.passage]?.text || null : null, rubric: Object.fromEntries(it.rubric), answer: B.audio?.[it.id] ? null : B.responses[it.id], spoken: !!B.audio?.[it.id], current: B.rubrics?.[it.id] || {} })),
+    work: (R.work || []).map((w) => ({ id: w.id, date: w.date, subject: w.subject, kind: w.kind, title: w.title, text: w.text, scale: '0-4', current: w.score ?? null, scoredBy: w.scoredBy || null })),
+  };
+}
+function checkScores(R, d) {
+  const B = R.baseline || {}, items = Object.fromEntries(writtenItems(R).map((it) => [it.id, it])), probs = [], ok = { baseline: {}, work: {} };
+  if (!d || d.format !== 'desalin-scores/1') return { probs: [L(['This is not a Desalin scores file.', 'Ce n\'est pas un fichier de notes Desalin.', 'Se pa yon fichye nòt Desalin.'])], ok };
+  if (String(d.student || R.num) !== String(R.num)) probs.push(L(['This file is for another student.', 'Ce fichier est pour un autre élève.', 'Fichye sa a se pou yon lòt elèv.']));
+  for (const [id, crit] of Object.entries(d.baseline || {})) {
+    const it = items[id]; if (!it) { probs.push(`${id}: ${L(['not in this record', 'absent du dossier', 'pa nan dosye a'])}`); continue; }
+    const max = Object.fromEntries(it.rubric), o = {};
+    for (const [c, v] of Object.entries(crit || {})) { if (!(c in max)) probs.push(`${id}: ${c}?`); else if (!Number.isInteger(v) || v < 0 || v > max[c]) probs.push(`${id} · ${c}: ${v} (0–${max[c]})`); else o[c] = v; }
+    if (Object.keys(o).length) ok.baseline[id] = o;
+  }
+  for (const [id, v] of Object.entries(d.work || {})) {
+    const w = (R.work || []).find((x) => x.id === id); if (!w) { probs.push(`${id}: ${L(['not in this record', 'absent du dossier', 'pa nan dosye a'])}`); continue; }
+    if (!Number.isInteger(v) || v < 0 || v > 4) probs.push(`${id}: ${v} (0–4)`); else ok.work[id] = v;
+  }
+  return { probs, ok, notes: d.notes || {} };
+}
+function claudeCard() {
+  return `<div class="card"><h3>🤖 ${L(['Score written work with Claude', 'Noter les productions avec Claude', 'Nòt travay ekri ak Claude'])}</h3>
+    <p class="small">${L(['1. Download the written answers. 2. Send the file to Claude in your chat. 3. Claude sends back a scores file with a reason for every score. 4. Open it here, check the scores, then apply. Nothing is saved until you click Apply.', '1. Téléchargez les réponses écrites. 2. Envoyez le fichier à Claude dans votre conversation. 3. Claude renvoie un fichier de notes avec une raison pour chaque note. 4. Ouvrez-le ici, vérifiez, puis appliquez. Rien n\'est enregistré avant « Appliquer ».', '1. Telechaje repons ekri yo. 2. Voye fichye a bay Claude nan konvèsasyon an. 3. Claude voye yon fichye nòt ak yon rezon pou chak nòt. 4. Louvri l isit la, verifye, epi aplike. Anyen pa anrejistre anvan ou klike Aplike.'])}</p>
+    ${S.rec.aiCfg?.provider === 'claude' && S.rec.aiCfg?.key ? `<button class="btn red" id="cnow">✨ ${L(['Score with Claude now', 'Noter avec Claude maintenant', 'Fè Claude bay nòt kounye a'])}</button> ` : `<p class="small mut">${L(['Or connect Claude in Settings & AI to score with one click.', 'Ou connectez Claude dans Réglages & IA pour noter en un clic.', 'Oswa konekte Claude nan Paramèt & IA pou bay nòt ak yon sèl klik.'])}</p>`}
+    <button class="btn" id="cexp">📤 ${L(['Download written answers', 'Télécharger les réponses écrites', 'Telechaje repons ekri yo'])}</button>
+    <label class="btn ghost" style="cursor:pointer">📥 ${L(['Open scores from Claude', 'Ouvrir les notes de Claude', 'Louvri nòt Claude yo'])}<input type="file" id="cimp" accept=".json,application/json" hidden></label>
+    <div id="cprev"></div></div>`;
+}
+function claudeBind(R) {
+  if (!$('#cexp')) return;
+  $('#cexp').onclick = () => download(`desalin-written-${R.num}-${today()}.json`, JSON.stringify(writtenExport(R), null, 2), 'application/json');
+  $('#cimp').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    let d; try { d = JSON.parse(await f.text()); } catch { d = null; }
+    showScores(d);
+  };
+  if ($('#cnow')) $('#cnow').onclick = async () => {
+    const b = $('#cnow'), label = b.textContent; b.disabled = true; b.textContent = L(['Claude is reading the work… (up to 2 minutes)', 'Claude lit les travaux… (jusqu\'à 2 minutes)', 'Claude ap li travay yo… (jiska 2 minit)']);
+    try { showScores(await scoreWithClaude(S.rec.aiCfg, writtenExport(R))); }
+    catch (e) { $('#cprev').innerHTML = err(e); }
+    finally { b.disabled = false; b.textContent = label; }
+  };
+  function showScores(d) {
+    const { probs, ok, notes = {} } = checkScores(R, d), items = Object.fromEntries(writtenItems(R).map((it) => [it.id, it]));
+    const rows = Object.entries(ok.baseline).map(([id, o]) => `<tr><td class="small">${esc(id)}<br><span class="mut">${esc(skillName(items[id].skill))}</span></td><td class="small">${Object.entries(o).map(([c, v]) => `${esc(c)} <b>${v}</b>/${Object.fromEntries(items[id].rubric)[c]}`).join('<br>')}</td><td class="small">${esc(notes[id] || '')}</td></tr>`)
+      .concat(Object.entries(ok.work).map(([id, v]) => { const w = R.work.find((x) => x.id === id); return `<tr><td class="small">${esc(w.title)}<br><span class="mut">${esc(w.date)} · ${esc(w.subject)}</span></td><td class="small"><b>${v}</b>/4</td><td class="small">${esc(notes[id] || '')}</td></tr>`; }));
+    $('#cprev').innerHTML = (probs.length ? `<div class="err">${probs.map(esc).join('<br>')}</div>` : '') + (rows.length ? `<table><tr><th></th><th>${L(['Score', 'Note', 'Nòt'])}</th><th>${L(['Why', 'Pourquoi', 'Poukisa'])}</th></tr>${rows.join('')}</table><button class="btn red" id="capply">✓ ${L(['Apply these scores', 'Appliquer ces notes', 'Aplike nòt sa yo'])}</button>` : '');
+    if ($('#capply')) $('#capply').onclick = async () => {
+      const B = R.baseline; B.rubrics ||= {}; B.rubricNotes ||= {};
+      for (const [id, o] of Object.entries(ok.baseline)) { B.rubrics[id] = { ...(B.rubrics[id] || {}), ...o }; B.rubricBy = { ...(B.rubricBy || {}), [id]: 'Claude, approved by parent' }; if (notes[id]) B.rubricNotes[id] = notes[id]; }
+      for (const [id, v] of Object.entries(ok.work)) {
+        const w = R.work.find((x) => x.id === id), had = w.scoredBy; w.score = v; w.scoredBy = 'Claude, approved by parent'; if (notes[id]) w.note = notes[id];
+        if (!had) addGrade(R, { date: w.date, subject: w.subject, category: w.category, title: w.title.slice(0, 80), score: v, max: 4, source: { kind: 'claude-rubric, parent-approved', ref: w.id } });
+      }
+      await save(); await parent(location.hash.includes('work') ? 'work' : 'baseline');
+      if (Object.keys(ok.baseline).length && $('#comp')) $('#comp').click();     // recompute the report with the new scores
+    };
+  }
+}
 function testLogHtml(R) {
   const B = R.baseline, T = S.C.tests, MM = mismatches(R);
   const ids = T.sections.map((s) => s.id).concat((B.extra || []).filter((x) => !T.sections.some((s) => s.id === x)));
@@ -873,10 +944,11 @@ async function parent(tab = 'overview') {
     h += `<div class="card"><h3>${L(['Weekly check-in prompts', 'Questions du point hebdo'])}</h3><ul>${checkinPrompts(R, wk).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
   }
   if (tab === 'baseline') {
-    const B = R.baseline, all = S.C.tests.sections.flatMap((s) => s.items).concat(Object.values(S.C.tests.forms || {}).flatMap((f) => Object.values(f).flatMap((x) => x.items)), Object.values(S.C.tests.followups).flat()), rub = all.filter((it) => it.rubric && (!isBlank(B.responses?.[it.id]) || B.audio?.[it.id]));
+    const B = R.baseline, rub = writtenItems(R);
+    h += claudeCard();
     h += `<div class="card"><h2>${L(['Score the written and spoken work', 'Noter les productions'])}</h2><p class="mut">${L(['Use the private answer key (sent to you separately). Leave a criterion empty if you have not scored it yet — it stays "pending", never zero.', 'Utilisez le corrigé privé.'])}</p>
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
-      ${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
+      ${B.rubricNotes?.[it.id] ? `<p class="small">🤖 ${esc(B.rubricNotes[it.id])}</p>` : ''}${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
       <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel">${B.released ? L(['Hide from student', 'Cacher à l\'élève', 'Kache l pou elèv la']) : L(['Release to student', 'Montrer à l\'élève', 'Montre elèv la'])}</button>${B.released ? ` <span class="small mut">✓ ${L(['Student can see it', 'L\'élève peut le voir', 'Elèv la ka wè l'])}${B.releasedAt ? ' · ' + esc(new Date(B.releasedAt).toLocaleString()) : ''}</span>` : ''}` : ''}</div>`;
     h += mismatchCard(R) + testLogHtml(R);
     if (B.report) h += reportHtml(B.report, true);
@@ -920,6 +992,7 @@ async function parent(tab = 'overview') {
       <input type="date" id="ld" value="${today()}" style="max-width:180px"> <select id="lt" style="max-width:120px"><option>income</option><option>cost</option></select> <input type="number" id="la" step="0.01" placeholder="amount" style="max-width:120px"> <input type="text" id="lc" placeholder="USD / HTD / EUR" style="max-width:120px"><input type="text" id="ldoc" placeholder="${L(['Document (statement/invoice/receipt no.)', 'Pièce justificative'])}"><input type="text" id="lde" placeholder="${L(['Description', 'Description'])}"><br><button class="btn sm" id="ladd">+</button><div id="msg"></div></div>`;
   }
   if (tab === 'work') {
+    h += claudeCard();
     const W = (R.work || []).filter((w) => !w.scoredBy);
     h += `<div class="card"><h2>${L(['Work to score', 'Travaux à noter'])}</h2>${W.map((w) => `<div class="card" data-w="${esc(w.id)}"><p class="small mut">${esc(w.date)} · ${esc(w.subject)} · ${esc(w.kind)} → ${esc(w.category)}</p><p><b>${esc(w.title)}</b></p><div class="passage" style="font-family:inherit;font-size:15px">${esc(w.text)}</div><label>Score (0–4)</label><input type="number" min="0" max="4" class="ws" style="max-width:90px"> <button class="btn sm" data-sc>${t('save')}</button></div>`).join('') || '<p class="mut">—</p>'}</div>`;
   }
@@ -935,12 +1008,19 @@ async function parent(tab = 'overview') {
     const cfg = R.aiCfg || { provider: 'curated' };
     h += `<div class="card"><h2>${L(['New PIN for your child', 'Nouveau PIN'])}</h2><input type="password" id="np" inputmode="numeric" placeholder="6+ digits" style="max-width:200px"> <button class="btn sm" id="nps">${t('save')}</button><div id="msg"></div></div>
      <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label></div>
-     <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. Only the skill and interest hook are sent — never names or answers. Generated lessons are shown only after they pass the skill-map check.', 'Par défaut : leçons vérifiées seulement.'])}</p>
+     <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. For lessons, only the skill and interest hook are sent, never names or answers; generated lessons are shown only after they pass the skill-map check. Written-work scoring sends the questions and his written answers (no name) only when you click "Score with Claude now".', 'Par défaut : leçons vérifiées seulement. Pour les leçons, seuls la compétence et le centre d\'intérêt sont envoyés. La notation envoie les questions et ses réponses écrites (sans nom) seulement quand vous cliquez « Noter avec Claude ».', 'Pa defo: sèlman leson ki verifye. Pou leson yo, se sèlman konpetans lan ak enterè a ki voye. Pou nòt, kesyon yo ak repons ekri l yo (san non) voye sèlman lè ou klike « Fè Claude bay nòt ».'])}</p>
+     <details class="small" ${cfg.provider === 'claude' ? 'open' : ''}><summary>${L(['Connecting Claude', 'Connecter Claude', 'Konekte Claude'])}</summary><ol>
+       <li>${L(['Sign in at console.anthropic.com (separate from a Claude chat subscription; billed per use).', 'Connectez-vous sur console.anthropic.com (séparé d\'un abonnement Claude ; facturé à l\'usage).', 'Konekte sou console.anthropic.com (separe ak abònman Claude; ou peye pou sa ou itilize).'])}</li>
+       <li>${L(['Settings → Limits: set a monthly spend limit you are comfortable with.', 'Settings → Limits : fixez une limite mensuelle.', 'Settings → Limits: mete yon limit chak mwa.'])}</li>
+       <li>${L(['API keys → Create key, copy it, paste it below, choose "Claude", Save.', 'API keys → Create key, copiez-la ici, choisissez « Claude », Enregistrer.', 'API keys → Create key, kopye l anba a, chwazi « Claude », Anrejistre.'])}</li>
+       <li>${L(['Model: leave empty for claude-sonnet-5-5, or type claude-opus-5-5 for the strongest (costs more).', 'Modèle : vide = claude-sonnet-5-5, ou claude-opus-5-5 (plus fort, plus cher).', 'Modèl: kite l vid pou claude-sonnet-5-5, oswa ekri claude-opus-5-5 (pi fò, pi chè).'])}</li></ol>
+       <p>${L(['The key is stored encrypted in this record. Anyone who can log in to this record (including the student) could technically read it, so keep the spend limit low.', 'La clé est chiffrée dans ce dossier, mais quiconque peut s\'y connecter (y compris l\'élève) pourrait la lire : gardez une limite basse.', 'Kle a chifre nan dosye sa a, men nenpòt moun ki ka konekte (menm elèv la) ta ka li l: kenbe limit la ba.'])}</p></details>
      <select id="ap" style="max-width:420px">${Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}" ${cfg.provider === k ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><input type="text" id="au" placeholder="Endpoint URL (OpenAI-compatible)" value="${esc(cfg.url || '')}"><input type="text" id="am" placeholder="Model" value="${esc(cfg.model || '')}"><input type="password" id="ak" placeholder="API key (stored encrypted in this record)" value="${esc(cfg.key || '')}"><br><button class="btn sm" id="asave">${t('save')}</button></div>`;
   }
   app.innerHTML = h;
   $$('[data-t]').forEach((b) => b.onclick = () => go('#/parent/' + b.dataset.t));
   if (tab === 'map') k12MapBind(R);
+  claudeBind(R);
   const on = (id, fn) => $(id) && ($(id).onclick = async () => { try { await fn(); } catch (e) { ($('#msg') || app).insertAdjacentHTML('beforeend', err(e)); } });
   on('#conf', async () => { R.parent.linked = true; R.parent.confirmedAt = new Date().toISOString(); await save(); parent('overview'); });
   $$('[data-ap]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.ap, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 5; await save(); parent('overview'); });
@@ -996,7 +1076,7 @@ async function parent(tab = 'overview') {
   on('#x-tr', () => printDoc('transcript')); on('#x-ap', () => printDoc('annual')); on('#x-rc', () => printDoc('card'));
   on('#nps', async () => { await S.store.parentSetPin(S.session, $('#np').value); $('#msg').innerHTML = '<p class="fb ok">✓</p>'; });
   if ($('#capreq')) $('#capreq').onchange = async () => { R.parent.captureRequired = $('#capreq').checked; await save(); };
-  on('#asave', async () => { R.aiCfg = { provider: $('#ap').value, url: $('#au').value.trim() || undefined, model: $('#am').value.trim() || undefined, key: $('#ak').value || undefined }; await save(); });
+  on('#asave', async () => { R.aiCfg = { provider: $('#ap').value, url: $('#au').value.trim() || undefined, model: $('#am').value.trim() || undefined, key: $('#ak').value.trim() || undefined }; await save(); $('#asave').textContent = '✓ ' + t('save'); });
 }
 function printDoc(kind) {
   const R = S.rec, subs = ['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance'], hrs = hoursBySubject(R);
