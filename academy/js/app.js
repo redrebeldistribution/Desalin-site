@@ -276,7 +276,7 @@ function aheadCard(plan, map, done) {
   const links = [];
   for (const d of later) for (const b of d.blocks) {
     if (map[b]) for (const id of map[b]) { const s = S.C.tests.sections.find((x) => x.id === id); if (s && !done(id) && !langOff(id)) links.push(`<a class="btn sm" href="#/test/${id}">📝 ${esc(s.title)} <span class="small">~${s.minutes}′</span></a>`); }
-    else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === d.day)) if (!S.rec.discovery[a.id]?.done) links.push(`<a class="btn sm ghost" href="#/discover/${a.id}">🔎 ${esc(L(a.title))}</a>`);
+    else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === d.day)) if (!discDone(a.id)) links.push(`<a class="btn sm ghost" href="#/discover/${a.id}">🔎 ${esc(L(a.title))}</a>`);
   }
   if (!links.length) return '';
   return `<div class="card c"><h3>⏭ ${L(['Ready for more?', 'Envie de continuer ?', 'Ou vle kontinye?'])}</h3><p class="mut small">${L(['Finished today\'s work? You can start the next ones now — or stop for today. Both are fine.', 'Tu as fini pour aujourd\'hui ? Tu peux commencer la suite maintenant, ou t\'arrêter. Les deux sont bien.', 'Ou fini travay jodi a? Ou ka kòmanse pwochen yo kounye a — oswa kanpe la pou jodi a. Tou de bon.'])}</p><p>${links.join(' ')}</p></div>`;
@@ -289,7 +289,7 @@ function week1(plan) {
   const allSecs = secs.map((s) => s.id);
   for (const b of plan.week1) {
     if (map[b]) for (const id of map[b]) { const s = secs.find((x) => x.id === id); if (!s) continue; const skip = (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track); h += `<div class="card c"><h3>📝 ${esc(s.title)}</h3><p class="mut small">~${s.minutes} ${t('minutes')}${skip ? ' · ' + L(['optional (not chosen at onboarding)', 'facultatif']) : ''}</p>${done(id) ? tag('ok', '✓') : `<a class="btn red" href="#/test/${id}">${t('start')}</a>`}</div>`; }
-    else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === plan.day)) h += `<div class="card c"><h3>🔎 ${esc(L(a.title))}</h3><p class="mut small">${esc(L(a.why))}</p>${S.rec.discovery[a.id]?.done ? tag('ok', '✓') : `<a class="btn" href="#/discover/${a.id}">${t('start')}</a>`}</div>`;
+    else if (b.startsWith('discovery:')) for (const a of S.C.discovery.activities.filter((x) => x.day === plan.day)) h += `<div class="card c"><h3>🔎 ${esc(L(a.title))}</h3><p class="mut small">${esc(L(a.why))}</p>${discDone(a.id) ? tag('ok', '✓') : `<a class="btn" href="#/discover/${a.id}">${t('start')}</a>`}</div>`;
     else if (b === 'baseline:followups+stretch') {
       const ready = allSecs.every((id) => done(id) || (id === 'french' && !S.rec.settings.languages.french.track) || (id === 'spanish' && !S.rec.settings.languages.spanish.track));
       h += ready ? extrasCard() : `<div class="card c"><h3>🧭 ${L(['Follow-up checks', 'Vérifications complémentaires', 'Lòt ti tès'])}</h3><p class="mut">${L(['After all test days.', 'Après tous les tests.'])}</p></div>`;
@@ -517,11 +517,12 @@ async function discover(id) {
     if (id === 'wellbeing') D.sleep = Number($('#sl').value) || null;
     if (id === 'mindset') D.talk = $('#talk').value;
     D.done = id === 'choice' ? D.done : true; if (id === 'choice') D.finished = true;
-    S.rec.discovery[id] = D; S.rec.discovery[id].done = true;
+    S.rec.discovery[id] = D;      // (for 'choice', done is the list of tasks he did; finished marks it complete)
     const mins = Math.round((Date.now() - started) / 60000); if (mins >= 1) try { logTime(S.rec, { date: today(), subject: 'profile', startedAt: new Date(started).toISOString(), endedAt: new Date().toISOString() }); } catch {}
     rebuildProfile(); await save(); go('#/student');
   };
 }
+const discDone = (id) => { const x = S.rec.discovery?.[id]; return !!(x?.finished || x?.done === true); };
 function rebuildProfile() {
   const d = { ...S.rec.discovery, _settings: S.rec.settings, _v: S.rec.profile?.version || 0, choice: S.rec.discovery.choice, observed: S.rec.observed };
   S.rec.profile = buildProfile(d, S.C.discovery, S.C.hooks, S.rec.baseline.report);
