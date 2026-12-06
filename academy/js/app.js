@@ -12,7 +12,7 @@ import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
 import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
 import { graphTool, sheetTool, circuitTool } from './tools.js';
-import { PL_SUBJECTS, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade } from './engine/placement.js';
+import { PL_SUBJECTS, PL_LABEL, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade } from './engine/placement.js';
 
 const app = $('#app');
 const S = { store: new Store(new IdbKV(), { remote: SUPABASE_URL ? new Remote(SUPABASE_URL, SUPABASE_ANON_KEY) : null }), session: null, admin: null, rec: null, ident: null, C: {} };
@@ -449,7 +449,7 @@ async function placementAdvance(id) {
   const r = placeStep(st);
   if (r.done) {
     st.done = new Date().toISOString(); st.solid = r.solid; st.startGrade = Math.min(12, r.solid + 1);
-    for (const msg of placementFlags(subj === 'reading' ? 'Reading/English' : 'Math', r.solid, S.rec.settings)) S.rec.flags.push({ date: today(), kind: 'placement', msg });
+    for (const msg of placementFlags(PL_LABEL[subj] || subj, r.solid, S.rec.settings)) S.rec.flags.push({ date: today(), kind: 'placement', msg });
   }
 }
 function placementCard() {
