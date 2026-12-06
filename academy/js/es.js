@@ -570,5 +570,17 @@ export const ES = {
 "debate": "debate",
 "build": "construir",
 "story": "historia",
-"experiment": "experimento"
+"experiment": "experimento",
+"Kindergarten / Maternelle (GS)": "Kínder",
+"1st grade / CP": "1.º grado",
+"2nd grade / CE1": "2.º grado",
+"3rd grade / CE2": "3.º grado",
+"4th grade / CM1": "4.º grado",
+"5th grade / CM2": "5.º grado",
+"6th grade / 6e": "6.º grado",
+"10th grade / 2de": "10.º grado",
+"11th grade / 1re": "11.º grado",
+"12th grade / Terminale": "12.º grado",
+"Which grade are you starting? (your best guess: a short placement test will check it)": "¿En qué grado empiezas? (más o menos: una prueba corta de ubicación lo comprobará)",
+"Placement": "Ubicación"
 };

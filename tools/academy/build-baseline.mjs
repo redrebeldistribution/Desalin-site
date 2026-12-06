@@ -16,6 +16,7 @@ const AUTO = new Set(['mc', 'num']);
 const map = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/skillmap.json', import.meta.url)));
 const rootmap = JSON.parse((await import('node:fs')).readFileSync(new URL('../../academy/content/baseline/rootmap.json', import.meta.url)));
 const skills = new Set(Object.values(map.grade7).flat().map((s) => s.id).concat(Object.values(map.grade8).flat().map((s) => s.id), Object.keys(S.followups), Object.keys(rootmap.nodes)));
+for (const [subj, lv] of Object.entries(S.placement || {})) for (const g of Object.keys(lv)) skills.add(`PL.${subj}.${g}`);
 for (const [sk, nodes] of Object.entries(rootmap.skills)) { if (!skills.has(sk)) throw new Error('rootmap: unknown skill ' + sk); for (const n of nodes) if (!rootmap.nodes[n]) throw new Error('rootmap: unknown node ' + n); }
 for (const [n, v] of Object.entries(rootmap.nodes)) for (const x of v.needs) if (!rootmap.nodes[x]) throw new Error(`rootmap: ${n} needs unknown ${x}`);
 
@@ -82,6 +83,12 @@ for (const [sid, vers] of Object.entries(S.forms || {})) {
     (fm[sid] ||= {})[v] = { id: sid, day: base.day, subject: base.subject, title: f.title, minutes: f.minutes, note: f.note, items: await Promise.all(f.items.map((x) => item(shuffled(x)))) };
   }
 }
+const pl = {};
+key += `\n## Placement (any grade, K = 0 … 12; 4 questions per grade)\n\n| Item | Level | Answer |\n|---|---|---|\n`;
+for (const [subj, lv] of Object.entries(S.placement || {})) {
+  for (let g = 0; g <= 12; g++) { const list = lv[g]; if (!list || list.length !== 4) throw new Error(`placement ${subj} grade ${g}: needs 4 items`); for (const x of list) if (x[1] !== `PL.${subj}.${g}`) throw new Error(x[0] + ': wrong placement skill'); }
+  pl[subj] = {}; for (let g = 0; g <= 12; g++) pl[subj][g] = await Promise.all(lv[g].map((x) => item(shuffled(x))));
+}
 const st = {};
 key += `\n## 8th-grade stretch\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
 for (const [k, list] of Object.entries(S.stretch)) st[k] = await Promise.all(list.map(item));
@@ -92,7 +99,7 @@ for (const s of outSections) for (const it of s.items) count[it.skill] = (count[
 const missing = Object.values(map.grade7).flat().filter((s) => (count[s.id] || 0) < (s.id === 'D7.T' || s.id === 'FR.W' || s.id === 'FR.S' || s.id === 'ES.W' || s.id === 'E7.W1' ? 1 : 2));
 if (missing.length) throw new Error('skills with < 2 items: ' + missing.map((s) => s.id).join(', '));
 
-const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, rechecks: rc, rootmap, roots: rt, forms: fm, stretch: st, typingPassage: S.typingPassage };
+const pub = { version: map.version, built: new Date().toISOString().slice(0, 10), salt, passages: S.passages, sections: outSections, followups: fu, rechecks: rc, rootmap, roots: rt, forms: fm, placement: pl, stretch: st, typingPassage: S.typingPassage };
 writeFileSync(new URL('../../academy/content/baseline/tests.json', import.meta.url), JSON.stringify(pub, null, 1));
 writeFileSync(keyOut, key);
 const n = outSections.reduce((a, s) => a + s.items.length, 0);
