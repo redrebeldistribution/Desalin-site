@@ -70,7 +70,7 @@ DATA.docs_K1 = {
     "Exceptions : femmes blanches naturalisées et leurs enfants, Allemands et Polonais naturalisés (art. 13)",
     "Les Haïtiens connus sous la dénomination générique de Noirs (art. 14)",
     "Dessalines empereur à vie, qui désigne son successeur (art. 20-26)",
-    "Six divisions militaires (art. 15) ; pas de religion dominante, liberté des cultes (art. 50-51) ; divorce permis dans les cas prévus par la loi"
+    "Six divisions militaires (art. 15) ; pas de religion dominante, liberté des cultes (art. 50-51) ; divorce permis dans les cas prévus par la loi (dispositions générales, art. 15)"
    ],
    "people": [
     "dessalines",
@@ -204,9 +204,9 @@ DATA.docs_K1 = {
    "summary": "<p>Le 28 mars 1811, le Conseil d'État du Nord vote une loi constitutionnelle qui transforme l'État d'Haïti en royaume héréditaire. Henri Christophe devient le roi Henri Ier et son épouse Marie-Louise Coidavid devient reine ; ils sont couronnés au Cap-Henry (Cap-Haïtien) le 2 juin 1811.</p><p>La couronne passe aux descendants mâles légitimes du roi par ordre de primogéniture ; les femmes sont exclues du trône. Les parents du roi deviennent princes et princesses, et un édit d'avril 1811 crée une noblesse héréditaire de princes, ducs, comtes, barons et chevaliers. Le roi gouverne avec un Grand Conseil de nobles et quatre ministres qui ne répondent qu'à lui, et il décide de la guerre et des traités.</p><p>Le royaume construit la Citadelle Laferrière et le palais Sans-Souci et publie le <em>Code Henry</em>. Il prend fin avec le suicide du roi le 8 octobre 1820 ; le Nord rejoint alors la république sous le président Boyer.</p>",
    "key": [
     "Henri Christophe proclamé roi d'Haïti sous le nom de Henry (art. 1)",
-    "Couronne héréditaire de mâle en mâle par ordre de primogéniture ; femmes exclues",
+    "Couronne héréditaire de mâle en mâle par ordre de primogéniture ; femmes exclues (art. 1)",
     "L'épouse du roi est reine (art. 7) ; les membres de la famille royale sont princes (art. 8)",
-    "Régence si le roi a moins de quinze ans",
+    "Régence si le roi a moins de quinze ans (art. 13)",
     "Grand Conseil de princes, ducs et comtes nommés par le roi (art. 21) ; quatre ministres responsables devant le roi (art. 28-30)"
    ],
    "people": [
@@ -242,7 +242,7 @@ DATA.docs_K1 = {
    "year": 1816,
    "by": "Assemblée de révision réunie à Grand-Goâve, sous le président Alexandre Pétion",
    "status": "repealed",
-   "summary": "<p>Dix ans après la constitution de 1806, Pétion la fait réviser par une assemblée réunie à Grand-Goâve. Le nouveau texte, signé le 2 juin 1816, fait du président de la république un président à vie, qui peut désigner son successeur dans une lettre cachetée remise au Sénat.</p><p>Il crée un pouvoir législatif à deux chambres : une Chambre des représentants des communes élue pour cinq ans, et un Sénat de 24 membres élus pour neuf ans par cette chambre sur des listes proposées par le président. Seul le président peut proposer les lois, sauf en matière d'impôts. L'article 38 reprend l'interdiction faite aux Blancs d'entrer comme maîtres ou propriétaires, et l'article 44 fait de tout Africain ou Indien, et de leurs descendants, un Haïtien après un an de résidence - une invitation ouverte à ceux qui fuient l'esclavage.</p><p>Jean-Pierre Boyer succède à Pétion en 1818 sous ce texte et l'étend à toute l'île après 1820-1822. Il dure jusqu'à la chute de Boyer en 1843 et est repris en 1846.</p>",
+   "summary": "<p>Dix ans après la constitution de 1806, Pétion la fait réviser par une assemblée réunie à Grand-Goâve. Le nouveau texte, signé le 2 juin 1816, fait du président de la république un président à vie, qui peut désigner son successeur dans une lettre cachetée remise au Sénat.</p><p>Il crée un pouvoir législatif à deux chambres : une Chambre des représentants des communes élue pour cinq ans, et un Sénat de 24 membres élus pour neuf ans par cette chambre sur des listes proposées par le président. Seul le président peut proposer les lois, sauf en matière d'impôts. L'article 38 reprend l'interdiction faite aux Blancs d'entrer comme maîtres ou propriétaires, et l'article 44 fait de tout Africain ou Indien, et de leurs descendants, un Haïtien après un an de résidence - une invitation ouverte à ceux qui fuient l'esclavage.</p><p>Jean-Pierre Boyer succède à Pétion en 1818 sous ce texte et l'étend à toute l'île après 1820-1822. Il dure jusqu'à la chute de Boyer en 1843 et sert de modèle à la constitution de 1846.</p>",
    "key": [
     "Président d'Haïti à vie (art. 142)",
     "Le président désigne son successeur dans une lettre cachetée remise au Sénat (art. 164-166)",
@@ -290,7 +290,7 @@ DATA.docs_K1 = {
    "year": 1843,
    "by": "Assemblée constituante issue de la révolution de 1843 contre Boyer, sous Charles Rivière-Hérard",
    "status": "repealed",
-   "summary": "<p>En 1843, le mouvement réformiste dit « de Praslin » renverse le président Boyer après 25 ans de pouvoir. Une Assemblée constituante rédige alors l'une des constitutions les plus libérales du siècle, adoptée le 30 décembre 1843, sous la direction de Charles Rivière-Hérard.</p><p>Le texte met fin à la présidence à vie : le président est élu pour quatre ans et ne peut être réélu qu'après un intervalle de quatre ans. Il renforce le pouvoir législatif (une Chambre des communes et un Sénat de 36 membres), exige que les ministres contresignent les actes du président, soumet le budget à un vote annuel et crée une Chambre des comptes. Les communes élisent leurs maires et leurs conseils, et un jury juge les affaires criminelles, politiques et de presse. La liberté et la propriété sont mieux garanties, mais l'article 8 interdit toujours aux Blancs la nationalité haïtienne et la propriété foncière.</p><p>La réforme échoue dans les faits : l'Est de l'île proclame la République dominicaine en février 1844, et Hérard est renversé la même année. La constitution de 1843 est écartée et, en 1846, le président Riché revient au modèle de 1816.</p>",
+   "summary": "<p>En 1843, le mouvement réformiste dit « de Praslin » renverse le président Boyer après 25 ans de pouvoir. Une Assemblée constituante rédige alors l'une des constitutions les plus libérales du siècle, adoptée le 30 décembre 1843, sous la direction de Charles Rivière-Hérard.</p><p>Le texte met fin à la présidence à vie : le président est élu pour quatre ans et ne peut être réélu qu'après un intervalle de quatre ans. Il renforce le pouvoir législatif (une Chambre des communes et un Sénat de 36 membres), exige que les ministres contresignent les actes du président, soumet le budget à un vote annuel et prévoit une Chambre des comptes (art. 181-182). Les communes élisent leurs maires et leurs conseils, et un jury juge les affaires criminelles, politiques et de presse. La liberté et la propriété sont mieux garanties, mais l'article 8 interdit toujours aux Blancs la nationalité haïtienne et la propriété foncière.</p><p>La réforme échoue dans les faits : l'Est de l'île proclame la République dominicaine en février 1844, et Hérard est renversé la même année. La constitution de 1843 est écartée et, en 1846, le président Riché revient au modèle de 1816.</p>",
    "key": [
     "Président élu pour quatre ans ; réélection seulement après un intervalle de quatre ans (art. 104-107)",
     "Deux chambres : Chambre des communes (trois ans) et Sénat de 36 membres (art. 56-63)",
@@ -335,9 +335,9 @@ DATA.docs_K1 = {
    "key": [
     "Président d'Haïti à vie (art. 117)",
     "Président élu par le Sénat seul, au scrutin secret et à la majorité des deux tiers (art. 105)",
-    "Sénat de 36 membres pour neuf ans, choisis par la Chambre sur des listes du président",
-    "Le président peut dissoudre la Chambre des représentants, avec de nouvelles élections dans les trois mois",
-    "Les secrétaires d'État contresignent les actes du président"
+    "Sénat de 36 membres pour neuf ans, choisis par la Chambre sur des listes du président (art. 63-65)",
+    "Le président peut dissoudre la Chambre des représentants, avec de nouvelles élections dans les trois mois (art. 81)",
+    "Les secrétaires d'État contresignent les actes du président (art. 130)"
    ],
    "people": [
     "soulouque"
@@ -365,12 +365,12 @@ DATA.docs_K1 = {
    "year": 1849,
    "by": "Sénat et Chambre des représentants, pour l'empereur Faustin Ier (Faustin Soulouque)",
    "status": "repealed",
-   "summary": "<p>Faustin Soulouque, président depuis 1847, se fait proclamer empereur le 26 août 1849. Le pouvoir législatif adapte alors la constitution de 1846 en texte impérial, promulgué le 20 septembre 1849.</p><p>Le pouvoir exécutif appartient à un empereur ; Faustin Soulouque est proclamé sous le nom de Faustin Ier. La dignité impériale est héréditaire dans sa descendance directe de mâle en mâle, les femmes et leurs descendants sont exclus, et l'empereur peut adopter ou désigner un successeur par un acte cacheté. Il peut créer des titres de noblesse et des ordres ; les premières lettres de noblesse sont données en 1850 (ducs, comtes, barons). Le pouvoir législatif est partagé entre l'empereur, une Chambre des représentants élue pour cinq ans et un Sénat de 30 à 36 membres nommés par l'empereur, qui peut aussi dissoudre la Chambre.</p><p>Le Second Empire prend fin quand le général Fabre Geffrard renverse Soulouque en janvier 1859. La république est rétablie et la constitution de 1846 remise en vigueur, puis révisée en 1860.</p>",
+   "summary": "<p>Faustin Soulouque, président depuis 1847, se fait proclamer empereur le 26 août 1849. Le pouvoir législatif adapte alors la constitution de 1846 en texte impérial, promulgué le 20 septembre 1849.</p><p>Le pouvoir exécutif appartient à un empereur ; Faustin Soulouque est proclamé sous le nom de Faustin Ier. La dignité impériale est héréditaire dans sa descendance directe de mâle en mâle, les femmes et leurs descendants sont exclus, et l'empereur peut adopter les enfants de ses neveux ou, à défaut d'héritier mâle, désigner un successeur par un acte secret gardé dans une cassette. Il peut créer des titres de noblesse et des ordres ; les premières lettres de noblesse sont données en 1850 (ducs, comtes, barons). Le pouvoir législatif est partagé entre l'empereur, une Chambre des représentants élue pour cinq ans et un Sénat de 30 à 36 membres nommés par l'empereur, qui peut aussi dissoudre la Chambre.</p><p>Le Second Empire prend fin quand le général Fabre Geffrard renverse Soulouque en janvier 1859. La république est rétablie et la constitution de 1846 remise en vigueur, puis révisée en 1860.</p>",
    "key": [
     "Pouvoir exécutif confié à un empereur (art. 46)",
     "Faustin Soulouque proclamé empereur sous le nom de Faustin Ier (art. 110)",
     "Dignité impériale héréditaire de mâle en mâle ; femmes exclues (art. 108)",
-    "L'empereur peut adopter ou désigner un successeur par un acte cacheté (art. 111-112)",
+    "L'empereur peut adopter les enfants de ses neveux (art. 111) ou, sans héritier mâle, désigner un successeur par un acte secret gardé dans une cassette (art. 112)",
     "L'empereur crée des titres de noblesse et des ordres (art. 122)",
     "Sénateurs nommés par l'empereur (art. 62-63)"
    ],
@@ -413,7 +413,7 @@ DATA.docs_K1 = {
     "Peine de mort abolie en matière politique (art. 23)",
     "Pouvoir législatif exercé par une Chambre des communes et un Sénat (art. 44)",
     "Lois de budget et d'impôt votées d'abord par la Chambre des communes (art. 82)",
-    "Députés élus pour trois ans, sénateurs pour six, Sénat renouvelé par tiers"
+    "Députés élus pour trois ans, sénateurs pour six, Sénat renouvelé par tiers (art. 54, 58, 62)"
    ],
    "people": [
     "salnave",

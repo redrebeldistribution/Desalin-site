@@ -25,23 +25,17 @@ DATA.docs_F = {
    "year": 1685,
    "by": "King Louis XIV; drafted by the Navy ministry under Colbert and his son Seignelay",
    "status": "historical",
-   "summary": "<p>The edict of March 1685, later known as the Code Noir, was the French crown's main law on slavery in its Caribbean colonies. It was prepared under Colbert and his son Seignelay from reports by colonial officials and first covered Martinique, Guadeloupe and Saint-Christophe. It was registered in Saint-Domingue in 1687.</p><p>Its 60 articles treated enslaved Africans as movable property that could be sold, inherited or seized. It imposed Catholic baptism, banned other religions (the first article expelled Jews from the islands), forbade enslaved people to carry weapons or gather, and set very harsh penalties for escape, including mutilation and death. It also contained some duties for masters, such as food, clothing and Sunday rest, which were rarely enforced.</p><p>The text was revised (for Louisiana in 1724) and lost force with the abolitions of 1793-1794 in Saint-Domingue and of 1848 in other French colonies, but it was never formally repealed. In May 2026 the French National Assembly voted a bill to repeal it explicitly; the outcome in the Senate should be checked.</p>",
+   "summary": "<p>The edict of March 1685, later known as the Code Noir, was the French crown's main law on slavery in its Caribbean colonies. It was prepared under Colbert and his son Seignelay from reports by colonial officials and first covered Martinique, Guadeloupe and Saint-Christophe. It was registered in Saint-Domingue in 1687.</p><p>Its 60 articles treated enslaved Africans as movable property that could be sold, inherited or seized. It imposed Catholic baptism, banned other religions (the first article expelled Jews from the islands), forbade enslaved people to carry weapons or gather, and set very harsh penalties for escape, including mutilation and death. It also contained some duties for masters, such as food, clothing and Sunday rest, which were rarely enforced.</p><p>The text was revised (for Louisiana in 1724) and lost force with the abolitions of 1793-1794 in Saint-Domingue and of 1848 in other French colonies, but it was never formally repealed. In May 2026 the French National Assembly voted a bill to repeal it explicitly; as of late 2026 the Senate had not yet voted on it.</p>",
    "key": [
     "60 articles; registered in Saint-Domingue in 1687",
     "Enslaved people defined as movable property (art. 44)",
     "Compulsory Catholic baptism; Jews expelled from the islands (art. 1-2)",
     "Ban on weapons and gatherings; severe punishments for marronage (art. 38)",
     "Rules on manumission and on the status of freed people (art. 55-59)",
-    "Never formally repealed; repeal bill voted by the French National Assembly on 28 May 2026"
+    "Never formally repealed; repeal bill voted by the French National Assembly on 28 May 2026; Senate vote pending"
    ],
    "people": [],
    "links": [
-    {
-     "label": "Full text, 1685 edition (French) - Wikisource",
-     "url": "https://fr.wikisource.org/wiki/Code_noir/1685",
-     "kind": "text",
-     "lang": "fr"
-    },
     {
      "label": "English translation - US National Park Service",
      "url": "https://www.nps.gov/articles/000/transcription-of-the-code-noir-the-black-code.htm",
@@ -245,12 +239,6 @@ DATA.docs_F = {
    ],
    "links": [
     {
-     "label": "Full text (French) - Wikisource",
-     "url": "https://fr.wikisource.org/wiki/Acte_de_l%27Ind%C3%A9pendance_de_la_R%C3%A9publique_d%27Ha%C3%AFti",
-     "kind": "text",
-     "lang": "fr"
-    },
-    {
      "label": "Full text with proclamation and signatures (French) - Digithèque MJP",
      "url": "https://mjp.univ-perp.fr/constit/ht1804.htm",
      "kind": "text",
@@ -384,13 +372,13 @@ DATA.docs_F = {
    "year": 1838,
    "by": "Envoys of King Louis-Philippe (Las Cases and Captain Baudin) and plenipotentiaries of President Boyer",
    "status": "historical",
-   "summary": "<p>By the 1830s Haiti had paid only part of the 1825 indemnity and was struggling with the Paris loan. The wording of the ordinance, which \"granted\" independence, also remained a grievance. Under King Louis-Philippe, France sent a new mission, and two agreements were signed in Port-au-Prince on 12 February 1838.</p><p>A political treaty of peace and friendship recognised Haiti as a free and independent state, without the conditions of 1825. A financial treaty reduced the total indemnity from 150 to 90 million francs; with about 30 million already paid, the remaining 60 million were to be paid in instalments over some thirty years.</p><p>The treaties gave Haiti full diplomatic recognition by its former colonial power and eased the burden, but payments and the related loans weighed on public finances for decades; the instalments were completed in the 1880s. Sources differ on details of the figures, and the debt remains a major subject of historical and political debate.</p>",
+   "summary": "<p>By the 1830s Haiti had paid only part of the 1825 indemnity and was struggling with the Paris loan. The wording of the ordinance, which \"granted\" independence, also remained a grievance. Under King Louis-Philippe, France sent a new mission, and two agreements were signed in Port-au-Prince on 12 February 1838.</p><p>A political treaty of peace and friendship recognised Haiti as a free and independent state, without the conditions of 1825. A financial treaty reduced the total indemnity from 150 to 90 million francs; with about 30 million already paid, the remaining 60 million were to be paid in instalments over some thirty years.</p><p>The treaties gave Haiti full diplomatic recognition by its former colonial power and eased the burden, but payments and the related loans weighed on public finances for decades; the indemnity was finally paid off between 1878 and 1888, depending on the source, partly with a new loan raised in 1875. Sources differ on details of the figures, and the debt remains a major subject of historical and political debate.</p>",
    "key": [
     "Two agreements: a political treaty and a financial treaty",
     "Recognition of Haiti as a free and independent state without conditions",
     "Total indemnity reduced from 150 to 90 million francs",
     "Remaining balance (about 60 million) spread over some thirty years",
-    "Instalments completed in the 1880s; related loans weighed longer"
+    "Indemnity paid off by 1878-1888 (sources differ); related loans weighed longer"
    ],
    "people": [
     "boyer"
@@ -418,11 +406,11 @@ DATA.docs_F = {
    "year": 1860,
    "by": "Cardinal Giacomo Antonelli for Pope Pius IX; envoys of President Fabre Geffrard (Pierre Faubert and others)",
    "status": "partly in force",
-   "summary": "<p>After independence the Catholic Church in Haiti had no regular link with Rome: priests were few, often unauthorised, and the Holy See had not recognised the new state's control over the church. President Fabre Geffrard, who came to power in 1859, made an agreement with Rome a priority.</p><p>The concordat, signed in Rome on 28 March 1860, recognised Catholicism as the religion of the majority, created the archdiocese of Port-au-Prince with other dioceses to follow, and provided state funding for bishops and seminaries. It set rules on the choice of bishops, giving the Haitian government a role, and required the clergy to swear loyalty to the constitution. It was the Holy See's diplomatic recognition of Haiti.</p><p>The concordat brought many French and Breton priests, brothers and nuns, who built a network of Catholic schools that shaped the elite for a century. It remains the basis of church-state relations; some clauses were changed later, notably in 1984. Critics point to its role in marginalising Vodou.</p>",
+   "summary": "<p>After independence the Catholic Church in Haiti had no regular link with Rome: priests were few, often unauthorised, and the Holy See had not recognised the new state's control over the church. President Fabre Geffrard, who came to power in 1859, made an agreement with Rome a priority.</p><p>The concordat, signed in Rome on 28 March 1860, recognised Catholicism as the religion of the majority, created the archdiocese of Port-au-Prince with other dioceses to follow, and provided state funding for the archdiocese and dioceses. It set rules on the choice of bishops, giving the Haitian government a role, and required the clergy to swear loyalty to the constitution. It was the Holy See's diplomatic recognition of Haiti.</p><p>The concordat brought many French and Breton priests, brothers and nuns, who built a network of Catholic schools that shaped the elite for a century. It remains the basis of church-state relations; some clauses were changed later, notably in 1984. Critics point to its role in marginalising Vodou.</p>",
    "key": [
     "Catholicism recognised as the religion of the majority of Haitians",
     "Archdiocese of Port-au-Prince created; further dioceses planned",
-    "State funding for bishops and seminaries",
+    "State funding for the archdiocese and dioceses (art. 3)",
     "Rules for appointing bishops, with a role for the Haitian government",
     "Oath of loyalty to the constitution by bishops and clergy",
     "Ratifications exchanged within six months; later amended (1984)"
@@ -670,7 +658,7 @@ DATA.docs_F = {
    "year": 2025,
    "by": "United Nations Security Council (12 in favour; China, Pakistan and Russia abstaining); text drafted by Panama and the United States",
    "status": "in force",
-   "summary": "<p>By 2025 the Kenya-led mission had fewer than a thousand personnel, while gangs controlled most of Port-au-Prince and spread into the Artibonite and Centre. Haiti's transitional authorities and several states asked for a stronger force.</p><p>Resolution 2793, adopted on 30 September 2025 with 12 votes in favour and the abstentions of China, Pakistan and Russia, authorised member states to transform the Multinational Security Support mission into a Gang Suppression Force (GSF) of up to 5,550 uniformed personnel, for an initial twelve months. The force may carry out targeted operations against gangs together with the Haitian National Police and the armed forces. The resolution also asked the Secretary-General to set up a United Nations Support Office in Haiti (UNSOH) to provide logistics, while human rights compliance remains required.</p><p>Deployment was slow: the first troops, from Chad, arrived in April 2026. In September 2026 the Council extended the mandate until 31 March 2027, with about 1,500 troops in the country, well below the authorised strength. Its effect on gang violence remains debated.</p>",
+   "summary": "<p>By 2025 the Kenya-led mission had only about a thousand personnel, while gangs controlled most of Port-au-Prince and spread into the Artibonite and Centre. Haiti's transitional authorities and several states asked for a stronger force.</p><p>Resolution 2793, adopted on 30 September 2025 with 12 votes in favour and the abstentions of China, Pakistan and Russia, authorised member states to transform the Multinational Security Support mission into a Gang Suppression Force (GSF) of up to 5,550 uniformed personnel, for an initial twelve months. The force may carry out targeted operations against gangs together with the Haitian National Police and the armed forces. The resolution also asked the Secretary-General to set up a United Nations Support Office in Haiti (UNSOH) to provide logistics, while human rights compliance remains required.</p><p>Deployment was slow: the first troops arrived in April 2026. In September 2026 the Council extended the mandate until 31 March 2027, with about 1,500 troops in the country, well below the authorised strength. Its effect on gang violence remains debated.</p>",
    "key": [
     "12 in favour, 0 against, 3 abstentions (China, Pakistan, Russia)",
     "Transforms the MSS into a Gang Suppression Force of up to 5,550 uniformed personnel",
@@ -718,12 +706,12 @@ DATA.docs_F = {
    "year": 1803,
    "by": "Jean-Jacques Dessalines and the officers at the congress of Arcahaie; sewn, according to tradition, by Catherine Flon",
    "status": "in force",
-   "summary": "<p>On 18 May 1803, at the end of the congress of Arcahaie where the leaders of the revolution united under Dessalines, a new flag was made. According to tradition Dessalines tore the white band out of the French tricolour, and Catherine Flon sewed the blue and the red together; the story is a national legend whose details are hard to verify. The flag carried the words \"Liberté ou la Mort\".</p><p>The flag changed with regimes. Dessalines adopted black and red in the constitution of 1805. In 1806 Pétion's republic returned to blue and red in horizontal bands and added the coat of arms on a white panel, while Christophe's state in the North used its own flag. François Duvalier's constitution of 1964 brought back black and red, which lasted until the fall of Jean-Claude Duvalier.</p><p>The blue and red flag was restored in February 1986. Article 3 of the 1987 constitution describes it: two equal horizontal bands, blue above and red below, with the coat of arms on a white square in the centre. 18 May is Flag and University Day.</p>",
+   "summary": "<p>On 18 May 1803, at the end of the congress of Arcahaie where the leaders of the revolution united under Dessalines, a new flag was made. According to tradition Dessalines tore the white band out of the French tricolour, and Catherine Flon sewed the blue and the red together; the story is a national legend whose details are hard to verify. According to some accounts, the flag carried the words \"Liberté ou la Mort\".</p><p>The flag changed with regimes. Dessalines adopted black and red in the constitution of 1805. In 1806 Pétion's republic returned to blue and red, now in horizontal bands; the coat of arms on a white panel was added in the following years, while Christophe's state in the North used its own flag. François Duvalier's constitution of 1964 brought back black and red, which lasted until the fall of Jean-Claude Duvalier.</p><p>The blue and red flag was restored in February 1986. Article 3 of the 1987 constitution describes it: two equal horizontal bands, blue above and red below, with the coat of arms on a white square in the centre. 18 May is Flag and University Day.</p>",
    "key": [
     "Created 18 May 1803 at the congress of Arcahaie",
     "Tradition: white removed from the French tricolour; sewn by Catherine Flon",
     "Black and red under Dessalines (1805) and under the Duvaliers (1964-1986)",
-    "Blue and red with coat of arms under Pétion from 1806",
+    "Blue and red horizontal bands under Pétion from 1806; coat of arms added soon after",
     "Constitution of 1987, art. 3: blue over red, coat of arms on a white square",
     "18 May: Flag and University Day"
    ],
@@ -756,7 +744,7 @@ DATA.docs_F = {
    "title": "National anthem: La Dessalinienne",
    "date": "Written in 1903; adopted for the centenary of independence, 1904",
    "year": 1904,
-   "by": "Words by Justin Lhérisson; music by Nicolas Geffrard (1871-1930)",
+   "by": "Words by Justin Lhérisson; music by Nicolas Geffrard",
    "status": "in force",
    "summary": "<p>For the hundredth anniversary of independence, the government of President Nord Alexis sought a new patriotic song. The words chosen were by Justin Lhérisson, a writer, journalist and lawyer from Port-au-Prince, and the music by Nicolas Geffrard, a musician and composer (not to be confused with the general of 1804 of the same name). Named after Jean-Jacques Dessalines, La Dessalinienne was sung for the centenary on 1 January 1904 and became the national anthem.</p><p>The anthem has five verses in French, each with a refrain about the homeland and the ancestors. It calls Haitians to unity, work, family and faith, and to sacrifice for the nation. A Kreyòl version is also sung. In practice the first and last verses are often performed together.</p><p>The lyrics are in the public domain and are easy to find; they are not reproduced here. See the links below for the French and Kreyòl texts and the score.</p>",
    "key": [
@@ -874,11 +862,11 @@ DATA.docs_F = {
    "id": "akademi2014",
    "group": "symbols",
    "title": "Law creating the Akademi Kreyòl Ayisyen",
-   "date": "Promulgated in 2014 (published in Le Moniteur on 7 April 2014); academy installed in December 2014",
+   "date": "Promulgated 20 March 2014; published in Le Moniteur (no. 65) on 7 April 2014; academy installed in December 2014",
    "year": 2014,
    "by": "Haitian Parliament (Senate 2012, Chamber of Deputies 2013); promulgated under President Michel Martelly",
    "status": "in force",
-   "summary": "<p>The constitution of 1987 made Kreyòl an official language alongside French (article 5) and called for an academy to fix the language and promote its scientific development (article 213). For more than twenty-five years the academy was not created.</p><p>A bill was passed by the Senate on 10 December 2012 and by the Chamber of Deputies on 23 April 2013, then published in Le Moniteur on 7 April 2014. It is described as the first Haitian law drafted and adopted only in Kreyòl. It creates the Akademi Kreyòl Ayisyen, based in Port-au-Prince, with 33 to 55 members who serve for life without pay. Its missions include promoting writing and publishing in Kreyòl, standardising terminology, advising the state and recognising research. The law also asks that civil servants be trained in Kreyòl and that laws be published in both official languages.</p><p>The academy was installed in December 2014. It has issued resolutions on spelling and usage, some of which linguists have debated, and campaigns for wider use of Kreyòl in schools and government.</p>",
+   "summary": "<p>The constitution of 1987 made Kreyòl an official language alongside French (article 5) and called for an academy to fix the language and promote its scientific development (article 213). For more than twenty-five years the academy was not created.</p><p>A bill was passed by the Senate on 10 December 2012 and by the Chamber of Deputies on 23 April 2013; it was promulgated on 20 March 2014 and published in Le Moniteur on 7 April 2014. It is described as the first Haitian law drafted and adopted only in Kreyòl. It creates the Akademi Kreyòl Ayisyen, based in Port-au-Prince, with 33 to 55 members who serve for life without pay. Its missions include promoting writing and publishing in Kreyòl, standardising terminology, advising the state and recognising research. The law also asks that civil servants be trained in Kreyòl and that laws be published in both official languages.</p><p>The academy was installed in December 2014. It has issued resolutions on spelling and usage, some of which linguists have debated, and campaigns for wider use of Kreyòl in schools and government.</p>",
    "key": [
     "Implements article 213 of the 1987 constitution (Kreyòl official under article 5)",
     "First Haitian law drafted and adopted only in Kreyòl",

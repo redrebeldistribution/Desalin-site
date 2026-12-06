@@ -77,7 +77,7 @@ DATA.math = {
 <p>Pour <b>isoler une lettre</b> dans une formule, on fait la même opération des deux côtés, étape par étape, jusqu'à ce que la lettre soit seule. On « défait » ce qui a été fait à cette lettre, dans l'ordre inverse.</p>
 <div class="ex"><b>Exemple 1 (simplifier).</b> Simplifie (x² − 9)/(x² + 3x).<br>On factorise en haut et en bas : (x + 3)(x − 3) / [x(x + 3)].<br>On élimine le facteur commun (x + 3) : <b>(x − 3)/x</b>.</div>
 <div class="ex"><b>Exemple 2 (additionner).</b> Simplifie x/2 + (x + 1)/3.<br>Dénominateur commun 6 : 3x/6 + 2(x + 1)/6 = (3x + 2x + 2)/6 = <b>(5x + 2)/6</b>.</div>
-<div class="ex"><b>Exemple 3 (multiplier).</b> Simplifie (2a/b) × (b²/4a).<br>On multiplie : 2ab²/(4ab). On simplifie par 2, a et b : <b>b/2</b>.</div>
+<div class="ex"><b>Exemple 3 (multiplier).</b> Simplifie (2a/b) × (b²/(4a)).<br>On multiplie : 2ab²/(4ab). On simplifie par 2, a et b : <b>b/2</b>.</div>
 <div class="ex"><b>Exemple 4 (isoler une lettre).</b> Isole t dans v = u + at.<br>On soustrait u : v − u = at.<br>On divise par a : <b>t = (v − u)/a</b>.</div>
 <div class="ex"><b>Exemple 5 (température).</b> F = 9C/5 + 32. Isole C.<br>On soustrait 32 : F − 32 = 9C/5.<br>On multiplie par 5 : 5(F − 32) = 9C.<br>On divise par 9 : <b>C = 5(F − 32)/9</b>. Vérification : F = 212 donne C = 5 × 180 ÷ 9 = 100 ✓.</div>
 <div class="try"><b>À toi.</b><br>(a) Isole h dans A = ½bh. On multiplie les deux membres par 2 : 2A = ___. On divise par b : h = ___.<br>(b) Simplifie (4x + 8)/(x + 2). On factorise le numérateur : 4(___). On simplifie : ___.

@@ -76,7 +76,7 @@ Sa n remake: plis ranp lan wo, plis boul la ale lwen. Lè wotè a double (10 riv
 <li>Pandan yon chanjman eta, tanperati a pa chanje: enèji a sèvi pou kraze atraksyon ant patikil yo.</li>
 </ul>
 <div class="ex"><b>Egzanp 1: Rad k ap seche Pòtoprens</b><br>Rad mouye sou kòd la seche menm si dlo a pa janm rive 100 °C. Se evaporasyon: patikil dlo ki pi rapid yo sou sifas la sove al nan lè a. Rad yo seche pi vit lè gen solèy cho ak van: chalè a bay patikil yo plis enèji, van an pote vapè dlo a ale.</div>
-<div class="ex"><b>Egzanp 2: Pwopàn nan yon bonbòn</b><br>Pwopàn se yon gaz nan tanperati nòmal, men nan bonbòn nan li anba gwo presyon ki fòse patikil yo vin pre youn ak lòt: pifò ladan l se likid. Lè w louvri valv la, presyon an bese epi likid la tounen gaz ki ale nan recho a. Kòm gaz fasil pou konprese, nou ka mete anpil pwopàn nan yon ti bonbòn.</div>
+<div class="ex"><b>Egzanp 2: Pwopàn nan yon bonbòn</b><br>Pwopàn se yon gaz nan tanperati nòmal, men nan bonbòn nan li anba gwo presyon ki fòse patikil yo vin pre youn ak lòt: pifò ladan l se likid. Lè w louvri valv la, presyon an bese epi likid la tounen gaz ki ale nan recho a. Kòm pwopàn likid pran anviwon 270 fwa mwens plas pase menm mas pwopàn lè l se gaz, nou ka mete anpil pwopàn nan yon ti bonbòn.</div>
 <h4>Difizyon</h4>
 <p><b>Difizyon</b> (diffusion) se lè patikil yo gaye soti kote yo plis konsantre pou ale kote yo mwens konsantre, poutèt mouvman dezòdone yo. Sant bannann peze k ap fri rive nan lòt chanm nan pa difizyon. Difizyon pi rapid nan gaz pase nan likid, e li pi rapid lè li fè cho.</p>
 <h4>Dilatasyon</h4>

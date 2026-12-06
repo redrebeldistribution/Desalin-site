@@ -24,27 +24,28 @@ DATA.lang = {
 </table>
 <p>Lèt espesyal yo: <b>ch</b> (chat), <b>ng</b> (ping-pong), <b>w</b> (wè, pwa), <b>y</b> (yo, pye), <b>ui</b> (uit, kuit). Lèt c, q, x ak u poukont li pa egziste nan alfabè a.</p>
 <h4>Aksan yo</h4>
-<p>Gen sèlman yon aksan ki chanje son: <b>aksan grav</b> sou e ak o.</p>
+<p>Gen sèlman yon aksan nan òtograf la: <b>aksan grav</b>. Sou e ak o, li chanje son an (e/è, o/ò). Li ka parèt tou sou a devan n (<b>pàn</b>) pou montre a a pa nazal.</p>
 <ul>
 <li><b>e / è:</b> se (« Se mwen. ») — sè (sè m, fi ki gen menm papa ak manman avè m). pe (fè silans) — pè (kè sote; oubyen yon prèt).</li>
 <li><b>o / ò:</b> fo (sa ki pa vre) — fò (ki gen fòs). bo (bo yon moun) — bò (akote).</li>
 </ul>
 <h4>Son nazal oswa pa nazal?</h4>
-<p>Lè <b>an, en, on</b> parèt ansanm, se yon son nazal. Si ou vle pwononse vwayèl la epi n lan apa, mete aksan an: <b>è + n</b> oswa <b>ò + n</b>.</p>
+<p>Lè <b>an, en, on</b> parèt ansanm, se yon son nazal. Si ou vle pwononse vwayèl la epi n lan apa, mete aksan an: <b>è + n</b>, <b>ò + n</b> (oswa <b>à + n</b>).</p>
 <ul>
-<li>chen (bèt ki jape) — chèn (chenn pou mare)</li>
-<li>pen (manje) — pèn (lapenn, doulè)</li>
+<li>chen (bèt ki jape) — chèn (sa nou itilize pou mare yon bagay)</li>
+<li>pen (manje) — pèn (doulè, lapèn)</li>
 <li>bon (ki pa move) — bòn (moun k ap travay nan kay)</li>
 </ul>
+<p><i>Varyasyon:</i> anpil moun ekri <b>chenn, penn, bonn, pann</b> ak de n olye aksan an. Ou ap jwenn tou de fòm yo nan liv; sa ki enpòtan se pou w toujou ekri menm jan.</p>
 <div class="ex"><b>Egzanp 1 — ekri an kreyòl estanda</b><br>
 Mal ekri: « Bonjour, mwen ale a l'école avec zanmi'm. »<br>
 Byen ekri: <b>Bonjou, mwen ale lekòl avèk zanmi m.</b><br>
-Nou retire lèt bèbè yo (r nan bonjour), nou ekri <b>ò</b> nan lekòl, epi nou separe pwonon <b>m</b> la ak yon espas.</div>
+Nou ekri sa nou pwononse an kreyòl (r nan bonjour pa pwononse, kidonk li ale), nou ekri <b>ò</b> nan lekòl, epi nou separe pwonon <b>m</b> la ak yon espas.</div>
 <div class="ex"><b>Egzanp 2 — tradui son fransè yo</b><br>
 « qu » ak « c » vin <b>k</b>: kilè, kouto. « ph » vin <b>f</b>: foto. « eau » vin <b>o</b>: bato. « x » vin <b>ks</b> oswa <b>gz</b>: taksi, egzamen.</div>
-<div class="try"><b>Pa ou kounye a.</b> Korije òtograf fraz sa yo: 1. « Kouman ou ye? Mwen bien, mèsi. » 2. « Le pitit la rive, li te gen pe chien an. »
-<details><summary>Repons</summary>1. Kòman ou ye? Mwen <b>byen</b>, mèsi. (« ie » vin <b>ye</b>.) 2. <b>Lè</b> pitit la rive, li te <b>pè</b> chen an. (Se <b>lè</b> ak <b>pè</b> ak è; se <b>chen</b> ak son nazal en.)</details></div>
-<div class="tip"><b>Atansyon:</b> pa kopye òtograf fransè a. Kreyòl ekri jan li pwononse. Si ou tande [è], mete aksan an: se <b>lekòl</b>, <b>pwofesè</b>, <b>elèv</b>, pa « lekol », « pwofese », « elev ».</div>`,
+<div class="try"><b>Pa ou kounye a.</b> Korije òtograf fraz sa yo: 1. « Kouman ou ye? Mwen bien, mèsi. » 2. « Le pitit la rive, li te pe chien an. »
+<details><summary>Repons</summary>1. Kouman ou ye? Mwen <b>byen</b>, mèsi. (« ie » vin <b>ye</b>. Kouman ak kòman tou de kòrèk.) 2. <b>Lè</b> pitit la rive, li te <b>pè</b> chen an. (Se <b>lè</b> ak <b>pè</b> ak è; se <b>chen</b> ak son nazal en.)</details></div>
+<div class="tip"><b>Atansyon:</b> pa kopye òtograf fransè a. Kreyòl ekri jan li pwononse. Si ou tande [è] oswa [ò], mete aksan an: se <b>lekòl</b>, <b>pwofesè</b>, <b>elèv</b>, pa « lekol », « pwofese », « elev ».</div>`,
       quiz: [
         ["Ki mo ki ekri byen dapre òtograf ofisyèl la?", ["lekol", "l'école", "lekòl", "lekoll"], 2, "Nou tande son [ò], kidonk nou mete aksan grav: lekòl."],
         ["Ki diferans ki genyen ant « pen » ak « pèn »?", ["Pa gen okenn diferans", "« Pen » gen son nazal en (manje a); « pèn » se è ak n (lapenn)", "« Pèn » se yon mo fransè", "« Pen » pa ekri byen"], 1, "En se yon son nazal. Aksan an sou è montre nou pwononse è epi n apa."],
@@ -69,7 +70,7 @@ Nou retire lèt bèbè yo (r nan bonjour), nou ekri <b>ò</b> nan lekòl, epi no
 <tr><th>Fòm</th><th>Kilè?</th><th>Egzanp</th></tr>
 <tr><td>la</td><td>apre yon konsòn oral</td><td>liv la, pòt la, chat la</td></tr>
 <tr><td>a</td><td>apre yon vwayèl oral</td><td>papa a, radyo a, kafe a</td></tr>
-<tr><td>an</td><td>apre yon vwayèl nazal, oswa apre yon vwayèl oral ki gen yon konsòn nazal (m, n) devan l</td><td>pon an, chen an, zanmi an</td></tr>
+<tr><td>an</td><td>apre yon vwayèl nazal; anpil moun itilize l tou apre yon vwayèl oral ki gen yon konsòn nazal (m, n) devan l (varyasyon: gen moun ki di zanmi a)</td><td>pon an, chen an, zanmi an</td></tr>
 <tr><td>nan</td><td>apre yon konsòn nazal (m, n, ng)</td><td>fanm nan, machin nan, madanm nan</td></tr>
 <tr><td>lan</td><td>anpil moun itilize l apre yon konsòn ki vin apre yon son nazal</td><td>lanp lan (gen moun ki di lanp la tou)</td></tr>
 </table>
@@ -114,7 +115,7 @@ zanmi fini ak i, men gen m devan l → <b>an</b>. machin fini ak konsòn nazal n
       goals: [
         "Mwen ka itilize mak tan yo pou di si yon bagay pase, ap pase oswa pral pase.",
         "Mwen konnen vèb aksyon san mak la gen sans pase.",
-        "Mwen ka konbine te ak ap, ta oswa fin."
+        "Mwen ka konbine te ak ap oswa fin, epi itilize ta ak si."
       ],
       body: `<p>An kreyòl, vèb la pa chanje fòm. Se <b>ti mo</b> ki vini devan l, ke nou rele <b>mak</b>, ki di <b>kilè</b> aksyon an fèt ak <b>kijan</b> li fèt.</p>
 <table>
@@ -132,7 +133,7 @@ zanmi fini ak i, men gen m devan l → <b>an</b>. machin fini ak konsòn nazal n
 <ul>
 <li><b>te + ap → t ap</b>: yon aksyon ki t ap fèt nan pase a. « M t ap dòmi lè ou rele. »</li>
 <li><b>te + fin</b>: aksyon an te deja fini anvan yon lòt. « Lè m rive, yo te fin manje. »</li>
-<li><b>te + ta</b> oswa <b>si … te … ta</b>: sa ki pa t rive. « Si m te konnen, m ta vini. »</li>
+<li><b>si … te …, … ta</b> (oswa <b>t ap</b>): sa ki pa reyèl oswa ki pa t rive. « Si m te konnen, m ta vini. » (Ta li menm soti nan te + va.)</li>
 </ul>
 <div class="ex"><b>Egzanp 1 — menm vèb, plizyè sans</b><br>
 Jan <b>manje</b>. (li fin manje) — Jan <b>ap</b> manje. (kounye a) — Jan <b>pral</b> manje. (talè) — Jan <b>te</b> manje anvan l soti. (pase) — Jan <b>ta</b> manje si l te grangou. (kondisyon)</div>
@@ -142,7 +143,7 @@ Jan <b>manje</b>. (li fin manje) — Jan <b>ap</b> manje. (kounye a) — Jan <b>
 <details><summary>Repons</summary>1. <b>ap</b> (aksyon k ap fèt kounye a) 2. <b>sot</b> oswa <b>fèk</b> (li fèk rive) 3. <b>ta</b> (kondisyon) 4. <b>te</b> (nou te dòmi deja) oswa <b>t ap</b> (nou t ap dòmi)</details></div>
 <div class="tip"><b>Atansyon:</b> pa mete <b>te</b> chak fwa ou pale de pase. « Li manje » deja vle di aksyon an fèt. Mete <b>te</b> lè ou vle montre aksyon an pase anvan yon lòt moman, oswa ak vèb eta: « Mwen <b>te</b> konnen sa. » Epi ekri <b>m ap, t ap, l ap</b> ak yon espas, san apostwòf.</div>`,
       quiz: [
-        ["« Mari ap kwit manje. » Kilè aksyon an ap fèt?", ["Li te fini lontan", "Li ap fèt kounye a", "Li pap janm fèt", "Li te fèt anvan yon lòt aksyon"], 1, "Ap montre yon aksyon k ap fèt (oswa yon fiti ki pre)."],
+        ["« Mari ap kwit manje. » Kilè aksyon an ap fèt?", ["Li te fini lontan", "Li ap fèt kounye a", "Li p ap janm fèt", "Li te fèt anvan yon lòt aksyon"], 1, "Ap montre yon aksyon k ap fèt (oswa yon fiti ki pre)."],
         ["Ki mak ki eksprime kondisyon?", ["ta", "fin", "sot", "pral"], 0, "Ta sèvi pou kondisyon ak swè: « Mwen ta renmen… »"],
         ["« M ___ dòmi lè telefòn nan sonnen. »", ["pral", "va", "t ap", "fin"], 2, "Yon aksyon ki t ap fèt nan pase a lè yon lòt bagay rive: te + ap = t ap."],
         ["« Pòl manje. » Sa sa vle di?", ["Pòl ap manje kounye a", "Pòl pral manje", "Pòl ta manje", "Pòl fin manje (aksyon an pase)"], 3, "Yon vèb aksyon san mak gen sans pase."],
@@ -217,7 +218,7 @@ Mo « men » nan dènye fraz la montre sa otè a vle souliye.</div>
 <div class="ex"><b>Egzanp 2 — enferans</b><br>
 « Lè Jan antre nan klas la, tout kanmarad li kanpe, yo bat bravo. Sou tablo a, pwofesè a te ekri: Bravo, premye nan konkou a! »<br>
 Enferans: <i>Jan genyen yon konkou.</i> Endis: tout moun bat bravo pou li, epi tablo a ekri « premye nan konkou a » lè l antre.</div>
-<div class="try"><b>Pa ou kounye a.</b> « Ti Pòl gade syèl la ki te vin nwa. Van an t ap soufle fò. Li rele sè l: Vit, vit, ranmase rad yo sou lign nan! »<br>
+<div class="try"><b>Pa ou kounye a.</b> « Ti Pòl gade syèl la ki te vin nwa. Van an t ap soufle fò. Li rele sè l: Vit, vit, ranmase rad yo sou kòd la! »<br>
 1. Ki enferans ou ka fè? 2. Ki endis ki pwouve l?
 <details><summary>Repons</summary>1. Lapli pral tonbe talè. 2. Syèl la vin nwa, van an ap soufle fò, epi Pòl prese pou yo ranmase rad yo anvan yo mouye.</details></div>
 <div class="tip"><b>Atansyon:</b> yon enferans pa yon envansyon. Si ou pa ka montre yon mo oswa yon fraz nan tèks la ki soutni lide ou, se yon devinèt, se pa yon enferans.</div>`,
@@ -258,7 +259,7 @@ Enferans: <i>Jan genyen yon konkou.</i> Endis: tout moun bat bravo pou li, epi t
 <p>Ti konsèy: ranplase yon lis pa yon mo jeneral. « Mango, zaboka, zoranj ak bannann » vin « fwi ».</p>
 <div class="ex"><b>Egzanp 1</b><br>
 Tèks (apeprè 55 mo): « Dlo pwòp enpòtan anpil pou sante nou. Lè nou bwè dlo sal, nou ka trape maladi tankou dyare ak tifoyid. Timoun piti yo se yo ki pi fragil. Poutèt sa, li bon pou nou bouyi dlo a, oswa pou nou mete klowòks ladan l, anvan nou bwè l. Konsa, n ap pwoteje tout fanmi an. »<br>
-Rezime (21 mo): <i>Dlo sal bay maladi grav, sitou pou timoun piti. Se poutèt sa, fòk nou trete dlo a anvan nou bwè l.</i></div>
+Rezime (20 mo): <i>Dlo sal bay maladi, sitou pou timoun piti. Se poutèt sa, fòk nou trete dlo a anvan nou bwè l.</i></div>
 <div class="ex"><b>Egzanp 2 — sa ou pa dwe fè</b><br>
 <i>« Otè a di dlo pwòp enpòtan. Mwen dakò ak li paske kouzen m te malad ane pase. »</i><br>
 De erè: « otè a di » (nou chanje pwen de vi a) ak yon opinyon pèsonèl ak yon souvni ki pa nan tèks la.</div>
@@ -344,7 +345,7 @@ De erè: « otè a di » (nou chanje pwen de vi a) ak yon opinyon pèsonèl ak y
 <tr><td>Sak vid pa kanpe.</td><td>Yon moun ki grangou pa ka travay byen.</td></tr>
 <tr><td>Bèl dan pa di zanmi.</td><td>Se pa paske yon moun ap souri avè w ki fè l se zanmi w.</td></tr>
 <tr><td>Pale franse pa di lespri.</td><td>Pale yon lang ki gen prestij pa vle di ou entelijan.</td></tr>
-<tr><td>Chak jou pa Dimanch.</td><td>Bon moman yo pa dire tout tan.</td></tr>
+<tr><td>Chak jou pa dimanch.</td><td>Bon moman yo pa dire tout tan.</td></tr>
 </table>
 <div class="ex"><b>Egzanp 1 — konparezon oswa metafò?</b><br>
 « Je l klere <b>tankou</b> zetwal. » → konparezon (gen « tankou »).<br>

@@ -46,7 +46,7 @@ DATA.docs_K1 = {
         "Exceções: mulheres brancas naturalizadas e seus filhos, alemães e poloneses naturalizados (art. 13)",
         "Todos os haitianos serão conhecidos pelo nome genérico de “negros” (art. 14)",
         "Dessalines imperador vitalício, que escolhe seu sucessor (art. 20-26)",
-        "Seis divisões militares (art. 15); nenhuma religião dominante e liberdade de culto (art. 50-51); divórcio permitido nos casos previstos em lei"
+        "Seis divisões militares (art. 15); nenhuma religião dominante e liberdade de culto (art. 50-51); divórcio permitido nos casos previstos em lei (disposições gerais, art. 15)"
       ],
       people: ["dessalines", "christophe", "petion", "geffrard_n", "clervaux"],
       links: [
@@ -114,9 +114,9 @@ DATA.docs_K1 = {
       summary: `<p>Em 28 de março de 1811 o Conselho de Estado do Norte aprovou uma lei constitucional que transformou o Estado do Haiti em um reino hereditário. Henri Christophe tornou-se o rei Henri I e sua esposa, Marie-Louise Coidavid, rainha; foram coroados em Cap-Henry (Cabo Haitiano) em 2 de junho de 1811.</p><p>A coroa passa aos descendentes legítimos do sexo masculino do rei, por ordem de nascimento; as mulheres são excluídas do trono. Os parentes do rei tornam-se príncipes e princesas, e um édito real de abril de 1811 criou uma nobreza hereditária de príncipes, duques, condes, barões e cavaleiros. O rei governa com um Grande Conselho de nobres e quatro ministros que respondem somente a ele, e pode declarar guerra e celebrar tratados.</p><p>O reino construiu a Cidadela Laferrière e o palácio de Sans-Souci e publicou o <em>Código Henry</em>. Terminou com o suicídio do rei em 8 de outubro de 1820; o Norte juntou-se então à república sob o presidente Boyer.</p>`,
       key: [
         "Henri Christophe proclamado rei com o nome de Henri (art. 1)",
-        "Coroa hereditária na linha masculina por primogenitura; mulheres excluídas",
+        "Coroa hereditária na linha masculina por primogenitura; mulheres excluídas (art. 1)",
         "A esposa do rei é rainha (art. 7); os membros da família real são príncipes (art. 8)",
-        "Regência se o rei tiver menos de 15 anos",
+        "Regência se o rei tiver menos de 15 anos (art. 13)",
         "Grande Conselho de príncipes, duques e condes nomeados pelo rei (art. 21); quatro ministros responsáveis perante o rei (art. 28-30)"
       ],
       people: ["christophe", "coidavid"],
@@ -134,7 +134,7 @@ DATA.docs_K1 = {
       year: 1816,
       by: "Assembleia de revisão em Grand-Goâve, sob o presidente Alexandre Pétion",
       status: "repealed",
-      summary: `<p>Dez anos depois da constituição de 1806, Pétion a fez revisar por uma assembleia reunida em Grand-Goâve. O novo texto, assinado em 2 de junho de 1816, fez do presidente da república um presidente vitalício, que podia nomear seu sucessor em uma carta lacrada entregue ao Senado.</p><p>Criou um Legislativo de duas câmaras: uma Câmara dos Representantes das Comunas eleita por cinco anos e um Senado de 24 membros eleitos por nove anos por essa câmara, a partir de listas propostas pelo presidente. Só o presidente podia propor leis, exceto em matéria de impostos. O artigo 38 repete a proibição de os brancos entrarem como senhores ou proprietários, e o artigo 44 torna haitiano, após um ano de residência, todo africano ou indígena e seus descendentes: um convite aberto a quem fugia da escravidão.</p><p>Jean-Pierre Boyer sucedeu a Pétion em 1818 sob este texto e o estendeu à ilha inteira a partir de 1820-1822. Vigorou até a queda de Boyer em 1843 e foi restabelecido em 1846.</p>`,
+      summary: `<p>Dez anos depois da constituição de 1806, Pétion a fez revisar por uma assembleia reunida em Grand-Goâve. O novo texto, assinado em 2 de junho de 1816, fez do presidente da república um presidente vitalício, que podia nomear seu sucessor em uma carta lacrada entregue ao Senado.</p><p>Criou um Legislativo de duas câmaras: uma Câmara dos Representantes das Comunas eleita por cinco anos e um Senado de 24 membros eleitos por nove anos por essa câmara, a partir de listas propostas pelo presidente. Só o presidente podia propor leis, exceto em matéria de impostos. O artigo 38 repete a proibição de os brancos entrarem como senhores ou proprietários, e o artigo 44 torna haitiano, após um ano de residência, todo africano ou indígena e seus descendentes: um convite aberto a quem fugia da escravidão.</p><p>Jean-Pierre Boyer sucedeu a Pétion em 1818 sob este texto e o estendeu à ilha inteira a partir de 1820-1822. Vigorou até a queda de Boyer em 1843 e serviu de modelo à constituição de 1846.</p>`,
       key: [
         "Presidente do Haiti vitalício (art. 142)",
         "O presidente nomeia seu sucessor em carta lacrada dirigida ao Senado (art. 164-166)",
@@ -159,7 +159,7 @@ DATA.docs_K1 = {
       year: 1843,
       by: "Assembleia Constituinte após a revolução de 1843 contra Boyer, sob Charles Rivière-Hérard",
       status: "repealed",
-      summary: `<p>Em 1843 o movimento reformista de “Praslin” derrubou o presidente Boyer após 25 anos no poder. Uma Assembleia Constituinte redigiu então uma das constituições mais liberais do século, adotada em 30 de dezembro de 1843, enquanto Charles Rivière-Hérard dirigia o país.</p><p>O texto acaba com a presidência vitalícia: o presidente é eleito por quatro anos e não pode ser reeleito antes de passados quatro anos. Fortalece o Legislativo (uma Câmara das Comunas e um Senado de 36 membros), exige que os ministros referendem os atos do presidente, submete o orçamento a votação anual e cria um Tribunal de Contas. As comunas elegem seus próprios prefeitos e conselhos, e um júri julga os casos criminais, políticos e de imprensa. A liberdade e a propriedade recebem garantias mais fortes, embora o artigo 8 continue impedindo os brancos de obter a nacionalidade haitiana e de possuir terras.</p><p>A reforma fracassou na prática: a parte oriental da ilha proclamou a República Dominicana em fevereiro de 1844, e Hérard foi derrubado no mesmo ano. A constituição de 1843 foi deixada de lado e, em 1846, o presidente Riché voltou ao modelo de 1816.</p>`,
+      summary: `<p>Em 1843 o movimento reformista de “Praslin” derrubou o presidente Boyer após 25 anos no poder. Uma Assembleia Constituinte redigiu então uma das constituições mais liberais do século, adotada em 30 de dezembro de 1843, enquanto Charles Rivière-Hérard dirigia o país.</p><p>O texto acaba com a presidência vitalícia: o presidente é eleito por quatro anos e não pode ser reeleito antes de passados quatro anos. Fortalece o Legislativo (uma Câmara das Comunas e um Senado de 36 membros), exige que os ministros referendem os atos do presidente, submete o orçamento a votação anual e prevê uma Câmara de Contas (art. 181-182). As comunas elegem seus próprios prefeitos e conselhos, e um júri julga os casos criminais, políticos e de imprensa. A liberdade e a propriedade recebem garantias mais fortes, embora o artigo 8 continue impedindo os brancos de obter a nacionalidade haitiana e de possuir terras.</p><p>A reforma fracassou na prática: a parte oriental da ilha proclamou a República Dominicana em fevereiro de 1844, e Hérard foi derrubado no mesmo ano. A constituição de 1843 foi deixada de lado e, em 1846, o presidente Riché voltou ao modelo de 1816.</p>`,
       key: [
         "Presidente eleito por quatro anos; reeleição só após um intervalo de quatro anos (art. 104-107)",
         "Duas câmaras: Câmara das Comunas (mandatos de três anos) e um Senado de 36 (art. 56-63)",
@@ -186,9 +186,9 @@ DATA.docs_K1 = {
       key: [
         "Presidente do Haiti vitalício (art. 117)",
         "Presidente eleito somente pelo Senado, em votação secreta e por maioria de dois terços (art. 105)",
-        "Senado de 36 membros por nove anos, escolhidos pela Câmara a partir de listas propostas pelo presidente",
-        "O presidente pode dissolver a Câmara dos Representantes, com novas eleições em até três meses",
-        "Os ministros referendam os atos do presidente"
+        "Senado de 36 membros por nove anos, escolhidos pela Câmara a partir de listas propostas pelo presidente (art. 63-65)",
+        "O presidente pode dissolver a Câmara dos Representantes, com novas eleições em até três meses (art. 81)",
+        "Os ministros referendam os atos do presidente (art. 130)"
       ],
       people: ["soulouque"],
       links: [
@@ -204,12 +204,12 @@ DATA.docs_K1 = {
       year: 1849,
       by: "Senado e Câmara dos Representantes, para o imperador Faustino I (Faustin Soulouque)",
       status: "repealed",
-      summary: `<p>Faustin Soulouque, presidente desde 1847, fez-se proclamar imperador em 26 de agosto de 1849. O Legislativo adaptou então a constituição de 1846 em um texto imperial, promulgado em 20 de setembro de 1849.</p><p>O poder executivo pertence a um imperador; Faustin Soulouque é proclamado com o nome de Faustino I. A dignidade imperial é hereditária em sua linha masculina direta, as mulheres e seus descendentes são excluídos, e o imperador pode adotar ou nomear um sucessor em ato lacrado. Pode criar títulos de nobreza e ordens; as primeiras cartas de nobreza foram expedidas em 1850, criando duques, condes e barões. O poder legislativo é dividido entre o imperador, uma Câmara dos Representantes eleita por cinco anos e um Senado de 30 a 36 membros nomeados pelo imperador, que também pode dissolver a Câmara.</p><p>O Segundo Império terminou quando o general Fabre Geffrard derrubou Soulouque em janeiro de 1859. A república foi restaurada e a constituição de 1846 restabelecida, sendo depois revisada em 1860.</p>`,
+      summary: `<p>Faustin Soulouque, presidente desde 1847, fez-se proclamar imperador em 26 de agosto de 1849. O Legislativo adaptou então a constituição de 1846 em um texto imperial, promulgado em 20 de setembro de 1849.</p><p>O poder executivo pertence a um imperador; Faustin Soulouque é proclamado com o nome de Faustino I. A dignidade imperial é hereditária em sua linha masculina direta, as mulheres e seus descendentes são excluídos, e o imperador pode adotar os filhos de seus sobrinhos ou, na falta de herdeiro homem, nomear um sucessor em ato secreto guardado num cofre. Pode criar títulos de nobreza e ordens; as primeiras cartas de nobreza foram expedidas em 1850, criando duques, condes e barões. O poder legislativo é dividido entre o imperador, uma Câmara dos Representantes eleita por cinco anos e um Senado de 30 a 36 membros nomeados pelo imperador, que também pode dissolver a Câmara.</p><p>O Segundo Império terminou quando o general Fabre Geffrard derrubou Soulouque em janeiro de 1859. A república foi restaurada e a constituição de 1846 restabelecida, sendo depois revisada em 1860.</p>`,
       key: [
         "O poder executivo é exercido por um imperador (art. 46)",
         "Faustin Soulouque proclamado imperador como Faustino I (art. 110)",
         "Dignidade imperial hereditária na linha masculina direta; mulheres excluídas (art. 108)",
-        "O imperador pode adotar ou nomear um sucessor em ato lacrado (art. 111-112)",
+        "O imperador pode adotar os filhos de seus sobrinhos (art. 111) ou, sem herdeiro homem, nomear um sucessor em ato secreto guardado num cofre (art. 112)",
         "O imperador cria títulos de nobreza e ordens (art. 122)",
         "Senadores nomeados pelo imperador (art. 62-63)"
       ],
@@ -234,7 +234,7 @@ DATA.docs_K1 = {
         "Pena de morte abolida para crimes políticos (art. 23)",
         "Poder legislativo em uma Câmara das Comunas e um Senado (art. 44)",
         "Leis de orçamento e de impostos votadas primeiro pela Câmara das Comunas (art. 82)",
-        "Deputados eleitos por três anos, senadores por seis, Senado renovado por terços"
+        "Deputados eleitos por três anos, senadores por seis, Senado renovado por terços (art. 54, 58, 62)"
       ],
       people: ["salnave", "geffrard_f"],
       links: [

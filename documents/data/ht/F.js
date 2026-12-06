@@ -25,23 +25,17 @@ DATA.docs_F = {
    "year": 1685,
    "by": "Wa Lwi XIV; minis Lamarin nan te ekri l anba Colbert ak pitit li Seignelay",
    "status": "historical",
-   "summary": "<p>Edi mas 1685 la, yo rele Kòd Nwa pita, se te lwa prensipal monachi fransè a sou esklavaj nan koloni l yo nan Karayib la. Yo te prepare l anba Colbert ak pitit li Seignelay, apati rapò administratè koloni yo. Okòmansman li te vize Matinik, Gwadloup ak Sen Kristòf. Yo te anrejistre l nan Sendomeng an 1687.</p><p>60 atik li yo te fè Afriken yo te mete nan esklavaj tounen byen moun ka vann, kite pou eritaj oswa sezi. Li te fòse batèm katolik, li te entèdi lòt relijyon (premye atik la te mete Jwif yo deyò nan zile yo), li te defann esklav pote zam oswa fè rasanbleman, e li te bay pinisyon ki te di anpil pou moun ki sove, jouk koupe manm ak lanmò. Li te gen kèk obligasyon pou mèt yo tou (manje, rad, repo dimanch), men yo pa t konn respekte yo.</p><p>Yo te revize tèks la (pou Lwizyàn an 1724). Li pèdi fòs li ak abolisyon 1793-1794 nan Sendomeng ak abolisyon 1848 nan lòt koloni yo, men yo pa t janm aboli l fòmèlman. Nan mwa me 2026, Asanble nasyonal Lafrans te vote yon pwopozisyon lwa pou aboli l klè; fòk nou verifye sa Sena a te fè apre.</p>",
+   "summary": "<p>Edi mas 1685 la, yo rele Kòd Nwa pita, se te lwa prensipal monachi fransè a sou esklavaj nan koloni l yo nan Karayib la. Yo te prepare l anba Colbert ak pitit li Seignelay, apati rapò administratè koloni yo. Okòmansman li te vize Matinik, Gwadloup ak Sen Kristòf. Yo te anrejistre l nan Sendomeng an 1687.</p><p>60 atik li yo te fè Afriken yo te mete nan esklavaj tounen byen moun ka vann, kite pou eritaj oswa sezi. Li te fòse batèm katolik, li te entèdi lòt relijyon (premye atik la te mete Jwif yo deyò nan zile yo), li te defann esklav pote zam oswa fè rasanbleman, e li te bay pinisyon ki te di anpil pou moun ki sove, jouk koupe manm ak lanmò. Li te gen kèk obligasyon pou mèt yo tou (manje, rad, repo dimanch), men yo pa t konn respekte yo.</p><p>Yo te revize tèks la (pou Lwizyàn an 1724). Li pèdi fòs li ak abolisyon 1793-1794 nan Sendomeng ak abolisyon 1848 nan lòt koloni yo, men yo pa t janm aboli l fòmèlman. Nan mwa me 2026, Asanble nasyonal Lafrans te vote yon pwopozisyon lwa pou aboli l klè; nan fen 2026, Sena a poko vote sou li.</p>",
    "key": [
     "60 atik; anrejistre nan Sendomeng an 1687",
     "Esklav yo konsidere tankou byen moun ka deplase (atik 44)",
     "Batèm katolik obligatwa; Jwif yo mete deyò nan zile yo (atik 1-2)",
     "Entèdiksyon zam ak rasanbleman; pinisyon di kont mawonaj (atik 38)",
     "Règ sou afranchisman ak estati moun ki afranchi (atik 55-59)",
-    "Yo pa t janm aboli l fòmèlman; Asanble nasyonal Lafrans vote yon pwopozisyon pou aboli l 28 me 2026"
+    "Yo pa t janm aboli l fòmèlman; Asanble nasyonal Lafrans vote yon pwopozisyon pou aboli l 28 me 2026; Sena a poko vote"
    ],
    "people": [],
    "links": [
-    {
-     "label": "Tèks konplè, edisyon 1685 (fransè) - Wikisource",
-     "url": "https://fr.wikisource.org/wiki/Code_noir/1685",
-     "kind": "text",
-     "lang": "fr"
-    },
     {
      "label": "Tradiksyon an angle - US National Park Service",
      "url": "https://www.nps.gov/articles/000/transcription-of-the-code-noir-the-black-code.htm",
@@ -245,12 +239,6 @@ DATA.docs_F = {
    ],
    "links": [
     {
-     "label": "Tèks konplè (fransè) - Wikisource",
-     "url": "https://fr.wikisource.org/wiki/Acte_de_l%27Ind%C3%A9pendance_de_la_R%C3%A9publique_d%27Ha%C3%AFti",
-     "kind": "text",
-     "lang": "fr"
-    },
-    {
      "label": "Tèks konplè ak pwoklamasyon ak siyati (fransè) - Digithèque MJP",
      "url": "https://mjp.univ-perp.fr/constit/ht1804.htm",
      "kind": "text",
@@ -384,13 +372,13 @@ DATA.docs_F = {
    "year": 1838,
    "by": "Reprezantan wa Lwi-Filip (Las Cases ak kapitèn Baudin) ak reprezantan prezidan Boyer",
    "status": "historical",
-   "summary": "<p>Nan ane 1830 yo, Ayiti te peye sèlman yon pati nan dedomajman 1825 la, e li te gen pwoblèm pou l remèt prè Pari a. Fason odonans lan te di li \"bay\" endepandans lan te rete yon blese tou. Anba wa Lwi-Filip, Lafrans voye yon nouvo misyon, e yo siyen de akò Pòtoprens 12 fevriye 1838.</p><p>Yon trete politik lapè ak amitye rekonèt Ayiti kòm yon Leta lib e endepandan, san kondisyon 1825 yo. Yon trete finansye bese tout dedomajman an soti 150 rive 90 milyon fran; kòm yo te deja peye anviwon 30 milyon, 60 milyon ki rete yo te dwe peye an vèsman sou anviwon trantan.</p><p>Trete yo bay Ayiti rekonesans diplomatik konplè ansyen pisans kolonyal la e yo fè chay la vin pi lejè, men peman yo ak prè ki mache ak yo te peze sou finans piblik la pandan plizyè deseni; vèsman yo fini nan ane 1880 yo. Sous yo pa toujou dakò sou detay chif yo, e dèt sa a rete yon gwo sijè deba istorik ak politik.</p>",
+   "summary": "<p>Nan ane 1830 yo, Ayiti te peye sèlman yon pati nan dedomajman 1825 la, e li te gen pwoblèm pou l remèt prè Pari a. Fason odonans lan te di li \"bay\" endepandans lan te rete yon blese tou. Anba wa Lwi-Filip, Lafrans voye yon nouvo misyon, e yo siyen de akò Pòtoprens 12 fevriye 1838.</p><p>Yon trete politik lapè ak amitye rekonèt Ayiti kòm yon Leta lib e endepandan, san kondisyon 1825 yo. Yon trete finansye bese tout dedomajman an soti 150 rive 90 milyon fran; kòm yo te deja peye anviwon 30 milyon, 60 milyon ki rete yo te dwe peye an vèsman sou anviwon trantan.</p><p>Trete yo bay Ayiti rekonesans diplomatik konplè ansyen pisans kolonyal la e yo fè chay la vin pi lejè, men peman yo ak prè ki mache ak yo te peze sou finans piblik la pandan plizyè deseni; yo fin peye dedomajman an ant 1878 ak 1888 dapre sous yo, an pati ak yon nouvo prè yo te fè an 1875. Sous yo pa toujou dakò sou detay chif yo, e dèt sa a rete yon gwo sijè deba istorik ak politik.</p>",
    "key": [
     "De akò: yon trete politik ak yon trete finansye",
     "Rekonesans Ayiti kòm Leta lib e endepandan san kondisyon",
     "Tout dedomajman an bese soti 150 rive 90 milyon fran",
     "Rès la (anviwon 60 milyon) separe sou anviwon trantan",
-    "Vèsman yo fini nan ane 1880 yo; prè yo te peze pi lontan"
+    "Dedomajman an fin peye ant 1878 ak 1888 dapre sous yo; prè yo te peze pi lontan"
    ],
    "people": [
     "boyer"
@@ -418,11 +406,11 @@ DATA.docs_F = {
    "year": 1860,
    "by": "Kadinal Giacomo Antonelli pou Pap Pi IX; reprezantan prezidan Fabre Geffrard (Pierre Faubert ak lòt)",
    "status": "partly in force",
-   "summary": "<p>Apre endepandans, Legliz katolik Ayiti pa t gen yon relasyon regilye ak Wòm: pa t gen anpil prèt, souvan yo pa t gen otorizasyon, e Sen Syèj la pa t rekonèt nouvo Leta a kontwole Legliz la. Prezidan Fabre Geffrard, ki rive o pouvwa an 1859, te fè yon akò ak Wòm tounen yon priyorite.</p><p>Konkòda a, yo siyen Wòm 28 mas 1860, rekonèt katolisis kòm relijyon majorite a, li kreye achidyosèz Pòtoprens ak lòt dyosèz pou vini, e Leta a dwe finanse evèk yo ak seminè yo. Li fikse règ pou chwazi evèk yo, ak yon wòl pou gouvènman ayisyen an, e li mande klèje a fè sèman fidelite bay konstitisyon an. Se konsa Sen Syèj la rekonèt Ayiti diplomatikman.</p><p>Konkòda a fè anpil prèt, frè ak mè fransè ak breton vini, e yo bati yon rezo lekòl katolik ki fòme elit la pandan yon syèk. Li toujou baz relasyon Legliz ak Leta; yo chanje kèk kloz pita, sitou an 1984. Moun ki kritike l montre wòl li nan mete vodou sou kote.</p>",
+   "summary": "<p>Apre endepandans, Legliz katolik Ayiti pa t gen yon relasyon regilye ak Wòm: pa t gen anpil prèt, souvan yo pa t gen otorizasyon, e Sen Syèj la pa t rekonèt nouvo Leta a kontwole Legliz la. Prezidan Fabre Geffrard, ki rive o pouvwa an 1859, te fè yon akò ak Wòm tounen yon priyorite.</p><p>Konkòda a, yo siyen Wòm 28 mas 1860, rekonèt katolisis kòm relijyon majorite a, li kreye achidyosèz Pòtoprens ak lòt dyosèz pou vini, e Leta a dwe finanse achevèche a ak evèche yo. Li fikse règ pou chwazi evèk yo, ak yon wòl pou gouvènman ayisyen an, e li mande klèje a fè sèman fidelite bay konstitisyon an. Se konsa Sen Syèj la rekonèt Ayiti diplomatikman.</p><p>Konkòda a fè anpil prèt, frè ak mè fransè ak breton vini, e yo bati yon rezo lekòl katolik ki fòme elit la pandan yon syèk. Li toujou baz relasyon Legliz ak Leta; yo chanje kèk kloz pita, sitou an 1984. Moun ki kritike l montre wòl li nan mete vodou sou kote.</p>",
    "key": [
     "Katolisis rekonèt kòm relijyon majorite Ayisyen",
     "Kreyasyon achidyosèz Pòtoprens; lòt dyosèz pou vini",
-    "Leta finanse evèk ak seminè",
+    "Leta finanse achevèche ak evèche yo (atik 3)",
     "Règ pou nonmen evèk, ak yon wòl pou gouvènman ayisyen an",
     "Evèk ak klèje fè sèman fidelite bay konstitisyon an",
     "Echanj ratifikasyon nan sis mwa; chanje pita (1984)"
@@ -670,7 +658,7 @@ DATA.docs_F = {
    "year": 2025,
    "by": "Konsèy sekirite Nasyonzini (12 pou; Lachin, Pakistan ak Larisi abstni); Panama ak Etazini te prepare tèks la",
    "status": "in force",
-   "summary": "<p>An 2025, misyon Kenya t ap dirije a te gen mwens pase mil moun, pandan gang yo te kontwole pi fò Pòtoprens e yo t ap gaye nan Atibonit ak nan Sant. Otorite tranzisyon Ayiti yo ak plizyè peyi te mande yon fòs ki pi solid.</p><p>Rezolisyon 2793 la, yo adopte 30 septanm 2025 ak 12 vòt pou e Lachin, Pakistan ak Larisi abstni, otorize Eta manm yo transfòme Misyon miltinasyonal sipò sekirite a an yon Fòs pou kraze gang yo (GSF) ki ka gen jouk 5 550 moun an inifòm, pou douz mwa pou kòmanse. Fòs la ka fè operasyon sib kont gang yo ansanm ak Polis nasyonal la ak Fòs Lame d Ayiti. Rezolisyon an mande Sekretè jeneral la tou pou l mete yon Biwo sipò Nasyonzini an Ayiti (UNSOH) pou lojistik, e respè dwa moun rete obligatwa.</p><p>Deplwaman an te lan: premye sòlda yo, ki soti Tchad, rive an avril 2026. An septanm 2026, Konsèy la pwolonje manda a jouk 31 mas 2027, ak anviwon 1 500 sòlda nan peyi a, byen piti pase kantite yo te otorize a. Moun pa dakò sou efè li sou vyolans gang yo.</p>",
+   "summary": "<p>An 2025, misyon Kenya t ap dirije a te gen sèlman anviwon mil moun, pandan gang yo te kontwole pi fò Pòtoprens e yo t ap gaye nan Atibonit ak nan Sant. Otorite tranzisyon Ayiti yo ak plizyè peyi te mande yon fòs ki pi solid.</p><p>Rezolisyon 2793 la, yo adopte 30 septanm 2025 ak 12 vòt pou e Lachin, Pakistan ak Larisi abstni, otorize Eta manm yo transfòme Misyon miltinasyonal sipò sekirite a an yon Fòs pou kraze gang yo (GSF) ki ka gen jouk 5 550 moun an inifòm, pou douz mwa pou kòmanse. Fòs la ka fè operasyon sib kont gang yo ansanm ak Polis nasyonal la ak Fòs Lame d Ayiti. Rezolisyon an mande Sekretè jeneral la tou pou l mete yon Biwo sipò Nasyonzini an Ayiti (UNSOH) pou lojistik, e respè dwa moun rete obligatwa.</p><p>Deplwaman an te lan: premye sòlda yo rive an avril 2026. An septanm 2026, Konsèy la pwolonje manda a jouk 31 mas 2027, ak anviwon 1 500 sòlda nan peyi a, byen piti pase kantite yo te otorize a. Moun pa dakò sou efè li sou vyolans gang yo.</p>",
    "key": [
     "12 pou, 0 kont, 3 abstansyon (Lachin, Pakistan, Larisi)",
     "Transfòme MSS la an Fòs pou kraze gang yo ak jouk 5 550 moun an inifòm",
@@ -718,12 +706,12 @@ DATA.docs_F = {
    "year": 1803,
    "by": "Jan-Jak Desalin ak ofisye kongrè Lakayè yo; dapre tradisyon, Katrin Flon te koud li",
    "status": "in force",
-   "summary": "<p>18 me 1803, nan fen kongrè Lakayè kote chèf revolisyon an te mete tèt yo ansanm dèyè Desalin, yo te fè yon nouvo drapo. Dapre tradisyon, Desalin te rache blan an nan drapo twa koulè fransè a, e Katrin Flon te koud ble a ak wouj la ansanm; istwa sa a se yon lejann nasyonal, e li difisil pou verifye detay li yo. Drapo a te gen mo \"Liberté ou la Mort\" sou li.</p><p>Drapo a chanje ak rejim yo. Desalin te pran nwa ak wouj nan konstitisyon 1805 la. An 1806, repiblik Petyon an tounen nan ble ak wouj an bann orizontal e li mete zam peyi a sou yon kare blan, pandan Leta Kristòf nan Nò a te gen pwòp drapo pa l. Konstitisyon François Duvalier 1964 la remete nwa ak wouj, ki dire jouk Jean-Claude Duvalier tonbe.</p><p>Yo retabli drapo ble e wouj la an fevriye 1986. Atik 3 konstitisyon 1987 la dekri l: de bann orizontal ki menm gwosè, ble anwo e wouj anba, ak zam peyi a sou yon kare blan nan mitan. 18 me se fèt Drapo ak Inivèsite.</p>",
+   "summary": "<p>18 me 1803, nan fen kongrè Lakayè kote chèf revolisyon an te mete tèt yo ansanm dèyè Desalin, yo te fè yon nouvo drapo. Dapre tradisyon, Desalin te rache blan an nan drapo twa koulè fransè a, e Katrin Flon te koud ble a ak wouj la ansanm; istwa sa a se yon lejann nasyonal, e li difisil pou verifye detay li yo. Dapre kèk istwa, drapo a te gen mo \"Liberté ou la Mort\" sou li.</p><p>Drapo a chanje ak rejim yo. Desalin te pran nwa ak wouj nan konstitisyon 1805 la. An 1806, repiblik Petyon an tounen nan ble ak wouj, kounye a an bann orizontal; zam peyi a sou yon kare blan vin ajoute nan ane ki vin apre yo, pandan Leta Kristòf nan Nò a te gen pwòp drapo pa l. Konstitisyon François Duvalier 1964 la remete nwa ak wouj, ki dire jouk Jean-Claude Duvalier tonbe.</p><p>Yo retabli drapo ble e wouj la an fevriye 1986. Atik 3 konstitisyon 1987 la dekri l: de bann orizontal ki menm gwosè, ble anwo e wouj anba, ak zam peyi a sou yon kare blan nan mitan. 18 me se fèt Drapo ak Inivèsite.</p>",
    "key": [
     "Kreye 18 me 1803 nan kongrè Lakayè",
     "Tradisyon: yo retire blan an nan drapo fransè a; Katrin Flon koud li",
     "Nwa ak wouj anba Desalin (1805) ak anba Duvalier yo (1964-1986)",
-    "Ble ak wouj ak zam peyi a anba Petyon depi 1806",
+    "Bann ble ak wouj orizontal anba Petyon depi 1806; zam peyi a ajoute yon ti tan apre",
     "Konstitisyon 1987, atik 3: ble anwo wouj, zam sou yon kare blan",
     "18 me: fèt Drapo ak Inivèsite"
    ],
@@ -756,7 +744,7 @@ DATA.docs_F = {
    "title": "Im nasyonal: Desalinyèn nan",
    "date": "Ekri an 1903; adopte pou santnè endepandans lan, 1904",
    "year": 1904,
-   "by": "Pawòl Justin Lhérisson; mizik Nicolas Geffrard (1871-1930)",
+   "by": "Pawòl Justin Lhérisson; mizik Nicolas Geffrard",
    "status": "in force",
    "summary": "<p>Pou santnè endepandans lan, gouvènman prezidan Nò Aleksi t ap chèche yon nouvo chante patriyotik. Yo te chwazi pawòl Justin Lhérisson, yon ekriven, jounalis ak avoka Pòtoprens, ak mizik Nicolas Geffrard, yon mizisyen ak konpozitè (pa konfonn li ak jeneral 1804 ki te gen menm non an). Yo bay li non Jan-Jak Desalin; yo te chante Desalinyèn nan pou santnè a 1ye janvye 1904, e li tounen im nasyonal la.</p><p>Im nan gen senk kouplè an fransè, chak ak yon refren sou patri a ak zansèt yo. Li mande Ayisyen fè linyon, travay, renmen fanmi ak lafwa, e sakrifye tèt yo pou nasyon an. Gen yon vèsyon kreyòl moun chante tou. Souvan, yo chante premye ak dènye kouplè a ansanm.</p><p>Pawòl yo nan domèn piblik e li fasil pou jwenn yo; nou pa mete yo la a. Gade lyen ki anba yo pou tèks fransè ak kreyòl la ak patisyon an.</p>",
    "key": [
@@ -874,11 +862,11 @@ DATA.docs_F = {
    "id": "akademi2014",
    "group": "symbols",
    "title": "Lwa ki kreye Akademi Kreyòl Ayisyen",
-   "date": "Pwomilge an 2014 (pibliye nan Le Moniteur 7 avril 2014); akademi an enstale an desanm 2014",
+   "date": "Pwomilge 20 mas 2014; pibliye nan Le Moniteur (nimewo 65) 7 avril 2014; akademi an enstale an desanm 2014",
    "year": 2014,
    "by": "Palman ayisyen (Sena 2012, Chanm depite 2013); pwomilge anba prezidan Michel Martelly",
    "status": "in force",
-   "summary": "<p>Konstitisyon 1987 la fè kreyòl tounen lang ofisyèl ansanm ak fransè (atik 5), e li mande pou gen yon akademi pou fikse lang lan e pèmèt li devlope syantifikman (atik 213). Pandan plis pase vennsenkan, yo pa t kreye akademi an.</p><p>Sena a vote yon pwopozisyon lwa 10 desanm 2012, Chanm depite a vote l 23 avril 2013, epi yo pibliye l nan Le Moniteur 7 avril 2014. Yo prezante l kòm premye lwa ayisyen yo ekri e vote sèlman an kreyòl. Li kreye Akademi Kreyòl Ayisyen, ki chita Pòtoprens, ak 33 a 55 manm ki la pou lavi e ki pa touche. Misyon li gen ladan ankouraje ekri ak pibliye an kreyòl, mete tèminoloji yo an lòd, bay Leta konsèy e rekonèt rechèch. Lwa a mande tou pou fòme fonksyonè yo an kreyòl e pou pibliye lwa yo nan de lang ofisyèl yo.</p><p>Yo enstale akademi an an desanm 2014. Li pran rezolisyon sou òtograf ak fason pou sèvi ak lang lan, kèk ladan yo lengwis yo diskite, e l ap goumen pou plis kreyòl lekòl ak nan administrasyon piblik la.</p>",
+   "summary": "<p>Konstitisyon 1987 la fè kreyòl tounen lang ofisyèl ansanm ak fransè (atik 5), e li mande pou gen yon akademi pou fikse lang lan e pèmèt li devlope syantifikman (atik 213). Pandan plis pase vennsenkan, yo pa t kreye akademi an.</p><p>Sena a vote yon pwopozisyon lwa 10 desanm 2012, Chanm depite a vote l 23 avril 2013; yo pwomilge l 20 mas 2014 epi yo pibliye l nan Le Moniteur 7 avril 2014. Yo prezante l kòm premye lwa ayisyen yo ekri e vote sèlman an kreyòl. Li kreye Akademi Kreyòl Ayisyen, ki chita Pòtoprens, ak 33 a 55 manm ki la pou lavi e ki pa touche. Misyon li gen ladan ankouraje ekri ak pibliye an kreyòl, mete tèminoloji yo an lòd, bay Leta konsèy e rekonèt rechèch. Lwa a mande tou pou fòme fonksyonè yo an kreyòl e pou pibliye lwa yo nan de lang ofisyèl yo.</p><p>Yo enstale akademi an an desanm 2014. Li pran rezolisyon sou òtograf ak fason pou sèvi ak lang lan, kèk ladan yo lengwis yo diskite, e l ap goumen pou plis kreyòl lekòl ak nan administrasyon piblik la.</p>",
    "key": [
     "Aplike atik 213 konstitisyon 1987 la (kreyòl ofisyèl dapre atik 5)",
     "Premye lwa ayisyen yo ekri e vote sèlman an kreyòl",

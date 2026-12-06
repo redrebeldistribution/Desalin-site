@@ -70,7 +70,7 @@ DATA.docs_K1 = {
     "Exceptions: naturalised white women and their children, naturalised Germans and Poles (art. 13)",
     "All Haitians to be known by the generic name of 'blacks' (art. 14)",
     "Dessalines emperor for life, choosing his successor (art. 20-26)",
-    "Six military divisions (art. 15); no dominant religion and freedom of worship (art. 50-51); divorce allowed in cases set by law"
+    "Six military divisions (art. 15); no dominant religion and freedom of worship (art. 50-51); divorce allowed in cases set by law (general provisions, art. 15)"
    ],
    "people": [
     "dessalines",
@@ -204,9 +204,9 @@ DATA.docs_K1 = {
    "summary": "<p>On 28 March 1811 the Council of State of the North passed a constitutional law turning the State of Haiti into a hereditary kingdom. Henri Christophe became King Henri I and his wife Marie-Louise Coidavid became queen; they were crowned at Cap-Henry (Cap-Haïtien) on 2 June 1811.</p><p>The crown passes to the king's legitimate male descendants by order of birth; women are excluded from the throne. The king's relatives become princes and princesses, and a royal edict of April 1811 created a hereditary nobility of princes, dukes, counts, barons and knights. The king governs with a Grand Council of nobles and four ministers who answer to him alone, and he can declare war and make treaties.</p><p>The kingdom built the Citadelle Laferrière and the Sans-Souci palace and published the <em>Code Henry</em>. It ended with the king's suicide on 8 October 1820; the North then joined the republic under President Boyer.</p>",
    "key": [
     "Henri Christophe proclaimed king under the name of Henri (art. 1)",
-    "Crown hereditary in the male line by primogeniture; women excluded",
+    "Crown hereditary in the male line by primogeniture; women excluded (art. 1)",
     "The king's wife is queen (art. 7); members of the royal family are princes (art. 8)",
-    "Regency if the king is under 15",
+    "Regency if the king is under 15 (art. 13)",
     "Grand Council of princes, dukes and counts named by the king (art. 21); four ministers answerable to the king (art. 28-30)"
    ],
    "people": [
@@ -242,7 +242,7 @@ DATA.docs_K1 = {
    "year": 1816,
    "by": "Revision assembly at Grand-Goâve, under President Alexandre Pétion",
    "status": "repealed",
-   "summary": "<p>Ten years after the 1806 constitution, Pétion had it revised by an assembly that met at Grand-Goâve. The new text, signed on 2 June 1816, made the president of the republic a president for life, who could name his successor in a sealed letter given to the Senate.</p><p>It created a two-chamber legislature: a Chamber of Representatives of the Communes elected for five years, and a Senate of 24 members elected for nine years by that chamber from lists proposed by the president. Only the president could propose laws, except on taxes. Article 38 repeats the ban on whites entering as masters or owners, and article 44 makes any African or Indian, or their descendants, a Haitian after one year of residence - an open invitation to people fleeing slavery.</p><p>Jean-Pierre Boyer succeeded Pétion in 1818 under this text and extended it to the whole island after 1820-1822. It lasted until Boyer's fall in 1843 and was revived in 1846.</p>",
+   "summary": "<p>Ten years after the 1806 constitution, Pétion had it revised by an assembly that met at Grand-Goâve. The new text, signed on 2 June 1816, made the president of the republic a president for life, who could name his successor in a sealed letter given to the Senate.</p><p>It created a two-chamber legislature: a Chamber of Representatives of the Communes elected for five years, and a Senate of 24 members elected for nine years by that chamber from lists proposed by the president. Only the president could propose laws, except on taxes. Article 38 repeats the ban on whites entering as masters or owners, and article 44 makes any African or Indian, or their descendants, a Haitian after one year of residence - an open invitation to people fleeing slavery.</p><p>Jean-Pierre Boyer succeeded Pétion in 1818 under this text and extended it to the whole island after 1820-1822. It lasted until Boyer's fall in 1843 and served as the model for the 1846 constitution.</p>",
    "key": [
     "President of Haiti for life (art. 142)",
     "President names his successor in a sealed letter to the Senate (art. 164-166)",
@@ -290,7 +290,7 @@ DATA.docs_K1 = {
    "year": 1843,
    "by": "Constituent Assembly after the 1843 revolution against Boyer, under Charles Rivière-Hérard",
    "status": "repealed",
-   "summary": "<p>In 1843 the 'Praslin' reform movement overthrew President Boyer after 25 years in power. A Constituent Assembly then wrote one of the most liberal constitutions of the century, adopted on 30 December 1843, while Charles Rivière-Hérard led the country.</p><p>The text ends the life presidency: the president is elected for four years and cannot be re-elected until four years have passed. It strengthens the legislature (a Chamber of Communes and a Senate of 36 members), requires ministers to countersign the president's acts, makes the budget subject to an annual vote and creates a Court of Accounts. Communes elect their own mayors and councils, and a jury tries criminal, political and press cases. Freedom and property get stronger guarantees, though article 8 still bars whites from Haitian nationality and from owning land.</p><p>The reform failed in practice: the eastern part of the island proclaimed the Dominican Republic in February 1844, and Hérard was overthrown the same year. The 1843 constitution was set aside, and in 1846 President Riché returned to the 1816 model.</p>",
+   "summary": "<p>In 1843 the 'Praslin' reform movement overthrew President Boyer after 25 years in power. A Constituent Assembly then wrote one of the most liberal constitutions of the century, adopted on 30 December 1843, while Charles Rivière-Hérard led the country.</p><p>The text ends the life presidency: the president is elected for four years and cannot be re-elected until four years have passed. It strengthens the legislature (a Chamber of Communes and a Senate of 36 members), requires ministers to countersign the president's acts, makes the budget subject to an annual vote and provides for a Chamber of Accounts (art. 181-182). Communes elect their own mayors and councils, and a jury tries criminal, political and press cases. Freedom and property get stronger guarantees, though article 8 still bars whites from Haitian nationality and from owning land.</p><p>The reform failed in practice: the eastern part of the island proclaimed the Dominican Republic in February 1844, and Hérard was overthrown the same year. The 1843 constitution was set aside, and in 1846 President Riché returned to the 1816 model.</p>",
    "key": [
     "President elected for four years; re-election only after a four-year interval (art. 104-107)",
     "Two chambers: Chamber of Communes (three-year terms) and a Senate of 36 (art. 56-63)",
@@ -335,9 +335,9 @@ DATA.docs_K1 = {
    "key": [
     "President of Haiti for life (art. 117)",
     "President elected only by the Senate, by secret ballot and two-thirds majority (art. 105)",
-    "Senate of 36 members for nine years, chosen by the Chamber from lists proposed by the president",
-    "President may dissolve the Chamber of Representatives, with new elections within three months",
-    "Ministers countersign the acts of the president"
+    "Senate of 36 members for nine years, chosen by the Chamber from lists proposed by the president (art. 63-65)",
+    "President may dissolve the Chamber of Representatives, with new elections within three months (art. 81)",
+    "Ministers countersign the acts of the president (art. 130)"
    ],
    "people": [
     "soulouque"
@@ -365,12 +365,12 @@ DATA.docs_K1 = {
    "year": 1849,
    "by": "Senate and Chamber of Representatives, for Emperor Faustin I (Faustin Soulouque)",
    "status": "repealed",
-   "summary": "<p>Faustin Soulouque, president since 1847, had himself proclaimed emperor on 26 August 1849. The legislature then adapted the 1846 constitution into an imperial text, promulgated on 20 September 1849.</p><p>Executive power belongs to an emperor; Faustin Soulouque is proclaimed under the name Faustin I. The imperial dignity is hereditary in his direct male line, women and their descendants are excluded, and the emperor may adopt or name a successor in a sealed act. He can create titles of nobility and orders; the first noble letters were issued in 1850, creating dukes, counts and barons. Legislative power is shared between the emperor, a Chamber of Representatives elected for five years and a Senate of 30 to 36 members appointed by the emperor, who can also dissolve the Chamber.</p><p>The Second Empire ended when General Fabre Geffrard overthrew Soulouque in January 1859. The republic was restored and the 1846 constitution brought back, then revised in 1860.</p>",
+   "summary": "<p>Faustin Soulouque, president since 1847, had himself proclaimed emperor on 26 August 1849. The legislature then adapted the 1846 constitution into an imperial text, promulgated on 20 September 1849.</p><p>Executive power belongs to an emperor; Faustin Soulouque is proclaimed under the name Faustin I. The imperial dignity is hereditary in his direct male line, women and their descendants are excluded, and the emperor may adopt his nephews' children or, failing a male heir, name a successor in a secret act kept in a casket. He can create titles of nobility and orders; the first noble letters were issued in 1850, creating dukes, counts and barons. Legislative power is shared between the emperor, a Chamber of Representatives elected for five years and a Senate of 30 to 36 members appointed by the emperor, who can also dissolve the Chamber.</p><p>The Second Empire ended when General Fabre Geffrard overthrew Soulouque in January 1859. The republic was restored and the 1846 constitution brought back, then revised in 1860.</p>",
    "key": [
     "Executive power held by an emperor (art. 46)",
     "Faustin Soulouque proclaimed emperor as Faustin I (art. 110)",
     "Imperial dignity hereditary in the direct male line; women excluded (art. 108)",
-    "Emperor may adopt or name a successor in a sealed act (art. 111-112)",
+    "Emperor may adopt his nephews' children (art. 111) or, with no male heir, name a successor in a secret act kept in a casket (art. 112)",
     "Emperor creates titles of nobility and orders (art. 122)",
     "Senators appointed by the emperor (art. 62-63)"
    ],
@@ -413,7 +413,7 @@ DATA.docs_K1 = {
     "Death penalty abolished for political offences (art. 23)",
     "Legislative power in a Chamber of Communes and a Senate (art. 44)",
     "Budget and tax laws voted first by the Chamber of Communes (art. 82)",
-    "Deputies elected for three years, senators for six, Senate renewed by thirds"
+    "Deputies elected for three years, senators for six, Senate renewed by thirds (art. 54, 58, 62)"
    ],
    "people": [
     "salnave",

@@ -77,7 +77,7 @@ DATA.math = {
 <p>To <b>change the subject</b> of a formula, do the same operation to both sides, step by step, until the chosen letter is alone. Think of "undoing" what was done to that letter, in reverse order.</p>
 <div class="ex"><b>Example 1 (simplify).</b> Simplify (x² − 9)/(x² + 3x).<br>Factorise top and bottom: (x + 3)(x − 3) / [x(x + 3)].<br>Cancel the common factor (x + 3): <b>(x − 3)/x</b>.</div>
 <div class="ex"><b>Example 2 (add).</b> Simplify x/2 + (x + 1)/3.<br>Common denominator 6: 3x/6 + 2(x + 1)/6 = (3x + 2x + 2)/6 = <b>(5x + 2)/6</b>.</div>
-<div class="ex"><b>Example 3 (multiply).</b> Simplify (2a/b) × (b²/4a).<br>Multiply: 2ab²/(4ab). Cancel 2, a and b: <b>b/2</b>.</div>
+<div class="ex"><b>Example 3 (multiply).</b> Simplify (2a/b) × (b²/(4a)).<br>Multiply: 2ab²/(4ab). Cancel 2, a and b: <b>b/2</b>.</div>
 <div class="ex"><b>Example 4 (change the subject).</b> Make t the subject of v = u + at.<br>Subtract u: v − u = at.<br>Divide by a: <b>t = (v − u)/a</b>.</div>
 <div class="ex"><b>Example 5 (temperature).</b> F = 9C/5 + 32. Make C the subject.<br>Subtract 32: F − 32 = 9C/5.<br>Multiply by 5: 5(F − 32) = 9C.<br>Divide by 9: <b>C = 5(F − 32)/9</b>. Check: F = 212 gives C = 5 × 180 ÷ 9 = 100 ✓.</div>
 <div class="try"><b>Your turn.</b><br>(a) Make h the subject of A = ½bh. Multiply both sides by 2: 2A = ___. Divide by b: h = ___.<br>(b) Simplify (4x + 8)/(x + 2). Factorise the top: 4(___). Cancel: ___.

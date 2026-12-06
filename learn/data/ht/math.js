@@ -77,7 +77,7 @@ DATA.math = {
 <p>Pou <b>izole yon lèt</b> nan yon fòmil, nou fè menm operasyon an toude bò, etap pa etap, jiskaske lèt la rete pou kont li. Nou «defèt» sa yo te fè lèt la, nan lòd envès.</p>
 <div class="ex"><b>Egzanp 1 (senplifye).</b> Senplifye (x² − 9)/(x² + 3x).<br>Nou faktorize anwo ak anba: (x + 3)(x − 3) / [x(x + 3)].<br>Nou elimine faktè komen (x + 3) a: <b>(x − 3)/x</b>.</div>
 <div class="ex"><b>Egzanp 2 (adisyone).</b> Senplifye x/2 + (x + 1)/3.<br>Denominatè komen 6: 3x/6 + 2(x + 1)/6 = (3x + 2x + 2)/6 = <b>(5x + 2)/6</b>.</div>
-<div class="ex"><b>Egzanp 3 (miltipliye).</b> Senplifye (2a/b) × (b²/4a).<br>Nou miltipliye: 2ab²/(4ab). Nou senplifye pa 2, a ak b: <b>b/2</b>.</div>
+<div class="ex"><b>Egzanp 3 (miltipliye).</b> Senplifye (2a/b) × (b²/(4a)).<br>Nou miltipliye: 2ab²/(4ab). Nou senplifye pa 2, a ak b: <b>b/2</b>.</div>
 <div class="ex"><b>Egzanp 4 (izole yon lèt).</b> Izole t nan v = u + at.<br>Nou retire u: v − u = at.<br>Nou divize pa a: <b>t = (v − u)/a</b>.</div>
 <div class="ex"><b>Egzanp 5 (tanperati).</b> F = 9C/5 + 32. Izole C.<br>Nou retire 32: F − 32 = 9C/5.<br>Nou miltipliye pa 5: 5(F − 32) = 9C.<br>Nou divize pa 9: <b>C = 5(F − 32)/9</b>. Verifikasyon: F = 212 bay C = 5 × 180 ÷ 9 = 100 ✓.</div>
 <div class="try"><b>Se tou pa w.</b><br>(a) Izole h nan A = ½bh. Miltipliye toude bò pa 2: 2A = ___. Divize pa b: h = ___.<br>(b) Senplifye (4x + 8)/(x + 2). Faktorize anwo a: 4(___). Senplifye: ___.

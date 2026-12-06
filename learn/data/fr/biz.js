@@ -230,7 +230,7 @@ Total des entrées : 600 + 750 = 1 350 HTG. Total des sorties : 250 + 100 = 350 
         ["Solde d'ouverture 300, entrées 450, sorties 200. Solde de clôture ?", ["950 HTG", "550 HTG", "50 HTG", "650 HTG"], 1, "300 + 450 − 200 = 550 HTG."],
         ["Tu prends 100 HTG à l'entreprise pour un goûter personnel. Comment le noter ?", ["Comme une vente", "Tu ne le notes pas", "Comme un prélèvement du propriétaire", "Comme un achat de fournitures"], 2, "C'est de l'argent qui sort pour le propriétaire, pas un coût de l'entreprise."],
         ["Pourquoi garder les reçus ?", ["Ils prouvent les dépenses et aident à trouver les erreurs", "Ils sont jolis", "La loi les interdit", "Pour augmenter les ventes"], 0, "Les reçus sont la preuve de chaque dépense."],
-        ["Le livre indique 1 500 HTG ; la caisse contient 1 450 HTG. Que fais-tu ?", ["Tu l'ignores", "Tu changes le livre", "Tu cherches les 50 HTG manquants et notes ce qui s'est passé", "Tu ajoutes 50 HTG de ton argent en secret"], 2, "Trouve et note la raison ; ne cache jamais un écart."],
+        ["Le livre indique 1 500 HTG ; la caisse contient 1 450 HTG. Que fais-tu ?", ["Tu l'ignores", "Tu changes le livre à 1 450", "Tu cherches les 50 HTG manquants et notes ce qui s'est passé", "Tu ajoutes 50 HTG de ton argent en secret"], 2, "Trouve et note la raison ; ne cache jamais un écart."],
         ["Quand faut-il noter une opération dans le livre de caisse ?", ["À la fin de l'année", "Seulement pour les gros montants", "Le jour même", "Seulement quand on s'en souvient"], 2, "Chaque mouvement se note le jour même."]
       ],
       explain: "Explique comment fonctionne un livre de caisse et pourquoi mélanger argent personnel et argent de l'entreprise empêche de connaître son bénéfice."

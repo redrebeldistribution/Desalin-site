@@ -76,7 +76,7 @@ Pattern: as the ramp height increases, the distance increases. Doubling the heig
 <li>During a change of state the temperature stays constant: the energy is used to overcome the attraction between particles.</li>
 </ul>
 <div class="ex"><b>Example 1: Drying clothes in Port-au-Prince</b><br>Wet clothes on a line dry even though the water never reaches 100 °C. This is evaporation: the fastest water particles at the surface escape into the air. Clothes dry faster on a hot, sunny, windy day: heat gives particles more energy, and wind carries away the water vapour so more particles can escape.</div>
-<div class="ex"><b>Example 2: Propane in a cylinder</b><br>Propane is a gas at room temperature, but in a cylinder it is kept under high pressure, which pushes the particles close together so most of it is a liquid. When you open the valve, the pressure drops and the liquid boils into gas that goes to the stove. Because gases are easy to compress, a lot of propane fits into a small cylinder.</div>
+<div class="ex"><b>Example 2: Propane in a cylinder</b><br>Propane is a gas at room temperature, but in a cylinder it is kept under high pressure, which pushes the particles close together so most of it is a liquid. When you open the valve, the pressure drops and the liquid boils into gas that goes to the stove. Because liquid propane takes up about 270 times less space than the same mass of propane gas, a lot of propane fits into a small cylinder.</div>
 <h4>Diffusion</h4>
 <p><b>Diffusion</b> is the spreading of particles from a region of higher concentration to a region of lower concentration, caused by their random movement. The smell of fried plantain reaches the next room by diffusion. Diffusion is faster in gases than in liquids, and faster at higher temperature.</p>
 <h4>Expansion</h4>
@@ -375,7 +375,7 @@ Pattern: as the ramp height increases, the distance increases. Doubling the heig
 <h4>Sound</h4>
 <p>Sound is made by <b>vibrations</b>. The vibrating object pushes the air particles, which pass the vibration on as a wave. Sound needs a medium (solid, liquid or gas); it <b>cannot</b> travel through a vacuum. It travels at about 340 m/s in air, faster in water (about 1 500 m/s) and faster still in solids.</p>
 <table><tr><th>Property</th><th>Depends on</th><th>Example</th></tr>
-<tr><td>Pitch (high or low)</td><td><b>Frequency</b>: number of vibrations per second, in hertz (Hz)</td><td>A short, tight drum skin or a thin guitar string gives a high pitch</td></tr>
+<tr><td>Pitch (high or low)</td><td><b>Frequency</b>: number of vibrations per second, in hertz (Hz)</td><td>A small, tight drum skin or a thin guitar string gives a high pitch</td></tr>
 <tr><td>Loudness</td><td><b>Amplitude</b>: size of the vibration</td><td>Hitting a drum harder makes a louder sound</td></tr></table>
 <p>Humans hear roughly 20 Hz to 20 000 Hz. Sound above 20 000 Hz is <b>ultrasound</b> (used in medical scans). An <b>echo</b> is reflected sound.</p>
 <div class="ex"><b>Example 2: Lightning and thunder</b><br>During a storm you see the lightning before you hear the thunder, because light is much faster than sound. If the thunder comes 3 seconds later, the storm is about 340 × 3 = 1 020 m, roughly 1 km, away.</div>

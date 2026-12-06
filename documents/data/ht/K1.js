@@ -70,7 +70,7 @@ DATA.docs_K1 = {
     "Eksepsyon : fanm blan natiralize ak pitit yo, Alman ak Polonè natiralize (atik 13)",
     "Tout Ayisyen ap rele ak non jenerik Nwa (atik 14)",
     "Desalin anprè pou tout lavi l, li chwazi ranplasan l (atik 20-26)",
-    "Sis divizyon militè (atik 15) ; pa gen relijyon dominan, libète kil (atik 50-51) ; divòs pèmèt nan ka lalwa prevwa"
+    "Sis divizyon militè (atik 15) ; pa gen relijyon dominan, libète kil (atik 50-51) ; divòs pèmèt nan ka lalwa prevwa (dispozisyon jeneral, atik 15)"
    ],
    "people": [
     "dessalines",
@@ -204,9 +204,9 @@ DATA.docs_K1 = {
    "summary": "<p>28 mas 1811, Konsèy Deta Nò a vote yon lwa konstitisyonèl ki fè Leta d Ayiti vin yon wayòm eritye. Anri Kristòf vin wa Anri Iye, e madanm li Mari-Lwiz Kowadavid vin larenn ; yo kouwonnen yo Okap-Anri (Okap) 2 jen 1811.</p><p>Kouwòn nan pase bay pitit gason lejitim wa a youn apre lòt dapre lòd nesans ; fanm pa ka monte sou twòn nan. Fanmi wa a vin prens ak prensès, e yon edi avril 1811 kreye yon noblès eritye ak prens, dik, kont, bawon ak chevalye. Wa a gouvène ak yon Gran Konsèy nòb ak kat minis ki reponn devan li sèlman, e se li ki deside lagè ak trete.</p><p>Wayòm nan bati Sitadèl Laferyè ak palè Sansousi e li pibliye <em>Kòd Anri</em> a. Li fini ak swisid wa a 8 oktòb 1820 ; Nò a vin mete ansanm ak repiblik la anba prezidan Bwaye.</p>",
    "key": [
     "Anri Kristòf pwoklame wa d Ayiti ak non Anri (atik 1)",
-    "Kouwòn nan eritye de gason an gason dapre lòd nesans ; fanm pa ladan l",
+    "Kouwòn nan eritye de gason an gason dapre lòd nesans ; fanm pa ladan l (atik 1)",
     "Madanm wa a se larenn (atik 7) ; moun nan fanmi wayal la se prens (atik 8)",
-    "Rejans si wa a poko gen 15 an",
+    "Rejans si wa a poko gen 15 an (atik 13)",
     "Gran Konsèy prens, dik ak kont wa a nonmen (atik 21) ; kat minis ki reponn devan wa a (atik 28-30)"
    ],
    "people": [
@@ -242,7 +242,7 @@ DATA.docs_K1 = {
    "year": 1816,
    "by": "Asanble revizyon ki te reyini Grangwav, anba prezidan Aleksann Petyon",
    "status": "repealed",
-   "summary": "<p>Dizan apre konstitisyon 1806 la, Petyon fè yon asanble ki reyini Grangwav revize l. Nouvo tèks la, yo siyen 2 jen 1816, fè prezidan repiblik la vin prezidan pou tout lavi, ki ka chwazi ranplasan l nan yon lèt sele li bay Sena a.</p><p>Li kreye yon pouvwa lejislatif ak de chanm : yon Chanm reprezantan komin yo eli pou senkan, ak yon Sena 24 manm chanm sa a eli pou nevan sou lis prezidan an pwopoze. Se prezidan an sèl ki ka pwopoze lwa, eksepte sou zafè enpo. Atik 38 repete entèdiksyon pou Blan antre kòm mèt oswa pwopriyetè, e atik 44 fè tout Afriken oswa Endyen, ak desandan yo, vin Ayisyen apre yon ane rezidans - yon envitasyon louvri pou moun k ap kouri kite esklavaj.</p><p>Jan-Pyè Bwaye ranplase Petyon an 1818 anba tèks sa a e li lonje l sou tout zile a apre 1820-1822. Li dire jiskaske Bwaye tonbe an 1843, e yo reprann li an 1846.</p>",
+   "summary": "<p>Dizan apre konstitisyon 1806 la, Petyon fè yon asanble ki reyini Grangwav revize l. Nouvo tèks la, yo siyen 2 jen 1816, fè prezidan repiblik la vin prezidan pou tout lavi, ki ka chwazi ranplasan l nan yon lèt sele li bay Sena a.</p><p>Li kreye yon pouvwa lejislatif ak de chanm : yon Chanm reprezantan komin yo eli pou senkan, ak yon Sena 24 manm chanm sa a eli pou nevan sou lis prezidan an pwopoze. Se prezidan an sèl ki ka pwopoze lwa, eksepte sou zafè enpo. Atik 38 repete entèdiksyon pou Blan antre kòm mèt oswa pwopriyetè, e atik 44 fè tout Afriken oswa Endyen, ak desandan yo, vin Ayisyen apre yon ane rezidans - yon envitasyon louvri pou moun k ap kouri kite esklavaj.</p><p>Jan-Pyè Bwaye ranplase Petyon an 1818 anba tèks sa a e li lonje l sou tout zile a apre 1820-1822. Li dire jiskaske Bwaye tonbe an 1843, e li sèvi modèl pou konstitisyon 1846 la.</p>",
    "key": [
     "Prezidan d Ayiti pou tout lavi (atik 142)",
     "Prezidan an chwazi ranplasan l nan yon lèt sele li bay Sena a (atik 164-166)",
@@ -290,7 +290,7 @@ DATA.docs_K1 = {
    "year": 1843,
    "by": "Asanble konstitiyant ki soti nan revolisyon 1843 kont Bwaye, anba Chal Rivyè Erar",
    "status": "repealed",
-   "summary": "<p>An 1843, mouvman refòm yo rele « Prasli » a ranvèse prezidan Bwaye apre 25 an sou pouvwa a. Yon Asanble konstitiyant ekri youn nan konstitisyon ki pi liberal nan syèk la, yo adopte 30 desanm 1843, pandan Chal Rivyè Erar t ap dirije peyi a.</p><p>Tèks la mete fen ak prezidans pou tout lavi a : yo eli prezidan an pou kat an e li pa ka reeli anvan kat an pase. Li bay pouvwa lejislatif la plis fòs (yon Chanm komin ak yon Sena 36 manm), li egzije pou minis yo kontsiyen zak prezidan an, li mande pou yo vote bidjè a chak ane e li kreye yon Chanm dè kont. Komin yo eli pwòp majistra ak konsèy yo, e yon jiri jije zafè kriminèl, politik ak laprès. Libète ak pwopriyete pi byen pwoteje, men atik 8 toujou entèdi Blan pran nasyonalite ayisyen oswa posede tè.</p><p>Refòm nan pa mache : pati Lès zile a pwoklame Repiblik Dominikèn nan mwa fevriye 1844, e yo ranvèse Erar menm ane a. Yo mete konstitisyon 1843 la sou kote, e an 1846 prezidan Riche retounen nan modèl 1816 la.</p>",
+   "summary": "<p>An 1843, mouvman refòm yo rele « Prasli » a ranvèse prezidan Bwaye apre 25 an sou pouvwa a. Yon Asanble konstitiyant ekri youn nan konstitisyon ki pi liberal nan syèk la, yo adopte 30 desanm 1843, pandan Chal Rivyè Erar t ap dirije peyi a.</p><p>Tèks la mete fen ak prezidans pou tout lavi a : yo eli prezidan an pou kat an e li pa ka reeli anvan kat an pase. Li bay pouvwa lejislatif la plis fòs (yon Chanm komin ak yon Sena 36 manm), li egzije pou minis yo kontsiyen zak prezidan an, li mande pou yo vote bidjè a chak ane e li prevwa yon Chanm dè kont (atik 181-182). Komin yo eli pwòp majistra ak konsèy yo, e yon jiri jije zafè kriminèl, politik ak laprès. Libète ak pwopriyete pi byen pwoteje, men atik 8 toujou entèdi Blan pran nasyonalite ayisyen oswa posede tè.</p><p>Refòm nan pa mache : pati Lès zile a pwoklame Repiblik Dominikèn nan mwa fevriye 1844, e yo ranvèse Erar menm ane a. Yo mete konstitisyon 1843 la sou kote, e an 1846 prezidan Riche retounen nan modèl 1816 la.</p>",
    "key": [
     "Yo eli prezidan an pou kat an ; li ka reeli sèlman apre kat an (atik 104-107)",
     "De chanm : Chanm komin (twazan) ak yon Sena 36 manm (atik 56-63)",
@@ -335,9 +335,9 @@ DATA.docs_K1 = {
    "key": [
     "Prezidan d Ayiti pou tout lavi (atik 117)",
     "Se Sena a sèl ki eli prezidan an, nan vòt sekrè ak majorite de tyè (atik 105)",
-    "Sena 36 manm pou nevan, Chanm nan chwazi yo sou lis prezidan an",
-    "Prezidan an ka fèmen Chanm reprezantan yo, ak nouvo eleksyon nan twa mwa",
-    "Sekretè deta yo kontsiyen zak prezidan an"
+    "Sena 36 manm pou nevan, Chanm nan chwazi yo sou lis prezidan an (atik 63-65)",
+    "Prezidan an ka fèmen Chanm reprezantan yo, ak nouvo eleksyon nan twa mwa (atik 81)",
+    "Sekretè deta yo kontsiyen zak prezidan an (atik 130)"
    ],
    "people": [
     "soulouque"
@@ -365,12 +365,12 @@ DATA.docs_K1 = {
    "year": 1849,
    "by": "Sena ak Chanm reprezantan yo, pou anprè Fosten Iye (Fosten Soulouk)",
    "status": "repealed",
-   "summary": "<p>Fosten Soulouk, ki te prezidan depi 1847, fè yo pwoklame l anprè 26 out 1849. Pouvwa lejislatif la adapte konstitisyon 1846 la pou fè l tounen yon tèks enperyal, yo pibliye 20 septanm 1849.</p><p>Pouvwa egzekitif la nan men yon anprè ; yo pwoklame Fosten Soulouk ak non Fosten Iye. Tit anprè a eritye de gason an gason nan desandans dirèk li, fanm ak desandan yo pa ladan l, e anprè a ka adopte oswa chwazi yon ranplasan nan yon zak sele. Li ka kreye tit noblès ak lòd ; premye lèt noblès yo soti an 1850 (dik, kont, bawon). Pouvwa lejislatif la pataje ant anprè a, yon Chanm reprezantan yo eli pou senkan ak yon Sena 30 a 36 manm anprè a nonmen, e anprè a ka fèmen Chanm nan tou.</p><p>Dezyèm Anpi a fini lè jeneral Fab Jefra ranvèse Soulouk nan mwa janvye 1859. Yo retabli repiblik la e yo remete konstitisyon 1846 la an vigè, epi yo revize l an 1860.</p>",
+   "summary": "<p>Fosten Soulouk, ki te prezidan depi 1847, fè yo pwoklame l anprè 26 out 1849. Pouvwa lejislatif la adapte konstitisyon 1846 la pou fè l tounen yon tèks enperyal, yo pibliye 20 septanm 1849.</p><p>Pouvwa egzekitif la nan men yon anprè ; yo pwoklame Fosten Soulouk ak non Fosten Iye. Tit anprè a eritye de gason an gason nan desandans dirèk li, fanm ak desandan yo pa ladan l, e anprè a ka adopte pitit neve l yo oswa, si l pa gen eritye gason, chwazi yon ranplasan nan yon zak sekrè yo kenbe nan yon ti kès. Li ka kreye tit noblès ak lòd ; premye lèt noblès yo soti an 1850 (dik, kont, bawon). Pouvwa lejislatif la pataje ant anprè a, yon Chanm reprezantan yo eli pou senkan ak yon Sena 30 a 36 manm anprè a nonmen, e anprè a ka fèmen Chanm nan tou.</p><p>Dezyèm Anpi a fini lè jeneral Fab Jefra ranvèse Soulouk nan mwa janvye 1859. Yo retabli repiblik la e yo remete konstitisyon 1846 la an vigè, epi yo revize l an 1860.</p>",
    "key": [
     "Pouvwa egzekitif la nan men yon anprè (atik 46)",
     "Fosten Soulouk pwoklame anprè ak non Fosten Iye (atik 110)",
     "Tit anprè a eritye de gason an gason ; fanm pa ladan l (atik 108)",
-    "Anprè a ka adopte oswa chwazi yon ranplasan nan yon zak sele (atik 111-112)",
+    "Anprè a ka adopte pitit neve l yo (atik 111) oswa, si l pa gen eritye gason, chwazi yon ranplasan nan yon zak sekrè yo kenbe nan yon ti kès (atik 112)",
     "Anprè a kreye tit noblès ak lòd (atik 122)",
     "Se anprè a ki nonmen senatè yo (atik 62-63)"
    ],
@@ -413,7 +413,7 @@ DATA.docs_K1 = {
     "Pèn lanmò aboli pou zafè politik (atik 23)",
     "Pouvwa lejislatif la nan men yon Chanm komin ak yon Sena (atik 44)",
     "Lwa bidjè ak enpo dwe vote nan Chanm komin nan anvan (atik 82)",
-    "Depite eli pou twazan, senatè pou sizan, Sena a renouvle pa tyè"
+    "Depite eli pou twazan, senatè pou sizan, Sena a renouvle pa tyè (atik 54, 58, 62)"
    ],
    "people": [
     "salnave",

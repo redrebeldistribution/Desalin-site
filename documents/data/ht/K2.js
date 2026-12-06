@@ -13,8 +13,8 @@ DATA.docs_K2 = {
         "Etranje ki rete ann Ayiti ak konpayi etranje ka posede byen imobilye (atik 5)",
         "Atik espesyal : tout sa gouvènman Etazini te fè pandan okipasyon militè a ratifye e valab, e pèsonn pa ka jije pou yo te egzekite lòd li yo",
         "Palman de chanm (Chanm Depite ak Sena) ki, lè yo reyini ansanm, eli prezidan an",
-        "Konsèy Deta tranzitwa 21 manm ki egzèse pouvwa lejislatif la jiskaske yo eli palman an",
-        "Manda prezidan an se katran"
+        "Konsèy Deta tranzitwa 21 manm ki egzèse pouvwa lejislatif la jiskaske yo eli palman an (atik D tranzitwa)",
+        "Manda prezidan an se katran (atik 72)"
       ],
       people: ["dartiguenave", "borno"],
       links: [
@@ -29,7 +29,7 @@ DATA.docs_K2 = {
       date: "15 jiyè 1932", year: 1932,
       by: "Asanble nasyonal konstitiyant (prezidan : Denis Saint-Aude), anba prezidan Sténio Vincent",
       status: "repealed",
-      summary: `<p>Asanble nasyonal la te eli Sténio Vincent prezidan an novanm 1930, nan moman Etazini t ap kòmanse prepare fen okipasyon an. Lè yon palman eli te retounen, yon <b>Asanble nasyonal konstitiyant</b> te adopte yon nouvo konstitisyon <b>15 jiyè 1932</b> pou ranplase tèks yo te enpoze an 1918 la.</p><p>Konstitisyon 1932 la te retabli yon kad palmantè ki pi klasik : yon palman de chanm (Chanm Depite ak yon Sena 20 manm), separasyon pouvwa yo, lekòl primè obligatwa, ak franse kòm lang ofisyèl. Yo te eli prezidan an pou <b>sizan</b>, e li pa t ka repostile touswit. Dwa etranje pou posede kay ak tè, ki te antre an 1918, te rete, men yo te limite l : li te fini dezan apre etranje a kite peyi a oswa apre konpayi a fin travay.</p><p>Tèks la te dire twazan sèlman. Apre Marines yo te pati an out 1934, Vincent te jwenn yon nouvo konstitisyon an 1935 ki te ba l yon dezyèm manda ak plis pouvwa. Gen moun ki di yo te remete Konstitisyon 1932 la an vigè pou yon ti tan nan ane 1940 yo, men se tèks 1935 la (yo te revize l an 1939 ak 1944) ki te konte jiska 1946.</p>`,
+      summary: `<p>Asanble nasyonal la te eli Sténio Vincent prezidan an novanm 1930, nan moman Etazini t ap kòmanse prepare fen okipasyon an. Lè yon palman eli te retounen, yon <b>Asanble nasyonal konstitiyant</b> te adopte yon nouvo konstitisyon <b>15 jiyè 1932</b> pou ranplase tèks yo te enpoze an 1918 la.</p><p>Konstitisyon 1932 la te retabli yon kad palmantè ki pi klasik : yon palman de chanm (Chanm Depite ak yon Sena 20 manm), separasyon pouvwa yo, lekòl primè obligatwa, ak franse kòm lang ofisyèl. Yo te eli prezidan an pou <b>sizan</b>, e li pa t ka repostile touswit. Dwa etranje pou posede kay ak tè, ki te antre an 1918, te rete, men yo te limite l : li te fini dezan apre etranje a kite peyi a oswa apre konpayi a fin travay.</p><p>Tèks la te dire twazan sèlman. Apre Marines yo te pati an out 1934, Vincent te jwenn yon nouvo konstitisyon an 1935 ki te ba l yon dezyèm manda ak plis pouvwa. Tèks 1935 la, yo te revize an 1939 ak 1944, te rete an vigè jiska 1946.</p>`,
       key: [
         "Ayiti se yon sèl peyi ki pa ka divize ; twa pouvwa separe (atik 1, 29-30)",
         "Palman de chanm : Chanm Depite ak yon Sena 20 manm (atik 32, 37)",
@@ -49,9 +49,9 @@ DATA.docs_K2 = {
       date: "Ekri 16 me 1935 ; pèp la vote l nan referandòm 2 jen 1935", year: 1935,
       by: "Gouvènman Sténio Vincent ; apwouve pa referandòm",
       status: "repealed",
-      summary: `<p>Apre okipasyon ameriken an te fini an 1934, prezidan <b>Sténio Vincent</b>, ki t ap prezante tèt li kòm « dezyèm liberatè », te sèvi ak popilarite l pou chanje enstitisyon yo an favè l. An 1935, li te mete opozan deyò nan Sena a e li te fè pèp la vote yon nouvo konstitisyon nan yon <b>referandòm 2 jen 1935</b>.</p><p>Tèks la te bay egzekitif la plis fòs. Li te bay Vincent yon <b>nouvo manda senkan</b> apati 15 me 1936, san okenn eleksyon. Prezidan an te nonmen <b>dis nan 21 senatè yo</b> ; Chanm Depite a te chwazi onz lòt yo sou lis, youn ladan yo se egzekitif la ki te pwopoze l. Pou chanje konstitisyon an, se pèp la ki te dwe ratifye, sa ki te pèmèt prezidan an pase pa anwo palman an. Konstitisyon an te bay Legliz katolik yon plas espesyal dapre konkòda a, e li te fè franse lang ofisyèl.</p><p>Anpil istoryen konsidere l kòm yon konstitisyon otoritè. Yo te revize l an 1939, epi anba Élie Lescot an 1944 (pou pwolonje manda prezidan an). Soulèvman popilè janvye 1946 la te bale l, li te fè Lescot tonbe e li te louvri chemen pou Konstitisyon 1946 la.</p>`,
+      summary: `<p>Apre okipasyon ameriken an te fini an 1934, prezidan <b>Sténio Vincent</b>, ki t ap prezante tèt li kòm « dezyèm liberatè », te sèvi ak popilarite l pou chanje enstitisyon yo an favè l. An 1935, li te fè pèp la vote yon nouvo konstitisyon nan yon <b>referandòm 2 jen 1935</b>.</p><p>Tèks la te bay egzekitif la plis fòs. Li te bay Vincent yon <b>nouvo manda senkan</b> apati 15 me 1936, san okenn eleksyon. Prezidan an te nonmen <b>dis nan 21 senatè yo</b> ; Chanm Depite a te chwazi onz lòt yo sou lis, youn ladan yo se egzekitif la ki te pwopoze l. Pou chanje konstitisyon an, se pèp la ki te dwe ratifye, sa ki te pèmèt prezidan an pase pa anwo palman an. Konstitisyon an te bay Legliz katolik yon plas espesyal dapre konkòda a, e li te fè franse lang ofisyèl.</p><p>Anpil istoryen konsidere l kòm yon konstitisyon otoritè. Yo te revize l an 1939, epi anba Élie Lescot an 1944 (pou pwolonje manda prezidan an). Soulèvman popilè janvye 1946 la te bale l, li te fè Lescot tonbe e li te louvri chemen pou Konstitisyon 1946 la.</p>`,
       key: [
-        "Nouvo manda senkan pou Sténio Vincent apati 15 me 1936 (tit tranzitwa)",
+        "Nouvo manda senkan pou Sténio Vincent apati 15 me 1936 (dispozisyon espesyal, tit XIV)",
         "Prezidan an nonmen 10 nan 21 senatè yo (atik 19)",
         "Manda prezidan an se senkan, li ka renouvle yon fwa (atik 34)",
         "Gwo pouvwa pou prezidan an : administrasyon, lame, eta de sejè (atik 35)",
@@ -128,7 +128,7 @@ DATA.docs_K2 = {
       id: "c1964",
       group: "const",
       title: "Konstitisyon 1964 (Duvalier prezidan a vi), amande an 1971",
-      date: "25 me 1964 (referandòm 14 jen 1964) ; amande an janvye 1971", year: 1964,
+      date: "25 me 1964 (referandòm 14 jen 1964) ; amande 14 janvye 1971 (pèp la ratifye l nan referandòm 31 janvye 1971)", year: 1964,
       by: "Chanm lejislatif la ki te chita kòm Asanble nasyonal konstitiyant, pou François Duvalier",
       status: "repealed",
       summary: `<p>An 1964, <b>François Duvalier</b>, ki te sou pouvwa depi 1957, te fè chanm lejislatif inik li a adopte yon nouvo konstitisyon, ki gen dat <b>25 me 1964</b>, epi li te mete l devan yon <b>referandòm 14 jen 1964</b>. Rezilta ofisyèl la te prèske inanim ; an reyalite vòt la pa t ni lib ni sekrè.</p><p>Atik 196 la te pwoklame Duvalier <b>prezidan a vi</b>. Konstitisyon an te kenbe yon sèl <b>Chanm lejislatif</b> 58 depite, e li te chanje koulè nasyonal yo an <b>nwa ak wouj</b> (atik 191), olye drapo ble ak wouj la ; rejim nan te di nwa ak wouj se koulè Desalin. Tèks la te gen yon lis dwa, men yo pa t vo anyen anba diktati Tonton Makout yo.</p><p>An <b>janvye 1971</b>, pandan Duvalier te malad, yo te amande konstitisyon an pou prezidan a vi a ka <b>chwazi moun ki pou ranplase l</b>, epi pèp la ratifye chwa a, e yo te bese laj minimòm pou vin prezidan a 18 an. Duvalier te chwazi pitit gason l, <b>Jean-Claude</b>, yon referandòm 31 janvye 1971 te konfime l ; li te pran pouvwa a lè papa l te mouri an avril 1971. Konstitisyon 1983 la te ranplase tèks 1964 la.</p>`,
@@ -136,8 +136,8 @@ DATA.docs_K2 = {
         "François Duvalier eli prezidan a vi (atik 196-197)",
         "Yon sèl Chanm lejislatif ak 58 depite (atik 49-50)",
         "Koulè nasyonal : nwa ak wouj, kanpe vètikal (atik 191)",
-        "Amandman 1971 : prezidan a vi a ka chwazi yon siksesè, pèp la ratifye l pa vòt",
-        "Amandman 1971 : laj minimòm pou prezidan an se 18 an"
+        "Amandman 1971 : prezidan a vi a ka chwazi yon siksesè, pèp la ratifye l pa vòt (atik 100-102)",
+        "Amandman 1971 : laj minimòm pou prezidan an se 18 an (atik 91)"
       ],
       people: ["duvalier_f", "duvalier_jc"],
       links: [
@@ -177,7 +177,7 @@ DATA.docs_K2 = {
         "Kreyòl ak franse se lang ofisyèl ; kreyòl la mete tout Ayisyen ansanm (atik 5)",
         "Prezidan eli pou senkan, li pa ka repostile touswit, de manda pou pi plis (atik 134-1, 134-3)",
         "Prezidan an chwazi premye minis la, palman an dwe apwouve l (atik 137, 158)",
-        "Lapolis separe ak lame a (tit XI)",
+        "Lapolis separe ak lame a (atik 263)",
         "Konsèy elektoral endepandan ; CEP pwovizwa pou premye eleksyon yo (atik 191, 289)",
         "Gwo chèf divalyeris yo pa ka okipe pòs leta pandan dizan (atik 291)",
         "Pa gen chanjman pa referandòm (atik 284-3)"
@@ -201,13 +201,13 @@ DATA.docs_K2 = {
       date: "Vote 9 me 2011 ; tèks korije a pibliye 19 jen 2012", year: 2011,
       by: "Asanble nasyonal (palman) anba René Préval ; pibliye anba Michel Martelly",
       status: "in force",
-      summary: `<p>Yo ka amande Konstitisyon 1987 la sèlman an de etap : yon lejislati deklare ki atik ki dwe chanje, lejislati apre a vote amandman yo, epi yo antre an vigè sèlman apre pwochen prezidan an fin prete sèman. Anba <b>René Préval</b>, palman an te deklare revizyon an an 2009, e nouvo <b>Asanble nasyonal</b> la te vote amandman yo <b>9 me 2011</b>, jis anvan <b>Michel Martelly</b> te pran pouvwa a.</p><p>Vèsyon yo te pibliye nan <i>Le Moniteur</i> 13 me 2011 la pa t menm ak tèks yo te vote a, sa te fè eskandal. Nouvo prezidan an te retire l, yon ankèt te etabli ki tèks ki te otantik la, epi yo te pibliye amandman korije yo <b>19 jen 2012</b> ; yo te antre an vigè nan demen.</p><p>Gwo chanjman yo : yo leve entèdiksyon <b>doub nasyonalite</b> (men pi gwo pòs yo rete fèmen pou moun ki gen yon lòt nasyonalite) ; yon <b>kota omwen 30 % fanm</b> nan tout nivo lavi piblik ; yon <b>Konsèy konstitisyonèl</b> nèf manm pou jije si lwa yo respekte konstitisyon an ; règ pi klè pou chwazi premye minis la ; e yo konfime yon konsèy elektoral pèmanan. Moun ki kritike yo fè remake Konsèy konstitisyonèl la ak konsèy elektoral pèmanan an poko janm mete sou pye, e pwosedi a li menm te konteste.</p>`,
+      summary: `<p>Yo ka amande Konstitisyon 1987 la sèlman an de etap : yon lejislati deklare ki atik ki dwe chanje, lejislati apre a vote amandman yo, epi yo antre an vigè sèlman apre pwochen prezidan an fin prete sèman. Anba <b>René Préval</b>, palman an te deklare revizyon an an 2009, e nouvo <b>Asanble nasyonal</b> la te vote amandman yo <b>9 me 2011</b>, jis anvan <b>Michel Martelly</b> te pran pouvwa a.</p><p>Vèsyon yo te pibliye nan <i>Le Moniteur</i> 13 me 2011 la pa t menm ak tèks yo te vote a, sa te fè eskandal. Nouvo prezidan an te retire l, yon ankèt te etabli ki tèks ki te otantik la, epi yo te pibliye amandman korije yo <b>19 jen 2012</b> ; yo te antre an vigè nan demen.</p><p>Gwo chanjman yo : yo leve entèdiksyon <b>doub nasyonalite</b> (men pi gwo pòs yo rete fèmen pou moun ki gen yon lòt nasyonalite) ; yon <b>kota omwen 30 % fanm</b> nan tout nivo lavi piblik ; yon <b>Konsèy konstitisyonèl</b> nèf manm pou jije si lwa yo respekte konstitisyon an ; règ pi klè pou chwazi premye minis la ; e yo chanje fason yo chwazi nèf manm Konsèy elektoral pèmanan an. Moun ki kritike yo fè remake Konsèy konstitisyonèl la ak konsèy elektoral pèmanan an poko janm mete sou pye, e pwosedi a li menm te konteste.</p>`,
       key: [
         "Yo leve entèdiksyon doub nasyonalite (yo retire ansyen atik 15 la) ; gwo pòs yo rezève pou moun ki pa gen lòt nasyonalite",
         "Omwen 30 % fanm nan tout nivo lavi nasyonal (atik 17-1) ak nan pati politik (atik 31-1-1)",
         "Konsèy konstitisyonèl nèf manm ki kontwole si lwa yo konfòm ak konstitisyon an (atik 190 bis ak swivan)",
         "Premye minis la soti nan pati ki gen majorite absoli nan palman an, oswa apre konsiltasyon ak prezidan de chanm yo (atik 137)",
-        "Konsèy elektoral pèmanan konfime olye konsèy pwovizwa a"
+        "Konsèy elektoral pèmanan nèf manm : twa egzekitif la chwazi, twa Konsèy siperyè pouvwa jidisyè a chwazi, twa Asanble nasyonal la chwazi (atik 192)"
       ],
       people: ["preval", "martelly"],
       links: [
@@ -222,7 +222,7 @@ DATA.docs_K2 = {
       date: "2020-2026", year: 2021,
       by: "Gouvènman Jovenel Moïse (2020-2021) ; Konsèy prezidansyèl tranzisyon an ak komite pilotaj li (2024-2025) ; gouvènman Alix Didier Fils-Aimé (2026)",
       status: "historical",
-      summary: `<p><b>Pwojè Jovenel Moïse la.</b> Pandan pa t gen palman depi janvye 2020, yon Komite konsiltatif endepandan prezidan Moïse te nonmen te pibliye yon pwojè nouvo konstitisyon nan kòmansman 2021 : <b>yon sèl chanm</b> nan palman an (pa gen Sena), yon <b>vis-prezidan</b> olye yon premye minis, manda senkan, dwa vòt ak plas rezève pou dyaspora a. Yo te fikse yon referandòm pou 27 jen 2021, epi yo te ranvwaye l pou 26 septanm ak 7 novanm 2021. Yon bon pati nan opozisyon an te rejte l : Konstitisyon 1987 la entèdi chanjman pa referandòm. Apre yo te asasinen l 7 jiyè 2021, Ariel Henry te revoke konsèy elektoral la e pwojè a te kanpe.</p><p><b>Pwojè konsèy tranzisyon an.</b> Konsèy prezidansyèl tranzisyon an (KPT, apati avril 2024) te relanse lide a : prezidan konsèy la, Leslie Voltaire, te anonse yon referandòm pou me 2025. Yon komite pilotaj ansyen premye minis Enex Jean-Charles t ap dirije te remèt KPT a yon avanpwojè 21 me 2025. Devan kritik ak ensekirite, KPT a te <b>abandone ofisyèlman</b> nouvo konstitisyon an ak referandòm nan 9 oktòb 2025.</p><p><b>2026.</b> Apre manda KPT a te fini 7 fevriye 2026, Pak nasyonal pou estabilite 21 fevriye 2026 la ak dekrè elektoral 2 jen 2026 la te relanse lide kèk amandman presi pou elektè yo ratifye pandan eleksyon yo. Nan mwa desanm 2026, konsiltasyon yo ap kontinye, okenn tèks poko adopte, e yo ranvwaye eleksyon yo. Konstitisyon 1987 la toujou an vigè.</p>`,
+      summary: `<p><b>Pwojè Jovenel Moïse la.</b> Pandan pa t gen palman depi janvye 2020, yon Komite konsiltatif endepandan prezidan Moïse te nonmen te pibliye yon pwojè nouvo konstitisyon nan kòmansman 2021 : <b>yon sèl chanm</b> nan palman an (pa gen Sena), yon <b>vis-prezidan</b> olye yon premye minis, manda senkan, dwa vòt ak plas rezève pou dyaspora a. Yo te fikse yon referandòm pou 27 jen 2021, epi yo te ranvwaye l pou 26 septanm ak 7 novanm 2021. Yon bon pati nan opozisyon an te rejte l : Konstitisyon 1987 la entèdi chanjman pa referandòm. Apre yo te asasinen l 7 jiyè 2021, Ariel Henry te revoke konsèy elektoral la e pwojè a te kanpe.</p><p><b>Pwojè konsèy tranzisyon an.</b> Konsèy prezidansyèl tranzisyon an (KPT, apati avril 2024) te relanse lide a : prezidan konsèy la, Leslie Voltaire, te anonse yon referandòm pou me 2025. Yon komite pilotaj ansyen premye minis Enex Jean-Charles t ap dirije te remèt KPT a yon avanpwojè 21 me 2025. Kòm ensekirite te bloke pwosesis la, KPT a te <b>abandone ofisyèlman</b> nouvo konstitisyon an ak referandòm nan 9 oktòb 2025, e li te anile dekrè referandòm 24 jen 2025 la.</p><p><b>2026.</b> Apre manda KPT a te fini 7 fevriye 2026, Pak nasyonal pou estabilite 21 fevriye 2026 la ak dekrè elektoral 2 jen 2026 la te relanse lide kèk amandman presi pou elektè yo ratifye pandan eleksyon yo. Nan mwa desanm 2026, konsiltasyon yo ap kontinye, okenn tèks poko adopte, e yo ranvwaye eleksyon yo. Konstitisyon 1987 la toujou an vigè.</p>`,
       key: [
         "Pwojè 2021 : yon sèl chanm nan palman an, vis-prezidan olye premye minis, eleksyon an yon sèl tou, vòt dyaspora ak omwen 5 % plas pou Ayisyen lòt bò dlo",
         "Pwojè 2021 : de manda prezidansyèl pou pi plis ; prezidan ki sou pouvwa a pa ka kandida nan premye eleksyon anba nouvo tèks la",

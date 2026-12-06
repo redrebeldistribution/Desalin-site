@@ -25,23 +25,17 @@ DATA.docs_F = {
    "year": 1685,
    "by": "Le roi Louis XIV ; rédigé par le ministère de la Marine sous Colbert et son fils Seignelay",
    "status": "historical",
-   "summary": "<p>L'édit de mars 1685, appelé plus tard Code noir, est la principale loi de la monarchie française sur l'esclavage dans ses colonies des Antilles. Préparé sous Colbert puis son fils Seignelay à partir de mémoires d'administrateurs coloniaux, il vise d'abord la Martinique, la Guadeloupe et Saint-Christophe. Il est enregistré à Saint-Domingue en 1687.</p><p>Ses 60 articles font des Africains réduits en esclavage des biens meubles que l'on peut vendre, léguer ou saisir. Il impose le baptême catholique, interdit les autres cultes (le premier article chasse les Juifs des îles), défend aux esclaves de porter des armes ou de s'attrouper et punit très durement la fuite, jusqu'à la mutilation et la mort. Il prévoit aussi quelques obligations des maîtres (nourriture, vêtements, repos du dimanche), rarement respectées.</p><p>Le texte est révisé (pour la Louisiane en 1724) et perd son effet avec les abolitions de 1793-1794 à Saint-Domingue et de 1848 dans les autres colonies, mais il n'a jamais été abrogé formellement. En mai 2026, l'Assemblée nationale française a voté une proposition de loi pour l'abroger expressément ; la suite au Sénat reste à vérifier.</p>",
+   "summary": "<p>L'édit de mars 1685, appelé plus tard Code noir, est la principale loi de la monarchie française sur l'esclavage dans ses colonies des Antilles. Préparé sous Colbert puis son fils Seignelay à partir de mémoires d'administrateurs coloniaux, il vise d'abord la Martinique, la Guadeloupe et Saint-Christophe. Il est enregistré à Saint-Domingue en 1687.</p><p>Ses 60 articles font des Africains réduits en esclavage des biens meubles que l'on peut vendre, léguer ou saisir. Il impose le baptême catholique, interdit les autres cultes (le premier article chasse les Juifs des îles), défend aux esclaves de porter des armes ou de s'attrouper et punit très durement la fuite, jusqu'à la mutilation et la mort. Il prévoit aussi quelques obligations des maîtres (nourriture, vêtements, repos du dimanche), rarement respectées.</p><p>Le texte est révisé (pour la Louisiane en 1724) et perd son effet avec les abolitions de 1793-1794 à Saint-Domingue et de 1848 dans les autres colonies, mais il n'a jamais été abrogé formellement. En mai 2026, l'Assemblée nationale française a voté une proposition de loi pour l'abroger expressément ; fin 2026, le Sénat ne s'était pas encore prononcé.</p>",
    "key": [
     "60 articles ; enregistré à Saint-Domingue en 1687",
     "Les esclaves définis comme des biens meubles (art. 44)",
     "Baptême catholique obligatoire ; Juifs chassés des îles (art. 1-2)",
     "Interdiction des armes et des attroupements ; peines sévères contre le marronnage (art. 38)",
     "Règles sur l'affranchissement et le statut des affranchis (art. 55-59)",
-    "Jamais abrogé formellement ; proposition d'abrogation votée par l'Assemblée nationale le 28 mai 2026"
+    "Jamais abrogé formellement ; proposition d'abrogation votée par l'Assemblée nationale le 28 mai 2026 ; vote du Sénat en attente"
    ],
    "people": [],
    "links": [
-    {
-     "label": "Texte intégral, édition de 1685 - Wikisource",
-     "url": "https://fr.wikisource.org/wiki/Code_noir/1685",
-     "kind": "text",
-     "lang": "fr"
-    },
     {
      "label": "Traduction anglaise - US National Park Service",
      "url": "https://www.nps.gov/articles/000/transcription-of-the-code-noir-the-black-code.htm",
@@ -245,12 +239,6 @@ DATA.docs_F = {
    ],
    "links": [
     {
-     "label": "Texte intégral - Wikisource",
-     "url": "https://fr.wikisource.org/wiki/Acte_de_l%27Ind%C3%A9pendance_de_la_R%C3%A9publique_d%27Ha%C3%AFti",
-     "kind": "text",
-     "lang": "fr"
-    },
-    {
      "label": "Texte intégral avec proclamation et signatures - Digithèque MJP",
      "url": "https://mjp.univ-perp.fr/constit/ht1804.htm",
      "kind": "text",
@@ -384,13 +372,13 @@ DATA.docs_F = {
    "year": 1838,
    "by": "Envoyés du roi Louis-Philippe (Las Cases et le capitaine Baudin) et plénipotentiaires du président Boyer",
    "status": "historical",
-   "summary": "<p>Dans les années 1830, Haïti n'a payé qu'une partie de l'indemnité de 1825 et peine à rembourser l'emprunt de Paris. La formule de l'ordonnance, qui « concédait » l'indépendance, reste aussi une blessure. Sous le roi Louis-Philippe, la France envoie une nouvelle mission, et deux accords sont signés à Port-au-Prince le 12 février 1838.</p><p>Un traité politique de paix et d'amitié reconnaît Haïti comme État libre et indépendant, sans les conditions de 1825. Un traité financier ramène l'indemnité totale de 150 à 90 millions de francs ; environ 30 millions ayant été versés, les 60 millions restants doivent être payés par annuités sur une trentaine d'années.</p><p>Les traités donnent à Haïti la pleine reconnaissance diplomatique de l'ancienne puissance coloniale et allègent le fardeau, mais les paiements et les emprunts liés pèsent sur les finances publiques pendant des décennies ; les annuités sont achevées dans les années 1880. Les sources diffèrent sur le détail des chiffres, et la dette reste un grand sujet de débat historique et politique.</p>",
+   "summary": "<p>Dans les années 1830, Haïti n'a payé qu'une partie de l'indemnité de 1825 et peine à rembourser l'emprunt de Paris. La formule de l'ordonnance, qui « concédait » l'indépendance, reste aussi une blessure. Sous le roi Louis-Philippe, la France envoie une nouvelle mission, et deux accords sont signés à Port-au-Prince le 12 février 1838.</p><p>Un traité politique de paix et d'amitié reconnaît Haïti comme État libre et indépendant, sans les conditions de 1825. Un traité financier ramène l'indemnité totale de 150 à 90 millions de francs ; environ 30 millions ayant été versés, les 60 millions restants doivent être payés par annuités sur une trentaine d'années.</p><p>Les traités donnent à Haïti la pleine reconnaissance diplomatique de l'ancienne puissance coloniale et allègent le fardeau, mais les paiements et les emprunts liés pèsent sur les finances publiques pendant des décennies ; l'indemnité est finalement soldée entre 1878 et 1888 selon les sources, en partie grâce à un nouvel emprunt de 1875. Les sources diffèrent sur le détail des chiffres, et la dette reste un grand sujet de débat historique et politique.</p>",
    "key": [
     "Deux accords : un traité politique et un traité financier",
     "Reconnaissance d'Haïti comme État libre et indépendant sans conditions",
     "Indemnité totale ramenée de 150 à 90 millions de francs",
     "Solde (environ 60 millions) étalé sur une trentaine d'années",
-    "Annuités achevées dans les années 1880 ; les emprunts liés pèsent plus longtemps"
+    "Indemnité soldée entre 1878 et 1888 selon les sources ; les emprunts liés pèsent plus longtemps"
    ],
    "people": [
     "boyer"
@@ -418,11 +406,11 @@ DATA.docs_F = {
    "year": 1860,
    "by": "Le cardinal Giacomo Antonelli pour Pie IX ; envoyés du président Fabre Geffrard (Pierre Faubert et d'autres)",
    "status": "partly in force",
-   "summary": "<p>Après l'indépendance, l'Église catholique d'Haïti n'a pas de lien régulier avec Rome : les prêtres sont peu nombreux, souvent sans autorisation, et le Saint-Siège n'a pas reconnu le contrôle du nouvel État sur l'Église. Le président Fabre Geffrard, arrivé au pouvoir en 1859, fait d'un accord avec Rome une priorité.</p><p>Le concordat, signé à Rome le 28 mars 1860, reconnaît le catholicisme comme religion de la majorité, crée l'archidiocèse de Port-au-Prince et prévoit d'autres diocèses, et assure un financement public aux évêques et aux séminaires. Il fixe les règles du choix des évêques, avec un rôle pour le gouvernement haïtien, et impose au clergé un serment de fidélité à la constitution. Il vaut reconnaissance diplomatique d'Haïti par le Saint-Siège.</p><p>Le concordat amène de nombreux prêtres, frères et religieuses français et bretons, qui fondent un réseau d'écoles catholiques qui forme l'élite pendant un siècle. Il reste la base des relations Église-État ; certaines clauses ont été modifiées plus tard, notamment en 1984. Ses critiques soulignent son rôle dans la marginalisation du vodou.</p>",
+   "summary": "<p>Après l'indépendance, l'Église catholique d'Haïti n'a pas de lien régulier avec Rome : les prêtres sont peu nombreux, souvent sans autorisation, et le Saint-Siège n'a pas reconnu le contrôle du nouvel État sur l'Église. Le président Fabre Geffrard, arrivé au pouvoir en 1859, fait d'un accord avec Rome une priorité.</p><p>Le concordat, signé à Rome le 28 mars 1860, reconnaît le catholicisme comme religion de la majorité, crée l'archidiocèse de Port-au-Prince et prévoit d'autres diocèses, et assure un financement public à l'archevêché et aux évêchés. Il fixe les règles du choix des évêques, avec un rôle pour le gouvernement haïtien, et impose au clergé un serment de fidélité à la constitution. Il vaut reconnaissance diplomatique d'Haïti par le Saint-Siège.</p><p>Le concordat amène de nombreux prêtres, frères et religieuses français et bretons, qui fondent un réseau d'écoles catholiques qui forme l'élite pendant un siècle. Il reste la base des relations Église-État ; certaines clauses ont été modifiées plus tard, notamment en 1984. Ses critiques soulignent son rôle dans la marginalisation du vodou.</p>",
    "key": [
     "Catholicisme reconnu comme religion de la majorité des Haïtiens",
     "Création de l'archidiocèse de Port-au-Prince ; autres diocèses prévus",
-    "Financement public des évêques et des séminaires",
+    "Financement public de l'archevêché et des évêchés (art. 3)",
     "Règles de nomination des évêques, avec un rôle du gouvernement haïtien",
     "Serment de fidélité à la constitution pour les évêques et le clergé",
     "Ratifications échangées dans les six mois ; modifié plus tard (1984)"
@@ -670,7 +658,7 @@ DATA.docs_F = {
    "year": 2025,
    "by": "Conseil de sécurité des Nations unies (12 pour ; abstention de la Chine, du Pakistan et de la Russie) ; texte préparé par le Panama et les États-Unis",
    "status": "in force",
-   "summary": "<p>En 2025, la mission dirigée par le Kenya compte moins d'un millier de personnes, tandis que les gangs contrôlent l'essentiel de Port-au-Prince et s'étendent dans l'Artibonite et le Centre. Les autorités de transition haïtiennes et plusieurs États demandent une force plus robuste.</p><p>La résolution 2793, adoptée le 30 septembre 2025 par 12 voix et les abstentions de la Chine, du Pakistan et de la Russie, autorise les États membres à transformer la Mission multinationale d'appui à la sécurité en une Force de répression des gangs (FRG) comptant jusqu'à 5 550 personnels en uniforme, pour une durée initiale de douze mois. La force peut mener des opérations ciblées contre les gangs avec la Police nationale et les Forces armées d'Haïti. La résolution demande aussi au Secrétaire général de créer un Bureau d'appui des Nations unies en Haïti (BANUH) chargé de la logistique, dans le respect obligatoire des droits humains.</p><p>Le déploiement est lent : les premières troupes, tchadiennes, arrivent en avril 2026. En septembre 2026, le Conseil prolonge le mandat jusqu'au 31 mars 2027, avec environ 1 500 soldats sur place, bien en dessous de l'effectif autorisé. Son effet sur la violence des gangs reste discuté.</p>",
+   "summary": "<p>En 2025, la mission dirigée par le Kenya ne compte qu'environ un millier de personnes, tandis que les gangs contrôlent l'essentiel de Port-au-Prince et s'étendent dans l'Artibonite et le Centre. Les autorités de transition haïtiennes et plusieurs États demandent une force plus robuste.</p><p>La résolution 2793, adoptée le 30 septembre 2025 par 12 voix et les abstentions de la Chine, du Pakistan et de la Russie, autorise les États membres à transformer la Mission multinationale d'appui à la sécurité en une Force de répression des gangs (FRG) comptant jusqu'à 5 550 personnels en uniforme, pour une durée initiale de douze mois. La force peut mener des opérations ciblées contre les gangs avec la Police nationale et les Forces armées d'Haïti. La résolution demande aussi au Secrétaire général de créer un Bureau d'appui des Nations unies en Haïti (BANUH) chargé de la logistique, dans le respect obligatoire des droits humains.</p><p>Le déploiement est lent : les premières troupes arrivent en avril 2026. En septembre 2026, le Conseil prolonge le mandat jusqu'au 31 mars 2027, avec environ 1 500 soldats sur place, bien en dessous de l'effectif autorisé. Son effet sur la violence des gangs reste discuté.</p>",
    "key": [
     "12 pour, 0 contre, 3 abstentions (Chine, Pakistan, Russie)",
     "Transforme la MMAS en une Force de répression des gangs de 5 550 personnels en uniforme au maximum",
@@ -718,12 +706,12 @@ DATA.docs_F = {
    "year": 1803,
    "by": "Jean-Jacques Dessalines et les officiers du congrès de l'Arcahaie ; cousu, selon la tradition, par Catherine Flon",
    "status": "in force",
-   "summary": "<p>Le 18 mai 1803, à la fin du congrès de l'Arcahaie où les chefs de la révolution s'unissent derrière Dessalines, un nouveau drapeau est créé. Selon la tradition, Dessalines arrache le blanc du drapeau tricolore français, et Catherine Flon coud ensemble le bleu et le rouge ; le récit est une légende nationale dont les détails sont difficiles à vérifier. Le drapeau porte les mots « Liberté ou la Mort ».</p><p>Le drapeau change avec les régimes. Dessalines adopte le noir et le rouge dans la constitution de 1805. En 1806, la république de Pétion revient au bleu et rouge en bandes horizontales et ajoute les armoiries sur un carré blanc, tandis que l'État de Christophe dans le Nord a son propre drapeau. La constitution de François Duvalier de 1964 rétablit le noir et rouge, qui dure jusqu'à la chute de Jean-Claude Duvalier.</p><p>Le drapeau bleu et rouge est rétabli en février 1986. L'article 3 de la constitution de 1987 le décrit : deux bandes horizontales égales, bleu en haut et rouge en bas, avec les armoiries sur un carré blanc au centre. Le 18 mai est la fête du Drapeau et de l'Université.</p>",
+   "summary": "<p>Le 18 mai 1803, à la fin du congrès de l'Arcahaie où les chefs de la révolution s'unissent derrière Dessalines, un nouveau drapeau est créé. Selon la tradition, Dessalines arrache le blanc du drapeau tricolore français, et Catherine Flon coud ensemble le bleu et le rouge ; le récit est une légende nationale dont les détails sont difficiles à vérifier. Selon certains récits, le drapeau porte les mots « Liberté ou la Mort ».</p><p>Le drapeau change avec les régimes. Dessalines adopte le noir et le rouge dans la constitution de 1805. En 1806, la république de Pétion revient au bleu et rouge, désormais en bandes horizontales ; les armoiries sur un carré blanc s'y ajoutent dans les années suivantes, tandis que l'État de Christophe dans le Nord a son propre drapeau. La constitution de François Duvalier de 1964 rétablit le noir et rouge, qui dure jusqu'à la chute de Jean-Claude Duvalier.</p><p>Le drapeau bleu et rouge est rétabli en février 1986. L'article 3 de la constitution de 1987 le décrit : deux bandes horizontales égales, bleu en haut et rouge en bas, avec les armoiries sur un carré blanc au centre. Le 18 mai est la fête du Drapeau et de l'Université.</p>",
    "key": [
     "Créé le 18 mai 1803 au congrès de l'Arcahaie",
     "Tradition : le blanc retiré du tricolore français ; cousu par Catherine Flon",
     "Noir et rouge sous Dessalines (1805) et sous les Duvalier (1964-1986)",
-    "Bleu et rouge avec armoiries sous Pétion à partir de 1806",
+    "Bandes bleue et rouge horizontales sous Pétion à partir de 1806 ; armoiries ajoutées peu après",
     "Constitution de 1987, art. 3 : bleu sur rouge, armoiries sur un carré blanc",
     "18 mai : fête du Drapeau et de l'Université"
    ],
@@ -756,7 +744,7 @@ DATA.docs_F = {
    "title": "Hymne national : La Dessalinienne",
    "date": "Écrit en 1903 ; adopté pour le centenaire de l'indépendance, 1904",
    "year": 1904,
-   "by": "Paroles de Justin Lhérisson ; musique de Nicolas Geffrard (1871-1930)",
+   "by": "Paroles de Justin Lhérisson ; musique de Nicolas Geffrard",
    "status": "in force",
    "summary": "<p>Pour le centenaire de l'indépendance, le gouvernement du président Nord Alexis cherche un nouveau chant patriotique. Les paroles retenues sont de Justin Lhérisson, écrivain, journaliste et avocat de Port-au-Prince, et la musique de Nicolas Geffrard, musicien et compositeur (à ne pas confondre avec le général de 1804 du même nom). Nommée d'après Jean-Jacques Dessalines, La Dessalinienne est chantée pour le centenaire le 1er janvier 1904 et devient l'hymne national.</p><p>L'hymne compte cinq strophes en français, chacune avec un refrain sur la patrie et les ancêtres. Il appelle les Haïtiens à l'union, au travail, à la famille et à la foi, et au sacrifice pour la nation. Une version créole est aussi chantée. En pratique, on chante souvent la première et la dernière strophe ensemble.</p><p>Les paroles sont dans le domaine public et faciles à trouver ; elles ne sont pas reproduites ici. Voir les liens ci-dessous pour les textes français et créole et la partition.</p>",
    "key": [
@@ -874,11 +862,11 @@ DATA.docs_F = {
    "id": "akademi2014",
    "group": "symbols",
    "title": "Loi portant création de l'Académie du créole haïtien (Akademi Kreyòl Ayisyen)",
-   "date": "Promulguée en 2014 (publiée au Moniteur le 7 avril 2014) ; académie installée en décembre 2014",
+   "date": "Promulguée le 20 mars 2014 ; publiée au Moniteur (no 65) le 7 avril 2014 ; académie installée en décembre 2014",
    "year": 2014,
    "by": "Parlement haïtien (Sénat 2012, Chambre des députés 2013) ; promulguée sous le président Michel Martelly",
    "status": "in force",
-   "summary": "<p>La constitution de 1987 fait du créole une langue officielle avec le français (article 5) et prévoit une académie pour fixer la langue et permettre son développement scientifique (article 213). Pendant plus de vingt-cinq ans, l'académie n'est pas créée.</p><p>Une proposition de loi est votée par le Sénat le 10 décembre 2012 et par la Chambre des députés le 23 avril 2013, puis publiée au Moniteur le 7 avril 2014. Elle est présentée comme la première loi haïtienne rédigée et adoptée uniquement en créole. Elle crée l'Akademi Kreyòl Ayisyen, siégeant à Port-au-Prince, avec 33 à 55 membres nommés à vie et non rémunérés. Ses missions comprennent la promotion de l'écrit et de l'édition en créole, la normalisation de la terminologie, le conseil à l'État et la reconnaissance de la recherche. La loi demande aussi de former les fonctionnaires en créole et de publier les lois dans les deux langues officielles.</p><p>L'académie est installée en décembre 2014. Elle a adopté des résolutions sur l'orthographe et l'usage, dont certaines sont discutées par des linguistes, et milite pour un usage plus large du créole à l'école et dans l'administration.</p>",
+   "summary": "<p>La constitution de 1987 fait du créole une langue officielle avec le français (article 5) et prévoit une académie pour fixer la langue et permettre son développement scientifique (article 213). Pendant plus de vingt-cinq ans, l'académie n'est pas créée.</p><p>Une proposition de loi est votée par le Sénat le 10 décembre 2012 et par la Chambre des députés le 23 avril 2013 ; elle est promulguée le 20 mars 2014 et publiée au Moniteur le 7 avril 2014. Elle est présentée comme la première loi haïtienne rédigée et adoptée uniquement en créole. Elle crée l'Akademi Kreyòl Ayisyen, siégeant à Port-au-Prince, avec 33 à 55 membres nommés à vie et non rémunérés. Ses missions comprennent la promotion de l'écrit et de l'édition en créole, la normalisation de la terminologie, le conseil à l'État et la reconnaissance de la recherche. La loi demande aussi de former les fonctionnaires en créole et de publier les lois dans les deux langues officielles.</p><p>L'académie est installée en décembre 2014. Elle a adopté des résolutions sur l'orthographe et l'usage, dont certaines sont discutées par des linguistes, et milite pour un usage plus large du créole à l'école et dans l'administration.</p>",
    "key": [
     "Applique l'article 213 de la constitution de 1987 (créole officiel selon l'article 5)",
     "Première loi haïtienne rédigée et adoptée uniquement en créole",

@@ -230,7 +230,7 @@ Total antre: 600 + 750 = 1 350 HTG. Total soti: 250 + 100 = 350 HTG.<br>Verifika
         ["Balans kòmansman 300, antre 450, soti 200. Balans final?", ["950 HTG", "550 HTG", "50 HTG", "650 HTG"], 1, "300 + 450 − 200 = 550 HTG."],
         ["Ou pran 100 HTG nan biznis la pou yon goute pou tèt ou. Kijan pou w ekri l?", ["Kòm yon vant", "Ou pa ekri l", "Kòm yon retrè pwopriyetè", "Kòm yon depans materyèl"], 2, "Se lajan ki soti pou pwopriyetè a, se pa yon depans biznis."],
         ["Poukisa pou w kenbe resi?", ["Yo pwouve depans yo e yo ede jwenn erè", "Yo bèl", "Lalwa entèdi yo", "Pou ogmante lavant"], 0, "Resi se prèv chak depans."],
-        ["Kaye a di 1 500 HTG; bwat kès la gen 1 450 HTG. Kisa pou w fè?", ["Pa okipe l", "Chanje kaye a", "Chèche 50 HTG ki manke yo e ekri sa k te pase", "Mete 50 HTG pa w an kachèt"], 2, "Jwenn rezon an e ekri l; pa janm kache yon diferans."],
+        ["Kaye a di 1 500 HTG; bwat kès la gen 1 450 HTG. Kisa pou w fè?", ["Pa okipe l", "Chanje kaye a pou l di 1 450", "Chèche 50 HTG ki manke yo e ekri sa k te pase", "Mete 50 HTG pa w an kachèt"], 2, "Jwenn rezon an e ekri l; pa janm kache yon diferans."],
         ["Kilè pou w ekri yon tranzaksyon nan kaye kès la?", ["Nan fen ane a", "Sèlman pou gwo kòb", "Menm jou li fèt la", "Sèlman lè w sonje"], 2, "Ekri chak mouvman menm jou a."]
       ],
       explain: "Esplike kijan yon kaye kès mache e poukisa lè ou melanje lajan pa w ak lajan biznis la ou pa ka konnen benefis ou."

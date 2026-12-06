@@ -230,7 +230,7 @@ Total in: 600 + 750 = 1,350 HTG. Total out: 250 + 100 = 350 HTG.<br>Check: 1,000
         ["Opening balance 300, money in 450, money out 200. Closing balance?", ["950 HTG", "550 HTG", "50 HTG", "650 HTG"], 1, "300 + 450 − 200 = 550 HTG."],
         ["You take 100 HTG from the business for a personal snack. How do you record it?", ["As a sale", "You don't record it", "As an owner withdrawal", "As a supply expense"], 2, "It is money leaving the business for the owner, not a business cost."],
         ["Why keep receipts?", ["They prove expenses and help find errors", "They are pretty", "The law forbids them", "To increase sales"], 0, "Receipts are evidence for every expense."],
-        ["The book says 1,500 HTG; the cash box has 1,450 HTG. What do you do?", ["Ignore it", "Change the book to 1,500", "Look for the missing 50 HTG and record what happened", "Add 50 HTG of your own money secretly"], 2, "Find and record the reason; never hide a difference."],
+        ["The book says 1,500 HTG; the cash box has 1,450 HTG. What do you do?", ["Ignore it", "Change the book to 1,450", "Look for the missing 50 HTG and record what happened", "Add 50 HTG of your own money secretly"], 2, "Find and record the reason; never hide a difference."],
         ["When should you write a transaction in the cash book?", ["At the end of the year", "Only for large amounts", "On the day it happens", "Only when you remember"], 2, "Record every movement the same day."]
       ],
       explain: "Explain how a cash book works and why mixing personal and business money makes it impossible to know your profit."
