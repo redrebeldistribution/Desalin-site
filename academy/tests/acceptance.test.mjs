@@ -378,3 +378,19 @@ test('8. two devices: a parent reset on one device survives a merge with the oth
   const m2 = mergeRecords(computer, m, masteryLevel);
   assert.equal(m2.baseline.sections.world.pos, 3); assert.equal(m2.baseline.responses.wb01, '2');
 });
+
+test('9. placement moves up or down a grade until the solid level is found, and flags gaps from grade or age', async () => {
+  const P = await import('../js/engine/placement.js');
+  const run = (settings, results) => { const st = { start: P.startLevel(settings), levels: {}, order: [] }; for (;;) { const r = P.step(st); if (r.done) return { ...st, solid: r.solid }; st.levels[r.next] = results(r.next); st.order.push(r.next); } };
+  const up = run({ grade: '8', ageRange: '13' }, (g) => (g <= 8 ? 4 : 1));
+  assert.deepEqual(up.order, [7, 8, 9]); assert.equal(up.solid, 8);
+  const down = run({ grade: '8', ageRange: '13' }, (g) => (g <= 5 ? 3 : 1));
+  assert.deepEqual(down.order, [7, 6, 5]); assert.equal(down.solid, 5);
+  assert.ok(P.placementFlags('Math', 5, { grade: '8', ageRange: '13' }).length >= 1, 'start grade 6 vs entered 8 is flagged');
+  const younger = run({ grade: '9', ageRange: '8' }, (g) => (g <= 2 ? 4 : 0));     // a wrong grade entered: age wins as the start
+  assert.equal(younger.order[0], 2); assert.equal(younger.solid, 2);
+  const none = run({ grade: '0', ageRange: '5' }, () => 0);
+  assert.equal(none.solid, -1);
+  const top = run({ grade: '12', ageRange: '17' }, () => 4);
+  assert.equal(top.solid, 12);
+});
