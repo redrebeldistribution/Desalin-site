@@ -885,6 +885,14 @@ async function parent(tab = 'overview') {
   $$('[data-ap]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.ap, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 5; await save(); parent('overview'); });
   $$('[data-rj]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.rj, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 3; await save(); parent('overview'); });
   on('#comp', async () => {
+    const btn = $('#comp'), note = (html) => { $('#compmsg')?.remove(); $('#comp')?.insertAdjacentHTML('afterend', `<div id="compmsg" role="status" style="margin-top:8px">${html}</div>`); };
+    btn.disabled = true; btn.textContent = L(['Computing…', 'Calcul en cours…', 'N ap kalkile…']); note('');
+    try { await computeReport(); } catch (e) { btn.disabled = false; btn.textContent = L(['Save scores & compute the report', 'Enregistrer et calculer le rapport', 'Anrejistre nòt yo epi kalkile rapò a']); note(err(e)); return; }
+    await parent('baseline');
+    note(`<div class="card" style="border-left:4px solid #2e7d32"><b>✓ ${L(['Scores saved and report updated', 'Notes enregistrées et rapport mis à jour', 'Nòt yo anrejistre e rapò a ajou'])}</b> · ${esc(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))}</div>`);
+    $('#compmsg')?.scrollIntoView({ block: 'center' });
+  });
+  async function computeReport() {
     const B = R.baseline; B.rubrics ||= {};
     $$('[data-rub]').forEach((c) => { const id = c.dataset.rub, o = {}; $$('input[data-c]', c).forEach((i) => { if (i.value !== '') o[i.dataset.c] = Number(i.value); }); B.rubrics[id] = o; });
     B.report = await scoreBaseline(S.C.tests, B.responses || {}, B.rubrics, S.C.skillmap, S.C.idx, { sections: B.sections }); B.repair = B.report.repair;
@@ -895,8 +903,8 @@ async function parent(tab = 'overview') {
     const cefr = (ids) => ids.filter((i) => B.report.skills[i]?.status === 'mastered').length;
     if (R.settings.languages.french.track && B.sections.french?.submittedAt) R.settings.languages.french.confirmed = cefr(['FR.R1', 'FR.L1', 'FR.G1', 'FR.V1']) >= 3 ? (cefr(['FR.R2', 'FR.L2', 'FR.G2', 'FR.V2']) >= 3 ? 'A2' : 'A1') : 'pre-A1';
     if (R.settings.languages.spanish.track && B.sections.spanish?.submittedAt) R.settings.languages.spanish.confirmed = cefr(['ES.R1', 'ES.L1', 'ES.G1', 'ES.V1']) >= 3 ? 'A1' : 'pre-A1';
-    rebuildProfile(); await save(); parent('baseline');
-  });
+    rebuildProfile(); await save();
+  }
   $$('[data-reset]').forEach((b) => b.onclick = () => { const box = $(`#rs-${b.dataset.reset}`); box.hidden = !box.hidden; });
   $$('[data-reset-go]').forEach((b) => b.onclick = async () => { const id = b.dataset.resetGo; await resetSection(id, $(`#rr-${id}`).value, $(`#rn-${id}`).value.trim()); parent('baseline'); });
   on('#rel', async () => { R.baseline.released = true; await save(); parent('baseline'); });
