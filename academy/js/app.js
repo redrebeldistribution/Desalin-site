@@ -95,7 +95,11 @@ function header() {
   const g = S.session ? parseGrade(S.rec?.settings?.grade) : null;
   $('#tagline').textContent = t('tagline') + (g != null ? ` · ${L(['grade', 'classe', 'klas', 'grado'])} ${gradeLabel(g)}` : '');
   const ft = document.querySelector('footer'); if (ft) ft.textContent = L(['desalin.org · Academy — private, not indexed, no trackers. Data is encrypted.', 'desalin.org · Academy — privé, non indexé, sans traceurs. Données chiffrées.', 'desalin.org · Academy — prive, pa endekse, pa gen traseur. Done yo chifre.']);
-  $$('[data-lang]').forEach((b) => b.onclick = async () => { setLang(b.dataset.lang); if (S.session && S.rec?.settings) { S.rec.settings.uiLang = b.dataset.lang; await save(); } route(); });
+  // The student's language belongs to the student: a parent switching their own screen language must not change it
+// (it also decides the language of Claude's messages to the student).
+  $$('[data-lang]').forEach((b) => b.onclick = async () => { setLang(b.dataset.lang);
+    if (S.session && S.rec?.settings) { if (S.session.role === 'student') S.rec.settings.uiLang = b.dataset.lang; else (S.rec.parent ||= {}).uiLang = b.dataset.lang; await save(); }
+    route(); });
   if ($('#lo')) $('#lo').onclick = () => { SW.stop(); S.session = S.rec = S.ident = S.admin = null; go('#/'); };
 }
 
@@ -166,7 +170,7 @@ async function doLogin(num, secret, role) {
     go(role === ROLES.PARENT ? '#/parent/overview' : S.rec.onboarding.done ? '#/student' : '#/onboard');
   } catch (e) { $('#msg').innerHTML = err(e.message === 'wrong code' ? L(['Number or code not recognised.', 'Numéro ou code non reconnu.']) : e); }
 }
-async function openRecord() { S.rec = await S.store.load(S.session); S.ident = await S.store.loadIdentity(S.session); if (S.rec.settings?.uiLang) setLang(S.rec.settings.uiLang); }
+async function openRecord() { S.rec = await S.store.load(S.session); S.ident = await S.store.loadIdentity(S.session); const l = S.session.role === 'student' ? S.rec.settings?.uiLang : S.rec.parent?.uiLang || S.rec.settings?.uiLang; if (l) setLang(l); }
 
 async function setup() {
   app.innerHTML = `<form class="card" id="f"><h2>${L(['Set up your Academy account', 'Active ton compte Academy'])}</h2>
@@ -1064,9 +1068,13 @@ function checkScores(R, d) {
   for (const [id, f] of Object.entries(d.feedback || {})) if ((id in ok.baseline || id in ok.work) && typeof f === 'string' && f.trim()) feedback[id] = f.replace(/<[^>]*>/g, '').trim().slice(0, 900);
   return { probs, ok, notes: d.notes || {}, feedback };
 }
+const LANG_NAMES = { en: 'English', fr: 'Français', ht: 'Kreyòl', es: 'Español' };
 function claudeCard() {
+  const sl = S.rec.settings?.uiLang || 'en';
+  const langPick = `<p class="small">💬 ${L(['Messages to the student are written in', 'Les messages à l\'élève sont écrits en', 'Mesaj pou elèv la ekri an', 'Los mensajes al alumno se escriben en'])} <select id="cslang">${Object.entries(LANG_NAMES).map(([k, v]) => `<option value="${k}" ${k === sl ? 'selected' : ''}>${v}</option>`).join('')}</select> <span class="mut">${L(['(the student\'s own screen language)', '(langue d\'écran de l\'élève)', '(lang ekran elèv la)', '(idioma de pantalla del alumno)'])}</span></p>`;
   return `<div class="card"><h3>🤖 ${L(['Score written work with Claude', 'Noter les productions avec Claude', 'Nòt travay ekri ak Claude'])}</h3>
     <p class="small">${L(['1. Download the written answers. 2. Send the file to Claude in your chat. 3. Claude sends back a scores file with a reason for every score. 4. Open it here, check the scores, then apply. Nothing is saved until you click Apply.', '1. Téléchargez les réponses écrites. 2. Envoyez le fichier à Claude dans votre conversation. 3. Claude renvoie un fichier de notes avec une raison pour chaque note. 4. Ouvrez-le ici, vérifiez, puis appliquez. Rien n\'est enregistré avant « Appliquer ».', '1. Telechaje repons ekri yo. 2. Voye fichye a bay Claude nan konvèsasyon an. 3. Claude voye yon fichye nòt ak yon rezon pou chak nòt. 4. Louvri l isit la, verifye, epi aplike. Anyen pa anrejistre anvan ou klike Aplike.'])}</p>
+    ${langPick}
     ${aiCfg()?.provider === 'claude' && aiCfg()?.key ? `<button class="btn red" id="cnow">✨ ${L(['Score with Claude now', 'Noter avec Claude maintenant', 'Fè Claude bay nòt kounye a'])}</button> ` : `<p class="small mut">${L(['Or connect Claude in Settings & AI to score with one click.', 'Ou connectez Claude dans Réglages & IA pour noter en un clic.', 'Oswa konekte Claude nan Paramèt & IA pou bay nòt ak yon sèl klik.'])}</p>`}
     <button class="btn" id="cexp">📤 ${L(['Download written answers', 'Télécharger les réponses écrites', 'Telechaje repons ekri yo'])}</button>
     <label class="btn ghost" style="cursor:pointer">📥 ${L(['Open scores from Claude', 'Ouvrir les notes de Claude', 'Louvri nòt Claude yo'])}<input type="file" id="cimp" accept=".json,application/json" hidden></label>
@@ -1085,6 +1093,7 @@ function claudeBind(R) {
     let d; try { d = JSON.parse(await f.text()); } catch { d = null; }
     showScores(d);
   };
+  if ($('#cslang')) $('#cslang').onchange = async () => { R.settings ||= {}; R.settings.uiLang = $('#cslang').value; await save(); };
   if ($('#cnow')) $('#cnow').onclick = async () => {
     const b = $('#cnow'), label = b.textContent; b.disabled = true; b.textContent = L(['Claude is reading the work… (up to 2 minutes)', 'Claude lit les travaux… (jusqu\'à 2 minutes)', 'Claude ap li travay yo… (jiska 2 minit)']);
     try { showScores(await scoreWithClaude(aiCfg(), writtenExport(R), (i, n) => { b.textContent = `${L(['Claude is reading the work', 'Claude lit les travaux', 'Claude ap li travay yo', 'Claude está leyendo el trabajo'])}… ${i}/${n}`; })); }
