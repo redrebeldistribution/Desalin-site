@@ -233,7 +233,7 @@ async function student() {
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
    <div class="card"><b>${t('week')} ${plan.week || '—'} · ${t('day')} ${plan.day || '—'}</b>${plan.light ? ` · <span class="tag warn">${t('lighter')}</span>` : ''}</div>
    <div class="card"><a href="#/studio">🎬 ${t('studio')}</a> · <a href="#/feedback">📝 ${L(['Feedback', 'Bilan'])}</a>${R.baseline.released ? ` · <a href="#/report">📊 ${L(['My baseline', 'Mon bilan'])}</a>` : ''}</div></div>`;
-  body += placementCard() + scheduleCard() + howtoCard();
+  body += placementCard() + howtoCard();
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += retakeCard() + week1(plan);
   else {
@@ -338,7 +338,17 @@ async function test(id) {
   let sec = sectionItems(id);
   if (!sec?.items?.length) { await loadContent(); sec = sectionItems(id); }      // the page may hold older content than the record expects
   if (!sec?.items?.length) { app.innerHTML = `<div class="card"><p>${L(['This part is not ready on this device yet. Reload the page; if it still shows this, tell your parent.', 'Cette partie n\'est pas encore prête sur cet appareil. Recharge la page ; si ce message revient, préviens ton parent.', 'Pati sa a poko pare sou aparèy sa a. Rechaje paj la; si mesaj la tounen, di paran w.'])}</p><a class="btn" href="#/student">${t('back')}</a></div>`; return; }
-  const gate = scheduleGate(id); if (gate) { app.innerHTML = gate; return; }
+  // No fixed test times (owner, Dec 6 2026): the student starts whenever they have time, after seeing how long it takes.
+  if (S.session?.role === 'student' && !B.sections[id] && S.startOk !== id) {
+    const n = sec.items.length, est = estMinutes(sec);
+    app.innerHTML = `<div class="card"><h2>📝 ${esc(sec.title || sectionTitle(id))}</h2>
+      <p style="font-size:1.2em">⏱ ${L(['Takes about', 'Durée : environ', 'Li pran anviwon', 'Dura unos'])} <b>${est} ${L(['minutes', 'minutes', 'minit', 'minutos'])}</b> · ${n} ${L(['questions', 'questions', 'kesyon', 'preguntas'])}</p>
+      <p>${L(['Start only if you have that much time now. Each question has its own timer; when it runs out, the test moves on.', 'Commence seulement si tu as ce temps maintenant. Chaque question a son minuteur ; quand il finit, le test passe à la suivante.', 'Kòmanse sèlman si ou gen tan sa a kounye a. Chak kesyon gen pwòp revèy li; lè li fini, tès la pase nan pwochen an.', 'Empieza solo si ahora tienes ese tiempo. Cada pregunta tiene su propio reloj; cuando se acaba, la prueba pasa a la siguiente.'])}</p>
+      <p class="small mut">${L(['Be ready: water, a quiet place, device charged.', 'Sois prêt : de l\'eau, un endroit calme, appareil chargé.', 'Pare: dlo, yon kote ki kalm, aparèy chaje.', 'Prepárate: agua, un lugar tranquilo, el aparato cargado.'])}</p>
+      <button class="btn red" id="gostart">${L(['Start now', 'Commencer', 'Kòmanse kounye a', 'Empezar ahora'])}</button> <a class="btn ghost" href="#/student">${L(['Later', 'Plus tard', 'Pita', 'Más tarde'])}</a></div>`;
+    $('#gostart').onclick = () => { S.startOk = id; test(id); };
+    return;
+  }
   const form = B.form?.[id] || 'A';
   const meta = (B.sections[id] ||= { startedAt: new Date().toISOString(), form, order: shuffledOrder(sec.items), device: captureSupported() ? 'computer' : 'phone/tablet' }); if (meta.form && meta.form !== form) { meta.pos = 0; meta.form = form; meta.order = shuffledOrder(sec.items); } await save();
   if (meta.order) { const pos = new Map(meta.order.map((x, k) => [x, k])); sec = { ...sec, items: sec.items.map((it, k) => [it, pos.has(it.id) ? pos.get(it.id) : 1e6 + k]).sort((a, b) => a[1] - b[1]).map((x) => x[0]) }; }
@@ -521,6 +531,11 @@ function budgets(sec) {
     out[it.id] = Math.round(base + read);
   }
   return out;
+}
+function estMinutes(sec) {     // what the student should plan for: every question's timer added up
+  const b = budgets(sec); let secs = Object.values(b).reduce((a, x) => a + x, 0);
+  for (const it of sec.items) secs += it.timed ? it.timed * 60 : it.type === 'typing' ? 300 : 0;
+  return Math.max(1, Math.round(secs / 60));
 }
 const mmss = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, Math.ceil(s)) % 60).padStart(2, '0')}`;
 
@@ -1198,7 +1213,7 @@ async function parent(tab = 'overview') {
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${B.rubricNotes?.[it.id] ? `<p class="small">🤖 ${esc(B.rubricNotes[it.id])}</p>` : ''}${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
       <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel">${B.released ? L(['Hide from student', 'Cacher à l\'élève', 'Kache l pou elèv la']) : L(['Release to student', 'Montrer à l\'élève', 'Montre elèv la'])}</button>${B.released ? ` <span class="small mut">✓ ${L(['Student can see it', 'L\'élève peut le voir', 'Elèv la ka wè l'])}${B.releasedAt ? ' · ' + esc(new Date(B.releasedAt).toLocaleString()) : ''}</span>` : ''}` : ''}</div>`;
-    h += placementResults(R) + scheduleEditor(R) + mismatchCard(R) + testLogHtml(R);
+    h += placementResults(R) + mismatchCard(R) + testLogHtml(R);
     if (B.report) h += reportHtml(B.report, true);
   }
   if (tab === 'profile') {
@@ -1255,7 +1270,7 @@ async function parent(tab = 'overview') {
   if (tab === 'settings') {
     const cfg = R.aiCfg || { provider: 'curated' };
     h += `<div class="card"><h2>${L(['New PIN for your child', 'Nouveau PIN'])}</h2><input type="password" id="np" inputmode="numeric" placeholder="6+ digits" style="max-width:200px"> <button class="btn sm" id="nps">${t('save')}</button><div id="msg"></div></div>
-     <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label><label class="opt" style="max-width:520px"><input type="checkbox" id="schreq" ${R.parent.scheduleRequired === false ? '' : 'checked'}> ${L(['Tests only at the times I schedule (Baseline → Test schedule)', 'Tests seulement aux heures que je fixe (Bilan → Calendrier des tests)', 'Tès sèlman nan lè mwen fikse yo (Baseline → Orè tès yo)'])}</label></div>
+     <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label></div>
      <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. For lessons, only the skill and interest hook are sent, never names or answers; generated lessons are shown only after they pass the skill-map check. Written-work scoring sends the questions and his written answers (no name) only when you click "Score with Claude now".', 'Par défaut : leçons vérifiées seulement. Pour les leçons, seuls la compétence et le centre d\'intérêt sont envoyés. La notation envoie les questions et ses réponses écrites (sans nom) seulement quand vous cliquez « Noter avec Claude ».', 'Pa defo: sèlman leson ki verifye. Pou leson yo, se sèlman konpetans lan ak enterè a ki voye. Pou nòt, kesyon yo ak repons ekri l yo (san non) voye sèlman lè ou klike « Fè Claude bay nòt ».'])}</p>
      <details class="small" ${cfg.provider === 'claude' ? 'open' : ''}><summary>${L(['Connecting Claude', 'Connecter Claude', 'Konekte Claude'])}</summary><ol>
        <li>${L(['Sign in at console.anthropic.com (separate from a Claude chat subscription; billed per use).', 'Connectez-vous sur console.anthropic.com (séparé d\'un abonnement Claude ; facturé à l\'usage).', 'Konekte sou console.anthropic.com (separe ak abònman Claude; ou peye pou sa ou itilize).'])}</li>
