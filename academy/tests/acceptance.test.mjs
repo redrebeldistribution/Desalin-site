@@ -394,3 +394,22 @@ test('9. placement moves up or down a grade until the solid level is found, and 
   const top = run({ grade: '12', ageRange: '17' }, () => 4);
   assert.equal(top.solid, 12);
 });
+
+test('10. placement covers math, reading, science and world, grades K–12, 4 questions each, and every private key matches its public hash', async () => {
+  const P = await import('../js/engine/placement.js');
+  const { answerHash } = await import('../js/crypto.js');
+  for (const subj of ['math', 'reading', 'science', 'world']) {
+    assert.ok(P.PL_SUBJECTS.includes(subj), subj + ' is offered'); assert.ok(P.PL_LABEL[subj], subj + ' has a label for the parent flags');
+    for (let g = 0; g <= 12; g++) {
+      const list = tests.placement[subj]?.[g]; assert.equal(list?.length, 4, `${subj} grade ${g}`);
+      for (const it of list) { assert.equal(it.skill, `PL.${subj}.${g}`); assert.ok(it.h?.length, it.id + ' has a hash'); assert.equal(it.a, undefined, 'no answer in the public file'); }
+    }
+  }
+  if (!process.env.BASELINE_SRC) return;
+  const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
+  for (const [subj, lv] of Object.entries(S.placement)) for (const [g, list] of Object.entries(lv)) for (const x of list) {
+    const pub = tests.placement[subj][g].find((it) => it.id === x[0]);
+    const val = x[2] === 'mc' ? String(pub.o.indexOf(x[4][x[5]])) : canonNum(x[5][0]);
+    assert.ok(pub.h.includes(await answerHash(tests.salt, x[0], val)), x[0] + ': private key matches the public hash');
+  }
+});

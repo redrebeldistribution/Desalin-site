@@ -1,7 +1,8 @@
 // Adaptive placement, any grade K–12 (K = 0). 4 questions per grade. Start one grade below the lower of
 // "grade the child entered" and "grade expected for the age"; 3+ right = solid → go up; 2 or fewer → go down.
 // Stop at the highest grade that is solid with the next grade up not solid. The plan starts one grade above it.
-export const PL_SUBJECTS = ['math', 'reading'];
+export const PL_SUBJECTS = ['math', 'reading', 'science', 'world'];
+export const PL_LABEL = { math: 'Math', reading: 'Reading/English', science: 'Science', world: 'World studies' };
 export const PASS = 3, MAX_STEPS = 8;
 const clamp = (g) => Math.max(0, Math.min(12, g));
 export const gradeLabel = (g) => (g < 0 ? 'pre-K' : g === 0 ? 'K' : String(g));
