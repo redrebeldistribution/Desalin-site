@@ -4,13 +4,14 @@ import { Remote } from './sync.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
 import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, subjName, LANGS } from './ui.js';
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
-import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary } from './engine/scoring.js';
+import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
-import { buildPlan, applyDay, checkinPrompts, schoolDayIndex } from './engine/adapt.js';
+import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
 import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
+import { graphTool, sheetTool, circuitTool } from './tools.js';
 
 const app = $('#app');
 const S = { store: new Store(new IdbKV(), { remote: SUPABASE_URL ? new Remote(SUPABASE_URL, SUPABASE_ANON_KEY) : null }), session: null, admin: null, rec: null, ident: null, C: {} };
@@ -230,7 +231,7 @@ async function student() {
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
    <div class="card"><b>${t('week')} ${plan.week || '—'} · ${t('day')} ${plan.day || '—'}</b>${plan.light ? ` · <span class="tag warn">${t('lighter')}</span>` : ''}</div>
    <div class="card"><a href="#/studio">🎬 ${t('studio')}</a> · <a href="#/feedback">📝 ${L(['Feedback', 'Bilan'])}</a>${R.baseline.released ? ` · <a href="#/report">📊 ${L(['My baseline', 'Mon bilan'])}</a>` : ''}</div></div>`;
-  body += teacherNotesCard() + howtoCard();
+  body += scheduleCard() + teacherNotesCard() + howtoCard();
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += retakeCard() + week1(plan);
   else {
@@ -326,16 +327,21 @@ async function test(id) {
   let sec = sectionItems(id);
   if (!sec?.items?.length) { await loadContent(); sec = sectionItems(id); }      // the page may hold older content than the record expects
   if (!sec?.items?.length) { app.innerHTML = `<div class="card"><p>${L(['This part is not ready on this device yet. Reload the page; if it still shows this, tell your parent.', 'Cette partie n\'est pas encore prête sur cet appareil. Recharge la page ; si ce message revient, préviens ton parent.', 'Pati sa a poko pare sou aparèy sa a. Rechaje paj la; si mesaj la tounen, di paran w.'])}</p><a class="btn" href="#/student">${t('back')}</a></div>`; return; }
+  const gate = scheduleGate(id); if (gate) { app.innerHTML = gate; return; }
   const form = B.form?.[id] || 'A';
   const meta = (B.sections[id] ||= { startedAt: new Date().toISOString(), form, order: shuffledOrder(sec.items) }); if (meta.form && meta.form !== form) { meta.pos = 0; meta.form = form; meta.order = shuffledOrder(sec.items); } await save();
   if (meta.order) { const pos = new Map(meta.order.map((x, k) => [x, k])); sec = { ...sec, items: sec.items.map((it, k) => [it, pos.has(it.id) ? pos.get(it.id) : 1e6 + k]).sort((a, b) => a[1] - b[1]).map((x) => x[0]) }; }
   if (meta.submittedAt) { app.innerHTML = `<div class="card">${tag('ok', '✓')} ${t('testDone')}</div><a class="btn" href="#/student">${t('back')}</a>`; return; }
-  const P = S.C.tests.passages;
+  const P = S.C.tests.passages, BUD = budgets(sec); meta.spent ||= {}; meta.expired ||= {};
+  const open_ = (k) => !meta.expired[sec.items[k]?.id];
   let i = Math.min(Math.max(0, meta.pos || 0), sec.items.length - 1);
+  while (i < sec.items.length - 1 && !open_(i)) i++;
   if (!(await captureGate())) return;
   watchFocus('test:' + id);
   const draw = () => {
     const it = sec.items[i], v = B.responses[it.id];
+    if (qTimer) { clearInterval(qTimer); qTimer = null; }
+    if (!open_(i)) { const nxt = sec.items.findIndex((x, k) => k > i && open_(k)); if (nxt >= 0) { i = nxt; return draw(); } return review(); }
     let input = '';
     if (it.type === 'mc') input = `<div class="opts">${it.o.map((o, k) => `<label class="opt ${String(k) === v ? 'sel' : ''}"><input type="radio" name="a" value="${k}" ${String(k) === v ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>`;
     else if (it.type === 'num') input = numBox(`<input id="a" type="text" inputmode="decimal" autocomplete="off" value="${esc(v || '')}" placeholder="${L(['e.g. 1.5 · 3/2 · 1 1/2', 'ex. 1,5 · 3/2 · 1 1/2', 'egz. 1,5 · 3/2 · 1 1/2'])}" style="max-width:240px">`);
@@ -343,6 +349,7 @@ async function test(id) {
     else if (it.type === 'speak') input = `<p><button class="btn" id="rec">🎙 ${L(['Record', 'Enregistrer'])}</button><button class="btn ghost" id="stop" disabled>■</button></p>${B.audio[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : ''}`;
     else input = `${it.timed ? `<p class="notice" id="timer"></p>` : ''}${txtBox(`<textarea id="a">${esc(typeof v === 'string' ? v : '')}</textarea>`, id === 'french' ? 'fr' : id === 'spanish' ? 'es' : ['english', 'math', 'science', 'world', 'digital'].includes(id) || id.startsWith('stretch-') || id.startsWith('F6') ? 'none' : null)}`;
     app.innerHTML = `<div class="card"><p class="mut small">${esc(sec.title)} · ${i + 1}/${sec.items.length} ${it.calc ? '· 🧮 ' + L(['calculator allowed', 'calculatrice permise']) : '· ' + L(['no calculator', 'sans calculatrice'])}</p>${bar((i / sec.items.length) * 100)}
+      ${BUD[it.id] ? `<p id="qt" class="small" style="font-weight:600">⏱ <span id="qtl"></span> ${L(['for this question', 'pour cette question', 'pou kesyon sa a'])}</p><div id="qtw"></div>` : ''}
       ${i === 0 && sec.note ? `<p class="notice">${esc(sec.note)}</p>` + watchNotice() : ''}
       ${it.passage ? `<details ${['L1', 'L2', 'I1', 'I2', 'WSRC'].includes(it.passage) || true ? 'open' : ''}><summary>${esc(P[it.passage].title)}</summary><div class="passage">${esc(P[it.passage].text)}</div></details>` : ''}
       ${it.tts ? `<p><button class="btn" id="tts">▶ ${L(['Listen', 'Écouter'])}</button></p>` : ''}
@@ -358,14 +365,44 @@ async function test(id) {
       else if (it.type === 'num' || ['text', 'essay', 'task'].includes(it.type)) { const a = $('#a'); if (a && !a.readOnly) B.responses[it.id] = a.value; else if (a) B.responses[it.id] = a.value; }
       meta.pos = i; await save();
     };
-    $('#pv').onclick = async () => { await store_(); i--; draw(); };
-    $('#nx').onclick = async () => { await store_(); if (i < sec.items.length - 1) { i++; draw(); } else review(); };
+    const prevOpen = () => { for (let k = i - 1; k >= 0; k--) if (open_(k)) return k; return -1; };
+    if (prevOpen() < 0) $('#pv').disabled = true;
+    const leave = () => { if (qTimer) { clearInterval(qTimer); qTimer = null; } if (BUD[it.id] && meta.on?.id === it.id) { meta.spent[it.id] = (meta.spent[it.id] || 0) + (Date.now() - meta.on.since) / 1000; meta.on = null; } };
+    $('#pv').onclick = async () => { const k = prevOpen(); if (k < 0) return; leave(); await store_(); i = k; draw(); };
+    $('#nx').onclick = async () => { leave(); await store_(); if (i < sec.items.length - 1) { i++; draw(); } else review(); };
+    if (BUD[it.id]) {
+      // the clock keeps running if he leaves the page or reloads: time since he opened this question counts
+      if (meta.on?.id === it.id && meta.on.since) meta.spent[it.id] = (meta.spent[it.id] || 0) + (Date.now() - meta.on.since) / 1000;
+      meta.on = { id: it.id, since: Date.now() }; save();
+      let warned = 0, lastSave = Date.now();
+      const tick = async () => {
+        if (!$('#qtl')) { clearInterval(qTimer); qTimer = null; return; }
+        const left = BUD[it.id] - (meta.spent[it.id] || 0) - (Date.now() - meta.on.since) / 1000;
+        $('#qtl').textContent = mmss(left);
+        const quarter = Math.max(15, BUD[it.id] * 0.25);
+        if (left <= quarter && warned < 1) { warned = 1; $('#qt').style.color = '#b26a00'; $('#qtw').innerHTML = `<p class="notice">⏳ ${L(['Less than', 'Moins de', 'Mwens pase'])} ${mmss(quarter)} ${L(['left. Finish your answer and press Next.', 'restantes. Termine ta réponse et appuie sur Suivant.', 'ki rete. Fini repons ou epi peze Swivan.'])}</p>`; navigator.vibrate?.(200); }
+        if (left <= 10 && warned < 2) { warned = 2; $('#qt').style.color = '#c8102e'; $('#qtw').innerHTML = `<p class="notice" style="border-color:#c8102e">⚠️ ${L(['10 seconds: your answer will be saved and the test moves on.', '10 secondes : ta réponse sera enregistrée et le test continue.', '10 segonn: repons ou ap anrejistre e tès la ap kontinye.'])}</p>`; navigator.vibrate?.([100, 80, 100]); }
+        if (Date.now() - lastSave > 15000) { lastSave = Date.now(); meta.spent[it.id] = (meta.spent[it.id] || 0) + (Date.now() - meta.on.since) / 1000; meta.on.since = Date.now(); save(); }
+        if (left <= 0) {
+          clearInterval(qTimer); qTimer = null;
+          await store_();
+          if (isBlank(B.responses[it.id]) && !B.audio[it.id]) B.responses[it.id] = TIMEUP;
+          meta.expired[it.id] = new Date().toISOString(); meta.spent[it.id] = BUD[it.id]; meta.on = null; await save();
+          const nxt = sec.items.findIndex((x, k) => k > i && open_(k));
+          if (nxt >= 0) { i = nxt; draw(); } else review();
+        }
+      };
+      tick(); qTimer = setInterval(tick, 1000);
+    }
   };
   const review = () => {
-    const blanks = sec.items.filter((it) => isBlank(B.responses[it.id]) && !B.audio[it.id]).length;
-    app.innerHTML = `<div class="card"><h2>${esc(sec.title)}</h2>${blanks ? `<p class="notice">${blanks} ${t('blankWarn')}</p>` : ''}
+    if (qTimer) { clearInterval(qTimer); qTimer = null; }
+    const blanks = sec.items.filter((it) => isBlank(B.responses[it.id]) && !B.audio[it.id]).length, ups = Object.keys(meta.expired || {}).length;
+    app.innerHTML = `<div class="card"><h2>${esc(sec.title)}</h2>${blanks ? `<p class="notice">${blanks} ${t('blankWarn')}</p>` : ''}${ups ? `<p class="small mut">⏱ ${ups} ${L(['question(s) ran out of time and are closed.', 'question(s) hors temps, fermée(s).', 'kesyon ki pa t gen tan ankò, yo fèmen.'])}</p>` : ''}
       <button class="btn ghost" id="bk">${t('back')}</button><button class="btn red" id="fin">${t('finish')}</button></div>`;
-    $('#bk').onclick = () => { i = sec.items.length - 1; draw(); };
+    const lastOpen = sec.items.map((x, k) => k).filter(open_).pop();
+    if (lastOpen === undefined) $('#bk').hidden = true;
+    $('#bk').onclick = () => { if (lastOpen === undefined) return; i = lastOpen; draw(); };
     $('#fin').onclick = async () => {
       meta.submittedAt = new Date().toISOString();
       const mins = (Date.parse(meta.submittedAt) - Date.parse(meta.startedAt)) / 60000;
@@ -379,6 +416,70 @@ async function test(id) {
 
 // Screen sharing while learning: asked once, stays on across all learning pages until logout.
 // The parent can turn the requirement off in Settings. Phones/tablets cannot share a screen from a web page.
+// ---------- test schedule (set by the parent) ----------
+// A test opens 10 minutes before its time and can be started until 2 hours after; once started it can be finished.
+const OPEN_BEFORE = 10 * 60000, OPEN_AFTER = 2 * 3600000;
+function openTests() {
+  const B = S.rec.baseline || {}, T = S.C.tests, sub = (id) => B.sections?.[id]?.submittedAt;
+  return T.sections.map((s) => s.id).concat(B.extra || []).filter((id, k, a) => a.indexOf(id) === k && !sub(id) && sectionItems(id)?.items?.length);
+}
+function testWindow(id) {
+  const at = S.rec.parent?.testSchedule?.[id]; if (!at) return { state: 'none' };
+  const t0 = new Date(at).getTime(), now = Date.now();
+  return { at: t0, state: now < t0 - OPEN_BEFORE ? 'early' : now > t0 + OPEN_AFTER ? 'missed' : 'open' };
+}
+const whenTxt = (ms) => new Date(ms).toLocaleString([], { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+function scheduleGate(id) {          // returns HTML to show instead of the test, or '' when the test may start
+  if (S.session?.role !== 'student' || S.rec.parent?.scheduleRequired === false) return '';
+  const m = S.rec.baseline.sections?.[id]; if (m?.startedAt || m?.submittedAt) return '';
+  const w = testWindow(id), back = `<a class="btn" href="#/student">${t('back')}</a>`;
+  if (w.state === 'open') return '';
+  if (w.state === 'none') return `<div class="card"><h2>📅 ${esc(sectionTitle(id))}</h2><p>${L(['This test has no time yet. Your parent sets when each test is taken.', 'Ce test n\'a pas encore d\'horaire. Ton parent fixe quand chaque test se passe.', 'Tès sa a poko gen lè. Se paran w ki fikse kilè chak tès fèt.'])}</p>${back}</div>`;
+  if (w.state === 'early') return `<div class="card"><h2>📅 ${esc(sectionTitle(id))}</h2><p>${L(['Scheduled for', 'Prévu le', 'Pwograme pou'])} <b>${esc(whenTxt(w.at))}</b>. ${L(['It opens 10 minutes before. Be ready: water, scrap paper, device charged, quiet place.', 'Il ouvre 10 minutes avant. Sois prêt : de l\'eau, du papier brouillon, appareil chargé, endroit calme.', 'Li louvri 10 minit anvan. Pare: dlo, papye bouyon, aparèy chaje, yon kote ki kalm.'])}</p>${back}</div>`;
+  if (!S.rec.flags.some((f) => f.kind === 'missed' && f.ref === id + w.at)) { S.rec.flags.push({ date: today(), kind: 'missed', ref: id + w.at, msg: `Missed the scheduled test "${sectionTitle(id)}" (${whenTxt(w.at)}). Set a new time in Baseline → Test schedule.` }); save(); }
+  return `<div class="card"><h2>📅 ${esc(sectionTitle(id))}</h2><p>${L(['The time for this test has passed', 'L\'heure de ce test est passée', 'Lè tès sa a pase'])} (${esc(whenTxt(w.at))}). ${L(['Your parent has been told and will set a new time.', 'Ton parent est prévenu et fixera une nouvelle heure.', 'Paran w konnen e l ap fikse yon nouvo lè.'])}</p>${back}</div>`;
+}
+function scheduleCard() {
+  if (S.rec.parent?.scheduleRequired === false) return '';
+  const rows = openTests().map((id) => ({ id, w: testWindow(id) })).filter((x) => x.w.state === 'open' || x.w.state === 'early').sort((a, b) => a.w.at - b.w.at);
+  if (!rows.length) return '';
+  return `<div class="card" style="border-left:4px solid #6a1b9a"><h3>📅 ${L(['My test schedule', 'Mes tests prévus', 'Orè tès mwen'])}</h3>${rows.map(({ id, w }) => `<p>${esc(sectionTitle(id))} · <b>${esc(whenTxt(w.at))}</b> ${w.state === 'open' ? `<a class="btn sm red" href="#/test/${esc(id)}">${L(['Start now', 'Commencer', 'Kòmanse kounye a'])}</a>` : ''}</p>`).join('')}</div>`;
+}
+function scheduleEditor(R) {
+  const ids = openTests(); if (!ids.length) return '';
+  const val = (id) => R.parent.testSchedule?.[id] || '';
+  return `<div class="card"><h3>📅 ${L(['Test schedule', 'Calendrier des tests', 'Orè tès yo'])}</h3><p class="small mut">${L(['Pick a day and time for each test. It opens 10 minutes before and can be started up to 2 hours after; a missed test is flagged for you. Every question has its own timer.', 'Choisissez un jour et une heure pour chaque test. Il ouvre 10 minutes avant et peut commencer jusqu\'à 2 heures après ; un test manqué vous est signalé. Chaque question a son minuteur.', 'Chwazi yon jou ak yon lè pou chak tès. Li louvri 10 minit anvan e li ka kòmanse jiska 2 èdtan apre; yo siyale w yon tès ki rate. Chak kesyon gen pwòp revèy li.'])}</p>
+    ${ids.map((id) => { const w = testWindow(id); return `<p><label style="display:inline-block;min-width:220px">${esc(sectionTitle(id))}</label><input type="datetime-local" data-sched="${esc(id)}" value="${esc(val(id))}" style="max-width:240px"> ${w.state === 'missed' ? tag('warn', L(['missed', 'manqué', 'rate'])) : w.state === 'open' ? tag('ok', L(['open now', 'ouvert', 'louvri'])) : ''}</p>`; }).join('')}
+    <button class="btn" id="schsave">${t('save')}</button></div>`;
+}
+
+// ---------- time per question ----------
+// Planned section time is shared out: long tasks get the minutes their text states (or 12), essays keep their own timer,
+// a spoken answer gets 3 minutes; the rest is split so a number question gets 1.6× a multiple-choice one (clamped),
+// and the first question on a reading passage adds reading time.
+let qTimer = null;
+function budgets(sec) {
+  const P = S.C.tests.passages || {}, out = {}, mins = (it) => +((it.q || '').match(/(\d+)\s*(?:minutes|min)\b/i)?.[1] || 0);
+  let fixed = 0, units = 0;
+  for (const it of sec.items) {
+    if (it.type === 'typing' || it.timed) continue;
+    if (it.type === 'task') { out[it.id] = (mins(it) || 12) * 60; fixed += out[it.id]; }
+    else if (it.type === 'speak') { out[it.id] = 180; fixed += 180; }
+    else units += it.type === 'mc' ? 1 : it.type === 'num' ? 1.6 : 4;
+  }
+  const per = Math.max(45, ((sec.minutes || 30) * 60 - fixed) / Math.max(1, units));
+  const seen = new Set();
+  for (const it of sec.items) {
+    if (it.type === 'typing' || it.timed || out[it.id]) continue;
+    const base = it.type === 'mc' ? Math.min(150, Math.max(45, per)) : it.type === 'num' ? Math.min(240, Math.max(60, per * 1.6)) : Math.min(600, Math.max(180, per * 4));
+    let read = 0;
+    if (it.passage && !seen.has(it.passage)) { seen.add(it.passage); read = Math.round(((P[it.passage]?.text || '').split(/\s+/).length / 120) * 60); }
+    out[it.id] = Math.round(base + read);
+  }
+  return out;
+}
+const mmss = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, Math.ceil(s)) % 60).padStart(2, '0')}`;
+
 // A fresh question order for every attempt. Questions on the same reading passage stay together, in their order.
 function shuffledOrder(items) {
   const units = [];
@@ -488,7 +589,7 @@ async function discover(id) {
     h += `<h3>${L(['Rate each topic (1 = not for me, 5 = love it)', 'Note chaque sujet (1 = pas pour moi, 5 = j\'adore)'])}</h3>` + Object.entries(S.C.hooks.interests).map(([k, v]) => `<p>${esc(v.label)}</p>${scale('rate:' + k, D.ratings?.[k], 5)}`).join('');
     h += `<h3>${L(['How much would you like to…', 'Aimerais-tu…'])}</h3>` + a.riasec.map((it, k) => `<p>${esc(pick(it[1], it[2], it[3]))}</p>${scale('riasec:' + k, D.riasec?.[k], 5)}`).join('') + `<p class="mut small">${esc(L(a.riasecNote))}</p>`;
   }
-  if (id === 'strengths') h += `<p>${esc(L(a.via.note))} <a href="${a.via.url}" target="_blank" rel="noopener">viacharacter.org</a></p><div class="opts">${a.via.list.map((s) => `<label class="opt"><input type="checkbox" value="${esc(s)}" ${(D.top5 || []).includes(s) ? 'checked' : ''}> ${esc(s)}</label>`).join('')}</div>`;
+  if (id === 'strengths') h += `<p>${esc(L(a.via.note))} <span class="small mut">(${L(['your parent can take the free VIA survey with you at viacharacter.org', 'ton parent peut faire avec toi le questionnaire gratuit VIA sur viacharacter.org', 'paran w ka fè kesyonè VIA gratis la avè w sou viacharacter.org'])})</span></p><div class="opts">${a.via.list.map((s) => `<label class="opt"><input type="checkbox" value="${esc(s)}" ${(D.top5 || []).includes(s) ? 'checked' : ''}> ${esc(s)}</label>`).join('')}</div>`;
   if (id === 'motivation' || id === 'habits' || id === 'wellbeing') h += scaleItems(a.items, 'answers');
   if (id === 'habits') h += `<label>${esc(L(a.focusMinutes.q))}</label><select id="fm"><option value=""></option>${a.focusMinutes.opts.map((m) => `<option ${D.focusMinutes === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
   if (id === 'wellbeing') h += `<label>${esc(L(a.sleep.q))}</label><select id="sl"><option value=""></option>${a.sleep.opts.map((m) => `<option ${D.sleep === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
@@ -571,7 +672,7 @@ async function block(subject) {
   let pool = [], lessonsHtml = '';
   if (subject === 'french' || subject === 'spanish') {
     const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === plan.week);
-    if (Ls) { pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)); lessonsHtml = `<div class="card"><h3>${esc(Ls.theme)}</h3><p><b>${L(['Grammar', 'Grammaire'])}:</b> ${esc(Ls.grammar)}</p><p><b>${L(['Words', 'Mots'])}:</b> ${Ls.vocab.map(esc).join(' · ')}</p>${Ls.listen ? `<p>🎧 ${esc(Ls.listen)}</p>` : ''}<p>🗣 ${esc(Ls.speak)}</p>${Ls.write ? `<p>✍️ ${esc(Ls.write)}</p>` : ''}<p class="small">${L(['Add the words to your flashcard app.', 'Ajoute les mots à ton appli de cartes.'])}</p></div>`; }
+    if (Ls) { pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)); lessonsHtml = `<div class="card"><h3>${esc(Ls.theme)}</h3><p><b>${L(['Grammar', 'Grammaire'])}:</b> ${esc(Ls.grammar)}</p><p><b>${L(['Words', 'Mots'])}:</b> ${Ls.vocab.map((w) => `<button type="button" class="btn sm ghost" data-say="${esc(w)}" data-sayl="fr-FR" style="margin:2px">${esc(w)}</button>`).join(' ')}</p>${Ls.listen ? `<p>🎧 ${esc(Ls.listen)} ${Ls.listenText ? `<button type="button" class="btn sm" data-say="${esc(Ls.listenText)}" data-sayl="fr-FR">▶ ${L(['Listen', 'Écouter', 'Koute'])}</button> <button type="button" class="btn sm ghost" data-say="${esc(Ls.listenText)}" data-sayl="fr-FR" data-slow="1">🐢 ${L(['Slower', 'Plus lent', 'Pi dousman'])}</button></p><details class="small"><summary>${L(['Show the text (after listening twice)', 'Voir le texte (après deux écoutes)', 'Montre tèks la (apre w fin koute de fwa)'])}</summary><p>${esc(Ls.listenText)}</p></details>` : '</p>'}` : ''}<p>🗣 ${esc(Ls.speak)}</p>${Ls.write ? `<p>✍️ ${esc(Ls.write)}</p>` : ''}<p class="small">${L(['Tap a word to hear it, then say it out loud.', 'Touche un mot pour l\'entendre, puis répète-le à voix haute.', 'Touche yon mo pou tande l, apre sa repete l fò.'])}</p></div>`; }
     else if (b.lesson?.ref) lessonsHtml = await unitHtml(b.lesson.ref, b);
   } else if (b.curated && b.skills8?.length) {
     for (const id of b.skills8) {
@@ -590,7 +691,7 @@ async function block(subject) {
   if (b.curated && b.title && res.topic === subject) res.topic = b.title;
   pool = pool.filter(Boolean); lastPool = pool;
   // 5 check items rotating through the pool by day; the rest are practice
-  const start = ((plan.day - 1) * 3) % Math.max(1, pool.length), check = Array.from({ length: Math.min(5, pool.length) }, (_, k) => pool[(start + k) % pool.length]);
+  const start = ((plan.day - 1) * 3) % Math.max(1, pool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), pool.length) }, (_, k) => pool[(start + k) % pool.length]);
   const practice = pool.filter((x) => !check.includes(x)).slice(0, 6);
   let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
     ${b.hook ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
@@ -702,11 +803,28 @@ async function studio() {
 
 // ---------- baseline report (student sees it only after the parent releases it) ----------
 // ---------- How to show your work on a phone (content/howto.json) ----------
+const TOOLS = { graph: [graphTool, ['🛠 Open the grapher', '🛠 Ouvrir le grapheur', '🛠 Louvri grafè a']], sheet: [sheetTool, ['🛠 Open the sheet', '🛠 Ouvrir le tableur', '🛠 Louvri fèy kalkil la']], circuit: [circuitTool, ['🛠 Open the circuit tester', '🛠 Ouvrir le testeur de circuits', '🛠 Louvri tèstè sikui a']] };
+const toolBtn = (sec) => sec.tool && TOOLS[sec.tool] ? `<p><button type="button" class="btn sm" data-tool="${sec.tool}">${L(TOOLS[sec.tool][1])}</button></p><div class="toolbox"></div>` : '';
+// One listener for every tool button: the tool opens in place; "Put in my answer" adds to the answer box on the same card.
+document.addEventListener('click', (e) => {
+  const sb = e.target.closest?.('[data-say]');
+  if (sb && 'speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(sb.dataset.say); u.lang = sb.dataset.sayl || 'fr-FR'; u.rate = sb.dataset.slow ? 0.7 : 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); return; }
+  const b = e.target.closest?.('[data-tool]'); if (!b) return;
+  const box = b.parentElement.nextElementSibling; if (!box?.classList.contains('toolbox')) return;
+  if (box.dataset.open) { box.innerHTML = ''; delete box.dataset.open; return; }
+  box.dataset.open = '1';
+  TOOLS[b.dataset.tool][0](box, (text) => {
+    const ta = b.closest('.card')?.querySelector('textarea:not([readonly])');
+    if (ta) { ta.value = (ta.value.trim() ? ta.value.trimEnd() + '\n' : '') + text; ta.dispatchEvent(new Event('input')); ta.focus(); }
+    else { navigator.clipboard?.writeText(text); }
+    box.insertAdjacentHTML('beforeend', `<p class="small">✓ ${L(['Added to your answer.', 'Ajouté à ta réponse.', 'Li ajoute nan repons ou.'])}</p>`);
+  });
+});
 const howtoSteps = (sec) => `<ol class="small">${Lx(sec.steps).map((x) => `<li style="white-space:pre-line;margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>`;
 // Help that opens inside a question or task that needs one of the tools, so the student never has to leave the page.
 function howtoInline(text) {
   const H = S.C.howto; if (!H || !text) return '';
-  return H.sections.filter((sec) => sec.id !== 'symbols' && new RegExp(sec.match, 'i').test(text)).map((sec) => `<details class="ex small"><summary>🧰 ${L(['How to do this on your phone', 'Comment faire sur ton téléphone', 'Kijan pou fè sa sou telefòn ou'])}: ${esc(Lx(sec.title))}</summary>${howtoSteps(sec)}</details>`).join('');
+  return H.sections.filter((sec) => sec.id !== 'symbols' && new RegExp(sec.match, 'i').test(text)).map((sec) => `<details class="ex small"><summary>🧰 ${L(['How to do this on your phone', 'Comment faire sur ton téléphone', 'Kijan pou fè sa sou telefòn ou'])}: ${esc(Lx(sec.title))}</summary>${howtoSteps(sec)}</details>${toolBtn(sec)}`).join('');
 }
 function howtoCard() {
   const H = S.C.howto; if (!H) return '';
@@ -718,7 +836,7 @@ async function howto() {
   const H = S.C.howto, back = S.session?.role === 'parent' ? 'parent/overview' : 'student';
   app.innerHTML = `<a href="#/${back}">← ${t('back')}</a><div class="card"><h2>🧰 ${esc(Lx(H.title))}</h2><p>${esc(Lx(H.intro))}</p></div>` + H.sections.map((sec) => {
     const ok = S.rec.howto?.[sec.id];
-    return `<div class="card" id="h-${sec.id}"><h3>${sec.icon} ${esc(Lx(sec.title))} ${ok ? tag('ok', '✓') : ''}</h3>${howtoSteps(sec)}
+    return `<div class="card" id="h-${sec.id}"><h3>${sec.icon} ${esc(Lx(sec.title))} ${ok ? tag('ok', '✓') : ''}</h3>${howtoSteps(sec)}${toolBtn(sec)}
       <div class="ex"><p><b>${L(['Quick check', 'Petite vérification', 'Ti tès rapid'])}:</b> ${esc(Lx(sec.check.q))}</p><div class="opts">${sec.check.o.map((o, k) => [o, k]).sort(() => Math.random() - 0.5).map(([o, k]) => `<button class="btn ghost sm" data-hc="${sec.id}" data-k="${k}" style="display:block;margin:4px 0;text-align:left">${esc(Lx(o))}</button>`).join('')}</div><p class="small" id="hr-${sec.id}"></p></div></div>`;
   }).join('');
   $$('[data-hc]').forEach((b) => b.onclick = async () => {
@@ -926,7 +1044,7 @@ function testLogHtml(R) {
     ${rows}
     ${hist ? `<h3>${L(['Resets', 'Réinitialisations', 'Rekòmansman'])}</h3><ul>${hist}</ul>` : ''}</div>`;
 }
-const sectionTitle = (id) => S.C.tests.sections.find((s) => s.id === id)?.title || id;
+const sectionTitle = (id) => S.C.tests.sections.find((s) => s.id === id)?.title || (typeof extraLabel === 'function' && !S.C.tests.sections.some((s) => s.id === id) ? extraLabel(id) : id);
 async function resetSection(id, reason, note) {
   const R = S.rec, B = R.baseline, T = S.C.tests, meta = B.sections?.[id] || {}, items = sectionItems(id).items;
   const form = B.form?.[id] || 'A', used = (B.resets || []).filter((r) => r.section === id).map((r) => r.form).concat([form]);
@@ -1013,7 +1131,7 @@ async function parent(tab = 'overview') {
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${B.rubricNotes?.[it.id] ? `<p class="small">🤖 ${esc(B.rubricNotes[it.id])}</p>` : ''}${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
       <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel">${B.released ? L(['Hide from student', 'Cacher à l\'élève', 'Kache l pou elèv la']) : L(['Release to student', 'Montrer à l\'élève', 'Montre elèv la'])}</button>${B.released ? ` <span class="small mut">✓ ${L(['Student can see it', 'L\'élève peut le voir', 'Elèv la ka wè l'])}${B.releasedAt ? ' · ' + esc(new Date(B.releasedAt).toLocaleString()) : ''}</span>` : ''}` : ''}</div>`;
-    h += mismatchCard(R) + testLogHtml(R);
+    h += scheduleEditor(R) + mismatchCard(R) + testLogHtml(R);
     if (B.report) h += reportHtml(B.report, true);
   }
   if (tab === 'profile') {
@@ -1070,7 +1188,7 @@ async function parent(tab = 'overview') {
   if (tab === 'settings') {
     const cfg = R.aiCfg || { provider: 'curated' };
     h += `<div class="card"><h2>${L(['New PIN for your child', 'Nouveau PIN'])}</h2><input type="password" id="np" inputmode="numeric" placeholder="6+ digits" style="max-width:200px"> <button class="btn sm" id="nps">${t('save')}</button><div id="msg"></div></div>
-     <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label></div>
+     <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label><label class="opt" style="max-width:520px"><input type="checkbox" id="schreq" ${R.parent.scheduleRequired === false ? '' : 'checked'}> ${L(['Tests only at the times I schedule (Baseline → Test schedule)', 'Tests seulement aux heures que je fixe (Bilan → Calendrier des tests)', 'Tès sèlman nan lè mwen fikse yo (Baseline → Orè tès yo)'])}</label></div>
      <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. For lessons, only the skill and interest hook are sent, never names or answers; generated lessons are shown only after they pass the skill-map check. Written-work scoring sends the questions and his written answers (no name) only when you click "Score with Claude now".', 'Par défaut : leçons vérifiées seulement. Pour les leçons, seuls la compétence et le centre d\'intérêt sont envoyés. La notation envoie les questions et ses réponses écrites (sans nom) seulement quand vous cliquez « Noter avec Claude ».', 'Pa defo: sèlman leson ki verifye. Pou leson yo, se sèlman konpetans lan ak enterè a ki voye. Pou nòt, kesyon yo ak repons ekri l yo (san non) voye sèlman lè ou klike « Fè Claude bay nòt ».'])}</p>
      <details class="small" ${cfg.provider === 'claude' ? 'open' : ''}><summary>${L(['Connecting Claude', 'Connecter Claude', 'Konekte Claude'])}</summary><ol>
        <li>${L(['Sign in at console.anthropic.com (separate from a Claude chat subscription; billed per use).', 'Connectez-vous sur console.anthropic.com (séparé d\'un abonnement Claude ; facturé à l\'usage).', 'Konekte sou console.anthropic.com (separe ak abònman Claude; ou peye pou sa ou itilize).'])}</li>
@@ -1109,6 +1227,7 @@ async function parent(tab = 'overview') {
     if (R.settings.languages.spanish.track && B.sections.spanish?.submittedAt) R.settings.languages.spanish.confirmed = cefr(['ES.R1', 'ES.L1', 'ES.G1', 'ES.V1']) >= 3 ? 'A1' : 'pre-A1';
     rebuildProfile(); await save();
   }
+  if ($('#schsave')) $('#schsave').onclick = async () => { R.parent.testSchedule ||= {}; $$('[data-sched]').forEach((x) => { if (x.value) R.parent.testSchedule[x.dataset.sched] = x.value; else delete R.parent.testSchedule[x.dataset.sched]; }); await save(); await parent('baseline'); $('#schsave').textContent = '✓ ' + t('save'); };
   $$('[data-reset]').forEach((b) => b.onclick = () => { const box = $(`#rs-${b.dataset.reset}`); box.hidden = !box.hidden; });
   $$('[data-oral]').forEach((b) => b.onclick = async () => {
     const id = b.dataset.oral, box = $(`#oral-${id}`); if (!box.hidden) { box.hidden = true; return; }
@@ -1139,6 +1258,7 @@ async function parent(tab = 'overview') {
   on('#x-tr', () => printDoc('transcript')); on('#x-ap', () => printDoc('annual')); on('#x-rc', () => printDoc('card'));
   on('#nps', async () => { await S.store.parentSetPin(S.session, $('#np').value); $('#msg').innerHTML = '<p class="fb ok">✓</p>'; });
   if ($('#capreq')) $('#capreq').onchange = async () => { R.parent.captureRequired = $('#capreq').checked; await save(); };
+  if ($('#schreq')) $('#schreq').onchange = async () => { R.parent.scheduleRequired = $('#schreq').checked; await save(); };
   on('#asave', async () => { R.aiCfg = { provider: $('#ap').value, url: $('#au').value.trim() || undefined, model: $('#am').value.trim() || undefined, key: $('#ak').value.trim() || undefined }; await save(); $('#asave').textContent = '✓ ' + t('save'); });
 }
 function printDoc(kind) {

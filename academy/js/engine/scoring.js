@@ -52,6 +52,8 @@ function evalMath(src) {
   return i === src.length ? v : null;
 }
 
+// Saved when a question's time ran out with nothing typed: counts as a wrong answer (not blank, not pending).
+export const TIMEUP = '⏱ time up';
 export function isBlank(v) { return v === undefined || v === null || (typeof v === 'string' && v.trim() === ''); }
 
 export function statusOf(pct) { return pct >= BANDS.mastered ? 'mastered' : pct >= BANDS.shaky ? 'shaky' : 'gap'; }
@@ -66,6 +68,7 @@ export function typingResult(t) {
 
 // Score one item. resp = student response; rub = {criterion: score} entered by the parent.
 export async function scoreItem(salt, it, resp, rub) {
+  if (resp === TIMEUP) return { id: it.id, skill: it.skill, state: 'wrong', earned: 0, max: it.type === 'mc' || it.type === 'num' ? 1 : it.rubric ? RUBRIC_WEIGHT : 1, timeUp: true };
   if (it.type === 'mc' || it.type === 'num') {
     if (isBlank(resp)) return { id: it.id, skill: it.skill, state: 'blank', earned: null, max: 1 };
     const val = it.type === 'num' ? canonNum(resp) : String(resp);
