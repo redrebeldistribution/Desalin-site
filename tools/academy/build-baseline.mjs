@@ -11,11 +11,12 @@ if (!src) { console.error('usage: build-baseline.mjs <src.mjs> [key.md]'); proce
 const S0 = await import(pathToFileURL(src).href);
 // More private sources (BASELINE_EXTRA=a.mjs,b.mjs) may add placement banks, e.g. the Spanish-reading bank kept in
 // claude/academy-private/esreading-src.mjs. Their banks and Spanish texts are merged into the main source.
-const S = { ...S0, placement: { ...(S0.placement || {}) }, placementEs: { ...(S0.placementEs || {}) } };
+const S = { ...S0, placement: { ...(S0.placement || {}) }, placementEs: { ...(S0.placementEs || {}) }, placementEsHelp: { ...(S0.placementEsHelp || {}) } };
 for (const extra of (process.env.BASELINE_EXTRA || '').split(',').filter(Boolean)) {
   const E = await import(pathToFileURL(extra).href);
   for (const [subj, lv] of Object.entries(E.placement || {})) { if (S.placement[subj]) throw new Error(`${extra}: placement bank "${subj}" already exists`); S.placement[subj] = lv; }
   Object.assign(S.placementEs, E.placementEs || {});
+  Object.assign(S.placementEsHelp, E.placementEsHelp || {});
 }
 // PLACEMENT_ONLY=1: the source holds only placement banks; rebuild just those banks inside the existing public file
 // (same salt), leaving every other part of tests.json as it is.
@@ -60,6 +61,14 @@ async function item([id, skill, type, q, o, a, extra = {}]) {
     if (type === 'mc' ? !(Array.isArray(eo) && eo.length === o.length && eo.every((x) => typeof x === 'string' && x.trim())) : eo != null) throw new Error(id + ': Spanish options must match the English options one for one');
     if (type === 'mc' && new Set(eo).size !== eo.length) throw new Error(id + ': two Spanish options are the same');
     out.es = eo ? { q: eq, o: eo } : { q: eq };
+  }
+  if (extra.help) {                          // a Spanish line saying WHAT TO DO; the question and options stay in English
+    const hs = extra.help.es;
+    if (extra.es) throw new Error(id + ': an item has either Spanish text or a Spanish help line, not both');
+    if (typeof hs !== 'string' || !hs.trim() || hs.length > 200) throw new Error(id + ': Spanish help line must be 1–200 characters');
+    const right = type === 'mc' ? o[a] : null, low = hs.toLowerCase();
+    if (right && right.length >= 3 && new RegExp('(^|[^\\p{L}])' + right.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u').test(low)) throw new Error(id + ': the Spanish help line names the right answer');
+    out.help = { es: hs };
   }
   for (const k of ['calc', 'passage', 'tts', 'timed']) if (extra[k] !== undefined) out[k] = extra[k];
   if (extra.rubric) out.rubric = extra.rubric.map(([c, m]) => [c, m]);
@@ -108,8 +117,10 @@ key += `\n## Placement (any grade, K = 0 … 12; 4 questions per grade)\n\n| Ite
 for (const [subj, lv] of Object.entries(S.placement || {})) {
   for (let g = 0; g <= 12; g++) { const list = lv[g]; if (!list || list.length !== 4) throw new Error(`placement ${subj} grade ${g}: needs 4 items`); for (const x of list) if (x[1] !== `PL.${subj}.${g}`) throw new Error(x[0] + ': wrong placement skill'); }
   const withEs = (x) => (S.placementEs?.[x[0]] ? [x[0], x[1], x[2], x[3], x[4], x[5], { ...(x[6] || {}), es: S.placementEs[x[0]] }] : x);
-  pl[subj] = {}; for (let g = 0; g <= 12; g++) pl[subj][g] = await Promise.all(lv[g].map((x) => item(shuffled(withEs(x)))));
+  const withHelp = (x) => (S.placementEsHelp?.[x[0]] ? [x[0], x[1], x[2], x[3], x[4], x[5], { ...(x[6] || {}), help: { es: S.placementEsHelp[x[0]] } }] : x);
+  pl[subj] = {}; for (let g = 0; g <= 12; g++) pl[subj][g] = await Promise.all(lv[g].map((x) => item(shuffled(withHelp(withEs(x))))));
 }
+for (const id of Object.keys(S.placementEsHelp || {})) if (!Object.values(S.placement?.reading || {}).some((l) => l.some((x) => x[0] === id))) throw new Error('Spanish help line for an item outside the English-reading bank: ' + id);
 for (const id of Object.keys(S.placementEs || {})) if (!Object.values(S.placement || {}).some((lv) => Object.values(lv).some((l) => l.some((x) => x[0] === id)))) throw new Error('Spanish text for unknown placement item ' + id);
 const st = {};
 key += `\n## 8th-grade stretch\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
