@@ -1,6 +1,7 @@
 // Learner Profile (Module 0). Understand, don't label: behaviour (what the student chooses and sticks with)
 // counts more than self-report; no learning styles, no types, no diagnoses. Patterns are noted for the parent.
 const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+const choiceDone = (d) => (Array.isArray(d.choice?.done) ? d.choice.done : []);   // older records hold `true` here
 const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const rev = (v, sign) => (sign < 0 ? 6 - v : v);
 
@@ -21,7 +22,7 @@ export function rankInterests(d, hooks) {
   const words = { space: /space|planet|star|nasa|rocket/, cars: /car|engine|motor|truck/, music: /music|song|kompa|rap|sing|guitar|drum/, business: /business|sell|money|shop|entrepreneur/, animals: /animal|dog|cat|horse|goat|bird/, sports: /sport|football|soccer|basket|run|athlet/, fashion: /fashion|clothes|design|style/, games: /game|minecraft|roblox|fortnite|fifa|play/, history: /history|dessalines|revolution|ancient|king|empire/, tech: /code|coding|computer|tech|robot|program|app/, art: /draw|paint|art|sketch/, cooking: /cook|food|recipe|bake/, nature: /nature|tree|garden|ocean|environment|climate/, film: /video|youtube|film|movie|tiktok|channel/ };
   for (const [k, re] of Object.entries(words)) { const n = (text.match(new RegExp(re.source, 'g')) || []).length; if (n) add(k, Math.min(3, n) * 1.5, `mentioned ${n}× in interview`); }
   const taskToInterest = { build: 'tech', write: 'film', puzzle: 'games', video: 'film', experiment: 'nature' };
-  for (const t of d.choice?.done || []) { const k = t.interest || taskToInterest[t.id]; if (k) add(k, (t.minutes >= 15 ? 3 : 1) + (t.rating >= 4 ? 2 : 0), `chose "${t.id}" task, ${t.minutes} min, rated ${t.rating}/5`); }
+  for (const t of choiceDone(d)) { const k = t.interest || taskToInterest[t.id]; if (k) add(k, (t.minutes >= 15 ? 3 : 1) + (t.rating >= 4 ? 2 : 0), `chose "${t.id}" task, ${t.minutes} min, rated ${t.rating}/5`); }
   return Object.entries(score).sort((a, b) => b[1] - a[1]).map(([k, s]) => ({ id: k, label: hooks.interests[k].label, score: +s.toFixed(1), evidence: why[k] }));
 }
 
@@ -74,7 +75,7 @@ export function buildProfile(d, disc, hooks, baseline) {
   const hb = disc.activities.find((a) => a.id === 'habits');
   prof.habits = scale(hb.items, d.habits?.answers);
   // focus span: observed sustained minutes beat self-report
-  const observed = (d.choice?.done || []).map((t) => t.minutes).filter((m) => m > 0).concat(d.observed?.focusMinutes || []);
+  const observed = choiceDone(d).map((t) => t.minutes).filter((m) => m > 0).concat(d.observed?.focusMinutes || []);
   prof.focus = observed.length >= 2 ? { minutes: Math.max(10, Math.min(45, Math.round(median(observed)))), source: `observed median of ${observed.length} sessions` }
     : d.habits?.focusMinutes ? { minutes: d.habits.focusMinutes, source: 'self-reported (will be replaced by observed data)' } : null;
   if (!prof.focus) miss('focus span');
@@ -84,7 +85,7 @@ export function buildProfile(d, disc, hooks, baseline) {
   prof.wellbeing = { ...scale(wb.items, d.wellbeing?.answers), sleepHours: d.wellbeing?.sleep ?? null };
 
   // motivators / drains from behaviour first, then words
-  const done = d.choice?.done || [];
+  const done = choiceDone(d);
   prof.motivators = [
     ...done.filter((t) => t.rating >= 4).map((t) => `"${t.id}" challenges (stayed ${t.minutes} min, rated ${t.rating}/5)`),
     ...(d.interview?.answers?.flow ? [`in their words: "${d.interview.answers.flow.slice(0, 120)}"`] : []),
