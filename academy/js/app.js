@@ -1025,14 +1025,17 @@ function claudeBind(R) {
   };
   function showScores(d) {
     const { probs, ok, notes = {}, feedback = {} } = checkScores(R, d), items = Object.fromEntries(writtenItems(R).map((it) => [it.id, it]));
+    const already = Object.keys(ok.baseline).some((id) => Object.keys(R.baseline.rubrics?.[id] || {}).length) || Object.keys(ok.work).some((id) => R.work.find((x) => x.id === id)?.scoredBy);
     const fbRow = (id) => `<tr><td colspan="3"><label class="small">💬 ${L(['Message to the student (you can edit it)', 'Message à l\'élève (modifiable)', 'Mesaj pou elèv la (ou ka chanje l)'])}</label><textarea data-fb="${esc(id)}" style="min-height:70px">${esc(feedback[id] || '')}</textarea></td></tr>`;
     const rows = Object.entries(ok.baseline).map(([id, o]) => `<tr><td class="small">${esc(id)}<br><span class="mut">${esc(skillName(items[id].skill))}</span></td><td class="small">${Object.entries(o).map(([c, v]) => `${esc(c)} <b>${v}</b>/${Object.fromEntries(items[id].rubric)[c]}`).join('<br>')}</td><td class="small">${esc(notes[id] || '')}</td></tr>${fbRow(id)}`)
       .concat(Object.entries(ok.work).map(([id, v]) => { const w = R.work.find((x) => x.id === id); return `<tr><td class="small">${esc(w.title)}<br><span class="mut">${esc(w.date)} · ${esc(w.subject)}</span></td><td class="small"><b>${v}</b>/4</td><td class="small">${esc(notes[id] || '')}</td></tr>${fbRow(id)}`; }));
-    $('#cprev').innerHTML = (probs.length ? `<div class="err">${probs.map(esc).join('<br>')}</div>` : '') + (rows.length ? `<table><tr><th></th><th>${L(['Score', 'Note', 'Nòt'])}</th><th>${L(['Why', 'Pourquoi', 'Poukisa'])}</th></tr>${rows.join('')}</table><button class="btn red" id="capply">✓ ${L(['Apply these scores', 'Appliquer ces notes', 'Aplike nòt sa yo'])}</button>` : '');
+    $('#cprev').innerHTML = (probs.length ? `<div class="err">${probs.map(esc).join('<br>')}</div>` : '') + (rows.length ? `<table><tr><th></th><th>${L(['Score', 'Note', 'Nòt'])}</th><th>${L(['Why', 'Pourquoi', 'Poukisa'])}</th></tr>${rows.join('')}</table>${already ? `<label class="opt" style="max-width:560px"><input type="checkbox" id="ckeep" checked> ${L(['Keep the scores I already saved; only add the messages for the student', 'Garder les notes déjà enregistrées ; ajouter seulement les messages pour l\'élève', 'Kenbe nòt mwen te deja anrejistre yo; ajoute sèlman mesaj pou elèv la'])}</label>` : ''}<button class="btn red" id="capply">✓ ${L(['Apply', 'Appliquer', 'Aplike'])}</button>` : '');
     if ($('#capply')) $('#capply').onclick = async () => {
       const B = R.baseline; B.rubrics ||= {}; B.rubricNotes ||= {}; B.feedback ||= {};
+      const keep = !!$('#ckeep')?.checked;
       const fb = Object.fromEntries($$('[data-fb]').map((t) => [t.dataset.fb, t.value.trim()]).filter(([, v]) => v)), at = new Date().toISOString();
       for (const [id, text] of Object.entries(fb)) { if (id in ok.baseline) B.feedback[id] = { text, at }; else { const w = R.work.find((x) => x.id === id); if (w) w.feedback = { text, at }; } }
+      if (keep) { await save(); await parent(location.hash.includes('work') ? 'work' : 'baseline'); return; }   // messages only
       for (const [id, o] of Object.entries(ok.baseline)) { B.rubrics[id] = { ...(B.rubrics[id] || {}), ...o }; B.rubricBy = { ...(B.rubricBy || {}), [id]: 'Claude, approved by parent' }; if (notes[id]) B.rubricNotes[id] = notes[id]; }
       for (const [id, v] of Object.entries(ok.work)) {
         const w = R.work.find((x) => x.id === id), had = w.scoredBy; w.score = v; w.scoredBy = 'Claude, approved by parent'; if (notes[id]) w.note = notes[id];
