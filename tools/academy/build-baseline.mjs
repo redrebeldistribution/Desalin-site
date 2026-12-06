@@ -43,6 +43,13 @@ async function item([id, skill, type, q, o, a, extra = {}]) {
       out.mis.push([await answerHash(salt, id, canon), label]);
     }
   }
+  if (extra.es) {                            // Spanish text: same id, same key, options in the same (shuffled) order
+    const [eq, eo] = extra.es;
+    if (typeof eq !== 'string' || !eq.trim()) throw new Error(id + ': empty Spanish text');
+    if (type === 'mc' ? !(Array.isArray(eo) && eo.length === o.length && eo.every((x) => typeof x === 'string' && x.trim())) : eo != null) throw new Error(id + ': Spanish options must match the English options one for one');
+    if (type === 'mc' && new Set(eo).size !== eo.length) throw new Error(id + ': two Spanish options are the same');
+    out.es = eo ? { q: eq, o: eo } : { q: eq };
+  }
   for (const k of ['calc', 'passage', 'tts', 'timed']) if (extra[k] !== undefined) out[k] = extra[k];
   if (extra.rubric) out.rubric = extra.rubric.map(([c, m]) => [c, m]);
   if (!AUTO.has(type) && type !== 'typing' && !extra.rubric) throw new Error(id + ': non-auto item needs rubric');
@@ -67,7 +74,9 @@ function shuffled([id, skill, type, q, o, a, extra]) {
   const idx = [...o.keys()];
   for (let i = idx.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
   const mis = extra?.mis && Object.fromEntries(Object.entries(extra.mis).map(([k, v]) => [idx.indexOf(Number(k)), v]));
-  return [id, skill, type, q, idx.map((i) => o[i]), idx.indexOf(a), mis ? { ...extra, mis } : extra];
+  let ex = mis ? { ...extra, mis } : extra;
+  if (ex?.es?.[1]) ex = { ...ex, es: [ex.es[0], idx.map((i) => ex.es[1][i])] };   // Spanish options follow the same shuffle
+  return [id, skill, type, q, idx.map((i) => o[i]), idx.indexOf(a), ex];
 }
 for (const [k, list] of Object.entries(S.rechecks || {})) { if (list.length !== 4) throw new Error(k + ': a re-check needs 4 items'); rc[k] = await Promise.all(list.map((x) => item(shuffled(x)))); }
 const rt = {};
@@ -87,8 +96,10 @@ const pl = {};
 key += `\n## Placement (any grade, K = 0 … 12; 4 questions per grade)\n\n| Item | Level | Answer |\n|---|---|---|\n`;
 for (const [subj, lv] of Object.entries(S.placement || {})) {
   for (let g = 0; g <= 12; g++) { const list = lv[g]; if (!list || list.length !== 4) throw new Error(`placement ${subj} grade ${g}: needs 4 items`); for (const x of list) if (x[1] !== `PL.${subj}.${g}`) throw new Error(x[0] + ': wrong placement skill'); }
-  pl[subj] = {}; for (let g = 0; g <= 12; g++) pl[subj][g] = await Promise.all(lv[g].map((x) => item(shuffled(x))));
+  const withEs = (x) => (S.placementEs?.[x[0]] ? [x[0], x[1], x[2], x[3], x[4], x[5], { ...(x[6] || {}), es: S.placementEs[x[0]] }] : x);
+  pl[subj] = {}; for (let g = 0; g <= 12; g++) pl[subj][g] = await Promise.all(lv[g].map((x) => item(shuffled(withEs(x)))));
 }
+for (const id of Object.keys(S.placementEs || {})) if (!Object.values(S.placement || {}).some((lv) => Object.values(lv).some((l) => l.some((x) => x[0] === id)))) throw new Error('Spanish text for unknown placement item ' + id);
 const st = {};
 key += `\n## 8th-grade stretch\n\n| Item | Skill | Answer |\n|---|---|---|\n`;
 for (const [k, list] of Object.entries(S.stretch)) st[k] = await Promise.all(list.map(item));
