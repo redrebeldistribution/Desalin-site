@@ -18,7 +18,7 @@ pt: {title:"Quem é quem: a história do Haiti", sub:"Dos taínos até hoje: as 
  tags:{liberator:"Libertadores",leader:"Líderes",woman:"Mulheres",culture:"Cultura",foreign:"Atores estrangeiros",resistance:"Resistência",intellectual:"Pensadores",religious:"Religião"}, note:"Conteúdo em revisão. Informe um erro para info@redrebel.us."}
 };
 var L = window.LANG || "fr", T = U[L], ERAS = [], PEOPLE = [], EVENTS = [], BY = {}, BACK = {};
-["A","B","C","D","E"].forEach(function (k) { var d = (window.DATA || {})["hist_" + k]; if (!d) return;
+["A","B","C","D","E","F","G","H","I"].forEach(function (k) { var d = (window.DATA || {})["hist_" + k]; if (!d) return;
   ERAS = ERAS.concat(d.eras || []); PEOPLE = PEOPLE.concat(d.people || []); EVENTS = EVENTS.concat(d.events || []) });
 PEOPLE.forEach(function (p) { if (!BY[p.id]) BY[p.id] = p });
 PEOPLE.forEach(function (p) { (p.links || []).forEach(function (l) { (BACK[l[0]] = BACK[l[0]] || []).push([p.id, l[1]]) }) });
