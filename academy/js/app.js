@@ -1287,7 +1287,11 @@ async function parent(tab = 'overview') {
        <li>${L(['API keys → Create key, copy it, paste it below, choose "Claude", Save.', 'API keys → Create key, copiez-la ici, choisissez « Claude », Enregistrer.', 'API keys → Create key, kopye l anba a, chwazi « Claude », Anrejistre.'])}</li>
        <li>${L(['Model: leave empty for claude-sonnet-5-5, or type claude-opus-5-5 for the strongest (costs more).', 'Modèle : vide = claude-sonnet-5-5, ou claude-opus-5-5 (plus fort, plus cher).', 'Modèl: kite l vid pou claude-sonnet-5-5, oswa ekri claude-opus-5-5 (pi fò, pi chè).'])}</li></ol>
        <p>${L(['The key is stored encrypted in this record. Anyone who can log in to this record (including the student) could technically read it, so keep the spend limit low.', 'La clé est chiffrée dans ce dossier, mais quiconque peut s\'y connecter (y compris l\'élève) pourrait la lire : gardez une limite basse.', 'Kle a chifre nan dosye sa a, men nenpòt moun ki ka konekte (menm elèv la) ta ka li l: kenbe limit la ba.'])}</p></details>
-     <select id="ap" style="max-width:420px">${Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}" ${cfg.provider === k ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><input type="text" id="au" placeholder="Endpoint URL (OpenAI-compatible)" value="${esc(cfg.url || '')}"><input type="text" id="am" placeholder="Model" value="${esc(cfg.model || '')}"><input type="password" id="ak" placeholder="API key (stored encrypted in this record)" value="${esc(cfg.key || '')}"><br><button class="btn sm" id="asave">${t('save')}</button></div>`;
+     <select id="ap" style="max-width:420px">${Object.entries(PROVIDERS).map(([k, p]) => `<option value="${k}" ${cfg.provider === k ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select><input type="text" id="au" placeholder="Endpoint URL (OpenAI-compatible)" value="${esc(cfg.url || '')}"><input type="text" id="am" placeholder="Model" value="${esc(cfg.model || '')}"><input type="password" id="ak" placeholder="API key (stored encrypted in this record)" value="${esc(cfg.key || '')}"><br><button class="btn sm" id="asave">${t('save')}</button>
+     <details class="small" style="margin-top:10px" ${usable(cfg) ? 'open' : ''}><summary><b>${L(['Use this connection for my other students', 'Utiliser cette connexion pour mes autres élèves', 'Sèvi ak koneksyon sa a pou lòt elèv mwen yo', 'Usar esta conexión para mis otros alumnos'])}</b></summary>
+       <p class="mut">${L(['Each student\'s data is locked with that student\'s parent code, so enter each number with its parent code once. The connection is copied into each student; the codes are not kept.', 'Les données de chaque élève sont verrouillées par son code parent : entrez chaque numéro avec son code parent une fois. Les codes ne sont pas gardés.', 'Done chak elèv fèmen ak kòd paran pa l: antre chak nimewo ak kòd paran l yon fwa. Kòd yo pa kenbe.', 'Los datos de cada alumno están cerrados con su código de padre: escribe cada número con su código una vez. Los códigos no se guardan.'])}</p>
+       ${[0, 1, 2, 3].map((i) => `<p><input data-shnum="${i}" placeholder="DA-000${i + 2}" style="max-width:140px"> <input data-shcode="${i}" type="password" autocomplete="off" placeholder="${L(['parent code', 'code parent', 'kòd paran', 'código de padre'])}" style="max-width:200px"></p>`).join('')}
+       <button class="btn" id="ashare">${L(['Copy to these students', 'Copier vers ces élèves', 'Kopye pou elèv sa yo', 'Copiar a estos alumnos'])}</button> <span id="ashres"></span></details></div>`;
   }
   app.innerHTML = h;
   $$('[data-t]').forEach((b) => b.onclick = () => go('#/parent/' + b.dataset.t));
@@ -1356,6 +1360,18 @@ async function parent(tab = 'overview') {
   on('#nps', async () => { await S.store.parentSetPin(S.session, $('#np').value); $('#msg').innerHTML = '<p class="fb ok">✓</p>'; });
   if ($('#capreq')) $('#capreq').onchange = async () => { R.parent.captureRequired = $('#capreq').checked; await save(); };
   if ($('#schreq')) $('#schreq').onchange = async () => { R.parent.scheduleRequired = $('#schreq').checked; await save(); };
+  on('#ashare', async () => {
+    const cfg = aiCfg(); if (!usable(cfg)) { $('#ashres').textContent = L(['Save a connection first.', 'Enregistrez d\'abord une connexion.', 'Anrejistre yon koneksyon anvan.', 'Guarda primero una conexión.']); return; }
+    const out = [], state = S.store.syncState;
+    for (const i of [0, 1, 2, 3]) {
+      const num = $(`[data-shnum="${i}"]`).value.trim().toUpperCase(), code = $(`[data-shcode="${i}"]`).value.trim(); if (!num || !code) continue;
+      if (num === R.num) { out.push(`${num} ✓`); continue; }
+      try { const ses = await S.store.login(num, code, 'parent'); const rec = await S.store.load(ses); if (!rec) throw new Error('no record yet'); rec.aiCfg = { ...cfg }; await S.store.save(ses, rec); out.push(`${num} ✓`); }
+      catch (e) { out.push(`${num} ✗ ${e.message}`); }
+      $(`[data-shcode="${i}"]`).value = '';
+    }
+    S.store.syncState = state; $('#ashres').textContent = out.join(' · ') || '—';
+  });
   on('#asave', async () => { R.aiCfg = { provider: $('#ap').value, url: $('#au').value.trim() || undefined, model: $('#am').value.trim() || undefined, key: $('#ak').value.trim() || undefined }; setFamilyAi(R.aiCfg); await save(); $('#asave').textContent = '✓ ' + t('save'); });
 }
 function printDoc(kind) {
