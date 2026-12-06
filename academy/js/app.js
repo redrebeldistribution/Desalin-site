@@ -816,7 +816,7 @@ async function parent(tab = 'overview') {
     h += `<div class="card"><h2>${L(['Score the written and spoken work', 'Noter les productions'])}</h2><p class="mut">${L(['Use the private answer key (sent to you separately). Leave a criterion empty if you have not scored it yet — it stays "pending", never zero.', 'Utilisez le corrigé privé.'])}</p>
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
-      <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel" ${B.released ? 'disabled' : ''}>${B.released ? '✓ ' + L(['Released', 'Partagé']) : L(['Release to student', 'Montrer à l\'élève'])}</button>` : ''}</div>`;
+      <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel">${B.released ? L(['Hide from student', 'Cacher à l\'élève', 'Kache l pou elèv la']) : L(['Release to student', 'Montrer à l\'élève', 'Montre elèv la'])}</button>${B.released ? ` <span class="small mut">✓ ${L(['Student can see it', 'L\'élève peut le voir', 'Elèv la ka wè l'])}${B.releasedAt ? ' · ' + esc(new Date(B.releasedAt).toLocaleString()) : ''}</span>` : ''}` : ''}</div>`;
     h += testLogHtml(R);
     if (B.report) h += reportHtml(B.report, true);
   }
@@ -907,7 +907,7 @@ async function parent(tab = 'overview') {
   }
   $$('[data-reset]').forEach((b) => b.onclick = () => { const box = $(`#rs-${b.dataset.reset}`); box.hidden = !box.hidden; });
   $$('[data-reset-go]').forEach((b) => b.onclick = async () => { const id = b.dataset.resetGo; await resetSection(id, $(`#rr-${id}`).value, $(`#rn-${id}`).value.trim()); parent('baseline'); });
-  on('#rel', async () => { R.baseline.released = true; await save(); parent('baseline'); });
+  on('#rel', async () => { const B = R.baseline; B.released = !B.released; if (B.released) B.releasedAt = new Date().toISOString(); else delete B.releasedAt; await save(); parent('baseline'); });
   on('#rb', async () => { rebuildProfile(); await save(); parent('profile'); });
   on('#ws', async () => { const w = {}; $$('[data-w]').forEach((i) => (w[i.dataset.w] = Number(i.value))); if (Object.values(w).reduce((a, x) => a + x, 0) !== 100) throw new Error(L(['Weights must add up to 100.', 'Le total doit faire 100.'])); R.parent.weights = w; await save(); parent('grades'); });
   if ($('#caps')) (async () => {
