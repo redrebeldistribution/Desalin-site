@@ -255,7 +255,7 @@ async function student() {
       ${txtBox(`<textarea id="chw" placeholder="${L(['Your work…', 'Ton travail…'])}">${esc(d.challenge?.text || '')}</textarea>`)}<button class="btn" id="chs">${t('save')}</button></div>`;
     if (plan.cadence) body += `<div class="notice">📅 ${plan.cadence.map(esc).join(' · ')}</div>`;
   }
-  body += progressCard();
+  body += progressCard(await k12().catch(() => null));
   app.innerHTML = body;
   bindSeen();
   $$('input[name=fmt]').forEach((x) => x.onchange = async () => { d.choiceMade = x.value; R.adapt[plan.choice.subject].format = x.value; R.adaptLog.push({ date: today(), rule: 'CHOICE', subject: plan.choice.subject, from: '', to: x.value, reason: 'student chose the format' }); await save(); });
@@ -267,12 +267,22 @@ async function student() {
   };
 }
 function upsertWork(w) { S.rec.work ||= []; const i = S.rec.work.findIndex((x) => x.id === w.id); if (i >= 0) S.rec.work[i] = { ...S.rec.work[i], ...w }; else S.rec.work.push(w); }
-function progressCard() {
-  const rows = ['math', 'english', 'science', 'world', 'finance', 'ai'].map((s) => {
-    const sk = S.C.skillmap.grade8[s]; const n = sk.filter((x) => ['proficient', 'mastered'].includes(S.rec.mastery[x.id]?.level)).length;
-    return `<tr><td>${esc(subjName(s === 'ai' ? 'studio' : s))}</td><td style="width:50%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>`;
+function progressCard(K) {
+  const g = parseGrade(S.rec.settings?.grade);
+  if (g == null || g === 8 || !K) {          // 8th grade: the 8th-grade program skills
+    const rows = ['math', 'english', 'science', 'world', 'finance', 'ai'].map((s) => {
+      const sk = S.C.skillmap.grade8[s]; const n = sk.filter((x) => ['proficient', 'mastered'].includes(S.rec.mastery[x.id]?.level)).length;
+      return `<tr><td>${esc(subjName(s === 'ai' ? 'studio' : s))}</td><td style="width:50%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>`;
+    }).join('');
+    return `<div class="card"><h3>📈 ${t('progress')} (${L(['8th-grade skills', 'compétences de 4e', 'konpetans 8yèm ane', 'habilidades de 8.º grado'])})</h3><table>${rows}</table></div>`;
+  }
+  // any other grade: that grade's skills in the K–12 map
+  const rows = K.subjects.map((s) => {
+    const sk = Object.values(K.skills).filter((x) => x.subject === s && x.grade === g);
+    const n = sk.filter((x) => ['proficient', 'mastered'].includes(k12Status(S.rec, K, x.id))).length;
+    return sk.length ? `<tr><td>${esc(subjName(s))}</td><td style="width:50%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>` : '';
   }).join('');
-  return `<div class="card"><h3>📈 ${t('progress')} (${L(['8th-grade skills', 'compétences de 4e', 'konpetans 8yèm ane'])})</h3><table>${rows}</table></div>`;
+  return `<div class="card"><h3>📈 ${t('progress')} (${L(['skills for grade', 'compétences de la classe', 'konpetans klas', 'habilidades de grado'])} ${gradeLabel(g)})</h3><table>${rows}</table></div>`;
 }
 // Week 1 lists today's items; once they are done the student can start the next days' items early.
 function aheadCard(plan, map, done) {
