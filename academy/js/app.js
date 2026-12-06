@@ -2,7 +2,7 @@
 import { Store, IdbKV, ROLES } from './store.js';
 import { Remote } from './sync.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
-import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, subjName, LANGS } from './ui.js';
+import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, tr, subjName, LANGS } from './ui.js';
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
 import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
@@ -40,7 +40,7 @@ async function loadContent() {
 }
 
 // ---------- curated lessons (content/lessons/<skill>.json, written and answer-checked ahead of time) ----------
-const Lx = (o) => (o == null ? '' : typeof o === 'string' ? o : L([o.en, o.fr, o.ht]));
+const Lx = (o) => (o == null ? '' : typeof o === 'string' ? o : lang() === 'es' && o.es != null ? o.es : L([o.en, o.fr, o.ht]));
 const curatedCache = {};
 async function curated(id) {
   if (!S.C.lessons?.skills?.[id]) return null;
@@ -90,7 +90,7 @@ async function learnUnit(ref) { const r = parseRef(ref); if (!r) return null; co
 function header() {
   const who = S.session ? `${esc(S.ident?.display || S.session.num)} · ${S.session.role === 'parent' ? t('parent') : t('student')}` : S.admin ? t('admin') : '';
   const st = S.store.syncState, badge = st === 'device-only' ? '' : `<span class="small" title="sync">${st === 'synced' ? '☁️✓' : st === 'offline' ? '☁️ offline — saved on this device' : '☁️'}</span> `;
-  $('#hdr-right').innerHTML = badge + `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}${LANGS.map((l) => `<button class="langbtn" data-lang="${l}" aria-pressed="${lang() === l}" ${lang() === l ? 'style="background:#c8102e;border-color:#c8102e"' : ''}>${{ en: 'EN', fr: 'FR', ht: 'KR' }[l]}</button>`).join(' ')}`;
+  $('#hdr-right').innerHTML = badge + `${who ? `<span class="small">${who}</span> <button class="langbtn" id="lo">${t('logout')}</button> ` : ''}${LANGS.map((l) => `<button class="langbtn" data-lang="${l}" aria-pressed="${lang() === l}" ${lang() === l ? 'style="background:#c8102e;border-color:#c8102e"' : ''}>${{ en: 'EN', fr: 'FR', ht: 'KR', es: 'ES' }[l]}</button>`).join(' ')}`;
   $('#tagline').textContent = t('tagline');
   const ft = document.querySelector('footer'); if (ft) ft.textContent = L(['desalin.org · Academy — private, not indexed, no trackers. Data is encrypted.', 'desalin.org · Academy — privé, non indexé, sans traceurs. Données chiffrées.', 'desalin.org · Academy — prive, pa endekse, pa gen traseur. Done yo chifre.']);
   $$('[data-lang]').forEach((b) => b.onclick = async () => { setLang(b.dataset.lang); if (S.session && S.rec?.settings) { S.rec.settings.uiLang = b.dataset.lang; await save(); } route(); });
@@ -194,7 +194,7 @@ async function onboard() {
     const v = A[st.key];
     let field = '';
     if (st.type === 'text') field = `<input id="v" type="text" maxlength="${st.max || 60}" value="${esc(v || (st.key === 'display' ? S.ident?.display || '' : ''))}">`;
-    else field = `<div class="opts">${st.opts.map(([val, lab]) => { const on = st.type === 'many' ? (v || []).includes(val) : v === val; return `<label class="opt ${on ? 'sel' : ''}"><input type="${st.type === 'many' ? 'checkbox' : 'radio'}" name="o" value="${esc(val)}" ${on ? 'checked' : ''}> ${esc(lab)}</label>`; }).join('')}</div>`;
+    else field = `<div class="opts">${st.opts.map(([val, lab]) => { const on = st.type === 'many' ? (v || []).includes(val) : v === val; return `<label class="opt ${on ? 'sel' : ''}"><input type="${st.type === 'many' ? 'checkbox' : 'radio'}" name="o" value="${esc(val)}" ${on ? 'checked' : ''}> ${esc(tr(lab))}</label>`; }).join('')}</div>`;
     app.innerHTML = `<div class="card"><p class="mut small">${L(['Getting to know you', 'Faisons connaissance'])} · ${i + 1}/${steps.length}</p>${bar(((i) / steps.length) * 100)}
       <h2>${esc(L(st.q))}</h2>${st.why ? `<p class="mut">${esc(L(st.why))}</p>` : ''}${field}<div id="msg"></div>
       <p><button class="btn ghost" id="b" ${i ? '' : 'disabled'}>${t('back')}</button><button class="btn red" id="n">${t('next')}</button></p></div>`;
@@ -237,7 +237,7 @@ async function student() {
   else {
     body += retakeCard();
     if (R.baseline.mainDoneAt && !R.baseline.extraDone) body += extrasCard();
-    if (plan.choice) body += `<div class="card c"><h3>🎯 ${t('choice')}</h3><p>${esc(plan.choice.text)}</p>${plan.choice.kind === 'format' ? `<div class="opts">${plan.choice.options.map((o) => `<label class="opt"><input type="radio" name="fmt" value="${esc(o)}" ${d.choiceMade === o ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>` : ''}</div>`;
+    if (plan.choice) body += `<div class="card c"><h3>🎯 ${t('choice')}</h3><p>${esc(tr(plan.choice.text))}</p>${plan.choice.kind === 'format' ? `<div class="opts">${plan.choice.options.map((o) => `<label class="opt"><input type="radio" name="fmt" value="${esc(o)}" ${d.choiceMade === o ? 'checked' : ''}> ${esc(tr(o))}</label>`).join('')}</div>` : ''}</div>`;
     body += `<h2>${t('plan')} · ${plan.minutes} ${t('minutes')}</h2>`;
     for (const b of plan.blocks) {
       const r = d.results[b.subject];
@@ -576,7 +576,7 @@ function essayTimer(it, meta) {
 }
 
 // ---------- Module 0: discovery activities ----------
-const pick = (en, fr, ht) => (lang() === 'fr' ? fr : lang() === 'ht' ? ht ?? fr : en);
+const pick = (en, fr, ht) => (lang() === 'fr' ? fr : lang() === 'ht' ? ht ?? fr : lang() === 'es' ? tr(en) : en);
 async function discover(id) {
   const a = S.C.discovery.activities.find((x) => x.id === id); if (!a) throw new Error('unknown activity');
   if (!(await captureGate())) return;
@@ -586,10 +586,10 @@ async function discover(id) {
   const scaleItems = (items, key) => items.map((it, k) => `<p>${esc(pick(it[2], it[3], it[4]))}</p>${scale(`${key}:${k}`, D[key]?.[k], 5)}`).join('');
   if (id === 'interview') h += a.prompts.map(([k, en, fr, ht]) => `<label for="i-${k}">${esc(pick(en, fr, ht))}</label>${txtBox(`<textarea id="i-${k}" data-k="${k}" style="min-height:70px">${esc(D.answers?.[k] || '')}</textarea>`)}`).join('');
   if (id === 'interests') {
-    h += `<h3>${L(['Rate each topic (1 = not for me, 5 = love it)', 'Note chaque sujet (1 = pas pour moi, 5 = j\'adore)'])}</h3>` + Object.entries(S.C.hooks.interests).map(([k, v]) => `<p>${esc(v.label)}</p>${scale('rate:' + k, D.ratings?.[k], 5)}`).join('');
+    h += `<h3>${L(['Rate each topic (1 = not for me, 5 = love it)', 'Note chaque sujet (1 = pas pour moi, 5 = j\'adore)'])}</h3>` + Object.entries(S.C.hooks.interests).map(([k, v]) => `<p>${esc(tr(v.label))}</p>${scale('rate:' + k, D.ratings?.[k], 5)}`).join('');
     h += `<h3>${L(['How much would you like to…', 'Aimerais-tu…'])}</h3>` + a.riasec.map((it, k) => `<p>${esc(pick(it[1], it[2], it[3]))}</p>${scale('riasec:' + k, D.riasec?.[k], 5)}`).join('') + `<p class="mut small">${esc(L(a.riasecNote))}</p>`;
   }
-  if (id === 'strengths') h += `<p>${esc(L(a.via.note))} <span class="small mut">(${L(['your parent can take the free VIA survey with you at viacharacter.org', 'ton parent peut faire avec toi le questionnaire gratuit VIA sur viacharacter.org', 'paran w ka fè kesyonè VIA gratis la avè w sou viacharacter.org'])})</span></p><div class="opts">${a.via.list.map((s) => `<label class="opt"><input type="checkbox" value="${esc(s)}" ${(D.top5 || []).includes(s) ? 'checked' : ''}> ${esc(s)}</label>`).join('')}</div>`;
+  if (id === 'strengths') h += `<p>${esc(L(a.via.note))} <span class="small mut">(${L(['your parent can take the free VIA survey with you at viacharacter.org', 'ton parent peut faire avec toi le questionnaire gratuit VIA sur viacharacter.org', 'paran w ka fè kesyonè VIA gratis la avè w sou viacharacter.org'])})</span></p><div class="opts">${a.via.list.map((s) => `<label class="opt"><input type="checkbox" value="${esc(s)}" ${(D.top5 || []).includes(s) ? 'checked' : ''}> ${esc(tr(s))}</label>`).join('')}</div>`;
   if (id === 'motivation' || id === 'habits' || id === 'wellbeing') h += scaleItems(a.items, 'answers');
   if (id === 'habits') h += `<label>${esc(L(a.focusMinutes.q))}</label><select id="fm"><option value=""></option>${a.focusMinutes.opts.map((m) => `<option ${D.focusMinutes === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
   if (id === 'wellbeing') h += `<label>${esc(L(a.sleep.q))}</label><select id="sl"><option value=""></option>${a.sleep.opts.map((m) => `<option ${D.sleep === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`;
@@ -972,7 +972,7 @@ function writtenExport(R) {
   const B = R.baseline || {}, P = S.C.tests.passages || {};
   return {
     format: 'desalin-written-work/1', student: R.num, grade: R.settings?.grade || null, exportedAt: new Date().toISOString(),
-    studentLanguage: ({ en: 'English', fr: 'French', ht: 'Haitian Creole (Kreyòl)' })[R.settings?.uiLang] || 'English',
+    studentLanguage: ({ en: 'English', fr: 'French', ht: 'Haitian Creole (Kreyòl)', es: 'Spanish' })[R.settings?.uiLang] || 'English',
     instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4. Write a parent note and a feedback message to the student (in studentLanguage, as a kind, honest human teacher, words a 13-year-old surely understands) for every item. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"for the parent"},"feedback":{"<id>":"to the student"}}.',
     baseline: writtenItems(R).map((it) => ({ id: it.id, skill: it.skill, skillName: skillName(it.skill), question: it.q, passage: it.passage ? P[it.passage]?.text || null : null, rubric: Object.fromEntries(it.rubric), answer: B.audio?.[it.id] ? null : B.responses[it.id], spoken: !!B.audio?.[it.id], current: B.rubrics?.[it.id] || {} })),
     work: (R.work || []).map((w) => ({ id: w.id, date: w.date, subject: w.subject, kind: w.kind, title: w.title, text: w.text, scale: '0-4', current: w.score ?? null, scoredBy: w.scoredBy || null })),

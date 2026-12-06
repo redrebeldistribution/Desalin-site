@@ -1,5 +1,6 @@
 // Small UI helpers + English / French / Kreyòl interface strings. All user text goes through esc().
 import { HT } from './ht.js';
+import { ES } from './es.js';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -54,13 +55,25 @@ const T = {
     streak: 'jou youn dèyè lòt', progress: 'Pwogrè', studio: 'Estidyo IA', challenge: 'Chwazi defi ou', submit: 'Voye', blankWarn: 'kesyon san repons. Yo rete vid — pa gen pwoblèm, nou pa janm devine.',
     testDone: 'Tès la fini ! Bravo pou efò a. Paran ou ap wè rezilta yo anvan, apre sa ou menm.', minutes: 'min', lighter: 'Jounen pi lejè',
   },
+  es: {
+    tagline: 'Programa privado de educación en casa · 8.º grado', student: 'Alumno', parent: 'Padre / madre / tutor', admin: 'Admin', firstTime: '¿Primera vez? Activa tu número',
+    number: 'Número de alumno', pin: 'PIN (6 dígitos o más)', pin2: 'Repite el PIN', setupCode: 'Código de activación (un solo uso)', parentCode: 'Código de padre/madre', login: 'Entrar', logout: 'Salir', next: 'Siguiente', back: 'Atrás', save: 'Guardar', done: 'Listo',
+    parentCodeShow: 'Da este código a tu padre, madre o tutor. Se muestra una sola vez. También desbloquea tu cuenta si olvidas tu PIN.',
+    printed: 'Ya lo anoté', today: 'Hoy', plan: 'Plan de hoy', week: 'Semana', day: 'Día', notSchoolDay: 'Hoy no hay clase en tu horario. ¡Descansa bien!',
+    start: 'Empezar', finish: 'Terminar', check: 'Prueba de dominio', practice: 'Práctica', stretch: 'Reto', warmup: 'Calentamiento', core: 'Lección', hook: 'Lo que te interesa', world: 'Conexión con el mundo', choice: 'Tu elección de hoy',
+    feedback: 'Balance del día (2 min)', difficulty: 'Dificultad', interest: 'Interés', confused: '¿Qué me confundió?', more: '¿De qué quiero más?', boring: '¿Qué fue aburrido?', feel: '¿Cómo me sentí hoy?',
+    streak: 'días seguidos', progress: 'Progreso', studio: 'Estudio IA', challenge: 'Elige tu reto', submit: 'Enviar', blankWarn: 'pregunta(s) sin responder. Se quedan en blanco: está bien, nunca se adivinan.',
+    testDone: '¡Prueba terminada! Buen esfuerzo. Tu padre o madre ve los resultados primero y luego tú.', minutes: 'min', lighter: 'Día más ligero',
+  },
 };
 let LANG = 'en';
-export const LANGS = ['en', 'fr', 'ht'];
+export const LANGS = ['en', 'fr', 'ht', 'es'];
 export function setLang(l) { LANG = T[l] ? l : 'en'; if (globalThis.document) document.documentElement.lang = LANG; }
 export const lang = () => LANG;
 export const t = (k) => T[LANG][k] ?? T.en[k] ?? k;
 // [en, fr, ht?] — Kreyòl uses the 3rd entry, else the Kreyòl dictionary, else French.
-export const L = (pair) => (!Array.isArray(pair) ? pair : LANG === 'fr' ? pair[1] ?? pair[0] : LANG === 'ht' ? pair[2] ?? HT[pair[0]] ?? pair[1] ?? pair[0] : pair[0]);
+// Español uses the 4th entry, else the Spanish dictionary, else English.
+export const L = (pair) => (!Array.isArray(pair) ? pair : LANG === 'fr' ? pair[1] ?? pair[0] : LANG === 'ht' ? pair[2] ?? HT[pair[0]] ?? pair[1] ?? pair[0] : LANG === 'es' ? pair[3] ?? ES[pair[0]] ?? pair[0] : pair[0]);
+export const tr = (en) => (LANG === 'es' ? ES[en] ?? en : en);   // a single English string from content (e.g. a strength name)
 export const SUBJ = { math: ['Math', 'Maths', 'Matematik'], english: ['English', 'Anglais', 'Angle'], science: ['Science', 'Sciences', 'Syans'], world: ['World studies', 'Monde', 'Etid sou mond lan'], french: ['French', 'Français', 'Franse'], spanish: ['Spanish', 'Espagnol', 'Panyòl'], studio: ['AI Studio', 'Studio IA', 'Estidyo IA'], finance: ['Money & business', 'Argent & entreprise', 'Lajan ak biznis'], movement: ['Movement', 'Mouvement', 'Mouvman'], digital: ['Digital & AI', 'Numérique & IA', 'Nimerik ak IA'], languages: ['Languages', 'Langues', 'Lang'], participation: ['Participation', 'Participation', 'Patisipasyon'], ai: ['AI Studio', 'Studio IA', 'Estidyo IA'] };
 export const subjName = (s) => L(SUBJ[s] || [s]);
