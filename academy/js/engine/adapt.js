@@ -5,6 +5,15 @@ export const RULES = {
   REFORMAT: 'interest under 3 → change the context or format',
   LIGHT: 'low mood several days in a row → lighter day + flag for the parent',
 };
+// Minimum standards: the plan adapts HOW he learns (format, level, hooks, order) to what works for him,
+// but never goes below these. 4.5 hours a day is Georgia's home-study requirement (O.C.G.A. 20-2-690(c)(5)).
+export const FLOORS = {
+  dayMinutes: 270,                                  // at least 4.5 hours every school day, lighter days included
+  core: ['math', 'english', 'science', 'world'],    // every school day, never dropped
+  coreMinutes: 30,                                  // per core subject
+  checkItems: 4,                                    // questions in each daily mastery check
+  lightDaysPer7: 1,                                 // at most one lighter day in any 7 days
+};
 const FORMATS = ['worked examples', 'video', 'project', 'game', 'debate', 'build', 'story', 'experiment'];
 // Share of the day by subject (sums ≈ 1). Spanish only on its 3 days; minutes are redistributed otherwise.
 const SHARE = { math: 0.2, english: 0.16, french: 0.12, science: 0.13, world: 0.12, spanish: 0.08, studio: 0.08, finance: 0.04, movement: 0.07 };
@@ -30,9 +39,11 @@ export function buildPlan(rec, cur, dateISO) {
   if (idx < 1) return { date: dateISO, schoolDay: false };
   const { week, day } = weekDay(idx);
   const light = !!rec.lightNext && rec.lightNext === dateISO;
-  let total = Math.round(s.schedule.hoursPerDay * 60 * (light ? 0.7 : 1));
+  // a lighter day keeps the full time but swaps the stretch for review (difficulty eases, discipline does not)
+  let total = Math.max(FLOORS.dayMinutes, Math.round(s.schedule.hoursPerDay * 60));
   const plan = { date: dateISO, schoolDay: true, index: idx, week, day, light, minutes: total, blocks: [], choice: null, notes: [] };
-  if (light) plan.notes.push('Lighter day (see adaptation log).');
+  if (light) plan.notes.push('Lighter day: same time, more review and no stretch challenge (see adaptation log).');
+  if (s.schedule.hoursPerDay * 60 < FLOORS.dayMinutes) plan.notes.push(`Day raised to ${FLOORS.dayMinutes / 60} hours (the minimum).`);
   if (week === 1) {
     plan.week1 = cur.week1.find((d) => d.day === day)?.blocks || [];
     plan.repair = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === 1 && x.day === day)).map((r) => ({ skill: r.skill, kind: r.kind, root: r.root, fixFirst: r.fixFirst || [] }));
@@ -48,7 +59,7 @@ export function buildPlan(rec, cur, dateISO) {
   const focus = prof?.focus?.minutes || 25;
 
   for (const subj of subjects) {
-    const mins = Math.max(10, Math.round((SHARE[subj] / shareSum) * total / 5) * 5);
+    const mins = Math.max(FLOORS.core.includes(subj) ? FLOORS.coreMinutes : 10, Math.round((SHARE[subj] / shareSum) * total / 5) * 5);
     const a = st[subj];
     const block = { subject: subj, minutes: mins, level: a.level, format: a.format, parts: [] };
     const src = W && (W[subj === 'studio' ? 'ai' : subj] || null);
@@ -63,7 +74,7 @@ export function buildPlan(rec, cur, dateISO) {
       if (dd) { block.focus = dd.focus; block.world = dd.world; }
       if (src.experiment && day === 2) block.experiment = src.experiment;
       if (src.task) block.task = src.task;
-      if (src.stretch) { const i = (day - 1 + (a.level === 'advanced' ? 1 : 0)) % src.stretch.length; block.stretch = src.stretch[i]; if (a.level === 'advanced' && src.stretch[i + 1]) block.stretchExtra = src.stretch[(i + 1) % src.stretch.length]; }
+      if (src.stretch && !light) { const i = (day - 1 + (a.level === 'advanced' ? 1 : 0)) % src.stretch.length; block.stretch = src.stretch[i]; if (a.level === 'advanced' && src.stretch[i + 1]) block.stretchExtra = src.stretch[(i + 1) % src.stretch.length]; }
     } else if (OL?.[subj === 'studio' ? 'ai' : subj]) {
       block.skills8 = OL[subj === 'studio' ? 'ai' : subj]; block.curated = true;   // lesson text comes from content/lessons/<skill>.json
     }
@@ -140,9 +151,15 @@ export function applyDay(rec, dateISO, results, feedback, nextSchoolDayISO) {
   const moods = rec.days.filter((d) => typeof d.feedback?.mood === 'number').map((d) => d.feedback.mood);
   if (typeof feedback?.mood === 'number') moods.push(feedback.mood);
   if (moods.length >= 3 && moods.slice(-3).every((m) => m <= 2) && nextSchoolDayISO && rec.lightNext !== nextSchoolDayISO) {
-    rec.lightNext = nextSchoolDayISO;
-    rec.flags.push({ date: dateISO, kind: 'wellbeing', msg: 'Low mood reported 3 school days in a row. Tomorrow is a lighter day. Please check in kindly.' });
-    log('LIGHT', 'all', 'normal day', 'light day (−30%)', `mood ${moods.slice(-3).join(', ')} on the last 3 days`);
+    const recent = (rec.lightDays || []).filter((d) => (Date.parse(nextSchoolDayISO) - Date.parse(d)) / 86400000 < 7);
+    if (recent.length >= FLOORS.lightDaysPer7) {
+      rec.flags.push({ date: dateISO, kind: 'wellbeing', msg: 'Low mood again, but a lighter day was already given this week, so tomorrow stays a normal day (minimum standard). Please talk with him.' });
+      log('LIGHT', 'all', 'normal day', 'normal day (kept)', `mood ${moods.slice(-3).join(', ')}, but only ${FLOORS.lightDaysPer7} lighter day per 7 days`);
+    } else {
+      rec.lightNext = nextSchoolDayISO; (rec.lightDays ||= []).push(nextSchoolDayISO);
+      rec.flags.push({ date: dateISO, kind: 'wellbeing', msg: 'Low mood reported 3 school days in a row. Tomorrow is a lighter day (same time, more review, no stretch). Please check in kindly.' });
+      log('LIGHT', 'all', 'normal day', 'lighter day (same minutes, review instead of stretch)', `mood ${moods.slice(-3).join(', ')} on the last 3 days`);
+    }
   }
   return changes;
 }

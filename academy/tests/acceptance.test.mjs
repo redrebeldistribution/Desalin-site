@@ -264,7 +264,10 @@ test('4. five days of feedback → the plan adapts and every change is logged', 
   for (const c of rec.adaptLog) assert.ok(c.date && c.rule && c.subject && c.reason, 'every change has a reason');
   assert.equal(rec.adapt.english.level, 'advanced');
   const light = buildPlan(rec, cur, rec.lightNext);
-  assert.equal(light.light, true); assert.ok(light.minutes < 4.5 * 60);
+  // owner's rule (Dec 6): a lighter day eases difficulty, never time — 4.5 h minimum, core subjects ≥ 30 min, no stretch
+  assert.equal(light.light, true); assert.ok(light.minutes >= 4.5 * 60);
+  for (const c of ['math', 'english', 'science', 'world']) { const b = light.blocks.find((x) => x.subject === c); assert.ok(b && b.minutes >= 30, c + ' kept'); }
+  assert.ok(light.blocks.every((b) => !b.stretch), 'no stretch on a lighter day');
   // reteach shows up in the next day's math block
   rec.adapt.math.reteach = { topic: 'x', since: 'y' };
   assert.ok(buildPlan(rec, cur, '2027-01-18').blocks.find((b) => b.subject === 'math').reteach);

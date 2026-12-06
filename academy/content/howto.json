@@ -1,107 +1,377 @@
 {
-  "version": 1,
-  "title": {"en": "How to show your work on a phone", "fr": "Montrer ton travail sur un téléphone", "ht": "Kijan pou montre travay ou sou yon telefòn"},
-  "intro": {
-    "en": "Some questions ask you to show a model, a graph, a table or a circuit. You don't need paper. This page shows you how to do each one on your phone (or the Chromebook). Each part takes about 5 minutes and ends with one quick check.",
-    "fr": "Certaines questions te demandent de montrer un modèle, un graphique, un tableau ou un circuit. Pas besoin de papier. Cette page te montre comment faire chaque chose sur ton téléphone (ou le Chromebook). Chaque partie prend environ 5 minutes et finit par une petite vérification.",
-    "ht": "Gen kesyon ki mande w montre yon modèl, yon graf, yon tablo oswa yon sikui. Ou pa bezwen papye. Paj sa a montre w kijan pou fè chak bagay sou telefòn ou (oswa sou Chromebook la). Chak pati pran anviwon 5 minit e li fini ak yon ti tès rapid."
-  },
-  "sections": [
-    {
-      "id": "symbols",
-      "icon": "⌨️",
-      "match": "working|equation|formula|calculate",
-      "title": {"en": "Typing math", "fr": "Taper des maths", "ht": "Tape matematik"},
-      "steps": {
-        "en": ["Times: type * or x. Example: 3 * 24 = 72", "Divide: type /. Example: 48 / 2 = 24", "Fractions: type 3/4. Mixed number: 1 3/4", "Powers: type ^. Example: x^2 means x squared", "Square root: type sqrt(49) = 7", "Show each step on its own line, so a reader can follow you.", "Most symbols are on the second keyboard page: tap ?123, then =\\< for more."],
-        "fr": ["Fois : tape * ou x. Exemple : 3 * 24 = 72", "Diviser : tape /. Exemple : 48 / 2 = 24", "Fractions : tape 3/4. Nombre mixte : 1 3/4", "Puissances : tape ^. Exemple : x^2 veut dire x au carré", "Racine carrée : tape sqrt(49) = 7", "Écris chaque étape sur sa propre ligne, pour qu'on puisse te suivre.", "La plupart des symboles sont sur la deuxième page du clavier : touche ?123, puis =\\< pour en voir plus."],
-        "ht": ["Fwa: tape * oswa x. Egzanp: 3 * 24 = 72", "Divize: tape /. Egzanp: 48 / 2 = 24", "Fraksyon: tape 3/4. Nonm melanje: 1 3/4", "Pisans: tape ^. Egzanp: x^2 vle di x okare", "Rasin kare: tape sqrt(49) = 7", "Ekri chak etap sou pwòp liy pa l, pou moun ka swiv ou.", "Pifò senbòl yo sou dezyèm paj klavye a: peze ?123, apre sa =\\< pou wè plis."]
-      },
-      "check": {
-        "q": {"en": "How do you type \"5 squared\"?", "fr": "Comment tapes-tu « 5 au carré » ?", "ht": "Kijan ou tape \"5 okare\"?"},
-        "o": ["5^2", "5*2", "5/2", "52"], "a": 0,
-        "why": {"en": "^ means \"to the power of\", so 5^2 = 5 × 5 = 25.", "fr": "^ veut dire « puissance », donc 5^2 = 5 × 5 = 25.", "ht": "^ vle di \"pisans\", donk 5^2 = 5 × 5 = 25."}
-      }
+ "version": 1,
+ "title": {
+  "en": "How to show your work on a phone",
+  "fr": "Montrer ton travail sur un téléphone",
+  "ht": "Kijan pou montre travay ou sou yon telefòn"
+ },
+ "intro": {
+  "en": "Some questions ask you to show a model, a graph, a table or a circuit. You don't need paper. This page shows you how to do each one on your phone (or the Chromebook). Each part takes about 5 minutes and ends with one quick check.",
+  "fr": "Certaines questions te demandent de montrer un modèle, un graphique, un tableau ou un circuit. Pas besoin de papier. Cette page te montre comment faire chaque chose sur ton téléphone (ou le Chromebook). Chaque partie prend environ 5 minutes et finit par une petite vérification.",
+  "ht": "Gen kesyon ki mande w montre yon modèl, yon graf, yon tablo oswa yon sikui. Ou pa bezwen papye. Paj sa a montre w kijan pou fè chak bagay sou telefòn ou (oswa sou Chromebook la). Chak pati pran anviwon 5 minit e li fini ak yon ti tès rapid."
+ },
+ "sections": [
+  {
+   "id": "symbols",
+   "icon": "⌨️",
+   "match": "working|equation|formula|calculate",
+   "title": {
+    "en": "Typing math",
+    "fr": "Taper des maths",
+    "ht": "Tape matematik"
+   },
+   "steps": {
+    "en": [
+     "Times: type * or x. Example: 3 * 24 = 72",
+     "Divide: type /. Example: 48 / 2 = 24",
+     "Fractions: type 3/4. Mixed number: 1 3/4",
+     "Powers: type ^. Example: x^2 means x squared",
+     "Square root: type sqrt(49) = 7",
+     "Show each step on its own line, so a reader can follow you.",
+     "Most symbols are on the second keyboard page: tap ?123, then =\\< for more."
+    ],
+    "fr": [
+     "Fois : tape * ou x. Exemple : 3 * 24 = 72",
+     "Diviser : tape /. Exemple : 48 / 2 = 24",
+     "Fractions : tape 3/4. Nombre mixte : 1 3/4",
+     "Puissances : tape ^. Exemple : x^2 veut dire x au carré",
+     "Racine carrée : tape sqrt(49) = 7",
+     "Écris chaque étape sur sa propre ligne, pour qu'on puisse te suivre.",
+     "La plupart des symboles sont sur la deuxième page du clavier : touche ?123, puis =\\< pour en voir plus."
+    ],
+    "ht": [
+     "Fwa: tape * oswa x. Egzanp: 3 * 24 = 72",
+     "Divize: tape /. Egzanp: 48 / 2 = 24",
+     "Fraksyon: tape 3/4. Nonm melanje: 1 3/4",
+     "Pisans: tape ^. Egzanp: x^2 vle di x okare",
+     "Rasin kare: tape sqrt(49) = 7",
+     "Ekri chak etap sou pwòp liy pa l, pou moun ka swiv ou.",
+     "Pifò senbòl yo sou dezyèm paj klavye a: peze ?123, apre sa =\\< pou wè plis."
+    ]
+   },
+   "check": {
+    "q": {
+     "en": "How do you type \"5 squared\"?",
+     "fr": "Comment tapes-tu « 5 au carré » ?",
+     "ht": "Kijan ou tape \"5 okare\"?"
     },
-    {
-      "id": "bar",
-      "icon": "🟦",
-      "match": "bar model|\\[u\\]|blocks",
-      "title": {"en": "Bar models with blocks", "fr": "Modèles en barres avec des blocs", "ht": "Modèl ba ak blòk"},
-      "steps": {
-        "en": ["A bar model shows amounts as equal blocks. Each block is one \"unit\" (u).", "Type one line per person. Example: \"Kemi has 3 times as many as Luc\" becomes:\nKemi: [u][u][u]\nLuc:  [u]", "If brackets are hard to find, use letters (Kemi: uuu) or emoji blocks (Kemi: 🟦🟦🟦).", "Now use the blocks to reason. Kemi has 2 more blocks than Luc. Giving 24 makes them equal, so half of the gap is 24: the gap is 48. 2 blocks = 48, so 1 block = 24.", "Finish with the answer and a check: Kemi = 3 × 24 = 72. Check: 72 − 24 = 48 and 24 + 24 = 48. Equal! ✓"],
-        "fr": ["Un modèle en barres montre des quantités sous forme de blocs égaux. Chaque bloc est une « unité » (u).", "Tape une ligne par personne. Exemple : « Kemi a 3 fois plus que Luc » devient :\nKemi : [u][u][u]\nLuc :  [u]", "Si les crochets sont difficiles à trouver, utilise des lettres (Kemi : uuu) ou des blocs emoji (Kemi : 🟦🟦🟦).", "Utilise les blocs pour raisonner. Kemi a 2 blocs de plus que Luc. En donnant 24 ils deviennent égaux, donc la moitié de l'écart vaut 24 : l'écart vaut 48. 2 blocs = 48, donc 1 bloc = 24.", "Termine par la réponse et une vérification : Kemi = 3 × 24 = 72. Vérif : 72 − 24 = 48 et 24 + 24 = 48. Égal ! ✓"],
-        "ht": ["Yon modèl ba montre kantite tankou blòk ki egal. Chak blòk se yon \"inite\" (u).", "Tape yon liy pou chak moun. Egzanp: \"Kemi gen 3 fwa plis pase Luc\" vin:\nKemi: [u][u][u]\nLuc:  [u]", "Si ou pa jwenn kwochè yo fasil, sèvi ak lèt (Kemi: uuu) oswa blòk emoji (Kemi: 🟦🟦🟦).", "Kounye a sèvi ak blòk yo pou rezone. Kemi gen 2 blòk plis pase Luc. Lè l bay 24 yo vin egal, donk mwatye diferans lan se 24: diferans lan se 48. 2 blòk = 48, donk 1 blòk = 24.", "Fini ak repons lan ak yon verifikasyon: Kemi = 3 × 24 = 72. Verifye: 72 − 24 = 48 e 24 + 24 = 48. Egal! ✓"]
-      },
-      "check": {
-        "q": {"en": "Ana has 2 times as many cards as Ben. Together they have 18. Which bar model fits?", "fr": "Ana a 2 fois plus de cartes que Ben. Ensemble ils en ont 18. Quel modèle en barres convient ?", "ht": "Ana gen 2 fwa plis kat pase Ben. Ansanm yo gen 18. Ki modèl ba ki bon?"},
-        "o": ["Ana: [u][u]  Ben: [u]  → 3 blocks = 18", "Ana: [u]  Ben: [u][u]  → 3 blocks = 18", "Ana: [u][u]  Ben: [u]  → 2 blocks = 18", "Ana: [u][u][u]  Ben: [u]  → 4 blocks = 18"], "a": 0,
-        "why": {"en": "Ana gets 2 blocks, Ben 1. Together 3 blocks = 18, so 1 block = 6: Ben has 6, Ana has 12.", "fr": "Ana a 2 blocs, Ben 1. Ensemble 3 blocs = 18, donc 1 bloc = 6 : Ben a 6, Ana a 12.", "ht": "Ana gen 2 blòk, Ben 1. Ansanm 3 blòk = 18, donk 1 blòk = 6: Ben gen 6, Ana gen 12."}
-      }
-    },
-    {
-      "id": "desmos",
-      "icon": "📈",
-      "match": "desmos|graph",
-      "title": {"en": "Graphs with Desmos", "fr": "Graphiques avec Desmos", "ht": "Graf ak Desmos"},
-      "steps": {
-        "en": ["Open desmos.com/calculator in your browser (free, no account needed). On a phone, turn it sideways for more room.", "Tap the box on the left and type the rule, for example y = 2x + 1. The line appears.", "Move: drag with one finger. Zoom: pinch with two fingers.", "Read a point: tap the line. Gray dots appear; tap one to see its coordinates, like (3, 7).", "Only part of a graph? Add limits in curly brackets: y = 12/x {1 <= x <= 12}", "In your answer, type what you found: 3 or 4 points, and one sentence about the shape (goes up, goes down, curves, gets close to 0…)."],
-        "fr": ["Ouvre desmos.com/calculator dans ton navigateur (gratuit, sans compte). Sur un téléphone, tourne-le à l'horizontale pour avoir plus de place.", "Touche la case à gauche et tape la règle, par exemple y = 2x + 1. La droite apparaît.", "Déplacer : glisse avec un doigt. Zoomer : pince avec deux doigts.", "Lire un point : touche la droite. Des points gris apparaissent ; touches-en un pour voir ses coordonnées, comme (3, 7).", "Seulement une partie ? Ajoute des limites entre accolades : y = 12/x {1 <= x <= 12}", "Dans ta réponse, tape ce que tu as trouvé : 3 ou 4 points, et une phrase sur la forme (monte, descend, courbe, se rapproche de 0…)."],
-        "ht": ["Louvri desmos.com/calculator nan navigatè w (gratis, pa bezwen kont). Sou telefòn, vire l sou kote pou gen plis plas.", "Touche bwat ki agoch la epi tape règ la, pa egzanp y = 2x + 1. Liy lan parèt.", "Deplase: trennen ak yon dwèt. Zoum: pense ak de dwèt.", "Li yon pwen: touche liy lan. Ti pwen gri parèt; touche youn pou wè kowòdone li, tankou (3, 7).", "Sèlman yon pati? Mete limit nan akolad: y = 12/x {1 <= x <= 12}", "Nan repons ou, tape sa w jwenn: 3 oswa 4 pwen, ak yon fraz sou fòm nan (monte, desann, koube, pwoche 0…)."]
-      },
-      "check": {
-        "q": {"en": "In Desmos you type y = 2x + 1 and tap the line at x = 3. What y do you see?", "fr": "Dans Desmos tu tapes y = 2x + 1 et tu touches la droite en x = 3. Quel y vois-tu ?", "ht": "Nan Desmos ou tape y = 2x + 1 epi ou touche liy lan kote x = 3. Ki y ou wè?"},
-        "o": ["7", "6", "5", "9"], "a": 0,
-        "why": {"en": "y = 2 × 3 + 1 = 7, so the point is (3, 7).", "fr": "y = 2 × 3 + 1 = 7, donc le point est (3, 7).", "ht": "y = 2 × 3 + 1 = 7, donk pwen an se (3, 7)."}
-      }
-    },
-    {
-      "id": "sheets",
-      "icon": "📊",
-      "match": "spreadsheet|google sheets|bar chart|formula|=SUM",
-      "title": {"en": "Tables and formulas with Google Sheets", "fr": "Tableaux et formules avec Google Sheets", "ht": "Tablo ak fòmil ak Google Sheets"},
-      "steps": {
-        "en": ["Open the Google Sheets app (or sheets.google.com on the Chromebook) and start a blank sheet.", "Each box is a cell with a name: column letter + row number. A1 is the top-left box; B2 is column B, row 2.", "Put labels in column A (Food, Bus…) and numbers in column B.", "A formula always starts with =. Total of B2 to B6: =SUM(B2:B6)", "Money left from $50 if the total is in B7: =50-B7", "Chart: select your table, tap + (Insert), then Chart. Google Sheets picks a bar chart.", "On a phone without the app, you can type the same table in your answer box: one line per row, and write the formulas."],
-        "fr": ["Ouvre l'application Google Sheets (ou sheets.google.com sur le Chromebook) et crée une feuille vide.", "Chaque case est une cellule avec un nom : lettre de colonne + numéro de ligne. A1 est la case en haut à gauche ; B2 est la colonne B, ligne 2.", "Mets les étiquettes dans la colonne A (Nourriture, Bus…) et les nombres dans la colonne B.", "Une formule commence toujours par =. Total de B2 à B6 : =SUM(B2:B6)", "Argent restant sur 50 $ si le total est en B7 : =50-B7", "Graphique : sélectionne ton tableau, touche + (Insérer), puis Graphique. Google Sheets choisit un diagramme en barres.", "Sur un téléphone sans l'application, tape le même tableau dans ta réponse : une ligne par rangée, puis écris les formules."],
-        "ht": ["Louvri aplikasyon Google Sheets la (oswa sheets.google.com sou Chromebook la) epi kòmanse yon fèy vid.", "Chak bwat se yon selil ki gen yon non: lèt kolòn + nimewo ranje. A1 se bwat anwo agoch la; B2 se kolòn B, ranje 2.", "Mete non yo nan kolòn A (Manje, Bis…) ak chif yo nan kolòn B.", "Yon fòmil toujou kòmanse ak =. Total B2 rive B6: =SUM(B2:B6)", "Kòb ki rete sou 50 $ si total la nan B7: =50-B7", "Graf: chwazi tablo w la, peze + (Insert), apre sa Chart. Google Sheets ap chwazi yon graf ak ba.", "Sou yon telefòn san aplikasyon an, ou ka tape menm tablo a nan repons ou: yon liy pou chak ranje, epi ekri fòmil yo."]
-      },
-      "check": {
-        "q": {"en": "Your costs are in B2, B3, B4, B5 and B6. Which formula gives the total?", "fr": "Tes dépenses sont en B2, B3, B4, B5 et B6. Quelle formule donne le total ?", "ht": "Depans ou yo nan B2, B3, B4, B5 ak B6. Ki fòmil ki bay total la?"},
-        "o": ["=SUM(B2:B6)", "SUM B2 to B6", "=B2:B6", "=ADD(B2,B6)"], "a": 0,
-        "why": {"en": "A formula starts with =, and SUM(B2:B6) adds every cell from B2 to B6.", "fr": "Une formule commence par =, et SUM(B2:B6) additionne toutes les cellules de B2 à B6.", "ht": "Yon fòmil kòmanse ak =, e SUM(B2:B6) adisyone tout selil soti B2 rive B6."}
-      }
-    },
-    {
-      "id": "phet",
-      "icon": "💡",
-      "match": "phet|circuit",
-      "title": {"en": "Circuits with the PhET simulation", "fr": "Circuits avec la simulation PhET", "ht": "Sikui ak similasyon PhET la"},
-      "steps": {
-        "en": ["Open phet.colorado.edu, search \"Circuit Construction Kit: DC\", tap it, then Intro. It runs free in the browser.", "Drag a battery, wires and two light bulbs onto the screen. Drag a wire's end onto another part to connect them.", "Series: one single loop, battery → bulb → bulb → back to the battery.", "Parallel: two separate paths, each with its own bulb, both connected to the battery.", "Test: tap a wire or part and remove it. Watch which bulbs stay on.", "In your answer, describe what you built in words: \"Branch 1: switch A then bulb A. Branch 2: switch B then bulb B. Both branches join the battery.\""],
-        "fr": ["Ouvre phet.colorado.edu, cherche « Kit de construction de circuits : CC », touche-le, puis Intro. C'est gratuit dans le navigateur.", "Glisse une pile, des fils et deux lampes sur l'écran. Glisse le bout d'un fil sur un autre élément pour les relier.", "En série : une seule boucle, pile → lampe → lampe → retour à la pile.", "En dérivation : deux chemins séparés, chacun avec sa lampe, tous deux reliés à la pile.", "Teste : touche un fil ou un élément et retire-le. Regarde quelles lampes restent allumées.", "Dans ta réponse, décris avec des mots ce que tu as monté : « Branche 1 : interrupteur A puis lampe A. Branche 2 : interrupteur B puis lampe B. Les deux branches rejoignent la pile. »"],
-        "ht": ["Louvri phet.colorado.edu, chèche \"Circuit Construction Kit: DC\", touche l, apre sa Intro. Li gratis nan navigatè a.", "Trennen yon pil, fil ak de anpoul sou ekran an. Trennen pwent yon fil sou yon lòt pyès pou konekte yo.", "An seri: yon sèl boukl, pil → anpoul → anpoul → retounen nan pil la.", "An paralèl: de chemen separe, chak ak pwòp anpoul li, toude konekte ak pil la.", "Teste: touche yon fil oswa yon pyès epi retire l. Gade ki anpoul ki rete limen.", "Nan repons ou, dekri ak mo sa w te monte: \"Branch 1: entèriptè A apre sa anpoul A. Branch 2: entèriptè B apre sa anpoul B. De branch yo kole ak pil la.\""]
-      },
-      "check": {
-        "q": {"en": "Two bulbs are in SERIES. You remove one bulb. What happens to the other?", "fr": "Deux lampes sont en SÉRIE. Tu retires une lampe. Que fait l'autre ?", "ht": "De anpoul an SERI. Ou retire youn. Kisa k rive lòt la?"},
-        "o": [{"en": "It goes out", "fr": "Elle s'éteint", "ht": "Li etenn"}, {"en": "It gets brighter", "fr": "Elle brille plus", "ht": "Li klere plis"}, {"en": "Nothing changes", "fr": "Rien ne change", "ht": "Anyen pa chanje"}, {"en": "The battery gets stronger", "fr": "La pile devient plus forte", "ht": "Pil la vin pi fò"}], "a": 0,
-        "why": {"en": "In series there is only one path. Removing a bulb breaks the loop, so no current flows.", "fr": "En série il n'y a qu'un chemin. Retirer une lampe coupe la boucle : plus de courant.", "ht": "An seri gen yon sèl chemen. Lè w retire yon anpoul, boukl la kase, kouran pa pase ankò."}
-      }
-    },
-    {
-      "id": "chain",
-      "icon": "🔗",
-      "match": "cause|consequence|→",
-      "title": {"en": "Cause → consequence chains", "fr": "Chaînes cause → conséquence", "ht": "Chenn koz → konsekans"},
-      "steps": {
-        "en": ["Instead of drawing a diagram with arrows, type one link per line with →. (On a phone, type -> if you can't find the arrow.)", "Each line: something that happened → what it caused.", "Example:\nFrench Revolution says \"all men are born free\" → free people of color in Saint-Domingue demand equal rights\nEqual rights refused → anger grows\nEnslaved people rise up in 1791 → the Haitian Revolution begins", "Make the chain connect: the end of one line is often the start of the next.", "Aim for at least 4 lines, and use real names and dates."],
-        "fr": ["Au lieu de dessiner un schéma avec des flèches, tape un lien par ligne avec →. (Sur un téléphone, tape -> si tu ne trouves pas la flèche.)", "Chaque ligne : un fait → ce qu'il a provoqué.", "Exemple :\nLa Révolution française dit « les hommes naissent libres » → les libres de couleur de Saint-Domingue réclament l'égalité des droits\nÉgalité refusée → la colère monte\nLes esclaves se soulèvent en 1791 → la Révolution haïtienne commence", "Relie la chaîne : la fin d'une ligne est souvent le début de la suivante.", "Vise au moins 4 lignes, avec de vrais noms et de vraies dates."],
-        "ht": ["Olye pou desinen yon dyagram ak flèch, tape yon lyen sou chak liy ak →. (Sou telefòn, tape -> si ou pa jwenn flèch la.)", "Chak liy: yon bagay ki te rive → sa li te lakòz.", "Egzanp:\nRevolisyon fransè a di \"tout moun fèt lib\" → moun lib ki gen koulè nan Sen Domeng mande menm dwa\nYo refize ba yo menm dwa → kòlè ap monte\nEsklav yo leve kanpe an 1791 → Revolisyon ayisyen an kòmanse", "Fè chenn nan konekte: fen yon liy souvan se kòmansman pwochen liy lan.", "Eseye fè omwen 4 liy, ak vrè non ak vrè dat."]
-      },
-      "check": {
-        "q": {"en": "Which line is a correct cause → consequence link?", "fr": "Quelle ligne est un lien cause → conséquence correct ?", "ht": "Ki liy ki yon bon lyen koz → konsekans?"},
-        "o": [{"en": "Rain fell all night → the river flooded", "fr": "Il a plu toute la nuit → la rivière a débordé", "ht": "Lapli tonbe tout lannwit → rivyè a debòde"}, {"en": "The river flooded → rain fell all night", "fr": "La rivière a débordé → il a plu toute la nuit", "ht": "Rivyè a debòde → lapli tonbe tout lannwit"}, {"en": "Rain → river", "fr": "Pluie → rivière", "ht": "Lapli → rivyè"}, {"en": "The river is long → it rained", "fr": "La rivière est longue → il a plu", "ht": "Rivyè a long → lapli te tonbe"}], "a": 0,
-        "why": {"en": "The cause comes first and the arrow points to what it made happen. \"Rain → river\" is too short to explain anything.", "fr": "La cause vient d'abord et la flèche pointe vers ce qu'elle a provoqué. « Pluie → rivière » est trop court pour expliquer.", "ht": "Koz la vini anvan e flèch la montre sa li te lakòz. \"Lapli → rivyè\" twò kout pou eksplike anyen."}
-      }
+    "o": [
+     "5^2",
+     "5*2",
+     "5/2",
+     "52"
+    ],
+    "a": 0,
+    "why": {
+     "en": "^ means \"to the power of\", so 5^2 = 5 × 5 = 25.",
+     "fr": "^ veut dire « puissance », donc 5^2 = 5 × 5 = 25.",
+     "ht": "^ vle di \"pisans\", donk 5^2 = 5 × 5 = 25."
     }
-  ]
+   }
+  },
+  {
+   "id": "bar",
+   "icon": "🟦",
+   "match": "bar model|\\[u\\]|blocks",
+   "title": {
+    "en": "Bar models with blocks",
+    "fr": "Modèles en barres avec des blocs",
+    "ht": "Modèl ba ak blòk"
+   },
+   "steps": {
+    "en": [
+     "A bar model shows amounts as equal blocks. Each block is one \"unit\" (u).",
+     "Type one line per person. Example: \"Kemi has 3 times as many as Luc\" becomes:\nKemi: [u][u][u]\nLuc:  [u]",
+     "If brackets are hard to find, use letters (Kemi: uuu) or emoji blocks (Kemi: 🟦🟦🟦).",
+     "Now use the blocks to reason. Kemi has 2 more blocks than Luc. Giving 24 makes them equal, so half of the gap is 24: the gap is 48. 2 blocks = 48, so 1 block = 24.",
+     "Finish with the answer and a check: Kemi = 3 × 24 = 72. Check: 72 − 24 = 48 and 24 + 24 = 48. Equal! ✓"
+    ],
+    "fr": [
+     "Un modèle en barres montre des quantités sous forme de blocs égaux. Chaque bloc est une « unité » (u).",
+     "Tape une ligne par personne. Exemple : « Kemi a 3 fois plus que Luc » devient :\nKemi : [u][u][u]\nLuc :  [u]",
+     "Si les crochets sont difficiles à trouver, utilise des lettres (Kemi : uuu) ou des blocs emoji (Kemi : 🟦🟦🟦).",
+     "Utilise les blocs pour raisonner. Kemi a 2 blocs de plus que Luc. En donnant 24 ils deviennent égaux, donc la moitié de l'écart vaut 24 : l'écart vaut 48. 2 blocs = 48, donc 1 bloc = 24.",
+     "Termine par la réponse et une vérification : Kemi = 3 × 24 = 72. Vérif : 72 − 24 = 48 et 24 + 24 = 48. Égal ! ✓"
+    ],
+    "ht": [
+     "Yon modèl ba montre kantite tankou blòk ki egal. Chak blòk se yon \"inite\" (u).",
+     "Tape yon liy pou chak moun. Egzanp: \"Kemi gen 3 fwa plis pase Luc\" vin:\nKemi: [u][u][u]\nLuc:  [u]",
+     "Si ou pa jwenn kwochè yo fasil, sèvi ak lèt (Kemi: uuu) oswa blòk emoji (Kemi: 🟦🟦🟦).",
+     "Kounye a sèvi ak blòk yo pou rezone. Kemi gen 2 blòk plis pase Luc. Lè l bay 24 yo vin egal, donk mwatye diferans lan se 24: diferans lan se 48. 2 blòk = 48, donk 1 blòk = 24.",
+     "Fini ak repons lan ak yon verifikasyon: Kemi = 3 × 24 = 72. Verifye: 72 − 24 = 48 e 24 + 24 = 48. Egal! ✓"
+    ]
+   },
+   "check": {
+    "q": {
+     "en": "Ana has 2 times as many cards as Ben. Together they have 18. Which bar model fits?",
+     "fr": "Ana a 2 fois plus de cartes que Ben. Ensemble ils en ont 18. Quel modèle en barres convient ?",
+     "ht": "Ana gen 2 fwa plis kat pase Ben. Ansanm yo gen 18. Ki modèl ba ki bon?"
+    },
+    "o": [
+     "Ana: [u][u]  Ben: [u]  → 3 blocks = 18",
+     "Ana: [u]  Ben: [u][u]  → 3 blocks = 18",
+     "Ana: [u][u]  Ben: [u]  → 2 blocks = 18",
+     "Ana: [u][u][u]  Ben: [u]  → 4 blocks = 18"
+    ],
+    "a": 0,
+    "why": {
+     "en": "Ana gets 2 blocks, Ben 1. Together 3 blocks = 18, so 1 block = 6: Ben has 6, Ana has 12.",
+     "fr": "Ana a 2 blocs, Ben 1. Ensemble 3 blocs = 18, donc 1 bloc = 6 : Ben a 6, Ana a 12.",
+     "ht": "Ana gen 2 blòk, Ben 1. Ansanm 3 blòk = 18, donk 1 blòk = 6: Ben gen 6, Ana gen 12."
+    }
+   }
+  },
+  {
+   "id": "desmos",
+   "icon": "📈",
+   "match": "desmos|graph|grapher|plot",
+   "title": {
+    "en": "Graphs with the grapher",
+    "fr": "Graphiques avec le grapheur",
+    "ht": "Graf ak grafè a"
+   },
+   "steps": {
+    "en": [
+     "Tap \"🛠 Open the grapher\". It is built into the Academy, so you never leave the page.",
+     "In the y = box, type the rule, for example 2x + 1 (you can write 2x for 2 × x, and x^2 for x squared).",
+     "Set where x starts and ends (for y = 12/x from 1 to 12: type 1 and 12), then tap Draw.",
+     "Tap the curve to read a point: a red dot appears and its coordinates are listed, like (3, 7).",
+     "Tap \"Table of values\" to see x and y side by side.",
+     "Tap \"Put in my answer\" to copy the rule and your points into your answer, then add one sentence about the shape (goes up, goes down, curves, gets close to 0…)."
+    ],
+    "fr": [
+     "Touche « 🛠 Ouvrir le grapheur ». Il est intégré à l'Académie : tu ne quittes jamais la page.",
+     "Dans la case y =, tape la règle, par exemple 2x + 1 (tu peux écrire 2x pour 2 × x, et x^2 pour x au carré).",
+     "Indique où x commence et finit (pour y = 12/x de 1 à 12 : tape 1 et 12), puis touche Tracer.",
+     "Touche la courbe pour lire un point : un point rouge apparaît avec ses coordonnées, comme (3, 7).",
+     "Touche « Tableau de valeurs » pour voir x et y côte à côte.",
+     "Touche « Mettre dans ma réponse » pour copier la règle et tes points, puis ajoute une phrase sur la forme (monte, descend, courbe, se rapproche de 0…)."
+    ],
+    "ht": [
+     "Touche \"🛠 Louvri grafè a\". Li anndan Akademi an, kidonk ou pa janm kite paj la.",
+     "Nan bwat y = a, tape règ la, pa egzanp 2x + 1 (ou ka ekri 2x pou 2 × x, ak x^2 pou x okare).",
+     "Di ki kote x kòmanse ak ki kote li fini (pou y = 12/x soti 1 rive 12: tape 1 ak 12), epi touche Trase.",
+     "Touche koub la pou li yon pwen: yon pwen wouj parèt ak kowòdone li, tankou (3, 7).",
+     "Touche \"Tablo valè\" pou wè x ak y youn bò lòt.",
+     "Touche \"Mete l nan repons mwen\" pou kopye règ la ak pwen ou yo, epi ajoute yon fraz sou fòm nan (monte, desann, koube, pwoche 0…)."
+    ]
+   },
+   "check": {
+    "q": {
+     "en": "In the grapher you draw y = 2x + 1 and tap the line at x = 3. What y do you see?",
+     "fr": "Dans le grapheur tu traces y = 2x + 1 et tu touches la droite en x = 3. Quel y vois-tu ?",
+     "ht": "Nan grafè a ou trase y = 2x + 1 epi ou touche liy lan kote x = 3. Ki y ou wè?"
+    },
+    "o": [
+     "7",
+     "6",
+     "5",
+     "9"
+    ],
+    "a": 0,
+    "why": {
+     "en": "y = 2 × 3 + 1 = 7, so the point is (3, 7).",
+     "fr": "y = 2 × 3 + 1 = 7, donc le point est (3, 7).",
+     "ht": "y = 2 × 3 + 1 = 7, donk pwen an se (3, 7)."
+    }
+   },
+   "tool": "graph"
+  },
+  {
+   "id": "sheets",
+   "icon": "📊",
+   "match": "spreadsheet|google sheets|sheet|bar chart|formula|=SUM",
+   "title": {
+    "en": "Tables and formulas with the sheet",
+    "fr": "Tableaux et formules avec le tableur",
+    "ht": "Tablo ak fòmil ak fèy kalkil la"
+   },
+   "steps": {
+    "en": [
+     "Tap \"🛠 Open the sheet\". It is built into the Academy: columns A, B, C and rows 1 to 10.",
+     "Each box is a cell with a name: column letter + row number. A1 is the top-left box; B2 is column B, row 2.",
+     "Put labels in column A (Food, Bus…) and numbers in column B.",
+     "A formula always starts with =. Total of B2 to B6: =SUM(B2:B6). The cell then shows the answer (tap it to see the formula again).",
+     "Money left from $50 if the total is in B7: =50-B7",
+     "Tap \"Bar chart of column B\" to see a chart, and \"Put in my answer\" to copy your table and formulas into your answer."
+    ],
+    "fr": [
+     "Touche « 🛠 Ouvrir le tableur ». Il est intégré à l'Académie : colonnes A, B, C et lignes 1 à 10.",
+     "Chaque case est une cellule avec un nom : lettre de colonne + numéro de ligne. A1 est en haut à gauche ; B2 est la colonne B, ligne 2.",
+     "Mets les étiquettes dans la colonne A (Nourriture, Bus…) et les nombres dans la colonne B.",
+     "Une formule commence toujours par =. Total de B2 à B6 : =SUM(B2:B6). La cellule montre alors le résultat (touche-la pour revoir la formule).",
+     "Argent restant sur 50 $ si le total est en B7 : =50-B7",
+     "Touche « Diagramme en barres de la colonne B » pour voir un graphique, et « Mettre dans ma réponse » pour copier ton tableau et tes formules."
+    ],
+    "ht": [
+     "Touche \"🛠 Louvri fèy kalkil la\". Li anndan Akademi an: kolòn A, B, C ak ranje 1 rive 10.",
+     "Chak bwat se yon selil ki gen yon non: lèt kolòn + nimewo ranje. A1 se bwat anwo agoch la; B2 se kolòn B, ranje 2.",
+     "Mete non yo nan kolòn A (Manje, Bis…) ak chif yo nan kolòn B.",
+     "Yon fòmil toujou kòmanse ak =. Total B2 rive B6: =SUM(B2:B6). Selil la montre rezilta a (touche l pou wè fòmil la ankò).",
+     "Kòb ki rete sou 50 $ si total la nan B7: =50-B7",
+     "Touche \"Graf ak ba pou kolòn B\" pou wè yon graf, ak \"Mete l nan repons mwen\" pou kopye tablo ak fòmil ou yo."
+    ]
+   },
+   "check": {
+    "q": {
+     "en": "Your costs are in B2, B3, B4, B5 and B6. Which formula gives the total?",
+     "fr": "Tes dépenses sont en B2, B3, B4, B5 et B6. Quelle formule donne le total ?",
+     "ht": "Depans ou yo nan B2, B3, B4, B5 ak B6. Ki fòmil ki bay total la?"
+    },
+    "o": [
+     "=SUM(B2:B6)",
+     "SUM B2 to B6",
+     "=B2:B6",
+     "=ADD(B2,B6)"
+    ],
+    "a": 0,
+    "why": {
+     "en": "A formula starts with =, and SUM(B2:B6) adds every cell from B2 to B6.",
+     "fr": "Une formule commence par =, et SUM(B2:B6) additionne toutes les cellules de B2 à B6.",
+     "ht": "Yon fòmil kòmanse ak =, e SUM(B2:B6) adisyone tout selil soti B2 rive B6."
+    }
+   },
+   "tool": "sheet"
+  },
+  {
+   "id": "phet",
+   "icon": "💡",
+   "match": "phet|circuit",
+   "title": {
+    "en": "Circuits with the circuit tester",
+    "fr": "Circuits avec le testeur de circuits",
+    "ht": "Sikui ak tèstè sikui a"
+   },
+   "steps": {
+    "en": [
+     "Tap \"🛠 Open the circuit tester\". It is built into the Academy.",
+     "Series: one single loop, battery → switch → bulb 1 → bulb 2 → back to the battery.",
+     "Parallel: two separate branches, each with its own switch and bulb, both joined to the battery.",
+     "Test: tap \"Take out bulb 1\" or open a switch, and watch which bulbs stay on.",
+     "If you have real parts at home, build it with your parent using only a battery (never a wall socket).",
+     "In your answer, describe what you built and what happened, in words: \"Branch 1: switch S1 then bulb 1. Branch 2: switch S2 then bulb 2. Both branches join the battery.\" \"Put in my answer\" copies what the tester shows."
+    ],
+    "fr": [
+     "Touche « 🛠 Ouvrir le testeur de circuits ». Il est intégré à l'Académie.",
+     "En série : une seule boucle, pile → interrupteur → lampe 1 → lampe 2 → retour à la pile.",
+     "En dérivation : deux branches séparées, chacune avec son interrupteur et sa lampe, reliées à la pile.",
+     "Teste : touche « Retirer la lampe 1 » ou ouvre un interrupteur, et regarde quelles lampes restent allumées.",
+     "Si tu as du vrai matériel, monte-le avec ton parent, uniquement avec une pile (jamais une prise murale).",
+     "Dans ta réponse, décris avec des mots ce que tu as monté et ce qui s'est passé. « Mettre dans ma réponse » copie ce que montre le testeur."
+    ],
+    "ht": [
+     "Touche \"🛠 Louvri tèstè sikui a\". Li anndan Akademi an.",
+     "An seri: yon sèl boukl, pil → entèriptè → anpoul 1 → anpoul 2 → retounen nan pil la.",
+     "An paralèl: de branch separe, chak ak pwòp entèriptè ak anpoul li, toude kole ak pil la.",
+     "Teste: touche \"Retire anpoul 1\" oswa louvri yon entèriptè, epi gade ki anpoul ki rete limen.",
+     "Si w gen vrè materyèl lakay, monte l ak paran w, sèlman ak yon pil (janm ak priz nan mi).",
+     "Nan repons ou, dekri ak mo sa w te monte ak sa k te pase. \"Mete l nan repons mwen\" kopye sa tèstè a montre."
+    ]
+   },
+   "check": {
+    "q": {
+     "en": "Two bulbs are in SERIES. You remove one bulb. What happens to the other?",
+     "fr": "Deux lampes sont en SÉRIE. Tu retires une lampe. Que fait l'autre ?",
+     "ht": "De anpoul an SERI. Ou retire youn. Kisa k rive lòt la?"
+    },
+    "o": [
+     {
+      "en": "It goes out",
+      "fr": "Elle s'éteint",
+      "ht": "Li etenn"
+     },
+     {
+      "en": "It gets brighter",
+      "fr": "Elle brille plus",
+      "ht": "Li klere plis"
+     },
+     {
+      "en": "Nothing changes",
+      "fr": "Rien ne change",
+      "ht": "Anyen pa chanje"
+     },
+     {
+      "en": "The battery gets stronger",
+      "fr": "La pile devient plus forte",
+      "ht": "Pil la vin pi fò"
+     }
+    ],
+    "a": 0,
+    "why": {
+     "en": "In series there is only one path. Removing a bulb breaks the loop, so no current flows.",
+     "fr": "En série il n'y a qu'un chemin. Retirer une lampe coupe la boucle : plus de courant.",
+     "ht": "An seri gen yon sèl chemen. Lè w retire yon anpoul, boukl la kase, kouran pa pase ankò."
+    }
+   },
+   "tool": "circuit"
+  },
+  {
+   "id": "chain",
+   "icon": "🔗",
+   "match": "cause|consequence|→",
+   "title": {
+    "en": "Cause → consequence chains",
+    "fr": "Chaînes cause → conséquence",
+    "ht": "Chenn koz → konsekans"
+   },
+   "steps": {
+    "en": [
+     "Instead of drawing a diagram with arrows, type one link per line with →. (On a phone, type -> if you can't find the arrow.)",
+     "Each line: something that happened → what it caused.",
+     "Example:\nFrench Revolution says \"all men are born free\" → free people of color in Saint-Domingue demand equal rights\nEqual rights refused → anger grows\nEnslaved people rise up in 1791 → the Haitian Revolution begins",
+     "Make the chain connect: the end of one line is often the start of the next.",
+     "Aim for at least 4 lines, and use real names and dates."
+    ],
+    "fr": [
+     "Au lieu de dessiner un schéma avec des flèches, tape un lien par ligne avec →. (Sur un téléphone, tape -> si tu ne trouves pas la flèche.)",
+     "Chaque ligne : un fait → ce qu'il a provoqué.",
+     "Exemple :\nLa Révolution française dit « les hommes naissent libres » → les libres de couleur de Saint-Domingue réclament l'égalité des droits\nÉgalité refusée → la colère monte\nLes esclaves se soulèvent en 1791 → la Révolution haïtienne commence",
+     "Relie la chaîne : la fin d'une ligne est souvent le début de la suivante.",
+     "Vise au moins 4 lignes, avec de vrais noms et de vraies dates."
+    ],
+    "ht": [
+     "Olye pou desinen yon dyagram ak flèch, tape yon lyen sou chak liy ak →. (Sou telefòn, tape -> si ou pa jwenn flèch la.)",
+     "Chak liy: yon bagay ki te rive → sa li te lakòz.",
+     "Egzanp:\nRevolisyon fransè a di \"tout moun fèt lib\" → moun lib ki gen koulè nan Sen Domeng mande menm dwa\nYo refize ba yo menm dwa → kòlè ap monte\nEsklav yo leve kanpe an 1791 → Revolisyon ayisyen an kòmanse",
+     "Fè chenn nan konekte: fen yon liy souvan se kòmansman pwochen liy lan.",
+     "Eseye fè omwen 4 liy, ak vrè non ak vrè dat."
+    ]
+   },
+   "check": {
+    "q": {
+     "en": "Which line is a correct cause → consequence link?",
+     "fr": "Quelle ligne est un lien cause → conséquence correct ?",
+     "ht": "Ki liy ki yon bon lyen koz → konsekans?"
+    },
+    "o": [
+     {
+      "en": "Rain fell all night → the river flooded",
+      "fr": "Il a plu toute la nuit → la rivière a débordé",
+      "ht": "Lapli tonbe tout lannwit → rivyè a debòde"
+     },
+     {
+      "en": "The river flooded → rain fell all night",
+      "fr": "La rivière a débordé → il a plu toute la nuit",
+      "ht": "Rivyè a debòde → lapli tonbe tout lannwit"
+     },
+     {
+      "en": "Rain → river",
+      "fr": "Pluie → rivière",
+      "ht": "Lapli → rivyè"
+     },
+     {
+      "en": "The river is long → it rained",
+      "fr": "La rivière est longue → il a plu",
+      "ht": "Rivyè a long → lapli te tonbe"
+     }
+    ],
+    "a": 0,
+    "why": {
+     "en": "The cause comes first and the arrow points to what it made happen. \"Rain → river\" is too short to explain anything.",
+     "fr": "La cause vient d'abord et la flèche pointe vers ce qu'elle a provoqué. « Pluie → rivière » est trop court pour expliquer.",
+     "ht": "Koz la vini anvan e flèch la montre sa li te lakòz. \"Lapli → rivyè\" twò kout pou eksplike anyen."
+    }
+   }
+  }
+ ]
 }
