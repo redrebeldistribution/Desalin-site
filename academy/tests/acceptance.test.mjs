@@ -490,3 +490,53 @@ test('13. English reading for a Spanish speaker stays in English (it measures En
   const S = await import(pathToFileURL(process.env.BASELINE_SRC).href);
   for (const [g, list] of Object.entries(S.placement.reading)) for (const x of list) if (x[2] === 'mc' && x[4][x[5]].length >= 3) assert.ok(!S.placementEsHelp[x[0]].toLowerCase().includes(x[4][x[5]].toLowerCase()), x[0] + ': the help line does not give the answer');
 });
+
+test('14. each subject has its own grade: below 8th grade the plan comes from the K–12 map (no 8th-grade weeks or stretch); Spanish speakers get Spanish language arts and English as a second language every day', async () => {
+  const G = await import('../js/engine/grades.js');
+  const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
+  const mk = (ans, more = {}) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState(), ...more });
+  const ctx = { k12: K, lessons };
+  // Jake-like 8th grader: unchanged 8th-grade program (no map blocks, stretch kept, studio and finance kept)
+  const jake = mk({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en', learnLangs: ['fr'] });
+  const pj = buildPlan(jake, cur, '2027-01-12', ctx);
+  assert.ok(pj.blocks.every((b) => !b.k12), 'no K–12 map blocks for an 8th grader');
+  assert.ok(pj.blocks.some((b) => b.stretch)); assert.ok(pj.blocks.some((b) => b.subject === 'studio')); assert.ok(pj.blocks.some((b) => b.subject === 'finance'));
+  assert.ok(!pj.blocks.some((b) => b.subject === 'lengua'));
+  // a Spanish-speaking 4th grader, English reading placed at grade 3
+  const ana = mk({ grade: '4', ageRange: '9', country: 'DO', homeLangs: ['es'], uiLang: 'es' }, { placement: { reading: { done: 'x', solid: 2, startGrade: 3 } } });
+  for (const date of ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15']) {
+    const p = buildPlan(ana, cur, date, ctx), by = Object.fromEntries(p.blocks.map((b) => [b.subject, b]));
+    assert.ok(p.minutes >= 270 && p.blocks.reduce((a, b) => a + b.minutes, 0) >= 270, '4.5 h minimum');
+    for (const s of ['math', 'lengua', 'english', 'science', 'world']) { assert.ok(by[s]?.minutes >= 30, s + ' every day, 30+ min'); assert.ok(by[s].k12?.skill, s + ' has a K–12 skill'); }
+    assert.ok(p.blocks.every((b) => !b.stretch && !b.stretchExtra && !b.skills8?.some((id) => /^[A-Z]+8\./.test(id))), 'no 8th-grade stretch or lessons');
+    assert.ok(!by.studio && !by.finance, 'no 8th-grade studio or money units');
+    assert.ok(p.blocks.every((b) => !b.k12 || !b.parts.some((x) => x.part === 'stretch')), 'no stretch slot in a map block');
+    assert.notEqual(p.choice.kind, 'stretch', 'never asked to pick a stretch challenge that does not exist');
+    assert.equal(by.math.k12.grade, 4); assert.equal(K.skills[by.math.k12.skill].grade, 4); assert.equal(K.skills[by.math.k12.skill].subject, 'math');
+    assert.equal(by.english.k12.grade, 3, 'English as a second language at the grade its placement found'); assert.equal(by.english.k12.source, 'placement');
+    assert.equal(by.lengua.k12.grade, 4); assert.equal(K.skills[by.lengua.k12.skill].subject, 'english', 'Spanish language arts teaches the language-arts skills');
+  }
+  // every grade-4 skill the plan names has a Spanish name (the student reads her plan in Spanish)
+  for (const sk of Object.values(K.skills)) if (sk.grade >= 3 && sk.grade <= 5) assert.ok(sk.name.es?.trim(), sk.id + ' has a Spanish name');
+  // the parent's choice wins over placement and setup
+  ana.settings.gradeBySubject = { math: '3' };
+  assert.deepEqual(G.planGrade(ana, 'math'), { grade: 3, source: 'parent' });
+  assert.equal(buildPlan(ana, cur, '2027-01-11', ctx).blocks.find((b) => b.subject === 'math').k12.grade, 3);
+  delete ana.settings.gradeBySubject;
+  // a written lesson is taught first and stays until the skill is proficient; Spanish evidence is kept apart
+  const L2 = { skills: { ...lessons.skills, 'M4.NF1': { subject: 'math' }, 'E4.RL1-es': { subject: 'english' } } };
+  let m = buildPlan(ana, cur, '2027-01-13', { k12: K, lessons: L2 }).blocks.find((b) => b.subject === 'math');
+  assert.equal(m.k12.skill, 'M4.NF1'); assert.ok(m.curated); assert.deepEqual(m.skills8, ['M4.NF1']);
+  const lg = buildPlan(ana, cur, '2027-01-13', { k12: K, lessons: L2 }).blocks.find((b) => b.subject === 'lengua');
+  assert.equal(lg.k12.skill, 'E4.RL1'); assert.deepEqual(lg.skills8, ['E4.RL1-es'], 'Spanish language-arts lesson file');
+  addEvidence(ana, 'M4.NF1', '2027-01-13', 90, 'check', ['a', 'b', 'c', 'd', 'e']);
+  m = buildPlan(ana, cur, '2027-01-14', { k12: K, lessons: L2 }).blocks.find((b) => b.subject === 'math');
+  assert.notEqual(m.k12.skill, 'M4.NF1', 'moves on once proficient');
+  addEvidence(ana, G.evidenceKey('lengua', 'E4.RL1'), '2027-01-13', 90, 'check', ['a']);
+  assert.equal(G.skillStatus(ana, K, 'E4.RL1'), null, 'Spanish evidence does not count as English');
+  // an 8th grader placed at grade 6 in math gets grade-6 math from the map, the rest of the 8th-grade program unchanged
+  const mixed = mk({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en' }, { placement: { math: { done: 'x', solid: 5, startGrade: 6 } } });
+  const pm = buildPlan(mixed, cur, '2027-01-12', ctx), mb = pm.blocks.find((b) => b.subject === 'math'), eb = pm.blocks.find((b) => b.subject === 'english');
+  assert.equal(mb.k12.grade, 6); assert.ok(!mb.stretch); assert.ok(!eb.k12 && eb.stretch, 'English keeps the 8th-grade week');
+  assert.equal(G.programGrade(ana), 4); assert.equal(G.programGrade(mk({ ageRange: '13' })), 8, 'no grade entered → 8');
+});

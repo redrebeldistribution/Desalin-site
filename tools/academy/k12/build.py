@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build academy/content/k12/skills.json from the subject sources and check it.
-Checks: unique ids; every name in en/fr/ht; every 'needs' exists and is the same or a lower grade; no cycles;
+Checks: unique ids; every name in en/fr/ht (es optional, from es_names.py); every 'needs' exists and is the same or a lower grade; no cycles;
 grade-7/8 ids match the Academy's skillmap.json (English names are taken from there); aliases are unique.
 Usage: python3 tools/academy/k12/build.py"""
 import json, os, sys, importlib
@@ -47,6 +47,14 @@ def main():
             if n in skills: visit(n, path + [i])
         state[i] = 2
     for i in skills: visit(i, [])
+    # Spanish names (optional, es_names.py): every id must exist
+    try:
+        from es_names import ES
+        for sid, nm in ES.items():
+            if sid not in skills: errs.append(f'es_names: unknown skill {sid}')
+            elif not (nm or '').strip(): errs.append(f'es_names: empty name for {sid}')
+            else: skills[sid]['name']['es'] = nm
+    except ModuleNotFoundError: pass
     if errs: print('\n'.join(errs)); sys.exit(1)
     # what each skill leads to (forward links)
     for s in skills.values(): s['leadsTo'] = []

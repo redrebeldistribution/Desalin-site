@@ -8,6 +8,7 @@ import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settin
 import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
+import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
@@ -232,7 +233,7 @@ function streak() {
   return n;
 }
 async function student() {
-  const R = S.rec, plan = buildPlan(R, S.C.cur, today()), d = dayRec();
+  const R = S.rec, plan = await todayPlan(), d = dayRec(), K = S.C.k12;
   if (R.baseline.mainDoneAt) { try { await afterSection(); } catch (e) { console.error(e); } }   // picks up new re-check / follow-up sets
   d.plan = plan; await save();
   let body = `<h2>${L(['Hi', 'Salut'])} ${esc(S.ident.display)} 👋</h2>${teacherNotesCard()}
@@ -250,6 +251,7 @@ async function student() {
     for (const b of plan.blocks) {
       const r = d.results[b.subject];
       body += `<div class="card block"><h3>${esc(subjName(b.subject))} · ${b.minutes} ${t('minutes')} ${r?.check != null ? tag(r.check >= 80 ? 'ok' : r.check >= 70 ? 'warn' : 'bad', `✓ ${r.check}%`) : ''} ${b.level === 'advanced' ? '<span class="tag at">⬆ advanced</span>' : ''}</h3>
+        ${b.k12 ? `<p class="small">🎓 ${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)}${b.k12.skill && K?.skills[b.k12.skill] ? ` · <b>${esc(k12Name(K.skills[b.k12.skill]))}</b>${b.k12.review ? ` (${L(['review', 'révision', 'revizyon', 'repaso'])})` : ''}` : ''}</p>` : ''}
         ${b.title || b.curated ? `<p><b>${esc(b.title || curatedTitle(b))}</b>${b.focus ? ' — ' + esc(b.focus) : ''}</p>` : ''}${b.lesson?.theme ? `<p><b>${esc(b.lesson.theme)}</b> — ${esc(b.lesson.grammar)}</p>` : ''}
         ${b.hook ? `<p class="small">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p class="small">🌍 ${esc(b.world)}</p>` : ''}
         ${b.repair?.length ? `<p class="small">🧩 ${L(['Warm-up repair', 'Réparation en échauffement'])}: ${b.repair.map((x) => esc(x.skill)).join(', ')}</p>` : ''}${b.reteach ? `<p class="small">🔁 ${L(['Reteach in a new way', 'Réexpliqué autrement'])}: ${esc(b.format)}</p>` : ''}
@@ -257,7 +259,7 @@ async function student() {
         <a class="btn sm" href="#/block/${b.subject}">${r?.check != null ? L(['Open', 'Ouvrir']) : t('start')}</a></div>`;
     }
     const stretches = plan.blocks.filter((b) => b.stretch);
-    body += `<div class="card c"><h3>🏔 ${t('challenge')}</h3><div class="opts">${stretches.map((b, i) => `<label class="opt"><input type="radio" name="ch" value="${i}" ${d.challenge?.subject === b.subject ? 'checked' : ''}> <span><b>${esc(subjName(b.subject))}</b>: ${esc(b.stretch)}</span></label>`).join('')}</div>
+    if (stretches.length) body += `<div class="card c"><h3>🏔 ${t('challenge')}</h3><div class="opts">${stretches.map((b, i) => `<label class="opt"><input type="radio" name="ch" value="${i}" ${d.challenge?.subject === b.subject ? 'checked' : ''}> <span><b>${esc(subjName(b.subject))}</b>: ${esc(b.stretch)}</span></label>`).join('')}</div>
       ${txtBox(`<textarea id="chw" placeholder="${L(['Your work…', 'Ton travail…'])}">${esc(d.challenge?.text || '')}</textarea>`)}<button class="btn" id="chs">${t('save')}</button></div>`;
     if (plan.cadence) body += `<div class="notice">📅 ${plan.cadence.map(esc).join(' · ')}</div>`;
   }
@@ -274,21 +276,22 @@ async function student() {
 }
 function upsertWork(w) { S.rec.work ||= []; const i = S.rec.work.findIndex((x) => x.id === w.id); if (i >= 0) S.rec.work[i] = { ...S.rec.work[i], ...w }; else S.rec.work.push(w); }
 function progressCard(K) {
-  const g = parseGrade(S.rec.settings?.grade);
-  if (g == null || g === 8 || !K) {          // 8th grade: the 8th-grade program skills
+  const R = S.rec, G = Object.fromEntries(planSubjects(R.settings).map((s) => [s, planGrade(R, s).grade]));
+  const allEight = Object.entries(G).every(([s, g]) => s !== 'lengua' && g === PROGRAM_GRADE);
+  if (allEight || !K) {          // every subject at 8th grade: the 8th-grade program skills
     const rows = ['math', 'english', 'science', 'world', 'finance', 'ai'].map((s) => {
       const sk = S.C.skillmap.grade8[s]; const n = sk.filter((x) => ['proficient', 'mastered'].includes(S.rec.mastery[x.id]?.level)).length;
       return `<tr><td>${esc(subjName(s === 'ai' ? 'studio' : s))}</td><td style="width:50%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>`;
     }).join('');
     return `<div class="card"><h3>📈 ${t('progress')} (${L(['8th-grade skills', 'compétences de 4e', 'konpetans 8yèm ane', 'habilidades de 8.º grado'])})</h3><table>${rows}</table></div>`;
   }
-  // any other grade: that grade's skills in the K–12 map
-  const rows = K.subjects.map((s) => {
-    const sk = Object.values(K.skills).filter((x) => x.subject === s && x.grade === g);
-    const n = sk.filter((x) => ['proficient', 'mastered'].includes(k12Status(S.rec, K, x.id))).length;
-    return sk.length ? `<tr><td>${esc(subjName(s))}</td><td style="width:50%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>` : '';
+  // otherwise each subject's own grade (engine/grades.js) in the K–12 map
+  const rows = Object.entries(G).map(([s, g]) => {
+    const ms = s === 'lengua' ? 'english' : s, sk = Object.values(K.skills).filter((x) => x.subject === ms && x.grade === g);
+    const n = sk.filter((x) => ['proficient', 'mastered'].includes(k12Status(R, K, evidenceKey(s, x.id)))).length;
+    return sk.length ? `<tr><td>${esc(subjName(s))} <span class="small mut">${L(['grade', 'classe', 'klas', 'grado'])} ${gradeLabel(g)}</span></td><td style="width:45%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>` : '';
   }).join('');
-  return `<div class="card"><h3>📈 ${t('progress')} (${L(['skills for grade', 'compétences de la classe', 'konpetans klas', 'habilidades de grado'])} ${gradeLabel(g)})</h3><table>${rows}</table></div>`;
+  return `<div class="card"><h3>📈 ${t('progress')} (${L(['skills for each subject\'s grade', 'compétences de la classe de chaque matière', 'konpetans klas chak matyè', 'habilidades del grado de cada materia'])})</h3><table>${rows}</table></div>`;
 }
 // Week 1 lists today's items; once they are done the student can start the next days' items early.
 function aheadCard(plan, map, done) {
@@ -483,6 +486,13 @@ function placementCard() {
   if (plSubjects().every((x) => S.rec.placement?.[x]?.done)) return '';
   return `<div class="card" style="border-left:6px solid #6a1b9a"><h3>📍 ${L(['Placement: find your level', 'Placement : trouve ton niveau', 'Plasman: jwenn nivo ou', 'Ubicación: encuentra tu nivel'])}</h3><p class="small">${L(['Short sets of 4 questions. After each set you move up or down a level until we find where you are strong. Do it before the other tests.', 'Des séries de 4 questions. Après chaque série, tu montes ou descends d\'un niveau jusqu\'à trouver où tu es solide. Fais-le avant les autres tests.', 'Ti seri 4 kesyon. Apre chak seri ou monte oswa desann yon nivo jiskaske nou jwenn kote ou solid. Fè l anvan lòt tès yo.', 'Series cortas de 4 preguntas. Después de cada serie subes o bajas un nivel hasta encontrar dónde estás fuerte. Hazlo antes de las otras pruebas.'])}</p>${rows}</div>`;
 }
+// Parent: the grade each subject's daily lessons use, where it comes from, and an override (build plan item 3).
+const GSRC = { parent: ['set by you', 'choisi par vous', 'ou chwazi l', 'elegido por usted'], placement: ['from placement', 'd\'après le placement', 'dapre plasman', 'según la ubicación'], setup: ['grade entered at setup', 'classe indiquée', 'klas yo te bay', 'grado indicado'], default: ['default (8th grade)', 'par défaut (4e)', 'pa defo (8yèm ane)', 'por defecto (8.º grado)'] };
+function gradeCard(R) {
+  const rows = planSubjects(R.settings).map((s) => { const g = planGrade(R, s), auto = planGrade({ ...R, settings: { ...R.settings, gradeBySubject: {} } }, s);
+    return `<tr><td>${esc(subjName(s))}</td><td><select data-sgrade="${s}" style="min-width:120px"><option value="">${L(['automatic', 'automatique', 'otomatik', 'automático'])} (${gradeLabel(auto.grade)})</option>${Array.from({ length: 13 }, (_, k) => `<option value="${k}" ${g.source === 'parent' && g.grade === k ? 'selected' : ''}>${gradeLabel(k)}</option>`).join('')}</select></td><td class="small mut">${L(GSRC[g.source])}${g.grade === PROGRAM_GRADE && s !== 'lengua' ? ' · ' + L(['8th-grade weekly program', 'programme hebdomadaire de 4e', 'pwogram chak semèn 8yèm ane', 'programa semanal de 8.º']) : ' · ' + L(['K–12 map lessons', 'leçons de la carte K–12', 'leson kat K–12 la', 'lecciones del mapa K–12'])}</td></tr>`; }).join('');
+  return `<div class="card"><h3>🎓 ${L(['Grade of the daily lessons, by subject', 'Classe des leçons quotidiennes, par matière', 'Klas leson chak jou yo, pa matyè', 'Grado de las lecciones diarias, por materia'])}</h3><p class="small mut">${L(['Automatic = the placement result for that subject, else the grade entered at setup. Change one if you know better; the plan follows from the next page you open.', 'Automatique = résultat du placement dans cette matière, sinon la classe indiquée. Changez-la si vous savez mieux ; le plan suit dès la prochaine page.', 'Otomatik = rezilta plasman nan matyè sa a, sinon klas yo te bay la. Chanje l si ou konnen pi byen; plan an ap swiv depi pwochen paj la.', 'Automático = el resultado de la ubicación en esa materia; si no, el grado indicado. Cámbielo si lo sabe mejor; el plan lo sigue desde la próxima página.'])}</p><table>${rows}</table></div>`;
+}
 function langCard(R) {
   const st = R.settings || {}, pr = langProfile(st), auto = langProfile({ ...st, primaryLang: null }).primary;
   return `<p class="small">🗣 ${L(['Primary language (reading and writing are taught and tested in it)', 'Langue première (lecture et écriture enseignées et testées dans cette langue)', 'Premye lang (lekti ak ekriti anseye e teste nan lang sa a)', 'Lengua principal (la lectura y la escritura se enseñan y evalúan en ella)'])}: <select id="plprim"><option value="">${L(['automatic', 'automatique', 'otomatik', 'automático'])} (${LANG_FULL[auto]})</option>${Object.entries(LANG_FULL).map(([k, v]) => `<option value="${k}" ${st.primaryLang === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
@@ -627,7 +637,8 @@ async function afterSection() {
   }
   B.rootRounds.forEach((_, i) => extra.push('roots-' + (i + 1)));
   extra.push(...Object.keys(r.followupNeed));
-  for (const [subj, s] of Object.entries(r.subjects)) if (s.summary.stretchEligible && S.C.tests.stretch[subj]) extra.push('stretch-' + subj);
+  // 8th-grade stretch questions only for a student in 8th grade or above (build plan item 3)
+  if (programGrade(S.rec) >= PROGRAM_GRADE) for (const [subj, s] of Object.entries(r.subjects)) if (s.summary.stretchEligible && S.C.tests.stretch[subj]) extra.push('stretch-' + subj);
   B.extra = extra; B.mainDoneAt ||= new Date().toISOString();
   B.extraDone = extra.every((x) => B.sections[x]?.submittedAt);
   B.done = B.extraDone;
@@ -751,7 +762,7 @@ function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, 
   return null;
 }
 async function block(subject) {
-  const d = dayRec(), plan = d.plan || buildPlan(S.rec, S.C.cur, today()); let b = plan.blocks?.find((x) => x.subject === subject);
+  const d = dayRec(), plan = d.plan || await todayPlan(); let b = plan.blocks?.find((x) => x.subject === subject);
   if (!b) return go('#/student');
   const res = (d.results[subject] ||= { topic: b.title || b.lesson?.theme || subject });
   if (!(await captureGate())) return;
@@ -763,6 +774,11 @@ async function block(subject) {
     const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === plan.week);
     if (Ls) { pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)); lessonsHtml = `<div class="card"><h3>${esc(Ls.theme)}</h3><p><b>${L(['Grammar', 'Grammaire'])}:</b> ${esc(Ls.grammar)}</p><p><b>${L(['Words', 'Mots'])}:</b> ${Ls.vocab.map((w) => `<button type="button" class="btn sm ghost" data-say="${esc(w)}" data-sayl="fr-FR" style="margin:2px">${esc(w)}</button>`).join(' ')}</p>${Ls.listen ? `<p>🎧 ${esc(Ls.listen)} ${Ls.listenText ? `<button type="button" class="btn sm" data-say="${esc(Ls.listenText)}" data-sayl="fr-FR">▶ ${L(['Listen', 'Écouter', 'Koute'])}</button> <button type="button" class="btn sm ghost" data-say="${esc(Ls.listenText)}" data-sayl="fr-FR" data-slow="1">🐢 ${L(['Slower', 'Plus lent', 'Pi dousman'])}</button></p><details class="small"><summary>${L(['Show the text (after listening twice)', 'Voir le texte (après deux écoutes)', 'Montre tèks la (apre w fin koute de fwa)'])}</summary><p>${esc(Ls.listenText)}</p></details>` : '</p>'}` : ''}<p>🗣 ${esc(Ls.speak)}</p>${Ls.write ? `<p>✍️ ${esc(Ls.write)}</p>` : ''}<p class="small">${L(['Tap a word to hear it, then say it out loud.', 'Touche un mot pour l\'entendre, puis répète-le à voix haute.', 'Touche yon mo pou tande l, apre sa repete l fò.'])}</p></div>`; }
     else if (b.lesson?.ref) lessonsHtml = await unitHtml(b.lesson.ref, b);
+  } else if (b.k12 && !b.curated) {
+    // a K–12 skill whose curated lesson is not written yet: name it, never invent a lesson
+    const K = await k12().catch(() => null), sk = K?.skills?.[b.k12.skill];
+    if (sk) b = { ...b, title: k12Name(sk) };
+    lessonsHtml = `<div class="card"><p>🎓 ${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)}${sk ? ` · <b>${esc(k12Name(sk))}</b>` : ''}</p><p class="mut">${L(['The lesson for this skill is being written and checked. Until it is ready, work on it with your parent, then press Finish.', 'La leçon de cette compétence est en cours d\'écriture et de vérification. En attendant, travaille-la avec ton parent, puis appuie sur Terminer.', 'Leson pou konpetans sa a ap ekri e verifye. Pandan l poko pare, travay li ak paran ou, apre sa peze Fini.', 'La lección de esta habilidad se está escribiendo y revisando. Mientras tanto, trabájala con tu padre o tu madre y luego pulsa Terminar.'])}</p></div>`;
   } else if (b.curated && b.skills8?.length) {
     for (const id of b.skills8) {
       const les = await curated(id); if (!les) continue;
@@ -801,7 +817,7 @@ async function block(subject) {
     res.check = Math.round((right / check.length) * 100); res.items = check.map((x) => x.id); res.endedAt = new Date().toISOString();
     try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {}
     addGrade(S.rec, { date: today(), subject: gradeSubject(subject), category: plan.day === 5 ? 'test' : 'daily', title: `${plan.day === 5 ? 'Friday review' : 'Mastery check'} W${plan.week}D${plan.day}: ${res.topic}`, score: right, max: check.length, source: { kind: 'check', ref: { date: today(), subject } } });
-    for (const sk of b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`, check.map((x) => x.id));
+    for (const sk of b.k12?.skill ? [evidenceKey(subject, b.k12.skill)] : b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`, check.map((x) => x.id));
     await save(); block(subject);
   };
   if ($('#fin')) $('#fin').onclick = async () => { res.endedAt = new Date().toISOString(); try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {} await save(); go('#/student'); };
@@ -862,7 +878,7 @@ async function lesson(ref) {
 
 // ---------- end-of-day feedback ----------
 async function feedback() {
-  const d = dayRec(), plan = d.plan || buildPlan(S.rec, S.C.cur, today());
+  const d = dayRec(), plan = d.plan || await todayPlan();
   const subs = (plan.blocks || []).map((b) => b.subject).filter((s) => s !== 'movement');
   const F = d.feedback || { subjects: {} };
   app.innerHTML = `<div class="card"><h2>${t('feedback')}</h2>${subs.map((s) => `<h3>${esc(subjName(s))}</h3><p class="small">${t('difficulty')}</p>${scale(`d:${s}`, F.subjects[s]?.difficulty)}<p class="small">${t('interest')}</p>${scale(`i:${s}`, F.subjects[s]?.interest)}`).join('')}
@@ -1202,13 +1218,11 @@ function retakeCard() {
 // ---------- K–12 skill map (parent): every skill, what it needs, what it leads to, and this child's status ----------
 let mapSubject = 'math';
 async function k12() { return (S.C.k12 ||= await fetch('content/k12/skills.json').then((r) => r.json())); }
-function k12Status(R, K, id) {
-  const rep = R.baseline?.report?.skills?.[id]?.status; if (rep) return rep;
-  const lv = R.mastery?.[id]?.level; if (lv && lv !== 'not started') return lv;
-  const rs = R.baseline?.report?.rootSearch;
-  for (const [a, sid] of Object.entries(K.aliases)) if (sid === id && rs?.nodes?.[a]) { const st = rs.nodes[a].status; return st === 'solid' ? 'mastered' : st === 'weak' ? 'gap' : st === 'incomplete' ? 'incomplete' : null; }
-  return null;
-}
+const k12Status = (R, K, id) => skillStatus(R, K, id);   // engine/grades.js
+// A K–12 skill's name in the student's language (Spanish where written, else English).
+const k12Name = (sk) => (!sk ? '' : lang() === 'es' && sk.name.es ? sk.name.es : L([sk.name.en, sk.name.fr, sk.name.ht]));
+// The daily plan with each subject's grade (needs the K–12 map and the lesson index).
+async function todayPlan() { const K = await k12().catch(() => null); return buildPlan(S.rec, S.C.cur, today(), { k12: K, lessons: S.C.lessons }); }
 async function k12MapHtml(R) {
   const K = await k12(), subj = mapSubject, nm = (s) => L([s.name.en, s.name.fr, s.name.ht]);
   const list = Object.values(K.skills).filter((s) => s.subject === subj);
@@ -1262,7 +1276,7 @@ async function parent(tab = 'overview') {
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${B.rubricNotes?.[it.id] ? `<p class="small">🤖 ${esc(B.rubricNotes[it.id])}</p>` : ''}${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
       <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel">${B.released ? L(['Hide from student', 'Cacher à l\'élève', 'Kache l pou elèv la']) : L(['Release to student', 'Montrer à l\'élève', 'Montre elèv la'])}</button>${B.released ? ` <span class="small mut">✓ ${L(['Student can see it', 'L\'élève peut le voir', 'Elèv la ka wè l'])}${B.releasedAt ? ' · ' + esc(new Date(B.releasedAt).toLocaleString()) : ''}</span>` : ''}` : ''}</div>`;
-    h += placementResults(R) + mismatchCard(R) + testLogHtml(R);
+    h += placementResults(R) + gradeCard(R) + mismatchCard(R) + testLogHtml(R);
     if (B.report) h += reportHtml(B.report, true);
   }
   if (tab === 'profile') {
@@ -1371,6 +1385,12 @@ async function parent(tab = 'overview') {
     for (const x of Object.keys(R.placement || {})) if (!R.placement[x].order?.length) delete R.placement[x];   // not started yet: start from the new grade
     await save(); parent('baseline');
   };
+  $$('[data-sgrade]').forEach((x) => x.onchange = async () => {
+    R.settings ||= {}; const m = (R.settings.gradeBySubject ||= {});
+    if (x.value === '') delete m[x.dataset.sgrade]; else m[x.dataset.sgrade] = x.value;
+    const d = R.days.find((y) => y.date === today()); if (d && !Object.keys(d.results || {}).length) delete d.plan;   // today's plan not started: rebuild it
+    await save(); parent('baseline');
+  });
   if ($('#plreq')) $('#plreq').onchange = async () => { R.parent.placementRequired = $('#plreq').checked; await save(); parent('baseline'); };
   if ($('#schsave')) $('#schsave').onclick = async () => { R.parent.testSchedule ||= {}; $$('[data-sched]').forEach((x) => { if (x.value) R.parent.testSchedule[x.dataset.sched] = x.value; else delete R.parent.testSchedule[x.dataset.sched]; }); await save(); await parent('baseline'); $('#schsave').textContent = '✓ ' + t('save'); };
   $$('[data-reset]').forEach((b) => b.onclick = () => { const box = $(`#rs-${b.dataset.reset}`); box.hidden = !box.hidden; });
