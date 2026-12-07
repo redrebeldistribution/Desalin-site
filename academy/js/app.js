@@ -157,12 +157,19 @@ async function route() {
 }
 
 // ---------- home / login ----------
+// Android: offer the Academy app (a Trusted Web Activity, academy-android/), unless already inside it or installed.
+const APK_URL = 'https://github.com/redrebeldistribution/Desalin-site/releases/latest/download/Desalin-Academy.apk';
+function appOffer() {
+  const inApp = matchMedia('(display-mode: standalone)').matches || document.referrer.startsWith('android-app://');
+  if (inApp || !/Android|CrOS/i.test(navigator.userAgent)) return '';
+  return `<p class="small c">📱 <a href="${APK_URL}">${L(['Get the Desalin Academy app for Android', 'Télécharger l\'application Desalin Academy (Android)', 'Telechaje aplikasyon Desalin Academy (Android)', 'Descargar la aplicación Desalin Academy (Android)'])}</a></p>`;
+}
 async function home() {
   app.innerHTML = `<div class="grid">
    <form class="card c" id="fs"><h3>${t('student')}</h3><label for="sn">${t('number')}</label><input id="sn" type="text" autocomplete="username" placeholder="DA-0001"><label for="sp">PIN</label><input id="sp" type="password" inputmode="numeric" autocomplete="current-password"><br><button class="btn red">${t('login')}</button></form>
    <form class="card c" id="fp"><h3>${t('parent')}</h3><label for="pn">${t('number')}</label><input id="pn" type="text" placeholder="DA-0001"><label for="pc">${t('parentCode')}</label><input id="pc" type="password" autocomplete="off"><br><button class="btn">${t('login')}</button></form>
    <div class="card"><h3>${t('firstTime')}</h3><p class="mut">${L(['You need the student number and one-time setup code from the site owner.', 'Il te faut le numéro d\'élève et le code d\'activation donnés par le responsable du site.'])}</p><a class="btn ghost" href="#/setup">${L(['Set up', 'Activer'])}</a><hr><a href="#/admin" class="small">${t('admin')}</a></div>
-  </div><div id="msg"></div>`;
+  </div>${appOffer()}<div id="msg"></div>`;
   $('#fs').onsubmit = (e) => { e.preventDefault(); doLogin($('#sn').value, $('#sp').value, ROLES.STUDENT); };
   $('#fp').onsubmit = (e) => { e.preventDefault(); doLogin($('#pn').value, $('#pc').value, ROLES.PARENT); };
 }
