@@ -158,11 +158,12 @@ async function route() {
 
 // ---------- home / login ----------
 // Android: offer the Academy app (a Trusted Web Activity, academy-android/), unless already inside it or installed.
-const APK_URL = 'https://github.com/redrebeldistribution/Desalin-site/releases/latest/download/Desalin-Academy.apk';
+// Download page: academy/app/ (APK link, install steps, app pinning, QR code).
 function appOffer() {
   const inApp = matchMedia('(display-mode: standalone)').matches || document.referrer.startsWith('android-app://');
-  if (inApp || !/Android|CrOS/i.test(navigator.userAgent)) return '';
-  return `<p class="small c">📱 <a href="${APK_URL}">${L(['Get the Desalin Academy app for Android', 'Télécharger l\'application Desalin Academy (Android)', 'Telechaje aplikasyon Desalin Academy (Android)', 'Descargar la aplicación Desalin Academy (Android)'])}</a></p>`;
+  if (inApp) return '';
+  const hash = { en: '#en', fr: '#fr', ht: '#ht', es: '#es' }[lang()] || '';
+  return `<p class="small c">📱 <a href="app/${hash}">${L(['Get the Desalin Academy app', 'Télécharger l\'application Desalin Academy', 'Telechaje aplikasyon Desalin Academy', 'Descargar la aplicación Desalin Academy'])}</a></p>`;
 }
 async function home() {
   app.innerHTML = `<div class="grid">
