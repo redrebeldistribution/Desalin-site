@@ -1,0 +1,29 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'org.desalin.academy'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.desalin.academy'
+        minSdk 21
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv('ACADEMY_VERSION_CODE') ?: '1')
+        versionName '1.' + (System.getenv('ACADEMY_VERSION_CODE') ?: '0')
+    }
+    signingConfigs {
+        academy {
+            storeFile file('../keystore/academy-release.jks')
+            storePassword System.getenv('ACADEMY_KEYSTORE_PASSWORD') ?: ''
+            keyAlias 'academy'
+            keyPassword System.getenv('ACADEMY_KEYSTORE_PASSWORD') ?: ''
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.academy; minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

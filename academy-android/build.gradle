@@ -1,0 +1,7 @@
+// Desalin Academy for Android: a Trusted Web Activity. The app opens https://desalin.org/academy/ full screen in
+// Chrome, so the Academy itself is never copied into the app: every update to the website reaches the app at once.
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.7.2' }
+}
+allprojects { repositories { google(); mavenCentral() } }
