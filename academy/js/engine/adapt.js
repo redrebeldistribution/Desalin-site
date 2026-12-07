@@ -1,4 +1,5 @@
 // Module 2 — Today's Plan + feedback + adaptation engine. Every change is logged with its reason.
+import { PLAN_SUBJECTS, usesMap, mapBlock, planGrade, programGrade, hasLengua, PROGRAM_GRADE } from './grades.js';
 export const RULES = {
   RETEACH: 'mastery check under 70% → reteach in a new way next day',
   ADVANCE: 'over 90% twice in a row → advance and add a harder challenge',
@@ -9,14 +10,15 @@ export const RULES = {
 // but never goes below these. 4.5 hours a day is Georgia's home-study requirement (O.C.G.A. 20-2-690(c)(5)).
 export const FLOORS = {
   dayMinutes: 270,                                  // at least 4.5 hours every school day, lighter days included
-  core: ['math', 'english', 'science', 'world'],    // every school day, never dropped
+  core: ['math', 'english', 'science', 'world', 'lengua'],   // every school day, never dropped ('lengua' = Spanish
+                                                    // language arts, only for a Spanish speaker, who also keeps 'english' as a second language)
   coreMinutes: 30,                                  // per core subject
   checkItems: 4,                                    // questions in each daily mastery check
   lightDaysPer7: 1,                                 // at most one lighter day in any 7 days
 };
 const FORMATS = ['worked examples', 'video', 'project', 'game', 'debate', 'build', 'story', 'experiment'];
 // Share of the day by subject (sums ≈ 1). Spanish only on its 3 days; minutes are redistributed otherwise.
-const SHARE = { math: 0.2, english: 0.16, french: 0.12, science: 0.13, world: 0.12, spanish: 0.08, studio: 0.08, finance: 0.04, movement: 0.07 };
+const SHARE = { math: 0.2, english: 0.16, lengua: 0.16, french: 0.12, science: 0.13, world: 0.12, spanish: 0.08, studio: 0.08, finance: 0.04, movement: 0.07 };
 const BLOCK_PARTS = [['warmup', 0.12], ['core', 0.38], ['practice', 0.25], ['stretch', 0.13], ['check', 0.12]];
 
 export function newAdaptState() {
@@ -33,7 +35,9 @@ export function schoolDayIndex(startISO, dateISO, days) {
 }
 export function weekDay(index) { return { week: Math.floor((index - 1) / 5) + 1, day: ((index - 1) % 5) + 1 }; }
 
-export function buildPlan(rec, cur, dateISO) {
+// ctx (optional): { k12: content/k12/skills.json, lessons: content/lessons/index.json }. Without it, a subject taught
+// from the K–12 map gets its grade but no skill yet (the app always passes it).
+export function buildPlan(rec, cur, dateISO, ctx = {}) {
   const s = rec.settings, prof = rec.profile, st = (rec.adapt ||= newAdaptState());
   const idx = schoolDayIndex(rec.startDate, dateISO, s.schedule.days);
   if (idx < 1) return { date: dateISO, schoolDay: false };
@@ -50,17 +54,22 @@ export function buildPlan(rec, cur, dateISO) {
     return plan;
   }
   const OL = cur.outline?.find((o) => o.week === week);
-  if (!cur.weeks.find((w) => w.week === week) && !OL) plan.notes.push(`Week ${week}: beyond the written weeks and the outline — no curated lessons yet.`);
+  // each core subject's grade (engine/grades.js); a subject away from grade 8 is taught from the K–12 map
+  const onMap = (k) => PLAN_SUBJECTS.includes(k) && usesMap(rec, k);
+  const young = programGrade(rec) < PROGRAM_GRADE;   // below 8th grade: no 8th-grade weeks, stretch, studio or finance units
+  if (young) plan.notes.push('Below 8th grade: lessons come from the K–12 map for each subject\'s grade; the 8th-grade weeks, stretch challenges, AI Studio and money units are not in the daily plan.');
+  if (!cur.weeks.find((w) => w.week === week) && !OL && ['math', 'english', 'science', 'world'].some((k) => !onMap(k))) plan.notes.push(`Week ${week}: beyond the written weeks and the outline — no curated lessons yet.`);
 
   const W = cur.weeks.find((w) => w.week === week);
   const spanishDay = [1, 3, 5].includes(day) && s.languages.spanish?.track;
-  const subjects = Object.keys(SHARE).filter((k) => (k !== 'spanish' || spanishDay) && (k !== 'french' || s.languages.french?.track) && (k !== 'finance' || [2, 4].includes(day)));
+  const subjects = Object.keys(SHARE).filter((k) => (k !== 'spanish' || spanishDay) && (k !== 'french' || s.languages.french?.track) && (k !== 'finance' || [2, 4].includes(day))
+    && (k !== 'lengua' || hasLengua(s)) && (!young || (k !== 'studio' && k !== 'finance')));
   const shareSum = subjects.reduce((a, k) => a + SHARE[k], 0);
   const focus = prof?.focus?.minutes || 25;
 
   for (const subj of subjects) {
     const mins = Math.max(FLOORS.core.includes(subj) ? FLOORS.coreMinutes : 10, Math.round((SHARE[subj] / shareSum) * total / 5) * 5);
-    const a = st[subj];
+    const a = (st[subj] ||= { level: 'core', format: 'worked examples', reteach: null, streak90: 0, hookIdx: 0 });
     const block = { subject: subj, minutes: mins, level: a.level, format: a.format, parts: [] };
     const src = W && (W[subj === 'studio' ? 'ai' : subj] || null);
     if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
@@ -68,6 +77,10 @@ export function buildPlan(rec, cur, dateISO) {
       const lvl = subj === 'french' ? frenchTrack(rec) : 'A1';
       const L = cur.languages[subj]?.[lvl]?.find?.((x) => x.week === week);
       block.track = lvl; block.lesson = L ? { theme: L.theme, grammar: L.grammar, vocab: L.vocab, listen: L.listen, speak: L.speak, write: L.write } : { ref: 'learn:fr:lang:lfr' + Math.min(8, week - 1) };
+    } else if (onMap(subj)) {
+      // K–12 map: today's skill at this subject's grade; curated lesson when written, never an invented one
+      block.k12 = ctx.k12 ? mapBlock(rec, ctx.k12, ctx.lessons, subj, idx) : { ...planGrade(rec, subj), skill: null };
+      if (block.k12.lesson) { block.curated = true; block.skills8 = [block.k12.lesson]; }
     } else if (src) {
       block.title = src.title; block.skills8 = src.skills8; block.core = src.core;
       const dd = src.days?.find((x) => x.day === day);
@@ -79,19 +92,22 @@ export function buildPlan(rec, cur, dateISO) {
       block.skills8 = OL[subj === 'studio' ? 'ai' : subj]; block.curated = true;   // lesson text comes from content/lessons/<skill>.json
     }
     // hook from the Learner Profile (rotates daily)
-    const hk = prof?.hooks?.[subj === 'french' || subj === 'spanish' ? 'languages' : subj];
+    const hk = prof?.hooks?.[subj === 'french' || subj === 'spanish' ? 'languages' : subj === 'lengua' ? 'english' : subj];
     if (hk?.length) { block.hook = hk[(a.hookIdx + day) % hk.length]; }
     // reteach and repair
     if (a.reteach) { block.reteach = a.reteach; block.notes = [`Reteach of ${a.reteach.topic} using ${a.format}`]; }
     const rp = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === week && x.day === day) && subjOf(r.skill) === subj);
     if (rp.length) block.repair = rp.map((r) => ({ skill: r.skill, kind: r.kind, root: r.root, fixFirst: r.fixFirst || [] }));
     // split into parts, chunked to the focus span
-    for (const [p, f] of BLOCK_PARTS) block.parts.push({ part: p, minutes: Math.max(3, Math.round(mins * f)) });
+    // a K–12 map block has no stretch challenge: that time goes to practice
+    const parts = block.k12 ? BLOCK_PARTS.filter(([p]) => p !== 'stretch').map(([p, f]) => [p, p === 'practice' ? f + 0.13 : f]) : BLOCK_PARTS;
+    for (const [p, f] of parts) block.parts.push({ part: p, minutes: Math.max(3, Math.round(mins * f)) });
     if (mins > focus) block.breakAfter = focus;
     plan.blocks.push(block);
   }
   // world connection + interest hook guaranteed; one real choice every day
-  const order = ['order', 'format', 'stretch', 'topic'][(idx - 1) % 4];
+  let order = ['order', 'format', 'stretch', 'topic'][(idx - 1) % 4];
+  if (order === 'stretch' && young) order = 'order';   // below 8th grade there is no stretch challenge to pick
   plan.choice = order === 'order' ? { kind: 'order', text: 'Choose the order of your subjects today.' }
     : order === 'format' ? { kind: 'format', subject: plan.blocks[0]?.subject, options: FORMATS.slice(0, 4), text: 'Pick how you want to learn the first lesson.' }
     : order === 'stretch' ? { kind: 'stretch', text: 'Pick any one stretch challenge as your "boss level".' }
