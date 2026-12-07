@@ -524,7 +524,8 @@ test('14. each subject has its own grade: below 8th grade the plan comes from th
   assert.equal(buildPlan(ana, cur, '2027-01-11', ctx).blocks.find((b) => b.subject === 'math').k12.grade, 3);
   delete ana.settings.gradeBySubject;
   // a written lesson is taught first and stays until the skill is proficient; Spanish evidence is kept apart
-  const L2 = { skills: { ...lessons.skills, 'M4.NF1': { subject: 'math' }, 'E4.RL1-es': { subject: 'english' } } };
+  // (a lesson index with only these two lessons, so this check does not depend on which real lessons are written; test 15 covers the real ones)
+  const L2 = { skills: { 'M4.NF1': { subject: 'math' }, 'E4.RL1-es': { subject: 'english' } } };
   let m = buildPlan(ana, cur, '2027-01-13', { k12: K, lessons: L2 }).blocks.find((b) => b.subject === 'math');
   assert.equal(m.k12.skill, 'M4.NF1'); assert.ok(m.curated); assert.deepEqual(m.skills8, ['M4.NF1']);
   const lg = buildPlan(ana, cur, '2027-01-13', { k12: K, lessons: L2 }).blocks.find((b) => b.subject === 'lengua');
@@ -539,4 +540,29 @@ test('14. each subject has its own grade: below 8th grade the plan comes from th
   const pm = buildPlan(mixed, cur, '2027-01-12', ctx), mb = pm.blocks.find((b) => b.subject === 'math'), eb = pm.blocks.find((b) => b.subject === 'english');
   assert.equal(mb.k12.grade, 6); assert.ok(!mb.stretch); assert.ok(!eb.k12 && eb.stretch, 'English keeps the 8th-grade week');
   assert.equal(G.programGrade(ana), 4); assert.equal(G.programGrade(mk({ ageRange: '13' })), 8, 'no grade entered → 8');
+});
+
+test('15. grade-4 math lessons (build plan item 4): written in English, French, Kreyòl and Spanish, answer-checked, and taught in the K–12 order until proficient', async () => {
+  const G = await import('../js/engine/grades.js');
+  const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
+  const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 4 && K.skills[id]?.subject === 'math');
+  assert.ok(written.length >= 4, 'grade-4 math lessons are written');
+  for (const id of written) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.equal(les.subject, 'math');
+    for (const f of ['title', 'explain', 'goals']) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les[f][l]?.length, `${id} ${f} in ${l}`);
+    for (const p of les.practice) { for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(p.q[l]?.trim() && p.why[l]?.trim(), `${id}: every practice item in ${l}`); if (p.type === 'num') assert.ok(p.calc !== undefined, `${id}: every typed answer has an independent calculation`); }
+    assert.ok(!/draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les).replace(/(do not|you do not|pas besoin de|ou pa bezwen|no hace falta) (need to )?(draw|le dessiner|desine l|dibujarlo)/gi, '')), `${id}: no answer needs drawing or printing`);
+  }
+  // a Spanish-speaking 4th grader gets the written lessons in the map's teaching order, each until proficient
+  const mk = (ans, more = {}) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState(), ...more });
+  const ana = mk({ grade: '4', ageRange: '9', country: 'DO', homeLangs: ['es'], uiLang: 'es' });
+  const order = G.gradeSkills(K, 'math', 4).map((s) => s.id).filter((id) => written.includes(id));
+  let date = new Date('2027-01-11T12:00:00Z');
+  for (const id of order) {
+    const day = date.toISOString().slice(0, 10), m = buildPlan(ana, cur, day, { k12: K, lessons }).blocks.find((b) => b.subject === 'math');
+    assert.equal(m.k12.skill, id, 'taught in order'); assert.ok(m.curated); assert.deepEqual(m.skills8, [id]); assert.ok(!m.stretch, 'no 8th-grade stretch in the plan');
+    addEvidence(ana, id, day, 90, 'check', ['a', 'b', 'c', 'd', 'e']);
+    date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+  }
 });

@@ -1,0 +1,597 @@
+{
+ "skill": "M4.OA3",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Factors, multiples and prime numbers",
+  "fr": "Diviseurs, multiples et nombres premiers",
+  "ht": "Divizè, miltip ak nonm premye",
+  "es": "Factores, múltiplos y números primos"
+ },
+ "goals": {
+  "en": [
+   "Find all the factor pairs of a number up to 100",
+   "List multiples of a number",
+   "Tell whether a number is prime or composite",
+   "Use divisibility rules for 2, 3, 5 and 10"
+  ],
+  "fr": [
+   "Trouver toutes les paires de diviseurs d'un nombre jusqu'à 100",
+   "Écrire la liste des multiples d'un nombre",
+   "Dire si un nombre est premier ou composé",
+   "Utiliser les critères de divisibilité par 2, 3, 5 et 10"
+  ],
+  "ht": [
+   "Jwenn tout pè divizè yon nonm jiska 100",
+   "Fè lis miltip yon nonm",
+   "Di si yon nonm se nonm premye oswa nonm konpoze",
+   "Sèvi ak règ divizibilite pou 2, 3, 5 ak 10"
+  ],
+  "es": [
+   "Encontrar todos los pares de factores de un número hasta 100",
+   "Hacer la lista de los múltiplos de un número",
+   "Decir si un número es primo o compuesto",
+   "Usar los criterios de divisibilidad entre 2, 3, 5 y 10"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A factor of a number divides it exactly, with no remainder. 3 is a factor of 12 because 12 ÷ 3 = 4. Factors come in pairs that multiply to the number: 12 = 1 × 12 = 2 × 6 = 3 × 4. So the factors of 12 are 1, 2, 3, 4, 6 and 12.",
+   "To find all the factor pairs, try 1, 2, 3, 4… in order. Stop when the numbers in a pair meet or cross. For 36: 1 × 36, 2 × 18, 3 × 12, 4 × 9, (5 does not work), 6 × 6. After 6 the pairs would repeat.",
+   "A multiple of a number is what you get when you multiply it by 1, 2, 3, 4… The multiples of 7 are 7, 14, 21, 28, 35… They go on forever. 'Factor' and 'multiple' are partners: 7 is a factor of 21, and 21 is a multiple of 7.",
+   "A prime number has exactly two factors: 1 and itself (2, 3, 5, 7, 11, 13…). A composite number has more than two factors (4, 6, 8, 9, 10, 12…). The number 1 is neither prime nor composite: it has only one factor. 2 is the only even prime.",
+   "Divisibility rules save time. A number is divisible by 2 if it ends in 0, 2, 4, 6 or 8; by 5 if it ends in 0 or 5; by 10 if it ends in 0; by 3 if the sum of its digits is divisible by 3 (57: 5 + 7 = 12, and 12 ÷ 3 = 4, so 57 is divisible by 3: 57 = 3 × 19)."
+  ],
+  "fr": [
+   "Un diviseur d'un nombre le divise exactement, sans reste. 3 est un diviseur de 12 car 12 ÷ 3 = 4. Les diviseurs vont par paires dont le produit donne le nombre : 12 = 1 × 12 = 2 × 6 = 3 × 4. Les diviseurs de 12 sont donc 1, 2, 3, 4, 6 et 12.",
+   "Pour trouver toutes les paires, essaie 1, 2, 3, 4… dans l'ordre. Arrête-toi quand les deux nombres d'une paire se rejoignent ou se croisent. Pour 36 : 1 × 36, 2 × 18, 3 × 12, 4 × 9, (5 ne marche pas), 6 × 6. Après 6, les paires se répéteraient.",
+   "Un multiple d'un nombre, c'est ce qu'on obtient en le multipliant par 1, 2, 3, 4… Les multiples de 7 sont 7, 14, 21, 28, 35… Ils ne s'arrêtent jamais. « Diviseur » et « multiple » vont ensemble : 7 est un diviseur de 21, et 21 est un multiple de 7.",
+   "Un nombre premier a exactement deux diviseurs : 1 et lui-même (2, 3, 5, 7, 11, 13…). Un nombre composé a plus de deux diviseurs (4, 6, 8, 9, 10, 12…). Le nombre 1 n'est ni premier ni composé : il n'a qu'un seul diviseur. 2 est le seul nombre premier pair.",
+   "Les critères de divisibilité font gagner du temps. Un nombre est divisible par 2 s'il se termine par 0, 2, 4, 6 ou 8 ; par 5 s'il se termine par 0 ou 5 ; par 10 s'il se termine par 0 ; par 3 si la somme de ses chiffres est divisible par 3 (57 : 5 + 7 = 12, et 12 ÷ 3 = 4, donc 57 est divisible par 3 : 57 = 3 × 19)."
+  ],
+  "ht": [
+   "Yon divizè yon nonm divize l egzakteman, san rès. 3 se yon divizè 12 paske 12 ÷ 3 = 4. Divizè yo mache de pa de, e lè w miltipliye yo ou jwenn nonm nan: 12 = 1 × 12 = 2 × 6 = 3 × 4. Kidonk divizè 12 yo se 1, 2, 3, 4, 6 ak 12.",
+   "Pou jwenn tout pè yo, eseye 1, 2, 3, 4… nan lòd. Rete lè de nonm nan yon pè rankontre oswa yo travèse. Pou 36: 1 × 36, 2 × 18, 3 × 12, 4 × 9, (5 pa mache), 6 × 6. Apre 6, pè yo t ap repete.",
+   "Yon miltip yon nonm se sa ou jwenn lè w miltipliye l pa 1, 2, 3, 4… Miltip 7 yo se 7, 14, 21, 28, 35… Yo pa janm fini. « Divizè » ak « miltip » mache ansanm: 7 se yon divizè 21, epi 21 se yon miltip 7.",
+   "Yon nonm premye gen egzakteman de divizè: 1 ak tèt li (2, 3, 5, 7, 11, 13…). Yon nonm konpoze gen plis pase de divizè (4, 6, 8, 9, 10, 12…). Nonm 1 pa ni premye ni konpoze: li gen yon sèl divizè. 2 se sèl nonm premye ki pè.",
+   "Règ divizibilite yo fè w genyen tan. Yon nonm divizib pa 2 si li fini ak 0, 2, 4, 6 oswa 8; pa 5 si li fini ak 0 oswa 5; pa 10 si li fini ak 0; pa 3 si sòm chif li yo divizib pa 3 (57: 5 + 7 = 12, epi 12 ÷ 3 = 4, kidonk 57 divizib pa 3: 57 = 3 × 19)."
+  ],
+  "es": [
+   "Un factor (o divisor) de un número lo divide exactamente, sin residuo. 3 es factor de 12 porque 12 ÷ 3 = 4. Los factores van en parejas que multiplicadas dan el número: 12 = 1 × 12 = 2 × 6 = 3 × 4. Así que los factores de 12 son 1, 2, 3, 4, 6 y 12.",
+   "Para encontrar todas las parejas, prueba 1, 2, 3, 4… en orden. Para cuando los dos números de una pareja se juntan o se cruzan. Para 36: 1 × 36, 2 × 18, 3 × 12, 4 × 9, (el 5 no sirve), 6 × 6. Después del 6 las parejas se repetirían.",
+   "Un múltiplo de un número es lo que obtienes al multiplicarlo por 1, 2, 3, 4… Los múltiplos de 7 son 7, 14, 21, 28, 35… No se acaban nunca. «Factor» y «múltiplo» van juntos: 7 es factor de 21, y 21 es múltiplo de 7.",
+   "Un número primo tiene exactamente dos factores: 1 y él mismo (2, 3, 5, 7, 11, 13…). Un número compuesto tiene más de dos factores (4, 6, 8, 9, 10, 12…). El número 1 no es ni primo ni compuesto: tiene un solo factor. El 2 es el único primo par.",
+   "Los criterios de divisibilidad ahorran tiempo. Un número es divisible entre 2 si termina en 0, 2, 4, 6 u 8; entre 5 si termina en 0 o 5; entre 10 si termina en 0; entre 3 si la suma de sus cifras es divisible entre 3 (57: 5 + 7 = 12, y 12 ÷ 3 = 4, así que 57 es divisible entre 3: 57 = 3 × 19)."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "List all the factor pairs of 36.",
+    "fr": "Écris toutes les paires de diviseurs de 36.",
+    "ht": "Ekri tout pè divizè 36 yo.",
+    "es": "Escribe todas las parejas de factores de 36."
+   },
+   "steps": {
+    "en": [
+     "Try 1: 1 × 36. Try 2: 36 is even, 2 × 18. Try 3: 3 + 6 = 9, divisible by 3, so 3 × 12.",
+     "Try 4: 4 × 9. Try 5: 36 does not end in 0 or 5, so 5 is not a factor.",
+     "Try 6: 6 × 6. The two numbers have met, so stop.",
+     "Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36 (nine factors)."
+    ],
+    "fr": [
+     "Essaie 1 : 1 × 36. Essaie 2 : 36 est pair, 2 × 18. Essaie 3 : 3 + 6 = 9, divisible par 3, donc 3 × 12.",
+     "Essaie 4 : 4 × 9. Essaie 5 : 36 ne se termine ni par 0 ni par 5, donc 5 n'est pas un diviseur.",
+     "Essaie 6 : 6 × 6. Les deux nombres se rejoignent, on s'arrête.",
+     "Diviseurs de 36 : 1, 2, 3, 4, 6, 9, 12, 18, 36 (neuf diviseurs)."
+    ],
+    "ht": [
+     "Eseye 1: 1 × 36. Eseye 2: 36 se yon nonm pè, 2 × 18. Eseye 3: 3 + 6 = 9, divizib pa 3, kidonk 3 × 12.",
+     "Eseye 4: 4 × 9. Eseye 5: 36 pa fini ak 0 ni ak 5, kidonk 5 pa yon divizè.",
+     "Eseye 6: 6 × 6. De nonm yo rankontre, nou rete.",
+     "Divizè 36 yo: 1, 2, 3, 4, 6, 9, 12, 18, 36 (nèf divizè)."
+    ],
+    "es": [
+     "Prueba 1: 1 × 36. Prueba 2: 36 es par, 2 × 18. Prueba 3: 3 + 6 = 9, divisible entre 3, así que 3 × 12.",
+     "Prueba 4: 4 × 9. Prueba 5: 36 no termina en 0 ni en 5, así que 5 no es factor.",
+     "Prueba 6: 6 × 6. Los dos números se juntaron: paramos.",
+     "Factores de 36: 1, 2, 3, 4, 6, 9, 12, 18, 36 (nueve factores)."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6",
+    "fr": "Réponse : 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6",
+    "ht": "Repons: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6",
+    "es": "Respuesta: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6"
+   }
+  },
+  {
+   "q": {
+    "en": "Is 57 prime or composite?",
+    "fr": "57 est-il premier ou composé ?",
+    "ht": "Èske 57 se yon nonm premye oswa yon nonm konpoze?",
+    "es": "¿57 es primo o compuesto?"
+   },
+   "steps": {
+    "en": [
+     "57 is odd, so 2 is not a factor.",
+     "Add the digits: 5 + 7 = 12. 12 is divisible by 3, so 57 is divisible by 3.",
+     "57 ÷ 3 = 19, so 57 = 3 × 19. 57 has the factors 1, 3, 19 and 57: more than two."
+    ],
+    "fr": [
+     "57 est impair, donc 2 n'est pas un diviseur.",
+     "Additionne les chiffres : 5 + 7 = 12. 12 est divisible par 3, donc 57 aussi.",
+     "57 ÷ 3 = 19, donc 57 = 3 × 19. 57 a pour diviseurs 1, 3, 19 et 57 : plus de deux."
+    ],
+    "ht": [
+     "57 se yon nonm enpè, kidonk 2 pa yon divizè.",
+     "Adisyone chif yo: 5 + 7 = 12. 12 divizib pa 3, kidonk 57 divizib pa 3.",
+     "57 ÷ 3 = 19, kidonk 57 = 3 × 19. 57 gen divizè 1, 3, 19 ak 57: plis pase de."
+    ],
+    "es": [
+     "57 es impar, así que 2 no es factor.",
+     "Suma las cifras: 5 + 7 = 12. 12 es divisible entre 3, así que 57 es divisible entre 3.",
+     "57 ÷ 3 = 19, así que 57 = 3 × 19. 57 tiene los factores 1, 3, 19 y 57: más de dos."
+    ]
+   },
+   "answer": {
+    "en": "Answer: composite (57 = 3 × 19)",
+    "fr": "Réponse : composé (57 = 3 × 19)",
+    "ht": "Repons: konpoze (57 = 3 × 19)",
+    "es": "Respuesta: compuesto (57 = 3 × 19)"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Factors and factor pairs",
+    "fr": "Diviseurs et paires de diviseurs",
+    "ht": "Divizè ak pè divizè",
+    "es": "Factores y parejas de factores"
+   }
+  },
+  {
+   "focus": {
+    "en": "Multiples, and how factors and multiples go together",
+    "fr": "Les multiples, et le lien entre diviseurs et multiples",
+    "ht": "Miltip yo, ak kijan divizè ak miltip mache ansanm",
+    "es": "Los múltiplos y cómo van juntos factores y múltiplos"
+   }
+  },
+  {
+   "focus": {
+    "en": "Divisibility rules for 2, 3, 5 and 10",
+    "fr": "Critères de divisibilité par 2, 3, 5 et 10",
+    "ht": "Règ divizibilite pou 2, 3, 5 ak 10",
+    "es": "Criterios de divisibilidad entre 2, 3, 5 y 10"
+   }
+  },
+  {
+   "focus": {
+    "en": "Prime and composite numbers up to 100",
+    "fr": "Nombres premiers et composés jusqu'à 100",
+    "ht": "Nonm premye ak nonm konpoze jiska 100",
+    "es": "Números primos y compuestos hasta 100"
+   }
+  },
+  {
+   "focus": {
+    "en": "Problems with arrays, rows and groups; review",
+    "fr": "Problèmes de rangées et de groupes ; révision",
+    "ht": "Pwoblèm ak ranje ak gwoup; revizyon",
+    "es": "Problemas con filas y grupos; repaso"
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Find the only number less than 50 that has exactly 3 factors and is greater than 30. Then explain what all numbers with exactly 3 factors have in common.",
+   "fr": "Trouve le seul nombre plus grand que 30 et plus petit que 50 qui a exactement 3 diviseurs. Puis explique ce que tous les nombres qui ont exactement 3 diviseurs ont en commun.",
+   "ht": "Jwenn sèl nonm ki pi gwo pase 30 e ki pi piti pase 50 ki gen egzakteman 3 divizè. Apre sa, eksplike sa tout nonm ki gen egzakteman 3 divizè genyen an komen.",
+   "es": "Encuentra el único número mayor que 30 y menor que 50 que tiene exactamente 3 factores. Después explica qué tienen en común todos los números con exactamente 3 factores."
+  },
+  {
+   "en": "Ana says: 'All odd numbers are prime.' Give two numbers that prove her wrong and explain why.",
+   "fr": "Ana dit : « Tous les nombres impairs sont premiers. » Donne deux nombres qui montrent qu'elle a tort et explique pourquoi.",
+   "ht": "Ana di: « Tout nonm enpè se nonm premye. » Bay de nonm ki montre li pa gen rezon epi eksplike poukisa.",
+   "es": "Ana dice: «Todos los números impares son primos». Da dos números que demuestren que se equivoca y explica por qué."
+  },
+  {
+   "en": "Two buses leave the station at 8:00. One comes back every 6 minutes, the other every 8 minutes. When are they next back at the station together? Use multiples to explain.",
+   "fr": "Deux bus quittent la gare à 8 h 00. L'un revient toutes les 6 minutes, l'autre toutes les 8 minutes. Quand seront-ils de nouveau ensemble à la gare ? Explique avec les multiples.",
+   "ht": "De bis kite estasyon an a 8:00. Youn tounen chak 6 minit, lòt la chak 8 minit. Ki lè yo pral tounen ansanm nan estasyon an ankò? Eksplike ak miltip yo.",
+   "es": "Dos autobuses salen de la estación a las 8:00. Uno vuelve cada 6 minutos y el otro cada 8 minutos. ¿Cuándo vuelven a estar juntos en la estación? Explícalo con los múltiplos."
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "How many factors does 12 have?",
+    "fr": "Combien de diviseurs 12 a-t-il ?",
+    "ht": "Konbyen divizè 12 genyen?",
+    "es": "¿Cuántos factores tiene 12?"
+   },
+   "a": "6",
+   "calc": "6",
+   "why": {
+    "en": "1, 2, 3, 4, 6, 12: six factors.",
+    "fr": "1, 2, 3, 4, 6, 12 : six diviseurs.",
+    "ht": "1, 2, 3, 4, 6, 12: sis divizè.",
+    "es": "1, 2, 3, 4, 6, 12: seis factores."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is prime?",
+    "fr": "Quel nombre est premier ?",
+    "ht": "Ki nonm ki se nonm premye?",
+    "es": "¿Qué número es primo?"
+   },
+   "o": {
+    "en": [
+     "31",
+     "33",
+     "35",
+     "49"
+    ],
+    "fr": [
+     "31",
+     "33",
+     "35",
+     "49"
+    ],
+    "ht": [
+     "31",
+     "33",
+     "35",
+     "49"
+    ],
+    "es": [
+     "31",
+     "33",
+     "35",
+     "49"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "33 = 3 × 11, 35 = 5 × 7, 49 = 7 × 7. 31 has only the factors 1 and 31.",
+    "fr": "33 = 3 × 11, 35 = 5 × 7, 49 = 7 × 7. 31 n'a que les diviseurs 1 et 31.",
+    "ht": "33 = 3 × 11, 35 = 5 × 7, 49 = 7 × 7. 31 gen sèlman divizè 1 ak 31.",
+    "es": "33 = 3 × 11, 35 = 5 × 7, 49 = 7 × 7. 31 solo tiene los factores 1 y 31."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is a factor of 36?",
+    "fr": "Quel nombre est un diviseur de 36 ?",
+    "ht": "Ki nonm ki se yon divizè 36?",
+    "es": "¿Qué número es factor de 36?"
+   },
+   "o": {
+    "en": [
+     "9",
+     "8",
+     "5",
+     "7"
+    ],
+    "fr": [
+     "9",
+     "8",
+     "5",
+     "7"
+    ],
+    "ht": [
+     "9",
+     "8",
+     "5",
+     "7"
+    ],
+    "es": [
+     "9",
+     "8",
+     "5",
+     "7"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "36 ÷ 9 = 4 with no remainder.",
+    "fr": "36 ÷ 9 = 4, sans reste.",
+    "ht": "36 ÷ 9 = 4, san rès.",
+    "es": "36 ÷ 9 = 4, sin residuo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is a multiple of 7?",
+    "fr": "Quel nombre est un multiple de 7 ?",
+    "ht": "Ki nonm ki se yon miltip 7?",
+    "es": "¿Qué número es múltiplo de 7?"
+   },
+   "o": {
+    "en": [
+     "63",
+     "57",
+     "37",
+     "74"
+    ],
+    "fr": [
+     "63",
+     "57",
+     "37",
+     "74"
+    ],
+    "ht": [
+     "63",
+     "57",
+     "37",
+     "74"
+    ],
+    "es": [
+     "63",
+     "57",
+     "37",
+     "74"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "7 × 9 = 63.",
+    "fr": "7 × 9 = 63.",
+    "ht": "7 × 9 = 63.",
+    "es": "7 × 9 = 63."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the next multiple of 8 after 48?",
+    "fr": "Quel est le multiple de 8 qui vient après 48 ?",
+    "ht": "Ki miltip 8 ki vin apre 48?",
+    "es": "¿Cuál es el múltiplo de 8 que viene después de 48?"
+   },
+   "a": "56",
+   "calc": "48+8",
+   "why": {
+    "en": "48 = 8 × 6, so the next one is 8 × 7 = 56.",
+    "fr": "48 = 8 × 6, le suivant est 8 × 7 = 56.",
+    "ht": "48 = 8 × 6, kidonk sa ki vin apre a se 8 × 7 = 56.",
+    "es": "48 = 8 × 6, así que el siguiente es 8 × 7 = 56."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Is 51 prime or composite?",
+    "fr": "51 est-il premier ou composé ?",
+    "ht": "Èske 51 se nonm premye oswa nonm konpoze?",
+    "es": "¿51 es primo o compuesto?"
+   },
+   "o": {
+    "en": [
+     "composite",
+     "prime",
+     "neither"
+    ],
+    "fr": [
+     "composé",
+     "premier",
+     "ni l'un ni l'autre"
+    ],
+    "ht": [
+     "konpoze",
+     "premye",
+     "ni youn ni lòt"
+    ],
+    "es": [
+     "compuesto",
+     "primo",
+     "ninguno de los dos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "5 + 1 = 6 is divisible by 3, and 51 = 3 × 17.",
+    "fr": "5 + 1 = 6 est divisible par 3, et 51 = 3 × 17.",
+    "ht": "5 + 1 = 6 divizib pa 3, epi 51 = 3 × 17.",
+    "es": "5 + 1 = 6 es divisible entre 3, y 51 = 3 × 17."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the greatest factor of 45 that is less than 45?",
+    "fr": "Quel est le plus grand diviseur de 45 qui est plus petit que 45 ?",
+    "ht": "Ki pi gwo divizè 45 ki pi piti pase 45?",
+    "es": "¿Cuál es el mayor factor de 45 que es menor que 45?"
+   },
+   "a": "15",
+   "calc": "45/3",
+   "why": {
+    "en": "The smallest factor after 1 is 3, and 45 ÷ 3 = 15.",
+    "fr": "Le plus petit diviseur après 1 est 3, et 45 ÷ 3 = 15.",
+    "ht": "Pi piti divizè apre 1 se 3, epi 45 ÷ 3 = 15.",
+    "es": "El factor más pequeño después del 1 es 3, y 45 ÷ 3 = 15."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many prime numbers are there between 10 and 20?",
+    "fr": "Combien y a-t-il de nombres premiers entre 10 et 20 ?",
+    "ht": "Konbyen nonm premye ki genyen ant 10 ak 20?",
+    "es": "¿Cuántos números primos hay entre 10 y 20?"
+   },
+   "a": "4",
+   "calc": "4",
+   "why": {
+    "en": "11, 13, 17 and 19.",
+    "fr": "11, 13, 17 et 19.",
+    "ht": "11, 13, 17 ak 19.",
+    "es": "11, 13, 17 y 19."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which list shows ALL the factor pairs of 20?",
+    "fr": "Quelle liste donne TOUTES les paires de diviseurs de 20 ?",
+    "ht": "Ki lis ki bay TOUT pè divizè 20 yo?",
+    "es": "¿Qué lista da TODAS las parejas de factores de 20?"
+   },
+   "o": {
+    "en": [
+     "1 × 20, 2 × 10, 4 × 5",
+     "1 × 20, 2 × 10",
+     "2 × 10, 4 × 5",
+     "1 × 20, 2 × 10, 3 × 7, 4 × 5"
+    ],
+    "fr": [
+     "1 × 20, 2 × 10, 4 × 5",
+     "1 × 20, 2 × 10",
+     "2 × 10, 4 × 5",
+     "1 × 20, 2 × 10, 3 × 7, 4 × 5"
+    ],
+    "ht": [
+     "1 × 20, 2 × 10, 4 × 5",
+     "1 × 20, 2 × 10",
+     "2 × 10, 4 × 5",
+     "1 × 20, 2 × 10, 3 × 7, 4 × 5"
+    ],
+    "es": [
+     "1 × 20, 2 × 10, 4 × 5",
+     "1 × 20, 2 × 10",
+     "2 × 10, 4 × 5",
+     "1 × 20, 2 × 10, 3 × 7, 4 × 5"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Try 1, 2, 3, 4: 3 does not divide 20 (and 3 × 7 = 21). After 4 × 5 the pairs repeat.",
+    "fr": "Essaie 1, 2, 3, 4 : 3 ne divise pas 20 (et 3 × 7 = 21). Après 4 × 5, les paires se répètent.",
+    "ht": "Eseye 1, 2, 3, 4: 3 pa divize 20 (epi 3 × 7 = 21). Apre 4 × 5, pè yo repete.",
+    "es": "Prueba 1, 2, 3, 4: 3 no divide a 20 (y 3 × 7 = 21). Después de 4 × 5 las parejas se repiten."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the smallest number that is a multiple of both 4 and 6?",
+    "fr": "Quel est le plus petit nombre qui est à la fois multiple de 4 et de 6 ?",
+    "ht": "Ki pi piti nonm ki se miltip 4 e miltip 6 an menm tan?",
+    "es": "¿Cuál es el número más pequeño que es múltiplo de 4 y también de 6?"
+   },
+   "a": "12",
+   "calc": "4*3",
+   "why": {
+    "en": "Multiples of 4: 4, 8, 12… Multiples of 6: 6, 12… The first one in both lists is 12.",
+    "fr": "Multiples de 4 : 4, 8, 12… Multiples de 6 : 6, 12… Le premier commun est 12.",
+    "ht": "Miltip 4: 4, 8, 12… Miltip 6: 6, 12… Premye ki nan tou de lis yo se 12.",
+    "es": "Múltiplos de 4: 4, 8, 12… Múltiplos de 6: 6, 12… El primero que está en las dos listas es 12."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The number 1 is…",
+    "fr": "Le nombre 1 est…",
+    "ht": "Nonm 1 an se…",
+    "es": "El número 1 es…"
+   },
+   "o": {
+    "en": [
+     "neither prime nor composite",
+     "prime",
+     "composite"
+    ],
+    "fr": [
+     "ni premier ni composé",
+     "premier",
+     "composé"
+    ],
+    "ht": [
+     "ni premye ni konpoze",
+     "premye",
+     "konpoze"
+    ],
+    "es": [
+     "ni primo ni compuesto",
+     "primo",
+     "compuesto"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "1 has only one factor (itself); a prime needs exactly two.",
+    "fr": "1 n'a qu'un diviseur (lui-même) ; un nombre premier en a exactement deux.",
+    "ht": "1 gen yon sèl divizè (tèt li); yon nonm premye bezwen egzakteman de.",
+    "es": "1 tiene un solo factor (él mismo); un primo necesita exactamente dos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "24 chairs are put in equal rows, with at least 2 rows and at least 2 chairs in each row. How many different numbers of rows are possible?",
+    "fr": "On range 24 chaises en rangées égales, avec au moins 2 rangées et au moins 2 chaises par rangée. Combien de nombres de rangées différents sont possibles ?",
+    "ht": "Yo mete 24 chèz an ranje ki egal, ak omwen 2 ranje epi omwen 2 chèz nan chak ranje. Konbyen kantite ranje diferan ki posib?",
+    "es": "Se colocan 24 sillas en filas iguales, con al menos 2 filas y al menos 2 sillas en cada fila. ¿Cuántos números de filas distintos son posibles?"
+   },
+   "a": "6",
+   "calc": "8-2",
+   "why": {
+    "en": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Leave out 1 and 24: 2, 3, 4, 6, 8, 12, so 6 ways.",
+    "fr": "Diviseurs de 24 : 1, 2, 3, 4, 6, 8, 12, 24. On enlève 1 et 24 : 2, 3, 4, 6, 8, 12, donc 6 possibilités.",
+    "ht": "Divizè 24 yo: 1, 2, 3, 4, 6, 8, 12, 24. Retire 1 ak 24: 2, 3, 4, 6, 8, 12, kidonk 6 fason.",
+    "es": "Factores de 24: 1, 2, 3, 4, 6, 8, 12, 24. Quitamos 1 y 24: 2, 3, 4, 6, 8, 12, así que 6 maneras."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is divisible by 3?",
+    "fr": "Quel nombre est divisible par 3 ?",
+    "ht": "Ki nonm ki divizib pa 3?",
+    "es": "¿Qué número es divisible entre 3?"
+   },
+   "o": {
+    "en": [
+     "87",
+     "85",
+     "73",
+     "91"
+    ],
+    "fr": [
+     "87",
+     "85",
+     "73",
+     "91"
+    ],
+    "ht": [
+     "87",
+     "85",
+     "73",
+     "91"
+    ],
+    "es": [
+     "87",
+     "85",
+     "73",
+     "91"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "8 + 7 = 15, and 15 is divisible by 3 (87 = 3 × 29).",
+    "fr": "8 + 7 = 15, et 15 est divisible par 3 (87 = 3 × 29).",
+    "ht": "8 + 7 = 15, epi 15 divizib pa 3 (87 = 3 × 29).",
+    "es": "8 + 7 = 15, y 15 es divisible entre 3 (87 = 3 × 29)."
+   }
+  }
+ ]
+}
