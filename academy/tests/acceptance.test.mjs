@@ -201,7 +201,7 @@ test('2b. numeric answers accept equivalent forms', () => {
   assert.equal(canonNum('3/2'), canonNum('1.5')); assert.equal(canonNum('−2'), '-2'); assert.equal(canonNum('$60'), '60'); assert.equal(canonNum('74,1'), '74.1'); assert.equal(canonNum('abc'), null);
   assert.equal(canonNum('4 1/2'), '4.5', 'mixed number'); assert.equal(canonNum('1,000'), '1000'); assert.equal(canonNum('0,25'), '0.25');
   assert.equal(canonNum('2^3'), '8'); assert.equal(canonNum('√49'), '7'); assert.equal(canonNum('(2+1)/4'), '0.75'); assert.equal(canonNum('3π'), '9.424778');
-  assert.equal(canonNum('60 mph'), '60'); assert.equal(canonNum('alert(1)'), null, 'typed text is never run as code'); assert.equal(canonNum('1/0'), null);
+  assert.equal(canonNum('60 mph'), '60'); assert.equal(canonNum('64 oz'), '64'); assert.equal(canonNum('180 min'), '180'); assert.equal(canonNum('40 cm²'), '40'); assert.equal(canonNum('49 m²'), '49'); assert.equal(canonNum('750 mL'), '750'); assert.equal(canonNum('3 h'), '3'); assert.equal(canonNum('2 h 15 min'), null, 'a mixed measure is not read as a number'); assert.equal(canonNum('alert(1)'), null, 'typed text is never run as code'); assert.equal(canonNum('1/0'), null);
 });
 
 function sampleRecord() {
@@ -546,7 +546,8 @@ test('15. grade-4 math lessons (build plan item 4): written in English, French, 
   const G = await import('../js/engine/grades.js');
   const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
   const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 4 && K.skills[id]?.subject === 'math');
-  assert.ok(written.length >= 8, 'grade-4 math lessons are written (8 of 12 so far)');
+  assert.equal(written.length, 12, 'all 12 grade-4 math skills have a curated lesson');
+  assert.deepEqual(written.sort(), G.gradeSkills(K, 'math', 4).map((s) => s.id).sort(), 'every grade-4 math skill of the K–12 map');
   for (const id of written) {
     const les = J(`../content/lessons/${id}.json`);
     assert.equal(les.subject, 'math');
