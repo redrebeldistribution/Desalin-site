@@ -9,12 +9,18 @@ import { canonNum } from '../../academy/js/engine/scoring.js';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../academy/content');
-const LANGS = ['en', 'fr', 'ht'];
+const LANGS8 = ['en', 'fr', 'ht'];
+// Lessons for skills of the K–12 map (any grade, build plan items 4–12) are also read by Spanish-speaking
+// students, so every text needs Spanish ('es') too.
+const LANGS_K12 = ['en', 'fr', 'ht', 'es'];
 
-export function checkLesson(les, skillmap) {
+export function checkLesson(les, skillmap, k12 = null) {
   const errs = [], E = (m) => errs.push(`${les?.skill || '?'}: ${m}`);
   const all = Object.values(skillmap.grade8).flat().concat(Object.values(skillmap.grade7).flat());
-  if (!all.find((s) => s.id === les.skill)) E('skill not in the skill map');
+  const inMap8 = !!all.find((s) => s.id === les.skill), sk12 = k12?.skills?.[les.skill];
+  if (!inMap8 && !sk12) E('skill not in the skill map');
+  if (!inMap8 && sk12 && sk12.subject !== les.subject) E(`subject "${les.subject}" ≠ the K–12 map's "${sk12.subject}"`);
+  const LANGS = inMap8 ? LANGS8 : LANGS_K12;
   const tri = (o, where, isList = false) => {
     if (!o || typeof o !== 'object') return E(`${where}: missing`);
     for (const l of LANGS) {
@@ -66,12 +72,13 @@ export function checkLesson(les, skillmap) {
 
 export function buildIndex() {
   const skillmap = JSON.parse(readFileSync(join(ROOT, 'skillmap.json'), 'utf8'));
+  const k12 = JSON.parse(readFileSync(join(ROOT, 'k12/skills.json'), 'utf8'));
   const dir = join(ROOT, 'lessons'), files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json').sort();
   const skills = {}, errors = [];
   for (const f of files) {
     const les = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     if (f !== les.skill + '.json') errors.push(`${f}: file name must be ${les.skill}.json`);
-    errors.push(...checkLesson(les, skillmap));
+    errors.push(...checkLesson(les, skillmap, k12));
     skills[les.skill] = { subject: les.subject, title: les.title, items: les.practice.length };
   }
   return { skills, errors };
