@@ -59,7 +59,7 @@ function seededOrder(n, seed) {
 }
 function curatedItems(les) {
   return les.practice.map((p, k) => {
-    const id = `les:${les.skill}:${k}`, it = { id, type: p.type, q: Lx(p.q), code: p.code, a: p.a, why: Lx(p.why) };
+    const id = `les:${les.skill}${les.lang === 'es' ? '-es' : ''}:${k}`, it = { id, type: p.type, q: Lx(p.q), code: p.code, a: p.a, why: Lx(p.why) };
     if (p.type === 'mc') { const o = Lx(p.o), ord = seededOrder(o.length, id); it.o = ord.map((i) => o[i]); it.a = ord.indexOf(p.a); }
     return it;
   });

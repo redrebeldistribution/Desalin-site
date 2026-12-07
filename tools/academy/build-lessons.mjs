@@ -1,4 +1,5 @@
-// Checks every curated lesson in academy/content/lessons/ and writes lessons/index.json.
+// Checks every curated lesson in academy/content/lessons/ and writes lessons/index.json (key = file name without
+// .json: <skill>, or <skill>-es for a Spanish language-arts lesson).
 //   node tools/academy/build-lessons.mjs        (fails with a list of problems if any lesson is wrong)
 // A math item may carry "calc": an independent expression for the answer. The checker evaluates it with the
 // same parser the Academy uses to mark answers and refuses the lesson if it does not equal the answer key.
@@ -20,6 +21,10 @@ export function checkLesson(les, skillmap, k12 = null) {
   const inMap8 = !!all.find((s) => s.id === les.skill), sk12 = k12?.skills?.[les.skill];
   if (!inMap8 && !sk12) E('skill not in the skill map');
   if (!inMap8 && sk12 && sk12.subject !== les.subject) E(`subject "${les.subject}" ≠ the K–12 map's "${sk12.subject}"`);
+  // "lang": "es" marks a Spanish language-arts lesson (file <skill>-es.json): the same K–12 language-arts skill,
+  // taught and practised on Spanish texts. Its instructions are in all four languages; the Spanish texts being read
+  // stay in Spanish in every language (they are what the lesson teaches).
+  if (les.lang !== undefined && (les.lang !== 'es' || !sk12 || inMap8 || sk12.subject !== 'english')) E('"lang": "es" is only for Spanish language-arts lessons of K–12 English-arts skills');
   const LANGS = inMap8 ? LANGS8 : LANGS_K12;
   const tri = (o, where, isList = false) => {
     if (!o || typeof o !== 'object') return E(`${where}: missing`);
@@ -77,9 +82,10 @@ export function buildIndex() {
   const skills = {}, errors = [];
   for (const f of files) {
     const les = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-    if (f !== les.skill + '.json') errors.push(`${f}: file name must be ${les.skill}.json`);
+    const id = les.skill + (les.lang === 'es' ? '-es' : '');
+    if (f !== id + '.json') errors.push(`${f}: file name must be ${id}.json`);
     errors.push(...checkLesson(les, skillmap, k12));
-    skills[les.skill] = { subject: les.subject, title: les.title, items: les.practice.length };
+    skills[id] = { subject: les.subject, title: les.title, items: les.practice.length, ...(les.lang ? { lang: les.lang } : {}) };
   }
   return { skills, errors };
 }

@@ -567,3 +567,45 @@ test('15. grade-4 math lessons (build plan item 4): written in English, French, 
     date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
   }
 });
+
+test('16. grade-4 Spanish language arts (build plan item 5): lessons on Spanish texts (<skill>-es.json), instructions in all four languages, the Spanish texts never translated, taught in the K–12 order and kept apart from English', async () => {
+  const G = await import('../js/engine/grades.js');
+  const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
+  const written = Object.keys(lessons.skills).filter((id) => id.endsWith('-es'));
+  assert.ok(written.length >= 3, 'the first grade-4 Spanish language-arts lessons are written');
+  for (const id of written) {
+    const les = J(`../content/lessons/${id}.json`), sk = K.skills[les.skill];
+    assert.equal(id, les.skill + '-es'); assert.equal(les.lang, 'es'); assert.equal(lessons.skills[id].lang, 'es');
+    assert.ok(sk && sk.subject === 'english' && les.subject === 'english', `${id}: a language-arts skill of the K–12 map`);
+    for (const f of ['title', 'explain', 'goals']) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les[f][l]?.length, `${id} ${f} in ${l}`);
+    for (const [k, p] of les.practice.entries()) {
+      for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(p.q[l]?.trim() && p.why[l]?.trim(), `${id}: every practice item in ${l}`);
+      // the Spanish text being read (in «…») is the same in every language: it is what the lesson teaches
+      const quotes = (s) => (s.match(/«[^»]*»/g) || []).join('|');
+      for (const l of ['en', 'fr', 'ht']) assert.equal(quotes(p.q[l]), quotes(p.q.es), `${id} item ${k + 1}: Spanish text kept in ${l}`);
+    }
+    assert.ok(!/draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: no answer needs drawing or printing`);
+  }
+  // a Spanish-speaking 4th grader gets them in the map's teaching order, each until proficient, with evidence under es:<skill>
+  const mk = (ans, more = {}) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState(), ...more });
+  const ana = mk({ grade: '4', ageRange: '9', country: 'DO', homeLangs: ['es'], uiLang: 'es' }, { placement: { reading: { done: 'x', solid: 3, startGrade: 4 } } });
+  const order = G.gradeSkills(K, 'english', 4).map((s) => s.id).filter((s) => written.includes(s + '-es'));
+  assert.deepEqual(order.slice(0, 3), ['E4.RL1', 'E4.RL2', 'E4.RL3'], 'the first skills of the teaching order are written first');
+  let date = new Date('2027-01-11T12:00:00Z');
+  for (const sid of order) {
+    const day = date.toISOString().slice(0, 10), p = buildPlan(ana, cur, day, { k12: K, lessons });
+    const lg = p.blocks.find((b) => b.subject === 'lengua'), en = p.blocks.find((b) => b.subject === 'english');
+    assert.equal(lg.k12.skill, sid, 'taught in order'); assert.ok(lg.curated); assert.deepEqual(lg.skills8, [sid + '-es']);
+    assert.ok(!(en.skills8 || []).some((x) => x.endsWith('-es')), 'English as a second language never gets a Spanish-text lesson');
+    addEvidence(ana, G.evidenceKey('lengua', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e']);
+    assert.equal(G.skillStatus(ana, K, sid), null, 'Spanish evidence does not count for the English skill');
+    date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+  }
+  // an English-speaking 4th grader never gets a Spanish-text lesson
+  const ben = mk({ grade: '4', ageRange: '9', country: 'US', homeLangs: ['en'], uiLang: 'en' });
+  const pb = buildPlan(ben, cur, '2027-01-12', { k12: K, lessons });
+  assert.ok(!pb.blocks.some((b) => b.subject === 'lengua')); assert.ok(!pb.blocks.some((b) => (b.skills8 || []).some((x) => x.endsWith('-es'))));
+  // practice item ids of a Spanish-text lesson differ from the English lesson of the same skill (mastery counts different questions)
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.ok(app.includes("`les:${les.skill}${les.lang === 'es' ? '-es' : ''}:${k}`"), 'Spanish-text lesson items have their own ids');
+});
