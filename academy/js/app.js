@@ -252,7 +252,7 @@ async function student() {
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += retakeCard() + week1(plan);
   else {
-    body += retakeCard();
+    body += retakeCard() + openBaselineCard();
     if (R.baseline.mainDoneAt && !R.baseline.extraDone) body += extrasCard();
     if (plan.choice) body += `<div class="card c"><h3>🎯 ${t('choice')}</h3><p>${esc(tr(plan.choice.text))}</p>${plan.choice.kind === 'format' ? `<div class="opts">${plan.choice.options.map((o) => `<label class="opt"><input type="radio" name="fmt" value="${esc(o)}" ${d.choiceMade === o ? 'checked' : ''}> ${esc(tr(o))}</label>`).join('')}</div>` : ''}</div>`;
     body += `<h2>${t('plan')} · ${plan.minutes} ${t('minutes')}</h2>`;
@@ -1217,6 +1217,36 @@ async function resetSection(id, reason, note) {
   R.flags.push({ date: today(), kind: 'reset', msg: `Baseline "${sectionTitle(id)}" reset by parent (${reason}${note ? ': ' + note : ''}). Earlier answers kept in the record; results withdrawn; retake uses version ${next}.` });
   await save();
 }
+// ---------- start the course early (owner, Dec 6 2026: "start the course, you have the baseline already") ----------
+// Moves the program start so that the next school day is Week 2, Day 1. Baseline sections not finished stay open
+// next to the lessons; nothing already answered is lost.
+function nextSchoolDay(days, from = today()) {
+  const d = new Date(from + 'T12:00:00'), now = new Date();
+  const todayOk = days.includes(d.getDay()) && now.getHours() < 12;     // morning of a school day: start today
+  if (!todayOk) do d.setDate(d.getDate() + 1); while (!days.includes(d.getDay()));
+  return d.toISOString().slice(0, 10);
+}
+function startForWeek2(days, firstDay) {      // the start date that makes firstDay school day number 6
+  const d = new Date(firstDay + 'T12:00:00'); let n = 1;
+  while (n < 6) { d.setDate(d.getDate() - 1); if (days.includes(d.getDay())) n++; }
+  return d.toISOString().slice(0, 10);
+}
+const openMainSections = (R) => S.C.tests.sections.filter((x) => !sectionOff(x.id, R) && !R.baseline?.sections?.[x.id]?.submittedAt).map((x) => x.id);
+function courseCard(R) {
+  const days = R.settings?.schedule?.days || [1, 2, 3, 4, 5], idx = schoolDayIndex(R.startDate || today(), today(), days);
+  if (R.courseStart) return `<div class="card"><p class="small">🚀 ${L(['Course started on', 'Cours commencé le', 'Kou a kòmanse', 'Curso empezado el'])} <b>${esc(R.courseStart.first)}</b> (${L(['Week 2', 'Semaine 2', 'Semèn 2', 'Semana 2'])}).${R.courseStart.open?.length ? ' ' + L(['Baseline sections left open:', 'Sections du bilan encore ouvertes :', 'Seksyon bilan ki rete ouvè:', 'Secciones de la evaluación aún abiertas:']) + ' ' + R.courseStart.open.map((id) => esc(sectionTitle(id))).join(', ') : ''}</p></div>`;
+  if (idx > 5 || !R.baseline?.report) return '';
+  const first = nextSchoolDay(days), open = openMainSections(R);
+  return `<div class="card" style="border-left:6px solid var(--red)"><h3>🚀 ${L(['Start the course', 'Commencer le cours', 'Kòmanse kou a', 'Empezar el curso'])}</h3>
+    <p class="small">${L(['The baseline report is ready. Start the daily lessons (Week 2) on', 'Le bilan est prêt. Commencer les leçons (semaine 2) le', 'Bilan an pare. Kòmanse leson yo (semèn 2)', 'La evaluación está lista. Empezar las lecciones diarias (semana 2) el'])} <b>${first}</b>.
+    ${open.length ? L(['These baseline sections are not finished; they stay open next to the lessons:', 'Ces sections du bilan ne sont pas terminées ; elles restent ouvertes à côté des leçons :', 'Seksyon bilan sa yo poko fini; yo rete ouvè akote leson yo:', 'Estas secciones no están terminadas; siguen abiertas junto a las lecciones:']) + ' <b>' + open.map((id) => esc(sectionTitle(id))).join(', ') + '</b>.' : ''}</p>
+    <button class="btn red" id="cstart">${L(['Start the course', 'Commencer le cours', 'Kòmanse kou a', 'Empezar el curso'])}</button></div>`;
+}
+function openBaselineCard() {
+  const open = openMainSections(S.rec).filter((id) => !(S.rec.baseline.form || {})[id]);
+  if (!open.length) return '';
+  return `<div class="card c"><h3>📝 ${L(['Finish your starting tests', 'Termine tes tests de départ', 'Fini tès depa ou yo', 'Termina tus pruebas de inicio'])}</h3><p class="small mut">${L(['Do them when you have time, next to your lessons.', 'Fais-les quand tu as le temps, à côté de tes leçons.', 'Fè yo lè ou gen tan, akote leson ou yo.', 'Hazlas cuando tengas tiempo, junto a tus lecciones.'])}</p>${open.map((id) => `<a class="btn sm" href="#/test/${id}">📝 ${esc(sectionTitle(id))}</a>`).join(' ')}</div>`;
+}
 function retakeCard() {
   const B = S.rec.baseline, open = Object.keys(B.form || {}).filter((id) => !B.sections?.[id]?.submittedAt);
   if (!open.length) return '';
@@ -1279,7 +1309,7 @@ async function parent(tab = 'overview') {
   }
   if (tab === 'baseline') {
     const B = R.baseline, rub = writtenItems(R);
-    h += claudeCard();
+    h += courseCard(R) + claudeCard();
     h += `<div class="card"><h2>${L(['Score the written and spoken work', 'Noter les productions'])}</h2><p class="mut">${L(['Use the private answer key (sent to you separately). Leave a criterion empty if you have not scored it yet — it stays "pending", never zero.', 'Utilisez le corrigé privé.'])}</p>
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${B.rubricNotes?.[it.id] ? `<p class="small">🤖 ${esc(B.rubricNotes[it.id])}</p>` : ''}${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
@@ -1363,6 +1393,13 @@ async function parent(tab = 'overview') {
   on('#conf', async () => { R.parent.linked = true; R.parent.confirmedAt = new Date().toISOString(); await save(); parent('overview'); });
   $$('[data-ap]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.ap, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 5; await save(); parent('overview'); });
   $$('[data-rj]').forEach((b) => b.onclick = async () => { const a = R.approvals.splice(+b.dataset.rj, 1)[0]; const x = R.studio.board.find((y) => y.id === a.id); if (x) x.col = 3; await save(); parent('overview'); });
+  on('#cstart', async () => {
+    const days = R.settings?.schedule?.days || [1, 2, 3, 4, 5], first = nextSchoolDay(days), open = openMainSections(R);
+    R.startDate = startForWeek2(days, first);
+    R.courseStart = { at: new Date().toISOString(), first, open, by: 'parent' };
+    R.flags.push({ date: today(), kind: 'course', msg: `Course started by the parent: Week 2 begins ${first}.` + (open.length ? ` Baseline sections still open: ${open.join(', ')}.` : '') });
+    await save(); parent('baseline');
+  });
   on('#comp', async () => {
     const btn = $('#comp'), note = (html) => { $('#compmsg')?.remove(); $('#comp')?.insertAdjacentHTML('afterend', `<div id="compmsg" role="status" style="margin-top:8px">${html}</div>`); };
     btn.disabled = true; btn.textContent = L(['Computing…', 'Calcul en cours…', 'N ap kalkile…']); note('');
