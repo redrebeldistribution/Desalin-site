@@ -546,7 +546,7 @@ test('15. grade-4 math lessons (build plan item 4): written in English, French, 
   const G = await import('../js/engine/grades.js');
   const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
   const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 4 && K.skills[id]?.subject === 'math');
-  assert.ok(written.length >= 4, 'grade-4 math lessons are written');
+  assert.ok(written.length >= 8, 'grade-4 math lessons are written (8 of 12 so far)');
   for (const id of written) {
     const les = J(`../content/lessons/${id}.json`);
     assert.equal(les.subject, 'math');
