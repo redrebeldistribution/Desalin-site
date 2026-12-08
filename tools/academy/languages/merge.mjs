@@ -1,0 +1,24 @@
+// Merges tools/academy/languages/lang-units.json into academy/content/curriculum/weeks.json (languages section).
+// Adds teach/table/examples/days/practice/stretch (and listenText/write where missing) to each existing unit;
+// creates units that do not exist yet (e.g. Spanish A2). Existing checks are kept. Run: node tools/academy/languages/merge.mjs
+import fs from 'node:fs';
+const W = new URL('../../../academy/content/curriculum/weeks.json', import.meta.url), U = new URL('./lang-units.json', import.meta.url);
+const cur = JSON.parse(fs.readFileSync(W, 'utf8')), add = JSON.parse(fs.readFileSync(U, 'utf8'));
+const need = ['teach', 'table', 'examples', 'days', 'practice', 'stretch'];
+let n = 0;
+for (const lg of ['french', 'spanish']) for (const [track, weeks] of Object.entries(add[lg])) {
+  const list = (cur.languages[lg][track] ||= []);
+  for (const [wk, unit] of Object.entries(weeks)) {
+    for (const k of need) if (unit[k] == null) throw new Error(`${lg} ${track} week ${wk}: missing ${k}`);
+    if (unit.days.length !== 5) throw new Error(`${lg} ${track} week ${wk}: 5 days needed`);
+    for (const l of ['en', 'fr', 'ht', 'es']) if (!unit.teach[l]) throw new Error(`${lg} ${track} week ${wk}: teach.${l} missing`);
+    for (const it of [...unit.practice, ...(unit.check || [])]) if (!(Array.isArray(it[1]) && Number.isInteger(it[2]) && it[2] < it[1].length && new Set(it[1]).size === it[1].length)) throw new Error(`${lg} ${track} week ${wk}: bad item ${JSON.stringify(it)}`);
+    let u = list.find((x) => x.week === +wk);
+    if (!u) { for (const k of ['theme', 'grammar', 'vocab', 'speak', 'check']) if (!unit[k]) throw new Error(`${lg} ${track} week ${wk}: new unit needs ${k}`); u = { week: +wk }; list.push(u); }
+    Object.assign(u, unit); n++;
+  }
+  list.sort((a, b) => a.week - b.week);
+}
+cur.languages.spanish.about = 'Three sessions a week. Track from the baseline: A1 track if below A1, A2 track if A1 or above. Each unit: explanation, table, examples, a focus for each day, practice, a 5-question check, a stretch and a read-aloud listening text.';
+fs.writeFileSync(W, JSON.stringify(cur, null, 1) + '\n');
+console.log(`merged ${n} language units`);
