@@ -770,15 +770,18 @@ function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, 
   return null;
 }
 // Review items for the warm-up: last week's practice and check in the same subject (language units, written weeks
-// and their /learn unit quiz). Loaded content only; returns [] when there is no earlier week.
-function reviewItems(subject, plan, b) {
+// and their /learn unit quiz; for an outline week, the curated lessons of its skills). Returns [] when there is no
+// earlier week, and for a K–12 map block (a subject taught below or above grade 8 must not get 8th-grade questions).
+async function reviewItems(subject, plan, b) {
   const prev = plan.week - 1, C = S.C.cur, out = [];
+  if (b.k12) return [];
   if (subject === 'french' || subject === 'spanish') {
     const U = C.languages[subject]?.[b.track]?.find((x) => x.week === prev);
     if (U) [...(U.check || []), ...(U.practice || [])].forEach((p, k) => out.push(normItem(p, `${subject}-w${prev}-r${k}`)));
   } else {
-    const W = C.weeks.find((w) => w.week === prev)?.[subject === 'studio' ? 'ai' : subject];
+    const key = subject === 'studio' ? 'ai' : subject, W = C.weeks.find((w) => w.week === prev)?.[key];
     (W?.practice || []).forEach((p, k) => out.push(normItem(p, `${subject}-w${prev}-r${k}`)));
+    if (!W) for (const id of C.outline?.find((o) => o.week === prev)?.[key] || []) { const les = await curated(id); if (les) out.push(...curatedItems(les)); }
   }
   return out.filter(Boolean);
 }
@@ -833,7 +836,7 @@ async function block(subject) {
   const practice = pool.filter((x) => !check.includes(x)).slice(0, 6);
   // Warm-up (every block): 3 quick review questions from last week's lesson in this subject, else from today's
   // questions that are not in the practice or the check. Instant feedback, not graded.
-  let rev = reviewItems(subject, plan, b); if (!rev.length) rev = pool.filter((x) => !check.includes(x) && !practice.includes(x));
+  let rev = await reviewItems(subject, plan, b); if (!rev.length) rev = pool.filter((x) => !check.includes(x) && !practice.includes(x));
   const warm = rev.length ? Array.from({ length: Math.min(3, rev.length) }, (_, k) => ({ ...rev[((plan.day - 1) * 3 + k) % rev.length], id: 'w-' + rev[((plan.day - 1) * 3 + k) % rev.length].id })) : [];
   lastPool = pool.concat(warm);
   let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
