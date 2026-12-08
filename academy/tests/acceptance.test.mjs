@@ -615,7 +615,7 @@ test('17. grade-4 English language arts (build plan item 5): lessons on English 
   const G = await import('../js/engine/grades.js');
   const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
   const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 4 && K.skills[id]?.subject === 'english');
-  assert.ok(written.length >= 7, 'grade-4 English language-arts lessons are being written (RL1–RL3, RI1, RI2, W1, W2 first)');
+  assert.ok(written.length >= 10, 'every grade-4 English language-arts skill has its lesson (RL1–RL3, RI1, RI2, W1, W2, L1, V1, R1)');
   for (const id of written) {
     const les = J(`../content/lessons/${id}.json`);
     assert.equal(les.skill, id); assert.equal(les.subject, 'english'); assert.equal(les.lang, undefined, `${id}: an English-text lesson has no "lang"`);
@@ -629,7 +629,8 @@ test('17. grade-4 English language arts (build plan item 5): lessons on English 
     assert.ok(!/draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: no answer needs drawing or printing`);
   }
   const order = G.gradeSkills(K, 'english', 4).map((s) => s.id).filter((s) => written.includes(s));
-  assert.deepEqual(order.slice(0, 7), ['E4.RL1', 'E4.RL2', 'E4.RL3', 'E4.RI1', 'E4.RI2', 'E4.W1', 'E4.W2'], 'written in the teaching order');
+  assert.deepEqual(order.slice(0, 10), ['E4.RL1', 'E4.RL2', 'E4.RL3', 'E4.RI1', 'E4.RI2', 'E4.W1', 'E4.W2', 'E4.L1', 'E4.V1', 'E4.R1'], 'written in the teaching order');
+  assert.deepEqual(G.gradeSkills(K, 'english', 4).map((s) => s.id).filter((s) => !written.includes(s)), [], 'no grade-4 English language-arts skill is left without its lesson');
   const mk = (ans, more = {}) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState(), ...more });
   // an English-speaking 4th grader and a Spanish speaker whose English as a second language is placed at grade 4 both get them in order, each until proficient
   const ben = mk({ grade: '4', ageRange: '9', country: 'US', homeLangs: ['en'], uiLang: 'en' });
