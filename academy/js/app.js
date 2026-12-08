@@ -9,7 +9,7 @@ import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } 
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
-import { addGrade, subjectGrade, addEvidence, masteryLevel, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
+import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
 import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
@@ -258,7 +258,7 @@ async function student() {
     body += `<h2>${t('plan')} · ${plan.minutes} ${t('minutes')}</h2>`;
     for (const b of plan.blocks) {
       const r = d.results[b.subject];
-      body += `<div class="card block"><h3>${esc(subjName(b.subject))} · ${b.minutes} ${t('minutes')} ${r?.check != null ? tag(r.check >= 80 ? 'ok' : r.check >= 70 ? 'warn' : 'bad', `✓ ${r.check}%`) : ''} ${b.level === 'advanced' ? '<span class="tag at">⬆ advanced</span>' : ''}</h3>
+      body += `<div class="card block"><h3>${esc(subjName(b.subject))} · ${b.minutes} ${t('minutes')} ${r?.check != null ? tag(r.check >= MASTERY_PCT ? 'ok' : r.check >= 70 ? 'warn' : 'bad', `✓ ${r.check}%`) : ''} ${b.level === 'advanced' ? '<span class="tag at">⬆ advanced</span>' : ''}</h3>
         ${b.k12 ? `<p class="small">🎓 ${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)}${b.k12.skill && K?.skills[b.k12.skill] ? ` · <b>${esc(k12Name(K.skills[b.k12.skill]))}</b>${b.k12.review ? ` (${L(['review', 'révision', 'revizyon', 'repaso'])})` : ''}` : ''}</p>` : ''}
         ${b.title || b.curated ? `<p><b>${esc(b.title || curatedTitle(b))}</b>${b.focus ? ' — ' + esc(b.focus) : ''}</p>` : ''}${b.lesson?.theme ? `<p><b>${esc(b.lesson.theme)}</b> — ${esc(b.lesson.grammar)}</p>` : ''}
         ${b.hook ? `<p class="small">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p class="small">🌍 ${esc(b.world)}</p>` : ''}
@@ -296,7 +296,7 @@ function progressCard(K) {
   // otherwise each subject's own grade (engine/grades.js) in the K–12 map
   const rows = Object.entries(G).map(([s, g]) => {
     const ms = s === 'lengua' ? 'english' : s, sk = Object.values(K.skills).filter((x) => x.subject === ms && x.grade === g);
-    const n = sk.filter((x) => ['proficient', 'mastered'].includes(k12Status(R, K, evidenceKey(s, x.id)))).length;
+    const n = sk.filter((x) => k12Status(R, K, evidenceKey(s, x.id)) === 'mastered').length;   // a skill counts once mastered (its lesson ends then)
     return sk.length ? `<tr><td>${esc(subjName(s))} <span class="small mut">${L(['grade', 'classe', 'klas', 'grado'])} ${gradeLabel(g)}</span></td><td style="width:45%">${bar((n / sk.length) * 100)}</td><td class="small">${n}/${sk.length}</td></tr>` : '';
   }).join('');
   return `<div class="card"><h3>📈 ${t('progress')} (${L(['skills for each subject\'s grade', 'compétences de la classe de chaque matière', 'konpetans klas chak matyè', 'habilidades del grado de cada materia'])})</h3><table>${rows}</table></div>`;
@@ -814,7 +814,7 @@ async function block(subject) {
     ${watchNotice()}${lessonsHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
-  if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= 80 ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
+  if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
   else h += `<button class="btn red" id="fin">${t('finish')}</button>`;
   app.innerHTML = h;
   bindPractice();
@@ -1269,7 +1269,7 @@ async function k12MapHtml(R) {
     <p class="no-print">${K.subjects.map((x) => `<button class="btn sm ${x === subj ? '' : 'ghost'}" data-msub="${x}">${esc(subjName(x))}</button>`).join(' ')}</p><div id="mpick"></div></div>`;
   for (let g = 12; g >= 0; g--) {
     const row = list.filter((s) => s.grade === g); if (!row.length) continue;
-    const st = row.map((s) => k12Status(R, K, s.id)), done = st.filter((x) => x === 'mastered' || x === 'proficient').length, gaps = st.filter((x) => x === 'gap').length;
+    const st = row.map((s) => k12Status(R, K, s.id)), done = st.filter((x) => x === 'mastered').length, gaps = st.filter((x) => x === 'gap').length;
     h += `<div class="card"><h3>${L(['Grade', 'Niveau', 'Klas'])} ${gradeLabel(g)} <span class="small mut">· ${row.length} ${L(['skills', 'compétences', 'konpetans'])}${done || gaps ? ` · ✓ ${done} · ✗ ${gaps}` : ''}</span></h3>${row.map((s, i) => `<p class="small" style="margin:4px 0"><button class="btn sm ghost" data-mskill="${esc(s.id)}">${esc(s.id)}</button> ${esc(nm(s))} ${st[i] ? tag(st[i]) : ''}</p>`).join('')}</div>`;
   }
   return h;

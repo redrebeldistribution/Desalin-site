@@ -294,12 +294,14 @@ test('5. no grade, hour or revenue figure without a real source entry', () => {
   const b = benchmarks(rec, skillmap, 3);
   assert.ok(b.filter((x) => !x.cefr).every((x) => x.status === null || typeof x.status === 'string'));
   assert.equal(b.find((x) => x.id === 'SG').status, null, 'no evidence → blank');
-  // mastered = 80%+ on 3 separate days across at least 6 different questions
+  // mastered = 90%+ on 3 separate days across at least 6 different questions (80% for checks before Dec 8 2026)
   addEvidence(rec, 'M8.A1', '2027-01-12', 95, 'check', ['q1', 'q2', 'q3']); addEvidence(rec, 'M8.A1', '2027-01-13', 92, 'check', ['q4', 'q5']);
   assert.equal(rec.mastery['M8.A1'].level, 'proficient', 'two days are not enough');
   addEvidence(rec, 'M8.A2', '2027-01-12', 100, 'check', ['a1', 'a2']); addEvidence(rec, 'M8.A2', '2027-01-13', 100, 'check', ['a1', 'a2']); addEvidence(rec, 'M8.A2', '2027-01-14', 100, 'check', ['a1', 'a2']);
   assert.equal(rec.mastery['M8.A2'].level, 'proficient', 'the same two questions three times do not make mastery');
   addEvidence(rec, 'M8.A1', '2027-01-14', 85, 'check', ['q6', 'q7']);
+  assert.equal(rec.mastery['M8.A1'].level, 'learning', 'since Dec 8 2026 a check under 90% does not count toward mastery');
+  addEvidence(rec, 'M8.A1', '2027-01-15', 90, 'check', ['q6', 'q7']);
   assert.equal(rec.mastery['M8.A1'].level, 'mastered');
   assert.notEqual(benchmarks(rec, skillmap, 3).find((x) => x.id === 'SG').status, null);
 });
@@ -523,7 +525,7 @@ test('14. each subject has its own grade: below 8th grade the plan comes from th
   assert.deepEqual(G.planGrade(ana, 'math'), { grade: 3, source: 'parent' });
   assert.equal(buildPlan(ana, cur, '2027-01-11', ctx).blocks.find((b) => b.subject === 'math').k12.grade, 3);
   delete ana.settings.gradeBySubject;
-  // a written lesson is taught first and stays until the skill is proficient; Spanish evidence is kept apart
+  // a written lesson is taught first and stays until the skill is mastered (90%+ on 3 days, 6+ questions); Spanish evidence is kept apart
   // (a lesson index with only these two lessons, so this check does not depend on which real lessons are written; test 15 covers the real ones)
   const L2 = { skills: { 'M4.NF1': { subject: 'math' }, 'E4.RL1-es': { subject: 'english' } } };
   let m = buildPlan(ana, cur, '2027-01-13', { k12: K, lessons: L2 }).blocks.find((b) => b.subject === 'math');
@@ -532,7 +534,10 @@ test('14. each subject has its own grade: below 8th grade the plan comes from th
   assert.equal(lg.k12.skill, 'E4.RL1'); assert.deepEqual(lg.skills8, ['E4.RL1-es'], 'Spanish language-arts lesson file');
   addEvidence(ana, 'M4.NF1', '2027-01-13', 90, 'check', ['a', 'b', 'c', 'd', 'e']);
   m = buildPlan(ana, cur, '2027-01-14', { k12: K, lessons: L2 }).blocks.find((b) => b.subject === 'math');
-  assert.notEqual(m.k12.skill, 'M4.NF1', 'moves on once proficient');
+  assert.equal(m.k12.skill, 'M4.NF1', 'one proficient day is not enough: the lesson stays');
+  addEvidence(ana, 'M4.NF1', '2027-01-14', 100, 'check', ['f', 'g', 'h', 'i', 'j']); addEvidence(ana, 'M4.NF1', '2027-01-15', 100, 'check', ['a', 'c', 'e', 'g', 'i']);
+  m = buildPlan(ana, cur, '2027-01-18', { k12: K, lessons: L2 }).blocks.find((b) => b.subject === 'math');
+  assert.notEqual(m.k12.skill, 'M4.NF1', 'moves on once mastered (90%+ on 3 days, 6+ different questions)');
   addEvidence(ana, G.evidenceKey('lengua', 'E4.RL1'), '2027-01-13', 90, 'check', ['a']);
   assert.equal(G.skillStatus(ana, K, 'E4.RL1'), null, 'Spanish evidence does not count as English');
   // an 8th grader placed at grade 6 in math gets grade-6 math from the map, the rest of the 8th-grade program unchanged
@@ -542,7 +547,7 @@ test('14. each subject has its own grade: below 8th grade the plan comes from th
   assert.equal(G.programGrade(ana), 4); assert.equal(G.programGrade(mk({ ageRange: '13' })), 8, 'no grade entered → 8');
 });
 
-test('15. grade-4 math lessons (build plan item 4): written in English, French, Kreyòl and Spanish, answer-checked, and taught in the K–12 order until proficient', async () => {
+test('15. grade-4 math lessons (build plan item 4): written in English, French, Kreyòl and Spanish, answer-checked, and taught in the K–12 order until mastered', async () => {
   const G = await import('../js/engine/grades.js');
   const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
   const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 4 && K.skills[id]?.subject === 'math');
@@ -561,10 +566,12 @@ test('15. grade-4 math lessons (build plan item 4): written in English, French, 
   const order = G.gradeSkills(K, 'math', 4).map((s) => s.id).filter((id) => written.includes(id));
   let date = new Date('2027-01-11T12:00:00Z');
   for (const id of order) {
-    const day = date.toISOString().slice(0, 10), m = buildPlan(ana, cur, day, { k12: K, lessons }).blocks.find((b) => b.subject === 'math');
-    assert.equal(m.k12.skill, id, 'taught in order'); assert.ok(m.curated); assert.deepEqual(m.skills8, [id]); assert.ok(!m.stretch, 'no 8th-grade stretch in the plan');
-    addEvidence(ana, id, day, 90, 'check', ['a', 'b', 'c', 'd', 'e']);
-    date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+    for (let k = 0; k < 3; k++) {     // each lesson stays until mastered: 90%+ on 3 days, 6+ different questions
+      const day = date.toISOString().slice(0, 10), m = buildPlan(ana, cur, day, { k12: K, lessons }).blocks.find((b) => b.subject === 'math');
+      assert.equal(m.k12.skill, id, `taught in order, day ${k + 1} of the lesson`); assert.ok(m.curated); assert.deepEqual(m.skills8, [id]); assert.ok(!m.stretch, 'no 8th-grade stretch in the plan');
+      addEvidence(ana, id, day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
+      date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+    }
   }
 });
 
@@ -594,13 +601,15 @@ test('16. grade-4 Spanish language arts (build plan item 5): lessons on Spanish 
   assert.deepEqual(G.gradeSkills(K, 'english', 4).map((s) => s.id).filter((s) => !written.includes(s + '-es')), [], 'no grade-4 language-arts skill is left without a Spanish lesson');
   let date = new Date('2027-01-11T12:00:00Z');
   for (const sid of order) {
-    const day = date.toISOString().slice(0, 10), p = buildPlan(ana, cur, day, { k12: K, lessons });
-    const lg = p.blocks.find((b) => b.subject === 'lengua'), en = p.blocks.find((b) => b.subject === 'english');
-    assert.equal(lg.k12.skill, sid, 'taught in order'); assert.ok(lg.curated); assert.deepEqual(lg.skills8, [sid + '-es']);
-    assert.ok(!(en.skills8 || []).some((x) => x.endsWith('-es')), 'English as a second language never gets a Spanish-text lesson');
-    addEvidence(ana, G.evidenceKey('lengua', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e']);
-    assert.equal(G.skillStatus(ana, K, sid), null, 'Spanish evidence does not count for the English skill');
-    date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+    for (let k = 0; k < 3; k++) {     // each lesson stays until mastered: 90%+ on 3 days, 6+ different questions
+      const day = date.toISOString().slice(0, 10), p = buildPlan(ana, cur, day, { k12: K, lessons });
+      const lg = p.blocks.find((b) => b.subject === 'lengua'), en = p.blocks.find((b) => b.subject === 'english');
+      assert.equal(lg.k12.skill, sid, `taught in order, day ${k + 1} of the lesson`); assert.ok(lg.curated); assert.deepEqual(lg.skills8, [sid + '-es']);
+      assert.ok(!(en.skills8 || []).some((x) => x.endsWith('-es')), 'English as a second language never gets a Spanish-text lesson');
+      addEvidence(ana, G.evidenceKey('lengua', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
+      assert.equal(G.skillStatus(ana, K, sid), null, 'Spanish evidence does not count for the English skill');
+      date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+    }
   }
   // an English-speaking 4th grader never gets a Spanish-text lesson
   const ben = mk({ grade: '4', ageRange: '9', country: 'US', homeLangs: ['en'], uiLang: 'en' });
@@ -636,13 +645,47 @@ test('17. grade-4 English language arts (build plan item 5): lessons on English 
   const ana = mk({ grade: '4', ageRange: '9', country: 'DO', homeLangs: ['es'], uiLang: 'es' }, { placement: { reading: { done: 'x', solid: 3, startGrade: 4 } } });
   for (const rec of [ben, ana]) {
     let date = new Date('2027-01-11T12:00:00Z');
-    for (const sid of order) {
+    for (const sid of order) for (let k = 0; k < 3; k++) {     // each lesson stays until mastered: 90%+ on 3 days, 6+ different questions
       const day = date.toISOString().slice(0, 10), p = buildPlan(rec, cur, day, { k12: K, lessons });
       const en = p.blocks.find((b) => b.subject === 'english');
-      assert.equal(en.k12.grade, 4); assert.equal(en.k12.skill, sid, 'taught in order'); assert.ok(en.curated); assert.deepEqual(en.skills8, [sid], 'the English-text lesson, never the Spanish one');
+      assert.equal(en.k12.grade, 4); assert.equal(en.k12.skill, sid, `taught in order, day ${k + 1} of the lesson`); assert.ok(en.curated); assert.deepEqual(en.skills8, [sid], 'the English-text lesson, never the Spanish one');
       if (rec === ana) assert.ok(p.blocks.find((b) => b.subject === 'lengua').skills8.every((x) => x.endsWith('-es')), 'Spanish language arts keeps its Spanish-text lessons');
-      addEvidence(rec, G.evidenceKey('english', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e']);
+      addEvidence(rec, G.evidenceKey('english', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
       date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
     }
   }
+});
+
+test('18. mastery at 90% (owner, Dec 8 2026): a K–12 lesson stays until 90%+ on 3 separate days across 6+ different questions; the 8th-grade program uses 90% for checks from Dec 8 2026 and keeps what was mastered before', async () => {
+  const G = await import('../js/engine/grades.js');
+  const { masteryLevel, K12_MASTERY_PCT } = await import('../js/engine/records.js');
+  assert.equal(K12_MASTERY_PCT, 90);
+  const K = J('../content/k12/skills.json'), L1 = { skills: { 'M4.NBT1': { subject: 'math' }, 'M4.OA1': { subject: 'math' } } };
+  const mk = () => ({ settings: settingsFromAnswers({ grade: '4', ageRange: '9', country: 'US', homeLangs: ['en'], uiLang: 'en', days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [] }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() });
+  const math = (rec, day) => buildPlan(rec, cur, day, { k12: K, lessons: L1 }).blocks.find((b) => b.subject === 'math').k12.skill;
+  const q = (k) => ['a', 'b', 'c', 'd', 'e'].map((x) => x + k);
+  // 3 days at 80–89%: under the 90% bar, never mastered; the lesson stays
+  const a = mk(); ['2027-01-11', '2027-01-12', '2027-01-13'].forEach((d, k) => addEvidence(a, 'M4.NBT1', d, 80 + 4 * k, 'check', q(k)));
+  assert.equal(G.skillStatus(a, K, 'M4.NBT1'), 'learning'); assert.equal(math(a, '2027-01-14'), 'M4.NBT1', '80–89% keeps the lesson');
+  assert.equal(a.mastery['M4.NBT1'].level, 'learning', 'from Dec 8 2026 the general record needs 90% too');
+  // 2 days at 100%: not yet; the same 5 questions on 3 days: not yet (needs 6 different questions)
+  const b = mk(); addEvidence(b, 'M4.NBT1', '2027-01-11', 100, 'check', q(0)); addEvidence(b, 'M4.NBT1', '2027-01-12', 100, 'check', q(1));
+  assert.equal(math(b, '2027-01-13'), 'M4.NBT1', 'two days are not enough');
+  const c = mk(); for (const d of ['2027-01-11', '2027-01-12', '2027-01-13']) addEvidence(c, 'M4.NBT1', d, 100, 'check', q(0));
+  assert.equal(math(c, '2027-01-14'), 'M4.NBT1', 'the same questions again do not count twice');
+  // a low day in between does not erase good days; 3 days at 90%+ with 6+ questions → mastered, the next lesson starts
+  const d = mk(); addEvidence(d, 'M4.NBT1', '2027-01-11', 90, 'check', q(0)); addEvidence(d, 'M4.NBT1', '2027-01-12', 60, 'check', q(1));
+  addEvidence(d, 'M4.NBT1', '2027-01-13', 100, 'check', q(2)); assert.equal(math(d, '2027-01-14'), 'M4.NBT1');
+  addEvidence(d, 'M4.NBT1', '2027-01-14', 90, 'check', q(3));
+  assert.equal(G.skillStatus(d, K, 'M4.NBT1'), 'mastered'); assert.equal(math(d, '2027-01-15'), 'M4.OA1', 'moves on once mastered');
+  // the 8th-grade program (Jake, owner Dec 8 2026 "for future work"): 90% from Dec 8 2026; earlier checks keep the 80% bar,
+  // so a skill mastered before stays mastered, while a K–12 lesson needs 90% on every check
+  const old3 = [{ date: '2026-12-01', pct: 80, items: q(0) }, { date: '2026-12-02', pct: 85, items: q(1) }, { date: '2026-12-03', pct: 80, items: q(2) }];
+  assert.equal(masteryLevel(old3), 'mastered', 'mastered under the old rule stays mastered');
+  assert.equal(masteryLevel(old3, K12_MASTERY_PCT), 'learning', 'a K–12 lesson needs 90% on every check');
+  const new3 = old3.map((e, k) => ({ ...e, date: ['2026-12-08', '2026-12-09', '2026-12-10'][k] }));
+  assert.equal(masteryLevel(new3), 'learning', 'from Dec 8 2026, 80–89% does not count');
+  assert.equal(masteryLevel(new3.map((e) => ({ ...e, pct: 90 }))), 'mastered');
+  assert.equal(masteryLevel([...old3.slice(0, 2), { date: '2026-12-08', pct: 85, items: q(2) }]), 'learning', 'an 85% check from Dec 8 does not finish an old streak');
+  assert.equal(masteryLevel([...old3.slice(0, 2), { date: '2026-12-08', pct: 95, items: q(2) }]), 'mastered');
 });
