@@ -690,3 +690,40 @@ test('18. mastery at 90% (owner, Dec 8 2026): a K–12 lesson stays until 90%+ o
   assert.equal(masteryLevel([...old3.slice(0, 2), { date: '2026-12-08', pct: 85, items: q(2) }]), 'learning', 'an 85% check from Dec 8 does not finish an old streak');
   assert.equal(masteryLevel([...old3.slice(0, 2), { date: '2026-12-08', pct: 95, items: q(2) }]), 'mastered');
 });
+
+test('19. grade-3 English language arts (build plan item 5, for English as a second language placed one grade lower): lessons on English texts, instructions in all four languages, the English texts never translated, written and taught in the K–12 teaching order', async () => {
+  const G = await import('../js/engine/grades.js');
+  const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
+  const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 3 && K.skills[id]?.subject === 'english');
+  const teach = G.gradeSkills(K, 'english', 3).map((s) => s.id);
+  assert.ok(written.length >= 3, 'the first grade-3 English lessons are written (FS1, FS2, RL1)');
+  assert.deepEqual(teach.filter((s) => written.includes(s)), teach.slice(0, written.length), 'written in the teaching order, with no gap');
+  for (const id of written) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.equal(les.skill, id); assert.equal(les.subject, 'english'); assert.equal(les.lang, undefined, `${id}: an English-text lesson has no "lang"`);
+    for (const f of ['title', 'explain', 'goals']) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les[f][l]?.length, `${id} ${f} in ${l}`);
+    for (const [k, p] of les.practice.entries()) {
+      for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(p.q[l]?.trim() && p.why[l]?.trim(), `${id}: every practice item in ${l}`);
+      const quotes = (s) => (s.match(/“[^”]*”/g) || []).join('|');
+      for (const l of ['fr', 'ht', 'es']) assert.equal(quotes(p.q[l]), quotes(p.q.en), `${id} item ${k + 1}: English text kept in ${l}`);
+      if (p.type === 'num') assert.ok(p.calc !== undefined, `${id}: every typed answer has an independent calculation`);
+    }
+    assert.ok(!/draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: no answer needs drawing or printing`);
+  }
+  const mk = (ans, more = {}) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState(), ...more });
+  // an English-speaking 3rd grader, and a Spanish-speaking 4th grader whose English as a second language is placed at grade 3
+  // (DA-0004's case), both get them in order, each until mastered; the Spanish speaker keeps grade-4 Spanish language arts
+  const eli = mk({ grade: '3', ageRange: '8', country: 'US', homeLangs: ['en'], uiLang: 'en' });
+  const ana = mk({ grade: '4', ageRange: '9', country: 'DO', homeLangs: ['es'], uiLang: 'es' }, { placement: { reading: { done: 'x', solid: 2, startGrade: 3 } } });
+  for (const rec of [eli, ana]) {
+    let date = new Date('2027-01-11T12:00:00Z');
+    for (const sid of teach.filter((s) => written.includes(s))) for (let k = 0; k < 3; k++) {
+      const day = date.toISOString().slice(0, 10), p = buildPlan(rec, cur, day, { k12: K, lessons });
+      const en = p.blocks.find((b) => b.subject === 'english');
+      assert.equal(en.k12.grade, 3); assert.equal(en.k12.skill, sid, `taught in order, day ${k + 1} of the lesson`); assert.ok(en.curated); assert.deepEqual(en.skills8, [sid]);
+      if (rec === ana) { const lg = p.blocks.find((b) => b.subject === 'lengua'); assert.equal(lg.k12.grade, 4); assert.ok(lg.skills8.every((x) => x.endsWith('-es')), 'Spanish language arts stays at grade 4 with its Spanish-text lessons'); }
+      addEvidence(rec, G.evidenceKey('english', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
+      date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+    }
+  }
+});
