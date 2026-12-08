@@ -72,7 +72,7 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
     const a = (st[subj] ||= { level: 'core', format: 'worked examples', reteach: null, streak90: 0, hookIdx: 0 });
     const block = { subject: subj, minutes: mins, level: a.level, format: a.format, parts: [] };
     const src = W && (W[subj === 'studio' ? 'ai' : subj] || null);
-    if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
+    if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || OL?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
     if (subj === 'french' || subj === 'spanish') {
       const lvl = subj === 'french' ? frenchTrack(rec) : spanishTrack(rec);
       const L = cur.languages[subj]?.[lvl]?.find?.((x) => x.week === week);
