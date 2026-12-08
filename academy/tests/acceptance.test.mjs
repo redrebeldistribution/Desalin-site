@@ -572,7 +572,7 @@ test('16. grade-4 Spanish language arts (build plan item 5): lessons on Spanish 
   const G = await import('../js/engine/grades.js');
   const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
   const written = Object.keys(lessons.skills).filter((id) => id.endsWith('-es'));
-  assert.ok(written.length >= 9, 'the first grade-4 Spanish language-arts lessons are written (RL1–RL3, RI1, RI2, W1, W2, L1, V1)');
+  assert.ok(written.length >= 10, 'all grade-4 Spanish language-arts lessons are written (RL1–RL3, RI1, RI2, W1, W2, L1, V1, R1)');
   for (const id of written) {
     const les = J(`../content/lessons/${id}.json`), sk = K.skills[les.skill];
     assert.equal(id, les.skill + '-es'); assert.equal(les.lang, 'es'); assert.equal(lessons.skills[id].lang, 'es');
@@ -590,7 +590,8 @@ test('16. grade-4 Spanish language arts (build plan item 5): lessons on Spanish 
   const mk = (ans, more = {}) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState(), ...more });
   const ana = mk({ grade: '4', ageRange: '9', country: 'DO', homeLangs: ['es'], uiLang: 'es' }, { placement: { reading: { done: 'x', solid: 3, startGrade: 4 } } });
   const order = G.gradeSkills(K, 'english', 4).map((s) => s.id).filter((s) => written.includes(s + '-es'));
-  assert.deepEqual(order.slice(0, 9), ['E4.RL1', 'E4.RL2', 'E4.RL3', 'E4.RI1', 'E4.RI2', 'E4.W1', 'E4.W2', 'E4.L1', 'E4.V1'], 'the first skills of the teaching order are written first');
+  assert.deepEqual(order.slice(0, 10), ['E4.RL1', 'E4.RL2', 'E4.RL3', 'E4.RI1', 'E4.RI2', 'E4.W1', 'E4.W2', 'E4.L1', 'E4.V1', 'E4.R1'], 'every grade-4 skill of the teaching order has its Spanish lesson');
+  assert.deepEqual(G.gradeSkills(K, 'english', 4).map((s) => s.id).filter((s) => !written.includes(s + '-es')), [], 'no grade-4 language-arts skill is left without a Spanish lesson');
   let date = new Date('2027-01-11T12:00:00Z');
   for (const sid of order) {
     const day = date.toISOString().slice(0, 10), p = buildPlan(ana, cur, day, { k12: K, lessons });
