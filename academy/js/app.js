@@ -769,6 +769,19 @@ function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, 
   if (Array.isArray(p[1]) && typeof p[2] === 'number') return { id: k, type: 'mc', q: p[0], o: p[1], a: p[2], why: p[3] };
   return null;
 }
+// Review items for the warm-up: last week's practice and check in the same subject (language units, written weeks
+// and their /learn unit quiz). Loaded content only; returns [] when there is no earlier week.
+function reviewItems(subject, plan, b) {
+  const prev = plan.week - 1, C = S.C.cur, out = [];
+  if (subject === 'french' || subject === 'spanish') {
+    const U = C.languages[subject]?.[b.track]?.find((x) => x.week === prev);
+    if (U) [...(U.check || []), ...(U.practice || [])].forEach((p, k) => out.push(normItem(p, `${subject}-w${prev}-r${k}`)));
+  } else {
+    const W = C.weeks.find((w) => w.week === prev)?.[subject === 'studio' ? 'ai' : subject];
+    (W?.practice || []).forEach((p, k) => out.push(normItem(p, `${subject}-w${prev}-r${k}`)));
+  }
+  return out.filter(Boolean);
+}
 async function block(subject) {
   const d = dayRec(), plan = d.plan || await todayPlan(); let b = plan.blocks?.find((x) => x.subject === subject);
   if (!b) return go('#/student');
@@ -780,7 +793,19 @@ async function block(subject) {
   let pool = [], lessonsHtml = '';
   if (subject === 'french' || subject === 'spanish') {
     const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === plan.week);
-    if (Ls) { pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)); lessonsHtml = `<div class="card"><h3>${esc(Ls.theme)}</h3><p><b>${L(['Grammar', 'Grammaire'])}:</b> ${esc(Ls.grammar)}</p><p><b>${L(['Words', 'Mots'])}:</b> ${Ls.vocab.map((w) => `<button type="button" class="btn sm ghost" data-say="${esc(w)}" data-sayl="fr-FR" style="margin:2px">${esc(w)}</button>`).join(' ')}</p>${Ls.listen ? `<p>🎧 ${esc(Ls.listen)} ${Ls.listenText ? `<button type="button" class="btn sm" data-say="${esc(Ls.listenText)}" data-sayl="fr-FR">▶ ${L(['Listen', 'Écouter', 'Koute'])}</button> <button type="button" class="btn sm ghost" data-say="${esc(Ls.listenText)}" data-sayl="fr-FR" data-slow="1">🐢 ${L(['Slower', 'Plus lent', 'Pi dousman'])}</button></p><details class="small"><summary>${L(['Show the text (after listening twice)', 'Voir le texte (après deux écoutes)', 'Montre tèks la (apre w fin koute de fwa)'])}</summary><p>${esc(Ls.listenText)}</p></details>` : '</p>'}` : ''}<p>🗣 ${esc(Ls.speak)}</p>${Ls.write ? `<p>✍️ ${esc(Ls.write)}</p>` : ''}<p class="small">${L(['Tap a word to hear it, then say it out loud.', 'Touche un mot pour l\'entendre, puis répète-le à voix haute.', 'Touche yon mo pou tande l, apre sa repete l fò.'])}</p></div>`; }
+    if (Ls) {
+      const sl = subject === 'spanish' ? 'es-ES' : 'fr-FR', say = (w, cls = 'btn sm ghost') => `<button type="button" class="${cls}" data-say="${esc(w)}" data-sayl="${sl}" style="margin:2px">${esc(w)}</button>`;
+      pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)).concat((Ls.practice || []).map((p, k) => normItem(p, `${subject}-w${plan.week}-p${k}`)));
+      if (Ls.stretch && !b.stretch) b = { ...b, stretch: Ls.stretch };
+      if (Ls.days?.[plan.day - 1] && !b.focus) b = { ...b, focus: Ls.days[plan.day - 1] };
+      lessonsHtml = `<div class="card"><h3>${esc(Ls.theme)}</h3><p><b>${L(['Grammar', 'Grammaire', 'Gramè', 'Gramática'])}:</b> ${esc(Ls.grammar)}</p>
+        ${Ls.teach ? `<p>📘 ${esc(Lx(Ls.teach))}</p>` : ''}
+        ${Ls.table ? `<table>${Ls.table.map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table>` : ''}
+        ${Ls.examples ? `<p><b>${L(['Examples — tap to hear', 'Exemples — touche pour écouter', 'Egzanp — touche pou tande', 'Ejemplos — toca para escuchar'])}:</b></p><div>${Ls.examples.map((x) => say(x, 'btn sm ghost')).join('<br>')}</div>` : ''}
+        <p><b>${L(['Words', 'Mots', 'Mo', 'Palabras'])}:</b> ${Ls.vocab.map((w) => say(w)).join(' ')}</p>
+        ${Ls.listenText ? `<p>🎧 ${esc(Ls.listen || L(['Listen', 'Écoute', 'Koute', 'Escucha']))} <button type="button" class="btn sm" data-say="${esc(Ls.listenText)}" data-sayl="${sl}">▶ ${L(['Listen', 'Écouter', 'Koute', 'Escuchar'])}</button> <button type="button" class="btn sm ghost" data-say="${esc(Ls.listenText)}" data-sayl="${sl}" data-slow="1">🐢 ${L(['Slower', 'Plus lent', 'Pi dousman', 'Más lento'])}</button></p><details class="small"><summary>${L(['Show the text (after listening twice)', 'Voir le texte (après deux écoutes)', 'Montre tèks la (apre w fin koute de fwa)', 'Ver el texto (después de escuchar dos veces)'])}</summary><p>${esc(Ls.listenText)}</p></details>` : ''}
+        <p>🗣 ${esc(Ls.speak)}</p>${Ls.write ? `<p>✍️ ${esc(Ls.write)}</p>` : ''}<p class="small">${L(['Tap a word or a sentence to hear it, then say it out loud.', 'Touche un mot ou une phrase pour l\'entendre, puis répète-le à voix haute.', 'Touche yon mo oswa yon fraz pou tande l, apre sa repete l fò.', 'Toca una palabra o una frase para escucharla y repítela en voz alta.'])}</p></div>`;
+    }
     else if (b.lesson?.ref) lessonsHtml = await unitHtml(b.lesson.ref, b);
   } else if (b.k12 && !b.curated) {
     // a K–12 skill whose curated lesson is not written yet: name it, never invent a lesson
@@ -806,11 +831,17 @@ async function block(subject) {
   // 5 check items rotating through the pool by day; the rest are practice
   const start = ((plan.day - 1) * 3) % Math.max(1, pool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), pool.length) }, (_, k) => pool[(start + k) % pool.length]);
   const practice = pool.filter((x) => !check.includes(x)).slice(0, 6);
+  // Warm-up (every block): 3 quick review questions from last week's lesson in this subject, else from today's
+  // questions that are not in the practice or the check. Instant feedback, not graded.
+  let rev = reviewItems(subject, plan, b); if (!rev.length) rev = pool.filter((x) => !check.includes(x) && !practice.includes(x));
+  const warm = rev.length ? Array.from({ length: Math.min(3, rev.length) }, (_, k) => ({ ...rev[((plan.day - 1) * 3 + k) % rev.length], id: 'w-' + rev[((plan.day - 1) * 3 + k) % rev.length].id })) : [];
+  lastPool = pool.concat(warm);
   let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
     ${b.hook ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
     ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
     ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
+    ${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.'])}</p>${warm.map((it) => itemHtml(it, 'p')).join('')}</div>` : ''}
     ${watchNotice()}${lessonsHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;

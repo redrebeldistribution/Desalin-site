@@ -74,7 +74,7 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
     const src = W && (W[subj === 'studio' ? 'ai' : subj] || null);
     if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
     if (subj === 'french' || subj === 'spanish') {
-      const lvl = subj === 'french' ? frenchTrack(rec) : 'A1';
+      const lvl = subj === 'french' ? frenchTrack(rec) : spanishTrack(rec);
       const L = cur.languages[subj]?.[lvl]?.find?.((x) => x.week === week);
       block.track = lvl; block.lesson = L ? { theme: L.theme, grammar: L.grammar, vocab: L.vocab, listen: L.listen, speak: L.speak, write: L.write } : { ref: 'learn:fr:lang:lfr' + Math.min(8, week - 1) };
     } else if (onMap(subj)) {
@@ -124,6 +124,11 @@ export function subjOf(skill) {
   return { M7: 'math', M8: 'math', E7: 'english', E8: 'english', S7: 'science', S8: 'science', W7: 'world', W8: 'world', FR: 'french', ES: 'spanish', D7: 'studio', F8: 'finance', AI8: 'studio', H8: 'movement' }[p] || 'math';
 }
 
+// Spanish: A1 track until the baseline shows A1 or better, then A2 (Spanish A2 units written Dec 8, 2026).
+export function spanishTrack(rec) {
+  const c = rec.settings?.languages?.spanish?.confirmed;
+  return c && c !== 'pre-A1' ? 'A2' : 'A1';
+}
 export function frenchTrack(rec) {
   const c = rec.settings?.languages?.french?.confirmed;
   if (!c) return 'A1';
