@@ -696,7 +696,8 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
   const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
   const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 3 && K.skills[id]?.subject === 'english');
   const teach = G.gradeSkills(K, 'english', 3).map((s) => s.id);
-  assert.ok(written.length >= 3, 'the first grade-3 English lessons are written (FS1, FS2, RL1)');
+  assert.ok(written.length >= 6, 'the first grade-3 English lessons are written (FS1, FS2, RL1, RI1, W1, W2)');
+  for (const id of ['E3.FS1', 'E3.FS2', 'E3.RL1', 'E3.RI1', 'E3.W1', 'E3.W2']) assert.ok(written.includes(id), `${id} is written`);
   assert.deepEqual(teach.filter((s) => written.includes(s)), teach.slice(0, written.length), 'written in the teaching order, with no gap');
   for (const id of written) {
     const les = J(`../content/lessons/${id}.json`);
