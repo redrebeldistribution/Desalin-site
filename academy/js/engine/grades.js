@@ -11,6 +11,7 @@
 // ('english', at the grade the English-reading placement found) every day.
 import { langProfile } from './language.js';
 import { parseGrade } from './placement.js';
+import { masteryLevel, K12_MASTERY_PCT } from './records.js';
 
 export const PROGRAM_GRADE = 8;                          // the grade the weekly program in weeks.json is written for
 export const PLAN_SUBJECTS = ['math', 'english', 'lengua', 'science', 'world'];
@@ -48,14 +49,18 @@ export const evidenceKey = (subj, skill) => (subj === 'lengua' ? 'es:' + skill :
 export const lessonId = (subj, skill) => (subj === 'lengua' ? skill + '-es' : skill);
 
 // A skill's status for this student: baseline report, then daily mastery, then the root finder (aliases).
+// Daily mastery of a K–12 skill uses the 90% rule (records.js K12_MASTERY_PCT): 'mastered' = 90%+ on 3 separate days
+// across 6+ different questions; a day at 90%+ without that is 'proficient' (progress, but the lesson goes on).
 export function skillStatus(rec, K, id) {
   const rep = rec?.baseline?.report?.skills?.[id]?.status; if (rep) return rep;
-  const lv = rec?.mastery?.[id]?.level; if (lv && lv !== 'not started') return lv;
+  const ev = rec?.mastery?.[id]?.evidence;
+  const lv = ev?.length ? masteryLevel(ev, K12_MASTERY_PCT) : rec?.mastery?.[id]?.level; if (lv && lv !== 'not started') return lv;
   const rs = rec?.baseline?.report?.rootSearch;
   for (const [a, sid] of Object.entries(K?.aliases || {})) if (sid === id && rs?.nodes?.[a]) { const st = rs.nodes[a].status; return st === 'solid' ? 'mastered' : st === 'weak' ? 'gap' : st === 'incomplete' ? 'incomplete' : null; }
   return null;
 }
-const DONE = ['mastered', 'proficient'];
+// A K–12 lesson stays until its skill is mastered (owner, Dec 8 2026), no longer just one proficient day.
+const DONE = ['mastered'];
 
 // The grade's skills for a map subject in teaching order: a skill comes after the same-grade skills it needs;
 // otherwise the map's own order.
@@ -67,8 +72,8 @@ export function gradeSkills(K, mapSubj, grade) {
   return out;
 }
 
-// Today's skill for a subject taught from the map. Skills not yet proficient come first; among them, the first one
-// with a curated lesson is taught until it is proficient. When no open skill has a lesson yet, the open skills take
+// Today's skill for a subject taught from the map. Skills not yet mastered come first; among them, the first one
+// with a curated lesson is taught until it is mastered (90%+ on 3 days, 6+ different questions). When no open skill has a lesson yet, the open skills take
 // turns by school day so the parent sees the whole grade. When every skill is done, review rotates through them.
 export function mapBlock(rec, K, lessons, subj, idx) {
   const { grade, source } = planGrade(rec, subj), mapSubj = MAP_SUBJECT[subj];

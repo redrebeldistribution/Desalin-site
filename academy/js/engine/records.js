@@ -37,22 +37,31 @@ export function subjectGrade(rec, subject) {
   return { pct: Math.round(pct * 10) / 10, letter: letter(pct), categories: Object.fromEntries(present.map((c) => [c, { pct: Math.round((cats[c].s / cats[c].m) * 1000) / 10, n: cats[c].n }])), flag: missing.length ? `no ${missing.join('/')} entries yet: weights renormalised` : null };
 }
 
-// Mastery per skill from dated evidence. Mastered = 80% or more on 3 separate days, across at least 6 different
+// Mastery per skill from dated evidence. Mastered = 90% or more on 3 separate days, across at least 6 different
 // questions (the same few questions answered again do not count twice). Evidence recorded before question ids were
 // kept counts as 2 questions per entry.
-export const MASTERY_DAYS = 3, MASTERY_ITEMS = 6;
+// The bar was 80% until the owner raised it to 90% on Dec 8 2026 "for future work": a check dated before
+// MASTERY_RULE_DATE still counts at 80%, so a skill already mastered under the old rule stays mastered; every check
+// from that date on needs 90%. A day at that bar is 'proficient' until the 3 days and 6 questions are there.
+export const MASTERY_DAYS = 3, MASTERY_ITEMS = 6, MASTERY_PCT = 90, OLD_MASTERY_PCT = 80, MASTERY_RULE_DATE = '2026-12-08';
+export const masteryBar = (date) => (String(date) < MASTERY_RULE_DATE ? OLD_MASTERY_PCT : MASTERY_PCT);
 export function addEvidence(rec, skill, date, pct, source, items = []) {
   if (typeof pct !== 'number') return;
   const m = (rec.mastery[skill] ||= { level: 'not started', evidence: [] });
   m.evidence.push({ date, pct, source, items: [...new Set(items)] }); m.level = masteryLevel(m.evidence);
 }
-export function masteryLevel(ev) {
+// K–12 lessons (owner, Dec 8 2026): a lesson stays until its skill is MASTERED at 90% or more — every check, old or
+// new, must be 90%+ (engine/grades.js passes this as a fixed bar).
+export const K12_MASTERY_PCT = 90;
+export function masteryLevel(ev, pct = null) {
   if (!ev.length) return 'not started';
-  const good = ev.filter((e) => e.pct >= 80);
+  const bar = (e) => (pct == null ? masteryBar(e.date) : pct);
+  const good = ev.filter((e) => e.pct >= bar(e));
   const days = new Set(good.map((e) => e.date)).size;
   const items = new Set(good.flatMap((e) => e.items || [])).size + 2 * good.filter((e) => !e.items?.length).length;
   if (days >= MASTERY_DAYS && items >= MASTERY_ITEMS) return 'mastered';
-  return ev[ev.length - 1].pct >= 80 ? 'proficient' : 'learning';
+  const last = ev[ev.length - 1];
+  return last.pct >= bar(last) ? 'proficient' : 'learning';
 }
 
 // Benchmarks: share of each program's skills at proficient+ vs the share expected by this point of the year.
