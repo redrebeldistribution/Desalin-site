@@ -1,0 +1,873 @@
+{
+ "skill": "M8.A5",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Quadratics: expanding brackets, factorising, and algebraic fractions",
+  "fr": "Expressions du second degré : développer, factoriser, et fractions algébriques",
+  "ht": "Ekspresyon dezyèm degre: devlope parantèz, faktorize, ak fraksyon aljebrik",
+  "es": "Expresiones cuadráticas: desarrollar paréntesis, factorizar y fracciones algebraicas"
+ },
+ "goals": {
+  "en": [
+   "Expand the product of two brackets, such as (x + 3)(x − 5)",
+   "Use the special products (a + b)², (a − b)² and (a + b)(a − b)",
+   "Factorise quadratics such as x² + 7x + 12, x² − 49 and 2x² + 7x + 3, taking out a common factor first",
+   "Simplify, add, multiply and divide algebraic fractions"
+  ],
+  "fr": [
+   "Développer le produit de deux parenthèses, comme (x + 3)(x − 5)",
+   "Utiliser les identités remarquables (a + b)², (a − b)² et (a + b)(a − b)",
+   "Factoriser des expressions comme x² + 7x + 12, x² − 49 et 2x² + 7x + 3, en mettant d'abord le facteur commun en évidence",
+   "Simplifier, additionner, multiplier et diviser des fractions algébriques"
+  ],
+  "ht": [
+   "Devlope pwodui de parantèz, tankou (x + 3)(x − 5)",
+   "Sèvi ak idantite remakab yo: (a + b)², (a − b)² ak (a + b)(a − b)",
+   "Faktorize ekspresyon tankou x² + 7x + 12, x² − 49 ak 2x² + 7x + 3, apre ou fin mete faktè komen an deyò anvan",
+   "Senplifye, adisyone, miltipliye ak divize fraksyon aljebrik"
+  ],
+  "es": [
+   "Desarrollar el producto de dos paréntesis, como (x + 3)(x − 5)",
+   "Usar los productos notables (a + b)², (a − b)² y (a + b)(a − b)",
+   "Factorizar expresiones como x² + 7x + 12, x² − 49 y 2x² + 7x + 3, sacando primero el factor común",
+   "Simplificar, sumar, multiplicar y dividir fracciones algebraicas"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Expanding means multiplying out the brackets. Every term in the first bracket multiplies every term in the second. (x + 3)(x + 5) = x·x + x·5 + 3·x + 3·5 = x² + 5x + 3x + 15 = x² + 8x + 15. The number in front of x (here 8) is called the coefficient of x; 15 is the constant term. A quick way to keep track: list the four products in a small typed table, one row per term of the first bracket. Watch the signs: (x + 2)(x − 6) = x² − 6x + 2x − 12 = x² − 4x − 12.",
+   "Three special products are worth knowing by heart: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; (a + b)(a − b) = a² − b² (the difference of two squares). The most common mistake is (x + 3)² = x² + 9: it forgets the middle term. (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. These products also make mental arithmetic easy: 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.",
+   "Factorising is expanding backwards. For x² + bx + c, look for two numbers that MULTIPLY to c and ADD to b. x² + 7x + 12: 3 × 4 = 12 and 3 + 4 = 7, so x² + 7x + 12 = (x + 3)(x + 4). Signs help: if c is positive, both numbers have the sign of b; if c is negative, the numbers have opposite signs (x² − x − 12 = (x − 4)(x + 3)). A difference of two squares factorises at once: x² − 49 = (x + 7)(x − 7). Always take out a common factor first: 2x² + 10x + 12 = 2(x² + 5x + 6) = 2(x + 2)(x + 3). Check every answer by expanding it again.",
+   "When the x² term has a number in front (ax² + bx + c with a ≠ 1), multiply a × c, find two numbers that multiply to a × c and add to b, split the middle term with them, then factorise in pairs. 2x² + 7x + 3: a × c = 6, and 6 + 1 = 7, so 2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
+   "Algebraic fractions follow the rules of number fractions. To simplify, factorise the top and the bottom, then cancel a common FACTOR (a whole bracket), never a single term: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, but in (x + 6)/6 the 6 cannot be cancelled, because 6 is not a factor of the whole top. A denominator can never be zero, so (x + 1)/(x − 5) has no value when x = 5. To add or subtract, use a common denominator: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). To multiply, factorise everything first and cancel; to divide, multiply by the reciprocal (flip the second fraction). You can always test your answer by putting a number in for x in the question and in your answer: both must give the same value."
+  ],
+  "fr": [
+   "Développer, c'est supprimer les parenthèses en multipliant. Chaque terme de la première parenthèse multiplie chaque terme de la seconde. (x + 3)(x + 5) = x·x + x·5 + 3·x + 3·5 = x² + 5x + 3x + 15 = x² + 8x + 15. Le nombre devant x (ici 8) s'appelle le coefficient de x ; 15 est le terme constant. Astuce : écris les quatre produits dans un petit tableau tapé, une ligne par terme de la première parenthèse. Attention aux signes : (x + 2)(x − 6) = x² − 6x + 2x − 12 = x² − 4x − 12.",
+   "Trois identités remarquables sont à connaître par cœur : (a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b² (la différence de deux carrés). L'erreur la plus fréquente est (x + 3)² = x² + 9 : elle oublie le terme du milieu. (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. Ces identités rendent aussi le calcul mental facile : 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.",
+   "Factoriser, c'est développer à l'envers. Pour x² + bx + c, cherche deux nombres dont le PRODUIT vaut c et la SOMME vaut b. x² + 7x + 12 : 3 × 4 = 12 et 3 + 4 = 7, donc x² + 7x + 12 = (x + 3)(x + 4). Les signes aident : si c est positif, les deux nombres ont le signe de b ; si c est négatif, ils sont de signes contraires (x² − x − 12 = (x − 4)(x + 3)). Une différence de deux carrés se factorise tout de suite : x² − 49 = (x + 7)(x − 7). Mets toujours d'abord le facteur commun en évidence : 2x² + 10x + 12 = 2(x² + 5x + 6) = 2(x + 2)(x + 3). Vérifie chaque réponse en la redéveloppant.",
+   "Quand le terme en x² a un nombre devant (ax² + bx + c avec a ≠ 1), calcule a × c, cherche deux nombres de produit a × c et de somme b, coupe le terme du milieu avec eux, puis factorise par paires. 2x² + 7x + 3 : a × c = 6, et 6 + 1 = 7, donc 2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
+   "Les fractions algébriques suivent les règles des fractions de nombres. Pour simplifier, factorise le numérateur et le dénominateur, puis simplifie par un FACTEUR commun (une parenthèse entière), jamais par un seul terme : (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, mais dans (x + 6)/6 on ne peut pas simplifier par 6, car 6 n'est pas un facteur de tout le numérateur. Un dénominateur ne peut jamais valoir zéro : (x + 1)/(x − 5) n'a pas de valeur pour x = 5. Pour additionner ou soustraire, prends un dénominateur commun : 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Pour multiplier, factorise tout d'abord puis simplifie ; pour diviser, multiplie par l'inverse (retourne la seconde fraction). Tu peux toujours tester ta réponse en remplaçant x par un nombre dans la question et dans ta réponse : les deux doivent donner la même valeur."
+  ],
+  "ht": [
+   "Devlope vle di retire parantèz yo lè ou miltipliye. Chak tèm nan premye parantèz la miltipliye chak tèm nan dezyèm lan. (x + 3)(x + 5) = x·x + x·5 + 3·x + 3·5 = x² + 5x + 3x + 15 = x² + 8x + 15. Nonm ki devan x la (isit la 8) rele koefisyan x; 15 se tèm konstan an. Yon fason pou pa pèdi anyen: ekri kat pwodui yo nan yon ti tablo ou tape, yon liy pou chak tèm nan premye parantèz la. Fè atansyon ak siy yo: (x + 2)(x − 6) = x² − 6x + 2x − 12 = x² − 4x − 12.",
+   "Gen twa idantite remakab pou konnen pa kè: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; (a + b)(a − b) = a² − b² (diferans de kare). Erè ki pi souvan an se (x + 3)² = x² + 9: li bliye tèm nan mitan an. (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. Idantite sa yo fè kalkil nan tèt vin fasil tou: 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.",
+   "Faktorize se devlope nan sans kontrè. Pou x² + bx + c, chèche de nonm ki bay c lè ou MILTIPLIYE yo epi ki bay b lè ou ADISYONE yo. x² + 7x + 12: 3 × 4 = 12 epi 3 + 4 = 7, kidonk x² + 7x + 12 = (x + 3)(x + 4). Siy yo ede: si c pozitif, de nonm yo gen menm siy ak b; si c negatif, de nonm yo gen siy kontrè (x² − x − 12 = (x − 4)(x + 3)). Yon diferans de kare faktorize touswit: x² − 49 = (x + 7)(x − 7). Toujou mete faktè komen an deyò anvan: 2x² + 10x + 12 = 2(x² + 5x + 6) = 2(x + 2)(x + 3). Verifye chak repons lè ou devlope l ankò.",
+   "Lè tèm x² la gen yon nonm devan l (ax² + bx + c ak a ≠ 1), kalkile a × c, chèche de nonm ki bay a × c lè ou miltipliye yo epi ki bay b lè ou adisyone yo, separe tèm nan mitan an ak yo, epi faktorize de pa de. 2x² + 7x + 3: a × c = 6, epi 6 + 1 = 7, kidonk 2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
+   "Fraksyon aljebrik swiv menm règ ak fraksyon nonm. Pou senplifye, faktorize nimeratè a ak denominatè a, epi anile yon FAKTÈ komen (yon parantèz antye), pa janm yon sèl tèm: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, men nan (x + 6)/6 ou pa ka anile 6 la, paske 6 pa yon faktè tout nimeratè a. Yon denominatè pa ka janm vo zewo, kidonk (x + 1)/(x − 5) pa gen valè lè x = 5. Pou adisyone oswa soustrè, pran yon denominatè komen: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Pou miltipliye, faktorize tout bagay anvan epi anile; pou divize, miltipliye pa envès la (vire dezyèm fraksyon an tèt anba). Ou ka toujou teste repons ou lè ou mete yon nonm pou x nan kesyon an ak nan repons ou: tou de dwe bay menm valè."
+  ],
+  "es": [
+   "Desarrollar es quitar los paréntesis multiplicando. Cada término del primer paréntesis multiplica a cada término del segundo. (x + 3)(x + 5) = x·x + x·5 + 3·x + 3·5 = x² + 5x + 3x + 15 = x² + 8x + 15. El número delante de x (aquí 8) se llama coeficiente de x; 15 es el término independiente. Un truco: escribe los cuatro productos en una tablita escrita, una fila por cada término del primer paréntesis. Cuidado con los signos: (x + 2)(x − 6) = x² − 6x + 2x − 12 = x² − 4x − 12.",
+   "Hay tres productos notables que conviene saber de memoria: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; (a + b)(a − b) = a² − b² (la diferencia de cuadrados). El error más común es (x + 3)² = x² + 9: olvida el término del medio. (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. Estos productos también facilitan el cálculo mental: 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.",
+   "Factorizar es desarrollar al revés. Para x² + bx + c, busca dos números cuyo PRODUCTO sea c y cuya SUMA sea b. x² + 7x + 12: 3 × 4 = 12 y 3 + 4 = 7, así que x² + 7x + 12 = (x + 3)(x + 4). Los signos ayudan: si c es positivo, los dos números tienen el signo de b; si c es negativo, tienen signos contrarios (x² − x − 12 = (x − 4)(x + 3)). Una diferencia de cuadrados se factoriza enseguida: x² − 49 = (x + 7)(x − 7). Saca siempre primero el factor común: 2x² + 10x + 12 = 2(x² + 5x + 6) = 2(x + 2)(x + 3). Comprueba cada respuesta desarrollándola otra vez.",
+   "Cuando el término en x² tiene un número delante (ax² + bx + c con a ≠ 1), calcula a × c, busca dos números cuyo producto sea a × c y cuya suma sea b, divide el término del medio con ellos y factoriza por parejas. 2x² + 7x + 3: a × c = 6, y 6 + 1 = 7, así que 2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
+   "Las fracciones algebraicas siguen las reglas de las fracciones numéricas. Para simplificar, factoriza el numerador y el denominador y luego cancela un FACTOR común (un paréntesis entero), nunca un solo término: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, pero en (x + 6)/6 no se puede cancelar el 6, porque 6 no es factor de todo el numerador. Un denominador nunca puede valer cero, así que (x + 1)/(x − 5) no tiene valor cuando x = 5. Para sumar o restar, usa un común denominador: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Para multiplicar, factoriza todo primero y cancela; para dividir, multiplica por el inverso (da la vuelta a la segunda fracción). Siempre puedes comprobar tu respuesta sustituyendo x por un número en la pregunta y en tu respuesta: las dos deben dar el mismo valor."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Factorise 2x² + 10x + 12 completely, then check by expanding.",
+    "fr": "Factorise complètement 2x² + 10x + 12, puis vérifie en développant.",
+    "ht": "Faktorize 2x² + 10x + 12 nèt ale, epi verifye lè ou devlope.",
+    "es": "Factoriza completamente 2x² + 10x + 12 y comprueba desarrollando."
+   },
+   "steps": {
+    "en": [
+     "Every term is even, so take out the common factor 2 first: 2(x² + 5x + 6).",
+     "Inside the bracket, find two numbers that multiply to 6 and add to 5: 2 and 3.",
+     "So 2x² + 10x + 12 = 2(x + 2)(x + 3).",
+     "Check: (x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6, and 2 × (x² + 5x + 6) = 2x² + 10x + 12. ✓"
+    ],
+    "fr": [
+     "Tous les termes sont pairs : mets d'abord le facteur commun 2 en évidence : 2(x² + 5x + 6).",
+     "Dans la parenthèse, cherche deux nombres de produit 6 et de somme 5 : 2 et 3.",
+     "Donc 2x² + 10x + 12 = 2(x + 2)(x + 3).",
+     "Vérification : (x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6, et 2 × (x² + 5x + 6) = 2x² + 10x + 12. ✓"
+    ],
+    "ht": [
+     "Tout tèm yo pè, kidonk mete faktè komen 2 a deyò anvan: 2(x² + 5x + 6).",
+     "Anndan parantèz la, chèche de nonm ki bay 6 lè ou miltipliye yo epi 5 lè ou adisyone yo: 2 ak 3.",
+     "Kidonk 2x² + 10x + 12 = 2(x + 2)(x + 3).",
+     "Verifikasyon: (x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6, epi 2 × (x² + 5x + 6) = 2x² + 10x + 12. ✓"
+    ],
+    "es": [
+     "Todos los términos son pares, así que primero saca el factor común 2: 2(x² + 5x + 6).",
+     "Dentro del paréntesis, busca dos números cuyo producto sea 6 y cuya suma sea 5: 2 y 3.",
+     "Así que 2x² + 10x + 12 = 2(x + 2)(x + 3).",
+     "Comprobación: (x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6, y 2 × (x² + 5x + 6) = 2x² + 10x + 12. ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: 2(x + 2)(x + 3).",
+    "fr": "Réponse : 2(x + 2)(x + 3).",
+    "ht": "Repons: 2(x + 2)(x + 3).",
+    "es": "Respuesta: 2(x + 2)(x + 3)."
+   }
+  },
+  {
+   "q": {
+    "en": "Simplify (x² − 9)/(x² + 5x + 6).",
+    "fr": "Simplifie (x² − 9)/(x² + 5x + 6).",
+    "ht": "Senplifye (x² − 9)/(x² + 5x + 6).",
+    "es": "Simplifica (x² − 9)/(x² + 5x + 6)."
+   },
+   "steps": {
+    "en": [
+     "Top: a difference of two squares, x² − 9 = (x + 3)(x − 3).",
+     "Bottom: 2 × 3 = 6 and 2 + 3 = 5, so x² + 5x + 6 = (x + 2)(x + 3).",
+     "The bracket (x + 3) is a factor of the top and of the bottom: cancel it. What is left is (x − 3)/(x + 2). (x cannot be −3 or −2, which would make the bottom zero.)",
+     "Test with x = 1: the question gives (1 − 9)/(1 + 5 + 6) = −8/12 = −2/3, the answer gives (1 − 3)/(1 + 2) = −2/3. Same value ✓"
+    ],
+    "fr": [
+     "Numérateur : une différence de deux carrés, x² − 9 = (x + 3)(x − 3).",
+     "Dénominateur : 2 × 3 = 6 et 2 + 3 = 5, donc x² + 5x + 6 = (x + 2)(x + 3).",
+     "La parenthèse (x + 3) est un facteur du haut et du bas : on simplifie. Il reste (x − 3)/(x + 2). (x ne peut pas valoir −3 ni −2, sinon le dénominateur serait nul.)",
+     "Test avec x = 1 : la question donne (1 − 9)/(1 + 5 + 6) = −8/12 = −2/3, la réponse donne (1 − 3)/(1 + 2) = −2/3. Même valeur ✓"
+    ],
+    "ht": [
+     "Nimeratè: yon diferans de kare, x² − 9 = (x + 3)(x − 3).",
+     "Denominatè: 2 × 3 = 6 epi 2 + 3 = 5, kidonk x² + 5x + 6 = (x + 2)(x + 3).",
+     "Parantèz (x + 3) a se yon faktè anwo ak anba: anile l. Sa ki rete se (x − 3)/(x + 2). (x pa ka vo −3 ni −2, paske sa t ap fè denominatè a vo zewo.)",
+     "Teste ak x = 1: kesyon an bay (1 − 9)/(1 + 5 + 6) = −8/12 = −2/3, repons lan bay (1 − 3)/(1 + 2) = −2/3. Menm valè ✓"
+    ],
+    "es": [
+     "Numerador: una diferencia de cuadrados, x² − 9 = (x + 3)(x − 3).",
+     "Denominador: 2 × 3 = 6 y 2 + 3 = 5, así que x² + 5x + 6 = (x + 2)(x + 3).",
+     "El paréntesis (x + 3) es factor de arriba y de abajo: se cancela. Queda (x − 3)/(x + 2). (x no puede valer −3 ni −2, porque el denominador sería cero.)",
+     "Prueba con x = 1: la pregunta da (1 − 9)/(1 + 5 + 6) = −8/12 = −2/3 y la respuesta da (1 − 3)/(1 + 2) = −2/3. El mismo valor ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: (x − 3)/(x + 2).",
+    "fr": "Réponse : (x − 3)/(x + 2).",
+    "ht": "Repons: (x − 3)/(x + 2).",
+    "es": "Respuesta: (x − 3)/(x + 2)."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Expanding two brackets: every term times every term",
+    "fr": "Développer deux parenthèses : chaque terme multiplie chaque terme",
+    "ht": "Devlope de parantèz: chak tèm miltipliye chak tèm",
+    "es": "Desarrollar dos paréntesis: cada término por cada término"
+   },
+   "world": {
+    "en": "The word \"algebra\" comes from al-jabr, in the title of a book written in Baghdad around 820 CE by Muhammad ibn Musa al-Khwarizmi at the House of Wisdom. He solved quadratic problems with pictures of squares and rectangles — the same area idea as multiplying (x + 3)(x + 5).",
+    "fr": "Le mot « algèbre » vient de al-jabr, dans le titre d'un livre écrit à Bagdad vers 820 par Muhammad ibn Musa al-Khwarizmi, à la Maison de la sagesse. Il résolvait des problèmes du second degré avec des carrés et des rectangles — la même idée d'aire que pour multiplier (x + 3)(x + 5).",
+    "ht": "Mo « aljèb » la soti nan al-jabr, nan tit yon liv Muhammad ibn Musa al-Khwarizmi te ekri nan Bagdad anviwon ane 820, nan Kay Lasajès la. Li te rezoud pwoblèm dezyèm degre ak kare ak rektang — menm lide sifas la ak lè ou miltipliye (x + 3)(x + 5).",
+    "es": "La palabra «álgebra» viene de al-jabr, en el título de un libro escrito en Bagdad hacia el año 820 por Muhammad ibn Musa al-Juarismi, en la Casa de la Sabiduría. Resolvía problemas cuadráticos con cuadrados y rectángulos: la misma idea de área que al multiplicar (x + 3)(x + 5)."
+   }
+  },
+  {
+   "focus": {
+    "en": "Special products and mental arithmetic: (a + b)², (a − b)², (a + b)(a − b)",
+    "fr": "Identités remarquables et calcul mental : (a + b)², (a − b)², (a + b)(a − b)",
+    "ht": "Idantite remakab ak kalkil nan tèt: (a + b)², (a − b)², (a + b)(a − b)",
+    "es": "Productos notables y cálculo mental: (a + b)², (a − b)², (a + b)(a − b)"
+   },
+   "world": {
+    "en": "Euclid's Elements, written in Alexandria around 300 BCE, proves in Book II with squares and rectangles that the square on a line cut in two parts equals the two squares plus twice the rectangle — our (a + b)² = a² + 2ab + b², with no letters at all.",
+    "fr": "Les Éléments d'Euclide, écrits à Alexandrie vers 300 av. J.-C., démontrent au livre II, avec des carrés et des rectangles, que le carré d'un segment coupé en deux parties vaut les deux carrés plus deux fois le rectangle — notre (a + b)² = a² + 2ab + b², sans aucune lettre.",
+    "ht": "Eleman Euclid yo, ki te ekri nan Aleksandri anviwon 300 anvan Jezikri, montre nan liv II, ak kare ak rektang, ke kare yon segman ou koupe an de pati egal de kare yo plis de fwa rektang lan — sa se (a + b)² = a² + 2ab + b² nou an, san okenn lèt.",
+    "es": "Los Elementos de Euclides, escritos en Alejandría hacia el 300 a. C., demuestran en el libro II, con cuadrados y rectángulos, que el cuadrado de un segmento dividido en dos partes es igual a los dos cuadrados más dos veces el rectángulo: nuestro (a + b)² = a² + 2ab + b², sin ninguna letra."
+   }
+  },
+  {
+   "focus": {
+    "en": "Factorising x² + bx + c and the difference of two squares",
+    "fr": "Factoriser x² + bx + c et la différence de deux carrés",
+    "ht": "Faktorize x² + bx + c ak diferans de kare",
+    "es": "Factorizar x² + bx + c y la diferencia de cuadrados"
+   },
+   "world": {
+    "en": "Clay tablets from Babylon, about 3,800 years old (for example the tablet called BM 13901 in the British Museum), set problems about the side and the area of a square that we would now write as quadratic equations — and give step-by-step methods to solve them.",
+    "fr": "Des tablettes d'argile de Babylone, vieilles d'environ 3 800 ans (par exemple la tablette BM 13901 du British Museum), posent des problèmes sur le côté et l'aire d'un carré que nous écririons aujourd'hui comme des équations du second degré — et donnent des méthodes pas à pas pour les résoudre.",
+    "ht": "Tablèt ajil Babilòn ki gen anviwon 3 800 lane (pa egzanp tablèt yo rele BM 13901 nan British Museum), poze pwoblèm sou kote ak sifas yon kare nou ta ekri jodi a tankou ekwasyon dezyèm degre — epi yo bay metòd etap pa etap pou rezoud yo.",
+    "es": "Tablillas de arcilla de Babilonia, de unos 3 800 años (por ejemplo la tablilla BM 13901 del Museo Británico), plantean problemas sobre el lado y el área de un cuadrado que hoy escribiríamos como ecuaciones cuadráticas, y dan métodos paso a paso para resolverlos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Factorising ax² + bx + c: common factor first, then split the middle term",
+    "fr": "Factoriser ax² + bx + c : d'abord le facteur commun, puis couper le terme du milieu",
+    "ht": "Faktorize ax² + bx + c: faktè komen an anvan, apre separe tèm nan mitan an",
+    "es": "Factorizar ax² + bx + c: primero el factor común, luego dividir el término del medio"
+   },
+   "world": {
+    "en": "In 628 CE the Indian mathematician Brahmagupta wrote the Brāhmasphuṭasiddhānta, which gives a rule for solving quadratic equations and rules for calculating with zero and with negative numbers (\"debts\") — the sign rules you use when you factorise.",
+    "fr": "En 628, le mathématicien indien Brahmagupta écrit le Brāhmasphuṭasiddhānta, qui donne une règle pour résoudre les équations du second degré et des règles de calcul avec zéro et les nombres négatifs (les « dettes ») — les règles de signes que tu utilises pour factoriser.",
+    "ht": "Nan ane 628, matematisyen endyen Brahmagupta ekri Brāhmasphuṭasiddhānta, ki bay yon règ pou rezoud ekwasyon dezyèm degre ak règ pou kalkile ak zewo ak nonm negatif (« dèt ») — règ siy ou sèvi lè ou faktorize.",
+    "es": "En el año 628, el matemático indio Brahmagupta escribió el Brāhmasphuṭasiddhānta, que da una regla para resolver ecuaciones cuadráticas y reglas para calcular con el cero y con los números negativos (las «deudas»): las reglas de los signos que usas al factorizar."
+   }
+  },
+  {
+   "focus": {
+    "en": "Algebraic fractions: simplify, add, multiply and divide",
+    "fr": "Fractions algébriques : simplifier, additionner, multiplier et diviser",
+    "ht": "Fraksyon aljebrik: senplifye, adisyone, miltipliye ak divize",
+    "es": "Fracciones algebraicas: simplificar, sumar, multiplicar y dividir"
+   },
+   "world": {
+    "en": "Electricians use algebraic fractions. For two resistors side by side (in parallel, as in week 6's electricity lesson), 1/R = 1/R₁ + 1/R₂, which adds up to R = R₁R₂/(R₁ + R₂). Two 6 Ω resistors in parallel give 36/12 = 3 Ω: less resistance than either one alone.",
+    "fr": "Les électriciens utilisent des fractions algébriques. Pour deux résistances côte à côte (en dérivation, comme dans la leçon d'électricité de la semaine 6), 1/R = 1/R₁ + 1/R₂, ce qui donne R = R₁R₂/(R₁ + R₂). Deux résistances de 6 Ω en dérivation donnent 36/12 = 3 Ω : moins que chacune seule.",
+    "ht": "Elektrisyen sèvi ak fraksyon aljebrik. Pou de rezistans youn bò lòt (an paralèl, tankou nan leson elektrisite semèn 6 la), 1/R = 1/R₁ + 1/R₂, sa ki bay R = R₁R₂/(R₁ + R₂). De rezistans 6 Ω an paralèl bay 36/12 = 3 Ω: mwens pase chak youn poukont li.",
+    "es": "Los electricistas usan fracciones algebraicas. Para dos resistencias lado a lado (en paralelo, como en la lección de electricidad de la semana 6), 1/R = 1/R₁ + 1/R₂, lo que da R = R₁R₂/(R₁ + R₂). Dos resistencias de 6 Ω en paralelo dan 36/12 = 3 Ω: menos que cada una sola."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Expand (x + 4)(x + 6). What is the coefficient of x (the number in front of x)?",
+    "fr": "Développe (x + 4)(x + 6). Quel est le coefficient de x (le nombre devant x) ?",
+    "ht": "Devlope (x + 4)(x + 6). Ki koefisyan x (nonm ki devan x la)?",
+    "es": "Desarrolla (x + 4)(x + 6). ¿Cuál es el coeficiente de x (el número delante de x)?"
+   },
+   "a": "10",
+   "calc": "4+6",
+   "why": {
+    "en": "x·6 + 4·x = 6x + 4x = 10x, so (x + 4)(x + 6) = x² + 10x + 24.",
+    "fr": "x·6 + 4·x = 6x + 4x = 10x, donc (x + 4)(x + 6) = x² + 10x + 24.",
+    "ht": "x·6 + 4·x = 6x + 4x = 10x, kidonk (x + 4)(x + 6) = x² + 10x + 24.",
+    "es": "x·6 + 4·x = 6x + 4x = 10x, así que (x + 4)(x + 6) = x² + 10x + 24."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Expand (x − 3)(x + 7). What is the coefficient of x?",
+    "fr": "Développe (x − 3)(x + 7). Quel est le coefficient de x ?",
+    "ht": "Devlope (x − 3)(x + 7). Ki koefisyan x?",
+    "es": "Desarrolla (x − 3)(x + 7). ¿Cuál es el coeficiente de x?"
+   },
+   "a": "4",
+   "calc": "-3+7",
+   "why": {
+    "en": "7x − 3x = 4x, so (x − 3)(x + 7) = x² + 4x − 21.",
+    "fr": "7x − 3x = 4x, donc (x − 3)(x + 7) = x² + 4x − 21.",
+    "ht": "7x − 3x = 4x, kidonk (x − 3)(x + 7) = x² + 4x − 21.",
+    "es": "7x − 3x = 4x, así que (x − 3)(x + 7) = x² + 4x − 21."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Expand (2x + 5)(x − 3). What is the coefficient of x? (It can be negative.)",
+    "fr": "Développe (2x + 5)(x − 3). Quel est le coefficient de x ? (Il peut être négatif.)",
+    "ht": "Devlope (2x + 5)(x − 3). Ki koefisyan x? (Li ka negatif.)",
+    "es": "Desarrolla (2x + 5)(x − 3). ¿Cuál es el coeficiente de x? (Puede ser negativo.)"
+   },
+   "a": "-1",
+   "calc": "2*(-3)+5*1",
+   "why": {
+    "en": "2x·(−3) = −6x and 5·x = 5x; −6x + 5x = −1x. So (2x + 5)(x − 3) = 2x² − x − 15.",
+    "fr": "2x·(−3) = −6x et 5·x = 5x ; −6x + 5x = −1x. Donc (2x + 5)(x − 3) = 2x² − x − 15.",
+    "ht": "2x·(−3) = −6x epi 5·x = 5x; −6x + 5x = −1x. Kidonk (2x + 5)(x − 3) = 2x² − x − 15.",
+    "es": "2x·(−3) = −6x y 5·x = 5x; −6x + 5x = −1x. Así que (2x + 5)(x − 3) = 2x² − x − 15."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Expand (x + 2)(x − 6).",
+    "fr": "Développe (x + 2)(x − 6).",
+    "ht": "Devlope (x + 2)(x − 6).",
+    "es": "Desarrolla (x + 2)(x − 6)."
+   },
+   "o": {
+    "en": [
+     "x² − 4x − 12",
+     "x² + 4x − 12",
+     "x² − 12",
+     "x² − 8x − 12"
+    ],
+    "fr": [
+     "x² − 4x − 12",
+     "x² + 4x − 12",
+     "x² − 12",
+     "x² − 8x − 12"
+    ],
+    "ht": [
+     "x² − 4x − 12",
+     "x² + 4x − 12",
+     "x² − 12",
+     "x² − 8x − 12"
+    ],
+    "es": [
+     "x² − 4x − 12",
+     "x² + 4x − 12",
+     "x² − 12",
+     "x² − 8x − 12"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "x² − 6x + 2x − 12 = x² − 4x − 12. \"x² − 12\" forgets the two middle terms.",
+    "fr": "x² − 6x + 2x − 12 = x² − 4x − 12. « x² − 12 » oublie les deux termes du milieu.",
+    "ht": "x² − 6x + 2x − 12 = x² − 4x − 12. « x² − 12 » bliye de tèm nan mitan yo.",
+    "es": "x² − 6x + 2x − 12 = x² − 4x − 12. «x² − 12» olvida los dos términos del medio."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is equal to (x + 3)²?",
+    "fr": "Quelle expression est égale à (x + 3)² ?",
+    "ht": "Kiyès ki egal (x + 3)²?",
+    "es": "¿Cuál es igual a (x + 3)²?"
+   },
+   "o": {
+    "en": [
+     "x² + 6x + 9",
+     "x² + 9",
+     "x² + 3x + 9",
+     "x² + 6x + 6"
+    ],
+    "fr": [
+     "x² + 6x + 9",
+     "x² + 9",
+     "x² + 3x + 9",
+     "x² + 6x + 6"
+    ],
+    "ht": [
+     "x² + 6x + 9",
+     "x² + 9",
+     "x² + 3x + 9",
+     "x² + 6x + 6"
+    ],
+    "es": [
+     "x² + 6x + 9",
+     "x² + 9",
+     "x² + 3x + 9",
+     "x² + 6x + 6"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "(x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9. The middle term is 2 × 3x = 6x; \"x² + 9\" is the most common mistake.",
+    "fr": "(x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9. Le terme du milieu est 2 × 3x = 6x ; « x² + 9 » est l'erreur la plus fréquente.",
+    "ht": "(x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9. Tèm nan mitan an se 2 × 3x = 6x; « x² + 9 » se erè ki pi souvan an.",
+    "es": "(x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9. El término del medio es 2 × 3x = 6x; «x² + 9» es el error más común."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Use the difference of two squares to work out 53 × 47 without a calculator. (Hint: 53 × 47 = (50 + 3)(50 − 3).)",
+    "fr": "Utilise la différence de deux carrés pour calculer 53 × 47 sans calculatrice. (Indice : 53 × 47 = (50 + 3)(50 − 3).)",
+    "ht": "Sèvi ak diferans de kare pou kalkile 53 × 47 san kalkilatris. (Endis: 53 × 47 = (50 + 3)(50 − 3).)",
+    "es": "Usa la diferencia de cuadrados para calcular 53 × 47 sin calculadora. (Pista: 53 × 47 = (50 + 3)(50 − 3).)"
+   },
+   "a": "2491",
+   "calc": "50^2-3^2",
+   "why": {
+    "en": "(50 + 3)(50 − 3) = 50² − 3² = 2500 − 9 = 2491.",
+    "fr": "(50 + 3)(50 − 3) = 50² − 3² = 2500 − 9 = 2491.",
+    "ht": "(50 + 3)(50 − 3) = 50² − 3² = 2500 − 9 = 2491.",
+    "es": "(50 + 3)(50 − 3) = 50² − 3² = 2500 − 9 = 2491."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Work out 99² with (a − b)² = a² − 2ab + b², writing 99 as 100 − 1.",
+    "fr": "Calcule 99² avec (a − b)² = a² − 2ab + b², en écrivant 99 = 100 − 1.",
+    "ht": "Kalkile 99² ak (a − b)² = a² − 2ab + b², lè ou ekri 99 = 100 − 1.",
+    "es": "Calcula 99² con (a − b)² = a² − 2ab + b², escribiendo 99 como 100 − 1."
+   },
+   "a": "9801",
+   "calc": "100^2-2*100*1+1^2",
+   "why": {
+    "en": "(100 − 1)² = 10000 − 200 + 1 = 9801.",
+    "fr": "(100 − 1)² = 10000 − 200 + 1 = 9801.",
+    "ht": "(100 − 1)² = 10000 − 200 + 1 = 9801.",
+    "es": "(100 − 1)² = 10000 − 200 + 1 = 9801."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "x² + 9x + 20 = (x + 4)(x + k). What is k?",
+    "fr": "x² + 9x + 20 = (x + 4)(x + k). Combien vaut k ?",
+    "ht": "x² + 9x + 20 = (x + 4)(x + k). Konbyen k vo?",
+    "es": "x² + 9x + 20 = (x + 4)(x + k). ¿Cuánto vale k?"
+   },
+   "a": "5",
+   "calc": "20/4",
+   "why": {
+    "en": "The two numbers multiply to 20 and add to 9: 4 and 5. Check: (x + 4)(x + 5) = x² + 9x + 20.",
+    "fr": "Les deux nombres ont pour produit 20 et pour somme 9 : 4 et 5. Vérification : (x + 4)(x + 5) = x² + 9x + 20.",
+    "ht": "De nonm yo bay 20 lè ou miltipliye yo ak 9 lè ou adisyone yo: 4 ak 5. Verifikasyon: (x + 4)(x + 5) = x² + 9x + 20.",
+    "es": "Los dos números multiplican 20 y suman 9: 4 y 5. Comprobación: (x + 4)(x + 5) = x² + 9x + 20."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "x² − x − 12 = (x − 4)(x + k). What is k?",
+    "fr": "x² − x − 12 = (x − 4)(x + k). Combien vaut k ?",
+    "ht": "x² − x − 12 = (x − 4)(x + k). Konbyen k vo?",
+    "es": "x² − x − 12 = (x − 4)(x + k). ¿Cuánto vale k?"
+   },
+   "a": "3",
+   "calc": "-12/(-4)",
+   "why": {
+    "en": "The numbers multiply to −12 and add to −1: −4 and 3 (opposite signs, because −12 is negative). Check: (x − 4)(x + 3) = x² + 3x − 4x − 12 = x² − x − 12.",
+    "fr": "Les nombres ont pour produit −12 et pour somme −1 : −4 et 3 (signes contraires, car −12 est négatif). Vérification : (x − 4)(x + 3) = x² + 3x − 4x − 12 = x² − x − 12.",
+    "ht": "Nonm yo bay −12 lè ou miltipliye yo ak −1 lè ou adisyone yo: −4 ak 3 (siy kontrè, paske −12 negatif). Verifikasyon: (x − 4)(x + 3) = x² + 3x − 4x − 12 = x² − x − 12.",
+    "es": "Los números multiplican −12 y suman −1: −4 y 3 (signos contrarios, porque −12 es negativo). Comprobación: (x − 4)(x + 3) = x² + 3x − 4x − 12 = x² − x − 12."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Factorise x² − 49.",
+    "fr": "Factorise x² − 49.",
+    "ht": "Faktorize x² − 49.",
+    "es": "Factoriza x² − 49."
+   },
+   "o": {
+    "en": [
+     "(x + 7)(x − 7)",
+     "(x − 7)²",
+     "(x + 49)(x − 1)",
+     "x(x − 49)"
+    ],
+    "fr": [
+     "(x + 7)(x − 7)",
+     "(x − 7)²",
+     "(x + 49)(x − 1)",
+     "x(x − 49)"
+    ],
+    "ht": [
+     "(x + 7)(x − 7)",
+     "(x − 7)²",
+     "(x + 49)(x − 1)",
+     "x(x − 49)"
+    ],
+    "es": [
+     "(x + 7)(x − 7)",
+     "(x − 7)²",
+     "(x + 49)(x − 1)",
+     "x(x − 49)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A difference of two squares: x² − 7² = (x + 7)(x − 7). Check: x² − 7x + 7x − 49 = x² − 49.",
+    "fr": "Une différence de deux carrés : x² − 7² = (x + 7)(x − 7). Vérification : x² − 7x + 7x − 49 = x² − 49.",
+    "ht": "Yon diferans de kare: x² − 7² = (x + 7)(x − 7). Verifikasyon: x² − 7x + 7x − 49 = x² − 49.",
+    "es": "Una diferencia de cuadrados: x² − 7² = (x + 7)(x − 7). Comprobación: x² − 7x + 7x − 49 = x² − 49."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Factorise 3x² + 15x + 18 completely.",
+    "fr": "Factorise complètement 3x² + 15x + 18.",
+    "ht": "Faktorize 3x² + 15x + 18 nèt ale.",
+    "es": "Factoriza completamente 3x² + 15x + 18."
+   },
+   "o": {
+    "en": [
+     "3(x + 2)(x + 3)",
+     "3(x + 1)(x + 6)",
+     "(x + 2)(x + 3)",
+     "3(x + 3)(x + 6)"
+    ],
+    "fr": [
+     "3(x + 2)(x + 3)",
+     "3(x + 1)(x + 6)",
+     "(x + 2)(x + 3)",
+     "3(x + 3)(x + 6)"
+    ],
+    "ht": [
+     "3(x + 2)(x + 3)",
+     "3(x + 1)(x + 6)",
+     "(x + 2)(x + 3)",
+     "3(x + 3)(x + 6)"
+    ],
+    "es": [
+     "3(x + 2)(x + 3)",
+     "3(x + 1)(x + 6)",
+     "(x + 2)(x + 3)",
+     "3(x + 3)(x + 6)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Common factor first: 3(x² + 5x + 6). Then 2 × 3 = 6 and 2 + 3 = 5: 3(x + 2)(x + 3). \"(x + 2)(x + 3)\" lost the 3.",
+    "fr": "D'abord le facteur commun : 3(x² + 5x + 6). Puis 2 × 3 = 6 et 2 + 3 = 5 : 3(x + 2)(x + 3). « (x + 2)(x + 3) » a perdu le 3.",
+    "ht": "Faktè komen an anvan: 3(x² + 5x + 6). Apre 2 × 3 = 6 epi 2 + 3 = 5: 3(x + 2)(x + 3). « (x + 2)(x + 3) » pèdi 3 a.",
+    "es": "Primero el factor común: 3(x² + 5x + 6). Luego 2 × 3 = 6 y 2 + 3 = 5: 3(x + 2)(x + 3). «(x + 2)(x + 3)» perdió el 3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "3x² − 12 factorised completely is 3(x + k)(x − k). What is k?",
+    "fr": "3x² − 12 factorisé complètement s'écrit 3(x + k)(x − k). Combien vaut k ?",
+    "ht": "3x² − 12 faktorize nèt ale se 3(x + k)(x − k). Konbyen k vo?",
+    "es": "3x² − 12 factorizado completamente es 3(x + k)(x − k). ¿Cuánto vale k?"
+   },
+   "a": "2",
+   "calc": "sqrt(12/3)",
+   "why": {
+    "en": "Take out 3: 3(x² − 4). Then x² − 4 = x² − 2² = (x + 2)(x − 2). So k = 2.",
+    "fr": "Mets 3 en évidence : 3(x² − 4). Puis x² − 4 = x² − 2² = (x + 2)(x − 2). Donc k = 2.",
+    "ht": "Mete 3 deyò: 3(x² − 4). Apre x² − 4 = x² − 2² = (x + 2)(x − 2). Kidonk k = 2.",
+    "es": "Saca el 3: 3(x² − 4). Luego x² − 4 = x² − 2² = (x + 2)(x − 2). Así que k = 2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "2x² + 7x + 3 = (2x + 1)(x + k). What is k?",
+    "fr": "2x² + 7x + 3 = (2x + 1)(x + k). Combien vaut k ?",
+    "ht": "2x² + 7x + 3 = (2x + 1)(x + k). Konbyen k vo?",
+    "es": "2x² + 7x + 3 = (2x + 1)(x + k). ¿Cuánto vale k?"
+   },
+   "a": "3",
+   "calc": "3/1",
+   "why": {
+    "en": "The constant terms multiply to 3: 1 × k = 3, so k = 3. Check the middle: 2x·3 + 1·x = 7x ✓.",
+    "fr": "Les termes constants ont pour produit 3 : 1 × k = 3, donc k = 3. Vérifie le milieu : 2x·3 + 1·x = 7x ✓.",
+    "ht": "Tèm konstan yo bay 3 lè ou miltipliye yo: 1 × k = 3, kidonk k = 3. Verifye mitan an: 2x·3 + 1·x = 7x ✓.",
+    "es": "Los términos independientes multiplican 3: 1 × k = 3, así que k = 3. Comprueba el medio: 2x·3 + 1·x = 7x ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Factorise 2x² + 5x − 3.",
+    "fr": "Factorise 2x² + 5x − 3.",
+    "ht": "Faktorize 2x² + 5x − 3.",
+    "es": "Factoriza 2x² + 5x − 3."
+   },
+   "o": {
+    "en": [
+     "(2x − 1)(x + 3)",
+     "(2x + 1)(x − 3)",
+     "(2x + 3)(x − 1)",
+     "(2x − 3)(x + 1)"
+    ],
+    "fr": [
+     "(2x − 1)(x + 3)",
+     "(2x + 1)(x − 3)",
+     "(2x + 3)(x − 1)",
+     "(2x − 3)(x + 1)"
+    ],
+    "ht": [
+     "(2x − 1)(x + 3)",
+     "(2x + 1)(x − 3)",
+     "(2x + 3)(x − 1)",
+     "(2x − 3)(x + 1)"
+    ],
+    "es": [
+     "(2x − 1)(x + 3)",
+     "(2x + 1)(x − 3)",
+     "(2x + 3)(x − 1)",
+     "(2x − 3)(x + 1)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "a × c = 2 × (−3) = −6; 6 and −1 multiply to −6 and add to 5. 2x² + 6x − x − 3 = 2x(x + 3) − 1(x + 3) = (2x − 1)(x + 3).",
+    "fr": "a × c = 2 × (−3) = −6 ; 6 et −1 ont pour produit −6 et pour somme 5. 2x² + 6x − x − 3 = 2x(x + 3) − 1(x + 3) = (2x − 1)(x + 3).",
+    "ht": "a × c = 2 × (−3) = −6; 6 ak −1 bay −6 lè ou miltipliye yo ak 5 lè ou adisyone yo. 2x² + 6x − x − 3 = 2x(x + 3) − 1(x + 3) = (2x − 1)(x + 3).",
+    "es": "a × c = 2 × (−3) = −6; 6 y −1 multiplican −6 y suman 5. 2x² + 6x − x − 3 = 2x(x + 3) − 1(x + 3) = (2x − 1)(x + 3)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Simplify (x² + 5x + 6)/(x + 2).",
+    "fr": "Simplifie (x² + 5x + 6)/(x + 2).",
+    "ht": "Senplifye (x² + 5x + 6)/(x + 2).",
+    "es": "Simplifica (x² + 5x + 6)/(x + 2)."
+   },
+   "o": {
+    "en": [
+     "x + 3",
+     "x + 4",
+     "x² + 5x + 3",
+     "x² + 3"
+    ],
+    "fr": [
+     "x + 3",
+     "x + 4",
+     "x² + 5x + 3",
+     "x² + 3"
+    ],
+    "ht": [
+     "x + 3",
+     "x + 4",
+     "x² + 5x + 3",
+     "x² + 3"
+    ],
+    "es": [
+     "x + 3",
+     "x + 4",
+     "x² + 5x + 3",
+     "x² + 3"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Factorise the top: (x + 2)(x + 3). Cancel the common factor (x + 2): x + 3.",
+    "fr": "Factorise le numérateur : (x + 2)(x + 3). Simplifie par le facteur commun (x + 2) : x + 3.",
+    "ht": "Faktorize nimeratè a: (x + 2)(x + 3). Anile faktè komen (x + 2) a: x + 3.",
+    "es": "Factoriza el numerador: (x + 2)(x + 3). Cancela el factor común (x + 2): x + 3."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student writes (x + 6)/6 = x + 1. What is the mistake?",
+    "fr": "Un élève écrit (x + 6)/6 = x + 1. Quelle est l'erreur ?",
+    "ht": "Yon elèv ekri (x + 6)/6 = x + 1. Ki erè li fè?",
+    "es": "Un estudiante escribe (x + 6)/6 = x + 1. ¿Cuál es el error?"
+   },
+   "o": {
+    "en": [
+     "6 is not a factor of the whole top, so it cannot be cancelled",
+     "There is no mistake",
+     "The answer should be x",
+     "The answer should be x + 6"
+    ],
+    "fr": [
+     "6 n'est pas un facteur de tout le numérateur, on ne peut donc pas simplifier par 6",
+     "Il n'y a pas d'erreur",
+     "La réponse devrait être x",
+     "La réponse devrait être x + 6"
+    ],
+    "ht": [
+     "6 pa yon faktè tout nimeratè a, kidonk ou pa ka anile l",
+     "Pa gen erè",
+     "Repons lan ta dwe x",
+     "Repons lan ta dwe x + 6"
+    ],
+    "es": [
+     "6 no es factor de todo el numerador, así que no se puede cancelar",
+     "No hay ningún error",
+     "La respuesta debería ser x",
+     "La respuesta debería ser x + 6"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Only common FACTORS cancel. Test with x = 6: (6 + 6)/6 = 2, but x + 1 = 7. The fraction is already as simple as it gets (it equals x/6 + 1).",
+    "fr": "On ne simplifie que par des FACTEURS communs. Test avec x = 6 : (6 + 6)/6 = 2, mais x + 1 = 7. La fraction est déjà la plus simple possible (elle vaut x/6 + 1).",
+    "ht": "Se sèlman FAKTÈ komen ki anile. Teste ak x = 6: (6 + 6)/6 = 2, men x + 1 = 7. Fraksyon an deja senp jan l ka ye (li egal x/6 + 1).",
+    "es": "Solo se cancelan FACTORES comunes. Prueba con x = 6: (6 + 6)/6 = 2, pero x + 1 = 7. La fracción ya es lo más simple posible (es igual a x/6 + 1)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Simplify (x² − 16)/(x − 4), then give its value when x = 10.",
+    "fr": "Simplifie (x² − 16)/(x − 4), puis donne sa valeur pour x = 10.",
+    "ht": "Senplifye (x² − 16)/(x − 4), epi bay valè l lè x = 10.",
+    "es": "Simplifica (x² − 16)/(x − 4) y da su valor cuando x = 10."
+   },
+   "a": "14",
+   "calc": "(10^2-16)/(10-4)",
+   "why": {
+    "en": "(x + 4)(x − 4)/(x − 4) = x + 4, and 10 + 4 = 14. Check in the question: (100 − 16)/6 = 84/6 = 14 ✓.",
+    "fr": "(x + 4)(x − 4)/(x − 4) = x + 4, et 10 + 4 = 14. Vérification dans la question : (100 − 16)/6 = 84/6 = 14 ✓.",
+    "ht": "(x + 4)(x − 4)/(x − 4) = x + 4, epi 10 + 4 = 14. Verifikasyon nan kesyon an: (100 − 16)/6 = 84/6 = 14 ✓.",
+    "es": "(x + 4)(x − 4)/(x − 4) = x + 4, y 10 + 4 = 14. Comprobación en la pregunta: (100 − 16)/6 = 84/6 = 14 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Write 2/x + 3/(x + 1) as one fraction.",
+    "fr": "Écris 2/x + 3/(x + 1) sous forme d'une seule fraction.",
+    "ht": "Ekri 2/x + 3/(x + 1) tankou yon sèl fraksyon.",
+    "es": "Escribe 2/x + 3/(x + 1) como una sola fracción."
+   },
+   "o": {
+    "en": [
+     "(5x + 2)/(x(x + 1))",
+     "5/(2x + 1)",
+     "5/(x(x + 1))",
+     "(5x + 3)/(x(x + 1))"
+    ],
+    "fr": [
+     "(5x + 2)/(x(x + 1))",
+     "5/(2x + 1)",
+     "5/(x(x + 1))",
+     "(5x + 3)/(x(x + 1))"
+    ],
+    "ht": [
+     "(5x + 2)/(x(x + 1))",
+     "5/(2x + 1)",
+     "5/(x(x + 1))",
+     "(5x + 3)/(x(x + 1))"
+    ],
+    "es": [
+     "(5x + 2)/(x(x + 1))",
+     "5/(2x + 1)",
+     "5/(x(x + 1))",
+     "(5x + 3)/(x(x + 1))"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Common denominator x(x + 1): 2(x + 1)/(x(x + 1)) + 3x/(x(x + 1)) = (2x + 2 + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Adding tops and bottoms (\"5/(2x + 1)\") is never right.",
+    "fr": "Dénominateur commun x(x + 1) : 2(x + 1)/(x(x + 1)) + 3x/(x(x + 1)) = (2x + 2 + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Additionner les numérateurs et les dénominateurs (« 5/(2x + 1) ») est toujours faux.",
+    "ht": "Denominatè komen x(x + 1): 2(x + 1)/(x(x + 1)) + 3x/(x(x + 1)) = (2x + 2 + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Adisyone nimeratè yo ansanm ak denominatè yo ansanm (« 5/(2x + 1) ») pa janm bon.",
+    "es": "Común denominador x(x + 1): 2(x + 1)/(x(x + 1)) + 3x/(x(x + 1)) = (2x + 2 + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Sumar numeradores y denominadores («5/(2x + 1)») nunca es correcto."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Simplify (x² − 4)/(x + 3) × (x + 3)/(x − 2).",
+    "fr": "Simplifie (x² − 4)/(x + 3) × (x + 3)/(x − 2).",
+    "ht": "Senplifye (x² − 4)/(x + 3) × (x + 3)/(x − 2).",
+    "es": "Simplifica (x² − 4)/(x + 3) × (x + 3)/(x − 2)."
+   },
+   "o": {
+    "en": [
+     "x + 2",
+     "x − 2",
+     "(x + 2)(x + 3)",
+     "x² − 4"
+    ],
+    "fr": [
+     "x + 2",
+     "x − 2",
+     "(x + 2)(x + 3)",
+     "x² − 4"
+    ],
+    "ht": [
+     "x + 2",
+     "x − 2",
+     "(x + 2)(x + 3)",
+     "x² − 4"
+    ],
+    "es": [
+     "x + 2",
+     "x − 2",
+     "(x + 2)(x + 3)",
+     "x² − 4"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "x² − 4 = (x + 2)(x − 2). Cancel (x + 3) and (x − 2), which are on top and bottom: x + 2 is left.",
+    "fr": "x² − 4 = (x + 2)(x − 2). Simplifie par (x + 3) et (x − 2), qui sont en haut et en bas : il reste x + 2.",
+    "ht": "x² − 4 = (x + 2)(x − 2). Anile (x + 3) ak (x − 2), ki anwo e anba: x + 2 ki rete.",
+    "es": "x² − 4 = (x + 2)(x − 2). Cancela (x + 3) y (x − 2), que están arriba y abajo: queda x + 2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 1/x + 1/(x + 1) as one fraction, then give its value when x = 2 (as a fraction).",
+    "fr": "Écris 1/x + 1/(x + 1) sous forme d'une seule fraction, puis donne sa valeur pour x = 2 (en fraction).",
+    "ht": "Ekri 1/x + 1/(x + 1) tankou yon sèl fraksyon, epi bay valè l lè x = 2 (an fraksyon).",
+    "es": "Escribe 1/x + 1/(x + 1) como una sola fracción y da su valor cuando x = 2 (como fracción)."
+   },
+   "a": "5/6",
+   "calc": "1/2+1/3",
+   "why": {
+    "en": "(x + 1 + x)/(x(x + 1)) = (2x + 1)/(x(x + 1)). With x = 2: 5/(2 × 3) = 5/6. Check: 1/2 + 1/3 = 3/6 + 2/6 = 5/6 ✓.",
+    "fr": "(x + 1 + x)/(x(x + 1)) = (2x + 1)/(x(x + 1)). Pour x = 2 : 5/(2 × 3) = 5/6. Vérification : 1/2 + 1/3 = 3/6 + 2/6 = 5/6 ✓.",
+    "ht": "(x + 1 + x)/(x(x + 1)) = (2x + 1)/(x(x + 1)). Ak x = 2: 5/(2 × 3) = 5/6. Verifikasyon: 1/2 + 1/3 = 3/6 + 2/6 = 5/6 ✓.",
+    "es": "(x + 1 + x)/(x(x + 1)) = (2x + 1)/(x(x + 1)). Con x = 2: 5/(2 × 3) = 5/6. Comprobación: 1/2 + 1/3 = 3/6 + 2/6 = 5/6 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two resistors of 3 Ω and 6 Ω are connected in parallel. Use R = R₁R₂/(R₁ + R₂). What is R, in ohms?",
+    "fr": "Deux résistances de 3 Ω et 6 Ω sont branchées en dérivation. Utilise R = R₁R₂/(R₁ + R₂). Combien vaut R, en ohms ?",
+    "ht": "De rezistans 3 Ω ak 6 Ω branche an paralèl. Sèvi ak R = R₁R₂/(R₁ + R₂). Konbyen R vo, an om?",
+    "es": "Dos resistencias de 3 Ω y 6 Ω se conectan en paralelo. Usa R = R₁R₂/(R₁ + R₂). ¿Cuánto vale R, en ohmios?"
+   },
+   "a": "2",
+   "calc": "1/(1/3+1/6)",
+   "why": {
+    "en": "R = (3 × 6)/(3 + 6) = 18/9 = 2 Ω. Check with 1/R = 1/3 + 1/6 = 1/2, so R = 2 ✓.",
+    "fr": "R = (3 × 6)/(3 + 6) = 18/9 = 2 Ω. Vérification : 1/R = 1/3 + 1/6 = 1/2, donc R = 2 ✓.",
+    "ht": "R = (3 × 6)/(3 + 6) = 18/9 = 2 Ω. Verifikasyon: 1/R = 1/3 + 1/6 = 1/2, kidonk R = 2 ✓.",
+    "es": "R = (3 × 6)/(3 + 6) = 18/9 = 2 Ω. Comprobación: 1/R = 1/3 + 1/6 = 1/2, así que R = 2 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "For which value of x does (x + 1)/(x − 5) have no value?",
+    "fr": "Pour quelle valeur de x la fraction (x + 1)/(x − 5) n'a-t-elle pas de valeur ?",
+    "ht": "Pou ki valè x fraksyon (x + 1)/(x − 5) pa gen valè?",
+    "es": "¿Para qué valor de x la fracción (x + 1)/(x − 5) no tiene valor?"
+   },
+   "o": {
+    "en": [
+     "x = 5",
+     "x = −1",
+     "x = 0",
+     "x = −5"
+    ],
+    "fr": [
+     "x = 5",
+     "x = −1",
+     "x = 0",
+     "x = −5"
+    ],
+    "ht": [
+     "x = 5",
+     "x = −1",
+     "x = 0",
+     "x = −5"
+    ],
+    "es": [
+     "x = 5",
+     "x = −1",
+     "x = 0",
+     "x = −5"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "When x = 5 the bottom is 5 − 5 = 0, and you cannot divide by zero. At x = −1 the fraction is 0, which is a value.",
+    "fr": "Pour x = 5, le dénominateur vaut 5 − 5 = 0, et on ne peut pas diviser par zéro. Pour x = −1, la fraction vaut 0, ce qui est une valeur.",
+    "ht": "Lè x = 5, denominatè a vo 5 − 5 = 0, epi ou pa ka divize pa zewo. Lè x = −1, fraksyon an vo 0, e sa se yon valè.",
+    "es": "Cuando x = 5 el denominador vale 5 − 5 = 0, y no se puede dividir entre cero. Con x = −1 la fracción vale 0, que sí es un valor."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Expand (n + 1)² − n² and simplify. Explain in a sentence why the answer is always an odd number when n is a whole number. Then use it to work out 1001² − 1000² in your head.",
+   "fr": "Développe (n + 1)² − n² et simplifie. Explique en une phrase pourquoi le résultat est toujours impair quand n est un nombre entier. Puis utilise-le pour calculer de tête 1001² − 1000².",
+   "ht": "Devlope (n + 1)² − n² epi senplifye. Eksplike nan yon fraz poukisa repons lan toujou enpè lè n se yon nonm antye. Apre sa, sèvi ak li pou kalkile 1001² − 1000² nan tèt ou.",
+   "es": "Desarrolla (n + 1)² − n² y simplifica. Explica en una frase por qué el resultado es siempre impar cuando n es un número entero. Luego úsalo para calcular de cabeza 1001² − 1000²."
+  },
+  {
+   "en": "Factorise x⁴ − 81 completely. (Hint: x⁴ = (x²)² and 81 = 9². You will use the difference of two squares twice.) Type each step.",
+   "fr": "Factorise complètement x⁴ − 81. (Indice : x⁴ = (x²)² et 81 = 9². Tu utiliseras deux fois la différence de deux carrés.) Tape chaque étape.",
+   "ht": "Faktorize x⁴ − 81 nèt ale. (Endis: x⁴ = (x²)² epi 81 = 9². W ap sèvi ak diferans de kare de fwa.) Tape chak etap.",
+   "es": "Factoriza completamente x⁴ − 81. (Pista: x⁴ = (x²)² y 81 = 9². Usarás la diferencia de cuadrados dos veces.) Escribe cada paso."
+  },
+  {
+   "en": "A rectangle has area x² + 7x + 10 and one side x + 2. Find the other side and the perimeter as expressions. Then simplify (x² + 7x + 10)/(x² − 4) and say which values of x are not allowed.",
+   "fr": "Un rectangle a pour aire x² + 7x + 10 et un côté mesure x + 2. Trouve l'autre côté et le périmètre sous forme d'expressions. Puis simplifie (x² + 7x + 10)/(x² − 4) et dis quelles valeurs de x sont interdites.",
+   "ht": "Yon rektang gen sifas x² + 7x + 10 epi yon kote mezire x + 2. Jwenn lòt kote a ak perimèt la an ekspresyon. Apre sa, senplifye (x² + 7x + 10)/(x² − 4) epi di ki valè x ki pa pèmèt.",
+   "es": "Un rectángulo tiene área x² + 7x + 10 y un lado mide x + 2. Halla el otro lado y el perímetro como expresiones. Luego simplifica (x² + 7x + 10)/(x² − 4) y di qué valores de x no están permitidos."
+  }
+ ],
+ "task": {
+  "en": "Mental-maths challenge with a parent. Your parent chooses five pairs of numbers that sit the same distance either side of a round number, such as 21 × 19, 32 × 28, 45 × 55, 98 × 102 and 67 × 73. For each one, type the bracket form, for example 21 × 19 = (20 + 1)(20 − 1) = 400 − 1 = 399, and work it out in your head. Your parent checks each answer with a calculator. Then swap: you choose three pairs for your parent. Finish by typing one sentence that explains why (a + b)(a − b) = a² − b² makes these products quick.",
+  "fr": "Défi de calcul mental avec un parent. Ton parent choisit cinq paires de nombres situés à la même distance de part et d'autre d'un nombre rond, par exemple 21 × 19, 32 × 28, 45 × 55, 98 × 102 et 67 × 73. Pour chacune, tape l'écriture avec parenthèses, par exemple 21 × 19 = (20 + 1)(20 − 1) = 400 − 1 = 399, et calcule de tête. Ton parent vérifie chaque réponse avec une calculatrice. Puis on échange : tu choisis trois paires pour ton parent. Termine en tapant une phrase qui explique pourquoi (a + b)(a − b) = a² − b² rend ces produits rapides.",
+  "ht": "Defi kalkil nan tèt ak yon paran. Paran w chwazi senk pè nonm ki a menm distans de bò yon nonm wonn, tankou 21 × 19, 32 × 28, 45 × 55, 98 × 102 ak 67 × 73. Pou chak pè, tape fòm ak parantèz la, pa egzanp 21 × 19 = (20 + 1)(20 − 1) = 400 − 1 = 399, epi kalkile l nan tèt ou. Paran w verifye chak repons ak yon kalkilatris. Apre sa, nou chanje wòl: ou chwazi twa pè pou paran w. Fini lè ou tape yon fraz ki eksplike poukisa (a + b)(a − b) = a² − b² fè pwodui sa yo vin rapid.",
+  "es": "Desafío de cálculo mental con tu padre o tu madre. Tu padre o tu madre elige cinco parejas de números que estén a la misma distancia a cada lado de un número redondo, como 21 × 19, 32 × 28, 45 × 55, 98 × 102 y 67 × 73. Para cada una, escribe la forma con paréntesis, por ejemplo 21 × 19 = (20 + 1)(20 − 1) = 400 − 1 = 399, y calcula de cabeza. Tu padre o tu madre comprueba cada respuesta con una calculadora. Luego cambien: tú eliges tres parejas para él o ella. Termina escribiendo una frase que explique por qué (a + b)(a − b) = a² − b² hace rápidos estos productos."
+ }
+}
