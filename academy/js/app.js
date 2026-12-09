@@ -58,6 +58,8 @@ function seededOrder(n, seed) {
   for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
   return idx;
 }
+// round-robin merge of item lists: [a1, b1, a2, b2, …]; a single list comes back unchanged
+function interleave(lists) { const out = [], n = Math.max(0, ...lists.map((l) => l.length)); for (let i = 0; i < n; i++) for (const l of lists) if (i < l.length) out.push(l[i]); return out; }
 function curatedItems(les) {
   return les.practice.map((p, k) => {
     const id = `les:${les.skill}${les.lang === 'es' ? '-es' : ''}:${k}`, it = { id, type: p.type, q: Lx(p.q), code: p.code, a: p.a, why: Lx(p.why) };
@@ -835,11 +837,17 @@ async function block(subject) {
     if (sk) b = { ...b, title: k12Name(sk) };
     if (!subHtml) lessonsHtml = `<div class="card"><p>🎓 ${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)}${sk ? ` · <b>${esc(k12Name(sk))}</b>` : ''}</p><p class="mut">${L(['The lesson for this skill is being written and checked. Until it is ready, work on it with your parent, then press Finish.', 'La leçon de cette compétence est en cours d\'écriture et de vérification. En attendant, travaille-la avec ton parent, puis appuie sur Terminer.', 'Leson pou konpetans sa a ap ekri e verifye. Pandan l poko pare, travay li ak paran ou, apre sa peze Fini.', 'La lección de esta habilidad se está escribiendo y revisando. Mientras tanto, trabájala con tu padre o tu madre y luego pulsa Terminar.'])}</p></div>`;
   } else if (b.curated && b.skills8?.length) {
+    const lists = [], withStretch = [];
     for (const id of b.skills8) {
       const les = await curated(id); if (!les) continue;
-      lessonsHtml += curatedHtml(les, plan.day); pool = pool.concat(curatedItems(les));
-      if (!b.stretch && les.stretch?.length) { const i = (plan.day - 1 + (b.level === 'advanced' ? 1 : 0)) % les.stretch.length; b = { ...b, stretch: Lx(les.stretch[i]), stretchExtra: b.level === 'advanced' ? Lx(les.stretch[(i + 1) % les.stretch.length]) : undefined }; }
+      lessonsHtml += curatedHtml(les, plan.day); lists.push(curatedItems(les)); if (les.stretch?.length) withStretch.push(les);
     }
+    // the stretch comes from one lesson a day, taking turns when the block has several (one lesson: as before)
+    const sl = withStretch[(plan.day - 1) % (withStretch.length || 1)];
+    if (!b.stretch && sl) { const i = (plan.day - 1 + (b.level === 'advanced' ? 1 : 0)) % sl.stretch.length; b = { ...b, stretch: Lx(sl.stretch[i]), stretchExtra: b.level === 'advanced' ? Lx(sl.stretch[(i + 1) % sl.stretch.length]) : undefined }; }
+    // two or more lessons in one block (e.g. week 8 English: E8.LIT + E8.CRAFT): interleave their questions so the
+    // practice and the rotating daily check draw from every lesson, not only the first one
+    pool = pool.concat(interleave(lists));
     if (!b.title) b = { ...b, title: curatedTitle(b) };
     if (!lessonsHtml) lessonsHtml = `<div class="card"><p class="mut">${L(['This lesson is not written yet. Use your /learn units and the stretch list, or ask your parent.', 'Cette leçon n\'est pas encore écrite.', 'Leson sa a poko ekri.'])}</p></div>`;
   } else if (b.core) {
