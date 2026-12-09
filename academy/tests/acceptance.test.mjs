@@ -971,3 +971,33 @@ test('22. typing math (owner, Dec 9 2026: "we are missing the pi symbol"): answe
   const app = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   for (const c of ['π', '√', '²', '×', '÷', '≤', '≥', '°']) assert.ok(app.includes(`'${c}'`), `symbol key ${c} exists for typed working`);
 });
+
+test('23. language units for Jake\'s weeks 6–9 (owner, Dec 9 2026: the whole year written in advance): French A1 and Spanish A2 have a full unit every week 2–9 — explanation in four languages, table, examples, 5 day focuses, 8 practice and 5 check questions with one right answer, stretch, listening text — and a Jake-like student gets them in his plan', async () => {
+  const { settingsFromAnswers } = await import('../js/engine/settings.js');
+  const L = cur.languages;
+  for (const [lg, track] of [['french', 'A1'], ['spanish', 'A2']]) for (let w = 2; w <= 9; w++) {
+    const u = L[lg][track].find((x) => x.week === w), at = `${lg} ${track} week ${w}`;
+    assert.ok(u, `${at} exists`);
+    for (const k of ['theme', 'grammar', 'listenText', 'speak', 'write', 'stretch']) assert.ok(typeof u[k] === 'string' && u[k].length >= 5, `${at}: ${k}`);
+    for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(u.teach[l]?.length > 100, `${at}: teach.${l}`);
+    assert.ok(u.table.length >= 3 && u.examples.length >= 5 && u.vocab.length >= 8, `${at}: table, examples, words`);
+    assert.equal(u.days.length, 5, `${at}: 5 day focuses`);
+    assert.ok(u.practice.length >= 8, `${at}: 8 practice items`); assert.equal(u.check.length, 5, `${at}: 5 check items`);
+    for (const it of [...u.practice, ...u.check]) assert.ok(Array.isArray(it[1]) && it[1].length >= 2 && new Set(it[1]).size === it[1].length && Number.isInteger(it[2]) && it[2] < it[1].length, `${at}: ${it[0]}`);
+    assert.ok(!/\b(draw|print|dessine|imprime|dibuja|imprime)\b/i.test(JSON.stringify(u)), `${at}: nothing to draw or print`);
+  }
+  // a Jake-like student (French A1, Spanish A2) gets the written unit — not the old /learn fallback — every week 6–9
+  const rec = { settings: settingsFromAnswers({ ...ANSWERS, grade: '8', country: 'US', homeLangs: ['en'], uiLang: 'en', learnLangs: ['fr', 'es'] }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() };
+  rec.settings.languages.spanish.confirmed = 'A1'; delete rec.settings.languages.french.confirmed;
+  for (let w = 6; w <= 9; w++) {
+    const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7)).toISOString().slice(0, 10), p = buildPlan(rec, cur, d);   // a Monday: French and Spanish both
+    assert.equal(p.week, w);
+    const fr = p.blocks.find((b) => b.subject === 'french'), es = p.blocks.find((b) => b.subject === 'spanish');
+    assert.equal(fr?.track, 'A1'); assert.equal(es?.track, 'A2');
+    assert.equal(fr.lesson.theme, L.french.A1.find((x) => x.week === w).theme, `week ${w} French unit`);
+    assert.equal(es.lesson.theme, L.spanish.A2.find((x) => x.week === w).theme, `week ${w} Spanish unit`);
+  }
+  // the options of a language question are shown in a seeded order, so the right answer is not always first
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /function normItem[\s\S]{0,600}seededOrder\(p\[1\]\.length, k\)/);
+});
