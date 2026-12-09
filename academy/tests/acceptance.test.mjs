@@ -738,10 +738,10 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
   }
 });
 
-test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV), world (W8.CIV), money (F8.4) and AI Studio (AI8.5), and week 8 math (M8.A5) and English (E8.LIT) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
+test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV), world (W8.CIV), money (F8.4) and AI Studio (AI8.5), and week 8 math (M8.A5), English (E8.LIT, E8.CRAFT) and science (S8.BIO) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
   const index = J('../content/lessons/index.json');
   // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES, science S8.WAV, world W8.CIV, money F8.4, AI Studio AI8.5)
-  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV', 'W8.CIV', 'F8.4', 'AI8.5', 'M8.A5', 'E8.LIT']) {
+  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV', 'W8.CIV', 'F8.4', 'AI8.5', 'M8.A5', 'E8.LIT', 'E8.CRAFT', 'S8.BIO']) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
     for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length, `${id} has ${l}`);
@@ -791,6 +791,23 @@ test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a w
   assert.match(nov.task.en, /No outside websites/); assert.ok(!/https?:|www\./i.test(JSON.stringify(nov)));
   const e8 = buildPlan(sampleRecord(), cur, '2027-02-24').blocks.find((x) => x.subject === 'english');
   assert.ok(e8?.curated && e8.skills8.includes('E8.LIT'), 'week 8 English is taught from its curated lesson');
+  // week 8 English, second lesson: the writer's craft (E8.CRAFT) — word choice, devices, sentences, structure, writing about effect
+  const craft = J('../content/lessons/E8.CRAFT.json');
+  for (const w of [/word choice/i, /figurative language/i, /sentences and punctuation/i, /structure of a whole text/i, /writing about effect/i]) assert.ok(craft.days.some((d) => w.test(d.focus.en)), `E8.CRAFT day focus ${w}`);
+  assert.ok(craft.days.every((d) => d.world?.es) && craft.practice.length >= 15);
+  for (const l of ['fr', 'ht', 'es']) assert.ok(craft.task[l]?.length > craft.task.en.length * 0.7, `E8.CRAFT task in ${l}`);
+  assert.match(craft.task.en, /No outside websites/); assert.ok(!/https?:|www\./i.test(JSON.stringify(craft)));
+  assert.deepEqual(e8.skills8, ['E8.LIT', 'E8.CRAFT'], 'week 8 English teaches both of its lessons');
+  // week 8 science: the human body — systems, health, disease and immunity (S8.BIO); the experiment (pulse and exercise) is its task
+  assert.deepEqual(cur.outline.find((o) => o.week === 8).science, ['S8.BIO']);
+  const bio = J('../content/lessons/S8.BIO.json');
+  for (const w of [/organisation/i, /circulation and breathing/i, /homeostasis/i, /pathogens/i, /immunity/i]) assert.ok(bio.days.some((d) => w.test(d.focus.en)), `S8.BIO day focus ${w}`);
+  assert.ok(bio.days.every((d) => d.world?.es) && bio.practice.length >= 15);
+  assert.match(bio.task.en, /Independent variable/); assert.match(bio.task.en, /Dependent variable/); assert.match(bio.task.en, /Control variables/); assert.match(bio.task.en, /Safety/);
+  for (const l of ['fr', 'ht', 'es']) assert.ok(bio.task[l]?.length > bio.task.en.length * 0.7, `S8.BIO task in ${l}`);
+  assert.ok(!/AVERAGE|[D-Z]\d+:/.test(bio.task.en), 'the sheet task uses only what the built-in sheet can do (columns A–C, SUM)');
+  const s8 = buildPlan(sampleRecord(), cur, '2027-02-24').blocks.find((x) => x.subject === 'science');
+  assert.ok(s8?.curated, 'week 8 science is taught from its curated lesson'); assert.deepEqual(s8.skills8, ['S8.BIO']);
   // the week-7 money lesson (bookkeeping: ledger and P&L) is taught on the week's money days, with its tasks in every language
   assert.deepEqual(cur.outline.find((o) => o.week === 7).finance, ['F8.4']);
   const bk = J('../content/lessons/F8.4.json');
