@@ -794,3 +794,41 @@ test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a w
   const stu = buildPlan(sampleRecord(), cur, '2027-02-17').blocks.find((x) => x.subject === 'studio');
   assert.ok(stu?.curated, 'week 7 AI Studio is taught from its curated lesson'); assert.deepEqual(stu.skills8, ['AI8.5']);
 });
+
+test('21. never an empty day (owner, Dec 9 2026): a block with no lesson gets a substitute — a curated lesson picked from the student\'s results (weakest first, never above the grade or more than 2 below) and a typed substitute challenge in all four languages', async () => {
+  const { pickSubstitute, challengeText } = await import('../js/engine/substitute.js');
+  const { buildPlan } = await import('../js/engine/adapt.js');
+  const { settingsFromAnswers } = await import('../js/engine/settings.js');
+  const { newAdaptState } = await import('../js/engine/adapt.js');
+  const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json'), cur = { weeks: J('../content/curriculum/weeks.json').weeks, outline: J('../content/curriculum/weeks.json').outline, week1: J('../content/curriculum/weeks.json').week1 || [], languages: {} };
+  const mk = (ans, more = {}) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState(), ...more });
+  // weakest first: a grade-4 math lesson with a 40% check beats one at 80% and one not started
+  const ana = mk({ grade: '4', ageRange: '9', country: 'US', homeLangs: ['en'], uiLang: 'en' });
+  ana.mastery['M4.NF1'] = { evidence: [{ date: '2026-12-01', pct: 80, items: ['a'] }] };
+  ana.mastery['M4.OA2'] = { evidence: [{ date: '2026-12-02', pct: 40, items: ['b'] }] };
+  let s = pickSubstitute(ana, K, lessons, 'math', 4, 1);
+  assert.equal(s.lesson, 'M4.OA2'); assert.equal(s.reason, 'weak');
+  // never above the grade, never more than 2 below
+  for (const [subj, g] of [['math', 4], ['english', 4], ['english', 3], ['math', 8], ['english', 8], ['science', 8], ['world', 8]]) {
+    s = pickSubstitute(mk({}), K, lessons, subj, g, 2);
+    assert.ok(s, `${subj} grade ${g} has a substitute lesson`);
+    assert.ok(s.grade <= g && s.grade >= g - 2, `${subj} grade ${g}: substitute at grade ${s.grade}`);
+  }
+  assert.equal(pickSubstitute(mk({}), K, lessons, 'science', 4, 1), null, 'no 8th-grade science for a 4th grader: challenge only');
+  assert.ok(pickSubstitute(mk({}), K, lessons, 'lengua', 4, 1).lesson.endsWith('-es'), 'Spanish language arts substitutes with a Spanish lesson');
+  // the challenge exists in every language for every subject
+  for (const subj of ['math', 'english', 'lengua', 'science', 'world', 'studio', 'finance']) for (const li of [0, 1, 2, 3]) assert.ok(challengeText(subj, 'X', li).includes('X'), `${subj} challenge in language ${li}`);
+  // every core block of an 8th grader for 20 weeks and of a 4th grader for 10 weeks has a lesson or a substitute lesson or the challenge
+  const jake = mk({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en' }), ctx = { k12: K, lessons };
+  let subs = 0;
+  for (const [who, weeks] of [[jake, 20], [ana, 10]]) for (let w = 2; w <= weeks; w++) {
+    const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7 + 1)).toISOString().slice(0, 10), p = buildPlan(who, cur, d, ctx);
+    for (const b of p.blocks || []) {
+      if (['french', 'spanish', 'movement'].includes(b.subject)) continue;
+      const W = p.week && cur.weeks.find((x) => x.week === p.week)?.[b.subject === 'studio' ? 'ai' : b.subject];
+      const empty = (b.k12 && !b.curated) || (!b.curated && !b.core?.length && !W);
+      if (empty) { subs++; assert.ok(challengeText(b.subject, 'skill', 0), `week ${w} ${b.subject}: substitute challenge`); }
+    }
+  }
+  assert.ok(subs > 0, 'weeks past the written course do reach the substitute');
+});
