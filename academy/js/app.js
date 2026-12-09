@@ -9,6 +9,7 @@ import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } 
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
+import { pickSubstitute, challengeText } from './engine/substitute.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
@@ -793,7 +794,23 @@ async function block(subject) {
   res.startedAt ||= new Date().toISOString(); await save(); watchFocus('block:' + subject);
   const W = S.C.cur.weeks.find((w) => w.week === plan.week);
   const src = W?.[subject === 'studio' ? 'ai' : subject];
-  let pool = [], lessonsHtml = '';
+  let pool = [], lessonsHtml = '', subHtml = '';
+  // Never an empty day (owner, Dec 9 2026): a block with no lesson yet gets a substitute — a curated lesson picked
+  // from the student's own results (engine/substitute.js) and a typed substitute challenge on the missing skill.
+  const noLesson = (b.k12 && !b.curated) || (!['french', 'spanish', 'movement'].includes(subject) && !b.curated && !b.core?.length && !src);
+  if (noLesson) {
+    const K = await k12().catch(() => null), miss = b.k12?.skill ? K?.skills?.[b.k12.skill] : null;
+    const sub = pickSubstitute(S.rec, K, S.C.lessons, subject, b.k12?.grade ?? programGrade(S.rec), plan.day);
+    const name = miss ? k12Name(miss) : sub ? Lx(S.C.lessons.skills[sub.lesson]?.title) : (b.title || subjName(subject)), li = Math.max(0, ['en', 'fr', 'ht', 'es'].indexOf(lang()));
+    const why = sub && { weak: L(['your lowest recent check in this subject', 'ton contrôle le plus faible dans cette matière', 'tès ki pi fèb ou nan matyè sa a', 'tu prueba más baja en esta materia']), new: L(['a lesson at your level you have not done yet', 'une leçon de ton niveau pas encore faite', 'yon leson nan nivo w ou poko fè', 'una lección de tu nivel que aún no has hecho']), review: L(['a review of a skill you mastered', 'une révision d\'une compétence maîtrisée', 'yon revizyon sou yon konpetans ou metrize', 'un repaso de una habilidad que ya dominas']) }[sub.reason];
+    const prev = (S.rec.work || []).find((w) => w.id === `sub-${today()}-${subject}`)?.text || '';
+    subHtml = `<div class="card c"><h3>🧩 ${L(['Substitute challenge', 'Défi de remplacement', 'Defi ranplasman', 'Desafío de reemplazo'])}</h3>
+      <p class="small mut">${miss ? `${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)} · <b>${esc(name)}</b> — ` : ''}${L(['the lesson for this is still being written and checked. Today you get a substitute so your day is never empty.', 'la leçon est encore en cours d\'écriture et de vérification. Aujourd\'hui tu as un remplacement pour que ta journée ne soit jamais vide.', 'leson an poko fin ekri ak verifye. Jodi a ou gen yon ranplasman pou jounen w pa janm vid.', 'la lección todavía se está escribiendo y revisando. Hoy tienes un reemplazo para que tu día nunca quede vacío.'])}</p>
+      ${sub ? `<p>📘 ${L(['Review lesson below, chosen from', 'Leçon de révision ci-dessous, choisie d\'après', 'Leson revizyon anba a, chwazi dapre', 'Lección de repaso abajo, elegida según'])} ${esc(why)}.</p>` : ''}
+      <p>✍️ ${esc(challengeText(subject, name, li))}</p>
+      <label for="subch" class="small">${L(['Your answer (your parent will read it)', 'Ta réponse (ton parent la lira)', 'Repons ou (paran ou ap li l)', 'Tu respuesta (tu padre o tu madre la leerá)'])}</label>${txtBox(`<textarea id="subch">${esc(prev)}</textarea>`)}<button class="btn" id="subsave">${t('save')}</button></div>`;
+    if (sub) b = { ...b, curated: true, skills8: [sub.lesson], substitute: { ...sub, missing: b.k12?.skill || null, name } };
+  }
   if (subject === 'french' || subject === 'spanish') {
     const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === plan.week);
     if (Ls) {
@@ -814,7 +831,7 @@ async function block(subject) {
     // a K–12 skill whose curated lesson is not written yet: name it, never invent a lesson
     const K = await k12().catch(() => null), sk = K?.skills?.[b.k12.skill];
     if (sk) b = { ...b, title: k12Name(sk) };
-    lessonsHtml = `<div class="card"><p>🎓 ${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)}${sk ? ` · <b>${esc(k12Name(sk))}</b>` : ''}</p><p class="mut">${L(['The lesson for this skill is being written and checked. Until it is ready, work on it with your parent, then press Finish.', 'La leçon de cette compétence est en cours d\'écriture et de vérification. En attendant, travaille-la avec ton parent, puis appuie sur Terminer.', 'Leson pou konpetans sa a ap ekri e verifye. Pandan l poko pare, travay li ak paran ou, apre sa peze Fini.', 'La lección de esta habilidad se está escribiendo y revisando. Mientras tanto, trabájala con tu padre o tu madre y luego pulsa Terminar.'])}</p></div>`;
+    if (!subHtml) lessonsHtml = `<div class="card"><p>🎓 ${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)}${sk ? ` · <b>${esc(k12Name(sk))}</b>` : ''}</p><p class="mut">${L(['The lesson for this skill is being written and checked. Until it is ready, work on it with your parent, then press Finish.', 'La leçon de cette compétence est en cours d\'écriture et de vérification. En attendant, travaille-la avec ton parent, puis appuie sur Terminer.', 'Leson pou konpetans sa a ap ekri e verifye. Pandan l poko pare, travay li ak paran ou, apre sa peze Fini.', 'La lección de esta habilidad se está escribiendo y revisando. Mientras tanto, trabájala con tu padre o tu madre y luego pulsa Terminar.'])}</p></div>`;
   } else if (b.curated && b.skills8?.length) {
     for (const id of b.skills8) {
       const les = await curated(id); if (!les) continue;
@@ -845,7 +862,7 @@ async function block(subject) {
     ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
     ${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.'])}</p>${warm.map((it) => itemHtml(it, 'p')).join('')}</div>` : ''}
-    ${watchNotice()}${lessonsHtml}${aiLessonSlot(b)}`;
+    ${watchNotice()}${subHtml}${lessonsHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
   if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
@@ -859,10 +876,11 @@ async function block(subject) {
     res.check = Math.round((right / check.length) * 100); res.items = check.map((x) => x.id); res.endedAt = new Date().toISOString();
     try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {}
     addGrade(S.rec, { date: today(), subject: gradeSubject(subject), category: plan.day === 5 ? 'test' : 'daily', title: `${plan.day === 5 ? 'Friday review' : 'Mastery check'} W${plan.week}D${plan.day}: ${res.topic}`, score: right, max: check.length, source: { kind: 'check', ref: { date: today(), subject } } });
-    for (const sk of b.k12?.skill ? [evidenceKey(subject, b.k12.skill)] : b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`, check.map((x) => x.id));
+    for (const sk of b.substitute ? [b.substitute.skill] : b.k12?.skill ? [evidenceKey(subject, b.k12.skill)] : b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`, check.map((x) => x.id));
     await save(); block(subject);
   };
   if ($('#fin')) $('#fin').onclick = async () => { res.endedAt = new Date().toISOString(); try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {} await save(); go('#/student'); };
+  if ($('#subsave')) $('#subsave').onclick = async () => { const tx = $('#subch').value; if (!tx.trim()) return; upsertWork({ id: `sub-${today()}-${subject}`, kind: 'substitute challenge', category: 'daily', subject: gradeSubject(subject), title: b.substitute?.name || b.title || subject, text: tx, date: today() }); await save(); $('#subsave').textContent = '✓'; };
   if ($('#labsave')) $('#labsave').onclick = async () => { upsertWork({ id: `lab-${today()}-${subject}`, kind: 'lab report', category: 'project', subject: gradeSubject(subject), title: b.experiment.title, text: $('#lab').value, date: today() }); await save(); $('#labsave').textContent = '✓'; };
   if ($('#aigo')) $('#aigo').onclick = () => aiLesson(b);
 }
