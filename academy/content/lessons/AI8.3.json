@@ -1,0 +1,892 @@
+{
+ "skill": "AI8.3",
+ "subject": "ai",
+ "v": 1,
+ "title": {
+  "en": "Using AI as an assistant with human creativity: prompt, check, create and say so",
+  "fr": "Utiliser l'IA comme assistant au service de la créativité humaine : demander, vérifier, créer et le dire",
+  "ht": "Sèvi ak IA kòm asistan pou kreyativite moun: mande, verifye, kreye epi di sa",
+  "es": "Usar la IA como asistente de la creatividad humana: pedir, comprobar, crear y decirlo"
+ },
+ "goals": {
+  "en": [
+   "Say which parts of a task an AI may help with and which stay yours",
+   "Write clear prompts with role, goal, context, constraints and format",
+   "Check every AI answer: facts in trusted sources, math by recalculating, bias and missing voices",
+   "Keep your own voice and say honestly how AI helped, with an AI log"
+  ],
+  "fr": [
+   "Dire quelles parties d'une tâche une IA peut aider à faire et lesquelles restent à toi",
+   "Écrire des requêtes claires avec rôle, but, contexte, contraintes et format",
+   "Vérifier chaque réponse d'une IA : les faits dans des sources fiables, les calculs en les refaisant, les biais et les voix absentes",
+   "Garder ta propre voix et dire honnêtement comment l'IA a aidé, avec un journal IA"
+  ],
+  "ht": [
+   "Di ki pati nan yon travay yon IA ka ede fè ak ki pati ki rete pou ou",
+   "Ekri kòmand (prompt) klè ak wòl, objektif, kontèks, kondisyon ak fòma",
+   "Verifye chak repons yon IA: fè yo nan sous serye, kalkil yo lè ou refè yo, patipri ak vwa ki manke",
+   "Kenbe pwòp vwa ou epi di onètman kijan IA te ede, ak yon kaye IA"
+  ],
+  "es": [
+   "Decir en qué partes de una tarea puede ayudar una IA y cuáles siguen siendo tuyas",
+   "Escribir instrucciones (prompts) claras con rol, objetivo, contexto, restricciones y formato",
+   "Comprobar cada respuesta de una IA: los datos en fuentes fiables, las cuentas rehaciéndolas, los sesgos y las voces que faltan",
+   "Mantener tu propia voz y decir con honestidad cómo ayudó la IA, con un registro de IA"
+  ]
+ },
+ "explain": {
+  "en": [
+   "An AI assistant — a chatbot, or a tool that makes pictures or voices — predicts likely words or pixels from patterns in a huge amount of training data (you met this in the first AI Studio lessons). It is fast at lists, drafts, explanations and feedback. But it has no experiences, no memory of your life, no taste of its own and no responsibility for what you publish. So work in a human–AI loop: YOU decide the purpose → the AI suggests → YOU judge each suggestion (check it, choose, change or reject it) → YOU decide what goes in, and you are responsible for it. Your creativity is what only you bring: what you have seen and lived, what you notice, what you care about, and the choices you make.",
+   "When does AI help? Good uses: brainstorming many options so you can pick and mix, explaining a hard idea in other words, quizzing you on a lesson, pointing out sentences that are hard to follow, suggesting a plan or structure you then change. Bad uses: doing the thinking a task is meant to train, any test (never), facts you will not check, personal choices, and anything that needs private information. Rule of thumb: if the point of the task is that YOU learn the skill, the AI may coach you — ask questions, give hints, point at problems — but not do it for you.",
+   "A good prompt has five parts. Role: who the AI should act as ('Act as a patient writing coach'). Goal: what you want ('help me make my opening clearer'). Context: what it needs to know ('I am in 8th grade; here is my 120-word paragraph'). Constraints: the limits ('do not rewrite it for me; use simple words; no more than 5 points'). Format: how the answer should look ('a numbered list'). Then iterate: read the answer, and ask a follow-up ('explain point 2 with an example'). Never put your full name, address, school, photos of people or passwords in a prompt.",
+   "Check everything. An AI can 'hallucinate': give a made-up fact, quote, date or source, or a wrong calculation, in a calm and confident tone. It can also be out of date, or one-sided because its training data carried people's biases or left some groups out. How to check: redo every calculation yourself; look up every fact in a trusted source — a book at home or from the library, the Academy's lessons, or a parent; ask 'where does this come from?' and treat a source you cannot find as false; and ask whose voice is missing. A confident tone proves nothing.",
+   "Keep your own voice. Work human first: write your own ideas or first draft before you ask an AI anything, and keep that draft. Take only the suggestions that fit what YOU want to say, and put them in your own words and style. Compare the final version with your first draft: it should still sound like you, with your details and images. Work made by an AI on its own is not yours to claim — in the United States, the Copyright Office protects only what a human author created. What a human writes, chooses and arranges can still be theirs.",
+   "Say so — the AI Studio rules. Every AI-assisted piece is labelled as AI-assisted, in a short honest note ('I wrote this myself; an AI asked me questions and pointed out two unclear sentences'). Keep an AI log: the date, the tool, your prompt, what it gave, and what you kept, changed or rejected and why. Never use AI in a test. No deepfakes and no voice clones of real people — ever. Your parent approves every piece before anyone else sees it. The Academy does not open any AI website for you: you use an AI assistant only when your parent already uses one and chooses to sit with you, with no new accounts."
+  ],
+  "fr": [
+   "Un assistant IA — un chatbot, ou un outil qui fabrique des images ou des voix — prédit les mots ou les pixels les plus probables à partir de régularités trouvées dans une énorme quantité de données d'entraînement (tu l'as vu dans les premières leçons du Studio IA). Il est rapide pour les listes, les brouillons, les explications et les remarques. Mais il n'a pas d'expériences, aucun souvenir de ta vie, pas de goût à lui et aucune responsabilité pour ce que tu publies. Travaille donc en boucle humain–IA : TOI tu décides du but → l'IA propose → TOI tu juges chaque proposition (tu la vérifies, tu choisis, tu modifies ou tu refuses) → TOI tu décides ce qui entre dans ton travail, et c'est toi qui en es responsable. Ta créativité, c'est ce que toi seul apportes : ce que tu as vu et vécu, ce que tu remarques, ce qui compte pour toi, et les choix que tu fais.",
+   "Quand l'IA aide-t-elle ? Bons usages : trouver beaucoup d'idées pour en choisir et en mélanger, réexpliquer une idée difficile avec d'autres mots, t'interroger sur une leçon, montrer les phrases difficiles à suivre, proposer un plan ou une structure que tu modifies ensuite. Mauvais usages : faire la réflexion que la tâche doit t'apprendre, n'importe quel test (jamais), des faits que tu ne vérifieras pas, des choix personnels, et tout ce qui demande des informations privées. Règle simple : si le but de la tâche est que TOI tu apprennes la compétence, l'IA peut t'entraîner — poser des questions, donner des indices, montrer les problèmes — mais pas la faire à ta place.",
+   "Une bonne requête (prompt) a cinq parties. Rôle : qui l'IA doit jouer (« Joue le rôle d'un coach d'écriture patient »). But : ce que tu veux (« aide-moi à rendre mon début plus clair »). Contexte : ce qu'elle doit savoir (« je suis en 8e année ; voici mon paragraphe de 120 mots »). Contraintes : les limites (« ne le réécris pas à ma place ; mots simples ; 5 points au maximum »). Format : la forme de la réponse (« une liste numérotée »). Puis améliore par étapes : lis la réponse et pose une question de suite (« explique le point 2 avec un exemple »). Ne mets jamais ton nom complet, ton adresse, ton école, des photos de personnes ou des mots de passe dans une requête.",
+   "Vérifie tout. Une IA peut « halluciner » : donner un fait, une citation, une date ou une source inventés, ou un calcul faux, sur un ton calme et sûr de lui. Elle peut aussi être dépassée, ou partiale parce que ses données d'entraînement portaient les préjugés de certaines personnes ou laissaient de côté certains groupes. Comment vérifier : refais toi-même chaque calcul ; cherche chaque fait dans une source fiable — un livre de la maison ou de la bibliothèque, les leçons de l'Académie, ou un parent ; demande « d'où ça vient ? » et considère comme fausse une source que tu ne trouves pas ; et demande-toi quelle voix manque. Un ton assuré ne prouve rien.",
+   "Garde ta propre voix. Travaille d'abord en humain : écris tes idées ou ton premier brouillon avant de demander quoi que ce soit à une IA, et garde ce brouillon. Ne prends que les propositions qui vont avec ce que TOI tu veux dire, et mets-les dans tes mots et ton style. Compare la version finale avec ton premier brouillon : elle doit encore te ressembler, avec tes détails et tes images. Un travail fait par une IA toute seule n'est pas à toi — aux États-Unis, le Bureau du droit d'auteur (Copyright Office) ne protège que ce qu'un auteur humain a créé. Ce qu'un humain écrit, choisit et arrange peut rester à lui.",
+   "Dis-le — les règles du Studio IA. Chaque travail fait avec l'aide d'une IA porte une mention « fait avec l'aide d'une IA », dans une courte note honnête (« J'ai écrit ce texte moi-même ; une IA m'a posé des questions et m'a montré deux phrases peu claires »). Tiens un journal IA : la date, l'outil, ta requête, ce qu'il a donné, et ce que tu as gardé, modifié ou refusé, et pourquoi. N'utilise jamais d'IA pendant un test. Pas de deepfakes et pas de clones de voix de vraies personnes — jamais. Ton parent approuve chaque travail avant que quelqu'un d'autre le voie. L'Académie n'ouvre aucun site d'IA pour toi : tu utilises un assistant IA seulement si ton parent en utilise déjà un et choisit de s'asseoir avec toi, sans nouveau compte."
+  ],
+  "ht": [
+   "Yon asistan IA — yon chatbot (pwogram ki pale ak ou), oswa yon zouti ki fè imaj oswa vwa — devine mo oswa piksèl ki gen plis chans vini, dapre modèl li jwenn nan yon gwo kantite done li te aprann (ou te wè sa nan premye leson Estidyo IA yo). Li rapid pou fè lis, bouyon, eksplikasyon ak remak. Men li pa viv anyen, li pa sonje lavi ou, li pa gen gou pa l epi li pa responsab sa ou pibliye. Kidonk travay nan yon wonn moun–IA: SE OU ki deside poukisa → IA a pwopoze → SE OU ki jije chak pwopozisyon (ou verifye l, ou chwazi, ou chanje l oswa ou refize l) → SE OU ki deside sa ki antre nan travay ou, epi se ou ki responsab li. Kreyativite ou se sa se ou sèl ki ka pote: sa ou te wè ak sa ou te viv, sa ou remake, sa ki enpòtan pou ou, ak chwa ou fè.",
+   "Kilè IA ede? Bon fason pou sèvi ak li: jwenn anpil lide pou ou chwazi epi melanje, re-eksplike yon lide difisil ak lòt mo, poze ou kesyon sou yon leson, montre fraz ki difisil pou swiv, pwopoze yon plan oswa yon estrikti ou chanje apre. Move fason: fè refleksyon travay la te dwe aprann ou fè a, nenpòt egzamen (janm), fè ou p ap verifye, chwa pèsonèl, ak nenpòt bagay ki mande enfòmasyon prive. Règ senp: si objektif travay la se pou SE OU ki aprann konpetans lan, IA a ka antrene w — poze kesyon, bay endis, montre pwoblèm — men li pa ka fè l pou ou.",
+   "Yon bon kòmand (prompt) gen senk pati. Wòl: ki moun IA a dwe jwe (« Fè tankou yon antrenè ekriti ki gen pasyans »). Objektif: sa ou vle (« ede m fè kòmansman m nan pi klè »). Kontèks: sa li bezwen konnen (« mwen nan 8yèm ane; men paragraf 120 mo mwen an »). Kondisyon: limit yo (« pa reekri l pou mwen; sèvi ak mo senp; pa plis pase 5 pwen »). Fòma: kijan repons lan dwe parèt (« yon lis ak nimewo »). Apre sa amelyore l etap pa etap: li repons lan epi poze yon lòt kesyon (« eksplike pwen 2 a ak yon egzanp »). Pa janm mete non konplè ou, adrès ou, lekòl ou, foto moun oswa modpas nan yon kòmand.",
+   "Verifye tout bagay. Yon IA ka « wè sa k pa egziste » (fè alisinasyon): bay yon fè, yon sitasyon, yon dat oswa yon sous li envante, oswa yon kalkil ki fo, ak yon ton kal ki sèten. Li ka gen enfòmasyon ki pa ajou ankò tou, oswa li ka gen patipri paske done li te aprann yo te pote prejije kèk moun oswa yo te kite kèk gwoup sou kote. Kijan pou verifye: refè chak kalkil ou menm; chèche chak fè nan yon sous serye — yon liv lakay ou oswa nan bibliyotèk, leson Akademi an, oswa yon paran; mande « kote sa soti? » epi konsidere yon sous ou pa ka jwenn kòm fo; epi mande ki vwa ki manke. Yon ton ki sèten pa pwouve anyen.",
+   "Kenbe pwòp vwa ou. Travay tankou moun anvan: ekri lide ou oswa premye bouyon ou anvan ou mande yon IA anyen, epi kenbe bouyon sa a. Pran sèlman pwopozisyon ki mache ak sa SE OU ki vle di, epi mete yo nan pwòp mo ou ak pwòp stil ou. Konpare dènye vèsyon an ak premye bouyon ou: li dwe toujou sonnen tankou ou, ak detay ou ak imaj ou. Yon travay yon IA fè pou kont li pa pou ou — Ozetazini, Biwo dwa otè a (Copyright Office) pwoteje sèlman sa yon otè moun kreye. Sa yon moun ekri, chwazi epi ranje ka rete pou li.",
+   "Di sa — règ Estidyo IA a. Chak travay ki fèt ak èd yon IA gen yon nòt ki di « fèt ak èd IA », nan yon ti nòt onèt (« Se mwen menm ki ekri sa; yon IA te poze m kesyon epi li te montre m de fraz ki pa t klè »). Kenbe yon kaye IA: dat la, zouti a, kòmand ou, sa li te bay, ak sa ou te kenbe, chanje oswa refize, ak poukisa. Pa janm sèvi ak IA nan yon egzamen. Pa gen deepfake (fo videyo) epi pa kopye vwa moun ki egziste — janm. Paran ou apwouve chak travay anvan lòt moun wè l. Akademi an pa louvri okenn sit IA pou ou: ou sèvi ak yon asistan IA sèlman si paran ou deja sèvi ak youn epi li chwazi chita avè w, san nouvo kont."
+  ],
+  "es": [
+   "Un asistente de IA —un chatbot, o una herramienta que hace imágenes o voces— predice las palabras o los píxeles más probables a partir de patrones en una cantidad enorme de datos de entrenamiento (lo viste en las primeras lecciones del Estudio IA). Es rápido para hacer listas, borradores, explicaciones y comentarios. Pero no tiene experiencias, ni recuerdos de tu vida, ni gusto propio, ni responsabilidad por lo que publicas. Así que trabaja en un ciclo humano–IA: TÚ decides el propósito → la IA sugiere → TÚ juzgas cada sugerencia (la compruebas, eliges, cambias o rechazas) → TÚ decides qué entra en tu trabajo, y tú eres responsable de ello. Tu creatividad es lo que solo tú aportas: lo que has visto y vivido, lo que notas, lo que te importa y las decisiones que tomas.",
+   "¿Cuándo ayuda la IA? Buenos usos: lluvia de muchas ideas para elegir y mezclar, volver a explicar una idea difícil con otras palabras, hacerte preguntas sobre una lección, señalar oraciones difíciles de seguir, sugerir un plan o una estructura que luego cambias. Malos usos: hacer el razonamiento que la tarea debe enseñarte, cualquier prueba (nunca), datos que no vas a comprobar, decisiones personales y todo lo que necesite información privada. Regla práctica: si el objetivo de la tarea es que TÚ aprendas la habilidad, la IA puede entrenarte —hacer preguntas, dar pistas, señalar problemas— pero no hacerla por ti.",
+   "Una buena instrucción (prompt) tiene cinco partes. Rol: quién debe ser la IA («Actúa como un entrenador de escritura paciente»). Objetivo: lo que quieres («ayúdame a que mi comienzo sea más claro»). Contexto: lo que necesita saber («estoy en 8.º grado; aquí está mi párrafo de 120 palabras»). Restricciones: los límites («no lo reescribas por mí; usa palabras sencillas; no más de 5 puntos»). Formato: cómo debe verse la respuesta («una lista numerada»). Luego mejora paso a paso: lee la respuesta y haz una pregunta más («explica el punto 2 con un ejemplo»). Nunca pongas tu nombre completo, tu dirección, tu escuela, fotos de personas ni contraseñas en una instrucción.",
+   "Compruébalo todo. Una IA puede «alucinar»: dar un dato, una cita, una fecha o una fuente inventados, o una cuenta equivocada, con un tono tranquilo y seguro. También puede estar desactualizada, o ser parcial porque sus datos de entrenamiento traían los prejuicios de algunas personas o dejaban fuera a algunos grupos. Cómo comprobar: rehaz tú cada cálculo; busca cada dato en una fuente fiable —un libro de casa o de la biblioteca, las lecciones de la Academia, o tu padre o tu madre—; pregunta «¿de dónde sale esto?» y trata como falsa una fuente que no puedas encontrar; y pregúntate qué voz falta. Un tono seguro no prueba nada.",
+   "Mantén tu propia voz. Trabaja primero como humano: escribe tus ideas o tu primer borrador antes de pedirle nada a una IA, y guarda ese borrador. Toma solo las sugerencias que encajan con lo que TÚ quieres decir, y ponlas con tus palabras y tu estilo. Compara la versión final con tu primer borrador: todavía debe sonar como tú, con tus detalles e imágenes. Un trabajo hecho por una IA sola no es tuyo — en Estados Unidos, la Oficina de Derechos de Autor (Copyright Office) protege solo lo que crea un autor humano. Lo que una persona escribe, elige y ordena sí puede ser suyo.",
+   "Dilo — las reglas del Estudio IA. Todo trabajo hecho con ayuda de una IA lleva la etiqueta «hecho con ayuda de IA», en una nota breve y honesta («Lo escribí yo; una IA me hizo preguntas y me señaló dos oraciones poco claras»). Lleva un registro de IA: la fecha, la herramienta, tu instrucción, lo que dio y lo que guardaste, cambiaste o rechazaste, y por qué. Nunca uses IA en una prueba. Nada de deepfakes ni clones de voz de personas reales, nunca. Tu padre o tu madre aprueba cada trabajo antes de que otra persona lo vea. La Academia no abre ningún sitio de IA por ti: usas un asistente de IA solo si tu padre o tu madre ya usa uno y decide sentarse contigo, sin cuentas nuevas."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Your prompt is 'help with my essay'. Your week-9 essay asks whether your town should plant more trees. Rewrite the prompt with the five parts of the recipe so that the AI coaches you instead of writing the essay for you.",
+    "fr": "Ta requête est « aide-moi pour ma rédaction ». Ta rédaction de la semaine 9 demande si ta ville devrait planter plus d'arbres. Réécris la requête avec les cinq parties de la recette pour que l'IA t'entraîne au lieu d'écrire la rédaction à ta place.",
+    "ht": "Kòmand ou se « ede m ak redaksyon m nan ». Redaksyon semèn 9 ou a mande si vil ou ta dwe plante plis pyebwa. Reekri kòmand lan ak senk pati resèt la pou IA a antrene w olye li ekri redaksyon an pou ou.",
+    "es": "Tu instrucción es «ayúdame con mi ensayo». Tu ensayo de la semana 9 pregunta si tu pueblo debería plantar más árboles. Reescribe la instrucción con las cinco partes de la receta para que la IA te entrene en lugar de escribir el ensayo por ti."
+   },
+   "steps": {
+    "en": [
+     "Role: 'Act as a patient writing coach for an 8th-grade student.'",
+     "Goal: 'Help me make my claim stronger and find the weakest reason.'",
+     "Context: 'My essay argues that our town should plant more trees. Here are my claim and my three reasons: …' (no name, no school, no street).",
+     "Constraints: 'Do not write any sentences of my essay. Ask me questions instead. Use simple words.'",
+     "Format: 'Give me 3 questions about my weakest reason, as a numbered list, and one counterclaim I should answer.'",
+     "Then you answer the questions yourself, and you write the essay yourself. The AI helped you think; it did not think for you."
+    ],
+    "fr": [
+     "Rôle : « Joue le rôle d'un coach d'écriture patient pour un élève de 8e année. »",
+     "But : « Aide-moi à rendre ma thèse plus forte et à trouver ma raison la plus faible. »",
+     "Contexte : « Ma rédaction défend l'idée que notre ville devrait planter plus d'arbres. Voici ma thèse et mes trois raisons : … » (pas de nom, pas d'école, pas de rue).",
+     "Contraintes : « N'écris aucune phrase de ma rédaction. Pose-moi plutôt des questions. Utilise des mots simples. »",
+     "Format : « Donne-moi 3 questions sur ma raison la plus faible, en liste numérotée, et une contre-thèse à laquelle je devrais répondre. »",
+     "Ensuite, tu réponds toi-même aux questions et tu écris toi-même la rédaction. L'IA t'a aidé à réfléchir ; elle n'a pas réfléchi à ta place."
+    ],
+    "ht": [
+     "Wòl: « Fè tankou yon antrenè ekriti ki gen pasyans pou yon elèv 8yèm ane. »",
+     "Objektif: « Ede m fè tèz mwen an pi fò epi jwenn rezon ki pi fèb la. »",
+     "Kontèks: « Redaksyon m nan defann lide vil nou an ta dwe plante plis pyebwa. Men tèz mwen ak twa rezon mwen yo: … » (pa gen non, pa gen lekòl, pa gen lari).",
+     "Kondisyon: « Pa ekri okenn fraz nan redaksyon m nan. Poze m kesyon pito. Sèvi ak mo senp. »",
+     "Fòma: « Ban m 3 kesyon sou rezon ki pi fèb mwen an, nan yon lis ak nimewo, ak yon kont-agiman mwen ta dwe reponn. »",
+     "Apre sa, se ou menm ki reponn kesyon yo epi se ou menm ki ekri redaksyon an. IA a te ede w reflechi; li pa t reflechi pou ou."
+    ],
+    "es": [
+     "Rol: «Actúa como un entrenador de escritura paciente para un estudiante de 8.º grado.»",
+     "Objetivo: «Ayúdame a que mi tesis sea más fuerte y a encontrar mi razón más débil.»",
+     "Contexto: «Mi ensayo defiende que nuestro pueblo debería plantar más árboles. Aquí están mi tesis y mis tres razones: …» (sin nombre, sin escuela, sin calle).",
+     "Restricciones: «No escribas ninguna oración de mi ensayo. En su lugar, hazme preguntas. Usa palabras sencillas.»",
+     "Formato: «Dame 3 preguntas sobre mi razón más débil, en una lista numerada, y un contraargumento al que debería responder.»",
+     "Después, respondes tú las preguntas y escribes tú el ensayo. La IA te ayudó a pensar; no pensó por ti."
+    ]
+   },
+   "answer": {
+    "en": "Role + goal + context + constraints + format: the AI asks and points; you think and write.",
+    "fr": "Rôle + but + contexte + contraintes + format : l'IA questionne et montre ; toi, tu réfléchis et tu écris.",
+    "ht": "Wòl + objektif + kontèks + kondisyon + fòma: IA a poze kesyon epi montre; se ou ki reflechi epi ekri.",
+    "es": "Rol + objetivo + contexto + restricciones + formato: la IA pregunta y señala; tú piensas y escribes."
+   }
+  },
+  {
+   "q": {
+    "en": "A chatbot gave you this paragraph for your science notes (a made-up example): 'Haiti's highest mountain is Pic la Selle, about 2,680 m high. The greenhouse effect was first described in 2001. Plants give off oxygen during photosynthesis.' Check it before you use it.",
+    "fr": "Un chatbot t'a donné ce paragraphe pour tes notes de sciences (exemple inventé) : « La plus haute montagne d'Haïti est le pic la Selle, d'environ 2 680 m. L'effet de serre a été décrit pour la première fois en 2001. Les plantes rejettent de l'oxygène pendant la photosynthèse. » Vérifie-le avant de l'utiliser.",
+    "ht": "Yon chatbot ba ou paragraf sa a pou nòt syans ou (yon egzanp envante): « Pi gwo mòn Ayiti se Pik La Sèl, anviwon 2 680 m wotè. Yo te dekri efè sè a pou premye fwa an 2001. Plant yo bay oksijèn pandan fotosentèz. » Verifye l anvan ou sèvi ak li.",
+    "es": "Un chatbot te dio este párrafo para tus apuntes de ciencias (un ejemplo inventado): «La montaña más alta de Haití es el pico La Selle, de unos 2680 m. El efecto invernadero se describió por primera vez en 2001. Las plantas liberan oxígeno durante la fotosíntesis.» Compruébalo antes de usarlo."
+   },
+   "steps": {
+    "en": [
+     "Split the paragraph into separate claims: (1) the highest mountain and its height, (2) the date the greenhouse effect was first described, (3) plants give off oxygen.",
+     "Claim 1: look in an atlas or a geography book at home or from the library — Pic la Selle, about 2,680 m, is Haiti's highest point. ✅",
+     "Claim 2: your week-9 science lesson (Earth and climate) says Eunice Foote described the warming effect of carbon dioxide in 1856 and John Tyndall measured it in 1859. 2001 is wrong. ❌",
+     "Claim 3: your science lessons say photosynthesis turns carbon dioxide and water into glucose and oxygen. ✅",
+     "Fix the wrong claim in your own words, and write in your AI log: '3 claims, 2 right, 1 wrong (date), checked in an atlas and in my science lessons.'",
+     "One wrong claim in three is a lot: the paragraph sounded sure of itself, yet a third of it was false. That is why every claim gets checked."
+    ],
+    "fr": [
+     "Sépare le paragraphe en affirmations : (1) la plus haute montagne et sa hauteur, (2) la date où l'effet de serre a été décrit pour la première fois, (3) les plantes rejettent de l'oxygène.",
+     "Affirmation 1 : regarde dans un atlas ou un livre de géographie de la maison ou de la bibliothèque — le pic la Selle, environ 2 680 m, est le point le plus haut d'Haïti. ✅",
+     "Affirmation 2 : ta leçon de sciences de la semaine 9 (la Terre et le climat) dit qu'Eunice Foote a décrit l'effet réchauffant du dioxyde de carbone en 1856 et que John Tyndall l'a mesuré en 1859. 2001 est faux. ❌",
+     "Affirmation 3 : tes leçons de sciences disent que la photosynthèse transforme le dioxyde de carbone et l'eau en glucose et en oxygène. ✅",
+     "Corrige l'affirmation fausse avec tes mots, et écris dans ton journal IA : « 3 affirmations, 2 justes, 1 fausse (la date), vérifiées dans un atlas et dans mes leçons de sciences. »",
+     "Une affirmation fausse sur trois, c'est beaucoup : le paragraphe avait l'air sûr de lui, et pourtant un tiers était faux. C'est pour ça qu'on vérifie chaque affirmation."
+    ],
+    "ht": [
+     "Separe paragraf la an plizyè afimasyon: (1) pi gwo mòn lan ak wotè l, (2) dat yo te dekri efè sè a pou premye fwa, (3) plant yo bay oksijèn.",
+     "Afimasyon 1: gade nan yon atlas oswa yon liv jewografi lakay ou oswa nan bibliyotèk — Pik La Sèl, anviwon 2 680 m, se pi wo pwen Ayiti. ✅",
+     "Afimasyon 2: leson syans semèn 9 ou a (Latè ak klima) di Eunice Foote te dekri jan gaz kabonik chofe lè a an 1856 epi John Tyndall te mezire sa an 1859. 2001 fo. ❌",
+     "Afimasyon 3: leson syans ou yo di fotosentèz chanje gaz kabonik ak dlo an glikoz ak oksijèn. ✅",
+     "Korije afimasyon ki fo a ak pwòp mo ou, epi ekri nan kaye IA ou: « 3 afimasyon, 2 bon, 1 fo (dat la), mwen verifye yo nan yon atlas ak nan leson syans mwen yo. »",
+     "Yon afimasyon fo sou twa, se anpil: paragraf la te sanble sèten, men yon tyè ladan l te fo. Se pou sa nou verifye chak afimasyon."
+    ],
+    "es": [
+     "Separa el párrafo en afirmaciones: (1) la montaña más alta y su altura, (2) la fecha en que se describió por primera vez el efecto invernadero, (3) las plantas liberan oxígeno.",
+     "Afirmación 1: mira en un atlas o en un libro de geografía de casa o de la biblioteca: el pico La Selle, de unos 2680 m, es el punto más alto de Haití. ✅",
+     "Afirmación 2: tu lección de ciencias de la semana 9 (la Tierra y el clima) dice que Eunice Foote describió el efecto de calentamiento del dióxido de carbono en 1856 y que John Tyndall lo midió en 1859. 2001 es falso. ❌",
+     "Afirmación 3: tus lecciones de ciencias dicen que la fotosíntesis transforma el dióxido de carbono y el agua en glucosa y oxígeno. ✅",
+     "Corrige la afirmación falsa con tus palabras y escribe en tu registro de IA: «3 afirmaciones, 2 correctas, 1 falsa (la fecha), comprobadas en un atlas y en mis lecciones de ciencias.»",
+     "Una afirmación falsa de cada tres es mucho: el párrafo sonaba seguro, pero un tercio era falso. Por eso se comprueba cada afirmación."
+    ]
+   },
+   "answer": {
+    "en": "2 claims right, 1 wrong (the greenhouse effect was described in 1856, not 2001); each claim checked in a trusted source.",
+    "fr": "2 affirmations justes, 1 fausse (l'effet de serre a été décrit en 1856, pas en 2001) ; chaque affirmation vérifiée dans une source fiable.",
+    "ht": "2 afimasyon bon, 1 fo (yo te dekri efè sè a an 1856, pa an 2001); chak afimasyon verifye nan yon sous serye.",
+    "es": "2 afirmaciones correctas, 1 falsa (el efecto invernadero se describió en 1856, no en 2001); cada afirmación comprobada en una fuente fiable."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "What AI can do and what stays human: the human–AI loop",
+    "fr": "Ce que l'IA peut faire et ce qui reste humain : la boucle humain–IA",
+    "ht": "Sa IA ka fè ak sa ki rete pou moun: wonn moun–IA a",
+    "es": "Lo que la IA puede hacer y lo que sigue siendo humano: el ciclo humano–IA"
+   },
+   "world": {
+    "en": "In June 1998 in León, Spain, the world chess champion Garry Kasparov played the first 'Advanced Chess' match, against Veselin Topalov: each player had a computer beside him to check calculations, but the humans planned and chose every move. The match ended 3–3.",
+    "fr": "En juin 1998 à León, en Espagne, le champion du monde d'échecs Garry Kasparov a joué le premier match d'« échecs avancés », contre Veselin Topalov : chaque joueur avait un ordinateur à côté de lui pour vérifier les calculs, mais ce sont les humains qui préparaient et choisissaient chaque coup. Le match s'est terminé 3–3.",
+    "ht": "An jen 1998 nan León, an Espay, chanpyon mondyal echèk Garry Kasparov te jwe premye match « echèk avanse » a, kont Veselin Topalov: chak jwè te gen yon òdinatè bò kote l pou verifye kalkil yo, men se moun yo ki te planifye epi chwazi chak kou. Match la te fini 3–3.",
+    "es": "En junio de 1998, en León (España), el campeón mundial de ajedrez Garri Kaspárov jugó la primera partida de «ajedrez avanzado», contra Veselin Topalov: cada jugador tenía una computadora al lado para comprobar cálculos, pero los humanos planeaban y elegían cada jugada. El encuentro terminó 3–3."
+   }
+  },
+  {
+   "focus": {
+    "en": "Prompting: role, goal, context, constraints and format",
+    "fr": "Écrire une requête : rôle, but, contexte, contraintes et format",
+    "ht": "Ekri yon kòmand: wòl, objektif, kontèks, kondisyon ak fòma",
+    "es": "Escribir instrucciones: rol, objetivo, contexto, restricciones y formato"
+   },
+   "world": {
+    "en": "In 1843 Ada Lovelace published notes on Charles Babbage's Analytical Engine, a calculating machine that was never finished. She wrote that it 'has no pretensions whatever to originate anything': it can do whatever we know how to order it to do. Today's AI can produce surprising new combinations, so her idea is still debated — but what to make, and why, is still decided by people.",
+    "fr": "En 1843, Ada Lovelace a publié des notes sur la machine analytique de Charles Babbage, une machine à calculer qui n'a jamais été terminée. Elle a écrit que la machine « n'a aucune prétention à créer quoi que ce soit » : elle peut faire tout ce que nous savons lui ordonner de faire. L'IA d'aujourd'hui peut produire des combinaisons nouvelles et surprenantes, donc son idée est encore discutée — mais ce qu'on fabrique, et pourquoi, ce sont toujours des personnes qui le décident.",
+    "ht": "An 1843, Ada Lovelace te pibliye nòt sou Machin analitik Charles Babbage, yon machin kalkil yo pa t janm fin fè. Li te ekri machin nan « pa gen okenn pretansyon pou l kreye anyen »: li ka fè tout sa nou konn ba l lòd fè. IA jodi a ka fè konbinezon nouvo ki etone moun, kidonk moun toujou ap diskite lide l — men sa pou fè, ak poukisa, se toujou moun ki deside sa.",
+    "es": "En 1843, Ada Lovelace publicó notas sobre la máquina analítica de Charles Babbage, una máquina de calcular que nunca se terminó. Escribió que la máquina «no tiene ninguna pretensión de crear nada»: puede hacer lo que sepamos ordenarle. La IA de hoy puede producir combinaciones nuevas y sorprendentes, así que su idea todavía se discute, pero qué se hace, y por qué, lo siguen decidiendo las personas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Checking AI output: hallucinations, bias and fact-checking",
+    "fr": "Vérifier ce que donne l'IA : hallucinations, biais et vérification des faits",
+    "ht": "Verifye sa IA bay: alisinasyon, patipri ak verifikasyon fè",
+    "es": "Comprobar lo que da la IA: alucinaciones, sesgos y verificación de datos"
+   },
+   "world": {
+    "en": "In 2023, in a New York federal court case (Mata v. Avianca), two lawyers gave the judge a written argument that cited six court decisions a chatbot had invented. They had not checked them. In June 2023 the judge fined the lawyers and their firm $5,000.",
+    "fr": "En 2023, dans une affaire devant un tribunal fédéral de New York (Mata contre Avianca), deux avocats ont remis au juge un argumentaire écrit qui citait six décisions de justice inventées par un chatbot. Ils ne les avaient pas vérifiées. En juin 2023, le juge a infligé aux avocats et à leur cabinet une amende de 5 000 dollars.",
+    "ht": "An 2023, nan yon ka devan yon tribinal federal Nouyòk (Mata kont Avianca), de avoka te bay jij la yon agiman ekri ki te site sis desizyon tribinal yon chatbot te envante. Yo pa t verifye yo. An jen 2023, jij la te bay avoka yo ak kabinè yo a yon amann 5 000 dola.",
+    "es": "En 2023, en un caso ante un tribunal federal de Nueva York (Mata contra Avianca), dos abogados entregaron al juez un escrito que citaba seis decisiones judiciales inventadas por un chatbot. No las habían comprobado. En junio de 2023, el juez multó a los abogados y a su bufete con 5000 dólares."
+   }
+  },
+  {
+   "focus": {
+    "en": "Creating with AI: brainstorming, feedback and keeping your own voice",
+    "fr": "Créer avec l'IA : trouver des idées, recevoir des remarques et garder ta propre voix",
+    "ht": "Kreye ak IA: jwenn lide, resevwa remak epi kenbe pwòp vwa ou",
+    "es": "Crear con IA: lluvia de ideas, comentarios y mantener tu propia voz"
+   },
+   "world": {
+    "en": "In February 2023 the US Copyright Office decided that in the comic book Zarya of the Dawn, the story its human author wrote and the way she selected and arranged the pictures were protected by copyright, but the pictures made by an AI image tool on their own were not.",
+    "fr": "En février 2023, le Bureau américain du droit d'auteur a décidé que dans la bande dessinée Zarya of the Dawn, l'histoire écrite par son autrice humaine et la façon dont elle avait choisi et arrangé les images étaient protégées par le droit d'auteur, mais pas les images fabriquées toutes seules par un outil d'images IA.",
+    "ht": "An fevriye 2023, Biwo dwa otè Etazini te deside nan liv bann desine Zarya of the Dawn, istwa otè moun nan te ekri a ak fason li te chwazi epi ranje imaj yo te pwoteje pa dwa otè, men imaj yon zouti imaj IA te fè pou kont li yo pa t pwoteje.",
+    "es": "En febrero de 2023, la Oficina de Derechos de Autor de Estados Unidos decidió que en el cómic Zarya of the Dawn, la historia que escribió su autora humana y la forma en que eligió y ordenó las imágenes estaban protegidas por derechos de autor, pero las imágenes hechas por una herramienta de imágenes de IA por sí sola no."
+   }
+  },
+  {
+   "focus": {
+    "en": "Honest use: disclosure, the AI log, privacy and the studio rules",
+    "fr": "Un usage honnête : le dire, le journal IA, la vie privée et les règles du studio",
+    "ht": "Sèvi ak li onètman: di sa, kaye IA a, vi prive ak règ estidyo a",
+    "es": "Uso honesto: decirlo, el registro de IA, la privacidad y las reglas del estudio"
+   },
+   "world": {
+    "en": "The European Union's AI Act came into force on 1 August 2024. Among its rules, people must be told when they are talking with an AI system, and deepfakes must be labelled as made or changed by AI.",
+    "fr": "La loi européenne sur l'IA (AI Act) est entrée en vigueur le 1er août 2024. Parmi ses règles : les gens doivent être prévenus quand ils parlent avec un système d'IA, et les deepfakes doivent être signalés comme fabriqués ou modifiés par une IA.",
+    "ht": "Lwa Inyon Ewopeyen an sou IA (AI Act) te antre an vigè 1ye out 2024. Pami règ li yo: yo dwe di moun lè y ap pale ak yon sistèm IA, epi deepfake yo dwe gen yon nòt ki di se IA ki fè yo oswa ki chanje yo.",
+    "es": "La Ley de IA de la Unión Europea entró en vigor el 1 de agosto de 2024. Entre sus reglas: hay que avisar a las personas cuando hablan con un sistema de IA, y los deepfakes deben señalarse como hechos o cambiados por IA."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "You test a chatbot with 20 questions whose answers you already know. It gets 3 of them wrong. What percent did it get right?",
+    "fr": "Tu testes un chatbot avec 20 questions dont tu connais déjà les réponses. Il en rate 3. Quel pourcentage a-t-il juste ?",
+    "ht": "Ou teste yon chatbot ak 20 kesyon ou deja konnen repons yo. Li rate 3 ladan yo. Ki pousantaj li jwenn bon?",
+    "es": "Pruebas un chatbot con 20 preguntas cuyas respuestas ya conoces. Falla 3. ¿Qué porcentaje acierta?"
+   },
+   "a": "85",
+   "calc": "(20-3)/20*100",
+   "why": {
+    "en": "It got 20 − 3 = 17 right; 17 ÷ 20 = 0.85 = 85%. Testing with questions you can check yourself shows how far to trust a tool.",
+    "fr": "Il en a 20 − 3 = 17 justes ; 17 ÷ 20 = 0,85 = 85 %. Tester avec des questions que tu peux vérifier montre jusqu'où faire confiance à un outil.",
+    "ht": "Li jwenn 20 − 3 = 17 bon; 17 ÷ 20 = 0,85 = 85 %. Teste ak kesyon ou ka verifye montre ki jan ou ka fè yon zouti konfyans.",
+    "es": "Acierta 20 − 3 = 17; 17 ÷ 20 = 0,85 = 85 %. Probar con preguntas que puedes comprobar muestra hasta dónde confiar en una herramienta."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A chatbot tells you that 17 × 24 = 418. Work it out yourself: what is 17 × 24?",
+    "fr": "Un chatbot te dit que 17 × 24 = 418. Calcule toi-même : combien font 17 × 24 ?",
+    "ht": "Yon chatbot di ou 17 × 24 = 418. Kalkile l ou menm: konbyen 17 × 24 fè?",
+    "es": "Un chatbot te dice que 17 × 24 = 418. Calcúlalo tú: ¿cuánto es 17 × 24?"
+   },
+   "a": "408",
+   "calc": "17*24",
+   "why": {
+    "en": "17 × 24 = 17 × 20 + 17 × 4 = 340 + 68 = 408. The chatbot was wrong, and its calm tone proved nothing: redo every calculation.",
+    "fr": "17 × 24 = 17 × 20 + 17 × 4 = 340 + 68 = 408. Le chatbot s'est trompé, et son ton calme ne prouvait rien : refais chaque calcul.",
+    "ht": "17 × 24 = 17 × 20 + 17 × 4 = 340 + 68 = 408. Chatbot la te twonpe l, epi ton kal li pa t pwouve anyen: refè chak kalkil.",
+    "es": "17 × 24 = 17 × 20 + 17 × 4 = 340 + 68 = 408. El chatbot se equivocó, y su tono tranquilo no probaba nada: rehaz cada cálculo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A chatbot says a 2-hour film shown at 24 frames per second has 1,728,000 frames. Check it: how many frames does the film really have?",
+    "fr": "Un chatbot dit qu'un film de 2 heures projeté à 24 images par seconde compte 1 728 000 images. Vérifie : combien d'images le film a-t-il vraiment ?",
+    "ht": "Yon chatbot di yon fim 2 èdtan ki jwe 24 imaj chak segonn gen 1 728 000 imaj. Verifye: konbyen imaj fim nan genyen vre?",
+    "es": "Un chatbot dice que una película de 2 horas proyectada a 24 cuadros por segundo tiene 1 728 000 cuadros. Compruébalo: ¿cuántos cuadros tiene de verdad?"
+   },
+   "a": "172800",
+   "calc": "2*60*60*24",
+   "why": {
+    "en": "2 hours = 2 × 60 × 60 = 7,200 seconds; 7,200 × 24 = 172,800 frames. The chatbot's number is 10 times too big — a quick estimate (about 7,000 × 25) would have caught it.",
+    "fr": "2 heures = 2 × 60 × 60 = 7 200 secondes ; 7 200 × 24 = 172 800 images. Le nombre du chatbot est 10 fois trop grand — une estimation rapide (environ 7 000 × 25) l'aurait montré.",
+    "ht": "2 èdtan = 2 × 60 × 60 = 7 200 segonn; 7 200 × 24 = 172 800 imaj. Chif chatbot la 10 fwa twò gwo — yon ti estimasyon rapid (anviwon 7 000 × 25) t ap montre sa.",
+    "es": "2 horas = 2 × 60 × 60 = 7200 segundos; 7200 × 24 = 172 800 cuadros. El número del chatbot es 10 veces demasiado grande: una estimación rápida (unos 7000 × 25) lo habría mostrado."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Your final 200-word story keeps 30 words that an AI suggested. What percent of the words came from the AI?",
+    "fr": "Ton histoire finale de 200 mots garde 30 mots proposés par une IA. Quel pourcentage des mots vient de l'IA ?",
+    "ht": "Istwa final ou a ki gen 200 mo kenbe 30 mo yon IA te pwopoze. Ki pousantaj mo yo ki soti nan IA a?",
+    "es": "Tu cuento final de 200 palabras conserva 30 palabras que sugirió una IA. ¿Qué porcentaje de las palabras vino de la IA?"
+   },
+   "a": "15",
+   "calc": "30/200*100",
+   "why": {
+    "en": "30 ÷ 200 = 0.15 = 15%. Your AI log can say this honestly: 85% of the words are your own.",
+    "fr": "30 ÷ 200 = 0,15 = 15 %. Ton journal IA peut le dire honnêtement : 85 % des mots sont les tiens.",
+    "ht": "30 ÷ 200 = 0,15 = 15 %. Kaye IA ou ka di sa onètman: 85 % nan mo yo se pa w.",
+    "es": "30 ÷ 200 = 0,15 = 15 %. Tu registro de IA puede decirlo con honestidad: el 85 % de las palabras son tuyas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The prompt recipe has 5 parts: role, goal, context, constraints and format. Your prompt has only a goal and a format. How many parts are missing?",
+    "fr": "La recette d'une requête a 5 parties : rôle, but, contexte, contraintes et format. Ta requête n'a qu'un but et un format. Combien de parties manquent ?",
+    "ht": "Resèt yon kòmand gen 5 pati: wòl, objektif, kontèks, kondisyon ak fòma. Kòmand ou a gen sèlman yon objektif ak yon fòma. Konbyen pati ki manke?",
+    "es": "La receta de una instrucción tiene 5 partes: rol, objetivo, contexto, restricciones y formato. Tu instrucción solo tiene objetivo y formato. ¿Cuántas partes faltan?"
+   },
+   "a": "3",
+   "calc": "5-2",
+   "why": {
+    "en": "5 − 2 = 3: the role, the context and the constraints are missing — without them the AI guesses who you are and how much to do.",
+    "fr": "5 − 2 = 3 : il manque le rôle, le contexte et les contraintes — sans eux, l'IA devine qui tu es et jusqu'où aller.",
+    "ht": "5 − 2 = 3: wòl la, kontèks la ak kondisyon yo manke — san yo, IA a ap devine ki moun ou ye ak konbyen li dwe fè.",
+    "es": "5 − 2 = 3: faltan el rol, el contexto y las restricciones; sin ellos, la IA adivina quién eres y cuánto debe hacer."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An AI lists 8 facts for your report. You check each fact in 2 trusted sources. How many checks do you make?",
+    "fr": "Une IA donne 8 faits pour ton exposé. Tu vérifies chaque fait dans 2 sources fiables. Combien de vérifications fais-tu ?",
+    "ht": "Yon IA bay 8 fè pou rapò ou. Ou verifye chak fè nan 2 sous serye. Konbyen verifikasyon ou fè?",
+    "es": "Una IA da 8 datos para tu informe. Compruebas cada dato en 2 fuentes fiables. ¿Cuántas comprobaciones haces?"
+   },
+   "a": "16",
+   "calc": "8*2",
+   "why": {
+    "en": "8 facts × 2 sources = 16 checks. It takes time — that is the price of using a tool that can invent things.",
+    "fr": "8 faits × 2 sources = 16 vérifications. Ça prend du temps — c'est le prix à payer quand on utilise un outil qui peut inventer.",
+    "ht": "8 fè × 2 sous = 16 verifikasyon. Sa pran tan — se pri pou peye lè ou sèvi ak yon zouti ki ka envante bagay.",
+    "es": "8 datos × 2 fuentes = 16 comprobaciones. Lleva tiempo: es el precio de usar una herramienta que puede inventar."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You ask an AI for feedback in 3 rounds. In each round you accept 2 suggestions and reject 3. How many suggestions did you get in all?",
+    "fr": "Tu demandes des remarques à une IA en 3 tours. À chaque tour, tu acceptes 2 propositions et tu en refuses 3. Combien de propositions as-tu reçues en tout ?",
+    "ht": "Ou mande yon IA remak nan 3 tou. Nan chak tou ou aksepte 2 pwopozisyon epi ou refize 3. Konbyen pwopozisyon ou resevwa an tout?",
+    "es": "Pides comentarios a una IA en 3 rondas. En cada ronda aceptas 2 sugerencias y rechazas 3. ¿Cuántas sugerencias recibiste en total?"
+   },
+   "a": "15",
+   "calc": "3*(2+3)",
+   "why": {
+    "en": "Each round gives 2 + 3 = 5 suggestions; 3 × 5 = 15. You kept 6 and rejected 9 — rejecting most suggestions is normal when you keep your own voice.",
+    "fr": "Chaque tour donne 2 + 3 = 5 propositions ; 3 × 5 = 15. Tu en as gardé 6 et refusé 9 — refuser la plupart des propositions est normal quand on garde sa propre voix.",
+    "ht": "Chak tou bay 2 + 3 = 5 pwopozisyon; 3 × 5 = 15. Ou kenbe 6 epi ou refize 9 — li nòmal pou refize pifò pwopozisyon lè ou kenbe pwòp vwa ou.",
+    "es": "Cada ronda da 2 + 3 = 5 sugerencias; 3 × 5 = 15. Guardaste 6 y rechazaste 9: es normal rechazar la mayoría cuando mantienes tu propia voz."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which job should stay yours, not the AI's?",
+    "fr": "Quel travail doit rester le tien, et pas celui de l'IA ?",
+    "ht": "Ki travay ki dwe rete pou ou, pa pou IA a?",
+    "es": "¿Qué trabajo debe seguir siendo tuyo y no de la IA?"
+   },
+   "o": {
+    "en": [
+     "Deciding what your story is really about, and whether the final version is good enough",
+     "Listing 10 possible titles to choose from",
+     "Pointing out words you repeat too often",
+     "Explaining a word you do not know"
+    ],
+    "fr": [
+     "Décider de quoi parle vraiment ton histoire, et si la version finale est assez bonne",
+     "Faire une liste de 10 titres possibles parmi lesquels choisir",
+     "Montrer les mots que tu répètes trop souvent",
+     "Expliquer un mot que tu ne connais pas"
+    ],
+    "ht": [
+     "Deside sou kisa istwa ou a ye vre, ak si dènye vèsyon an bon ase",
+     "Fè yon lis 10 tit posib pou ou chwazi",
+     "Montre mo ou repete twòp",
+     "Eksplike yon mo ou pa konnen"
+    ],
+    "es": [
+     "Decidir de qué trata de verdad tu cuento y si la versión final es lo bastante buena",
+     "Hacer una lista de 10 títulos posibles para elegir",
+     "Señalar palabras que repites demasiado",
+     "Explicar una palabra que no conoces"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The purpose and the final judgement are the human part of the loop. Lists, spotting repeats and explaining words are fine jobs for an assistant — as long as you still check and choose.",
+    "fr": "Le but et le jugement final sont la partie humaine de la boucle. Les listes, repérer les répétitions et expliquer des mots sont de bons travaux pour un assistant — à condition que tu vérifies et choisisses encore.",
+    "ht": "Objektif la ak dènye jijman an se pati moun nan nan wonn lan. Lis, jwenn repetisyon ak eksplike mo se bon travay pou yon asistan — toutotan se toujou ou ki verifye epi chwazi.",
+    "es": "El propósito y el juicio final son la parte humana del ciclo. Las listas, encontrar repeticiones y explicar palabras son buenos trabajos para un asistente, siempre que tú sigas comprobando y eligiendo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which prompt is clearest?",
+    "fr": "Quelle requête est la plus claire ?",
+    "ht": "Ki kòmand ki pi klè?",
+    "es": "¿Qué instrucción es la más clara?"
+   },
+   "o": {
+    "en": [
+     "'Act as a friendly reading coach. I am in 8th grade. Here is my 120-word paragraph about my grandmother's garden. Point out the 2 sentences that are hardest to follow and say why, as a numbered list. Do not rewrite it.'",
+     "'Make my paragraph better.'",
+     "'Write a paragraph about a garden.'",
+     "'Is this good?'"
+    ],
+    "fr": [
+     "« Joue le rôle d'un coach de lecture sympathique. Je suis en 8e année. Voici mon paragraphe de 120 mots sur le jardin de ma grand-mère. Montre les 2 phrases les plus difficiles à suivre et dis pourquoi, en liste numérotée. Ne le réécris pas. »",
+     "« Améliore mon paragraphe. »",
+     "« Écris un paragraphe sur un jardin. »",
+     "« C'est bien ? »"
+    ],
+    "ht": [
+     "« Fè tankou yon antrenè lekti ki janti. Mwen nan 8yèm ane. Men paragraf 120 mo mwen an sou jaden grann mwen. Montre 2 fraz ki pi difisil pou swiv yo epi di poukisa, nan yon lis ak nimewo. Pa reekri l. »",
+     "« Fè paragraf mwen an pi bon. »",
+     "« Ekri yon paragraf sou yon jaden. »",
+     "« Èske sa bon? »"
+    ],
+    "es": [
+     "«Actúa como un entrenador de lectura amable. Estoy en 8.º grado. Aquí está mi párrafo de 120 palabras sobre el huerto de mi abuela. Señala las 2 oraciones más difíciles de seguir y di por qué, en una lista numerada. No lo reescribas.»",
+     "«Mejora mi párrafo.»",
+     "«Escribe un párrafo sobre un huerto.»",
+     "«¿Está bien?»"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "It has all five parts — role, context (8th grade, the paragraph), goal (find the hard sentences), constraint (do not rewrite) and format (numbered list) — and it asks for coaching, not for someone else's writing.",
+    "fr": "Elle a les cinq parties — rôle, contexte (8e année, le paragraphe), but (trouver les phrases difficiles), contrainte (ne pas réécrire) et format (liste numérotée) — et elle demande un entraînement, pas le texte de quelqu'un d'autre.",
+    "ht": "Li gen senk pati yo — wòl, kontèks (8yèm ane, paragraf la), objektif (jwenn fraz ki difisil yo), kondisyon (pa reekri) ak fòma (lis ak nimewo) — epi li mande antrènman, pa tèks yon lòt moun.",
+    "es": "Tiene las cinco partes —rol, contexto (8.º grado, el párrafo), objetivo (encontrar las oraciones difíciles), restricción (no reescribir) y formato (lista numerada)— y pide entrenamiento, no el texto de otro."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is an AI 'hallucination'?",
+    "fr": "Qu'est-ce qu'une « hallucination » d'IA ?",
+    "ht": "Kisa yon « alisinasyon » IA ye?",
+    "es": "¿Qué es una «alucinación» de una IA?"
+   },
+   "o": {
+    "en": [
+     "A confident answer that is made up or false, such as an invented fact, quote or source",
+     "A picture the AI dreams at night",
+     "When the AI refuses to answer",
+     "When the AI answers slowly"
+    ],
+    "fr": [
+     "Une réponse sûre d'elle mais inventée ou fausse, comme un fait, une citation ou une source inventés",
+     "Une image que l'IA rêve la nuit",
+     "Quand l'IA refuse de répondre",
+     "Quand l'IA répond lentement"
+    ],
+    "ht": [
+     "Yon repons ki sanble sèten men ki envante oswa ki fo, tankou yon fè, yon sitasyon oswa yon sous ki envante",
+     "Yon imaj IA a reve lannwit",
+     "Lè IA a refize reponn",
+     "Lè IA a reponn dousman"
+    ],
+    "es": [
+     "Una respuesta segura pero inventada o falsa, como un dato, una cita o una fuente inventados",
+     "Una imagen que la IA sueña de noche",
+     "Cuando la IA se niega a responder",
+     "Cuando la IA responde despacio"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "AI tools predict likely words, so they can produce things that sound right but are not true. That is why every fact, quote and source gets checked.",
+    "fr": "Les outils d'IA prédisent des mots probables, donc ils peuvent produire des choses qui sonnent juste mais qui sont fausses. C'est pour ça qu'on vérifie chaque fait, chaque citation et chaque source.",
+    "ht": "Zouti IA yo devine mo ki gen chans vini, kidonk yo ka bay bagay ki sonnen bon men ki pa vre. Se pou sa nou verifye chak fè, chak sitasyon ak chak sous.",
+    "es": "Las herramientas de IA predicen palabras probables, así que pueden producir cosas que suenan bien pero no son verdad. Por eso se comprueba cada dato, cita y fuente."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these should you never type into a chatbot?",
+    "fr": "Lequel de ces éléments ne faut-il jamais taper dans un chatbot ?",
+    "ht": "Kilès nan bagay sa yo ou pa dwe janm tape nan yon chatbot?",
+    "es": "¿Cuál de estas cosas nunca debes escribir en un chatbot?"
+   },
+   "o": {
+    "en": [
+     "Your full name, home address or school",
+     "The topic of your story",
+     "A paragraph you wrote about a garden",
+     "A question about commas"
+    ],
+    "fr": [
+     "Ton nom complet, ton adresse ou ton école",
+     "Le sujet de ton histoire",
+     "Un paragraphe que tu as écrit sur un jardin",
+     "Une question sur les virgules"
+    ],
+    "ht": [
+     "Non konplè ou, adrès kay ou oswa lekòl ou",
+     "Sijè istwa ou a",
+     "Yon paragraf ou ekri sou yon jaden",
+     "Yon kesyon sou vigil"
+    ],
+    "es": [
+     "Tu nombre completo, tu dirección o tu escuela",
+     "El tema de tu cuento",
+     "Un párrafo que escribiste sobre un huerto",
+     "Una pregunta sobre las comas"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "What you type may be stored and seen by others. Keep private details out — the AI Studio rules say never to share your full name, address or school.",
+    "fr": "Ce que tu tapes peut être enregistré et vu par d'autres. Garde les détails privés pour toi — les règles du Studio IA disent de ne jamais partager ton nom complet, ton adresse ou ton école.",
+    "ht": "Sa ou tape ka anrejistre epi lòt moun ka wè l. Kenbe detay prive yo pou ou — règ Estidyo IA a di pa janm pataje non konplè ou, adrès ou oswa lekòl ou.",
+    "es": "Lo que escribes puede guardarse y otros pueden verlo. Deja fuera los datos privados: las reglas del Estudio IA dicen que nunca compartas tu nombre completo, tu dirección ni tu escuela."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "An AI gives you a date in Haitian history for your timeline. What should you do before you use it?",
+    "fr": "Une IA te donne une date de l'histoire d'Haïti pour ta frise chronologique. Que dois-tu faire avant de l'utiliser ?",
+    "ht": "Yon IA ba ou yon dat nan istwa Ayiti pou liy tan ou. Kisa ou dwe fè anvan ou sèvi ak li?",
+    "es": "Una IA te da una fecha de la historia de Haití para tu línea de tiempo. ¿Qué debes hacer antes de usarla?"
+   },
+   "o": {
+    "en": [
+     "Check it in a trusted source, such as a history book or the Academy's lessons",
+     "Use it — AI knows all of history",
+     "Ask the same chatbot whether it is sure",
+     "Change one digit to be safe"
+    ],
+    "fr": [
+     "La vérifier dans une source fiable, comme un livre d'histoire ou les leçons de l'Académie",
+     "L'utiliser — l'IA connaît toute l'histoire",
+     "Demander au même chatbot s'il est sûr",
+     "Changer un chiffre pour être tranquille"
+    ],
+    "ht": [
+     "Verifye l nan yon sous serye, tankou yon liv istwa oswa leson Akademi an",
+     "Sèvi ak li — IA konnen tout istwa",
+     "Mande menm chatbot la si li sèten",
+     "Chanje yon chif pou w pa pran chans"
+    ],
+    "es": [
+     "Comprobarla en una fuente fiable, como un libro de historia o las lecciones de la Academia",
+     "Usarla: la IA sabe toda la historia",
+     "Preguntarle al mismo chatbot si está seguro",
+     "Cambiar una cifra por si acaso"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A chatbot that invented a date may just as confidently say it is sure. Only an independent, trusted source can confirm it.",
+    "fr": "Un chatbot qui a inventé une date peut tout aussi tranquillement dire qu'il en est sûr. Seule une source fiable et indépendante peut la confirmer.",
+    "ht": "Yon chatbot ki envante yon dat ka di l sèten menm jan an tou. Se sèlman yon sous serye ki pa depann de li ki ka konfime l.",
+    "es": "Un chatbot que inventó una fecha puede decir con la misma seguridad que está seguro. Solo una fuente fiable e independiente puede confirmarla."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You are taking a closed-book Academy test. May you ask an AI for help?",
+    "fr": "Tu passes un test de l'Académie à livre fermé. As-tu le droit de demander de l'aide à une IA ?",
+    "ht": "W ap pase yon egzamen Akademi san liv. Èske ou gen dwa mande yon IA èd?",
+    "es": "Estás haciendo una prueba de la Academia a libro cerrado. ¿Puedes pedir ayuda a una IA?"
+   },
+   "o": {
+    "en": [
+     "No — a test shows what YOU know: no AI and no other help",
+     "Yes, if it is quick",
+     "Yes, for the hard questions only",
+     "Yes, if you change the words"
+    ],
+    "fr": [
+     "Non — un test montre ce que TOI tu sais : pas d'IA et aucune autre aide",
+     "Oui, si c'est rapide",
+     "Oui, seulement pour les questions difficiles",
+     "Oui, si tu changes les mots"
+    ],
+    "ht": [
+     "Non — yon egzamen montre sa SE OU ki konnen: pa gen IA, pa gen lòt èd",
+     "Wi, si se vit vit",
+     "Wi, sèlman pou kesyon difisil yo",
+     "Wi, si ou chanje mo yo"
+    ],
+    "es": [
+     "No: una prueba muestra lo que TÚ sabes; ni IA ni otra ayuda",
+     "Sí, si es rápido",
+     "Sí, solo para las preguntas difíciles",
+     "Sí, si cambias las palabras"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Tests decide what you are taught next. AI help would hide what you really know — and it breaks the rules you signed in the AI Studio.",
+    "fr": "Les tests décident de ce qu'on t'enseigne ensuite. L'aide d'une IA cacherait ce que tu sais vraiment — et elle enfreint les règles que tu as signées au Studio IA.",
+    "ht": "Egzamen yo deside sa yo pral anseye w apre. Èd yon IA ta kache sa ou konnen vre — epi li kraze règ ou te siyen nan Estidyo IA a.",
+    "es": "Las pruebas deciden qué se te enseña después. La ayuda de una IA ocultaría lo que de verdad sabes, y rompe las reglas que firmaste en el Estudio IA."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You used an AI to brainstorm ideas, then wrote the story yourself. What is the honest thing to do?",
+    "fr": "Tu as utilisé une IA pour trouver des idées, puis tu as écrit l'histoire toi-même. Que faut-il faire pour être honnête ?",
+    "ht": "Ou te sèvi ak yon IA pou jwenn lide, apre sa ou ekri istwa a ou menm. Kisa ki onèt pou fè?",
+    "es": "Usaste una IA para una lluvia de ideas y luego escribiste el cuento tú. ¿Qué es lo honesto?"
+   },
+   "o": {
+    "en": [
+     "Say so in a short note: how the AI helped and what you wrote yourself",
+     "Say nothing, because you wrote the words",
+     "Say that the AI wrote all of it",
+     "Delete your notes so nobody can tell"
+    ],
+    "fr": [
+     "Le dire dans une courte note : comment l'IA a aidé et ce que tu as écrit toi-même",
+     "Ne rien dire, puisque tu as écrit les mots",
+     "Dire que l'IA a tout écrit",
+     "Effacer tes notes pour que personne ne le sache"
+    ],
+    "ht": [
+     "Di sa nan yon ti nòt: kijan IA a te ede ak sa ou ekri ou menm",
+     "Pa di anyen, paske se ou ki ekri mo yo",
+     "Di se IA a ki ekri tout",
+     "Efase nòt ou yo pou pèsonn pa konnen"
+    ],
+    "es": [
+     "Decirlo en una nota breve: cómo ayudó la IA y qué escribiste tú",
+     "No decir nada, porque escribiste tú las palabras",
+     "Decir que la IA lo escribió todo",
+     "Borrar tus notas para que nadie lo sepa"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The studio rule is to label AI help. An accurate note — not too much, not too little — lets your parent and readers trust your work.",
+    "fr": "La règle du studio est de signaler l'aide d'une IA. Une note exacte — ni trop, ni trop peu — permet à ton parent et à tes lecteurs de faire confiance à ton travail.",
+    "ht": "Règ estidyo a se di lè IA te ede. Yon nòt ki egzak — pa twòp, pa twò piti — pèmèt paran ou ak lektè ou yo fè travay ou konfyans.",
+    "es": "La regla del estudio es señalar la ayuda de la IA. Una nota exacta —ni de más ni de menos— permite que tu padre o tu madre y tus lectores confíen en tu trabajo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "An AI suggests a rewrite of your poem. What is the best way to keep your own voice?",
+    "fr": "Une IA propose une réécriture de ton poème. Quelle est la meilleure façon de garder ta propre voix ?",
+    "ht": "Yon IA pwopoze reekri powèm ou. Ki pi bon fason pou kenbe pwòp vwa ou?",
+    "es": "Una IA sugiere reescribir tu poema. ¿Cuál es la mejor forma de mantener tu propia voz?"
+   },
+   "o": {
+    "en": [
+     "Take only the ideas that fit, and put them in your own words and images",
+     "Paste the whole rewrite in place of yours",
+     "Ask it to write like a famous poet and copy that",
+     "Accept every change it makes"
+    ],
+    "fr": [
+     "Ne prendre que les idées qui vont bien, et les mettre dans tes mots et tes images",
+     "Coller toute la réécriture à la place de la tienne",
+     "Lui demander d'écrire comme un poète célèbre et recopier",
+     "Accepter tous les changements qu'elle fait"
+    ],
+    "ht": [
+     "Pran sèlman lide ki mache yo, epi mete yo nan pwòp mo ou ak pwòp imaj ou",
+     "Kole tout vèsyon IA a nan plas pa w la",
+     "Mande l ekri tankou yon powèt ki popilè epi kopye sa",
+     "Aksepte tout chanjman li fè"
+    ],
+    "es": [
+     "Tomar solo las ideas que encajan y ponerlas con tus palabras e imágenes",
+     "Pegar toda la versión nueva en lugar de la tuya",
+     "Pedirle que escriba como un poeta famoso y copiarlo",
+     "Aceptar todos los cambios que hace"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Your images, details and rhythm are what make the poem yours. Use the AI's ideas as raw material, then decide and write.",
+    "fr": "Tes images, tes détails et ton rythme font que le poème est à toi. Prends les idées de l'IA comme matière première, puis décide et écris.",
+    "ht": "Imaj ou, detay ou ak ritm ou se sa ki fè powèm nan pou ou. Sèvi ak lide IA a kòm materyo, apre sa deside epi ekri.",
+    "es": "Tus imágenes, tus detalles y tu ritmo son lo que hace tuyo el poema. Usa las ideas de la IA como materia prima y luego decide y escribe."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why can an AI's answer be unfair or one-sided?",
+    "fr": "Pourquoi la réponse d'une IA peut-elle être injuste ou partiale ?",
+    "ht": "Poukisa repons yon IA ka enjis oswa gen patipri?",
+    "es": "¿Por qué la respuesta de una IA puede ser injusta o parcial?"
+   },
+   "o": {
+    "en": [
+     "It learned from data that can carry people's biases or leave some groups out",
+     "Computers hold personal grudges",
+     "It is always told to lie",
+     "It never makes mistakes, so it cannot be unfair"
+    ],
+    "fr": [
+     "Elle a appris à partir de données qui peuvent porter les préjugés des gens ou laisser certains groupes de côté",
+     "Les ordinateurs ont des rancunes personnelles",
+     "On lui dit toujours de mentir",
+     "Elle ne se trompe jamais, donc elle ne peut pas être injuste"
+    ],
+    "ht": [
+     "Li aprann nan done ki ka pote prejije moun oswa kite kèk gwoup sou kote",
+     "Òdinatè gen rankin pèsonèl",
+     "Yo toujou di l bay manti",
+     "Li pa janm fè erè, kidonk li pa ka enjis"
+    ],
+    "es": [
+     "Aprendió de datos que pueden traer los prejuicios de la gente o dejar fuera a algunos grupos",
+     "Las computadoras guardan rencores personales",
+     "Siempre le dicen que mienta",
+     "Nunca se equivoca, así que no puede ser injusta"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "If most of its training text tells a story from one side, the AI tends to repeat that side. Ask whose voice is missing — for example, Haitian sources on Haitian history.",
+    "fr": "Si la plupart de ses textes d'entraînement racontent une histoire d'un seul côté, l'IA a tendance à répéter ce côté. Demande-toi quelle voix manque — par exemple les sources haïtiennes sur l'histoire d'Haïti.",
+    "ht": "Si pifò tèks li te aprann yo rakonte yon istwa sou yon sèl bò, IA a gen tandans repete bò sa a. Mande ki vwa ki manke — pa egzanp, sous ayisyen sou istwa Ayiti.",
+    "es": "Si la mayoría de sus textos de entrenamiento cuentan una historia desde un solo lado, la IA tiende a repetir ese lado. Pregúntate qué voz falta; por ejemplo, fuentes haitianas sobre la historia de Haití."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In the human–AI loop, what comes right after the AI suggests something?",
+    "fr": "Dans la boucle humain–IA, qu'est-ce qui vient juste après la proposition de l'IA ?",
+    "ht": "Nan wonn moun–IA a, kisa ki vini touswit apre IA a pwopoze yon bagay?",
+    "es": "En el ciclo humano–IA, ¿qué viene justo después de que la IA sugiere algo?"
+   },
+   "o": {
+    "en": [
+     "You judge it: check it, then choose, change or reject it",
+     "You publish it",
+     "You ask for 50 more",
+     "You stop thinking about it"
+    ],
+    "fr": [
+     "Tu la juges : tu la vérifies, puis tu choisis, tu modifies ou tu refuses",
+     "Tu la publies",
+     "Tu en demandes 50 de plus",
+     "Tu arrêtes d'y réfléchir"
+    ],
+    "ht": [
+     "Ou jije l: ou verifye l, apre sa ou chwazi, ou chanje l oswa ou refize l",
+     "Ou pibliye l",
+     "Ou mande 50 lòt ankò",
+     "Ou sispann reflechi sou li"
+    ],
+    "es": [
+     "La juzgas: la compruebas y luego eliges, cambias o rechazas",
+     "La publicas",
+     "Pides 50 más",
+     "Dejas de pensar en ello"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Purpose → suggestion → YOUR judgement → YOUR decision. Skipping the judgement step is how invented facts end up in finished work.",
+    "fr": "But → proposition → TON jugement → TA décision. Sauter l'étape du jugement, c'est comme ça que des faits inventés se retrouvent dans un travail fini.",
+    "ht": "Objektif → pwopozisyon → JIJMAN OU → DESIZYON OU. Lè ou sote etap jijman an, se konsa fè envante rive nan travay fini.",
+    "es": "Propósito → sugerencia → TU juicio → TU decisión. Saltarse el juicio es como los datos inventados acaban en un trabajo terminado."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Your parent says your AI-assisted poem does not sound like you. What is the best next step?",
+    "fr": "Ton parent dit que ton poème fait avec l'aide d'une IA ne te ressemble pas. Quelle est la meilleure suite ?",
+    "ht": "Paran ou di powèm ou fè ak èd IA a pa sonnen tankou ou. Kisa ki pi bon pou fè apre?",
+    "es": "Tu padre o tu madre dice que tu poema hecho con ayuda de IA no suena como tú. ¿Qué es lo mejor que puedes hacer?"
+   },
+   "o": {
+    "en": [
+     "Compare it with your first draft, bring back your own words and images, and explain your changes",
+     "Ask the AI to make it sound more like a 13-year-old",
+     "Ignore your parent",
+     "Hand it in anyway"
+    ],
+    "fr": [
+     "Le comparer avec ton premier brouillon, remettre tes propres mots et images, et expliquer tes changements",
+     "Demander à l'IA de le faire sonner plus comme un ado de 13 ans",
+     "Ignorer ton parent",
+     "Le rendre quand même"
+    ],
+    "ht": [
+     "Konpare l ak premye bouyon ou, remete pwòp mo ou ak imaj ou, epi eksplike chanjman ou fè yo",
+     "Mande IA a fè l sonnen plis tankou yon timoun 13 an",
+     "Pa okipe paran ou",
+     "Remèt li kanmenm"
+    ],
+    "es": [
+     "Compararlo con tu primer borrador, recuperar tus propias palabras e imágenes y explicar tus cambios",
+     "Pedirle a la IA que suene más como un chico de 13 años",
+     "Ignorar a tu padre o tu madre",
+     "Entregarlo de todas formas"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "This is the design cycle: evaluate, then improve. Your first draft holds your voice — use it to repair the poem yourself.",
+    "fr": "C'est le cycle de conception : évaluer, puis améliorer. Ton premier brouillon contient ta voix — sers-t'en pour réparer le poème toi-même.",
+    "ht": "Se sik konsepsyon an: evalye, apre sa amelyore. Premye bouyon ou gen vwa ou ladan l — sèvi ak li pou ranje powèm nan ou menm.",
+    "es": "Es el ciclo de diseño: evaluar y luego mejorar. Tu primer borrador guarda tu voz: úsalo para arreglar el poema tú mismo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "An AI helped with a video you share. Who is responsible for what is in it?",
+    "fr": "Une IA a aidé pour une vidéo que tu partages. Qui est responsable de son contenu ?",
+    "ht": "Yon IA te ede ak yon videyo ou pataje. Ki moun ki responsab sa ki ladan l?",
+    "es": "Una IA ayudó con un video que compartes. ¿Quién es responsable de lo que contiene?"
+   },
+   "o": {
+    "en": [
+     "You — and your parent, who approves it before anyone else sees it",
+     "The AI",
+     "The company that made the AI",
+     "Nobody"
+    ],
+    "fr": [
+     "Toi — et ton parent, qui l'approuve avant que quelqu'un d'autre la voie",
+     "L'IA",
+     "L'entreprise qui a fait l'IA",
+     "Personne"
+    ],
+    "ht": [
+     "Ou menm — ak paran ou, ki apwouve l anvan lòt moun wè l",
+     "IA a",
+     "Konpayi ki fè IA a",
+     "Pèsonn"
+    ],
+    "es": [
+     "Tú, y tu padre o tu madre, que lo aprueba antes de que otra persona lo vea",
+     "La IA",
+     "La empresa que hizo la IA",
+     "Nadie"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "An AI cannot be responsible for anything. The person who decides to share is — which is why you check it and your parent approves it.",
+    "fr": "Une IA ne peut être responsable de rien. C'est la personne qui décide de partager qui l'est — voilà pourquoi tu vérifies et ton parent approuve.",
+    "ht": "Yon IA pa ka responsab anyen. Se moun ki deside pataje a ki responsab — se pou sa ou verifye epi paran ou apwouve.",
+    "es": "Una IA no puede ser responsable de nada. Lo es la persona que decide compartir; por eso lo compruebas tú y lo aprueba tu padre o tu madre."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Write two prompts for the same job — making 10 flashcards from your week-9 probability lesson: one weak prompt and one with all five parts of the recipe (role, goal, context, constraints, format). Then explain in 3–4 sentences what an AI would probably do differently with each, and how you would check the flashcards before studying from them.",
+   "fr": "Écris deux requêtes pour le même travail — faire 10 cartes de révision à partir de ta leçon de probabilités de la semaine 9 : une requête faible et une avec les cinq parties de la recette (rôle, but, contexte, contraintes, format). Explique ensuite en 3 ou 4 phrases ce qu'une IA ferait sans doute de différent avec chacune, et comment tu vérifierais les cartes avant de réviser avec.",
+   "ht": "Ekri de kòmand pou menm travay la — fè 10 kat revizyon ak leson pwobabilite semèn 9 ou a: yon kòmand ki fèb ak yon kòmand ki gen senk pati resèt la (wòl, objektif, kontèks, kondisyon, fòma). Apre sa eksplike nan 3 oswa 4 fraz kisa yon IA ta pwobableman fè yon lòt jan ak chak, ak kijan ou ta verifye kat yo anvan ou revize ak yo.",
+   "es": "Escribe dos instrucciones para el mismo trabajo —hacer 10 tarjetas de repaso de tu lección de probabilidad de la semana 9—: una débil y otra con las cinco partes de la receta (rol, objetivo, contexto, restricciones, formato). Luego explica en 3 o 4 oraciones qué haría probablemente distinto una IA con cada una y cómo comprobarías las tarjetas antes de estudiar con ellas."
+  },
+  {
+   "en": "Here is a made-up AI answer to 'Tell me about the Haitian Revolution': 'The Haitian Revolution began in 1791 and ended with independence on 1 January 1804, declared by Toussaint Louverture in Port-au-Prince.' Using what you have learned in this course, find the mistakes, type a corrected version, and for each claim say how you checked it (which lesson, book or person).",
+   "fr": "Voici une réponse d'IA inventée à « Parle-moi de la Révolution haïtienne » : « La Révolution haïtienne a commencé en 1791 et s'est terminée par l'indépendance le 1er janvier 1804, proclamée par Toussaint Louverture à Port-au-Prince. » Avec ce que tu as appris dans ce cours, trouve les erreurs, tape une version corrigée et, pour chaque affirmation, dis comment tu l'as vérifiée (quelle leçon, quel livre ou quelle personne).",
+   "ht": "Men yon repons IA envante pou « Pale m de Revolisyon ayisyen an »: « Revolisyon ayisyen an te kòmanse an 1791 epi li te fini ak endepandans 1ye janvye 1804, Toussaint Louverture te pwoklame l Pòtoprens. » Avèk sa ou aprann nan kou sa a, jwenn erè yo, tape yon vèsyon korije epi, pou chak afimasyon, di kijan ou te verifye l (ki leson, ki liv oswa ki moun).",
+   "es": "Aquí tienes una respuesta inventada de una IA a «Háblame de la Revolución haitiana»: «La Revolución haitiana comenzó en 1791 y terminó con la independencia el 1 de enero de 1804, proclamada por Toussaint Louverture en Puerto Príncipe.» Con lo que has aprendido en este curso, encuentra los errores, escribe una versión corregida y, para cada afirmación, di cómo la comprobaste (qué lección, libro o persona)."
+  },
+  {
+   "en": "Debate in writing (150–200 words): 'If an AI writes ten poems and you choose the best one, are you the poet?' Give your view with two reasons, one reason on the other side and your answer to it, and say how the US Copyright Office's decision on Zarya of the Dawn (day 4) fits your view.",
+   "fr": "Débat écrit (150 à 200 mots) : « Si une IA écrit dix poèmes et que tu choisis le meilleur, es-tu le poète ? » Donne ton avis avec deux raisons, une raison du camp opposé et ta réponse, et dis comment la décision du Bureau américain du droit d'auteur sur Zarya of the Dawn (jour 4) s'accorde avec ton avis.",
+   "ht": "Deba alekri (150 a 200 mo): « Si yon IA ekri dis powèm epi ou chwazi pi bon an, èske se ou ki powèt la? » Bay opinyon ou ak de rezon, yon rezon lòt bò a ak repons ou, epi di kijan desizyon Biwo dwa otè Etazini sou Zarya of the Dawn (jou 4) mache ak opinyon ou.",
+   "es": "Debate por escrito (150 a 200 palabras): «Si una IA escribe diez poemas y tú eliges el mejor, ¿eres tú el poeta?» Da tu opinión con dos razones, una razón del otro lado y tu respuesta, y di cómo encaja con tu opinión la decisión de la Oficina de Derechos de Autor de Estados Unidos sobre Zarya of the Dawn (día 4)."
+  }
+ ],
+ "task": {
+  "en": "Human first, AI second — a creative piece with an AI log. (1) Choose a short piece you are making anyway: the script of your AI Studio video, a 150–200-word story, or the opening paragraph of your week-9 argument essay. (2) Write your own first draft before any AI is used, and keep it. (3) Write a prompt plan: two prompts that use the recipe (role, goal, context, constraints, format) and ask for coaching, not a rewrite — for example 'ask me 3 questions about my ending' or 'point out my 2 weakest sentences and say why; do not rewrite them'. Check that they contain no names, address or school. (4) With your parent: if your parent already uses an AI assistant and chooses to, your parent opens it and sits with you while you type your two prompts — no new accounts. If not, your parent plays the AI: they read your prompt and answer only what it asks. The Academy does not open any AI website. (5) Type an AI log: date, tool (or 'my parent'), each prompt, what came back, and for each suggestion ✅ kept, ✏️ changed or ❌ rejected with one reason. Check every fact and every number in a trusted source before you keep it. (6) Write the final version yourself and end it with a one-sentence note on how AI helped, for example: 'I wrote this myself; an AI asked me three questions about my ending.' (7) Read both versions to your parent, then type two things that got better and one thing you would not let an AI do next time. Move the piece's card along the 🎬 AI Studio board.",
+  "fr": "D'abord l'humain, ensuite l'IA — une création avec un journal IA. (1) Choisis un court travail que tu fais de toute façon : le script de ta vidéo du Studio IA, une histoire de 150 à 200 mots, ou le premier paragraphe de ta rédaction argumentative de la semaine 9. (2) Écris ton propre premier brouillon avant d'utiliser la moindre IA, et garde-le. (3) Écris un plan de requêtes : deux requêtes qui suivent la recette (rôle, but, contexte, contraintes, format) et demandent un entraînement, pas une réécriture — par exemple « pose-moi 3 questions sur ma fin » ou « montre mes 2 phrases les plus faibles et dis pourquoi ; ne les réécris pas ». Vérifie qu'elles ne contiennent ni nom, ni adresse, ni école. (4) Avec ton parent : si ton parent utilise déjà un assistant IA et le choisit, il l'ouvre et s'assoit avec toi pendant que tu tapes tes deux requêtes — pas de nouveau compte. Sinon, ton parent joue l'IA : il lit ta requête et répond seulement à ce qu'elle demande. L'Académie n'ouvre aucun site d'IA. (5) Tape un journal IA : la date, l'outil (ou « mon parent »), chaque requête, ce qui est revenu, et pour chaque proposition ✅ gardée, ✏️ modifiée ou ❌ refusée, avec une raison. Vérifie chaque fait et chaque nombre dans une source fiable avant de le garder. (6) Écris toi-même la version finale et termine-la par une phrase qui dit comment l'IA a aidé, par exemple : « J'ai écrit ce texte moi-même ; une IA m'a posé trois questions sur ma fin. » (7) Lis les deux versions à ton parent, puis tape deux choses qui se sont améliorées et une chose que tu ne laisserais pas une IA faire la prochaine fois. Fais avancer la carte du travail sur le tableau 🎬 Studio IA.",
+  "ht": "Moun anvan, IA apre — yon kreyasyon ak yon kaye IA. (1) Chwazi yon ti travay w ap fè kanmenm: script videyo Estidyo IA ou a, yon istwa 150 a 200 mo, oswa premye paragraf redaksyon agiman semèn 9 ou a. (2) Ekri pwòp premye bouyon ou anvan ou sèvi ak okenn IA, epi kenbe l. (3) Ekri yon plan kòmand: de kòmand ki swiv resèt la (wòl, objektif, kontèks, kondisyon, fòma) epi ki mande antrènman, pa yon lòt vèsyon — pa egzanp « poze m 3 kesyon sou fen istwa m nan » oswa « montre 2 fraz ki pi fèb mwen yo epi di poukisa; pa reekri yo ». Verifye pa gen non, adrès oswa lekòl ladan yo. (4) Avèk paran ou: si paran ou deja sèvi ak yon asistan IA epi li chwazi fè l, se li ki louvri l epi li chita avè w pandan w ap tape de kòmand ou yo — pa gen nouvo kont. Si se pa sa, paran ou jwe wòl IA a: li li kòmand ou epi li reponn sèlman sa li mande. Akademi an pa louvri okenn sit IA. (5) Tape yon kaye IA: dat la, zouti a (oswa « paran mwen »), chak kòmand, sa ki te tounen, epi pou chak pwopozisyon ✅ kenbe, ✏️ chanje oswa ❌ refize ak yon rezon. Verifye chak fè ak chak chif nan yon sous serye anvan ou kenbe l. (6) Ekri dènye vèsyon an ou menm epi fini l ak yon fraz ki di kijan IA te ede, pa egzanp: « Se mwen menm ki ekri sa; yon IA te poze m twa kesyon sou fen istwa a. » (7) Li de vèsyon yo bay paran ou, apre sa tape de bagay ki vin pi bon ak yon bagay ou pa t ap kite yon IA fè pwochen fwa. Fè kat travay la avanse sou tablo 🎬 Estidyo IA a.",
+  "es": "Primero el humano, después la IA: una creación con un registro de IA. (1) Elige un trabajo corto que vas a hacer de todos modos: el guion de tu video del Estudio IA, un cuento de 150 a 200 palabras o el primer párrafo de tu ensayo argumentativo de la semana 9. (2) Escribe tu propio primer borrador antes de usar ninguna IA, y guárdalo. (3) Escribe un plan de instrucciones: dos instrucciones que sigan la receta (rol, objetivo, contexto, restricciones, formato) y pidan entrenamiento, no una reescritura; por ejemplo «hazme 3 preguntas sobre mi final» o «señala mis 2 oraciones más débiles y di por qué; no las reescribas». Comprueba que no tengan nombres, dirección ni escuela. (4) Con tu padre o tu madre: si ya usa un asistente de IA y decide hacerlo, lo abre y se sienta contigo mientras escribes tus dos instrucciones, sin cuentas nuevas. Si no, tu padre o tu madre hace de IA: lee tu instrucción y responde solo a lo que pide. La Academia no abre ningún sitio de IA. (5) Escribe un registro de IA: la fecha, la herramienta (o «mi padre / mi madre»), cada instrucción, lo que respondió y, para cada sugerencia, ✅ guardada, ✏️ cambiada o ❌ rechazada, con una razón. Comprueba cada dato y cada número en una fuente fiable antes de guardarlo. (6) Escribe tú la versión final y termínala con una oración que diga cómo ayudó la IA, por ejemplo: «Lo escribí yo; una IA me hizo tres preguntas sobre mi final.» (7) Lee las dos versiones a tu padre o tu madre y luego escribe dos cosas que mejoraron y una que no dejarías hacer a una IA la próxima vez. Avanza la tarjeta del trabajo en el tablero 🎬 Estudio IA."
+ }
+}
