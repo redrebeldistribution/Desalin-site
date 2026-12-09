@@ -729,10 +729,10 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
   }
 });
 
-test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1) has its answer-checked lesson, and every outline week has its own movement routine', async () => {
+test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES) and science (S8.WAV) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
   const index = J('../content/lessons/index.json');
-  // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES)
-  for (const id of ['M8.G1', 'E8.RES']) {
+  // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES, science S8.WAV)
+  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV']) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
     for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length, `${id} has ${l}`);
@@ -740,6 +740,11 @@ test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a w
     assert.ok(!/\b(draw|print)\b/i.test(JSON.stringify(les).replace(/no drawing|no drawing by hand|without drawing/gi, '')), `${id}: nothing to draw or print`);
   }
   assert.deepEqual(cur.outline.find((o) => o.week === 7).english, ['E8.RES']);
+  assert.deepEqual(cur.outline.find((o) => o.week === 7).science, ['S8.WAV']);
+  // the week-7 science experiment is the lesson's task: a fair test with named variables, in every language
+  const wav = J('../content/lessons/S8.WAV.json');
+  assert.match(wav.task.en, /Independent variable/); assert.match(wav.task.en, /Dependent variable/); assert.match(wav.task.en, /Control variables/);
+  for (const l of ['fr', 'ht', 'es']) assert.ok(wav.task[l]?.length > wav.task.en.length * 0.7, `S8.WAV task in ${l}`);
   const routines = new Set();
   for (const [week, date] of [[6, '2027-02-08'], [7, '2027-02-15'], [8, '2027-02-22'], [9, '2027-03-01']]) {
     const OL = cur.outline.find((o) => o.week === week), plan = buildPlan(sampleRecord(), cur, date);
