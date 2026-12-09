@@ -542,8 +542,17 @@ test('14. each subject has its own grade: below 8th grade the plan comes from th
   assert.equal(G.skillStatus(ana, K, 'E4.RL1'), null, 'Spanish evidence does not count as English');
   // an 8th grader placed at grade 6 in math gets grade-6 math from the map, the rest of the 8th-grade program unchanged
   const mixed = mk({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en' }, { placement: { math: { done: 'x', solid: 5, startGrade: 6 } } });
-  const pm = buildPlan(mixed, cur, '2027-01-12', ctx), mb = pm.blocks.find((b) => b.subject === 'math'), eb = pm.blocks.find((b) => b.subject === 'english');
+  const L6 = { skills: { ...lessons.skills, [G.gradeSkills(K, 'math', 6)[0].id]: { subject: 'math' } } };
+  const pm = buildPlan(mixed, cur, '2027-01-12', { k12: K, lessons: L6 }), mb = pm.blocks.find((b) => b.subject === 'math'), eb = pm.blocks.find((b) => b.subject === 'english');
   assert.equal(mb.k12.grade, 6); assert.ok(!mb.stretch); assert.ok(!eb.k12 && eb.stretch, 'English keeps the 8th-grade week');
+  // owner, Dec 9 2026: an 8th grader placed at a grade whose lessons are not written yet (English 12, science 7) keeps
+  // the written 8th-grade course for that subject — never a 'lesson being written' card
+  const jk = mk({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en' }, { placement: { reading: { done: 'x', solid: 11, startGrade: 12 }, world: { done: 'x', solid: 11, startGrade: 12 }, science: { done: 'x', solid: 6, startGrade: 7 } }, startDate: '2026-11-30' });
+  const pk = buildPlan(jk, cur, '2026-12-09', ctx);
+  for (const k of ['english', 'world', 'science']) { const b = pk.blocks.find((x) => x.subject === k); assert.ok(!b.k12 && b.title && b.core, `${k}: the 8th-grade lesson, not an empty K–12 card`); }
+  assert.ok(pk.notes.some((n) => /grade 12; the grade-12 lessons are not written yet/.test(n)), 'the plan says why');
+  const young4 = buildPlan(ana, cur, '2027-01-12', ctx).blocks.find((b) => b.subject === 'science');
+  assert.ok(young4.k12, 'a 4th grader is never put on the 8th-grade course');
   assert.equal(G.programGrade(ana), 4); assert.equal(G.programGrade(mk({ ageRange: '13' })), 8, 'no grade entered → 8');
 });
 

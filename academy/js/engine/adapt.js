@@ -55,7 +55,9 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
   }
   const OL = cur.outline?.find((o) => o.week === week);
   // each core subject's grade (engine/grades.js); a subject away from grade 8 is taught from the K–12 map
-  const onMap = (k) => PLAN_SUBJECTS.includes(k) && usesMap(rec, k);
+  const onMap = (k) => PLAN_SUBJECTS.includes(k) && usesMap(rec, k, ctx);
+  for (const k of ['math', 'english', 'science', 'world']) { const g = planGrade(rec, k).grade;
+    if (g !== PROGRAM_GRADE && !onMap(k)) plan.notes.push(`${k}: placed at grade ${g}; the grade-${g} lessons are not written yet, so the 8th-grade course continues for this subject.`); }
   const young = programGrade(rec) < PROGRAM_GRADE;   // below 8th grade: no 8th-grade weeks, stretch, studio or finance units
   if (young) plan.notes.push('Below 8th grade: lessons come from the K–12 map for each subject\'s grade; the 8th-grade weeks, stretch challenges, AI Studio and money units are not in the daily plan.');
   if (!cur.weeks.find((w) => w.week === week) && !OL && ['math', 'english', 'science', 'world'].some((k) => !onMap(k))) plan.notes.push(`Week ${week}: beyond the written weeks and the outline — no curated lessons yet.`);

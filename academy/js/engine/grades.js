@@ -40,7 +40,19 @@ export const planGrades = (rec) => Object.fromEntries(planSubjects(rec?.settings
 
 // A subject is taught from the K–12 map unless it is at the 8th-grade program grade. Spanish language arts always
 // comes from the map (the weekly program is written in English).
-export const usesMap = (rec, subj) => subj === 'lengua' || planGrade(rec, subj).grade !== PROGRAM_GRADE;
+// Owner, Dec 9 2026 (Jake saw 'lesson being written' for English and world at grade 12 and science at grade 7): an
+// 8th grader whose placement moved a subject to another grade keeps the written 8th-grade course for that subject
+// until the K–12 lessons for that grade exist — never an empty day. Students below 8th grade are not affected.
+export function mapGradeReady(K, lessons, subj, grade) {
+  return gradeSkills(K, MAP_SUBJECT[subj], grade).some((s) => !!lessons?.skills?.[lessonId(subj, s.id)]);
+}
+export function usesMap(rec, subj, ctx) {
+  if (subj === 'lengua') return true;
+  const g = planGrade(rec, subj).grade;
+  if (g === PROGRAM_GRADE) return false;
+  if (programGrade(rec) === PROGRAM_GRADE && ctx?.k12 && ctx?.lessons && !mapGradeReady(ctx.k12, ctx.lessons, subj, g)) return false;
+  return true;
+}
 
 // Where the evidence for a skill is kept: Spanish language arts separately from English (the same skill in two
 // languages is two different things to master).
