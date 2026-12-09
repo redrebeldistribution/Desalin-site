@@ -729,10 +729,10 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
   }
 });
 
-test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV), world (W8.CIV) and money (F8.4) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
+test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV), world (W8.CIV), money (F8.4) and AI Studio (AI8.5) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
   const index = J('../content/lessons/index.json');
-  // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES, science S8.WAV, world W8.CIV, money F8.4)
-  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV', 'W8.CIV', 'F8.4']) {
+  // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES, science S8.WAV, world W8.CIV, money F8.4, AI Studio AI8.5)
+  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV', 'W8.CIV', 'F8.4', 'AI8.5']) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
     for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length, `${id} has ${l}`);
@@ -773,4 +773,15 @@ test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a w
   for (const l of ['fr', 'ht', 'es']) assert.ok(bk.task[l]?.length > bk.task.en.length * 0.7, `F8.4 task in ${l}`);
   const fin = buildPlan(sampleRecord(), cur, '2027-02-16').blocks.find((x) => x.subject === 'finance');
   assert.ok(fin?.curated, 'week 7 money is taught from its curated lesson'); assert.deepEqual(fin.skills8, ['F8.4']);
+  // the AI Studio video lesson (weeks 7 and 8): story, typed shot list, filming, editing, honest and safe; it stays inside the
+  // Academy (built-in sheet, the student's own Subtitle Maker, the family's video editor — no new accounts, no outside tools named)
+  for (const wk of [7, 8]) assert.deepEqual(cur.outline.find((o) => o.week === wk).ai, ['AI8.5']);
+  const vid = J('../content/lessons/AI8.5.json');
+  for (const w of [/message/i, /shot list/i, /filming/i, /editing/i, /consent/i]) assert.ok(vid.days.some((d) => w.test(d.focus.en)), `AI8.5 day focus ${w}`);
+  assert.ok(vid.days.every((d) => d.world?.es) && vid.practice.length >= 15);
+  for (const l of ['fr', 'ht', 'es']) assert.ok(vid.task[l]?.length > vid.task.en.length * 0.7, `AI8.5 task in ${l}`);
+  assert.match(vid.task.en, /Open the sheet/); assert.match(vid.task.en, /Subtitle Maker/); assert.match(vid.task.en, /no new accounts/);
+  assert.ok(!/Kdenlive|DaVinci|Canva|CapCut|YouTube|TikTok|Instagram/i.test(JSON.stringify(vid)), 'AI8.5 names no outside tool or site');
+  const stu = buildPlan(sampleRecord(), cur, '2027-02-17').blocks.find((x) => x.subject === 'studio');
+  assert.ok(stu?.curated, 'week 7 AI Studio is taught from its curated lesson'); assert.deepEqual(stu.skills8, ['AI8.5']);
 });
