@@ -738,10 +738,10 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
   }
 });
 
-test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV), world (W8.CIV), money (F8.4) and AI Studio (AI8.5), and week 8 math (M8.A5), English (E8.LIT, E8.CRAFT), science (S8.BIO), world (W8.MED) and money (F8.2) have their answer-checked lessons, and week 9 math (M8.S1, M8.S2), English (E8.ARG), science (S8.EAR), world (W8.C20) and money (F8.3) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
+test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV), world (W8.CIV), money (F8.4) and AI Studio (AI8.5), and week 8 math (M8.A5), English (E8.LIT, E8.CRAFT), science (S8.BIO), world (W8.MED) and money (F8.2) have their answer-checked lessons, and week 9 math (M8.S1, M8.S2), English (E8.ARG), science (S8.EAR), world (W8.C20), money (F8.3) and AI Studio (AI8.3) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
   const index = J('../content/lessons/index.json');
   // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES, science S8.WAV, world W8.CIV, money F8.4, AI Studio AI8.5)
-  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV', 'W8.CIV', 'F8.4', 'AI8.5', 'M8.A5', 'E8.LIT', 'E8.CRAFT', 'S8.BIO', 'W8.MED', 'F8.2', 'M8.S1', 'M8.S2', 'E8.ARG', 'S8.EAR', 'W8.C20', 'F8.3']) {
+  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV', 'W8.CIV', 'F8.4', 'AI8.5', 'M8.A5', 'E8.LIT', 'E8.CRAFT', 'S8.BIO', 'W8.MED', 'F8.2', 'M8.S1', 'M8.S2', 'E8.ARG', 'S8.EAR', 'W8.C20', 'F8.3', 'AI8.3']) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
     for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length, `${id} has ${l}`);
@@ -909,6 +909,19 @@ test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a w
   assert.ok(!/Kdenlive|DaVinci|Canva|CapCut|YouTube|TikTok|Instagram/i.test(JSON.stringify(vid)), 'AI8.5 names no outside tool or site');
   const stu = buildPlan(sampleRecord(), cur, '2027-02-17').blocks.find((x) => x.subject === 'studio');
   assert.ok(stu?.curated, 'week 7 AI Studio is taught from its curated lesson'); assert.deepEqual(stu.skills8, ['AI8.5']);
+  // its shot list fits the built-in sheet (columns A–C, rows 1–10)
+  assert.ok(!/AVERAGE|[D-Z]\d+[:)]|[A-C](1[1-9]|[2-9]\d)\b|[Cc]olumn [D-Z]\b/.test(vid.task.en), 'AI8.5: the shot list stays within the built-in sheet');
+  // week 9 AI Studio: using AI as an assistant with human creativity (AI8.3) — the human–AI loop, prompts, checking,
+  // keeping your own voice, honest disclosure; the Academy opens no AI website (a parent's own assistant, or the parent plays the AI)
+  assert.deepEqual(cur.outline.find((o) => o.week === 9).ai, ['AI8.3']);
+  const ast = J('../content/lessons/AI8.3.json');
+  for (const w of [/human–AI loop/i, /prompting/i, /checking AI output/i, /own voice/i, /disclosure/i]) assert.ok(ast.days.some((d) => w.test(d.focus.en)), `AI8.3 day focus ${w}`);
+  assert.ok(ast.days.every((d) => d.world?.es) && ast.practice.length >= 15);
+  for (const l of ['fr', 'ht', 'es']) assert.ok(ast.task[l]?.length > ast.task.en.length * 0.7, `AI8.3 task in ${l}`);
+  assert.match(ast.task.en, /does not open any AI website/); assert.match(ast.task.en, /no new accounts/); assert.match(ast.task.en, /AI log/);
+  assert.ok(!/https?:|www\.|ChatGPT|Gemini|Copilot|Midjourney|Kdenlive|DaVinci|Canva|CapCut|YouTube|TikTok|Instagram/i.test(JSON.stringify(ast)), 'AI8.3 names no outside tool or site');
+  const st9 = buildPlan(sampleRecord(), cur, '2027-03-03').blocks.find((x) => x.subject === 'studio');
+  assert.ok(st9?.curated, 'week 9 AI Studio is taught from its curated lesson'); assert.deepEqual(st9.skills8, ['AI8.3']);
 });
 
 test('21. never an empty day (owner, Dec 9 2026): a block with no lesson gets a substitute — a curated lesson picked from the student\'s results (weakest first, never above the grade or more than 2 below) and a typed substitute challenge in all four languages', async () => {
