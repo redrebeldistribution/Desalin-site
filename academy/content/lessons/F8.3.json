@@ -1,0 +1,780 @@
+{
+ "skill": "F8.3",
+ "subject": "finance",
+ "v": 1,
+ "title": {
+  "en": "Interest: simple and compound, borrowing and debt",
+  "fr": "Les intérêts : simples et composés, emprunter et s'endetter",
+  "ht": "Enterè: senp ak konpoze, prete lajan ak dèt",
+  "es": "El interés: simple y compuesto, pedir prestado y las deudas"
+ },
+ "goals": {
+  "en": [
+   "Explain what interest is, for a saver and for a borrower",
+   "Calculate simple interest with I = P × r × t",
+   "Calculate compound interest year by year and with A = P × (1 + r)ᵗ, and estimate doubling time with the rule of 72",
+   "Find the total cost of a loan, compare offers with the APR and the total paid, and see how a longer term changes the cost",
+   "Explain how credit cards and minimum payments work, how debt can grow, and how to borrow wisely"
+  ],
+  "fr": [
+   "Expliquer ce qu'est l'intérêt, pour celui qui épargne et pour celui qui emprunte",
+   "Calculer un intérêt simple avec I = C × t × n",
+   "Calculer un intérêt composé année par année et avec A = C × (1 + t)ⁿ, et estimer le temps de doublement avec la règle de 72",
+   "Trouver le coût total d'un prêt, comparer des offres avec le TAEG et le total payé, et voir comment une durée plus longue change le coût",
+   "Expliquer le fonctionnement des cartes de crédit et des paiements minimums, comment une dette peut grossir, et comment emprunter avec prudence"
+  ],
+  "ht": [
+   "Eksplike kisa enterè ye, pou moun k ap fè ekonomi ak pou moun k ap prete lajan",
+   "Kalkile enterè senp ak I = P × r × t",
+   "Kalkile enterè konpoze ane pa ane epi ak A = P × (1 + r)ᵗ, epi estime konbyen tan lajan an pran pou double ak règ 72 la",
+   "Jwenn tout sa yon prè koute, konpare òf yo ak TAEG la (APR) ak total ou peye, epi wè kijan yon dire pi long chanje pri a",
+   "Eksplike kijan kat kredi ak peman minimòm mache, kijan yon dèt ka grandi, ak kijan pou prete lajan ak saj"
+  ],
+  "es": [
+   "Explicar qué es el interés, para quien ahorra y para quien pide prestado",
+   "Calcular el interés simple con I = P × r × t",
+   "Calcular el interés compuesto año por año y con A = P × (1 + r)ᵗ, y estimar el tiempo en que se duplica con la regla del 72",
+   "Hallar el costo total de un préstamo, comparar ofertas con la TAE y el total pagado, y ver cómo un plazo más largo cambia el costo",
+   "Explicar cómo funcionan las tarjetas de crédito y los pagos mínimos, cómo puede crecer una deuda y cómo pedir prestado con prudencia"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Interest is the price of using someone else's money. When you save in a bank or credit union, the bank uses your money and pays you interest. When you borrow, you pay interest to the lender. Three numbers decide it: the principal P (the amount saved or borrowed), the rate r (a percentage per year, written as a decimal: 5% = 0.05) and the time t (in years; 6 months = 6 ÷ 12 = 0.5 year).",
+   "Simple interest is paid only on the original principal: I = P × r × t, and the total is A = P + I. Example: $400 saved at 5% a year for 3 years earns 400 × 0.05 × 3 = $60, so the total is $460. Each year earns the same $20.",
+   "Compound interest is paid on the principal AND on the interest already added: each year the balance is multiplied by (1 + r). After t years, A = P × (1 + r)ᵗ. $1,000 at 10%: after 1 year 1,000 × 1.1 = $1,100; after 2 years 1,100 × 1.1 = $1,210; after 3 years $1,331 — with simple interest it would be only $1,300. The difference grows every year, so time is a saver's best friend. The rule of 72 gives a quick estimate: money doubles in about 72 ÷ (rate in %) years — about 12 years at 6%. It is an estimate, not an exact answer.",
+   "Borrowing: a loan gives you money now, and you pay it back later with interest, often in equal monthly payments (instalments). The total cost of credit = total of all payments − amount borrowed. The APR (annual percentage rate) shows the yearly cost of a loan including interest and most fees, so it is the fairest way to compare offers. A longer loan has smaller payments but usually costs much more in total, because interest is charged for longer. Before borrowing, always ask: How much will I pay in total? What happens if I pay late?",
+   "Credit cards let you buy now and pay later. If the whole balance is paid on time each month, there is often no interest; if not, the rate is high (often 20% or more a year). Paying only the minimum payment keeps the debt alive for years: much of each payment goes to interest. Late fees and payday loans (small, short loans with very high costs) can make debt grow faster than income — borrowing to pay old debts is a debt spiral. In many countries, how you repay is recorded in a credit history, which lenders check later.",
+   "Wise borrowing: save first when you can; borrow only for something that lasts or helps you earn (school, a tool for a small business) and only an amount you can repay from income you really have; compare the APR and the total paid; read the whole contract with a parent and ask questions. A young person never signs a loan or a credit agreement alone — in most countries a minor cannot, and a parent decides. If debt becomes hard, get help early: talking to the lender sooner is better than missing payments."
+  ],
+  "fr": [
+   "L'intérêt est le prix à payer pour utiliser l'argent de quelqu'un d'autre. Quand tu épargnes dans une banque ou une coopérative, la banque utilise ton argent et te verse des intérêts. Quand tu empruntes, tu paies des intérêts au prêteur. Trois nombres le décident : le capital C (la somme épargnée ou empruntée), le taux t (un pourcentage par an, écrit en décimal : 5 % = 0,05) et la durée n (en années ; 6 mois = 6 ÷ 12 = 0,5 an).",
+   "L'intérêt simple est calculé seulement sur le capital de départ : I = C × t × n, et le total est A = C + I. Exemple : 400 $ épargnés à 5 % par an pendant 3 ans rapportent 400 × 0,05 × 3 = 60 $, donc le total est 460 $. Chaque année rapporte les mêmes 20 $.",
+   "L'intérêt composé est calculé sur le capital ET sur les intérêts déjà ajoutés : chaque année, le solde est multiplié par (1 + t). Après n années, A = C × (1 + t)ⁿ. 1 000 $ à 10 % : après 1 an 1 000 × 1,1 = 1 100 $ ; après 2 ans 1 100 × 1,1 = 1 210 $ ; après 3 ans 1 331 $ — avec l'intérêt simple, ce ne serait que 1 300 $. L'écart grandit chaque année : le temps est le meilleur ami de l'épargnant. La règle de 72 donne une estimation rapide : l'argent double en environ 72 ÷ (taux en %) années — environ 12 ans à 6 %. C'est une estimation, pas une réponse exacte.",
+   "Emprunter : un prêt te donne de l'argent maintenant, et tu le rembourses plus tard avec des intérêts, souvent par mensualités égales. Le coût total du crédit = total de tous les paiements − somme empruntée. Le TAEG (taux annuel effectif global, en anglais APR) indique le coût annuel d'un prêt, intérêts et la plupart des frais compris : c'est la façon la plus juste de comparer des offres. Un prêt plus long a des mensualités plus petites mais coûte en général beaucoup plus au total, car les intérêts courent plus longtemps. Avant d'emprunter, demande toujours : combien vais-je payer au total ? Que se passe-t-il si je paie en retard ?",
+   "Les cartes de crédit permettent d'acheter maintenant et de payer plus tard. Si tout le solde est payé à temps chaque mois, il n'y a souvent pas d'intérêts ; sinon, le taux est élevé (souvent 20 % ou plus par an). Ne payer que le paiement minimum fait durer la dette des années : une grande partie de chaque paiement part en intérêts. Les frais de retard et les prêts sur salaire (petits prêts courts au coût très élevé) peuvent faire grossir une dette plus vite que les revenus — emprunter pour payer d'anciennes dettes, c'est la spirale de l'endettement. Dans beaucoup de pays, ta façon de rembourser est enregistrée dans un historique de crédit que les prêteurs consultent ensuite.",
+   "Emprunter avec prudence : épargne d'abord quand c'est possible ; n'emprunte que pour quelque chose qui dure ou qui t'aide à gagner de l'argent (des études, un outil pour une petite entreprise), et seulement une somme que tu peux rembourser avec des revenus que tu as vraiment ; compare le TAEG et le total payé ; lis tout le contrat avec un parent et pose des questions. Un jeune ne signe jamais seul un prêt ou un contrat de crédit — dans la plupart des pays, un mineur ne le peut pas, et c'est un parent qui décide. Si la dette devient difficile, demande de l'aide tôt : parler au prêteur vite vaut mieux que manquer des paiements."
+  ],
+  "ht": [
+   "Enterè se pri pou w sèvi ak lajan yon lòt moun. Lè w fè ekonomi nan yon bank oswa yon kès kredi, bank lan sèvi ak lajan w epi li peye w enterè. Lè w prete lajan, se ou ki peye enterè bay moun ki prete w la. Twa chif deside sa: kapital P (kantite lajan ou sere oswa ou prete), to r (yon pousantaj pa ane, ekri an desimal: 5% = 0,05) ak tan t (an ane; 6 mwa = 6 ÷ 12 = 0,5 ane).",
+   "Enterè senp kalkile sèlman sou kapital depa a: I = P × r × t, epi total la se A = P + I. Egzanp: $400 ou sere a 5% pa ane pandan 3 ane bay 400 × 0,05 × 3 = $60, kidonk total la se $460. Chak ane bay menm $20 la.",
+   "Enterè konpoze kalkile sou kapital la AK sou enterè ki deja ajoute yo: chak ane, balans lan miltipliye pa (1 + r). Apre t ane, A = P × (1 + r)ᵗ. $1 000 a 10%: apre 1 ane 1 000 × 1,1 = $1 100; apre 2 ane 1 100 × 1,1 = $1 210; apre 3 ane $1 331 — ak enterè senp, se t ap $1 300 sèlman. Diferans lan grandi chak ane, kidonk tan se pi bon zanmi moun k ap fè ekonomi. Règ 72 la bay yon estimasyon rapid: lajan double nan apeprè 72 ÷ (to an %) ane — apeprè 12 ane a 6%. Se yon estimasyon, se pa yon repons egzak.",
+   "Prete lajan: yon prè ba w lajan kounye a, epi ou remèt li pita ak enterè, souvan an peman egal chak mwa (vèsman). Tout sa kredi a koute = total tout peman yo − kantite lajan ou te prete. TAEG la (to anyèl efektif global, an angle APR) montre sa yon prè koute pa ane, enterè ak pifò frè ladan l, kidonk se pi bon fason pou konpare òf yo. Yon prè ki pi long gen peman ki pi piti, men an jeneral li koute pi plis an total, paske enterè a kouri pi lontan. Anvan ou prete, toujou mande: Konbyen m ap peye an total? Kisa k ap rive si m peye an reta?",
+   "Kat kredi pèmèt ou achte kounye a epi peye pita. Si w peye tout balans lan alè chak mwa, souvan pa gen enterè; si w pa fè sa, to a wo (souvan 20% oswa plis pa ane). Si w peye sèlman peman minimòm lan, dèt la ap dire plizyè ane: yon gwo pati nan chak peman ale nan enterè. Frè reta ak prè sou salè (ti prè kout ki koute anpil anpil) ka fè yon dèt grandi pi vit pase revni — prete pou peye ansyen dèt se toubiyon dèt la. Nan anpil peyi, fason ou remèt lajan anrejistre nan yon istwa kredi, e moun ki prete lajan gade l pita.",
+   "Prete ak saj: fè ekonomi anvan lè w kapab; prete sèlman pou yon bagay ki dire oswa ki ede w fè lajan (lekòl, yon zouti pou yon ti biznis), epi sèlman yon kantite ou ka remèt ak revni ou genyen tout bon; konpare TAEG la ak total ou peye; li tout kontra a ak yon paran epi poze kesyon. Yon jèn pa janm siyen yon prè oswa yon kontra kredi pou kont li — nan pifò peyi, yon minè pa kapab, epi se yon paran ki deside. Si dèt la vin difisil, chèche èd bonè: pale ak moun ki prete w la vit pi bon pase rate peman."
+  ],
+  "es": [
+   "El interés es el precio de usar el dinero de otra persona. Cuando ahorras en un banco o una cooperativa, el banco usa tu dinero y te paga intereses. Cuando pides prestado, tú le pagas intereses al prestamista. Tres números lo deciden: el capital P (la cantidad ahorrada o prestada), la tasa r (un porcentaje anual, escrito como decimal: 5 % = 0.05) y el tiempo t (en años; 6 meses = 6 ÷ 12 = 0.5 año).",
+   "El interés simple se paga solo sobre el capital inicial: I = P × r × t, y el total es A = P + I. Ejemplo: $400 ahorrados al 5 % anual durante 3 años ganan 400 × 0.05 × 3 = $60, así que el total es $460. Cada año gana los mismos $20.",
+   "El interés compuesto se paga sobre el capital Y sobre los intereses ya sumados: cada año el saldo se multiplica por (1 + r). Después de t años, A = P × (1 + r)ᵗ. $1,000 al 10 %: después de 1 año 1,000 × 1.1 = $1,100; después de 2 años 1,100 × 1.1 = $1,210; después de 3 años $1,331 — con interés simple serían solo $1,300. La diferencia crece cada año: el tiempo es el mejor amigo del ahorrador. La regla del 72 da una estimación rápida: el dinero se duplica en unos 72 ÷ (tasa en %) años — unos 12 años al 6 %. Es una estimación, no una respuesta exacta.",
+   "Pedir prestado: un préstamo te da dinero ahora y lo devuelves después con intereses, muchas veces en cuotas mensuales iguales. El costo total del crédito = total de todos los pagos − cantidad prestada. La TAE (tasa anual equivalente; en inglés APR) muestra el costo anual de un préstamo incluidos los intereses y la mayoría de las comisiones, así que es la forma más justa de comparar ofertas. Un préstamo más largo tiene cuotas más pequeñas pero suele costar mucho más en total, porque los intereses corren más tiempo. Antes de pedir prestado, pregunta siempre: ¿cuánto pagaré en total? ¿Qué pasa si pago tarde?",
+   "Las tarjetas de crédito permiten comprar ahora y pagar después. Si se paga todo el saldo a tiempo cada mes, muchas veces no hay intereses; si no, la tasa es alta (a menudo 20 % o más al año). Pagar solo el pago mínimo mantiene viva la deuda durante años: gran parte de cada pago se va en intereses. Los recargos por atraso y los préstamos de día de pago (préstamos pequeños y cortos con costos altísimos) pueden hacer crecer una deuda más rápido que los ingresos — pedir prestado para pagar deudas viejas es la espiral de la deuda. En muchos países, la forma en que pagas queda registrada en un historial de crédito que los prestamistas revisan después.",
+   "Pedir prestado con prudencia: ahorra primero cuando puedas; pide prestado solo para algo que dura o que te ayuda a ganar dinero (estudios, una herramienta para un pequeño negocio), y solo una cantidad que puedas devolver con ingresos que de verdad tienes; compara la TAE y el total pagado; lee todo el contrato con tu padre o tu madre y haz preguntas. Un joven nunca firma solo un préstamo o un contrato de crédito — en la mayoría de los países un menor no puede, y decide su padre o su madre. Si la deuda se vuelve difícil, busca ayuda pronto: hablar con el prestamista a tiempo es mejor que dejar de pagar."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Sam saves $500 for 3 years at 4% a year (an example with made-up numbers). How much does he have with simple interest, and how much with compound interest?",
+    "fr": "Sam épargne 500 $ pendant 3 ans à 4 % par an (un exemple aux chiffres inventés). Combien a-t-il avec un intérêt simple, et combien avec un intérêt composé ?",
+    "ht": "Sam sere $500 pandan 3 ane a 4% pa ane (yon egzanp ak chif nou envante). Konbyen li genyen ak enterè senp, e konbyen ak enterè konpoze?",
+    "es": "Sam ahorra $500 durante 3 años al 4 % anual (un ejemplo con números inventados). ¿Cuánto tiene con interés simple y cuánto con interés compuesto?"
+   },
+   "steps": {
+    "en": [
+     "Simple: I = P × r × t = 500 × 0.04 × 3 = $60. Total = 500 + 60 = $560. Each year adds the same $20.",
+     "Compound, year 1: 500 × 1.04 = $520 (interest $20, the same as simple).",
+     "Year 2: 520 × 1.04 = $540.80 — this year's interest is $20.80, because the $20 from year 1 also earns interest.",
+     "Year 3: 540.80 × 1.04 = $562.432 ≈ $562.43. In one step: 500 × 1.04³ = 562.432.",
+     "Compare: 562.43 − 560 = $2.43 more with compounding. Small after 3 years — but after 30 years the gap would be hundreds of dollars."
+    ],
+    "fr": [
+     "Simple : I = C × t × n = 500 × 0,04 × 3 = 60 $. Total = 500 + 60 = 560 $. Chaque année ajoute les mêmes 20 $.",
+     "Composé, année 1 : 500 × 1,04 = 520 $ (intérêt 20 $, comme pour le simple).",
+     "Année 2 : 520 × 1,04 = 540,80 $ — l'intérêt de cette année est 20,80 $, car les 20 $ de l'année 1 rapportent aussi des intérêts.",
+     "Année 3 : 540,80 × 1,04 = 562,432 $ ≈ 562,43 $. En une étape : 500 × 1,04³ = 562,432.",
+     "Comparer : 562,43 − 560 = 2,43 $ de plus avec l'intérêt composé. C'est peu après 3 ans — mais après 30 ans, l'écart serait de plusieurs centaines de dollars."
+    ],
+    "ht": [
+     "Senp: I = P × r × t = 500 × 0,04 × 3 = $60. Total = 500 + 60 = $560. Chak ane ajoute menm $20 la.",
+     "Konpoze, ane 1: 500 × 1,04 = $520 (enterè $20, menm jan ak senp).",
+     "Ane 2: 520 × 1,04 = $540,80 — enterè ane sa a se $20,80, paske $20 ane 1 an bay enterè tou.",
+     "Ane 3: 540,80 × 1,04 = $562,432 ≈ $562,43. An yon sèl etap: 500 × 1,04³ = 562,432.",
+     "Konpare: 562,43 − 560 = $2,43 anplis ak enterè konpoze. Se ti kras apre 3 ane — men apre 30 ane, diferans lan ta plizyè santèn dola."
+    ],
+    "es": [
+     "Simple: I = P × r × t = 500 × 0.04 × 3 = $60. Total = 500 + 60 = $560. Cada año suma los mismos $20.",
+     "Compuesto, año 1: 500 × 1.04 = $520 (interés $20, igual que el simple).",
+     "Año 2: 520 × 1.04 = $540.80 — el interés de este año es $20.80, porque los $20 del año 1 también ganan intereses.",
+     "Año 3: 540.80 × 1.04 = $562.432 ≈ $562.43. En un solo paso: 500 × 1.04³ = 562.432.",
+     "Comparar: 562.43 − 560 = $2.43 más con interés compuesto. Es poco después de 3 años — pero después de 30 años la diferencia sería de cientos de dólares."
+    ]
+   },
+   "answer": {
+    "en": "Simple: $560. Compound: about $562.43 — $2.43 more, and the gap keeps growing.",
+    "fr": "Simple : 560 $. Composé : environ 562,43 $ — 2,43 $ de plus, et l'écart continue de grandir.",
+    "ht": "Senp: $560. Konpoze: apeprè $562,43 — $2,43 anplis, epi diferans lan kontinye grandi.",
+    "es": "Simple: $560. Compuesto: unos $562.43 — $2.43 más, y la diferencia sigue creciendo."
+   }
+  },
+  {
+   "q": {
+    "en": "A family needs a $600 fridge (made-up numbers). Option A: save $50 a month and buy it in 12 months. Option B: a loan of 12 monthly payments of $56. Option C: a store plan of 24 monthly payments of $31. What does each option cost in total, and what is the cost of credit?",
+    "fr": "Une famille a besoin d'un réfrigérateur à 600 $ (chiffres inventés). Option A : épargner 50 $ par mois et l'acheter dans 12 mois. Option B : un prêt de 12 mensualités de 56 $. Option C : un plan du magasin de 24 mensualités de 31 $. Combien coûte chaque option au total, et quel est le coût du crédit ?",
+    "ht": "Yon fanmi bezwen yon frijidè $600 (chif nou envante). Opsyon A: sere $50 pa mwa epi achte l nan 12 mwa. Opsyon B: yon prè 12 peman $56 pa mwa. Opsyon C: yon plan magazen an 24 peman $31 pa mwa. Konbyen chak opsyon koute an total, e konbyen kredi a koute?",
+    "es": "Una familia necesita un refrigerador de $600 (números inventados). Opción A: ahorrar $50 al mes y comprarlo en 12 meses. Opción B: un préstamo de 12 cuotas mensuales de $56. Opción C: un plan de la tienda de 24 cuotas mensuales de $31. ¿Cuánto cuesta cada opción en total y cuál es el costo del crédito?"
+   },
+   "steps": {
+    "en": [
+     "A: 12 × 50 = $600 saved, the fridge costs $600. Cost of credit: $0 — but the family waits 12 months.",
+     "B: total paid = 12 × 56 = $672. Cost of credit = 672 − 600 = $72.",
+     "C: total paid = 24 × 31 = $744. Cost of credit = 744 − 600 = $144 — twice as much as B, even though each payment is smaller.",
+     "Why? C lasts twice as long, so interest is charged for twice as long. A smaller payment does not mean a cheaper loan.",
+     "Decision with a parent: if the old fridge still works, A costs least; if it broke and food will spoil, B gets it now at the lower total cost — if $56 a month really fits the budget."
+    ],
+    "fr": [
+     "A : 12 × 50 = 600 $ épargnés, le réfrigérateur coûte 600 $. Coût du crédit : 0 $ — mais la famille attend 12 mois.",
+     "B : total payé = 12 × 56 = 672 $. Coût du crédit = 672 − 600 = 72 $.",
+     "C : total payé = 24 × 31 = 744 $. Coût du crédit = 744 − 600 = 144 $ — deux fois plus que B, même si chaque mensualité est plus petite.",
+     "Pourquoi ? C dure deux fois plus longtemps, donc les intérêts courent deux fois plus longtemps. Une mensualité plus petite ne veut pas dire un prêt moins cher.",
+     "Décision avec un parent : si l'ancien réfrigérateur marche encore, A coûte le moins ; s'il est en panne et que la nourriture va se gâter, B le donne tout de suite au coût total le plus bas — si 56 $ par mois tiennent vraiment dans le budget."
+    ],
+    "ht": [
+     "A: 12 × 50 = $600 sere, frijidè a koute $600. Sa kredi a koute: $0 — men fanmi an ap tann 12 mwa.",
+     "B: total peye = 12 × 56 = $672. Sa kredi a koute = 672 − 600 = $72.",
+     "C: total peye = 24 × 31 = $744. Sa kredi a koute = 744 − 600 = $144 — de fwa plis pase B, menm si chak peman pi piti.",
+     "Poukisa? C dire de fwa pi lontan, kidonk enterè a kouri de fwa pi lontan. Yon peman ki pi piti pa vle di yon prè ki pi bon mache.",
+     "Desizyon ak yon paran: si ansyen frijidè a toujou mache, A koute mwens; si l an pàn epi manje pral gate, B ba w li kounye a ak pi piti total la — si $56 pa mwa rantre tout bon nan bidjè a."
+    ],
+    "es": [
+     "A: 12 × 50 = $600 ahorrados, el refrigerador cuesta $600. Costo del crédito: $0 — pero la familia espera 12 meses.",
+     "B: total pagado = 12 × 56 = $672. Costo del crédito = 672 − 600 = $72.",
+     "C: total pagado = 24 × 31 = $744. Costo del crédito = 744 − 600 = $144 — el doble que B, aunque cada cuota es más pequeña.",
+     "¿Por qué? C dura el doble, así que los intereses corren el doble de tiempo. Una cuota más pequeña no significa un préstamo más barato.",
+     "Decisión con tu padre o tu madre: si el refrigerador viejo todavía funciona, A cuesta menos; si se dañó y la comida se va a echar a perder, B lo da ahora con el total más bajo — si $56 al mes de verdad caben en el presupuesto."
+    ]
+   },
+   "answer": {
+    "en": "A: $600 (no cost of credit, but a 12-month wait). B: $672 (credit costs $72). C: $744 (credit costs $144).",
+    "fr": "A : 600 $ (pas de coût du crédit, mais 12 mois d'attente). B : 672 $ (le crédit coûte 72 $). C : 744 $ (le crédit coûte 144 $).",
+    "ht": "A: $600 (kredi pa koute anyen, men 12 mwa ap tann). B: $672 (kredi a koute $72). C: $744 (kredi a koute $144).",
+    "es": "A: $600 (el crédito no cuesta nada, pero hay que esperar 12 meses). B: $672 (el crédito cuesta $72). C: $744 (el crédito cuesta $144)."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Simple interest: principal, rate and time",
+    "fr": "L'intérêt simple : capital, taux et durée",
+    "ht": "Enterè senp: kapital, to ak tan",
+    "es": "El interés simple: capital, tasa y tiempo"
+   },
+   "world": {
+    "en": "About 3,750 years ago, the Code of Hammurabi in Babylon set limits on interest: it is usually read as allowing at most 20% a year on loans of silver and 33⅓% on loans of grain. Rules that cap interest rates are still used in many countries today.",
+    "fr": "Il y a environ 3 750 ans, à Babylone, le Code de Hammurabi fixait des limites aux intérêts : on le lit en général comme autorisant au plus 20 % par an sur les prêts d'argent (le métal) et 33⅓ % sur les prêts de grain. Des règles qui plafonnent les taux d'intérêt existent encore dans beaucoup de pays.",
+    "ht": "Sa gen apeprè 3 750 an, nan Babilòn, Kòd Amourabi a te mete limit sou enterè: an jeneral moun li l kòm li te pèmèt pou pi plis 20% pa ane sou prè an ajan (metal la) ak 33⅓% sou prè an grenn. Jodi a toujou gen anpil peyi ki gen règ pou limite to enterè yo.",
+    "es": "Hace unos 3,750 años, en Babilonia, el Código de Hammurabi ponía límites al interés: suele leerse como que permitía como máximo un 20 % anual en los préstamos de plata y un 33⅓ % en los de grano. Hoy muchos países todavía tienen reglas que limitan las tasas de interés."
+   }
+  },
+  {
+   "focus": {
+    "en": "Compound interest: interest on interest, and the rule of 72",
+    "fr": "L'intérêt composé : des intérêts sur les intérêts, et la règle de 72",
+    "ht": "Enterè konpoze: enterè sou enterè, ak règ 72 la",
+    "es": "El interés compuesto: intereses sobre intereses, y la regla del 72"
+   },
+   "world": {
+    "en": "In 1683 the Swiss mathematician Jacob Bernoulli asked what happens when interest is compounded more and more often — every month, every day, every instant. He found that the growth does not become endless but approaches a limit, and that limit leads to the number e ≈ 2.718, now used everywhere in science.",
+    "fr": "En 1683, le mathématicien suisse Jacques Bernoulli s'est demandé ce qui arrive quand l'intérêt est composé de plus en plus souvent — chaque mois, chaque jour, à chaque instant. Il a trouvé que la croissance ne devient pas infinie mais s'approche d'une limite, et cette limite mène au nombre e ≈ 2,718, utilisé aujourd'hui partout en science.",
+    "ht": "An 1683, matematisyen swis Jacob Bernoulli te mande sa k ap rive lè enterè a konpoze pi souvan e pi souvan — chak mwa, chak jou, chak moman. Li te jwenn kwasans lan pa vin san fen, men li pwoche yon limit, e limit sa a mennen nan nonb e ≈ 2,718, yo sèvi avè l toupatou nan syans jodi a.",
+    "es": "En 1683, el matemático suizo Jacob Bernoulli se preguntó qué pasa cuando el interés se compone cada vez más a menudo — cada mes, cada día, en cada instante. Descubrió que el crecimiento no se vuelve infinito sino que se acerca a un límite, y ese límite lleva al número e ≈ 2.718, que hoy se usa en toda la ciencia."
+   }
+  },
+  {
+   "focus": {
+    "en": "Borrowing: loans, the APR and the total cost of credit",
+    "fr": "Emprunter : les prêts, le TAEG et le coût total du crédit",
+    "ht": "Prete lajan: prè, TAEG la ak tout sa kredi a koute",
+    "es": "Pedir prestado: los préstamos, la TAE y el costo total del crédito"
+   },
+   "world": {
+    "en": "In 1825 France demanded 150 million francs from Haiti in exchange for recognising its independence (reduced to 90 million in 1838). To pay the first instalment, Haiti had to borrow from French banks — with interest and fees on top. Historians call this the \"double debt\": Haiti paid for decades, into the 20th century, money that could have built schools and roads.",
+    "fr": "En 1825, la France a exigé d'Haïti 150 millions de francs en échange de la reconnaissance de son indépendance (réduits à 90 millions en 1838). Pour payer la première échéance, Haïti a dû emprunter à des banques françaises — avec en plus des intérêts et des frais. Les historiens appellent cela la « double dette » : Haïti a payé pendant des décennies, jusqu'au XXe siècle, un argent qui aurait pu construire des écoles et des routes.",
+    "ht": "An 1825, Lafrans te egzije Ayiti 150 milyon fran pou l te rekonèt endepandans li (yo te bese l a 90 milyon an 1838). Pou peye premye vèsman an, Ayiti te oblije prete nan men bank franse — ak enterè ak frè anplis. Istoryen yo rele sa « doub dèt la »: Ayiti te peye pandan plizyè dizèn ane, rive nan 20yèm syèk la, yon lajan ki te ka bati lekòl ak wout.",
+    "es": "En 1825, Francia exigió a Haití 150 millones de francos a cambio de reconocer su independencia (reducidos a 90 millones en 1838). Para pagar la primera cuota, Haití tuvo que pedir prestado a bancos franceses — con intereses y comisiones encima. Los historiadores lo llaman la «doble deuda»: Haití pagó durante décadas, hasta el siglo XX, un dinero que habría podido construir escuelas y carreteras."
+   }
+  },
+  {
+   "focus": {
+    "en": "Credit cards, minimum payments and how debt grows",
+    "fr": "Les cartes de crédit, les paiements minimums et comment une dette grossit",
+    "ht": "Kat kredi, peman minimòm ak kijan yon dèt grandi",
+    "es": "Las tarjetas de crédito, los pagos mínimos y cómo crece una deuda"
+   },
+   "world": {
+    "en": "The Diners Club card of 1950 was one of the first cards that could be used in many different businesses. In 1958 Bank of America tested the BankAmericard in Fresno, California, letting people pay off purchases over time with interest; it was renamed Visa in 1976 and is now used around the world.",
+    "fr": "La carte Diners Club de 1950 a été l'une des premières cartes utilisables dans beaucoup de commerces différents. En 1958, Bank of America a testé la BankAmericard à Fresno, en Californie, qui permettait de rembourser ses achats petit à petit avec des intérêts ; elle a été renommée Visa en 1976 et sert aujourd'hui dans le monde entier.",
+    "ht": "Kat Diners Club 1950 la se te youn nan premye kat moun te ka itilize nan anpil biznis diferan. An 1958, Bank of America te eseye BankAmericard nan Fresno, Kalifòni, ki te pèmèt moun peye acha yo tikras pa tikras ak enterè; yo te chanje non l pou Visa an 1976, e jodi a yo sèvi avè l nan lemonn antye.",
+    "es": "La tarjeta Diners Club de 1950 fue una de las primeras que se podían usar en muchos negocios distintos. En 1958, Bank of America probó la BankAmericard en Fresno, California, que permitía pagar las compras poco a poco con intereses; en 1976 pasó a llamarse Visa y hoy se usa en todo el mundo."
+   }
+  },
+  {
+   "focus": {
+    "en": "Comparing offers and borrowing wisely",
+    "fr": "Comparer les offres et emprunter avec prudence",
+    "ht": "Konpare òf yo epi prete ak saj",
+    "es": "Comparar ofertas y pedir prestado con prudencia"
+   },
+   "world": {
+    "en": "In 1968 the United States passed the Truth in Lending Act: lenders must show the APR and the total finance charge before a person signs, in the same way for every lender, so that borrowers can compare offers honestly. Many countries have similar rules.",
+    "fr": "En 1968, les États-Unis ont adopté le Truth in Lending Act (loi sur la vérité dans le prêt) : les prêteurs doivent montrer le taux annuel (APR) et le coût total du crédit avant la signature, de la même façon pour tous les prêteurs, afin que les emprunteurs puissent comparer les offres honnêtement. Beaucoup de pays ont des règles semblables.",
+    "ht": "An 1968, Etazini te vote Truth in Lending Act (lwa sou laverite nan prè): moun ki prete lajan dwe montre to anyèl la (APR) ak tout sa kredi a koute anvan moun nan siyen, menm jan pou tout moun ki prete, pou moun k ap prete yo ka konpare òf yo onètman. Anpil peyi gen règ ki sanble.",
+    "es": "En 1968, Estados Unidos aprobó la Truth in Lending Act (ley de veracidad en los préstamos): los prestamistas deben mostrar la tasa anual (APR) y el costo total del crédito antes de que la persona firme, de la misma manera para todos, para que se puedan comparar las ofertas con honestidad. Muchos países tienen reglas parecidas."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Simple interest: $400 is saved at 5% a year for 2 years. How many dollars of interest does it earn?",
+    "fr": "Intérêt simple : 400 $ sont épargnés à 5 % par an pendant 2 ans. Combien de dollars d'intérêts rapportent-ils ?",
+    "ht": "Enterè senp: yo sere $400 a 5% pa ane pandan 2 ane. Konbyen dola enterè sa bay?",
+    "es": "Interés simple: se ahorran $400 al 5 % anual durante 2 años. ¿Cuántos dólares de interés ganan?"
+   },
+   "a": "40",
+   "calc": "400*0.05*2",
+   "why": {
+    "en": "I = P × r × t = 400 × 0.05 × 2 = 40.",
+    "fr": "I = C × t × n = 400 × 0,05 × 2 = 40.",
+    "ht": "I = P × r × t = 400 × 0,05 × 2 = 40.",
+    "es": "I = P × r × t = 400 × 0.05 × 2 = 40."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Simple interest: $250 is saved at 6% a year for 4 years. What is the total amount at the end, in dollars?",
+    "fr": "Intérêt simple : 250 $ sont épargnés à 6 % par an pendant 4 ans. Quel est le montant total à la fin, en dollars ?",
+    "ht": "Enterè senp: yo sere $250 a 6% pa ane pandan 4 ane. Ki kantite total ki genyen nan fen an, an dola?",
+    "es": "Interés simple: se ahorran $250 al 6 % anual durante 4 años. ¿Cuál es la cantidad total al final, en dólares?"
+   },
+   "a": "310",
+   "calc": "250+250*0.06*4",
+   "why": {
+    "en": "Interest = 250 × 0.06 × 4 = 60; total = 250 + 60 = 310.",
+    "fr": "Intérêts = 250 × 0,06 × 4 = 60 ; total = 250 + 60 = 310.",
+    "ht": "Enterè = 250 × 0,06 × 4 = 60; total = 250 + 60 = 310.",
+    "es": "Interés = 250 × 0.06 × 4 = 60; total = 250 + 60 = 310."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Simple interest: $1,200 is borrowed at 3% a year for 6 months. How many dollars of interest are charged?",
+    "fr": "Intérêt simple : on emprunte 1 200 $ à 3 % par an pendant 6 mois. Combien de dollars d'intérêts faut-il payer ?",
+    "ht": "Enterè senp: yo prete $1 200 a 3% pa ane pandan 6 mwa. Konbyen dola enterè yo dwe peye?",
+    "es": "Interés simple: se piden prestados $1,200 al 3 % anual durante 6 meses. ¿Cuántos dólares de interés se cobran?"
+   },
+   "a": "18",
+   "calc": "1200*0.03*6/12",
+   "why": {
+    "en": "6 months = 0.5 year: I = 1200 × 0.03 × 0.5 = 18.",
+    "fr": "6 mois = 0,5 an : I = 1 200 × 0,03 × 0,5 = 18.",
+    "ht": "6 mwa = 0,5 ane: I = 1 200 × 0,03 × 0,5 = 18.",
+    "es": "6 meses = 0.5 año: I = 1200 × 0.03 × 0.5 = 18."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Simple interest: $800 is saved at 2.5% a year for 4 years. How many dollars of interest does it earn?",
+    "fr": "Intérêt simple : 800 $ sont épargnés à 2,5 % par an pendant 4 ans. Combien de dollars d'intérêts rapportent-ils ?",
+    "ht": "Enterè senp: yo sere $800 a 2,5% pa ane pandan 4 ane. Konbyen dola enterè sa bay?",
+    "es": "Interés simple: se ahorran $800 al 2.5 % anual durante 4 años. ¿Cuántos dólares de interés ganan?"
+   },
+   "a": "80",
+   "calc": "800*0.025*4",
+   "why": {
+    "en": "I = 800 × 0.025 × 4 = 80.",
+    "fr": "I = 800 × 0,025 × 4 = 80.",
+    "ht": "I = 800 × 0,025 × 4 = 80.",
+    "es": "I = 800 × 0.025 × 4 = 80."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Compound interest: $1,000 is saved at 10% a year, compounded once a year. How many dollars are in the account after 2 years?",
+    "fr": "Intérêt composé : 1 000 $ sont épargnés à 10 % par an, composés une fois par an. Combien de dollars y a-t-il sur le compte après 2 ans ?",
+    "ht": "Enterè konpoze: yo sere $1 000 a 10% pa ane, konpoze yon fwa pa ane. Konbyen dola ki gen nan kont lan apre 2 ane?",
+    "es": "Interés compuesto: se ahorran $1,000 al 10 % anual, compuesto una vez al año. ¿Cuántos dólares hay en la cuenta después de 2 años?"
+   },
+   "a": "1210",
+   "calc": "1000*1.1^2",
+   "why": {
+    "en": "Year 1: 1000 × 1.1 = 1100; year 2: 1100 × 1.1 = 1210 (= 1000 × 1.1²).",
+    "fr": "Année 1 : 1 000 × 1,1 = 1 100 ; année 2 : 1 100 × 1,1 = 1 210 (= 1 000 × 1,1²).",
+    "ht": "Ane 1: 1 000 × 1,1 = 1 100; ane 2: 1 100 × 1,1 = 1 210 (= 1 000 × 1,1²).",
+    "es": "Año 1: 1000 × 1.1 = 1100; año 2: 1100 × 1.1 = 1210 (= 1000 × 1.1²)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Compound interest: $2,000 is saved at 5% a year, compounded once a year. How many dollars of interest has it earned after 2 years?",
+    "fr": "Intérêt composé : 2 000 $ sont épargnés à 5 % par an, composés une fois par an. Combien de dollars d'intérêts ont-ils rapporté après 2 ans ?",
+    "ht": "Enterè konpoze: yo sere $2 000 a 5% pa ane, konpoze yon fwa pa ane. Konbyen dola enterè sa bay apre 2 ane?",
+    "es": "Interés compuesto: se ahorran $2,000 al 5 % anual, compuesto una vez al año. ¿Cuántos dólares de interés han ganado después de 2 años?"
+   },
+   "a": "205",
+   "calc": "2000*1.05^2-2000",
+   "why": {
+    "en": "2000 × 1.05² = 2205; interest = 2205 − 2000 = 205 (simple interest would give only 200).",
+    "fr": "2 000 × 1,05² = 2 205 ; intérêts = 2 205 − 2 000 = 205 (l'intérêt simple ne donnerait que 200).",
+    "ht": "2 000 × 1,05² = 2 205; enterè = 2 205 − 2 000 = 205 (enterè senp ta bay 200 sèlman).",
+    "es": "2000 × 1.05² = 2205; interés = 2205 − 2000 = 205 (el interés simple daría solo 200)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Compound interest: $800 is borrowed at 10% a year and nothing is repaid for 3 years. How many dollars are owed then?",
+    "fr": "Intérêt composé : on emprunte 800 $ à 10 % par an et on ne rembourse rien pendant 3 ans. Combien de dollars doit-on alors ?",
+    "ht": "Enterè konpoze: yo prete $800 a 10% pa ane epi yo pa remèt anyen pandan 3 ane. Konbyen dola yo dwe lè sa a?",
+    "es": "Interés compuesto: se piden prestados $800 al 10 % anual y no se devuelve nada durante 3 años. ¿Cuántos dólares se deben entonces?"
+   },
+   "a": "1064.8",
+   "calc": "800*1.1^3",
+   "why": {
+    "en": "800 × 1.1 = 880 → 968 → 1064.80. A debt that is not repaid grows by compounding too.",
+    "fr": "800 × 1,1 = 880 → 968 → 1 064,80. Une dette non remboursée grossit aussi par intérêts composés.",
+    "ht": "800 × 1,1 = 880 → 968 → 1 064,80. Yon dèt yo pa remèt grandi tou ak enterè konpoze.",
+    "es": "800 × 1.1 = 880 → 968 → 1064.80. Una deuda que no se paga también crece con interés compuesto."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Rule of 72: about how many years does it take for savings to double at 6% a year?",
+    "fr": "Règle de 72 : en combien d'années environ une épargne double-t-elle à 6 % par an ?",
+    "ht": "Règ 72: apeprè konbyen ane lajan ou sere pran pou l double a 6% pa ane?",
+    "es": "Regla del 72: ¿en unos cuántos años se duplica un ahorro al 6 % anual?"
+   },
+   "a": "12",
+   "calc": "72/6",
+   "why": {
+    "en": "72 ÷ 6 = 12 years (an estimate; the exact answer is a little under 12).",
+    "fr": "72 ÷ 6 = 12 ans (une estimation ; la réponse exacte est un peu moins de 12).",
+    "ht": "72 ÷ 6 = 12 ane (yon estimasyon; repons egzak la yon ti kras mwens pase 12).",
+    "es": "72 ÷ 6 = 12 años (una estimación; la respuesta exacta es un poco menos de 12)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Rule of 72: a debt is left to grow at 24% a year. About how many years until it doubles?",
+    "fr": "Règle de 72 : une dette grossit à 24 % par an sans être remboursée. En combien d'années environ double-t-elle ?",
+    "ht": "Règ 72: yo kite yon dèt grandi a 24% pa ane. Apeprè konbyen ane anvan li double?",
+    "es": "Regla del 72: una deuda crece al 24 % anual sin pagarse. ¿En unos cuántos años se duplica?"
+   },
+   "a": "3",
+   "calc": "72/24",
+   "why": {
+    "en": "72 ÷ 24 = 3: at credit-card rates an unpaid debt can double in about 3 years.",
+    "fr": "72 ÷ 24 = 3 : aux taux des cartes de crédit, une dette impayée peut doubler en environ 3 ans.",
+    "ht": "72 ÷ 24 = 3: ak to kat kredi, yon dèt yo pa peye ka double nan apeprè 3 ane.",
+    "es": "72 ÷ 24 = 3: con tasas de tarjeta de crédito, una deuda sin pagar puede duplicarse en unos 3 años."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A $500 loan is repaid with 12 monthly payments of $45. How many dollars are paid in total?",
+    "fr": "Un prêt de 500 $ est remboursé en 12 mensualités de 45 $. Combien de dollars sont payés au total ?",
+    "ht": "Yo remèt yon prè $500 an 12 peman $45 pa mwa. Konbyen dola yo peye an total?",
+    "es": "Un préstamo de $500 se devuelve en 12 cuotas mensuales de $45. ¿Cuántos dólares se pagan en total?"
+   },
+   "a": "540",
+   "calc": "12*45",
+   "why": {
+    "en": "Total paid = 12 × 45 = 540.",
+    "fr": "Total payé = 12 × 45 = 540.",
+    "ht": "Total peye = 12 × 45 = 540.",
+    "es": "Total pagado = 12 × 45 = 540."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same loan: $500 borrowed, 12 payments of $45. What is the cost of credit, in dollars?",
+    "fr": "Même prêt : 500 $ empruntés, 12 mensualités de 45 $. Quel est le coût du crédit, en dollars ?",
+    "ht": "Menm prè a: $500 prete, 12 peman $45. Konbyen kredi a koute, an dola?",
+    "es": "El mismo préstamo: $500 prestados, 12 cuotas de $45. ¿Cuál es el costo del crédito, en dólares?"
+   },
+   "a": "40",
+   "calc": "12*45-500",
+   "why": {
+    "en": "Cost of credit = total paid − amount borrowed = 540 − 500 = 40.",
+    "fr": "Coût du crédit = total payé − somme empruntée = 540 − 500 = 40.",
+    "ht": "Sa kredi a koute = total peye − kantite ou te prete = 540 − 500 = 40.",
+    "es": "Costo del crédito = total pagado − cantidad prestada = 540 − 500 = 40."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Someone borrows $300 for one year and pays $36 of interest. What is the yearly interest rate, in percent (number only)?",
+    "fr": "Quelqu'un emprunte 300 $ pendant un an et paie 36 $ d'intérêts. Quel est le taux d'intérêt annuel, en pourcentage (le nombre seulement) ?",
+    "ht": "Yon moun prete $300 pou yon ane epi li peye $36 enterè. Ki to enterè pa ane a, an pousantaj (chif la sèlman)?",
+    "es": "Alguien pide prestados $300 durante un año y paga $36 de interés. ¿Cuál es la tasa de interés anual, en porcentaje (solo el número)?"
+   },
+   "a": "12",
+   "calc": "36/300*100",
+   "why": {
+    "en": "r = I ÷ (P × t) = 36 ÷ 300 = 0.12 = 12%.",
+    "fr": "t = I ÷ (C × n) = 36 ÷ 300 = 0,12 = 12 %.",
+    "ht": "r = I ÷ (P × t) = 36 ÷ 300 = 0,12 = 12%.",
+    "es": "r = I ÷ (P × t) = 36 ÷ 300 = 0.12 = 12 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A credit card charges 2% interest a month on an unpaid balance of $200. How many dollars of interest are added after one month?",
+    "fr": "Une carte de crédit prend 2 % d'intérêts par mois sur un solde impayé de 200 $. Combien de dollars d'intérêts s'ajoutent après un mois ?",
+    "ht": "Yon kat kredi pran 2% enterè pa mwa sou yon balans $200 yo pa peye. Konbyen dola enterè ki ajoute apre yon mwa?",
+    "es": "Una tarjeta de crédito cobra un 2 % de interés al mes sobre un saldo sin pagar de $200. ¿Cuántos dólares de interés se suman después de un mes?"
+   },
+   "a": "4",
+   "calc": "200*0.02",
+   "why": {
+    "en": "200 × 0.02 = 4. 2% a month is about 24% a year — much more than most savings accounts pay.",
+    "fr": "200 × 0,02 = 4. 2 % par mois, c'est environ 24 % par an — bien plus que ce que rapportent la plupart des comptes d'épargne.",
+    "ht": "200 × 0,02 = 4. 2% pa mwa se apeprè 24% pa ane — pi plis anpil pase sa pifò kont epay bay.",
+    "es": "200 × 0.02 = 4. Un 2 % al mes es más o menos un 24 % al año — mucho más de lo que paga la mayoría de las cuentas de ahorro."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is the difference between simple and compound interest?",
+    "fr": "Quelle est la différence entre l'intérêt simple et l'intérêt composé ?",
+    "ht": "Ki diferans ki genyen ant enterè senp ak enterè konpoze?",
+    "es": "¿Cuál es la diferencia entre el interés simple y el compuesto?"
+   },
+   "o": {
+    "en": [
+     "Simple interest is paid only on the original principal; compound interest is also paid on interest already added",
+     "Simple interest is only for loans; compound interest is only for savings",
+     "Compound interest always has a lower rate",
+     "There is no difference after the first year"
+    ],
+    "fr": [
+     "L'intérêt simple est calculé seulement sur le capital de départ ; l'intérêt composé est aussi calculé sur les intérêts déjà ajoutés",
+     "L'intérêt simple est seulement pour les prêts ; l'intérêt composé seulement pour l'épargne",
+     "L'intérêt composé a toujours un taux plus bas",
+     "Il n'y a aucune différence après la première année"
+    ],
+    "ht": [
+     "Enterè senp kalkile sèlman sou kapital depa a; enterè konpoze kalkile tou sou enterè ki deja ajoute yo",
+     "Enterè senp se pou prè sèlman; enterè konpoze se pou ekonomi sèlman",
+     "Enterè konpoze toujou gen yon to ki pi ba",
+     "Pa gen okenn diferans apre premye ane a"
+    ],
+    "es": [
+     "El interés simple se paga solo sobre el capital inicial; el compuesto también se paga sobre los intereses ya sumados",
+     "El interés simple es solo para préstamos; el compuesto solo para ahorros",
+     "El interés compuesto siempre tiene una tasa más baja",
+     "No hay ninguna diferencia después del primer año"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Compounding means interest earns interest, so the balance grows faster each year — for savings and for debts.",
+    "fr": "Composer veut dire que les intérêts rapportent des intérêts, donc le solde grossit plus vite chaque année — pour l'épargne comme pour les dettes.",
+    "ht": "Konpoze vle di enterè bay enterè, kidonk balans lan grandi pi vit chak ane — pou ekonomi kou pou dèt.",
+    "es": "Componer significa que los intereses generan intereses, así que el saldo crece más rápido cada año — en los ahorros y en las deudas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does the APR of a loan tell you?",
+    "fr": "Que t'indique le TAEG (APR) d'un prêt ?",
+    "ht": "Kisa TAEG (APR) yon prè di w?",
+    "es": "¿Qué te dice la TAE (APR) de un préstamo?"
+   },
+   "o": {
+    "en": [
+     "The yearly cost of the loan, including interest and most fees, so offers can be compared",
+     "The amount you are allowed to borrow",
+     "The number of monthly payments",
+     "The bank's profit last year"
+    ],
+    "fr": [
+     "Le coût annuel du prêt, intérêts et la plupart des frais compris, pour pouvoir comparer les offres",
+     "La somme que tu as le droit d'emprunter",
+     "Le nombre de mensualités",
+     "Le bénéfice de la banque l'an dernier"
+    ],
+    "ht": [
+     "Sa prè a koute pa ane, enterè ak pifò frè ladan l, pou w ka konpare òf yo",
+     "Kantite lajan yo pèmèt ou prete",
+     "Konbyen peman pa mwa ou genyen",
+     "Benefis bank lan ane pase"
+    ],
+    "es": [
+     "El costo anual del préstamo, incluidos los intereses y la mayoría de las comisiones, para poder comparar ofertas",
+     "La cantidad que te permiten pedir prestada",
+     "El número de cuotas mensuales",
+     "La ganancia del banco el año pasado"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The APR puts interest and fees into one yearly rate, so a lower APR usually means a cheaper loan.",
+    "fr": "Le TAEG réunit intérêts et frais dans un seul taux annuel : un TAEG plus bas veut en général dire un prêt moins cher.",
+    "ht": "TAEG la mete enterè ak frè ansanm nan yon sèl to pa ane: yon TAEG ki pi ba an jeneral vle di yon prè ki pi bon mache.",
+    "es": "La TAE reúne intereses y comisiones en una sola tasa anual: una TAE más baja suele significar un préstamo más barato."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Two loans have the same rate. One lasts 12 months, the other 36 months. What is usually true about the 36-month loan?",
+    "fr": "Deux prêts ont le même taux. L'un dure 12 mois, l'autre 36 mois. Qu'est-ce qui est en général vrai pour le prêt de 36 mois ?",
+    "ht": "De prè gen menm to. Youn dire 12 mwa, lòt la 36 mwa. Kisa ki souvan vre pou prè 36 mwa a?",
+    "es": "Dos préstamos tienen la misma tasa. Uno dura 12 meses y el otro 36. ¿Qué suele ser cierto del préstamo de 36 meses?"
+   },
+   "o": {
+    "en": [
+     "Smaller monthly payments, but more interest paid in total",
+     "Bigger monthly payments and less interest in total",
+     "The same total cost",
+     "No interest at all"
+    ],
+    "fr": [
+     "Des mensualités plus petites, mais plus d'intérêts payés au total",
+     "Des mensualités plus grandes et moins d'intérêts au total",
+     "Le même coût total",
+     "Aucun intérêt"
+    ],
+    "ht": [
+     "Peman pa mwa ki pi piti, men plis enterè peye an total",
+     "Peman pa mwa ki pi gwo ak mwens enterè an total",
+     "Menm pri total la",
+     "Pa gen enterè ditou"
+    ],
+    "es": [
+     "Cuotas mensuales más pequeñas, pero más intereses pagados en total",
+     "Cuotas más grandes y menos intereses en total",
+     "El mismo costo total",
+     "Ningún interés"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Interest is charged for longer, so the total cost rises even though each payment is smaller.",
+    "fr": "Les intérêts courent plus longtemps, donc le coût total monte même si chaque mensualité est plus petite.",
+    "ht": "Enterè a kouri pi lontan, kidonk pri total la monte menm si chak peman pi piti.",
+    "es": "Los intereses corren más tiempo, así que el costo total sube aunque cada cuota sea más pequeña."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Lena pays only the minimum payment on her credit card each month. What is most likely?",
+    "fr": "Lena ne paie que le paiement minimum de sa carte de crédit chaque mois. Qu'est-ce qui est le plus probable ?",
+    "ht": "Lena peye sèlman peman minimòm kat kredi li chak mwa. Kisa ki gen plis chans rive?",
+    "es": "Lena paga solo el pago mínimo de su tarjeta de crédito cada mes. ¿Qué es lo más probable?"
+   },
+   "o": {
+    "en": [
+     "The debt lasts a long time and she pays a lot of interest",
+     "The debt disappears in one month",
+     "She pays no interest because she pays something",
+     "The bank lowers her balance to zero"
+    ],
+    "fr": [
+     "La dette dure longtemps et elle paie beaucoup d'intérêts",
+     "La dette disparaît en un mois",
+     "Elle ne paie pas d'intérêts parce qu'elle paie quelque chose",
+     "La banque ramène son solde à zéro"
+    ],
+    "ht": [
+     "Dèt la dire lontan epi li peye anpil enterè",
+     "Dèt la disparèt nan yon mwa",
+     "Li pa peye enterè paske li peye yon bagay",
+     "Bank lan mete balans li a zewo"
+    ],
+    "es": [
+     "La deuda dura mucho tiempo y paga muchos intereses",
+     "La deuda desaparece en un mes",
+     "No paga intereses porque paga algo",
+     "El banco deja su saldo en cero"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Much of a minimum payment goes to interest, so the balance falls very slowly.",
+    "fr": "Une grande partie du paiement minimum part en intérêts, donc le solde baisse très lentement.",
+    "ht": "Yon gwo pati nan peman minimòm lan ale nan enterè, kidonk balans lan desann trè dousman.",
+    "es": "Gran parte del pago mínimo se va en intereses, así que el saldo baja muy despacio."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is the wisest reason to borrow?",
+    "fr": "Quelle est la raison la plus sage d'emprunter ?",
+    "ht": "Ki rezon ki pi saj pou w prete lajan?",
+    "es": "¿Cuál es la razón más sensata para pedir prestado?"
+   },
+   "o": {
+    "en": [
+     "To buy a tool for a small business that will bring in income, with payments the family has checked it can afford",
+     "To buy the newest phone because friends have it",
+     "To pay last month's credit card bill with a payday loan",
+     "To go on a trip without knowing how it will be repaid"
+    ],
+    "fr": [
+     "Pour acheter un outil pour une petite entreprise qui rapportera de l'argent, avec des mensualités que la famille a vérifiées",
+     "Pour acheter le dernier téléphone parce que les amis l'ont",
+     "Pour payer la facture de carte de crédit du mois dernier avec un prêt sur salaire",
+     "Pour partir en voyage sans savoir comment rembourser"
+    ],
+    "ht": [
+     "Pou achte yon zouti pou yon ti biznis ki pral fè lajan, ak peman fanmi an verifye li ka peye",
+     "Pou achte dènye telefòn nan paske zanmi yo genyen l",
+     "Pou peye bòdwo kat kredi mwa pase a ak yon prè sou salè",
+     "Pou fè yon vwayaj san w pa konnen kijan pou w remèt lajan an"
+    ],
+    "es": [
+     "Para comprar una herramienta para un pequeño negocio que traerá ingresos, con cuotas que la familia comprobó que puede pagar",
+     "Para comprar el teléfono más nuevo porque los amigos lo tienen",
+     "Para pagar la factura de la tarjeta del mes pasado con un préstamo de día de pago",
+     "Para irse de viaje sin saber cómo se va a devolver"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Borrowing makes most sense for something that lasts or earns money, when the payments really fit the budget; borrowing to pay old debts is a debt spiral.",
+    "fr": "Emprunter a le plus de sens pour quelque chose qui dure ou qui rapporte, quand les mensualités tiennent vraiment dans le budget ; emprunter pour payer d'anciennes dettes, c'est la spirale.",
+    "ht": "Prete gen plis sans pou yon bagay ki dire oswa ki fè lajan, lè peman yo rantre tout bon nan bidjè a; prete pou peye ansyen dèt se toubiyon an.",
+    "es": "Pedir prestado tiene más sentido para algo que dura o da dinero, cuando las cuotas de verdad caben en el presupuesto; pedir prestado para pagar deudas viejas es la espiral."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A savings account pays 2% a year while prices rise 4% a year. What happens to what the savings can buy?",
+    "fr": "Un compte d'épargne rapporte 2 % par an pendant que les prix montent de 4 % par an. Qu'arrive-t-il à ce que l'épargne peut acheter ?",
+    "ht": "Yon kont epay bay 2% pa ane pandan pri yo monte 4% pa ane. Kisa k rive ak sa lajan ou sere a ka achte?",
+    "es": "Una cuenta de ahorro paga un 2 % anual mientras los precios suben un 4 % al año. ¿Qué le pasa a lo que pueden comprar los ahorros?"
+   },
+   "o": {
+    "en": [
+     "It goes down a little each year",
+     "It goes up by 6% a year",
+     "It stays exactly the same",
+     "It doubles every year"
+    ],
+    "fr": [
+     "Il baisse un peu chaque année",
+     "Il monte de 6 % par an",
+     "Il reste exactement le même",
+     "Il double chaque année"
+    ],
+    "ht": [
+     "Li desann yon ti kras chak ane",
+     "Li monte 6% pa ane",
+     "Li rete egzakteman menm jan an",
+     "Li double chak ane"
+    ],
+    "es": [
+     "Baja un poco cada año",
+     "Sube un 6 % al año",
+     "Se queda exactamente igual",
+     "Se duplica cada año"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Prices rise faster than the savings grow, so the same money buys a little less each year (the real interest rate is about 2 − 4 = −2%).",
+    "fr": "Les prix montent plus vite que l'épargne, donc le même argent achète un peu moins chaque année (le taux réel est d'environ 2 − 4 = −2 %).",
+    "ht": "Pri yo monte pi vit pase ekonomi an grandi, kidonk menm lajan an achte yon ti kras mwens chak ane (to reyèl la se apeprè 2 − 4 = −2%).",
+    "es": "Los precios suben más rápido que los ahorros, así que el mismo dinero compra un poco menos cada año (la tasa real es de más o menos 2 − 4 = −2 %)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Offer A: borrow $400, pay 10 payments of $44. Offer B: borrow $400, pay 12 payments of $40. Which costs less in total?",
+    "fr": "Offre A : emprunter 400 $, payer 10 mensualités de 44 $. Offre B : emprunter 400 $, payer 12 mensualités de 40 $. Laquelle coûte le moins au total ?",
+    "ht": "Òf A: prete $400, peye 10 peman $44. Òf B: prete $400, peye 12 peman $40. Kiyès ki koute mwens an total?",
+    "es": "Oferta A: pedir $400 y pagar 10 cuotas de $44. Oferta B: pedir $400 y pagar 12 cuotas de $40. ¿Cuál cuesta menos en total?"
+   },
+   "o": {
+    "en": [
+     "Offer A: $440 in total, against $480 for B",
+     "Offer B, because each payment is smaller",
+     "They cost the same",
+     "You cannot tell without the colour of the contract"
+    ],
+    "fr": [
+     "L'offre A : 440 $ au total, contre 480 $ pour B",
+     "L'offre B, parce que chaque mensualité est plus petite",
+     "Elles coûtent la même chose",
+     "On ne peut pas savoir sans la couleur du contrat"
+    ],
+    "ht": [
+     "Òf A: $440 an total, kont $480 pou B",
+     "Òf B, paske chak peman pi piti",
+     "Yo koute menm pri a",
+     "Ou pa ka konnen san koulè kontra a"
+    ],
+    "es": [
+     "La oferta A: $440 en total, frente a $480 de la B",
+     "La oferta B, porque cada cuota es más pequeña",
+     "Cuestan lo mismo",
+     "No se puede saber sin el color del contrato"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A: 10 × 44 = 440; B: 12 × 40 = 480. Always compare the total paid, not only the size of each payment.",
+    "fr": "A : 10 × 44 = 440 ; B : 12 × 40 = 480. Compare toujours le total payé, pas seulement la taille de chaque mensualité.",
+    "ht": "A: 10 × 44 = 440; B: 12 × 40 = 480. Toujou konpare total ou peye a, pa sèlman gwosè chak peman.",
+    "es": "A: 10 × 44 = 440; B: 12 × 40 = 480. Compara siempre el total pagado, no solo el tamaño de cada cuota."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Simple or compound? $500 is saved at 6% a year for 5 years. Work out the total with simple interest, then year by year with compound interest (use the built-in sheet: B2 = 500 and B3 = B2*1.06, and so on). Round to the cent. How much more does compounding give after 5 years? Then use the rule of 72 to estimate when the $500 becomes $1,000, and type one sentence on why starting to save early matters.",
+   "fr": "Simple ou composé ? 500 $ sont épargnés à 6 % par an pendant 5 ans. Calcule le total avec un intérêt simple, puis année par année avec un intérêt composé (utilise le tableur intégré : B2 = 500 et B3 = B2*1.06, et ainsi de suite). Arrondis au centime. Combien l'intérêt composé donne-t-il de plus après 5 ans ? Puis utilise la règle de 72 pour estimer quand les 500 $ deviennent 1 000 $, et tape une phrase sur l'importance de commencer à épargner tôt.",
+   "ht": "Senp oswa konpoze? Yo sere $500 a 6% pa ane pandan 5 ane. Kalkile total la ak enterè senp, apre sa ane pa ane ak enterè konpoze (sèvi ak fèy kalkil entegre a: B2 = 500 ak B3 = B2*1.06, epi konsa). Awondi nan santim. Konbyen anplis enterè konpoze bay apre 5 ane? Apre sa, sèvi ak règ 72 la pou estime ki lè $500 yo ap vin $1 000, epi tape yon fraz sou poukisa li enpòtan pou kòmanse sere bonè.",
+   "es": "¿Simple o compuesto? Se ahorran $500 al 6 % anual durante 5 años. Calcula el total con interés simple y luego año por año con interés compuesto (usa la hoja de cálculo integrada: B2 = 500 y B3 = B2*1.06, y así sucesivamente). Redondea al centavo. ¿Cuánto más da el interés compuesto después de 5 años? Luego usa la regla del 72 para estimar cuándo los $500 se convierten en $1,000, y escribe una oración sobre por qué importa empezar a ahorrar temprano."
+  },
+  {
+   "en": "A credit card balance of $300 is charged 2% interest a month, and only $10 is paid each month (made-up numbers). Month 1: how much of the $10 goes to interest and how much reduces the debt? Do months 2 and 3 the same way. Then do the same with a $50 payment each month. Type a short paragraph: why does a bigger payment save so much money, and what would you tell an adult friend who pays only the minimum?",
+   "fr": "Un solde de carte de crédit de 300 $ est chargé de 2 % d'intérêts par mois, et on ne paie que 10 $ chaque mois (chiffres inventés). Mois 1 : quelle part des 10 $ va aux intérêts, et quelle part réduit la dette ? Fais les mois 2 et 3 de la même façon. Puis refais-le avec un paiement de 50 $ par mois. Tape un court paragraphe : pourquoi un paiement plus grand fait-il économiser autant, et que dirais-tu à un ami adulte qui ne paie que le minimum ?",
+   "ht": "Yon balans kat kredi $300 pran 2% enterè pa mwa, epi yo peye sèlman $10 chak mwa (chif nou envante). Mwa 1: ki pati nan $10 la ki ale nan enterè, e ki pati ki diminye dèt la? Fè mwa 2 ak 3 menm jan an. Apre sa, refè l ak yon peman $50 chak mwa. Tape yon ti paragraf: poukisa yon peman ki pi gwo fè ekonomize anpil konsa, e kisa ou ta di yon zanmi granmoun ki peye sèlman minimòm lan?",
+   "es": "Un saldo de tarjeta de crédito de $300 tiene un 2 % de interés al mes, y solo se pagan $10 cada mes (números inventados). Mes 1: ¿qué parte de los $10 va a intereses y qué parte reduce la deuda? Haz los meses 2 y 3 de la misma forma. Luego hazlo con un pago de $50 al mes. Escribe un párrafo corto: ¿por qué un pago más grande ahorra tanto dinero, y qué le dirías a un amigo adulto que paga solo el mínimo?"
+  },
+  {
+   "en": "Haiti's \"double debt\": using day 3 of this lesson, type a paragraph (6–8 sentences) explaining why borrowing from French banks to pay the 1825 indemnity made Haiti's burden heavier than the indemnity alone. Use the words principal, interest and fees, and say what the country could have done with the money instead. End with one question you would like to research further with your parent, in books at home or at the library.",
+   "fr": "La « double dette » d'Haïti : à partir du jour 3 de cette leçon, tape un paragraphe (6 à 8 phrases) qui explique pourquoi emprunter à des banques françaises pour payer l'indemnité de 1825 a rendu le fardeau d'Haïti plus lourd que l'indemnité seule. Utilise les mots capital, intérêts et frais, et dis ce que le pays aurait pu faire de cet argent à la place. Termine par une question que tu aimerais approfondir avec ton parent, dans les livres de la maison ou à la bibliothèque.",
+   "ht": "« Doub dèt » Ayiti a: apati jou 3 leson sa a, tape yon paragraf (6 a 8 fraz) ki eksplike poukisa prete nan bank franse pou peye endemnite 1825 la te fè chay Ayiti a pi lou pase endemnite a pou kont li. Sèvi ak mo kapital, enterè ak frè, epi di kisa peyi a te ka fè ak lajan sa a pito. Fini ak yon kesyon ou ta renmen chèche plis ak paran w, nan liv lakay oswa nan bibliyotèk.",
+   "es": "La «doble deuda» de Haití: a partir del día 3 de esta lección, escribe un párrafo (6 a 8 oraciones) que explique por qué pedir prestado a bancos franceses para pagar la indemnización de 1825 hizo la carga de Haití más pesada que la indemnización sola. Usa las palabras capital, intereses y comisiones, y di qué habría podido hacer el país con ese dinero. Termina con una pregunta que te gustaría investigar con tu padre o tu madre, en libros de casa o en la biblioteca."
+  }
+ ],
+ "task": {
+  "en": "With a parent, compare simple and compound interest in the Academy's built-in sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Row 1: type Year in A1, Simple in B1 and Compound in C1. Row 2: 0 in A2, 100 in B2 and 100 in C2. Row 3: =A2+1 in A3, =B2+5 in B3 (simple interest adds the same $5 each year: 5% of $100) and =C2*1.05 in C3 (compound interest multiplies by 1.05). Fill rows 4 to 10 the same way, each row using the row above it. Check: A10 shows 8, B10 shows 140 and C10 shows 147.746 (about $147.75). Type two sentences: how far apart the two columns are after 8 years, and why the gap keeps growing. Then, with your parent, look at one real offer the family already has on paper or has seen at a bank, a credit union or a store — a savings rate or a payment plan (the student does not open any website). Write down the amount, the rate or the payments and the number of payments, and work out the total paid and the cost of credit (or the interest earned in one year). End with three sentences: what the offer really costs or earns, one question you would ask the bank or the store before choosing, and whether you think it is a good choice for the family, and why. No outside websites.",
+  "fr": "Avec un parent, compare l'intérêt simple et l'intérêt composé dans le tableur intégré de l'Académie : sur ta page d'accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, et touche 🛠 Ouvrir le tableur. Ligne 1 : tape Year (année) en A1, Simple en B1 et Compound (composé) en C1. Ligne 2 : 0 en A2, 100 en B2 et 100 en C2. Ligne 3 : =A2+1 en A3, =B2+5 en B3 (l'intérêt simple ajoute les mêmes 5 $ chaque année : 5 % de 100 $) et =C2*1.05 en C3 (l'intérêt composé multiplie par 1,05). Remplis les lignes 4 à 10 de la même façon, chaque ligne utilisant celle du dessus. Vérifie : A10 affiche 8, B10 affiche 140 et C10 affiche 147.746 (environ 147,75 $). Tape deux phrases : l'écart entre les deux colonnes après 8 ans, et pourquoi cet écart continue de grandir. Ensuite, avec ton parent, regarde une vraie offre que la famille a déjà sur papier ou a vue dans une banque, une coopérative ou un magasin — un taux d'épargne ou un plan de paiement (l'élève n'ouvre aucun site). Note la somme, le taux ou les mensualités et leur nombre, et calcule le total payé et le coût du crédit (ou les intérêts gagnés en un an). Termine par trois phrases : ce que l'offre coûte ou rapporte vraiment, une question que tu poserais à la banque ou au magasin avant de choisir, et si tu penses que c'est un bon choix pour la famille, et pourquoi. Pas de sites extérieurs.",
+  "ht": "Avèk yon paran, konpare enterè senp ak enterè konpoze nan fèy kalkil entegre Akademi an: sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la. Liy 1: tape Year (ane) nan A1, Simple (senp) nan B1 ak Compound (konpoze) nan C1. Liy 2: 0 nan A2, 100 nan B2 ak 100 nan C2. Liy 3: =A2+1 nan A3, =B2+5 nan B3 (enterè senp ajoute menm $5 la chak ane: 5% sou $100) ak =C2*1.05 nan C3 (enterè konpoze miltipliye pa 1,05). Ranpli liy 4 rive 10 menm jan an, chak liy sèvi ak liy anwo l la. Verifye: A10 montre 8, B10 montre 140 epi C10 montre 147.746 (apeprè $147,75). Tape de fraz: ki distans ki genyen ant de kolòn yo apre 8 ane, ak poukisa diferans lan kontinye grandi. Apre sa, avèk paran w, gade yon vrè òf fanmi an deja genyen sou papye oswa li te wè nan yon bank, yon kès kredi oswa yon magazen — yon to epay oswa yon plan peman (elèv la pa louvri okenn sit). Ekri kantite lajan an, to a oswa peman yo ak konbyen peman, epi kalkile total ou peye ak sa kredi a koute (oswa enterè ou fè nan yon ane). Fini ak twa fraz: sa òf la koute oswa bay tout bon, yon kesyon ou ta poze bank lan oswa magazen an anvan ou chwazi, ak si ou panse se yon bon chwa pou fanmi an, epi poukisa. Pa gen sit deyò.",
+  "es": "Con tu padre o tu madre, compara el interés simple y el compuesto en la hoja de cálculo integrada de la Academia: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja de cálculo, y toca 🛠 Abrir la hoja. Fila 1: escribe Year (año) en A1, Simple en B1 y Compound (compuesto) en C1. Fila 2: 0 en A2, 100 en B2 y 100 en C2. Fila 3: =A2+1 en A3, =B2+5 en B3 (el interés simple suma los mismos $5 cada año: el 5 % de $100) y =C2*1.05 en C3 (el interés compuesto multiplica por 1.05). Llena las filas 4 a 10 de la misma forma, cada fila usando la de arriba. Comprueba: A10 muestra 8, B10 muestra 140 y C10 muestra 147.746 (unos $147.75). Escribe dos oraciones: cuánto se separan las dos columnas después de 8 años y por qué la diferencia sigue creciendo. Después, con tu padre o tu madre, mira una oferta real que la familia ya tenga en papel o haya visto en un banco, una cooperativa o una tienda — una tasa de ahorro o un plan de pagos (el estudiante no abre ningún sitio web). Anota la cantidad, la tasa o las cuotas y cuántas son, y calcula el total pagado y el costo del crédito (o el interés ganado en un año). Termina con tres oraciones: lo que la oferta cuesta o da de verdad, una pregunta que le harías al banco o a la tienda antes de elegir, y si crees que es una buena opción para la familia, y por qué. Sin sitios web externos."
+ }
+}
