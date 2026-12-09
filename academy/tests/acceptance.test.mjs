@@ -972,10 +972,10 @@ test('22. typing math (owner, Dec 9 2026: "we are missing the pi symbol"): answe
   for (const c of ['π', '√', '²', '×', '÷', '≤', '≥', '°']) assert.ok(app.includes(`'${c}'`), `symbol key ${c} exists for typed working`);
 });
 
-test('23. language units for Jake\'s weeks 6–9 (owner, Dec 9 2026: the whole year written in advance): French A1 and Spanish A2 have a full unit every week 2–9 — explanation in four languages, table, examples, 5 day focuses, 8 practice and 5 check questions with one right answer, stretch, listening text — and a Jake-like student gets them in his plan', async () => {
+test('23. language units for weeks 6–9 (owner, Dec 9 2026: the whole year written in advance): French A1 and A2 and Spanish A1 and A2 have a full unit every week 2–9 — explanation in four languages, table, examples, 5 day focuses, 8 practice and 5 check questions with one right answer, stretch, listening text — and a Jake-like student gets them in his plan', async () => {
   const { settingsFromAnswers } = await import('../js/engine/settings.js');
   const L = cur.languages;
-  for (const [lg, track] of [['french', 'A1'], ['spanish', 'A2']]) for (let w = 2; w <= 9; w++) {
+  for (const [lg, track] of [['french', 'A1'], ['french', 'A2'], ['spanish', 'A1'], ['spanish', 'A2']]) for (let w = 2; w <= 9; w++) {
     const u = L[lg][track].find((x) => x.week === w), at = `${lg} ${track} week ${w}`;
     assert.ok(u, `${at} exists`);
     for (const k of ['theme', 'grammar', 'listenText', 'speak', 'write', 'stretch']) assert.ok(typeof u[k] === 'string' && u[k].length >= 5, `${at}: ${k}`);
@@ -996,6 +996,16 @@ test('23. language units for Jake\'s weeks 6–9 (owner, Dec 9 2026: the whole y
     assert.equal(fr?.track, 'A1'); assert.equal(es?.track, 'A2');
     assert.equal(fr.lesson.theme, L.french.A1.find((x) => x.week === w).theme, `week ${w} French unit`);
     assert.equal(es.lesson.theme, L.spanish.A2.find((x) => x.week === w).theme, `week ${w} Spanish unit`);
+  }
+  // the other two tracks: a student placed in French A2 (French baseline A1) and Spanish A1 (no Spanish yet) gets them every week 6–9
+  const rec2 = { ...rec, settings: structuredClone(rec.settings), adapt: newAdaptState() };
+  rec2.settings.languages.french.confirmed = 'A1'; delete rec2.settings.languages.spanish.confirmed;
+  for (let w = 6; w <= 9; w++) {
+    const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7)).toISOString().slice(0, 10), p = buildPlan(rec2, cur, d);
+    const fr = p.blocks.find((b) => b.subject === 'french'), es = p.blocks.find((b) => b.subject === 'spanish');
+    assert.equal(fr?.track, 'A2'); assert.equal(es?.track, 'A1');
+    assert.equal(fr.lesson.theme, L.french.A2.find((x) => x.week === w).theme, `week ${w} French A2 unit`);
+    assert.equal(es.lesson.theme, L.spanish.A1.find((x) => x.week === w).theme, `week ${w} Spanish A1 unit`);
   }
   // the options of a language question are shown in a seeded order, so the right answer is not always first
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
