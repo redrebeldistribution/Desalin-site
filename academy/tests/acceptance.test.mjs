@@ -729,10 +729,10 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
   }
 });
 
-test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES) and science (S8.WAV) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
+test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV) and world (W8.CIV) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
   const index = J('../content/lessons/index.json');
-  // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES, science S8.WAV)
-  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV']) {
+  // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES, science S8.WAV, world W8.CIV)
+  for (const id of ['M8.G1', 'E8.RES', 'S8.WAV', 'W8.CIV']) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
     for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length, `${id} has ${l}`);
@@ -741,6 +741,12 @@ test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a w
   }
   assert.deepEqual(cur.outline.find((o) => o.week === 7).english, ['E8.RES']);
   assert.deepEqual(cur.outline.find((o) => o.week === 7).science, ['S8.WAV']);
+  assert.deepEqual(cur.outline.find((o) => o.week === 7).world, ['W8.CIV']);
+  // the week-7 civics lesson: constitutions, separation of powers, rights, democracy and the UN, each a day's focus
+  const civ = J('../content/lessons/W8.CIV.json');
+  assert.equal(civ.days.length, 5); assert.ok(civ.days.every((d) => d.world?.en), 'every day has a world connection');
+  for (const w of [/constitution/i, /separation of powers/i, /rights/i, /democracy/i, /international institutions/i]) assert.ok(civ.days.some((d) => w.test(d.focus.en)), `W8.CIV day focus ${w}`);
+  assert.ok(civ.practice.length >= 15);
   // the week-7 science experiment is the lesson's task: a fair test with named variables, in every language
   const wav = J('../content/lessons/S8.WAV.json');
   assert.match(wav.task.en, /Independent variable/); assert.match(wav.task.en, /Dependent variable/); assert.match(wav.task.en, /Control variables/);
