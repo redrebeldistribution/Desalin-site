@@ -1,0 +1,876 @@
+{
+ "skill": "M8.S1",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Bivariate data: scatter plots, association and the line of best fit",
+  "fr": "Données à deux variables : nuages de points, association et droite d'ajustement",
+  "ht": "Done ak de varyab: nwaj pwen, asosyasyon ak dwat ajisteman",
+  "es": "Datos bivariados: diagramas de dispersión, asociación y recta de mejor ajuste"
+ },
+ "goals": {
+  "en": [
+   "Read paired data (x, y) as the points of a scatter plot",
+   "Describe an association: positive, negative or none; linear or not; strong or weak; outliers and clusters",
+   "Find the equation of a line of best fit from two points on it, explain its slope and intercept, and use it to predict",
+   "Tell interpolation from extrapolation and correlation from causation",
+   "Use row relative frequencies in a two-way table to see if two categories are associated"
+  ],
+  "fr": [
+   "Lire des données par paires (x, y) comme les points d'un nuage de points",
+   "Décrire une association : positive, négative ou nulle ; linéaire ou non ; forte ou faible ; valeurs aberrantes et groupes",
+   "Trouver l'équation d'une droite d'ajustement à partir de deux de ses points, expliquer sa pente et son ordonnée à l'origine, et l'utiliser pour prévoir",
+   "Distinguer interpolation et extrapolation, corrélation et causalité",
+   "Utiliser les fréquences relatives par ligne d'un tableau à double entrée pour voir si deux catégories sont associées"
+  ],
+  "ht": [
+   "Li done ki vini an pè (x, y) tankou pwen yon nwaj pwen",
+   "Dekri yon asosyasyon: pozitif, negatif oswa pa genyen; lineyè oswa non; fò oswa fèb; valè abèran ak gwoup",
+   "Jwenn ekwasyon yon dwat ajisteman ak de pwen ki sou li, eksplike pant li ak òdone nan orijin li, epi sèvi ak li pou prevwa",
+   "Fè diferans ant entèpolasyon ak ekstrapolasyon, ant korelasyon ak kozalite",
+   "Sèvi ak frekans relatif pa liy nan yon tablo de antre pou wè si de kategori gen asosyasyon"
+  ],
+  "es": [
+   "Leer datos en pares (x, y) como los puntos de un diagrama de dispersión",
+   "Describir una asociación: positiva, negativa o nula; lineal o no; fuerte o débil; valores atípicos y agrupamientos",
+   "Hallar la ecuación de una recta de mejor ajuste a partir de dos puntos de ella, explicar su pendiente y su ordenada al origen, y usarla para predecir",
+   "Distinguir interpolación de extrapolación, y correlación de causalidad",
+   "Usar las frecuencias relativas por fila de una tabla de doble entrada para ver si dos categorías están asociadas"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Bivariate data means two measurements for each person or thing: the height and arm span of each person, the hours of study and test score of each student, the age and price of each used car. Each person gives one pair (x, y). A scatter plot shows every pair as one point: x across, y up. Put on x the variable you think explains the other, or the one that comes first (hours of study → score). In this lesson the data are given as typed tables, so read each column of a table as the points: x: 1, 2, 3 and y: 52, 60, 63 are the points (1, 52), (2, 60) and (3, 63). Nothing has to be drawn: the built-in grapher shows the lines.",
+   "To describe an association, say four things. Direction: positive (as x goes up, y tends to go up), negative (as x goes up, y tends to go down) or no association (no pattern). Form: linear (the points lie near a straight line) or non-linear (near a curve). Strength: strong when the points sit close to the line or curve, weak when they are spread out. Unusual points: an outlier is far from the pattern of the rest; a cluster is a group of points close together, away from other groups. Example: x: 1, 2, 3, 4, 5 and y: 3, 5, 20, 9, 11 — the pattern is y ≈ 2x + 1, strong, positive and linear, and (3, 20) is an outlier (the pattern gives 7).",
+   "A line of best fit is a straight line through the middle of the points, following the trend, with roughly as many points above it as below it. It does not have to pass through any data point. To find its equation, choose two points ON YOUR LINE, far apart: slope m = (y₂ − y₁)/(x₂ − x₁), then the intercept b = y₁ − m·x₁, and the line is y = mx + b. The slope says how much y changes, on average, for each extra 1 unit of x (\"about 6 more points per extra hour of study\"). The intercept is the value of y when x = 0; it only makes sense if x = 0 makes sense in the situation. Type the equation in the built-in grapher (🧰 How to show your work on a phone → Graphs with the grapher) and use \"Table of values\" to compare it with the data.",
+   "Use the line to predict. Inside the range of the data (interpolation) a prediction is reasonable; far outside it (extrapolation) it can be badly wrong, because the trend may change: a plant that grew 3 cm a week for 10 weeks will not be 3 metres tall after 100 weeks. The residual of a point is actual y − predicted y: positive when the point is above the line, negative below. For a good line the residuals roughly cancel. Above all, an association (a correlation) does not prove that x causes y. Ice-cream sales and sunburns rise together because hot, sunny weather causes both (a lurking, or hidden, variable); sometimes the cause runs the other way, and sometimes it is chance. Only a fair experiment, or very strong evidence from many studies, can show a cause.",
+   "Some data are categories, not numbers: yes/no, plays a sport or not. A two-way table counts people by two categories at once, with totals for each row and column. To see whether the categories are associated, compare relative frequencies within each row: if 18 of the 30 students who play a sport also play an instrument (18/30 = 0.6) but only 6 of the 20 who do not play a sport do (6/20 = 0.3), then the two are associated in this group. If the row relative frequencies are about the same, there is no association. Always compare fractions or percentages, not raw counts, because the rows can have different totals."
+  ],
+  "fr": [
+   "Des données à deux variables, ce sont deux mesures pour chaque personne ou chaque objet : la taille et l'envergure des bras de chaque personne, les heures de révision et la note de chaque élève, l'âge et le prix de chaque voiture d'occasion. Chaque personne donne une paire (x, y). Un nuage de points montre chaque paire par un point : x à l'horizontale, y à la verticale. Mets en x la variable qui, selon toi, explique l'autre, ou celle qui vient d'abord (heures de révision → note). Dans cette leçon, les données sont données dans des tableaux tapés : lis les colonnes d'un tableau comme des points : x : 1, 2, 3 et y : 52, 60, 63 sont les points (1, 52), (2, 60) et (3, 63). Rien n'est à dessiner : le grapheur intégré montre les droites.",
+   "Pour décrire une association, dis quatre choses. Le sens : positive (quand x augmente, y a tendance à augmenter), négative (quand x augmente, y a tendance à diminuer) ou pas d'association (pas de tendance). La forme : linéaire (les points sont près d'une droite) ou non linéaire (près d'une courbe). La force : forte quand les points sont près de la droite ou de la courbe, faible quand ils sont dispersés. Les points inhabituels : une valeur aberrante est loin de la tendance des autres ; un groupe (amas) est un ensemble de points proches, à l'écart des autres. Exemple : x : 1, 2, 3, 4, 5 et y : 3, 5, 20, 9, 11 — la tendance est y ≈ 2x + 1, forte, positive et linéaire, et (3, 20) est une valeur aberrante (la tendance donne 7).",
+   "Une droite d'ajustement passe au milieu des points en suivant la tendance, avec à peu près autant de points au-dessus qu'en dessous. Elle n'a pas besoin de passer par un point des données. Pour trouver son équation, choisis deux points SUR TA DROITE, bien éloignés : pente m = (y₂ − y₁)/(x₂ − x₁), puis ordonnée à l'origine b = y₁ − m·x₁, et la droite est y = mx + b. La pente dit de combien y change, en moyenne, pour chaque unité de x en plus (« environ 6 points de plus par heure de révision en plus »). L'ordonnée à l'origine est la valeur de y quand x = 0 ; elle n'a de sens que si x = 0 a un sens dans la situation. Tape l'équation dans le grapheur intégré (🧰 Montrer ton travail sur un téléphone → Graphiques avec le grapheur) et utilise « Tableau de valeurs » pour la comparer aux données.",
+   "Utilise la droite pour prévoir. À l'intérieur de l'étendue des données (interpolation), une prévision est raisonnable ; loin en dehors (extrapolation), elle peut être très fausse, car la tendance peut changer : une plante qui a poussé de 3 cm par semaine pendant 10 semaines ne mesurera pas 3 mètres après 100 semaines. Le résidu d'un point est y réel − y prévu : positif quand le point est au-dessus de la droite, négatif en dessous. Pour une bonne droite, les résidus se compensent à peu près. Surtout, une association (une corrélation) ne prouve pas que x cause y. Les ventes de glaces et les coups de soleil augmentent ensemble parce que le temps chaud et ensoleillé cause les deux (une variable cachée) ; parfois la cause va dans l'autre sens, et parfois c'est le hasard. Seule une expérience équitable, ou des preuves très solides venant de nombreuses études, peut montrer une cause.",
+   "Certaines données sont des catégories, pas des nombres : oui/non, fait du sport ou pas. Un tableau à double entrée compte les personnes selon deux catégories à la fois, avec les totaux de chaque ligne et de chaque colonne. Pour voir si les catégories sont associées, compare les fréquences relatives à l'intérieur de chaque ligne : si 18 des 30 élèves qui font du sport jouent aussi d'un instrument (18/30 = 0,6) mais seulement 6 des 20 qui n'en font pas (6/20 = 0,3), alors les deux sont associés dans ce groupe. Si les fréquences relatives des lignes sont à peu près égales, il n'y a pas d'association. Compare toujours des fractions ou des pourcentages, pas les effectifs bruts, car les lignes peuvent avoir des totaux différents."
+  ],
+  "ht": [
+   "Done ak de varyab vle di de mezi pou chak moun oswa chak bagay: wotè ak lajè bra louvri chak moun, kantite èdtan etid ak nòt chak elèv, laj ak pri chak machin dezyèm men. Chak moun bay yon pè (x, y). Yon nwaj pwen montre chak pè ak yon pwen: x sou orizontal, y sou vètikal. Mete sou x varyab ou panse ki eksplike lòt la, oswa sa ki vini anvan (èdtan etid → nòt). Nan leson sa a, done yo bay nan tablo ki tape: li kolòn yon tablo tankou pwen: x: 1, 2, 3 ak y: 52, 60, 63 se pwen (1, 52), (2, 60) ak (3, 63). Ou pa bezwen fè desen: grafè entegre a montre dwat yo.",
+   "Pou dekri yon asosyasyon, di kat bagay. Direksyon: pozitif (lè x ap monte, y gen tandans monte), negatif (lè x ap monte, y gen tandans desann) oswa pa gen asosyasyon (pa gen tandans). Fòm: lineyè (pwen yo pre yon liy dwat) oswa pa lineyè (pre yon koub). Fòs: fò lè pwen yo kole sou dwat la oswa koub la, fèb lè yo gaye. Pwen ki pa nòmal: yon valè abèran lwen tandans lòt yo; yon gwoup se plizyè pwen ki pre youn ak lòt, apa lòt yo. Egzanp: x: 1, 2, 3, 4, 5 ak y: 3, 5, 20, 9, 11 — tandans lan se y ≈ 2x + 1, fò, pozitif e lineyè, epi (3, 20) se yon valè abèran (tandans lan bay 7).",
+   "Yon dwat ajisteman se yon liy dwat ki pase nan mitan pwen yo, ki swiv tandans lan, ak apeprè menm kantite pwen anwo l ak anba l. Li pa oblije pase sou okenn pwen nan done yo. Pou jwenn ekwasyon li, chwazi de pwen SOU DWAT OU A, byen lwen youn ak lòt: pant m = (y₂ − y₁)/(x₂ − x₁), apre sa òdone nan orijin b = y₁ − m·x₁, epi dwat la se y = mx + b. Pant lan di konbyen y chanje, an mwayèn, pou chak inite x anplis (« anviwon 6 pwen anplis pou chak èdtan etid anplis »). Òdone nan orijin lan se valè y lè x = 0; li gen sans sèlman si x = 0 gen sans nan sitiyasyon an. Tape ekwasyon an nan grafè entegre a (🧰 Kijan pou montre travay ou sou yon telefòn → Graf ak grafè a) epi sèvi ak « Tablo valè » pou konpare l ak done yo.",
+   "Sèvi ak dwat la pou prevwa. Anndan limit done yo (entèpolasyon), yon previzyon rezonab; byen lwen deyò (ekstrapolasyon), li ka fò anpil, paske tandans lan ka chanje: yon plant ki grandi 3 cm chak semèn pandan 10 semèn p ap mezire 3 mèt apre 100 semèn. Rezidi yon pwen se y reyèl − y prevwa: pozitif lè pwen an anwo dwat la, negatif lè l anba. Pou yon bon dwat, rezidi yo apeprè anile youn lòt. Sitou, yon asosyasyon (yon korelasyon) pa pwouve x lakòz y. Lavant krèm ak boule solèy monte ansanm paske tan cho ak solèy lakòz toude (yon varyab kache); pafwa kòz la nan lòt sans lan, epi pafwa se aza. Se sèlman yon eksperyans ki jis, oswa prèv ki solid anpil ki soti nan anpil etid, ki ka montre yon kòz.",
+   "Gen done ki se kategori, pa nonm: wi/non, fè espò oswa non. Yon tablo de antre konte moun dapre de kategori an menm tan, ak total chak liy ak chak kolòn. Pou wè si kategori yo gen asosyasyon, konpare frekans relatif anndan chak liy: si 18 nan 30 elèv ki fè espò jwe yon enstriman tou (18/30 = 0,6) men se sèlman 6 nan 20 ki pa fè espò ki jwe (6/20 = 0,3), alò de bagay sa yo gen asosyasyon nan gwoup sa a. Si frekans relatif liy yo apeprè menm, pa gen asosyasyon. Toujou konpare fraksyon oswa pousantaj, pa kantite brit, paske liy yo ka gen total diferan."
+  ],
+  "es": [
+   "Datos bivariados son dos medidas para cada persona o cosa: la estatura y la envergadura de brazos de cada persona, las horas de estudio y la nota de cada estudiante, la edad y el precio de cada carro usado. Cada persona da un par (x, y). Un diagrama de dispersión muestra cada par como un punto: x en horizontal, y en vertical. Pon en x la variable que crees que explica la otra, o la que viene primero (horas de estudio → nota). En esta lección los datos se dan en tablas escritas: lee las columnas de una tabla como puntos: x: 1, 2, 3 e y: 52, 60, 63 son los puntos (1, 52), (2, 60) y (3, 63). No hay que dibujar nada: el graficador integrado muestra las rectas.",
+   "Para describir una asociación, di cuatro cosas. Dirección: positiva (cuando x sube, y tiende a subir), negativa (cuando x sube, y tiende a bajar) o sin asociación (no hay patrón). Forma: lineal (los puntos están cerca de una recta) o no lineal (cerca de una curva). Fuerza: fuerte cuando los puntos están cerca de la recta o la curva, débil cuando están dispersos. Puntos inusuales: un valor atípico está lejos del patrón de los demás; un agrupamiento es un grupo de puntos juntos, apartado de otros grupos. Ejemplo: x: 1, 2, 3, 4, 5 e y: 3, 5, 20, 9, 11 — el patrón es y ≈ 2x + 1, fuerte, positivo y lineal, y (3, 20) es un valor atípico (el patrón da 7).",
+   "Una recta de mejor ajuste pasa por el medio de los puntos siguiendo la tendencia, con más o menos tantos puntos por encima como por debajo. No tiene que pasar por ningún punto de los datos. Para hallar su ecuación, elige dos puntos DE TU RECTA, bien separados: pendiente m = (y₂ − y₁)/(x₂ − x₁), luego la ordenada al origen b = y₁ − m·x₁, y la recta es y = mx + b. La pendiente dice cuánto cambia y, en promedio, por cada unidad más de x («unos 6 puntos más por cada hora más de estudio»). La ordenada al origen es el valor de y cuando x = 0; solo tiene sentido si x = 0 tiene sentido en la situación. Escribe la ecuación en el graficador integrado (🧰 Cómo mostrar tu trabajo en un teléfono → Gráficos con el graficador) y usa «Tabla de valores» para compararla con los datos.",
+   "Usa la recta para predecir. Dentro del rango de los datos (interpolación) una predicción es razonable; muy fuera de él (extrapolación) puede ser muy errónea, porque la tendencia puede cambiar: una planta que creció 3 cm por semana durante 10 semanas no medirá 3 metros después de 100 semanas. El residuo de un punto es y real − y predicho: positivo cuando el punto está por encima de la recta, negativo por debajo. En una buena recta, los residuos más o menos se compensan. Sobre todo, una asociación (una correlación) no prueba que x cause y. Las ventas de helado y las quemaduras de sol suben juntas porque el tiempo caluroso y soleado causa las dos (una variable oculta); a veces la causa va en sentido contrario, y a veces es casualidad. Solo un experimento justo, o pruebas muy sólidas de muchos estudios, puede mostrar una causa.",
+   "Algunos datos son categorías, no números: sí/no, practica un deporte o no. Una tabla de doble entrada cuenta a las personas según dos categorías a la vez, con los totales de cada fila y cada columna. Para ver si las categorías están asociadas, compara las frecuencias relativas dentro de cada fila: si 18 de los 30 estudiantes que practican un deporte también tocan un instrumento (18/30 = 0.6) pero solo 6 de los 20 que no practican deporte lo hacen (6/20 = 0.3), entonces las dos cosas están asociadas en este grupo. Si las frecuencias relativas de las filas son parecidas, no hay asociación. Compara siempre fracciones o porcentajes, no los conteos, porque las filas pueden tener totales distintos."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Six students: hours of study x: 1, 2, 3, 4, 5, 6 and test score y: 52, 60, 63, 71, 74, 83. Describe the association, find a line of best fit, and predict the score for 3.5 hours.",
+    "fr": "Six élèves : heures de révision x : 1, 2, 3, 4, 5, 6 et note y : 52, 60, 63, 71, 74, 83. Décris l'association, trouve une droite d'ajustement et prévois la note pour 3,5 heures.",
+    "ht": "Sis elèv: èdtan etid x: 1, 2, 3, 4, 5, 6 ak nòt y: 52, 60, 63, 71, 74, 83. Dekri asosyasyon an, jwenn yon dwat ajisteman, epi prevwa nòt pou 3,5 èdtan.",
+    "es": "Seis estudiantes: horas de estudio x: 1, 2, 3, 4, 5, 6 y nota y: 52, 60, 63, 71, 74, 83. Describe la asociación, halla una recta de mejor ajuste y predice la nota para 3.5 horas."
+   },
+   "steps": {
+    "en": [
+     "As x goes up, y goes up fairly steadily: a strong, positive, linear association, with no outlier.",
+     "A line through the middle passes through (1, 52) and (6, 82). Slope m = (82 − 52)/(6 − 1) = 30/5 = 6. Intercept b = 52 − 6 × 1 = 46. Line: y = 6x + 46.",
+     "Check the balance: the line gives 52, 58, 64, 70, 76, 82. The data are 0, +2, −1, +1, −2, +1 away (the residuals): three above, two below, one on the line, and they add to +1 — a fair line.",
+     "Slope: about 6 more points for each extra hour of study. Intercept 46: the line's score for 0 hours — but x = 0 is outside the data, so treat it with care.",
+     "Prediction for 3.5 hours (inside the data, so interpolation): y = 6 × 3.5 + 46 = 67."
+    ],
+    "fr": [
+     "Quand x augmente, y augmente assez régulièrement : association forte, positive et linéaire, sans valeur aberrante.",
+     "Une droite qui passe au milieu passe par (1, 52) et (6, 82). Pente m = (82 − 52)/(6 − 1) = 30/5 = 6. Ordonnée à l'origine b = 52 − 6 × 1 = 46. Droite : y = 6x + 46.",
+     "Vérifie l'équilibre : la droite donne 52, 58, 64, 70, 76, 82. Les données sont à 0, +2, −1, +1, −2, +1 (les résidus) : trois au-dessus, deux en dessous, un sur la droite, et leur somme vaut +1 — une droite correcte.",
+     "Pente : environ 6 points de plus par heure de révision en plus. Ordonnée à l'origine 46 : la note de la droite pour 0 heure — mais x = 0 est hors des données, donc prudence.",
+     "Prévision pour 3,5 heures (dans les données, donc interpolation) : y = 6 × 3,5 + 46 = 67."
+    ],
+    "ht": [
+     "Lè x ap monte, y monte byen regilye: asosyasyon fò, pozitif e lineyè, san valè abèran.",
+     "Yon dwat ki pase nan mitan an pase sou (1, 52) ak (6, 82). Pant m = (82 − 52)/(6 − 1) = 30/5 = 6. Òdone nan orijin b = 52 − 6 × 1 = 46. Dwat: y = 6x + 46.",
+     "Verifye balans lan: dwat la bay 52, 58, 64, 70, 76, 82. Done yo a 0, +2, −1, +1, −2, +1 (rezidi yo): twa anwo, de anba, youn sou dwat la, epi sòm yo se +1 — yon dwat ki bon.",
+     "Pant: anviwon 6 pwen anplis pou chak èdtan etid anplis. Òdone nan orijin 46: nòt dwat la bay pou 0 èdtan — men x = 0 deyò done yo, kidonk fè atansyon.",
+     "Previzyon pou 3,5 èdtan (anndan done yo, kidonk entèpolasyon): y = 6 × 3,5 + 46 = 67."
+    ],
+    "es": [
+     "Cuando x sube, y sube de forma bastante regular: asociación fuerte, positiva y lineal, sin valores atípicos.",
+     "Una recta por el medio pasa por (1, 52) y (6, 82). Pendiente m = (82 − 52)/(6 − 1) = 30/5 = 6. Ordenada al origen b = 52 − 6 × 1 = 46. Recta: y = 6x + 46.",
+     "Comprueba el equilibrio: la recta da 52, 58, 64, 70, 76, 82. Los datos están a 0, +2, −1, +1, −2, +1 (los residuos): tres por encima, dos por debajo, uno sobre la recta, y suman +1: una recta adecuada.",
+     "Pendiente: unos 6 puntos más por cada hora más de estudio. Ordenada al origen 46: la nota de la recta para 0 horas, pero x = 0 está fuera de los datos, así que con cuidado.",
+     "Predicción para 3.5 horas (dentro de los datos, así que interpolación): y = 6 × 3.5 + 46 = 67."
+    ]
+   },
+   "answer": {
+    "en": "y = 6x + 46; about 67 points.",
+    "fr": "y = 6x + 46 ; environ 67 points.",
+    "ht": "y = 6x + 46; anviwon 67 pwen.",
+    "es": "y = 6x + 46; unos 67 puntos."
+   }
+  },
+  {
+   "q": {
+    "en": "60 students were asked: \"Did you eat breakfast today?\" and \"Did you feel tired in the first lesson?\" Of the 40 who ate breakfast, 10 felt tired. Of the 20 who did not, 12 felt tired. Is there an association? Does breakfast cause alertness?",
+    "fr": "On a demandé à 60 élèves : « As-tu pris un petit-déjeuner aujourd'hui ? » et « T'es-tu senti fatigué au premier cours ? ». Sur les 40 qui ont pris un petit-déjeuner, 10 étaient fatigués. Sur les 20 qui n'en ont pas pris, 12 étaient fatigués. Y a-t-il une association ? Le petit-déjeuner cause-t-il l'attention ?",
+    "ht": "Yo te mande 60 elèv: « Èske ou te manje maten an jodi a? » ak « Èske ou te santi ou fatige nan premye kou a? ». Nan 40 ki te manje maten, 10 te fatige. Nan 20 ki pa t manje, 12 te fatige. Èske gen yon asosyasyon? Èske manje maten an lakòz atansyon?",
+    "es": "Se preguntó a 60 estudiantes: «¿Desayunaste hoy?» y «¿Te sentiste cansado en la primera clase?». De los 40 que desayunaron, 10 se sintieron cansados. De los 20 que no desayunaron, 12 se sintieron cansados. ¿Hay asociación? ¿El desayuno causa estar atento?"
+   },
+   "steps": {
+    "en": [
+     "Make the two-way table. Breakfast: 10 tired, 30 not tired, total 40. No breakfast: 12 tired, 8 not tired, total 20. Totals: 22 tired, 38 not tired, 60.",
+     "Compare within each row: breakfast 10/40 = 0.25 (25%) tired; no breakfast 12/20 = 0.6 (60%) tired.",
+     "60% is much more than 25%, so in this group feeling tired is associated with skipping breakfast.",
+     "Do not compare 10 with 12 directly: the rows have different totals (40 and 20).",
+     "Cause? Not proved. A lurking variable could explain both: students who slept badly may skip breakfast AND feel tired. An experiment, or a study that also checks sleep, would be needed."
+    ],
+    "fr": [
+     "Fais le tableau à double entrée. Petit-déjeuner : 10 fatigués, 30 pas fatigués, total 40. Sans petit-déjeuner : 12 fatigués, 8 pas fatigués, total 20. Totaux : 22 fatigués, 38 pas fatigués, 60.",
+     "Compare à l'intérieur de chaque ligne : petit-déjeuner 10/40 = 0,25 (25 %) fatigués ; sans petit-déjeuner 12/20 = 0,6 (60 %) fatigués.",
+     "60 %, c'est bien plus que 25 % : dans ce groupe, être fatigué est associé au fait de sauter le petit-déjeuner.",
+     "Ne compare pas directement 10 et 12 : les lignes ont des totaux différents (40 et 20).",
+     "Une cause ? Pas prouvée. Une variable cachée peut expliquer les deux : les élèves qui ont mal dormi peuvent sauter le petit-déjeuner ET être fatigués. Il faudrait une expérience, ou une étude qui tient compte aussi du sommeil."
+    ],
+    "ht": [
+     "Fè tablo de antre a. Manje maten: 10 fatige, 30 pa fatige, total 40. Pa manje maten: 12 fatige, 8 pa fatige, total 20. Total: 22 fatige, 38 pa fatige, 60.",
+     "Konpare anndan chak liy: manje maten 10/40 = 0,25 (25 %) fatige; pa manje maten 12/20 = 0,6 (60 %) fatige.",
+     "60 % pi plis anpil pase 25 %, kidonk nan gwoup sa a, santi ou fatige gen asosyasyon ak pa manje maten.",
+     "Pa konpare 10 ak 12 dirèkteman: liy yo gen total diferan (40 ak 20).",
+     "Yon kòz? Pa pwouve. Yon varyab kache ka eksplike toude: elèv ki pa t dòmi byen ka pa manje maten EPI santi yo fatige. Fòk ou ta fè yon eksperyans, oswa yon etid ki gade dòmi tou."
+    ],
+    "es": [
+     "Haz la tabla de doble entrada. Desayuno: 10 cansados, 30 no cansados, total 40. Sin desayuno: 12 cansados, 8 no cansados, total 20. Totales: 22 cansados, 38 no cansados, 60.",
+     "Compara dentro de cada fila: desayuno 10/40 = 0.25 (25 %) cansados; sin desayuno 12/20 = 0.6 (60 %) cansados.",
+     "60 % es mucho más que 25 %, así que en este grupo sentirse cansado está asociado con no desayunar.",
+     "No compares 10 con 12 directamente: las filas tienen totales distintos (40 y 20).",
+     "¿Causa? No está probado. Una variable oculta podría explicar ambas cosas: los estudiantes que durmieron mal pueden no desayunar Y sentirse cansados. Haría falta un experimento, o un estudio que también tenga en cuenta el sueño."
+    ]
+   },
+   "answer": {
+    "en": "Yes, associated (25% vs 60% tired), but this does not prove a cause.",
+    "fr": "Oui, associés (25 % contre 60 % fatigués), mais cela ne prouve pas une cause.",
+    "ht": "Wi, gen asosyasyon (25 % kont 60 % fatige), men sa pa pwouve yon kòz.",
+    "es": "Sí, asociados (25 % frente a 60 % cansados), pero eso no prueba una causa."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Scatter plots: reading paired data",
+    "fr": "Nuages de points : lire des données par paires",
+    "ht": "Nwaj pwen: li done ki vini an pè",
+    "es": "Diagramas de dispersión: leer datos en pares"
+   },
+   "world": {
+    "en": "In 1886 Francis Galton, an English scientist, published a study of the heights of parents and their grown-up children — close to a thousand pairs. Looking at them as paired data, he saw that tall parents tend to have tall children, but usually a little less tall than the parents. He called this \"regression\" toward the average, and the word is still used for fitting lines to data.",
+    "fr": "En 1886, le savant anglais Francis Galton a publié une étude sur la taille de parents et de leurs enfants devenus adultes — près d'un millier de paires. En les regardant comme des données par paires, il a vu que des parents grands ont tendance à avoir des enfants grands, mais en général un peu moins grands qu'eux. Il a appelé cela la « régression » vers la moyenne, et le mot sert encore pour ajuster des droites à des données.",
+    "ht": "An 1886, Francis Galton, yon syantis angle, te pibliye yon etid sou wotè paran ak pitit yo lè yo vin granmoun — prèske mil pè. Lè l te gade yo tankou done an pè, li te wè paran ki wo gen tandans fè pitit ki wo, men anjeneral yon ti kras mwens wo pase paran yo. Li te rele sa « regresyon » vè mwayèn, e mo sa a toujou sèvi pou ajiste dwat sou done.",
+    "es": "En 1886, el científico inglés Francis Galton publicó un estudio sobre la estatura de padres e hijos ya adultos: casi mil pares. Al mirarlos como datos en pares, vio que los padres altos tienden a tener hijos altos, pero normalmente un poco menos altos que ellos. Lo llamó «regresión» hacia la media, y la palabra se sigue usando para ajustar rectas a datos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Describing association: direction, form, strength, outliers and clusters",
+    "fr": "Décrire une association : sens, forme, force, valeurs aberrantes et groupes",
+    "ht": "Dekri yon asosyasyon: direksyon, fòm, fòs, valè abèran ak gwoup",
+    "es": "Describir una asociación: dirección, forma, fuerza, valores atípicos y agrupamientos"
+   },
+   "world": {
+    "en": "Around 1911–1913 the astronomers Ejnar Hertzsprung (Denmark) and Henry Norris Russell (USA) each plotted stars' brightness against their colour or temperature. The points were not spread at random: most fell in one long band, the \"main sequence\", with separate clusters of giant stars and white dwarfs. The Hertzsprung–Russell diagram is still one of the most important scatter plots in astronomy.",
+    "fr": "Vers 1911–1913, les astronomes Ejnar Hertzsprung (Danemark) et Henry Norris Russell (États-Unis) ont chacun représenté l'éclat des étoiles en fonction de leur couleur ou de leur température. Les points n'étaient pas dispersés au hasard : la plupart formaient une longue bande, la « séquence principale », avec des groupes séparés d'étoiles géantes et de naines blanches. Le diagramme de Hertzsprung-Russell reste l'un des nuages de points les plus importants de l'astronomie.",
+    "ht": "Anviwon 1911–1913, astwonòm Ejnar Hertzsprung (Dànmak) ak Henry Norris Russell (Etazini) chak te mete klète zetwal yo an fonksyon koulè oswa tanperati yo. Pwen yo pa t gaye o aza: pifò te fòme yon long bann, « sekans prensipal » la, ak gwoup apa zetwal jeyan ak nen blan. Dyagram Hertzsprung-Russell la toujou youn nan nwaj pwen ki pi enpòtan nan astwonomi.",
+    "es": "Hacia 1911–1913, los astrónomos Ejnar Hertzsprung (Dinamarca) y Henry Norris Russell (Estados Unidos) representaron, cada uno, el brillo de las estrellas frente a su color o temperatura. Los puntos no estaban repartidos al azar: la mayoría formaba una larga banda, la «secuencia principal», con agrupamientos aparte de estrellas gigantes y enanas blancas. El diagrama de Hertzsprung-Russell sigue siendo uno de los diagramas de dispersión más importantes de la astronomía."
+   }
+  },
+  {
+   "focus": {
+    "en": "The line of best fit: its equation, slope and intercept",
+    "fr": "La droite d'ajustement : son équation, sa pente et son ordonnée à l'origine",
+    "ht": "Dwat ajisteman an: ekwasyon l, pant li ak òdone nan orijin li",
+    "es": "La recta de mejor ajuste: su ecuación, pendiente y ordenada al origen"
+   },
+   "world": {
+    "en": "In 1929 the American astronomer Edwin Hubble published a scatter plot of galaxies: their distance from us across, and the speed at which they move away up. The points followed a rising straight line: the farther the galaxy, the faster it moves away. The slope of that line, now called the Hubble constant, is evidence that the universe is expanding — a whole discovery read from a line of best fit.",
+    "fr": "En 1929, l'astronome américain Edwin Hubble a publié un nuage de points de galaxies : leur distance à l'horizontale et la vitesse à laquelle elles s'éloignent à la verticale. Les points suivaient une droite montante : plus la galaxie est loin, plus elle s'éloigne vite. La pente de cette droite, appelée aujourd'hui constante de Hubble, est une preuve que l'univers est en expansion — toute une découverte lue sur une droite d'ajustement.",
+    "ht": "An 1929, astwonòm ameriken Edwin Hubble te pibliye yon nwaj pwen galaksi: distans yo sou orizontal, ak vitès yo ap ale lwen nou sou vètikal. Pwen yo te swiv yon dwat k ap monte: plis galaksi a lwen, plis li ale lwen vit. Pant dwat sa a, yo rele l jodi a konstan Hubble, se yon prèv linivè a ap elaji — yon gwo dekouvèt yo li sou yon dwat ajisteman.",
+    "es": "En 1929, el astrónomo estadounidense Edwin Hubble publicó un diagrama de dispersión de galaxias: su distancia en horizontal y la velocidad a la que se alejan en vertical. Los puntos seguían una recta que sube: cuanto más lejos está la galaxia, más rápido se aleja. La pendiente de esa recta, hoy llamada constante de Hubble, es una prueba de que el universo se está expandiendo: todo un descubrimiento leído en una recta de mejor ajuste."
+   }
+  },
+  {
+   "focus": {
+    "en": "Predictions, residuals, and correlation versus causation",
+    "fr": "Prévisions, résidus, et corrélation contre causalité",
+    "ht": "Previzyon, rezidi, ak korelasyon kont kozalite",
+    "es": "Predicciones, residuos, y correlación frente a causalidad"
+   },
+   "world": {
+    "en": "In 1950 the British doctors Richard Doll and Austin Bradford Hill published a study showing that lung-cancer patients were far more likely to have been heavy smokers. They knew that an association alone is not proof, so they and other researchers kept testing it for years. In 1965 Bradford Hill listed questions to ask before calling an association a cause — how strong it is, whether it is found again and again, whether the cause comes first — and they are still used today.",
+    "fr": "En 1950, les médecins britanniques Richard Doll et Austin Bradford Hill ont publié une étude montrant que les malades du cancer du poumon avaient bien plus souvent été de gros fumeurs. Ils savaient qu'une association seule n'est pas une preuve : eux et d'autres chercheurs l'ont donc vérifiée pendant des années. En 1965, Bradford Hill a dressé une liste de questions à se poser avant d'appeler une association une cause — sa force, si on la retrouve encore et encore, si la cause vient d'abord — et on l'utilise encore aujourd'hui.",
+    "ht": "An 1950, doktè britanik Richard Doll ak Austin Bradford Hill te pibliye yon etid ki montre moun ki gen kansè nan poumon te gen plis chans anpil pou yo te fimen anpil. Yo te konnen yon asosyasyon pou kont li pa yon prèv, kidonk yo menm ak lòt chèchè te kontinye teste l pandan plizyè ane. An 1965, Bradford Hill te fè yon lis kesyon pou poze anvan ou rele yon asosyasyon yon kòz — kijan li fò, èske yo jwenn li ankò e ankò, èske kòz la vini anvan — e yo toujou sèvi ak yo jodi a.",
+    "es": "En 1950, los médicos británicos Richard Doll y Austin Bradford Hill publicaron un estudio que mostraba que los enfermos de cáncer de pulmón habían sido grandes fumadores con mucha más frecuencia. Sabían que una asociación sola no es una prueba, así que ellos y otros investigadores la comprobaron durante años. En 1965, Bradford Hill hizo una lista de preguntas antes de llamar causa a una asociación —qué tan fuerte es, si se encuentra una y otra vez, si la causa viene primero— y se siguen usando hoy."
+   }
+  },
+  {
+   "focus": {
+    "en": "Two-way tables and relative frequencies",
+    "fr": "Tableaux à double entrée et fréquences relatives",
+    "ht": "Tablo de antre ak frekans relatif",
+    "es": "Tablas de doble entrada y frecuencias relativas"
+   },
+   "world": {
+    "en": "The British statistician Karl Pearson introduced the name \"contingency table\" in 1904 for a table that counts people by two categories at once — what you call a two-way table. Doctors, census offices and election researchers all over the world still use such tables every day, for example to compare how many vaccinated and unvaccinated people caught an illness.",
+    "fr": "Le statisticien britannique Karl Pearson a introduit en 1904 le nom de « table de contingence » pour un tableau qui compte des personnes selon deux catégories à la fois — ce que tu appelles un tableau à double entrée. Les médecins, les instituts de recensement et les chercheurs qui étudient les élections du monde entier utilisent encore ces tableaux chaque jour, par exemple pour comparer combien de personnes vaccinées et non vaccinées ont attrapé une maladie.",
+    "ht": "Estatistisyen britanik Karl Pearson te bay non « tablo kontenjans » an 1904 pou yon tablo ki konte moun dapre de kategori an menm tan — sa ou rele yon tablo de antre. Doktè, biwo resansman ak chèchè ki etidye eleksyon toupatou sou latè toujou sèvi ak tablo sa yo chak jou, pa egzanp pou konpare konbyen moun ki te pran vaksen ak moun ki pa t pran l ki te tonbe malad.",
+    "es": "El estadístico británico Karl Pearson introdujo en 1904 el nombre de «tabla de contingencia» para una tabla que cuenta personas según dos categorías a la vez: lo que tú llamas una tabla de doble entrada. Médicos, oficinas de censo e investigadores de elecciones de todo el mundo siguen usando estas tablas cada día, por ejemplo para comparar cuántas personas vacunadas y no vacunadas contrajeron una enfermedad."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "mc",
+   "q": {
+    "en": "For a group of students, hours of study (x) and test score (y) were recorded. Students who studied more tended to score higher. What kind of association is this?",
+    "fr": "Pour un groupe d'élèves, on a noté les heures de révision (x) et la note (y). Ceux qui révisaient plus avaient tendance à avoir de meilleures notes. Quelle sorte d'association est-ce ?",
+    "ht": "Pou yon gwoup elèv, yo te note kantite èdtan etid (x) ak nòt (y). Elèv ki te etidye plis te gen tandans gen pi bon nòt. Ki kalite asosyasyon sa a ye?",
+    "es": "En un grupo de estudiantes se anotaron las horas de estudio (x) y la nota (y). Los que estudiaban más tendían a sacar mejor nota. ¿Qué tipo de asociación es?"
+   },
+   "o": {
+    "en": [
+     "Positive",
+     "Negative",
+     "No association",
+     "A cluster"
+    ],
+    "fr": [
+     "Positive",
+     "Négative",
+     "Pas d'association",
+     "Un groupe"
+    ],
+    "ht": [
+     "Pozitif",
+     "Negatif",
+     "Pa gen asosyasyon",
+     "Yon gwoup"
+    ],
+    "es": [
+     "Positiva",
+     "Negativa",
+     "Sin asociación",
+     "Un agrupamiento"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "As x goes up, y tends to go up: that is a positive association.",
+    "fr": "Quand x augmente, y a tendance à augmenter : c'est une association positive.",
+    "ht": "Lè x ap monte, y gen tandans monte: se yon asosyasyon pozitif.",
+    "es": "Cuando x sube, y tiende a subir: es una asociación positiva."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Used cars: age in years (x) 1, 3, 5, 7, 9 and price in thousands of dollars (y) 19, 15, 12, 8, 5. Describe the association.",
+    "fr": "Voitures d'occasion : âge en années (x) 1, 3, 5, 7, 9 et prix en milliers de dollars (y) 19, 15, 12, 8, 5. Décris l'association.",
+    "ht": "Machin dezyèm men: laj an ane (x) 1, 3, 5, 7, 9 ak pri an milye dola (y) 19, 15, 12, 8, 5. Dekri asosyasyon an.",
+    "es": "Carros usados: edad en años (x) 1, 3, 5, 7, 9 y precio en miles de dólares (y) 19, 15, 12, 8, 5. Describe la asociación."
+   },
+   "o": {
+    "en": [
+     "Strong, negative, linear",
+     "Strong, positive, linear",
+     "Weak, negative, non-linear",
+     "No association"
+    ],
+    "fr": [
+     "Forte, négative, linéaire",
+     "Forte, positive, linéaire",
+     "Faible, négative, non linéaire",
+     "Pas d'association"
+    ],
+    "ht": [
+     "Fò, negatif, lineyè",
+     "Fò, pozitif, lineyè",
+     "Fèb, negatif, pa lineyè",
+     "Pa gen asosyasyon"
+    ],
+    "es": [
+     "Fuerte, negativa, lineal",
+     "Fuerte, positiva, lineal",
+     "Débil, negativa, no lineal",
+     "Sin asociación"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Each 2 years the price falls by about 3 or 4 thousand: the points go down, close to a straight line. Strong, negative and linear.",
+    "fr": "Tous les 2 ans, le prix baisse d'environ 3 ou 4 milliers : les points descendent, près d'une droite. Forte, négative et linéaire.",
+    "ht": "Chak 2 an, pri a bese anviwon 3 oswa 4 mil: pwen yo ap desann, pre yon liy dwat. Fò, negatif e lineyè.",
+    "es": "Cada 2 años el precio baja unos 3 o 4 mil: los puntos bajan, cerca de una recta. Fuerte, negativa y lineal."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "For 30 people, shoe size and the day of the month they were born are recorded. What association would you expect?",
+    "fr": "Pour 30 personnes, on note la pointure et le jour du mois de naissance. Quelle association t'attends-tu à trouver ?",
+    "ht": "Pou 30 moun, yo note nimewo soulye yo ak jou nan mwa yo te fèt la. Ki asosyasyon ou ta atann?",
+    "es": "Para 30 personas se anotan la talla de zapato y el día del mes en que nacieron. ¿Qué asociación esperarías?"
+   },
+   "o": {
+    "en": [
+     "No association",
+     "Strong positive",
+     "Strong negative",
+     "Perfect linear"
+    ],
+    "fr": [
+     "Pas d'association",
+     "Positive forte",
+     "Négative forte",
+     "Linéaire parfaite"
+    ],
+    "ht": [
+     "Pa gen asosyasyon",
+     "Pozitif fò",
+     "Negatif fò",
+     "Lineyè pafè"
+    ],
+    "es": [
+     "Sin asociación",
+     "Positiva fuerte",
+     "Negativa fuerte",
+     "Lineal perfecta"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The day of birth has nothing to do with foot size, so the points would be scattered with no pattern.",
+    "fr": "Le jour de naissance n'a rien à voir avec la taille du pied : les points seraient dispersés sans tendance.",
+    "ht": "Jou ou fèt la pa gen anyen pou wè ak gwosè pye w, kidonk pwen yo ta gaye san tandans.",
+    "es": "El día de nacimiento no tiene nada que ver con el tamaño del pie, así que los puntos estarían dispersos sin patrón."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "x: 1, 2, 3, 4, 5, 6 and y: 3, 5, 7, 20, 11, 13. All points but one follow y = 2x + 1. How far above that pattern is the outlier? (Type the difference.)",
+    "fr": "x : 1, 2, 3, 4, 5, 6 et y : 3, 5, 7, 20, 11, 13. Tous les points sauf un suivent y = 2x + 1. De combien la valeur aberrante est-elle au-dessus de cette tendance ? (Tape la différence.)",
+    "ht": "x: 1, 2, 3, 4, 5, 6 ak y: 3, 5, 7, 20, 11, 13. Tout pwen yo eksepte youn swiv y = 2x + 1. Konbyen valè abèran an pi wo pase tandans sa a? (Tape diferans lan.)",
+    "es": "x: 1, 2, 3, 4, 5, 6 e y: 3, 5, 7, 20, 11, 13. Todos los puntos menos uno siguen y = 2x + 1. ¿Cuánto está el valor atípico por encima de ese patrón? (Escribe la diferencia.)"
+   },
+   "a": "11",
+   "calc": "20-(2*4+1)",
+   "why": {
+    "en": "The outlier is (4, 20). The pattern gives 2 × 4 + 1 = 9, so it is 20 − 9 = 11 above.",
+    "fr": "La valeur aberrante est (4, 20). La tendance donne 2 × 4 + 1 = 9, donc elle est 20 − 9 = 11 au-dessus.",
+    "ht": "Valè abèran an se (4, 20). Tandans lan bay 2 × 4 + 1 = 9, kidonk li 20 − 9 = 11 pi wo.",
+    "es": "El valor atípico es (4, 20). El patrón da 2 × 4 + 1 = 9, así que está 20 − 9 = 11 por encima."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "x: 1, 2, 3, 4, 5 and y: 1, 4, 9, 16, 25. Which description is best?",
+    "fr": "x : 1, 2, 3, 4, 5 et y : 1, 4, 9, 16, 25. Quelle description est la meilleure ?",
+    "ht": "x: 1, 2, 3, 4, 5 ak y: 1, 4, 9, 16, 25. Ki deskripsyon ki pi bon?",
+    "es": "x: 1, 2, 3, 4, 5 e y: 1, 4, 9, 16, 25. ¿Qué descripción es la mejor?"
+   },
+   "o": {
+    "en": [
+     "Positive and non-linear (the points curve upward)",
+     "Positive and linear",
+     "Negative and non-linear",
+     "No association"
+    ],
+    "fr": [
+     "Positive et non linéaire (les points se courbent vers le haut)",
+     "Positive et linéaire",
+     "Négative et non linéaire",
+     "Pas d'association"
+    ],
+    "ht": [
+     "Pozitif e pa lineyè (pwen yo koube monte)",
+     "Pozitif e lineyè",
+     "Negatif e pa lineyè",
+     "Pa gen asosyasyon"
+    ],
+    "es": [
+     "Positiva y no lineal (los puntos se curvan hacia arriba)",
+     "Positiva y lineal",
+     "Negativa y no lineal",
+     "Sin asociación"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "y = x²: the jumps are 3, 5, 7, 9 — they keep growing, so the points lie on a curve, not a line. y still goes up as x goes up: positive.",
+    "fr": "y = x² : les sauts sont 3, 5, 7, 9 — ils grandissent, donc les points sont sur une courbe, pas une droite. y augmente quand x augmente : positive.",
+    "ht": "y = x²: sote yo se 3, 5, 7, 9 — yo kontinye grandi, kidonk pwen yo sou yon koub, pa yon dwat. y toujou monte lè x monte: pozitif.",
+    "es": "y = x²: los saltos son 3, 5, 7, 9 y siguen creciendo, así que los puntos están en una curva, no en una recta. y sube cuando x sube: positiva."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Two data sets both show a positive association. In set A every point is within 1 unit of a straight line; in set B the points are spread up to 10 units away. Which is true?",
+    "fr": "Deux séries montrent une association positive. Dans la série A, chaque point est à moins de 1 unité d'une droite ; dans la série B, les points s'en écartent jusqu'à 10 unités. Qu'est-ce qui est vrai ?",
+    "ht": "De seri done montre yon asosyasyon pozitif. Nan seri A chak pwen pa pi lwen pase 1 inite de yon liy dwat; nan seri B pwen yo gaye jiska 10 inite. Kisa ki vre?",
+    "es": "Dos conjuntos de datos muestran asociación positiva. En el A cada punto está a menos de 1 unidad de una recta; en el B los puntos se alejan hasta 10 unidades. ¿Qué es verdad?"
+   },
+   "o": {
+    "en": [
+     "A shows a stronger association than B",
+     "B shows a stronger association than A",
+     "Both are equally strong",
+     "Neither has an association"
+    ],
+    "fr": [
+     "A montre une association plus forte que B",
+     "B montre une association plus forte que A",
+     "Les deux sont aussi fortes",
+     "Aucune n'a d'association"
+    ],
+    "ht": [
+     "A montre yon asosyasyon pi fò pase B",
+     "B montre yon asosyasyon pi fò pase A",
+     "Toude fò menm jan",
+     "Okenn pa gen asosyasyon"
+    ],
+    "es": [
+     "A muestra una asociación más fuerte que B",
+     "B muestra una asociación más fuerte que A",
+     "Las dos son igual de fuertes",
+     "Ninguna tiene asociación"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Strength is about how close the points are to the line: closer means stronger.",
+    "fr": "La force dépend de la proximité des points à la droite : plus proches, plus forte.",
+    "ht": "Fòs la depann de jan pwen yo pre dwat la: pi pre, pi fò.",
+    "es": "La fuerza depende de qué tan cerca de la recta están los puntos: más cerca, más fuerte."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A line of best fit passes through (2, 50) and (6, 70). What is its slope?",
+    "fr": "Une droite d'ajustement passe par (2, 50) et (6, 70). Quelle est sa pente ?",
+    "ht": "Yon dwat ajisteman pase sou (2, 50) ak (6, 70). Ki pant li?",
+    "es": "Una recta de mejor ajuste pasa por (2, 50) y (6, 70). ¿Cuál es su pendiente?"
+   },
+   "a": "5",
+   "calc": "(70-50)/(6-2)",
+   "why": {
+    "en": "m = (70 − 50)/(6 − 2) = 20/4 = 5.",
+    "fr": "m = (70 − 50)/(6 − 2) = 20/4 = 5.",
+    "ht": "m = (70 − 50)/(6 − 2) = 20/4 = 5.",
+    "es": "m = (70 − 50)/(6 − 2) = 20/4 = 5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same line passes through (2, 50) with slope 5. What is its intercept b in y = mx + b?",
+    "fr": "La même droite passe par (2, 50) avec une pente de 5. Quelle est son ordonnée à l'origine b dans y = mx + b ?",
+    "ht": "Menm dwat la pase sou (2, 50) ak pant 5. Ki òdone nan orijin b li nan y = mx + b?",
+    "es": "La misma recta pasa por (2, 50) con pendiente 5. ¿Cuál es su ordenada al origen b en y = mx + b?"
+   },
+   "a": "40",
+   "calc": "50-5*2",
+   "why": {
+    "en": "b = y₁ − m·x₁ = 50 − 5 × 2 = 40, so the line is y = 5x + 40. Check with (6, 70): 5 × 6 + 40 = 70 ✓.",
+    "fr": "b = y₁ − m·x₁ = 50 − 5 × 2 = 40, donc la droite est y = 5x + 40. Vérifie avec (6, 70) : 5 × 6 + 40 = 70 ✓.",
+    "ht": "b = y₁ − m·x₁ = 50 − 5 × 2 = 40, kidonk dwat la se y = 5x + 40. Verifye ak (6, 70): 5 × 6 + 40 = 70 ✓.",
+    "es": "b = y₁ − m·x₁ = 50 − 5 × 2 = 40, así que la recta es y = 5x + 40. Comprueba con (6, 70): 5 × 6 + 40 = 70 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A bean plant was measured for 10 weeks. Line of best fit: height (cm) = 3 × weeks + 12. Predict the height after 5 weeks, in cm.",
+    "fr": "Un plant de haricot a été mesuré pendant 10 semaines. Droite d'ajustement : hauteur (cm) = 3 × semaines + 12. Prévois la hauteur après 5 semaines, en cm.",
+    "ht": "Yo te mezire yon plant pwa pandan 10 semèn. Dwat ajisteman: wotè (cm) = 3 × semèn + 12. Prevwa wotè a apre 5 semèn, an cm.",
+    "es": "Se midió una planta de frijol durante 10 semanas. Recta de mejor ajuste: altura (cm) = 3 × semanas + 12. Predice la altura después de 5 semanas, en cm."
+   },
+   "a": "27",
+   "calc": "3*5+12",
+   "why": {
+    "en": "3 × 5 + 12 = 27 cm. Week 5 is inside the 10 weeks of data, so this is interpolation — a fair prediction.",
+    "fr": "3 × 5 + 12 = 27 cm. La semaine 5 est dans les 10 semaines de données : c'est une interpolation, une prévision raisonnable.",
+    "ht": "3 × 5 + 12 = 27 cm. Semèn 5 anndan 10 semèn done yo, kidonk se entèpolasyon — yon previzyon rezonab.",
+    "es": "3 × 5 + 12 = 27 cm. La semana 5 está dentro de las 10 semanas de datos: es interpolación, una predicción razonable."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In height = 3 × weeks + 12, what does the slope 3 mean?",
+    "fr": "Dans hauteur = 3 × semaines + 12, que veut dire la pente 3 ?",
+    "ht": "Nan wotè = 3 × semèn + 12, kisa pant 3 la vle di?",
+    "es": "En altura = 3 × semanas + 12, ¿qué significa la pendiente 3?"
+   },
+   "o": {
+    "en": [
+     "The plant grows about 3 cm each week",
+     "The plant was 3 cm tall at the start",
+     "The plant grows for 3 weeks",
+     "The plant grows 12 cm each week"
+    ],
+    "fr": [
+     "La plante pousse d'environ 3 cm par semaine",
+     "La plante mesurait 3 cm au départ",
+     "La plante pousse pendant 3 semaines",
+     "La plante pousse de 12 cm par semaine"
+    ],
+    "ht": [
+     "Plant lan grandi anviwon 3 cm chak semèn",
+     "Plant lan te mezire 3 cm okòmansman",
+     "Plant lan grandi pandan 3 semèn",
+     "Plant lan grandi 12 cm chak semèn"
+    ],
+    "es": [
+     "La planta crece unos 3 cm cada semana",
+     "La planta medía 3 cm al principio",
+     "La planta crece durante 3 semanas",
+     "La planta crece 12 cm cada semana"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The slope is the change in y for each extra 1 in x: 3 cm more per week. The 12 is the intercept: the line's height at week 0.",
+    "fr": "La pente est le changement de y pour chaque unité de x en plus : 3 cm de plus par semaine. Le 12 est l'ordonnée à l'origine : la hauteur de la droite à la semaine 0.",
+    "ht": "Pant lan se chanjman y pou chak 1 anplis nan x: 3 cm anplis chak semèn. 12 la se òdone nan orijin lan: wotè dwat la nan semèn 0.",
+    "es": "La pendiente es el cambio de y por cada unidad más de x: 3 cm más por semana. El 12 es la ordenada al origen: la altura de la recta en la semana 0."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The bean data cover weeks 1 to 10. Someone uses the line to say the plant will be 312 cm tall after 100 weeks. What is wrong?",
+    "fr": "Les données du haricot vont de la semaine 1 à 10. Quelqu'un utilise la droite pour dire que la plante mesurera 312 cm après 100 semaines. Qu'est-ce qui ne va pas ?",
+    "ht": "Done pwa a soti semèn 1 rive semèn 10. Yon moun sèvi ak dwat la pou di plant lan ap mezire 312 cm apre 100 semèn. Kisa ki pa bon?",
+    "es": "Los datos del frijol van de la semana 1 a la 10. Alguien usa la recta para decir que la planta medirá 312 cm después de 100 semanas. ¿Qué está mal?"
+   },
+   "o": {
+    "en": [
+     "It is extrapolation far beyond the data; the trend will not continue",
+     "The arithmetic is wrong",
+     "Nothing — the line works for any number of weeks",
+     "The slope should be negative"
+    ],
+    "fr": [
+     "C'est une extrapolation bien au-delà des données ; la tendance ne continuera pas",
+     "Le calcul est faux",
+     "Rien — la droite marche pour n'importe quel nombre de semaines",
+     "La pente devrait être négative"
+    ],
+    "ht": [
+     "Se yon ekstrapolasyon byen lwen deyò done yo; tandans lan p ap kontinye",
+     "Kalkil la fò",
+     "Anyen — dwat la mache pou nenpòt kantite semèn",
+     "Pant lan ta dwe negatif"
+    ],
+    "es": [
+     "Es extrapolación muy lejos de los datos; la tendencia no seguirá",
+     "La cuenta está mal",
+     "Nada: la recta sirve para cualquier número de semanas",
+     "La pendiente debería ser negativa"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "3 × 100 + 12 = 312 is correct arithmetic, but 100 weeks is far outside weeks 1–10. A bean plant stops growing; the line only describes the data it was made from.",
+    "fr": "3 × 100 + 12 = 312 est un calcul juste, mais 100 semaines, c'est très loin des semaines 1 à 10. Un haricot arrête de pousser ; la droite ne décrit que les données qui ont servi à la faire.",
+    "ht": "3 × 100 + 12 = 312 se yon kalkil kòrèk, men 100 semèn byen lwen semèn 1–10. Yon plant pwa sispann grandi; dwat la dekri sèlman done yo te sèvi pou fè l.",
+    "es": "3 × 100 + 12 = 312 es una cuenta correcta, pero 100 semanas está muy fuera de las semanas 1 a 10. Una planta de frijol deja de crecer; la recta solo describe los datos con que se hizo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "For used cars, the line of best fit is price (thousand $) = −1.5 × age + 18. At what age does the line give a price of 9 thousand dollars?",
+    "fr": "Pour des voitures d'occasion, la droite d'ajustement est prix (milliers de $) = −1,5 × âge + 18. À quel âge la droite donne-t-elle un prix de 9 milliers de dollars ?",
+    "ht": "Pou machin dezyèm men, dwat ajisteman an se pri (milye $) = −1,5 × laj + 18. Nan ki laj dwat la bay yon pri 9 mil dola?",
+    "es": "Para carros usados, la recta de mejor ajuste es precio (miles de $) = −1.5 × edad + 18. ¿A qué edad da la recta un precio de 9 mil dólares?"
+   },
+   "a": "6",
+   "calc": "(18-9)/1.5",
+   "why": {
+    "en": "−1.5x + 18 = 9 → 1.5x = 9 → x = 6 years. Check: −1.5 × 6 + 18 = −9 + 18 = 9 ✓.",
+    "fr": "−1,5x + 18 = 9 → 1,5x = 9 → x = 6 ans. Vérifie : −1,5 × 6 + 18 = −9 + 18 = 9 ✓.",
+    "ht": "−1,5x + 18 = 9 → 1,5x = 9 → x = 6 an. Verifye: −1,5 × 6 + 18 = −9 + 18 = 9 ✓.",
+    "es": "−1.5x + 18 = 9 → 1.5x = 9 → x = 6 años. Comprueba: −1.5 × 6 + 18 = −9 + 18 = 9 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "With height = 3 × weeks + 12, the real plant measured 31 cm at week 5. What is the residual (actual − predicted), in cm?",
+    "fr": "Avec hauteur = 3 × semaines + 12, la vraie plante mesurait 31 cm à la semaine 5. Quel est le résidu (réel − prévu), en cm ?",
+    "ht": "Ak wotè = 3 × semèn + 12, vrè plant lan te mezire 31 cm nan semèn 5. Ki rezidi a (reyèl − prevwa), an cm?",
+    "es": "Con altura = 3 × semanas + 12, la planta real medía 31 cm en la semana 5. ¿Cuál es el residuo (real − predicho), en cm?"
+   },
+   "a": "4",
+   "calc": "31-(3*5+12)",
+   "why": {
+    "en": "Predicted: 3 × 5 + 12 = 27. Residual: 31 − 27 = 4. It is positive, so this point is 4 cm above the line.",
+    "fr": "Prévu : 3 × 5 + 12 = 27. Résidu : 31 − 27 = 4. Il est positif : ce point est 4 cm au-dessus de la droite.",
+    "ht": "Prevwa: 3 × 5 + 12 = 27. Rezidi: 31 − 27 = 4. Li pozitif, kidonk pwen sa a 4 cm anwo dwat la.",
+    "es": "Predicho: 3 × 5 + 12 = 27. Residuo: 31 − 27 = 4. Es positivo, así que el punto está 4 cm por encima de la recta."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which line is the best line of best fit for points that rise from left to right?",
+    "fr": "Quelle droite est la meilleure droite d'ajustement pour des points qui montent de gauche à droite ?",
+    "ht": "Ki dwat ki pi bon dwat ajisteman pou pwen ki monte de goch a dwat?",
+    "es": "¿Qué recta es la mejor recta de mejor ajuste para puntos que suben de izquierda a derecha?"
+   },
+   "o": {
+    "en": [
+     "A rising line with about as many points above it as below it",
+     "A line through the first and last points, even if all the others are above it",
+     "A line that passes through as many points as possible, whatever its direction",
+     "A flat line at the mean of y"
+    ],
+    "fr": [
+     "Une droite montante avec à peu près autant de points au-dessus qu'en dessous",
+     "Une droite par le premier et le dernier point, même si tous les autres sont au-dessus",
+     "Une droite qui passe par le plus de points possible, quelle que soit sa direction",
+     "Une droite horizontale à la moyenne des y"
+    ],
+    "ht": [
+     "Yon dwat k ap monte ak apeprè menm kantite pwen anwo l ak anba l",
+     "Yon dwat ki pase sou premye ak dènye pwen an, menm si tout lòt yo anwo l",
+     "Yon dwat ki pase sou plis pwen posib, kèlkeswa direksyon l",
+     "Yon dwat plat nan mwayèn y yo"
+    ],
+    "es": [
+     "Una recta que sube con más o menos tantos puntos por encima como por debajo",
+     "Una recta por el primer y el último punto, aunque todos los demás queden por encima",
+     "Una recta que pase por el mayor número de puntos, sea cual sea su dirección",
+     "Una recta horizontal en la media de y"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A line of best fit follows the trend through the middle of the points. It need not touch any point, and it should not leave most points on one side.",
+    "fr": "Une droite d'ajustement suit la tendance au milieu des points. Elle n'a pas besoin de toucher un point, et ne doit pas laisser la plupart des points d'un seul côté.",
+    "ht": "Yon dwat ajisteman swiv tandans lan nan mitan pwen yo. Li pa bezwen touche okenn pwen, epi li pa dwe kite pifò pwen yo sou yon sèl bò.",
+    "es": "Una recta de mejor ajuste sigue la tendencia por el medio de los puntos. No tiene que tocar ningún punto y no debe dejar la mayoría de los puntos de un solo lado."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In one town, months with more ice-cream sales also have more sunburns. What is the most likely explanation?",
+    "fr": "Dans une ville, les mois où l'on vend plus de glaces ont aussi plus de coups de soleil. Quelle est l'explication la plus probable ?",
+    "ht": "Nan yon vil, mwa ki vann plis krèm yo gen plis moun ki boule nan solèy tou. Ki eksplikasyon ki pi pwobab?",
+    "es": "En un pueblo, los meses con más ventas de helado también tienen más quemaduras de sol. ¿Cuál es la explicación más probable?"
+   },
+   "o": {
+    "en": [
+     "Hot, sunny weather causes both (a lurking variable)",
+     "Eating ice cream causes sunburn",
+     "Sunburn makes people buy ice cream",
+     "It is impossible for two things to rise together"
+    ],
+    "fr": [
+     "Le temps chaud et ensoleillé cause les deux (une variable cachée)",
+     "Manger des glaces cause des coups de soleil",
+     "Les coups de soleil font acheter des glaces",
+     "Deux choses ne peuvent pas augmenter ensemble"
+    ],
+    "ht": [
+     "Tan cho ak solèy lakòz toude (yon varyab kache)",
+     "Manje krèm lakòz boule solèy",
+     "Boule solèy fè moun achte krèm",
+     "De bagay pa ka monte ansanm"
+    ],
+    "es": [
+     "El tiempo caluroso y soleado causa las dos (una variable oculta)",
+     "Comer helado causa quemaduras de sol",
+     "Las quemaduras hacen que la gente compre helado",
+     "Es imposible que dos cosas suban juntas"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Correlation is not causation. Sunny days bring both more ice cream and more sun on the skin; neither causes the other.",
+    "fr": "Corrélation n'est pas causalité. Les jours de soleil amènent à la fois plus de glaces et plus de soleil sur la peau ; aucun ne cause l'autre.",
+    "ht": "Korelasyon pa vle di kozalite. Jou solèy yo pote plis krèm ak plis solèy sou po a an menm tan; youn pa lakòz lòt.",
+    "es": "Correlación no es causalidad. Los días de sol traen más helado y más sol en la piel; ninguno causa al otro."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A study finds that towns with more fire trucks at a fire have more damage. What is the lurking variable?",
+    "fr": "Une étude trouve que plus il y a de camions de pompiers à un incendie, plus il y a de dégâts. Quelle est la variable cachée ?",
+    "ht": "Yon etid jwenn plis gen kamyon ponpye nan yon dife, plis gen dega. Ki varyab kache a?",
+    "es": "Un estudio encuentra que cuantos más camiones de bomberos hay en un incendio, más daños hay. ¿Cuál es la variable oculta?"
+   },
+   "o": {
+    "en": [
+     "The size of the fire",
+     "The colour of the trucks",
+     "The number of firefighters' children",
+     "There is none: trucks cause damage"
+    ],
+    "fr": [
+     "La taille de l'incendie",
+     "La couleur des camions",
+     "Le nombre d'enfants des pompiers",
+     "Il n'y en a pas : les camions causent les dégâts"
+    ],
+    "ht": [
+     "Gwosè dife a",
+     "Koulè kamyon yo",
+     "Kantite pitit ponpye yo",
+     "Pa genyen: se kamyon yo ki lakòz dega"
+    ],
+    "es": [
+     "El tamaño del incendio",
+     "El color de los camiones",
+     "El número de hijos de los bomberos",
+     "No hay: los camiones causan el daño"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A big fire brings more trucks AND causes more damage. The trucks do not cause the damage.",
+    "fr": "Un grand incendie fait venir plus de camions ET cause plus de dégâts. Les camions ne causent pas les dégâts.",
+    "ht": "Yon gwo dife fè plis kamyon vini EPI li lakòz plis dega. Se pa kamyon yo ki lakòz dega yo.",
+    "es": "Un incendio grande trae más camiones Y causa más daños. Los camiones no causan el daño."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two-way table: of 30 students who play a sport, 18 play an instrument; of 20 who do not play a sport, 6 play an instrument. What is the relative frequency of playing an instrument among the sport players? (Fraction or decimal.)",
+    "fr": "Tableau à double entrée : sur 30 élèves qui font du sport, 18 jouent d'un instrument ; sur 20 qui n'en font pas, 6 jouent d'un instrument. Quelle est la fréquence relative de ceux qui jouent d'un instrument parmi les sportifs ? (Fraction ou décimal.)",
+    "ht": "Tablo de antre: nan 30 elèv ki fè espò, 18 jwe yon enstriman; nan 20 ki pa fè espò, 6 jwe yon enstriman. Ki frekans relatif moun ki jwe enstriman pami sa ki fè espò yo? (Fraksyon oswa desimal.)",
+    "es": "Tabla de doble entrada: de 30 estudiantes que practican un deporte, 18 tocan un instrumento; de 20 que no practican deporte, 6 tocan un instrumento. ¿Cuál es la frecuencia relativa de tocar un instrumento entre los deportistas? (Fracción o decimal.)"
+   },
+   "a": "0.6",
+   "calc": "18/30",
+   "why": {
+    "en": "18 out of the 30 in that row: 18/30 = 0.6 (60%).",
+    "fr": "18 sur les 30 de cette ligne : 18/30 = 0,6 (60 %).",
+    "ht": "18 sou 30 nan liy sa a: 18/30 = 0,6 (60 %).",
+    "es": "18 de los 30 de esa fila: 18/30 = 0.6 (60 %)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same table: what is the relative frequency of playing an instrument among the 20 who do not play a sport?",
+    "fr": "Même tableau : quelle est la fréquence relative de ceux qui jouent d'un instrument parmi les 20 qui ne font pas de sport ?",
+    "ht": "Menm tablo a: ki frekans relatif moun ki jwe enstriman pami 20 ki pa fè espò yo?",
+    "es": "Misma tabla: ¿cuál es la frecuencia relativa de tocar un instrumento entre los 20 que no practican deporte?"
+   },
+   "a": "0.3",
+   "calc": "6/20",
+   "why": {
+    "en": "6/20 = 0.3 (30%). Compared with 0.6 for the sport players, this suggests an association in this group.",
+    "fr": "6/20 = 0,3 (30 %). Comparé à 0,6 chez les sportifs, cela suggère une association dans ce groupe.",
+    "ht": "6/20 = 0,3 (30 %). Konpare ak 0,6 pou moun ki fè espò yo, sa sijere gen yon asosyasyon nan gwoup sa a.",
+    "es": "6/20 = 0.3 (30 %). Comparado con 0.6 de los deportistas, sugiere una asociación en este grupo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same table (50 students in all): what fraction of ALL the students play an instrument? (Fraction or decimal.)",
+    "fr": "Même tableau (50 élèves en tout) : quelle fraction de TOUS les élèves joue d'un instrument ? (Fraction ou décimal.)",
+    "ht": "Menm tablo a (50 elèv an tout): ki fraksyon nan TOUT elèv yo ki jwe yon enstriman? (Fraksyon oswa desimal.)",
+    "es": "Misma tabla (50 estudiantes en total): ¿qué fracción de TODOS los estudiantes toca un instrumento? (Fracción o decimal.)"
+   },
+   "a": "0.48",
+   "calc": "(18+6)/50",
+   "why": {
+    "en": "18 + 6 = 24 play an instrument; 24/50 = 0.48.",
+    "fr": "18 + 6 = 24 jouent d'un instrument ; 24/50 = 0,48.",
+    "ht": "18 + 6 = 24 jwe yon enstriman; 24/50 = 0,48.",
+    "es": "18 + 6 = 24 tocan un instrumento; 24/50 = 0.48."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Class A: 12 of 40 students walk to school. Class B: 9 of 20 walk. A student says \"More walk in class A, because 12 > 9.\" What is the best reply?",
+    "fr": "Classe A : 12 élèves sur 40 vont à l'école à pied. Classe B : 9 sur 20. Un élève dit : « Plus d'élèves marchent dans la classe A, car 12 > 9. » Quelle est la meilleure réponse ?",
+    "ht": "Klas A: 12 elèv sou 40 mache al lekòl. Klas B: 9 sou 20. Yon elèv di: « Plis moun mache nan klas A, paske 12 > 9. » Ki pi bon repons lan?",
+    "es": "Clase A: 12 de 40 estudiantes van a pie a la escuela. Clase B: 9 de 20. Un estudiante dice: «Caminan más en la clase A, porque 12 > 9». ¿Cuál es la mejor respuesta?"
+   },
+   "o": {
+    "en": [
+     "Compare relative frequencies: A 12/40 = 0.3, B 9/20 = 0.45, so a larger share walks in B",
+     "He is right: 12 is more than 9",
+     "You cannot compare classes of different sizes at all",
+     "Add them: 21 walk, so both classes are the same"
+    ],
+    "fr": [
+     "Compare les fréquences relatives : A 12/40 = 0,3, B 9/20 = 0,45, donc une plus grande part marche dans B",
+     "Il a raison : 12 est plus que 9",
+     "On ne peut pas du tout comparer des classes de tailles différentes",
+     "Additionne : 21 marchent, donc les deux classes sont pareilles"
+    ],
+    "ht": [
+     "Konpare frekans relatif yo: A 12/40 = 0,3, B 9/20 = 0,45, kidonk yon pi gwo pati mache nan B",
+     "Li gen rezon: 12 plis pase 9",
+     "Ou pa ka konpare klas ki pa gen menm gwosè ditou",
+     "Adisyone yo: 21 mache, kidonk de klas yo menm"
+    ],
+    "es": [
+     "Compara frecuencias relativas: A 12/40 = 0.3, B 9/20 = 0.45, así que una parte mayor camina en B",
+     "Tiene razón: 12 es más que 9",
+     "No se pueden comparar clases de distinto tamaño",
+     "Súmalos: caminan 21, así que las dos clases son iguales"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Raw counts mislead when the groups have different sizes. 0.45 > 0.3: a bigger share of class B walks.",
+    "fr": "Les effectifs bruts trompent quand les groupes n'ont pas la même taille. 0,45 > 0,3 : une plus grande part de la classe B marche.",
+    "ht": "Kantite brit yo twonpe lè gwoup yo pa gen menm gwosè. 0,45 > 0,3: yon pi gwo pati nan klas B mache.",
+    "es": "Los conteos engañan cuando los grupos tienen tamaños distintos. 0.45 > 0.3: una parte mayor de la clase B camina."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Eight points: x: 1, 2, 3, 4, 5, 6, 7, 8 and y: 4, 7, 7, 10, 12, 13, 16, 17. Choose a line of best fit through two points of your choice ON the trend, find its equation, then type the residual of every point. Add the residuals: is the total close to 0? If not, move your line up or down (change b) and try again. Check your line in the built-in grapher with \"Table of values\".",
+   "fr": "Huit points : x : 1, 2, 3, 4, 5, 6, 7, 8 et y : 4, 7, 7, 10, 12, 13, 16, 17. Choisis une droite d'ajustement passant par deux points de ton choix SUR la tendance, trouve son équation, puis tape le résidu de chaque point. Additionne les résidus : le total est-il proche de 0 ? Sinon, monte ou descends ta droite (change b) et recommence. Vérifie ta droite dans le grapheur intégré avec « Tableau de valeurs ».",
+   "ht": "Uit pwen: x: 1, 2, 3, 4, 5, 6, 7, 8 ak y: 4, 7, 7, 10, 12, 13, 16, 17. Chwazi yon dwat ajisteman ki pase sou de pwen ou chwazi SOU tandans lan, jwenn ekwasyon l, epi tape rezidi chak pwen. Adisyone rezidi yo: èske total la pre 0? Si se pa sa, monte oswa desann dwat ou a (chanje b) epi eseye ankò. Verifye dwat ou a nan grafè entegre a ak « Tablo valè ».",
+   "es": "Ocho puntos: x: 1, 2, 3, 4, 5, 6, 7, 8 e y: 4, 7, 7, 10, 12, 13, 16, 17. Elige una recta de mejor ajuste que pase por dos puntos que tú escojas SOBRE la tendencia, halla su ecuación y escribe el residuo de cada punto. Suma los residuos: ¿el total está cerca de 0? Si no, sube o baja tu recta (cambia b) y vuelve a probar. Comprueba tu recta en el graficador integrado con «Tabla de valores»."
+  },
+  {
+   "en": "Think of two quantities that are strongly associated where neither causes the other (not ice cream or fire trucks). Type them, name the lurking variable, and describe in 3–4 sentences a fair experiment or study that could test whether one really causes the other.",
+   "fr": "Pense à deux grandeurs fortement associées où aucune ne cause l'autre (pas les glaces ni les camions de pompiers). Tape-les, nomme la variable cachée et décris en 3 ou 4 phrases une expérience équitable ou une étude qui pourrait vérifier si l'une cause vraiment l'autre.",
+   "ht": "Panse a de kantite ki gen yon asosyasyon fò men youn pa lakòz lòt (pa krèm ni kamyon ponpye). Tape yo, nonmen varyab kache a, epi dekri nan 3 a 4 fraz yon eksperyans jis oswa yon etid ki ta ka teste si youn vrèman lakòz lòt.",
+   "es": "Piensa en dos cantidades muy asociadas en las que ninguna causa a la otra (ni helados ni camiones de bomberos). Escríbelas, nombra la variable oculta y describe en 3 o 4 frases un experimento justo o un estudio que podría comprobar si una causa de verdad a la otra."
+  },
+  {
+   "en": "A survey of 200 people: 120 adults and 80 teenagers. 90 of the adults and 20 of the teenagers read news on paper; the rest read it only on a screen. Type the complete two-way table with all totals, then the row relative frequencies for each age group. Is the way people read the news associated with age in this survey? Explain with the numbers.",
+   "fr": "Une enquête auprès de 200 personnes : 120 adultes et 80 adolescents. 90 des adultes et 20 des adolescents lisent les nouvelles sur papier ; les autres seulement sur un écran. Tape le tableau à double entrée complet avec tous les totaux, puis les fréquences relatives par ligne pour chaque groupe d'âge. La manière de lire les nouvelles est-elle associée à l'âge dans cette enquête ? Explique avec les nombres.",
+   "ht": "Yon ankèt sou 200 moun: 120 granmoun ak 80 adolesan. 90 nan granmoun yo ak 20 nan adolesan yo li nouvèl sou papye; rès la li yo sèlman sou yon ekran. Tape tout tablo de antre a ak tout total yo, epi frekans relatif pa liy pou chak gwoup laj. Èske fason moun li nouvèl gen asosyasyon ak laj nan ankèt sa a? Eksplike ak nonm yo.",
+   "es": "Una encuesta a 200 personas: 120 adultos y 80 adolescentes. 90 de los adultos y 20 de los adolescentes leen noticias en papel; el resto solo en una pantalla. Escribe la tabla de doble entrada completa con todos los totales y luego las frecuencias relativas por fila de cada grupo de edad. ¿La forma de leer noticias está asociada con la edad en esta encuesta? Explícalo con los números."
+  }
+ ],
+ "task": {
+  "en": "Data investigation with a parent: do arm span and height go together? With a measuring tape and a parent's help, measure the height and the arm span (fingertip to fingertip, arms stretched out sideways) of 8 people at home or in the family, in centimetres, standing against a wall. Use no names — call them Person 1 to Person 8. Then open the Academy's built-in sheet (🧰 How to show your work on a phone → Tables and formulas with the sheet → 🛠 Open the sheet): type Height in A1, Arm span in B1 and Difference in C1; rows 2 to 9: one person each, height in A, arm span in B, and in C the formula for arm span minus height (=B2-A2, =B3-A3 …); in C10 type =SUM(C2:C9)/8 for the average difference. Next, open the grapher (🧰 → Graphs with the grapher) and type the line y = x + d, using your average difference for d, to predict an arm span from a height; read off two predictions with \"Table of values\" and compare them with two real people. Finish by typing 4–5 sentences: the direction, form and strength of the association, any outlier, what the slope 1 means, and one reason why 8 people are not enough to be sure.",
+  "fr": "Enquête sur des données avec un parent : l'envergure des bras et la taille vont-elles ensemble ? Avec un mètre ruban et l'aide d'un parent, mesure la taille et l'envergure (du bout des doigts au bout des doigts, bras tendus sur les côtés) de 8 personnes de la maison ou de la famille, en centimètres, debout contre un mur. N'utilise aucun nom — appelle-les Personne 1 à Personne 8. Puis ouvre le tableur intégré de l'Académie (🧰 Montrer ton travail sur un téléphone → Tableaux et formules avec le tableur → 🛠 pour ouvrir le tableur) : tape Taille en A1, Envergure en B1 et Différence en C1 ; lignes 2 à 9 : une personne par ligne, taille en A, envergure en B, et en C la formule envergure moins taille (=B2-A2, =B3-A3 …) ; en C10 tape =SUM(C2:C9)/8 pour la différence moyenne. Ensuite, ouvre le grapheur (🧰 → Graphiques avec le grapheur) et tape la droite y = x + d, avec ta différence moyenne pour d, pour prévoir une envergure à partir d'une taille ; lis deux prévisions avec « Tableau de valeurs » et compare-les à deux vraies personnes. Termine en tapant 4 ou 5 phrases : le sens, la forme et la force de l'association, une éventuelle valeur aberrante, ce que veut dire la pente 1, et une raison pour laquelle 8 personnes ne suffisent pas pour être sûr.",
+  "ht": "Ankèt sou done ak yon paran: èske lajè bra louvri ak wotè mache ansanm? Ak yon mèt riban ak èd yon paran, mezire wotè ak lajè bra louvri (soti pwent dwèt rive pwent dwèt, bra lonje sou kote) 8 moun lakay ou oswa nan fanmi an, an santimèt, kanpe kole ak yon mi. Pa sèvi ak okenn non — rele yo Moun 1 rive Moun 8. Apre sa, louvri fèy kalkil entegre Akademi an (🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la → 🛠 pou louvri fèy kalkil la): tape Wotè nan A1, Lajè bra nan B1 ak Diferans nan C1; liy 2 rive 9: yon moun sou chak liy, wotè nan A, lajè bra nan B, epi nan C fòmil lajè bra mwens wotè (=B2-A2, =B3-A3 …); nan C10 tape =SUM(C2:C9)/8 pou diferans mwayèn lan. Apre sa, louvri grafè a (🧰 → Graf ak grafè a) epi tape dwat y = x + d, ak diferans mwayèn ou pou d, pou prevwa lajè bra yon moun apati wotè l; li de previzyon ak « Tablo valè » epi konpare yo ak de vrè moun. Fini lè w tape 4 a 5 fraz: direksyon, fòm ak fòs asosyasyon an, si gen yon valè abèran, kisa pant 1 la vle di, ak yon rezon ki fè 8 moun pa ase pou w sèten.",
+  "es": "Investigación de datos con tu padre o tu madre: ¿la envergadura de brazos y la estatura van juntas? Con una cinta métrica y la ayuda de tu padre o tu madre, mide la estatura y la envergadura (de punta a punta de los dedos, con los brazos estirados hacia los lados) de 8 personas de la casa o de la familia, en centímetros, de pie contra una pared. No uses nombres: llámalas Persona 1 a Persona 8. Luego abre la hoja de cálculo integrada de la Academia (🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja de cálculo → 🛠 para abrir la hoja): escribe Estatura en A1, Envergadura en B1 y Diferencia en C1; filas 2 a 9: una persona por fila, estatura en A, envergadura en B, y en C la fórmula envergadura menos estatura (=B2-A2, =B3-A3 …); en C10 escribe =SUM(C2:C9)/8 para la diferencia media. Después abre el graficador (🧰 → Gráficos con el graficador) y escribe la recta y = x + d, con tu diferencia media como d, para predecir una envergadura a partir de una estatura; lee dos predicciones con «Tabla de valores» y compáralas con dos personas reales. Termina escribiendo 4 o 5 frases: la dirección, la forma y la fuerza de la asociación, si hay algún valor atípico, qué significa la pendiente 1 y una razón por la que 8 personas no bastan para estar seguro."
+ }
+}
