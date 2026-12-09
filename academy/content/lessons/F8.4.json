@@ -1,0 +1,767 @@
+{
+ "skill": "F8.4",
+ "subject": "finance",
+ "v": 1,
+ "title": {
+  "en": "Simple bookkeeping: the ledger and the profit and loss statement",
+  "fr": "Tenue des comptes simple : le livre de caisse et le compte de résultat",
+  "ht": "Kontablite senp: kaye kès la ak rapò benefis ak pèt la",
+  "es": "Contabilidad sencilla: el libro de caja y el estado de pérdidas y ganancias"
+ },
+ "goals": {
+  "en": [
+   "Keep a ledger with a running balance, one line per transaction, with proof",
+   "Tell income apart from capital, loans and costs",
+   "Build a profit and loss statement: gross profit and net profit",
+   "Work out gross and net margins and explain why profit is not cash",
+   "Keep honest books: correct a mistake with a new line, keep receipts, separate business and personal money"
+  ],
+  "fr": [
+   "Tenir un livre de caisse avec un solde à jour, une ligne par opération, avec une preuve",
+   "Distinguer les recettes de l'apport, des emprunts et des charges",
+   "Établir un compte de résultat : marge brute et bénéfice net",
+   "Calculer les marges brute et nette et expliquer pourquoi le bénéfice n'est pas de la trésorerie",
+   "Tenir des comptes honnêtes : corriger une erreur par une nouvelle ligne, garder les reçus, séparer l'argent de l'entreprise et l'argent personnel"
+  ],
+  "ht": [
+   "Kenbe yon kaye kès ak balans apre chak liy, yon liy pou chak tranzaksyon, ak yon prèv",
+   "Fè diferans ant revni, kapital, prè ak depans",
+   "Fè yon rapò benefis ak pèt: benefis brit ak benefis nèt",
+   "Kalkile maj brit ak maj nèt epi eksplike poukisa benefis pa menm ak lajan kach",
+   "Kenbe kont ki onèt: korije yon erè ak yon nouvo liy, kenbe resi yo, separe lajan biznis la ak lajan pèsonèl ou"
+  ],
+  "es": [
+   "Llevar un libro de caja con el saldo al día, una línea por operación, con su comprobante",
+   "Distinguir los ingresos del capital, de los préstamos y de los gastos",
+   "Hacer un estado de pérdidas y ganancias: ganancia bruta y ganancia neta",
+   "Calcular los márgenes bruto y neto y explicar por qué la ganancia no es lo mismo que el efectivo",
+   "Llevar cuentas honestas: corregir un error con una línea nueva, guardar los recibos, separar el dinero del negocio y el personal"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Bookkeeping means writing down every amount of money that comes into or goes out of a business, when it happens, with proof (a receipt or a note). Without records you cannot tell whether you are making money, you forget who still owes you, and you cannot show a parent, a partner, a lender or a tax office what really happened.",
+   "The simplest record is a ledger (a cash book): one line per transaction with the date, a short description, the money in, the money out and the running balance. Running balance = the previous balance + money in − money out. The balance should always match the money really in the cash box; if it does not, a line is missing or wrong.",
+   "Income (also called revenue or sales) is money earned by selling goods or services. Money the owner puts in from savings is NOT income: it is capital. A loan is NOT income either: it is a debt that must be paid back. Costs (expenses) are the money spent to run the business: materials, rent, transport, fees.",
+   "A profit and loss statement (P&L, also called an income statement) sums up one period — a week, a month or a year. Revenue − cost of goods sold (what the things you sold cost you to buy or make) = gross profit. Gross profit − operating expenses (rent, transport, phone, fees) = net profit. If the result is below zero, it is a net loss.",
+   "Margins let you compare periods and businesses of different sizes. Gross margin = gross profit ÷ revenue × 100. Net margin = net profit ÷ revenue × 100. A net margin of 25% means the business keeps 25 cents of every dollar of sales after paying all its costs.",
+   "Profit is not the same as cash. A business can make a profit and still run out of cash, for example when customers have not paid yet or when it bought a lot of stock at once. And cash can go up because of a loan or the owner's savings even in a month with a loss. Watch both: the P&L shows the profit, the ledger balance shows the cash.",
+   "Honest books follow a few rules: record every amount, small or big; never erase or change a line — correct a mistake with a new line that explains it; keep a receipt or a note for each line; keep business money separate from personal money; and use only real, documented amounts. In the Academy a parent approves every real amount, and a ledger with no real money in it stays empty: that is honest bookkeeping."
+  ],
+  "fr": [
+   "Tenir des comptes, c'est noter chaque somme d'argent qui entre dans une entreprise ou qui en sort, au moment où cela arrive, avec une preuve (un reçu ou une note). Sans comptes, tu ne sais pas si tu gagnes de l'argent, tu oublies qui te doit encore de l'argent, et tu ne peux pas montrer à un parent, un associé, un prêteur ou aux impôts ce qui s'est vraiment passé.",
+   "Le registre le plus simple est le livre de caisse : une ligne par opération, avec la date, une courte description, l'argent qui entre, l'argent qui sort et le solde à jour. Solde à jour = solde précédent + entrées − sorties. Le solde doit toujours être égal à l'argent vraiment présent dans la caisse ; sinon, une ligne manque ou est fausse.",
+   "Les recettes (on dit aussi chiffre d'affaires ou ventes), c'est l'argent gagné en vendant des biens ou des services. L'argent que le propriétaire apporte de ses économies n'est PAS une recette : c'est un apport (du capital). Un emprunt n'est PAS une recette non plus : c'est une dette qu'il faut rembourser. Les charges (les coûts) sont l'argent dépensé pour faire tourner l'entreprise : matériel, loyer, transport, frais.",
+   "Le compte de résultat résume une période : une semaine, un mois ou une année. Chiffre d'affaires − coût des marchandises vendues (ce que t'ont coûté, à l'achat ou à la fabrication, les choses que tu as vendues) = marge brute. Marge brute − charges d'exploitation (loyer, transport, téléphone, frais) = bénéfice net. Si le résultat est en dessous de zéro, c'est une perte nette.",
+   "Les marges permettent de comparer des périodes et des entreprises de tailles différentes. Taux de marge brute = marge brute ÷ chiffre d'affaires × 100. Marge nette = bénéfice net ÷ chiffre d'affaires × 100. Une marge nette de 25 % veut dire que l'entreprise garde 25 centimes de chaque dollar de ventes après avoir payé tous ses coûts.",
+   "Le bénéfice n'est pas la même chose que la trésorerie (l'argent disponible). Une entreprise peut faire un bénéfice et manquer quand même d'argent, par exemple quand les clients n'ont pas encore payé ou quand elle a acheté beaucoup de stock d'un coup. Et l'argent en caisse peut augmenter grâce à un emprunt ou aux économies du propriétaire même pendant un mois en perte. Surveille les deux : le compte de résultat montre le bénéfice, le solde du livre de caisse montre l'argent disponible.",
+   "Des comptes honnêtes suivent quelques règles : noter chaque somme, petite ou grande ; ne jamais effacer ni modifier une ligne — corriger une erreur par une nouvelle ligne qui l'explique ; garder un reçu ou une note pour chaque ligne ; séparer l'argent de l'entreprise et l'argent personnel ; et n'utiliser que des montants réels, prouvés. Dans l'Académie, un parent approuve chaque montant réel, et un livre de caisse sans argent réel reste vide : c'est une tenue de comptes honnête."
+  ],
+  "ht": [
+   "Fè kontablite, se ekri chak kòb ki antre nan yon biznis oswa ki soti ladan l, lè sa rive a, ak yon prèv (yon resi oswa yon nòt). San kont, ou pa ka konnen si w ap fè lajan, ou bliye kiyès ki dwe w toujou, epi ou pa ka montre yon paran, yon asosye, yon moun ki prete w lajan oswa biwo taks sa k te pase vre.",
+   "Kont ki pi senp lan se kaye kès la: yon liy pou chak tranzaksyon, ak dat la, yon ti deskripsyon, lajan ki antre, lajan ki soti ak balans apre liy lan. Balans apre liy lan = balans anvan an + lajan ki antre − lajan ki soti. Balans lan dwe toujou egal ak lajan ki vrèman nan bwat kès la; si se pa sa, gen yon liy ki manke oswa ki pa bon.",
+   "Revni (yo di tou chif afè oswa lavant) se lajan ou fè lè ou vann machandiz oswa sèvis. Lajan pwopriyetè a mete soti nan ekonomi li PA revni: se kapital. Yon prè PA revni nonplis: se yon dèt ou dwe remèt. Depans yo se lajan ou depanse pou fè biznis la mache: materyèl, lwaye, transpò, frè.",
+   "Rapò benefis ak pèt la rezime yon peryòd: yon semèn, yon mwa oswa yon ane. Lavant − pri machandiz ki vann yo (sa bagay ou vann yo te koute w pou achte oswa pou fè yo) = benefis brit. Benefis brit − depans fonksyònman (lwaye, transpò, telefòn, frè) = benefis nèt. Si rezilta a anba zewo, se yon pèt nèt.",
+   "Maj yo pèmèt ou konpare peryòd ak biznis ki pa menm gwosè. Maj brit = benefis brit ÷ lavant × 100. Maj nèt = benefis nèt ÷ lavant × 100. Yon maj nèt 25% vle di biznis la kenbe 25 santim sou chak dola lavant apre li fin peye tout depans li yo.",
+   "Benefis pa menm ak lajan kach. Yon biznis ka fè benefis epi li toujou manke lajan, pa egzanp lè kliyan yo poko peye oswa lè li achte anpil machandiz yon sèl kou. Epi lajan nan kès la ka monte akoz yon prè oswa ekonomi pwopriyetè a, menm nan yon mwa kote biznis la fè pèt. Veye toude: rapò benefis ak pèt la montre benefis la, balans kaye kès la montre lajan kach la.",
+   "Kont ki onèt swiv kèk règ: ekri chak kòb, piti kou gwo; pa janm efase ni chanje yon liy — korije yon erè ak yon nouvo liy ki eksplike l; kenbe yon resi oswa yon nòt pou chak liy; separe lajan biznis la ak lajan pèsonèl ou; epi sèvi sèlman ak kantite lajan ki reyèl e ki gen prèv. Nan Akademi an, yon paran apwouve chak kantite lajan reyèl, epi yon kaye kès ki pa gen lajan reyèl ladan l rete vid: se sa ki kontablite onèt."
+  ],
+  "es": [
+   "Llevar la contabilidad es anotar cada cantidad de dinero que entra en un negocio o sale de él, cuando ocurre, con un comprobante (un recibo o una nota). Sin registros no puedes saber si estás ganando dinero, olvidas quién te debe todavía y no puedes mostrar a tu padre o tu madre, a un socio, a quien te presta o a la oficina de impuestos lo que pasó de verdad.",
+   "El registro más sencillo es el libro de caja: una línea por operación con la fecha, una descripción corta, el dinero que entra, el dinero que sale y el saldo. Saldo = saldo anterior + entradas − salidas. El saldo debe coincidir siempre con el dinero que hay de verdad en la caja; si no coincide, falta una línea o hay una equivocada.",
+   "Los ingresos (también se dicen ventas) son el dinero ganado al vender bienes o servicios. El dinero que el dueño pone de sus ahorros NO es un ingreso: es capital. Un préstamo tampoco es un ingreso: es una deuda que hay que devolver. Los gastos (costos) son el dinero que se gasta para hacer funcionar el negocio: materiales, alquiler, transporte, tarifas.",
+   "El estado de pérdidas y ganancias (también llamado estado de resultados) resume un periodo: una semana, un mes o un año. Ventas − costo de la mercancía vendida (lo que te costó comprar o hacer lo que vendiste) = ganancia bruta. Ganancia bruta − gastos de operación (alquiler, transporte, teléfono, tarifas) = ganancia neta. Si el resultado es menor que cero, es una pérdida neta.",
+   "Los márgenes permiten comparar periodos y negocios de distinto tamaño. Margen bruto = ganancia bruta ÷ ventas × 100. Margen neto = ganancia neta ÷ ventas × 100. Un margen neto del 25 % significa que el negocio se queda con 25 centavos de cada dólar vendido después de pagar todos sus costos.",
+   "La ganancia no es lo mismo que el efectivo. Un negocio puede tener ganancias y aun así quedarse sin dinero, por ejemplo cuando los clientes todavía no han pagado o cuando compró mucha mercancía de una vez. Y el efectivo puede subir por un préstamo o por los ahorros del dueño incluso en un mes con pérdidas. Vigila las dos cosas: el estado de pérdidas y ganancias muestra la ganancia; el saldo del libro de caja muestra el efectivo.",
+   "Unas cuentas honestas siguen algunas reglas: anotar cada cantidad, pequeña o grande; nunca borrar ni cambiar una línea — corregir un error con una línea nueva que lo explique; guardar un recibo o una nota de cada línea; separar el dinero del negocio del dinero personal; y usar solo cantidades reales y comprobadas. En la Academia, tu padre o tu madre aprueba cada cantidad real, y un libro de caja sin dinero real se queda vacío: eso es llevar las cuentas con honestidad."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Rose sells jars of peanut butter at a weekend market (an example with made-up numbers). Monday: she puts $20 of her own savings into the business and buys peanuts and jars for $14. Wednesday: she sells 6 jars at $4. Friday: she pays a $5 table fee. Saturday: she sells 4 jars at $4. Keep her ledger, then find her income, costs, profit and cash.",
+    "fr": "Rose vend des pots de beurre d'arachide au marché du week-end (un exemple aux chiffres inventés). Lundi : elle met 20 $ de ses économies dans l'entreprise et achète des arachides et des pots pour 14 $. Mercredi : elle vend 6 pots à 4 $. Vendredi : elle paie 5 $ pour la table. Samedi : elle vend 4 pots à 4 $. Tiens son livre de caisse, puis trouve ses recettes, ses charges, son bénéfice et son argent en caisse.",
+    "ht": "Rose vann bokal manba nan mache wikenn nan (yon egzanp ak chif nou envante). Lendi: li mete $20 nan ekonomi pa l nan biznis la epi li achte pistach ak bokal pou $14. Mèkredi: li vann 6 bokal a $4. Vandredi: li peye $5 pou tab la. Samdi: li vann 4 bokal a $4. Kenbe kaye kès li, epi jwenn revni li, depans li, benefis li ak lajan kach li.",
+    "es": "Rose vende frascos de crema de cacahuate en un mercado de fin de semana (un ejemplo con números inventados). Lunes: pone $20 de sus ahorros en el negocio y compra cacahuates y frascos por $14. Miércoles: vende 6 frascos a $4. Viernes: paga $5 por la mesa. Sábado: vende 4 frascos a $4. Lleva su libro de caja y luego calcula sus ingresos, sus gastos, su ganancia y su efectivo."
+   },
+   "steps": {
+    "en": [
+     "Mon — savings put in (capital): +$20 → balance $20.",
+     "Mon — peanuts and jars: −$14 → balance $6.",
+     "Wed — 6 jars × $4 = +$24 → balance $30.",
+     "Fri — table fee: −$5 → balance $25. Sat — 4 jars × $4 = +$16 → balance $41.",
+     "Income = $24 + $16 = $40. Costs = $14 + $5 = $19. Profit = $40 − $19 = $21. The $20 of savings is capital, not income.",
+     "Check: cash $41 = savings $20 + profit $21. Cash and profit are different numbers, and the ledger explains why."
+    ],
+    "fr": [
+     "Lundi — apport d'économies (capital) : +20 $ → solde 20 $.",
+     "Lundi — arachides et pots : −14 $ → solde 6 $.",
+     "Mercredi — 6 pots × 4 $ = +24 $ → solde 30 $.",
+     "Vendredi — frais de table : −5 $ → solde 25 $. Samedi — 4 pots × 4 $ = +16 $ → solde 41 $.",
+     "Recettes = 24 $ + 16 $ = 40 $. Charges = 14 $ + 5 $ = 19 $. Bénéfice = 40 $ − 19 $ = 21 $. Les 20 $ d'économies sont un apport, pas une recette.",
+     "Vérification : caisse 41 $ = apport 20 $ + bénéfice 21 $. L'argent en caisse et le bénéfice sont deux nombres différents, et le livre de caisse explique pourquoi."
+    ],
+    "ht": [
+     "Lendi — ekonomi li mete (kapital): +$20 → balans $20.",
+     "Lendi — pistach ak bokal: −$14 → balans $6.",
+     "Mèkredi — 6 bokal × $4 = +$24 → balans $30.",
+     "Vandredi — frè tab: −$5 → balans $25. Samdi — 4 bokal × $4 = +$16 → balans $41.",
+     "Revni = $24 + $16 = $40. Depans = $14 + $5 = $19. Benefis = $40 − $19 = $21. $20 ekonomi yo se kapital, se pa revni.",
+     "Verifikasyon: kach $41 = ekonomi $20 + benefis $21. Lajan kach ak benefis se de chif diferan, epi kaye kès la eksplike poukisa."
+    ],
+    "es": [
+     "Lunes — ahorros que pone (capital): +$20 → saldo $20.",
+     "Lunes — cacahuates y frascos: −$14 → saldo $6.",
+     "Miércoles — 6 frascos × $4 = +$24 → saldo $30.",
+     "Viernes — tarifa de la mesa: −$5 → saldo $25. Sábado — 4 frascos × $4 = +$16 → saldo $41.",
+     "Ingresos = $24 + $16 = $40. Gastos = $14 + $5 = $19. Ganancia = $40 − $19 = $21. Los $20 de ahorros son capital, no ingresos.",
+     "Comprobación: efectivo $41 = ahorros $20 + ganancia $21. El efectivo y la ganancia son números distintos, y el libro de caja explica por qué."
+    ]
+   },
+   "answer": {
+    "en": "Income $40, costs $19, profit $21; cash in the box $41.",
+    "fr": "Recettes 40 $, charges 19 $, bénéfice 21 $ ; argent en caisse 41 $.",
+    "ht": "Revni $40, depans $19, benefis $21; lajan nan bwat kès la $41.",
+    "es": "Ingresos $40, gastos $19, ganancia $21; efectivo en la caja $41."
+   }
+  },
+  {
+   "q": {
+    "en": "A small bakery's month (an example with made-up numbers): sales $800; flour, sugar, eggs and oil used for the bread it sold $320; stall rent $150; transport $90; phone $40. Make its profit and loss statement and find its margins.",
+    "fr": "Le mois d'une petite boulangerie (un exemple aux chiffres inventés) : ventes 800 $ ; farine, sucre, œufs et huile utilisés pour le pain vendu 320 $ ; loyer de l'étal 150 $ ; transport 90 $ ; téléphone 40 $. Établis son compte de résultat et calcule ses marges.",
+    "ht": "Yon mwa nan yon ti boulanjri (yon egzanp ak chif nou envante): lavant $800; farin, sik, ze ak lwil yo sèvi pou pen li vann yo $320; lwaye estand $150; transpò $90; telefòn $40. Fè rapò benefis ak pèt li epi jwenn maj li yo.",
+    "es": "Un mes de una pequeña panadería (un ejemplo con números inventados): ventas $800; harina, azúcar, huevos y aceite usados para el pan vendido $320; alquiler del puesto $150; transporte $90; teléfono $40. Haz su estado de pérdidas y ganancias y calcula sus márgenes."
+   },
+   "steps": {
+    "en": [
+     "Revenue: $800.",
+     "Cost of goods sold: $320 → gross profit = $800 − $320 = $480.",
+     "Operating expenses: $150 + $90 + $40 = $280 → net profit = $480 − $280 = $200.",
+     "Gross margin = 480 ÷ 800 × 100 = 60%. Net margin = 200 ÷ 800 × 100 = 25%."
+    ],
+    "fr": [
+     "Chiffre d'affaires : 800 $.",
+     "Coût des marchandises vendues : 320 $ → marge brute = 800 $ − 320 $ = 480 $.",
+     "Charges d'exploitation : 150 $ + 90 $ + 40 $ = 280 $ → bénéfice net = 480 $ − 280 $ = 200 $.",
+     "Taux de marge brute = 480 ÷ 800 × 100 = 60 %. Marge nette = 200 ÷ 800 × 100 = 25 %."
+    ],
+    "ht": [
+     "Lavant: $800.",
+     "Pri machandiz ki vann yo: $320 → benefis brit = $800 − $320 = $480.",
+     "Depans fonksyònman: $150 + $90 + $40 = $280 → benefis nèt = $480 − $280 = $200.",
+     "Maj brit = 480 ÷ 800 × 100 = 60%. Maj nèt = 200 ÷ 800 × 100 = 25%."
+    ],
+    "es": [
+     "Ventas: $800.",
+     "Costo de la mercancía vendida: $320 → ganancia bruta = $800 − $320 = $480.",
+     "Gastos de operación: $150 + $90 + $40 = $280 → ganancia neta = $480 − $280 = $200.",
+     "Margen bruto = 480 ÷ 800 × 100 = 60 %. Margen neto = 200 ÷ 800 × 100 = 25 %."
+    ]
+   },
+   "answer": {
+    "en": "Gross profit $480 (60%), net profit $200 (25%).",
+    "fr": "Marge brute 480 $ (60 %), bénéfice net 200 $ (25 %).",
+    "ht": "Benefis brit $480 (60%), benefis nèt $200 (25%).",
+    "es": "Ganancia bruta $480 (60 %), ganancia neta $200 (25 %)."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Why keep records: income, costs and the ledger",
+    "fr": "Pourquoi tenir des comptes : recettes, charges et livre de caisse",
+    "ht": "Poukisa pou kenbe kont: revni, depans ak kaye kès",
+    "es": "Por qué llevar registros: ingresos, gastos y el libro de caja"
+   },
+   "world": {
+    "en": "Some of the oldest writing in the world, clay tablets from the city of Uruk in Mesopotamia (today's Iraq) from about 5,000 years ago, are mostly records of goods such as grain, animals and rations: keeping accounts was one of the first reasons people wrote things down.",
+    "fr": "Parmi les plus anciennes écritures du monde, des tablettes d'argile de la ville d'Uruk en Mésopotamie (l'Irak d'aujourd'hui), vieilles d'environ 5 000 ans, sont surtout des registres de biens comme le grain, les animaux et les rations : tenir des comptes a été l'une des premières raisons d'écrire.",
+    "ht": "Kèk nan ekriti ki pi ansyen sou latè, tablèt ajil ki soti nan vil Ourouk nan Mezopotami (Irak jodi a) e ki gen anviwon 5 000 an, se sitou kont machandiz tankou grenn, bèt ak rasyon: kenbe kont se te youn nan premye rezon moun te kòmanse ekri.",
+    "es": "Algunas de las escrituras más antiguas del mundo, tablillas de arcilla de la ciudad de Uruk en Mesopotamia (el actual Irak) de hace unos 5000 años, son sobre todo registros de bienes como grano, animales y raciones: llevar cuentas fue una de las primeras razones para escribir."
+   }
+  },
+  {
+   "focus": {
+    "en": "The running balance; capital and loans are not income",
+    "fr": "Le solde à jour ; l'apport et les emprunts ne sont pas des recettes",
+    "ht": "Balans apre chak liy; kapital ak prè se pa revni",
+    "es": "El saldo al día; el capital y los préstamos no son ingresos"
+   },
+   "world": {
+    "en": "The Inca Empire kept its records without paper: officials called khipukamayuq tied knots in cords (khipu, or quipu) to record numbers such as people counted in a census and goods owed to the state, and read them back later.",
+    "fr": "L'Empire inca tenait ses registres sans papier : des fonctionnaires appelés khipukamayuq faisaient des nœuds sur des cordelettes (les khipu, ou quipu) pour noter des nombres, comme les personnes recensées et les biens dus à l'État, puis les relisaient plus tard.",
+    "ht": "Anpi Enka a te kenbe kont li san papye: fonksyonè yo te rele khipukamayuq te fè ne sou kòd (khipu, oswa kipou) pou ekri chif tankou moun yo te konte nan resansman ak machandiz moun te dwe Leta, epi yo te li yo ankò pita.",
+    "es": "El Imperio inca llevaba sus registros sin papel: unos funcionarios llamados khipukamayuq hacían nudos en cuerdas (los quipus) para anotar números, como las personas contadas en un censo y los bienes que se debían al Estado, y después los volvían a leer."
+   }
+  },
+  {
+   "focus": {
+    "en": "The profit and loss statement: gross profit and net profit",
+    "fr": "Le compte de résultat : marge brute et bénéfice net",
+    "ht": "Rapò benefis ak pèt: benefis brit ak benefis nèt",
+    "es": "El estado de pérdidas y ganancias: ganancia bruta y ganancia neta"
+   },
+   "world": {
+    "en": "In Haiti, Madan Sara traders buy produce from farmers and sell it in town markets. To know whether a trip paid, a trader must take away not only what she paid the farmers (the cost of the goods) but also transport, market fees and storage — exactly the step from gross profit to net profit.",
+    "fr": "En Haïti, les Madan Sara achètent les produits des paysans et les revendent sur les marchés des villes. Pour savoir si un voyage a rapporté, une commerçante doit retirer non seulement ce qu'elle a payé aux paysans (le coût des marchandises), mais aussi le transport, les frais de marché et le stockage — exactement le passage de la marge brute au bénéfice net.",
+    "ht": "Ann Ayiti, Madan Sara yo achte pwodui nan men peyizan epi yo revann yo nan mache lavil. Pou konnen si yon vwayaj te bay, yon machann dwe retire non sèlman sa li te peye peyizan yo (pri machandiz yo), men tou transpò, frè mache ak depo — se egzakteman pasaj ant benefis brit ak benefis nèt.",
+    "es": "En Haití, las comerciantes Madan Sara compran productos a los campesinos y los venden en los mercados de las ciudades. Para saber si un viaje dejó ganancia, una comerciante debe restar no solo lo que pagó a los campesinos (el costo de la mercancía), sino también el transporte, las tarifas del mercado y el almacenaje: justo el paso de la ganancia bruta a la ganancia neta."
+   }
+  },
+  {
+   "focus": {
+    "en": "Margins, and why profit is not cash",
+    "fr": "Les marges, et pourquoi le bénéfice n'est pas de la trésorerie",
+    "ht": "Maj yo, ak poukisa benefis pa menm ak lajan kach",
+    "es": "Los márgenes, y por qué la ganancia no es efectivo"
+   },
+   "world": {
+    "en": "In Bangladesh, Muhammad Yunus founded the Grameen Bank, which lends small amounts to people with very small businesses, most of them women; Yunus and the bank shared the Nobel Peace Prize in 2006. Loans like these are repaid in small regular instalments, so a borrower must plan her cash week by week, not only her profit.",
+    "fr": "Au Bangladesh, Muhammad Yunus a fondé la Grameen Bank, qui prête de petites sommes à des personnes ayant de toutes petites entreprises, surtout des femmes ; Yunus et la banque ont partagé le prix Nobel de la paix en 2006. Ces prêts se remboursent par petites échéances régulières : l'emprunteuse doit donc prévoir son argent disponible semaine après semaine, pas seulement son bénéfice.",
+    "ht": "Nan Bangladèch, Muhammad Yunus te fonde Grameen Bank, yon bank ki prete ti kòb bay moun ki gen ti biznis piti anpil, sitou fanm; Yunus ak bank lan te pataje pri Nobèl lapè an 2006. Prè sa yo peye an ti vèsman regilye, kidonk moun ki prete a dwe planifye lajan kach li semèn apre semèn, pa sèlman benefis li.",
+    "es": "En Bangladés, Muhammad Yunus fundó el Grameen Bank, que presta pequeñas cantidades a personas con negocios muy pequeños, la mayoría mujeres; Yunus y el banco compartieron el Premio Nobel de la Paz en 2006. Estos préstamos se devuelven en cuotas pequeñas y regulares, así que quien pide prestado debe planear su efectivo semana a semana, no solo su ganancia."
+   }
+  },
+  {
+   "focus": {
+    "en": "Honest books: corrections, receipts and checks",
+    "fr": "Des comptes honnêtes : corrections, reçus et contrôles",
+    "ht": "Kont ki onèt: koreksyon, resi ak verifikasyon",
+    "es": "Cuentas honestas: correcciones, recibos y controles"
+   },
+   "world": {
+    "en": "In 2001 the American energy company Enron collapsed after it came out that its accounts hid debts and made its profits look bigger than they were. Thousands of employees lost their jobs and much of their savings, and in 2002 the United States passed the Sarbanes–Oxley Act to make company accounts more strictly checked.",
+    "fr": "En 2001, l'entreprise d'énergie américaine Enron s'est effondrée quand on a découvert que ses comptes cachaient des dettes et gonflaient ses bénéfices. Des milliers d'employés ont perdu leur emploi et une grande partie de leurs économies, et en 2002 les États-Unis ont voté la loi Sarbanes-Oxley pour contrôler plus sévèrement les comptes des entreprises.",
+    "ht": "An 2001, konpayi enèji ameriken Enron te tonbe lè yo te dekouvri kont li yo te kache dèt epi yo te fè benefis li parèt pi gwo pase jan yo te ye. Plizyè milye anplwaye te pèdi travay yo ak yon bon pati nan ekonomi yo, epi an 2002 Etazini te vote lwa Sarbanes-Oxley pou kontwole kont konpayi yo pi sevè.",
+    "es": "En 2001, la empresa estadounidense de energía Enron quebró cuando se descubrió que sus cuentas ocultaban deudas y hacían parecer sus ganancias más grandes de lo que eran. Miles de empleados perdieron su trabajo y gran parte de sus ahorros, y en 2002 Estados Unidos aprobó la ley Sarbanes-Oxley para revisar con más rigor las cuentas de las empresas."
+   }
+  }
+ ],
+ "task": {
+  "en": "With a parent, build a ledger in the Academy's built-in sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Column A: the day and what happened. Column B: the amount, + for money in and − for money out. Column C: the running balance — type =B1 in C1, then =C1+B2 in C2, =C2+B3 in C3, and so on. First enter Rose's five lines from the worked example and check that the last balance is 41. Then, only for real money that moved this week (pocket money, a sale, a purchase) with a receipt or a note, start a real ledger with your parent; if there was none, keep it empty — an empty ledger is honest. At the end of the week, type a short profit and loss summary: income, costs, profit or loss, and the cash you can actually count.",
+  "fr": "Avec un parent, construis un livre de caisse dans le tableur de l'Académie : sur ta page d'accueil, ouvre 🧰 Montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, puis touche 🛠 pour ouvrir le tableur. Colonne A : le jour et ce qui s'est passé. Colonne B : le montant, + pour l'argent qui entre et − pour l'argent qui sort. Colonne C : le solde à jour — tape =B1 dans C1, puis =C1+B2 dans C2, =C2+B3 dans C3, et ainsi de suite. Entre d'abord les cinq lignes de Rose de l'exemple et vérifie que le dernier solde est 41. Ensuite, seulement pour de l'argent réel qui a bougé cette semaine (argent de poche, une vente, un achat) avec un reçu ou une note, commence un vrai livre de caisse avec ton parent ; s'il n'y en a pas eu, laisse-le vide — un livre de caisse vide est honnête. À la fin de la semaine, tape un court résumé du résultat : recettes, charges, bénéfice ou perte, et l'argent que tu peux vraiment compter.",
+  "ht": "Avèk yon paran, fè yon kaye kès nan fèy kalkil Akademi an: sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 pou louvri fèy kalkil la. Kolòn A: jou a ak sa k te pase. Kolòn B: kantite lajan an, + pou lajan ki antre ak − pou lajan ki soti. Kolòn C: balans apre chak liy — tape =B1 nan C1, apre sa =C1+B2 nan C2, =C2+B3 nan C3, konsa konsa. Anvan, mete senk liy Rose yo ki nan egzanp lan epi verifye dènye balans lan se 41. Apre sa, sèlman pou lajan reyèl ki te bouje semèn sa a (lajan pòch, yon vant, yon acha) ak yon resi oswa yon nòt, kòmanse yon vrè kaye kès ak paran ou; si pa t gen okenn, kite l vid — yon kaye kès vid se onèt. Nan fen semèn nan, tape yon ti rezime benefis ak pèt: revni, depans, benefis oswa pèt, ak lajan kach ou ka konte vre.",
+  "es": "Con tu padre o tu madre, haz un libro de caja en la hoja de cálculo de la Academia: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja de cálculo, y toca 🛠 para abrir la hoja. Columna A: el día y lo que pasó. Columna B: la cantidad, + para el dinero que entra y − para el que sale. Columna C: el saldo — escribe =B1 en C1, luego =C1+B2 en C2, =C2+B3 en C3, y así sucesivamente. Primero escribe las cinco líneas de Rose del ejemplo y comprueba que el último saldo es 41. Después, solo para dinero real que se movió esta semana (dinero de bolsillo, una venta, una compra) con un recibo o una nota, empieza un libro de caja real con tu padre o tu madre; si no hubo ninguno, déjalo vacío: un libro de caja vacío es honesto. Al final de la semana, escribe un breve resumen de pérdidas y ganancias: ingresos, gastos, ganancia o pérdida, y el efectivo que de verdad puedes contar."
+ },
+ "stretch": [
+  {
+   "en": "A small shop's first three months (example numbers): January sales $400 and costs $380; February sales $500 and costs $520; March sales $600 and costs $450. Work out the profit or loss and the net margin for each month and the total for the three months. Which month was best, and what would you ask the owner about February?",
+   "fr": "Les trois premiers mois d'une petite boutique (chiffres d'exemple) : janvier, ventes 400 $ et charges 380 $ ; février, ventes 500 $ et charges 520 $ ; mars, ventes 600 $ et charges 450 $. Calcule le bénéfice ou la perte et la marge nette de chaque mois, et le total des trois mois. Quel mois a été le meilleur, et que demanderais-tu au propriétaire à propos de février ?",
+   "ht": "Twa premye mwa yon ti boutik (chif egzanp): janvye, lavant $400 ak depans $380; fevriye, lavant $500 ak depans $520; mas, lavant $600 ak depans $450. Kalkile benefis oswa pèt ak maj nèt chak mwa, ak total twa mwa yo. Ki mwa ki te pi bon, epi kisa ou ta mande pwopriyetè a sou fevriye?",
+   "es": "Los tres primeros meses de una tiendita (números de ejemplo): enero, ventas $400 y gastos $380; febrero, ventas $500 y gastos $520; marzo, ventas $600 y gastos $450. Calcula la ganancia o la pérdida y el margen neto de cada mes, y el total de los tres meses. ¿Qué mes fue el mejor y qué le preguntarías al dueño sobre febrero?"
+  },
+  {
+   "en": "Type a paragraph (5–6 sentences) explaining, with a small example you make up and label as an example, how a business can show a profit on its P&L and still not have enough cash to buy new stock. Then give two things the owner could do about it.",
+   "fr": "Tape un paragraphe (5 à 6 phrases) qui explique, avec un petit exemple inventé et présenté comme un exemple, comment une entreprise peut avoir un bénéfice dans son compte de résultat et ne pas avoir assez d'argent pour racheter du stock. Donne ensuite deux choses que le propriétaire pourrait faire.",
+   "ht": "Tape yon paragraf (5 a 6 fraz) ki eksplike, ak yon ti egzanp ou envante epi ou di se yon egzanp, kijan yon biznis ka gen benefis nan rapò benefis ak pèt li epi li pa gen ase lajan kach pou achte nouvo machandiz. Apre sa, bay de bagay pwopriyetè a ta ka fè.",
+   "es": "Escribe un párrafo (5 o 6 oraciones) que explique, con un pequeño ejemplo inventado y presentado como ejemplo, cómo un negocio puede mostrar ganancia en su estado de pérdidas y ganancias y aun así no tener efectivo suficiente para comprar mercancía nueva. Luego da dos cosas que podría hacer el dueño."
+  },
+  {
+   "en": "Rose finds that on Wednesday she wrote +$42 instead of +$24. Without erasing anything, type the correcting line she should add (date, description, amount) and her correct balance after it, then explain in two sentences why accountants correct with a new line instead of changing the old one.",
+   "fr": "Rose découvre que mercredi elle a écrit +42 $ au lieu de +24 $. Sans rien effacer, tape la ligne de correction qu'elle doit ajouter (date, description, montant) et son solde correct après cette ligne, puis explique en deux phrases pourquoi les comptables corrigent avec une nouvelle ligne au lieu de modifier l'ancienne.",
+   "ht": "Rose wè mèkredi li te ekri +$42 olye +$24. San efase anyen, tape liy koreksyon li dwe ajoute a (dat, deskripsyon, kantite lajan) ak bon balans li apre liy sa a, epi eksplike nan de fraz poukisa kontab yo korije ak yon nouvo liy olye yo chanje ansyen an.",
+   "es": "Rose descubre que el miércoles escribió +$42 en lugar de +$24. Sin borrar nada, escribe la línea de corrección que debe añadir (fecha, descripción, cantidad) y su saldo correcto después de ella, y explica en dos oraciones por qué los contables corrigen con una línea nueva en lugar de cambiar la anterior."
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "A ledger shows a balance of $35. Then $18 comes in and $12 goes out. What is the new balance, in dollars?",
+    "fr": "Un livre de caisse indique un solde de 35 $. Puis 18 $ entrent et 12 $ sortent. Quel est le nouveau solde, en dollars ?",
+    "ht": "Yon kaye kès montre yon balans $35. Apre sa, $18 antre epi $12 soti. Ki nouvo balans lan, an dola?",
+    "es": "Un libro de caja muestra un saldo de $35. Luego entran $18 y salen $12. ¿Cuál es el nuevo saldo, en dólares?"
+   },
+   "a": "41",
+   "calc": "35+18-12",
+   "why": {
+    "en": "Balance = 35 + 18 − 12 = 41.",
+    "fr": "Solde = 35 + 18 − 12 = 41.",
+    "ht": "Balans = 35 + 18 − 12 = 41.",
+    "es": "Saldo = 35 + 18 − 12 = 41."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You sell 25 bracelets at $3 each. What is your income (revenue), in dollars?",
+    "fr": "Tu vends 25 bracelets à 3 $ l'un. Quelles sont tes recettes, en dollars ?",
+    "ht": "Ou vann 25 braslè a $3 chak. Konbyen revni (lavant) ou, an dola?",
+    "es": "Vendes 25 pulseras a $3 cada una. ¿Cuáles son tus ingresos (ventas), en dólares?"
+   },
+   "a": "75",
+   "calc": "25*3",
+   "why": {
+    "en": "Revenue = price × quantity = 3 × 25 = 75.",
+    "fr": "Recettes = prix × quantité = 3 × 25 = 75.",
+    "ht": "Lavant = pri × kantite = 3 × 25 = 75.",
+    "es": "Ventas = precio × cantidad = 3 × 25 = 75."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A month's sales are $800 and the cost of the goods sold is $320. What is the gross profit, in dollars?",
+    "fr": "Les ventes d'un mois sont de 800 $ et le coût des marchandises vendues est de 320 $. Quelle est la marge brute, en dollars ?",
+    "ht": "Lavant yon mwa se $800 epi pri machandiz ki vann yo se $320. Konbyen benefis brit la, an dola?",
+    "es": "Las ventas de un mes son $800 y el costo de la mercancía vendida es $320. ¿Cuál es la ganancia bruta, en dólares?"
+   },
+   "a": "480",
+   "calc": "800-320",
+   "why": {
+    "en": "Gross profit = revenue − cost of goods sold = 800 − 320 = 480.",
+    "fr": "Marge brute = chiffre d'affaires − coût des marchandises vendues = 800 − 320 = 480.",
+    "ht": "Benefis brit = lavant − pri machandiz ki vann yo = 800 − 320 = 480.",
+    "es": "Ganancia bruta = ventas − costo de la mercancía vendida = 800 − 320 = 480."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Gross profit is $480. Operating expenses are rent $150, transport $90 and phone $40. What is the net profit, in dollars?",
+    "fr": "La marge brute est de 480 $. Les charges d'exploitation sont : loyer 150 $, transport 90 $ et téléphone 40 $. Quel est le bénéfice net, en dollars ?",
+    "ht": "Benefis brit la se $480. Depans fonksyònman yo se lwaye $150, transpò $90 ak telefòn $40. Konbyen benefis nèt la, an dola?",
+    "es": "La ganancia bruta es $480. Los gastos de operación son alquiler $150, transporte $90 y teléfono $40. ¿Cuál es la ganancia neta, en dólares?"
+   },
+   "a": "200",
+   "calc": "480-150-90-40",
+   "why": {
+    "en": "Net profit = 480 − (150 + 90 + 40) = 480 − 280 = 200.",
+    "fr": "Bénéfice net = 480 − (150 + 90 + 40) = 480 − 280 = 200.",
+    "ht": "Benefis nèt = 480 − (150 + 90 + 40) = 480 − 280 = 200.",
+    "es": "Ganancia neta = 480 − (150 + 90 + 40) = 480 − 280 = 200."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Sales are $800 and net profit is $200. What is the net margin, in percent (number only)?",
+    "fr": "Les ventes sont de 800 $ et le bénéfice net de 200 $. Quelle est la marge nette, en pourcentage (le nombre seulement) ?",
+    "ht": "Lavant yo se $800 epi benefis nèt la se $200. Konbyen maj nèt la, an pousantaj (chif la sèlman)?",
+    "es": "Las ventas son $800 y la ganancia neta $200. ¿Cuál es el margen neto, en porcentaje (solo el número)?"
+   },
+   "a": "25",
+   "calc": "200/800*100",
+   "why": {
+    "en": "Net margin = 200 ÷ 800 × 100 = 25%.",
+    "fr": "Marge nette = 200 ÷ 800 × 100 = 25 %.",
+    "ht": "Maj nèt = 200 ÷ 800 × 100 = 25%.",
+    "es": "Margen neto = 200 ÷ 800 × 100 = 25 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Sales are $800 and gross profit is $480. What is the gross margin, in percent (number only)?",
+    "fr": "Les ventes sont de 800 $ et la marge brute de 480 $. Quel est le taux de marge brute, en pourcentage (le nombre seulement) ?",
+    "ht": "Lavant yo se $800 epi benefis brit la se $480. Konbyen maj brit la, an pousantaj (chif la sèlman)?",
+    "es": "Las ventas son $800 y la ganancia bruta $480. ¿Cuál es el margen bruto, en porcentaje (solo el número)?"
+   },
+   "a": "60",
+   "calc": "480/800*100",
+   "why": {
+    "en": "Gross margin = 480 ÷ 800 × 100 = 60%.",
+    "fr": "Taux de marge brute = 480 ÷ 800 × 100 = 60 %.",
+    "ht": "Maj brit = 480 ÷ 800 × 100 = 60%.",
+    "es": "Margen bruto = 480 ÷ 800 × 100 = 60 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In one month a business has income of $650 and total costs of $720. What is its result, in dollars? (Type a loss as a negative number.)",
+    "fr": "En un mois, une entreprise a 650 $ de recettes et 720 $ de charges au total. Quel est son résultat, en dollars ? (Tape une perte comme un nombre négatif.)",
+    "ht": "Nan yon mwa, yon biznis gen $650 revni ak $720 depans an tout. Ki rezilta li, an dola? (Tape yon pèt kòm yon nonm negatif.)",
+    "es": "En un mes, un negocio tiene $650 de ingresos y $720 de gastos en total. ¿Cuál es su resultado, en dólares? (Escribe una pérdida como número negativo.)"
+   },
+   "a": "-70",
+   "calc": "650-720",
+   "why": {
+    "en": "650 − 720 = −70: a net loss of $70.",
+    "fr": "650 − 720 = −70 : une perte nette de 70 $.",
+    "ht": "650 − 720 = −70: yon pèt nèt $70.",
+    "es": "650 − 720 = −70: una pérdida neta de $70."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A new business starts with $0. The owner puts in $50 of savings, sales bring in $120 and costs of $80 are paid. How much cash is in the box at the end, in dollars?",
+    "fr": "Une nouvelle entreprise commence avec 0 $. Le propriétaire apporte 50 $ d'économies, les ventes rapportent 120 $ et 80 $ de charges sont payées. Combien d'argent y a-t-il dans la caisse à la fin, en dollars ?",
+    "ht": "Yon nouvo biznis kòmanse ak $0. Pwopriyetè a mete $50 nan ekonomi li, lavant yo pote $120 epi li peye $80 depans. Konbyen lajan kach ki nan bwat la alafen, an dola?",
+    "es": "Un negocio nuevo empieza con $0. El dueño pone $50 de ahorros, las ventas traen $120 y se pagan $80 de gastos. ¿Cuánto efectivo hay en la caja al final, en dólares?"
+   },
+   "a": "90",
+   "calc": "0+50+120-80",
+   "why": {
+    "en": "Cash = 0 + 50 + 120 − 80 = 90. The savings are in the cash, but they are not income.",
+    "fr": "Caisse = 0 + 50 + 120 − 80 = 90. Les économies sont dans la caisse, mais ce ne sont pas des recettes.",
+    "ht": "Kach = 0 + 50 + 120 − 80 = 90. Ekonomi yo nan kès la, men se pa revni.",
+    "es": "Efectivo = 0 + 50 + 120 − 80 = 90. Los ahorros están en la caja, pero no son ingresos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same business: owner's savings $50, sales $120, costs $80. What is its profit, in dollars?",
+    "fr": "Même entreprise : apport du propriétaire 50 $, ventes 120 $, charges 80 $. Quel est son bénéfice, en dollars ?",
+    "ht": "Menm biznis lan: ekonomi pwopriyetè a $50, lavant $120, depans $80. Konbyen benefis li, an dola?",
+    "es": "El mismo negocio: ahorros del dueño $50, ventas $120, gastos $80. ¿Cuál es su ganancia, en dólares?"
+   },
+   "a": "40",
+   "calc": "120-80",
+   "why": {
+    "en": "Profit = income − costs = 120 − 80 = 40. The $50 of savings is capital, so it is left out.",
+    "fr": "Bénéfice = recettes − charges = 120 − 80 = 40. Les 50 $ d'économies sont un apport, on ne les compte pas.",
+    "ht": "Benefis = revni − depans = 120 − 80 = 40. $50 ekonomi yo se kapital, kidonk nou pa konte yo.",
+    "es": "Ganancia = ingresos − gastos = 120 − 80 = 40. Los $50 de ahorros son capital, así que no se cuentan."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "This month you sold $200 of goods, but customers have paid only $150 so far. You paid $130 of costs. By how many dollars did your cash go up this month?",
+    "fr": "Ce mois-ci, tu as vendu pour 200 $ de marchandises, mais les clients n'ont payé que 150 $ pour l'instant. Tu as payé 130 $ de charges. De combien de dollars ton argent en caisse a-t-il augmenté ce mois-ci ?",
+    "ht": "Mwa sa a ou vann pou $200 machandiz, men kliyan yo peye sèlman $150 pou kounye a. Ou peye $130 depans. De konbyen dola lajan kach ou monte mwa sa a?",
+    "es": "Este mes vendiste $200 de mercancía, pero los clientes solo han pagado $150 hasta ahora. Pagaste $130 de gastos. ¿En cuántos dólares subió tu efectivo este mes?"
+   },
+   "a": "20",
+   "calc": "150-130",
+   "why": {
+    "en": "Cash only counts money really received: 150 − 130 = 20. The profit on the P&L is 200 − 130 = 70, but $50 has not arrived yet.",
+    "fr": "La caisse ne compte que l'argent vraiment reçu : 150 − 130 = 20. Le bénéfice du compte de résultat est 200 − 130 = 70, mais 50 $ ne sont pas encore arrivés.",
+    "ht": "Kach konte sèlman lajan ou resevwa vre: 150 − 130 = 20. Benefis nan rapò a se 200 − 130 = 70, men $50 poko rive.",
+    "es": "El efectivo solo cuenta el dinero recibido de verdad: 150 − 130 = 20. La ganancia del estado de resultados es 200 − 130 = 70, pero $50 aún no han llegado."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You sold 40 cups of juice. Each cup costs you $0.35 to make. What is the cost of goods sold, in dollars?",
+    "fr": "Tu as vendu 40 verres de jus. Chaque verre te coûte 0,35 $ à préparer. Quel est le coût des marchandises vendues, en dollars ?",
+    "ht": "Ou vann 40 gode ji. Chak gode koute w $0.35 pou fè l. Konbyen pri machandiz ki vann yo, an dola?",
+    "es": "Vendiste 40 vasos de jugo. Cada vaso te cuesta $0.35 prepararlo. ¿Cuál es el costo de la mercancía vendida, en dólares?"
+   },
+   "a": "14",
+   "calc": "40*0.35",
+   "why": {
+    "en": "Cost of goods sold = 40 × 0.35 = 14.",
+    "fr": "Coût des marchandises vendues = 40 × 0,35 = 14.",
+    "ht": "Pri machandiz ki vann yo = 40 × 0.35 = 14.",
+    "es": "Costo de la mercancía vendida = 40 × 0.35 = 14."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Yesterday you wrote +$45 in the ledger, but the real sale was $54. You add a correcting line. What amount, in dollars, goes on that line as money in?",
+    "fr": "Hier, tu as écrit +45 $ dans le livre de caisse, mais la vraie vente était de 54 $. Tu ajoutes une ligne de correction. Quel montant, en dollars, va sur cette ligne comme entrée ?",
+    "ht": "Yè ou te ekri +$45 nan kaye kès la, men vrè vant lan te $54. Ou ajoute yon liy koreksyon. Ki kantite lajan, an dola, ki ale sou liy sa a kòm lajan ki antre?",
+    "es": "Ayer escribiste +$45 en el libro de caja, pero la venta real fue de $54. Añades una línea de corrección. ¿Qué cantidad, en dólares, va en esa línea como entrada?"
+   },
+   "a": "9",
+   "calc": "54-45",
+   "why": {
+    "en": "The balance is $9 too low (54 − 45 = 9), so the correcting line adds +$9 and says why.",
+    "fr": "Le solde est trop bas de 9 $ (54 − 45 = 9) : la ligne de correction ajoute +9 $ et explique pourquoi.",
+    "ht": "Balans lan twò ba de $9 (54 − 45 = 9), kidonk liy koreksyon an ajoute +$9 epi li di poukisa.",
+    "es": "El saldo está $9 por debajo (54 − 45 = 9), así que la línea de corrección suma +$9 y explica por qué."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The owner puts $50 of her own savings into the business. How should it be recorded?",
+    "fr": "La propriétaire met 50 $ de ses économies dans l'entreprise. Comment faut-il le noter ?",
+    "ht": "Pwopriyetè a mete $50 nan ekonomi pa l nan biznis la. Kijan pou yo ekri sa?",
+    "es": "La dueña pone $50 de sus ahorros en el negocio. ¿Cómo se debe anotar?"
+   },
+   "o": {
+    "en": [
+     "As money in, marked as the owner's capital — not as income",
+     "As income from sales",
+     "As a cost",
+     "It should not be written down at all"
+    ],
+    "fr": [
+     "Comme une entrée, marquée apport de la propriétaire — pas comme une recette",
+     "Comme une recette de ventes",
+     "Comme une charge",
+     "Il ne faut pas le noter du tout"
+    ],
+    "ht": [
+     "Kòm lajan ki antre, ak mo kapital pwopriyetè a — pa kòm revni",
+     "Kòm revni lavant",
+     "Kòm depans",
+     "Pa ekri l ditou"
+    ],
+    "es": [
+     "Como entrada, marcada como capital de la dueña — no como ingreso",
+     "Como ingreso por ventas",
+     "Como gasto",
+     "No se debe anotar"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "It is real money in the cash box, so it goes in the ledger, but it was not earned by selling: it is capital, and it is left out of the profit.",
+    "fr": "C'est de l'argent réel dans la caisse, donc il va dans le livre de caisse, mais il n'a pas été gagné en vendant : c'est un apport, on ne le compte pas dans le bénéfice.",
+    "ht": "Se lajan reyèl ki nan bwat kès la, kidonk li ale nan kaye a, men se pa lavant ki bay li: se kapital, nou pa konte l nan benefis la.",
+    "es": "Es dinero real en la caja, así que va en el libro de caja, pero no se ganó vendiendo: es capital y no entra en la ganancia."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is part of a bakery's cost of goods sold?",
+    "fr": "Lequel fait partie du coût des marchandises vendues d'une boulangerie ?",
+    "ht": "Kiyès ladan yo ki fè pati pri machandiz ki vann yo pou yon boulanjri?",
+    "es": "¿Cuál de estos forma parte del costo de la mercancía vendida de una panadería?"
+   },
+   "o": {
+    "en": [
+     "The flour and sugar used in the bread it sold",
+     "The stall rent",
+     "The phone bill",
+     "The owner's savings put into the business"
+    ],
+    "fr": [
+     "La farine et le sucre utilisés pour le pain vendu",
+     "Le loyer de l'étal",
+     "La facture de téléphone",
+     "Les économies apportées par le propriétaire"
+    ],
+    "ht": [
+     "Farin ak sik yo sèvi pou pen li vann yo",
+     "Lwaye estand lan",
+     "Bòdwo telefòn nan",
+     "Ekonomi pwopriyetè a mete nan biznis la"
+    ],
+    "es": [
+     "La harina y el azúcar usados en el pan que vendió",
+     "El alquiler del puesto",
+     "La factura del teléfono",
+     "Los ahorros que el dueño puso en el negocio"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Cost of goods sold is what the things you sold cost to make or buy. Rent and phone are operating expenses; savings are capital.",
+    "fr": "Le coût des marchandises vendues, c'est ce qu'ont coûté les choses vendues. Le loyer et le téléphone sont des charges d'exploitation ; les économies sont un apport.",
+    "ht": "Pri machandiz ki vann yo se sa bagay ou vann yo te koute pou fè oswa achte. Lwaye ak telefòn se depans fonksyònman; ekonomi se kapital.",
+    "es": "El costo de la mercancía vendida es lo que costó hacer o comprar lo que vendiste. El alquiler y el teléfono son gastos de operación; los ahorros son capital."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You find a mistake in yesterday's ledger line. What should you do?",
+    "fr": "Tu trouves une erreur dans la ligne d'hier du livre de caisse. Que dois-tu faire ?",
+    "ht": "Ou jwenn yon erè nan liy yè a nan kaye kès la. Kisa ou dwe fè?",
+    "es": "Encuentras un error en la línea de ayer del libro de caja. ¿Qué debes hacer?"
+   },
+   "o": {
+    "en": [
+     "Add a new correcting line that explains the mistake",
+     "Erase the line and write over it",
+     "Tear out the page",
+     "Change only the final balance"
+    ],
+    "fr": [
+     "Ajouter une nouvelle ligne de correction qui explique l'erreur",
+     "Effacer la ligne et réécrire par-dessus",
+     "Arracher la page",
+     "Changer seulement le solde final"
+    ],
+    "ht": [
+     "Ajoute yon nouvo liy koreksyon ki eksplike erè a",
+     "Efase liy lan epi ekri sou li",
+     "Rache paj la",
+     "Chanje sèlman dènye balans lan"
+    ],
+    "es": [
+     "Añadir una línea nueva de corrección que explique el error",
+     "Borrar la línea y escribir encima",
+     "Arrancar la página",
+     "Cambiar solo el saldo final"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A correcting line keeps the history visible, so anyone checking can see what happened and why.",
+    "fr": "Une ligne de correction garde l'historique visible : celui qui vérifie voit ce qui s'est passé et pourquoi.",
+    "ht": "Yon liy koreksyon kenbe istwa a vizib, kidonk nenpòt moun k ap verifye ka wè sa k te pase ak poukisa.",
+    "es": "Una línea de corrección deja visible la historia, así quien revise puede ver qué pasó y por qué."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A business shows a profit on its P&L but has no cash to buy new stock. What is the most likely reason?",
+    "fr": "Une entreprise a un bénéfice dans son compte de résultat mais n'a pas d'argent pour acheter du stock. Quelle est la raison la plus probable ?",
+    "ht": "Yon biznis gen benefis nan rapò benefis ak pèt li men li pa gen lajan kach pou achte nouvo machandiz. Ki rezon ki pi posib?",
+    "es": "Un negocio muestra ganancia en su estado de resultados pero no tiene efectivo para comprar mercancía. ¿Cuál es la razón más probable?"
+   },
+   "o": {
+    "en": [
+     "Customers bought on credit and have not paid yet",
+     "Profit is always the same as cash, so it is impossible",
+     "The business made a loss",
+     "The owner put in too much savings"
+    ],
+    "fr": [
+     "Des clients ont acheté à crédit et n'ont pas encore payé",
+     "Le bénéfice est toujours égal à l'argent en caisse, donc c'est impossible",
+     "L'entreprise a fait une perte",
+     "Le propriétaire a apporté trop d'économies"
+    ],
+    "ht": [
+     "Kliyan yo achte kredi epi yo poko peye",
+     "Benefis toujou menm ak lajan kach, kidonk sa pa posib",
+     "Biznis la fè pèt",
+     "Pwopriyetè a mete twòp ekonomi"
+    ],
+    "es": [
+     "Los clientes compraron a crédito y aún no han pagado",
+     "La ganancia siempre es igual al efectivo, así que es imposible",
+     "El negocio tuvo pérdidas",
+     "El dueño puso demasiados ahorros"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Sales count in the P&L when they are made, but the cash only arrives when customers pay.",
+    "fr": "Les ventes comptent dans le compte de résultat quand elles sont faites, mais l'argent n'arrive que quand les clients paient.",
+    "ht": "Lavant yo konte nan rapò a lè yo fèt, men lajan an rive sèlman lè kliyan yo peye.",
+    "es": "Las ventas cuentan en el estado de resultados cuando se hacen, pero el efectivo solo llega cuando los clientes pagan."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why should business money be kept separate from personal money?",
+    "fr": "Pourquoi faut-il séparer l'argent de l'entreprise et l'argent personnel ?",
+    "ht": "Poukisa pou separe lajan biznis la ak lajan pèsonèl ou?",
+    "es": "¿Por qué hay que separar el dinero del negocio del dinero personal?"
+   },
+   "o": {
+    "en": [
+     "So you can see what the business really earns and spends",
+     "So the business looks richer than it is",
+     "Because personal money is never allowed in a business",
+     "It does not matter at all"
+    ],
+    "fr": [
+     "Pour voir ce que l'entreprise gagne et dépense vraiment",
+     "Pour que l'entreprise paraisse plus riche qu'elle ne l'est",
+     "Parce que l'argent personnel est toujours interdit dans une entreprise",
+     "Cela n'a aucune importance"
+    ],
+    "ht": [
+     "Pou ou ka wè sa biznis la fè ak sa li depanse vre",
+     "Pou biznis la parèt pi rich pase jan li ye",
+     "Paske lajan pèsonèl pa janm gen dwa antre nan yon biznis",
+     "Sa pa gen okenn enpòtans"
+    ],
+    "es": [
+     "Para ver lo que el negocio gana y gasta de verdad",
+     "Para que el negocio parezca más rico de lo que es",
+     "Porque el dinero personal nunca se permite en un negocio",
+     "No importa en absoluto"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "If the money is mixed you cannot tell the business's real profit; savings put in are recorded as capital, not hidden.",
+    "fr": "Si l'argent est mélangé, on ne peut pas connaître le vrai bénéfice ; les économies apportées sont notées comme apport, pas cachées.",
+    "ht": "Si lajan an melanje, ou pa ka konnen vrè benefis biznis la; ekonomi ou mete ladan l ekri kòm kapital, yo pa kache.",
+    "es": "Si el dinero se mezcla, no se puede saber la ganancia real; los ahorros que se ponen se anotan como capital, no se esconden."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which document sums up revenue, costs and profit for a period such as a month?",
+    "fr": "Quel document résume le chiffre d'affaires, les charges et le bénéfice d'une période, par exemple un mois ?",
+    "ht": "Ki dokiman ki rezime lavant, depans ak benefis pou yon peryòd tankou yon mwa?",
+    "es": "¿Qué documento resume las ventas, los gastos y la ganancia de un periodo, como un mes?"
+   },
+   "o": {
+    "en": [
+     "The profit and loss statement",
+     "A single receipt",
+     "The price list",
+     "A bank card"
+    ],
+    "fr": [
+     "Le compte de résultat",
+     "Un seul reçu",
+     "La liste des prix",
+     "Une carte bancaire"
+    ],
+    "ht": [
+     "Rapò benefis ak pèt la",
+     "Yon sèl resi",
+     "Lis pri yo",
+     "Yon kat bank"
+    ],
+    "es": [
+     "El estado de pérdidas y ganancias",
+     "Un solo recibo",
+     "La lista de precios",
+     "Una tarjeta bancaria"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The P&L (income statement) adds up a whole period; receipts are the proof behind each ledger line.",
+    "fr": "Le compte de résultat additionne toute une période ; les reçus sont les preuves derrière chaque ligne du livre de caisse.",
+    "ht": "Rapò benefis ak pèt la adisyone tout yon peryòd; resi yo se prèv dèyè chak liy nan kaye kès la.",
+    "es": "El estado de pérdidas y ganancias suma todo un periodo; los recibos son la prueba de cada línea del libro de caja."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A $100 loan from a relative arrives in the business's cash box. What happens to this month's profit?",
+    "fr": "Un prêt de 100 $ d'un proche arrive dans la caisse de l'entreprise. Que devient le bénéfice du mois ?",
+    "ht": "Yon prè $100 yon fanmi bay antre nan bwat kès biznis la. Kisa k rive benefis mwa a?",
+    "es": "Un préstamo de $100 de un familiar llega a la caja del negocio. ¿Qué pasa con la ganancia de este mes?"
+   },
+   "o": {
+    "en": [
+     "It does not change: a loan is a debt to pay back, not income",
+     "It goes up by $100",
+     "It goes down by $100",
+     "It doubles"
+    ],
+    "fr": [
+     "Il ne change pas : un prêt est une dette à rembourser, pas une recette",
+     "Il augmente de 100 $",
+     "Il baisse de 100 $",
+     "Il double"
+    ],
+    "ht": [
+     "Li pa chanje: yon prè se yon dèt pou remèt, se pa revni",
+     "Li monte $100",
+     "Li desann $100",
+     "Li double"
+    ],
+    "es": [
+     "No cambia: un préstamo es una deuda que hay que devolver, no un ingreso",
+     "Sube $100",
+     "Baja $100",
+     "Se duplica"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The cash goes up by $100, but the business also owes $100, so the profit stays the same.",
+    "fr": "L'argent en caisse augmente de 100 $, mais l'entreprise doit aussi 100 $ : le bénéfice ne change pas.",
+    "ht": "Lajan kach la monte $100, men biznis la dwe $100 tou, kidonk benefis la rete menm jan an.",
+    "es": "El efectivo sube $100, pero el negocio también debe $100, así que la ganancia no cambia."
+   }
+  }
+ ]
+}
