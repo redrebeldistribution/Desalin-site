@@ -832,3 +832,13 @@ test('21. never an empty day (owner, Dec 9 2026): a block with no lesson gets a 
   }
   assert.ok(subs > 0, 'weeks past the written course do reach the substitute');
 });
+
+test('22. typing math (owner, Dec 9 2026: "we are missing the pi symbol"): answers like x = 7, ≈ 3.14, 2π, 3², 6×4 are read; every typed answer key in the lessons and weeks can be read', async () => {
+  const { canonNum } = await import('../js/engine/scoring.js');
+  for (const [v, want] of [['x = 7', '7'], ['x=-3', '-3'], ['≈ 3.14', '3.14'], ['about 12', '12'], ['2π', '6.283185'], ['3²', '9'], ['6×4', '24'], ['12÷4', '3'], ['2√5', '4.472136'], ['45°', '45'], ['0,5', '0.5']]) assert.equal(canonNum(v), want, v);
+  assert.equal(canonNum('a'), null);
+  const fs = await import('node:fs'); const dir = new URL('../content/lessons/', import.meta.url);
+  for (const f of fs.readdirSync(dir)) { if (f === 'index.json') continue; const l = JSON.parse(fs.readFileSync(new URL(f, dir))); for (const p of l.practice || []) if (p.type !== 'mc') for (const a of [].concat(p.a)) assert.notEqual(canonNum(a), null, `${f}: key ${a} can be typed and read`); }
+  const app = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  for (const c of ['π', '√', '²', '×', '÷', '≤', '≥', '°']) assert.ok(app.includes(`'${c}'`), `symbol key ${c} exists for typed working`);
+});
