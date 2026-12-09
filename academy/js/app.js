@@ -742,7 +742,7 @@ function rebuildProfile() {
 
 // Extra keys. Phone number keypads have no "/", space, brackets, powers, roots or π; US keyboards have no
 // French / Spanish / Kreyòl accents. The scorer (canonNum) understands every math key offered here.
-const MATH_KEYS = [['/', '/'], ['−', '-'], ['.', '.'], ['␣', ' ', ['space (mixed number: 1 1/2)', 'espace (nombre mixte : 1 1/2)', 'espas (nonm melanje : 1 1/2)']], ['(', '('], [')', ')'], ['^', '^', ['power', 'puissance', 'pisans']], ['√', '√', ['square root', 'racine carrée', 'rasin kare']], ['π', 'π']];
+const MATH_KEYS = [['/', '/'], ['−', '-'], ['.', '.'], ['␣', ' ', ['space (mixed number: 1 1/2)', 'espace (nombre mixte : 1 1/2)', 'espas (nonm melanje : 1 1/2)']], ['(', '('], [')', ')'], ['^', '^', ['power', 'puissance', 'pisans']], ['√', '√', ['square root', 'racine carrée', 'rasin kare']], ['π', 'π'], ['²', '²', ['squared', 'au carré', 'o kare']], ['×', '×', ['times', 'fois', 'fwa']], ['°', '°', ['degrees', 'degrés', 'degre']]];
 const ACCENTS = {
   fr: ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û', 'ü', 'œ', 'É', 'À', '«', '»'],
   es: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', 'Á', 'É', 'Ñ', '¿', '¡'],
@@ -751,8 +751,10 @@ const ACCENTS = {
 const keyBtn = ([label, ch, name]) => `<button type="button" class="key" data-ins="${esc(ch)}" aria-label="${esc(name ? L(name) : L(['Type', 'Taper', 'Tape']) + ' ' + label)}" title="${esc(name ? L(name) : label)}">${esc(label)}</button>`;
 const numBox = (inputHtml) => `<span class="numbox">${inputHtml}<span class="keys">${MATH_KEYS.map(keyBtn).join('')}</span></span>`;
 // accent row for a text box: explicit set ('fr' | 'es' | 'ht'), else the interface language (none for English)
-const accentSet = (set) => set || (lang() === 'fr' ? 'fr' : lang() === 'ht' ? 'ht' : null);
-const txtBox = (textareaHtml, set) => { const k = ACCENTS[accentSet(set)]; return `<div class="txtbox">${textareaHtml}${k ? `<div class="keys" role="group" aria-label="${L(['Accents', 'Accents', 'Aksan'])}">${k.map((c) => keyBtn([c, c])).join('')}</div>` : ''}</div>`; };
+const accentSet = (set) => set || (lang() === 'fr' ? 'fr' : lang() === 'ht' ? 'ht' : lang() === 'es' ? 'es' : null);
+// math symbols for typed working, long problems and lab reports (owner, Dec 9 2026: "we are missing the pi symbol")
+const TXT_SYMBOLS = ['π', '√', '²', '³', '×', '÷', '−', '±', '≤', '≥', '≠', '≈', '°', '½', '¼', '→', '∠', 'Δ', 'Ω'];
+const txtBox = (textareaHtml, set) => { const k = ACCENTS[accentSet(set)]; return `<div class="txtbox">${textareaHtml}${k ? `<div class="keys" role="group" aria-label="${L(['Accents', 'Accents', 'Aksan', 'Acentos'])}">${k.map((c) => keyBtn([c, c])).join('')}</div>` : ''}<div class="keys" role="group" aria-label="${L(['Math symbols', 'Symboles de maths', 'Senbòl matematik', 'Símbolos de matemáticas'])}">${TXT_SYMBOLS.map((c) => keyBtn([c, c])).join('')}</div></div>`; };
 document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-ins]')) e.preventDefault(); });   // keep the cursor in the box
 document.addEventListener('click', (e) => {
   const k = e.target.closest('[data-ins]'); if (!k) return;
