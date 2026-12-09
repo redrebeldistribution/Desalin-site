@@ -731,11 +731,15 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
 
 test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1) has its answer-checked lesson, and every outline week has its own movement routine', async () => {
   const index = J('../content/lessons/index.json');
-  const les = J('../content/lessons/M8.G1.json');
-  assert.ok(index.skills['M8.G1'], 'M8.G1 is in the lesson index');
-  for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length, `M8.G1 has ${l}`);
-  for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, 'every typed answer has an independent calculation');
-  assert.ok(!/\b(draw|print)\b/i.test(JSON.stringify(les).replace(/no drawing|no drawing by hand|without drawing/gi, '')), 'nothing to draw or print');
+  // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES)
+  for (const id of ['M8.G1', 'E8.RES']) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.ok(index.skills[id], `${id} is in the lesson index`);
+    for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length, `${id} has ${l}`);
+    for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
+    assert.ok(!/\b(draw|print)\b/i.test(JSON.stringify(les).replace(/no drawing|no drawing by hand|without drawing/gi, '')), `${id}: nothing to draw or print`);
+  }
+  assert.deepEqual(cur.outline.find((o) => o.week === 7).english, ['E8.RES']);
   const routines = new Set();
   for (const [week, date] of [[6, '2027-02-08'], [7, '2027-02-15'], [8, '2027-02-22'], [9, '2027-03-01']]) {
     const OL = cur.outline.find((o) => o.week === week), plan = buildPlan(sampleRecord(), cur, date);
