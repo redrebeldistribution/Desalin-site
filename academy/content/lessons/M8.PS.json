@@ -1,0 +1,917 @@
+{
+ "skill": "M8.PS",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Problem solving: non-routine multi-step problems, strategies and justification",
+  "fr": "Résolution de problèmes : problèmes non routiniers à plusieurs étapes, stratégies et justification",
+  "ht": "Rezoud pwoblèm: pwoblèm ki pa abityèl ak plizyè etap, estrateji ak jistifikasyon",
+  "es": "Resolución de problemas: problemas no rutinarios de varios pasos, estrategias y justificación"
+ },
+ "goals": {
+  "en": [
+   "Use Pólya's four steps — understand, plan, carry out, look back — on problems you have never seen before",
+   "Choose a strategy: a bar model, a table, a pattern, working backwards, guess–check–improve, a simpler case or an equation",
+   "Solve before-and-after, ratio, age, rate and counting problems with several steps",
+   "Justify an answer: tell an example from a proof, use a counterexample, and check that an answer is reasonable"
+  ],
+  "fr": [
+   "Utiliser les quatre étapes de Pólya — comprendre, planifier, exécuter, vérifier — sur des problèmes jamais vus",
+   "Choisir une stratégie : un modèle en barres, un tableau, une régularité, le raisonnement à rebours, essai–vérification–ajustement, un cas plus simple ou une équation",
+   "Résoudre des problèmes avant-après, de partage, d'âges, de débits et de dénombrement en plusieurs étapes",
+   "Justifier une réponse : distinguer un exemple d'une preuve, utiliser un contre-exemple et vérifier qu'une réponse est vraisemblable"
+  ],
+  "ht": [
+   "Sèvi ak kat etap Pólya yo — konprann, planifye, egzekite, verifye — sou pwoblèm ou pa janm wè anvan",
+   "Chwazi yon estrateji: yon modèl ba, yon tablo, yon modèl ki repete, travay pa bak, eseye–tcheke–amelyore, yon ka ki pi senp oswa yon ekwasyon",
+   "Rezoud pwoblèm anvan-apre, pataj, laj, debi ak konte ki gen plizyè etap",
+   "Jistifye yon repons: fè diferans ant yon egzanp ak yon prèv, sèvi ak yon kontrègzanp, e verifye si yon repons rezonab"
+  ],
+  "es": [
+   "Usar los cuatro pasos de Pólya —comprender, planificar, ejecutar, revisar— en problemas que nunca has visto",
+   "Elegir una estrategia: un modelo de barras, una tabla, un patrón, trabajar hacia atrás, probar–comprobar–mejorar, un caso más sencillo o una ecuación",
+   "Resolver problemas de antes y después, de reparto, de edades, de ritmos y de conteo con varios pasos",
+   "Justificar una respuesta: distinguir un ejemplo de una demostración, usar un contraejemplo y comprobar que una respuesta es razonable"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A ROUTINE exercise tells you which method to use ('solve 3x + 5 = 20'). A NON-ROUTINE problem does not: you must decide what to do, and it usually takes several steps. Good problem solvers are not faster — they are more organised. The mathematician George Pólya described four steps. (1) UNDERSTAND: read the problem twice, say it in your own words, list what you know and what you must find, with units; ask 'is there information I do not need, or missing information?'. (2) PLAN: choose a strategy — a model (a bar model typed as blocks), a table or an organised list, looking for a pattern, working backwards, guess–check–improve, solving a simpler case first, or writing an equation. (3) CARRY OUT the plan carefully, typing every step so someone else can follow it; if you are stuck after a few minutes, try another strategy instead of guessing. (4) LOOK BACK: does the answer answer the QUESTION that was asked? Is it reasonable (size, sign, units, a whole number of people or buses)? Can you check it another way? Being stuck is normal: it is the moment when you learn the most.",
+   "BAR MODELS turn words into a picture you can type. Use one block for each equal part, for example Ana: [u][u][u]  Ben: [u] means Ana has three times as much as Ben. In a ratio problem, Kenson and Mia share $84 in the ratio 3 : 4 — that is 7 equal units, so 1 unit = 84 ÷ 7 = 12 and Mia gets 4 × 12 = $48. BEFORE-AND-AFTER problems hide one thing that does NOT change, and finding it is the key. (a) If both people spend (or get) the same amount, the DIFFERENCE between them stays the same. (b) If one person gives something to the other, the TOTAL stays the same. (c) Two people's ages always keep the same difference: if a mother is 30 years older than her son now, she is 30 years older every year. Model the 'after' situation with units, put the unchanged amount on it, and find one unit. Then go back to the question. A bar model and an equation are two ways of writing the same thinking: the unit is the unknown x.",
+   "WORKING BACKWARDS fits problems that tell you the END and the steps, and ask for the START. Undo each step in the REVERSE order with the inverse operation: '× 3, then − 7, then ÷ 2 gives 13' is undone by '13 × 2 = 26, + 7 = 33, ÷ 3 = 11'. Check by going forwards again: 11 × 3 = 33, − 7 = 26, ÷ 2 = 13 ✓. GUESS–CHECK–IMPROVE is a real strategy when you keep a typed table: guess, check against every condition, and use how far off you were to make a better guess. On a farm there are 20 heads and 56 legs of chickens and goats: if all 20 were chickens there would be 40 legs; each goat swapped in adds 2 legs; 56 − 40 = 16 extra legs, so 16 ÷ 2 = 8 goats and 12 chickens. Check: 8 × 4 + 12 × 2 = 32 + 24 = 56 ✓. The ancient Egyptians used a smart guess called 'false position': to solve 'a quantity and its quarter make 15', guess 4 (an easy number): 4 + 1 = 5, which is 3 times too small, so the answer is 3 × 4 = 12.",
+   "Many problems hide a PATTERN. Solve SMALLER cases first, put them in a table, find the rule, and test it on a new case before you trust it. Handshakes: if everyone in a group shakes hands with everyone else once, 2 people make 1 handshake, 3 make 3, 4 make 6, 5 make 10 — each person shakes n − 1 hands, but that counts every handshake twice, so the total is n(n − 1) ÷ 2. Adding 1 + 2 + … + 100 by pairing the first and last numbers (1 + 100, 2 + 99, …) gives 50 pairs of 101 = 5,050. Watch for the fence-post trap: a 40 m fence with a post every 5 m has 40 ÷ 5 = 8 gaps but 9 posts. Count SYSTEMATICALLY (in order, so nothing is missed or counted twice). Use LOGICAL REASONING: some problems have no calculation at all but need a chain of 'if… then…' steps, and sometimes the answer is that something is IMPOSSIBLE — and you can prove it. A powerful idea is to look for something that never changes (an invariant), such as whether a number is even or odd.",
+   "A mathematical answer must be JUSTIFIED: explain WHY it is right, not just what it is. Examples can suggest a rule but cannot prove it for all numbers: '1 + 3 = 4 and 5 + 7 = 12, so two odd numbers always add to an even number' is a good guess, not a proof. A proof works for every case, often with algebra: an odd number can be written 2a + 1, so two odd numbers add to (2a + 1) + (2b + 1) = 2(a + b + 1), which is always even ∎. To show a claim is FALSE, one COUNTEREXAMPLE is enough: 'all prime numbers are odd' is false because 2 is prime and even. Always check REASONABLENESS: estimate first (48 × 52 is about 50 × 50 = 2,500, so 2,596 must be wrong — it is 2,496); round in the way the situation needs (230 people in buses of 45 seats need 6 buses, not 5.1); check units and signs. Write the final answer as a sentence that answers the question. Use the math keys for symbols such as ≤, ², √ and π when you type."
+  ],
+  "fr": [
+   "Un exercice ROUTINIER te dit quelle méthode utiliser (« résous 3x + 5 = 20 »). Un problème NON ROUTINIER ne le dit pas : tu dois décider quoi faire, et cela prend en général plusieurs étapes. Les bons résolveurs de problèmes ne sont pas plus rapides — ils sont plus organisés. Le mathématicien George Pólya a décrit quatre étapes. (1) COMPRENDRE : lis le problème deux fois, redis-le avec tes mots, liste ce que tu sais et ce que tu dois trouver, avec les unités ; demande-toi « y a-t-il des informations inutiles ou manquantes ? ». (2) PLANIFIER : choisis une stratégie — un modèle (un modèle en barres tapé avec des blocs), un tableau ou une liste ordonnée, chercher une régularité, raisonner à rebours, essai–vérification–ajustement, résoudre d'abord un cas plus simple, ou écrire une équation. (3) EXÉCUTER le plan avec soin, en tapant chaque étape pour que quelqu'un d'autre puisse la suivre ; si tu es bloqué après quelques minutes, essaie une autre stratégie au lieu de deviner. (4) VÉRIFIER : la réponse répond-elle à la QUESTION posée ? Est-elle vraisemblable (taille, signe, unités, un nombre entier de personnes ou de bus) ? Peux-tu la vérifier d'une autre façon ? Être bloqué est normal : c'est le moment où l'on apprend le plus.",
+   "Les MODÈLES EN BARRES transforment les mots en une image que tu peux taper. Utilise un bloc par partie égale, par exemple Ana : [u][u][u]  Ben : [u] veut dire qu'Ana a trois fois plus que Ben. Dans un problème de partage, Kenson et Mia se partagent 84 $ dans le rapport 3 : 4 — cela fait 7 unités égales, donc 1 unité = 84 ÷ 7 = 12 et Mia reçoit 4 × 12 = 48 $. Les problèmes AVANT-APRÈS cachent une chose qui NE change PAS, et la trouver est la clé. (a) Si les deux personnes dépensent (ou reçoivent) la même somme, la DIFFÉRENCE entre elles reste la même. (b) Si une personne donne quelque chose à l'autre, le TOTAL reste le même. (c) L'écart d'âge entre deux personnes ne change jamais : si une mère a 30 ans de plus que son fils aujourd'hui, elle aura 30 ans de plus chaque année. Modélise la situation « après » avec des unités, place la quantité qui ne change pas, et trouve une unité. Puis reviens à la question. Un modèle en barres et une équation sont deux façons d'écrire le même raisonnement : l'unité est l'inconnue x.",
+   "Le RAISONNEMENT À REBOURS convient aux problèmes qui donnent la FIN et les étapes, et demandent le DÉBUT. Défais chaque étape dans l'ordre INVERSE avec l'opération réciproque : « × 3, puis − 7, puis ÷ 2 donne 13 » se défait par « 13 × 2 = 26, + 7 = 33, ÷ 3 = 11 ». Vérifie en refaisant le chemin dans l'autre sens : 11 × 3 = 33, − 7 = 26, ÷ 2 = 13 ✓. ESSAI–VÉRIFICATION–AJUSTEMENT est une vraie stratégie quand tu tiens un tableau tapé : essaie, vérifie chaque condition, et sers-toi de l'écart pour faire un meilleur essai. Dans une ferme, il y a 20 têtes et 56 pattes de poules et de chèvres : si les 20 étaient des poules, il y aurait 40 pattes ; chaque chèvre qui remplace une poule ajoute 2 pattes ; 56 − 40 = 16 pattes en plus, donc 16 ÷ 2 = 8 chèvres et 12 poules. Vérification : 8 × 4 + 12 × 2 = 32 + 24 = 56 ✓. Les anciens Égyptiens utilisaient un essai astucieux appelé « fausse position » : pour résoudre « une quantité et son quart font 15 », on essaie 4 (un nombre facile) : 4 + 1 = 5, c'est 3 fois trop petit, donc la réponse est 3 × 4 = 12.",
+   "Beaucoup de problèmes cachent une RÉGULARITÉ. Résous d'abord des cas PLUS PETITS, mets-les dans un tableau, trouve la règle et teste-la sur un nouveau cas avant de lui faire confiance. Les poignées de main : si chacun dans un groupe serre la main de tous les autres une fois, 2 personnes font 1 poignée de main, 3 en font 3, 4 en font 6, 5 en font 10 — chaque personne serre n − 1 mains, mais on compte ainsi chaque poignée de main deux fois, donc le total est n(n − 1) ÷ 2. Additionner 1 + 2 + … + 100 en associant le premier et le dernier nombre (1 + 100, 2 + 99, …) donne 50 paires de 101 = 5 050. Attention au piège des piquets : une clôture de 40 m avec un piquet tous les 5 m a 40 ÷ 5 = 8 intervalles mais 9 piquets. Compte de façon SYSTÉMATIQUE (dans l'ordre, pour ne rien oublier ni compter deux fois). Utilise le RAISONNEMENT LOGIQUE : certains problèmes n'ont aucun calcul mais demandent une chaîne de « si… alors… », et parfois la réponse est que c'est IMPOSSIBLE — et tu peux le prouver. Une idée puissante est de chercher ce qui ne change jamais (un invariant), comme le fait qu'un nombre soit pair ou impair.",
+   "Une réponse mathématique doit être JUSTIFIÉE : explique POURQUOI elle est juste, pas seulement ce qu'elle est. Des exemples peuvent suggérer une règle mais ne la prouvent pas pour tous les nombres : « 1 + 3 = 4 et 5 + 7 = 12, donc deux nombres impairs ont toujours une somme paire » est une bonne conjecture, pas une preuve. Une preuve marche dans tous les cas, souvent avec l'algèbre : un nombre impair s'écrit 2a + 1, donc deux nombres impairs ont pour somme (2a + 1) + (2b + 1) = 2(a + b + 1), qui est toujours pair ∎. Pour montrer qu'une affirmation est FAUSSE, un seul CONTRE-EXEMPLE suffit : « tous les nombres premiers sont impairs » est faux, car 2 est premier et pair. Vérifie toujours la VRAISEMBLANCE : estime d'abord (48 × 52 fait environ 50 × 50 = 2 500, donc 2 596 est forcément faux — c'est 2 496) ; arrondis comme la situation l'exige (230 personnes dans des bus de 45 places demandent 6 bus, pas 5,1) ; vérifie les unités et les signes. Écris la réponse finale sous forme de phrase qui répond à la question. Utilise les touches mathématiques pour les symboles comme ≤, ², √ et π quand tu tapes."
+  ],
+  "ht": [
+   "Yon egzèsis ABITYÈL di w ki metòd pou sèvi (« rezoud 3x + 5 = 20 »). Yon pwoblèm KI PA ABITYÈL pa di w sa: se ou ki pou deside sa pou fè, e anjeneral li mande plizyè etap. Moun ki bon nan rezoud pwoblèm pa pi rapid — yo pi òganize. Matematisyen George Pólya te dekri kat etap. (1) KONPRANN: li pwoblèm nan de fwa, di l ak pwòp mo pa w, fè lis sa w konnen ak sa w dwe jwenn, ak inite yo; mande tèt ou « èske gen enfòmasyon mwen pa bezwen, oswa enfòmasyon ki manke? ». (2) PLANIFYE: chwazi yon estrateji — yon modèl (yon modèl ba ou tape ak blòk), yon tablo oswa yon lis ki an lòd, chèche yon modèl ki repete, travay pa bak, eseye–tcheke–amelyore, rezoud yon ka ki pi senp anvan, oswa ekri yon ekwasyon. (3) EGZEKITE plan an ak swen, tape chak etap pou yon lòt moun ka swiv li; si w bloke apre kèk minit, eseye yon lòt estrateji olye w devine. (4) VERIFYE: èske repons lan reponn KESYON yo poze a? Èske li rezonab (gwosè, siy, inite, yon nonb antye moun oswa bis)? Èske w ka verifye l yon lòt jan? Bloke se nòmal: se moman ou aprann plis la.",
+   "MODÈL BA yo fè mo yo tounen yon imaj ou ka tape. Sèvi ak yon blòk pou chak pati egal, pa egzanp Ana: [u][u][u]  Ben: [u] vle di Ana gen twa fwa plis pase Ben. Nan yon pwoblèm pataj, Kenson ak Mia separe 84 $ nan rapò 3 : 4 — sa fè 7 inite egal, kidonk 1 inite = 84 ÷ 7 = 12 e Mia resevwa 4 × 12 = 48 $. Pwoblèm ANVAN-APRE yo kache yon bagay ki PA chanje, e jwenn li se kle a. (a) Si de moun yo depanse (oswa resevwa) menm kantite, DIFERANS ant yo rete menm. (b) Si yon moun bay lòt la yon bagay, TOTAL la rete menm. (c) Diferans laj de moun pa janm chanje: si yon manman gen 30 an plis pase pitit gason l jodi a, l ap gen 30 an plis chak ane. Modelize sitiyasyon « apre » a ak inite, mete kantite ki pa chanje a sou li, epi jwenn yon inite. Answit tounen sou kesyon an. Yon modèl ba ak yon ekwasyon se de fason pou ekri menm rezonman an: inite a se enkoni x la.",
+   "TRAVAY PA BAK bon pou pwoblèm ki ba w FEN an ak etap yo, epi ki mande w KÒMANSMAN an. Defèt chak etap nan lòd ENVÈS la ak operasyon ki opoze a: « × 3, answit − 7, answit ÷ 2 bay 13 » defèt konsa « 13 × 2 = 26, + 7 = 33, ÷ 3 = 11 ». Verifye lè w refè chemen an nan bon sans lan: 11 × 3 = 33, − 7 = 26, ÷ 2 = 13 ✓. ESEYE–TCHEKE–AMELYORE se yon vrè estrateji lè w kenbe yon tablo tape: eseye, tcheke chak kondisyon, e sèvi ak konbyen ou te lwen pou fè yon pi bon esè. Nan yon fèm gen 20 tèt ak 56 pat poul ak kabrit: si tout 20 yo te poul, ta gen 40 pat; chak kabrit ki pran plas yon poul ajoute 2 pat; 56 − 40 = 16 pat anplis, kidonk 16 ÷ 2 = 8 kabrit ak 12 poul. Verifikasyon: 8 × 4 + 12 × 2 = 32 + 24 = 56 ✓. Ansyen Ejipsyen yo te sèvi ak yon esè entelijan yo rele « fo pozisyon »: pou rezoud « yon kantite plis ka li fè 15 », eseye 4 (yon nonb fasil): 4 + 1 = 5, sa 3 fwa twò piti, kidonk repons lan se 3 × 4 = 12.",
+   "Anpil pwoblèm kache yon MODÈL KI REPETE. Rezoud ka ki PI PITI yo anvan, mete yo nan yon tablo, jwenn règ la, epi teste l sou yon nouvo ka anvan w fè l konfyans. Lanmen: si tout moun nan yon gwoup bay tout lòt moun lanmen yon fwa, 2 moun fè 1 lanmen, 3 fè 3, 4 fè 6, 5 fè 10 — chak moun bay n − 1 lanmen, men konsa nou konte chak lanmen de fwa, kidonk total la se n(n − 1) ÷ 2. Adisyone 1 + 2 + … + 100 lè w mete premye ak dènye nonb lan ansanm (1 + 100, 2 + 99, …) bay 50 pè 101 = 5 050. Fè atansyon ak pyèj poto yo: yon kloti 40 m ak yon poto chak 5 m gen 40 ÷ 5 = 8 espas men 9 poto. Konte yon fason SISTEMATIK (an lòd, pou anyen pa bliye ni konte de fwa). Sèvi ak REZONMAN LOJIK: gen pwoblèm ki pa gen okenn kalkil men ki mande yon chèn « si… lè sa a… », e pafwa repons lan se ke bagay la ENPOSIB — e ou ka pwouve l. Yon lide ki gen fòs se chèche sa ki pa janm chanje (yon envaryan), tankou si yon nonb pè oswa enpè.",
+   "Yon repons matematik dwe JISTIFYE: esplike POUKISA li kòrèk, pa sèlman kisa li ye. Egzanp ka fè w panse a yon règ men yo pa pwouve l pou tout nonb: « 1 + 3 = 4 ak 5 + 7 = 12, kidonk de nonb enpè toujou bay yon nonb pè » se yon bon sipozisyon, se pa yon prèv. Yon prèv mache pou tout ka yo, souvan ak aljèb: yon nonb enpè ka ekri 2a + 1, kidonk de nonb enpè bay (2a + 1) + (2b + 1) = 2(a + b + 1), ki toujou pè ∎. Pou montre yon deklarasyon FO, yon sèl KONTRÈGZANP ase: « tout nonb premye enpè » fo paske 2 premye e li pè. Toujou verifye si repons lan REZONAB: estime anvan (48 × 52 se anviwon 50 × 50 = 2 500, kidonk 2 596 dwe fo — se 2 496); awondi jan sitiyasyon an mande (230 moun nan bis 45 plas bezwen 6 bis, pa 5,1); verifye inite ak siy yo. Ekri repons final la tankou yon fraz ki reponn kesyon an. Sèvi ak touch matematik yo pou senbòl tankou ≤, ², √ ak π lè w ap tape."
+  ],
+  "es": [
+   "Un ejercicio RUTINARIO te dice qué método usar («resuelve 3x + 5 = 20»). Un problema NO RUTINARIO no lo dice: tienes que decidir qué hacer, y casi siempre lleva varios pasos. Quienes resuelven bien los problemas no son más rápidos: son más ordenados. El matemático George Pólya describió cuatro pasos. (1) COMPRENDER: lee el problema dos veces, dilo con tus palabras, haz una lista de lo que sabes y de lo que debes hallar, con unidades; pregúntate «¿hay datos que sobran o que faltan?». (2) PLANIFICAR: elige una estrategia — un modelo (un modelo de barras escrito con bloques), una tabla o una lista ordenada, buscar un patrón, trabajar hacia atrás, probar–comprobar–mejorar, resolver primero un caso más sencillo o escribir una ecuación. (3) EJECUTAR el plan con cuidado, escribiendo cada paso para que otra persona pueda seguirlo; si te atascas unos minutos, prueba otra estrategia en lugar de adivinar. (4) REVISAR: ¿responde la respuesta a la PREGUNTA que se hizo? ¿Es razonable (tamaño, signo, unidades, un número entero de personas o de autobuses)? ¿Puedes comprobarla de otra forma? Atascarse es normal: es el momento en que más se aprende.",
+   "Los MODELOS DE BARRAS convierten las palabras en una imagen que puedes escribir. Usa un bloque por cada parte igual, por ejemplo Ana: [u][u][u]  Ben: [u] significa que Ana tiene el triple que Ben. En un problema de reparto, Kenson y Mia se reparten $84 en la razón 3 : 4: son 7 unidades iguales, así que 1 unidad = 84 ÷ 7 = 12 y a Mia le tocan 4 × 12 = $48. Los problemas de ANTES Y DESPUÉS esconden algo que NO cambia, y encontrarlo es la clave. (a) Si las dos personas gastan (o reciben) la misma cantidad, la DIFERENCIA entre ellas sigue igual. (b) Si una persona le da algo a la otra, el TOTAL sigue igual. (c) La diferencia de edad entre dos personas nunca cambia: si una madre tiene 30 años más que su hijo ahora, tendrá 30 años más todos los años. Modela la situación de «después» con unidades, coloca en ella la cantidad que no cambia y halla una unidad. Luego vuelve a la pregunta. Un modelo de barras y una ecuación son dos formas de escribir el mismo razonamiento: la unidad es la incógnita x.",
+   "TRABAJAR HACIA ATRÁS sirve para los problemas que dan el FINAL y los pasos y piden el COMIENZO. Deshaz cada paso en el orden INVERSO con la operación contraria: «× 3, luego − 7, luego ÷ 2 da 13» se deshace con «13 × 2 = 26, + 7 = 33, ÷ 3 = 11». Comprueba yendo otra vez hacia delante: 11 × 3 = 33, − 7 = 26, ÷ 2 = 13 ✓. PROBAR–COMPROBAR–MEJORAR es una estrategia de verdad cuando llevas una tabla escrita: prueba, comprueba cada condición y usa lo lejos que te quedaste para probar mejor. En una granja hay 20 cabezas y 56 patas de gallinas y cabras: si las 20 fueran gallinas habría 40 patas; cada cabra que reemplaza a una gallina añade 2 patas; 56 − 40 = 16 patas de más, así que 16 ÷ 2 = 8 cabras y 12 gallinas. Comprobación: 8 × 4 + 12 × 2 = 32 + 24 = 56 ✓. Los antiguos egipcios usaban un intento ingenioso llamado «falsa posición»: para resolver «una cantidad y su cuarta parte suman 15», prueba con 4 (un número fácil): 4 + 1 = 5, que es 3 veces demasiado pequeño, así que la respuesta es 3 × 4 = 12.",
+   "Muchos problemas esconden un PATRÓN. Resuelve primero casos MÁS PEQUEÑOS, ponlos en una tabla, encuentra la regla y pruébala con un caso nuevo antes de fiarte de ella. Los apretones de manos: si en un grupo cada persona da la mano una vez a todas las demás, 2 personas dan 1 apretón, 3 dan 3, 4 dan 6, 5 dan 10; cada persona da n − 1 apretones, pero así se cuenta cada apretón dos veces, de modo que el total es n(n − 1) ÷ 2. Sumar 1 + 2 + … + 100 emparejando el primer número con el último (1 + 100, 2 + 99, …) da 50 parejas de 101 = 5050. Cuidado con la trampa de los postes: una cerca de 40 m con un poste cada 5 m tiene 40 ÷ 5 = 8 tramos pero 9 postes. Cuenta de forma SISTEMÁTICA (en orden, para no olvidar nada ni contar nada dos veces). Usa el RAZONAMIENTO LÓGICO: algunos problemas no tienen ningún cálculo pero piden una cadena de «si… entonces…», y a veces la respuesta es que algo es IMPOSIBLE, y puedes demostrarlo. Una idea poderosa es buscar algo que nunca cambia (un invariante), como que un número sea par o impar.",
+   "Una respuesta matemática debe estar JUSTIFICADA: explica POR QUÉ es correcta, no solo cuál es. Los ejemplos pueden sugerir una regla, pero no la demuestran para todos los números: «1 + 3 = 4 y 5 + 7 = 12, así que dos números impares siempre suman un número par» es una buena conjetura, no una demostración. Una demostración sirve para todos los casos, a menudo con álgebra: un número impar se escribe 2a + 1, así que dos impares suman (2a + 1) + (2b + 1) = 2(a + b + 1), que siempre es par ∎. Para mostrar que una afirmación es FALSA basta un CONTRAEJEMPLO: «todos los números primos son impares» es falso porque 2 es primo y par. Comprueba siempre que la respuesta sea RAZONABLE: estima primero (48 × 52 es más o menos 50 × 50 = 2500, así que 2596 tiene que estar mal: es 2496); redondea como pide la situación (230 personas en autobuses de 45 plazas necesitan 6 autobuses, no 5.1); comprueba unidades y signos. Escribe la respuesta final como una oración que responda a la pregunta. Usa las teclas matemáticas para símbolos como ≤, ², √ y π cuando escribas."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Ana had $20 more than Ben. Then each of them spent $15. Now Ana has 3 times as much money as Ben. How much money did Ana have at first?",
+    "fr": "Ana avait 20 $ de plus que Ben. Puis chacun a dépensé 15 $. Maintenant Ana a 3 fois plus d'argent que Ben. Combien d'argent Ana avait-elle au départ ?",
+    "ht": "Ana te gen 20 $ plis pase Ben. Answit chak moun depanse 15 $. Kounye a Ana gen 3 fwa plis lajan pase Ben. Konbyen lajan Ana te genyen okòmansman?",
+    "es": "Ana tenía $20 más que Ben. Después cada uno gastó $15. Ahora Ana tiene el triple de dinero que Ben. ¿Cuánto dinero tenía Ana al principio?"
+   },
+   "steps": {
+    "en": [
+     "Understand: we know the first difference ($20), what each spent ($15) and the ratio AFTER (3 : 1). We want Ana's money BEFORE.",
+     "What does not change? Both spent the same amount, so the difference is still $20 after spending.",
+     "Model the 'after': Ben: [u]  Ana: [u][u][u]. Ana has 2 more units than Ben, and that difference is $20, so 2 units = 20 and 1 unit = 10. After spending, Ben has $10 and Ana $30.",
+     "Back to the question: Ana had 30 + 15 = $45 at first (and Ben 10 + 15 = $25). Look back: 45 − 25 = 20 ✓; after spending 30 = 3 × 10 ✓. Answer: Ana had $45 at first."
+    ],
+    "fr": [
+     "Comprendre : on connaît l'écart de départ (20 $), ce que chacun a dépensé (15 $) et le rapport APRÈS (3 : 1). On cherche l'argent d'Ana AVANT.",
+     "Qu'est-ce qui ne change pas ? Les deux ont dépensé la même somme, donc l'écart est toujours de 20 $ après.",
+     "Modélise l'« après » : Ben : [u]  Ana : [u][u][u]. Ana a 2 unités de plus que Ben, et cet écart vaut 20 $, donc 2 unités = 20 et 1 unité = 10. Après les dépenses, Ben a 10 $ et Ana 30 $.",
+     "Retour à la question : Ana avait 30 + 15 = 45 $ au départ (et Ben 10 + 15 = 25 $). Vérification : 45 − 25 = 20 ✓ ; après les dépenses, 30 = 3 × 10 ✓. Réponse : Ana avait 45 $ au départ."
+    ],
+    "ht": [
+     "Konprann: nou konnen premye diferans lan (20 $), sa chak moun depanse (15 $) ak rapò APRE a (3 : 1). Nou vle jwenn lajan Ana ANVAN.",
+     "Kisa ki pa chanje? Toude depanse menm kantite, kidonk diferans lan toujou 20 $ apre yo fin depanse.",
+     "Modelize « apre » a: Ben: [u]  Ana: [u][u][u]. Ana gen 2 inite plis pase Ben, e diferans sa a se 20 $, kidonk 2 inite = 20 e 1 inite = 10. Apre depans yo, Ben gen 10 $ e Ana 30 $.",
+     "Tounen sou kesyon an: Ana te gen 30 + 15 = 45 $ okòmansman (e Ben 10 + 15 = 25 $). Verifye: 45 − 25 = 20 ✓; apre depans yo 30 = 3 × 10 ✓. Repons: Ana te gen 45 $ okòmansman."
+    ],
+    "es": [
+     "Comprender: sabemos la diferencia inicial ($20), lo que gastó cada uno ($15) y la razón DESPUÉS (3 : 1). Buscamos el dinero de Ana ANTES.",
+     "¿Qué no cambia? Los dos gastaron lo mismo, así que la diferencia sigue siendo $20 después de gastar.",
+     "Modela el «después»: Ben: [u]  Ana: [u][u][u]. Ana tiene 2 unidades más que Ben y esa diferencia es $20, así que 2 unidades = 20 y 1 unidad = 10. Después de gastar, Ben tiene $10 y Ana $30.",
+     "Vuelve a la pregunta: Ana tenía 30 + 15 = $45 al principio (y Ben 10 + 15 = $25). Revisa: 45 − 25 = 20 ✓; después de gastar, 30 = 3 × 10 ✓. Respuesta: Ana tenía $45 al principio."
+    ]
+   },
+   "answer": {
+    "en": "$45",
+    "fr": "45 $",
+    "ht": "45 $",
+    "es": "$45"
+   }
+  },
+  {
+   "q": {
+    "en": "Is the sum of any three consecutive whole numbers always a multiple of 3? Test some examples, then prove it. Then decide whether the sum of four consecutive whole numbers is always a multiple of 4.",
+    "fr": "La somme de trois nombres entiers consécutifs est-elle toujours un multiple de 3 ? Teste quelques exemples, puis prouve-le. Décide ensuite si la somme de quatre nombres entiers consécutifs est toujours un multiple de 4.",
+    "ht": "Èske sòm nenpòt twa nonb antye youn apre lòt toujou yon miltip 3? Teste kèk egzanp, answit pwouve l. Apre sa, deside si sòm kat nonb antye youn apre lòt toujou yon miltip 4.",
+    "es": "¿La suma de tres números enteros consecutivos es siempre múltiplo de 3? Prueba algunos ejemplos y luego demuéstralo. Después decide si la suma de cuatro números enteros consecutivos es siempre múltiplo de 4."
+   },
+   "steps": {
+    "en": [
+     "Examples: 4 + 5 + 6 = 15 = 3 × 5; 10 + 11 + 12 = 33 = 3 × 11; 99 + 100 + 101 = 300 = 3 × 100. It works each time, and the sum seems to be 3 times the middle number — but examples are not a proof.",
+     "Proof: call the first number n. The next two are n + 1 and n + 2. Sum = n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1). That is 3 times a whole number, so it is ALWAYS a multiple of 3 — and n + 1 is the middle number, which explains the pattern ∎.",
+     "Four consecutive numbers: try 1 + 2 + 3 + 4 = 10. 10 is not a multiple of 4.",
+     "One counterexample is enough: the claim 'four consecutive numbers always add to a multiple of 4' is FALSE. (Algebra shows why: n + (n + 1) + (n + 2) + (n + 3) = 4n + 6, which is 2 more than a multiple of 4.)"
+    ],
+    "fr": [
+     "Exemples : 4 + 5 + 6 = 15 = 3 × 5 ; 10 + 11 + 12 = 33 = 3 × 11 ; 99 + 100 + 101 = 300 = 3 × 100. Ça marche à chaque fois, et la somme semble valoir 3 fois le nombre du milieu — mais des exemples ne sont pas une preuve.",
+     "Preuve : appelle n le premier nombre. Les deux suivants sont n + 1 et n + 2. Somme = n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1). C'est 3 fois un nombre entier, donc c'est TOUJOURS un multiple de 3 — et n + 1 est le nombre du milieu, ce qui explique la régularité ∎.",
+     "Quatre nombres consécutifs : essaie 1 + 2 + 3 + 4 = 10. 10 n'est pas un multiple de 4.",
+     "Un seul contre-exemple suffit : l'affirmation « quatre nombres consécutifs ont toujours une somme multiple de 4 » est FAUSSE. (L'algèbre montre pourquoi : n + (n + 1) + (n + 2) + (n + 3) = 4n + 6, c'est-à-dire 2 de plus qu'un multiple de 4.)"
+    ],
+    "ht": [
+     "Egzanp: 4 + 5 + 6 = 15 = 3 × 5; 10 + 11 + 12 = 33 = 3 × 11; 99 + 100 + 101 = 300 = 3 × 100. Li mache chak fwa, e sòm nan sanble 3 fwa nonb ki nan mitan an — men egzanp se pa yon prèv.",
+     "Prèv: rele premye nonb lan n. De lòt yo se n + 1 ak n + 2. Sòm = n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1). Sa se 3 fwa yon nonb antye, kidonk se TOUJOU yon miltip 3 — e n + 1 se nonb ki nan mitan an, sa ki esplike modèl la ∎.",
+     "Kat nonb youn apre lòt: eseye 1 + 2 + 3 + 4 = 10. 10 pa yon miltip 4.",
+     "Yon sèl kontrègzanp ase: deklarasyon « kat nonb youn apre lòt toujou bay yon miltip 4 » FO. (Aljèb montre poukisa: n + (n + 1) + (n + 2) + (n + 3) = 4n + 6, sa vle di 2 plis pase yon miltip 4.)"
+    ],
+    "es": [
+     "Ejemplos: 4 + 5 + 6 = 15 = 3 × 5; 10 + 11 + 12 = 33 = 3 × 11; 99 + 100 + 101 = 300 = 3 × 100. Funciona siempre, y la suma parece ser 3 veces el número del medio, pero los ejemplos no son una demostración.",
+     "Demostración: llama n al primer número. Los dos siguientes son n + 1 y n + 2. Suma = n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1). Es 3 veces un número entero, así que es SIEMPRE múltiplo de 3, y n + 1 es el número del medio, lo que explica el patrón ∎.",
+     "Cuatro números consecutivos: prueba 1 + 2 + 3 + 4 = 10. 10 no es múltiplo de 4.",
+     "Basta un contraejemplo: la afirmación «cuatro números consecutivos siempre suman un múltiplo de 4» es FALSA. (El álgebra muestra por qué: n + (n + 1) + (n + 2) + (n + 3) = 4n + 6, que es 2 más que un múltiplo de 4.)"
+    ]
+   },
+   "answer": {
+    "en": "Three: always, because the sum is 3(n + 1). Four: no — 1 + 2 + 3 + 4 = 10 is a counterexample.",
+    "fr": "Trois : toujours, car la somme vaut 3(n + 1). Quatre : non — 1 + 2 + 3 + 4 = 10 est un contre-exemple.",
+    "ht": "Twa: toujou, paske sòm nan se 3(n + 1). Kat: non — 1 + 2 + 3 + 4 = 10 se yon kontrègzanp.",
+    "es": "Tres: siempre, porque la suma es 3(n + 1). Cuatro: no; 1 + 2 + 3 + 4 = 10 es un contraejemplo."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Understand, plan, carry out, look back: Pólya's four steps",
+    "fr": "Comprendre, planifier, exécuter, vérifier : les quatre étapes de Pólya",
+    "ht": "Konprann, planifye, egzekite, verifye: kat etap Pólya yo",
+    "es": "Comprender, planificar, ejecutar, revisar: los cuatro pasos de Pólya"
+   },
+   "world": {
+    "en": "George Pólya, a Hungarian mathematician who taught at Stanford University in California, published How to Solve It in 1945. The small book set out his four steps and dozens of questions to ask yourself ('Have you seen a related problem before?', 'Can you solve a part of the problem?'). It has been translated into many languages and sold over a million copies, and teachers around the world still use its four steps.",
+    "fr": "George Pólya, un mathématicien hongrois qui enseignait à l'université Stanford en Californie, a publié en 1945 How to Solve It (traduit en français sous le titre Comment poser et résoudre un problème). Ce petit livre présentait ses quatre étapes et des dizaines de questions à se poser (« As-tu déjà vu un problème semblable ? », « Peux-tu résoudre une partie du problème ? »). Il a été traduit dans de nombreuses langues et vendu à plus d'un million d'exemplaires, et des enseignants du monde entier utilisent encore ses quatre étapes.",
+    "ht": "George Pólya, yon matematisyen Ongwa ki te anseye nan inivèsite Stanford nan Kalifòni, te pibliye How to Solve It (Kijan pou rezoud li) an 1945. Ti liv sa a te prezante kat etap li yo ak plizyè douzèn kesyon pou poze tèt ou (« Èske w deja wè yon pwoblèm ki sanble? », « Èske w ka rezoud yon pati nan pwoblèm nan? »). Yo tradui l nan anpil lang, yo vann plis pase yon milyon kopi, e pwofesè toupatou sou latè toujou sèvi ak kat etap li yo.",
+    "es": "George Pólya, un matemático húngaro que enseñaba en la Universidad de Stanford, en California, publicó en 1945 How to Solve It (en español, Cómo plantear y resolver problemas). Ese librito presentaba sus cuatro pasos y decenas de preguntas para hacerse a uno mismo («¿Has visto antes un problema parecido?», «¿Puedes resolver una parte del problema?»). Se ha traducido a muchos idiomas y ha vendido más de un millón de ejemplares, y docentes de todo el mundo siguen usando sus cuatro pasos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Bar models and before-and-after problems: find what does not change",
+    "fr": "Modèles en barres et problèmes avant-après : trouver ce qui ne change pas",
+    "ht": "Modèl ba ak pwoblèm anvan-apre: jwenn sa ki pa chanje",
+    "es": "Modelos de barras y problemas de antes y después: encontrar lo que no cambia"
+   },
+   "world": {
+    "en": "The 'model method' — solving word problems with bars of equal units — was developed in Singapore in the early 1980s by a team at the Ministry of Education's Curriculum Development Institute, and it became part of every primary school there. In the international TIMSS study of 1995, Singapore's students came first in mathematics, and schools in many other countries, including the United States, later adopted 'Singapore Math' textbooks. The idea is simple: a picture of the units turns a hard sentence into an easy calculation, and later the unit becomes the x of algebra.",
+    "fr": "La « méthode des modèles » — résoudre les problèmes avec des barres d'unités égales — a été mise au point à Singapour au début des années 1980 par une équipe de l'institut des programmes du ministère de l'Éducation, et elle est entrée dans toutes les écoles primaires du pays. Dans l'étude internationale TIMSS de 1995, les élèves de Singapour sont arrivés premiers en mathématiques, et des écoles de beaucoup d'autres pays, dont les États-Unis, ont ensuite adopté les manuels « Singapore Math ». L'idée est simple : une image des unités transforme une phrase difficile en un calcul facile, et plus tard l'unité devient le x de l'algèbre.",
+    "ht": "« Metòd modèl la » — rezoud pwoblèm ak ba ki fèt ak inite egal — te devlope nan Singapou nan kòmansman ane 1980 yo pa yon ekip nan enstiti pwogram Ministè Edikasyon an, e li te antre nan tout lekòl primè peyi a. Nan etid entènasyonal TIMSS 1995 la, elèv Singapou yo te premye nan matematik, e lekòl nan anpil lòt peyi, tankou Etazini, te answit pran liv « Singapore Math » yo. Lide a senp: yon imaj inite yo fè yon fraz difisil tounen yon kalkil fasil, e pita inite a vin tounen x aljèb la.",
+    "es": "El «método del modelo» —resolver problemas con barras de unidades iguales— se desarrolló en Singapur a principios de la década de 1980 por un equipo del instituto de currículo del Ministerio de Educación, y entró en todas las escuelas primarias del país. En el estudio internacional TIMSS de 1995, los alumnos de Singapur quedaron primeros en matemáticas, y escuelas de muchos otros países, entre ellos Estados Unidos, adoptaron después los libros de «Singapore Math». La idea es sencilla: un dibujo de las unidades convierte una frase difícil en un cálculo fácil, y más tarde la unidad se convierte en la x del álgebra."
+   }
+  },
+  {
+   "focus": {
+    "en": "Working backwards and guess, check and improve",
+    "fr": "Raisonner à rebours et essai, vérification, ajustement",
+    "ht": "Travay pa bak ak eseye, tcheke, amelyore",
+    "es": "Trabajar hacia atrás y probar, comprobar y mejorar"
+   },
+   "world": {
+    "en": "The Rhind Mathematical Papyrus, copied by an Egyptian scribe named Ahmes around 1550 BCE from an older text, holds 84 problems and is kept in the British Museum in London. Problem 24 asks for 'a quantity which, with its seventh added, makes 19'. The scribe used false position: guess 7, because 7 + 1 = 8 is easy, then scale the guess by 19 ÷ 8. More than 3,500 years ago, people already knew that a wrong guess, used cleverly, can lead to the right answer.",
+    "fr": "Le papyrus mathématique Rhind, copié vers 1550 avant notre ère par un scribe égyptien nommé Ahmès à partir d'un texte plus ancien, contient 84 problèmes et se trouve au British Museum à Londres. Le problème 24 cherche « une quantité qui, avec son septième ajouté, fait 19 ». Le scribe a utilisé la fausse position : essayer 7, car 7 + 1 = 8 est facile, puis multiplier l'essai par 19 ÷ 8. Il y a plus de 3 500 ans, on savait déjà qu'un essai faux, bien utilisé, peut mener à la bonne réponse.",
+    "ht": "Papiris matematik Rhind lan, yon grefye Ejipsyen yo rele Ahmès te kopye anviwon 1550 anvan epòk nou an sou yon tèks ki pi ansyen, gen 84 pwoblèm e yo kenbe l nan British Museum nan Lond. Pwoblèm 24 la chèche « yon kantite ki, lè w ajoute setyèm li, fè 19 ». Grefye a te sèvi ak fo pozisyon: eseye 7, paske 7 + 1 = 8 fasil, answit miltipliye esè a pa 19 ÷ 8. Gen plis pase 3 500 an, moun te deja konnen yon esè ki fo, si w sèvi ak li byen, ka mennen w sou bon repons lan.",
+    "es": "El papiro matemático Rhind, copiado hacia el año 1550 antes de nuestra era por un escriba egipcio llamado Ahmes a partir de un texto más antiguo, contiene 84 problemas y se guarda en el Museo Británico de Londres. El problema 24 busca «una cantidad que, sumándole su séptima parte, da 19». El escriba usó la falsa posición: probar con 7, porque 7 + 1 = 8 es fácil, y luego multiplicar el intento por 19 ÷ 8. Hace más de 3500 años ya se sabía que un intento equivocado, bien usado, puede llevar a la respuesta correcta."
+   }
+  },
+  {
+   "focus": {
+    "en": "Patterns, systematic counting and logical reasoning",
+    "fr": "Régularités, dénombrement systématique et raisonnement logique",
+    "ht": "Modèl ki repete, konte sistematik ak rezonman lojik",
+    "es": "Patrones, conteo sistemático y razonamiento lógico"
+   },
+   "world": {
+    "en": "The city of Königsberg (today Kaliningrad, in Russia) had seven bridges joining two river banks and two islands. People asked whether you could take a walk that crosses every bridge exactly once. In 1736 Leonhard Euler proved that it is impossible: each time a walk passes through a piece of land it uses two bridges, so every piece of land except the start and the end needs an even number of bridges — and in Königsberg all four had an odd number. His proof, with no measuring at all, is counted as the beginning of graph theory, the mathematics behind maps, networks and route-finding apps.",
+    "fr": "La ville de Königsberg (aujourd'hui Kaliningrad, en Russie) avait sept ponts reliant deux rives et deux îles. On se demandait si l'on pouvait faire une promenade qui traverse chaque pont exactement une fois. En 1736, Leonhard Euler a prouvé que c'est impossible : chaque fois qu'une promenade passe par un morceau de terre, elle utilise deux ponts, donc chaque morceau de terre sauf le départ et l'arrivée doit avoir un nombre pair de ponts — et à Königsberg, les quatre en avaient un nombre impair. Sa preuve, sans aucune mesure, est considérée comme le début de la théorie des graphes, les mathématiques des cartes, des réseaux et des applications d'itinéraires.",
+    "ht": "Vil Königsberg (jodi a Kaliningrad, nan Larisi) te gen sèt pon ki te makonnen de bò rivyè ak de zile. Moun t ap mande si yo ka fè yon pwomnad ki travèse chak pon egzakteman yon fwa. An 1736 Leonhard Euler te pwouve sa enposib: chak fwa yon pwomnad pase nan yon moso tè, li sèvi ak de pon, kidonk chak moso tè, apa kote w kòmanse ak kote w fini, bezwen yon kantite pon ki pè — e nan Königsberg tout kat yo te gen yon kantite ki enpè. Prèv li a, san okenn mezi, konsidere kòm kòmansman teyori graf, matematik ki dèyè kat, rezo ak aplikasyon pou chèche wout.",
+    "es": "La ciudad de Königsberg (hoy Kaliningrado, en Rusia) tenía siete puentes que unían dos orillas y dos islas. La gente se preguntaba si se podía dar un paseo que cruzara cada puente exactamente una vez. En 1736 Leonhard Euler demostró que es imposible: cada vez que un paseo pasa por un trozo de tierra usa dos puentes, así que cada trozo de tierra, salvo el comienzo y el final, necesita un número par de puentes, y en Königsberg los cuatro tenían un número impar. Su demostración, sin medir nada, se considera el comienzo de la teoría de grafos, las matemáticas de los mapas, las redes y las aplicaciones para buscar rutas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Justify: proof, counterexamples and checking that an answer is reasonable",
+    "fr": "Justifier : preuve, contre-exemples et vérification de la vraisemblance",
+    "ht": "Jistifye: prèv, kontrègzanp ak verifye si yon repons rezonab",
+    "es": "Justificar: demostración, contraejemplos y comprobar que una respuesta es razonable"
+   },
+   "world": {
+    "en": "Around 1637 the French lawyer and mathematician Pierre de Fermat wrote in the margin of a book that xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers when n is bigger than 2, and that he had a proof the margin was too small to hold. Mathematicians checked huge numbers of cases for more than 350 years — but checking cases is not a proof. In 1993 the English mathematician Andrew Wiles announced a proof; a gap was found, and with his former student Richard Taylor he repaired it, and the proof was published in 1995.",
+    "fr": "Vers 1637, le juriste et mathématicien français Pierre de Fermat a écrit dans la marge d'un livre que xⁿ + yⁿ = zⁿ n'a pas de solution en nombres entiers positifs quand n est plus grand que 2, et qu'il en avait une preuve que la marge était trop étroite pour contenir. Pendant plus de 350 ans, des mathématiciens ont vérifié d'énormes quantités de cas — mais vérifier des cas n'est pas une preuve. En 1993, le mathématicien anglais Andrew Wiles a annoncé une preuve ; on y a trouvé une lacune, qu'il a réparée avec son ancien étudiant Richard Taylor, et la preuve a été publiée en 1995.",
+    "ht": "Anviwon 1637, jiris ak matematisyen Franse Pierre de Fermat te ekri nan maj yon liv ke xⁿ + yⁿ = zⁿ pa gen solisyon an nonb antye pozitif lè n pi gran pase 2, e ke li te gen yon prèv maj la te twò piti pou kenbe. Pandan plis pase 350 an, matematisyen te verifye yon gwo kantite ka — men verifye ka se pa yon prèv. An 1993 matematisyen Angle Andrew Wiles te anonse yon prèv; yo te jwenn yon twou ladan l, li repare l ak ansyen etidyan li Richard Taylor, e yo te pibliye prèv la an 1995.",
+    "es": "Hacia 1637, el abogado y matemático francés Pierre de Fermat escribió en el margen de un libro que xⁿ + yⁿ = zⁿ no tiene soluciones en números enteros positivos cuando n es mayor que 2, y que tenía una demostración que no cabía en el margen. Durante más de 350 años los matemáticos comprobaron cantidades enormes de casos, pero comprobar casos no es una demostración. En 1993 el matemático inglés Andrew Wiles anunció una demostración; se encontró un hueco que él reparó con su antiguo alumno Richard Taylor, y la demostración se publicó en 1995."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Kenson and Mia share $84 in the ratio 3 : 4. How many dollars does Mia get?",
+    "fr": "Kenson et Mia se partagent 84 $ dans le rapport 3 : 4. Combien de dollars Mia reçoit-elle ?",
+    "ht": "Kenson ak Mia separe 84 $ nan rapò 3 : 4. Konbyen dola Mia resevwa?",
+    "es": "Kenson y Mia se reparten $84 en la razón 3 : 4. ¿Cuántos dólares recibe Mia?"
+   },
+   "a": "48",
+   "calc": "84/(3+4)*4",
+   "why": {
+    "en": "3 + 4 = 7 units = $84, so 1 unit = $12 and Mia gets 4 × 12 = $48 (Kenson 36; 36 + 48 = 84 ✓).",
+    "fr": "3 + 4 = 7 unités = 84 $, donc 1 unité = 12 $ et Mia reçoit 4 × 12 = 48 $ (Kenson 36 ; 36 + 48 = 84 ✓).",
+    "ht": "3 + 4 = 7 inite = 84 $, kidonk 1 inite = 12 $ e Mia resevwa 4 × 12 = 48 $ (Kenson 36; 36 + 48 = 84 ✓).",
+    "es": "3 + 4 = 7 unidades = $84, así que 1 unidad = $12 y Mia recibe 4 × 12 = $48 (Kenson 36; 36 + 48 = 84 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Jean had 3 times as many marbles as Luc. Jean gave Luc 12 marbles, and now Jean has twice as many as Luc. How many marbles did Luc have at first?",
+    "fr": "Jean avait 3 fois plus de billes que Luc. Jean a donné 12 billes à Luc, et maintenant Jean en a deux fois plus que Luc. Combien de billes Luc avait-il au départ ?",
+    "ht": "Jean te gen 3 fwa plis mab pase Luc. Jean bay Luc 12 mab, e kounye a Jean gen de fwa plis pase Luc. Konbyen mab Luc te genyen okòmansman?",
+    "es": "Jean tenía el triple de canicas que Luc. Jean le dio 12 canicas a Luc y ahora Jean tiene el doble que Luc. ¿Cuántas canicas tenía Luc al principio?"
+   },
+   "a": "36",
+   "calc": "12+2*12",
+   "why": {
+    "en": "The total does not change. Before: Luc [u], Jean [u][u][u] — 4 units. With L for Luc: 3L − 12 = 2(L + 12), so 3L − 12 = 2L + 24 and L = 36. Check: 108 − 12 = 96 and 36 + 12 = 48; 96 = 2 × 48 ✓.",
+    "fr": "Le total ne change pas. Avant : Luc [u], Jean [u][u][u]. Avec L pour Luc : 3L − 12 = 2(L + 12), donc 3L − 12 = 2L + 24 et L = 36. Vérification : 108 − 12 = 96 et 36 + 12 = 48 ; 96 = 2 × 48 ✓.",
+    "ht": "Total la pa chanje. Anvan: Luc [u], Jean [u][u][u]. Avèk L pou Luc: 3L − 12 = 2(L + 12), kidonk 3L − 12 = 2L + 24 e L = 36. Verifye: 108 − 12 = 96 ak 36 + 12 = 48; 96 = 2 × 48 ✓.",
+    "es": "El total no cambia. Antes: Luc [u], Jean [u][u][u]. Con L para Luc: 3L − 12 = 2(L + 12), así que 3L − 12 = 2L + 24 y L = 36. Comprobación: 108 − 12 = 96 y 36 + 12 = 48; 96 = 2 × 48 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "I think of a number. I multiply it by 3, subtract 7, then halve the result, and I get 13. What was my number?",
+    "fr": "Je pense à un nombre. Je le multiplie par 3, je retranche 7, puis je divise le résultat par 2, et j'obtiens 13. Quel était mon nombre ?",
+    "ht": "Mwen panse a yon nonb. Mwen miltipliye l pa 3, mwen retire 7, answit mwen divize rezilta a pa 2, e mwen jwenn 13. Ki nonb mwen te panse a?",
+    "es": "Pienso un número. Lo multiplico por 3, le resto 7 y luego divido el resultado entre 2, y obtengo 13. ¿Qué número pensé?"
+   },
+   "a": "11",
+   "calc": "(13*2+7)/3",
+   "why": {
+    "en": "Work backwards with inverse operations in reverse order: 13 × 2 = 26, 26 + 7 = 33, 33 ÷ 3 = 11. Check: 11 × 3 − 7 = 26, ÷ 2 = 13 ✓.",
+    "fr": "Raisonne à rebours avec les opérations réciproques dans l'ordre inverse : 13 × 2 = 26, 26 + 7 = 33, 33 ÷ 3 = 11. Vérification : 11 × 3 − 7 = 26, ÷ 2 = 13 ✓.",
+    "ht": "Travay pa bak ak operasyon opoze yo nan lòd envès la: 13 × 2 = 26, 26 + 7 = 33, 33 ÷ 3 = 11. Verifye: 11 × 3 − 7 = 26, ÷ 2 = 13 ✓.",
+    "es": "Trabaja hacia atrás con las operaciones contrarias en orden inverso: 13 × 2 = 26, 26 + 7 = 33, 33 ÷ 3 = 11. Comprobación: 11 × 3 − 7 = 26, ÷ 2 = 13 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Rose spent half of her money on a book, then $6 on lunch, and had $14 left. How many dollars did she have at the start?",
+    "fr": "Rose a dépensé la moitié de son argent pour un livre, puis 6 $ pour le déjeuner, et il lui reste 14 $. Combien de dollars avait-elle au début ?",
+    "ht": "Rose depanse mwatye lajan l nan yon liv, answit 6 $ pou manje midi, e li rete 14 $. Konbyen dola li te genyen okòmansman?",
+    "es": "Rose gastó la mitad de su dinero en un libro, luego $6 en el almuerzo, y le quedaron $14. ¿Cuántos dólares tenía al principio?"
+   },
+   "a": "40",
+   "calc": "(14+6)*2",
+   "why": {
+    "en": "Backwards: before lunch she had 14 + 6 = $20; that was the half left after the book, so she started with 20 × 2 = $40. Check: 40 ÷ 2 = 20, 20 − 6 = 14 ✓.",
+    "fr": "À rebours : avant le déjeuner, elle avait 14 + 6 = 20 $ ; c'était la moitié restée après le livre, donc elle avait 20 × 2 = 40 $ au départ. Vérification : 40 ÷ 2 = 20, 20 − 6 = 14 ✓.",
+    "ht": "Pa bak: anvan manje midi li te gen 14 + 6 = 20 $; se te mwatye ki te rete apre liv la, kidonk li te kòmanse ak 20 × 2 = 40 $. Verifye: 40 ÷ 2 = 20, 20 − 6 = 14 ✓.",
+    "es": "Hacia atrás: antes del almuerzo tenía 14 + 6 = $20; era la mitad que le quedó después del libro, así que empezó con 20 × 2 = $40. Comprobación: 40 ÷ 2 = 20, 20 − 6 = 14 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "10 people meet and each person shakes hands once with every other person. How many handshakes are there?",
+    "fr": "10 personnes se rencontrent et chacune serre une fois la main de chacune des autres. Combien y a-t-il de poignées de main ?",
+    "ht": "10 moun rankontre e chak moun bay chak lòt moun lanmen yon fwa. Konbyen lanmen ki genyen?",
+    "es": "Se reúnen 10 personas y cada una da la mano una vez a cada una de las demás. ¿Cuántos apretones de manos hay?"
+   },
+   "a": "45",
+   "calc": "10*9/2",
+   "why": {
+    "en": "Each of the 10 shakes 9 hands, but 10 × 9 = 90 counts every handshake twice, so 90 ÷ 2 = 45 (the rule n(n − 1) ÷ 2).",
+    "fr": "Chacune des 10 serre 9 mains, mais 10 × 9 = 90 compte chaque poignée de main deux fois, donc 90 ÷ 2 = 45 (la règle n(n − 1) ÷ 2).",
+    "ht": "Chak nan 10 moun yo bay 9 lanmen, men 10 × 9 = 90 konte chak lanmen de fwa, kidonk 90 ÷ 2 = 45 (règ n(n − 1) ÷ 2).",
+    "es": "Cada una de las 10 da 9 apretones, pero 10 × 9 = 90 cuenta cada apretón dos veces, así que 90 ÷ 2 = 45 (la regla n(n − 1) ÷ 2)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find 1 + 2 + 3 + … + 50 by pairing the numbers.",
+    "fr": "Calcule 1 + 2 + 3 + … + 50 en associant les nombres par paires.",
+    "ht": "Kalkile 1 + 2 + 3 + … + 50 lè w mete nonb yo de pa de.",
+    "es": "Calcula 1 + 2 + 3 + … + 50 emparejando los números."
+   },
+   "a": "1275",
+   "calc": "50*51/2",
+   "why": {
+    "en": "Pair 1 + 50, 2 + 49, … : each pair makes 51 and there are 25 pairs, so 25 × 51 = 1,275.",
+    "fr": "Associe 1 + 50, 2 + 49, … : chaque paire fait 51 et il y a 25 paires, donc 25 × 51 = 1 275.",
+    "ht": "Mete 1 + 50, 2 + 49, … ansanm: chak pè fè 51 e gen 25 pè, kidonk 25 × 51 = 1 275.",
+    "es": "Empareja 1 + 50, 2 + 49, …: cada pareja suma 51 y hay 25 parejas, así que 25 × 51 = 1275."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Squares are made in a row from matchsticks: 1 square uses 4, 2 squares use 7, 3 squares use 10. How many matchsticks do 20 squares in a row use?",
+    "fr": "On fait une rangée de carrés avec des allumettes : 1 carré en utilise 4, 2 carrés 7, 3 carrés 10. Combien d'allumettes faut-il pour 20 carrés en rangée ?",
+    "ht": "Yo fè yon ranje kare ak bwa alimèt: 1 kare sèvi ak 4, 2 kare ak 7, 3 kare ak 10. Konbyen bwa alimèt 20 kare youn bò lòt bezwen?",
+    "es": "Se forma una fila de cuadrados con cerillas: 1 cuadrado usa 4, 2 cuadrados usan 7, 3 cuadrados usan 10. ¿Cuántas cerillas usan 20 cuadrados en fila?"
+   },
+   "a": "61",
+   "calc": "3*20+1",
+   "why": {
+    "en": "Each new square adds 3 matchsticks to a first stick: 3n + 1. For n = 20: 3 × 20 + 1 = 61. Test the rule: n = 3 gives 10 ✓.",
+    "fr": "Chaque nouveau carré ajoute 3 allumettes à une première allumette : 3n + 1. Pour n = 20 : 3 × 20 + 1 = 61. Teste la règle : n = 3 donne 10 ✓.",
+    "ht": "Chak nouvo kare ajoute 3 bwa alimèt sou yon premye bwa: 3n + 1. Pou n = 20: 3 × 20 + 1 = 61. Teste règ la: n = 3 bay 10 ✓.",
+    "es": "Cada cuadrado nuevo añade 3 cerillas a una primera cerilla: 3n + 1. Para n = 20: 3 × 20 + 1 = 61. Prueba la regla: n = 3 da 10 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A farm has chickens and goats: 20 heads and 56 legs in all. How many goats are there?",
+    "fr": "Une ferme a des poules et des chèvres : 20 têtes et 56 pattes en tout. Combien y a-t-il de chèvres ?",
+    "ht": "Yon fèm gen poul ak kabrit: 20 tèt ak 56 pat an tout. Konbyen kabrit ki genyen?",
+    "es": "Una granja tiene gallinas y cabras: 20 cabezas y 56 patas en total. ¿Cuántas cabras hay?"
+   },
+   "a": "8",
+   "calc": "(56-2*20)/2",
+   "why": {
+    "en": "If all 20 were chickens: 40 legs. 56 − 40 = 16 extra legs, and each goat adds 2, so 16 ÷ 2 = 8 goats (and 12 chickens: 32 + 24 = 56 ✓).",
+    "fr": "Si les 20 étaient des poules : 40 pattes. 56 − 40 = 16 pattes en plus, et chaque chèvre en ajoute 2, donc 16 ÷ 2 = 8 chèvres (et 12 poules : 32 + 24 = 56 ✓).",
+    "ht": "Si tout 20 yo te poul: 40 pat. 56 − 40 = 16 pat anplis, e chak kabrit ajoute 2, kidonk 16 ÷ 2 = 8 kabrit (ak 12 poul: 32 + 24 = 56 ✓).",
+    "es": "Si las 20 fueran gallinas: 40 patas. 56 − 40 = 16 patas de más, y cada cabra añade 2, así que 16 ÷ 2 = 8 cabras (y 12 gallinas: 32 + 24 = 56 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An Egyptian-style problem: a quantity and its quarter added together make 15. What is the quantity? (Try false position: guess 4.)",
+    "fr": "Un problème à l'égyptienne : une quantité et son quart, ajoutés, font 15. Quelle est la quantité ? (Essaie la fausse position : essaie 4.)",
+    "ht": "Yon pwoblèm tankou Ejipsyen yo: yon kantite plis ka li fè 15. Ki kantite a? (Eseye fo pozisyon: eseye 4.)",
+    "es": "Un problema al estilo egipcio: una cantidad y su cuarta parte juntas suman 15. ¿Cuál es la cantidad? (Prueba la falsa posición: prueba con 4.)"
+   },
+   "a": "12",
+   "calc": "15/5*4",
+   "why": {
+    "en": "Guess 4: 4 + 1 = 5. We need 15, which is 3 times 5, so the quantity is 3 × 4 = 12. Check: 12 + 3 = 15 ✓.",
+    "fr": "Essai 4 : 4 + 1 = 5. Il faut 15, soit 3 fois 5, donc la quantité est 3 × 4 = 12. Vérification : 12 + 3 = 15 ✓.",
+    "ht": "Esè 4: 4 + 1 = 5. Nou bezwen 15, sa se 3 fwa 5, kidonk kantite a se 3 × 4 = 12. Verifye: 12 + 3 = 15 ✓.",
+    "es": "Intento 4: 4 + 1 = 5. Necesitamos 15, que es 3 veces 5, así que la cantidad es 3 × 4 = 12. Comprobación: 12 + 3 = 15 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A mother is 4 times as old as her son. In 20 years she will be twice as old as him. How old is the son now?",
+    "fr": "Une mère a 4 fois l'âge de son fils. Dans 20 ans, elle aura deux fois son âge. Quel âge a le fils aujourd'hui ?",
+    "ht": "Yon manman gen 4 fwa laj pitit gason l. Nan 20 an li pral gen de fwa laj li. Ki laj pitit la genyen kounye a?",
+    "es": "Una madre tiene 4 veces la edad de su hijo. Dentro de 20 años tendrá el doble de la edad de él. ¿Qué edad tiene ahora el hijo?"
+   },
+   "a": "10",
+   "calc": "20/2",
+   "why": {
+    "en": "Son s, mother 4s. In 20 years: 4s + 20 = 2(s + 20) = 2s + 40, so 2s = 20 and s = 10. Check: 40 and 10 now; 60 and 30 later, 60 = 2 × 30 ✓ (the difference stays 30).",
+    "fr": "Fils s, mère 4s. Dans 20 ans : 4s + 20 = 2(s + 20) = 2s + 40, donc 2s = 20 et s = 10. Vérification : 40 et 10 aujourd'hui ; 60 et 30 plus tard, 60 = 2 × 30 ✓ (l'écart reste 30).",
+    "ht": "Pitit s, manman 4s. Nan 20 an: 4s + 20 = 2(s + 20) = 2s + 40, kidonk 2s = 20 e s = 10. Verifye: 40 ak 10 kounye a; 60 ak 30 pita, 60 = 2 × 30 ✓ (diferans lan rete 30).",
+    "es": "Hijo s, madre 4s. Dentro de 20 años: 4s + 20 = 2(s + 20) = 2s + 40, así que 2s = 20 y s = 10. Comprobación: 40 y 10 ahora; 60 y 30 después, 60 = 2 × 30 ✓ (la diferencia sigue siendo 30)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "One pump fills a water tank in 6 hours; a second pump fills it in 3 hours. Working together, how many hours do they take?",
+    "fr": "Une pompe remplit un réservoir en 6 heures ; une deuxième pompe le remplit en 3 heures. Ensemble, combien d'heures mettent-elles ?",
+    "ht": "Yon ponp ranpli yon rezèvwa dlo nan 6 èdtan; yon dezyèm ponp ranpli l nan 3 èdtan. Ansanm, konbyen èdtan yo pran?",
+    "es": "Una bomba llena un depósito de agua en 6 horas; una segunda bomba lo llena en 3 horas. Juntas, ¿cuántas horas tardan?"
+   },
+   "a": "2",
+   "calc": "1/(1/6+1/3)",
+   "why": {
+    "en": "In 1 hour they fill 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 of the tank, so the whole tank takes 2 hours. Reasonable: faster than the faster pump alone (3 h).",
+    "fr": "En 1 heure, elles remplissent 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 du réservoir, donc le réservoir entier prend 2 heures. Vraisemblable : plus vite que la pompe la plus rapide seule (3 h).",
+    "ht": "Nan 1 èdtan yo ranpli 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 rezèvwa a, kidonk tout rezèvwa a pran 2 èdtan. Rezonab: pi vit pase ponp ki pi rapid la pou kont li (3 h).",
+    "es": "En 1 hora llenan 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 del depósito, así que el depósito entero tarda 2 horas. Razonable: más rápido que la bomba más rápida sola (3 h)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Lina walks 3 km to the market at 4 km/h and walks back the same 3 km at 6 km/h. What is her average speed for the whole trip, in km/h?",
+    "fr": "Lina marche 3 km jusqu'au marché à 4 km/h et revient par les mêmes 3 km à 6 km/h. Quelle est sa vitesse moyenne sur tout le trajet, en km/h ?",
+    "ht": "Lina mache 3 km pou rive nan mache a a 4 km/h e li tounen sou menm 3 km yo a 6 km/h. Ki vitès mwayèn li pou tout vwayaj la, an km/h?",
+    "es": "Lina camina 3 km hasta el mercado a 4 km/h y vuelve por los mismos 3 km a 6 km/h. ¿Cuál es su velocidad media en todo el trayecto, en km/h?"
+   },
+   "a": "4.8",
+   "calc": "6/(3/4+3/6)",
+   "why": {
+    "en": "Not (4 + 6) ÷ 2 = 5! Time out = 3 ÷ 4 = 0.75 h, time back = 3 ÷ 6 = 0.5 h. Average speed = total distance ÷ total time = 6 ÷ 1.25 = 4.8 km/h.",
+    "fr": "Pas (4 + 6) ÷ 2 = 5 ! Temps aller = 3 ÷ 4 = 0,75 h, temps retour = 3 ÷ 6 = 0,5 h. Vitesse moyenne = distance totale ÷ temps total = 6 ÷ 1,25 = 4,8 km/h.",
+    "ht": "Se pa (4 + 6) ÷ 2 = 5! Tan pou ale = 3 ÷ 4 = 0,75 h, tan pou tounen = 3 ÷ 6 = 0,5 h. Vitès mwayèn = distans total ÷ tan total = 6 ÷ 1,25 = 4,8 km/h.",
+    "es": "¡No es (4 + 6) ÷ 2 = 5! Tiempo de ida = 3 ÷ 4 = 0.75 h, tiempo de vuelta = 3 ÷ 6 = 0.5 h. Velocidad media = distancia total ÷ tiempo total = 6 ÷ 1.25 = 4.8 km/h."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A price goes up by 20%, then the new price goes down by 20%. The final price is what percentage of the original price?",
+    "fr": "Un prix augmente de 20 %, puis le nouveau prix baisse de 20 %. Le prix final représente quel pourcentage du prix de départ ?",
+    "ht": "Yon pri monte 20 %, answit nouvo pri a desann 20 %. Pri final la se ki pousantaj pri orijinal la?",
+    "es": "Un precio sube un 20 % y luego el nuevo precio baja un 20 %. ¿Qué porcentaje del precio original es el precio final?"
+   },
+   "a": "96",
+   "calc": "1.2*0.8*100",
+   "why": {
+    "en": "Try a simple case, $100: up 20% → $120; down 20% of 120 = $24 → $96. So 96% — the second 20% is taken from a bigger amount.",
+    "fr": "Essaie un cas simple, 100 $ : +20 % → 120 $ ; −20 % de 120 = 24 $ → 96 $. Donc 96 % — la deuxième fois, les 20 % sont pris sur une somme plus grande.",
+    "ht": "Eseye yon ka senp, 100 $: +20 % → 120 $; −20 % sou 120 = 24 $ → 96 $. Kidonk 96 % — dezyèm 20 % la pran sou yon kantite ki pi gwo.",
+    "es": "Prueba un caso sencillo, $100: +20 % → $120; −20 % de 120 = $24 → $96. Así que 96 %: el segundo 20 % se calcula sobre una cantidad mayor."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 3 × 3 × 3 cube is painted on the outside and cut into 27 small cubes. How many small cubes have paint on exactly 2 faces?",
+    "fr": "Un cube 3 × 3 × 3 est peint à l'extérieur puis coupé en 27 petits cubes. Combien de petits cubes ont exactement 2 faces peintes ?",
+    "ht": "Yo pentire deyò yon kib 3 × 3 × 3 e yo koupe l an 27 ti kib. Konbyen ti kib ki gen penti sou egzakteman 2 fas?",
+    "es": "Un cubo de 3 × 3 × 3 se pinta por fuera y se corta en 27 cubitos. ¿Cuántos cubitos tienen pintura en exactamente 2 caras?"
+   },
+   "a": "12",
+   "calc": "12*(3-2)",
+   "why": {
+    "en": "Cubes with exactly 2 painted faces sit in the middle of an edge. A cube has 12 edges with 3 − 2 = 1 middle cube each: 12. (8 corners have 3 faces, 6 face-centres have 1, 1 hidden centre has none: 8 + 12 + 6 + 1 = 27 ✓.)",
+    "fr": "Les cubes avec exactement 2 faces peintes sont au milieu d'une arête. Un cube a 12 arêtes avec 3 − 2 = 1 cube au milieu chacune : 12. (8 coins ont 3 faces, 6 centres de faces en ont 1, 1 centre caché n'en a aucune : 8 + 12 + 6 + 1 = 27 ✓.)",
+    "ht": "Kib ki gen egzakteman 2 fas pentire yo nan mitan yon kote (arèt). Yon kib gen 12 arèt ak 3 − 2 = 1 kib nan mitan chak: 12. (8 kwen gen 3 fas, 6 sant fas gen 1, 1 sant ki kache pa genyen: 8 + 12 + 6 + 1 = 27 ✓.)",
+    "es": "Los cubitos con exactamente 2 caras pintadas están en medio de una arista. Un cubo tiene 12 aristas con 3 − 2 = 1 cubito en medio cada una: 12. (8 esquinas tienen 3 caras, 6 centros de cara tienen 1, 1 centro oculto no tiene ninguna: 8 + 12 + 6 + 1 = 27 ✓.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many diagonals does a 10-sided polygon (decagon) have?",
+    "fr": "Combien de diagonales un polygone à 10 côtés (décagone) a-t-il ?",
+    "ht": "Konbyen dyagonal yon poligòn 10 kote (dekagòn) genyen?",
+    "es": "¿Cuántas diagonales tiene un polígono de 10 lados (decágono)?"
+   },
+   "a": "35",
+   "calc": "10*(10-3)/2",
+   "why": {
+    "en": "From each of the 10 corners you can go to 10 − 3 = 7 others (not itself or its two neighbours): 10 × 7 = 70, but each diagonal is counted twice, so 35. Test on a square: 4 × 1 ÷ 2 = 2 ✓.",
+    "fr": "De chacun des 10 sommets on peut aller vers 10 − 3 = 7 autres (pas lui-même ni ses deux voisins) : 10 × 7 = 70, mais chaque diagonale est comptée deux fois, donc 35. Test sur un carré : 4 × 1 ÷ 2 = 2 ✓.",
+    "ht": "Soti nan chak 10 kwen yo ou ka ale nan 10 − 3 = 7 lòt (pa li menm ni de vwazen li yo): 10 × 7 = 70, men chak dyagonal konte de fwa, kidonk 35. Teste sou yon kare: 4 × 1 ÷ 2 = 2 ✓.",
+    "es": "Desde cada uno de los 10 vértices puedes ir a 10 − 3 = 7 vértices más (ni él mismo ni sus dos vecinos): 10 × 7 = 70, pero cada diagonal se cuenta dos veces, así que 35. Prueba con un cuadrado: 4 × 1 ÷ 2 = 2 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Three consecutive whole numbers add up to 87. What is the largest of them?",
+    "fr": "Trois nombres entiers consécutifs ont pour somme 87. Quel est le plus grand ?",
+    "ht": "Twa nonb antye youn apre lòt fè 87 lè w adisyone yo. Kilès ki pi gran an?",
+    "es": "Tres números enteros consecutivos suman 87. ¿Cuál es el mayor?"
+   },
+   "a": "30",
+   "calc": "87/3+1",
+   "why": {
+    "en": "The sum is 3 times the middle number, so the middle is 87 ÷ 3 = 29 and the numbers are 28, 29, 30. Largest: 30 (28 + 29 + 30 = 87 ✓).",
+    "fr": "La somme vaut 3 fois le nombre du milieu, donc le milieu est 87 ÷ 3 = 29 et les nombres sont 28, 29, 30. Le plus grand : 30 (28 + 29 + 30 = 87 ✓).",
+    "ht": "Sòm nan se 3 fwa nonb ki nan mitan an, kidonk mitan an se 87 ÷ 3 = 29 e nonb yo se 28, 29, 30. Pi gran an: 30 (28 + 29 + 30 = 87 ✓).",
+    "es": "La suma es 3 veces el número del medio, así que el del medio es 87 ÷ 3 = 29 y los números son 28, 29, 30. El mayor: 30 (28 + 29 + 30 = 87 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A straight fence is 40 m long, with a post at each end and a post every 5 m. How many posts are there?",
+    "fr": "Une clôture droite mesure 40 m, avec un piquet à chaque bout et un piquet tous les 5 m. Combien y a-t-il de piquets ?",
+    "ht": "Yon kloti dwat gen 40 m longè, ak yon poto nan chak bout e yon poto chak 5 m. Konbyen poto ki genyen?",
+    "es": "Una cerca recta mide 40 m, con un poste en cada extremo y un poste cada 5 m. ¿Cuántos postes hay?"
+   },
+   "a": "9",
+   "calc": "40/5+1",
+   "why": {
+    "en": "40 ÷ 5 = 8 gaps, and there is one more post than gaps: 9. Check a simpler case: 10 m with a post every 5 m has posts at 0, 5 and 10 — 3 posts for 2 gaps.",
+    "fr": "40 ÷ 5 = 8 intervalles, et il y a un piquet de plus que d'intervalles : 9. Vérifie un cas simple : 10 m avec un piquet tous les 5 m a des piquets à 0, 5 et 10 — 3 piquets pour 2 intervalles.",
+    "ht": "40 ÷ 5 = 8 espas, e gen yon poto plis pase espas: 9. Verifye yon ka ki pi senp: 10 m ak yon poto chak 5 m gen poto a 0, 5 ak 10 — 3 poto pou 2 espas.",
+    "es": "40 ÷ 5 = 8 tramos, y hay un poste más que tramos: 9. Comprueba un caso sencillo: 10 m con un poste cada 5 m tiene postes en 0, 5 y 10: 3 postes para 2 tramos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the smallest whole number greater than 1 that leaves a remainder of 1 when divided by 2, by 3, by 4, by 5 and by 6?",
+    "fr": "Quel est le plus petit nombre entier plus grand que 1 qui donne un reste de 1 quand on le divise par 2, par 3, par 4, par 5 et par 6 ?",
+    "ht": "Ki pi piti nonb antye ki pi gran pase 1 ki kite yon rès 1 lè w divize l pa 2, pa 3, pa 4, pa 5 e pa 6?",
+    "es": "¿Cuál es el menor número entero mayor que 1 que deja resto 1 al dividirlo entre 2, entre 3, entre 4, entre 5 y entre 6?"
+   },
+   "a": "61",
+   "calc": "60+1",
+   "why": {
+    "en": "The number minus 1 must be divisible by 2, 3, 4, 5 and 6, so it is a common multiple; the least common multiple is 60, so the number is 61. Check: 61 = 6 × 10 + 1 ✓.",
+    "fr": "Le nombre moins 1 doit être divisible par 2, 3, 4, 5 et 6 : c'est un multiple commun ; le plus petit est 60, donc le nombre est 61. Vérification : 61 = 6 × 10 + 1 ✓.",
+    "ht": "Nonb lan mwens 1 dwe divizib pa 2, 3, 4, 5 ak 6, kidonk se yon miltip komen; pi piti a se 60, kidonk nonb lan se 61. Verifye: 61 = 6 × 10 + 1 ✓.",
+    "es": "El número menos 1 debe ser divisible entre 2, 3, 4, 5 y 6, así que es un múltiplo común; el mínimo común múltiplo es 60, así que el número es 61. Comprobación: 61 = 6 × 10 + 1 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A student wrote 48 × 52 = 2,596. Estimate to see it cannot be right, then find the correct value using (50 − 2)(50 + 2).",
+    "fr": "Un élève a écrit 48 × 52 = 2 596. Estime pour voir que c'est impossible, puis trouve la bonne valeur avec (50 − 2)(50 + 2).",
+    "ht": "Yon elèv ekri 48 × 52 = 2 596. Estime pou wè sa pa ka bon, answit jwenn bon valè a ak (50 − 2)(50 + 2).",
+    "es": "Un estudiante escribió 48 × 52 = 2596. Estima para ver que no puede ser, y luego halla el valor correcto con (50 − 2)(50 + 2)."
+   },
+   "a": "2496",
+   "calc": "50^2-2^2",
+   "why": {
+    "en": "48 × 52 is a little LESS than 50 × 50 = 2,500, so 2,596 is too big. (50 − 2)(50 + 2) = 50² − 2² = 2,500 − 4 = 2,496.",
+    "fr": "48 × 52 est un peu MOINS que 50 × 50 = 2 500, donc 2 596 est trop grand. (50 − 2)(50 + 2) = 50² − 2² = 2 500 − 4 = 2 496.",
+    "ht": "48 × 52 yon ti jan MWENS pase 50 × 50 = 2 500, kidonk 2 596 twò gwo. (50 − 2)(50 + 2) = 50² − 2² = 2 500 − 4 = 2 496.",
+    "es": "48 × 52 es un poco MENOS que 50 × 50 = 2500, así que 2596 es demasiado grande. (50 − 2)(50 + 2) = 50² − 2² = 2500 − 4 = 2496."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "230 people go on a school trip in buses with 45 seats each. How many buses are needed?",
+    "fr": "230 personnes partent en sortie scolaire dans des bus de 45 places. Combien faut-il de bus ?",
+    "ht": "230 moun ale nan yon sòti lekòl nan bis ki gen 45 plas chak. Konbyen bis yo bezwen?",
+    "es": "230 personas van de excursión escolar en autobuses de 45 plazas. ¿Cuántos autobuses hacen falta?"
+   },
+   "a": "6",
+   "calc": "230/46+1",
+   "why": {
+    "en": "230 ÷ 45 = 5.1…: 5 buses carry only 225 people, so 5 people would be left behind. The answer must be rounded UP: 6 buses.",
+    "fr": "230 ÷ 45 = 5,1… : 5 bus ne transportent que 225 personnes, donc 5 personnes resteraient sur place. Il faut arrondir AU-DESSUS : 6 bus.",
+    "ht": "230 ÷ 45 = 5,1…: 5 bis pote sèlman 225 moun, kidonk 5 moun ta rete. Fò w awondi ANWO: 6 bis.",
+    "es": "230 ÷ 45 = 5.1…: 5 autobuses solo llevan a 225 personas, así que 5 se quedarían en tierra. Hay que redondear HACIA ARRIBA: 6 autobuses."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many squares of ANY size are on an 8 × 8 board? (Count 1 × 1, 2 × 2, … 8 × 8; start with smaller boards to find the pattern.)",
+    "fr": "Combien de carrés de TOUTES tailles y a-t-il sur un damier 8 × 8 ? (Compte les 1 × 1, 2 × 2, … 8 × 8 ; commence par des damiers plus petits pour trouver la régularité.)",
+    "ht": "Konbyen kare TOUT gwosè ki genyen sou yon damye 8 × 8? (Konte 1 × 1, 2 × 2, … 8 × 8; kòmanse ak damye ki pi piti pou jwenn modèl la.)",
+    "es": "¿Cuántos cuadrados de CUALQUIER tamaño hay en un tablero de 8 × 8? (Cuenta los de 1 × 1, 2 × 2, … 8 × 8; empieza por tableros más pequeños para encontrar el patrón.)"
+   },
+   "a": "204",
+   "calc": "8*9*17/6",
+   "why": {
+    "en": "A 2 × 2 board has 4 + 1 = 5 squares; a 3 × 3 has 9 + 4 + 1 = 14. On 8 × 8 there are 8² small squares, 7² of size 2, … 1² of size 8: 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204.",
+    "fr": "Un damier 2 × 2 a 4 + 1 = 5 carrés ; un 3 × 3 a 9 + 4 + 1 = 14. Sur 8 × 8, il y a 8² petits carrés, 7² de taille 2, … 1² de taille 8 : 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204.",
+    "ht": "Yon damye 2 × 2 gen 4 + 1 = 5 kare; yon 3 × 3 gen 9 + 4 + 1 = 14. Sou 8 × 8 gen 8² ti kare, 7² gwosè 2, … 1² gwosè 8: 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204.",
+    "es": "Un tablero de 2 × 2 tiene 4 + 1 = 5 cuadrados; uno de 3 × 3 tiene 9 + 4 + 1 = 14. En 8 × 8 hay 8² cuadrados pequeños, 7² de tamaño 2, … 1² de tamaño 8: 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two numbers add up to 30 and their difference is 8. What is the larger number?",
+    "fr": "Deux nombres ont pour somme 30 et pour différence 8. Quel est le plus grand ?",
+    "ht": "De nonb fè 30 lè w adisyone yo e diferans yo se 8. Kilès ki pi gran an?",
+    "es": "Dos números suman 30 y su diferencia es 8. ¿Cuál es el mayor?"
+   },
+   "a": "19",
+   "calc": "(30+8)/2",
+   "why": {
+    "en": "Bar model: the larger is the smaller plus 8. Take away the 8: 30 − 8 = 22 is two equal bars, so the smaller is 11 and the larger 19 (19 + 11 = 30, 19 − 11 = 8 ✓).",
+    "fr": "Modèle en barres : le plus grand est le plus petit plus 8. Enlève les 8 : 30 − 8 = 22 font deux barres égales, donc le plus petit est 11 et le plus grand 19 (19 + 11 = 30, 19 − 11 = 8 ✓).",
+    "ht": "Modèl ba: pi gran an se pi piti a plis 8. Retire 8 la: 30 − 8 = 22 fè de ba egal, kidonk pi piti a se 11 e pi gran an 19 (19 + 11 = 30, 19 − 11 = 8 ✓).",
+    "es": "Modelo de barras: el mayor es el menor más 8. Quita el 8: 30 − 8 = 22 son dos barras iguales, así que el menor es 11 y el mayor 19 (19 + 11 = 30, 19 − 11 = 8 ✓)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "According to Pólya, what is the FIRST step in solving a problem?",
+    "fr": "Selon Pólya, quelle est la PREMIÈRE étape pour résoudre un problème ?",
+    "ht": "Dapre Pólya, ki PREMYE etap pou rezoud yon pwoblèm?",
+    "es": "Según Pólya, ¿cuál es el PRIMER paso para resolver un problema?"
+   },
+   "o": {
+    "en": [
+     "Understand the problem: what is known, what is asked, which units",
+     "Start calculating with the numbers you see",
+     "Guess the answer and move on",
+     "Look up the answer"
+    ],
+    "fr": [
+     "Comprendre le problème : ce qu'on sait, ce qu'on demande, quelles unités",
+     "Commencer à calculer avec les nombres qu'on voit",
+     "Deviner la réponse et passer à la suite",
+     "Chercher la réponse toute faite"
+    ],
+    "ht": [
+     "Konprann pwoblèm nan: sa nou konnen, sa yo mande, ki inite",
+     "Kòmanse kalkile ak nonb ou wè yo",
+     "Devine repons lan e kontinye",
+     "Chèche repons lan tou fèt"
+    ],
+    "es": [
+     "Comprender el problema: qué se sabe, qué se pide, qué unidades",
+     "Empezar a calcular con los números que ves",
+     "Adivinar la respuesta y seguir",
+     "Buscar la respuesta ya hecha"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Understand, plan, carry out, look back. Calculating before you understand often answers a different question.",
+    "fr": "Comprendre, planifier, exécuter, vérifier. Calculer avant de comprendre fait souvent répondre à une autre question.",
+    "ht": "Konprann, planifye, egzekite, verifye. Kalkile anvan ou konprann souvan fè w reponn yon lòt kesyon.",
+    "es": "Comprender, planificar, ejecutar, revisar. Calcular antes de comprender suele llevar a responder otra pregunta."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is a counterexample to 'every prime number is odd'?",
+    "fr": "Lequel est un contre-exemple à « tout nombre premier est impair » ?",
+    "ht": "Kilès ki yon kontrègzanp pou « tout nonb premye enpè »?",
+    "es": "¿Cuál es un contraejemplo de «todo número primo es impar»?"
+   },
+   "o": {
+    "en": [
+     "2",
+     "9",
+     "3",
+     "15"
+    ],
+    "fr": [
+     "2",
+     "9",
+     "3",
+     "15"
+    ],
+    "ht": [
+     "2",
+     "9",
+     "3",
+     "15"
+    ],
+    "es": [
+     "2",
+     "9",
+     "3",
+     "15"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A counterexample must make the 'if' true and the 'then' false: 2 is prime AND even. 9 and 15 are odd but not prime; 3 is prime and odd, so it agrees with the claim.",
+    "fr": "Un contre-exemple doit vérifier le « si » et contredire le « alors » : 2 est premier ET pair. 9 et 15 sont impairs mais pas premiers ; 3 est premier et impair, il est d'accord avec l'affirmation.",
+    "ht": "Yon kontrègzanp dwe fè « si » a vre e « lè sa a » fo: 2 premye E li pè. 9 ak 15 enpè men yo pa premye; 3 premye e enpè, kidonk li dakò ak deklarasyon an.",
+    "es": "Un contraejemplo debe cumplir el «si» y contradecir el «entonces»: 2 es primo Y par. 9 y 15 son impares pero no primos; 3 es primo e impar, así que está de acuerdo con la afirmación."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Ruben checks 10 examples of a rule and it works every time. What can he say?",
+    "fr": "Ruben vérifie 10 exemples d'une règle et elle marche à chaque fois. Que peut-il dire ?",
+    "ht": "Ruben verifye 10 egzanp yon règ e li mache chak fwa. Kisa li ka di?",
+    "es": "Rubén comprueba 10 ejemplos de una regla y funciona siempre. ¿Qué puede decir?"
+   },
+   "o": {
+    "en": [
+     "The rule is probably true, but it is not proved until he has an argument for every case",
+     "The rule is proved, because 10 examples is enough",
+     "The rule is false",
+     "Examples are useless in mathematics"
+    ],
+    "fr": [
+     "La règle est probablement vraie, mais elle n'est pas prouvée tant qu'il n'a pas un argument valable pour tous les cas",
+     "La règle est prouvée, car 10 exemples suffisent",
+     "La règle est fausse",
+     "Les exemples ne servent à rien en mathématiques"
+    ],
+    "ht": [
+     "Règ la gen chans vre, men li pa pwouve toutotan li pa gen yon rezonman pou tout ka yo",
+     "Règ la pwouve, paske 10 egzanp ase",
+     "Règ la fo",
+     "Egzanp pa sèvi anyen nan matematik"
+    ],
+    "es": [
+     "Probablemente la regla es cierta, pero no está demostrada hasta que tenga un argumento para todos los casos",
+     "La regla está demostrada, porque 10 ejemplos bastan",
+     "La regla es falsa",
+     "Los ejemplos no sirven para nada en matemáticas"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Examples build confidence and suggest a proof, but only a general argument proves it. (Euler's n² + n + 41 gives primes for n = 0 to 39, then fails at n = 40.)",
+    "fr": "Les exemples donnent confiance et suggèrent une preuve, mais seul un argument général prouve. (Le n² + n + 41 d'Euler donne des nombres premiers pour n = 0 à 39, puis échoue pour n = 40.)",
+    "ht": "Egzanp ba w konfyans e yo ka ede w jwenn yon prèv, men se sèlman yon rezonman jeneral ki pwouve. (n² + n + 41 Euler a bay nonb premye pou n = 0 rive 39, answit li echwe pou n = 40.)",
+    "es": "Los ejemplos dan confianza y sugieren una demostración, pero solo un argumento general demuestra. (El n² + n + 41 de Euler da primos para n = 0 a 39 y falla en n = 40.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In Königsberg, why is a walk that crosses each of the seven bridges exactly once impossible?",
+    "fr": "À Königsberg, pourquoi une promenade qui traverse chacun des sept ponts exactement une fois est-elle impossible ?",
+    "ht": "Nan Königsberg, poukisa yon pwomnad ki travèse chak nan sèt pon yo egzakteman yon fwa enposib?",
+    "es": "En Königsberg, ¿por qué es imposible un paseo que cruce cada uno de los siete puentes exactamente una vez?"
+   },
+   "o": {
+    "en": [
+     "All four land areas touch an odd number of bridges, but at most two (the start and the end) may",
+     "The bridges were too long to walk",
+     "Seven is a prime number",
+     "Nobody tried hard enough"
+    ],
+    "fr": [
+     "Les quatre morceaux de terre touchent un nombre impair de ponts, mais au plus deux (le départ et l'arrivée) le peuvent",
+     "Les ponts étaient trop longs à traverser à pied",
+     "Sept est un nombre premier",
+     "Personne n'a assez essayé"
+    ],
+    "ht": [
+     "Tout kat moso tè yo touche yon kantite pon ki enpè, men se de pou pi plis (kote w kòmanse ak kote w fini) ki ka fè sa",
+     "Pon yo te twò long pou mache",
+     "Sèt se yon nonb premye",
+     "Pèsonn pa t eseye ase"
+    ],
+    "es": [
+     "Los cuatro trozos de tierra tocan un número impar de puentes, pero como mucho dos (el comienzo y el final) pueden",
+     "Los puentes eran demasiado largos para cruzarlos a pie",
+     "Siete es un número primo",
+     "Nadie lo intentó lo suficiente"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Euler's reason: in the middle of a walk you enter and leave a place, using bridges in pairs. A proof that something is impossible ends the search for ever.",
+    "fr": "La raison d'Euler : au milieu d'une promenade, on entre dans un lieu et on en sort, en utilisant les ponts par paires. Une preuve d'impossibilité met fin à la recherche pour toujours.",
+    "ht": "Rezon Euler: nan mitan yon pwomnad ou antre nan yon kote e ou soti, ou sèvi ak pon yo de pa de. Yon prèv ke yon bagay enposib fini rechèch la pou tout tan.",
+    "es": "La razón de Euler: en medio de un paseo entras en un lugar y sales de él, usando los puentes de dos en dos. Una demostración de imposibilidad termina la búsqueda para siempre."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "'A number is doubled, then 5 is added, and the result is 37.' Which strategy fits best?",
+    "fr": "« On double un nombre, puis on ajoute 5, et on obtient 37. » Quelle stratégie convient le mieux ?",
+    "ht": "« Yo double yon nonb, answit yo ajoute 5, e rezilta a se 37. » Ki estrateji ki pi bon?",
+    "es": "«Se duplica un número, luego se suma 5 y el resultado es 37.» ¿Qué estrategia encaja mejor?"
+   },
+   "o": {
+    "en": [
+     "Work backwards: 37 − 5 = 32, then 32 ÷ 2 = 16",
+     "Make a table of all numbers up to 100",
+     "Count systematically",
+     "Find a counterexample"
+    ],
+    "fr": [
+     "Raisonner à rebours : 37 − 5 = 32, puis 32 ÷ 2 = 16",
+     "Faire un tableau de tous les nombres jusqu'à 100",
+     "Compter de façon systématique",
+     "Trouver un contre-exemple"
+    ],
+    "ht": [
+     "Travay pa bak: 37 − 5 = 32, answit 32 ÷ 2 = 16",
+     "Fè yon tablo tout nonb jiska 100",
+     "Konte yon fason sistematik",
+     "Jwenn yon kontrègzanp"
+    ],
+    "es": [
+     "Trabajar hacia atrás: 37 − 5 = 32 y luego 32 ÷ 2 = 16",
+     "Hacer una tabla de todos los números hasta 100",
+     "Contar de forma sistemática",
+     "Buscar un contraejemplo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The end (37) and the steps are given: undo them in reverse order. Check: 16 × 2 + 5 = 37 ✓.",
+    "fr": "La fin (37) et les étapes sont données : défais-les dans l'ordre inverse. Vérification : 16 × 2 + 5 = 37 ✓.",
+    "ht": "Yo bay fen an (37) ak etap yo: defèt yo nan lòd envès. Verifye: 16 × 2 + 5 = 37 ✓.",
+    "es": "Se dan el final (37) y los pasos: deshazlos en orden inverso. Comprobación: 16 × 2 + 5 = 37 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Sara is 12 and her uncle is 40. Which statement is ALWAYS true in the future?",
+    "fr": "Sara a 12 ans et son oncle 40. Quelle affirmation sera TOUJOURS vraie à l'avenir ?",
+    "ht": "Sara gen 12 an e tonton l gen 40. Ki deklarasyon ki ap TOUJOU vre nan lavni?",
+    "es": "Sara tiene 12 años y su tío 40. ¿Qué afirmación será SIEMPRE cierta en el futuro?"
+   },
+   "o": {
+    "en": [
+     "Her uncle will be 28 years older than her",
+     "Her uncle will always be more than 3 times her age",
+     "The ratio of their ages will stay 12 : 40",
+     "Their ages will add up to 52"
+    ],
+    "fr": [
+     "Son oncle aura 28 ans de plus qu'elle",
+     "Son oncle aura toujours plus de 3 fois son âge",
+     "Le rapport de leurs âges restera 12 : 40",
+     "La somme de leurs âges sera 52"
+    ],
+    "ht": [
+     "Tonton l ap gen 28 an plis pase l",
+     "Tonton l ap toujou gen plis pase 3 fwa laj li",
+     "Rapò laj yo ap rete 12 : 40",
+     "Laj yo ap fè 52 lè w adisyone yo"
+    ],
+    "es": [
+     "Su tío tendrá 28 años más que ella",
+     "Su tío siempre tendrá más del triple de su edad",
+     "La razón de sus edades seguirá siendo 12 : 40",
+     "Sus edades sumarán 52"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Both get one year older each year, so the DIFFERENCE (40 − 12 = 28) never changes; ratios and totals do change. In 8 years: 20 and 48, not 3 times.",
+    "fr": "Les deux prennent un an chaque année, donc la DIFFÉRENCE (40 − 12 = 28) ne change jamais ; les rapports et les sommes changent. Dans 8 ans : 20 et 48, pas 3 fois.",
+    "ht": "Toude pran yon lane chak ane, kidonk DIFERANS lan (40 − 12 = 28) pa janm chanje; rapò ak total yo chanje. Nan 8 an: 20 ak 48, pa 3 fwa.",
+    "es": "Los dos cumplen un año cada año, así que la DIFERENCIA (40 − 12 = 28) nunca cambia; las razones y las sumas sí cambian. Dentro de 8 años: 20 y 48, no el triple."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student finds that a person walks to school at 48 km/h. What is the most sensible next step?",
+    "fr": "Un élève trouve qu'une personne marche jusqu'à l'école à 48 km/h. Quelle est la meilleure chose à faire ensuite ?",
+    "ht": "Yon elèv jwenn yon moun mache al lekòl a 48 km/h. Kisa ki pi bon pou li fè apre sa?",
+    "es": "Un estudiante obtiene que una persona camina a la escuela a 48 km/h. ¿Qué es lo más sensato después?"
+   },
+   "o": {
+    "en": [
+     "Look back: walking is about 4–6 km/h, so check the units and the working for a mistake",
+     "Write the answer down: the calculator is always right",
+     "Round it to 50 km/h",
+     "Change the question"
+    ],
+    "fr": [
+     "Vérifier : on marche à environ 4–6 km/h, donc contrôler les unités et les calculs pour trouver l'erreur",
+     "Écrire la réponse : la calculatrice a toujours raison",
+     "Arrondir à 50 km/h",
+     "Changer la question"
+    ],
+    "ht": [
+     "Verifye: moun mache anviwon 4–6 km/h, kidonk tcheke inite yo ak kalkil yo pou jwenn erè a",
+     "Ekri repons lan: kalkilatris la toujou gen rezon",
+     "Awondi l a 50 km/h",
+     "Chanje kesyon an"
+    ],
+    "es": [
+     "Revisar: se camina a unos 4–6 km/h, así que hay que comprobar las unidades y los cálculos para encontrar el error",
+     "Escribir la respuesta: la calculadora siempre tiene razón",
+     "Redondearlo a 50 km/h",
+     "Cambiar la pregunta"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Look back for reasonableness: 48 km/h is car speed. A common cause is mixing minutes and hours (for example 4 km in 5 minutes is 48 km/h — far too fast for walking, so a number was probably copied wrong).",
+    "fr": "Vérifie la vraisemblance : 48 km/h, c'est la vitesse d'une voiture. Une cause fréquente est de mélanger minutes et heures (par exemple 4 km en 5 minutes font 48 km/h — bien trop vite pour marcher, donc un nombre a sans doute été mal recopié).",
+    "ht": "Verifye si li rezonab: 48 km/h se vitès yon machin. Yon koz kouran se melanje minit ak èdtan (pa egzanp 4 km nan 5 minit fè 48 km/h — twò vit pou mache, kidonk gen chans yon nonb te kopye mal).",
+    "es": "Revisa si es razonable: 48 km/h es velocidad de carro. Una causa frecuente es mezclar minutos y horas (por ejemplo, 4 km en 5 minutos son 48 km/h: demasiado rápido para caminar, así que probablemente se copió mal un número)."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "The locker problem. A school corridor has 100 closed lockers numbered 1 to 100. Student 1 opens every locker. Student 2 closes every 2nd locker. Student 3 changes every 3rd locker (opens it if closed, closes it if open), and so on up to student 100. Which lockers are open at the end, and how many? Solve the small case of 10 lockers first in a typed table, find the pattern, then explain WHY it happens using the number of factors of each locker number.",
+   "fr": "Le problème des casiers. Un couloir d'école a 100 casiers fermés numérotés de 1 à 100. L'élève 1 ouvre tous les casiers. L'élève 2 ferme un casier sur deux. L'élève 3 change un casier sur trois (il l'ouvre s'il est fermé, le ferme s'il est ouvert), et ainsi de suite jusqu'à l'élève 100. Quels casiers sont ouverts à la fin, et combien ? Résous d'abord le petit cas de 10 casiers dans un tableau tapé, trouve la régularité, puis explique POURQUOI cela arrive en utilisant le nombre de diviseurs de chaque numéro.",
+   "ht": "Pwoblèm kazye yo. Yon koridò lekòl gen 100 kazye fèmen ki gen nimewo 1 rive 100. Elèv 1 louvri tout kazye yo. Elèv 2 fèmen chak dezyèm kazye. Elèv 3 chanje chak twazyèm kazye (li louvri l si li fèmen, li fèmen l si li louvri), e konsa jiska elèv 100. Ki kazye ki louvri alafen, e konbyen? Rezoud ti ka 10 kazye a anvan nan yon tablo tape, jwenn modèl la, answit esplike POUKISA sa rive lè w sèvi ak kantite divizè chak nimewo kazye.",
+   "es": "El problema de las taquillas. Un pasillo escolar tiene 100 taquillas cerradas numeradas del 1 al 100. El alumno 1 abre todas las taquillas. El alumno 2 cierra una de cada dos. El alumno 3 cambia una de cada tres (la abre si está cerrada, la cierra si está abierta), y así hasta el alumno 100. ¿Qué taquillas quedan abiertas al final y cuántas son? Resuelve primero el caso pequeño de 10 taquillas en una tabla escrita, encuentra el patrón y luego explica POR QUÉ ocurre usando el número de divisores de cada número de taquilla."
+  },
+  {
+   "en": "Examples are not proof. Euler noticed that n² + n + 41 gives a prime number for n = 0, 1, 2, 3, 4, 5. Check those six values yourself (type them). Then calculate the value for n = 40 and show that it is NOT prime by writing it as a product. Explain in 3–4 sentences what this teaches about checking examples, and why n = 41 also fails without any calculation.",
+   "fr": "Des exemples ne sont pas une preuve. Euler a remarqué que n² + n + 41 donne un nombre premier pour n = 0, 1, 2, 3, 4, 5. Vérifie toi-même ces six valeurs (tape-les). Calcule ensuite la valeur pour n = 40 et montre qu'elle n'est PAS première en l'écrivant comme un produit. Explique en 3 ou 4 phrases ce que cela apprend sur la vérification d'exemples, et pourquoi n = 41 échoue aussi sans aucun calcul.",
+   "ht": "Egzanp se pa prèv. Euler te remake n² + n + 41 bay yon nonb premye pou n = 0, 1, 2, 3, 4, 5. Verifye sis valè sa yo ou menm (tape yo). Answit kalkile valè a pou n = 40 epi montre li PA premye lè w ekri l tankou yon pwodui. Esplike nan 3 a 4 fraz kisa sa aprann nou sou verifye egzanp, e poukisa n = 41 echwe tou san okenn kalkil.",
+   "es": "Los ejemplos no son una demostración. Euler observó que n² + n + 41 da un número primo para n = 0, 1, 2, 3, 4, 5. Comprueba tú esos seis valores (escríbelos). Luego calcula el valor para n = 40 y muestra que NO es primo escribiéndolo como un producto. Explica en 3 o 4 oraciones qué enseña esto sobre comprobar ejemplos, y por qué n = 41 también falla sin hacer ningún cálculo."
+  },
+  {
+   "en": "A Fermi problem, with a parent: about how many grains of rice are in a 5 kg bag? Plan before you start: what will you measure (for example, count the grains in a small weighed amount — 1 teaspoon or 5 g on a kitchen scale)? Type your plan, your measurements, your calculation and your answer rounded sensibly, then list two assumptions you made and say how each could make your estimate too big or too small. Put the rice back afterwards — no food is wasted.",
+   "fr": "Un problème de Fermi, avec un parent : combien de grains de riz y a-t-il à peu près dans un sac de 5 kg ? Planifie avant de commencer : que vas-tu mesurer (par exemple, compter les grains dans une petite quantité pesée — 1 cuillère à café ou 5 g sur une balance de cuisine) ? Tape ton plan, tes mesures, ton calcul et ta réponse arrondie de façon raisonnable, puis donne deux hypothèses que tu as faites et dis comment chacune pourrait rendre ton estimation trop grande ou trop petite. Remets le riz ensuite — on ne gaspille pas de nourriture.",
+   "ht": "Yon pwoblèm Fermi, avèk yon paran: apeprè konbyen grenn diri ki genyen nan yon sak 5 kg? Planifye anvan ou kòmanse: kisa w pral mezire (pa egzanp, konte grenn ki nan yon ti kantite ou peze — 1 ti kiyè oswa 5 g sou yon balans kizin)? Tape plan ou, mezi ou yo, kalkil ou ak repons ou awondi yon fason ki rezonab, answit bay de sipozisyon ou te fè e di kijan chak ka fè estimasyon ou twò gwo oswa twò piti. Remete diri a apre — pa gaspiye manje.",
+   "es": "Un problema de Fermi, con tu padre o tu madre: ¿cuántos granos de arroz hay más o menos en una bolsa de 5 kg? Planifica antes de empezar: ¿qué vas a medir (por ejemplo, contar los granos de una pequeña cantidad pesada: 1 cucharita o 5 g en una balanza de cocina)? Escribe tu plan, tus medidas, tu cálculo y tu respuesta redondeada con sentido, y luego indica dos suposiciones que hiciste y di cómo cada una podría hacer tu estimación demasiado grande o demasiado pequeña. Devuelve el arroz después: no se desperdicia comida."
+  }
+ ],
+ "task": {
+  "en": "This week's problem-solving journal, with a parent. For each problem type four headings — Understand, Plan, Carry out, Look back — and write under each. (1) The family handshake problem. If everyone at a family gathering shakes hands with everyone else once, how many handshakes are there? Solve it for 2, 3, 4 and 5 people by acting it out or listing pairs of names, then open the sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type People in A1, Handshakes in B1 and Increase in C1. In A2 to A9 type 2, 3, 4, 5, 6, 7, 8 and 9. In B2 type =A2*(A2-1)/2 and the same formula, with the right row, in B3 to B9. In C3 type =B3-B2, and the same in C4 to C9. In C10 type =SUM(C3:C9): it must equal B9 minus B2 — explain why. Type the pattern you see in column C and use it to predict the number for 10 people without the sheet. (2) A real before-and-after problem. Ask your parent to make up a problem from family life with real things (for example sharing mangoes, saving money or ages in the family), solve it with a typed bar model such as [u][u][u], and check your answer in the story. (3) A proof. Prove that the sum of two odd numbers is always even (write odd numbers as 2a + 1 and 2b + 1), then find a counterexample to 'the sum of two prime numbers is always even'. (4) Swap roles: give your parent one problem from this lesson, watch how they solve it, and type one thing they did that you could copy. No outside websites: everything is done in the Academy and at home.",
+  "fr": "Le journal de résolution de problèmes de la semaine, avec un parent. Pour chaque problème, tape quatre titres — Comprendre, Planifier, Exécuter, Vérifier — et écris sous chacun. (1) Le problème des poignées de main de la famille. Si, lors d'une réunion de famille, chacun serre une fois la main de tous les autres, combien y a-t-il de poignées de main ? Résous-le pour 2, 3, 4 et 5 personnes en le jouant ou en listant les paires de prénoms, puis ouvre le tableur : sur ta page d'accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, et touche 🛠 Ouvrir le tableur. Tape Personnes en A1, Poignées de main en B1 et Augmentation en C1. En A2 à A9, tape 2, 3, 4, 5, 6, 7, 8 et 9. En B2, tape =A2*(A2-1)/2 et la même formule, avec la bonne ligne, en B3 à B9. En C3, tape =B3-B2, et de même en C4 à C9. En C10, tape =SUM(C3:C9) : le résultat doit être égal à B9 moins B2 — explique pourquoi. Tape la régularité que tu vois dans la colonne C et utilise-la pour prédire le nombre pour 10 personnes sans le tableur. (2) Un vrai problème avant-après. Demande à ton parent d'inventer un problème tiré de la vie de famille avec de vraies choses (par exemple partager des mangues, économiser de l'argent ou les âges dans la famille), résous-le avec un modèle en barres tapé comme [u][u][u], et vérifie ta réponse dans l'histoire. (3) Une preuve. Prouve que la somme de deux nombres impairs est toujours paire (écris les nombres impairs 2a + 1 et 2b + 1), puis trouve un contre-exemple à « la somme de deux nombres premiers est toujours paire ». (4) Échangez les rôles : donne à ton parent un problème de cette leçon, regarde comment il le résout, et tape une chose qu'il a faite et que tu pourrais imiter. Pas de sites extérieurs : tout se fait dans l'Académie et à la maison.",
+  "ht": "Kaye rezoud pwoblèm semèn nan, avèk yon paran. Pou chak pwoblèm tape kat tit — Konprann, Planifye, Egzekite, Verifye — e ekri anba chak. (1) Pwoblèm lanmen fanmi an. Si nan yon reyinyon fanmi tout moun bay tout lòt moun lanmen yon fwa, konbyen lanmen ki genyen? Rezoud li pou 2, 3, 4 ak 5 moun lè w jwe l oswa fè lis pè non yo, answit louvri fèy kalkil la: sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la. Tape Moun nan A1, Lanmen nan B1 ak Ogmantasyon nan C1. Nan A2 rive A9 tape 2, 3, 4, 5, 6, 7, 8 ak 9. Nan B2 tape =A2*(A2-1)/2 ak menm fòmil la, ak bon ranje a, nan B3 rive B9. Nan C3 tape =B3-B2, e menm jan an nan C4 rive C9. Nan C10 tape =SUM(C3:C9): li dwe egal B9 mwens B2 — esplike poukisa. Tape modèl ou wè nan kolòn C a e sèvi ak li pou predi nonb lan pou 10 moun san fèy kalkil la. (2) Yon vrè pwoblèm anvan-apre. Mande paran ou envante yon pwoblèm ki soti nan lavi fanmi an ak vrè bagay (pa egzanp separe mango, sere lajan oswa laj moun nan fanmi an), rezoud li ak yon modèl ba tape tankou [u][u][u], e verifye repons ou nan istwa a. (3) Yon prèv. Pwouve sòm de nonb enpè toujou pè (ekri nonb enpè yo 2a + 1 ak 2b + 1), answit jwenn yon kontrègzanp pou « sòm de nonb premye toujou pè ». (4) Chanje wòl: bay paran ou yon pwoblèm nan leson sa a, gade kijan li rezoud li, e tape yon bagay li fè ou ta ka kopye. Pa gen sit deyò: tout bagay fèt nan Akademi an ak lakay.",
+  "es": "El diario de resolución de problemas de la semana, con tu padre o tu madre. Para cada problema escribe cuatro títulos —Comprender, Planificar, Ejecutar, Revisar— y escribe debajo de cada uno. (1) El problema de los apretones de manos de la familia. Si en una reunión familiar cada persona da la mano una vez a todas las demás, ¿cuántos apretones hay? Resuélvelo para 2, 3, 4 y 5 personas representándolo o haciendo una lista de parejas de nombres, y luego abre la hoja de cálculo: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en el teléfono → Tablas y fórmulas con la hoja, y toca 🛠 Abrir la hoja. Escribe Personas en A1, Apretones en B1 y Aumento en C1. En A2 a A9 escribe 2, 3, 4, 5, 6, 7, 8 y 9. En B2 escribe =A2*(A2-1)/2 y la misma fórmula, con la fila correcta, en B3 a B9. En C3 escribe =B3-B2, y lo mismo en C4 a C9. En C10 escribe =SUM(C3:C9): debe ser igual a B9 menos B2; explica por qué. Escribe el patrón que ves en la columna C y úsalo para predecir el número para 10 personas sin la hoja. (2) Un problema real de antes y después. Pide a tu padre o a tu madre que invente un problema de la vida familiar con cosas reales (por ejemplo repartir mangos, ahorrar dinero o las edades de la familia), resuélvelo con un modelo de barras escrito como [u][u][u] y comprueba tu respuesta en la historia. (3) Una demostración. Demuestra que la suma de dos números impares siempre es par (escribe los impares como 2a + 1 y 2b + 1) y luego encuentra un contraejemplo de «la suma de dos números primos siempre es par». (4) Cambiad los papeles: dale a tu padre o a tu madre un problema de esta lección, mira cómo lo resuelve y escribe una cosa que hizo y que tú podrías imitar. Sin sitios externos: todo se hace en la Academia y en casa."
+ }
+}
