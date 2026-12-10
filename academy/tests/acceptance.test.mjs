@@ -1071,7 +1071,7 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
 
-test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) and AI Studio (AI8.2, AI ethics: bias, copyright, consent, disclosure), and week 12 math (M8.A6, quadratic graphs and solving by factorising) have full answer-checked lessons in four languages, and the week-10, week-11 and week-12 blocks teach them instead of a substitute', async () => {
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) and AI Studio (AI8.2, AI ethics: bias, copyright, consent, disclosure), and week 12 math (M8.A6, quadratic graphs and solving by factorising), English (E8.SPK, public speaking) and science (S8.EVO, evolution evidence and natural selection) have full answer-checked lessons in four languages, and the week-10, week-11 and week-12 blocks teach them instead of a substitute', async () => {
   const { needsSubstitute } = await import('../js/engine/substitute.js');
   const index = J('../content/lessons/index.json');
   const OL = cur.outline.find((o) => o.week === 10);
@@ -1262,5 +1262,56 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     const b = p.blocks.find((x) => x.subject === 'math');
     assert.ok(b?.curated, `week 12 math (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, ['M8.A6']);
     assert.equal(needsSubstitute(b, index, null).need, false, 'week 12 math needs no substitute');
+  }
+  // week 12 English (E8.SPK, public speaking) and science (S8.EVO, evolution evidence and natural selection): full lessons
+  // in four languages, every typed answer checked, nothing to draw or print, no outside sites, sheet tasks inside A1–C10
+  assert.deepEqual(W12.english, ['E8.SPK']); assert.deepEqual(W12.science, ['S8.EVO']);
+  const topics3 = { 'E8.SPK': [/purpose, audience and one clear message/i, /structure: the opening, signposts/i, /evidence you can hear/i, /delivery: voice, pace/i, /listening, questions, discussion and feedback/i],
+    'S8.EVO': [/variation and natural selection/i, /fossils and rock layers/i, /anatomy, embryos and DNA/i, /natural selection observed today/i, /artificial selection, new species and antibiotic resistance/i] };
+  for (const [id, days] of Object.entries(topics3)) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.ok(index.skills[id], `${id} is in the lesson index`);
+    for (const l of ['en', 'fr', 'ht', 'es']) {
+      assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length && les.goals[l]?.length === les.goals.en.length, `${id} has ${l}`);
+      assert.ok(les.task[l]?.length > les.task.en.length * 0.7, `${id} task in ${l}`);
+      assert.ok(les.days.every((d) => d.focus[l] && d.world?.[l]), `${id}: every day has a focus and a world connection in ${l}`);
+      for (const p of les.practice) assert.ok(p.q[l] && p.why[l] && (p.type !== 'mc' || p.o[l]?.length === p.o.en.length), `${id}: every item in ${l}`);
+    }
+    for (const w of days) assert.ok(les.days.some((d) => w.test(d.focus.en)), `${id} day focus ${w}`);
+    assert.ok(les.practice.length >= 15 && les.examples.length >= 2 && les.stretch.length >= 3, `${id}: 15+ practice items, 2 worked examples, 3 stretch`);
+    for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
+    const blob = JSON.stringify(les);
+    assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
+    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.match(les.task.en, /Open the sheet/);
+    for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
+    assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
+  }
+  // public speaking: timing answers are typed and checked; sources are said aloud; a recording stays in the family
+  const spk = J('../content/lessons/E8.SPK.json');
+  assert.ok(spk.practice.filter((p) => p.type === 'num').length >= 6, 'E8.SPK: 6+ typed timing and survey answers');
+  assert.equal(canonNum(spk.practice.find((p) => /fit in a 3-minute talk/.test(p.q.en)).a), canonNum('420'));
+  assert.equal(canonNum(spk.practice.find((p) => /How many words must you cut/.test(p.q.en)).a), canonNum('100'));
+  assert.match(spk.task.en, /recording stays in the family and is not posted anywhere/);
+  assert.match(spk.task.en, /=SUM\(B2:B6\)/);
+  // evolution: half-life and selection arithmetic are typed and checked; the bean experiment names its variables,
+  // keeps the student safe and stays within the built-in sheet; antibiotics are used only as a doctor prescribes
+  const evo = J('../content/lessons/S8.EVO.json');
+  assert.ok(evo.practice.filter((p) => p.type === 'num').length >= 10, 'S8.EVO: 10+ typed answers, each checked by its calculation');
+  assert.equal(canonNum(evo.practice.find((p) => /¼ of its original carbon-14/.test(p.q.en)).a), canonNum('11460'));
+  assert.equal(canonNum(evo.practice.find((p) => /percent of the survivors are dark/.test(p.q.en)).a), canonNum('87,5'));
+  assert.ok(/independent variable/.test(evo.task.en) && /dependent variable/.test(evo.task.en) && /control variables/.test(evo.task.en), 'S8.EVO experiment names its variables');
+  assert.ok(/never eat raw dried beans/.test(evo.task.en) && /small children/.test(evo.task.en) && /wash your hands/.test(evo.task.en), 'S8.EVO experiment safety');
+  assert.match(evo.explain.en.join(' '), /only when a doctor prescribes them/);
+  assert.match(evo.explain.en.join(' '), /we are not descended from chimpanzees/);
+  // the week-12 English and science blocks teach them on every school day, with no substitute
+  for (const day of ['2027-03-22', '2027-03-24', '2027-03-26']) {
+    const p = buildPlan(sampleRecord(), cur, day);
+    assert.equal(p.week, 12);
+    for (const [subj, id] of [['english', 'E8.SPK'], ['science', 'S8.EVO']]) {
+      const b = p.blocks.find((x) => x.subject === subj);
+      assert.ok(b?.curated, `week 12 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
+      assert.equal(needsSubstitute(b, index, null).need, false, `week 12 ${subj} needs no substitute`);
+    }
   }
 });
