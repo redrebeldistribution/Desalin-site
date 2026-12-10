@@ -1,0 +1,952 @@
+{
+ "skill": "AI8.2",
+ "subject": "ai",
+ "v": 1,
+ "title": {
+  "en": "AI ethics: bias, copyright, consent and disclosure",
+  "fr": "Éthique de l'IA : biais, droit d'auteur, consentement et transparence",
+  "ht": "Etik IA: patipri, dwa otè, konsantman ak transparans",
+  "es": "Ética de la IA: sesgo, derechos de autor, consentimiento y transparencia"
+ },
+ "goals": {
+  "en": [
+   "Explain where bias in an AI system comes from, and measure it by comparing error rates between groups",
+   "Decide who owns a text, picture, song or video and what you may use: copyright, public domain, licences and fair use",
+   "Ask for and respect consent before using a person's face, voice, words or data — with extra care for children",
+   "Label AI-made or AI-changed work honestly, refuse deepfakes, and use an ethics checklist before you share anything"
+  ],
+  "fr": [
+   "Expliquer d'où vient le biais d'un système d'IA, et le mesurer en comparant les taux d'erreur entre groupes",
+   "Décider à qui appartient un texte, une image, une chanson ou une vidéo et ce que tu as le droit d'utiliser : droit d'auteur, domaine public, licences et exceptions comme le droit de citation",
+   "Demander et respecter le consentement avant d'utiliser le visage, la voix, les mots ou les données d'une personne — avec un soin particulier pour les enfants",
+   "Signaler honnêtement un travail fait ou modifié par l'IA, refuser les deepfakes, et passer une liste de questions éthiques avant de partager quoi que ce soit"
+  ],
+  "ht": [
+   "Eksplike ki kote patipri nan yon sistèm IA soti, epi mezire l lè w konpare to erè ant gwoup yo",
+   "Deside kiyès ki mèt yon tèks, yon imaj, yon chante oswa yon videyo, ak sa ou gen dwa itilize: dwa otè, domèn piblik, lisans ak itilizasyon jis",
+   "Mande epi respekte konsantman anvan w sèvi ak figi, vwa, pawòl oswa done yon moun — ak plis prekosyon toujou pou timoun",
+   "Make onètman travay IA fè oswa chanje, refize deepfake, epi pase yon lis kesyon etik anvan w pataje nenpòt bagay"
+  ],
+  "es": [
+   "Explicar de dónde viene el sesgo de un sistema de IA y medirlo comparando las tasas de error entre grupos",
+   "Decidir de quién es un texto, una imagen, una canción o un video y qué puedes usar: derechos de autor, dominio público, licencias y uso legítimo",
+   "Pedir y respetar el consentimiento antes de usar la cara, la voz, las palabras o los datos de una persona — con cuidado especial con los niños",
+   "Etiquetar con honestidad el trabajo hecho o cambiado con IA, rechazar los deepfakes y usar una lista de preguntas éticas antes de compartir cualquier cosa"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Ethics means deciding what is right when a tool lets you do many things. In the first AI Studio lessons you saw how AI works and how to use it as an assistant; this lesson asks four questions about any AI project. Is it fair (bias)? Whose work is it (copyright)? Did the people in it agree (consent)? Are we honest about what the AI did (disclosure)? Behind all four is responsibility: an AI cannot be blamed or punished — the people who build it, choose it and use it are responsible. Start by listing the stakeholders: everyone who could be helped or hurt. In November 2021, all 193 member states of UNESCO adopted the first worldwide agreement on AI ethics, the Recommendation on the Ethics of Artificial Intelligence; it asks for fairness, privacy, transparency and human responsibility.",
+   "An AI system is biased when it works worse for some groups of people, or treats them unfairly. Bias comes from (1) the data — training data that leaves groups out, or that records past unfair decisions; (2) the labels — the people who labelled the examples brought their own judgements; (3) the design — what the builders chose to measure: a \"proxy\" such as a home postcode (ZIP code) can stand in for race or income even when race is never asked; (4) the use — a tool used for a job, a place or a language it was never tested on. Measure bias by testing each group separately and comparing error rates: 3 errors in 300 tries (1%) for one group and 27 in 300 (9%) for another means 9 times as many errors. One overall accuracy can hide this. In US hiring, the \"four-fifths rule\" of the 1978 Uniform Guidelines on Employee Selection Procedures flags a process when one group's selection rate is less than 80% of the rate of the group selected most. Fixes: better and wider data, testing every group, a human who reviews decisions, a way for people to appeal — and not using the tool where it fails.",
+   "Copyright: when a person creates an original text, picture, photo, song, video or program, they own the copyright automatically — no form to fill in. Other people need permission (a licence) to copy it, share it or change it. Copyright lasts a long time — in many countries, including the European Union, and for most works created in the United States since 1978, the author's life plus 70 years — and then the work enters the public domain, free for everyone (Shakespeare's plays, for example). Some creators give permission in advance with a Creative Commons licence: CC BY (use it, but credit the creator), BY-NC (no selling), BY-ND (no changes), BY-SA (share your new version under the same licence), CC0 (free for all, like the public domain). US law also has \"fair use\" (other countries have similar exceptions): a short quotation for a review, criticism, news or teaching may be allowed without asking — but it is judged case by case. Two common mistakes: \"I found it online\" is not permission, and \"I gave credit\" is not permission either.",
+   "Copyright and AI. In the United States only works with a human author are protected. In 2014 the US Copyright Office said it would not register works made by animals, and in 2018 a US court of appeals ruled that a macaque monkey which had taken selfies with a photographer's camera in Indonesia could not sue for copyright. In the same way, the Office has decided that pictures made by an AI tool on its own are not protected (you met Zarya of the Dawn in AI8.3). AI tools are trained on huge amounts of text, images and music, much of it under copyright; whether training without permission is allowed is being argued in courts and parliaments, and many artists, writers and musicians ask for consent, credit and payment. Your rules: do not ask an AI to copy a living artist's style or a famous character for something you share; do not put other people's work into an AI tool without permission; and check that what comes out is not a near-copy of someone's work.",
+   "Consent is a person's free and informed \"yes\" before you use their face, voice, words or personal data. Informed: they know what you will make, where it will be shown, who will see it and for how long. Free: no pressure, no tricks. And they can say no, or change their mind later. Children need a parent's consent too: in the United States, a 1998 law, the Children's Online Privacy Protection Act (COPPA), says that websites and apps aimed at children under 13 must get a parent's consent before collecting a child's personal information. Personal data includes a name, address, school, photos, voice recordings, location and health information. Collect only what you need (\"data minimisation\"). Never upload a photo or recording of another person into an AI tool without their consent — and a voice clone or face swap of a real person without consent is never acceptable.",
+   "Disclosure means telling your audience clearly what an AI did: \"Image made with an AI tool\", \"Voice changed with AI\", \"I wrote this; an AI suggested the title\". It keeps trust and lets people check. A deepfake is an AI-made or AI-changed video, picture or recording that makes a real person seem to say or do something they never did. Deepfakes are used for scams with cloned voices, lies before elections, bullying and ruined reputations — and they cause a second harm, the \"liar's dividend\": when fakes are common, people can wave away real evidence by calling it fake. The AI Studio rule: no deepfakes and no voice clones of real people, ever, even as a joke. Some tools add hidden watermarks or \"content credentials\" to AI-made files, but labels can be removed, so always check where something came from. Before you share any AI project, run the ethics checklist: Is it fair? Whose work is in it? Did everyone in it agree? Is the AI use labelled? Is private information kept out? Who could be hurt? Has your parent approved it?"
+  ],
+  "fr": [
+   "L'éthique, c'est décider ce qui est juste quand un outil permet de faire beaucoup de choses. Dans les premières leçons de l'AI Studio, tu as vu comment fonctionne l'IA et comment t'en servir comme assistant ; cette leçon pose quatre questions sur tout projet d'IA. Est-ce équitable (biais) ? À qui est ce travail (droit d'auteur) ? Les personnes concernées sont-elles d'accord (consentement) ? Sommes-nous honnêtes sur ce qu'a fait l'IA (transparence) ? Derrière les quatre, il y a la responsabilité : une IA ne peut être ni accusée ni punie — ce sont les personnes qui la construisent, la choisissent et l'utilisent qui sont responsables. Commence par lister les parties prenantes : toutes les personnes qui pourraient être aidées ou blessées. En novembre 2021, les 193 États membres de l'UNESCO ont adopté le premier accord mondial sur l'éthique de l'IA, la Recommandation sur l'éthique de l'intelligence artificielle ; elle demande l'équité, la protection de la vie privée, la transparence et la responsabilité humaine.",
+   "Un système d'IA est biaisé quand il fonctionne moins bien pour certains groupes de personnes, ou les traite injustement. Le biais vient (1) des données — des données d'entraînement qui oublient des groupes, ou qui enregistrent des décisions injustes du passé ; (2) des étiquettes — les personnes qui ont étiqueté les exemples ont apporté leurs propres jugements ; (3) de la conception — ce que les créateurs ont choisi de mesurer : une « variable indirecte » comme le code postal peut remplacer l'origine ou le revenu, même si on ne les demande jamais ; (4) de l'usage — un outil employé pour une tâche, un lieu ou une langue sur lesquels il n'a jamais été testé. On mesure le biais en testant chaque groupe séparément et en comparant les taux d'erreur : 3 erreurs sur 300 essais (1 %) pour un groupe et 27 sur 300 (9 %) pour un autre, c'est 9 fois plus d'erreurs. Une seule précision globale peut le cacher. Aux États-Unis, pour l'embauche, la « règle des quatre cinquièmes » des Uniform Guidelines on Employee Selection Procedures de 1978 signale un problème quand le taux de sélection d'un groupe est inférieur à 80 % de celui du groupe le plus sélectionné. Remèdes : des données meilleures et plus larges, tester chaque groupe, une personne qui revoit les décisions, un moyen de faire appel — et ne pas utiliser l'outil là où il échoue.",
+   "Le droit d'auteur : quand une personne crée un texte, une image, une photo, une chanson, une vidéo ou un programme original, elle en possède automatiquement le droit d'auteur — aucun formulaire à remplir. Les autres ont besoin d'une autorisation (une licence) pour le copier, le partager ou le modifier. Le droit d'auteur dure longtemps — dans de nombreux pays, dont l'Union européenne, et pour la plupart des œuvres créées aux États-Unis depuis 1978, la vie de l'auteur plus 70 ans — puis l'œuvre entre dans le domaine public, libre pour tous (les pièces de Shakespeare, par exemple). Certains créateurs donnent leur autorisation à l'avance avec une licence Creative Commons : CC BY (utilise-la, mais cite le créateur), BY-NC (pas de vente), BY-ND (pas de modification), BY-SA (partage ta nouvelle version sous la même licence), CC0 (libre pour tous, comme le domaine public). La loi américaine prévoit aussi le « fair use » (usage équitable ; d'autres pays ont des exceptions semblables, comme le droit de citation) : une courte citation pour une critique, un article d'actualité ou un cours peut être permise sans demander — mais c'est jugé au cas par cas. Deux erreurs fréquentes : « je l'ai trouvé en ligne » n'est pas une autorisation, et « j'ai cité l'auteur » non plus.",
+   "Droit d'auteur et IA. Aux États-Unis, seules les œuvres qui ont un auteur humain sont protégées. En 2014, le Bureau américain du droit d'auteur (US Copyright Office) a déclaré qu'il n'enregistrerait pas d'œuvres faites par des animaux, et en 2018 une cour d'appel américaine a jugé qu'un macaque qui avait pris des selfies avec l'appareil d'un photographe en Indonésie ne pouvait pas réclamer de droit d'auteur. De la même façon, ce Bureau a décidé que les images faites par un outil d'IA tout seul ne sont pas protégées (tu as vu Zarya of the Dawn dans AI8.3). Les outils d'IA sont entraînés sur d'énormes quantités de textes, d'images et de musique, dont une grande partie est protégée par le droit d'auteur ; la question de savoir si l'entraînement sans autorisation est permis est débattue devant les tribunaux et les parlements, et beaucoup d'artistes, d'écrivains et de musiciens demandent consentement, mention et rémunération. Tes règles : ne demande pas à une IA de copier le style d'un artiste vivant ou un personnage célèbre pour quelque chose que tu partages ; ne mets pas le travail des autres dans un outil d'IA sans autorisation ; et vérifie que le résultat n'est pas une quasi-copie du travail de quelqu'un.",
+   "Le consentement, c'est le « oui » libre et éclairé d'une personne avant que tu utilises son visage, sa voix, ses mots ou ses données personnelles. Éclairé : elle sait ce que tu vas faire, où ce sera montré, qui le verra et pour combien de temps. Libre : sans pression, sans piège. Et elle peut dire non, ou changer d'avis plus tard. Les enfants ont aussi besoin du consentement d'un parent : aux États-Unis, une loi de 1998, le Children's Online Privacy Protection Act (COPPA), oblige les sites et applications destinés aux enfants de moins de 13 ans à obtenir le consentement d'un parent avant de recueillir les informations personnelles d'un enfant. Les données personnelles comprennent le nom, l'adresse, l'école, les photos, les enregistrements de voix, la localisation et les informations de santé. Ne recueille que ce dont tu as besoin (« minimisation des données »). Ne mets jamais la photo ou l'enregistrement d'une autre personne dans un outil d'IA sans son consentement — et un clonage de voix ou un échange de visage d'une vraie personne sans consentement n'est jamais acceptable.",
+   "La transparence, c'est dire clairement à ton public ce qu'a fait une IA : « Image faite avec un outil d'IA », « Voix modifiée par IA », « J'ai écrit ce texte ; une IA a proposé le titre ». Cela garde la confiance et permet de vérifier. Un deepfake (hypertrucage) est une vidéo, une image ou un enregistrement fait ou modifié par une IA qui fait croire qu'une vraie personne a dit ou fait quelque chose qu'elle n'a jamais dit ni fait. Les deepfakes servent à des arnaques avec des voix clonées, à des mensonges avant des élections, au harcèlement et à détruire des réputations — et ils causent un second tort, le « dividende du menteur » : quand les faux sont partout, on peut écarter une vraie preuve en la traitant de fausse. La règle de l'AI Studio : pas de deepfakes ni de clones de voix de vraies personnes, jamais, même pour rire. Certains outils ajoutent des filigranes cachés ou des « certificats de contenu » aux fichiers faits par IA, mais ces marques peuvent être retirées : vérifie donc toujours d'où vient une chose. Avant de partager un projet d'IA, passe la liste éthique : Est-ce équitable ? Le travail de qui s'y trouve ? Toutes les personnes présentes sont-elles d'accord ? L'usage de l'IA est-il signalé ? Les informations privées sont-elles exclues ? Qui pourrait être blessé ? Ton parent a-t-il approuvé ?"
+  ],
+  "ht": [
+   "Etik se deside sa ki byen lè yon zouti pèmèt ou fè anpil bagay. Nan premye leson AI Studio yo, ou te wè kijan IA mache ak kijan pou sèvi avè l kòm asistan; leson sa a poze kat kesyon sou nenpòt pwojè IA. Èske li jis (patipri)? Travay kiyès li ye (dwa otè)? Èske moun ki ladan l yo te dakò (konsantman)? Èske nou onèt sou sa IA a fè (transparans)? Dèyè kat kesyon sa yo gen responsablite: yo pa ka blame ni pini yon IA — moun ki konstwi l, ki chwazi l ak ki sèvi avè l yo responsab. Kòmanse pa fè lis moun ki konsène yo: tout moun ki ka jwenn èd oswa ki ka blese. An novanm 2021, tout 193 eta manm UNESCO te adopte premye akò mondyal sou etik IA, Rekòmandasyon sou etik entèlijans atifisyèl; li mande jistis, respè vi prive, transparans ak responsablite moun.",
+   "Yon sistèm IA gen patipri lè li mache pi mal pou kèk gwoup moun, oswa lè li trete yo enjisteman. Patipri soti (1) nan done yo — done antrènman ki kite kèk gwoup deyò, oswa ki anrejistre desizyon enjis nan tan pase; (2) nan etikèt yo — moun ki te mete etikèt sou egzanp yo te pote pwòp jijman pa yo; (3) nan konsepsyon an — sa moun ki konstwi l yo te chwazi mezire: yon « ranplasan » tankou kòd postal (ZIP code) ka kanpe pou ras oswa revni menm lè yo pa janm mande ras; (4) nan fason yo itilize l — yon zouti yo sèvi pou yon travay, yon kote oswa yon lang yo pa t janm teste l sou li. Mezire patipri lè w teste chak gwoup apa epi konpare to erè yo: 3 erè sou 300 esè (1 %) pou yon gwoup ak 27 sou 300 (9 %) pou yon lòt vle di 9 fwa plis erè. Yon sèl presizyon jeneral ka kache sa. Ozetazini, pou anbochaj, « règ kat senkyèm » nan Uniform Guidelines on Employee Selection Procedures 1978 yo make yon pwoblèm lè to seleksyon yon gwoup pi piti pase 80 % to gwoup yo chwazi plis la. Remèd: done ki pi bon e ki pi laj, teste chak gwoup, yon moun ki revize desizyon yo, yon fason pou moun fè apèl — epi pa sèvi ak zouti a kote li echwe.",
+   "Dwa otè: lè yon moun kreye yon tèks, yon imaj, yon foto, yon chante, yon videyo oswa yon pwogram ki orijinal, li gen dwa otè sou li otomatikman — pa gen fòm pou ranpli. Lòt moun bezwen pèmisyon (yon lisans) pou kopye l, pataje l oswa chanje l. Dwa otè dire lontan — nan anpil peyi, tankou Inyon Ewopeyen an, ak pou pifò travay yo kreye Ozetazini depi 1978, se lavi otè a plis 70 an — apre sa travay la antre nan domèn piblik, li lib pou tout moun (pyès teyat Shakespeare yo, pa egzanp). Gen kreyatè ki bay pèmisyon davans ak yon lisans Creative Commons: CC BY (sèvi avè l, men site kreyatè a), BY-NC (pa vann), BY-ND (pa chanje), BY-SA (pataje nouvo vèsyon ou an anba menm lisans lan), CC0 (lib pou tout moun, tankou domèn piblik). Lwa ameriken an gen « fair use » tou (itilizasyon jis; lòt peyi gen eksepsyon ki sanble): yon ti sitasyon kout pou yon kritik, yon nouvèl oswa yon kou ka pèmèt san w pa mande — men yo jije sa ka pa ka. De erè moun fè souvan: « mwen jwenn li sou entènèt » se pa yon pèmisyon, epi « mwen site otè a » se pa yon pèmisyon nonplis.",
+   "Dwa otè ak IA. Ozetazini, se sèlman travay ki gen yon otè moun ki pwoteje. An 2014, Biwo dwa otè ameriken an (US Copyright Office) te di li p ap anrejistre travay bèt fè, epi an 2018 yon tribinal apèl ameriken te deside yon makak ki te pran selfi ak aparèy foto yon fotograf an Endonezi pa t ka mande dwa otè. Menm jan an, Biwo sa a deside imaj yon zouti IA fè poukont li pa pwoteje (ou te wè Zarya of the Dawn nan AI8.3). Yo antrene zouti IA sou yon pakèt tèks, imaj ak mizik, anpil ladan yo anba dwa otè; kesyon pou konnen si yo gen dwa antrene san pèmisyon an ap diskite devan tribinal ak palman, epi anpil atis, ekriven ak mizisyen mande konsantman, non yo ak peman. Règ pa w: pa mande yon IA kopye stil yon atis ki vivan oswa yon pèsonaj ki popilè pou yon bagay w ap pataje; pa mete travay lòt moun nan yon zouti IA san pèmisyon; epi verifye sa ki soti a pa prèske yon kopi travay yon moun.",
+   "Konsantman se « wi » yon moun bay lib e an konesans anvan w sèvi ak figi l, vwa l, pawòl li oswa done pèsonèl li. An konesans: li konnen kisa w pral fè, ki kote y ap montre l, kiyès ki pral wè l ak pou konbyen tan. Lib: san presyon, san riz. Epi li ka di non, oswa chanje lide pita. Timoun bezwen konsantman yon paran tou: Ozetazini, yon lwa 1998, Children's Online Privacy Protection Act (COPPA), di sit ak aplikasyon ki fèt pou timoun ki poko gen 13 an dwe jwenn konsantman yon paran anvan yo ranmase enfòmasyon pèsonèl yon timoun. Done pèsonèl gen ladan yo non, adrès, lekòl, foto, anrejistreman vwa, kote yon moun ye ak enfòmasyon sou sante. Ranmase sèlman sa w bezwen (« minimize done »). Pa janm mete foto oswa anrejistreman yon lòt moun nan yon zouti IA san konsantman li — epi kopye vwa oswa chanje figi yon moun ki egziste san konsantman li pa janm akseptab.",
+   "Transparans vle di di piblik ou klè kisa yon IA te fè: « Imaj yo fè ak yon zouti IA », « Vwa IA chanje », « Se mwen ki ekri sa; yon IA te pwopoze tit la ». Sa kenbe konfyans epi li pèmèt moun verifye. Yon deepfake se yon videyo, yon imaj oswa yon anrejistreman IA fè oswa chanje ki fè yon moun ki egziste sanble li di oswa li fè yon bagay li pa t janm di ni fè. Yo sèvi ak deepfake pou eskwokri ak vwa kopye, pou manti anvan eleksyon, pou pèsekite moun ak pou kraze repitasyon — epi yo lakòz yon dezyèm mal, « benefis mantè a »: lè fo bagay yo toupatou, moun ka rejte yon vrè prèv lè yo di se fo. Règ AI Studio a: pa gen deepfake ni kopi vwa moun ki egziste, janm, menm pou fè blag. Gen zouti ki ajoute mak dlo kache oswa « sètifika kontni » sou fichye IA fè, men moun ka retire mak sa yo, kidonk toujou verifye ki kote yon bagay soti. Anvan w pataje nenpòt pwojè IA, pase lis etik la: Èske li jis? Travay kiyès ki ladan l? Èske tout moun ki ladan l te dakò? Èske nou make sa IA a fè? Èske nou kite enfòmasyon prive deyò? Kiyès ki ka blese? Èske paran ou apwouve l?"
+  ],
+  "es": [
+   "La ética consiste en decidir qué está bien cuando una herramienta permite hacer muchas cosas. En las primeras lecciones del AI Studio viste cómo funciona la IA y cómo usarla como asistente; esta lección hace cuatro preguntas sobre cualquier proyecto de IA. ¿Es justo (sesgo)? ¿De quién es el trabajo (derechos de autor)? ¿Las personas que aparecen estuvieron de acuerdo (consentimiento)? ¿Somos honestos sobre lo que hizo la IA (transparencia)? Detrás de las cuatro está la responsabilidad: a una IA no se le puede culpar ni castigar — las personas que la construyen, la eligen y la usan son las responsables. Empieza por hacer la lista de las partes interesadas: todas las personas que podrían salir ayudadas o perjudicadas. En noviembre de 2021, los 193 Estados miembros de la UNESCO adoptaron el primer acuerdo mundial sobre la ética de la IA, la Recomendación sobre la ética de la inteligencia artificial; pide justicia, privacidad, transparencia y responsabilidad humana.",
+   "Un sistema de IA tiene sesgo cuando funciona peor para algunos grupos de personas o los trata de forma injusta. El sesgo viene (1) de los datos — datos de entrenamiento que dejan fuera a algunos grupos o que registran decisiones injustas del pasado; (2) de las etiquetas — las personas que etiquetaron los ejemplos pusieron sus propios juicios; (3) del diseño — lo que los creadores decidieron medir: una «variable sustituta» como el código postal (ZIP code) puede ocupar el lugar de la raza o de los ingresos aunque nunca se pregunte por la raza; (4) del uso — una herramienta usada para una tarea, un lugar o un idioma con los que nunca se probó. El sesgo se mide probando cada grupo por separado y comparando las tasas de error: 3 errores en 300 intentos (1 %) para un grupo y 27 en 300 (9 %) para otro significa 9 veces más errores. Una sola precisión global puede ocultarlo. En la contratación en Estados Unidos, la «regla de los cuatro quintos» de las Uniform Guidelines on Employee Selection Procedures de 1978 señala un problema cuando la tasa de selección de un grupo es menor que el 80 % de la del grupo más seleccionado. Soluciones: datos mejores y más amplios, probar cada grupo, una persona que revise las decisiones, una forma de reclamar — y no usar la herramienta donde falla.",
+   "Derechos de autor: cuando una persona crea un texto, una imagen, una foto, una canción, un video o un programa original, tiene los derechos de autor automáticamente — no hay que llenar ningún formulario. Los demás necesitan permiso (una licencia) para copiarlo, compartirlo o cambiarlo. Los derechos de autor duran mucho tiempo — en muchos países, incluida la Unión Europea, y para la mayoría de las obras creadas en Estados Unidos desde 1978, la vida del autor más 70 años — y después la obra pasa al dominio público, libre para todos (las obras de teatro de Shakespeare, por ejemplo). Algunos creadores dan permiso por adelantado con una licencia Creative Commons: CC BY (úsala, pero da crédito al creador), BY-NC (sin vender), BY-ND (sin cambios), BY-SA (comparte tu nueva versión con la misma licencia), CC0 (libre para todos, como el dominio público). La ley de Estados Unidos también tiene el «fair use» (uso legítimo; otros países tienen excepciones parecidas, como el derecho de cita): una cita corta para una reseña, una crítica, una noticia o una clase puede estar permitida sin pedir permiso — pero se juzga caso por caso. Dos errores comunes: «lo encontré en internet» no es un permiso, y «di crédito al autor» tampoco lo es.",
+   "Derechos de autor e IA. En Estados Unidos solo se protegen las obras que tienen un autor humano. En 2014 la Oficina de Derechos de Autor de Estados Unidos (US Copyright Office) dijo que no registraría obras hechas por animales, y en 2018 un tribunal de apelaciones de Estados Unidos decidió que un macaco que se había tomado selfis con la cámara de un fotógrafo en Indonesia no podía reclamar derechos de autor. Del mismo modo, esa Oficina ha decidido que las imágenes hechas por una herramienta de IA por sí sola no están protegidas (viste Zarya of the Dawn en AI8.3). Las herramientas de IA se entrenan con enormes cantidades de textos, imágenes y música, gran parte con derechos de autor; si se permite entrenar sin permiso se está discutiendo en tribunales y parlamentos, y muchos artistas, escritores y músicos piden consentimiento, crédito y pago. Tus reglas: no pidas a una IA que copie el estilo de un artista vivo o un personaje famoso para algo que vas a compartir; no metas el trabajo de otras personas en una herramienta de IA sin permiso; y comprueba que lo que sale no sea casi una copia del trabajo de alguien.",
+   "El consentimiento es el «sí» libre e informado de una persona antes de que uses su cara, su voz, sus palabras o sus datos personales. Informado: sabe qué vas a hacer, dónde se mostrará, quién lo verá y durante cuánto tiempo. Libre: sin presiones ni trampas. Y puede decir que no, o cambiar de opinión más tarde. Los niños necesitan también el consentimiento de su padre o su madre: en Estados Unidos, una ley de 1998, la Children's Online Privacy Protection Act (COPPA), dice que los sitios y aplicaciones dirigidos a niños menores de 13 años deben obtener el consentimiento de un padre o una madre antes de recoger información personal de un niño. Los datos personales incluyen el nombre, la dirección, la escuela, las fotos, las grabaciones de voz, la ubicación y la información de salud. Recoge solo lo que necesitas («minimización de datos»). Nunca subas la foto o la grabación de otra persona a una herramienta de IA sin su consentimiento — y clonar la voz o cambiar la cara de una persona real sin consentimiento nunca es aceptable.",
+   "Transparencia significa decirle claramente a tu público qué hizo una IA: «Imagen hecha con una herramienta de IA», «Voz cambiada con IA», «Lo escribí yo; una IA sugirió el título». Así se mantiene la confianza y la gente puede comprobar. Un deepfake (ultrafalso) es un video, una imagen o una grabación hecha o cambiada con IA que hace parecer que una persona real dijo o hizo algo que nunca dijo ni hizo. Los deepfakes se usan para estafas con voces clonadas, mentiras antes de las elecciones, acoso y para arruinar reputaciones — y causan un segundo daño, el «dividendo del mentiroso»: cuando los montajes son comunes, se puede descartar una prueba real diciendo que es falsa. La regla del AI Studio: nada de deepfakes ni de clones de la voz de personas reales, nunca, ni siquiera en broma. Algunas herramientas añaden marcas de agua ocultas o «credenciales de contenido» a los archivos hechos con IA, pero esas marcas se pueden quitar, así que comprueba siempre de dónde viene algo. Antes de compartir cualquier proyecto de IA, pasa la lista ética: ¿Es justo? ¿El trabajo de quién está dentro? ¿Todas las personas que aparecen estuvieron de acuerdo? ¿Está indicado el uso de IA? ¿La información privada quedó fuera? ¿A quién podría hacer daño? ¿Lo aprobó tu padre o tu madre?"
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A fairness audit (made-up numbers). A face-unlock app is tested on 200 tries by people in Group A and 200 tries by people in Group B. It fails 4 times for Group A and 18 times for Group B. Is it fair? What should happen next?",
+    "fr": "Un audit d'équité (nombres inventés). Une application de déverrouillage par le visage est testée sur 200 essais de personnes du groupe A et 200 essais de personnes du groupe B. Elle échoue 4 fois pour le groupe A et 18 fois pour le groupe B. Est-elle équitable ? Que faut-il faire ensuite ?",
+    "ht": "Yon kontwòl jistis (nonm envante). Yo teste yon aplikasyon ki louvri telefòn ak figi sou 200 esè moun nan Gwoup A ak 200 esè moun nan Gwoup B. Li echwe 4 fwa pou Gwoup A ak 18 fwa pou Gwoup B. Èske li jis? Kisa ki dwe fèt apre?",
+    "es": "Una auditoría de justicia (números inventados). Se prueba una aplicación que desbloquea el teléfono con la cara en 200 intentos de personas del grupo A y 200 intentos de personas del grupo B. Falla 4 veces con el grupo A y 18 veces con el grupo B. ¿Es justa? ¿Qué debe pasar después?"
+   },
+   "steps": {
+    "en": [
+     "Error rate for Group A: 4 ÷ 200 = 0.02 = 2%.",
+     "Error rate for Group B: 18 ÷ 200 = 0.09 = 9%.",
+     "Compare: 9 ÷ 2 = 4.5, so Group B meets 4.5 times as many failures.",
+     "The overall error rate, (4 + 18) ÷ 400 = 5.5%, sounds acceptable — and hides the difference. That is why each group is tested separately.",
+     "Possible causes: too few Group B faces in the training data, or test photos taken in poor light for one group.",
+     "Next steps: collect better and wider data, test again for each group, offer a PIN as another way to unlock, and do not release the app until the gap is closed."
+    ],
+    "fr": [
+     "Taux d'erreur du groupe A : 4 ÷ 200 = 0,02 = 2 %.",
+     "Taux d'erreur du groupe B : 18 ÷ 200 = 0,09 = 9 %.",
+     "Comparaison : 9 ÷ 2 = 4,5, donc le groupe B subit 4,5 fois plus d'échecs.",
+     "Le taux d'erreur global, (4 + 18) ÷ 400 = 5,5 %, semble acceptable — et cache l'écart. C'est pourquoi on teste chaque groupe séparément.",
+     "Causes possibles : trop peu de visages du groupe B dans les données d'entraînement, ou des photos de test prises avec une mauvaise lumière pour un groupe.",
+     "Ensuite : réunir des données meilleures et plus larges, retester chaque groupe, proposer un code PIN pour déverrouiller autrement, et ne pas lancer l'application tant que l'écart n'est pas comblé."
+    ],
+    "ht": [
+     "To erè Gwoup A: 4 ÷ 200 = 0,02 = 2 %.",
+     "To erè Gwoup B: 18 ÷ 200 = 0,09 = 9 %.",
+     "Konpare: 9 ÷ 2 = 4,5, kidonk Gwoup B jwenn 4,5 fwa plis echèk.",
+     "To erè jeneral la, (4 + 18) ÷ 400 = 5,5 %, sanble akseptab — epi li kache diferans lan. Se poutèt sa yo teste chak gwoup apa.",
+     "Kòz ki posib: twò piti figi Gwoup B nan done antrènman yo, oswa foto tès yo te pran nan move limyè pou yon gwoup.",
+     "Apre sa: ranmase done ki pi bon e ki pi laj, reteste chak gwoup, ofri yon kòd PIN kòm lòt fason pou louvri, epi pa lanse aplikasyon an toutotan diferans lan pa fèmen."
+    ],
+    "es": [
+     "Tasa de error del grupo A: 4 ÷ 200 = 0.02 = 2 %.",
+     "Tasa de error del grupo B: 18 ÷ 200 = 0.09 = 9 %.",
+     "Compara: 9 ÷ 2 = 4.5, así que el grupo B sufre 4.5 veces más fallos.",
+     "La tasa de error global, (4 + 18) ÷ 400 = 5.5 %, parece aceptable — y oculta la diferencia. Por eso se prueba cada grupo por separado.",
+     "Causas posibles: muy pocas caras del grupo B en los datos de entrenamiento, o fotos de prueba tomadas con mala luz para un grupo.",
+     "Después: reunir datos mejores y más amplios, volver a probar cada grupo, ofrecer un PIN como otra forma de desbloquear, y no lanzar la aplicación hasta cerrar la diferencia."
+    ]
+   },
+   "answer": {
+    "en": "2% vs 9% failures: Group B meets 4.5 times as many. Not fair yet — fix the data, retest each group and offer another way to unlock.",
+    "fr": "2 % contre 9 % d'échecs : le groupe B en subit 4,5 fois plus. Pas encore équitable — corriger les données, retester chaque groupe et offrir un autre moyen de déverrouiller.",
+    "ht": "2 % kont 9 % echèk: Gwoup B jwenn 4,5 fwa plis. Li poko jis — korije done yo, reteste chak gwoup epi ofri yon lòt fason pou louvri.",
+    "es": "2 % frente a 9 % de fallos: el grupo B sufre 4.5 veces más. Todavía no es justa — corregir los datos, volver a probar cada grupo y ofrecer otra forma de desbloquear."
+   }
+  },
+  {
+   "q": {
+    "en": "A copyright and consent check for your AI Studio video. Your plan uses: (a) a popular song as background music; (b) a photo of the Citadelle scanned from a library book; (c) your cousin, aged 10, in one scene; (d) a picture of a beach that you made with an AI image tool; (e) a sound effect your parent has, marked CC BY. What may you use, and how?",
+    "fr": "Une vérification droit d'auteur et consentement pour ta vidéo de l'AI Studio. Ton plan utilise : (a) une chanson connue en musique de fond ; (b) une photo de la Citadelle scannée dans un livre de la bibliothèque ; (c) ton cousin de 10 ans dans une scène ; (d) une image de plage que tu as faite avec un outil d'IA ; (e) un effet sonore que ton parent possède, marqué CC BY. Qu'as-tu le droit d'utiliser, et comment ?",
+    "ht": "Yon verifikasyon dwa otè ak konsantman pou videyo AI Studio ou. Plan ou sèvi ak: (a) yon chante ki popilè kòm mizik dèyè; (b) yon foto Sitadèl la yo eskane nan yon liv bibliyotèk; (c) kouzen ou ki gen 10 an nan yon sèn; (d) yon imaj plaj ou fè ak yon zouti IA; (e) yon efè son paran ou genyen, ki make CC BY. Kisa ou gen dwa itilize, epi kijan?",
+    "es": "Una revisión de derechos de autor y consentimiento para tu video del AI Studio. Tu plan usa: (a) una canción famosa como música de fondo; (b) una foto de la Ciudadela escaneada de un libro de la biblioteca; (c) a tu primo de 10 años en una escena; (d) una imagen de una playa que hiciste con una herramienta de IA; (e) un efecto de sonido que tiene tu padre o tu madre, marcado CC BY. ¿Qué puedes usar y cómo?"
+   },
+   "steps": {
+    "en": [
+     "(a) No: the song is under copyright, and using a whole song as background is not a short quotation. Use sounds or music you make at home instead.",
+     "(b) No, not without the permission of whoever owns the photo. Use your own photo or one that is in the public domain, with its source.",
+     "(c) Only if your cousin agrees AND his parent gives consent, after you explain what the scene is, where the video will be shown and who will see it. If they say no, film the scene without him.",
+     "(d) Yes, with a label such as \"Beach picture made with an AI tool\". Check that it shows no real person and is not a near-copy of a real photo.",
+     "(e) Yes: CC BY allows use with credit. Put the creator's name and the licence in the credits.",
+     "Then run the rest of the checklist: no private information (no names, school or address), and your parent approves the video before anyone sees it."
+    ],
+    "fr": [
+     "(a) Non : la chanson est protégée par le droit d'auteur, et une chanson entière en musique de fond n'est pas une courte citation. Utilise plutôt des sons ou une musique que tu fais à la maison.",
+     "(b) Non, pas sans l'autorisation de la personne à qui appartient la photo. Utilise ta propre photo ou une photo du domaine public, avec sa source.",
+     "(c) Seulement si ton cousin est d'accord ET si son parent donne son consentement, après que tu as expliqué ce qu'est la scène, où la vidéo sera montrée et qui la verra. S'ils disent non, tourne la scène sans lui.",
+     "(d) Oui, avec une mention comme « Image de plage faite avec un outil d'IA ». Vérifie qu'elle ne montre aucune vraie personne et n'est pas une quasi-copie d'une vraie photo.",
+     "(e) Oui : CC BY permet l'usage avec mention. Mets le nom du créateur et la licence dans le générique.",
+     "Puis termine la liste : aucune information privée (pas de noms, d'école ni d'adresse), et ton parent approuve la vidéo avant que quiconque la voie."
+    ],
+    "ht": [
+     "(a) Non: chante a anba dwa otè, epi yon chante tout antye kòm mizik dèyè se pa yon ti sitasyon kout. Pito sèvi ak son oswa mizik ou fè lakay ou.",
+     "(b) Non, pa san pèmisyon moun ki mèt foto a. Sèvi ak pwòp foto pa w oswa yon foto ki nan domèn piblik, ak sous li.",
+     "(c) Sèlman si kouzen ou dakò EPI paran li bay konsantman, apre w fin eksplike kisa sèn nan ye, ki kote y ap montre videyo a ak kiyès ki pral wè l. Si yo di non, filme sèn nan san li.",
+     "(d) Wi, ak yon mak tankou « Imaj plaj yo fè ak yon zouti IA ». Verifye li pa montre okenn moun ki egziste epi li pa prèske yon kopi yon vrè foto.",
+     "(e) Wi: CC BY pèmèt ou sèvi avè l si w site kreyatè a. Mete non kreyatè a ak lisans lan nan kredi yo.",
+     "Apre sa fini lis la: pa gen enfòmasyon prive (pa gen non, lekòl ni adrès), epi paran ou apwouve videyo a anvan nenpòt moun wè l."
+    ],
+    "es": [
+     "(a) No: la canción tiene derechos de autor, y una canción entera como música de fondo no es una cita corta. Usa mejor sonidos o música que hagas en casa.",
+     "(b) No, no sin el permiso de quien sea dueño de la foto. Usa una foto tuya o una del dominio público, con su fuente.",
+     "(c) Solo si tu primo está de acuerdo Y su padre o su madre da su consentimiento, después de explicarles qué es la escena, dónde se mostrará el video y quién lo verá. Si dicen que no, graba la escena sin él.",
+     "(d) Sí, con una etiqueta como «Imagen de playa hecha con una herramienta de IA». Comprueba que no muestra a ninguna persona real y que no es casi una copia de una foto real.",
+     "(e) Sí: CC BY permite usarlo dando crédito. Pon el nombre del creador y la licencia en los créditos.",
+     "Luego termina la lista: nada de información privada (ni nombres, ni escuela, ni dirección), y tu padre o tu madre aprueba el video antes de que nadie lo vea."
+    ]
+   },
+   "answer": {
+    "en": "(a) no, (b) no without permission, (c) only with his agreement and his parent's consent, (d) yes with an AI label, (e) yes with credit and the licence.",
+    "fr": "(a) non, (b) non sans autorisation, (c) seulement avec son accord et le consentement de son parent, (d) oui avec une mention IA, (e) oui avec la mention du créateur et de la licence.",
+    "ht": "(a) non, (b) non san pèmisyon, (c) sèlman si li dakò epi paran li bay konsantman, (d) wi ak yon mak IA, (e) wi si w site kreyatè a ak lisans lan.",
+    "es": "(a) no, (b) no sin permiso, (c) solo con su acuerdo y el consentimiento de su padre o su madre, (d) sí con una etiqueta de IA, (e) sí dando crédito y la licencia."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Bias and fairness: where bias comes from and how to measure it",
+    "fr": "Biais et équité : d'où vient le biais et comment le mesurer",
+    "ht": "Patipri ak jistis: ki kote patipri soti ak kijan pou mezire l",
+    "es": "Sesgo y justicia: de dónde viene el sesgo y cómo medirlo"
+   },
+   "world": {
+    "en": "In October 2018 the news agency Reuters reported that Amazon had dropped an experimental AI tool for rating job applications. It had learned from about 10 years of past applications, mostly from men, and it marked down CVs that contained the word \"women's\", as in \"women's chess club\". The team could not make sure it would be fair, so the project ended.",
+    "fr": "En octobre 2018, l'agence de presse Reuters a révélé qu'Amazon avait abandonné un outil d'IA expérimental qui notait les candidatures. Il avait appris à partir d'environ 10 ans de candidatures passées, venant surtout d'hommes, et il baissait la note des CV qui contenaient le mot « women's » (« féminin »), comme dans « club d'échecs féminin ». L'équipe ne pouvait pas garantir qu'il serait équitable : le projet a été arrêté.",
+    "ht": "An oktòb 2018, ajans nouvèl Reuters te rapòte Amazon te abandone yon zouti IA esperimantal ki t ap bay nòt pou demann travay. Li te aprann sou anviwon 10 an demann travay ki te pase, pifò nan men gason, epi li te bay mwens pwen pou CV ki te gen mo « women's » (« fanm ») ladan yo, tankou nan « klib echèk fanm ». Ekip la pa t ka asire li t ap jis, kidonk pwojè a te fini.",
+    "es": "En octubre de 2018, la agencia de noticias Reuters informó de que Amazon había abandonado una herramienta experimental de IA que puntuaba solicitudes de empleo. Había aprendido de unos 10 años de solicitudes anteriores, la mayoría de hombres, y bajaba la puntuación de los currículos que contenían la palabra «women's» («femenino»), como en «club de ajedrez femenino». El equipo no podía asegurar que fuera justa, así que el proyecto terminó."
+   }
+  },
+  {
+   "focus": {
+    "en": "Copyright: who owns what, the public domain, licences and fair use",
+    "fr": "Le droit d'auteur : qui possède quoi, le domaine public, les licences et les exceptions",
+    "ht": "Dwa otè: kiyès ki mèt kisa, domèn piblik, lisans ak itilizasyon jis",
+    "es": "Derechos de autor: quién es dueño de qué, el dominio público, las licencias y el uso legítimo"
+   },
+   "world": {
+    "en": "The Statute of Anne, passed in Great Britain in 1710, is often called the first copyright law: it gave the rights to authors, not only to printers, for 14 years, which could be renewed once for 14 more. In 1886 the Berne Convention, signed in Switzerland, began an agreement in which countries protect the works of each other's authors; most countries of the world belong to it today.",
+    "fr": "Le Statut de la reine Anne, voté en Grande-Bretagne en 1710, est souvent présenté comme la première loi sur le droit d'auteur : il donnait les droits aux auteurs, et pas seulement aux imprimeurs, pour 14 ans, renouvelables une fois pour 14 ans de plus. En 1886, la Convention de Berne, signée en Suisse, a lancé un accord dans lequel les pays protègent les œuvres des auteurs des autres pays ; la plupart des pays du monde en font partie aujourd'hui.",
+    "ht": "Estati Rèn Ann nan, yo te vote nan Grann Bretay an 1710, souvan yo rele l premye lwa sou dwa otè: li te bay otè yo dwa yo, pa sèlman enprimè yo, pou 14 an, epi yo te ka renouvle l yon fwa pou 14 an ankò. An 1886, Konvansyon Bèn nan, yo te siyen an Swis, te kòmanse yon akò kote peyi yo pwoteje travay otè lòt peyi yo; pifò peyi sou latè fè pati l jodi a.",
+    "es": "El Estatuto de la Reina Ana, aprobado en Gran Bretaña en 1710, suele llamarse la primera ley de derechos de autor: daba los derechos a los autores, no solo a los impresores, durante 14 años, renovables una vez por otros 14. En 1886 el Convenio de Berna, firmado en Suiza, inició un acuerdo en el que los países protegen las obras de los autores de los demás; hoy pertenece a él la mayoría de los países del mundo."
+   }
+  },
+  {
+   "focus": {
+    "en": "Copyright and AI: human authors, training data and copying a style",
+    "fr": "Droit d'auteur et IA : auteurs humains, données d'entraînement et copie d'un style",
+    "ht": "Dwa otè ak IA: otè moun, done antrènman ak kopye yon stil",
+    "es": "Derechos de autor e IA: autores humanos, datos de entrenamiento y copiar un estilo"
+   },
+   "world": {
+    "en": "In 2011, in Indonesia, a crested macaque took selfies with a British wildlife photographer's camera. In 2014 the US Copyright Office said it would not register works made by animals, and in 2018 a US court of appeals ruled that the monkey could not sue for copyright. The same question — can a non-human be an author? — now comes up with AI.",
+    "fr": "En 2011, en Indonésie, un macaque à crête a pris des selfies avec l'appareil d'un photographe animalier britannique. En 2014, le Bureau américain du droit d'auteur a déclaré qu'il n'enregistrerait pas d'œuvres faites par des animaux, et en 2018 une cour d'appel américaine a jugé que le singe ne pouvait pas réclamer de droit d'auteur. La même question — un non-humain peut-il être auteur ? — se pose maintenant avec l'IA.",
+    "ht": "An 2011, an Endonezi, yon makak ki gen krèt te pran selfi ak aparèy foto yon fotograf bèt sovaj britanik. An 2014, Biwo dwa otè ameriken an te di li p ap anrejistre travay bèt fè, epi an 2018 yon tribinal apèl ameriken te deside makak la pa t ka mande dwa otè. Menm kesyon an — èske yon bagay ki pa moun ka otè? — ap poze kounye a ak IA.",
+    "es": "En 2011, en Indonesia, un macaco crestado se tomó selfis con la cámara de un fotógrafo británico de naturaleza. En 2014 la Oficina de Derechos de Autor de Estados Unidos dijo que no registraría obras hechas por animales, y en 2018 un tribunal de apelaciones de Estados Unidos decidió que el mono no podía reclamar derechos de autor. La misma pregunta — ¿puede un no humano ser autor? — aparece ahora con la IA."
+   }
+  },
+  {
+   "focus": {
+    "en": "Consent and privacy: faces, voices and personal data",
+    "fr": "Consentement et vie privée : visages, voix et données personnelles",
+    "ht": "Konsantman ak vi prive: figi, vwa ak done pèsonèl",
+    "es": "Consentimiento y privacidad: caras, voces y datos personales"
+   },
+   "world": {
+    "en": "In 1951, at Johns Hopkins Hospital in Baltimore, doctors took cells from Henrietta Lacks, a Black woman being treated for cancer, without asking her. Her cells, called HeLa, kept growing in the laboratory and were used in research around the world, including testing the polio vaccine in the 1950s. Her family learned of it only years later; in 2013 the US National Institutes of Health reached an agreement with the family on who may use her genome data.",
+    "fr": "En 1951, à l'hôpital Johns Hopkins de Baltimore, des médecins ont prélevé des cellules d'Henrietta Lacks, une femme noire soignée pour un cancer, sans lui demander son avis. Ses cellules, appelées HeLa, ont continué à se multiplier en laboratoire et ont servi à la recherche dans le monde entier, notamment pour tester le vaccin contre la polio dans les années 1950. Sa famille ne l'a appris que des années plus tard ; en 2013, les Instituts nationaux de la santé des États-Unis ont conclu un accord avec la famille sur l'utilisation des données de son génome.",
+    "ht": "An 1951, nan lopital Johns Hopkins nan Baltimore, doktè te pran selil Henrietta Lacks, yon fanm nwa yo t ap trete pou kansè, san yo pa mande l. Selil li yo, yo rele HeLa, te kontinye grandi nan laboratwa epi yo te sèvi avè yo nan rechèch toupatou sou latè, tankou pou teste vaksen kont polyo nan ane 1950 yo. Fanmi l te aprann sa anpil ane apre; an 2013, Enstiti nasyonal sante Ozetazini te fè yon akò ak fanmi an sou kiyès ki ka sèvi ak done jenòm li.",
+    "es": "En 1951, en el hospital Johns Hopkins de Baltimore, unos médicos tomaron células de Henrietta Lacks, una mujer negra que recibía tratamiento contra el cáncer, sin preguntarle. Sus células, llamadas HeLa, siguieron creciendo en el laboratorio y se usaron en investigaciones de todo el mundo, entre ellas las pruebas de la vacuna contra la polio en los años 1950. Su familia se enteró años después; en 2013 los Institutos Nacionales de Salud de Estados Unidos llegaron a un acuerdo con la familia sobre quién puede usar los datos de su genoma."
+   }
+  },
+  {
+   "focus": {
+    "en": "Disclosure, deepfakes and the ethics checklist",
+    "fr": "Transparence, deepfakes et liste de questions éthiques",
+    "ht": "Transparans, deepfake ak lis kesyon etik la",
+    "es": "Transparencia, deepfakes y la lista de preguntas éticas"
+   },
+   "world": {
+    "en": "In January 2024, voters in New Hampshire received phone calls with an AI-made voice that sounded like President Joe Biden, telling them not to vote in the state's primary election. In February 2024 the US Federal Communications Commission ruled that robocalls using AI-made voices fall under an existing 1991 law, so such calls need the consent of the people called.",
+    "fr": "En janvier 2024, des électeurs du New Hampshire ont reçu des appels avec une voix faite par IA qui ressemblait à celle du président Joe Biden et leur disait de ne pas voter à l'élection primaire de l'État. En février 2024, la Commission fédérale des communications des États-Unis (FCC) a décidé que les appels automatiques utilisant des voix faites par IA relèvent d'une loi de 1991 : ces appels exigent donc le consentement des personnes appelées.",
+    "ht": "An janvye 2024, votè nan New Hampshire te resevwa apèl telefòn ak yon vwa IA fè ki te sanble vwa prezidan Joe Biden, ki t ap di yo pa vote nan eleksyon primè eta a. An fevriye 2024, Komisyon federal kominikasyon Ozetazini (FCC) te deside apèl otomatik ki sèvi ak vwa IA fè tonbe anba yon lwa 1991 ki te deja egziste, kidonk apèl sa yo bezwen konsantman moun yo rele yo.",
+    "es": "En enero de 2024, votantes de New Hampshire recibieron llamadas con una voz hecha con IA que sonaba como la del presidente Joe Biden y les decía que no votaran en las elecciones primarias del estado. En febrero de 2024, la Comisión Federal de Comunicaciones de Estados Unidos (FCC) decidió que las llamadas automáticas con voces hechas con IA entran en una ley de 1991, así que esas llamadas necesitan el consentimiento de las personas a las que se llama."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "A face-recognition system is tested on 400 photos and makes 12 errors. What is its error rate, in percent?",
+    "fr": "Un système de reconnaissance faciale est testé sur 400 photos et fait 12 erreurs. Quel est son taux d'erreur, en pourcentage ?",
+    "ht": "Yo teste yon sistèm ki rekonèt figi sou 400 foto epi li fè 12 erè. Ki to erè li, an pousantaj?",
+    "es": "Se prueba un sistema de reconocimiento facial con 400 fotos y comete 12 errores. ¿Cuál es su tasa de error, en porcentaje?"
+   },
+   "a": "3",
+   "calc": "12/400*100",
+   "why": {
+    "en": "Error rate = errors ÷ tries = 12 ÷ 400 = 0.03 = 3%. The next question is always: 3% for whom? Test each group.",
+    "fr": "Taux d'erreur = erreurs ÷ essais = 12 ÷ 400 = 0,03 = 3 %. La question suivante est toujours : 3 % pour qui ? Teste chaque groupe.",
+    "ht": "To erè = erè ÷ esè = 12 ÷ 400 = 0,03 = 3 %. Pwochen kesyon an toujou: 3 % pou kiyès? Teste chak gwoup.",
+    "es": "Tasa de error = errores ÷ intentos = 12 ÷ 400 = 0.03 = 3 %. La siguiente pregunta es siempre: ¿3 % para quién? Prueba cada grupo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A speech app is tested on 200 English and 200 Kreyòl sentences. It gets 6 English and 30 Kreyòl sentences wrong. How many times higher is the Kreyòl error rate?",
+    "fr": "Une application de reconnaissance vocale est testée sur 200 phrases en anglais et 200 en kreyòl. Elle se trompe sur 6 phrases en anglais et 30 en kreyòl. Combien de fois le taux d'erreur en kreyòl est-il plus élevé ?",
+    "ht": "Yo teste yon aplikasyon ki rekonèt vwa sou 200 fraz an angle ak 200 fraz an kreyòl. Li rate 6 fraz an angle ak 30 fraz an kreyòl. Konbyen fwa to erè an kreyòl la pi wo?",
+    "es": "Se prueba una aplicación de reconocimiento de voz con 200 oraciones en inglés y 200 en criollo haitiano. Se equivoca en 6 oraciones en inglés y en 30 en criollo. ¿Cuántas veces mayor es la tasa de error en criollo?"
+   },
+   "a": "5",
+   "calc": "(30/200)/(6/200)",
+   "why": {
+    "en": "English: 6 ÷ 200 = 3%. Kreyòl: 30 ÷ 200 = 15%. 15 ÷ 3 = 5 times. A language with less training data is often served worse.",
+    "fr": "Anglais : 6 ÷ 200 = 3 %. Kreyòl : 30 ÷ 200 = 15 %. 15 ÷ 3 = 5 fois. Une langue avec moins de données d'entraînement est souvent moins bien servie.",
+    "ht": "Angle: 6 ÷ 200 = 3 %. Kreyòl: 30 ÷ 200 = 15 %. 15 ÷ 3 = 5 fwa. Yon lang ki gen mwens done antrènman souvan pa byen sèvi.",
+    "es": "Inglés: 6 ÷ 200 = 3 %. Criollo: 30 ÷ 200 = 15 %. 15 ÷ 3 = 5 veces. Un idioma con menos datos de entrenamiento suele recibir peor servicio."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same app: what is its overall error rate on all 400 sentences, in percent?",
+    "fr": "La même application : quel est son taux d'erreur global sur les 400 phrases, en pourcentage ?",
+    "ht": "Menm aplikasyon an: ki to erè jeneral li sou tout 400 fraz yo, an pousantaj?",
+    "es": "La misma aplicación: ¿cuál es su tasa de error global en las 400 oraciones, en porcentaje?"
+   },
+   "a": "9",
+   "calc": "(6+30)/400*100",
+   "why": {
+    "en": "(6 + 30) ÷ 400 = 36 ÷ 400 = 9%. The single number 9% hides that English speakers meet 3% errors and Kreyòl speakers 15%.",
+    "fr": "(6 + 30) ÷ 400 = 36 ÷ 400 = 9 %. Ce seul nombre, 9 %, cache que les anglophones subissent 3 % d'erreurs et les créolophones 15 %.",
+    "ht": "(6 + 30) ÷ 400 = 36 ÷ 400 = 9 %. Sèl nonm 9 % sa a kache moun ki pale angle jwenn 3 % erè epi moun ki pale kreyòl jwenn 15 %.",
+    "es": "(6 + 30) ÷ 400 = 36 ÷ 400 = 9 %. Ese único número, 9 %, oculta que quienes hablan inglés sufren un 3 % de errores y quienes hablan criollo un 15 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A hiring tool selects 40% of the applicants from Group A and 30% from Group B. The lower rate is what percent of the higher one?",
+    "fr": "Un outil d'embauche sélectionne 40 % des candidats du groupe A et 30 % de ceux du groupe B. Le taux le plus bas représente quel pourcentage du plus élevé ?",
+    "ht": "Yon zouti anbochaj chwazi 40 % moun ki aplike nan Gwoup A ak 30 % nan Gwoup B. To ki pi ba a se ki pousantaj to ki pi wo a?",
+    "es": "Una herramienta de contratación selecciona al 40 % de los candidatos del grupo A y al 30 % del grupo B. ¿Qué porcentaje de la tasa más alta representa la más baja?"
+   },
+   "a": "75",
+   "calc": "30/40*100",
+   "why": {
+    "en": "30 ÷ 40 = 0.75 = 75%. That is below 80%, so the four-fifths rule flags the tool for a closer look.",
+    "fr": "30 ÷ 40 = 0,75 = 75 %. C'est moins de 80 %, donc la règle des quatre cinquièmes signale l'outil pour un examen plus attentif.",
+    "ht": "30 ÷ 40 = 0,75 = 75 %. Sa pi piti pase 80 %, kidonk règ kat senkyèm nan make zouti a pou yo gade l pi byen.",
+    "es": "30 ÷ 40 = 0.75 = 75 %. Es menos del 80 %, así que la regla de los cuatro quintos señala la herramienta para revisarla con más cuidado."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A training set has 9,000 pages in English and 1,000 pages in Kreyòl. What percent of the pages are in Kreyòl?",
+    "fr": "Un ensemble d'entraînement contient 9 000 pages en anglais et 1 000 pages en kreyòl. Quel pourcentage des pages est en kreyòl ?",
+    "ht": "Yon seri done antrènman gen 9 000 paj an angle ak 1 000 paj an kreyòl. Ki pousantaj paj yo ki an kreyòl?",
+    "es": "Un conjunto de entrenamiento tiene 9000 páginas en inglés y 1000 páginas en criollo haitiano. ¿Qué porcentaje de las páginas está en criollo?"
+   },
+   "a": "10",
+   "calc": "1000/(9000+1000)*100",
+   "why": {
+    "en": "1,000 ÷ 10,000 = 0.1 = 10%. A model that sees 9 English pages for every Kreyòl page will usually work better in English.",
+    "fr": "1 000 ÷ 10 000 = 0,1 = 10 %. Un modèle qui voit 9 pages en anglais pour chaque page en kreyòl fonctionnera en général mieux en anglais.",
+    "ht": "1 000 ÷ 10 000 = 0,1 = 10 %. Yon modèl ki wè 9 paj an angle pou chak paj an kreyòl ap mache pi byen an angle an jeneral.",
+    "es": "1000 ÷ 10 000 = 0.1 = 10 %. Un modelo que ve 9 páginas en inglés por cada página en criollo normalmente funcionará mejor en inglés."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a country with a \"life plus 70 years\" rule, copyright lasts until the end of the 70th year after the author's death. A writer died in 1950. In what year did the work enter the public domain (on 1 January)?",
+    "fr": "Dans un pays où s'applique la règle « vie plus 70 ans », le droit d'auteur dure jusqu'à la fin de la 70e année après la mort de l'auteur. Un écrivain est mort en 1950. En quelle année son œuvre est-elle entrée dans le domaine public (le 1er janvier) ?",
+    "ht": "Nan yon peyi ki gen règ « lavi plis 70 an », dwa otè dire jiska fen 70yèm ane apre otè a mouri. Yon ekriven te mouri an 1950. Nan ki ane travay li te antre nan domèn piblik (1ye janvye)?",
+    "es": "En un país con la regla de «la vida más 70 años», los derechos de autor duran hasta el final del año 70 después de la muerte del autor. Un escritor murió en 1950. ¿En qué año pasó su obra al dominio público (el 1 de enero)?"
+   },
+   "a": "2021",
+   "calc": "1950+70+1",
+   "why": {
+    "en": "1950 + 70 = 2020: protected until 31 December 2020, so free for everyone from 1 January 2021.",
+    "fr": "1950 + 70 = 2020 : protégée jusqu'au 31 décembre 2020, donc libre pour tous à partir du 1er janvier 2021.",
+    "ht": "1950 + 70 = 2020: pwoteje jiska 31 desanm 2020, kidonk lib pou tout moun apati 1ye janvye 2021.",
+    "es": "1950 + 70 = 2020: protegida hasta el 31 de diciembre de 2020, así que libre para todos desde el 1 de enero de 2021."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The Statute of Anne (1710) gave authors 14 years of protection, which could be renewed once for 14 more. What was the longest protection, in years?",
+    "fr": "Le Statut de la reine Anne (1710) donnait aux auteurs 14 ans de protection, renouvelables une fois pour 14 ans de plus. Quelle était la protection la plus longue, en années ?",
+    "ht": "Estati Rèn Ann nan (1710) te bay otè yo 14 an pwoteksyon, yo te ka renouvle yon fwa pou 14 an ankò. Ki pi long pwoteksyon an, an ane?",
+    "es": "El Estatuto de la Reina Ana (1710) daba a los autores 14 años de protección, renovables una vez por otros 14. ¿Cuál era la protección más larga, en años?"
+   },
+   "a": "28",
+   "calc": "14*2",
+   "why": {
+    "en": "14 + 14 = 28 years. Today's \"life plus 70 years\" is far longer.",
+    "fr": "14 + 14 = 28 ans. La règle actuelle « vie plus 70 ans » est bien plus longue.",
+    "ht": "14 + 14 = 28 an. Règ jodi a « lavi plis 70 an » pi long anpil.",
+    "es": "14 + 14 = 28 años. La regla actual de «la vida más 70 años» es mucho más larga."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A game app made for children has 5,000 users, and 18% of them are under 13. Under the US law COPPA, how many users need a parent's consent before the app collects their personal information?",
+    "fr": "Une application de jeu pour enfants a 5 000 utilisateurs, et 18 % ont moins de 13 ans. Selon la loi américaine COPPA, combien d'utilisateurs ont besoin du consentement d'un parent avant que l'application recueille leurs informations personnelles ?",
+    "ht": "Yon aplikasyon jwèt pou timoun gen 5 000 itilizatè, epi 18 % ladan yo poko gen 13 an. Dapre lwa ameriken COPPA a, konbyen itilizatè bezwen konsantman yon paran anvan aplikasyon an ranmase enfòmasyon pèsonèl yo?",
+    "es": "Una aplicación de juegos para niños tiene 5000 usuarios, y el 18 % tiene menos de 13 años. Según la ley estadounidense COPPA, ¿cuántos usuarios necesitan el consentimiento de un padre o una madre antes de que la aplicación recoja su información personal?"
+   },
+   "a": "900",
+   "calc": "5000*18/100",
+   "why": {
+    "en": "18% of 5,000 = 0.18 × 5,000 = 900 children who need a parent's consent first.",
+    "fr": "18 % de 5 000 = 0,18 × 5 000 = 900 enfants qui ont d'abord besoin du consentement d'un parent.",
+    "ht": "18 % nan 5 000 = 0,18 × 5 000 = 900 timoun ki bezwen konsantman yon paran anvan.",
+    "es": "El 18 % de 5000 = 0.18 × 5000 = 900 niños que necesitan antes el consentimiento de un padre o una madre."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A sign-up form asks for 8 pieces of information, but the app only needs 3. Following \"collect only what you need\", how many questions should be removed?",
+    "fr": "Un formulaire d'inscription demande 8 informations, mais l'application n'en a besoin que de 3. En suivant « ne recueille que ce dont tu as besoin », combien de questions faut-il retirer ?",
+    "ht": "Yon fòm enskripsyon mande 8 enfòmasyon, men aplikasyon an bezwen 3 sèlman. Si w swiv « ranmase sèlman sa w bezwen », konbyen kesyon ki dwe retire?",
+    "es": "Un formulario de registro pide 8 datos, pero la aplicación solo necesita 3. Siguiendo «recoge solo lo que necesitas», ¿cuántas preguntas hay que quitar?"
+   },
+   "a": "5",
+   "calc": "8-3",
+   "why": {
+    "en": "8 − 3 = 5. Data that is never collected can never be leaked, sold or misused.",
+    "fr": "8 − 3 = 5. Une donnée jamais recueillie ne peut jamais fuiter, être vendue ou mal utilisée.",
+    "ht": "8 − 3 = 5. Done ou pa janm ranmase pa janm ka koule, yo pa ka vann li ni sèvi avè l mal.",
+    "es": "8 − 3 = 5. Un dato que nunca se recoge nunca se puede filtrar, vender ni usar mal."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Your class video shows 24 students, and 21 parents have signed the consent form. How many students must not appear in the video until their parent agrees?",
+    "fr": "La vidéo de ta classe montre 24 élèves, et 21 parents ont signé le formulaire de consentement. Combien d'élèves ne doivent pas apparaître dans la vidéo tant que leur parent n'a pas donné son accord ?",
+    "ht": "Videyo klas ou a montre 24 elèv, epi 21 paran siyen fòm konsantman an. Konbyen elèv ki pa dwe parèt nan videyo a toutotan paran yo pa dakò?",
+    "es": "El video de tu clase muestra a 24 estudiantes, y 21 padres o madres han firmado el formulario de consentimiento. ¿Cuántos estudiantes no deben aparecer en el video hasta que su padre o su madre esté de acuerdo?"
+   },
+   "a": "3",
+   "calc": "24-21",
+   "why": {
+    "en": "24 − 21 = 3 students. Leave them out of the shots (or cut them out) until consent is given — or not given.",
+    "fr": "24 − 21 = 3 élèves. Laisse-les hors des plans (ou coupe-les) jusqu'à ce que le consentement soit donné — ou refusé.",
+    "ht": "24 − 21 = 3 elèv. Kite yo deyò nan plan yo (oswa koupe yo) jiskaske konsantman an bay — oswa refize.",
+    "es": "24 − 21 = 3 estudiantes. Déjalos fuera de las tomas (o córtalos) hasta que se dé el consentimiento — o se niegue."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A deepfake detector catches 90% of fake videos. Out of 1,000 fake videos, how many get past it?",
+    "fr": "Un détecteur de deepfakes repère 90 % des fausses vidéos. Sur 1 000 fausses vidéos, combien passent à travers ?",
+    "ht": "Yon detektè deepfake kenbe 90 % fo videyo. Sou 1 000 fo videyo, konbyen ki pase san li pa wè yo?",
+    "es": "Un detector de deepfakes descubre el 90 % de los videos falsos. De 1000 videos falsos, ¿cuántos se le escapan?"
+   },
+   "a": "100",
+   "calc": "1000*(100-90)/100",
+   "why": {
+    "en": "10% get through: 1,000 × 0.10 = 100 fakes. Detectors help, but checking where a video came from still matters.",
+    "fr": "10 % passent : 1 000 × 0,10 = 100 faux. Les détecteurs aident, mais vérifier d'où vient une vidéo reste important.",
+    "ht": "10 % pase: 1 000 × 0,10 = 100 fo videyo. Detektè yo ede, men verifye ki kote yon videyo soti toujou enpòtan.",
+    "es": "Se escapa el 10 %: 1000 × 0.10 = 100 falsos. Los detectores ayudan, pero comprobar de dónde viene un video sigue siendo importante."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Henrietta Lacks's cells were taken in 1951. Her family reached an agreement with the US National Institutes of Health about her genome data in 2013. How many years later was that?",
+    "fr": "Les cellules d'Henrietta Lacks ont été prélevées en 1951. Sa famille a conclu un accord avec les Instituts nationaux de la santé des États-Unis sur les données de son génome en 2013. Combien d'années plus tard ?",
+    "ht": "Yo te pran selil Henrietta Lacks an 1951. Fanmi l te fè yon akò ak Enstiti nasyonal sante Ozetazini sou done jenòm li an 2013. Konbyen ane apre sa te ye?",
+    "es": "Las células de Henrietta Lacks se tomaron en 1951. Su familia llegó a un acuerdo con los Institutos Nacionales de Salud de Estados Unidos sobre los datos de su genoma en 2013. ¿Cuántos años después fue eso?"
+   },
+   "a": "62",
+   "calc": "2013-1951",
+   "why": {
+    "en": "2013 − 1951 = 62 years. Consent asked at the start is far better than an agreement made decades later.",
+    "fr": "2013 − 1951 = 62 ans. Un consentement demandé au début vaut bien mieux qu'un accord conclu des décennies plus tard.",
+    "ht": "2013 − 1951 = 62 an. Konsantman yo mande okòmansman pi bon anpil pase yon akò yo fè plizyè dizèn ane apre.",
+    "es": "2013 − 1951 = 62 años. Un consentimiento pedido al principio es mucho mejor que un acuerdo hecho décadas después."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Of the 40 pictures in your project, 25% were made with an AI tool. How many pictures need an \"AI-made\" label?",
+    "fr": "Sur les 40 images de ton projet, 25 % ont été faites avec un outil d'IA. Combien d'images ont besoin d'une mention « faite avec l'IA » ?",
+    "ht": "Sou 40 imaj ki nan pwojè ou, 25 % te fèt ak yon zouti IA. Konbyen imaj ki bezwen yon mak « IA fè l »?",
+    "es": "De las 40 imágenes de tu proyecto, el 25 % se hizo con una herramienta de IA. ¿Cuántas imágenes necesitan una etiqueta de «hecha con IA»?"
+   },
+   "a": "10",
+   "calc": "40*25/100",
+   "why": {
+    "en": "25% of 40 = 40 ÷ 4 = 10 pictures. Label each one, not just the project as a whole, so viewers know which are which.",
+    "fr": "25 % de 40 = 40 ÷ 4 = 10 images. Signale chacune, pas seulement le projet en entier, pour que le public sache lesquelles le sont.",
+    "ht": "25 % nan 40 = 40 ÷ 4 = 10 imaj. Make chak imaj, pa sèlman pwojè a an antye, pou moun ki gade yo konnen kilès se kilès.",
+    "es": "El 25 % de 40 = 40 ÷ 4 = 10 imágenes. Etiqueta cada una, no solo el proyecto completo, para que el público sepa cuáles son."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A hiring AI was trained on 10 years of past hiring decisions, when most of the people hired were men. What is the most likely source of bias?",
+    "fr": "Une IA d'embauche a été entraînée sur 10 ans de décisions d'embauche passées, à une époque où la plupart des personnes embauchées étaient des hommes. Quelle est la source de biais la plus probable ?",
+    "ht": "Yo te antrene yon IA anbochaj sou 10 an desizyon anbochaj ki te pase, nan yon epòk kote pifò moun yo te anboche se te gason. Ki kote patipri a gen plis chans soti?",
+    "es": "Una IA de contratación se entrenó con 10 años de decisiones de contratación pasadas, cuando la mayoría de las personas contratadas eran hombres. ¿Cuál es la fuente de sesgo más probable?"
+   },
+   "o": {
+    "en": [
+     "The training data: it copies the unfair patterns of past decisions",
+     "The computer's own opinions",
+     "The colour of the screen",
+     "There can be no bias, because computers only do maths"
+    ],
+    "fr": [
+     "Les données d'entraînement : elle copie les schémas injustes des décisions passées",
+     "Les opinions personnelles de l'ordinateur",
+     "La couleur de l'écran",
+     "Il ne peut pas y avoir de biais, car les ordinateurs ne font que des calculs"
+    ],
+    "ht": [
+     "Done antrènman yo: li kopye fason enjis desizyon ki te pase yo te fèt",
+     "Pwòp opinyon òdinatè a",
+     "Koulè ekran an",
+     "Pa ka gen patipri, paske òdinatè fè kalkil sèlman"
+    ],
+    "es": [
+     "Los datos de entrenamiento: copia los patrones injustos de las decisiones pasadas",
+     "Las opiniones propias de la computadora",
+     "El color de la pantalla",
+     "No puede haber sesgo, porque las computadoras solo hacen cálculos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A model learns whatever patterns are in its data, including unfair ones. \"Just maths\" on biased data gives biased answers.",
+    "fr": "Un modèle apprend tous les schémas présents dans ses données, y compris les injustes. Des « simples calculs » sur des données biaisées donnent des réponses biaisées.",
+    "ht": "Yon modèl aprann tout fason ki nan done li yo, menm sa ki enjis yo. « Kalkil sèlman » sou done ki gen patipri bay repons ki gen patipri.",
+    "es": "Un modelo aprende los patrones que haya en sus datos, también los injustos. «Solo cálculos» sobre datos sesgados dan respuestas sesgadas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A loan app never asks about race, but it uses the applicant's home postcode (ZIP code), which in some cities closely matches race. This postcode is…",
+    "fr": "Une application de prêts ne demande jamais l'origine des gens, mais elle utilise leur code postal, qui dans certaines villes correspond de près à l'origine. Ce code postal est…",
+    "ht": "Yon aplikasyon prè pa janm mande ras moun, men li sèvi ak kòd postal (ZIP code) kote moun nan rete, ki nan kèk vil koresponn anpil ak ras. Kòd postal sa a se…",
+    "es": "Una aplicación de préstamos nunca pregunta por la raza, pero usa el código postal (ZIP code) del domicilio, que en algunas ciudades coincide mucho con la raza. Ese código postal es…"
+   },
+   "o": {
+    "en": [
+     "a proxy that can bring bias back in",
+     "always fair, because race is not asked",
+     "protected by copyright",
+     "a kind of deepfake"
+    ],
+    "fr": [
+     "une variable indirecte qui peut faire revenir le biais",
+     "toujours équitable, puisqu'on ne demande pas l'origine",
+     "protégé par le droit d'auteur",
+     "une sorte de deepfake"
+    ],
+    "ht": [
+     "yon ranplasan ki ka fè patipri a tounen",
+     "toujou jis, paske yo pa mande ras",
+     "pwoteje pa dwa otè",
+     "yon kalite deepfake"
+    ],
+    "es": [
+     "una variable sustituta que puede volver a meter el sesgo",
+     "siempre justo, porque no se pregunta la raza",
+     "protegido por derechos de autor",
+     "un tipo de deepfake"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Leaving out a sensitive question is not enough: another piece of data that is closely linked to it can carry the same bias. Test the results for each group.",
+    "fr": "Ne pas poser une question sensible ne suffit pas : une autre donnée étroitement liée peut porter le même biais. Teste les résultats pour chaque groupe.",
+    "ht": "Pa poze yon kesyon sansib pa ase: yon lòt done ki byen mare avè l ka pote menm patipri a. Teste rezilta yo pou chak gwoup.",
+    "es": "No hacer una pregunta delicada no basta: otro dato muy ligado a ella puede llevar el mismo sesgo. Prueba los resultados de cada grupo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A tool is 95% accurate overall. Why is that not enough to call it fair?",
+    "fr": "Un outil a une précision globale de 95 %. Pourquoi cela ne suffit-il pas pour le dire équitable ?",
+    "ht": "Yon zouti gen 95 % presizyon an jeneral. Poukisa sa pa ase pou di li jis?",
+    "es": "Una herramienta tiene un 95 % de precisión global. ¿Por qué eso no basta para llamarla justa?"
+   },
+   "o": {
+    "en": [
+     "The errors could be concentrated in one group — test each group separately",
+     "95% is always fair",
+     "Accuracy has nothing to do with errors",
+     "Only tools that are 100% accurate can be tested"
+    ],
+    "fr": [
+     "Les erreurs peuvent être concentrées sur un groupe — teste chaque groupe séparément",
+     "95 %, c'est toujours équitable",
+     "La précision n'a rien à voir avec les erreurs",
+     "Seuls les outils précis à 100 % peuvent être testés"
+    ],
+    "ht": [
+     "Erè yo ka konsantre sou yon sèl gwoup — teste chak gwoup apa",
+     "95 % toujou jis",
+     "Presizyon pa gen anyen pou wè ak erè",
+     "Se sèlman zouti ki 100 % egzak yo ka teste"
+    ],
+    "es": [
+     "Los errores pueden concentrarse en un grupo — prueba cada grupo por separado",
+     "El 95 % siempre es justo",
+     "La precisión no tiene nada que ver con los errores",
+     "Solo se pueden probar las herramientas 100 % precisas"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "5% errors could be spread evenly, or almost all could fall on one group. Only separate tests show which.",
+    "fr": "5 % d'erreurs peuvent être réparties également, ou tomber presque toutes sur un groupe. Seuls des tests séparés le montrent.",
+    "ht": "5 % erè ka simaye egal, oswa prèske tout ka tonbe sou yon sèl gwoup. Se sèlman tès apa ki montre sa.",
+    "es": "El 5 % de errores puede repartirse por igual o caer casi todo en un grupo. Solo las pruebas por separado lo muestran."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You wrote a poem yesterday. Who owns the copyright?",
+    "fr": "Tu as écrit un poème hier. À qui appartient le droit d'auteur ?",
+    "ht": "Ou te ekri yon powèm yè. Kiyès ki gen dwa otè a?",
+    "es": "Ayer escribiste un poema. ¿De quién son los derechos de autor?"
+   },
+   "o": {
+    "en": [
+     "You do — automatically, without registering it",
+     "Nobody, until you register it",
+     "The company that made your phone",
+     "Anyone who reads it"
+    ],
+    "fr": [
+     "À toi — automatiquement, sans l'enregistrer",
+     "À personne, tant que tu ne l'as pas enregistré",
+     "À l'entreprise qui a fabriqué ton téléphone",
+     "À toute personne qui le lit"
+    ],
+    "ht": [
+     "Ou menm — otomatikman, san w pa anrejistre l",
+     "Pèsonn, toutotan ou pa anrejistre l",
+     "Konpayi ki fè telefòn ou a",
+     "Nenpòt moun ki li l"
+    ],
+    "es": [
+     "Tú — automáticamente, sin registrarlo",
+     "Nadie, hasta que lo registres",
+     "La empresa que fabricó tu teléfono",
+     "Cualquiera que lo lea"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Copyright starts the moment you create an original work. Others need your permission to copy or change it.",
+    "fr": "Le droit d'auteur naît au moment où tu crées une œuvre originale. Les autres ont besoin de ton autorisation pour la copier ou la modifier.",
+    "ht": "Dwa otè kòmanse menm moman ou kreye yon travay orijinal. Lòt moun bezwen pèmisyon w pou kopye l oswa chanje l.",
+    "es": "Los derechos de autor nacen en el momento en que creas una obra original. Los demás necesitan tu permiso para copiarla o cambiarla."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A picture has the licence CC BY-NC. May you put it on T-shirts that you sell?",
+    "fr": "Une image a la licence CC BY-NC. Peux-tu la mettre sur des T-shirts que tu vends ?",
+    "ht": "Yon imaj gen lisans CC BY-NC. Èske ou ka mete l sou mayo w ap vann?",
+    "es": "Una imagen tiene la licencia CC BY-NC. ¿Puedes ponerla en camisetas que vendes?"
+   },
+   "o": {
+    "en": [
+     "No — NC means non-commercial: no selling without the creator's permission",
+     "Yes, if you name the creator",
+     "Yes, it is in the public domain",
+     "Yes, if you change the colours"
+    ],
+    "fr": [
+     "Non — NC veut dire non commercial : pas de vente sans l'autorisation du créateur",
+     "Oui, si tu cites le créateur",
+     "Oui, elle est dans le domaine public",
+     "Oui, si tu changes les couleurs"
+    ],
+    "ht": [
+     "Non — NC vle di pa komèsyal: pa vann san pèmisyon kreyatè a",
+     "Wi, si w site kreyatè a",
+     "Wi, li nan domèn piblik",
+     "Wi, si w chanje koulè yo"
+    ],
+    "es": [
+     "No — NC significa no comercial: no se vende sin el permiso del creador",
+     "Sí, si nombras al creador",
+     "Sí, está en el dominio público",
+     "Sí, si cambias los colores"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "BY asks for credit; NC forbids commercial use. Credit does not turn a non-commercial licence into permission to sell.",
+    "fr": "BY demande la mention du créateur ; NC interdit l'usage commercial. Citer le créateur ne transforme pas une licence non commerciale en permission de vendre.",
+    "ht": "BY mande pou w site kreyatè a; NC entèdi itilizasyon komèsyal. Site kreyatè a pa chanje yon lisans ki pa komèsyal an pèmisyon pou vann.",
+    "es": "BY pide dar crédito; NC prohíbe el uso comercial. Dar crédito no convierte una licencia no comercial en permiso para vender."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which use of someone else's work is most likely to be allowed without asking (fair use in the US)?",
+    "fr": "Quel usage de l'œuvre de quelqu'un d'autre a le plus de chances d'être permis sans demander (fair use aux États-Unis) ?",
+    "ht": "Ki fason pou sèvi ak travay yon lòt moun ki gen plis chans pèmèt san w pa mande (fair use Ozetazini)?",
+    "es": "¿Qué uso de la obra de otra persona tiene más probabilidades de estar permitido sin pedir permiso (fair use en Estados Unidos)?"
+   },
+   "o": {
+    "en": [
+     "Quoting two lines of a novel in your review of it, with the author's name",
+     "Putting a whole popular song under your video",
+     "Copying a whole book chapter into your report",
+     "Selling copies of a film"
+    ],
+    "fr": [
+     "Citer deux lignes d'un roman dans ta critique de ce roman, avec le nom de l'auteur",
+     "Mettre une chanson connue entière sous ta vidéo",
+     "Copier tout un chapitre de livre dans ton exposé",
+     "Vendre des copies d'un film"
+    ],
+    "ht": [
+     "Site de liy yon woman nan kritik ou ekri sou woman sa a, ak non otè a",
+     "Mete yon chante popilè tout antye anba videyo w",
+     "Kopye tout yon chapit liv nan rapò w",
+     "Vann kopi yon fim"
+    ],
+    "es": [
+     "Citar dos líneas de una novela en tu reseña de esa novela, con el nombre del autor",
+     "Poner una canción famosa entera debajo de tu video",
+     "Copiar un capítulo entero de un libro en tu informe",
+     "Vender copias de una película"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A short quotation used to comment on the work itself is the classic fair-use case. Whole works, and selling, are not.",
+    "fr": "Une courte citation utilisée pour commenter l'œuvre elle-même est le cas typique d'usage permis. Les œuvres entières et la vente ne le sont pas.",
+    "ht": "Yon ti sitasyon kout ou sèvi pou kòmante travay la menm se ka klasik fair use. Travay antye ak vann pa ladan.",
+    "es": "Una cita corta usada para comentar la propia obra es el caso típico de uso legítimo. Las obras completas y la venta no lo son."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You want to put a video of your little cousin playing football into an AI tool to make a funny clip. What do you need first?",
+    "fr": "Tu veux mettre une vidéo de ton petit cousin qui joue au football dans un outil d'IA pour faire un clip drôle. De quoi as-tu besoin d'abord ?",
+    "ht": "Ou vle mete yon videyo ti kouzen ou k ap jwe foutbòl nan yon zouti IA pou fè yon ti klip komik. Kisa ou bezwen anvan?",
+    "es": "Quieres meter un video de tu primo pequeño jugando al fútbol en una herramienta de IA para hacer un clip gracioso. ¿Qué necesitas primero?"
+   },
+   "o": {
+    "en": [
+     "Your cousin's agreement and his parent's consent, knowing what will be made and who will see it",
+     "Nothing, because family videos are free to use",
+     "Only a fast internet connection",
+     "The AI tool's permission"
+    ],
+    "fr": [
+     "L'accord de ton cousin et le consentement de son parent, en sachant ce qui sera fait et qui le verra",
+     "Rien, car les vidéos de famille sont libres",
+     "Seulement une connexion internet rapide",
+     "L'autorisation de l'outil d'IA"
+    ],
+    "ht": [
+     "Dakò kouzen ou ak konsantman paran li, pandan yo konnen kisa k pral fèt ak kiyès ki pral wè l",
+     "Anyen, paske videyo fanmi lib",
+     "Sèlman yon entènèt ki rapid",
+     "Pèmisyon zouti IA a"
+    ],
+    "es": [
+     "El acuerdo de tu primo y el consentimiento de su padre o su madre, sabiendo qué se hará y quién lo verá",
+     "Nada, porque los videos familiares son libres",
+     "Solo una conexión a internet rápida",
+     "El permiso de la herramienta de IA"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "His face and voice are his personal data, and he is a child: he must agree, and so must his parent, knowing exactly what you will make.",
+    "fr": "Son visage et sa voix sont ses données personnelles, et c'est un enfant : il doit être d'accord, et son parent aussi, en sachant exactement ce que tu vas faire.",
+    "ht": "Figi l ak vwa l se done pèsonèl li, epi li se yon timoun: li dwe dakò, paran li tou, pandan yo konnen egzakteman sa w pral fè.",
+    "es": "Su cara y su voz son sus datos personales, y es un niño: él debe estar de acuerdo, y también su padre o su madre, sabiendo exactamente lo que vas a hacer."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is a deepfake?",
+    "fr": "Lequel de ces exemples est un deepfake ?",
+    "ht": "Kilès nan sa yo ki se yon deepfake?",
+    "es": "¿Cuál de estos es un deepfake?"
+   },
+   "o": {
+    "en": [
+     "An AI-made video that shows a real person saying words they never said",
+     "A cartoon of an invented dragon, labelled as AI-made",
+     "A photo you took and cropped",
+     "A news video with subtitles"
+    ],
+    "fr": [
+     "Une vidéo faite par IA qui montre une vraie personne disant des mots qu'elle n'a jamais dits",
+     "Un dessin animé d'un dragon inventé, signalé comme fait par IA",
+     "Une photo que tu as prise et recadrée",
+     "Une vidéo d'actualité avec des sous-titres"
+    ],
+    "ht": [
+     "Yon videyo IA fè ki montre yon moun ki egziste ap di pawòl li pa t janm di",
+     "Yon desen anime yon dragon envante, ki make IA fè l",
+     "Yon foto ou pran epi ou koupe bò yo",
+     "Yon videyo nouvèl ak soutit"
+    ],
+    "es": [
+     "Un video hecho con IA que muestra a una persona real diciendo palabras que nunca dijo",
+     "Un dibujo animado de un dragón inventado, etiquetado como hecho con IA",
+     "Una foto que tomaste y recortaste",
+     "Un video de noticias con subtítulos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A deepfake makes a REAL person seem to say or do something they never did. An invented, labelled dragon fools no one.",
+    "fr": "Un deepfake fait croire qu'une VRAIE personne a dit ou fait quelque chose qu'elle n'a jamais fait. Un dragon inventé et signalé ne trompe personne.",
+    "ht": "Yon deepfake fè yon moun ki EGZISTE sanble li di oswa li fè yon bagay li pa t janm fè. Yon dragon envante ki make pa twonpe pèsonn.",
+    "es": "Un deepfake hace parecer que una persona REAL dijo o hizo algo que nunca hizo. Un dragón inventado y etiquetado no engaña a nadie."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why is a deepfake made \"just as a joke\" still not OK in the AI Studio?",
+    "fr": "Pourquoi un deepfake fait « juste pour rire » n'est-il quand même pas permis dans l'AI Studio ?",
+    "ht": "Poukisa yon deepfake yo fè « jis pou blag » toujou pa pèmèt nan AI Studio a?",
+    "es": "¿Por qué un deepfake hecho «solo en broma» sigue sin estar permitido en el AI Studio?"
+   },
+   "o": {
+    "en": [
+     "It uses a person's face or voice without consent, can hurt them, and can spread and fool people far beyond your control",
+     "Jokes are never allowed",
+     "It takes too long to make",
+     "It is OK if it is funny enough"
+    ],
+    "fr": [
+     "Il utilise le visage ou la voix d'une personne sans son consentement, peut la blesser, et peut se répandre et tromper des gens bien au-delà de ton contrôle",
+     "Les blagues ne sont jamais permises",
+     "C'est trop long à faire",
+     "C'est permis si c'est assez drôle"
+    ],
+    "ht": [
+     "Li sèvi ak figi oswa vwa yon moun san konsantman li, li ka blese l, epi li ka gaye e twonpe moun byen lwen kote ou pa ka kontwole l",
+     "Blag pa janm pèmèt",
+     "Li pran twòp tan pou fè l",
+     "Li bon si li komik ase"
+    ],
+    "es": [
+     "Usa la cara o la voz de una persona sin su consentimiento, puede hacerle daño y puede difundirse y engañar a gente mucho más allá de tu control",
+     "Las bromas nunca están permitidas",
+     "Tarda demasiado en hacerse",
+     "Está bien si es lo bastante gracioso"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Once shared, a clip can be cut, reposted and believed without the \"joke\" context. The person never agreed — and the harm is theirs.",
+    "fr": "Une fois partagé, un clip peut être coupé, republié et cru sans le contexte de la « blague ». La personne n'a jamais donné son accord — et c'est elle qui subit le tort.",
+    "ht": "Yon fwa yo pataje l, yon klip ka koupe, repibliye epi moun ka kwè l san kontèks « blag » la. Moun nan pa t janm dakò — epi se li ki soufri mal la.",
+    "es": "Una vez compartido, un clip se puede cortar, volver a publicar y creer sin el contexto de la «broma». La persona nunca estuvo de acuerdo — y el daño es para ella."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "When fake videos are common, a politician says that a real recording of them is \"just a deepfake\". This is called…",
+    "fr": "Quand les fausses vidéos sont courantes, un politicien affirme qu'un vrai enregistrement de lui n'est « qu'un deepfake ». On appelle cela…",
+    "ht": "Lè fo videyo yo toupatou, yon politisyen di yon vrè anrejistreman li se « yon deepfake sèlman ». Yo rele sa…",
+    "es": "Cuando los videos falsos son comunes, un político dice que una grabación real suya es «solo un deepfake». Esto se llama…"
+   },
+   "o": {
+    "en": [
+     "the liar's dividend: fakes make it easier to deny the truth",
+     "fair use",
+     "a Creative Commons licence",
+     "data minimisation"
+    ],
+    "fr": [
+     "le dividende du menteur : les faux rendent plus facile de nier la vérité",
+     "l'usage équitable (fair use)",
+     "une licence Creative Commons",
+     "la minimisation des données"
+    ],
+    "ht": [
+     "benefis mantè a: fo bagay yo fè li pi fasil pou nye laverite",
+     "itilizasyon jis (fair use)",
+     "yon lisans Creative Commons",
+     "minimize done"
+    ],
+    "es": [
+     "el dividendo del mentiroso: los montajes facilitan negar la verdad",
+     "el uso legítimo (fair use)",
+     "una licencia Creative Commons",
+     "la minimización de datos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Deepfakes harm twice: the fake can fool people, and real evidence can be waved away as fake. Checking sources protects the truth.",
+    "fr": "Les deepfakes font du tort deux fois : le faux peut tromper, et une vraie preuve peut être écartée comme fausse. Vérifier les sources protège la vérité.",
+    "ht": "Deepfake fè mal de fwa: fo a ka twonpe moun, epi moun ka rejte yon vrè prèv tankou si se fo. Verifye sous yo pwoteje laverite.",
+    "es": "Los deepfakes hacen daño dos veces: el montaje puede engañar, y una prueba real se puede descartar como falsa. Comprobar las fuentes protege la verdad."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which label is the most honest for a picture you made with an AI tool and then edited yourself?",
+    "fr": "Quelle mention est la plus honnête pour une image que tu as faite avec un outil d'IA puis retouchée toi-même ?",
+    "ht": "Ki mak ki pi onèt pou yon imaj ou fè ak yon zouti IA epi ou retouche l poukont ou?",
+    "es": "¿Qué etiqueta es la más honesta para una imagen que hiciste con una herramienta de IA y luego retocaste tú?"
+   },
+   "o": {
+    "en": [
+     "\"Picture made with an AI tool, then edited by me\"",
+     "No label",
+     "\"Photo by me\"",
+     "\"Real photo\""
+    ],
+    "fr": [
+     "« Image faite avec un outil d'IA, puis retouchée par moi »",
+     "Aucune mention",
+     "« Photo prise par moi »",
+     "« Vraie photo »"
+    ],
+    "ht": [
+     "« Imaj yo fè ak yon zouti IA, epi mwen retouche l »",
+     "Pa gen mak",
+     "« Foto mwen pran »",
+     "« Vrè foto »"
+    ],
+    "es": [
+     "«Imagen hecha con una herramienta de IA y luego retocada por mí»",
+     "Ninguna etiqueta",
+     "«Foto tomada por mí»",
+     "«Foto real»"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "An honest label says what the AI did and what you did — not more, not less. \"Photo\" would be false: no camera took it.",
+    "fr": "Une mention honnête dit ce qu'a fait l'IA et ce que tu as fait — ni plus, ni moins. « Photo » serait faux : aucun appareil ne l'a prise.",
+    "ht": "Yon mak onèt di sa IA a fè ak sa ou fè — pa plis, pa mwens. « Foto » ta fo: pa gen aparèy ki te pran l.",
+    "es": "Una etiqueta honesta dice lo que hizo la IA y lo que hiciste tú — ni más ni menos. «Foto» sería falso: ninguna cámara la tomó."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Plan a fairness test for an AI that a school might use to mark essays. Type 6–8 sentences: which groups of students you would test it on (for example students writing in English as a second language, or from different regions), how many essays from each group, how you would know the \"right\" mark (two human teachers?), what you would measure, and what result would make you say \"not ready\". Add a small made-up table of results that would fail your test.",
+   "fr": "Prépare un test d'équité pour une IA qu'une école pourrait utiliser pour noter des rédactions. Tape 6 à 8 phrases : sur quels groupes d'élèves tu la testerais (par exemple des élèves qui écrivent en anglais langue seconde, ou de régions différentes), combien de rédactions par groupe, comment tu connaîtrais la « bonne » note (deux professeurs humains ?), ce que tu mesurerais, et quel résultat te ferait dire « pas prête ». Ajoute un petit tableau de résultats inventés qui échouerait à ton test.",
+   "ht": "Prepare yon tès jistis pou yon IA yon lekòl ta ka itilize pou bay nòt redaksyon. Tape 6 a 8 fraz: sou ki gwoup elèv ou ta teste l (pa egzanp elèv k ap ekri an angle kòm dezyèm lang, oswa ki soti nan diferan rejyon), konbyen redaksyon pou chak gwoup, kijan ou ta konnen « bon » nòt la (de pwofesè moun?), kisa ou ta mezire, ak ki rezilta ki ta fè w di « li poko pare ». Ajoute yon ti tablo rezilta envante ki ta echwe nan tès ou a.",
+   "es": "Planea una prueba de justicia para una IA que una escuela podría usar para calificar redacciones. Escribe 6 a 8 oraciones: con qué grupos de estudiantes la probarías (por ejemplo, estudiantes que escriben en inglés como segunda lengua, o de regiones distintas), cuántas redacciones de cada grupo, cómo sabrías la nota «correcta» (¿dos profesores humanos?), qué medirías y qué resultado te haría decir «no está lista». Añade una pequeña tabla de resultados inventados que suspendería tu prueba."
+  },
+  {
+   "en": "Copyright puzzle. For each item, decide and explain in one or two sentences: (a) a poem published in 1925 by a poet who died in 1940, in a country with a \"life plus 70 years\" rule — may you read it aloud in your 2026 video? (b) a photo of the Citadelle that you took yourself; (c) a picture an AI tool made from your one-line prompt — can you claim copyright on it in the United States? (d) a picture by an artist friend, licensed CC BY-SA, that you change and share; (e) the full text of this year's most popular song, typed into your report.",
+   "fr": "Énigme de droit d'auteur. Pour chaque cas, décide et explique en une ou deux phrases : (a) un poème publié en 1925 par un poète mort en 1940, dans un pays où s'applique la règle « vie plus 70 ans » — peux-tu le lire à voix haute dans ta vidéo de 2026 ? (b) une photo de la Citadelle que tu as prise toi-même ; (c) une image qu'un outil d'IA a faite à partir de ta consigne d'une ligne — peux-tu revendiquer un droit d'auteur dessus aux États-Unis ? (d) une image d'un ami artiste, sous licence CC BY-SA, que tu modifies et partages ; (e) les paroles complètes de la chanson la plus populaire de l'année, tapées dans ton exposé.",
+   "ht": "Devinèt dwa otè. Pou chak ka, deside epi eksplike nan youn oswa de fraz: (a) yon powèm yo te pibliye an 1925 pa yon powèt ki te mouri an 1940, nan yon peyi ki gen règ « lavi plis 70 an » — èske ou ka li l awotvwa nan videyo 2026 ou a? (b) yon foto Sitadèl la ou pran poukont ou; (c) yon imaj yon zouti IA fè ak kòmand yon liy ou ba li — èske ou ka reklame dwa otè sou li Ozetazini? (d) yon imaj yon zanmi atis, ak lisans CC BY-SA, ou chanje epi ou pataje; (e) tout pawòl chante ki pi popilè ane a, ou tape nan rapò w.",
+   "es": "Acertijo de derechos de autor. Para cada caso, decide y explica en una o dos oraciones: (a) un poema publicado en 1925 por un poeta que murió en 1940, en un país con la regla de «la vida más 70 años» — ¿puedes leerlo en voz alta en tu video de 2026? (b) una foto de la Ciudadela que tomaste tú; (c) una imagen que una herramienta de IA hizo a partir de tu instrucción de una línea — ¿puedes reclamar derechos de autor sobre ella en Estados Unidos? (d) una imagen de un amigo artista, con licencia CC BY-SA, que cambias y compartes; (e) la letra completa de la canción más popular del año, escrita en tu informe."
+  },
+  {
+   "en": "Debate in writing (150–200 words): \"AI companies should have to ask permission from — and pay — the artists, writers and musicians whose work they use to train their tools.\" Give your view with two reasons, the strongest argument on the other side, and your answer to it. Use at least one idea from this lesson (copyright, consent or the Statute of Anne).",
+   "fr": "Débat écrit (150 à 200 mots) : « Les entreprises d'IA devraient demander la permission — et payer — les artistes, écrivains et musiciens dont elles utilisent le travail pour entraîner leurs outils. » Donne ton avis avec deux raisons, l'argument le plus fort de l'autre côté, et ta réponse à cet argument. Utilise au moins une idée de cette leçon (droit d'auteur, consentement ou Statut de la reine Anne).",
+   "ht": "Deba alekri (150 a 200 mo): « Konpayi IA yo ta dwe mande pèmisyon — epi peye — atis, ekriven ak mizisyen yo sèvi ak travay yo pou antrene zouti yo. » Bay opinyon ou ak de rezon, pi bon agiman lòt bò a, ak repons ou ba li. Sèvi ak omwen yon lide nan leson sa a (dwa otè, konsantman oswa Estati Rèn Ann nan).",
+   "es": "Debate por escrito (150 a 200 palabras): «Las empresas de IA deberían pedir permiso — y pagar — a los artistas, escritores y músicos cuyo trabajo usan para entrenar sus herramientas.» Da tu opinión con dos razones, el argumento más fuerte del otro lado y tu respuesta. Usa al menos una idea de esta lección (derechos de autor, consentimiento o el Estatuto de la Reina Ana)."
+  }
+ ],
+ "task": {
+  "en": "An AI ethics review — with your parent. (1) Fairness audit in the built-in sheet. A homework chatbot (made-up results) was tested on 50 questions in each language and got 4 wrong in English, 9 in French, 17 in Kreyòl and 6 in Spanish. On your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type Language in A1, Wrong in B1 and Error % in C1. Put English, French, Kreyòl and Spanish in A2 to A5 and their numbers in B2 to B5. In C2 type =B2/50*100, and do the same in C3, C4 and C5. Type Overall in A6, =SUM(B2:B5) in B6 and =B6/200*100 in C6. Then type: which language is served worst, how many times the English error rate it is, why the overall number hides this, and two ways to make the chatbot fairer. (2) Three case cards (made up). Card A: a school wants an app that scans students' faces at the door to take attendance. Card B: a classmate made AI pictures \"in the style of\" a living Haitian painter and wants to sell them on T-shirts. Card C: a friend wants to clone a teacher's voice with an AI tool for a funny birthday message. For each card, answer the checklist — Is it fair? Whose work is in it? Did everyone agree? Would the AI use be labelled? What private data is involved? Who could be hurt? — and decide: OK, OK with changes (say which), or not OK, with your reasons. Talk each card through with your parent. (3) For your own AI Studio video, type a consent request in plain words for each person who will appear (and their parent, for a child): what the video is, where it will be shown, who will see it, and that they may say no or change their mind. Then type the disclosure line for your video. Use no names of people outside the family and no address or school. (4) Agree with your parent on three family rules about AI, photos and voices, and type them. The Academy does not open any AI website and needs no new accounts. No outside websites: everything is done in the Academy and with your parent.",
+  "fr": "Un examen éthique d'IA — avec ton parent. (1) Audit d'équité dans le tableur intégré. Un chatbot d'aide aux devoirs (résultats inventés) a été testé sur 50 questions dans chaque langue et s'est trompé 4 fois en anglais, 9 en français, 17 en kreyòl et 6 en espagnol. Sur ta page d'accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, et touche 🛠 Ouvrir le tableur. Tape Langue en A1, Fausses en B1 et Erreur % en C1. Mets anglais, français, kreyòl et espagnol de A2 à A5, et leurs nombres de B2 à B5. En C2, tape =B2/50*100, et fais de même en C3, C4 et C5. Tape Global en A6, =SUM(B2:B5) en B6 et =B6/200*100 en C6. Puis tape : quelle langue est la moins bien servie, combien de fois le taux d'erreur de l'anglais cela représente, pourquoi le nombre global le cache, et deux façons de rendre le chatbot plus équitable. (2) Trois cartes de cas (inventés). Carte A : une école veut une application qui scanne le visage des élèves à l'entrée pour faire l'appel. Carte B : un camarade a fait des images par IA « dans le style » d'un peintre haïtien vivant et veut les vendre sur des T-shirts. Carte C : un ami veut cloner la voix d'un professeur avec un outil d'IA pour un message d'anniversaire drôle. Pour chaque carte, réponds à la liste — Est-ce équitable ? Le travail de qui s'y trouve ? Tout le monde est-il d'accord ? L'usage de l'IA serait-il signalé ? Quelles données privées sont en jeu ? Qui pourrait être blessé ? — et décide : OK, OK avec des changements (dis lesquels), ou pas OK, avec tes raisons. Discute chaque carte avec ton parent. (3) Pour ta propre vidéo de l'AI Studio, tape une demande de consentement en mots simples pour chaque personne qui apparaîtra (et son parent, pour un enfant) : ce qu'est la vidéo, où elle sera montrée, qui la verra, et qu'elle peut dire non ou changer d'avis. Puis tape la phrase de transparence de ta vidéo. N'utilise aucun nom de personne hors de la famille, ni adresse ni école. (4) Mets-toi d'accord avec ton parent sur trois règles familiales sur l'IA, les photos et les voix, et tape-les. L'Académie n'ouvre aucun site d'IA et ne demande aucun nouveau compte. Aucun site extérieur : tout se fait dans l'Académie et avec ton parent.",
+  "ht": "Yon egzamen etik IA — avèk paran ou. (1) Kontwòl jistis nan fèy kalkil entegre a. Yo te teste yon chatbot ki ede fè devwa (rezilta envante) sou 50 kesyon nan chak lang epi li te rate 4 an angle, 9 an franse, 17 an kreyòl ak 6 an panyòl. Sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la. Tape Lang nan A1, Rate nan B1 ak Erè % nan C1. Mete angle, franse, kreyòl ak panyòl soti nan A2 rive nan A5, ak nonm yo soti nan B2 rive nan B5. Nan C2 tape =B2/50*100, epi fè menm bagay la nan C3, C4 ak C5. Tape Jeneral nan A6, =SUM(B2:B5) nan B6 ak =B6/200*100 nan C6. Apre sa tape: ki lang ki pi mal sèvi, konbyen fwa to erè angle a sa ye, poukisa nonm jeneral la kache sa, ak de fason pou fè chatbot la pi jis. (2) Twa kat ka (envante). Kat A: yon lekòl vle yon aplikasyon ki eskane figi elèv yo nan pòtay la pou pran prezans. Kat B: yon kanmarad fè imaj ak IA « nan stil » yon pent ayisyen ki vivan epi li vle vann yo sou mayo. Kat C: yon zanmi vle kopye vwa yon pwofesè ak yon zouti IA pou yon mesaj fèt komik. Pou chak kat, reponn lis la — Èske li jis? Travay kiyès ki ladan l? Èske tout moun dakò? Èske yo ta make sa IA a fè? Ki done prive ki ladan l? Kiyès ki ka blese? — epi deside: OK, OK ak chanjman (di kilès), oswa pa OK, ak rezon ou. Pale sou chak kat ak paran ou. (3) Pou pwòp videyo AI Studio ou, tape yon demann konsantman ak mo senp pou chak moun ki pral parèt ladan l (ak paran li, si se yon timoun): kisa videyo a ye, ki kote y ap montre l, kiyès ki pral wè l, epi li gen dwa di non oswa chanje lide. Apre sa tape fraz transparans videyo w la. Pa sèvi ak okenn non moun ki pa nan fanmi an, ni adrès ni lekòl. (4) Antann ou ak paran ou sou twa règ fanmi sou IA, foto ak vwa, epi tape yo. Akademi an pa louvri okenn sit IA epi li pa bezwen okenn nouvo kont. Pa gen sit deyò: tout bagay fèt nan Akademi an ak paran ou.",
+  "es": "Una revisión ética de IA — con tu padre o tu madre. (1) Auditoría de justicia en la hoja integrada. Un chatbot de ayuda con las tareas (resultados inventados) se probó con 50 preguntas en cada idioma y falló 4 en inglés, 9 en francés, 17 en criollo haitiano y 6 en español. En tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja, y toca 🛠 Abrir la hoja. Escribe Idioma en A1, Mal en B1 y Error % en C1. Pon inglés, francés, criollo y español de A2 a A5 y sus números de B2 a B5. En C2 escribe =B2/50*100, y haz lo mismo en C3, C4 y C5. Escribe Global en A6, =SUM(B2:B5) en B6 y =B6/200*100 en C6. Luego escribe: qué idioma recibe peor servicio, cuántas veces la tasa de error del inglés es, por qué el número global lo oculta, y dos maneras de hacer más justo el chatbot. (2) Tres tarjetas de casos (inventados). Tarjeta A: una escuela quiere una aplicación que escanee la cara de los estudiantes en la puerta para pasar lista. Tarjeta B: un compañero hizo imágenes con IA «al estilo» de un pintor haitiano vivo y quiere venderlas en camisetas. Tarjeta C: un amigo quiere clonar la voz de un profesor con una herramienta de IA para un mensaje de cumpleaños gracioso. Para cada tarjeta, responde la lista — ¿Es justo? ¿El trabajo de quién está dentro? ¿Todos están de acuerdo? ¿Se indicaría el uso de IA? ¿Qué datos privados hay en juego? ¿A quién podría hacer daño? — y decide: bien, bien con cambios (di cuáles) o no está bien, con tus razones. Habla de cada tarjeta con tu padre o tu madre. (3) Para tu propio video del AI Studio, escribe una petición de consentimiento con palabras sencillas para cada persona que aparecerá (y su padre o su madre, si es un niño): qué es el video, dónde se mostrará, quién lo verá y que puede decir que no o cambiar de opinión. Luego escribe la frase de transparencia de tu video. No uses nombres de personas fuera de la familia, ni dirección ni escuela. (4) Acuerda con tu padre o tu madre tres reglas familiares sobre la IA, las fotos y las voces, y escríbelas. La Academia no abre ningún sitio de IA y no necesita cuentas nuevas. Sin sitios externos: todo se hace en la Academia y con tu padre o tu madre."
+ }
+}
