@@ -1,0 +1,773 @@
+{
+ "skill": "M8.A7",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Linear inequalities in context: solve, reverse the sign, and answer the real question",
+  "fr": "Inéquations du premier degré en situation : résoudre, inverser le signe et répondre à la vraie question",
+  "ht": "Inekwasyon premye degre nan sitiyasyon reyèl: rezoud, chanje sans siy la, epi reponn vrè kesyon an",
+  "es": "Inecuaciones lineales en contexto: resolver, invertir el signo y responder a la pregunta real"
+ },
+ "goals": {
+  "en": [
+   "Read and use the signs <, >, ≤ and ≥, and describe a solution set on a number line in words",
+   "Solve linear inequalities, reversing the sign when multiplying or dividing by a negative number",
+   "Write an inequality from a real situation and give an answer that makes sense (whole numbers, rounding the right way)",
+   "Solve double inequalities, count whole-number solutions, and check several conditions at once"
+  ],
+  "fr": [
+   "Lire et utiliser les signes <, >, ≤ et ≥, et décrire en mots un ensemble de solutions sur une droite graduée",
+   "Résoudre des inéquations du premier degré, en inversant le signe quand on multiplie ou divise par un nombre négatif",
+   "Écrire une inéquation à partir d'une situation réelle et donner une réponse qui a du sens (nombres entiers, arrondir dans le bon sens)",
+   "Résoudre des doubles inéquations, compter les solutions entières et vérifier plusieurs conditions à la fois"
+  ],
+  "ht": [
+   "Li epi sèvi ak siy <, >, ≤ ak ≥, epi dekri ak mo yon ansanm solisyon sou yon dwat gradye",
+   "Rezoud inekwasyon premye degre, epi chanje sans siy la lè ou miltipliye oswa divize pa yon nonm negatif",
+   "Ekri yon inekwasyon apati yon sitiyasyon reyèl epi bay yon repons ki gen sans (nonm antye, awondi nan bon sans lan)",
+   "Rezoud doub inekwasyon, konte solisyon antye yo, epi verifye plizyè kondisyon an menm tan"
+  ],
+  "es": [
+   "Leer y usar los signos <, >, ≤ y ≥, y describir con palabras un conjunto de soluciones en la recta numérica",
+   "Resolver inecuaciones lineales, invirtiendo el signo al multiplicar o dividir por un número negativo",
+   "Escribir una inecuación a partir de una situación real y dar una respuesta con sentido (números enteros, redondear en el sentido correcto)",
+   "Resolver inecuaciones dobles, contar las soluciones enteras y comprobar varias condiciones a la vez"
+  ]
+ },
+ "explain": {
+  "en": [
+   "An inequality compares two amounts that may not be equal. x < 5 means \"x is less than 5\"; x > 5 means \"greater than 5\"; x ≤ 5 means \"less than or equal to 5\" (at most 5); x ≥ 5 means \"greater than or equal to 5\" (at least 5). An equation usually has one answer, but an inequality has a whole set of answers: x < 5 is true for 4, 4.9, 0, −100 … but not for 5 itself. On a number line we picture x < 5 as an open (empty) dot at 5 with an arrow to the left: the open dot says \"5 is not included\". For x ≥ 5 the dot at 5 is filled (closed) — 5 is included — and the arrow goes right. On a phone you can describe it in words: \"closed dot at 5, arrow to the right\".",
+   "To solve a linear inequality, do the same thing to both sides, exactly as with an equation: 3x + 5 < 20 → 3x < 15 → x < 5. Adding or subtracting any number keeps the sign. Multiplying or dividing by a POSITIVE number keeps the sign. But multiplying or dividing by a NEGATIVE number REVERSES it: −2x > 6 → x < −3. Why? 2 < 5 is true, but −2 > −5: multiplying by −1 flips the order of the numbers on the number line. A safe habit: check one number from your answer and one number outside it in the ORIGINAL inequality. For −2x > 6, x = −4 gives 8 > 6 ✓ and x = 0 gives 0 > 6 ✗, so x < −3 is right.",
+   "Real problems use words for the signs. \"At least\", \"no less than\", \"a minimum of\" → ≥. \"At most\", \"no more than\", \"a maximum of\", \"up to\" → ≤. \"More than\", \"over\" → >. \"Less than\", \"under\", \"fewer than\" → <. Write what the letter stands for, build the inequality, solve it, then answer the real question. In context the answer often has to be a whole number, and the direction of rounding depends on the question: 6n ≤ 220 gives n ≤ 36.67, so AT MOST 36 people can go (37 would break the budget); but 45b ≥ 200 gives b ≥ 4.44, so you need AT LEAST 5 buses (4 buses leave people behind). Always end with a sentence that answers the question.",
+   "A double inequality puts a quantity between two limits: −3 < 2x + 1 ≤ 9. Solve it by doing the same thing to all THREE parts: subtract 1 → −4 < 2x ≤ 8; divide by 2 → −2 < x ≤ 4. The whole numbers that fit are −1, 0, 1, 2, 3 and 4: six of them (−2 is not included, 4 is). Ranges like this are everywhere: a safe temperature for a fridge, a healthy range for a measurement, a size that fits. When you count whole-number solutions, list them — it is easy to be off by one at an open or closed end.",
+   "Real decisions often have several conditions at once: a budget AND a time limit AND a minimum amount. A plan must satisfy EVERY inequality; one broken condition rules it out. For example, with x + y ≤ 10 and x ≥ 3, the pair (3, 7) works, but (2, 5) breaks x ≥ 3 and (4, 7) breaks x + y ≤ 10. Choosing the best plan among all the allowed ones is called linear programming; it is how airlines, factories and farms plan their work. On a phone, list possible plans in the built-in sheet (one plan per row), test each condition, and compare."
+  ],
+  "fr": [
+   "Une inéquation compare deux quantités qui ne sont pas forcément égales. x < 5 se lit « x est inférieur à 5 » ; x > 5 « supérieur à 5 » ; x ≤ 5 « inférieur ou égal à 5 » (au plus 5) ; x ≥ 5 « supérieur ou égal à 5 » (au moins 5). Une équation a en général une seule solution, mais une inéquation en a tout un ensemble : x < 5 est vrai pour 4 ; 4,9 ; 0 ; −100… mais pas pour 5 lui-même. Sur une droite graduée, on se représente x < 5 par un point ouvert (vide) en 5 et une flèche vers la gauche : le point ouvert dit « 5 n'est pas compris ». Pour x ≥ 5, le point en 5 est plein (fermé) — 5 est compris — et la flèche va vers la droite. Sur un téléphone, tu peux le décrire en mots : « point fermé en 5, flèche vers la droite ».",
+   "Pour résoudre une inéquation du premier degré, on fait la même chose des deux côtés, comme pour une équation : 3x + 5 < 20 → 3x < 15 → x < 5. Ajouter ou soustraire n'importe quel nombre garde le signe. Multiplier ou diviser par un nombre POSITIF garde le signe. Mais multiplier ou diviser par un nombre NÉGATIF l'INVERSE : −2x > 6 → x < −3. Pourquoi ? 2 < 5 est vrai, mais −2 > −5 : multiplier par −1 renverse l'ordre des nombres sur la droite graduée. Une bonne habitude : teste un nombre de ta réponse et un nombre en dehors dans l'inéquation DE DÉPART. Pour −2x > 6, x = −4 donne 8 > 6 ✓ et x = 0 donne 0 > 6 ✗, donc x < −3 est juste.",
+   "Les problèmes réels utilisent des mots pour les signes. « Au moins », « pas moins de », « un minimum de » → ≥. « Au plus », « pas plus de », « un maximum de », « jusqu'à » → ≤. « Plus de », « au-dessus de » → >. « Moins de », « en dessous de » → <. Écris ce que représente la lettre, construis l'inéquation, résous-la, puis réponds à la vraie question. En situation, la réponse doit souvent être un nombre entier, et le sens de l'arrondi dépend de la question : 6n ≤ 220 donne n ≤ 36,67, donc AU PLUS 36 personnes peuvent partir (37 dépasserait le budget) ; mais 45b ≥ 200 donne b ≥ 4,44, donc il faut AU MOINS 5 bus (avec 4 bus, des gens restent sur place). Termine toujours par une phrase qui répond à la question.",
+   "Une double inéquation place une quantité entre deux limites : −3 < 2x + 1 ≤ 9. On la résout en faisant la même chose aux TROIS parties : on soustrait 1 → −4 < 2x ≤ 8 ; on divise par 2 → −2 < x ≤ 4. Les nombres entiers qui conviennent sont −1, 0, 1, 2, 3 et 4 : il y en a six (−2 n'est pas compris, 4 l'est). Ces intervalles sont partout : une température sûre pour un réfrigérateur, une plage normale pour une mesure, une taille qui convient. Quand tu comptes des solutions entières, écris-les toutes — il est facile de se tromper d'une unité à un bout ouvert ou fermé.",
+   "Les vraies décisions ont souvent plusieurs conditions à la fois : un budget ET une limite de temps ET une quantité minimale. Un plan doit respecter TOUTES les inéquations ; une seule condition non respectée l'élimine. Par exemple, avec x + y ≤ 10 et x ≥ 3, le couple (3 ; 7) convient, mais (2 ; 5) ne respecte pas x ≥ 3 et (4 ; 7) ne respecte pas x + y ≤ 10. Choisir le meilleur plan parmi tous ceux qui sont permis s'appelle la programmation linéaire ; c'est ainsi que les compagnies aériennes, les usines et les fermes organisent leur travail. Sur un téléphone, liste des plans possibles dans le tableur intégré (un plan par ligne), teste chaque condition et compare."
+  ],
+  "ht": [
+   "Yon inekwasyon konpare de kantite ki ka pa egal. x < 5 vle di « x pi piti pase 5 »; x > 5 « pi gran pase 5 »; x ≤ 5 « pi piti pase 5 oswa egal a 5 » (pou pi plis 5); x ≥ 5 « pi gran pase 5 oswa egal a 5 » (pou pi piti 5). Yon ekwasyon gen yon sèl repons anjeneral, men yon inekwasyon gen yon ansanm repons: x < 5 vre pou 4, 4,9, 0, −100… men li pa vre pou 5 menm. Sou yon dwat gradye, nou imajine x < 5 kòm yon pwen ouvè (vid) sou 5 ak yon flèch ki ale agòch: pwen ouvè a di « 5 pa ladan l ». Pou x ≥ 5, pwen ki sou 5 a plen (fèmen) — 5 ladan l — epi flèch la ale adwat. Sou yon telefòn, ou ka dekri l ak mo: « pwen fèmen sou 5, flèch adwat ».",
+   "Pou rezoud yon inekwasyon premye degre, fè menm bagay la sou de bò yo, egzakteman tankou yon ekwasyon: 3x + 5 < 20 → 3x < 15 → x < 5. Lè ou ajoute oswa retire nenpòt nonm, siy la rete menm jan. Lè ou miltipliye oswa divize pa yon nonm POZITIF, siy la rete menm jan. Men lè ou miltipliye oswa divize pa yon nonm NEGATIF, siy la CHANJE SANS: −2x > 6 → x < −3. Poukisa? 2 < 5 vre, men −2 > −5: miltipliye pa −1 ranvèse lòd nonm yo sou dwat gradye a. Yon bon abitid: eseye yon nonm ki nan repons ou ak yon nonm ki pa ladan l nan inekwasyon ORIJINAL la. Pou −2x > 6, x = −4 bay 8 > 6 ✓ epi x = 0 bay 0 > 6 ✗, kidonk x < −3 kòrèk.",
+   "Pwoblèm lavi reyèl yo sèvi ak mo pou siy yo. « Omwen », « pa mwens pase », « yon minimòm » → ≥. « Pou pi plis », « pa plis pase », « yon maksimòm », « jiska » → ≤. « Plis pase », « anwo » → >. « Mwens pase », « anba » → <. Ekri sa lèt la reprezante, bati inekwasyon an, rezoud li, epi reponn vrè kesyon an. Nan sitiyasyon reyèl, repons lan dwe souvan yon nonm antye, epi sans pou awondi a depann de kesyon an: 6n ≤ 220 bay n ≤ 36,67, kidonk POU PI PLIS 36 moun ka ale (37 ta depase bidjè a); men 45b ≥ 200 bay b ≥ 4,44, kidonk ou bezwen OMWEN 5 bis (ak 4 bis, gen moun ki rete). Toujou fini ak yon fraz ki reponn kesyon an.",
+   "Yon doub inekwasyon mete yon kantite ant de limit: −3 < 2x + 1 ≤ 9. Rezoud li lè ou fè menm bagay la sou TWA pati yo: retire 1 → −4 < 2x ≤ 8; divize pa 2 → −2 < x ≤ 4. Nonm antye ki bon yo se −1, 0, 1, 2, 3 ak 4: gen sis (−2 pa ladan l, 4 ladan l). Entèval konsa toupatou: yon tanperati ki an sekirite pou yon frijidè, yon nivo nòmal pou yon mezi, yon gwosè ki bon. Lè ou konte solisyon antye yo, ekri yo tout — li fasil pou w twonpe w pa yon sèl nan yon bout ouvè oswa fèmen.",
+   "Desizyon reyèl yo souvan gen plizyè kondisyon an menm tan: yon bidjè AK yon limit tan AK yon kantite minimòm. Yon plan dwe respekte CHAK inekwasyon; yon sèl kondisyon ki pa respekte elimine l. Pa egzanp, ak x + y ≤ 10 ak x ≥ 3, pè (3, 7) a bon, men (2, 5) pa respekte x ≥ 3 epi (4, 7) pa respekte x + y ≤ 10. Chwazi pi bon plan an pami tout sa ki pèmèt yo rele pwogramasyon lineyè; se konsa konpayi avyon, faktori ak fèm òganize travay yo. Sou yon telefòn, ekri plan ki posib yo nan tablo entegre a (yon plan pou chak liy), teste chak kondisyon, epi konpare."
+  ],
+  "es": [
+   "Una inecuación compara dos cantidades que pueden no ser iguales. x < 5 significa «x es menor que 5»; x > 5, «mayor que 5»; x ≤ 5, «menor o igual que 5» (como mucho 5); x ≥ 5, «mayor o igual que 5» (por lo menos 5). Una ecuación suele tener una sola solución, pero una inecuación tiene todo un conjunto: x < 5 es verdad para 4; 4.9; 0; −100… pero no para el propio 5. En la recta numérica imaginamos x < 5 como un punto abierto (vacío) en 5 y una flecha hacia la izquierda: el punto abierto dice «5 no está incluido». Para x ≥ 5 el punto en 5 está relleno (cerrado) —5 está incluido— y la flecha va hacia la derecha. En un teléfono puedes describirlo con palabras: «punto cerrado en 5, flecha hacia la derecha».",
+   "Para resolver una inecuación lineal, haz lo mismo en los dos lados, igual que con una ecuación: 3x + 5 < 20 → 3x < 15 → x < 5. Sumar o restar cualquier número mantiene el signo. Multiplicar o dividir por un número POSITIVO mantiene el signo. Pero multiplicar o dividir por un número NEGATIVO lo INVIERTE: −2x > 6 → x < −3. ¿Por qué? 2 < 5 es verdad, pero −2 > −5: multiplicar por −1 invierte el orden de los números en la recta. Un buen hábito: prueba un número de tu respuesta y uno de fuera en la inecuación ORIGINAL. Para −2x > 6, x = −4 da 8 > 6 ✓ y x = 0 da 0 > 6 ✗, así que x < −3 es correcto.",
+   "Los problemas reales usan palabras en lugar de signos. «Por lo menos», «no menos de», «un mínimo de» → ≥. «Como mucho», «no más de», «un máximo de», «hasta» → ≤. «Más de», «por encima de» → >. «Menos de», «por debajo de» → <. Escribe qué representa la letra, plantea la inecuación, resuélvela y responde a la pregunta real. En contexto, la respuesta muchas veces debe ser un número entero, y el sentido del redondeo depende de la pregunta: 6n ≤ 220 da n ≤ 36.67, así que COMO MUCHO pueden ir 36 personas (37 superaría el presupuesto); pero 45b ≥ 200 da b ≥ 4.44, así que hacen falta POR LO MENOS 5 autobuses (con 4 se queda gente). Termina siempre con una frase que responda a la pregunta.",
+   "Una inecuación doble coloca una cantidad entre dos límites: −3 < 2x + 1 ≤ 9. Se resuelve haciendo lo mismo en las TRES partes: resta 1 → −4 < 2x ≤ 8; divide entre 2 → −2 < x ≤ 4. Los números enteros que cumplen son −1, 0, 1, 2, 3 y 4: seis en total (−2 no está incluido, 4 sí). Estos intervalos están en todas partes: una temperatura segura para un refrigerador, un rango normal para una medida, una talla que sirve. Cuando cuentes soluciones enteras, escríbelas todas: es fácil equivocarse en uno en un extremo abierto o cerrado.",
+   "Las decisiones reales suelen tener varias condiciones a la vez: un presupuesto Y un límite de tiempo Y una cantidad mínima. Un plan debe cumplir TODAS las inecuaciones; una sola condición incumplida lo descarta. Por ejemplo, con x + y ≤ 10 y x ≥ 3, el par (3, 7) sirve, pero (2, 5) incumple x ≥ 3 y (4, 7) incumple x + y ≤ 10. Elegir el mejor plan entre todos los permitidos se llama programación lineal; así organizan su trabajo las aerolíneas, las fábricas y las granjas. En el teléfono, haz una lista de planes posibles en la hoja de cálculo integrada (un plan por fila), comprueba cada condición y compara."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Solve 7 − 3x ≤ 19. What is the smallest whole number that satisfies it? Check your answer.",
+    "fr": "Résous 7 − 3x ≤ 19. Quel est le plus petit nombre entier qui convient ? Vérifie ta réponse.",
+    "ht": "Rezoud 7 − 3x ≤ 19. Ki pi piti nonm antye ki satisfè l? Verifye repons ou.",
+    "es": "Resuelve 7 − 3x ≤ 19. ¿Cuál es el menor número entero que la cumple? Comprueba tu respuesta."
+   },
+   "steps": {
+    "en": [
+     "Subtract 7 from both sides: −3x ≤ 12.",
+     "Divide both sides by −3. Dividing by a negative number reverses the sign: x ≥ −4.",
+     "The smallest whole number with x ≥ −4 is −4 itself (the sign ≥ includes it).",
+     "Check in the original: x = −4 gives 7 + 12 = 19 ≤ 19 ✓; x = −5 gives 7 + 15 = 22 ≤ 19 ✗. So x ≥ −4 is right."
+    ],
+    "fr": [
+     "Soustrais 7 des deux côtés : −3x ≤ 12.",
+     "Divise les deux côtés par −3. Diviser par un nombre négatif inverse le signe : x ≥ −4.",
+     "Le plus petit nombre entier tel que x ≥ −4 est −4 lui-même (le signe ≥ le comprend).",
+     "Vérifie dans l'inéquation de départ : x = −4 donne 7 + 12 = 19 ≤ 19 ✓ ; x = −5 donne 7 + 15 = 22 ≤ 19 ✗. Donc x ≥ −4 est juste."
+    ],
+    "ht": [
+     "Retire 7 sou de bò yo: −3x ≤ 12.",
+     "Divize de bò yo pa −3. Lè ou divize pa yon nonm negatif, siy la chanje sans: x ≥ −4.",
+     "Pi piti nonm antye ki gen x ≥ −4 se −4 li menm (siy ≥ la mete l ladan l).",
+     "Verifye nan inekwasyon orijinal la: x = −4 bay 7 + 12 = 19 ≤ 19 ✓; x = −5 bay 7 + 15 = 22 ≤ 19 ✗. Kidonk x ≥ −4 kòrèk."
+    ],
+    "es": [
+     "Resta 7 en los dos lados: −3x ≤ 12.",
+     "Divide los dos lados entre −3. Dividir por un número negativo invierte el signo: x ≥ −4.",
+     "El menor número entero con x ≥ −4 es el propio −4 (el signo ≥ lo incluye).",
+     "Comprueba en la original: x = −4 da 7 + 12 = 19 ≤ 19 ✓; x = −5 da 7 + 15 = 22 ≤ 19 ✗. Así que x ≥ −4 es correcto."
+    ]
+   },
+   "answer": {
+    "en": "Answer: x ≥ −4, so the smallest whole number is −4.",
+    "fr": "Réponse : x ≥ −4, donc le plus petit nombre entier est −4.",
+    "ht": "Repons: x ≥ −4, kidonk pi piti nonm antye a se −4.",
+    "es": "Respuesta: x ≥ −4, así que el menor número entero es −4."
+   }
+  },
+  {
+   "q": {
+    "en": "A school trip (made-up numbers): the bus costs $180 and each museum ticket costs $6. The budget is $400. How many students can go at most?",
+    "fr": "Une sortie scolaire (nombres inventés) : le bus coûte 180 $ et chaque billet de musée 6 $. Le budget est de 400 $. Combien d'élèves peuvent partir au plus ?",
+    "ht": "Yon sòti lekòl (nonm envante): bis la koute 180 $ epi chak tikè mize koute 6 $. Bidjè a se 400 $. Pou pi plis, konbyen elèv ki ka ale?",
+    "es": "Una excursión escolar (números inventados): el autobús cuesta $180 y cada entrada al museo $6. El presupuesto es de $400. ¿Cuántos estudiantes pueden ir como mucho?"
+   },
+   "steps": {
+    "en": [
+     "Let n = the number of students. Total cost = 180 + 6n, and it must be at most 400: 180 + 6n ≤ 400.",
+     "Subtract 180: 6n ≤ 220. Divide by 6 (positive, so the sign stays): n ≤ 36.67 (rounded).",
+     "n must be a whole number, and n ≤ 36.67, so round DOWN: n = 36. Rounding up to 37 would break the budget.",
+     "Check: 36 students cost 180 + 216 = $396 ≤ 400 ✓; 37 students cost 180 + 222 = $402 ✗."
+    ],
+    "fr": [
+     "Soit n le nombre d'élèves. Coût total = 180 + 6n, et il doit être au plus 400 : 180 + 6n ≤ 400.",
+     "Soustrais 180 : 6n ≤ 220. Divise par 6 (positif, le signe reste) : n ≤ 36,67 (arrondi).",
+     "n doit être un nombre entier, et n ≤ 36,67, donc on arrondit VERS LE BAS : n = 36. Arrondir à 37 dépasserait le budget.",
+     "Vérification : 36 élèves coûtent 180 + 216 = 396 $ ≤ 400 ✓ ; 37 élèves coûtent 180 + 222 = 402 $ ✗."
+    ],
+    "ht": [
+     "Ann di n = kantite elèv yo. Pri total = 180 + 6n, epi li dwe pou pi plis 400: 180 + 6n ≤ 400.",
+     "Retire 180: 6n ≤ 220. Divize pa 6 (pozitif, kidonk siy la rete): n ≤ 36,67 (awondi).",
+     "n dwe yon nonm antye, epi n ≤ 36,67, kidonk awondi ANBA: n = 36. Si ou awondi a 37, ou depase bidjè a.",
+     "Verifikasyon: 36 elèv koute 180 + 216 = 396 $ ≤ 400 ✓; 37 elèv koute 180 + 222 = 402 $ ✗."
+    ],
+    "es": [
+     "Sea n el número de estudiantes. Costo total = 180 + 6n, y debe ser como mucho 400: 180 + 6n ≤ 400.",
+     "Resta 180: 6n ≤ 220. Divide entre 6 (positivo, el signo se mantiene): n ≤ 36.67 (redondeado).",
+     "n debe ser un número entero y n ≤ 36.67, así que redondeamos HACIA ABAJO: n = 36. Redondear a 37 superaría el presupuesto.",
+     "Comprobación: 36 estudiantes cuestan 180 + 216 = $396 ≤ 400 ✓; 37 estudiantes cuestan 180 + 222 = $402 ✗."
+    ]
+   },
+   "answer": {
+    "en": "Answer: at most 36 students can go.",
+    "fr": "Réponse : au plus 36 élèves peuvent partir.",
+    "ht": "Repons: pou pi plis 36 elèv ka ale.",
+    "es": "Respuesta: como mucho pueden ir 36 estudiantes."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Inequality signs: reading them, checking solutions, and describing a number line in words",
+    "fr": "Les signes d'inégalité : les lire, vérifier des solutions et décrire une droite graduée en mots",
+    "ht": "Siy inegalite yo: li yo, verifye solisyon, epi dekri yon dwat gradye ak mo",
+    "es": "Los signos de desigualdad: leerlos, comprobar soluciones y describir una recta numérica con palabras"
+   },
+   "world": {
+    "en": "The signs < and > first appeared in a book by the English mathematician Thomas Harriot, published in 1631, ten years after his death; Harriot had also sailed to Roanoke, in North America, in 1585. The signs for \"less than or equal to\" and \"greater than or equal to\" are usually credited to the French scientist Pierre Bouguer, in 1734.",
+    "fr": "Les signes < et > sont apparus pour la première fois dans un livre du mathématicien anglais Thomas Harriot, publié en 1631, dix ans après sa mort ; Harriot avait aussi navigué jusqu'à Roanoke, en Amérique du Nord, en 1585. Les signes « inférieur ou égal » et « supérieur ou égal » sont en général attribués au savant français Pierre Bouguer, en 1734.",
+    "ht": "Siy < ak > yo te parèt pou premye fwa nan yon liv matematisyen angle Thomas Harriot, ki te pibliye an 1631, dis ane apre lanmò l; Harriot te navige rive Roanoke, nan Amerik di Nò, an 1585 tou. Yo konn bay syantis fransè Pierre Bouguer, an 1734, kredi pou siy « pi piti oswa egal » ak « pi gran oswa egal » yo.",
+    "es": "Los signos < y > aparecieron por primera vez en un libro del matemático inglés Thomas Harriot, publicado en 1631, diez años después de su muerte; Harriot también había navegado hasta Roanoke, en Norteamérica, en 1585. Los signos «menor o igual» y «mayor o igual» suelen atribuirse al científico francés Pierre Bouguer, en 1734."
+   }
+  },
+  {
+   "focus": {
+    "en": "Solving linear inequalities, and reversing the sign when you multiply or divide by a negative",
+    "fr": "Résoudre des inéquations, et inverser le signe quand on multiplie ou divise par un nombre négatif",
+    "ht": "Rezoud inekwasyon, epi chanje sans siy la lè ou miltipliye oswa divize pa yon nonm negatif",
+    "es": "Resolver inecuaciones e invertir el signo al multiplicar o dividir por un número negativo"
+   },
+   "world": {
+    "en": "When the Swedish astronomer Anders Celsius made his temperature scale in 1742, he put 0 at the boiling point of water and 100 at the freezing point. Soon after his death the scale was turned the other way round, as we use it today. Turning a scale round reverses the order of all its numbers — exactly what multiplying by −1 does to an inequality.",
+    "fr": "Quand l'astronome suédois Anders Celsius a créé son échelle de température en 1742, il a mis 0 au point d'ébullition de l'eau et 100 au point de congélation. Peu après sa mort, l'échelle a été retournée, comme nous l'utilisons aujourd'hui. Retourner une échelle inverse l'ordre de tous ses nombres — exactement ce que fait une multiplication par −1 dans une inéquation.",
+    "ht": "Lè astwonòm suedwa Anders Celsius te fè echèl tanperati li an 1742, li te mete 0 nan pwen kote dlo bouyi ak 100 nan pwen kote dlo jele. Yon ti tan apre lanmò l, yo te vire echèl la lòt bò, jan nou sèvi avè l jodi a. Lè ou vire yon echèl, ou ranvèse lòd tout nonm li yo — egzakteman sa miltiplikasyon pa −1 fè nan yon inekwasyon.",
+    "es": "Cuando el astrónomo sueco Anders Celsius creó su escala de temperatura en 1742, puso el 0 en el punto de ebullición del agua y el 100 en el de congelación. Poco después de su muerte, la escala se invirtió, como la usamos hoy. Invertir una escala invierte el orden de todos sus números: justo lo que hace multiplicar por −1 en una inecuación."
+   }
+  },
+  {
+   "focus": {
+    "en": "Inequalities in context: from words to signs, and whole-number answers rounded the right way",
+    "fr": "Les inéquations en situation : des mots aux signes, et des réponses entières arrondies dans le bon sens",
+    "ht": "Inekwasyon nan sitiyasyon reyèl: soti nan mo pou rive nan siy, ak repons antye awondi nan bon sans lan",
+    "es": "Inecuaciones en contexto: de las palabras a los signos, y respuestas enteras redondeadas en el sentido correcto"
+   },
+   "world": {
+    "en": "Ships carry a load line on their side, often called the Plimsoll line after Samuel Plimsoll, who campaigned in Britain against overloaded, unsafe ships. The Merchant Shipping Act of 1876 made the mark compulsory for British ships: the water must stay at or below the line — an inequality painted on steel. Lifts (elevators) carry a similar sign, such as \"maximum load 630 kg\".",
+    "fr": "Les navires portent sur leur coque une ligne de charge, souvent appelée ligne Plimsoll, du nom de Samuel Plimsoll, qui a fait campagne au Royaume-Uni contre les navires surchargés et dangereux. La loi sur la marine marchande de 1876 a rendu cette marque obligatoire pour les navires britanniques : l'eau doit rester au niveau de la ligne ou en dessous — une inéquation peinte sur de l'acier. Les ascenseurs portent un panneau semblable, comme « charge maximale 630 kg ».",
+    "ht": "Bato yo gen yon liy chaj sou kòk yo, yo souvan rele l liy Plimsoll, non Samuel Plimsoll, ki te fè kanpay nan Wayòm Ini kont bato ki twò chaje e ki danjere. Lwa sou marin machann 1876 la te fè mak sa a obligatwa pou bato britanik yo: dlo a dwe rete nan nivo liy lan oswa pi ba — yon inekwasyon ki pentire sou fè. Asansè yo gen yon panno ki sanble, tankou « chaj maksimòm 630 kg ».",
+    "es": "Los barcos llevan en el casco una línea de carga, a menudo llamada línea Plimsoll por Samuel Plimsoll, que hizo campaña en Gran Bretaña contra los barcos sobrecargados y peligrosos. La Ley de la Marina Mercante de 1876 hizo obligatoria esa marca en los barcos británicos: el agua debe quedar a la altura de la línea o por debajo; una inecuación pintada en acero. Los ascensores llevan un letrero parecido, como «carga máxima 630 kg»."
+   }
+  },
+  {
+   "focus": {
+    "en": "Double inequalities: a quantity between two limits, and counting whole-number solutions",
+    "fr": "Les doubles inéquations : une quantité entre deux limites, et compter les solutions entières",
+    "ht": "Doub inekwasyon: yon kantite ant de limit, epi konte solisyon antye yo",
+    "es": "Inecuaciones dobles: una cantidad entre dos límites, y contar las soluciones enteras"
+   },
+   "world": {
+    "en": "Many rules are ranges. In the United States, the Environmental Protection Agency recommends that the pH of tap water stay between 6.5 and 8.5 (6.5 ≤ pH ≤ 8.5) — a guideline for taste and pipes rather than an enforced health limit. A fridge is usually kept between about 1 °C and 4 °C so food stays fresh without freezing.",
+    "fr": "Beaucoup de règles sont des intervalles. Aux États-Unis, l'Agence de protection de l'environnement recommande que le pH de l'eau du robinet reste entre 6,5 et 8,5 (6,5 ≤ pH ≤ 8,5) — une recommandation pour le goût et les tuyaux plutôt qu'une limite de santé obligatoire. Un réfrigérateur est en général réglé entre environ 1 °C et 4 °C pour garder les aliments frais sans les geler.",
+    "ht": "Anpil règ se entèval. Ozetazini, Ajans pwoteksyon anviwònman an rekòmande pou pH dlo tiyo a rete ant 6,5 ak 8,5 (6,5 ≤ pH ≤ 8,5) — yon rekòmandasyon pou gou dlo a ak tiyo yo, pa yon limit sante obligatwa. Anjeneral yo kenbe yon frijidè ant anviwon 1 °C ak 4 °C pou manje rete fre san yo pa jele.",
+    "es": "Muchas reglas son intervalos. En Estados Unidos, la Agencia de Protección Ambiental recomienda que el pH del agua del grifo esté entre 6.5 y 8.5 (6.5 ≤ pH ≤ 8.5): una recomendación para el sabor y las tuberías, no un límite de salud obligatorio. Un refrigerador suele mantenerse entre unos 1 °C y 4 °C para que la comida se conserve sin congelarse."
+   }
+  },
+  {
+   "focus": {
+    "en": "Several conditions at once: plans that satisfy every inequality, and choosing the best one",
+    "fr": "Plusieurs conditions à la fois : les plans qui respectent toutes les inéquations, et choisir le meilleur",
+    "ht": "Plizyè kondisyon an menm tan: plan ki respekte chak inekwasyon, epi chwazi pi bon an",
+    "es": "Varias condiciones a la vez: planes que cumplen todas las inecuaciones, y elegir el mejor"
+   },
+   "world": {
+    "en": "In 1939 the Soviet mathematician Leonid Kantorovich showed how to plan a factory's work with many inequalities at once; in 1947 the American George Dantzig invented the simplex method to solve such problems quickly. Kantorovich shared the 1975 Nobel Prize in economics with Tjalling Koopmans. Today the same mathematics plans flights, deliveries and harvests.",
+    "fr": "En 1939, le mathématicien soviétique Leonid Kantorovitch a montré comment planifier le travail d'une usine avec de nombreuses inéquations à la fois ; en 1947, l'Américain George Dantzig a inventé la méthode du simplexe pour résoudre vite ces problèmes. Kantorovitch a partagé le prix Nobel d'économie 1975 avec Tjalling Koopmans. Aujourd'hui, ces mêmes mathématiques planifient des vols, des livraisons et des récoltes.",
+    "ht": "An 1939, matematisyen sovyetik Leonid Kantorovitch te montre kijan pou planifye travay yon faktori ak anpil inekwasyon an menm tan; an 1947, Ameriken George Dantzig te envante metòd simplèks la pou rezoud pwoblèm sa yo vit. Kantorovitch te pataje pri Nobèl ekonomi 1975 la ak Tjalling Koopmans. Jodi a, menm matematik sa a planifye vòl avyon, livrezon ak rekòt.",
+    "es": "En 1939, el matemático soviético Leonid Kantoróvich mostró cómo planificar el trabajo de una fábrica con muchas inecuaciones a la vez; en 1947, el estadounidense George Dantzig inventó el método símplex para resolver rápido esos problemas. Kantoróvich compartió el Premio Nobel de Economía de 1975 con Tjalling Koopmans. Hoy esas mismas matemáticas planifican vuelos, entregas y cosechas."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve 3x + 5 < 20. What is the largest whole number x that satisfies it?",
+    "fr": "Résous 3x + 5 < 20. Quel est le plus grand nombre entier x qui convient ?",
+    "ht": "Rezoud 3x + 5 < 20. Ki pi gran nonm antye x ki satisfè l?",
+    "es": "Resuelve 3x + 5 < 20. ¿Cuál es el mayor número entero x que la cumple?"
+   },
+   "a": "4",
+   "calc": "(20-5)/3-1",
+   "why": {
+    "en": "3x < 15, so x < 5. 5 itself is not included (the sign is <), so the largest whole number is 4. Check: 3·4 + 5 = 17 < 20 ✓.",
+    "fr": "3x < 15, donc x < 5. 5 n'est pas compris (le signe est <), donc le plus grand entier est 4. Vérification : 3·4 + 5 = 17 < 20 ✓.",
+    "ht": "3x < 15, kidonk x < 5. 5 pa ladan l (siy la se <), kidonk pi gran nonm antye a se 4. Verifikasyon: 3·4 + 5 = 17 < 20 ✓.",
+    "es": "3x < 15, así que x < 5. El 5 no está incluido (el signo es <), así que el mayor entero es 4. Comprobación: 3·4 + 5 = 17 < 20 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve 2x − 7 ≥ 9. What is the smallest whole number x that satisfies it?",
+    "fr": "Résous 2x − 7 ≥ 9. Quel est le plus petit nombre entier x qui convient ?",
+    "ht": "Rezoud 2x − 7 ≥ 9. Ki pi piti nonm antye x ki satisfè l?",
+    "es": "Resuelve 2x − 7 ≥ 9. ¿Cuál es el menor número entero x que la cumple?"
+   },
+   "a": "8",
+   "calc": "(9+7)/2",
+   "why": {
+    "en": "2x ≥ 16, so x ≥ 8. The sign ≥ includes 8: 2·8 − 7 = 9 ≥ 9 ✓.",
+    "fr": "2x ≥ 16, donc x ≥ 8. Le signe ≥ comprend 8 : 2·8 − 7 = 9 ≥ 9 ✓.",
+    "ht": "2x ≥ 16, kidonk x ≥ 8. Siy ≥ la mete 8 ladan l: 2·8 − 7 = 9 ≥ 9 ✓.",
+    "es": "2x ≥ 16, así que x ≥ 8. El signo ≥ incluye el 8: 2·8 − 7 = 9 ≥ 9 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Solve −3x < 12.",
+    "fr": "Résous −3x < 12.",
+    "ht": "Rezoud −3x < 12.",
+    "es": "Resuelve −3x < 12."
+   },
+   "o": {
+    "en": [
+     "x > −4",
+     "x < −4",
+     "x > 4",
+     "x < 4"
+    ],
+    "fr": [
+     "x > −4",
+     "x < −4",
+     "x > 4",
+     "x < 4"
+    ],
+    "ht": [
+     "x > −4",
+     "x < −4",
+     "x > 4",
+     "x < 4"
+    ],
+    "es": [
+     "x > −4",
+     "x < −4",
+     "x > 4",
+     "x < 4"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Divide by −3 and REVERSE the sign: x > −4. Check: x = 0 gives 0 < 12 ✓; x = −5 gives 15 < 12 ✗.",
+    "fr": "On divise par −3 et on INVERSE le signe : x > −4. Vérification : x = 0 donne 0 < 12 ✓ ; x = −5 donne 15 < 12 ✗.",
+    "ht": "Divize pa −3 epi CHANJE SANS siy la: x > −4. Verifikasyon: x = 0 bay 0 < 12 ✓; x = −5 bay 15 < 12 ✗.",
+    "es": "Divide entre −3 e INVIERTE el signo: x > −4. Comprobación: x = 0 da 0 < 12 ✓; x = −5 da 15 < 12 ✗."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is NOT a solution of x ≤ −2?",
+    "fr": "Quel nombre n'est PAS une solution de x ≤ −2 ?",
+    "ht": "Ki nonm ki PA yon solisyon x ≤ −2?",
+    "es": "¿Qué número NO es solución de x ≤ −2?"
+   },
+   "o": {
+    "en": [
+     "−1",
+     "−2",
+     "−5",
+     "−2.5"
+    ],
+    "fr": [
+     "−1",
+     "−2",
+     "−5",
+     "−2,5"
+    ],
+    "ht": [
+     "−1",
+     "−2",
+     "−5",
+     "−2,5"
+    ],
+    "es": [
+     "−1",
+     "−2",
+     "−5",
+     "−2.5"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "−1 is to the RIGHT of −2 on the number line, so −1 > −2. −2 is included (≤), and −5 and −2.5 are smaller than −2.",
+    "fr": "−1 est à DROITE de −2 sur la droite graduée, donc −1 > −2. −2 est compris (≤), et −5 et −2,5 sont plus petits que −2.",
+    "ht": "−1 sou bò DWAT −2 sou dwat gradye a, kidonk −1 > −2. −2 ladan l (≤), epi −5 ak −2,5 pi piti pase −2.",
+    "es": "−1 está a la DERECHA de −2 en la recta, así que −1 > −2. −2 está incluido (≤), y −5 y −2.5 son menores que −2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve 5 − 2x > 11. What is the largest whole number x that satisfies it?",
+    "fr": "Résous 5 − 2x > 11. Quel est le plus grand nombre entier x qui convient ?",
+    "ht": "Rezoud 5 − 2x > 11. Ki pi gran nonm antye x ki satisfè l?",
+    "es": "Resuelve 5 − 2x > 11. ¿Cuál es el mayor número entero x que la cumple?"
+   },
+   "a": "-4",
+   "calc": "(5-11)/2-1",
+   "why": {
+    "en": "−2x > 6. Dividing by −2 reverses the sign: x < −3. −3 is not included, so the largest whole number is −4. Check: 5 + 8 = 13 > 11 ✓.",
+    "fr": "−2x > 6. Diviser par −2 inverse le signe : x < −3. −3 n'est pas compris, donc le plus grand entier est −4. Vérification : 5 + 8 = 13 > 11 ✓.",
+    "ht": "−2x > 6. Lè ou divize pa −2, siy la chanje sans: x < −3. −3 pa ladan l, kidonk pi gran nonm antye a se −4. Verifikasyon: 5 + 8 = 13 > 11 ✓.",
+    "es": "−2x > 6. Dividir entre −2 invierte el signo: x < −3. −3 no está incluido, así que el mayor entero es −4. Comprobación: 5 + 8 = 13 > 11 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve 4(x − 3) > 2x + 6. What is the smallest whole number x that satisfies it?",
+    "fr": "Résous 4(x − 3) > 2x + 6. Quel est le plus petit nombre entier x qui convient ?",
+    "ht": "Rezoud 4(x − 3) > 2x + 6. Ki pi piti nonm antye x ki satisfè l?",
+    "es": "Resuelve 4(x − 3) > 2x + 6. ¿Cuál es el menor número entero x que la cumple?"
+   },
+   "a": "10",
+   "calc": "(6+12)/2+1",
+   "why": {
+    "en": "4x − 12 > 2x + 6 → 2x > 18 → x > 9. 9 is not included, so the smallest whole number is 10. Check: 4·7 = 28 > 26 ✓.",
+    "fr": "4x − 12 > 2x + 6 → 2x > 18 → x > 9. 9 n'est pas compris, donc le plus petit entier est 10. Vérification : 4·7 = 28 > 26 ✓.",
+    "ht": "4x − 12 > 2x + 6 → 2x > 18 → x > 9. 9 pa ladan l, kidonk pi piti nonm antye a se 10. Verifikasyon: 4·7 = 28 > 26 ✓.",
+    "es": "4x − 12 > 2x + 6 → 2x > 18 → x > 9. El 9 no está incluido, así que el menor entero es 10. Comprobación: 4·7 = 28 > 26 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many whole numbers x satisfy −3 < 2x + 1 ≤ 9?",
+    "fr": "Combien de nombres entiers x vérifient −3 < 2x + 1 ≤ 9 ?",
+    "ht": "Konbyen nonm antye x ki satisfè −3 < 2x + 1 ≤ 9?",
+    "es": "¿Cuántos números enteros x cumplen −3 < 2x + 1 ≤ 9?"
+   },
+   "a": "6",
+   "calc": "4-(-2)",
+   "why": {
+    "en": "Subtract 1 from all three parts: −4 < 2x ≤ 8; divide by 2: −2 < x ≤ 4. The whole numbers are −1, 0, 1, 2, 3, 4: six.",
+    "fr": "On soustrait 1 aux trois parties : −4 < 2x ≤ 8 ; on divise par 2 : −2 < x ≤ 4. Les entiers sont −1, 0, 1, 2, 3, 4 : six.",
+    "ht": "Retire 1 nan twa pati yo: −4 < 2x ≤ 8; divize pa 2: −2 < x ≤ 4. Nonm antye yo se −1, 0, 1, 2, 3, 4: sis.",
+    "es": "Resta 1 en las tres partes: −4 < 2x ≤ 8; divide entre 2: −2 < x ≤ 4. Los enteros son −1, 0, 1, 2, 3, 4: seis."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which description matches x ≥ 3 on a number line?",
+    "fr": "Quelle description correspond à x ≥ 3 sur une droite graduée ?",
+    "ht": "Ki deskripsyon ki koresponn ak x ≥ 3 sou yon dwat gradye?",
+    "es": "¿Qué descripción corresponde a x ≥ 3 en la recta numérica?"
+   },
+   "o": {
+    "en": [
+     "Closed (filled) dot at 3, arrow to the right",
+     "Open (empty) dot at 3, arrow to the right",
+     "Closed (filled) dot at 3, arrow to the left",
+     "Open (empty) dot at 3, arrow to the left"
+    ],
+    "fr": [
+     "Point fermé (plein) en 3, flèche vers la droite",
+     "Point ouvert (vide) en 3, flèche vers la droite",
+     "Point fermé (plein) en 3, flèche vers la gauche",
+     "Point ouvert (vide) en 3, flèche vers la gauche"
+    ],
+    "ht": [
+     "Pwen fèmen (plen) sou 3, flèch adwat",
+     "Pwen ouvè (vid) sou 3, flèch adwat",
+     "Pwen fèmen (plen) sou 3, flèch agòch",
+     "Pwen ouvè (vid) sou 3, flèch agòch"
+    ],
+    "es": [
+     "Punto cerrado (relleno) en 3, flecha hacia la derecha",
+     "Punto abierto (vacío) en 3, flecha hacia la derecha",
+     "Punto cerrado (relleno) en 3, flecha hacia la izquierda",
+     "Punto abierto (vacío) en 3, flecha hacia la izquierda"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "≥ includes 3, so the dot is closed; \"greater\" numbers are to the right.",
+    "fr": "≥ comprend 3, donc le point est fermé ; les nombres « plus grands » sont à droite.",
+    "ht": "≥ mete 3 ladan l, kidonk pwen an fèmen; nonm ki « pi gran » yo sou bò dwat.",
+    "es": "≥ incluye el 3, así que el punto es cerrado; los números «mayores» están a la derecha."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A phone plan (made-up numbers) costs $15 a month plus $0.10 per text. Maya can spend at most $25 a month. What is the greatest number of texts she can send?",
+    "fr": "Un forfait de téléphone (nombres inventés) coûte 15 $ par mois plus 0,10 $ par SMS. Maya peut dépenser au plus 25 $ par mois. Quel est le plus grand nombre de SMS qu'elle peut envoyer ?",
+    "ht": "Yon plan telefòn (nonm envante) koute 15 $ pa mwa plis 0,10 $ pou chak tèks. Maya ka depanse pou pi plis 25 $ pa mwa. Ki pi gwo kantite tèks li ka voye?",
+    "es": "Un plan de teléfono (números inventados) cuesta $15 al mes más $0.10 por mensaje. Maya puede gastar como mucho $25 al mes. ¿Cuál es el mayor número de mensajes que puede enviar?"
+   },
+   "a": "100",
+   "calc": "(25-15)/0.1",
+   "why": {
+    "en": "15 + 0.10t ≤ 25 → 0.10t ≤ 10 → t ≤ 100. Exactly 100 texts cost $25, which is allowed (at most).",
+    "fr": "15 + 0,10t ≤ 25 → 0,10t ≤ 10 → t ≤ 100. Exactement 100 SMS coûtent 25 $, ce qui est permis (au plus).",
+    "ht": "15 + 0,10t ≤ 25 → 0,10t ≤ 10 → t ≤ 100. Egzakteman 100 tèks koute 25 $, sa pèmèt (pou pi plis).",
+    "es": "15 + 0.10t ≤ 25 → 0.10t ≤ 10 → t ≤ 100. Exactamente 100 mensajes cuestan $25, y eso está permitido (como mucho)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A lift (elevator) sign says \"maximum load 630 kg\". Many lift rules count 75 kg per person, so the number of people p must satisfy 75p ≤ 630. What is the largest whole number p?",
+    "fr": "Un panneau d'ascenseur indique « charge maximale 630 kg ». Beaucoup de règles comptent 75 kg par personne, donc le nombre de personnes p doit vérifier 75p ≤ 630. Quel est le plus grand nombre entier p ?",
+    "ht": "Yon panno asansè di « chaj maksimòm 630 kg ». Anpil règ konte 75 kg pou chak moun, kidonk kantite moun p dwe satisfè 75p ≤ 630. Ki pi gran nonm antye p?",
+    "es": "Un letrero de ascensor dice «carga máxima 630 kg». Muchas normas cuentan 75 kg por persona, así que el número de personas p debe cumplir 75p ≤ 630. ¿Cuál es el mayor número entero p?"
+   },
+   "a": "8",
+   "calc": "600/75",
+   "why": {
+    "en": "p ≤ 630 ÷ 75 = 8.4. People come in whole numbers, so round DOWN: 8 (8 × 75 = 600 kg ✓; 9 × 75 = 675 kg ✗).",
+    "fr": "p ≤ 630 ÷ 75 = 8,4. On compte des personnes entières, donc on arrondit VERS LE BAS : 8 (8 × 75 = 600 kg ✓ ; 9 × 75 = 675 kg ✗).",
+    "ht": "p ≤ 630 ÷ 75 = 8,4. Moun se nonm antye, kidonk awondi ANBA: 8 (8 × 75 = 600 kg ✓; 9 × 75 = 675 kg ✗).",
+    "es": "p ≤ 630 ÷ 75 = 8.4. Las personas son números enteros, así que redondeamos HACIA ABAJO: 8 (8 × 75 = 600 kg ✓; 9 × 75 = 675 kg ✗)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A taxi (made-up numbers) charges $3 plus $1.50 per km. You have at most $18. What is the greatest whole number of km you can ride?",
+    "fr": "Un taxi (nombres inventés) coûte 3 $ plus 1,50 $ par km. Tu as au plus 18 $. Quel est le plus grand nombre entier de km que tu peux parcourir ?",
+    "ht": "Yon taksi (nonm envante) koute 3 $ plis 1,50 $ pou chak km. Ou gen pou pi plis 18 $. Ki pi gwo kantite km antye ou ka fè?",
+    "es": "Un taxi (números inventados) cobra $3 más $1.50 por km. Tienes como mucho $18. ¿Cuál es el mayor número entero de km que puedes recorrer?"
+   },
+   "a": "10",
+   "calc": "(18-3)/1.5",
+   "why": {
+    "en": "3 + 1.5d ≤ 18 → 1.5d ≤ 15 → d ≤ 10. 10 km cost exactly $18 ✓.",
+    "fr": "3 + 1,5d ≤ 18 → 1,5d ≤ 15 → d ≤ 10. 10 km coûtent exactement 18 $ ✓.",
+    "ht": "3 + 1,5d ≤ 18 → 1,5d ≤ 15 → d ≤ 10. 10 km koute egzakteman 18 $ ✓.",
+    "es": "3 + 1.5d ≤ 18 → 1.5d ≤ 15 → d ≤ 10. 10 km cuestan exactamente $18 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A class sells cards at $4 each (made-up numbers). The printing of the cards cost $30. They want a profit of at least $50. What is the smallest number of cards they must sell?",
+    "fr": "Une classe vend des cartes 4 $ chacune (nombres inventés). La fabrication des cartes a coûté 30 $. Elle veut un bénéfice d'au moins 50 $. Quel est le plus petit nombre de cartes à vendre ?",
+    "ht": "Yon klas vann kat 4 $ chak (nonm envante). Fabrikasyon kat yo te koute 30 $. Yo vle yon benefis omwen 50 $. Ki pi piti kantite kat yo dwe vann?",
+    "es": "Una clase vende tarjetas a $4 cada una (números inventados). Hacer las tarjetas costó $30. Quieren una ganancia de por lo menos $50. ¿Cuál es el menor número de tarjetas que deben vender?"
+   },
+   "a": "20",
+   "calc": "(50+30)/4",
+   "why": {
+    "en": "Profit = 4n − 30 ≥ 50 → 4n ≥ 80 → n ≥ 20. 20 cards give exactly $50 profit, which counts as \"at least $50\".",
+    "fr": "Bénéfice = 4n − 30 ≥ 50 → 4n ≥ 80 → n ≥ 20. 20 cartes donnent exactement 50 $ de bénéfice, ce qui compte comme « au moins 50 $ ».",
+    "ht": "Benefis = 4n − 30 ≥ 50 → 4n ≥ 80 → n ≥ 20. 20 kat bay egzakteman 50 $ benefis, sa konte kòm « omwen 50 $ ».",
+    "es": "Ganancia = 4n − 30 ≥ 50 → 4n ≥ 80 → n ≥ 20. 20 tarjetas dan exactamente $50 de ganancia, y eso cuenta como «por lo menos $50»."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "200 people are going to a festival. Each bus holds 45 people. How many buses are needed?",
+    "fr": "200 personnes vont à un festival. Chaque bus transporte 45 personnes. Combien de bus faut-il ?",
+    "ht": "200 moun pral nan yon festival. Chak bis pran 45 moun. Konbyen bis ki nesesè?",
+    "es": "200 personas van a un festival. Cada autobús lleva 45 personas. ¿Cuántos autobuses hacen falta?"
+   },
+   "o": {
+    "en": [
+     "5",
+     "4",
+     "4.44",
+     "6"
+    ],
+    "fr": [
+     "5",
+     "4",
+     "4,44",
+     "6"
+    ],
+    "ht": [
+     "5",
+     "4",
+     "4,44",
+     "6"
+    ],
+    "es": [
+     "5",
+     "4",
+     "4.44",
+     "6"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "45b ≥ 200 → b ≥ 4.44. Buses come whole, and 4 buses carry only 180 people, so round UP: 5 buses.",
+    "fr": "45b ≥ 200 → b ≥ 4,44. On ne loue pas une partie de bus, et 4 bus ne prennent que 180 personnes, donc on arrondit VERS LE HAUT : 5 bus.",
+    "ht": "45b ≥ 200 → b ≥ 4,44. Pa gen mwatye bis, epi 4 bis pran sèlman 180 moun, kidonk awondi ANWO: 5 bis.",
+    "es": "45b ≥ 200 → b ≥ 4.44. No hay medio autobús, y 4 autobuses llevan solo 180 personas, así que redondeamos HACIA ARRIBA: 5 autobuses."
+   },
+   "calc": "(200+25)/45"
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "\"You must be at least 16 years old.\" With a = age in years, which inequality is right?",
+    "fr": "« Tu dois avoir au moins 16 ans. » Avec a = l'âge en années, quelle inéquation est juste ?",
+    "ht": "« Ou dwe gen omwen 16 an. » Avèk a = laj an ane, ki inekwasyon ki kòrèk?",
+    "es": "«Debes tener por lo menos 16 años.» Con a = la edad en años, ¿qué inecuación es correcta?"
+   },
+   "o": {
+    "en": [
+     "a ≥ 16",
+     "a > 16",
+     "a ≤ 16",
+     "a < 16"
+    ],
+    "fr": [
+     "a ≥ 16",
+     "a > 16",
+     "a ≤ 16",
+     "a < 16"
+    ],
+    "ht": [
+     "a ≥ 16",
+     "a > 16",
+     "a ≤ 16",
+     "a < 16"
+    ],
+    "es": [
+     "a ≥ 16",
+     "a > 16",
+     "a ≤ 16",
+     "a < 16"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "\"At least 16\" includes 16 itself, so a ≥ 16. a > 16 would wrongly leave out a person who is exactly 16.",
+    "fr": "« Au moins 16 » comprend 16, donc a ≥ 16. a > 16 exclurait à tort une personne qui a exactement 16 ans.",
+    "ht": "« Omwen 16 » mete 16 ladan l, kidonk a ≥ 16. a > 16 ta mete deyò, san rezon, yon moun ki gen egzakteman 16 an.",
+    "es": "«Por lo menos 16» incluye el 16, así que a ≥ 16. a > 16 dejaría fuera por error a quien tiene exactamente 16."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "\"A worker may do no more than 40 hours a week.\" With h = hours, which inequality is right?",
+    "fr": "« Un employé peut travailler pas plus de 40 heures par semaine. » Avec h = les heures, quelle inéquation est juste ?",
+    "ht": "« Yon travayè pa ka travay plis pase 40 èdtan pa semèn. » Avèk h = kantite èdtan, ki inekwasyon ki kòrèk?",
+    "es": "«Un trabajador puede trabajar no más de 40 horas a la semana.» Con h = las horas, ¿qué inecuación es correcta?"
+   },
+   "o": {
+    "en": [
+     "h ≤ 40",
+     "h < 40",
+     "h ≥ 40",
+     "h > 40"
+    ],
+    "fr": [
+     "h ≤ 40",
+     "h < 40",
+     "h ≥ 40",
+     "h > 40"
+    ],
+    "ht": [
+     "h ≤ 40",
+     "h < 40",
+     "h ≥ 40",
+     "h > 40"
+    ],
+    "es": [
+     "h ≤ 40",
+     "h < 40",
+     "h ≥ 40",
+     "h > 40"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "\"No more than 40\" means 40 is allowed but nothing above it: h ≤ 40.",
+    "fr": "« Pas plus de 40 » veut dire que 40 est permis mais rien au-dessus : h ≤ 40.",
+    "ht": "« Pa plis pase 40 » vle di 40 pèmèt men anyen ki pi wo: h ≤ 40.",
+    "es": "«No más de 40» significa que 40 está permitido pero nada por encima: h ≤ 40."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Solving −2x ≥ 10, Lena wrote x ≥ −5. What went wrong?",
+    "fr": "En résolvant −2x ≥ 10, Léna a écrit x ≥ −5. Quelle est l'erreur ?",
+    "ht": "Lè Lena t ap rezoud −2x ≥ 10, li ekri x ≥ −5. Ki erè li fè?",
+    "es": "Al resolver −2x ≥ 10, Lena escribió x ≥ −5. ¿Qué salió mal?"
+   },
+   "o": {
+    "en": [
+     "She divided by −2 but did not reverse the sign; the answer is x ≤ −5",
+     "Nothing: x ≥ −5 is right",
+     "She should have added 2: x ≥ 12",
+     "She should have divided by 2: x ≥ 5"
+    ],
+    "fr": [
+     "Elle a divisé par −2 sans inverser le signe ; la réponse est x ≤ −5",
+     "Rien : x ≥ −5 est juste",
+     "Elle aurait dû ajouter 2 : x ≥ 12",
+     "Elle aurait dû diviser par 2 : x ≥ 5"
+    ],
+    "ht": [
+     "Li divize pa −2 men li pa chanje sans siy la; repons lan se x ≤ −5",
+     "Anyen: x ≥ −5 kòrèk",
+     "Li te dwe ajoute 2: x ≥ 12",
+     "Li te dwe divize pa 2: x ≥ 5"
+    ],
+    "es": [
+     "Dividió entre −2 pero no invirtió el signo; la respuesta es x ≤ −5",
+     "Nada: x ≥ −5 es correcto",
+     "Debió sumar 2: x ≥ 12",
+     "Debió dividir entre 2: x ≥ 5"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Test x = 0, which fits her answer: −2·0 = 0 ≥ 10 is false. The sign must reverse: x ≤ −5 (x = −6 gives 12 ≥ 10 ✓).",
+    "fr": "Teste x = 0, qui va avec sa réponse : −2·0 = 0 ≥ 10 est faux. Le signe doit s'inverser : x ≤ −5 (x = −6 donne 12 ≥ 10 ✓).",
+    "ht": "Eseye x = 0, ki nan repons li a: −2·0 = 0 ≥ 10 fo. Siy la dwe chanje sans: x ≤ −5 (x = −6 bay 12 ≥ 10 ✓).",
+    "es": "Prueba x = 0, que está en su respuesta: −2·0 = 0 ≥ 10 es falso. El signo debe invertirse: x ≤ −5 (x = −6 da 12 ≥ 10 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve 1 ≤ (x + 5)/2 ≤ 6. What is the largest value of x?",
+    "fr": "Résous 1 ≤ (x + 5)/2 ≤ 6. Quelle est la plus grande valeur de x ?",
+    "ht": "Rezoud 1 ≤ (x + 5)/2 ≤ 6. Ki pi gran valè x?",
+    "es": "Resuelve 1 ≤ (x + 5)/2 ≤ 6. ¿Cuál es el mayor valor de x?"
+   },
+   "a": "7",
+   "calc": "6*2-5",
+   "why": {
+    "en": "Multiply all three parts by 2: 2 ≤ x + 5 ≤ 12; subtract 5: −3 ≤ x ≤ 7. The largest value is 7 (included).",
+    "fr": "On multiplie les trois parties par 2 : 2 ≤ x + 5 ≤ 12 ; on soustrait 5 : −3 ≤ x ≤ 7. La plus grande valeur est 7 (comprise).",
+    "ht": "Miltipliye twa pati yo pa 2: 2 ≤ x + 5 ≤ 12; retire 5: −3 ≤ x ≤ 7. Pi gran valè a se 7 (li ladan l).",
+    "es": "Multiplica las tres partes por 2: 2 ≤ x + 5 ≤ 12; resta 5: −3 ≤ x ≤ 7. El mayor valor es 7 (incluido)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An empty boat sits 120 cm deep in the water. Each crate makes it sink 2 cm more. For safety it must sit at most 200 cm deep. What is the greatest number of crates?",
+    "fr": "Un bateau vide s'enfonce de 120 cm dans l'eau. Chaque caisse le fait s'enfoncer de 2 cm de plus. Par sécurité, il doit s'enfoncer au plus de 200 cm. Quel est le plus grand nombre de caisses ?",
+    "ht": "Yon bato vid fonse 120 cm nan dlo. Chak bwat fè l fonse 2 cm anplis. Pou sekirite, li dwe fonse pou pi plis 200 cm. Ki pi gwo kantite bwat?",
+    "es": "Un barco vacío se hunde 120 cm en el agua. Cada caja lo hunde 2 cm más. Por seguridad, debe hundirse como mucho 200 cm. ¿Cuál es el mayor número de cajas?"
+   },
+   "a": "40",
+   "calc": "(200-120)/2",
+   "why": {
+    "en": "120 + 2c ≤ 200 → 2c ≤ 80 → c ≤ 40. This is the idea of a ship's load line.",
+    "fr": "120 + 2c ≤ 200 → 2c ≤ 80 → c ≤ 40. C'est l'idée de la ligne de charge d'un navire.",
+    "ht": "120 + 2c ≤ 200 → 2c ≤ 80 → c ≤ 40. Se lide liy chaj yon bato.",
+    "es": "120 + 2c ≤ 200 → 2c ≤ 80 → c ≤ 40. Es la idea de la línea de carga de un barco."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A plan must satisfy x + y ≤ 10 and x ≥ 3 (x and y are whole numbers). Which pair (x, y) works?",
+    "fr": "Un plan doit vérifier x + y ≤ 10 et x ≥ 3 (x et y sont des nombres entiers). Quel couple (x ; y) convient ?",
+    "ht": "Yon plan dwe satisfè x + y ≤ 10 ak x ≥ 3 (x ak y se nonm antye). Ki pè (x, y) ki bon?",
+    "es": "Un plan debe cumplir x + y ≤ 10 y x ≥ 3 (x e y son números enteros). ¿Qué par (x, y) sirve?"
+   },
+   "o": {
+    "en": [
+     "(3, 7)",
+     "(2, 5)",
+     "(4, 7)",
+     "(8, 3)"
+    ],
+    "fr": [
+     "(3 ; 7)",
+     "(2 ; 5)",
+     "(4 ; 7)",
+     "(8 ; 3)"
+    ],
+    "ht": [
+     "(3, 7)",
+     "(2, 5)",
+     "(4, 7)",
+     "(8, 3)"
+    ],
+    "es": [
+     "(3, 7)",
+     "(2, 5)",
+     "(4, 7)",
+     "(8, 3)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "(3, 7): 3 + 7 = 10 ≤ 10 ✓ and 3 ≥ 3 ✓. (2, 5) breaks x ≥ 3; (4, 7) and (8, 3) add up to 11, more than 10.",
+    "fr": "(3 ; 7) : 3 + 7 = 10 ≤ 10 ✓ et 3 ≥ 3 ✓. (2 ; 5) ne respecte pas x ≥ 3 ; (4 ; 7) et (8 ; 3) font 11, plus que 10.",
+    "ht": "(3, 7): 3 + 7 = 10 ≤ 10 ✓ epi 3 ≥ 3 ✓. (2, 5) pa respekte x ≥ 3; (4, 7) ak (8, 3) bay 11, plis pase 10.",
+    "es": "(3, 7): 3 + 7 = 10 ≤ 10 ✓ y 3 ≥ 3 ✓. (2, 5) incumple x ≥ 3; (4, 7) y (8, 3) suman 11, más de 10."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Two phone plans (made-up numbers): plan A costs $20 a month plus $0.05 a minute; plan B costs $8 a month plus $0.20 a minute. Write an inequality for \"plan A is cheaper\", solve it, and type a sentence saying who should choose each plan. Check your answer in the built-in grapher with y = 20 + 0.05x and y = 8 + 0.2x.",
+   "fr": "Deux forfaits (nombres inventés) : le forfait A coûte 20 $ par mois plus 0,05 $ la minute ; le forfait B coûte 8 $ par mois plus 0,20 $ la minute. Écris une inéquation pour « le forfait A est moins cher », résous-la et tape une phrase qui dit qui devrait choisir chaque forfait. Vérifie dans le grapheur intégré avec y = 20 + 0,05x et y = 8 + 0,2x.",
+   "ht": "De plan telefòn (nonm envante): plan A koute 20 $ pa mwa plis 0,05 $ pou chak minit; plan B koute 8 $ pa mwa plis 0,20 $ pou chak minit. Ekri yon inekwasyon pou « plan A pi bon mache », rezoud li, epi tape yon fraz ki di kiyès ki ta dwe chwazi chak plan. Verifye nan grafè entegre a ak y = 20 + 0,05x ak y = 8 + 0,2x.",
+   "es": "Dos planes de teléfono (números inventados): el plan A cuesta $20 al mes más $0.05 el minuto; el plan B cuesta $8 al mes más $0.20 el minuto. Escribe una inecuación para «el plan A es más barato», resuélvela y escribe una frase que diga quién debería elegir cada plan. Compruébalo en el graficador integrado con y = 20 + 0.05x e y = 8 + 0.2x."
+  },
+  {
+   "en": "Explain in three typed sentences, with your own numbers, why multiplying both sides of an inequality by a negative number reverses the sign. Use a number line described in words (\"−5 is to the left of −2…\").",
+   "fr": "Explique en trois phrases tapées, avec tes propres nombres, pourquoi multiplier les deux côtés d'une inéquation par un nombre négatif inverse le signe. Utilise une droite graduée décrite en mots (« −5 est à gauche de −2… »).",
+   "ht": "Eksplike nan twa fraz ou tape, ak pwòp nonm pa w, poukisa lè ou miltipliye de bò yon inekwasyon pa yon nonm negatif, siy la chanje sans. Sèvi ak yon dwat gradye ou dekri ak mo (« −5 sou bò goch −2… »).",
+   "es": "Explica en tres frases escritas, con tus propios números, por qué multiplicar los dos lados de una inecuación por un número negativo invierte el signo. Usa una recta numérica descrita con palabras («−5 está a la izquierda de −2…»)."
+  },
+  {
+   "en": "A small bakery (made-up numbers) makes loaves (profit $2 each) and cakes (profit $5 each). A loaf needs 10 minutes of oven time and a cake 30 minutes; the oven is free for 300 minutes a day; regular customers need at least 6 loaves. Write the inequalities, list at least six possible whole-number plans in the built-in sheet (column A = loaves, B = cakes, C = profit with =2*A2+5*B2), and find the plan with the greatest profit. Type why the answer might surprise the baker.",
+   "fr": "Une petite boulangerie (nombres inventés) fait des pains (bénéfice 2 $ chacun) et des gâteaux (bénéfice 5 $ chacun). Un pain demande 10 minutes de four et un gâteau 30 minutes ; le four est libre 300 minutes par jour ; les clients habituels veulent au moins 6 pains. Écris les inéquations, liste au moins six plans entiers possibles dans le tableur intégré (colonne A = pains, B = gâteaux, C = bénéfice avec =2*A2+5*B2) et trouve le plan au plus grand bénéfice. Tape pourquoi la réponse pourrait surprendre le boulanger.",
+   "ht": "Yon ti boulanjri (nonm envante) fè pen (benefis 2 $ chak) ak gato (benefis 5 $ chak). Yon pen bezwen 10 minit nan fou a epi yon gato 30 minit; fou a lib 300 minit pa jou; kliyan regilye yo bezwen omwen 6 pen. Ekri inekwasyon yo, mete omwen sis plan antye ki posib nan tablo entegre a (kolòn A = pen, B = gato, C = benefis ak =2*A2+5*B2), epi jwenn plan ki bay pi gwo benefis la. Tape poukisa repons lan ka sezi boulanje a.",
+   "es": "Una pequeña panadería (números inventados) hace panes (ganancia $2 cada uno) y pasteles (ganancia $5 cada uno). Un pan necesita 10 minutos de horno y un pastel 30 minutos; el horno está libre 300 minutos al día; los clientes habituales necesitan por lo menos 6 panes. Escribe las inecuaciones, haz una lista de al menos seis planes enteros posibles en la hoja de cálculo integrada (columna A = panes, B = pasteles, C = ganancia con =2*A2+5*B2) y encuentra el plan con mayor ganancia. Escribe por qué la respuesta podría sorprender al panadero."
+  }
+ ],
+ "task": {
+  "en": "Inequality detective with a parent. Ask your parent for three real limits from family life — for example the money you may spend on a shopping trip and the price of each item, the minutes left before you must leave and how long each job takes, or the weight a bag may carry and the weight of each thing in it. For each one, type: (1) what the letter stands for, (2) the inequality, (3) the solution, (4) the whole-number answer, rounded the right way, and (5) a check with the boundary number and with one number just past it. Then type one sentence for each that answers the real question. Your parent checks the numbers with you. No outside websites: use the numbers your family really has.",
+  "fr": "Détective des inéquations avec un parent. Demande à ton parent trois vraies limites de la vie de famille — par exemple l'argent que tu peux dépenser pour des courses et le prix de chaque article, les minutes qui restent avant de partir et la durée de chaque tâche, ou le poids qu'un sac peut porter et le poids de chaque objet. Pour chacune, tape : (1) ce que représente la lettre, (2) l'inéquation, (3) la solution, (4) la réponse entière, arrondie dans le bon sens, et (5) une vérification avec le nombre limite et avec un nombre juste au-delà. Puis tape pour chacune une phrase qui répond à la vraie question. Ton parent vérifie les nombres avec toi. Pas de sites extérieurs : utilise les nombres réels de ta famille.",
+  "ht": "Detektif inekwasyon ak yon paran. Mande paran w twa vrè limit nan lavi fanmi an — pa egzanp kòb ou ka depanse pou fè makèt ak pri chak atik, minit ki rete anvan ou dwe pati ak konbyen tan chak travay pran, oswa pwa yon sak ka pote ak pwa chak bagay ladan l. Pou chak, tape: (1) sa lèt la reprezante, (2) inekwasyon an, (3) solisyon an, (4) repons antye a, awondi nan bon sans lan, epi (5) yon verifikasyon ak nonm limit lan ak yon nonm ki jis depase l. Apre sa, tape pou chak yon fraz ki reponn vrè kesyon an. Paran w verifye nonm yo avè w. Pa gen sit deyò: sèvi ak vrè nonm fanmi w genyen.",
+  "es": "Detective de inecuaciones con tu padre o tu madre. Pide a tu padre o tu madre tres límites reales de la vida en familia: por ejemplo, el dinero que puedes gastar en una compra y el precio de cada artículo, los minutos que quedan antes de salir y cuánto tarda cada tarea, o el peso que aguanta una bolsa y el peso de cada cosa. Para cada uno, escribe: (1) qué representa la letra, (2) la inecuación, (3) la solución, (4) la respuesta entera, redondeada en el sentido correcto, y (5) una comprobación con el número límite y con un número justo por encima. Después escribe para cada uno una frase que responda a la pregunta real. Tu padre o tu madre comprueba los números contigo. Sin sitios externos: usa los números reales de tu familia."
+ }
+}
