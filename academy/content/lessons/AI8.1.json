@@ -1,0 +1,855 @@
+{
+ "skill": "AI8.1",
+ "subject": "ai",
+ "v": 1,
+ "title": {
+  "en": "How generative AI works and where it fails: data, patterns, prediction — and their limits",
+  "fr": "Comment fonctionne l'IA générative et où elle se trompe : données, motifs, prédiction — et leurs limites",
+  "ht": "Kijan IA jeneratif mache ak ki kote li fè erè: done, modèl ki repete, prediksyon — ak limit yo",
+  "es": "Cómo funciona la IA generativa y dónde falla: datos, patrones, predicción — y sus límites"
+ },
+ "goals": {
+  "en": [
+   "Explain the difference between a program that follows rules and a model that learns patterns from data",
+   "Describe training: examples, weights, a training set and a test set, accuracy and overfitting",
+   "Explain how a chatbot writes: tokens, next-token probabilities and sampling",
+   "Explain simply how image and voice generators work, and why they make strange mistakes",
+   "Name the ways generative AI fails — hallucinations, out-of-date knowledge, bias, maths slips, overconfidence — and test a tool like a scientist"
+  ],
+  "fr": [
+   "Expliquer la différence entre un programme qui suit des règles et un modèle qui apprend des motifs à partir de données",
+   "Décrire l'entraînement : exemples, poids, ensemble d'entraînement et ensemble de test, précision et surapprentissage",
+   "Expliquer comment un chatbot écrit : jetons (tokens), probabilités du jeton suivant et tirage",
+   "Expliquer simplement comment fonctionnent les générateurs d'images et de voix, et pourquoi ils font des erreurs étranges",
+   "Nommer les façons dont l'IA générative se trompe — hallucinations, connaissances dépassées, biais, erreurs de calcul, excès d'assurance — et tester un outil comme un scientifique"
+  ],
+  "ht": [
+   "Eksplike diferans ant yon pwogram ki swiv règ ak yon modèl ki aprann sa ki repete nan done",
+   "Dekri fòmasyon (antrènman) an: egzanp, pwa, yon seri pou antrene ak yon seri pou teste, presizyon ak twòp memorize",
+   "Eksplike kijan yon chatbot ekri: token (moso mo), pwobabilite pwochen token an ak tiraj",
+   "Eksplike senpman kijan jeneratè imaj ak vwa mache, ak poukisa yo fè erè etranj",
+   "Nonmen fason IA jeneratif fè erè — alisinasyon, konesans ki depase, patipri, erè kalkil, twòp asirans — epi teste yon zouti tankou yon syantis"
+  ],
+  "es": [
+   "Explicar la diferencia entre un programa que sigue reglas y un modelo que aprende patrones a partir de datos",
+   "Describir el entrenamiento: ejemplos, pesos, un conjunto de entrenamiento y uno de prueba, precisión y sobreajuste",
+   "Explicar cómo escribe un chatbot: tokens, probabilidades del siguiente token y muestreo",
+   "Explicar de forma sencilla cómo funcionan los generadores de imágenes y de voz, y por qué cometen errores extraños",
+   "Nombrar las formas en que falla la IA generativa — alucinaciones, conocimiento desactualizado, sesgo, errores de cálculo, exceso de seguridad — y probar una herramienta como un científico"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Rules or learning? A traditional program follows exact rules that a person wrote: 'if the total is more than $50, take 10% off'. Machine learning works differently: instead of rules, the computer is given many examples and finds the patterns itself. A spam filter, for example, is shown thousands of emails already labelled 'spam' or 'not spam' and learns which features usually go with spam. The result of this learning is called a model. Artificial intelligence (AI) is the broad name for computer systems that do tasks that usually need human intelligence; machine learning is the main way AI is built today; generative AI means models that create new text, pictures, sound or video.",
+   "Training. A model is made of millions or even billions of adjustable numbers called weights (or parameters), arranged in layers — a neural network, loosely inspired by brain cells. Training works like this: the model makes a guess, the guess is compared with the right answer, and every weight is nudged a tiny bit so that the error becomes smaller; this is repeated millions of times. To know whether the model really learned, it is checked on examples it has never seen — the test set. Accuracy = correct answers ÷ all answers. Overfitting is when a model memorises its training examples instead of learning the pattern — like memorising last year's test answers — so it does badly on new examples. And 'garbage in, garbage out': a model learns whatever is in its data, mistakes and unfairness included.",
+   "How a chatbot writes. A large language model is trained on a huge amount of text to do one thing: predict the next token — a word or a piece of a word. Given 'The capital of Haiti is', it gives every possible next token a probability, picks one, adds it, and repeats, token after token. It does not always pick the most likely token: a setting often called temperature adds some randomness, so the same question can get different answers. After this first training, the model is fine-tuned with examples of good answers and with people rating its answers, to make it more helpful and safer. The key idea: it produces what SOUNDS likely from the patterns in its training text. Unless it is connected to a search tool, it does not look anything up, it has never lived in the world, and its knowledge stops at the date its training data ends.",
+   "Pictures, voices and video. Image generators learned from a very large number of pictures with captions. Many of them start from random noise — like static on an old television — and remove the noise step by step until a picture that fits the prompt appears (this is called diffusion). Voice tools learn the sound patterns of speech, and video tools do the same with moving pictures. Because they learned how things usually LOOK, not how they WORK, they can make strange mistakes: extra fingers, signs with letters that are not real words, shadows that go the wrong way, objects that melt into each other — newer tools make fewer, but they still happen. A deepfake is a realistic fake picture, voice or video of a real person. The AI Studio rule: never.",
+   "Where generative AI fails. Hallucinations: a confident made-up fact, quote, date or source. Out-of-date answers: the training data stops at some date. Maths and counting slips: it predicts digits like words, so long calculations can go wrong. Bias: if the data has more of some groups, places or languages, the model works better for them — there is far less text in Kreyòl than in English, so answers in Kreyòl can be weaker. Agreeing too easily: many chatbots tend to agree with what you say, even when you are wrong. Overconfidence: it rarely says 'I don't know' when it should, and a confident tone tells you nothing about truth. Privacy: what you type may be stored. And a cost you cannot see: training and running large models uses a lot of electricity, and data centres use water for cooling.",
+   "Test a tool like a scientist. Ask questions whose answers you can check yourself and count the mistakes: error rate = wrong answers ÷ all answers. Ask the same question twice, and in two languages, and compare. Check every fact in a trusted source — a book at home or from the library, the Academy's lessons, or a parent — and redo every calculation. Never type private information (your full name, address, school, passwords, photos of people). A person decides, and a person is responsible: you met these rules in the AI Studio and in the week-9 lesson on using AI as an assistant."
+  ],
+  "fr": [
+   "Règles ou apprentissage ? Un programme classique suit des règles exactes écrites par une personne : « si le total dépasse 50 $, enlève 10 % ». L'apprentissage automatique fonctionne autrement : au lieu de règles, on donne à l'ordinateur beaucoup d'exemples et il trouve lui-même les motifs. Un filtre anti-spam, par exemple, voit des milliers de courriels déjà étiquetés « spam » ou « pas spam » et apprend quels indices vont souvent avec le spam. Le résultat de cet apprentissage s'appelle un modèle. L'intelligence artificielle (IA) est le nom général des systèmes informatiques qui font des tâches demandant d'habitude l'intelligence humaine ; l'apprentissage automatique est aujourd'hui la principale façon de construire l'IA ; l'IA générative désigne les modèles qui créent du texte, des images, du son ou de la vidéo nouveaux.",
+   "L'entraînement. Un modèle est fait de millions, voire de milliards de nombres réglables appelés poids (ou paramètres), rangés en couches — un réseau de neurones, vaguement inspiré des cellules du cerveau. L'entraînement se passe ainsi : le modèle fait une supposition, on la compare à la bonne réponse, et chaque poids est ajusté un tout petit peu pour que l'erreur diminue ; on recommence des millions de fois. Pour savoir si le modèle a vraiment appris, on le vérifie sur des exemples qu'il n'a jamais vus — l'ensemble de test. Précision = bonnes réponses ÷ toutes les réponses. Le surapprentissage, c'est quand un modèle mémorise ses exemples d'entraînement au lieu d'apprendre le motif — comme apprendre par cœur les réponses du contrôle de l'an dernier — et il échoue sur de nouveaux exemples. Et « déchets à l'entrée, déchets à la sortie » : un modèle apprend tout ce qu'il y a dans ses données, erreurs et injustices comprises.",
+   "Comment un chatbot écrit. Un grand modèle de langage est entraîné sur une énorme quantité de texte pour faire une seule chose : prédire le jeton suivant (token) — un mot ou un morceau de mot. Devant « La capitale d'Haïti est », il donne une probabilité à chaque jeton possible, en choisit un, l'ajoute et recommence, jeton après jeton. Il ne choisit pas toujours le jeton le plus probable : un réglage souvent appelé température ajoute du hasard, si bien que la même question peut recevoir des réponses différentes. Après ce premier entraînement, le modèle est affiné avec des exemples de bonnes réponses et des personnes qui notent ses réponses, pour le rendre plus utile et plus sûr. L'idée clé : il produit ce qui SEMBLE probable d'après les motifs de ses textes d'entraînement. S'il n'est pas relié à un outil de recherche, il ne vérifie rien, il n'a jamais vécu dans le monde, et ses connaissances s'arrêtent à la date où finissent ses données.",
+   "Images, voix et vidéo. Les générateurs d'images ont appris à partir d'un très grand nombre d'images avec leurs légendes. Beaucoup partent d'un bruit au hasard — comme la neige d'une vieille télévision — et retirent ce bruit étape par étape jusqu'à ce qu'apparaisse une image qui correspond à la demande (on appelle cela la diffusion). Les outils de voix apprennent les motifs sonores de la parole, et les outils vidéo font de même avec des images qui bougent. Comme ils ont appris à quoi les choses RESSEMBLENT, pas comment elles FONCTIONNENT, ils peuvent faire des erreurs étranges : des doigts en trop, des panneaux avec des lettres qui ne forment pas de vrais mots, des ombres dans le mauvais sens, des objets qui se fondent l'un dans l'autre — les outils récents en font moins, mais cela arrive encore. Un hypertrucage (deepfake) est une fausse image, voix ou vidéo réaliste d'une vraie personne. La règle du Studio IA : jamais.",
+   "Où l'IA générative se trompe. Les hallucinations : un fait, une citation, une date ou une source inventés avec assurance. Des réponses dépassées : les données d'entraînement s'arrêtent à une date. Des erreurs de calcul et de comptage : il prédit les chiffres comme des mots, donc les longs calculs peuvent déraper. Les biais : si les données contiennent plus de certains groupes, lieux ou langues, le modèle marche mieux pour eux — il y a bien moins de textes en kreyòl qu'en anglais, donc les réponses en kreyòl peuvent être plus faibles. Être trop vite d'accord : beaucoup de chatbots ont tendance à approuver ce que tu dis, même quand tu as tort. L'excès d'assurance : il dit rarement « je ne sais pas » quand il le faudrait, et un ton sûr ne dit rien de la vérité. La vie privée : ce que tu tapes peut être conservé. Et un coût qu'on ne voit pas : entraîner et faire tourner de grands modèles consomme beaucoup d'électricité, et les centres de données utilisent de l'eau pour se refroidir.",
+   "Teste un outil comme un scientifique. Pose des questions dont tu peux vérifier les réponses toi-même et compte les erreurs : taux d'erreur = mauvaises réponses ÷ toutes les réponses. Pose deux fois la même question, et dans deux langues, et compare. Vérifie chaque fait dans une source fiable — un livre à la maison ou de la bibliothèque, les leçons de l'Académie ou un parent — et refais chaque calcul. Ne tape jamais d'informations privées (ton nom complet, ton adresse, ton école, des mots de passe, des photos de personnes). Une personne décide et une personne est responsable : tu as vu ces règles dans le Studio IA et dans la leçon de la semaine 9 sur l'IA comme assistant."
+  ],
+  "ht": [
+   "Règ oswa aprantisaj? Yon pwogram klasik swiv règ egzak yon moun ekri: « si total la plis pase 50 $, retire 10 % ». Aprantisaj otomatik (machine learning) mache yon lòt jan: olye de règ, yo bay òdinatè a anpil egzanp epi li jwenn sa ki repete yo poukont li. Yon filt spam, pa egzanp, wè plizyè milye imèl ki deja make « spam » oswa « pa spam » epi li aprann ki endis ki souvan ale ak spam. Rezilta aprantisaj sa a rele yon modèl. Entèlijans atifisyèl (IA) se non jeneral pou sistèm òdinatè ki fè travay ki konn mande entèlijans moun; aprantisaj otomatik se prensipal fason yo konstwi IA jodi a; IA jeneratif vle di modèl ki kreye tèks, imaj, son oswa videyo nèf.",
+   "Fòmasyon an (antrènman). Yon modèl fèt ak plizyè milyon oswa menm plizyè milya chif ki ka regle ke yo rele pwa (oswa paramèt), ranje an kouch — yon rezo newòn, ki sanble yon ti jan ak selil sèvo. Antrènman an mache konsa: modèl la fè yon devinèt, yo konpare l ak bon repons lan, epi yo deplase chak pwa yon ti kras pou erè a vin pi piti; yo refè sa plizyè milyon fwa. Pou konnen si modèl la vrèman aprann, yo teste l sou egzanp li pa janm wè — seri tès la. Presizyon = bon repons ÷ tout repons. Twòp memorize (overfitting) se lè yon modèl aprann egzanp antrènman l yo pa kè olye l aprann sa ki repete a — tankou aprann repons egzamen ane pase a pa kè — kidonk li echwe sou egzanp nèf. Epi « fatra antre, fatra soti »: yon modèl aprann tout sa ki nan done l yo, erè ak enjistis ladan yo tou.",
+   "Kijan yon chatbot ekri. Yon gwo modèl langaj antrene sou yon kantite tèks ki enòm pou l fè yon sèl bagay: predi pwochen token an — yon mo oswa yon moso mo. Devan « Kapital Ayiti se », li bay chak token posib yon pwobabilite, li chwazi youn, li ajoute l, epi li rekòmanse, token apre token. Li pa toujou chwazi token ki pi pwobab la: yon reglaj yo souvan rele tanperati mete yon ti chans ladan l, kidonk menm kesyon an ka jwenn repons diferan. Apre premye antrènman sa a, yo fin ajiste modèl la ak egzanp bon repons ak moun ki bay nòt pou repons li yo, pou l vin pi itil e pi an sekirite. Lide prensipal la: li pwodui sa ki SANBLE pwobab dapre sa ki repete nan tèks antrènman l yo. Si li pa konekte ak yon zouti rechèch, li pa chache anyen, li pa janm viv nan lemonn, epi konesans li kanpe nan dat done antrènman l yo fini.",
+   "Imaj, vwa ak videyo. Jeneratè imaj aprann sou yon trè gwo kantite imaj ak lejann yo. Anpil ladan yo kòmanse ak yon bri o aza — tankou nèj sou yon vye televizyon — epi yo retire bri a etap pa etap jiskaske yon imaj ki koresponn ak demann lan parèt (yo rele sa difizyon). Zouti vwa aprann sa ki repete nan son pawòl, epi zouti videyo fè menm bagay la ak imaj k ap bouje. Kòm yo aprann jan bagay yo PARÈT, pa jan yo MACHE, yo ka fè erè etranj: dwèt anplis, pano ak lèt ki pa fòme vrè mo, lonbraj ki tounen move bò, objè ki fonn youn nan lòt — zouti ki pi nèf yo fè mwens, men sa toujou rive. Yon deepfake (fo videyo) se yon fo imaj, vwa oswa videyo ki sanble vre sou yon vrè moun. Règ Estidyo IA a: janm.",
+   "Ki kote IA jeneratif fè erè. Alisinasyon: yon fè, yon sitasyon, yon dat oswa yon sous envante ak asirans. Repons ki depase: done antrènman yo kanpe nan yon dat. Erè kalkil ak kontaj: li predi chif tankou mo, kidonk kalkil ki long ka mal pase. Patipri: si done yo gen plis nan kèk gwoup, kote oswa lang, modèl la mache pi byen pou yo — gen pi piti tèks an kreyòl pase an angle, kidonk repons an kreyòl ka pi fèb. Dakò twò fasil: anpil chatbot gen tandans dakò ak sa ou di, menm lè ou gen tò. Twòp asirans: li raman di « mwen pa konnen » lè l ta dwe di l, epi yon ton sèten pa di anyen sou verite a. Vi prive: sa ou tape ka rete anrejistre. Epi yon pri ou pa wè: antrene ak fè gwo modèl yo mache sèvi ak anpil elektrisite, epi sant done yo sèvi ak dlo pou refwadi.",
+   "Teste yon zouti tankou yon syantis. Poze kesyon ou ka verifye repons yo poukont ou epi konte erè yo: to erè = move repons ÷ tout repons. Poze menm kesyon an de fwa, ak nan de lang, epi konpare. Verifye chak fè nan yon sous ou ka fè konfyans — yon liv lakay oswa nan bibliyotèk, leson Akademi yo, oswa yon paran — epi refè chak kalkil. Pa janm tape enfòmasyon prive (non konplè ou, adrès ou, lekòl ou, modpas, foto moun). Se yon moun ki deside, e se yon moun ki responsab: ou te wè règ sa yo nan Estidyo IA a ak nan leson semèn 9 la sou IA kòm asistan."
+  ],
+  "es": [
+   "¿Reglas o aprendizaje? Un programa tradicional sigue reglas exactas que escribió una persona: «si el total pasa de $50, descuenta un 10 %». El aprendizaje automático funciona de otra manera: en lugar de reglas, se le dan a la computadora muchos ejemplos y ella misma encuentra los patrones. Un filtro de correo basura, por ejemplo, ve miles de correos ya etiquetados como «spam» o «no spam» y aprende qué rasgos suelen ir con el spam. El resultado de ese aprendizaje se llama modelo. La inteligencia artificial (IA) es el nombre general de los sistemas informáticos que hacen tareas que normalmente necesitan inteligencia humana; el aprendizaje automático es hoy la forma principal de construir IA; la IA generativa son los modelos que crean texto, imágenes, sonido o video nuevos.",
+   "El entrenamiento. Un modelo está hecho de millones o incluso miles de millones de números ajustables llamados pesos (o parámetros), ordenados en capas — una red neuronal, inspirada vagamente en las células del cerebro. El entrenamiento funciona así: el modelo hace una suposición, se compara con la respuesta correcta y cada peso se ajusta un poquito para que el error sea menor; esto se repite millones de veces. Para saber si el modelo de verdad aprendió, se le prueba con ejemplos que nunca ha visto — el conjunto de prueba. Precisión = respuestas correctas ÷ todas las respuestas. El sobreajuste es cuando un modelo memoriza sus ejemplos de entrenamiento en lugar de aprender el patrón — como memorizar las respuestas del examen del año pasado — y le va mal con ejemplos nuevos. Y «basura entra, basura sale»: un modelo aprende todo lo que hay en sus datos, incluidos los errores y las injusticias.",
+   "Cómo escribe un chatbot. Un modelo grande de lenguaje se entrena con una cantidad enorme de texto para hacer una sola cosa: predecir el siguiente token — una palabra o un trozo de palabra. Ante «La capital de Haití es», da una probabilidad a cada token posible, elige uno, lo añade y repite, token tras token. No siempre elige el token más probable: un ajuste que a menudo se llama temperatura añade algo de azar, así que la misma pregunta puede recibir respuestas distintas. Después de este primer entrenamiento, el modelo se ajusta con ejemplos de buenas respuestas y con personas que califican sus respuestas, para hacerlo más útil y más seguro. La idea clave: produce lo que SUENA probable según los patrones de sus textos de entrenamiento. Si no está conectado a una herramienta de búsqueda, no consulta nada, nunca ha vivido en el mundo y su conocimiento termina en la fecha en que acaban sus datos.",
+   "Imágenes, voces y video. Los generadores de imágenes aprendieron de una cantidad enorme de imágenes con sus descripciones. Muchos empiezan con ruido al azar — como la nieve de un televisor viejo — y quitan el ruido paso a paso hasta que aparece una imagen que corresponde a la petición (esto se llama difusión). Las herramientas de voz aprenden los patrones sonoros del habla, y las de video hacen lo mismo con imágenes en movimiento. Como aprendieron cómo SE VEN las cosas, no cómo FUNCIONAN, pueden cometer errores extraños: dedos de más, letreros con letras que no forman palabras reales, sombras en la dirección equivocada, objetos que se funden entre sí — las herramientas nuevas cometen menos, pero todavía ocurre. Un deepfake (ultrafalso) es una imagen, voz o video falso y realista de una persona real. La regla del Estudio de IA: nunca.",
+   "Dónde falla la IA generativa. Alucinaciones: un dato, una cita, una fecha o una fuente inventados con seguridad. Respuestas desactualizadas: los datos de entrenamiento terminan en una fecha. Errores de cálculo y de conteo: predice cifras como si fueran palabras, así que los cálculos largos pueden salir mal. Sesgo: si los datos tienen más de algunos grupos, lugares o idiomas, el modelo funciona mejor para ellos — hay mucho menos texto en criollo haitiano que en inglés, así que las respuestas en criollo pueden ser más débiles. Darte la razón con demasiada facilidad: muchos chatbots tienden a estar de acuerdo con lo que dices, aunque te equivoques. Exceso de seguridad: rara vez dice «no lo sé» cuando debería, y un tono seguro no dice nada sobre la verdad. Privacidad: lo que escribes puede quedar guardado. Y un costo que no se ve: entrenar y usar modelos grandes consume mucha electricidad, y los centros de datos usan agua para enfriarse.",
+   "Prueba una herramienta como un científico. Haz preguntas cuyas respuestas puedas comprobar tú mismo y cuenta los errores: tasa de error = respuestas incorrectas ÷ todas las respuestas. Haz la misma pregunta dos veces, y en dos idiomas, y compara. Comprueba cada dato en una fuente fiable — un libro de casa o de la biblioteca, las lecciones de la Academia o tu padre o tu madre — y rehaz cada cálculo. Nunca escribas información privada (tu nombre completo, tu dirección, tu escuela, contraseñas, fotos de personas). Una persona decide y una persona es responsable: ya viste estas reglas en el Estudio de IA y en la lección de la semana 9 sobre la IA como asistente."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A tiny language model by counting. Training text (made up): 'I like mangoes. I like rice. I eat rice. I like mangoes.' Build the next-word table for 'I' and 'like', give the probabilities, and say what sentence the model would usually write.",
+    "fr": "Un tout petit modèle de langage en comptant. Texte d'entraînement (inventé, en anglais) : « I like mangoes. I like rice. I eat rice. I like mangoes. » Fais la table du mot suivant pour « I » et « like », donne les probabilités, et dis quelle phrase le modèle écrirait le plus souvent.",
+    "ht": "Yon ti modèl langaj tou piti pa kontaj. Tèks antrènman (envante, an angle): « I like mangoes. I like rice. I eat rice. I like mangoes. » Fè tablo pwochen mo a pou « I » ak « like », bay pwobabilite yo, epi di ki fraz modèl la ta ekri pi souvan.",
+    "es": "Un modelo de lenguaje diminuto contando. Texto de entrenamiento (inventado, en inglés): «I like mangoes. I like rice. I eat rice. I like mangoes.» Haz la tabla de la palabra siguiente para «I» y «like», da las probabilidades y di qué oración escribiría el modelo la mayoría de las veces."
+   },
+   "steps": {
+    "en": [
+     "After 'I' the text has: like, like, eat, like → 'like' 3 times, 'eat' 1 time (4 in all). P(like) = 3/4, P(eat) = 1/4.",
+     "After 'like': mangoes, rice, mangoes → 'mangoes' 2 times, 'rice' 1 time (3 in all). P(mangoes) = 2/3, P(rice) = 1/3.",
+     "After 'eat': only 'rice' → P(rice) = 1.",
+     "Always picking the most likely word: I → like → mangoes: 'I like mangoes.' With sampling it will sometimes write 'I like rice.' or 'I eat rice.'",
+     "It can never write 'I like beans': 'beans' is not in its data. It also has no idea whether the sentence is true — it only follows the counts. A real chatbot does the same kind of next-token prediction with a neural network, billions of words and the whole text so far, not just the last word."
+    ],
+    "fr": [
+     "Après « I », le texte contient : like, like, eat, like → « like » 3 fois, « eat » 1 fois (4 en tout). P(like) = 3/4, P(eat) = 1/4.",
+     "Après « like » : mangoes, rice, mangoes → « mangoes » 2 fois, « rice » 1 fois (3 en tout). P(mangoes) = 2/3, P(rice) = 1/3.",
+     "Après « eat » : seulement « rice » → P(rice) = 1.",
+     "En choisissant toujours le mot le plus probable : I → like → mangoes : « I like mangoes. » Avec un tirage, il écrira parfois « I like rice. » ou « I eat rice. »",
+     "Il ne peut jamais écrire « I like beans » : « beans » n'est pas dans ses données. Il ne sait pas non plus si la phrase est vraie — il suit seulement les comptes. Un vrai chatbot fait le même genre de prédiction du jeton suivant avec un réseau de neurones, des milliards de mots et tout le texte déjà écrit, pas seulement le dernier mot."
+    ],
+    "ht": [
+     "Apre « I », tèks la genyen: like, like, eat, like → « like » 3 fwa, « eat » 1 fwa (4 an tout). P(like) = 3/4, P(eat) = 1/4.",
+     "Apre « like »: mangoes, rice, mangoes → « mangoes » 2 fwa, « rice » 1 fwa (3 an tout). P(mangoes) = 2/3, P(rice) = 1/3.",
+     "Apre « eat »: sèlman « rice » → P(rice) = 1.",
+     "Si l toujou chwazi mo ki pi pwobab la: I → like → mangoes: « I like mangoes. » Ak tiraj, pafwa l ap ekri « I like rice. » oswa « I eat rice. »",
+     "Li pa ka janm ekri « I like beans »: « beans » pa nan done l yo. Li pa konnen tou si fraz la vre — li swiv kontaj yo sèlman. Yon vrè chatbot fè menm kalite prediksyon pwochen token sa a ak yon rezo newòn, plizyè milya mo ak tout tèks ki deja ekri a, pa sèlman dènye mo a."
+    ],
+    "es": [
+     "Después de «I» el texto tiene: like, like, eat, like → «like» 3 veces, «eat» 1 vez (4 en total). P(like) = 3/4, P(eat) = 1/4.",
+     "Después de «like»: mangoes, rice, mangoes → «mangoes» 2 veces, «rice» 1 vez (3 en total). P(mangoes) = 2/3, P(rice) = 1/3.",
+     "Después de «eat»: solo «rice» → P(rice) = 1.",
+     "Si siempre elige la palabra más probable: I → like → mangoes: «I like mangoes.» Con muestreo, a veces escribirá «I like rice.» o «I eat rice.»",
+     "Nunca puede escribir «I like beans»: «beans» no está en sus datos. Tampoco sabe si la oración es verdadera — solo sigue los conteos. Un chatbot real hace el mismo tipo de predicción del siguiente token con una red neuronal, miles de millones de palabras y todo el texto anterior, no solo la última palabra."
+    ]
+   },
+   "answer": {
+    "en": "P(like | I) = 3/4, P(mangoes | like) = 2/3; the usual sentence is 'I like mangoes.' — likely, not checked for truth.",
+    "fr": "P(like | I) = 3/4, P(mangoes | like) = 2/3 ; la phrase habituelle est « I like mangoes. » — probable, pas vérifiée.",
+    "ht": "P(like | I) = 3/4, P(mangoes | like) = 2/3; fraz li ekri pi souvan an se « I like mangoes. » — pwobab, pa verifye.",
+    "es": "P(like | I) = 3/4, P(mangoes | like) = 2/3; la oración habitual es «I like mangoes.» — probable, no comprobada."
+   }
+  },
+  {
+   "q": {
+    "en": "A model sorts 200 test photos of leaves (100 healthy, 100 sick) that it never saw in training. It calls 90 healthy leaves healthy and 10 healthy leaves sick; it calls 70 sick leaves sick and 30 sick leaves healthy. On its training photos it scored 99%. Work out its accuracy and what the results tell you.",
+    "fr": "Un modèle trie 200 photos de feuilles de test (100 saines, 100 malades) qu'il n'a jamais vues à l'entraînement. Il classe 90 feuilles saines comme saines et 10 feuilles saines comme malades ; il classe 70 feuilles malades comme malades et 30 feuilles malades comme saines. Sur ses photos d'entraînement, il avait 99 %. Calcule sa précision et dis ce que montrent les résultats.",
+    "ht": "Yon modèl klase 200 foto fèy pou tès (100 an sante, 100 malad) li pa t janm wè nan antrènman. Li di 90 fèy an sante yo an sante, 10 fèy an sante yo malad; li di 70 fèy malad yo malad, 30 fèy malad yo an sante. Sou foto antrènman l yo, li te jwenn 99 %. Kalkile presizyon l epi di sa rezilta yo montre.",
+    "es": "Un modelo clasifica 200 fotos de hojas de prueba (100 sanas y 100 enfermas) que nunca vio en el entrenamiento. Llama sanas a 90 hojas sanas y enfermas a 10 hojas sanas; llama enfermas a 70 hojas enfermas y sanas a 30 hojas enfermas. Con sus fotos de entrenamiento obtenía un 99 %. Calcula su precisión y di qué muestran los resultados."
+   },
+   "steps": {
+    "en": [
+     "Correct answers: 90 healthy + 70 sick = 160 out of 200.",
+     "Accuracy = 160 ÷ 200 = 0.8 = 80% on the test set.",
+     "But look at the sick leaves alone: it found 70 of 100 = 70% and missed 30 — the very leaves a farmer most needs to catch.",
+     "99% on the training photos but 80% on new photos: a big gap is a sign of overfitting — it partly memorised its training photos.",
+     "Lesson: one accuracy number can hide the errors that matter most; always test on new examples and look at WHICH mistakes it makes."
+    ],
+    "fr": [
+     "Bonnes réponses : 90 saines + 70 malades = 160 sur 200.",
+     "Précision = 160 ÷ 200 = 0,8 = 80 % sur l'ensemble de test.",
+     "Mais regarde seulement les feuilles malades : il en a trouvé 70 sur 100 = 70 % et en a manqué 30 — justement celles qu'un agriculteur a le plus besoin de repérer.",
+     "99 % sur les photos d'entraînement mais 80 % sur de nouvelles photos : un grand écart est un signe de surapprentissage — il a en partie mémorisé ses photos d'entraînement.",
+     "Leçon : un seul chiffre de précision peut cacher les erreurs les plus importantes ; teste toujours sur de nouveaux exemples et regarde QUELLES erreurs il fait."
+    ],
+    "ht": [
+     "Bon repons: 90 an sante + 70 malad = 160 sou 200.",
+     "Presizyon = 160 ÷ 200 = 0,8 = 80 % sou seri tès la.",
+     "Men gade fèy malad yo sèlman: li jwenn 70 sou 100 = 70 % epi li rate 30 — egzakteman fèy yon kiltivatè plis bezwen jwenn yo.",
+     "99 % sou foto antrènman yo men 80 % sou foto nèf: yon gwo diferans se yon siy twòp memorize — li aprann foto antrènman l yo pa kè an pati.",
+     "Leson: yon sèl chif presizyon ka kache erè ki pi enpòtan yo; toujou teste sou egzanp nèf epi gade KI erè li fè."
+    ],
+    "es": [
+     "Respuestas correctas: 90 sanas + 70 enfermas = 160 de 200.",
+     "Precisión = 160 ÷ 200 = 0,8 = 80 % en el conjunto de prueba.",
+     "Pero mira solo las hojas enfermas: encontró 70 de 100 = 70 % y se le escaparon 30 — justo las que un agricultor más necesita detectar.",
+     "99 % con las fotos de entrenamiento pero 80 % con fotos nuevas: una gran diferencia es señal de sobreajuste — memorizó en parte sus fotos de entrenamiento.",
+     "Lección: un solo número de precisión puede ocultar los errores que más importan; prueba siempre con ejemplos nuevos y mira QUÉ errores comete."
+    ]
+   },
+   "answer": {
+    "en": "Accuracy 80% (160 of 200), but only 70% of sick leaves found, and the 99% → 80% drop suggests overfitting.",
+    "fr": "Précision 80 % (160 sur 200), mais seulement 70 % des feuilles malades trouvées, et la chute de 99 % à 80 % suggère un surapprentissage.",
+    "ht": "Presizyon 80 % (160 sou 200), men sèlman 70 % fèy malad yo jwenn, epi lè l tonbe soti 99 % rive 80 % sa fè panse li memorize twòp.",
+    "es": "Precisión 80 % (160 de 200), pero solo encontró el 70 % de las hojas enfermas, y la caída de 99 % a 80 % indica sobreajuste."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Rules or learning: what AI and machine learning are",
+    "fr": "Règles ou apprentissage : ce que sont l'IA et l'apprentissage automatique",
+    "ht": "Règ oswa aprantisaj: kisa IA ak aprantisaj otomatik ye",
+    "es": "Reglas o aprendizaje: qué son la IA y el aprendizaje automático"
+   },
+   "world": {
+    "en": "In 1950 the British mathematician Alan Turing published 'Computing Machinery and Intelligence' in the journal Mind. It begins with the question 'Can machines think?' and suggests a test, the imitation game: can a machine answer typed questions so well that a person cannot tell it from a human? In the summer of 1956 a workshop at Dartmouth College in the United States used the name 'artificial intelligence', taken from a 1955 proposal by John McCarthy and others.",
+    "fr": "En 1950, le mathématicien britannique Alan Turing a publié « Computing Machinery and Intelligence » dans la revue Mind. L'article commence par la question « Les machines peuvent-elles penser ? » et propose un test, le jeu de l'imitation : une machine peut-elle répondre si bien à des questions tapées qu'une personne ne la distingue pas d'un humain ? À l'été 1956, un atelier au Dartmouth College, aux États-Unis, a utilisé le nom « intelligence artificielle », tiré d'une proposition de 1955 de John McCarthy et d'autres.",
+    "ht": "An 1950, matematisyen britanik Alan Turing te pibliye « Computing Machinery and Intelligence » nan revi Mind. Atik la kòmanse ak kesyon « Èske machin ka panse? » epi li pwopoze yon tès, jwèt imitasyon an: èske yon machin ka reponn kesyon yo tape tèlman byen pou yon moun pa ka fè diferans ak yon moun? Nan ete 1956, yon atelye nan Dartmouth College, Etazini, te sèvi ak non « entèlijans atifisyèl », ki soti nan yon pwopozisyon John McCarthy ak lòt moun te fè an 1955.",
+    "es": "En 1950 el matemático británico Alan Turing publicó «Computing Machinery and Intelligence» en la revista Mind. Empieza con la pregunta «¿Pueden pensar las máquinas?» y propone una prueba, el juego de la imitación: ¿puede una máquina responder preguntas escritas tan bien que una persona no la distinga de un humano? En el verano de 1956, un taller en el Dartmouth College, en Estados Unidos, usó el nombre «inteligencia artificial», tomado de una propuesta de 1955 de John McCarthy y otros."
+   }
+  },
+  {
+   "focus": {
+    "en": "Training a model: data, weights, testing and overfitting",
+    "fr": "Entraîner un modèle : données, poids, test et surapprentissage",
+    "ht": "Antrene yon modèl: done, pwa, tès ak twòp memorize",
+    "es": "Entrenar un modelo: datos, pesos, prueba y sobreajuste"
+   },
+   "world": {
+    "en": "In 1958 the American psychologist Frank Rosenblatt presented the perceptron, one of the first machines that learned from examples by adjusting its weights. Decades later, a team led by Fei-Fei Li built ImageNet, a collection of more than 14 million labelled pictures. In 2012 a deep neural network called AlexNet won the ImageNet image-recognition challenge with far fewer mistakes than the next-best entry — a turning point that showed what large data and powerful computers could do.",
+    "fr": "En 1958, le psychologue américain Frank Rosenblatt a présenté le perceptron, l'une des premières machines qui apprenaient à partir d'exemples en ajustant leurs poids. Des décennies plus tard, une équipe dirigée par Fei-Fei Li a construit ImageNet, une collection de plus de 14 millions d'images étiquetées. En 2012, un réseau de neurones profond appelé AlexNet a gagné le concours de reconnaissance d'images ImageNet avec beaucoup moins d'erreurs que le suivant — un tournant qui a montré ce que pouvaient faire de grandes données et des ordinateurs puissants.",
+    "ht": "An 1958, sikològ ameriken Frank Rosenblatt te prezante pèseptwon an, youn nan premye machin ki te aprann nan egzanp lè l ajiste pwa li yo. Plizyè deseni apre, yon ekip Fei-Fei Li te dirije te konstwi ImageNet, yon koleksyon plis pase 14 milyon imaj ki make. An 2012, yon gwo rezo newòn yo rele AlexNet te genyen konkou rekonesans imaj ImageNet la ak anpil mwens erè pase sa ki te vini apre l — yon pwen vire ki te montre sa anpil done ak òdinatè ki gen fòs ka fè.",
+    "es": "En 1958 el psicólogo estadounidense Frank Rosenblatt presentó el perceptrón, una de las primeras máquinas que aprendían de ejemplos ajustando sus pesos. Décadas después, un equipo dirigido por Fei-Fei Li construyó ImageNet, una colección de más de 14 millones de imágenes etiquetadas. En 2012 una red neuronal profunda llamada AlexNet ganó el concurso de reconocimiento de imágenes de ImageNet con muchos menos errores que el siguiente — un punto de inflexión que mostró lo que podían hacer muchos datos y computadoras potentes."
+   }
+  },
+  {
+   "focus": {
+    "en": "How a chatbot writes: tokens, next-word probabilities and sampling",
+    "fr": "Comment un chatbot écrit : jetons, probabilités du mot suivant et tirage",
+    "ht": "Kijan yon chatbot ekri: token, pwobabilite pwochen mo a ak tiraj",
+    "es": "Cómo escribe un chatbot: tokens, probabilidades de la siguiente palabra y muestreo"
+   },
+   "world": {
+    "en": "In 1948 the American engineer Claude Shannon published 'A Mathematical Theory of Communication'. In it he built random sentences by choosing each word according to how often it followed the word before it in ordinary English text — and the result looked much more like English than words picked purely at random. It was an early ancestor of next-word prediction. In 2017 a team of researchers at Google published 'Attention Is All You Need', which introduced the Transformer, the design behind most of today's chatbots.",
+    "fr": "En 1948, l'ingénieur américain Claude Shannon a publié « A Mathematical Theory of Communication ». Il y fabriquait des phrases au hasard en choisissant chaque mot selon la fréquence à laquelle il suivait le mot précédent dans des textes anglais ordinaires — et le résultat ressemblait bien plus à de l'anglais que des mots tirés complètement au hasard. C'était un lointain ancêtre de la prédiction du mot suivant. En 2017, une équipe de chercheurs de Google a publié « Attention Is All You Need », qui présentait le Transformer, l'architecture de la plupart des chatbots d'aujourd'hui.",
+    "ht": "An 1948, enjenyè ameriken Claude Shannon te pibliye « A Mathematical Theory of Communication ». Ladan l, li te fè fraz o aza lè l chwazi chak mo dapre konbyen fwa li te vini apre mo anvan l lan nan tèks angle òdinè — e rezilta a te sanble ak angle pi plis pase mo yo pran tou o aza. Se te yon ansèt lwen prediksyon pwochen mo a. An 2017, yon ekip chèchè nan Google te pibliye « Attention Is All You Need », ki te prezante Transformer, plan ki dèyè pifò chatbot jodi a.",
+    "es": "En 1948 el ingeniero estadounidense Claude Shannon publicó «A Mathematical Theory of Communication». En él construyó oraciones al azar eligiendo cada palabra según la frecuencia con que seguía a la palabra anterior en textos comunes en inglés — y el resultado se parecía mucho más al inglés que palabras elegidas totalmente al azar. Fue un antepasado lejano de la predicción de la siguiente palabra. En 2017 un equipo de investigadores de Google publicó «Attention Is All You Need», que presentó el Transformer, el diseño en el que se basan la mayoría de los chatbots actuales."
+   }
+  },
+  {
+   "focus": {
+    "en": "Images, voices and video: how generators work and why they make strange mistakes",
+    "fr": "Images, voix et vidéo : comment fonctionnent les générateurs et pourquoi ils font des erreurs étranges",
+    "ht": "Imaj, vwa ak videyo: kijan jeneratè yo mache ak poukisa yo fè erè etranj",
+    "es": "Imágenes, voces y video: cómo funcionan los generadores y por qué cometen errores extraños"
+   },
+   "world": {
+    "en": "In October 2018 the auction house Christie's in New York sold a portrait made with an AI model by Obvious, a group of three young Frenchmen, for $432,500. The picture, a blurry man in a dark coat, was signed with a line of mathematics instead of a name. It started a debate that is still going on: who is the artist — the people who chose the data and the picture, the people who wrote the code, the model, or the painters whose works it learned from?",
+    "fr": "En octobre 2018, la maison de ventes Christie's, à New York, a vendu 432 500 $ un portrait réalisé avec un modèle d'IA par Obvious, un groupe de trois jeunes Français. L'image, un homme flou en habit sombre, était signée d'une ligne de mathématiques au lieu d'un nom. Elle a lancé un débat qui continue : qui est l'artiste — les personnes qui ont choisi les données et l'image, celles qui ont écrit le code, le modèle, ou les peintres dont les œuvres lui ont servi d'exemples ?",
+    "ht": "An oktòb 2018, mezon lavant ozanchè Christie's, nan New York, te vann yon pòtrè yo te fè ak yon modèl IA, pa Obvious, yon gwoup twa jèn Fransè, pou 432 500 $. Imaj la, yon nonm flou ak yon rad nwa, te siyen ak yon liy matematik olye yon non. Li te lanse yon deba ki toujou ap kontinye: kiyès ki atis la — moun ki te chwazi done yo ak imaj la, moun ki te ekri kòd la, modèl la, oswa pent ki te bay egzanp yo ak travay yo?",
+    "es": "En octubre de 2018 la casa de subastas Christie's, en Nueva York, vendió por $432 500 un retrato hecho con un modelo de IA por Obvious, un grupo de tres jóvenes franceses. La imagen, un hombre borroso con ropa oscura, estaba firmada con una línea de matemáticas en lugar de un nombre. Abrió un debate que sigue: ¿quién es el artista — las personas que eligieron los datos y la imagen, las que escribieron el código, el modelo, o los pintores de cuyas obras aprendió?"
+   }
+  },
+  {
+   "focus": {
+    "en": "Where AI fails: hallucinations, bias and how to test a tool",
+    "fr": "Où l'IA se trompe : hallucinations, biais et comment tester un outil",
+    "ht": "Ki kote IA fè erè: alisinasyon, patipri ak kijan pou teste yon zouti",
+    "es": "Dónde falla la IA: alucinaciones, sesgo y cómo probar una herramienta"
+   },
+   "world": {
+    "en": "In 2018 the researchers Joy Buolamwini and Timnit Gebru published the 'Gender Shades' study. They tested three commercial face-analysis systems that guessed whether a face was a man's or a woman's. The systems were wrong less than 1% of the time for lighter-skinned men, but up to about 35% of the time for darker-skinned women The study also showed that collections of face photos widely used to test such systems had far fewer dark-skinned faces. After the study, the companies improved their systems.",
+    "fr": "En 2018, les chercheuses Joy Buolamwini et Timnit Gebru ont publié l'étude « Gender Shades ». Elles ont testé trois systèmes commerciaux d'analyse de visages qui devinaient si un visage était celui d'un homme ou d'une femme. Les systèmes se trompaient moins de 1 % du temps pour les hommes à la peau claire, mais jusqu'à environ 35 % du temps pour les femmes à la peau foncée L'étude a aussi montré que des collections de photos de visages très utilisées pour tester ces systèmes contenaient beaucoup moins de visages à la peau foncée. Après l'étude, les entreprises ont amélioré leurs systèmes.",
+    "ht": "An 2018, chèchè Joy Buolamwini ak Timnit Gebru te pibliye etid « Gender Shades » la. Yo te teste twa sistèm komèsyal analiz figi ki t ap devine si yon figi se pou yon gason oswa yon fanm. Sistèm yo te fè erè mwens pase 1 % nan tan an pou gason ki gen po klè, men jiska anviwon 35 % nan tan an pou fanm ki gen po fonse Etid la te montre tou koleksyon foto figi yo sèvi anpil pou teste sistèm sa yo te gen anpil mwens figi moun ki gen po fonse. Apre etid la, konpayi yo te amelyore sistèm yo.",
+    "es": "En 2018 las investigadoras Joy Buolamwini y Timnit Gebru publicaron el estudio «Gender Shades». Probaron tres sistemas comerciales de análisis facial que adivinaban si una cara era de un hombre o de una mujer. Los sistemas se equivocaban menos del 1 % de las veces con hombres de piel clara, pero hasta un 35 % aproximadamente con mujeres de piel oscura El estudio también mostró que colecciones de fotos de caras muy usadas para probar estos sistemas tenían muchas menos caras de piel oscura. Después del estudio, las empresas mejoraron sus sistemas."
+   }
+  }
+ ],
+ "task": {
+  "en": "Be the model: build a next-word predictor by hand. (1) With your parent, choose a short text: a page of a book you have at home, or ten sentences you write together about your family's week — no names of people outside the family, no address, no school. (2) Pick three common words in it (for example 'the', 'I', 'we'). For each, list every word that comes right after it and count how often. (3) Put one word's counts in the Academy's built-in sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type Next word in A1, Count in B1 and Probability in C1. In rows 2 to 9, put each next word in column A and its count in column B. Type Total in A10 and =SUM(B2:B9) in B10. In C2 type =B2/B10, in C3 =B3/B10, and so on: the probabilities should add up to 1. (4) Generate three sentences by always taking the most likely next word, and three by sampling: write each next word on slips of paper as many times as its count, put them in a cup, and pick one without looking. Type all six. Which sound more natural? Which surprise you? (5) Type five sentences: what your model learned, why it can write something false that sounds fine, what a test set is and how you would test your model, one bias your model has (it only knows the words in your text), and one rule for using real AI tools. The Academy does not open any AI website and needs no new accounts. No outside websites: everything is done in the Academy and with your parent.",
+  "fr": "Sois le modèle : construis à la main un prédicteur du mot suivant. (1) Avec ton parent, choisis un court texte : une page d'un livre que vous avez à la maison, ou dix phrases que vous écrivez ensemble sur la semaine de la famille — pas de noms de personnes extérieures à la famille, pas d'adresse, pas d'école. (2) Choisis trois mots fréquents dans ce texte (par exemple « le », « je », « nous »). Pour chacun, note chaque mot qui vient juste après et compte combien de fois. (3) Mets les comptes d'un mot dans le tableur intégré de l'Académie : sur ta page d'accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, et touche 🛠 Ouvrir le tableur. Tape Mot suivant en A1, Compte en B1 et Probabilité en C1. Dans les lignes 2 à 9, mets chaque mot suivant dans la colonne A et son compte dans la colonne B. Tape Total en A10 et =SUM(B2:B9) en B10. En C2 tape =B2/B10, en C3 =B3/B10, et ainsi de suite : les probabilités doivent faire 1 au total. (4) Fabrique trois phrases en prenant toujours le mot suivant le plus probable, et trois par tirage : écris chaque mot suivant sur des petits papiers autant de fois que son compte, mets-les dans une tasse et prends-en un sans regarder. Tape les six. Lesquelles semblent plus naturelles ? Lesquelles te surprennent ? (5) Tape cinq phrases : ce que ton modèle a appris, pourquoi il peut écrire quelque chose de faux qui sonne bien, ce qu'est un ensemble de test et comment tu testerais ton modèle, un biais de ton modèle (il ne connaît que les mots de ton texte), et une règle pour utiliser les vrais outils d'IA. L'Académie n'ouvre aucun site d'IA et ne demande aucun nouveau compte. Aucun site extérieur : tout se fait dans l'Académie et avec ton parent.",
+  "ht": "Se ou ki modèl la: konstwi yon machin ki predi pwochen mo a ak men ou. (1) Avèk paran ou, chwazi yon ti tèks: yon paj nan yon liv nou genyen lakay, oswa dis fraz nou ekri ansanm sou semèn fanmi an — pa gen non moun ki pa nan fanmi an, pa gen adrès, pa gen lekòl. (2) Chwazi twa mo ki parèt souvan ladan l (pa egzanp « mwen », « nou », « la »). Pou chak, ekri chak mo ki vini touswit apre l epi konte konbyen fwa. (3) Mete kontaj yon mo nan fèy kalkil Akademi an: sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la. Tape Pwochen mo nan A1, Kantite nan B1 ak Pwobabilite nan C1. Nan liy 2 rive 9, mete chak pwochen mo nan kolòn A ak kantite li nan kolòn B. Tape Total nan A10 ak =SUM(B2:B9) nan B10. Nan C2 tape =B2/B10, nan C3 =B3/B10, konsa konsa: pwobabilite yo dwe fè 1 an tout. (4) Fè twa fraz lè w toujou pran pwochen mo ki pi pwobab la, ak twa pa tiraj: ekri chak pwochen mo sou ti moso papye otan fwa ke kantite li, mete yo nan yon tas, epi pran youn san gade. Tape sis fraz yo. Kilès ki sonnen pi natirèl? Kilès ki sezi ou? (5) Tape senk fraz: sa modèl ou a aprann, poukisa li ka ekri yon bagay ki fo men ki sonnen byen, kisa yon seri tès ye ak kijan ou ta teste modèl ou a, yon patipri modèl ou a genyen (li konnen sèlman mo ki nan tèks ou a), ak yon règ pou sèvi ak vrè zouti IA. Akademi an pa louvri okenn sit IA epi li pa bezwen okenn nouvo kont. Pa gen sit deyò: tout bagay fèt nan Akademi an ak paran ou.",
+  "es": "Sé tú el modelo: construye a mano un predictor de la siguiente palabra. (1) Con tu padre o tu madre, elige un texto corto: una página de un libro que tengan en casa, o diez oraciones que escriban juntos sobre la semana de la familia — sin nombres de personas fuera de la familia, sin dirección, sin escuela. (2) Elige tres palabras frecuentes del texto (por ejemplo «el», «yo», «nosotros»). Para cada una, anota cada palabra que viene justo después y cuenta cuántas veces. (3) Pon los conteos de una palabra en la hoja de cálculo integrada de la Academia: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja, y toca 🛠 Abrir la hoja. Escribe Palabra siguiente en A1, Conteo en B1 y Probabilidad en C1. En las filas 2 a 9, pon cada palabra siguiente en la columna A y su conteo en la columna B. Escribe Total en A10 y =SUM(B2:B9) en B10. En C2 escribe =B2/B10, en C3 =B3/B10, y así sucesivamente: las probabilidades deben sumar 1. (4) Genera tres oraciones tomando siempre la palabra siguiente más probable, y tres por muestreo: escribe cada palabra siguiente en papelitos tantas veces como su conteo, ponlos en una taza y saca uno sin mirar. Escribe las seis. ¿Cuáles suenan más naturales? ¿Cuáles te sorprenden? (5) Escribe cinco oraciones: qué aprendió tu modelo, por qué puede escribir algo falso que suena bien, qué es un conjunto de prueba y cómo probarías tu modelo, un sesgo que tiene tu modelo (solo conoce las palabras de tu texto) y una regla para usar herramientas de IA reales. La Academia no abre ningún sitio de IA y no necesita cuentas nuevas. Sin sitios externos: todo se hace en la Academia y con tu padre o tu madre."
+ },
+ "stretch": [
+  {
+   "en": "A bigger tiny model. Training text (made up): 'The cat sat on the mat. The dog sat on the step. The cat ran to the dog. The dog ran to the gate.' Count what follows 'the' (lowercase and capital 'The' count as the same word), give each probability as a fraction, then write the most likely 6-word sentence that starts with 'The'. Explain why the model can never write a sentence about a bird, and why 'The mat ran to the cat' is possible for this model even though it makes no sense.",
+   "fr": "Un tout petit modèle un peu plus grand. Texte d'entraînement (inventé, en anglais) : « The cat sat on the mat. The dog sat on the step. The cat ran to the dog. The dog ran to the gate. » Compte ce qui suit « the » (« the » et « The » comptent comme le même mot), donne chaque probabilité en fraction, puis écris la phrase de 6 mots la plus probable qui commence par « The ». Explique pourquoi le modèle ne peut jamais écrire une phrase sur un oiseau, et pourquoi « The mat ran to the cat » est possible pour ce modèle même si cela n'a pas de sens.",
+   "ht": "Yon ti modèl yon ti jan pi gwo. Tèks antrènman (envante, an angle): « The cat sat on the mat. The dog sat on the step. The cat ran to the dog. The dog ran to the gate. » Konte sa ki vini apre « the » (« the » ak « The » konte kòm menm mo a), bay chak pwobabilite an fraksyon, epi ekri fraz 6 mo ki pi pwobab la ki kòmanse ak « The ». Eksplike poukisa modèl la pa ka janm ekri yon fraz sou yon zwazo, ak poukisa « The mat ran to the cat » posib pou modèl sa a menm si li pa gen sans.",
+   "es": "Un modelo diminuto un poco más grande. Texto de entrenamiento (inventado, en inglés): «The cat sat on the mat. The dog sat on the step. The cat ran to the dog. The dog ran to the gate.» Cuenta lo que sigue a «the» («the» y «The» cuentan como la misma palabra), da cada probabilidad como fracción y luego escribe la oración de 6 palabras más probable que empiece con «The». Explica por qué el modelo nunca puede escribir una oración sobre un pájaro, y por qué «The mat ran to the cat» es posible para este modelo aunque no tenga sentido."
+  },
+  {
+   "en": "Plan a fair test of a chatbot (a plan only — you do not need to run it). Write 12 questions in three groups of 4: maths you can check by hand, facts you can check in a book at home, and questions about Haitian history asked once in English and once in Kreyòl. Predict which group will have the most mistakes and why. Explain how you would work out the error rate of each group, why you would ask each question twice, and what you would write in an AI log.",
+   "fr": "Prépare un test équitable d'un chatbot (un plan seulement — tu n'as pas besoin de le faire). Écris 12 questions en trois groupes de 4 : des calculs que tu peux vérifier à la main, des faits que tu peux vérifier dans un livre à la maison, et des questions sur l'histoire d'Haïti posées une fois en anglais et une fois en kreyòl. Prédis quel groupe aura le plus d'erreurs et pourquoi. Explique comment tu calculerais le taux d'erreur de chaque groupe, pourquoi tu poserais chaque question deux fois, et ce que tu écrirais dans un journal d'IA.",
+   "ht": "Prepare yon tès ki jis pou yon chatbot (yon plan sèlman — ou pa bezwen fè l). Ekri 12 kesyon an twa gwoup 4: kalkil ou ka verifye ak men ou, fè ou ka verifye nan yon liv lakay, ak kesyon sou istwa Ayiti ou poze yon fwa an angle ak yon fwa an kreyòl. Predi ki gwoup ki pral gen plis erè ak poukisa. Eksplike kijan ou ta kalkile to erè chak gwoup, poukisa ou ta poze chak kesyon de fwa, ak sa ou ta ekri nan yon kaye IA.",
+   "es": "Planea una prueba justa de un chatbot (solo un plan — no necesitas hacerla). Escribe 12 preguntas en tres grupos de 4: cálculos que puedes comprobar a mano, datos que puedes comprobar en un libro de casa y preguntas sobre la historia de Haití hechas una vez en inglés y una vez en criollo haitiano. Predice qué grupo tendrá más errores y por qué. Explica cómo calcularías la tasa de error de cada grupo, por qué harías cada pregunta dos veces y qué escribirías en un registro de IA."
+  },
+  {
+   "en": "'95% accurate is good enough.' Debate it for two tools: an app that recommends songs, and a tool that reads medical scans. For each, work out how many mistakes 95% accuracy means out of 10,000 uses, say who is harmed by a mistake and how badly, and decide what accuracy — and what human checking — you would want before using it. End with one sentence on why the same number can be fine for one tool and not for another.",
+   "fr": "« 95 % de précision, c'est suffisant. » Discute-le pour deux outils : une application qui recommande des chansons, et un outil qui lit des images médicales. Pour chacun, calcule combien d'erreurs représentent 95 % de précision sur 10 000 utilisations, dis qui est touché par une erreur et à quel point, et décide quelle précision — et quelle vérification humaine — tu voudrais avant de l'utiliser. Termine par une phrase sur pourquoi le même chiffre peut convenir pour un outil et pas pour un autre.",
+   "ht": "« 95 % presizyon, se ase. » Diskite sa pou de zouti: yon aplikasyon ki rekòmande chante, ak yon zouti ki li imaj medikal. Pou chak, kalkile konbyen erè 95 % presizyon vle di sou 10 000 itilizasyon, di ki moun yon erè fè tò e ki gravite, epi deside ki presizyon — ak ki verifikasyon moun — ou ta vle anvan ou sèvi avè l. Fini ak yon fraz sou poukisa menm chif la ka bon pou yon zouti e pa bon pou yon lòt.",
+   "es": "«Un 95 % de precisión es suficiente.» Debátelo para dos herramientas: una aplicación que recomienda canciones y una herramienta que lee imágenes médicas. Para cada una, calcula cuántos errores significa un 95 % de precisión en 10 000 usos, di a quién perjudica un error y cuánto, y decide qué precisión — y qué revisión humana — querrías antes de usarla. Termina con una oración sobre por qué el mismo número puede servir para una herramienta y no para otra."
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "A model is tested on 50 photos it has never seen and gets 46 right. What is its accuracy, as a percent?",
+    "fr": "Un modèle est testé sur 50 photos qu'il n'a jamais vues et en réussit 46. Quelle est sa précision, en pourcentage ?",
+    "ht": "Yo teste yon modèl sou 50 foto li pa janm wè epi li jwenn 46 bon. Ki presizyon li, an pousantaj?",
+    "es": "Se prueba un modelo con 50 fotos que nunca ha visto y acierta 46. ¿Cuál es su precisión, en porcentaje?"
+   },
+   "a": "92",
+   "calc": "46/50*100",
+   "why": {
+    "en": "Accuracy = correct ÷ all = 46 ÷ 50 = 0.92 = 92%.",
+    "fr": "Précision = bonnes ÷ toutes = 46 ÷ 50 = 0,92 = 92 %.",
+    "ht": "Presizyon = bon ÷ tout = 46 ÷ 50 = 0,92 = 92 %.",
+    "es": "Precisión = correctas ÷ todas = 46 ÷ 50 = 0,92 = 92 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A spam filter is tested on 400 new emails and gets 12 wrong. What is its error rate, as a percent?",
+    "fr": "Un filtre anti-spam est testé sur 400 nouveaux courriels et se trompe sur 12. Quel est son taux d'erreur, en pourcentage ?",
+    "ht": "Yo teste yon filt spam sou 400 nouvo imèl epi li fè erè sou 12. Ki to erè li, an pousantaj?",
+    "es": "Se prueba un filtro de spam con 400 correos nuevos y se equivoca en 12. ¿Cuál es su tasa de error, en porcentaje?"
+   },
+   "a": "3",
+   "calc": "12/400*100",
+   "why": {
+    "en": "Error rate = wrong ÷ all = 12 ÷ 400 = 0.03 = 3% (so its accuracy is 97%).",
+    "fr": "Taux d'erreur = fausses ÷ toutes = 12 ÷ 400 = 0,03 = 3 % (sa précision est donc 97 %).",
+    "ht": "To erè = move ÷ tout = 12 ÷ 400 = 0,03 = 3 % (kidonk presizyon li se 97 %).",
+    "es": "Tasa de error = incorrectas ÷ todas = 12 ÷ 400 = 0,03 = 3 % (así que su precisión es 97 %)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A team has 1,000 labelled pictures. It keeps 80% for training and the rest for testing. How many pictures are in the test set?",
+    "fr": "Une équipe a 1 000 images étiquetées. Elle en garde 80 % pour l'entraînement et le reste pour le test. Combien d'images y a-t-il dans l'ensemble de test ?",
+    "ht": "Yon ekip gen 1 000 imaj ki make. Li kenbe 80 % pou antrènman epi rès la pou tès. Konbyen imaj ki nan seri tès la?",
+    "es": "Un equipo tiene 1000 imágenes etiquetadas. Guarda el 80 % para entrenar y el resto para probar. ¿Cuántas imágenes hay en el conjunto de prueba?"
+   },
+   "a": "200",
+   "calc": "1000*0.2",
+   "why": {
+    "en": "The test set is 100% − 80% = 20%: 0.2 × 1,000 = 200 pictures that the model never sees during training.",
+    "fr": "L'ensemble de test, c'est 100 % − 80 % = 20 % : 0,2 × 1 000 = 200 images que le modèle ne voit jamais pendant l'entraînement.",
+    "ht": "Seri tès la se 100 % − 80 % = 20 %: 0,2 × 1 000 = 200 imaj modèl la pa janm wè pandan antrènman.",
+    "es": "El conjunto de prueba es 100 % − 80 % = 20 %: 0,2 × 1000 = 200 imágenes que el modelo nunca ve durante el entrenamiento."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a training text, the word 'good' is followed by 'morning' 6 times, 'night' 3 times and 'luck' 1 time. What probability does a counting model give to 'morning' coming next? (Give a decimal.)",
+    "fr": "Dans un texte d'entraînement, le mot « good » est suivi de « morning » 6 fois, de « night » 3 fois et de « luck » 1 fois. Quelle probabilité un modèle qui compte donne-t-il à « morning » comme mot suivant ? (Donne un nombre décimal.)",
+    "ht": "Nan yon tèks antrènman, mo « good » swiv pa « morning » 6 fwa, « night » 3 fwa ak « luck » 1 fwa. Ki pwobabilite yon modèl ki konte bay « morning » kòm pwochen mo? (Bay yon nonb desimal.)",
+    "es": "En un texto de entrenamiento, a la palabra «good» le siguen «morning» 6 veces, «night» 3 veces y «luck» 1 vez. ¿Qué probabilidad da un modelo que cuenta a que «morning» venga después? (Da un decimal.)"
+   },
+   "a": "0.6",
+   "calc": "6/(6+3+1)",
+   "why": {
+    "en": "6 + 3 + 1 = 10 times in all; P(morning) = 6 ÷ 10 = 0.6.",
+    "fr": "6 + 3 + 1 = 10 fois en tout ; P(morning) = 6 ÷ 10 = 0,6.",
+    "ht": "6 + 3 + 1 = 10 fwa an tout; P(morning) = 6 ÷ 10 = 0,6.",
+    "es": "6 + 3 + 1 = 10 veces en total; P(morning) = 6 ÷ 10 = 0,6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same counts after 'good' (morning 6, night 3, luck 1). What is the probability that the next word is NOT 'morning'? (Give a decimal.)",
+    "fr": "Mêmes comptes après « good » (morning 6, night 3, luck 1). Quelle est la probabilité que le mot suivant ne soit PAS « morning » ? (Donne un nombre décimal.)",
+    "ht": "Menm kontaj apre « good » (morning 6, night 3, luck 1). Ki pwobabilite pou pwochen mo a PA « morning »? (Bay yon nonb desimal.)",
+    "es": "Los mismos conteos después de «good» (morning 6, night 3, luck 1). ¿Cuál es la probabilidad de que la siguiente palabra NO sea «morning»? (Da un decimal.)"
+   },
+   "a": "0.4",
+   "calc": "(3+1)/10",
+   "why": {
+    "en": "Night or luck: (3 + 1) ÷ 10 = 0.4 — or 1 − 0.6 = 0.4. With sampling, the model writes something other than 'morning' about 4 times in 10.",
+    "fr": "Night ou luck : (3 + 1) ÷ 10 = 0,4 — ou 1 − 0,6 = 0,4. Avec un tirage, le modèle écrit autre chose que « morning » environ 4 fois sur 10.",
+    "ht": "Night oswa luck: (3 + 1) ÷ 10 = 0,4 — oswa 1 − 0,6 = 0,4. Ak tiraj, modèl la ekri yon lòt bagay ki pa « morning » anviwon 4 fwa sou 10.",
+    "es": "Night o luck: (3 + 1) ÷ 10 = 0,4 — o 1 − 0,6 = 0,4. Con muestreo, el modelo escribe algo distinto de «morning» unas 4 veces de cada 10."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A model gives these probabilities for the next word: 'rice' 0.5, 'beans' 0.3, 'bread' 0.2. If it samples the next word 100 times, about how many times will it write 'beans'?",
+    "fr": "Un modèle donne ces probabilités pour le mot suivant : « riz » 0,5, « haricots » 0,3, « pain » 0,2. S'il tire le mot suivant 100 fois, environ combien de fois écrira-t-il « haricots » ?",
+    "ht": "Yon modèl bay pwobabilite sa yo pou pwochen mo a: « diri » 0,5, « pwa » 0,3, « pen » 0,2. Si li tire pwochen mo a 100 fwa, apeprè konbyen fwa l ap ekri « pwa »?",
+    "es": "Un modelo da estas probabilidades para la siguiente palabra: «arroz» 0,5, «frijoles» 0,3, «pan» 0,2. Si elige la siguiente palabra al azar 100 veces, ¿unas cuántas veces escribirá «frijoles»?"
+   },
+   "a": "30",
+   "calc": "0.3*100",
+   "why": {
+    "en": "Expected number = probability × tries = 0.3 × 100 = 30. That is why the same question can get different answers.",
+    "fr": "Nombre attendu = probabilité × essais = 0,3 × 100 = 30. C'est pourquoi la même question peut recevoir des réponses différentes.",
+    "ht": "Kantite nou ka atann = pwobabilite × eseye = 0,3 × 100 = 30. Se poutèt sa menm kesyon an ka jwenn repons diferan.",
+    "es": "Número esperado = probabilidad × intentos = 0,3 × 100 = 30. Por eso la misma pregunta puede recibir respuestas distintas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A tool counts about 4 tokens for every 3 words. About how many tokens is a 300-word essay?",
+    "fr": "Un outil compte environ 4 jetons pour 3 mots. Environ combien de jetons fait une rédaction de 300 mots ?",
+    "ht": "Yon zouti konte anviwon 4 token pou chak 3 mo. Apeprè konbyen token yon redaksyon 300 mo fè?",
+    "es": "Una herramienta cuenta unos 4 tokens por cada 3 palabras. ¿Unos cuántos tokens tiene una redacción de 300 palabras?"
+   },
+   "a": "400",
+   "calc": "300*4/3",
+   "why": {
+    "en": "300 ÷ 3 = 100 groups of 3 words, each about 4 tokens: 100 × 4 = 400. Long words are often split into several tokens.",
+    "fr": "300 ÷ 3 = 100 groupes de 3 mots, chacun environ 4 jetons : 100 × 4 = 400. Les mots longs sont souvent coupés en plusieurs jetons.",
+    "ht": "300 ÷ 3 = 100 gwoup 3 mo, chak anviwon 4 token: 100 × 4 = 400. Mo ki long yo souvan koupe an plizyè token.",
+    "es": "300 ÷ 3 = 100 grupos de 3 palabras, cada uno de unos 4 tokens: 100 × 4 = 400. Las palabras largas suelen dividirse en varios tokens."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A tiny spam model uses weights: score = 2 × (number of times 'FREE' appears) + 3 × (number of links). An email is marked spam if the score is 10 or more. An email has 'FREE' 2 times and 2 links. What is its score?",
+    "fr": "Un tout petit modèle anti-spam utilise des poids : score = 2 × (nombre de fois où « FREE » apparaît) + 3 × (nombre de liens). Un courriel est marqué spam si le score vaut 10 ou plus. Un courriel contient « FREE » 2 fois et 2 liens. Quel est son score ?",
+    "ht": "Yon ti modèl spam sèvi ak pwa: nòt = 2 × (konbyen fwa « FREE » parèt) + 3 × (kantite lyen). Yo make yon imèl kòm spam si nòt la 10 oswa plis. Yon imèl gen « FREE » 2 fwa ak 2 lyen. Ki nòt li?",
+    "es": "Un modelo de spam diminuto usa pesos: puntuación = 2 × (veces que aparece «FREE») + 3 × (número de enlaces). Un correo se marca como spam si la puntuación es 10 o más. Un correo tiene «FREE» 2 veces y 2 enlaces. ¿Cuál es su puntuación?"
+   },
+   "a": "10",
+   "calc": "2*2+3*2",
+   "why": {
+    "en": "2 × 2 + 3 × 2 = 4 + 6 = 10, so it is marked spam. Training means finding good weights (here 2 and 3) from many labelled examples instead of guessing them.",
+    "fr": "2 × 2 + 3 × 2 = 4 + 6 = 10, il est donc marqué spam. Entraîner, c'est trouver de bons poids (ici 2 et 3) à partir de beaucoup d'exemples étiquetés au lieu de les deviner.",
+    "ht": "2 × 2 + 3 × 2 = 4 + 6 = 10, kidonk yo make l spam. Antrene vle di jwenn bon pwa (isit la 2 ak 3) nan anpil egzanp ki make olye pou devine yo.",
+    "es": "2 × 2 + 3 × 2 = 4 + 6 = 10, así que se marca como spam. Entrenar es encontrar buenos pesos (aquí 2 y 3) a partir de muchos ejemplos etiquetados en lugar de adivinarlos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A leaf model finds 70 of 100 sick leaves. What percent of the sick leaves does it miss?",
+    "fr": "Un modèle de feuilles trouve 70 des 100 feuilles malades. Quel pourcentage des feuilles malades manque-t-il ?",
+    "ht": "Yon modèl fèy jwenn 70 nan 100 fèy malad. Ki pousantaj fèy malad li rate?",
+    "es": "Un modelo de hojas encuentra 70 de 100 hojas enfermas. ¿Qué porcentaje de las hojas enfermas se le escapa?"
+   },
+   "a": "30",
+   "calc": "(100-70)/100*100",
+   "why": {
+    "en": "It misses 100 − 70 = 30 of 100 = 30% — even if its overall accuracy looks good. Which mistakes it makes matters as much as how many.",
+    "fr": "Il en manque 100 − 70 = 30 sur 100 = 30 % — même si sa précision globale semble bonne. Le type d'erreur compte autant que leur nombre.",
+    "ht": "Li rate 100 − 70 = 30 sou 100 = 30 % — menm si presizyon jeneral li sanble bon. Ki erè li fè enpòtan otan ke konbyen.",
+    "es": "Se le escapan 100 − 70 = 30 de 100 = 30 % — aunque su precisión total parezca buena. Qué errores comete importa tanto como cuántos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A face system makes 1 mistake in 100 for one group of people and 30 mistakes in 100 for another group. How many times more often is it wrong for the second group?",
+    "fr": "Un système de visages fait 1 erreur sur 100 pour un groupe de personnes et 30 erreurs sur 100 pour un autre groupe. Combien de fois plus souvent se trompe-t-il pour le second groupe ?",
+    "ht": "Yon sistèm figi fè 1 erè sou 100 pou yon gwoup moun epi 30 erè sou 100 pou yon lòt gwoup. Konbyen fwa pi souvan li fè erè pou dezyèm gwoup la?",
+    "es": "Un sistema de caras comete 1 error de cada 100 con un grupo de personas y 30 errores de cada 100 con otro grupo. ¿Cuántas veces más se equivoca con el segundo grupo?"
+   },
+   "a": "30",
+   "calc": "30/1",
+   "why": {
+    "en": "30 ÷ 1 = 30 times more often — often a sign that the second group was under-represented in the data, as in the 2018 Gender Shades study.",
+    "fr": "30 ÷ 1 = 30 fois plus souvent — souvent le signe que le second groupe était sous-représenté dans les données, comme dans l'étude Gender Shades de 2018.",
+    "ht": "30 ÷ 1 = 30 fwa pi souvan — souvan se yon siy dezyèm gwoup la pa t gen ase plas nan done yo, tankou nan etid Gender Shades 2018 la.",
+    "es": "30 ÷ 1 = 30 veces más — a menudo señal de que el segundo grupo estaba poco representado en los datos, como en el estudio Gender Shades de 2018."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is machine learning, not a program with fixed rules?",
+    "fr": "Lequel de ces exemples est de l'apprentissage automatique, et non un programme à règles fixes ?",
+    "ht": "Kilès nan bagay sa yo ki aprantisaj otomatik, pa yon pwogram ak règ fiks?",
+    "es": "¿Cuál de estos es aprendizaje automático y no un programa con reglas fijas?"
+   },
+   "o": {
+    "en": [
+     "A filter that learned from 10,000 emails labelled 'spam' or 'not spam'",
+     "A calculator that adds two numbers",
+     "A rule that takes 10% off any total over $50",
+     "A timer that rings after 20 minutes"
+    ],
+    "fr": [
+     "Un filtre qui a appris à partir de 10 000 courriels étiquetés « spam » ou « pas spam »",
+     "Une calculatrice qui additionne deux nombres",
+     "Une règle qui enlève 10 % sur tout total de plus de 50 $",
+     "Un minuteur qui sonne après 20 minutes"
+    ],
+    "ht": [
+     "Yon filt ki aprann nan 10 000 imèl ki make « spam » oswa « pa spam »",
+     "Yon kalkilatris ki adisyone de nonb",
+     "Yon règ ki retire 10 % sou nenpòt total ki plis pase 50 $",
+     "Yon revèy ki sonnen apre 20 minit"
+    ],
+    "es": [
+     "Un filtro que aprendió de 10 000 correos etiquetados «spam» o «no spam»",
+     "Una calculadora que suma dos números",
+     "Una regla que descuenta un 10 % de cualquier total mayor de $50",
+     "Un temporizador que suena a los 20 minutos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The filter found its own patterns in labelled examples; the others follow exact rules a person wrote.",
+    "fr": "Le filtre a trouvé ses propres motifs dans des exemples étiquetés ; les autres suivent des règles exactes écrites par une personne.",
+    "ht": "Filt la jwenn pwòp modèl li nan egzanp ki make; lòt yo swiv règ egzak yon moun ekri.",
+    "es": "El filtro encontró sus propios patrones en ejemplos etiquetados; los demás siguen reglas exactas que escribió una persona."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does a large language model do at each step when it writes?",
+    "fr": "Que fait un grand modèle de langage à chaque étape quand il écrit ?",
+    "ht": "Kisa yon gwo modèl langaj fè nan chak etap lè l ap ekri?",
+    "es": "¿Qué hace un modelo grande de lenguaje en cada paso cuando escribe?"
+   },
+   "o": {
+    "en": [
+     "It predicts a likely next token from the text so far",
+     "It looks up the true answer in a list of facts",
+     "It copies one sentence from a book",
+     "It asks a person to type the next word"
+    ],
+    "fr": [
+     "Il prédit un jeton suivant probable à partir du texte déjà écrit",
+     "Il cherche la vraie réponse dans une liste de faits",
+     "Il copie une phrase d'un livre",
+     "Il demande à une personne de taper le mot suivant"
+    ],
+    "ht": [
+     "Li predi yon pwochen token ki pwobab dapre tèks ki deja ekri a",
+     "Li chache vrè repons lan nan yon lis fè",
+     "Li kopye yon fraz nan yon liv",
+     "Li mande yon moun tape pwochen mo a"
+    ],
+    "es": [
+     "Predice un siguiente token probable a partir del texto anterior",
+     "Busca la respuesta verdadera en una lista de datos",
+     "Copia una oración de un libro",
+     "Le pide a una persona que escriba la siguiente palabra"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Token by token, it picks what is likely from patterns in its training text. Likely is not the same as true.",
+    "fr": "Jeton après jeton, il choisit ce qui est probable d'après les motifs de ses textes d'entraînement. Probable ne veut pas dire vrai.",
+    "ht": "Token apre token, li chwazi sa ki pwobab dapre modèl ki nan tèks antrènman l yo. Pwobab pa vle di vre.",
+    "es": "Token tras token, elige lo probable según los patrones de su texto de entrenamiento. Probable no es lo mismo que verdadero."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A model scores 99% on its training examples but 70% on new ones. What is the most likely problem?",
+    "fr": "Un modèle a 99 % sur ses exemples d'entraînement mais 70 % sur de nouveaux exemples. Quel est le problème le plus probable ?",
+    "ht": "Yon modèl jwenn 99 % sou egzanp antrènman l yo men 70 % sou egzanp nèf. Ki pwoblèm ki pi pwobab?",
+    "es": "Un modelo obtiene 99 % con sus ejemplos de entrenamiento pero 70 % con ejemplos nuevos. ¿Cuál es el problema más probable?"
+   },
+   "o": {
+    "en": [
+     "Overfitting: it memorised the training examples instead of learning the pattern",
+     "It is too slow",
+     "The new examples were too easy",
+     "It needs a bigger screen"
+    ],
+    "fr": [
+     "Le surapprentissage : il a mémorisé les exemples d'entraînement au lieu d'apprendre le motif",
+     "Il est trop lent",
+     "Les nouveaux exemples étaient trop faciles",
+     "Il lui faut un plus grand écran"
+    ],
+    "ht": [
+     "Twòp memorize: li aprann egzanp antrènman yo pa kè olye l aprann sa ki repete a",
+     "Li twò dousman",
+     "Egzanp nèf yo te twò fasil",
+     "Li bezwen yon pi gwo ekran"
+    ],
+    "es": [
+     "Sobreajuste: memorizó los ejemplos de entrenamiento en lugar de aprender el patrón",
+     "Es demasiado lento",
+     "Los ejemplos nuevos eran demasiado fáciles",
+     "Necesita una pantalla más grande"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A big gap between training and test results is the classic sign of overfitting — like knowing last year's answers by heart but failing a new test.",
+    "fr": "Un grand écart entre les résultats d'entraînement et de test est le signe classique du surapprentissage — comme connaître par cœur les réponses de l'an dernier mais rater un nouveau contrôle.",
+    "ht": "Yon gwo diferans ant rezilta antrènman ak tès se siy klasik twòp memorize — tankou konnen repons ane pase yo pa kè men echwe nan yon nouvo egzamen.",
+    "es": "Una gran diferencia entre los resultados de entrenamiento y de prueba es la señal clásica de sobreajuste — como saber de memoria las respuestas del año pasado pero fallar un examen nuevo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why can a chatbot invent a book title or a quote that does not exist?",
+    "fr": "Pourquoi un chatbot peut-il inventer un titre de livre ou une citation qui n'existe pas ?",
+    "ht": "Poukisa yon chatbot ka envante tit yon liv oswa yon sitasyon ki pa egziste?",
+    "es": "¿Por qué un chatbot puede inventar el título de un libro o una cita que no existe?"
+   },
+   "o": {
+    "en": [
+     "It produces text that sounds likely, not facts it has checked",
+     "It wants to trick you on purpose",
+     "Its screen is broken",
+     "Books change their titles every year"
+    ],
+    "fr": [
+     "Il produit du texte qui semble probable, pas des faits qu'il a vérifiés",
+     "Il veut te tromper exprès",
+     "Son écran est cassé",
+     "Les livres changent de titre chaque année"
+    ],
+    "ht": [
+     "Li pwodui tèks ki sanble pwobab, pa fè li verifye",
+     "Li vle twonpe ou espre",
+     "Ekran li kase",
+     "Liv chanje tit chak ane"
+    ],
+    "es": [
+     "Produce texto que suena probable, no datos que haya comprobado",
+     "Quiere engañarte a propósito",
+     "Su pantalla está rota",
+     "Los libros cambian de título cada año"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A made-up title can look exactly like a real one. That is a hallucination: check every source yourself before you trust or use it.",
+    "fr": "Un titre inventé peut ressembler exactement à un vrai. C'est une hallucination : vérifie toi-même chaque source avant de lui faire confiance ou de l'utiliser.",
+    "ht": "Yon tit envante ka sanble egzakteman ak yon vrè tit. Se yon alisinasyon: verifye chak sous poukont ou anvan ou fè l konfyans oswa ou sèvi avè l.",
+    "es": "Un título inventado puede parecer exactamente uno real. Eso es una alucinación: comprueba tú mismo cada fuente antes de confiar en ella o usarla."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why might a chatbot's answers in Kreyòl be weaker than its answers in English?",
+    "fr": "Pourquoi les réponses d'un chatbot en kreyòl peuvent-elles être plus faibles que ses réponses en anglais ?",
+    "ht": "Poukisa repons yon chatbot an kreyòl ka pi fèb pase repons li an angle?",
+    "es": "¿Por qué las respuestas de un chatbot en criollo haitiano pueden ser más débiles que en inglés?"
+   },
+   "o": {
+    "en": [
+     "There is far less Kreyòl text in its training data",
+     "Kreyòl is not a real language",
+     "Computers cannot show Kreyòl letters",
+     "Kreyòl has no grammar"
+    ],
+    "fr": [
+     "Il y a beaucoup moins de textes en kreyòl dans ses données d'entraînement",
+     "Le kreyòl n'est pas une vraie langue",
+     "Les ordinateurs ne peuvent pas afficher les lettres du kreyòl",
+     "Le kreyòl n'a pas de grammaire"
+    ],
+    "ht": [
+     "Gen anpil mwens tèks an kreyòl nan done antrènman l yo",
+     "Kreyòl pa yon vrè lang",
+     "Òdinatè pa ka montre lèt kreyòl",
+     "Kreyòl pa gen gramè"
+    ],
+    "es": [
+     "Hay mucho menos texto en criollo haitiano en sus datos de entrenamiento",
+     "El criollo haitiano no es un idioma de verdad",
+     "Las computadoras no pueden mostrar las letras del criollo",
+     "El criollo haitiano no tiene gramática"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Kreyòl is a full language with its own grammar; the problem is the data. Less data in a language usually means weaker, less checked answers in it.",
+    "fr": "Le kreyòl est une langue à part entière avec sa grammaire ; le problème vient des données. Moins de données dans une langue donne en général des réponses plus faibles dans cette langue.",
+    "ht": "Kreyòl se yon lang konplè ak pwòp gramè li; pwoblèm nan se done yo. Mwens done nan yon lang souvan bay repons ki pi fèb nan lang sa a.",
+    "es": "El criollo haitiano es un idioma completo con su propia gramática; el problema son los datos. Menos datos en un idioma suele significar respuestas más débiles en él."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why do image generators sometimes give people extra fingers or write signs with letters that are not real words?",
+    "fr": "Pourquoi les générateurs d'images donnent-ils parfois des doigts en trop ou écrivent-ils des panneaux avec des lettres qui ne forment pas de vrais mots ?",
+    "ht": "Poukisa jeneratè imaj pafwa bay moun dwèt anplis oswa ekri pano ak lèt ki pa fòme vrè mo?",
+    "es": "¿Por qué los generadores de imágenes a veces ponen dedos de más o escriben letreros con letras que no forman palabras reales?"
+   },
+   "o": {
+    "en": [
+     "They learned how pictures usually look, not how hands or writing work",
+     "They count fingers very carefully",
+     "The camera was dirty",
+     "They copy one photo exactly"
+    ],
+    "fr": [
+     "Ils ont appris à quoi ressemblent d'habitude les images, pas comment fonctionnent les mains ou l'écriture",
+     "Ils comptent les doigts très soigneusement",
+     "L'appareil photo était sale",
+     "Ils copient exactement une seule photo"
+    ],
+    "ht": [
+     "Yo aprann jan imaj yo konn parèt, pa jan men oswa ekriti mache",
+     "Yo konte dwèt yo ak anpil atansyon",
+     "Kamera a te sal",
+     "Yo kopye yon sèl foto egzakteman"
+    ],
+    "es": [
+     "Aprendieron cómo suelen verse las imágenes, no cómo funcionan las manos o la escritura",
+     "Cuentan los dedos con mucho cuidado",
+     "La cámara estaba sucia",
+     "Copian exactamente una sola foto"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A generator builds a picture from patterns of shapes and colours; it has no idea that a hand has five fingers or that letters must spell words.",
+    "fr": "Un générateur construit une image à partir de motifs de formes et de couleurs ; il ne sait pas qu'une main a cinq doigts ni que les lettres doivent former des mots.",
+    "ht": "Yon jeneratè fè yon imaj ak modèl fòm ak koulè; li pa konnen yon men gen senk dwèt ni lèt dwe fòme mo.",
+    "es": "Un generador construye una imagen a partir de patrones de formas y colores; no sabe que una mano tiene cinco dedos ni que las letras deben formar palabras."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is the best way to find out how far you can trust a chatbot on a topic?",
+    "fr": "Quel est le meilleur moyen de savoir jusqu'où tu peux faire confiance à un chatbot sur un sujet ?",
+    "ht": "Ki pi bon fason pou konnen ki jan ou ka fè yon chatbot konfyans sou yon sijè?",
+    "es": "¿Cuál es la mejor manera de saber hasta dónde puedes confiar en un chatbot sobre un tema?"
+   },
+   "o": {
+    "en": [
+     "Ask questions whose answers you can check yourself and count its mistakes",
+     "Ask it whether it is trustworthy",
+     "Trust it if it sounds sure",
+     "Count how fast it answers"
+    ],
+    "fr": [
+     "Poser des questions dont tu peux vérifier les réponses et compter ses erreurs",
+     "Lui demander s'il est digne de confiance",
+     "Lui faire confiance s'il a l'air sûr",
+     "Compter la vitesse de ses réponses"
+    ],
+    "ht": [
+     "Poze kesyon ou ka verifye repons yo epi konte erè li yo",
+     "Mande l si li merite konfyans",
+     "Fè l konfyans si li sanble sèten",
+     "Konte konbyen tan li pran pou l reponn"
+    ],
+    "es": [
+     "Hacer preguntas cuyas respuestas puedas comprobar y contar sus errores",
+     "Preguntarle si es confiable",
+     "Confiar en él si suena seguro",
+     "Contar lo rápido que responde"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Testing with checkable questions gives you a real error rate. A confident tone and a fast answer tell you nothing about truth.",
+    "fr": "Tester avec des questions vérifiables donne un vrai taux d'erreur. Un ton assuré et une réponse rapide ne disent rien de la vérité.",
+    "ht": "Teste ak kesyon ou ka verifye ba ou yon vrè to erè. Yon ton sèten ak yon repons rapid pa di anyen sou verite a.",
+    "es": "Probar con preguntas comprobables te da una tasa de error real. Un tono seguro y una respuesta rápida no dicen nada sobre la verdad."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is a deepfake?",
+    "fr": "Lequel de ces exemples est un hypertrucage (deepfake) ?",
+    "ht": "Kilès nan sa yo ki yon deepfake (fo videyo)?",
+    "es": "¿Cuál de estos es un deepfake?"
+   },
+   "o": {
+    "en": [
+     "A realistic video of a real person saying words they never said",
+     "A cartoon of a talking mango",
+     "A photo you took of your own garden",
+     "An illustration labelled 'made with AI' of an imaginary city"
+    ],
+    "fr": [
+     "Une vidéo réaliste d'une vraie personne disant des mots qu'elle n'a jamais dits",
+     "Un dessin animé d'une mangue qui parle",
+     "Une photo de ton propre jardin que tu as prise",
+     "Une illustration marquée « faite avec l'IA » d'une ville imaginaire"
+    ],
+    "ht": [
+     "Yon videyo ki sanble vre sou yon vrè moun k ap di pawòl li pa janm di",
+     "Yon desen anime yon mango k ap pale",
+     "Yon foto ou pran nan pwòp jaden ou",
+     "Yon ilistrasyon ki make « fèt ak IA » sou yon vil imajinè"
+    ],
+    "es": [
+     "Un video realista de una persona real diciendo palabras que nunca dijo",
+     "Una caricatura de un mango que habla",
+     "Una foto que tomaste de tu propio huerto",
+     "Una ilustración marcada «hecha con IA» de una ciudad imaginaria"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A deepfake imitates a real person so that people believe it. The AI Studio rule: no deepfakes and no voice clones of real people — ever.",
+    "fr": "Un hypertrucage imite une vraie personne pour que les gens y croient. La règle du Studio IA : jamais d'hypertrucage ni de clone de voix de vraies personnes.",
+    "ht": "Yon deepfake imite yon vrè moun pou moun kwè li. Règ Estidyo IA a: janm fè deepfake ni kopi vwa vrè moun.",
+    "es": "Un deepfake imita a una persona real para que la gente lo crea. La regla del Estudio de IA: nunca deepfakes ni clones de voz de personas reales."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A chatbot says: 'I am completely sure this date is right.' What does that tell you about the date?",
+    "fr": "Un chatbot dit : « Je suis tout à fait sûr que cette date est juste. » Qu'est-ce que cela t'apprend sur la date ?",
+    "ht": "Yon chatbot di: « Mwen sèten nèt dat sa a bon. » Kisa sa di ou sou dat la?",
+    "es": "Un chatbot dice: «Estoy completamente seguro de que esta fecha es correcta.» ¿Qué te dice eso sobre la fecha?"
+   },
+   "o": {
+    "en": [
+     "Nothing — you still have to check it in a trusted source",
+     "That it is certainly right",
+     "That it is certainly wrong",
+     "That it came from a library"
+    ],
+    "fr": [
+     "Rien — tu dois quand même la vérifier dans une source fiable",
+     "Qu'elle est sûrement juste",
+     "Qu'elle est sûrement fausse",
+     "Qu'elle vient d'une bibliothèque"
+    ],
+    "ht": [
+     "Anyen — ou toujou oblije verifye l nan yon sous ou ka fè konfyans",
+     "Li bon sètènman",
+     "Li fo sètènman",
+     "Li soti nan yon bibliyotèk"
+    ],
+    "es": [
+     "Nada — igual tienes que comprobarla en una fuente fiable",
+     "Que seguro es correcta",
+     "Que seguro es incorrecta",
+     "Que viene de una biblioteca"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A model's tone is produced like any other text; it is not a measure of truth. Check dates, names and numbers yourself.",
+    "fr": "Le ton d'un modèle est produit comme n'importe quel autre texte ; ce n'est pas une mesure de la vérité. Vérifie toi-même les dates, les noms et les nombres.",
+    "ht": "Ton yon modèl fèt menm jan ak nenpòt lòt tèks; se pa yon mezi verite. Verifye dat, non ak chif yo poukont ou.",
+    "es": "El tono de un modelo se produce como cualquier otro texto; no mide la verdad. Comprueba tú mismo fechas, nombres y números."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A skin-checking model was trained almost only on photos of light skin. What is the most likely result?",
+    "fr": "Un modèle qui examine la peau a été entraîné presque uniquement sur des photos de peaux claires. Quel est le résultat le plus probable ?",
+    "ht": "Yon modèl ki egzamine po te antrene prèske sèlman ak foto po klè. Ki rezilta ki pi pwobab?",
+    "es": "Un modelo que revisa la piel se entrenó casi solo con fotos de piel clara. ¿Cuál es el resultado más probable?"
+   },
+   "o": {
+    "en": [
+     "It may make more mistakes on darker skin",
+     "It will work equally well for everyone",
+     "It will refuse to work on light skin",
+     "Skin colour cannot affect a model"
+    ],
+    "fr": [
+     "Il risque de faire plus d'erreurs sur les peaux foncées",
+     "Il marchera aussi bien pour tout le monde",
+     "Il refusera de fonctionner sur les peaux claires",
+     "La couleur de peau ne peut pas influencer un modèle"
+    ],
+    "ht": [
+     "Li ka fè plis erè sou po ki fonse",
+     "Li pral mache byen menm jan pou tout moun",
+     "Li pral refize mache sou po klè",
+     "Koulè po pa ka gen efè sou yon modèl"
+    ],
+    "es": [
+     "Puede cometer más errores con piel más oscura",
+     "Funcionará igual de bien para todos",
+     "Se negará a funcionar con piel clara",
+     "El color de piel no puede afectar a un modelo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A model learns only what is in its data. Groups missing from the data are the ones it serves worst — that is data bias.",
+    "fr": "Un modèle n'apprend que ce qu'il y a dans ses données. Les groupes absents des données sont ceux qu'il sert le plus mal — c'est un biais des données.",
+    "ht": "Yon modèl aprann sèlman sa ki nan done l yo. Gwoup ki pa nan done yo se yo li sèvi pi mal — se patipri done.",
+    "es": "Un modelo solo aprende lo que hay en sus datos. Los grupos que faltan en los datos son a los que peor sirve — eso es sesgo de datos."
+   }
+  }
+ ]
+}

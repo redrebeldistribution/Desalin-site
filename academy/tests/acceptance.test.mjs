@@ -1071,15 +1071,18 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
 
-test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) and world (W8.NOW, globalisation, development, migration, climate) have full answer-checked lessons in four languages, and the week-10 blocks teach them instead of a substitute', async () => {
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails) have full answer-checked lessons in four languages, and the week-10 blocks teach them instead of a substitute', async () => {
   const { needsSubstitute } = await import('../js/engine/substitute.js');
   const index = J('../content/lessons/index.json');
   const OL = cur.outline.find((o) => o.week === 10);
   assert.deepEqual(OL.math, ['M8.A7']); assert.deepEqual(OL.english, ['E8.GRAM']);
   assert.deepEqual(OL.science, ['S8.ENE']); assert.deepEqual(OL.world, ['W8.NOW']);
+  assert.deepEqual(OL.finance, ['F8.1']); assert.deepEqual(OL.ai, ['AI8.1']);
   const topics = { 'S8.ENE': [/conservation/i, /kinetic and gravitational potential/i, /work and power/i, /efficiency/i, /kilowatt-hours/i],
     'W8.NOW': [/globalisation/i, /development/i, /migration/i, /population growth and cities/i, /sustainable development/i], 'M8.A7': [/signs/i, /reversing the sign/i, /in context/i, /double inequalities/i, /several conditions/i],
-    'E8.GRAM': [/verbals/i, /active and passive/i, /mood/i, /semicolons and colons/i, /dashes, ellipses and hyphens/i] };
+    'E8.GRAM': [/verbals/i, /active and passive/i, /mood/i, /semicolons and colons/i, /dashes, ellipses and hyphens/i],
+    'F8.1': [/scarcity/i, /next best alternative/i, /opportunity cost of time/i, /at the margin/i, /specialisation/i],
+    'AI8.1': [/rules or learning/i, /training a model/i, /next-word probabilities/i, /images, voices and video/i, /where AI fails/i] };
   for (const [id, days] of Object.entries(topics)) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
@@ -1117,6 +1120,32 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
   // today's world: the interview is voluntary and stays in the family
   const now = J('../content/lessons/W8.NOW.json');
   assert.ok(/may skip any question/.test(now.task.en) && /stay in the family/.test(now.task.en), 'W8.NOW interview consent');
+  // money: opportunity cost is worked in money and time, every typed answer is checked, and the family sheet stays within
+  // the built-in sheet (A1–C10, SUM only) and keeps family amounts private
+  const opp = J('../content/lessons/F8.1.json');
+  assert.ok(opp.practice.filter((p) => p.type === 'num').length >= 10, 'F8.1: at least 10 typed answers, each checked by its calculation');
+  assert.equal(canonNum(opp.practice.find((p) => /babysitting for 3 hours/.test(p.q.en)).a), canonNum('31'));
+  assert.match(opp.task.en, /Open the sheet/); assert.match(opp.task.en, /family money stays private/);
+  for (const ref of opp.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `F8.1 sheet cell ${ref} is inside A1–C10`);
+  assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(opp.task.en), 'F8.1: only SUM in the sheet');
+  // AI Studio: how generative AI works — the student builds a next-word model by hand; the Academy opens no AI website
+  const gen = J('../content/lessons/AI8.1.json');
+  assert.ok(gen.practice.filter((p) => p.type === 'num').length >= 8, 'AI8.1: typed answers, each checked by its calculation');
+  assert.match(gen.task.en, /does not open any AI website/); assert.match(gen.task.en, /no new accounts/); assert.match(gen.task.en, /Open the sheet/);
+  for (const ref of gen.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `AI8.1 sheet cell ${ref} is inside A1–C10`);
+  assert.ok(!/ChatGPT|Gemini|Copilot|Midjourney|Kdenlive|DaVinci|Canva|CapCut|YouTube|TikTok|Instagram/i.test(JSON.stringify(gen)), 'AI8.1 names no outside tool or site');
+  assert.ok(/no names of people outside the family/.test(gen.task.en), 'AI8.1: the family text keeps private information out');
+  // the week-10 money days (2 and 4) and AI Studio blocks teach F8.1 and AI8.1
+  for (const day of ['2027-03-09', '2027-03-11']) {
+    const f = buildPlan(sampleRecord(), cur, day).blocks.find((x) => x.subject === 'finance');
+    assert.ok(f?.curated, `week 10 money (${day}) is taught from its curated lesson`); assert.deepEqual(f.skills8, ['F8.1']);
+    assert.equal(needsSubstitute(f, index, null).need, false, 'week 10 money needs no substitute');
+  }
+  for (const day of ['2027-03-08', '2027-03-10', '2027-03-12']) {
+    const st = buildPlan(sampleRecord(), cur, day).blocks.find((x) => x.subject === 'studio');
+    assert.ok(st?.curated, `week 10 AI Studio (${day}) is taught from its curated lesson`); assert.deepEqual(st.skills8, ['AI8.1']);
+    assert.equal(needsSubstitute(st, index, null).need, false, 'week 10 AI Studio needs no substitute');
+  }
   // the week-10 math, English, science and world blocks teach the written lessons (no substitute), on every school day
   for (const day of ['2027-03-08', '2027-03-10', '2027-03-12']) {
     const p = buildPlan(sampleRecord(), cur, day);
