@@ -1,0 +1,891 @@
+{
+ "skill": "M8.A3",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Functions and straight-line graphs: slope as a rate of change, and y = mx + c from points, tables and graphs",
+  "fr": "Fonctions et droites : la pente comme taux de variation, et y = mx + c à partir de points, de tableaux et de graphiques",
+  "ht": "Fonksyon ak dwat: pant kòm to chanjman, ak y = mx + c apati pwen, tablo ak grafik",
+  "es": "Funciones y rectas: la pendiente como razón de cambio, e y = mx + c a partir de puntos, tablas y gráficas"
+ },
+ "goals": {
+  "en": [
+   "Say whether a rule, table or set of pairs is a function (one output for each input) and use f(x) notation",
+   "Find the slope of a line from two points, a table or a graph, and explain it as a rate of change with units",
+   "Write y = mx + c from a slope and a point, from two points or from a table, and explain what m and c mean in a real situation",
+   "Compare functions given in different ways (words, table, equation, graph) and describe a graph such as a distance–time graph in words"
+  ],
+  "fr": [
+   "Dire si une règle, un tableau ou un ensemble de couples est une fonction (une seule image pour chaque antécédent) et utiliser la notation f(x)",
+   "Trouver la pente d'une droite à partir de deux points, d'un tableau ou d'un graphique, et l'expliquer comme un taux de variation avec ses unités",
+   "Écrire y = mx + c à partir d'une pente et d'un point, de deux points ou d'un tableau, et expliquer ce que signifient m et c dans une situation réelle",
+   "Comparer des fonctions données de façons différentes (mots, tableau, équation, graphique) et décrire un graphique, comme un graphique distance–temps, avec des mots"
+  ],
+  "ht": [
+   "Di si yon règ, yon tablo oswa yon gwoup pè se yon fonksyon (yon sèl rezilta pou chak antre) epi sèvi ak notasyon f(x)",
+   "Jwenn pant yon dwat apati de pwen, yon tablo oswa yon grafik, epi esplike l kòm yon to chanjman ak inite l",
+   "Ekri y = mx + c apati yon pant ak yon pwen, de pwen oswa yon tablo, epi esplike sa m ak c vle di nan yon sitiyasyon reyèl",
+   "Konpare fonksyon ki bay nan diferan fason (mo, tablo, ekwasyon, grafik) epi dekri yon grafik, tankou yon grafik distans–tan, ak mo"
+  ],
+  "es": [
+   "Decir si una regla, una tabla o un conjunto de pares es una función (una sola salida para cada entrada) y usar la notación f(x)",
+   "Hallar la pendiente de una recta a partir de dos puntos, una tabla o una gráfica, y explicarla como una razón de cambio con unidades",
+   "Escribir y = mx + c a partir de una pendiente y un punto, de dos puntos o de una tabla, y explicar qué significan m y c en una situación real",
+   "Comparar funciones dadas de maneras distintas (palabras, tabla, ecuación, gráfica) y describir con palabras una gráfica, como una gráfica distancia–tiempo"
+  ]
+ },
+ "explain": {
+  "en": [
+   "FUNCTIONS. A function is a rule that gives EXACTLY ONE output for each input. 'Multiply by 3, then subtract 5' is a function: put in 4 and you always get 7. We name it f and write f(x) = 3x − 5; f(4) means 'the output when the input is 4', so f(4) = 3 × 4 − 5 = 7 (f(4) is NOT f times 4). A table is a function if no input appears twice with different outputs: x: 1, 2, 3, 4 → y: 5, 5, 5, 5 IS a function (different inputs may share an output), but x: 1, 2, 2, 3 → y: 4, 5, 6, 7 is NOT (the input 2 gives both 5 and 6). On a graph, a function never has two points straight above each other — if you imagine a vertical line anywhere, it meets the graph at most once. Everyday test: 'each person → their birthday' is a function; 'each birthday → the person' is not, because many people share a birthday. A function is LINEAR when equal steps in x always give equal steps in y: x: 0, 1, 2, 3 → y: 4, 7, 10, 13 goes up by 3 every time. y = x² and y = 12/x (from last week's lesson) are functions, but not linear.",
+   "SLOPE AS A RATE OF CHANGE. The slope (gradient) m of a line tells how much y changes for each 1 that x increases: m = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁). Through (1, 3) and (4, 12): m = (12 − 3) ÷ (4 − 1) = 9 ÷ 3 = 3. Through (2, 1) and (6, −7): m = (−7 − 1) ÷ (6 − 2) = −8 ÷ 4 = −2. Take the two y-values and the two x-values in the SAME order; never divide run by rise. Positive slope: the line rises from left to right; negative: it falls; zero: it is horizontal (y = 5); a vertical line (x = 4) has no slope — and it is not a function. In real life, slope has UNITS and a meaning: dollars per hour, litres per minute, km per hour, °F per °C. A road sign saying 10% means a rise of 10 m for every 100 m across (a slope of 0.1). Why is the slope the same anywhere on a line? The right triangles you can make under the line, with sides 'run' and 'rise', are all SIMILAR (same angles), so rise ÷ run is the same for all of them.",
+   "y = mx + c. Every straight line that is not vertical can be written y = mx + c, where m is the slope and c is the y-intercept — the value of y when x = 0, where the line crosses the y-axis. (In France and Haiti it is often written y = ax + b, and in many Spanish-speaking schools y = mx + b or y = mx + n: same idea.) In a real situation, c is the STARTING amount or fixed part, and m is the RATE. A phone plan of $8 a month plus $0.20 a minute: C = 0.2m + 8, slope $0.20 per minute, intercept $8; 150 minutes cost 0.2 × 150 + 8 = $38. A candle 24 cm tall that burns 1.5 cm an hour: h = 24 − 1.5t, slope −1.5 cm per hour (negative: it gets shorter). A proportional relationship (last week) is the special case c = 0: its line goes through the origin and its slope is the unit rate — so to compare Ana, who earns $45 for 5 hours ($9 an hour), with Ben, whose pay is y = 8.5x, compare the slopes: 9 > 8.5. Lines with the SAME slope are parallel; y = 4x − 1 and y = 4x + 7 never meet.",
+   "FINDING THE EQUATION. From a slope and a point: slope 3 through (2, 7): put the point into y = 3x + c → 7 = 6 + c → c = 1, so y = 3x + 1. From two points: first m, then c. Through (1, 5) and (3, 9): m = 4 ÷ 2 = 2; 5 = 2 × 1 + c → c = 3, so y = 2x + 3. From a table: if the table has x = 0, c is the y there; m is the change in y ÷ the change in x — x: 0, 1, 2, 3 → y: 4, 7, 10, 13 gives c = 4, m = 3, y = 3x + 4 (if the x-steps are 2, divide the y-step by 2). From another form: 2x + y = 6 becomes y = −2x + 6 (subtract 2x from both sides), so m = −2 and c = 6. From a real situation with two facts: water freezes at 0 °C = 32 °F and boils at 100 °C = 212 °F (at sea level); m = (212 − 32) ÷ 100 = 1.8 and c = 32, so F = 1.8C + 32. ALWAYS check with a point you did not use, and type the equation into the built-in grapher to see that the line passes through your points.",
+   "COMPARING AND DESCRIBING FUNCTIONS. Functions can be given in words, a table, an equation or a graph; to compare them, turn each into the same facts: rate of change (slope) and starting value (intercept). A: y = 3x + 2; B: x: 0, 2, 4 → y: 1, 9, 17 (slope 8 ÷ 2 = 4, intercept 1). B grows faster, A starts higher, and they meet where 3x + 2 = 4x + 1, at x = 1. To describe a graph in words, say where it increases, decreases or stays constant, and where it is steeper. On a DISTANCE–TIME graph the slope is the speed: steeper means faster, a horizontal part means stopped, and a part going back down means coming back. A runner who covers 100 m in 12.5 s at a steady speed has slope 100 ÷ 12.5 = 8 m/s. You will not need to sketch: type a table of points, describe the shape in sentences, and use the built-in grapher to check a line. Remember that a straight line is a MODEL: real speeds change, and real costs can have steps and discounts."
+  ],
+  "fr": [
+   "FONCTIONS. Une fonction est une règle qui donne EXACTEMENT UNE image pour chaque antécédent (une sortie pour chaque entrée). « Multiplie par 3, puis soustrais 5 » est une fonction : avec 4, tu obtiens toujours 7. On la nomme f et on écrit f(x) = 3x − 5 ; f(4) veut dire « l'image de 4 », donc f(4) = 3 × 4 − 5 = 7 (f(4) n'est PAS f fois 4). Un tableau est une fonction si aucune entrée n'apparaît deux fois avec des sorties différentes : x : 1, 2, 3, 4 → y : 5, 5, 5, 5 EST une fonction (des entrées différentes peuvent avoir la même sortie), mais x : 1, 2, 2, 3 → y : 4, 5, 6, 7 N'en est PAS une (l'entrée 2 donne à la fois 5 et 6). Sur un graphique, une fonction n'a jamais deux points l'un au-dessus de l'autre — si tu imagines une droite verticale n'importe où, elle rencontre le graphique au plus une fois. Test de tous les jours : « chaque personne → sa date d'anniversaire » est une fonction ; « chaque date d'anniversaire → la personne » ne l'est pas, car beaucoup de gens partagent un anniversaire. Une fonction est LINÉAIRE (affine) quand des pas égaux en x donnent toujours des pas égaux en y : x : 0, 1, 2, 3 → y : 4, 7, 10, 13 augmente de 3 à chaque fois. y = x² et y = 12/x (leçon de la semaine dernière) sont des fonctions, mais pas linéaires.",
+   "LA PENTE COMME TAUX DE VARIATION. La pente (coefficient directeur) m d'une droite dit de combien y change quand x augmente de 1 : m = montée ÷ avancée = (y₂ − y₁) ÷ (x₂ − x₁). Par (1, 3) et (4, 12) : m = (12 − 3) ÷ (4 − 1) = 9 ÷ 3 = 3. Par (2, 1) et (6, −7) : m = (−7 − 1) ÷ (6 − 2) = −8 ÷ 4 = −2. Prends les deux valeurs de y et les deux valeurs de x dans le MÊME ordre ; ne divise jamais l'avancée par la montée. Pente positive : la droite monte de gauche à droite ; négative : elle descend ; nulle : elle est horizontale (y = 5) ; une droite verticale (x = 4) n'a pas de pente — et ce n'est pas une fonction. Dans la vie réelle, la pente a des UNITÉS et un sens : dollars par heure, litres par minute, km par heure, °F par °C. Un panneau routier qui indique 10 % veut dire une montée de 10 m pour 100 m à l'horizontale (une pente de 0,1). Pourquoi la pente est-elle la même partout sur une droite ? Les triangles rectangles que l'on peut faire sous la droite, avec les côtés « avancée » et « montée », sont tous SEMBLABLES (mêmes angles), donc montée ÷ avancée est la même pour tous.",
+   "y = mx + c. Toute droite non verticale peut s'écrire y = mx + c, où m est la pente et c l'ordonnée à l'origine — la valeur de y quand x = 0, là où la droite coupe l'axe des y. (En France et en Haïti, on l'écrit souvent y = ax + b, et dans beaucoup d'écoles hispanophones y = mx + b ou y = mx + n : même idée.) Dans une situation réelle, c est la quantité de DÉPART ou la partie fixe, et m est le TAUX. Un forfait de téléphone à 8 $ par mois plus 0,20 $ la minute : C = 0,2m + 8, pente 0,20 $ par minute, ordonnée à l'origine 8 $ ; 150 minutes coûtent 0,2 × 150 + 8 = 38 $. Une bougie de 24 cm qui brûle de 1,5 cm par heure : h = 24 − 1,5t, pente −1,5 cm par heure (négative : elle raccourcit). Une relation proportionnelle (semaine dernière) est le cas particulier c = 0 : sa droite passe par l'origine et sa pente est le taux unitaire — pour comparer Ana, qui gagne 45 $ en 5 heures (9 $ de l'heure), et Ben, dont la paie est y = 8,5x, compare les pentes : 9 > 8,5. Des droites de MÊME pente sont parallèles ; y = 4x − 1 et y = 4x + 7 ne se rencontrent jamais.",
+   "TROUVER L'ÉQUATION. À partir d'une pente et d'un point : pente 3 par (2, 7) : mets le point dans y = 3x + c → 7 = 6 + c → c = 1, donc y = 3x + 1. À partir de deux points : d'abord m, puis c. Par (1, 5) et (3, 9) : m = 4 ÷ 2 = 2 ; 5 = 2 × 1 + c → c = 3, donc y = 2x + 3. À partir d'un tableau : si le tableau contient x = 0, c est le y à cet endroit ; m est la variation de y ÷ la variation de x — x : 0, 1, 2, 3 → y : 4, 7, 10, 13 donne c = 4, m = 3, y = 3x + 4 (si les pas en x valent 2, divise le pas en y par 2). À partir d'une autre forme : 2x + y = 6 devient y = −2x + 6 (soustrais 2x des deux côtés), donc m = −2 et c = 6. À partir d'une situation réelle avec deux faits : l'eau gèle à 0 °C = 32 °F et bout à 100 °C = 212 °F (au niveau de la mer) ; m = (212 − 32) ÷ 100 = 1,8 et c = 32, donc F = 1,8C + 32. Vérifie TOUJOURS avec un point que tu n'as pas utilisé, et tape l'équation dans le traceur intégré pour voir que la droite passe par tes points.",
+   "COMPARER ET DÉCRIRE DES FONCTIONS. Les fonctions peuvent être données par des mots, un tableau, une équation ou un graphique ; pour les comparer, transforme chacune en mêmes informations : taux de variation (pente) et valeur de départ (ordonnée à l'origine). A : y = 3x + 2 ; B : x : 0, 2, 4 → y : 1, 9, 17 (pente 8 ÷ 2 = 4, ordonnée à l'origine 1). B augmente plus vite, A part plus haut, et elles se rencontrent quand 3x + 2 = 4x + 1, en x = 1. Pour décrire un graphique avec des mots, dis où il augmente, diminue ou reste constant, et où il est plus raide. Sur un graphique DISTANCE–TEMPS, la pente est la vitesse : plus raide veut dire plus vite, une partie horizontale veut dire arrêté, et une partie qui redescend veut dire qu'on revient. Un coureur qui parcourt 100 m en 12,5 s à vitesse constante a une pente de 100 ÷ 12,5 = 8 m/s. Tu n'auras pas à faire de croquis : tape un tableau de points, décris la forme en phrases, et utilise le traceur intégré pour vérifier une droite. N'oublie pas qu'une droite est un MODÈLE : les vraies vitesses changent, et les vrais prix peuvent avoir des paliers et des remises."
+  ],
+  "ht": [
+   "FONKSYON. Yon fonksyon se yon règ ki bay EGZAKTEMAN YON rezilta pou chak antre. « Miltipliye pa 3, apre retire 5 » se yon fonksyon: mete 4 e w ap toujou jwenn 7. Nou ba l non f e nou ekri f(x) = 3x − 5; f(4) vle di « rezilta a lè antre a se 4 », kidonk f(4) = 3 × 4 − 5 = 7 (f(4) PA vle di f fwa 4). Yon tablo se yon fonksyon si pa gen okenn antre ki parèt de fwa ak rezilta diferan: x: 1, 2, 3, 4 → y: 5, 5, 5, 5 SE yon fonksyon (antre diferan ka gen menm rezilta), men x: 1, 2, 2, 3 → y: 4, 5, 6, 7 PA yon fonksyon (antre 2 bay ni 5 ni 6). Sou yon grafik, yon fonksyon pa janm gen de pwen youn anlè lòt — si w imajine yon dwat vètikal nenpòt kote, li rankontre grafik la yon fwa pou pi plis. Tès chak jou: « chak moun → dat fèt li » se yon fonksyon; « chak dat fèt → moun nan » pa yon fonksyon, paske anpil moun gen menm dat fèt. Yon fonksyon LINEYÈ lè etap egal nan x toujou bay etap egal nan y: x: 0, 1, 2, 3 → y: 4, 7, 10, 13 monte 3 chak fwa. y = x² ak y = 12/x (leson semèn pase a) se fonksyon, men yo pa lineyè.",
+   "PANT KÒM TO CHANJMAN. Pant m yon dwat di konbyen y chanje pou chak 1 x ogmante: m = monte ÷ avanse = (y₂ − y₁) ÷ (x₂ − x₁). Nan (1, 3) ak (4, 12): m = (12 − 3) ÷ (4 − 1) = 9 ÷ 3 = 3. Nan (2, 1) ak (6, −7): m = (−7 − 1) ÷ (6 − 2) = −8 ÷ 4 = −2. Pran de valè y yo ak de valè x yo nan MENM lòd la; pa janm divize avanse pa monte. Pant pozitif: dwat la monte de goch a dwat; negatif: li desann; zewo: li orizontal (y = 5); yon dwat vètikal (x = 4) pa gen pant — e li pa yon fonksyon. Nan lavi reyèl, pant gen INITE ak yon sans: dola pa èdtan, lit pa minit, km pa èdtan, °F pa °C. Yon pano wout ki di 10% vle di yon monte 10 m pou chak 100 m orizontal (yon pant 0,1). Poukisa pant lan menm nenpòt kote sou yon dwat? Triyang rektang ou ka fè anba dwat la, ak kote « avanse » ak « monte », yo tout SANBLAB (menm ang), kidonk monte ÷ avanse menm pou yo tout.",
+   "y = mx + c. Tout dwat ki pa vètikal ka ekri y = mx + c, kote m se pant lan e c se òdone nan orijin nan — valè y lè x = 0, kote dwat la koupe aks y a. (An Frans ak Ayiti, yo souvan ekri l y = ax + b, e nan anpil lekòl ki pale panyòl y = mx + b oswa y = mx + n: menm lide a.) Nan yon sitiyasyon reyèl, c se kantite KÒMANSMAN an oswa pati fiks la, e m se TO a. Yon plan telefòn 8 $ pa mwa plis 0,20 $ pa minit: C = 0,2m + 8, pant 0,20 $ pa minit, òdone nan orijin 8 $; 150 minit koute 0,2 × 150 + 8 = 38 $. Yon bouji 24 cm ki boule 1,5 cm pa èdtan: h = 24 − 1,5t, pant −1,5 cm pa èdtan (negatif: li vin pi kout). Yon relasyon pwopòsyonèl (semèn pase) se ka espesyal c = 0: dwat li pase nan orijin nan e pant li se to pa inite a — kidonk pou konpare Ana, ki touche 45 $ pou 5 èdtan (9 $ pa èdtan), ak Ben, ki gen salè y = 8,5x, konpare pant yo: 9 > 8,5. Dwat ki gen MENM pant paralèl; y = 4x − 1 ak y = 4x + 7 pa janm rankontre.",
+   "JWENN EKWASYON AN. Apati yon pant ak yon pwen: pant 3 nan (2, 7): mete pwen an nan y = 3x + c → 7 = 6 + c → c = 1, kidonk y = 3x + 1. Apati de pwen: m an premye, apre c. Nan (1, 5) ak (3, 9): m = 4 ÷ 2 = 2; 5 = 2 × 1 + c → c = 3, kidonk y = 2x + 3. Apati yon tablo: si tablo a gen x = 0, c se y ki la a; m se chanjman y ÷ chanjman x — x: 0, 1, 2, 3 → y: 4, 7, 10, 13 bay c = 4, m = 3, y = 3x + 4 (si etap x yo vo 2, divize etap y a pa 2). Apati yon lòt fòm: 2x + y = 6 tounen y = −2x + 6 (retire 2x sou de bò yo), kidonk m = −2 e c = 6. Apati yon sitiyasyon reyèl ak de fè: dlo glase a 0 °C = 32 °F e li bouyi a 100 °C = 212 °F (o nivo lanmè); m = (212 − 32) ÷ 100 = 1,8 e c = 32, kidonk F = 1,8C + 32. TOUJOU verifye ak yon pwen ou pa t sèvi, epi tape ekwasyon an nan grafè entegre a pou w wè dwat la pase nan pwen ou yo.",
+   "KONPARE AK DEKRI FONKSYON. Yo ka bay fonksyon ak mo, yon tablo, yon ekwasyon oswa yon grafik; pou konpare yo, chanje chak an menm enfòmasyon yo: to chanjman (pant) ak valè kòmansman (òdone nan orijin). A: y = 3x + 2; B: x: 0, 2, 4 → y: 1, 9, 17 (pant 8 ÷ 2 = 4, òdone nan orijin 1). B ogmante pi vit, A kòmanse pi wo, e yo rankontre kote 3x + 2 = 4x + 1, nan x = 1. Pou dekri yon grafik ak mo, di ki kote li monte, desann oswa rete konstan, e ki kote li pi rèd. Sou yon grafik DISTANS–TAN, pant lan se vitès la: pi rèd vle di pi vit, yon pati orizontal vle di kanpe, e yon pati ki desann vle di ap tounen. Yon kourè ki fè 100 m nan 12,5 s ak yon vitès ki pa chanje gen pant 100 ÷ 12,5 = 8 m/s. Ou p ap bezwen fè kwoki: tape yon tablo pwen, dekri fòm nan an fraz, epi sèvi ak grafè entegre a pou verifye yon dwat. Sonje yon dwat se yon MODÈL: vrè vitès chanje, e vrè pri ka gen etap ak rabè."
+  ],
+  "es": [
+   "FUNCIONES. Una función es una regla que da EXACTAMENTE UNA salida para cada entrada. «Multiplica por 3 y luego resta 5» es una función: con 4 obtienes siempre 7. La llamamos f y escribimos f(x) = 3x − 5; f(4) significa «la salida cuando la entrada es 4», así que f(4) = 3 × 4 − 5 = 7 (f(4) NO es f por 4). Una tabla es una función si ninguna entrada aparece dos veces con salidas distintas: x: 1, 2, 3, 4 → y: 5, 5, 5, 5 SÍ es una función (entradas distintas pueden compartir salida), pero x: 1, 2, 2, 3 → y: 4, 5, 6, 7 NO lo es (la entrada 2 da 5 y también 6). En una gráfica, una función nunca tiene dos puntos uno encima del otro — si imaginas una recta vertical en cualquier lugar, corta la gráfica como mucho una vez. Prueba de todos los días: «cada persona → su cumpleaños» es una función; «cada cumpleaños → la persona» no lo es, porque muchas personas comparten cumpleaños. Una función es LINEAL cuando pasos iguales en x dan siempre pasos iguales en y: x: 0, 1, 2, 3 → y: 4, 7, 10, 13 sube 3 cada vez. y = x² e y = 12/x (de la lección de la semana pasada) son funciones, pero no lineales.",
+   "LA PENDIENTE COMO RAZÓN DE CAMBIO. La pendiente m de una recta dice cuánto cambia y por cada 1 que aumenta x: m = subida ÷ avance = (y₂ − y₁) ÷ (x₂ − x₁). Por (1, 3) y (4, 12): m = (12 − 3) ÷ (4 − 1) = 9 ÷ 3 = 3. Por (2, 1) y (6, −7): m = (−7 − 1) ÷ (6 − 2) = −8 ÷ 4 = −2. Toma los dos valores de y y los dos de x en el MISMO orden; nunca dividas el avance entre la subida. Pendiente positiva: la recta sube de izquierda a derecha; negativa: baja; cero: es horizontal (y = 5); una recta vertical (x = 4) no tiene pendiente — y no es una función. En la vida real, la pendiente tiene UNIDADES y un significado: dólares por hora, litros por minuto, km por hora, °F por °C. Una señal de carretera que dice 10 % significa una subida de 10 m por cada 100 m en horizontal (una pendiente de 0.1). ¿Por qué la pendiente es la misma en cualquier parte de una recta? Los triángulos rectángulos que se pueden formar bajo la recta, con lados «avance» y «subida», son todos SEMEJANTES (mismos ángulos), así que subida ÷ avance es la misma en todos.",
+   "y = mx + c. Toda recta que no sea vertical se puede escribir y = mx + c, donde m es la pendiente y c es la ordenada al origen — el valor de y cuando x = 0, donde la recta corta el eje y. (En Francia y en Haití se suele escribir y = ax + b, y en muchas escuelas hispanohablantes y = mx + b o y = mx + n: la misma idea.) En una situación real, c es la cantidad INICIAL o la parte fija, y m es la RAZÓN de cambio. Un plan de teléfono de $8 al mes más $0.20 por minuto: C = 0.2m + 8, pendiente $0.20 por minuto, ordenada al origen $8; 150 minutos cuestan 0.2 × 150 + 8 = $38. Una vela de 24 cm que se consume 1.5 cm por hora: h = 24 − 1.5t, pendiente −1.5 cm por hora (negativa: se acorta). Una relación proporcional (la semana pasada) es el caso especial c = 0: su recta pasa por el origen y su pendiente es la razón unitaria — así que para comparar a Ana, que gana $45 en 5 horas ($9 la hora), con Ben, cuyo pago es y = 8.5x, compara las pendientes: 9 > 8.5. Las rectas con la MISMA pendiente son paralelas; y = 4x − 1 e y = 4x + 7 nunca se cortan.",
+   "HALLAR LA ECUACIÓN. A partir de una pendiente y un punto: pendiente 3 por (2, 7): pon el punto en y = 3x + c → 7 = 6 + c → c = 1, así que y = 3x + 1. A partir de dos puntos: primero m, luego c. Por (1, 5) y (3, 9): m = 4 ÷ 2 = 2; 5 = 2 × 1 + c → c = 3, así que y = 2x + 3. A partir de una tabla: si la tabla tiene x = 0, c es el valor de y ahí; m es el cambio de y ÷ el cambio de x — x: 0, 1, 2, 3 → y: 4, 7, 10, 13 da c = 4, m = 3, y = 3x + 4 (si los pasos de x son de 2, divide el paso de y entre 2). A partir de otra forma: 2x + y = 6 se convierte en y = −2x + 6 (resta 2x en los dos lados), así que m = −2 y c = 6. A partir de una situación real con dos datos: el agua se congela a 0 °C = 32 °F y hierve a 100 °C = 212 °F (al nivel del mar); m = (212 − 32) ÷ 100 = 1.8 y c = 32, así que F = 1.8C + 32. Comprueba SIEMPRE con un punto que no hayas usado, y escribe la ecuación en el graficador integrado para ver que la recta pasa por tus puntos.",
+   "COMPARAR Y DESCRIBIR FUNCIONES. Las funciones pueden darse con palabras, una tabla, una ecuación o una gráfica; para compararlas, convierte cada una en los mismos datos: razón de cambio (pendiente) y valor inicial (ordenada al origen). A: y = 3x + 2; B: x: 0, 2, 4 → y: 1, 9, 17 (pendiente 8 ÷ 2 = 4, ordenada al origen 1). B crece más rápido, A empieza más arriba, y se cortan donde 3x + 2 = 4x + 1, en x = 1. Para describir una gráfica con palabras, di dónde crece, decrece o se mantiene constante, y dónde es más empinada. En una gráfica DISTANCIA–TIEMPO la pendiente es la velocidad: más empinada significa más rápido, una parte horizontal significa parado, y una parte que vuelve a bajar significa que se regresa. Un corredor que recorre 100 m en 12.5 s a velocidad constante tiene una pendiente de 100 ÷ 12.5 = 8 m/s. No tendrás que hacer bosquejos: escribe una tabla de puntos, describe la forma con oraciones y usa el graficador integrado para comprobar una recta. Recuerda que una recta es un MODELO: las velocidades reales cambian, y los precios reales pueden tener escalones y descuentos."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Find the equation of the line through (−1, 4) and (3, −4), and check it.",
+    "fr": "Trouve l'équation de la droite qui passe par (−1, 4) et (3, −4), et vérifie-la.",
+    "ht": "Jwenn ekwasyon dwat ki pase nan (−1, 4) ak (3, −4), epi verifye l.",
+    "es": "Halla la ecuación de la recta que pasa por (−1, 4) y (3, −4), y compruébala."
+   },
+   "steps": {
+    "en": [
+     "Slope first: m = (−4 − 4) ÷ (3 − (−1)) = −8 ÷ 4 = −2. Negative: the line falls from left to right.",
+     "Put one point into y = −2x + c. With (−1, 4): 4 = −2 × (−1) + c = 2 + c, so c = 2.",
+     "The equation is y = −2x + 2.",
+     "Check with the OTHER point (3, −4): −2 × 3 + 2 = −6 + 2 = −4 ✓. In the built-in grapher, y = −2x + 2 crosses the y-axis at 2 and passes through both points."
+    ],
+    "fr": [
+     "D'abord la pente : m = (−4 − 4) ÷ (3 − (−1)) = −8 ÷ 4 = −2. Négative : la droite descend de gauche à droite.",
+     "Mets un point dans y = −2x + c. Avec (−1, 4) : 4 = −2 × (−1) + c = 2 + c, donc c = 2.",
+     "L'équation est y = −2x + 2.",
+     "Vérifie avec l'AUTRE point (3, −4) : −2 × 3 + 2 = −6 + 2 = −4 ✓. Dans le traceur intégré, y = −2x + 2 coupe l'axe des y en 2 et passe par les deux points."
+    ],
+    "ht": [
+     "Pant an premye: m = (−4 − 4) ÷ (3 − (−1)) = −8 ÷ 4 = −2. Negatif: dwat la desann de goch a dwat.",
+     "Mete yon pwen nan y = −2x + c. Ak (−1, 4): 4 = −2 × (−1) + c = 2 + c, kidonk c = 2.",
+     "Ekwasyon an se y = −2x + 2.",
+     "Verifye ak LÒT pwen an (3, −4): −2 × 3 + 2 = −6 + 2 = −4 ✓. Nan grafè entegre a, y = −2x + 2 koupe aks y a nan 2 e li pase nan de pwen yo."
+    ],
+    "es": [
+     "Primero la pendiente: m = (−4 − 4) ÷ (3 − (−1)) = −8 ÷ 4 = −2. Negativa: la recta baja de izquierda a derecha.",
+     "Pon un punto en y = −2x + c. Con (−1, 4): 4 = −2 × (−1) + c = 2 + c, así que c = 2.",
+     "La ecuación es y = −2x + 2.",
+     "Comprueba con el OTRO punto (3, −4): −2 × 3 + 2 = −6 + 2 = −4 ✓. En el graficador integrado, y = −2x + 2 corta el eje y en 2 y pasa por los dos puntos."
+    ]
+   },
+   "answer": {
+    "en": "y = −2x + 2",
+    "fr": "y = −2x + 2",
+    "ht": "y = −2x + 2",
+    "es": "y = −2x + 2"
+   }
+  },
+  {
+   "q": {
+    "en": "A plumber charges a call-out fee plus a fixed amount per hour. A 2-hour job costs $110 and a 5-hour job costs $230. Find the equation for the cost C of an h-hour job, say what m and c mean, and find the cost of a 3.5-hour job.",
+    "fr": "Un plombier fait payer un déplacement plus un montant fixe par heure. Un travail de 2 heures coûte 110 $ et un travail de 5 heures coûte 230 $. Trouve l'équation du coût C d'un travail de h heures, dis ce que signifient m et c, et trouve le coût d'un travail de 3,5 heures.",
+    "ht": "Yon plonbye fè peye yon frè deplasman plis yon kantite fiks pa èdtan. Yon travay 2 èdtan koute 110 $ e yon travay 5 èdtan koute 230 $. Jwenn ekwasyon pri C yon travay h èdtan, di sa m ak c vle di, epi jwenn pri yon travay 3,5 èdtan.",
+    "es": "Un plomero cobra una tarifa por venir más una cantidad fija por hora. Un trabajo de 2 horas cuesta $110 y uno de 5 horas cuesta $230. Halla la ecuación del costo C de un trabajo de h horas, di qué significan m y c, y halla el costo de un trabajo de 3.5 horas."
+   },
+   "steps": {
+    "en": [
+     "The two facts are two points (h, C): (2, 110) and (5, 230).",
+     "Slope: m = (230 − 110) ÷ (5 − 2) = 120 ÷ 3 = 40 dollars per hour — the hourly rate.",
+     "Intercept: 110 = 40 × 2 + c = 80 + c, so c = 30 dollars — the call-out fee (the cost before any work, h = 0). So C = 40h + 30.",
+     "Check with (5, 230): 40 × 5 + 30 = 230 ✓. A 3.5-hour job: 40 × 3.5 + 30 = 140 + 30 = $170."
+    ],
+    "fr": [
+     "Les deux informations sont deux points (h, C) : (2, 110) et (5, 230).",
+     "Pente : m = (230 − 110) ÷ (5 − 2) = 120 ÷ 3 = 40 dollars par heure — le tarif horaire.",
+     "Ordonnée à l'origine : 110 = 40 × 2 + c = 80 + c, donc c = 30 dollars — les frais de déplacement (le coût avant tout travail, h = 0). Donc C = 40h + 30.",
+     "Vérifie avec (5, 230) : 40 × 5 + 30 = 230 ✓. Un travail de 3,5 heures : 40 × 3,5 + 30 = 140 + 30 = 170 $."
+    ],
+    "ht": [
+     "De enfòmasyon yo se de pwen (h, C): (2, 110) ak (5, 230).",
+     "Pant: m = (230 − 110) ÷ (5 − 2) = 120 ÷ 3 = 40 dola pa èdtan — pri pa èdtan an.",
+     "Òdone nan orijin: 110 = 40 × 2 + c = 80 + c, kidonk c = 30 dola — frè deplasman an (pri a anvan okenn travay, h = 0). Kidonk C = 40h + 30.",
+     "Verifye ak (5, 230): 40 × 5 + 30 = 230 ✓. Yon travay 3,5 èdtan: 40 × 3,5 + 30 = 140 + 30 = 170 $."
+    ],
+    "es": [
+     "Los dos datos son dos puntos (h, C): (2, 110) y (5, 230).",
+     "Pendiente: m = (230 − 110) ÷ (5 − 2) = 120 ÷ 3 = 40 dólares por hora — la tarifa por hora.",
+     "Ordenada al origen: 110 = 40 × 2 + c = 80 + c, así que c = 30 dólares — la tarifa por venir (el costo antes de trabajar, h = 0). Así, C = 40h + 30.",
+     "Comprueba con (5, 230): 40 × 5 + 30 = 230 ✓. Un trabajo de 3.5 horas: 40 × 3.5 + 30 = 140 + 30 = $170."
+    ]
+   },
+   "answer": {
+    "en": "C = 40h + 30 ($40 an hour, $30 call-out fee); $170",
+    "fr": "C = 40h + 30 (40 $ de l'heure, 30 $ de déplacement) ; 170 $",
+    "ht": "C = 40h + 30 (40 $ pa èdtan, 30 $ frè deplasman); 170 $",
+    "es": "C = 40h + 30 ($40 la hora, $30 por venir); $170"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Functions: one output for each input, and f(x) notation",
+    "fr": "Les fonctions : une seule image pour chaque antécédent, et la notation f(x)",
+    "ht": "Fonksyon: yon sèl rezilta pou chak antre, ak notasyon f(x)",
+    "es": "Las funciones: una sola salida para cada entrada, y la notación f(x)"
+   },
+   "world": {
+    "en": "The word 'function' was used by the German mathematician Gottfried Wilhelm Leibniz in his papers of the 1670s–1690s, and the Swiss mathematician Leonhard Euler introduced the short notation f(x) in 1734. Euler wrote so much — more than 800 books and papers — that the published collection of his works has run to more than 70 volumes. Today every calculator key, spreadsheet formula and computer program is built from functions: an input goes in, exactly one output comes out.",
+    "fr": "Le mot « fonction » a été employé par le mathématicien allemand Gottfried Wilhelm Leibniz dans ses écrits des années 1670 à 1690, et le mathématicien suisse Leonhard Euler a introduit la notation courte f(x) en 1734. Euler a tant écrit — plus de 800 livres et articles — que l'édition de ses œuvres compte plus de 70 volumes. Aujourd'hui, chaque touche de calculatrice, chaque formule de tableur et chaque programme informatique est fait de fonctions : une entrée entre, exactement une sortie sort.",
+    "ht": "Matematisyen alman Gottfried Wilhelm Leibniz te sèvi ak mo « fonksyon » nan ekri li yo ant ane 1670 yo ak 1690 yo, e matematisyen swis Leonhard Euler te kreye notasyon kout f(x) a an 1734. Euler te ekri tèlman — plis pase 800 liv ak atik — ke koleksyon travay li yo gen plis pase 70 volim. Jodi a, chak bouton kalkilatris, chak fòmil fèy kalkil ak chak pwogram òdinatè fèt ak fonksyon: yon antre antre, egzakteman yon rezilta soti.",
+    "es": "La palabra «función» la usó el matemático alemán Gottfried Wilhelm Leibniz en sus escritos de las décadas de 1670 a 1690, y el matemático suizo Leonhard Euler introdujo la notación corta f(x) en 1734. Euler escribió tanto — más de 800 libros y artículos — que la edición de sus obras supera los 70 volúmenes. Hoy cada tecla de calculadora, cada fórmula de hoja de cálculo y cada programa de computadora está hecho de funciones: entra una entrada, sale exactamente una salida."
+   }
+  },
+  {
+   "focus": {
+    "en": "Slope as a rate of change: rise over run, with units",
+    "fr": "La pente comme taux de variation : montée sur avancée, avec des unités",
+    "ht": "Pant kòm to chanjman: monte sou avanse, ak inite",
+    "es": "La pendiente como razón de cambio: subida sobre avance, con unidades"
+   },
+   "world": {
+    "en": "Slope decides who can go where. The accessibility standards under the Americans with Disabilities Act of 1990 set the steepest ramp for a wheelchair user at 1 : 12 — a rise of 1 cm for every 12 cm along, a slope of about 0.083. Road signs in many countries show a hill as a percentage: 10% means 10 m up for every 100 m across. On the steep mountain roads above Port-au-Prince, towards Kenscoff, some stretches are far steeper than most highways allow, which is why trucks climb them so slowly.",
+    "fr": "La pente décide qui peut aller où. Les normes d'accessibilité de la loi américaine sur les personnes handicapées (Americans with Disabilities Act, 1990) fixent la rampe la plus raide pour un fauteuil roulant à 1 : 12 — une montée de 1 cm pour 12 cm d'avancée, une pente d'environ 0,083. Dans beaucoup de pays, les panneaux routiers indiquent une côte en pourcentage : 10 % veut dire 10 m de montée pour 100 m à l'horizontale. Sur les routes de montagne au-dessus de Port-au-Prince, vers Kenscoff, certains passages sont bien plus raides que ce que permettent la plupart des grandes routes, c'est pourquoi les camions y montent si lentement.",
+    "ht": "Pant deside ki moun ki ka ale ki kote. Nòm aksesiblite lalwa ameriken sou moun ki gen andikap (Americans with Disabilities Act, 1990) fikse ranp ki pi rèd pou yon chèz woulant a 1 : 12 — yon monte 1 cm pou chak 12 cm avanse, yon pant anviwon 0,083. Nan anpil peyi, pano wout yo montre yon mòn an pousantaj: 10% vle di 10 m monte pou chak 100 m orizontal. Sou wout mòn ki anwo Pòtoprens yo, nan direksyon Kenskòf, gen kèk pasaj ki pi rèd pase sa pifò gran wout pèmèt, se sa k fè kamyon yo monte yo tou dousman konsa.",
+    "es": "La pendiente decide quién puede ir adónde. Las normas de accesibilidad de la ley estadounidense para personas con discapacidad (Americans with Disabilities Act, 1990) fijan la rampa más empinada para una silla de ruedas en 1 : 12 — una subida de 1 cm por cada 12 cm de avance, una pendiente de unos 0.083. En muchos países, las señales de carretera indican una cuesta en porcentaje: 10 % significa 10 m de subida por cada 100 m en horizontal. En las carreteras de montaña sobre Puerto Príncipe, hacia Kenscoff, algunos tramos son mucho más empinados de lo que permiten la mayoría de las carreteras, por eso los camiones suben tan despacio."
+   }
+  },
+  {
+   "focus": {
+    "en": "y = mx + c: slope, intercept and what they mean",
+    "fr": "y = mx + c : pente, ordonnée à l'origine et ce qu'elles signifient",
+    "ht": "y = mx + c: pant, òdone nan orijin ak sa yo vle di",
+    "es": "y = mx + c: pendiente, ordenada al origen y lo que significan"
+   },
+   "world": {
+    "en": "In 1891 the German inventor Wilhelm Bruhn built the taximeter, a meter that adds a charge for every distance travelled — the word 'taxi' comes from it. A metered fare is a straight-line function: a fixed starting charge (the intercept c) plus a price per kilometre (the slope m). Phone plans, electricity bills with a fixed monthly charge, and the cost of renting a car per day all follow the same y = mx + c.",
+    "fr": "En 1891, l'inventeur allemand Wilhelm Bruhn a construit le taximètre, un compteur qui ajoute un montant pour chaque distance parcourue — le mot « taxi » vient de là. Un prix au compteur est une fonction affine : une prise en charge fixe (l'ordonnée à l'origine c) plus un prix par kilomètre (la pente m). Les forfaits de téléphone, les factures d'électricité avec un abonnement mensuel fixe et la location d'une voiture à la journée suivent le même y = mx + c.",
+    "ht": "An 1891, envantè alman Wilhelm Bruhn te fabrike taksimèt la, yon kontè ki ajoute yon kòb pou chak distans yo fè — mo « taksi » a soti la. Yon pri kontè se yon fonksyon dwat: yon frè fiks pou kòmanse (òdone nan orijin c) plis yon pri pa kilomèt (pant m). Plan telefòn, bòdwo kouran ak yon frè fiks chak mwa ak lokasyon yon machin pa jou, yo tout swiv menm y = mx + c la.",
+    "es": "En 1891, el inventor alemán Wilhelm Bruhn construyó el taxímetro, un contador que suma un cobro por cada distancia recorrida — de ahí viene la palabra «taxi». Una tarifa con taxímetro es una función lineal: un cobro fijo inicial (la ordenada al origen c) más un precio por kilómetro (la pendiente m). Los planes de teléfono, las facturas de luz con un cargo fijo mensual y el alquiler de un carro por día siguen la misma y = mx + c."
+   }
+  },
+  {
+   "focus": {
+    "en": "Finding the equation from a point and a slope, two points or a table",
+    "fr": "Trouver l'équation à partir d'un point et d'une pente, de deux points ou d'un tableau",
+    "ht": "Jwenn ekwasyon an apati yon pwen ak yon pant, de pwen oswa yon tablo",
+    "es": "Hallar la ecuación a partir de un punto y una pendiente, dos puntos o una tabla"
+   },
+   "world": {
+    "en": "Two fixed points are enough to make a straight-line scale. Today, at sea level, water freezes at 0 °C = 32 °F and boils at 100 °C = 212 °F, so the line through (0, 32) and (100, 212) gives F = 1.8C + 32. Daniel Gabriel Fahrenheit made his scale in 1724 and Anders Celsius his in 1742 (you met both in earlier lessons). Haiti and most countries use °C; the United States uses °F — so a Haitian family in Miami reading a weather forecast of 86 °F is using this line to know it is 30 °C.",
+    "fr": "Deux points fixes suffisent pour faire une échelle en ligne droite. Aujourd'hui, au niveau de la mer, l'eau gèle à 0 °C = 32 °F et bout à 100 °C = 212 °F, donc la droite qui passe par (0, 32) et (100, 212) donne F = 1,8C + 32. Daniel Gabriel Fahrenheit a créé son échelle en 1724 et Anders Celsius la sienne en 1742 (tu les as rencontrés dans des leçons précédentes). Haïti et la plupart des pays utilisent les °C ; les États-Unis utilisent les °F — une famille haïtienne de Miami qui lit une météo de 86 °F se sert de cette droite pour savoir qu'il fait 30 °C.",
+    "ht": "De pwen fiks ase pou fè yon echèl an liy dwat. Jodi a, o nivo lanmè, dlo glase a 0 °C = 32 °F e li bouyi a 100 °C = 212 °F, kidonk dwat ki pase nan (0, 32) ak (100, 212) bay F = 1,8C + 32. Daniel Gabriel Fahrenheit te fè echèl pa l la an 1724 e Anders Celsius pa l la an 1742 (ou te rankontre yo nan leson anvan yo). Ayiti ak pifò peyi sèvi ak °C; Etazini sèvi ak °F — yon fanmi ayisyen Miyami k ap li yon meteyo 86 °F ap sèvi ak dwat sa a pou konnen li fè 30 °C.",
+    "es": "Dos puntos fijos bastan para hacer una escala en línea recta. Hoy, al nivel del mar, el agua se congela a 0 °C = 32 °F y hierve a 100 °C = 212 °F, así que la recta que pasa por (0, 32) y (100, 212) da F = 1.8C + 32. Daniel Gabriel Fahrenheit creó su escala en 1724 y Anders Celsius la suya en 1742 (los conociste en lecciones anteriores). Haití y la mayoría de los países usan °C; Estados Unidos usa °F — una familia haitiana en Miami que lee un pronóstico de 86 °F usa esta recta para saber que hace 30 °C."
+   }
+  },
+  {
+   "focus": {
+    "en": "Comparing functions and describing graphs: distance–time",
+    "fr": "Comparer des fonctions et décrire des graphiques : distance–temps",
+    "ht": "Konpare fonksyon ak dekri grafik: distans–tan",
+    "es": "Comparar funciones y describir gráficas: distancia–tiempo"
+   },
+   "world": {
+    "en": "On 16 August 2009 in Berlin, the Jamaican sprinter Usain Bolt ran 100 m in 9.58 seconds, still the world record. His average speed was 100 ÷ 9.58 ≈ 10.4 m/s, but his distance–time graph is not one straight line: it starts gently (he is speeding up from the blocks) and gets steeper, so his top speed in the middle of the race was higher than his average. Coaches compare runners exactly this way — by the slope of each part of the race.",
+    "fr": "Le 16 août 2009 à Berlin, le sprinteur jamaïcain Usain Bolt a couru le 100 m en 9,58 secondes, toujours le record du monde. Sa vitesse moyenne était de 100 ÷ 9,58 ≈ 10,4 m/s, mais son graphique distance–temps n'est pas une seule droite : il commence doucement (il accélère depuis les starting-blocks) puis devient plus raide, donc sa vitesse maximale au milieu de la course était plus grande que sa moyenne. Les entraîneurs comparent les coureurs exactement ainsi — par la pente de chaque partie de la course.",
+    "ht": "16 out 2009 nan Bèlen, kourè jamayiken Usain Bolt te kouri 100 m nan 9,58 segonn, se toujou rekò mondyal la. Vitès mwayèn li te 100 ÷ 9,58 ≈ 10,4 m/s, men grafik distans–tan li pa yon sèl dwat: li kòmanse dousman (l ap pran vitès depi nan blòk depa yo) epi li vin pi rèd, kidonk vitès maksimòm li nan mitan kous la te pi wo pase mwayèn li. Antrenè yo konpare kourè yo egzakteman konsa — ak pant chak pati nan kous la.",
+    "es": "El 16 de agosto de 2009 en Berlín, el velocista jamaicano Usain Bolt corrió los 100 m en 9.58 segundos, todavía el récord mundial. Su velocidad media fue de 100 ÷ 9.58 ≈ 10.4 m/s, pero su gráfica distancia–tiempo no es una sola recta: empieza suave (está acelerando desde los tacos de salida) y se vuelve más empinada, así que su velocidad máxima en mitad de la carrera fue mayor que su media. Los entrenadores comparan a los corredores exactamente así — por la pendiente de cada parte de la carrera."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the slope of the line through (1, 3) and (4, 12).",
+    "fr": "Trouve la pente de la droite qui passe par (1, 3) et (4, 12).",
+    "ht": "Jwenn pant dwat ki pase nan (1, 3) ak (4, 12).",
+    "es": "Halla la pendiente de la recta que pasa por (1, 3) y (4, 12)."
+   },
+   "a": "3",
+   "calc": "(12-3)/(4-1)",
+   "why": {
+    "en": "m = (12 − 3) ÷ (4 − 1) = 9 ÷ 3 = 3.",
+    "fr": "m = (12 − 3) ÷ (4 − 1) = 9 ÷ 3 = 3.",
+    "ht": "m = (12 − 3) ÷ (4 − 1) = 9 ÷ 3 = 3.",
+    "es": "m = (12 − 3) ÷ (4 − 1) = 9 ÷ 3 = 3."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which table is NOT a function?",
+    "fr": "Quel tableau N'EST PAS une fonction ?",
+    "ht": "Ki tablo ki PA yon fonksyon?",
+    "es": "¿Qué tabla NO es una función?"
+   },
+   "o": {
+    "en": [
+     "x: 1, 2, 2, 3 → y: 4, 5, 6, 7",
+     "x: 1, 2, 3, 4 → y: 5, 5, 5, 5",
+     "x: 1, 2, 3, 4 → y: 2, 4, 6, 8",
+     "x: −1, 0, 1, 2 → y: 1, 0, 1, 4"
+    ],
+    "fr": [
+     "x : 1, 2, 2, 3 → y : 4, 5, 6, 7",
+     "x : 1, 2, 3, 4 → y : 5, 5, 5, 5",
+     "x : 1, 2, 3, 4 → y : 2, 4, 6, 8",
+     "x : −1, 0, 1, 2 → y : 1, 0, 1, 4"
+    ],
+    "ht": [
+     "x: 1, 2, 2, 3 → y: 4, 5, 6, 7",
+     "x: 1, 2, 3, 4 → y: 5, 5, 5, 5",
+     "x: 1, 2, 3, 4 → y: 2, 4, 6, 8",
+     "x: −1, 0, 1, 2 → y: 1, 0, 1, 4"
+    ],
+    "es": [
+     "x: 1, 2, 2, 3 → y: 4, 5, 6, 7",
+     "x: 1, 2, 3, 4 → y: 5, 5, 5, 5",
+     "x: 1, 2, 3, 4 → y: 2, 4, 6, 8",
+     "x: −1, 0, 1, 2 → y: 1, 0, 1, 4"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The input 2 gives two different outputs (5 and 6). The others are functions: different inputs may share an output (5, 5, 5, 5 or the 1 in y = x²).",
+    "fr": "L'entrée 2 donne deux sorties différentes (5 et 6). Les autres sont des fonctions : des entrées différentes peuvent avoir la même sortie (5, 5, 5, 5 ou le 1 dans y = x²).",
+    "ht": "Antre 2 bay de rezilta diferan (5 ak 6). Lòt yo se fonksyon: antre diferan ka gen menm rezilta (5, 5, 5, 5 oswa 1 a nan y = x²).",
+    "es": "La entrada 2 da dos salidas distintas (5 y 6). Las otras son funciones: entradas distintas pueden compartir salida (5, 5, 5, 5 o el 1 en y = x²)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 3x − 5. What is f(4)?",
+    "fr": "f(x) = 3x − 5. Combien vaut f(4) ?",
+    "ht": "f(x) = 3x − 5. Konbyen f(4) vo?",
+    "es": "f(x) = 3x − 5. ¿Cuánto vale f(4)?"
+   },
+   "a": "7",
+   "calc": "3*4-5",
+   "why": {
+    "en": "Put 4 in place of x: 3 × 4 − 5 = 12 − 5 = 7.",
+    "fr": "Remplace x par 4 : 3 × 4 − 5 = 12 − 5 = 7.",
+    "ht": "Mete 4 nan plas x: 3 × 4 − 5 = 12 − 5 = 7.",
+    "es": "Pon 4 en lugar de x: 3 × 4 − 5 = 12 − 5 = 7."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the y-intercept of the line y = 2x + 7?",
+    "fr": "Quelle est l'ordonnée à l'origine de la droite y = 2x + 7 ?",
+    "ht": "Ki òdone nan orijin dwat y = 2x + 7 la?",
+    "es": "¿Cuál es la ordenada al origen de la recta y = 2x + 7?"
+   },
+   "a": "7",
+   "calc": "2*0+7",
+   "why": {
+    "en": "When x = 0, y = 2 × 0 + 7 = 7: the line crosses the y-axis at 7.",
+    "fr": "Quand x = 0, y = 2 × 0 + 7 = 7 : la droite coupe l'axe des y en 7.",
+    "ht": "Lè x = 0, y = 2 × 0 + 7 = 7: dwat la koupe aks y a nan 7.",
+    "es": "Cuando x = 0, y = 2 × 0 + 7 = 7: la recta corta el eje y en 7."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the slope of the line through (2, 1) and (6, −7).",
+    "fr": "Trouve la pente de la droite qui passe par (2, 1) et (6, −7).",
+    "ht": "Jwenn pant dwat ki pase nan (2, 1) ak (6, −7).",
+    "es": "Halla la pendiente de la recta que pasa por (2, 1) y (6, −7)."
+   },
+   "a": "-2",
+   "calc": "(-7-1)/(6-2)",
+   "why": {
+    "en": "m = (−7 − 1) ÷ (6 − 2) = −8 ÷ 4 = −2. The line falls.",
+    "fr": "m = (−7 − 1) ÷ (6 − 2) = −8 ÷ 4 = −2. La droite descend.",
+    "ht": "m = (−7 − 1) ÷ (6 − 2) = −8 ÷ 4 = −2. Dwat la desann.",
+    "es": "m = (−7 − 1) ÷ (6 − 2) = −8 ÷ 4 = −2. La recta baja."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A line has slope 0. The line is…",
+    "fr": "Une droite a une pente de 0. La droite est…",
+    "ht": "Yon dwat gen pant 0. Dwat la…",
+    "es": "Una recta tiene pendiente 0. La recta es…"
+   },
+   "o": {
+    "en": [
+     "horizontal",
+     "vertical",
+     "rising from left to right",
+     "falling from left to right"
+    ],
+    "fr": [
+     "horizontale",
+     "verticale",
+     "montante de gauche à droite",
+     "descendante de gauche à droite"
+    ],
+    "ht": [
+     "orizontal",
+     "vètikal",
+     "ap monte de goch a dwat",
+     "ap desann de goch a dwat"
+    ],
+    "es": [
+     "horizontal",
+     "vertical",
+     "ascendente de izquierda a derecha",
+     "descendente de izquierda a derecha"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Slope 0 means no rise at all: y stays the same, like y = 5. A vertical line has no slope.",
+    "fr": "Une pente de 0 veut dire aucune montée : y reste le même, comme y = 5. Une droite verticale n'a pas de pente.",
+    "ht": "Pant 0 vle di pa gen monte ditou: y rete menm jan, tankou y = 5. Yon dwat vètikal pa gen pant.",
+    "es": "Pendiente 0 significa ninguna subida: y se queda igual, como y = 5. Una recta vertical no tiene pendiente."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A line has slope 3 and passes through (2, 7). In y = 3x + c, what is c?",
+    "fr": "Une droite a une pente de 3 et passe par (2, 7). Dans y = 3x + c, combien vaut c ?",
+    "ht": "Yon dwat gen pant 3 e li pase nan (2, 7). Nan y = 3x + c, konbyen c vo?",
+    "es": "Una recta tiene pendiente 3 y pasa por (2, 7). En y = 3x + c, ¿cuánto vale c?"
+   },
+   "a": "1",
+   "calc": "7-3*2",
+   "why": {
+    "en": "7 = 3 × 2 + c = 6 + c, so c = 1 and y = 3x + 1.",
+    "fr": "7 = 3 × 2 + c = 6 + c, donc c = 1 et y = 3x + 1.",
+    "ht": "7 = 3 × 2 + c = 6 + c, kidonk c = 1 e y = 3x + 1.",
+    "es": "7 = 3 × 2 + c = 6 + c, así que c = 1 e y = 3x + 1."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A line passes through (1, 5) and (3, 9). Write it as y = mx + c. What is c?",
+    "fr": "Une droite passe par (1, 5) et (3, 9). Écris-la sous la forme y = mx + c. Combien vaut c ?",
+    "ht": "Yon dwat pase nan (1, 5) ak (3, 9). Ekri l sou fòm y = mx + c. Konbyen c vo?",
+    "es": "Una recta pasa por (1, 5) y (3, 9). Escríbela como y = mx + c. ¿Cuánto vale c?"
+   },
+   "a": "3",
+   "calc": "5-(9-5)/(3-1)*1",
+   "why": {
+    "en": "m = (9 − 5) ÷ (3 − 1) = 2; then 5 = 2 × 1 + c, so c = 3: y = 2x + 3. Check (3, 9): 6 + 3 = 9 ✓.",
+    "fr": "m = (9 − 5) ÷ (3 − 1) = 2 ; puis 5 = 2 × 1 + c, donc c = 3 : y = 2x + 3. Vérification (3, 9) : 6 + 3 = 9 ✓.",
+    "ht": "m = (9 − 5) ÷ (3 − 1) = 2; apre 5 = 2 × 1 + c, kidonk c = 3: y = 2x + 3. Verifikasyon (3, 9): 6 + 3 = 9 ✓.",
+    "es": "m = (9 − 5) ÷ (3 − 1) = 2; luego 5 = 2 × 1 + c, así que c = 3: y = 2x + 3. Comprobación (3, 9): 6 + 3 = 9 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The table x: 0, 1, 2, 3 → y: 4, 7, 10, 13 is linear. What is its slope?",
+    "fr": "Le tableau x : 0, 1, 2, 3 → y : 4, 7, 10, 13 est linéaire. Quelle est sa pente ?",
+    "ht": "Tablo x: 0, 1, 2, 3 → y: 4, 7, 10, 13 lineyè. Ki pant li?",
+    "es": "La tabla x: 0, 1, 2, 3 → y: 4, 7, 10, 13 es lineal. ¿Cuál es su pendiente?"
+   },
+   "a": "3",
+   "calc": "(13-4)/(3-0)",
+   "why": {
+    "en": "Each step of 1 in x adds 3 to y, so m = 3 (and c = 4: y = 3x + 4).",
+    "fr": "Chaque pas de 1 en x ajoute 3 à y, donc m = 3 (et c = 4 : y = 3x + 4).",
+    "ht": "Chak etap 1 nan x ajoute 3 nan y, kidonk m = 3 (e c = 4: y = 3x + 4).",
+    "es": "Cada paso de 1 en x suma 3 a y, así que m = 3 (y c = 4: y = 3x + 4)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A phone plan costs $8 a month plus $0.20 per minute. Which equation gives the monthly cost C for m minutes?",
+    "fr": "Un forfait de téléphone coûte 8 $ par mois plus 0,20 $ par minute. Quelle équation donne le coût mensuel C pour m minutes ?",
+    "ht": "Yon plan telefòn koute 8 $ pa mwa plis 0,20 $ pa minit. Ki ekwasyon ki bay pri C chak mwa pou m minit?",
+    "es": "Un plan de teléfono cuesta $8 al mes más $0.20 por minuto. ¿Qué ecuación da el costo mensual C para m minutos?"
+   },
+   "o": {
+    "en": [
+     "C = 0.2m + 8",
+     "C = 8m + 0.2",
+     "C = 8.2m",
+     "C = 0.2(m + 8)"
+    ],
+    "fr": [
+     "C = 0,2m + 8",
+     "C = 8m + 0,2",
+     "C = 8,2m",
+     "C = 0,2(m + 8)"
+    ],
+    "ht": [
+     "C = 0,2m + 8",
+     "C = 8m + 0,2",
+     "C = 8,2m",
+     "C = 0,2(m + 8)"
+    ],
+    "es": [
+     "C = 0.2m + 8",
+     "C = 8m + 0.2",
+     "C = 8.2m",
+     "C = 0.2(m + 8)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The rate per minute (0.2) is the slope and the fixed $8 is the intercept. C = 0.2(m + 8) would make the fixed part only $1.60.",
+    "fr": "Le prix par minute (0,2) est la pente et les 8 $ fixes sont l'ordonnée à l'origine. C = 0,2(m + 8) ne donnerait que 1,60 $ de partie fixe.",
+    "ht": "Pri pa minit lan (0,2) se pant lan e 8 $ fiks yo se òdone nan orijin. C = 0,2(m + 8) ta bay sèlman 1,60 $ kòm pati fiks.",
+    "es": "El precio por minuto (0.2) es la pendiente y los $8 fijos son la ordenada al origen. C = 0.2(m + 8) daría solo $1.60 de parte fija."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Using C = 0.2m + 8, how many dollars does a month with 150 minutes cost?",
+    "fr": "Avec C = 0,2m + 8, combien de dollars coûte un mois avec 150 minutes ?",
+    "ht": "Avèk C = 0,2m + 8, konbyen dola yon mwa ak 150 minit koute?",
+    "es": "Con C = 0.2m + 8, ¿cuántos dólares cuesta un mes con 150 minutos?"
+   },
+   "a": "38",
+   "calc": "0.2*150+8",
+   "why": {
+    "en": "0.2 × 150 + 8 = 30 + 8 = $38.",
+    "fr": "0,2 × 150 + 8 = 30 + 8 = 38 $.",
+    "ht": "0,2 × 150 + 8 = 30 + 8 = 38 $.",
+    "es": "0.2 × 150 + 8 = 30 + 8 = $38."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Rewrite 2x + y = 6 in the form y = mx + c. What is the slope m?",
+    "fr": "Écris 2x + y = 6 sous la forme y = mx + c. Quelle est la pente m ?",
+    "ht": "Ekri 2x + y = 6 sou fòm y = mx + c. Ki pant m nan?",
+    "es": "Escribe 2x + y = 6 en la forma y = mx + c. ¿Cuál es la pendiente m?"
+   },
+   "a": "-2",
+   "calc": "(6-2*1)-(6-2*0)",
+   "why": {
+    "en": "Subtract 2x from both sides: y = −2x + 6, so m = −2 (and c = 6).",
+    "fr": "Soustrais 2x des deux côtés : y = −2x + 6, donc m = −2 (et c = 6).",
+    "ht": "Retire 2x sou de bò yo: y = −2x + 6, kidonk m = −2 (e c = 6).",
+    "es": "Resta 2x en los dos lados: y = −2x + 6, así que m = −2 (y c = 6)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which line is parallel to y = 4x − 1?",
+    "fr": "Quelle droite est parallèle à y = 4x − 1 ?",
+    "ht": "Ki dwat ki paralèl ak y = 4x − 1?",
+    "es": "¿Qué recta es paralela a y = 4x − 1?"
+   },
+   "o": {
+    "en": [
+     "y = 4x + 7",
+     "y = −4x − 1",
+     "y = (1/4)x − 1",
+     "y = x + 4"
+    ],
+    "fr": [
+     "y = 4x + 7",
+     "y = −4x − 1",
+     "y = (1/4)x − 1",
+     "y = x + 4"
+    ],
+    "ht": [
+     "y = 4x + 7",
+     "y = −4x − 1",
+     "y = (1/4)x − 1",
+     "y = x + 4"
+    ],
+    "es": [
+     "y = 4x + 7",
+     "y = −4x − 1",
+     "y = (1/4)x − 1",
+     "y = x + 4"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Parallel lines have the same slope, 4. The intercept may be different.",
+    "fr": "Des droites parallèles ont la même pente, 4. L'ordonnée à l'origine peut être différente.",
+    "ht": "Dwat paralèl gen menm pant, 4. Òdone nan orijin nan ka diferan.",
+    "es": "Las rectas paralelas tienen la misma pendiente, 4. La ordenada al origen puede ser distinta."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A candle is 24 cm tall and burns 1.5 cm per hour, so h = 24 − 1.5t. After how many hours is it 15 cm tall?",
+    "fr": "Une bougie mesure 24 cm et brûle de 1,5 cm par heure, donc h = 24 − 1,5t. Au bout de combien d'heures mesure-t-elle 15 cm ?",
+    "ht": "Yon bouji mezire 24 cm e li boule 1,5 cm pa èdtan, kidonk h = 24 − 1,5t. Apre konbyen èdtan li mezire 15 cm?",
+    "es": "Una vela mide 24 cm y se consume 1.5 cm por hora, así que h = 24 − 1.5t. ¿Después de cuántas horas mide 15 cm?"
+   },
+   "a": "6",
+   "calc": "(24-15)/1.5",
+   "why": {
+    "en": "24 − 1.5t = 15, so 1.5t = 9 and t = 6 hours.",
+    "fr": "24 − 1,5t = 15, donc 1,5t = 9 et t = 6 heures.",
+    "ht": "24 − 1,5t = 15, kidonk 1,5t = 9 e t = 6 èdtan.",
+    "es": "24 − 1.5t = 15, así que 1.5t = 9 y t = 6 horas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A taxi fare is F = 2.5d + 4 dollars for d km. What is the fare for 12 km, in dollars?",
+    "fr": "Le prix d'un taxi est F = 2,5d + 4 dollars pour d km. Quel est le prix pour 12 km, en dollars ?",
+    "ht": "Pri yon taksi se F = 2,5d + 4 dola pou d km. Ki pri pou 12 km, an dola?",
+    "es": "La tarifa de un taxi es F = 2.5d + 4 dólares por d km. ¿Cuál es la tarifa por 12 km, en dólares?"
+   },
+   "a": "34",
+   "calc": "2.5*12+4",
+   "why": {
+    "en": "2.5 × 12 + 4 = 30 + 4 = $34: $4 to start, then $2.50 per km.",
+    "fr": "2,5 × 12 + 4 = 30 + 4 = 34 $ : 4 $ de prise en charge, puis 2,50 $ par km.",
+    "ht": "2,5 × 12 + 4 = 30 + 4 = 34 $: 4 $ pou kòmanse, apre 2,50 $ pa km.",
+    "es": "2.5 × 12 + 4 = 30 + 4 = $34: $4 al empezar y luego $2.50 por km."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "On a distance–time graph, a horizontal part means…",
+    "fr": "Sur un graphique distance–temps, une partie horizontale veut dire…",
+    "ht": "Sou yon grafik distans–tan, yon pati orizontal vle di…",
+    "es": "En una gráfica distancia–tiempo, una parte horizontal significa…"
+   },
+   "o": {
+    "en": [
+     "the person is stopped",
+     "the person moves at a constant speed",
+     "the person is speeding up",
+     "the person is going back home"
+    ],
+    "fr": [
+     "la personne est arrêtée",
+     "la personne avance à vitesse constante",
+     "la personne accélère",
+     "la personne rentre chez elle"
+    ],
+    "ht": [
+     "moun nan kanpe",
+     "moun nan ap avanse ak yon vitès ki pa chanje",
+     "moun nan ap pran vitès",
+     "moun nan ap tounen lakay li"
+    ],
+    "es": [
+     "la persona está parada",
+     "la persona avanza a velocidad constante",
+     "la persona está acelerando",
+     "la persona vuelve a casa"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Time goes on but the distance does not change: speed (the slope) is 0. A constant speed is a sloping straight line; coming back is a line going down.",
+    "fr": "Le temps passe mais la distance ne change pas : la vitesse (la pente) vaut 0. Une vitesse constante, c'est une droite inclinée ; revenir, c'est une ligne qui descend.",
+    "ht": "Tan an ap pase men distans lan pa chanje: vitès la (pant lan) vo 0. Yon vitès ki pa chanje se yon dwat ki panche; tounen se yon liy k ap desann.",
+    "es": "El tiempo pasa pero la distancia no cambia: la velocidad (la pendiente) es 0. Una velocidad constante es una recta inclinada; volver es una línea que baja."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A road rises 30 m over a horizontal distance of 400 m. What is its gradient as a percentage, as on a road sign?",
+    "fr": "Une route monte de 30 m sur une distance horizontale de 400 m. Quelle est sa pente en pourcentage, comme sur un panneau routier ?",
+    "ht": "Yon wout monte 30 m sou yon distans orizontal 400 m. Ki pant li an pousantaj, tankou sou yon pano wout?",
+    "es": "Una carretera sube 30 m en una distancia horizontal de 400 m. ¿Cuál es su pendiente en porcentaje, como en una señal de carretera?"
+   },
+   "a": "7.5",
+   "calc": "30/400*100",
+   "why": {
+    "en": "Slope = 30 ÷ 400 = 0.075 = 7.5%.",
+    "fr": "Pente = 30 ÷ 400 = 0,075 = 7,5 %.",
+    "ht": "Pant = 30 ÷ 400 = 0,075 = 7,5%.",
+    "es": "Pendiente = 30 ÷ 400 = 0.075 = 7.5 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Water freezes at 0 °C = 32 °F and boils at 100 °C = 212 °F, and the two scales are linked by a straight line. What is the slope, in °F per °C?",
+    "fr": "L'eau gèle à 0 °C = 32 °F et bout à 100 °C = 212 °F, et les deux échelles sont liées par une droite. Quelle est la pente, en °F par °C ?",
+    "ht": "Dlo glase a 0 °C = 32 °F e li bouyi a 100 °C = 212 °F, e de echèl yo mare ak yon dwat. Ki pant lan, an °F pa °C?",
+    "es": "El agua se congela a 0 °C = 32 °F y hierve a 100 °C = 212 °F, y las dos escalas están unidas por una recta. ¿Cuál es la pendiente, en °F por °C?"
+   },
+   "a": "1.8",
+   "calc": "(212-32)/(100-0)",
+   "why": {
+    "en": "m = (212 − 32) ÷ (100 − 0) = 180 ÷ 100 = 1.8 °F for each °C.",
+    "fr": "m = (212 − 32) ÷ (100 − 0) = 180 ÷ 100 = 1,8 °F pour chaque °C.",
+    "ht": "m = (212 − 32) ÷ (100 − 0) = 180 ÷ 100 = 1,8 °F pou chak °C.",
+    "es": "m = (212 − 32) ÷ (100 − 0) = 180 ÷ 100 = 1.8 °F por cada °C."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Using F = 1.8C + 32, what is 30 °C in °F?",
+    "fr": "Avec F = 1,8C + 32, combien font 30 °C en °F ?",
+    "ht": "Avèk F = 1,8C + 32, konbyen 30 °C fè an °F?",
+    "es": "Con F = 1.8C + 32, ¿cuánto es 30 °C en °F?"
+   },
+   "a": "86",
+   "calc": "1.8*30+32",
+   "why": {
+    "en": "1.8 × 30 + 32 = 54 + 32 = 86 °F.",
+    "fr": "1,8 × 30 + 32 = 54 + 32 = 86 °F.",
+    "ht": "1,8 × 30 + 32 = 54 + 32 = 86 °F.",
+    "es": "1.8 × 30 + 32 = 54 + 32 = 86 °F."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Function A is y = 3x + 2. Function B is given by the table x: 0, 2, 4 → y: 1, 9, 17. Which has the greater rate of change?",
+    "fr": "La fonction A est y = 3x + 2. La fonction B est donnée par le tableau x : 0, 2, 4 → y : 1, 9, 17. Laquelle a le plus grand taux de variation ?",
+    "ht": "Fonksyon A se y = 3x + 2. Fonksyon B bay ak tablo x: 0, 2, 4 → y: 1, 9, 17. Kiyès ki gen pi gwo to chanjman?",
+    "es": "La función A es y = 3x + 2. La función B está dada por la tabla x: 0, 2, 4 → y: 1, 9, 17. ¿Cuál tiene la mayor razón de cambio?"
+   },
+   "o": {
+    "en": [
+     "B, with slope 4",
+     "A, with slope 3",
+     "They are the same",
+     "A, because it starts higher"
+    ],
+    "fr": [
+     "B, de pente 4",
+     "A, de pente 3",
+     "Elles sont égales",
+     "A, parce qu'elle part plus haut"
+    ],
+    "ht": [
+     "B, ak pant 4",
+     "A, ak pant 3",
+     "Yo egal",
+     "A, paske li kòmanse pi wo"
+    ],
+    "es": [
+     "B, con pendiente 4",
+     "A, con pendiente 3",
+     "Son iguales",
+     "A, porque empieza más arriba"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "B rises 8 for every 2 in x: 8 ÷ 2 = 4 > 3. Starting higher (A: 2 > 1) is about the intercept, not the rate.",
+    "fr": "B monte de 8 pour 2 en x : 8 ÷ 2 = 4 > 3. Partir plus haut (A : 2 > 1) concerne l'ordonnée à l'origine, pas le taux.",
+    "ht": "B monte 8 pou chak 2 nan x: 8 ÷ 2 = 4 > 3. Kòmanse pi wo (A: 2 > 1) se òdone nan orijin, se pa to a.",
+    "es": "B sube 8 por cada 2 en x: 8 ÷ 2 = 4 > 3. Empezar más arriba (A: 2 > 1) es la ordenada al origen, no la razón."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Ana earns $45 for 5 hours of work. Ben's pay is y = 8.5x dollars for x hours. Who earns more per hour, and by how many dollars? Type the difference.",
+    "fr": "Ana gagne 45 $ pour 5 heures de travail. La paie de Ben est y = 8,5x dollars pour x heures. Qui gagne le plus par heure, et de combien de dollars ? Tape la différence.",
+    "ht": "Ana touche 45 $ pou 5 èdtan travay. Salè Ben se y = 8,5x dola pou x èdtan. Kiyès ki touche plis pa èdtan, e konbyen dola plis? Tape diferans lan.",
+    "es": "Ana gana $45 por 5 horas de trabajo. El pago de Ben es y = 8.5x dólares por x horas. ¿Quién gana más por hora, y cuántos dólares más? Escribe la diferencia."
+   },
+   "a": "0.5",
+   "calc": "45/5-8.5",
+   "why": {
+    "en": "Ana: 45 ÷ 5 = $9 an hour (her slope); Ben: $8.50 an hour. Ana earns $0.50 more per hour.",
+    "fr": "Ana : 45 ÷ 5 = 9 $ de l'heure (sa pente) ; Ben : 8,50 $ de l'heure. Ana gagne 0,50 $ de plus par heure.",
+    "ht": "Ana: 45 ÷ 5 = 9 $ pa èdtan (pant li); Ben: 8,50 $ pa èdtan. Ana touche 0,50 $ plis pa èdtan.",
+    "es": "Ana: 45 ÷ 5 = $9 la hora (su pendiente); Ben: $8.50 la hora. Ana gana $0.50 más por hora."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = x² − 4. What is f(−3)?",
+    "fr": "f(x) = x² − 4. Combien vaut f(−3) ?",
+    "ht": "f(x) = x² − 4. Konbyen f(−3) vo?",
+    "es": "f(x) = x² − 4. ¿Cuánto vale f(−3)?"
+   },
+   "a": "5",
+   "calc": "(-3)^2-4",
+   "why": {
+    "en": "(−3)² = 9 (a negative squared is positive), so f(−3) = 9 − 4 = 5. This function is not linear.",
+    "fr": "(−3)² = 9 (un négatif au carré est positif), donc f(−3) = 9 − 4 = 5. Cette fonction n'est pas linéaire.",
+    "ht": "(−3)² = 9 (yon negatif ki leve o kare bay pozitif), kidonk f(−3) = 9 − 4 = 5. Fonksyon sa a pa lineyè.",
+    "es": "(−3)² = 9 (un negativo al cuadrado es positivo), así que f(−3) = 9 − 4 = 5. Esta función no es lineal."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these functions is linear?",
+    "fr": "Laquelle de ces fonctions est linéaire (affine) ?",
+    "ht": "Kiyès nan fonksyon sa yo ki lineyè?",
+    "es": "¿Cuál de estas funciones es lineal?"
+   },
+   "o": {
+    "en": [
+     "y = 5 − 2x",
+     "y = x²",
+     "y = 12/x",
+     "y = 2ˣ"
+    ],
+    "fr": [
+     "y = 5 − 2x",
+     "y = x²",
+     "y = 12/x",
+     "y = 2ˣ"
+    ],
+    "ht": [
+     "y = 5 − 2x",
+     "y = x²",
+     "y = 12/x",
+     "y = 2ˣ"
+    ],
+    "es": [
+     "y = 5 − 2x",
+     "y = x²",
+     "y = 12/x",
+     "y = 2ˣ"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "y = 5 − 2x = −2x + 5 has the form mx + c: equal steps in x give equal steps in y (−2 each time). The others curve.",
+    "fr": "y = 5 − 2x = −2x + 5 a la forme mx + c : des pas égaux en x donnent des pas égaux en y (−2 à chaque fois). Les autres sont courbes.",
+    "ht": "y = 5 − 2x = −2x + 5 gen fòm mx + c: etap egal nan x bay etap egal nan y (−2 chak fwa). Lòt yo koube.",
+    "es": "y = 5 − 2x = −2x + 5 tiene la forma mx + c: pasos iguales en x dan pasos iguales en y (−2 cada vez). Las otras son curvas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A line passes through (0, −3) and (4, 5). What is y on this line when x = 10?",
+    "fr": "Une droite passe par (0, −3) et (4, 5). Combien vaut y sur cette droite quand x = 10 ?",
+    "ht": "Yon dwat pase nan (0, −3) ak (4, 5). Konbyen y vo sou dwat sa a lè x = 10?",
+    "es": "Una recta pasa por (0, −3) y (4, 5). ¿Cuánto vale y en esta recta cuando x = 10?"
+   },
+   "a": "17",
+   "calc": "(5+3)/4*10-3",
+   "why": {
+    "en": "c = −3 (the point with x = 0); m = (5 − (−3)) ÷ 4 = 2; y = 2x − 3, so y = 20 − 3 = 17.",
+    "fr": "c = −3 (le point où x = 0) ; m = (5 − (−3)) ÷ 4 = 2 ; y = 2x − 3, donc y = 20 − 3 = 17.",
+    "ht": "c = −3 (pwen kote x = 0 a); m = (5 − (−3)) ÷ 4 = 2; y = 2x − 3, kidonk y = 20 − 3 = 17.",
+    "es": "c = −3 (el punto donde x = 0); m = (5 − (−3)) ÷ 4 = 2; y = 2x − 3, así que y = 20 − 3 = 17."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A runner covers 100 m in 12.5 s at a steady speed. What is the slope of her distance–time line, in m/s?",
+    "fr": "Une coureuse parcourt 100 m en 12,5 s à vitesse constante. Quelle est la pente de sa droite distance–temps, en m/s ?",
+    "ht": "Yon kourèz fè 100 m nan 12,5 s ak yon vitès ki pa chanje. Ki pant dwat distans–tan li, an m/s?",
+    "es": "Una corredora recorre 100 m en 12.5 s a velocidad constante. ¿Cuál es la pendiente de su recta distancia–tiempo, en m/s?"
+   },
+   "a": "8",
+   "calc": "100/12.5",
+   "why": {
+    "en": "Slope = distance ÷ time = 100 ÷ 12.5 = 8 m/s — the slope is the speed.",
+    "fr": "Pente = distance ÷ temps = 100 ÷ 12,5 = 8 m/s — la pente est la vitesse.",
+    "ht": "Pant = distans ÷ tan = 100 ÷ 12,5 = 8 m/s — pant lan se vitès la.",
+    "es": "Pendiente = distancia ÷ tiempo = 100 ÷ 12.5 = 8 m/s — la pendiente es la velocidad."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why is the slope the same between ANY two points of a straight line?",
+    "fr": "Pourquoi la pente est-elle la même entre DEUX points QUELCONQUES d'une droite ?",
+    "ht": "Poukisa pant lan menm ant NENPÒT de pwen sou yon dwat?",
+    "es": "¿Por qué la pendiente es la misma entre DOS puntos CUALESQUIERA de una recta?"
+   },
+   "o": {
+    "en": [
+     "The right triangles made under the line are similar, so rise ÷ run is always the same",
+     "Every line passes through the origin",
+     "The y-intercept is always 0",
+     "Every straight line is horizontal"
+    ],
+    "fr": [
+     "Les triangles rectangles faits sous la droite sont semblables, donc montée ÷ avancée est toujours la même",
+     "Toutes les droites passent par l'origine",
+     "L'ordonnée à l'origine vaut toujours 0",
+     "Toutes les droites sont horizontales"
+    ],
+    "ht": [
+     "Triyang rektang ki fèt anba dwat la sanblab, kidonk monte ÷ avanse toujou menm",
+     "Tout dwat pase nan orijin nan",
+     "Òdone nan orijin nan toujou vo 0",
+     "Tout dwat orizontal"
+    ],
+    "es": [
+     "Los triángulos rectángulos formados bajo la recta son semejantes, así que subida ÷ avance es siempre la misma",
+     "Todas las rectas pasan por el origen",
+     "La ordenada al origen siempre vale 0",
+     "Todas las rectas son horizontales"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Similar triangles have sides in the same ratio (lesson M8.G2), so a bigger step along the line has a proportionally bigger rise.",
+    "fr": "Des triangles semblables ont des côtés dans le même rapport (leçon M8.G2), donc un plus grand pas le long de la droite a une montée proportionnellement plus grande.",
+    "ht": "Triyang sanblab gen kote nan menm rapò (leson M8.G2), kidonk yon pi gwo etap sou dwat la gen yon monte ki pwopòsyonèlman pi gwo.",
+    "es": "Los triángulos semejantes tienen lados en la misma razón (lección M8.G2), así que un paso más grande a lo largo de la recta tiene una subida proporcionalmente mayor."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Three functions: A is y = 2.5x + 10; B is the table x: 0, 4, 8 → y: 4, 16, 28; C is \"start at 20 and go down by 1.5 for each step\". Give the slope and intercept of each, say which grows fastest and which falls, and find where A and B give the same y (solve 2.5x + 10 = 3x + 4). Check your three lines in the built-in grapher and describe in two sentences what you see.",
+   "fr": "Trois fonctions : A est y = 2,5x + 10 ; B est le tableau x : 0, 4, 8 → y : 4, 16, 28 ; C est « commence à 20 et descends de 1,5 à chaque pas ». Donne la pente et l'ordonnée à l'origine de chacune, dis laquelle augmente le plus vite et laquelle diminue, et trouve où A et B donnent le même y (résous 2,5x + 10 = 3x + 4). Vérifie tes trois droites avec le traceur intégré et décris en deux phrases ce que tu vois.",
+   "ht": "Twa fonksyon: A se y = 2,5x + 10; B se tablo x: 0, 4, 8 → y: 4, 16, 28; C se « kòmanse nan 20 epi desann 1,5 chak etap ». Bay pant ak òdone nan orijin chak, di kiyès ki monte pi vit ak kiyès ki desann, epi jwenn ki kote A ak B bay menm y (rezoud 2,5x + 10 = 3x + 4). Verifye twa dwat ou yo nan grafè entegre a epi dekri nan de fraz sa w wè.",
+   "es": "Tres funciones: A es y = 2.5x + 10; B es la tabla x: 0, 4, 8 → y: 4, 16, 28; C es «empieza en 20 y baja 1.5 en cada paso». Da la pendiente y la ordenada al origen de cada una, di cuál crece más rápido y cuál decrece, y halla dónde A y B dan el mismo y (resuelve 2.5x + 10 = 3x + 4). Comprueba tus tres rectas en el graficador integrado y describe en dos oraciones lo que ves."
+  },
+  {
+   "en": "A walk to the market, as a story: Kenson walks 1,200 m in 15 minutes at a steady pace, shops for 10 minutes, then walks home in 20 minutes. Type a table of (time in minutes, distance from home in m) for the start and the end of each part, give the slope of each part with its units, and explain what the zero slope and the negative slope mean. Then describe the shape of the whole distance–time graph in words — no sketch needed.",
+   "fr": "Une marche au marché, en histoire : Kenson marche 1 200 m en 15 minutes à allure constante, fait ses courses pendant 10 minutes, puis rentre en 20 minutes. Tape un tableau de (temps en minutes, distance depuis la maison en m) pour le début et la fin de chaque partie, donne la pente de chaque partie avec ses unités, et explique ce que veulent dire la pente nulle et la pente négative. Puis décris avec des mots la forme de tout le graphique distance–temps — pas besoin de croquis.",
+   "ht": "Yon mache pou ale nan mache, tankou yon istwa: Kenson mache 1 200 m nan 15 minit ak yon vitès ki pa chanje, li fè pwovizyon pandan 10 minit, apre li tounen lakay nan 20 minit. Tape yon tablo (tan an minit, distans depi lakay an m) pou kòmansman ak fen chak pati, bay pant chak pati ak inite l, epi esplike sa pant zewo a ak pant negatif la vle di. Apre dekri fòm tout grafik distans–tan an ak mo — pa bezwen fè kwoki.",
+   "es": "Una caminata al mercado, como historia: Kenson camina 1200 m en 15 minutos a paso constante, compra durante 10 minutos y luego vuelve a casa en 20 minutos. Escribe una tabla de (tiempo en minutos, distancia desde la casa en m) para el inicio y el final de cada parte, da la pendiente de cada parte con sus unidades, y explica qué significan la pendiente cero y la pendiente negativa. Luego describe con palabras la forma de toda la gráfica distancia–tiempo — no hace falta bosquejo."
+  },
+  {
+   "en": "On the line y = 2x + 1, find the slope between (0, 1) and (2, 5), and between (3, 7) and (6, 13). Explain with similar right triangles why they must be equal. Then explain in two sentences why the vertical line x = 4 has no slope and is not a function.",
+   "fr": "Sur la droite y = 2x + 1, trouve la pente entre (0, 1) et (2, 5), puis entre (3, 7) et (6, 13). Explique avec des triangles rectangles semblables pourquoi elles doivent être égales. Puis explique en deux phrases pourquoi la droite verticale x = 4 n'a pas de pente et n'est pas une fonction.",
+   "ht": "Sou dwat y = 2x + 1, jwenn pant ant (0, 1) ak (2, 5), epi ant (3, 7) ak (6, 13). Esplike ak triyang rektang sanblab poukisa yo dwe egal. Apre esplike nan de fraz poukisa dwat vètikal x = 4 la pa gen pant e li pa yon fonksyon.",
+   "es": "En la recta y = 2x + 1, halla la pendiente entre (0, 1) y (2, 5), y entre (3, 7) y (6, 13). Explica con triángulos rectángulos semejantes por qué deben ser iguales. Luego explica en dos oraciones por qué la recta vertical x = 4 no tiene pendiente y no es una función."
+  }
+ ],
+ "task": {
+  "en": "This week's straight-line investigation, with a parent. Part 1 — a real cost with a fixed part and a rate. Ask your parent for one real cost the family pays that has a fixed part plus an amount per unit: a phone or data plan, an electricity or water bill with a monthly charge, a taxi or moto-taxi fare, a delivery — only numbers your parent agrees to share. Write it as C = mx + c and say in a sentence what m and c mean, with units. Then check it in the sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type Units in A1, Cost in B1 and Step in C1. In A2 to A8 type 0, 10, 20, 30, 40, 50, 60. In B2 type your formula using A2 (for a plan of $12 plus $0.30 a unit: =0.3*A2+12) and do the same in B3 to B8. In C3 type =B3-B2 and do the same in C4 to C8: with equal steps in A, every C shows the same number (m times 10) — the sign of a linear function — and B2 shows c. Type the same equation into the built-in grapher and say where it crosses the y-axis. Part 2 — a filling bottle. Over a sink or a bowl, with a parent, fill a straight-sided plastic bottle from a jug poured slowly and steadily (or a tap at a thin, steady trickle) and read the water height with a ruler every 10 seconds; your parent can film it so you can pause and read. Type a table of time and height, find the slope (cm per second) from two of your points, write h = mt + c, check it with a third point, and say where the model stops working (the bottle's neck, the bottle full). Wipe up spills. Part 3 — function or not? Make a list of six everyday pairings with your family (person → birthday, birthday → person, a shop item → its price, a price → the shop item, a phone number → its owner, a student → their grade) and decide for each one whether it is a function, with a reason. Type everything in your journal with the headings Cost, Bottle, Function. No outside websites: use only the lesson, your family's real numbers and the built-in sheet and grapher.",
+  "fr": "L'enquête de la semaine sur les droites, avec un parent. Partie 1 — un vrai coût avec une partie fixe et un taux. Demande à ton parent un vrai coût que la famille paie avec une partie fixe plus un montant par unité : un forfait de téléphone ou de données, une facture d'électricité ou d'eau avec un abonnement mensuel, un taxi ou un moto-taxi, une livraison — seulement les nombres que ton parent accepte de partager. Écris-le sous la forme C = mx + c et dis en une phrase ce que signifient m et c, avec les unités. Puis vérifie dans la feuille : sur ta page d'accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec la feuille, et touche 🛠 Ouvrir la feuille. Tape Unités en A1, Coût en B1 et Pas en C1. De A2 à A8, tape 0, 10, 20, 30, 40, 50, 60. En B2, tape ta formule avec A2 (pour un forfait de 12 $ plus 0,30 $ par unité : =0.3*A2+12) et fais de même de B3 à B8. En C3, tape =B3-B2 et fais de même de C4 à C8 : avec des pas égaux en A, chaque C affiche le même nombre (m fois 10) — le signe d'une fonction affine — et B2 affiche c. Tape la même équation dans le traceur intégré et dis où elle coupe l'axe des y. Partie 2 — une bouteille qui se remplit. Au-dessus d'un évier ou d'une bassine, avec un parent, remplis une bouteille en plastique à bords droits avec un pichet versé lentement et régulièrement (ou un robinet en filet mince et régulier) et lis la hauteur de l'eau avec une règle toutes les 10 secondes ; ton parent peut filmer pour que tu puisses mettre en pause et lire. Tape un tableau temps et hauteur, trouve la pente (cm par seconde) avec deux de tes points, écris h = mt + c, vérifie avec un troisième point, et dis où le modèle ne marche plus (le goulot, la bouteille pleine). Essuie ce qui coule. Partie 3 — fonction ou pas ? Fais avec ta famille une liste de six associations de tous les jours (personne → anniversaire, anniversaire → personne, un article de magasin → son prix, un prix → l'article, un numéro de téléphone → son propriétaire, un élève → sa classe) et décide pour chacune si c'est une fonction, avec une raison. Tape tout dans ton journal avec les titres Coût, Bouteille, Fonction. Pas de sites extérieurs : utilise seulement la leçon, les vrais nombres de ta famille, la feuille et le traceur intégrés.",
+  "ht": "Ankèt semèn nan sou dwat yo, avèk yon paran. Pati 1 — yon vrè pri ak yon pati fiks ak yon to. Mande paran ou yon vrè pri fanmi an peye ki gen yon pati fiks plis yon kantite pou chak inite: yon plan telefòn oswa entènèt, yon bòdwo kouran oswa dlo ak yon frè chak mwa, yon taksi oswa yon taksi-moto, yon livrezon — sèlman nonm paran ou dakò pataje. Ekri l sou fòm C = mx + c epi di nan yon fraz sa m ak c vle di, ak inite yo. Apre verifye nan fèy la: sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy la, epi peze 🛠 Louvri fèy la. Tape Inite nan A1, Pri nan B1 ak Etap nan C1. Soti A2 rive A8, tape 0, 10, 20, 30, 40, 50, 60. Nan B2, tape fòmil ou ak A2 (pou yon plan 12 $ plis 0,30 $ pou chak inite: =0.3*A2+12) epi fè menm bagay la soti B3 rive B8. Nan C3, tape =B3-B2 epi fè menm bagay la soti C4 rive C8: ak etap egal nan A, chak C montre menm nonm nan (m fwa 10) — siy yon fonksyon lineyè — e B2 montre c. Tape menm ekwasyon an nan grafè entegre a epi di ki kote li koupe aks y a. Pati 2 — yon boutèy k ap ranpli. Anwo yon lavabo oswa yon kivèt, avèk yon paran, ranpli yon boutèy plastik ki gen kote dwat ak yon krich ou vide dousman e regilyèman (oswa yon tiyo ki koule yon ti filèt regilye) epi li wotè dlo a ak yon règ chak 10 segonn; paran ou ka filme pou w ka kanpe videyo a epi li. Tape yon tablo tan ak wotè, jwenn pant lan (cm pa segonn) ak de nan pwen ou yo, ekri h = mt + c, verifye ak yon twazyèm pwen, epi di ki kote modèl la sispann mache (kou boutèy la, boutèy la plen). Siye dlo ki koule. Pati 3 — fonksyon oswa non? Fè ak fanmi ou yon lis sis asosyasyon chak jou (moun → dat fèt, dat fèt → moun, yon atik nan magazen → pri l, yon pri → atik la, yon nimewo telefòn → mèt li, yon elèv → klas li) epi deside pou chak si se yon fonksyon, ak yon rezon. Tape tout bagay nan jounal ou ak tit Pri, Boutèy, Fonksyon. Pa gen sit deyò: sèvi sèlman ak leson an, vrè nonm fanmi ou, fèy la ak grafè entegre a.",
+  "es": "La investigación de la semana sobre rectas, con tu padre o tu madre. Parte 1 — un costo real con una parte fija y una razón. Pide a tu padre o a tu madre un costo real que pague la familia con una parte fija más una cantidad por unidad: un plan de teléfono o de datos, una factura de luz o de agua con un cargo mensual, un taxi o un mototaxi, una entrega a domicilio — solo los números que tu padre o tu madre acepte compartir. Escríbelo como C = mx + c y di en una oración qué significan m y c, con unidades. Luego compruébalo en la hoja: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja, y toca 🛠 Abrir la hoja. Escribe Unidades en A1, Costo en B1 y Paso en C1. De A2 a A8 escribe 0, 10, 20, 30, 40, 50, 60. En B2 escribe tu fórmula con A2 (para un plan de $12 más $0.30 por unidad: =0.3*A2+12) y haz lo mismo de B3 a B8. En C3 escribe =B3-B2 y haz lo mismo de C4 a C8: con pasos iguales en A, cada C muestra el mismo número (m por 10) — la señal de una función lineal — y B2 muestra c. Escribe la misma ecuación en el graficador integrado y di dónde corta el eje y. Parte 2 — una botella que se llena. Sobre un fregadero o una palangana, con tu padre o tu madre, llena una botella de plástico de lados rectos con una jarra vertida despacio y de forma constante (o un grifo con un hilo fino y constante) y lee la altura del agua con una regla cada 10 segundos; tu padre o tu madre puede grabarlo para que puedas pausar y leer. Escribe una tabla de tiempo y altura, halla la pendiente (cm por segundo) con dos de tus puntos, escribe h = mt + c, compruébala con un tercer punto y di dónde deja de funcionar el modelo (el cuello de la botella, la botella llena). Seca lo que se derrame. Parte 3 — ¿función o no? Haz con tu familia una lista de seis relaciones de todos los días (persona → cumpleaños, cumpleaños → persona, un artículo de la tienda → su precio, un precio → el artículo, un número de teléfono → su dueño, un estudiante → su grado) y decide para cada una si es una función, con una razón. Escribe todo en tu diario con los títulos Costo, Botella, Función. Sin sitios web externos: usa solo la lección, los números reales de tu familia y la hoja y el graficador integrados."
+ }
+}
