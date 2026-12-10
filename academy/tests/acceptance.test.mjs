@@ -972,10 +972,11 @@ test('22. typing math (owner, Dec 9 2026: "we are missing the pi symbol"): answe
   for (const c of ['π', '√', '²', '×', '÷', '≤', '≥', '°']) assert.ok(app.includes(`'${c}'`), `symbol key ${c} exists for typed working`);
 });
 
-test('23. language units for weeks 6–9 (owner, Dec 9 2026: the whole year written in advance): French A1 and A2 and Spanish A1 and A2 have a full unit every week 2–9 — explanation in four languages, table, examples, 5 day focuses, 8 practice and 5 check questions with one right answer, stretch, listening text — and a Jake-like student gets them in his plan', async () => {
+test('23. language units for weeks 6–11 (owner, Dec 9 2026: the whole year written in advance): French A1 and A2 and Spanish A1 and A2 have a full unit every week 2–9, and Jake\'s tracks (French A1, Spanish A2) every week 2–11 — explanation in four languages, table, examples, 5 day focuses, 8 practice and 5 check questions with one right answer, stretch, listening text — and a Jake-like student gets them in his plan', async () => {
   const { settingsFromAnswers } = await import('../js/engine/settings.js');
   const L = cur.languages;
-  for (const [lg, track] of [['french', 'A1'], ['french', 'A2'], ['spanish', 'A1'], ['spanish', 'A2']]) for (let w = 2; w <= 9; w++) {
+  const LAST = { 'french A1': 11, 'french A2': 9, 'spanish A1': 9, 'spanish A2': 11 };   // raise as units for weeks 10–36 are written (priority (d))
+  for (const [lg, track] of [['french', 'A1'], ['french', 'A2'], ['spanish', 'A1'], ['spanish', 'A2']]) for (let w = 2; w <= Math.max(LAST[`${lg} ${track}`], ...L[lg][track].map((x) => x.week)); w++) {
     const u = L[lg][track].find((x) => x.week === w), at = `${lg} ${track} week ${w}`;
     assert.ok(u, `${at} exists`);
     for (const k of ['theme', 'grammar', 'listenText', 'speak', 'write', 'stretch']) assert.ok(typeof u[k] === 'string' && u[k].length >= 5, `${at}: ${k}`);
@@ -986,10 +987,10 @@ test('23. language units for weeks 6–9 (owner, Dec 9 2026: the whole year writ
     for (const it of [...u.practice, ...u.check]) assert.ok(Array.isArray(it[1]) && it[1].length >= 2 && new Set(it[1]).size === it[1].length && Number.isInteger(it[2]) && it[2] < it[1].length, `${at}: ${it[0]}`);
     assert.ok(!/\b(draw|print|dessine|imprime|dibuja|imprime)\b/i.test(JSON.stringify(u)), `${at}: nothing to draw or print`);
   }
-  // a Jake-like student (French A1, Spanish A2) gets the written unit — not the old /learn fallback — every week 6–9
+  // a Jake-like student (French A1, Spanish A2) gets the written unit — not the old /learn fallback — every week 6–11
   const rec = { settings: settingsFromAnswers({ ...ANSWERS, grade: '8', country: 'US', homeLangs: ['en'], uiLang: 'en', learnLangs: ['fr', 'es'] }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() };
   rec.settings.languages.spanish.confirmed = 'A1'; delete rec.settings.languages.french.confirmed;
-  for (let w = 6; w <= 9; w++) {
+  for (let w = 6; w <= LAST['french A1']; w++) {
     const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7)).toISOString().slice(0, 10), p = buildPlan(rec, cur, d);   // a Monday: French and Spanish both
     assert.equal(p.week, w);
     const fr = p.blocks.find((b) => b.subject === 'french'), es = p.blocks.find((b) => b.subject === 'spanish');
