@@ -1071,7 +1071,7 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
 
-test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails) have full answer-checked lessons in four languages, and the week-10 blocks teach them instead of a substitute', async () => {
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds) and English (E8.VOC, academic vocabulary, etymology and nuance) have full answer-checked lessons in four languages, and the week-10 and week-11 blocks teach them instead of a substitute', async () => {
   const { needsSubstitute } = await import('../js/engine/substitute.js');
   const index = J('../content/lessons/index.json');
   const OL = cur.outline.find((o) => o.week === 10);
@@ -1082,7 +1082,9 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     'W8.NOW': [/globalisation/i, /development/i, /migration/i, /population growth and cities/i, /sustainable development/i], 'M8.A7': [/signs/i, /reversing the sign/i, /in context/i, /double inequalities/i, /several conditions/i],
     'E8.GRAM': [/verbals/i, /active and passive/i, /mood/i, /semicolons and colons/i, /dashes, ellipses and hyphens/i],
     'F8.1': [/scarcity/i, /next best alternative/i, /opportunity cost of time/i, /at the margin/i, /specialisation/i],
-    'AI8.1': [/rules or learning/i, /training a model/i, /next-word probabilities/i, /images, voices and video/i, /where AI fails/i] };
+    'AI8.1': [/rules or learning/i, /training a model/i, /next-word probabilities/i, /images, voices and video/i, /where AI fails/i],
+    'M8.N2': [/rational and irrational/i, /square and cube roots/i, /estimating roots/i, /surds/i, /exact or approximate/i],
+    'E8.VOC': [/context clues/i, /greek and latin roots/i, /etymology/i, /nuance/i, /figurative language/i] };
   for (const [id, days] of Object.entries(topics)) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
@@ -1154,6 +1156,33 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
       const b = p.blocks.find((x) => x.subject === subj);
       assert.ok(b?.curated, `week 10 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
       assert.equal(needsSubstitute(b, index, null).need, false, `week 10 ${subj} needs no substitute`);
+    }
+  }
+  // week 11: real numbers — most answers are typed and checked; an exact surd is read whether typed as 2√5 or √20, and a
+  // comma decimal is read; no item asks for 3 decimals (a French or Kreyòl 1,414 would be read as a thousand)
+  const N2 = cur.outline.find((o) => o.week === 11);
+  assert.deepEqual(N2.math, ['M8.N2']); assert.deepEqual(N2.english, ['E8.VOC']);
+  const rn = J('../content/lessons/M8.N2.json');
+  assert.ok(rn.practice.filter((p) => p.type === 'num').length >= 15, 'M8.N2: 15+ typed answers, each checked by its calculation');
+  const garden = rn.practice.find((p) => /area of 20 m²/.test(p.q.en));
+  assert.equal(canonNum('2√5'), canonNum(garden.a)); assert.equal(canonNum('√20'), canonNum(garden.a));
+  assert.equal(canonNum('5,5'), canonNum(rn.practice.find((p) => /estimate √30/.test(p.q.en)).a));
+  for (const p of rn.practice) if (p.type === 'num') assert.ok(!/to 3 decimal places/.test(p.q.en), 'M8.N2: no 3-decimal typed answers');
+  for (const ref of rn.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `M8.N2 sheet cell ${ref} is inside A1–C10`);
+  // week 11: vocabulary — the English words and texts being studied (in “…”) are never translated
+  const voc = J('../content/lessons/E8.VOC.json');
+  for (const p of voc.practice) for (const l of ['fr', 'ht', 'es']) {
+    for (const q of quoted(p.q.en)) assert.ok(p.q[l].includes(q), `E8.VOC: “${q}” stays in English in ${l}`);
+    if (p.type === 'mc' && p.o.en.every((o) => o.startsWith('“'))) assert.deepEqual(p.o[l], p.o.en, 'E8.VOC: English word options stay in English');
+  }
+  assert.ok(voc.practice.some((p) => /Dèyè mòn gen mòn/.test(p.q.en)), 'E8.VOC: a Haitian proverb as figurative language');
+  for (const day of ['2027-03-15', '2027-03-17', '2027-03-19']) {
+    const p = buildPlan(sampleRecord(), cur, day);
+    assert.equal(p.week, 11);
+    for (const [subj, id] of [['math', 'M8.N2'], ['english', 'E8.VOC']]) {
+      const b = p.blocks.find((x) => x.subject === subj);
+      assert.ok(b?.curated, `week 11 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
+      assert.equal(needsSubstitute(b, index, null).need, false, `week 11 ${subj} needs no substitute`);
     }
   }
 });
