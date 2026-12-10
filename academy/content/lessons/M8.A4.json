@@ -1,0 +1,883 @@
+{
+ "skill": "M8.A4",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Simultaneous linear equations: solving two equations together by graph, substitution and elimination",
+  "fr": "Systèmes de deux équations linéaires : les résoudre ensemble par le graphique, la substitution et l'élimination",
+  "ht": "Ekwasyon lineyè similtane: rezoud de ekwasyon ansanm ak grafik, sibstitisyon ak eliminasyon",
+  "es": "Sistemas de ecuaciones lineales: resolver dos ecuaciones a la vez por el método gráfico, la sustitución y la reducción (eliminación)"
+ },
+ "goals": {
+  "en": [
+   "Explain what the solution of a pair of linear equations is — one point that makes BOTH equations true — and check it in both",
+   "Solve a system with the graphical method (where two lines cross, found with a table, the built-in sheet or the built-in grapher) and tell when there is one solution, no solution or infinitely many",
+   "Solve by substitution and by elimination (adding or subtracting, multiplying first when needed) and choose the quicker method",
+   "Turn word problems (tickets, prices, coins, ages, mixtures, two plans) into two equations, solve, check in the story and answer in a sentence"
+  ],
+  "fr": [
+   "Expliquer ce qu'est la solution d'un système de deux équations linéaires — un point qui rend les DEUX équations vraies — et la vérifier dans les deux",
+   "Résoudre un système par la méthode graphique (là où deux droites se coupent, trouvé avec un tableau, la feuille intégrée ou le grapheur intégré) et dire s'il y a une solution, aucune solution ou une infinité",
+   "Résoudre par substitution et par élimination (en additionnant ou en soustrayant, en multipliant d'abord si besoin) et choisir la méthode la plus rapide",
+   "Traduire des problèmes (billets, prix, pièces, âges, mélanges, deux forfaits) par deux équations, résoudre, vérifier dans l'histoire et répondre par une phrase"
+  ],
+  "ht": [
+   "Eksplike sa solisyon yon pè ekwasyon lineyè ye — yon pwen ki fè TOU DE ekwasyon yo vre — epi verifye l nan tou de",
+   "Rezoud yon sistèm ak metòd grafik la (kote de dwat kwaze, jwenn li ak yon tablo, fèy entegre a oswa grafè entegre a) epi di si gen yon solisyon, okenn solisyon oswa yon enfinite",
+   "Rezoud pa sibstitisyon ak pa eliminasyon (adisyone oswa soustrè, miltipliye anvan si sa nesesè) epi chwazi metòd ki pi rapid la",
+   "Tradui pwoblèm (tikè, pri, pyès monnen, laj, melanj, de plan) an de ekwasyon, rezoud, verifye nan istwa a epi reponn ak yon fraz"
+  ],
+  "es": [
+   "Explicar qué es la solución de un sistema de dos ecuaciones lineales — un punto que hace verdaderas LAS DOS ecuaciones — y comprobarla en las dos",
+   "Resolver un sistema por el método gráfico (donde se cortan dos rectas, hallado con una tabla, la hoja integrada o el graficador integrado) y decir si hay una solución, ninguna o infinitas",
+   "Resolver por sustitución y por reducción (sumando o restando, multiplicando antes si hace falta) y elegir el método más rápido",
+   "Convertir problemas (entradas, precios, monedas, edades, mezclas, dos planes) en dos ecuaciones, resolver, comprobar en la historia y responder con una oración"
+  ]
+ },
+ "explain": {
+  "en": [
+   "WHAT A SYSTEM IS. One equation with two unknowns, such as x + y = 10, has infinitely many solutions: (1, 9), (2, 8), (3.5, 6.5)… Two equations that must be true at the same time — a SYSTEM of simultaneous equations — usually pin down ONE pair. x + y = 10 and x − y = 4: the only pair that works in both is x = 7, y = 3, also written as the point (7, 3). Check: 7 + 3 = 10 ✓ and 7 − 3 = 4 ✓. A pair that fits only one equation, such as (6, 4) — 6 + 4 = 10 but 6 − 4 = 2 — is NOT a solution. To find two unknowns you need two independent facts (two equations); for three unknowns, three. The golden rule of this lesson: ALWAYS check your pair in BOTH original equations.",
+   "THE GRAPHICAL METHOD. Each linear equation is a straight line (last week's lesson), and every point on the line makes that equation true. So the solution of the system is the point where the two lines CROSS (their intersection). Example: y = 2x − 1 and y = −x + 5. Make a table: for x = 0, 1, 2, 3 the first line gives −1, 1, 3, 5 and the second gives 5, 4, 3, 2 — both give 3 when x = 2, so the solution is (2, 3). You do not need paper: put x in column A of the built-in sheet and the two lines in columns B and C, and look for the row where B = C; if B is below C in one row and above it in the next, the lines cross between those two x-values. Type each line into the built-in grapher and tap near the crossing to read it. A graph can only give an ESTIMATE when the lines cross between grid points (for example at x = 1.5), so confirm with algebra. Three cases: different slopes → the lines cross once → exactly ONE solution; the same slope but different intercepts (y = 2x + 1 and y = 2x − 3) → parallel lines → NO solution; the same line written twice (y = 2x + 1 and 4x − 2y = −2) → INFINITELY MANY solutions. To compare, rewrite each equation as y = mx + c.",
+   "SUBSTITUTION. Best when one equation already says y = … or x = … (or a letter has the number 1 in front of it). Steps: (1) make one letter the subject of one equation; (2) substitute that expression into the OTHER equation, in brackets; (3) solve the equation with one unknown; (4) put the value back to find the other letter; (5) check both values in both original equations. Example: y = 2x − 1 and 3x + 2y = 12. Substitute: 3x + 2(2x − 1) = 12 → 3x + 4x − 2 = 12 → 7x = 14 → x = 2. Back: y = 2 × 2 − 1 = 3. Check: 3 × 2 + 2 × 3 = 12 ✓ and 2 × 2 − 1 = 3 ✓. Two common mistakes: forgetting the brackets (2(2x − 1) is 4x − 2, not 4x − 1), and substituting into the SAME equation you rearranged — that only gives something like 12 = 12 and tells you nothing new.",
+   "ELIMINATION. Best when both equations are written ax + by = c with the letters lined up. Make the number in front of one letter the same in both equations (or the same with opposite signs), then SUBTRACT the equations if the signs are the same, or ADD them if the signs are opposite, so that letter disappears. x + y = 10 and x − y = 4: add → 2x = 14 → x = 7, then y = 3. 3x + 2y = 18 and 3x − y = 9: subtract → 3y = 9 → y = 3, then 3x − 3 = 9 → x = 4. When no numbers match, MULTIPLY first — every term, including the right-hand side: 2x + 3y = 13 and 5x − 2y = 4; multiply the first by 2 (4x + 6y = 26) and the second by 3 (15x − 6y = 12), add → 19x = 38 → x = 2, then 4 + 3y = 13 → y = 3; check 5 × 2 − 2 × 3 = 4 ✓. If BOTH letters disappear: a false statement such as 0 = 7 means NO solution (parallel lines); a true one such as 0 = 0 means INFINITELY MANY (the same line).",
+   "WORD PROBLEMS AND CHOOSING A METHOD. Five steps: (1) name the two unknowns with their units; (2) write one equation for each fact in the story; (3) solve; (4) check in the STORY, not only in your equations; (5) answer in a sentence. Example: a school play sells adult tickets at $5 and child tickets at $2; 40 tickets bring in $140. Let a = adult tickets and c = child tickets: a + c = 40 and 5a + 2c = 140. Substitute c = 40 − a: 5a + 80 − 2a = 140 → 3a = 60 → a = 20, so c = 20. Check: 20 + 20 = 40 tickets and $100 + $40 = $140 ✓. The answer must make sense: a number of tickets or coins must be a whole number and not negative — if it is not, look for a mistake. The same plan works for prices of two items, coins, ages ('in 12 years she will be twice as old'), mixtures (two kinds of rice at two prices) and two plans or taxis (where do they cost the same?). Choose: substitution when a letter is already alone; elimination when the letters are lined up; a table, the sheet or the grapher to SEE the situation and to estimate. All three methods must give the same answer."
+  ],
+  "fr": [
+   "CE QU'EST UN SYSTÈME. Une équation à deux inconnues, comme x + y = 10, a une infinité de solutions : (1, 9), (2, 8), (3,5 ; 6,5)… Deux équations qui doivent être vraies EN MÊME TEMPS — un SYSTÈME d'équations — fixent en général UN seul couple. x + y = 10 et x − y = 4 : le seul couple qui marche dans les deux est x = 7, y = 3, qu'on écrit aussi comme le point (7, 3). Vérification : 7 + 3 = 10 ✓ et 7 − 3 = 4 ✓. Un couple qui ne vérifie qu'une équation, comme (6, 4) — 6 + 4 = 10 mais 6 − 4 = 2 — N'EST PAS une solution. Pour trouver deux inconnues, il faut deux informations indépendantes (deux équations) ; pour trois inconnues, trois. La règle d'or de cette leçon : vérifie TOUJOURS ton couple dans les DEUX équations de départ.",
+   "LA MÉTHODE GRAPHIQUE. Chaque équation linéaire est une droite (leçon de la semaine dernière), et chaque point de la droite rend cette équation vraie. La solution du système est donc le point où les deux droites SE COUPENT (leur intersection). Exemple : y = 2x − 1 et y = −x + 5. Fais un tableau : pour x = 0, 1, 2, 3, la première droite donne −1, 1, 3, 5 et la seconde 5, 4, 3, 2 — les deux donnent 3 quand x = 2, donc la solution est (2, 3). Pas besoin de papier : mets x dans la colonne A de la feuille intégrée et les deux droites dans les colonnes B et C, et cherche la ligne où B = C ; si B est sous C dans une ligne et au-dessus dans la suivante, les droites se coupent entre ces deux valeurs de x. Tape chaque droite dans le grapheur intégré et touche près du croisement pour le lire. Un graphique ne donne qu'une ESTIMATION quand les droites se coupent entre deux points du quadrillage (par exemple en x = 1,5) : confirme par le calcul. Trois cas : pentes différentes → les droites se coupent une fois → UNE seule solution ; même pente mais ordonnées à l'origine différentes (y = 2x + 1 et y = 2x − 3) → droites parallèles → AUCUNE solution ; la même droite écrite deux fois (y = 2x + 1 et 4x − 2y = −2) → une INFINITÉ de solutions. Pour comparer, réécris chaque équation sous la forme y = mx + c.",
+   "LA SUBSTITUTION. C'est la meilleure méthode quand une équation dit déjà y = … ou x = … (ou quand une lettre a le nombre 1 devant elle). Étapes : (1) isole une lettre dans une équation ; (2) remplace-la par cette expression dans L'AUTRE équation, entre parenthèses ; (3) résous l'équation à une inconnue ; (4) remplace la valeur trouvée pour obtenir l'autre lettre ; (5) vérifie les deux valeurs dans les deux équations de départ. Exemple : y = 2x − 1 et 3x + 2y = 12. On remplace : 3x + 2(2x − 1) = 12 → 3x + 4x − 2 = 12 → 7x = 14 → x = 2. Puis y = 2 × 2 − 1 = 3. Vérification : 3 × 2 + 2 × 3 = 12 ✓ et 2 × 2 − 1 = 3 ✓. Deux erreurs fréquentes : oublier les parenthèses (2(2x − 1) fait 4x − 2, pas 4x − 1), et remplacer dans la MÊME équation que celle qu'on a transformée — on obtient seulement quelque chose comme 12 = 12, qui n'apprend rien.",
+   "L'ÉLIMINATION (COMBINAISON). C'est la meilleure méthode quand les deux équations s'écrivent ax + by = c avec les lettres alignées. Rends le nombre devant une lettre identique dans les deux équations (ou identique avec des signes opposés), puis SOUSTRAIS les équations si les signes sont les mêmes, ou ADDITIONNE-les si les signes sont opposés : cette lettre disparaît. x + y = 10 et x − y = 4 : on additionne → 2x = 14 → x = 7, puis y = 3. 3x + 2y = 18 et 3x − y = 9 : on soustrait → 3y = 9 → y = 3, puis 3x − 3 = 9 → x = 4. Quand aucun nombre ne correspond, MULTIPLIE d'abord — chaque terme, y compris le membre de droite : 2x + 3y = 13 et 5x − 2y = 4 ; multiplie la première par 2 (4x + 6y = 26) et la seconde par 3 (15x − 6y = 12), additionne → 19x = 38 → x = 2, puis 4 + 3y = 13 → y = 3 ; vérification 5 × 2 − 2 × 3 = 4 ✓. Si les DEUX lettres disparaissent : une égalité fausse comme 0 = 7 veut dire AUCUNE solution (droites parallèles) ; une égalité vraie comme 0 = 0 veut dire une INFINITÉ (la même droite).",
+   "PROBLÈMES ET CHOIX DE LA MÉTHODE. Cinq étapes : (1) nomme les deux inconnues avec leurs unités ; (2) écris une équation pour chaque information de l'histoire ; (3) résous ; (4) vérifie dans L'HISTOIRE, pas seulement dans tes équations ; (5) réponds par une phrase. Exemple : une pièce de théâtre scolaire vend des billets adulte à 5 $ et des billets enfant à 2 $ ; 40 billets rapportent 140 $. Soit a = billets adulte et c = billets enfant : a + c = 40 et 5a + 2c = 140. On remplace c = 40 − a : 5a + 80 − 2a = 140 → 3a = 60 → a = 20, donc c = 20. Vérification : 20 + 20 = 40 billets et 100 $ + 40 $ = 140 $ ✓. La réponse doit avoir du sens : un nombre de billets ou de pièces est entier et pas négatif — sinon, cherche l'erreur. Le même plan marche pour le prix de deux articles, les pièces de monnaie, les âges (« dans 12 ans, elle aura le double de son âge »), les mélanges (deux sortes de riz à deux prix) et deux forfaits ou deux taxis (pour quelle distance coûtent-ils la même chose ?). Choisis : la substitution quand une lettre est déjà seule ; l'élimination quand les lettres sont alignées ; un tableau, la feuille ou le grapheur pour VOIR la situation et estimer. Les trois méthodes doivent donner la même réponse."
+  ],
+  "ht": [
+   "SA YON SISTÈM YE. Yon ekwasyon ak de enkoni, tankou x + y = 10, gen yon enfinite solisyon: (1, 9), (2, 8), (3,5; 6,5)… De ekwasyon ki dwe vre AN MENM TAN — yon SISTÈM ekwasyon similtane — anjeneral fikse YON SÈL pè. x + y = 10 ak x − y = 4: sèl pè ki mache nan tou de se x = 7, y = 3, yo ekri l tou kòm pwen (7, 3). Verifikasyon: 7 + 3 = 10 ✓ ak 7 − 3 = 4 ✓. Yon pè ki mache nan yon sèl ekwasyon, tankou (6, 4) — 6 + 4 = 10 men 6 − 4 = 2 — PA yon solisyon. Pou jwenn de enkoni, ou bezwen de enfòmasyon endepandan (de ekwasyon); pou twa enkoni, twa. Règ an lò leson sa a: TOUJOU verifye pè ou a nan TOU DE ekwasyon orijinal yo.",
+   "METÒD GRAFIK LA. Chak ekwasyon lineyè se yon dwat (leson semèn pase a), e chak pwen sou dwat la fè ekwasyon sa a vre. Kidonk solisyon sistèm nan se pwen kote de dwat yo KWAZE (entèseksyon yo). Egzanp: y = 2x − 1 ak y = −x + 5. Fè yon tablo: pou x = 0, 1, 2, 3 premye dwat la bay −1, 1, 3, 5 e dezyèm nan bay 5, 4, 3, 2 — tou de bay 3 lè x = 2, kidonk solisyon an se (2, 3). Ou pa bezwen papye: mete x nan kolòn A fèy entegre a, de dwat yo nan kolòn B ak C, epi chèche liy kote B = C; si B anba C nan yon liy e anwo l nan liy apre a, dwat yo kwaze ant de valè x sa yo. Tape chak dwat nan grafè entegre a epi peze toupre kwazman an pou li l. Yon grafik ka bay sèlman yon ESTIMASYON lè dwat yo kwaze ant pwen kadriyaj yo (pa egzanp nan x = 1,5), kidonk konfime ak kalkil. Twa ka: pant diferan → dwat yo kwaze yon fwa → egzakteman YON solisyon; menm pant men òdone nan orijin diferan (y = 2x + 1 ak y = 2x − 3) → dwat paralèl → OKENN solisyon; menm dwat la ekri de fwa (y = 2x + 1 ak 4x − 2y = −2) → yon ENFINITE solisyon. Pou konpare, reekri chak ekwasyon sou fòm y = mx + c.",
+   "SIBSTITISYON. Se pi bon metòd la lè yon ekwasyon deja di y = … oswa x = … (oswa lè yon lèt gen nonm 1 devan l). Etap yo: (1) fè yon lèt vin sijè yon ekwasyon; (2) ranplase l ak ekspresyon sa a nan LÒT ekwasyon an, ant parantèz; (3) rezoud ekwasyon ki gen yon sèl enkoni a; (4) remete valè a pou jwenn lòt lèt la; (5) verifye de valè yo nan tou de ekwasyon orijinal yo. Egzanp: y = 2x − 1 ak 3x + 2y = 12. Ranplase: 3x + 2(2x − 1) = 12 → 3x + 4x − 2 = 12 → 7x = 14 → x = 2. Apre: y = 2 × 2 − 1 = 3. Verifikasyon: 3 × 2 + 2 × 3 = 12 ✓ ak 2 × 2 − 1 = 3 ✓. De erè moun fè souvan: bliye parantèz yo (2(2x − 1) bay 4x − 2, pa 4x − 1), ak ranplase nan MENM ekwasyon ou te transfòme a — sa bay sèlman yon bagay tankou 12 = 12, ki pa aprann ou anyen.",
+   "ELIMINASYON. Se pi bon metòd la lè tou de ekwasyon yo ekri ax + by = c ak lèt yo aliyen. Fè nonm devan yon lèt vin menm nan tou de ekwasyon yo (oswa menm nonm ak siy opoze), apre SOUSTRÈ ekwasyon yo si siy yo menm, oswa ADISYONE yo si siy yo opoze, konsa lèt sa a disparèt. x + y = 10 ak x − y = 4: adisyone → 2x = 14 → x = 7, apre y = 3. 3x + 2y = 18 ak 3x − y = 9: soustrè → 3y = 9 → y = 3, apre 3x − 3 = 9 → x = 4. Lè okenn nonm pa koresponn, MILTIPLIYE anvan — chak tèm, menm bò dwat la: 2x + 3y = 13 ak 5x − 2y = 4; miltipliye premye a pa 2 (4x + 6y = 26) ak dezyèm nan pa 3 (15x − 6y = 12), adisyone → 19x = 38 → x = 2, apre 4 + 3y = 13 → y = 3; verifikasyon 5 × 2 − 2 × 3 = 4 ✓. Si TOU DE lèt yo disparèt: yon egalite ki fo tankou 0 = 7 vle di OKENN solisyon (dwat paralèl); yon egalite ki vre tankou 0 = 0 vle di yon ENFINITE (menm dwat la).",
+   "PWOBLÈM AK KIJAN POU CHWAZI METÒD LA. Senk etap: (1) bay de enkoni yo non ak inite yo; (2) ekri yon ekwasyon pou chak enfòmasyon nan istwa a; (3) rezoud; (4) verifye nan ISTWA a, pa sèlman nan ekwasyon ou yo; (5) reponn ak yon fraz. Egzanp: yon pyès teyat lekòl vann tikè granmoun 5 $ ak tikè timoun 2 $; 40 tikè rapòte 140 $. Kite a = tikè granmoun ak c = tikè timoun: a + c = 40 ak 5a + 2c = 140. Ranplase c = 40 − a: 5a + 80 − 2a = 140 → 3a = 60 → a = 20, kidonk c = 20. Verifikasyon: 20 + 20 = 40 tikè ak 100 $ + 40 $ = 140 $ ✓. Repons lan dwe gen sans: yon kantite tikè oswa pyès monnen dwe yon nonm antye e pa negatif — si se pa sa, chèche erè a. Menm plan an mache pou pri de atik, pyès monnen, laj (« nan 12 an li va gen de fwa laj li »), melanj (de kalite diri ak de pri) ak de plan oswa de taksi (pou ki distans yo koute menm pri?). Chwazi: sibstitisyon lè yon lèt deja poukont li; eliminasyon lè lèt yo aliyen; yon tablo, fèy la oswa grafè a pou WÈ sitiyasyon an epi estime. Twa metòd yo dwe bay menm repons lan."
+  ],
+  "es": [
+   "QUÉ ES UN SISTEMA. Una ecuación con dos incógnitas, como x + y = 10, tiene infinitas soluciones: (1, 9), (2, 8), (3.5, 6.5)… Dos ecuaciones que deben cumplirse AL MISMO TIEMPO — un SISTEMA de ecuaciones — normalmente fijan UN solo par. x + y = 10 y x − y = 4: el único par que funciona en las dos es x = 7, y = 3, que también se escribe como el punto (7, 3). Comprobación: 7 + 3 = 10 ✓ y 7 − 3 = 4 ✓. Un par que solo cumple una ecuación, como (6, 4) — 6 + 4 = 10 pero 6 − 4 = 2 — NO es una solución. Para hallar dos incógnitas necesitas dos datos independientes (dos ecuaciones); para tres incógnitas, tres. La regla de oro de esta lección: comprueba SIEMPRE tu par en LAS DOS ecuaciones originales.",
+   "EL MÉTODO GRÁFICO. Cada ecuación lineal es una recta (lección de la semana pasada), y cada punto de la recta hace verdadera esa ecuación. Por eso la solución del sistema es el punto donde las dos rectas SE CORTAN (su intersección). Ejemplo: y = 2x − 1 e y = −x + 5. Haz una tabla: para x = 0, 1, 2, 3 la primera recta da −1, 1, 3, 5 y la segunda 5, 4, 3, 2 — las dos dan 3 cuando x = 2, así que la solución es (2, 3). No necesitas papel: pon x en la columna A de la hoja integrada y las dos rectas en las columnas B y C, y busca la fila donde B = C; si B está por debajo de C en una fila y por encima en la siguiente, las rectas se cortan entre esos dos valores de x. Escribe cada recta en el graficador integrado y toca cerca del cruce para leerlo. Una gráfica solo da una ESTIMACIÓN cuando las rectas se cortan entre los puntos de la cuadrícula (por ejemplo en x = 1.5), así que confírmalo con álgebra. Tres casos: pendientes distintas → las rectas se cortan una vez → UNA sola solución; la misma pendiente pero distinta ordenada al origen (y = 2x + 1 e y = 2x − 3) → rectas paralelas → NINGUNA solución; la misma recta escrita dos veces (y = 2x + 1 y 4x − 2y = −2) → INFINITAS soluciones. Para comparar, reescribe cada ecuación como y = mx + c.",
+   "SUSTITUCIÓN. Es el mejor método cuando una ecuación ya dice y = … o x = … (o cuando una letra tiene un 1 delante). Pasos: (1) despeja una letra en una ecuación; (2) sustituye esa expresión en la OTRA ecuación, entre paréntesis; (3) resuelve la ecuación con una incógnita; (4) sustituye el valor para hallar la otra letra; (5) comprueba los dos valores en las dos ecuaciones originales. Ejemplo: y = 2x − 1 y 3x + 2y = 12. Sustituye: 3x + 2(2x − 1) = 12 → 3x + 4x − 2 = 12 → 7x = 14 → x = 2. Luego: y = 2 × 2 − 1 = 3. Comprobación: 3 × 2 + 2 × 3 = 12 ✓ y 2 × 2 − 1 = 3 ✓. Dos errores frecuentes: olvidar los paréntesis (2(2x − 1) es 4x − 2, no 4x − 1) y sustituir en la MISMA ecuación que despejaste — eso solo da algo como 12 = 12 y no te dice nada nuevo.",
+   "REDUCCIÓN (ELIMINACIÓN). Es el mejor método cuando las dos ecuaciones están escritas ax + by = c con las letras alineadas. Haz que el número delante de una letra sea igual en las dos ecuaciones (o igual con signos opuestos); luego RESTA las ecuaciones si los signos son iguales, o SÚMALAS si son opuestos, y esa letra desaparece. x + y = 10 y x − y = 4: suma → 2x = 14 → x = 7, luego y = 3. 3x + 2y = 18 y 3x − y = 9: resta → 3y = 9 → y = 3, luego 3x − 3 = 9 → x = 4. Cuando ningún número coincide, MULTIPLICA primero — cada término, también el lado derecho: 2x + 3y = 13 y 5x − 2y = 4; multiplica la primera por 2 (4x + 6y = 26) y la segunda por 3 (15x − 6y = 12), suma → 19x = 38 → x = 2, luego 4 + 3y = 13 → y = 3; comprobación 5 × 2 − 2 × 3 = 4 ✓. Si desaparecen LAS DOS letras: una igualdad falsa como 0 = 7 significa NINGUNA solución (rectas paralelas); una verdadera como 0 = 0 significa INFINITAS (la misma recta).",
+   "PROBLEMAS Y CÓMO ELEGIR EL MÉTODO. Cinco pasos: (1) nombra las dos incógnitas con sus unidades; (2) escribe una ecuación por cada dato de la historia; (3) resuelve; (4) comprueba en la HISTORIA, no solo en tus ecuaciones; (5) responde con una oración. Ejemplo: una obra de teatro escolar vende entradas de adulto a $5 y de niño a $2; 40 entradas dan $140. Sea a = entradas de adulto y c = entradas de niño: a + c = 40 y 5a + 2c = 140. Sustituye c = 40 − a: 5a + 80 − 2a = 140 → 3a = 60 → a = 20, así que c = 20. Comprobación: 20 + 20 = 40 entradas y $100 + $40 = $140 ✓. La respuesta debe tener sentido: un número de entradas o de monedas es entero y no negativo — si no lo es, busca el error. El mismo plan sirve para precios de dos artículos, monedas, edades («dentro de 12 años tendrá el doble de edad»), mezclas (dos clases de arroz a dos precios) y dos planes o dos taxis (¿para qué distancia cuestan lo mismo?). Elige: sustitución cuando una letra ya está sola; reducción cuando las letras están alineadas; una tabla, la hoja o el graficador para VER la situación y estimar. Los tres métodos deben dar la misma respuesta."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Solve 2x + 3y = 13 and 5x − 2y = 4 by elimination, and check.",
+    "fr": "Résous 2x + 3y = 13 et 5x − 2y = 4 par élimination, et vérifie.",
+    "ht": "Rezoud 2x + 3y = 13 ak 5x − 2y = 4 pa eliminasyon, epi verifye.",
+    "es": "Resuelve 2x + 3y = 13 y 5x − 2y = 4 por reducción, y comprueba."
+   },
+   "steps": {
+    "en": [
+     "No letter has the same number in front of it, so multiply first. To remove y, make both y-numbers 6: multiply the first equation by 2 → 4x + 6y = 26, and the second by 3 → 15x − 6y = 12 (every term, including the right side).",
+     "The y-terms now have opposite signs (+6y and −6y), so ADD the equations: 4x + 15x + 6y − 6y = 26 + 12 → 19x = 38 → x = 2.",
+     "Put x = 2 into the first ORIGINAL equation: 2 × 2 + 3y = 13 → 4 + 3y = 13 → 3y = 9 → y = 3.",
+     "Check in BOTH original equations: 2 × 2 + 3 × 3 = 4 + 9 = 13 ✓ and 5 × 2 − 2 × 3 = 10 − 6 = 4 ✓. The lines cross at (2, 3)."
+    ],
+    "fr": [
+     "Aucune lettre n'a le même nombre devant elle, donc on multiplie d'abord. Pour éliminer y, on rend les deux nombres devant y égaux à 6 : on multiplie la première équation par 2 → 4x + 6y = 26, et la seconde par 3 → 15x − 6y = 12 (chaque terme, y compris le membre de droite).",
+     "Les termes en y ont maintenant des signes opposés (+6y et −6y), donc on ADDITIONNE les équations : 4x + 15x + 6y − 6y = 26 + 12 → 19x = 38 → x = 2.",
+     "On remplace x = 2 dans la première équation DE DÉPART : 2 × 2 + 3y = 13 → 4 + 3y = 13 → 3y = 9 → y = 3.",
+     "Vérification dans les DEUX équations de départ : 2 × 2 + 3 × 3 = 4 + 9 = 13 ✓ et 5 × 2 − 2 × 3 = 10 − 6 = 4 ✓. Les droites se coupent en (2, 3)."
+    ],
+    "ht": [
+     "Okenn lèt pa gen menm nonm devan l, kidonk nou miltipliye anvan. Pou retire y, fè de nonm devan y yo vin 6: miltipliye premye ekwasyon an pa 2 → 4x + 6y = 26, ak dezyèm nan pa 3 → 15x − 6y = 12 (chak tèm, menm bò dwat la).",
+     "Kounye a tèm y yo gen siy opoze (+6y ak −6y), kidonk ADISYONE ekwasyon yo: 4x + 15x + 6y − 6y = 26 + 12 → 19x = 38 → x = 2.",
+     "Mete x = 2 nan premye ekwasyon ORIJINAL la: 2 × 2 + 3y = 13 → 4 + 3y = 13 → 3y = 9 → y = 3.",
+     "Verifye nan TOU DE ekwasyon orijinal yo: 2 × 2 + 3 × 3 = 4 + 9 = 13 ✓ ak 5 × 2 − 2 × 3 = 10 − 6 = 4 ✓. Dwat yo kwaze nan (2, 3)."
+    ],
+    "es": [
+     "Ninguna letra tiene el mismo número delante, así que primero multiplicamos. Para eliminar y, hacemos que los dos números delante de y sean 6: multiplicamos la primera ecuación por 2 → 4x + 6y = 26, y la segunda por 3 → 15x − 6y = 12 (cada término, también el lado derecho).",
+     "Ahora los términos en y tienen signos opuestos (+6y y −6y), así que SUMAMOS las ecuaciones: 4x + 15x + 6y − 6y = 26 + 12 → 19x = 38 → x = 2.",
+     "Sustituimos x = 2 en la primera ecuación ORIGINAL: 2 × 2 + 3y = 13 → 4 + 3y = 13 → 3y = 9 → y = 3.",
+     "Comprobación en LAS DOS ecuaciones originales: 2 × 2 + 3 × 3 = 4 + 9 = 13 ✓ y 5 × 2 − 2 × 3 = 10 − 6 = 4 ✓. Las rectas se cortan en (2, 3)."
+    ]
+   },
+   "answer": {
+    "en": "x = 2, y = 3 — the point (2, 3)",
+    "fr": "x = 2, y = 3 — le point (2, 3)",
+    "ht": "x = 2, y = 3 — pwen (2, 3)",
+    "es": "x = 2, y = 3 — el punto (2, 3)"
+   }
+  },
+  {
+   "q": {
+    "en": "At a market (made-up prices), 3 mangoes and 2 avocados cost $13, and 1 mango and 4 avocados cost $16. Find the price of one mango and of one avocado.",
+    "fr": "Au marché (prix inventés), 3 mangues et 2 avocats coûtent 13 $, et 1 mangue et 4 avocats coûtent 16 $. Trouve le prix d'une mangue et celui d'un avocat.",
+    "ht": "Nan mache a (pri envante), 3 mango ak 2 zaboka koute 13 $, e 1 mango ak 4 zaboka koute 16 $. Jwenn pri yon mango ak pri yon zaboka.",
+    "es": "En un mercado (precios inventados), 3 mangos y 2 aguacates cuestan $13, y 1 mango y 4 aguacates cuestan $16. Halla el precio de un mango y el de un aguacate."
+   },
+   "steps": {
+    "en": [
+     "Name the unknowns with units: m = price of one mango in dollars, a = price of one avocado in dollars. The two facts give 3m + 2a = 13 and m + 4a = 16.",
+     "The second equation has m alone (a 1 in front), so use substitution: m = 16 − 4a. Put it, in brackets, into the OTHER equation: 3(16 − 4a) + 2a = 13 → 48 − 12a + 2a = 13 → 48 − 10a = 13 → 10a = 35 → a = 3.5.",
+     "Back: m = 16 − 4 × 3.5 = 16 − 14 = 2.",
+     "Check in the STORY: 3 mangoes and 2 avocados = 3 × $2 + 2 × $3.50 = $6 + $7 = $13 ✓; 1 mango and 4 avocados = $2 + $14 = $16 ✓. Prices are positive and sensible."
+    ],
+    "fr": [
+     "On nomme les inconnues avec leurs unités : m = prix d'une mangue en dollars, a = prix d'un avocat en dollars. Les deux informations donnent 3m + 2a = 13 et m + 4a = 16.",
+     "Dans la deuxième équation, m est seul (un 1 devant), donc on fait une substitution : m = 16 − 4a. On le met, entre parenthèses, dans L'AUTRE équation : 3(16 − 4a) + 2a = 13 → 48 − 12a + 2a = 13 → 48 − 10a = 13 → 10a = 35 → a = 3,5.",
+     "Puis : m = 16 − 4 × 3,5 = 16 − 14 = 2.",
+     "Vérification dans L'HISTOIRE : 3 mangues et 2 avocats = 3 × 2 $ + 2 × 3,50 $ = 6 $ + 7 $ = 13 $ ✓ ; 1 mangue et 4 avocats = 2 $ + 14 $ = 16 $ ✓. Les prix sont positifs et raisonnables."
+    ],
+    "ht": [
+     "Bay enkoni yo non ak inite yo: m = pri yon mango an dola, a = pri yon zaboka an dola. De enfòmasyon yo bay 3m + 2a = 13 ak m + 4a = 16.",
+     "Nan dezyèm ekwasyon an, m poukont li (yon 1 devan l), kidonk nou fè sibstitisyon: m = 16 − 4a. Mete l, ant parantèz, nan LÒT ekwasyon an: 3(16 − 4a) + 2a = 13 → 48 − 12a + 2a = 13 → 48 − 10a = 13 → 10a = 35 → a = 3,5.",
+     "Apre: m = 16 − 4 × 3,5 = 16 − 14 = 2.",
+     "Verifye nan ISTWA a: 3 mango ak 2 zaboka = 3 × 2 $ + 2 × 3,50 $ = 6 $ + 7 $ = 13 $ ✓; 1 mango ak 4 zaboka = 2 $ + 14 $ = 16 $ ✓. Pri yo pozitif e yo gen sans."
+    ],
+    "es": [
+     "Nombra las incógnitas con unidades: m = precio de un mango en dólares, a = precio de un aguacate en dólares. Los dos datos dan 3m + 2a = 13 y m + 4a = 16.",
+     "En la segunda ecuación m está sola (un 1 delante), así que usamos sustitución: m = 16 − 4a. La ponemos, entre paréntesis, en la OTRA ecuación: 3(16 − 4a) + 2a = 13 → 48 − 12a + 2a = 13 → 48 − 10a = 13 → 10a = 35 → a = 3.5.",
+     "Luego: m = 16 − 4 × 3.5 = 16 − 14 = 2.",
+     "Comprobación en la HISTORIA: 3 mangos y 2 aguacates = 3 × $2 + 2 × $3.50 = $6 + $7 = $13 ✓; 1 mango y 4 aguacates = $2 + $14 = $16 ✓. Los precios son positivos y razonables."
+    ]
+   },
+   "answer": {
+    "en": "A mango costs $2 and an avocado costs $3.50.",
+    "fr": "Une mangue coûte 2 $ et un avocat 3,50 $.",
+    "ht": "Yon mango koute 2 $ e yon zaboka koute 3,50 $.",
+    "es": "Un mango cuesta $2 y un aguacate $3.50."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "What a system is: one point that makes both equations true",
+    "fr": "Ce qu'est un système : un point qui rend les deux équations vraies",
+    "ht": "Sa yon sistèm ye: yon pwen ki fè tou de ekwasyon yo vre",
+    "es": "Qué es un sistema: un punto que hace verdaderas las dos ecuaciones"
+   },
+   "world": {
+    "en": "The Chinese book The Nine Chapters on the Mathematical Art, known by about the 1st century CE, has a whole chapter (chapter 8, 'Fangcheng', rectangular arrays) on solving several equations at once. Its first problem asks how much grain is in one bundle of three grades of crop when 3 top, 2 medium and 1 low bundles give 39 dou, 2, 3 and 1 give 34, and 1, 2 and 3 give 26. The numbers were laid out as counting rods on a board in columns and combined column by column — the same idea as elimination, about 1,500 years before it appeared in European books.",
+    "fr": "Le livre chinois Les Neuf Chapitres sur l'art mathématique, connu vers le Ier siècle de notre ère, a un chapitre entier (le chapitre 8, « Fangcheng », les tableaux rectangulaires) sur la résolution de plusieurs équations à la fois. Son premier problème demande combien de grain contient une gerbe de trois qualités de récolte quand 3 gerbes de qualité supérieure, 2 de moyenne et 1 d'inférieure donnent 39 dou, 2, 3 et 1 donnent 34, et 1, 2 et 3 donnent 26. Les nombres étaient posés en baguettes à calculer sur une planche, en colonnes, et combinés colonne par colonne — la même idée que l'élimination, environ 1 500 ans avant qu'elle n'apparaisse dans les livres européens.",
+    "ht": "Liv chinwa Nèf Chapit sou Atizay Matematik la, ke moun te konnen depi anviwon 1ye syèk epòk nou an, gen yon chapit antye (chapit 8, « Fangcheng », tablo rektangilè) sou kijan pou rezoud plizyè ekwasyon an menm tan. Premye pwoblèm li mande konbyen grenn ki genyen nan yon pakèt twa kalite rekòt lè 3 pakèt premye kalite, 2 mwayen ak 1 ba bay 39 dou, 2, 3 ak 1 bay 34, e 1, 2 ak 3 bay 26. Yo te ranje nonm yo ak ti baton pou konte sou yon planch, an kolòn, epi yo te konbine yo kolòn pa kolòn — menm lide ak eliminasyon, anviwon 1 500 an anvan li te parèt nan liv ewopeyen yo.",
+    "es": "El libro chino Los nueve capítulos sobre el arte matemático, conocido hacia el siglo I de nuestra era, tiene un capítulo entero (el capítulo 8, «Fangcheng», tablas rectangulares) sobre resolver varias ecuaciones a la vez. Su primer problema pregunta cuánto grano hay en un haz de tres calidades de cosecha cuando 3 haces de primera, 2 de segunda y 1 de tercera dan 39 dou, 2, 3 y 1 dan 34, y 1, 2 y 3 dan 26. Los números se colocaban con varillas de contar en un tablero, en columnas, y se combinaban columna por columna — la misma idea que la reducción, unos 1500 años antes de que apareciera en los libros europeos."
+   }
+  },
+  {
+   "focus": {
+    "en": "The graphical method: where two lines cross, and one, none or infinitely many solutions",
+    "fr": "La méthode graphique : là où deux droites se coupent, et une, aucune ou une infinité de solutions",
+    "ht": "Metòd grafik la: kote de dwat kwaze, ak yon, okenn oswa yon enfinite solisyon",
+    "es": "El método gráfico: donde se cortan dos rectas, y una, ninguna o infinitas soluciones"
+   },
+   "world": {
+    "en": "In 1637 the French philosopher René Descartes published La Géométrie, which joined algebra and geometry: an equation could be seen as a line or a curve, and a point as a pair of numbers. Pierre de Fermat had the same idea at about the same time in work that circulated by hand. Because of them, 'solve these two equations' and 'find where these two lines cross' are the same question — the picture you make in the built-in sheet or grapher this week.",
+    "fr": "En 1637, le philosophe français René Descartes a publié La Géométrie, qui a réuni l'algèbre et la géométrie : une équation pouvait être vue comme une droite ou une courbe, et un point comme un couple de nombres. Pierre de Fermat a eu la même idée à peu près au même moment, dans des écrits qui circulaient à la main. Grâce à eux, « résoudre ces deux équations » et « trouver où ces deux droites se coupent » sont la même question — l'image que tu fais cette semaine dans la feuille ou le grapheur intégrés.",
+    "ht": "An 1637, filozòf fransè René Descartes te pibliye La Géométrie, ki te mete aljèb ak jeyometri ansanm: yon ekwasyon te ka parèt tankou yon dwat oswa yon koub, e yon pwen tankou yon pè nonm. Pierre de Fermat te gen menm lide a prèske an menm tan, nan ekri ki te sikile alamen. Gras a yo, « rezoud de ekwasyon sa yo » ak « jwenn kote de dwat sa yo kwaze » se menm kesyon an — imaj ou fè semèn sa a nan fèy oswa grafè entegre a.",
+    "es": "En 1637 el filósofo francés René Descartes publicó La Géométrie, que unió el álgebra y la geometría: una ecuación podía verse como una recta o una curva, y un punto como un par de números. Pierre de Fermat tuvo la misma idea más o menos al mismo tiempo, en escritos que circulaban a mano. Gracias a ellos, «resolver estas dos ecuaciones» y «hallar dónde se cortan estas dos rectas» son la misma pregunta — la imagen que haces esta semana en la hoja o el graficador integrados."
+   }
+  },
+  {
+   "focus": {
+    "en": "Substitution: replace one letter with what it equals",
+    "fr": "La substitution : remplacer une lettre par ce qu'elle vaut",
+    "ht": "Sibstitisyon: ranplase yon lèt ak sa li egal",
+    "es": "Sustitución: reemplazar una letra por lo que vale"
+   },
+   "world": {
+    "en": "Diophantus of Alexandria, who probably lived in the 3rd century CE, wrote the Arithmetica. Its very first problem is 'to divide a given number into two numbers with a given difference', with 100 and 40 as the example. Instead of using two unknowns, he called the smaller number his unknown and wrote the larger one as 'the unknown plus 40' — exactly what substitution does — so the unknown twice plus 40 makes 100, the smaller number is 30 and the larger 70. Try it in today's practice.",
+    "fr": "Diophante d'Alexandrie, qui a sans doute vécu au IIIe siècle de notre ère, a écrit les Arithmétiques. Leur tout premier problème est « partager un nombre donné en deux nombres dont la différence est donnée », avec 100 et 40 comme exemple. Au lieu d'utiliser deux inconnues, il a appelé le plus petit nombre son inconnue et a écrit le plus grand comme « l'inconnue plus 40 » — exactement ce que fait la substitution — donc deux fois l'inconnue plus 40 font 100, le petit nombre est 30 et le grand 70. Essaie-le dans les exercices d'aujourd'hui.",
+    "ht": "Diofant Aleksandri, ki te pwobableman viv nan 3yèm syèk epòk nou an, te ekri Aritmetik la. Premye pwoblèm li se « separe yon nonm yo bay an de nonm ki gen yon diferans yo bay », ak 100 ak 40 kòm egzanp. Olye li sèvi ak de enkoni, li te rele pi piti nonm nan enkoni li, epi li te ekri pi gwo a « enkoni a plis 40 » — egzakteman sa sibstitisyon fè — kidonk de fwa enkoni a plis 40 fè 100, ti nonm nan se 30 e gwo a 70. Eseye l nan egzèsis jodi a.",
+    "es": "Diofanto de Alejandría, que probablemente vivió en el siglo III de nuestra era, escribió la Aritmética. Su primerísimo problema es «dividir un número dado en dos números con una diferencia dada», con 100 y 40 como ejemplo. En lugar de usar dos incógnitas, llamó incógnita al número menor y escribió el mayor como «la incógnita más 40» — exactamente lo que hace la sustitución —, así que dos veces la incógnita más 40 dan 100, el menor es 30 y el mayor 70. Pruébalo en la práctica de hoy."
+   }
+  },
+  {
+   "focus": {
+    "en": "Elimination: add or subtract the equations to remove a letter",
+    "fr": "L'élimination : additionner ou soustraire les équations pour faire disparaître une lettre",
+    "ht": "Eliminasyon: adisyone oswa soustrè ekwasyon yo pou fè yon lèt disparèt",
+    "es": "Reducción: sumar o restar las ecuaciones para eliminar una letra"
+   },
+   "world": {
+    "en": "In 1801 the young German mathematician Carl Friedrich Gauss predicted where the newly found and then lost dwarf planet Ceres would reappear, and astronomers found it again close to his prediction at the very end of 1801. In later work on the orbit of the asteroid Pallas (1810) he set out a careful step-by-step way of eliminating unknowns from many equations. That method is now called Gaussian elimination — although the Nine Chapters used the same idea far earlier — and computers still use it every day to solve systems with thousands of unknowns.",
+    "fr": "En 1801, le jeune mathématicien allemand Carl Friedrich Gauss a prédit où la planète naine Cérès, découverte puis perdue de vue, réapparaîtrait, et les astronomes l'ont retrouvée près de sa prédiction tout à la fin de 1801. Dans un travail plus tardif sur l'orbite de l'astéroïde Pallas (1810), il a décrit une façon soigneuse, étape par étape, d'éliminer les inconnues de nombreuses équations. Cette méthode s'appelle aujourd'hui l'élimination de Gauss — même si les Neuf Chapitres utilisaient la même idée bien plus tôt — et les ordinateurs s'en servent encore chaque jour pour résoudre des systèmes de milliers d'inconnues.",
+    "ht": "An 1801, jèn matematisyen alman Carl Friedrich Gauss te predi ki kote planèt nen Seres, yo te fèk jwenn epi pèdi, ta reparèt, e astwonòm yo te jwenn li ankò toupre prediksyon li a nan dènye jou ane 1801. Nan yon travay pita sou òbit astewoyid Palas (1810), li te dekri yon fason byen fèt, etap pa etap, pou elimine enkoni yo nan anpil ekwasyon. Jodi a yo rele metòd sa a eliminasyon Gauss — menm si Nèf Chapit yo te itilize menm lide a byen lontan anvan — e òdinatè toujou sèvi ak li chak jou pou rezoud sistèm ki gen plizyè milye enkoni.",
+    "es": "En 1801 el joven matemático alemán Carl Friedrich Gauss predijo dónde reaparecería el planeta enano Ceres, recién descubierto y luego perdido, y los astrónomos lo encontraron de nuevo cerca de su predicción a finales de 1801. En un trabajo posterior sobre la órbita del asteroide Palas (1810) describió una forma cuidadosa, paso a paso, de eliminar incógnitas de muchas ecuaciones. Hoy ese método se llama eliminación de Gauss — aunque Los nueve capítulos usaban la misma idea mucho antes — y las computadoras lo siguen usando cada día para resolver sistemas con miles de incógnitas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Systems from real problems, and choosing the best method",
+    "fr": "Des systèmes tirés de problèmes réels, et choisir la meilleure méthode",
+    "ht": "Sistèm ki soti nan pwoblèm reyèl, ak kijan pou chwazi pi bon metòd la",
+    "es": "Sistemas a partir de problemas reales, y cómo elegir el mejor método"
+   },
+   "world": {
+    "en": "A phone's GPS finds where you are by solving a system of equations: each satellite signal gives one equation, and the receiver needs signals from at least four satellites to work out four unknowns — east–west position, north–south position, height and the exact time. Those equations are not straight lines, but the idea is today's: one answer that fits every equation at once. Weather forecasts, bridge designs and the electricity network are also planned by solving very large systems of equations on computers.",
+    "fr": "Le GPS d'un téléphone trouve où tu es en résolvant un système d'équations : chaque signal de satellite donne une équation, et le récepteur a besoin des signaux d'au moins quatre satellites pour trouver quatre inconnues — la position est–ouest, la position nord–sud, l'altitude et l'heure exacte. Ces équations ne sont pas des droites, mais l'idée est celle d'aujourd'hui : une réponse qui vérifie toutes les équations à la fois. Les prévisions météo, la conception des ponts et le réseau électrique sont aussi calculés en résolvant de très grands systèmes d'équations sur ordinateur.",
+    "ht": "GPS yon telefòn jwenn kote ou ye lè li rezoud yon sistèm ekwasyon: chak siyal satelit bay yon ekwasyon, e reseptè a bezwen siyal omwen kat satelit pou jwenn kat enkoni — pozisyon lès–lwès, pozisyon nò–sid, wotè ak lè egzak la. Ekwasyon sa yo pa dwat, men lide a se pa jodi a: yon repons ki mache pou tout ekwasyon yo an menm tan. Previzyon meteyo, plan pon ak rezo kouran an kalkile tou lè yo rezoud gwo sistèm ekwasyon sou òdinatè.",
+    "es": "El GPS de un teléfono encuentra dónde estás resolviendo un sistema de ecuaciones: cada señal de satélite da una ecuación, y el receptor necesita señales de al menos cuatro satélites para hallar cuatro incógnitas — la posición este–oeste, la posición norte–sur, la altura y la hora exacta. Esas ecuaciones no son rectas, pero la idea es la de hoy: una respuesta que cumple todas las ecuaciones a la vez. Los pronósticos del tiempo, el diseño de puentes y la red eléctrica también se calculan resolviendo sistemas de ecuaciones muy grandes en computadoras."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "x + y = 10 and x − y = 4. Find x.",
+    "fr": "x + y = 10 et x − y = 4. Trouve x.",
+    "ht": "x + y = 10 ak x − y = 4. Jwenn x.",
+    "es": "x + y = 10 y x − y = 4. Halla x."
+   },
+   "a": "7",
+   "calc": "(10+4)/2",
+   "why": {
+    "en": "Add the equations: 2x = 14, so x = 7 (and y = 3). Check: 7 + 3 = 10 ✓, 7 − 3 = 4 ✓.",
+    "fr": "On additionne : 2x = 14, donc x = 7 (et y = 3). Vérification : 7 + 3 = 10 ✓, 7 − 3 = 4 ✓.",
+    "ht": "Adisyone ekwasyon yo: 2x = 14, kidonk x = 7 (e y = 3). Verifikasyon: 7 + 3 = 10 ✓, 7 − 3 = 4 ✓.",
+    "es": "Suma las ecuaciones: 2x = 14, así que x = 7 (e y = 3). Comprobación: 7 + 3 = 10 ✓, 7 − 3 = 4 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which point is the solution of y = 2x − 1 and y = −x + 5?",
+    "fr": "Quel point est la solution de y = 2x − 1 et y = −x + 5 ?",
+    "ht": "Ki pwen ki solisyon y = 2x − 1 ak y = −x + 5?",
+    "es": "¿Qué punto es la solución de y = 2x − 1 e y = −x + 5?"
+   },
+   "o": {
+    "en": [
+     "(2, 3)",
+     "(1, 1)",
+     "(0, 5)",
+     "(3, 5)"
+    ],
+    "fr": [
+     "(2, 3)",
+     "(1, 1)",
+     "(0, 5)",
+     "(3, 5)"
+    ],
+    "ht": [
+     "(2, 3)",
+     "(1, 1)",
+     "(0, 5)",
+     "(3, 5)"
+    ],
+    "es": [
+     "(2, 3)",
+     "(1, 1)",
+     "(0, 5)",
+     "(3, 5)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "(2, 3) fits both: 2 × 2 − 1 = 3 and −2 + 5 = 3. (1, 1) and (3, 5) are only on the first line, (0, 5) only on the second.",
+    "fr": "(2, 3) vérifie les deux : 2 × 2 − 1 = 3 et −2 + 5 = 3. (1, 1) et (3, 5) ne sont que sur la première droite, (0, 5) que sur la seconde.",
+    "ht": "(2, 3) mache pou tou de: 2 × 2 − 1 = 3 ak −2 + 5 = 3. (1, 1) ak (3, 5) sou premye dwat la sèlman, (0, 5) sou dezyèm nan sèlman.",
+    "es": "(2, 3) cumple las dos: 2 × 2 − 1 = 3 y −2 + 5 = 3. (1, 1) y (3, 5) solo están en la primera recta, (0, 5) solo en la segunda."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve by substitution: y = 2x − 1 and 3x + 2y = 12. What is x?",
+    "fr": "Résous par substitution : y = 2x − 1 et 3x + 2y = 12. Combien vaut x ?",
+    "ht": "Rezoud pa sibstitisyon: y = 2x − 1 ak 3x + 2y = 12. Konbyen x vo?",
+    "es": "Resuelve por sustitución: y = 2x − 1 y 3x + 2y = 12. ¿Cuánto vale x?"
+   },
+   "a": "2",
+   "calc": "(12+2)/7",
+   "why": {
+    "en": "3x + 2(2x − 1) = 12 → 7x − 2 = 12 → 7x = 14 → x = 2, then y = 3.",
+    "fr": "3x + 2(2x − 1) = 12 → 7x − 2 = 12 → 7x = 14 → x = 2, puis y = 3.",
+    "ht": "3x + 2(2x − 1) = 12 → 7x − 2 = 12 → 7x = 14 → x = 2, apre y = 3.",
+    "es": "3x + 2(2x − 1) = 12 → 7x − 2 = 12 → 7x = 14 → x = 2, luego y = 3."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "How many solutions does the system y = 3x + 2 and y = 3x − 4 have?",
+    "fr": "Combien de solutions le système y = 3x + 2 et y = 3x − 4 a-t-il ?",
+    "ht": "Konbyen solisyon sistèm y = 3x + 2 ak y = 3x − 4 genyen?",
+    "es": "¿Cuántas soluciones tiene el sistema y = 3x + 2 e y = 3x − 4?"
+   },
+   "o": {
+    "en": [
+     "None — the lines are parallel",
+     "Exactly one",
+     "Exactly two",
+     "Infinitely many"
+    ],
+    "fr": [
+     "Aucune — les droites sont parallèles",
+     "Exactement une",
+     "Exactement deux",
+     "Une infinité"
+    ],
+    "ht": [
+     "Okenn — dwat yo paralèl",
+     "Egzakteman youn",
+     "Egzakteman de",
+     "Yon enfinite"
+    ],
+    "es": [
+     "Ninguna — las rectas son paralelas",
+     "Exactamente una",
+     "Exactamente dos",
+     "Infinitas"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Same slope (3), different intercepts (2 and −4): the lines never meet. Subtracting gives 0 = 6, which is false.",
+    "fr": "Même pente (3), ordonnées à l'origine différentes (2 et −4) : les droites ne se rencontrent jamais. En soustrayant, on obtient 0 = 6, ce qui est faux.",
+    "ht": "Menm pant (3), òdone nan orijin diferan (2 ak −4): dwat yo pa janm rankontre. Si ou soustrè, ou jwenn 0 = 6, ki fo.",
+    "es": "Misma pendiente (3), distinta ordenada al origen (2 y −4): las rectas nunca se encuentran. Al restar se obtiene 0 = 6, que es falso."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve: 3x + 2y = 18 and 3x − y = 9. What is y?",
+    "fr": "Résous : 3x + 2y = 18 et 3x − y = 9. Combien vaut y ?",
+    "ht": "Rezoud: 3x + 2y = 18 ak 3x − y = 9. Konbyen y vo?",
+    "es": "Resuelve: 3x + 2y = 18 y 3x − y = 9. ¿Cuánto vale y?"
+   },
+   "a": "3",
+   "calc": "(18-9)/3",
+   "why": {
+    "en": "Same 3x in both, same sign: subtract → 2y − (−y) = 18 − 9 → 3y = 9 → y = 3 (and x = 4).",
+    "fr": "Même 3x dans les deux, même signe : on soustrait → 2y − (−y) = 18 − 9 → 3y = 9 → y = 3 (et x = 4).",
+    "ht": "Menm 3x nan tou de, menm siy: soustrè → 2y − (−y) = 18 − 9 → 3y = 9 → y = 3 (e x = 4).",
+    "es": "Mismo 3x en las dos, mismo signo: resta → 2y − (−y) = 18 − 9 → 3y = 9 → y = 3 (y x = 4)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "How many solutions does the system 2x + y = 5 and 4x + 2y = 10 have?",
+    "fr": "Combien de solutions le système 2x + y = 5 et 4x + 2y = 10 a-t-il ?",
+    "ht": "Konbyen solisyon sistèm 2x + y = 5 ak 4x + 2y = 10 genyen?",
+    "es": "¿Cuántas soluciones tiene el sistema 2x + y = 5 y 4x + 2y = 10?"
+   },
+   "o": {
+    "en": [
+     "Infinitely many — it is the same line",
+     "None",
+     "Exactly one",
+     "Exactly two"
+    ],
+    "fr": [
+     "Une infinité — c'est la même droite",
+     "Aucune",
+     "Exactement une",
+     "Exactement deux"
+    ],
+    "ht": [
+     "Yon enfinite — se menm dwat la",
+     "Okenn",
+     "Egzakteman youn",
+     "Egzakteman de"
+    ],
+    "es": [
+     "Infinitas — es la misma recta",
+     "Ninguna",
+     "Exactamente una",
+     "Exactamente dos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The second equation is the first one times 2. Both are y = −2x + 5, so every point of that line is a solution (elimination gives 0 = 0).",
+    "fr": "La deuxième équation est la première multipliée par 2. Les deux donnent y = −2x + 5, donc chaque point de cette droite est une solution (l'élimination donne 0 = 0).",
+    "ht": "Dezyèm ekwasyon an se premye a fwa 2. Tou de bay y = −2x + 5, kidonk chak pwen sou dwat sa a se yon solisyon (eliminasyon bay 0 = 0).",
+    "es": "La segunda ecuación es la primera por 2. Las dos son y = −2x + 5, así que cada punto de esa recta es solución (la reducción da 0 = 0)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve: y = x + 3 and 2x + y = 18. What is y?",
+    "fr": "Résous : y = x + 3 et 2x + y = 18. Combien vaut y ?",
+    "ht": "Rezoud: y = x + 3 ak 2x + y = 18. Konbyen y vo?",
+    "es": "Resuelve: y = x + 3 y 2x + y = 18. ¿Cuánto vale y?"
+   },
+   "a": "8",
+   "calc": "(18-3)/3+3",
+   "why": {
+    "en": "2x + (x + 3) = 18 → 3x = 15 → x = 5, so y = 5 + 3 = 8. Check: 10 + 8 = 18 ✓.",
+    "fr": "2x + (x + 3) = 18 → 3x = 15 → x = 5, donc y = 5 + 3 = 8. Vérification : 10 + 8 = 18 ✓.",
+    "ht": "2x + (x + 3) = 18 → 3x = 15 → x = 5, kidonk y = 5 + 3 = 8. Verifikasyon: 10 + 8 = 18 ✓.",
+    "es": "2x + (x + 3) = 18 → 3x = 15 → x = 5, así que y = 5 + 3 = 8. Comprobación: 10 + 8 = 18 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve by elimination: 2x + 3y = 13 and 5x − 2y = 4. What is x?",
+    "fr": "Résous par élimination : 2x + 3y = 13 et 5x − 2y = 4. Combien vaut x ?",
+    "ht": "Rezoud pa eliminasyon: 2x + 3y = 13 ak 5x − 2y = 4. Konbyen x vo?",
+    "es": "Resuelve por reducción: 2x + 3y = 13 y 5x − 2y = 4. ¿Cuánto vale x?"
+   },
+   "a": "2",
+   "calc": "(13*2+4*3)/(2*2+5*3)",
+   "why": {
+    "en": "× 2 and × 3: 4x + 6y = 26 and 15x − 6y = 12; add → 19x = 38 → x = 2 (and y = 3).",
+    "fr": "× 2 et × 3 : 4x + 6y = 26 et 15x − 6y = 12 ; on additionne → 19x = 38 → x = 2 (et y = 3).",
+    "ht": "× 2 ak × 3: 4x + 6y = 26 ak 15x − 6y = 12; adisyone → 19x = 38 → x = 2 (e y = 3).",
+    "es": "× 2 y × 3: 4x + 6y = 26 y 15x − 6y = 12; suma → 19x = 38 → x = 2 (e y = 3)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student says that x = 3, y = 6 solves x + y = 9 and 2x − y = 3. Who is right?",
+    "fr": "Un élève dit que x = 3, y = 6 est la solution de x + y = 9 et 2x − y = 3. Qui a raison ?",
+    "ht": "Yon elèv di x = 3, y = 6 se solisyon x + y = 9 ak 2x − y = 3. Kiyès ki gen rezon?",
+    "es": "Un estudiante dice que x = 3, y = 6 resuelve x + y = 9 y 2x − y = 3. ¿Quién tiene razón?"
+   },
+   "o": {
+    "en": [
+     "It is wrong: it fits the first equation but not the second",
+     "It is right, because 3 + 6 = 9",
+     "It is right, because both numbers are whole",
+     "It is wrong, because x must be bigger than y"
+    ],
+    "fr": [
+     "C'est faux : ça vérifie la première équation mais pas la seconde",
+     "C'est juste, car 3 + 6 = 9",
+     "C'est juste, car les deux nombres sont entiers",
+     "C'est faux, car x doit être plus grand que y"
+    ],
+    "ht": [
+     "Li pa bon: li mache nan premye ekwasyon an men pa nan dezyèm nan",
+     "Li bon, paske 3 + 6 = 9",
+     "Li bon, paske tou de nonm yo antye",
+     "Li pa bon, paske x dwe pi gwo pase y"
+    ],
+    "es": [
+     "Es incorrecto: cumple la primera ecuación pero no la segunda",
+     "Es correcto, porque 3 + 6 = 9",
+     "Es correcto, porque los dos números son enteros",
+     "Es incorrecto, porque x debe ser mayor que y"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "2 × 3 − 6 = 0, not 3. Check BOTH equations. Adding them gives 3x = 12, so x = 4, y = 5 (4 + 5 = 9 ✓, 8 − 5 = 3 ✓).",
+    "fr": "2 × 3 − 6 = 0, pas 3. Vérifie les DEUX équations. En les additionnant, 3x = 12, donc x = 4, y = 5 (4 + 5 = 9 ✓, 8 − 5 = 3 ✓).",
+    "ht": "2 × 3 − 6 = 0, pa 3. Verifye TOU DE ekwasyon yo. Si ou adisyone yo, 3x = 12, kidonk x = 4, y = 5 (4 + 5 = 9 ✓, 8 − 5 = 3 ✓).",
+    "es": "2 × 3 − 6 = 0, no 3. Comprueba LAS DOS ecuaciones. Al sumarlas, 3x = 12, así que x = 4, y = 5 (4 + 5 = 9 ✓, 8 − 5 = 3 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve: x = 2y and x + y = 21. What is y?",
+    "fr": "Résous : x = 2y et x + y = 21. Combien vaut y ?",
+    "ht": "Rezoud: x = 2y ak x + y = 21. Konbyen y vo?",
+    "es": "Resuelve: x = 2y y x + y = 21. ¿Cuánto vale y?"
+   },
+   "a": "7",
+   "calc": "21/3",
+   "why": {
+    "en": "2y + y = 21 → 3y = 21 → y = 7 (and x = 14).",
+    "fr": "2y + y = 21 → 3y = 21 → y = 7 (et x = 14).",
+    "ht": "2y + y = 21 → 3y = 21 → y = 7 (e x = 14).",
+    "es": "2y + y = 21 → 3y = 21 → y = 7 (y x = 14)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve: 4x + y = 11 and 2x + y = 7. What is x?",
+    "fr": "Résous : 4x + y = 11 et 2x + y = 7. Combien vaut x ?",
+    "ht": "Rezoud: 4x + y = 11 ak 2x + y = 7. Konbyen x vo?",
+    "es": "Resuelve: 4x + y = 11 y 2x + y = 7. ¿Cuánto vale x?"
+   },
+   "a": "2",
+   "calc": "(11-7)/2",
+   "why": {
+    "en": "Same +y in both: subtract → 2x = 4 → x = 2 (and y = 3).",
+    "fr": "Même +y dans les deux : on soustrait → 2x = 4 → x = 2 (et y = 3).",
+    "ht": "Menm +y nan tou de: soustrè → 2x = 4 → x = 2 (e y = 3).",
+    "es": "Mismo +y en las dos: resta → 2x = 4 → x = 2 (e y = 3)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which first step removes y from 3x + 2y = 12 and 5x − y = 7?",
+    "fr": "Quelle première étape fait disparaître y de 3x + 2y = 12 et 5x − y = 7 ?",
+    "ht": "Ki premye etap ki fè y disparèt nan 3x + 2y = 12 ak 5x − y = 7?",
+    "es": "¿Qué primer paso elimina y de 3x + 2y = 12 y 5x − y = 7?"
+   },
+   "o": {
+    "en": [
+     "Multiply the second equation by 2, then add",
+     "Add the equations as they are",
+     "Multiply the first equation by 2, then subtract",
+     "Subtract the equations as they are"
+    ],
+    "fr": [
+     "Multiplier la deuxième équation par 2, puis additionner",
+     "Additionner les équations telles quelles",
+     "Multiplier la première équation par 2, puis soustraire",
+     "Soustraire les équations telles quelles"
+    ],
+    "ht": [
+     "Miltipliye dezyèm ekwasyon an pa 2, apre adisyone",
+     "Adisyone ekwasyon yo jan yo ye a",
+     "Miltipliye premye ekwasyon an pa 2, apre soustrè",
+     "Soustrè ekwasyon yo jan yo ye a"
+    ],
+    "es": [
+     "Multiplicar la segunda ecuación por 2 y luego sumar",
+     "Sumar las ecuaciones tal como están",
+     "Multiplicar la primera ecuación por 2 y luego restar",
+     "Restar las ecuaciones tal como están"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "10x − 2y = 14 added to 3x + 2y = 12 gives 13x = 26, so x = 2 and y = 3. The other steps leave a y-term.",
+    "fr": "10x − 2y = 14 ajoutée à 3x + 2y = 12 donne 13x = 26, donc x = 2 et y = 3. Les autres étapes laissent un terme en y.",
+    "ht": "10x − 2y = 14 adisyone ak 3x + 2y = 12 bay 13x = 26, kidonk x = 2 e y = 3. Lòt etap yo kite yon tèm y.",
+    "es": "10x − 2y = 14 sumada a 3x + 2y = 12 da 13x = 26, así que x = 2 e y = 3. Los otros pasos dejan un término en y."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve: x + 2y = 7 and 3x − 2y = 5. What is y?",
+    "fr": "Résous : x + 2y = 7 et 3x − 2y = 5. Combien vaut y ?",
+    "ht": "Rezoud: x + 2y = 7 ak 3x − 2y = 5. Konbyen y vo?",
+    "es": "Resuelve: x + 2y = 7 y 3x − 2y = 5. ¿Cuánto vale y?"
+   },
+   "a": "2",
+   "calc": "(7-(7+5)/4)/2",
+   "why": {
+    "en": "+2y and −2y: add → 4x = 12 → x = 3; then 3 + 2y = 7 → y = 2.",
+    "fr": "+2y et −2y : on additionne → 4x = 12 → x = 3 ; puis 3 + 2y = 7 → y = 2.",
+    "ht": "+2y ak −2y: adisyone → 4x = 12 → x = 3; apre 3 + 2y = 7 → y = 2.",
+    "es": "+2y y −2y: suma → 4x = 12 → x = 3; luego 3 + 2y = 7 → y = 2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve: x + y = 2 and x − y = 8. What is y?",
+    "fr": "Résous : x + y = 2 et x − y = 8. Combien vaut y ?",
+    "ht": "Rezoud: x + y = 2 ak x − y = 8. Konbyen y vo?",
+    "es": "Resuelve: x + y = 2 y x − y = 8. ¿Cuánto vale y?"
+   },
+   "a": "-3",
+   "calc": "(2-8)/2",
+   "why": {
+    "en": "Add: 2x = 10 → x = 5; then 5 + y = 2 → y = −3. Check: 5 − (−3) = 8 ✓. A solution can be negative.",
+    "fr": "On additionne : 2x = 10 → x = 5 ; puis 5 + y = 2 → y = −3. Vérification : 5 − (−3) = 8 ✓. Une solution peut être négative.",
+    "ht": "Adisyone: 2x = 10 → x = 5; apre 5 + y = 2 → y = −3. Verifikasyon: 5 − (−3) = 8 ✓. Yon solisyon ka negatif.",
+    "es": "Suma: 2x = 10 → x = 5; luego 5 + y = 2 → y = −3. Comprobación: 5 − (−3) = 8 ✓. Una solución puede ser negativa."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Solving a system, you reach 0 = 7. What does this mean?",
+    "fr": "En résolvant un système, tu arrives à 0 = 7. Qu'est-ce que cela veut dire ?",
+    "ht": "Pandan w ap rezoud yon sistèm, ou rive sou 0 = 7. Kisa sa vle di?",
+    "es": "Al resolver un sistema llegas a 0 = 7. ¿Qué significa?"
+   },
+   "o": {
+    "en": [
+     "There is no solution: the lines are parallel",
+     "x = 0 and y = 7",
+     "There are infinitely many solutions",
+     "Every system has one solution, so start again"
+    ],
+    "fr": [
+     "Il n'y a aucune solution : les droites sont parallèles",
+     "x = 0 et y = 7",
+     "Il y a une infinité de solutions",
+     "Tout système a une solution, donc recommence"
+    ],
+    "ht": [
+     "Pa gen okenn solisyon: dwat yo paralèl",
+     "x = 0 ak y = 7",
+     "Gen yon enfinite solisyon",
+     "Chak sistèm gen yon solisyon, kidonk rekòmanse"
+    ],
+    "es": [
+     "No hay ninguna solución: las rectas son paralelas",
+     "x = 0 e y = 7",
+     "Hay infinitas soluciones",
+     "Todo sistema tiene una solución, así que empieza de nuevo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Both letters disappeared and what is left is false, so no pair can work: parallel lines. (0 = 0 would mean infinitely many.) Do check your steps once.",
+    "fr": "Les deux lettres ont disparu et ce qui reste est faux, donc aucun couple ne peut marcher : droites parallèles. (0 = 0 voudrait dire une infinité.) Revérifie quand même tes étapes une fois.",
+    "ht": "Tou de lèt yo disparèt e sa ki rete a fo, kidonk okenn pè pa ka mache: dwat paralèl. (0 = 0 ta vle di yon enfinite.) Toujou tcheke etap ou yo yon fwa.",
+    "es": "Desaparecieron las dos letras y lo que queda es falso, así que ningún par funciona: rectas paralelas. (0 = 0 significaría infinitas.) Revisa tus pasos una vez."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The lines y = 2x + 1 and y = 4x − 5 cross at one point. What is its x-coordinate?",
+    "fr": "Les droites y = 2x + 1 et y = 4x − 5 se coupent en un point. Quelle est son abscisse x ?",
+    "ht": "Dwat y = 2x + 1 ak y = 4x − 5 kwaze nan yon pwen. Ki kowòdone x li?",
+    "es": "Las rectas y = 2x + 1 e y = 4x − 5 se cortan en un punto. ¿Cuál es su coordenada x?"
+   },
+   "a": "3",
+   "calc": "(1+5)/(4-2)",
+   "why": {
+    "en": "Where they cross the y-values are equal: 2x + 1 = 4x − 5 → 6 = 2x → x = 3 (y = 7 on both lines).",
+    "fr": "Au croisement, les y sont égaux : 2x + 1 = 4x − 5 → 6 = 2x → x = 3 (y = 7 sur les deux droites).",
+    "ht": "Kote yo kwaze, valè y yo egal: 2x + 1 = 4x − 5 → 6 = 2x → x = 3 (y = 7 sou tou de dwat yo).",
+    "es": "Donde se cortan, los valores de y son iguales: 2x + 1 = 4x − 5 → 6 = 2x → x = 3 (y = 7 en las dos rectas)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A school play sells adult tickets at $5 and child tickets at $2. 40 tickets bring in $140. How many adult tickets were sold?",
+    "fr": "Une pièce de théâtre scolaire vend des billets adulte à 5 $ et des billets enfant à 2 $. 40 billets rapportent 140 $. Combien de billets adulte ont été vendus ?",
+    "ht": "Yon pyès teyat lekòl vann tikè granmoun 5 $ ak tikè timoun 2 $. 40 tikè rapòte 140 $. Konbyen tikè granmoun yo vann?",
+    "es": "Una obra escolar vende entradas de adulto a $5 y de niño a $2. 40 entradas dan $140. ¿Cuántas entradas de adulto se vendieron?"
+   },
+   "a": "20",
+   "calc": "(140-2*40)/(5-2)",
+   "why": {
+    "en": "a + c = 40 and 5a + 2c = 140 → 5a + 2(40 − a) = 140 → 3a = 60 → a = 20 (c = 20; $100 + $40 = $140 ✓).",
+    "fr": "a + c = 40 et 5a + 2c = 140 → 5a + 2(40 − a) = 140 → 3a = 60 → a = 20 (c = 20 ; 100 $ + 40 $ = 140 $ ✓).",
+    "ht": "a + c = 40 ak 5a + 2c = 140 → 5a + 2(40 − a) = 140 → 3a = 60 → a = 20 (c = 20; 100 $ + 40 $ = 140 $ ✓).",
+    "es": "a + c = 40 y 5a + 2c = 140 → 5a + 2(40 − a) = 140 → 3a = 60 → a = 20 (c = 20; $100 + $40 = $140 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two numbers add up to 50 and their difference is 14. What is the larger number?",
+    "fr": "Deux nombres ont pour somme 50 et pour différence 14. Quel est le plus grand ?",
+    "ht": "De nonm fè 50 lè yo adisyone e diferans yo se 14. Ki pi gwo nonm nan?",
+    "es": "Dos números suman 50 y su diferencia es 14. ¿Cuál es el mayor?"
+   },
+   "a": "32",
+   "calc": "(50+14)/2",
+   "why": {
+    "en": "x + y = 50 and x − y = 14; add → 2x = 64 → x = 32 (the other is 18).",
+    "fr": "x + y = 50 et x − y = 14 ; on additionne → 2x = 64 → x = 32 (l'autre est 18).",
+    "ht": "x + y = 50 ak x − y = 14; adisyone → 2x = 64 → x = 32 (lòt la se 18).",
+    "es": "x + y = 50 y x − y = 14; suma → 2x = 64 → x = 32 (el otro es 18)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Diophantus's first problem: divide 100 into two numbers whose difference is 40. What is the smaller number?",
+    "fr": "Le premier problème de Diophante : partage 100 en deux nombres dont la différence est 40. Quel est le plus petit ?",
+    "ht": "Premye pwoblèm Diofant: separe 100 an de nonm ki gen 40 diferans. Ki pi piti nonm nan?",
+    "es": "El primer problema de Diofanto: divide 100 en dos números cuya diferencia sea 40. ¿Cuál es el menor?"
+   },
+   "a": "30",
+   "calc": "(100-40)/2",
+   "why": {
+    "en": "Smaller = s, larger = s + 40 (substitution): s + s + 40 = 100 → 2s = 60 → s = 30, and the larger is 70.",
+    "fr": "Petit = s, grand = s + 40 (substitution) : s + s + 40 = 100 → 2s = 60 → s = 30, et le grand vaut 70.",
+    "ht": "Piti = s, gwo = s + 40 (sibstitisyon): s + s + 40 = 100 → 2s = 60 → s = 30, e gwo a se 70.",
+    "es": "Menor = s, mayor = s + 40 (sustitución): s + s + 40 = 100 → 2s = 60 → s = 30, y el mayor es 70."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve: 2x + y = 7 and x − y = 1. What is x? (A fraction is fine.)",
+    "fr": "Résous : 2x + y = 7 et x − y = 1. Combien vaut x ? (Une fraction convient.)",
+    "ht": "Rezoud: 2x + y = 7 ak x − y = 1. Konbyen x vo? (Yon fraksyon bon.)",
+    "es": "Resuelve: 2x + y = 7 y x − y = 1. ¿Cuánto vale x? (Vale una fracción.)"
+   },
+   "a": "8/3",
+   "calc": "(7+1)/3",
+   "why": {
+    "en": "Add: 3x = 8 → x = 8/3; then y = 8/3 − 1 = 5/3. Check: 16/3 + 5/3 = 21/3 = 7 ✓. Not every solution is a whole number.",
+    "fr": "On additionne : 3x = 8 → x = 8/3 ; puis y = 8/3 − 1 = 5/3. Vérification : 16/3 + 5/3 = 21/3 = 7 ✓. Toutes les solutions ne sont pas entières.",
+    "ht": "Adisyone: 3x = 8 → x = 8/3; apre y = 8/3 − 1 = 5/3. Verifikasyon: 16/3 + 5/3 = 21/3 = 7 ✓. Se pa tout solisyon ki nonm antye.",
+    "es": "Suma: 3x = 8 → x = 8/3; luego y = 8/3 − 1 = 5/3. Comprobación: 16/3 + 5/3 = 21/3 = 7 ✓. No todas las soluciones son números enteros."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "12 coins are worth 200 cents. Some are 5-cent coins and the rest are 25-cent coins. How many 25-cent coins are there?",
+    "fr": "12 pièces valent 200 centimes. Certaines sont des pièces de 5 centimes et les autres des pièces de 25 centimes. Combien y a-t-il de pièces de 25 centimes ?",
+    "ht": "12 pyès monnen vo 200 kòb. Kèk se pyès 5 kòb e rès yo se pyès 25 kòb. Konbyen pyès 25 kòb ki genyen?",
+    "es": "12 monedas valen 200 centavos. Unas son de 5 centavos y las demás de 25 centavos. ¿Cuántas monedas de 25 centavos hay?"
+   },
+   "a": "7",
+   "calc": "(200-5*12)/(25-5)",
+   "why": {
+    "en": "f + q = 12 and 5f + 25q = 200 → 5(12 − q) + 25q = 200 → 60 + 20q = 200 → q = 7 (f = 5; 25 + 175 = 200 ✓).",
+    "fr": "f + q = 12 et 5f + 25q = 200 → 5(12 − q) + 25q = 200 → 60 + 20q = 200 → q = 7 (f = 5 ; 25 + 175 = 200 ✓).",
+    "ht": "f + q = 12 ak 5f + 25q = 200 → 5(12 − q) + 25q = 200 → 60 + 20q = 200 → q = 7 (f = 5; 25 + 175 = 200 ✓).",
+    "es": "f + q = 12 y 5f + 25q = 200 → 5(12 − q) + 25q = 200 → 60 + 20q = 200 → q = 7 (f = 5; 25 + 175 = 200 ✓)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which method is quickest for y = 4x − 3 and 2x + 5y = 7?",
+    "fr": "Quelle méthode est la plus rapide pour y = 4x − 3 et 2x + 5y = 7 ?",
+    "ht": "Ki metòd ki pi rapid pou y = 4x − 3 ak 2x + 5y = 7?",
+    "es": "¿Qué método es más rápido para y = 4x − 3 y 2x + 5y = 7?"
+   },
+   "o": {
+    "en": [
+     "Substitution, because y is already alone",
+     "Elimination after multiplying both equations by 10",
+     "Guessing pairs until one works",
+     "Reading a graph, because a graph is always exact"
+    ],
+    "fr": [
+     "La substitution, car y est déjà seul",
+     "L'élimination après avoir multiplié les deux équations par 10",
+     "Essayer des couples au hasard jusqu'à ce qu'un marche",
+     "Lire un graphique, car un graphique est toujours exact"
+    ],
+    "ht": [
+     "Sibstitisyon, paske y deja poukont li",
+     "Eliminasyon apre ou miltipliye tou de ekwasyon yo pa 10",
+     "Eseye pè o aza jiskaske youn mache",
+     "Li yon grafik, paske yon grafik toujou egzak"
+    ],
+    "es": [
+     "Sustitución, porque y ya está sola",
+     "Reducción después de multiplicar las dos ecuaciones por 10",
+     "Probar pares al azar hasta que uno funcione",
+     "Leer una gráfica, porque una gráfica siempre es exacta"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "y = 4x − 3 can go straight into the other equation: 2x + 5(4x − 3) = 7 → 22x = 22 → x = 1, y = 1. A graph only gives an estimate when the crossing is between grid points.",
+    "fr": "y = 4x − 3 peut aller directement dans l'autre équation : 2x + 5(4x − 3) = 7 → 22x = 22 → x = 1, y = 1. Un graphique ne donne qu'une estimation quand le croisement tombe entre les points du quadrillage.",
+    "ht": "y = 4x − 3 ka antre dirèkteman nan lòt ekwasyon an: 2x + 5(4x − 3) = 7 → 22x = 22 → x = 1, y = 1. Yon grafik bay sèlman yon estimasyon lè kwazman an tonbe ant pwen kadriyaj yo.",
+    "es": "y = 4x − 3 puede ir directo a la otra ecuación: 2x + 5(4x − 3) = 7 → 22x = 22 → x = 1, y = 1. Una gráfica solo da una estimación cuando el cruce cae entre puntos de la cuadrícula."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A mother is 3 times as old as her son. In 12 years she will be twice as old as he will be. How old is the son now?",
+    "fr": "Une mère a 3 fois l'âge de son fils. Dans 12 ans, elle aura le double de l'âge qu'il aura. Quel âge a le fils maintenant ?",
+    "ht": "Yon manman gen 3 fwa laj pitit gason li. Nan 12 an, l ap gen de fwa laj li va genyen. Ki laj pitit la genyen kounye a?",
+    "es": "Una madre tiene 3 veces la edad de su hijo. Dentro de 12 años tendrá el doble de la edad que él tenga. ¿Qué edad tiene el hijo ahora?"
+   },
+   "a": "12",
+   "calc": "24-12",
+   "why": {
+    "en": "m = 3s and m + 12 = 2(s + 12) → 3s + 12 = 2s + 24 → s = 12 (mother 36; in 12 years 48 = 2 × 24 ✓).",
+    "fr": "m = 3s et m + 12 = 2(s + 12) → 3s + 12 = 2s + 24 → s = 12 (la mère a 36 ans ; dans 12 ans 48 = 2 × 24 ✓).",
+    "ht": "m = 3s ak m + 12 = 2(s + 12) → 3s + 12 = 2s + 24 → s = 12 (manman an gen 36 an; nan 12 an 48 = 2 × 24 ✓).",
+    "es": "m = 3s y m + 12 = 2(s + 12) → 3s + 12 = 2s + 24 → s = 12 (la madre tiene 36; dentro de 12 años 48 = 2 × 24 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Taxi A charges $3 plus $1.50 per km. Taxi B charges $6 plus $1 per km. For how many km do they cost the same?",
+    "fr": "Le taxi A coûte 3 $ plus 1,50 $ par km. Le taxi B coûte 6 $ plus 1 $ par km. Pour combien de km coûtent-ils la même chose ?",
+    "ht": "Taksi A koute 3 $ plis 1,50 $ pa km. Taksi B koute 6 $ plis 1 $ pa km. Pou konbyen km yo koute menm pri?",
+    "es": "El taxi A cobra $3 más $1.50 por km. El taxi B cobra $6 más $1 por km. ¿Para cuántos km cuestan lo mismo?"
+   },
+   "a": "6",
+   "calc": "(6-3)/(1.5-1)",
+   "why": {
+    "en": "3 + 1.5d = 6 + d → 0.5d = 3 → d = 6 km (both cost $12). Shorter trips: A is cheaper; longer: B.",
+    "fr": "3 + 1,5d = 6 + d → 0,5d = 3 → d = 6 km (les deux coûtent 12 $). Plus court : A est moins cher ; plus long : B.",
+    "ht": "3 + 1,5d = 6 + d → 0,5d = 3 → d = 6 km (tou de koute 12 $). Pi kout: A pi bon mache; pi long: B.",
+    "es": "3 + 1.5d = 6 + d → 0.5d = 3 → d = 6 km (los dos cuestan $12). Más corto: A es más barato; más largo: B."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A shop mixes rice at $1.20 per kg with rice at $2.00 per kg to make 10 kg that cost $16 in total. How many kg of the cheaper rice are in the mix?",
+    "fr": "Une boutique mélange du riz à 1,20 $ le kg avec du riz à 2,00 $ le kg pour faire 10 kg qui coûtent 16 $ en tout. Combien de kg du riz le moins cher y a-t-il dans le mélange ?",
+    "ht": "Yon boutik melanje diri 1,20 $ pa kg ak diri 2,00 $ pa kg pou fè 10 kg ki koute 16 $ an tout. Konbyen kg diri ki pi bon mache a ki nan melanj lan?",
+    "es": "Una tienda mezcla arroz de $1.20 el kg con arroz de $2.00 el kg para hacer 10 kg que cuestan $16 en total. ¿Cuántos kg del arroz más barato hay en la mezcla?"
+   },
+   "a": "5",
+   "calc": "(2*10-16)/(2-1.2)",
+   "why": {
+    "en": "x + y = 10 and 1.2x + 2y = 16 → 1.2x + 2(10 − x) = 16 → 20 − 0.8x = 16 → x = 5 kg (and 5 kg of the other: $6 + $10 = $16 ✓).",
+    "fr": "x + y = 10 et 1,2x + 2y = 16 → 1,2x + 2(10 − x) = 16 → 20 − 0,8x = 16 → x = 5 kg (et 5 kg de l'autre : 6 $ + 10 $ = 16 $ ✓).",
+    "ht": "x + y = 10 ak 1,2x + 2y = 16 → 1,2x + 2(10 − x) = 16 → 20 − 0,8x = 16 → x = 5 kg (ak 5 kg lòt la: 6 $ + 10 $ = 16 $ ✓).",
+    "es": "x + y = 10 y 1.2x + 2y = 16 → 1.2x + 2(10 − x) = 16 → 20 − 0.8x = 16 → x = 5 kg (y 5 kg del otro: $6 + $10 = $16 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangle's length is 3 cm more than its width, and its perimeter is 26 cm. What is its length, in cm?",
+    "fr": "La longueur d'un rectangle dépasse sa largeur de 3 cm, et son périmètre est 26 cm. Quelle est sa longueur, en cm ?",
+    "ht": "Longè yon rektang depase lajè l de 3 cm, e perimèt li se 26 cm. Ki longè li, an cm?",
+    "es": "El largo de un rectángulo es 3 cm mayor que su ancho, y su perímetro es 26 cm. ¿Cuánto mide el largo, en cm?"
+   },
+   "a": "8",
+   "calc": "(26/2+3)/2",
+   "why": {
+    "en": "l = w + 3 and 2l + 2w = 26 → 2(w + 3) + 2w = 26 → 4w = 20 → w = 5, l = 8 cm (2 × 8 + 2 × 5 = 26 ✓).",
+    "fr": "l = w + 3 et 2l + 2w = 26 → 2(w + 3) + 2w = 26 → 4w = 20 → w = 5, l = 8 cm (2 × 8 + 2 × 5 = 26 ✓).",
+    "ht": "l = w + 3 ak 2l + 2w = 26 → 2(w + 3) + 2w = 26 → 4w = 20 → w = 5, l = 8 cm (2 × 8 + 2 × 5 = 26 ✓).",
+    "es": "l = w + 3 y 2l + 2w = 26 → 2(w + 3) + 2w = 26 → 4w = 20 → w = 5, l = 8 cm (2 × 8 + 2 × 5 = 26 ✓)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "At a market (made-up prices), 3 mangoes and 2 avocados cost $13, and 1 mango and 4 avocados cost $16. What does one avocado cost, in dollars?",
+    "fr": "Au marché (prix inventés), 3 mangues et 2 avocats coûtent 13 $, et 1 mangue et 4 avocats coûtent 16 $. Combien coûte un avocat, en dollars ?",
+    "ht": "Nan mache a (pri envante), 3 mango ak 2 zaboka koute 13 $, e 1 mango ak 4 zaboka koute 16 $. Konbyen yon zaboka koute, an dola?",
+    "es": "En un mercado (precios inventados), 3 mangos y 2 aguacates cuestan $13, y 1 mango y 4 aguacates cuestan $16. ¿Cuánto cuesta un aguacate, en dólares?"
+   },
+   "a": "3.5",
+   "calc": "(3*16-13)/(3*4-2)",
+   "why": {
+    "en": "m = 16 − 4a → 3(16 − 4a) + 2a = 13 → 48 − 10a = 13 → a = 3.5, so $3.50 (and a mango $2).",
+    "fr": "m = 16 − 4a → 3(16 − 4a) + 2a = 13 → 48 − 10a = 13 → a = 3,5, donc 3,50 $ (et une mangue 2 $).",
+    "ht": "m = 16 − 4a → 3(16 − 4a) + 2a = 13 → 48 − 10a = 13 → a = 3,5, kidonk 3,50 $ (e yon mango 2 $).",
+    "es": "m = 16 − 4a → 3(16 − 4a) + 2a = 13 → 48 − 10a = 13 → a = 3.5, así que $3.50 (y un mango $2)."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "The first problem of chapter 8 of the Nine Chapters: 3 bundles of top-grade grain, 2 of medium and 1 of low grade give 39 dou; 2 top, 3 medium and 1 low give 34 dou; 1 top, 2 medium and 3 low give 26 dou. Write three equations (t, m, l), subtract the second from the first to get a simpler equation, eliminate l from another pair, then solve the system of two equations you get. The answers are not whole numbers — check all three in the original equations and type your full working.",
+   "fr": "Le premier problème du chapitre 8 des Neuf Chapitres : 3 gerbes de grain de qualité supérieure, 2 de moyenne et 1 d'inférieure donnent 39 dou ; 2 supérieures, 3 moyennes et 1 inférieure donnent 34 dou ; 1 supérieure, 2 moyennes et 3 inférieures donnent 26 dou. Écris trois équations (t, m, l), soustrais la deuxième de la première pour obtenir une équation plus simple, élimine l d'une autre paire, puis résous le système de deux équations obtenu. Les réponses ne sont pas des nombres entiers — vérifie les trois dans les équations de départ et tape tout ton raisonnement.",
+   "ht": "Premye pwoblèm chapit 8 Nèf Chapit yo: 3 pakèt grenn premye kalite, 2 mwayen ak 1 ba bay 39 dou; 2 premye kalite, 3 mwayen ak 1 ba bay 34 dou; 1 premye kalite, 2 mwayen ak 3 ba bay 26 dou. Ekri twa ekwasyon (t, m, l), soustrè dezyèm nan nan premye a pou jwenn yon ekwasyon ki pi senp, elimine l nan yon lòt pè, apre rezoud sistèm de ekwasyon ou jwenn nan. Repons yo pa nonm antye — verifye twa yo nan ekwasyon orijinal yo epi tape tout rezonman ou.",
+   "es": "El primer problema del capítulo 8 de Los nueve capítulos: 3 haces de grano de primera, 2 de segunda y 1 de tercera dan 39 dou; 2 de primera, 3 de segunda y 1 de tercera dan 34 dou; 1 de primera, 2 de segunda y 3 de tercera dan 26 dou. Escribe tres ecuaciones (t, m, l), resta la segunda de la primera para obtener una ecuación más sencilla, elimina l de otro par y luego resuelve el sistema de dos ecuaciones que obtienes. Las respuestas no son números enteros — compruébalas en las tres ecuaciones originales y escribe todo tu razonamiento."
+  },
+  {
+   "en": "For which number k does the system 2x + 3y = 6 and 4x + ky = 5 have NO solution? Explain it twice: with slopes (rewrite both as y = mx + c) and with elimination (what happens to 0 = …?). Then say what would have to change in the second equation for the system to have infinitely many solutions.",
+   "fr": "Pour quel nombre k le système 2x + 3y = 6 et 4x + ky = 5 n'a-t-il AUCUNE solution ? Explique-le deux fois : avec les pentes (réécris les deux sous la forme y = mx + c) et avec l'élimination (que devient 0 = … ?). Puis dis ce qu'il faudrait changer dans la deuxième équation pour que le système ait une infinité de solutions.",
+   "ht": "Pou ki nonm k sistèm 2x + 3y = 6 ak 4x + ky = 5 pa gen OKENN solisyon? Eksplike l de fwa: ak pant yo (reekri tou de sou fòm y = mx + c) ak eliminasyon (kisa ki rive 0 = …?). Apre di kisa ki ta dwe chanje nan dezyèm ekwasyon an pou sistèm nan gen yon enfinite solisyon.",
+   "es": "¿Para qué número k el sistema 2x + 3y = 6 y 4x + ky = 5 NO tiene solución? Explícalo dos veces: con pendientes (reescribe las dos como y = mx + c) y con reducción (¿qué pasa con 0 = …?). Luego di qué tendría que cambiar en la segunda ecuación para que el sistema tenga infinitas soluciones."
+  },
+  {
+   "en": "Two bike-rental shops (made-up prices): shop A charges $10 plus $2 an hour, shop B charges $4 an hour with no fixed fee. Write an equation for each, find where they cost the same by substitution, check it in the built-in sheet (hours in column A, shop A's cost in column B, shop B's cost in column C) and in the built-in grapher, and write two sentences of advice: which shop for a short ride, which for a long one, and why.",
+   "fr": "Deux loueurs de vélos (prix inventés) : le magasin A demande 10 $ plus 2 $ de l'heure, le magasin B 4 $ de l'heure sans frais fixes. Écris une équation pour chacun, trouve par substitution quand ils coûtent la même chose, vérifie dans la feuille intégrée (les heures en colonne A, le coût du magasin A en colonne B, celui du magasin B en colonne C) et dans le grapheur intégré, et écris deux phrases de conseil : quel magasin pour une courte balade, lequel pour une longue, et pourquoi.",
+   "ht": "De boutik ki lwe bekàn (pri envante): boutik A mande 10 $ plis 2 $ pa èdtan, boutik B mande 4 $ pa èdtan san frè fiks. Ekri yon ekwasyon pou chak, jwenn ki lè yo koute menm pri pa sibstitisyon, verifye l nan fèy entegre a (èdtan nan kolòn A, pri boutik A nan kolòn B, pri boutik B nan kolòn C) ak nan grafè entegre a, epi ekri de fraz konsèy: ki boutik pou yon ti pwomnad kout, kiyès pou yon pwomnad long, e poukisa.",
+   "es": "Dos tiendas que alquilan bicicletas (precios inventados): la tienda A cobra $10 más $2 la hora, la tienda B cobra $4 la hora sin cargo fijo. Escribe una ecuación para cada una, halla por sustitución cuándo cuestan lo mismo, compruébalo en la hoja integrada (horas en la columna A, costo de la tienda A en la columna B, costo de la tienda B en la columna C) y en el graficador integrado, y escribe dos oraciones de consejo: qué tienda para un paseo corto, cuál para uno largo, y por qué."
+  }
+ ],
+ "task": {
+  "en": "This week's two-equation investigation, with a parent. Part 1 — the secret prices puzzle. Your parent secretly chooses the price of two things (for example a mango and a bag of bread — made-up prices or real ones your parent agrees to share; only prices your parent agrees to share) and tells you only two totals, such as '3 mangoes and 2 breads cost $13; 1 mango and 4 breads cost $16'. Write the two equations, solve them by substitution AND by elimination, check in the story, and say the prices out loud. Then swap: you choose two secret prices, work out the two totals yourself, and your parent solves your puzzle. Part 2 — where two lines cross, in the sheet. On your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type x in A1, Line 1 in B1 and Line 2 in C1. In A2 to A9 type 0, 1, 2, 3, 4, 5, 6, 7. In B2 type =2*A2+1 and do the same in B3 to B9 (B3 uses A3, and so on). In C2 type =7-A2 and do the same in C3 to C9. Find the row where B and C are equal — that is where y = 2x + 1 and y = 7 − x cross — and check it with algebra. Then change column C to =10-4*A2 (in C2 to C9): no row matches now, but B is below C in one row and above it in the next; in A10 type 1.5, in B10 =2*A10+1 and in C10 =10-4*A10 to see that the lines cross at x = 1.5, and solve 2x + 1 = 10 − 4x to confirm. Type each line into the built-in grapher and tap near the crossing to read the point. Part 3 — your own problem. With your family, make up one word problem from real life that needs two equations (two kinds of fruit, tickets, coins in a jar, or two phone or taxi prices), solve it by the method you choose, explain why you chose it, check in the story and answer in a sentence. Type everything in your journal with the headings Puzzle, Sheet, My problem. No outside websites: use only the lesson, your family and the built-in sheet and grapher.",
+  "fr": "L'enquête de la semaine sur les systèmes de deux équations, avec un parent. Partie 1 — l'énigme des prix secrets. Ton parent choisit en secret le prix de deux choses (par exemple une mangue et un pain — des prix inventés ou de vrais prix que ton parent accepte de partager ; seulement les prix que ton parent accepte de partager) et ne te donne que deux totaux, comme « 3 mangues et 2 pains coûtent 13 $ ; 1 mangue et 4 pains coûtent 16 $ ». Écris les deux équations, résous-les par substitution ET par élimination, vérifie dans l'histoire et dis les prix à voix haute. Puis on échange : tu choisis deux prix secrets, tu calcules toi-même les deux totaux, et ton parent résout ton énigme. Partie 2 — là où deux droites se coupent, dans la feuille. Sur ta page d'accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec la feuille, et touche 🛠 Ouvrir la feuille. Tape x en A1, Droite 1 en B1 et Droite 2 en C1. De A2 à A9, tape 0, 1, 2, 3, 4, 5, 6, 7. En B2, tape =2*A2+1 et fais de même de B3 à B9 (B3 utilise A3, et ainsi de suite). En C2, tape =7-A2 et fais de même de C3 à C9. Trouve la ligne où B et C sont égaux — c'est là que y = 2x + 1 et y = 7 − x se coupent — et vérifie par le calcul. Puis change la colonne C en =10-4*A2 (de C2 à C9) : plus aucune ligne ne correspond, mais B est sous C dans une ligne et au-dessus dans la suivante ; en A10 tape 1.5, en B10 =2*A10+1 et en C10 =10-4*A10 pour voir que les droites se coupent en x = 1,5, et résous 2x + 1 = 10 − 4x pour confirmer. Tape chaque droite dans le grapheur intégré et touche près du croisement pour lire le point. Partie 3 — ton propre problème. Avec ta famille, invente un problème tiré de la vie réelle qui demande deux équations (deux sortes de fruits, des billets, des pièces dans un bocal, ou deux prix de téléphone ou de taxi), résous-le par la méthode de ton choix, explique pourquoi tu l'as choisie, vérifie dans l'histoire et réponds par une phrase. Tape tout dans ton journal avec les titres Énigme, Feuille, Mon problème. Pas de sites extérieurs : utilise seulement la leçon, ta famille, la feuille et le grapheur intégrés.",
+  "ht": "Ankèt semèn nan sou sistèm de ekwasyon, avèk yon paran. Pati 1 — devinèt pri sekrè yo. Paran ou chwazi an sekrè pri de bagay (pa egzanp yon mango ak yon pen — pri envante oswa vrè pri paran ou dakò pataje; sèlman pri paran ou dakò pataje) epi li ba ou sèlman de total, tankou « 3 mango ak 2 pen koute 13 $; 1 mango ak 4 pen koute 16 $ ». Ekri de ekwasyon yo, rezoud yo pa sibstitisyon AK pa eliminasyon, verifye nan istwa a epi di pri yo awotvwa. Apre nou chanje: ou chwazi de pri sekrè, ou kalkile de total yo poukont ou, e paran ou rezoud devinèt ou a. Pati 2 — kote de dwat kwaze, nan fèy la. Sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy la, epi peze 🛠 Louvri fèy la. Tape x nan A1, Dwat 1 nan B1 ak Dwat 2 nan C1. Soti A2 rive A9, tape 0, 1, 2, 3, 4, 5, 6, 7. Nan B2 tape =2*A2+1 epi fè menm bagay la soti B3 rive B9 (B3 sèvi ak A3, elatriye). Nan C2 tape =7-A2 epi fè menm bagay la soti C3 rive C9. Jwenn liy kote B ak C egal — se la y = 2x + 1 ak y = 7 − x kwaze — epi verifye l ak kalkil. Apre chanje kolòn C pou =10-4*A2 (soti C2 rive C9): kounye a okenn liy pa koresponn, men B anba C nan yon liy e anwo l nan liy apre a; nan A10 tape 1.5, nan B10 =2*A10+1 e nan C10 =10-4*A10 pou wè dwat yo kwaze nan x = 1,5, epi rezoud 2x + 1 = 10 − 4x pou konfime. Tape chak dwat nan grafè entegre a epi peze toupre kwazman an pou li pwen an. Pati 3 — pwòp pwoblèm pa w. Avèk fanmi ou, envante yon pwoblèm ki soti nan lavi reyèl ki bezwen de ekwasyon (de kalite fwi, tikè, pyès monnen nan yon bokal, oswa de pri telefòn oswa taksi), rezoud li ak metòd ou chwazi a, eksplike poukisa ou chwazi l, verifye nan istwa a epi reponn ak yon fraz. Tape tout bagay nan jounal ou ak tit Devinèt, Fèy, Pwoblèm mwen. Pa gen sit deyò: sèvi sèlman ak leson an, fanmi ou ak fèy ak grafè entegre yo.",
+  "es": "La investigación de la semana sobre sistemas de dos ecuaciones, con tu padre o tu madre. Parte 1 — el acertijo de los precios secretos. Tu padre o tu madre elige en secreto el precio de dos cosas (por ejemplo un mango y un pan — precios inventados o precios reales que tu padre o tu madre acepte compartir; solo los precios que tu padre o tu madre acepte compartir) y te dice solo dos totales, como «3 mangos y 2 panes cuestan $13; 1 mango y 4 panes cuestan $16». Escribe las dos ecuaciones, resuélvelas por sustitución Y por reducción, comprueba en la historia y di los precios en voz alta. Luego cambien: tú eliges dos precios secretos, calculas tú mismo los dos totales, y tu padre o tu madre resuelve tu acertijo. Parte 2 — donde se cortan dos rectas, en la hoja. En tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja, y toca 🛠 Abrir la hoja. Escribe x en A1, Recta 1 en B1 y Recta 2 en C1. De A2 a A9 escribe 0, 1, 2, 3, 4, 5, 6, 7. En B2 escribe =2*A2+1 y haz lo mismo de B3 a B9 (B3 usa A3, y así sucesivamente). En C2 escribe =7-A2 y haz lo mismo de C3 a C9. Busca la fila donde B y C son iguales — ahí se cortan y = 2x + 1 e y = 7 − x — y compruébalo con álgebra. Luego cambia la columna C por =10-4*A2 (de C2 a C9): ahora ninguna fila coincide, pero B está por debajo de C en una fila y por encima en la siguiente; en A10 escribe 1.5, en B10 =2*A10+1 y en C10 =10-4*A10 para ver que las rectas se cortan en x = 1.5, y resuelve 2x + 1 = 10 − 4x para confirmarlo. Escribe cada recta en el graficador integrado y toca cerca del cruce para leer el punto. Parte 3 — tu propio problema. Con tu familia, inventa un problema de la vida real que necesite dos ecuaciones (dos clases de fruta, entradas, monedas en un frasco, o dos precios de teléfono o de taxi), resuélvelo con el método que elijas, explica por qué lo elegiste, comprueba en la historia y responde con una oración. Escribe todo en tu diario con los títulos Acertijo, Hoja, Mi problema. Nada de sitios de fuera: usa solo la lección, tu familia y la hoja y el graficador integrados."
+ }
+}
