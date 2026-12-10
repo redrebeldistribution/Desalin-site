@@ -62,3 +62,17 @@ export function challengeText(subj, skillName, li) {
   const t = CH[LESSON_SUBJECT[subj] || subj] || CH.science;
   return t[li].replace('{s}', skillName || '');
 }
+
+// Does this planned block need the substitute? (owner, Dec 9 2026: never an empty day.) True for a K–12 skill whose
+// lesson is not written yet, for a block with no lesson source at all, and for an outline week (weeks 6–36) whose
+// curated lessons are not written yet — the year is planned ahead of the lessons, which are written in the order the
+// student reaches them. Returns the 8th-grade skill ids still waiting for their lesson in `missing8`.
+export function needsSubstitute(b, lessons, weekSrc) {
+  if (['french', 'spanish', 'movement'].includes(b.subject)) return { need: false, missing8: [] };
+  if (b.k12) return { need: !b.curated, missing8: [] };
+  if (b.curated && b.skills8?.length) {
+    const missing8 = b.skills8.filter((id) => !lessons?.skills?.[id]);
+    return { need: missing8.length === b.skills8.length, missing8 };
+  }
+  return { need: !b.core?.length && !weekSrc, missing8: [] };
+}

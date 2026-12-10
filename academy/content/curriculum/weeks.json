@@ -1,6 +1,6 @@
 {
  "version": "2026.12.1",
- "about": "Week 1 = baseline test (days 1–4) + Learner Profile + orientation (day 5). Weeks 2–5 are fully written below; weeks 6–9 are outlined (skills + movement routine; each skill is taught from its curated lesson, content/lessons/<skill>.json) so the repair plan can place 7th-grade fixes up to 8 weeks ahead. Day numbers are school days in the student's own schedule (from onboarding), not weekdays. Core lessons reuse desalin.org/learn units (ref learn:<lang>:<subject>:<id>).",
+ "about": "Week 1 = baseline test (days 1–4) + Learner Profile + orientation (day 5). Weeks 2–5 are fully written below; weeks 6–36 are outlined (skills + movement routine; each skill is taught from its curated lesson, content/lessons/<skill>.json; a skill whose lesson is not written yet gets a substitute lesson and challenge, engine/substitute.js). Weeks 10–16 teach the 8th-grade skills not yet taught (needed skills first), weeks 17–36 go round every skill again in pairs (spiral review, ending with review weeks 33–36), so the whole school year (36 weeks) is planned. The repair plan can place 7th-grade fixes before the first lesson that needs them. Day numbers are school days in the student's own schedule (from onboarding), not weekdays. Core lessons reuse desalin.org/learn units (ref learn:<lang>:<subject>:<id>).",
  "week1": [
   {
    "day": 1,
@@ -149,6 +149,725 @@
    "health": {
     "routine": "20 min: walk or jog outside with an adult, adding 1 minute of jogging each day",
     "habit": "Look back on the month: which movement did you enjoy most? Plan next month's routine with your parent."
+   }
+  },
+  {
+   "week": 10,
+   "math": [
+    "M8.A7"
+   ],
+   "english": [
+    "E8.GRAM"
+   ],
+   "science": [
+    "S8.ENE"
+   ],
+   "world": [
+    "W8.NOW"
+   ],
+   "finance": [
+    "F8.1"
+   ],
+   "ai": [
+    "AI8.1"
+   ],
+   "health": {
+    "routine": "20 min: animal moves — bear crawl, crab walk, frog jumps, inchworms; 40 s each, 20 s rest, 4 rounds, then stretch",
+    "habit": "Breakfast check: eat something before school work each day and note your energy at 10 a.m."
+   }
+  },
+  {
+   "week": 11,
+   "math": [
+    "M8.N2"
+   ],
+   "english": [
+    "E8.VOC"
+   ],
+   "science": [
+    "S8.GEN"
+   ],
+   "world": [
+    "W8.ECO"
+   ],
+   "finance": [
+    "F8.2"
+   ],
+   "ai": [
+    "AI8.2"
+   ],
+   "health": {
+    "routine": "20 min: ball skills — dribble a football (soccer ball) around 5 markers, pass against a wall, try 10 keep-ups; then stretch",
+    "habit": "Screen-free meals: no phone at the table for 5 days; write one thing the family talked about."
+   }
+  },
+  {
+   "week": 12,
+   "math": [
+    "M8.A6"
+   ],
+   "english": [
+    "E8.SPK"
+   ],
+   "science": [
+    "S8.EVO"
+   ],
+   "world": [
+    "W8.HS"
+   ],
+   "finance": [
+    "F8.3"
+   ],
+   "ai": [
+    "AI8.4"
+   ],
+   "health": {
+    "routine": "20 min: stair workout — 10 step-ups each leg, 10 calf raises, walk up and down the stairs 5 times holding the rail; 3 rounds with rests",
+    "habit": "Same bedtime every school night this week; log it (8–10 hours a night is recommended for ages 13–18)."
+   }
+  },
+  {
+   "week": 13,
+   "math": [
+    "M8.G2"
+   ],
+   "english": [
+    "E8.INFO"
+   ],
+   "science": [
+    "S8.INQ"
+   ],
+   "world": [
+    "W8.EXC"
+   ],
+   "finance": [
+    "F8.4"
+   ],
+   "ai": [
+    "AI8.4"
+   ],
+   "health": {
+    "routine": "20 min: interval squats and mountain climbers — 20 s on, 10 s rest, 8 rounds of each — then a 5-minute walk and stretch",
+    "habit": "Count your glasses of water each day: one with every meal and one after movement."
+   }
+  },
+  {
+   "week": 14,
+   "math": [
+    "M8.G4"
+   ],
+   "english": [
+    "E8.LIT",
+    "E8.CRAFT"
+   ],
+   "science": [
+    "S8.MAT"
+   ],
+   "world": [
+    "W8.REV"
+   ],
+   "finance": [
+    "F8.5"
+   ],
+   "ai": [
+    "AI8.3"
+   ],
+   "health": {
+    "routine": "20 min: dance — make up a short routine (4 × 8 counts) or learn one from a family member, then perform it",
+    "habit": "Kindness habit: do one helpful thing at home each day and note it."
+   }
+  },
+  {
+   "week": 15,
+   "math": [
+    "M8.G3"
+   ],
+   "english": [
+    "E8.ARG"
+   ],
+   "science": [
+    "S8.RXN"
+   ],
+   "world": [
+    "W8.IND"
+   ],
+   "finance": [
+    "F8.1"
+   ],
+   "ai": [
+    "AI8.5"
+   ],
+   "health": {
+    "routine": "20 min: brisk walk with an adult, with five 1-minute fast-walking bursts",
+    "habit": "Notice stress: each day write one thing that worried you and one thing that helped."
+   }
+  },
+  {
+   "week": 16,
+   "math": [
+    "M8.PS"
+   ],
+   "english": [
+    "E8.RES"
+   ],
+   "science": [
+    "S8.FOR"
+   ],
+   "world": [
+    "W8.C20"
+   ],
+   "finance": [
+    "F8.2"
+   ],
+   "ai": [
+    "AI8.5"
+   ],
+   "health": {
+    "routine": "20 min: core strength — plank, side plank, dead bug, glute bridge, superman; 30 s each, 3 rounds",
+    "habit": "Morning light: 10 minutes outside or by a window soon after you wake up."
+   }
+  },
+  {
+   "week": 17,
+   "math": [
+    "M8.A1",
+    "M8.A2"
+   ],
+   "english": [
+    "E8.GRAM",
+    "E8.VOC"
+   ],
+   "science": [
+    "S8.WAV"
+   ],
+   "world": [
+    "W8.NOW"
+   ],
+   "finance": [
+    "F8.3"
+   ],
+   "ai": [
+    "AI8.1"
+   ],
+   "health": {
+    "routine": "20 min: throwing and catching games with family — catch with a partner, throws into a bucket, keep a balloon in the air",
+    "habit": "Phone out of the bedroom at night for 5 nights; note how you slept."
+   }
+  },
+  {
+   "week": 18,
+   "math": [
+    "M8.A3",
+    "M8.A4"
+   ],
+   "english": [
+    "E8.LIT"
+   ],
+   "science": [
+    "S8.ELE"
+   ],
+   "world": [
+    "W8.CIV"
+   ],
+   "finance": [
+    "F8.4"
+   ],
+   "ai": [
+    "AI8.2"
+   ],
+   "health": {
+    "routine": "20 min: yoga-style flow — 5 sun salutations, warrior poses, tree balance, then 5 minutes of slow breathing (in 4, hold 4, out 6)",
+    "habit": "Write 3 good things that happened, each evening."
+   }
+  },
+  {
+   "week": 19,
+   "math": [
+    "M8.N1",
+    "M8.N2"
+   ],
+   "english": [
+    "E8.SPK",
+    "E8.ARG"
+   ],
+   "science": [
+    "S8.BIO"
+   ],
+   "world": [
+    "W8.ECO"
+   ],
+   "finance": [
+    "F8.5"
+   ],
+   "ai": [
+    "AI8.4"
+   ],
+   "health": {
+    "routine": "20 min: shadow-boxing — punches and kicks in the air, no contact; 1 min on, 30 s rest, 8 rounds",
+    "habit": "Snack swap: fruit, nuts or yogurt instead of sweets on 3 days."
+   }
+  },
+  {
+   "week": 20,
+   "math": [
+    "M8.A5",
+    "M8.A6"
+   ],
+   "english": [
+    "E8.INFO"
+   ],
+   "science": [
+    "S8.EAR"
+   ],
+   "world": [
+    "W8.MED"
+   ],
+   "finance": [
+    "F8.1"
+   ],
+   "ai": [
+    "AI8.4"
+   ],
+   "health": {
+    "routine": "20 min: home obstacle course — crawl under, step over, balance along a line, run back; time 3 runs and try to beat your time safely",
+    "habit": "Posture while studying: feet flat, screen at eye level; ask your parent to remind you once a day."
+   }
+  },
+  {
+   "week": 21,
+   "math": [
+    "M8.G1",
+    "M8.G2"
+   ],
+   "english": [
+    "E8.CRAFT"
+   ],
+   "science": [
+    "S8.INQ"
+   ],
+   "world": [
+    "W8.HS"
+   ],
+   "finance": [
+    "F8.2"
+   ],
+   "ai": [
+    "AI8.3"
+   ],
+   "health": {
+    "routine": "20 min: cycling with a helmet and an adult, or brisk walking if there is no bike",
+    "habit": "Weekly reflection: which subject gave you the most energy this week, and at what time of day?"
+   }
+  },
+  {
+   "week": 22,
+   "math": [
+    "M8.G3",
+    "M8.G4"
+   ],
+   "english": [
+    "E8.RES"
+   ],
+   "science": [
+    "S8.MAT"
+   ],
+   "world": [
+    "W8.EXC"
+   ],
+   "finance": [
+    "F8.3"
+   ],
+   "ai": [
+    "AI8.5"
+   ],
+   "health": {
+    "routine": "20 min: jump circuit — jumping jacks, star jumps, side-to-side hops over a line, tuck jumps (land softly); 30 s on, 30 s rest, 4 rounds",
+    "habit": "Agree a daily limit for games and videos with your parent and keep a tally."
+   }
+  },
+  {
+   "week": 23,
+   "math": [
+    "M8.S1",
+    "M8.S2"
+   ],
+   "english": [
+    "E8.LIT",
+    "E8.VOC"
+   ],
+   "science": [
+    "S8.RXN"
+   ],
+   "world": [
+    "W8.REV"
+   ],
+   "finance": [
+    "F8.4"
+   ],
+   "ai": [
+    "AI8.5"
+   ],
+   "health": {
+    "routine": "20 min: strength with things at home — squats holding a full water jug, wall push-ups, step-ups, rows with two full water bottles; 3 rounds of 10",
+    "habit": "Stretch for 5 minutes before bed each night."
+   }
+  },
+  {
+   "week": 24,
+   "math": [
+    "M8.A7",
+    "M8.PS"
+   ],
+   "english": [
+    "E8.GRAM"
+   ],
+   "science": [
+    "S8.FOR"
+   ],
+   "world": [
+    "W8.IND"
+   ],
+   "finance": [
+    "F8.5"
+   ],
+   "ai": [
+    "AI8.1"
+   ],
+   "health": {
+    "routine": "20 min: a sport or active game you choose with friends or family",
+    "habit": "Look back on the month: which routine was hardest, and which did you enjoy most?"
+   }
+  },
+  {
+   "week": 25,
+   "math": [
+    "M8.A1",
+    "M8.G1"
+   ],
+   "english": [
+    "E8.ARG"
+   ],
+   "science": [
+    "S8.ENE"
+   ],
+   "world": [
+    "W8.C20"
+   ],
+   "finance": [
+    "F8.1"
+   ],
+   "ai": [
+    "AI8.2"
+   ],
+   "health": {
+    "routine": "20 min: walk–jog intervals with an adult — 2 min walking, 1 min jogging, 6 times",
+    "habit": "Brush your teeth for 2 full minutes twice a day this week and tick it off."
+   }
+  },
+  {
+   "week": 26,
+   "math": [
+    "M8.A2",
+    "M8.S1"
+   ],
+   "english": [
+    "E8.SPK"
+   ],
+   "science": [
+    "S8.WAV"
+   ],
+   "world": [
+    "W8.NOW"
+   ],
+   "finance": [
+    "F8.2"
+   ],
+   "ai": [
+    "AI8.4"
+   ],
+   "health": {
+    "routine": "20 min: balance and coordination — stand on one foot with eyes closed, walk heel-to-toe along a line, catch a ball standing on one foot; then stretch",
+    "habit": "Learn something new without a screen for 20 minutes a day (a card game, cooking with a parent, an instrument)."
+   }
+  },
+  {
+   "week": 27,
+   "math": [
+    "M8.A3",
+    "M8.G2"
+   ],
+   "english": [
+    "E8.LIT",
+    "E8.CRAFT"
+   ],
+   "science": [
+    "S8.ELE"
+   ],
+   "world": [
+    "W8.CIV"
+   ],
+   "finance": [
+    "F8.3"
+   ],
+   "ai": [
+    "AI8.4"
+   ],
+   "health": {
+    "routine": "20 min: ladder workout — 10 squats, 9 push-ups (knees allowed), 8 lunges, 7 sit-ups … down to 1; rest when you need to",
+    "habit": "Sleep log again: compare it with your week-2 log — what changed?"
+   }
+  },
+  {
+   "week": 28,
+   "math": [
+    "M8.A4",
+    "M8.A7"
+   ],
+   "english": [
+    "E8.INFO",
+    "E8.RES"
+   ],
+   "science": [
+    "S8.GEN"
+   ],
+   "world": [
+    "W8.ECO"
+   ],
+   "finance": [
+    "F8.4"
+   ],
+   "ai": [
+    "AI8.3"
+   ],
+   "health": {
+    "routine": "20 min: dance to songs in a language you are learning (French or Spanish), then stretch",
+    "habit": "Outdoor time: 30 minutes outside each day when the weather is safe."
+   }
+  },
+  {
+   "week": 29,
+   "math": [
+    "M8.N1",
+    "M8.G3"
+   ],
+   "english": [
+    "E8.VOC",
+    "E8.GRAM"
+   ],
+   "science": [
+    "S8.EVO"
+   ],
+   "world": [
+    "W8.MED"
+   ],
+   "finance": [
+    "F8.5"
+   ],
+   "ai": [
+    "AI8.5"
+   ],
+   "health": {
+    "routine": "20 min: skipping with a rope or in place — 1 min on, 30 s rest, 10 rounds — then stretch",
+    "habit": "Healthy plate: half fruit and vegetables at one meal a day; note what you ate."
+   }
+  },
+  {
+   "week": 30,
+   "math": [
+    "M8.N2",
+    "M8.G4"
+   ],
+   "english": [
+    "E8.ARG"
+   ],
+   "science": [
+    "S8.BIO"
+   ],
+   "world": [
+    "W8.HS"
+   ],
+   "finance": [
+    "F8.1"
+   ],
+   "ai": [
+    "AI8.5"
+   ],
+   "health": {
+    "routine": "20 min: teach a family member your favourite routine from this year and do it together",
+    "habit": "Thank one person each day, in person or with a note."
+   }
+  },
+  {
+   "week": 31,
+   "math": [
+    "M8.A5",
+    "M8.S2"
+   ],
+   "english": [
+    "E8.LIT"
+   ],
+   "science": [
+    "S8.EAR"
+   ],
+   "world": [
+    "W8.HS",
+    "W8.EXC"
+   ],
+   "finance": [
+    "F8.2"
+   ],
+   "ai": [
+    "AI8.2"
+   ],
+   "health": {
+    "routine": "20 min: circuit — burpees (the jump is optional), lunges, plank shoulder taps, wall sit; 40 s on, 20 s rest, 3 rounds",
+    "habit": "Each evening, write your top 3 tasks for the next school day."
+   }
+  },
+  {
+   "week": 32,
+   "math": [
+    "M8.A6",
+    "M8.PS"
+   ],
+   "english": [
+    "E8.CRAFT",
+    "E8.GRAM"
+   ],
+   "science": [
+    "S8.INQ",
+    "S8.ENE"
+   ],
+   "world": [
+    "W8.HS",
+    "W8.REV"
+   ],
+   "finance": [
+    "F8.3"
+   ],
+   "ai": [
+    "AI8.4"
+   ],
+   "health": {
+    "routine": "20 min: a long walk with an adult on a new route; count your minutes or steps",
+    "habit": "Practise one calming breath each day: box breathing (in 4, hold 4, out 4, hold 4)."
+   }
+  },
+  {
+   "week": 33,
+   "math": [
+    "M8.A1",
+    "M8.A4"
+   ],
+   "english": [
+    "E8.RES",
+    "E8.SPK"
+   ],
+   "science": [
+    "S8.MAT",
+    "S8.RXN"
+   ],
+   "world": [
+    "W8.HS",
+    "W8.IND"
+   ],
+   "finance": [
+    "F8.4"
+   ],
+   "ai": [
+    "AI8.4"
+   ],
+   "health": {
+    "routine": "20 min: basketball skills — dribble with each hand, shoot at a hoop or a basket target; 3 rounds of 5 minutes",
+    "habit": "Review weeks: study in 25-minute blocks with a 5-minute movement break."
+   }
+  },
+  {
+   "week": 34,
+   "math": [
+    "M8.A5",
+    "M8.A6"
+   ],
+   "english": [
+    "E8.INFO",
+    "E8.ARG"
+   ],
+   "science": [
+    "S8.GEN",
+    "S8.EVO"
+   ],
+   "world": [
+    "W8.HS",
+    "W8.C20"
+   ],
+   "finance": [
+    "F8.5"
+   ],
+   "ai": [
+    "AI8.3"
+   ],
+   "health": {
+    "routine": "20 min: slow yoga and stretching, then 5 minutes lying still and breathing",
+    "habit": "No screens for the hour before bed during review weeks; log your sleep."
+   }
+  },
+  {
+   "week": 35,
+   "math": [
+    "M8.G1",
+    "M8.G3"
+   ],
+   "english": [
+    "E8.LIT",
+    "E8.VOC"
+   ],
+   "science": [
+    "S8.ELE",
+    "S8.WAV"
+   ],
+   "world": [
+    "W8.CIV",
+    "W8.ECO"
+   ],
+   "finance": [
+    "F8.5",
+    "F8.4"
+   ],
+   "ai": [
+    "AI8.5"
+   ],
+   "health": {
+    "routine": "20 min: fitness check — repeat the week-2 routine and compare: how many squats and push-ups, how many seconds of plank now?",
+    "habit": "Write your progress since week 2 and one movement goal for the summer."
+   }
+  },
+  {
+   "week": 36,
+   "math": [
+    "M8.PS",
+    "M8.S2"
+   ],
+   "english": [
+    "E8.SPK"
+   ],
+   "science": [
+    "S8.INQ",
+    "S8.EAR"
+   ],
+   "world": [
+    "W8.NOW",
+    "W8.MED"
+   ],
+   "finance": [
+    "F8.2",
+    "F8.3"
+   ],
+   "ai": [
+    "AI8.5"
+   ],
+   "health": {
+    "routine": "20 min: family games — tag, relay races, frisbee or any active game; celebrate the year",
+    "habit": "Plan a summer routine with your parent: movement every day (60 minutes a day is recommended for ages 5–17), sleep and screen time."
    }
   }
  ],

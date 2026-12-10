@@ -9,7 +9,7 @@ import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } 
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
-import { pickSubstitute, challengeText } from './engine/substitute.js';
+import { pickSubstitute, challengeText, needsSubstitute } from './engine/substitute.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
@@ -802,19 +802,20 @@ async function block(subject) {
   let pool = [], lessonsHtml = '', subHtml = '';
   // Never an empty day (owner, Dec 9 2026): a block with no lesson yet gets a substitute — a curated lesson picked
   // from the student's own results (engine/substitute.js) and a typed substitute challenge on the missing skill.
-  const noLesson = (b.k12 && !b.curated) || (!['french', 'spanish', 'movement'].includes(subject) && !b.curated && !b.core?.length && !src);
+  // (an outline week, 6–36, whose lessons are not written yet counts too: the year is planned ahead of its lessons)
+  const { need: noLesson, missing8 } = needsSubstitute(b, S.C.lessons, src);
   if (noLesson) {
     const K = await k12().catch(() => null), miss = b.k12?.skill ? K?.skills?.[b.k12.skill] : null;
     const sub = pickSubstitute(S.rec, K, S.C.lessons, subject, b.k12?.grade ?? programGrade(S.rec), plan.day);
-    const name = miss ? k12Name(miss) : sub ? Lx(S.C.lessons.skills[sub.lesson]?.title) : (b.title || subjName(subject)), li = Math.max(0, ['en', 'fr', 'ht', 'es'].indexOf(lang()));
+    const name = miss ? k12Name(miss) : missing8.length ? missing8.map(skillName).join(' · ') : sub ? Lx(S.C.lessons.skills[sub.lesson]?.title) : (b.title || subjName(subject)), li = Math.max(0, ['en', 'fr', 'ht', 'es'].indexOf(lang()));
     const why = sub && { weak: L(['your lowest recent check in this subject', 'ton contrôle le plus faible dans cette matière', 'tès ki pi fèb ou nan matyè sa a', 'tu prueba más baja en esta materia']), new: L(['a lesson at your level you have not done yet', 'une leçon de ton niveau pas encore faite', 'yon leson nan nivo w ou poko fè', 'una lección de tu nivel que aún no has hecho']), review: L(['a review of a skill you mastered', 'une révision d\'une compétence maîtrisée', 'yon revizyon sou yon konpetans ou metrize', 'un repaso de una habilidad que ya dominas']) }[sub.reason];
     const prev = (S.rec.work || []).find((w) => w.id === `sub-${today()}-${subject}`)?.text || '';
     subHtml = `<div class="card c"><h3>🧩 ${L(['Substitute challenge', 'Défi de remplacement', 'Defi ranplasman', 'Desafío de reemplazo'])}</h3>
-      <p class="small mut">${miss ? `${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)} · <b>${esc(name)}</b> — ` : ''}${L(['the lesson for this is still being written and checked. Today you get a substitute so your day is never empty.', 'la leçon est encore en cours d\'écriture et de vérification. Aujourd\'hui tu as un remplacement pour que ta journée ne soit jamais vide.', 'leson an poko fin ekri ak verifye. Jodi a ou gen yon ranplasman pou jounen w pa janm vid.', 'la lección todavía se está escribiendo y revisando. Hoy tienes un reemplazo para que tu día nunca quede vacío.'])}</p>
+      <p class="small mut">${miss ? `${L(['Grade', 'Classe', 'Klas', 'Grado'])} ${gradeLabel(b.k12.grade)} · <b>${esc(name)}</b> — ` : missing8.length ? `<b>${esc(name)}</b> — ` : ''}${L(['the lesson for this is still being written and checked. Today you get a substitute so your day is never empty.', 'la leçon est encore en cours d\'écriture et de vérification. Aujourd\'hui tu as un remplacement pour que ta journée ne soit jamais vide.', 'leson an poko fin ekri ak verifye. Jodi a ou gen yon ranplasman pou jounen w pa janm vid.', 'la lección todavía se está escribiendo y revisando. Hoy tienes un reemplazo para que tu día nunca quede vacío.'])}</p>
       ${sub ? `<p>📘 ${L(['Review lesson below, chosen from', 'Leçon de révision ci-dessous, choisie d\'après', 'Leson revizyon anba a, chwazi dapre', 'Lección de repaso abajo, elegida según'])} ${esc(why)}.</p>` : ''}
       <p>✍️ ${esc(challengeText(subject, name, li))}</p>
       <label for="subch" class="small">${L(['Your answer (your parent will read it)', 'Ta réponse (ton parent la lira)', 'Repons ou (paran ou ap li l)', 'Tu respuesta (tu padre o tu madre la leerá)'])}</label>${txtBox(`<textarea id="subch">${esc(prev)}</textarea>`)}<button class="btn" id="subsave">${t('save')}</button></div>`;
-    if (sub) b = { ...b, curated: true, skills8: [sub.lesson], substitute: { ...sub, missing: b.k12?.skill || null, name } };
+    if (sub) b = { ...b, curated: true, skills8: [sub.lesson], substitute: { ...sub, missing: b.k12?.skill || missing8[0] || null, name } };
   }
   if (subject === 'french' || subject === 'spanish') {
     const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === plan.week);
@@ -850,7 +851,7 @@ async function block(subject) {
     // practice and the rotating daily check draw from every lesson, not only the first one
     pool = pool.concat(interleave(lists));
     if (!b.title) b = { ...b, title: curatedTitle(b) };
-    if (!lessonsHtml) lessonsHtml = `<div class="card"><p class="mut">${L(['This lesson is not written yet. Use your /learn units and the stretch list, or ask your parent.', 'Cette leçon n\'est pas encore écrite.', 'Leson sa a poko ekri.'])}</p></div>`;
+    if (!lessonsHtml) lessonsHtml = `<div class="card"><p class="mut">${L(['This lesson is not written yet. Use your /learn units and the stretch list, or ask your parent.', 'Cette leçon n\'est pas encore écrite.', 'Leson sa a poko ekri.', 'Esta lección todavía no está escrita.'])}</p></div>`;
   } else if (b.core) {
     for (const ref of b.core) if (ref.startsWith('learn:')) lessonsHtml += await unitHtml(ref, b);
     if (src?.practice) pool = src.practice.map((p, k) => normItem(p, `${subject}-w${plan.week}-p${k}`));

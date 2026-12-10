@@ -1,4 +1,4 @@
-// Teaching order for weeks 2–9 (full weeks + outline), used by the repair plan and benchmarks.
+// Teaching order for weeks 2–36 (full weeks 2–5 + outline weeks 6–36), used by the repair plan and benchmarks.
 const SUBJ = { math: 'math', english: 'english', science: 'science', world: 'world', finance: 'finance', ai: 'studio' };
 export function lessonIndex(cur) {
   const lessons = [];

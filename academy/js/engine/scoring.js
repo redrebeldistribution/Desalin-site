@@ -167,7 +167,7 @@ export function repairPlan(skills, roots, skillmap, curriculum, rootSearch = nul
     const first = curriculum.lessons.find((l) => l.skills8.some((s) => targets.includes(s)));
     const kind = k.status === 'gap' ? 'repair' : 'review';
     const base = { skill: k.skill, status: k.status, kind, pct: k.pct, root: roots[k.skill]?.startsAt || null };
-    if (!first) { plan.push({ ...base, fixFirst: rootSearch?.perSkill?.[k.skill]?.weak || [], week: null, day: null, beforeLesson: null, sessions: kind === 'repair' ? 3 : 1, note: 'no 8th-grade lesson in weeks 2–9 depends on it: schedule as a standalone review slot in weeks 6–9' }); continue; }
+    if (!first) { plan.push({ ...base, fixFirst: rootSearch?.perSkill?.[k.skill]?.weak || [], week: null, day: null, beforeLesson: null, sessions: kind === 'repair' ? 3 : 1, note: 'no 8th-grade lesson in weeks 2–36 depends on it: schedule as a standalone review slot' }); continue; }
     // with a finished root search: 3 sessions on the skill itself + 1 per weak earlier skill underneath (max 8)
     const rs = rootSearch?.perSkill?.[k.skill], fixFirst = rs?.weak || [];
     const sessions = kind !== 'repair' ? 1 : rs && !rs.pending ? Math.min(8, 3 + fixFirst.length) : (roots[k.skill]?.startsAt === 'grade 6' ? 4 : 3);
