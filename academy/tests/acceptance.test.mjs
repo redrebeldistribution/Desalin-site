@@ -1070,3 +1070,49 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
+
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context) and English (E8.GRAM, verbals, voice, mood and advanced punctuation) have full answer-checked lessons in four languages, and the week-10 blocks teach them instead of a substitute', async () => {
+  const { needsSubstitute } = await import('../js/engine/substitute.js');
+  const index = J('../content/lessons/index.json');
+  const OL = cur.outline.find((o) => o.week === 10);
+  assert.deepEqual(OL.math, ['M8.A7']); assert.deepEqual(OL.english, ['E8.GRAM']);
+  const topics = { 'M8.A7': [/signs/i, /reversing the sign/i, /in context/i, /double inequalities/i, /several conditions/i],
+    'E8.GRAM': [/verbals/i, /active and passive/i, /mood/i, /semicolons and colons/i, /dashes, ellipses and hyphens/i] };
+  for (const [id, days] of Object.entries(topics)) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.ok(index.skills[id], `${id} is in the lesson index`);
+    for (const l of ['en', 'fr', 'ht', 'es']) {
+      assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length && les.goals[l]?.length === les.goals.en.length, `${id} has ${l}`);
+      assert.ok(les.task[l]?.length > les.task.en.length * 0.7, `${id} task in ${l}`);
+      assert.ok(les.days.every((d) => d.focus[l] && d.world?.[l]), `${id}: every day has a focus and a world connection in ${l}`);
+    }
+    for (const w of days) assert.ok(les.days.some((d) => w.test(d.focus.en)), `${id} day focus ${w}`);
+    assert.ok(les.practice.length >= 15 && les.examples.length >= 2 && les.stretch.length >= 3, `${id}: 15+ practice items, 2 worked examples, 3 stretch`);
+    for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
+    const blob = JSON.stringify(les);
+    assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
+    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+  }
+  // inequalities: most answers are typed and checked; the context items round the right way (down for "at most", up for buses)
+  const ine = J('../content/lessons/M8.A7.json');
+  assert.ok(ine.practice.filter((p) => p.type === 'num').length >= 10);
+  assert.equal(canonNum(ine.practice.find((p) => /630 kg/.test(p.q.en)).a), canonNum('8'));
+  assert.equal(ine.practice.find((p) => /45 people/.test(p.q.en)).o.en[ine.practice.find((p) => /45 people/.test(p.q.en)).a], '5');
+  // English grammar: the English sentences being studied (in “…”) are never translated
+  const gram = J('../content/lessons/E8.GRAM.json');
+  const quoted = (s) => [...s.matchAll(/“([^”]+)”/g)].map((m) => m[1]);
+  for (const p of gram.practice) for (const l of ['fr', 'ht', 'es']) {
+    for (const q of quoted(p.q.en)) assert.ok(p.q[l].includes(q), `E8.GRAM: “${q}” stays in English in ${l}`);
+    if (p.type === 'mc' && p.o.en.every((o) => /^[“A-Z]/.test(o) && /[.”]$/.test(o))) assert.deepEqual(p.o[l], p.o.en, 'English sentence options stay in English');
+  }
+  // the week-10 math and English blocks teach the written lessons (no substitute), on every school day
+  for (const day of ['2027-03-08', '2027-03-10', '2027-03-12']) {
+    const p = buildPlan(sampleRecord(), cur, day);
+    assert.equal(p.week, 10);
+    for (const [subj, id] of [['math', 'M8.A7'], ['english', 'E8.GRAM']]) {
+      const b = p.blocks.find((x) => x.subject === subj);
+      assert.ok(b?.curated, `week 10 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
+      assert.equal(needsSubstitute(b, index, null).need, false, `week 10 ${subj} needs no substitute`);
+    }
+  }
+});
