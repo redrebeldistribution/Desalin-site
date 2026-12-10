@@ -1011,3 +1011,62 @@ test('23. language units for weeks 6–9 (owner, Dec 9 2026: the whole year writ
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   assert.match(app, /function normItem[\s\S]{0,600}seededOrder\(p\[1\]\.length, k\)/);
 });
+
+test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full course in advance"): the outline runs to week 36, every 8th-grade skill is taught, the skills not yet taught come in weeks 10–16 with needed skills first, every week has its own movement routine, and a week whose lessons are not written yet still gets a lesson (the substitute)', async () => {
+  const { needsSubstitute, pickSubstitute } = await import('../js/engine/substitute.js');
+  const { repairPlan } = await import('../js/engine/scoring.js');
+  const { settingsFromAnswers } = await import('../js/engine/settings.js');
+  const index = J('../content/lessons/index.json'), K = J('../content/k12/skills.json');
+  const KEYS = { math: 'math', english: 'english', science: 'science', world: 'world', finance: 'finance', ai: 'ai' };
+  const g8 = Object.fromEntries(Object.entries(skillmap.grade8).map(([k, v]) => [k, v.map((x) => x.id)]));
+  // weeks 6–36, one entry each, 1–2 skills per subject, all from that subject's 8th-grade skills
+  assert.deepEqual(cur.outline.map((o) => o.week), Array.from({ length: 31 }, (_, i) => i + 6));
+  const first = {};
+  for (const w of cur.weeks) for (const k of Object.keys(KEYS)) for (const id of w[k]?.skills8 || []) first[id] ??= w.week;
+  for (const o of cur.outline) for (const k of Object.keys(KEYS)) {
+    assert.ok(Array.isArray(o[k]) && o[k].length >= 1 && o[k].length <= 2, `week ${o.week} ${k}: 1–2 skills`);
+    for (const id of o[k]) { assert.ok(g8[k].includes(id), `week ${o.week} ${k}: ${id} is an 8th-grade ${k} skill`); first[id] ??= o.week; }
+  }
+  // every 8th-grade skill is taught during the year (languages and movement have their own units and routines)
+  for (const k of Object.keys(KEYS)) for (const id of g8[k]) assert.ok(first[id], `${id} is taught`);
+  // the skills not taught in weeks 2–9 come first, in weeks 10–16
+  for (const id of ['M8.N2', 'M8.A6', 'M8.A7', 'M8.G2', 'M8.G3', 'M8.G4', 'M8.PS', 'S8.ENE', 'S8.GEN', 'S8.EVO', 'W8.NOW', 'W8.ECO', 'W8.HS']) assert.ok(first[id] >= 10 && first[id] <= 16, `${id} first taught in week ${first[id]}`);
+  // needed skills first: every 8th-grade skill a skill needs is taught before it, and these teaching links too
+  for (const s of Object.values(skillmap.grade8).flat()) for (const n of s.needs || []) if (first[n]) assert.ok(first[n] < first[s.id], `${n} before ${s.id}`);
+  for (const [a, b] of [['M8.A5', 'M8.A6'], ['M8.A3', 'M8.A6'], ['M8.A1', 'M8.A7'], ['M8.N1', 'M8.N2'], ['M8.G1', 'M8.G3'], ['M8.G2', 'M8.G4'], ['S8.GEN', 'S8.EVO'], ['S8.FOR', 'S8.ENE'], ['W8.C20', 'W8.NOW']]) assert.ok(first[a] < first[b], `${a} (week ${first[a]}) before ${b} (week ${first[b]})`);
+  for (const id of g8.math.filter((x) => x !== 'M8.PS')) assert.ok(first[id] < first['M8.PS'], `problem solving after ${id}`);
+  // a movement routine and a habit every week, never the same routine twice in the year
+  const routines = [...cur.weeks.map((w) => w.health.routine), ...cur.outline.map((o) => o.health?.routine)];
+  assert.ok(cur.outline.every((o) => o.health?.routine?.length > 20 && o.health?.habit?.length > 20), 'routine and habit every week');
+  assert.equal(new Set(routines).size, routines.length, 'a different routine every week');
+  assert.ok(!/\b(draw|print)\b/i.test(JSON.stringify(cur.outline)), 'nothing to draw or print');
+  // the teaching order used by the repair plan reaches week 36, so a 7th-grade gap is repaired before its first lesson
+  const idx = lessonIndex(cur);
+  assert.equal(Math.max(...idx.lessons.map((l) => l.week)), 36);
+  const rp = repairPlan({ 'M7.EE3': { skill: 'M7.EE3', status: 'gap', pct: 0 } }, {}, skillmap, idx);
+  assert.equal(rp[0].week, first['M8.A7'], 'the inequalities gap is repaired before the week-10 inequalities lesson');
+  assert.ok(rp[0].slots.length >= 3 && rp[0].slots.every((s) => s.week < 10 || (s.week === 10 && s.day >= 1)));
+  // a Jake-like student: every school day of weeks 10–36 has, for every subject, the outline's lessons — or, while a
+  // lesson is still being written, a substitute lesson at his grade; never an empty block
+  const jake = { settings: settingsFromAnswers({ ...ANSWERS, grade: '8', country: 'US', homeLangs: ['en'], uiLang: 'en' }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() };
+  let written = 0, substituted = 0;
+  for (let w = 10; w <= 36; w++) for (const day of [1, 2]) {
+    const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7 + day - 1)).toISOString().slice(0, 10), p = buildPlan(jake, cur, d, { k12: K, lessons: index });
+    const OL = cur.outline.find((o) => o.week === w);
+    assert.equal(p.week, w); assert.equal(p.day, day);
+    assert.equal(p.blocks.find((b) => b.subject === 'movement').parts[0].text, OL.health.routine);
+    for (const [k, subj] of [['math', 'math'], ['english', 'english'], ['science', 'science'], ['world', 'world'], ['ai', 'studio'], ...(day === 2 ? [['finance', 'finance']] : [])]) {
+      const b = p.blocks.find((x) => x.subject === subj);
+      assert.ok(b?.curated, `week ${w} ${subj} planned from curated lessons`); assert.deepEqual(b.skills8, OL[k]);
+      const { need, missing8 } = needsSubstitute(b, index, null);
+      if (!need) { written++; assert.ok(b.skills8.some((id) => index.skills[id])); continue; }
+      substituted++; assert.deepEqual(missing8, OL[k]);
+      const sub = pickSubstitute(jake, K, index, subj, 8, day);
+      assert.ok(sub && index.skills[sub.lesson] && sub.grade >= 6 && sub.grade <= 8, `week ${w} ${subj}: substitute lesson ${sub?.lesson}`);
+    }
+  }
+  assert.ok(written > 0, 'lessons already written are taught');
+  // the app uses the same rule
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
+});
