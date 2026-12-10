@@ -1071,12 +1071,14 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
 
-test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context) and English (E8.GRAM, verbals, voice, mood and advanced punctuation) have full answer-checked lessons in four languages, and the week-10 blocks teach them instead of a substitute', async () => {
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) and world (W8.NOW, globalisation, development, migration, climate) have full answer-checked lessons in four languages, and the week-10 blocks teach them instead of a substitute', async () => {
   const { needsSubstitute } = await import('../js/engine/substitute.js');
   const index = J('../content/lessons/index.json');
   const OL = cur.outline.find((o) => o.week === 10);
   assert.deepEqual(OL.math, ['M8.A7']); assert.deepEqual(OL.english, ['E8.GRAM']);
-  const topics = { 'M8.A7': [/signs/i, /reversing the sign/i, /in context/i, /double inequalities/i, /several conditions/i],
+  assert.deepEqual(OL.science, ['S8.ENE']); assert.deepEqual(OL.world, ['W8.NOW']);
+  const topics = { 'S8.ENE': [/conservation/i, /kinetic and gravitational potential/i, /work and power/i, /efficiency/i, /kilowatt-hours/i],
+    'W8.NOW': [/globalisation/i, /development/i, /migration/i, /population growth and cities/i, /sustainable development/i], 'M8.A7': [/signs/i, /reversing the sign/i, /in context/i, /double inequalities/i, /several conditions/i],
     'E8.GRAM': [/verbals/i, /active and passive/i, /mood/i, /semicolons and colons/i, /dashes, ellipses and hyphens/i] };
   for (const [id, days] of Object.entries(topics)) {
     const les = J(`../content/lessons/${id}.json`);
@@ -1105,11 +1107,21 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const q of quoted(p.q.en)) assert.ok(p.q[l].includes(q), `E8.GRAM: “${q}” stays in English in ${l}`);
     if (p.type === 'mc' && p.o.en.every((o) => /^[“A-Z]/.test(o) && /[.”]$/.test(o))) assert.deepEqual(p.o[l], p.o.en, 'English sentence options stay in English');
   }
-  // the week-10 math and English blocks teach the written lessons (no substitute), on every school day
+  // energy: every typed answer is checked; the experiment names its variables, keeps the student safe and stays within the built-in sheet (A–C, rows 1–10)
+  const ene = J('../content/lessons/S8.ENE.json');
+  assert.ok(ene.practice.filter((p) => p.type === 'num').length >= 12);
+  assert.equal(canonNum(ene.practice.find((p) => /60 kg runner/.test(p.q.en)).a), canonNum('750 J'));
+  assert.ok(/independent variable/.test(ene.task.en) && /dependent variable/.test(ene.task.en) && /control variables/.test(ene.task.en), 'S8.ENE experiment names its variables');
+  assert.ok(/parent is present/.test(ene.task.en) && /never run/.test(ene.task.en) && /never open an appliance/.test(ene.task.en), 'S8.ENE experiment safety');
+  for (const ref of ene.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `S8.ENE sheet cell ${ref} is inside A1–C10`);
+  // today's world: the interview is voluntary and stays in the family
+  const now = J('../content/lessons/W8.NOW.json');
+  assert.ok(/may skip any question/.test(now.task.en) && /stay in the family/.test(now.task.en), 'W8.NOW interview consent');
+  // the week-10 math, English, science and world blocks teach the written lessons (no substitute), on every school day
   for (const day of ['2027-03-08', '2027-03-10', '2027-03-12']) {
     const p = buildPlan(sampleRecord(), cur, day);
     assert.equal(p.week, 10);
-    for (const [subj, id] of [['math', 'M8.A7'], ['english', 'E8.GRAM']]) {
+    for (const [subj, id] of [['math', 'M8.A7'], ['english', 'E8.GRAM'], ['science', 'S8.ENE'], ['world', 'W8.NOW']]) {
       const b = p.blocks.find((x) => x.subject === subj);
       assert.ok(b?.curated, `week 10 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
       assert.equal(needsSubstitute(b, index, null).need, false, `week 10 ${subj} needs no substitute`);
