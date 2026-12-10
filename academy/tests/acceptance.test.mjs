@@ -1071,7 +1071,7 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
 
-test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) and AI Studio (AI8.2, AI ethics: bias, copyright, consent, disclosure), and week 12 math (M8.A6, quadratic graphs and solving by factorising), English (E8.SPK, public speaking), science (S8.EVO, evolution evidence and natural selection) and world (W8.HS, historical inquiry), and week 13 math (M8.G2, congruence, similarity, transformations and Thales’ theorem), science (S8.INQ, full investigations: hypothesis, controls, uncertainty, evaluation) and world (W8.EXC, encounters 1450–1750: exploration, Columbian exchange, Atlantic slave trade) have full answer-checked lessons in four languages, and the week-10 to week-13 blocks teach them instead of a substitute', async () => {
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) and AI Studio (AI8.2, AI ethics: bias, copyright, consent, disclosure), and week 12 math (M8.A6, quadratic graphs and solving by factorising), English (E8.SPK, public speaking), science (S8.EVO, evolution evidence and natural selection) and world (W8.HS, historical inquiry), and week 13 math (M8.G2, congruence, similarity, transformations and Thales’ theorem), science (S8.INQ, full investigations: hypothesis, controls, uncertainty, evaluation) and world (W8.EXC, encounters 1450–1750: exploration, Columbian exchange, Atlantic slave trade), and week 14 math (M8.G4, angle and polygon reasoning with proofs) and science (S8.MAT, atoms, the periodic table, bonding and balanced equations) have full answer-checked lessons in four languages, and the week-10 to week-14 blocks teach them instead of a substitute', async () => {
   const { needsSubstitute } = await import('../js/engine/substitute.js');
   const index = J('../content/lessons/index.json');
   const OL = cur.outline.find((o) => o.week === 10);
@@ -1423,6 +1423,60 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
       const b = p.blocks.find((x) => x.subject === subj);
       assert.ok(b?.curated, `week 13 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
       assert.equal(needsSubstitute(b, index, null).need, false, `week 13 ${subj} needs no substitute`);
+    }
+  }
+  // week 14 math (M8.G4, angle and polygon reasoning with proofs) and science (S8.MAT, atoms, periodic table, bonding,
+  // equations): full lessons in four languages, every typed answer checked, nothing to draw or print, no outside sites
+  const W14 = cur.outline.find((o) => o.week === 14);
+  assert.deepEqual(W14.math, ['M8.G4']); assert.deepEqual(W14.science, ['S8.MAT']);
+  const topics6 = { 'M8.G4': [/angle facts and the language of proof/i, /parallel lines: corresponding, alternate and co-interior/i, /angles in triangles/i, /polygons: interior and exterior angle sums/i, /writing and checking proofs/i],
+    'S8.MAT': [/inside the atom/i, /the periodic table: groups, periods/i, /electron shells/i, /bonding: ionic, covalent and metallic/i, /balanced equations: conservation of mass/i] };
+  for (const [id, days] of Object.entries(topics6)) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.ok(index.skills[id], `${id} is in the lesson index`);
+    for (const l of ['en', 'fr', 'ht', 'es']) {
+      assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length && les.goals[l]?.length === les.goals.en.length, `${id} has ${l}`);
+      assert.ok(les.task[l]?.length > les.task.en.length * 0.7, `${id} task in ${l}`);
+      assert.ok(les.days.every((d) => d.focus[l] && d.world?.[l]), `${id}: every day has a focus and a world connection in ${l}`);
+      for (const p of les.practice) assert.ok(p.q[l] && p.why[l] && (p.type !== 'mc' || p.o[l]?.length === p.o.en.length), `${id}: every item in ${l}`);
+      for (const x of les.stretch) assert.ok(x[l], `${id}: stretch in ${l}`);
+    }
+    for (const w of days) assert.ok(les.days.some((d) => w.test(d.focus.en)), `${id} day focus ${w}`);
+    assert.ok(les.practice.length >= 15 && les.examples.length >= 2 && les.stretch.length >= 3, `${id}: 15+ practice items, 2 worked examples, 3 stretch`);
+    assert.ok(les.practice.filter((p) => p.type === 'num').length >= 15, `${id}: 15+ typed answers`);
+    for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
+    const blob = JSON.stringify(les);
+    assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
+    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.match(les.task.en, /Open the sheet/);
+    for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
+    assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
+  }
+  // angles: reasons on every step, figures not to scale, polygon formulas checked, a counterexample, the ° key
+  const g4 = J('../content/lessons/M8.G4.json');
+  assert.equal(canonNum(g4.practice.find((p) => /one acute angle is 3 times the other/.test(p.q.en)).a), canonNum('22,5'));
+  assert.equal(canonNum(g4.practice.find((p) => /interior angle of a regular polygon is 160°/.test(p.q.en)).a), canonNum('18'));
+  assert.equal(canonNum(g4.practice.find((p) => /add up to 1440°/.test(p.q.en)).a), canonNum('10'));
+  assert.match(g4.explain.en.join(' '), /NOT to scale/); assert.match(g4.explain.en.join(' '), /one counterexample is enough/);
+  assert.match(g4.explain.en.join(' '), /The ° key is among the math keys/);
+  assert.match(g4.task.en, /=\(A2-2\)\*180/); assert.match(g4.task.en, /=B2\/A2/);
+  // atoms and equations: particles, Mr and balancing checked; the vinegar experiment names its variables and stays safe
+  const mat = J('../content/lessons/S8.MAT.json');
+  assert.equal(canonNum(mat.practice.find((p) => /chlorine-35/.test(p.q.en)).a), canonNum('18'));
+  assert.equal(canonNum(mat.practice.find((p) => /H₂SO₄/.test(p.q.en)).a), canonNum('98'));
+  assert.equal(canonNum(mat.practice.find((p) => /CH₄ \+ __O₂/.test(p.q.en)).a), canonNum('2'));
+  assert.match(mat.explain.en.join(' '), /conservation of mass/); assert.match(mat.explain.en.join(' '), /change only the big numbers IN FRONT/);
+  assert.ok(/independent variable/.test(mat.task.en) && /dependent variable/.test(mat.task.en) && /control variables/.test(mat.task.en), 'S8.MAT experiment names its variables');
+  assert.match(mat.task.en, /never taste anything/); assert.match(mat.task.en, /never mix any other household chemicals/);
+  assert.match(mat.task.en, /=B2-112/);
+  // the week-14 math and science blocks teach them on every school day, with no substitute
+  for (const day of ['2027-04-05', '2027-04-07', '2027-04-09']) {
+    const p = buildPlan(sampleRecord(), cur, day);
+    assert.equal(p.week, 14);
+    for (const [subj, id] of [['math', 'M8.G4'], ['science', 'S8.MAT']]) {
+      const b = p.blocks.find((x) => x.subject === subj);
+      assert.ok(b?.curated, `week 14 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
+      assert.equal(needsSubstitute(b, index, null).need, false, `week 14 ${subj} needs no substitute`);
     }
   }
 });
