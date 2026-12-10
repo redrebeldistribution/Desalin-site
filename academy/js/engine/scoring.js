@@ -14,7 +14,7 @@ export function canonNum(x) {
   if (x === null || x === undefined) return null;
   let s = String(x).trim().toLowerCase()
     .replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3')
-    .replace(/^\$/, '').replace(/\s*(cm\^2|m\^2|km\^2|ft\^2|in\^2|cm\^3|m\^3|in\^3|ft\^3|oz|ounces?|minutes?|min|hours?|h|ml|cm²|cm³|in²|in³|sq\.? ?in|sq\.? ?ft|square (inches|feet)|cubic (inches|feet)|cm|m\/s|km\/h|km|mph|miles?|mi|feet|foot|ft|inches|inch|in|lbs?|pounds?|kg|gallons?|gal|litres?|liters?|°[cf]?|%|degrees?|kwh|kilojoules?|kj|joules?|j|watts?|w|amps?|amperes?|a|ohms?|ω|volts?|g|s|pa|v|m)$/i, '');
+    .replace(/^\$/, '').replace(/\s*(cm\^2|m\^2|km\^2|ft\^2|in\^2|cm\^3|m\^3|in\^3|ft\^3|oz|ounces?|minutes?|min|hours?|h|ml|cm²|cm³|in²|in³|sq\.? ?in|sq\.? ?ft|square (inches|feet)|cubic (inches|feet)|cm|m\/s|km\/h|km|mph|miles?|mi|feet|foot|ft|inches|inch|in|lbs?|pounds?|kg|gallons?|gal|litres?|liters?|°[cf]?|%|degrees?|kwh|kilojoules?|kj|joules?|j|watts?|w|amps?|amperes?|a|ohms?|ω|volts?|g|s|pa|v|m|m\/s\^2|n\/m\^2|n\/cm\^2|n\*m|n m|nm|newtons?|n)$/i, '');
   s = s.replace(/^\s*(?:[a-z]\s*=|≈|about|approx\.?|answer:?)\s*/i, '');   // x = 7, ≈ 3.14, about 12
   if (/^-?\d+,(\d{1,2}|\d{4,})$/.test(s.trim())) s = s.replace(',', '.');   // 74,1 → 74.1 (but 1,000 stays a thousands separator)
   s = s.replace(/,(?=\d{3}(\D|$))/g, '');

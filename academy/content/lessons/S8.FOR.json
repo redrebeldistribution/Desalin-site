@@ -1,0 +1,967 @@
+{
+ "skill": "S8.FOR",
+ "subject": "science",
+ "v": 1,
+ "title": {
+  "en": "Forces, pressure and moments: Newton's three laws in action",
+  "fr": "Forces, pression et moments : les trois lois de Newton en action",
+  "ht": "Fòs, presyon ak moman: twa lwa Newton yo an aksyon",
+  "es": "Fuerzas, presión y momentos: las tres leyes de Newton en acción"
+ },
+ "goals": {
+  "en": [
+   "Describe the forces on an object with a typed force list (force, direction, size) and find the resultant force; tell mass from weight (W = m × g)",
+   "Use Newton's three laws: balanced forces and inertia, F = m × a, and action–reaction pairs; explain friction and terminal velocity",
+   "Calculate pressure p = F ÷ A, explain why pressure in a liquid grows with depth, and use hydraulics",
+   "Calculate moments (moment = F × d), use the principle of moments to balance a see-saw, and explain levers and stability"
+  ],
+  "fr": [
+   "Décrire les forces sur un objet avec une liste tapée (force, sens, valeur) et trouver la force résultante ; distinguer masse et poids (P = m × g)",
+   "Utiliser les trois lois de Newton : forces équilibrées et inertie, F = m × a, et paires action–réaction ; expliquer le frottement et la vitesse limite",
+   "Calculer une pression p = F ÷ S, expliquer pourquoi la pression dans un liquide augmente avec la profondeur, et utiliser l'hydraulique",
+   "Calculer des moments (moment = F × d), utiliser le principe des moments pour équilibrer une balançoire, et expliquer les leviers et la stabilité"
+  ],
+  "ht": [
+   "Dekri fòs ki sou yon objè ak yon lis fòs tape (fòs, direksyon, valè) epi jwenn fòs reziltan an; fè diferans ant mas ak pwa (P = m × g)",
+   "Sèvi ak twa lwa Newton yo: fòs ki balanse ak inèsi, F = m × a, ak pè aksyon–reyaksyon; esplike frotman ak vitès limit",
+   "Kalkile presyon p = F ÷ S, esplike poukisa presyon nan yon likid ogmante ak pwofondè, epi sèvi ak idwolik",
+   "Kalkile moman (moman = F × d), sèvi ak prensip moman yo pou balanse yon balanswa, epi esplike levye ak estabilite"
+  ],
+  "es": [
+   "Describir las fuerzas sobre un objeto con una lista escrita (fuerza, sentido, valor) y hallar la fuerza resultante; distinguir masa y peso (P = m × g)",
+   "Usar las tres leyes de Newton: fuerzas equilibradas e inercia, F = m × a, y pares acción–reacción; explicar el rozamiento y la velocidad terminal",
+   "Calcular la presión p = F ÷ A, explicar por qué la presión en un líquido aumenta con la profundidad, y usar la hidráulica",
+   "Calcular momentos (momento = F × d), usar el principio de los momentos para equilibrar un balancín, y explicar las palancas y la estabilidad"
+  ]
+ },
+ "explain": {
+  "en": [
+   "FORCES. A force is a push or a pull. It is measured in newtons (N) with a newton meter (a spring balance). Contact forces need touching: friction, air resistance (drag), tension in a rope, the normal (reaction) force of a floor or table pushing up, and upthrust in a liquid or gas. Non-contact forces act at a distance: gravity (weight), magnetic and electric forces. A force has a size AND a direction, so we describe the forces on an object with a typed force list, for example 'book on a table: weight 5 N down; normal force 5 N up'. The RESULTANT force is the single force with the same effect as all of them: forces in the same direction add, forces in opposite directions subtract (50 N right and 20 N left → 30 N right). MASS (kg) is the amount of matter and is the same everywhere; WEIGHT is the force of gravity on that mass: W = m × g. In this course we use g = 10 N/kg on Earth (more exactly 9.8 N/kg); on the Moon g is about 1.6 N/kg. A 50 kg student weighs 500 N on Earth and about 80 N on the Moon, but still has a mass of 50 kg.",
+   "NEWTON'S FIRST AND SECOND LAWS. First law: if the resultant force on an object is zero (the forces are balanced), it stays still, or keeps moving at the same speed in the same direction. Objects 'resist' changes in motion — this is inertia — which is why a seat belt is needed when a car stops suddenly: your body keeps moving forward. Second law: a resultant force makes an object accelerate (speed up, slow down or change direction): F = m × a, with F in newtons, m in kilograms and a in metres per second squared (m/s²). The same force gives a small mass a big acceleration and a big mass a small one (pushing an empty cart vs a full one). Acceleration = change in velocity ÷ time: from 0 to 20 m/s in 8 s is 2.5 m/s². Always find the RESULTANT force first: a 1,000 kg car with a 2,500 N driving force and 500 N of friction and air resistance accelerates at (2,500 − 500) ÷ 1,000 = 2 m/s².",
+   "NEWTON'S THIRD LAW, FRICTION AND TERMINAL VELOCITY. Third law: when object A pushes or pulls object B, B pushes or pulls A with a force of the same size in the opposite direction, of the same type. The two forces act on DIFFERENT objects, so they never cancel each other: you push the ground backwards and the ground pushes you forwards (walking); a swimmer pushes water back and the water pushes the swimmer forward; a rocket pushes hot gas down and the gas pushes the rocket up — it needs no air to push against. The Earth pulls you down with your weight and you pull the Earth up with the same force. FRICTION opposes sliding; it is useful (grip of shoes and tyres, brakes) and wasteful (heat and wear; oil reduces it). A car's stopping distance = thinking distance + braking distance, and both grow with speed; wet roads, worn tyres, tiredness and a phone make it longer. TERMINAL VELOCITY: a falling object speeds up, its air resistance grows, until air resistance equals its weight; then the resultant force is zero and it falls at a steady speed. A parachute's large area makes the air resistance much bigger, so the terminal velocity is small enough to land safely.",
+   "PRESSURE. Pressure is how concentrated a force is: p = F ÷ A, in pascals (1 Pa = 1 N/m²) or N/cm². The same force on a small area gives a large pressure (a sharp knife, a nail, a needle, a stiletto heel); on a large area it gives a small pressure (wide tyres of a tractor, snowshoes, a camel's wide feet, wide bag straps, a cloth pad under a load carried on the head). In a LIQUID, pressure increases with depth and pushes in all directions: extra pressure = density × g × depth, p = ρ × g × h. In water (ρ = 1,000 kg/m³), every 10 m of depth adds about 100,000 Pa — that is why a dam is thicker at the bottom and divers' ears hurt. Upthrust comes from this: the water pushes up harder on the bottom of an object than down on its top; an object floats when the upthrust equals its weight (Archimedes: upthrust = weight of the liquid pushed aside). The AIR also presses on everything: about 100,000 Pa at sea level (101,325 Pa on average), less high up a mountain. HYDRAULICS: a liquid passes pressure on, so a small force on a small piston makes a large force on a large piston: F₂ = F₁ × A₂ ÷ A₁ (car jacks, car brakes, a dentist's chair) — but the small piston must move much further.",
+   "MOMENTS. A force can make an object turn about a pivot. Its turning effect, the MOMENT, is moment = force × perpendicular distance from the pivot, in newton-metres (N·m). That is why a door handle is far from the hinges and a long spanner turns a tight nut more easily. PRINCIPLE OF MOMENTS: an object is balanced when the total clockwise moment equals the total anticlockwise moment. On a see-saw, a 300 N child 2 m from the pivot balances a 400 N child at 1.5 m (300 × 2 = 400 × 1.5 = 600 N·m). A LEVER uses this: a small effort far from the pivot can move a heavy load close to it (crowbar, wheelbarrow, bottle opener, scissors). The CENTRE OF GRAVITY (centre of mass) is the point where the whole weight seems to act. An object is STABLE when its centre of gravity is low and its base is wide; it tips over when the line of its weight falls outside its base (a tall bookcase must be fixed to the wall; a bus is tested by tilting it). Safety in experiments: never stand on chairs or furniture, never put your feet or fingers under a heavy object, and keep coins and small objects away from small children."
+  ],
+  "fr": [
+   "LES FORCES. Une force est une poussée ou une traction. On la mesure en newtons (N) avec un dynamomètre (un ressort gradué). Les forces de contact demandent un contact : le frottement, la résistance de l'air, la tension d'une corde, la réaction d'un sol ou d'une table qui pousse vers le haut, et la poussée d'Archimède dans un liquide ou un gaz. Les forces à distance agissent sans contact : la gravité (le poids), les forces magnétiques et électriques. Une force a une valeur ET un sens ; on décrit donc les forces sur un objet par une liste tapée, par exemple « livre sur une table : poids 5 N vers le bas ; réaction 5 N vers le haut ». La force RÉSULTANTE est la force unique qui a le même effet que toutes les autres : des forces de même sens s'additionnent, des forces de sens opposés se soustraient (50 N à droite et 20 N à gauche → 30 N à droite). La MASSE (kg) est la quantité de matière ; elle est la même partout. Le POIDS est la force de gravité sur cette masse : P = m × g. Dans ce cours on prend g = 10 N/kg sur Terre (plus précisément 9,8 N/kg) ; sur la Lune g vaut environ 1,6 N/kg. Un élève de 50 kg pèse 500 N sur Terre et environ 80 N sur la Lune, mais sa masse reste 50 kg.",
+   "LA PREMIÈRE ET LA DEUXIÈME LOI DE NEWTON. Première loi : si la force résultante sur un objet est nulle (forces équilibrées), il reste immobile, ou continue à la même vitesse dans la même direction. Les objets « résistent » aux changements de mouvement — c'est l'inertie — et c'est pourquoi il faut une ceinture de sécurité quand une voiture freine brusquement : ton corps continue vers l'avant. Deuxième loi : une force résultante fait accélérer un objet (accélérer, ralentir ou changer de direction) : F = m × a, avec F en newtons, m en kilogrammes et a en mètres par seconde au carré (m/s²). La même force donne une grande accélération à une petite masse et une petite accélération à une grande masse (pousser un chariot vide ou plein). Accélération = variation de vitesse ÷ temps : de 0 à 20 m/s en 8 s, c'est 2,5 m/s². Cherche toujours d'abord la force RÉSULTANTE : une voiture de 1 000 kg avec une force motrice de 2 500 N et 500 N de frottements et de résistance de l'air accélère de (2 500 − 500) ÷ 1 000 = 2 m/s².",
+   "LA TROISIÈME LOI DE NEWTON, LE FROTTEMENT ET LA VITESSE LIMITE. Troisième loi : quand un objet A pousse ou tire un objet B, B pousse ou tire A avec une force de même valeur, de sens opposé et de même nature. Les deux forces agissent sur des objets DIFFÉRENTS, donc elles ne s'annulent jamais : tu pousses le sol vers l'arrière et le sol te pousse vers l'avant (la marche) ; un nageur pousse l'eau vers l'arrière et l'eau le pousse vers l'avant ; une fusée pousse des gaz chauds vers le bas et les gaz poussent la fusée vers le haut — elle n'a pas besoin d'air pour s'appuyer. La Terre t'attire vers le bas avec ton poids et tu attires la Terre vers le haut avec la même force. Le FROTTEMENT s'oppose au glissement ; il est utile (adhérence des chaussures et des pneus, freins) et gênant (chaleur et usure ; l'huile le réduit). La distance d'arrêt d'une voiture = distance de réaction + distance de freinage, et les deux augmentent avec la vitesse ; une route mouillée, des pneus usés, la fatigue et le téléphone l'allongent. VITESSE LIMITE : un objet qui tombe accélère, sa résistance de l'air augmente, jusqu'à égaler son poids ; la force résultante est alors nulle et il tombe à vitesse constante. La grande surface d'un parachute rend la résistance de l'air bien plus grande, donc la vitesse limite est assez faible pour atterrir sans danger.",
+   "LA PRESSION. La pression dit à quel point une force est concentrée : p = F ÷ S, en pascals (1 Pa = 1 N/m²) ou en N/cm². La même force sur une petite surface donne une grande pression (un couteau aiguisé, un clou, une aiguille, un talon aiguille) ; sur une grande surface, une petite pression (les larges pneus d'un tracteur, les raquettes à neige, les larges pieds d'un chameau, des bretelles de sac larges, un tissu roulé sous une charge portée sur la tête). Dans un LIQUIDE, la pression augmente avec la profondeur et pousse dans toutes les directions : pression en plus = masse volumique × g × profondeur, p = ρ × g × h. Dans l'eau (ρ = 1 000 kg/m³), chaque 10 m de profondeur ajoute environ 100 000 Pa — c'est pourquoi un barrage est plus épais en bas et les oreilles des plongeurs font mal. La poussée d'Archimède en vient : l'eau pousse plus fort vers le haut sous un objet qu'elle ne pousse vers le bas sur le dessus ; un objet flotte quand la poussée égale son poids (Archimède : poussée = poids du liquide déplacé). L'AIR aussi presse sur tout : environ 100 000 Pa au niveau de la mer (101 325 Pa en moyenne), moins en haut d'une montagne. L'HYDRAULIQUE : un liquide transmet la pression, donc une petite force sur un petit piston crée une grande force sur un grand piston : F₂ = F₁ × S₂ ÷ S₁ (crics, freins de voiture, fauteuil de dentiste) — mais le petit piston doit se déplacer beaucoup plus.",
+   "LES MOMENTS. Une force peut faire tourner un objet autour d'un pivot. Son effet de rotation, le MOMENT, vaut moment = force × distance perpendiculaire au pivot, en newtons-mètres (N·m). C'est pourquoi la poignée d'une porte est loin des gonds et une longue clé dévisse plus facilement un écrou serré. PRINCIPE DES MOMENTS : un objet est en équilibre quand la somme des moments dans le sens des aiguilles d'une montre égale la somme des moments dans le sens inverse. Sur une balançoire à bascule, un enfant de 300 N à 2 m du pivot équilibre un enfant de 400 N à 1,5 m (300 × 2 = 400 × 1,5 = 600 N·m). Un LEVIER utilise cela : un petit effort loin du pivot peut déplacer une lourde charge proche du pivot (pied-de-biche, brouette, décapsuleur, ciseaux). Le CENTRE DE GRAVITÉ est le point où tout le poids semble s'appliquer. Un objet est STABLE quand son centre de gravité est bas et sa base large ; il bascule quand la ligne de son poids sort de sa base (une haute bibliothèque doit être fixée au mur ; on teste un bus en l'inclinant). Sécurité pendant les expériences : ne monte jamais sur une chaise ou un meuble, ne mets jamais les pieds ou les doigts sous un objet lourd, et garde les pièces et petits objets loin des petits enfants."
+  ],
+  "ht": [
+   "FÒS. Yon fòs se yon pouse oswa yon rale. Nou mezire l an nyoutonn (N) ak yon dinamomèt (yon resò ki gradye). Fòs kontak bezwen manyen: frotman, rezistans lè a, tansyon yon kòd, fòs reyaksyon (fòs nòmal) yon atè oswa yon tab ki pouse anlè, ak pousad Akimèd nan yon likid oswa yon gaz. Fòs a distans aji san manyen: gravite (pwa), fòs mayetik ak elektrik. Yon fòs gen yon valè AK yon direksyon, kidonk nou dekri fòs ki sou yon objè ak yon lis tape, pa egzanp « liv sou yon tab: pwa 5 N anba; fòs reyaksyon 5 N anlè ». Fòs REZILTAN an se sèl fòs ki gen menm efè ak tout lòt yo: fòs ki nan menm direksyon adisyone, fòs ki nan direksyon opoze soustrè (50 N adwat ak 20 N agoch → 30 N adwat). MAS (kg) se kantite matyè; li menm tout kote. PWA se fòs gravite sou mas sa a: P = m × g. Nan kou sa a nou pran g = 10 N/kg sou Tè a (pi egzak 9,8 N/kg); sou Lalin nan g se apeprè 1,6 N/kg. Yon elèv 50 kg peze 500 N sou Tè a e apeprè 80 N sou Lalin nan, men mas li toujou 50 kg.",
+   "PREMYE AK DEZYÈM LWA NEWTON. Premye lwa: si fòs reziltan sou yon objè egal zewo (fòs yo balanse), li rete kanpe, oswa li kontinye ak menm vitès nan menm direksyon. Objè yo « reziste » chanjman nan mouvman — se inèsi — se poutèt sa yon senti sekirite nesesè lè yon machin kanpe sanzatann: kò w kontinye ale devan. Dezyèm lwa: yon fòs reziltan fè yon objè akselere (ale pi vit, ralanti oswa chanje direksyon): F = m × a, ak F an nyoutonn, m an kilogram ak a an mèt pa segonn kare (m/s²). Menm fòs la bay yon ti mas yon gwo akselerasyon e yon gwo mas yon ti akselerasyon (pouse yon charyo vid oswa yon charyo ki plen). Akselerasyon = chanjman vitès ÷ tan: soti 0 rive 20 m/s nan 8 s, se 2,5 m/s². Toujou chèche fòs REZILTAN an anvan: yon machin 1 000 kg ak yon fòs motè 2 500 N e 500 N frotman ak rezistans lè akselere (2 500 − 500) ÷ 1 000 = 2 m/s².",
+   "TWAZYÈM LWA NEWTON, FROTMAN AK VITÈS LIMIT. Twazyèm lwa: lè yon objè A pouse oswa rale yon objè B, B pouse oswa rale A ak yon fòs ki gen menm valè, nan direksyon opoze, e ki menm kalite. De fòs yo aji sou objè DIFERAN, kidonk yo pa janm anile youn lòt: ou pouse atè a dèyè e atè a pouse w devan (lè w ap mache); yon moun k ap naje pouse dlo a dèyè e dlo a pouse l devan; yon fize pouse gaz cho anba e gaz la pouse fize a anlè — li pa bezwen lè pou l apiye. Tè a rale w anba ak pwa w e ou rale Tè a anlè ak menm fòs la. FROTMAN opoze glisman; li itil (soulye ak kawoutchou ki kenbe, fren) e li gaspiye (chalè ak izi; lwil diminye l). Distans yon machin bezwen pou l kanpe = distans reyaksyon + distans frenaj, e toude ogmante ak vitès; wout mouye, kawoutchou ki fin itilize, fatig ak telefòn fè l pi long. VITÈS LIMIT: yon objè k ap tonbe ale pi vit, rezistans lè a ogmante, jiskaske li egal pwa li; lè sa a fòs reziltan an zewo e li tonbe ak yon vitès ki pa chanje. Gwo sifas yon parachit fè rezistans lè a vin pi gwo anpil, kidonk vitès limit la piti ase pou ateri san danje.",
+   "PRESYON. Presyon di kijan yon fòs konsantre: p = F ÷ S, an paskal (1 Pa = 1 N/m²) oswa an N/cm². Menm fòs la sou yon ti sifas bay yon gwo presyon (yon kouto ki file, yon klou, yon zegwi, yon talon kikit); sou yon gwo sifas li bay yon ti presyon (gwo kawoutchou yon traktè, soulye pou nèj, gwo pye yon chamo, bretèl sak ki laj, yon twal woule anba yon chay sou tèt). Nan yon LIKID, presyon an ogmante ak pwofondè e li pouse nan tout direksyon: presyon anplis = mas volimik × g × pwofondè, p = ρ × g × h. Nan dlo (ρ = 1 000 kg/m³), chak 10 m pwofondè ajoute apeprè 100 000 Pa — se poutèt sa yon baraj pi epè anba e zòrèy plonjè fè mal. Pousad Akimèd soti la: dlo a pouse pi fò anlè anba yon objè pase jan li pouse anba sou tèt li; yon objè flote lè pousad la egal pwa li (Akimèd: pousad = pwa likid ki deplase a). LÈ a tou peze sou tout bagay: apeprè 100 000 Pa bò lanmè (101 325 Pa an mwayèn), mwens anwo yon mòn. IDWOLIK: yon likid transmèt presyon, kidonk yon ti fòs sou yon ti piston bay yon gwo fòs sou yon gwo piston: F₂ = F₁ × S₂ ÷ S₁ (djak machin, fren machin, chèz dantis) — men ti piston an dwe deplase pi lwen anpil.",
+   "MOMAN. Yon fòs ka fè yon objè vire otou yon pivo. Efè vire a, MOMAN an, se moman = fòs × distans pèpandikilè ak pivo a, an nyoutonn-mèt (N·m). Se poutèt sa manch yon pòt lwen gon yo e yon kle ki long devise yon ekwou ki sere pi fasil. PRENSIP MOMAN YO: yon objè an ekilib lè total moman ki vire nan sans egui yon mont egal total moman ki vire nan lòt sans lan. Sou yon balanswa, yon timoun 300 N ki 2 m de pivo a balanse yon timoun 400 N ki a 1,5 m (300 × 2 = 400 × 1,5 = 600 N·m). Yon LEVYE sèvi ak sa: yon ti efò lwen pivo a ka deplase yon chay lou ki pre pivo a (pye-de-bich, bourèt, louvri-boutèy, sizo). SANT GRAVITE a se pwen kote tout pwa a sanble aji. Yon objè ESTAB lè sant gravite l ba e baz li laj; li panche tonbe lè liy pwa li soti deyò baz li (yon gwo bibliyotèk wo dwe tache nan mi an; yo teste yon otobis lè yo panche l). Sekirite nan eksperyans: pa janm kanpe sou chèz oswa mèb, pa janm mete pye w oswa dwèt ou anba yon objè lou, e kenbe pyès monnen ak ti objè lwen ti timoun."
+  ],
+  "es": [
+   "LAS FUERZAS. Una fuerza es un empuje o un tirón. Se mide en newtons (N) con un dinamómetro (un muelle graduado). Las fuerzas de contacto necesitan tocar: el rozamiento, la resistencia del aire, la tensión de una cuerda, la fuerza normal de un suelo o una mesa que empuja hacia arriba, y el empuje en un líquido o un gas. Las fuerzas a distancia actúan sin tocar: la gravedad (el peso), las fuerzas magnéticas y eléctricas. Una fuerza tiene un valor Y un sentido, así que describimos las fuerzas sobre un objeto con una lista escrita, por ejemplo «libro sobre una mesa: peso 5 N hacia abajo; fuerza normal 5 N hacia arriba». La fuerza RESULTANTE es la única fuerza que tiene el mismo efecto que todas juntas: las fuerzas del mismo sentido se suman, las de sentidos opuestos se restan (50 N a la derecha y 20 N a la izquierda → 30 N a la derecha). La MASA (kg) es la cantidad de materia y es la misma en todas partes; el PESO es la fuerza de la gravedad sobre esa masa: P = m × g. En este curso usamos g = 10 N/kg en la Tierra (más exactamente 9.8 N/kg); en la Luna g es de unos 1.6 N/kg. Un estudiante de 50 kg pesa 500 N en la Tierra y unos 80 N en la Luna, pero su masa sigue siendo 50 kg.",
+   "PRIMERA Y SEGUNDA LEY DE NEWTON. Primera ley: si la fuerza resultante sobre un objeto es cero (fuerzas equilibradas), se queda quieto o sigue moviéndose con la misma rapidez en la misma dirección. Los objetos «se resisten» a cambiar su movimiento — es la inercia — y por eso hace falta el cinturón de seguridad cuando un carro frena de golpe: tu cuerpo sigue hacia delante. Segunda ley: una fuerza resultante hace que un objeto acelere (vaya más rápido, más despacio o cambie de dirección): F = m × a, con F en newtons, m en kilogramos y a en metros por segundo al cuadrado (m/s²). La misma fuerza da a una masa pequeña una aceleración grande y a una masa grande una aceleración pequeña (empujar un carrito vacío o lleno). Aceleración = cambio de velocidad ÷ tiempo: de 0 a 20 m/s en 8 s son 2.5 m/s². Busca siempre primero la fuerza RESULTANTE: un carro de 1000 kg con una fuerza motriz de 2500 N y 500 N de rozamiento y resistencia del aire acelera (2500 − 500) ÷ 1000 = 2 m/s².",
+   "TERCERA LEY DE NEWTON, ROZAMIENTO Y VELOCIDAD TERMINAL. Tercera ley: cuando un objeto A empuja o tira de un objeto B, B empuja o tira de A con una fuerza del mismo valor, de sentido opuesto y del mismo tipo. Las dos fuerzas actúan sobre objetos DISTINTOS, así que nunca se anulan: empujas el suelo hacia atrás y el suelo te empuja hacia delante (al caminar); quien nada empuja el agua hacia atrás y el agua lo empuja hacia delante; un cohete empuja gases calientes hacia abajo y los gases empujan el cohete hacia arriba — no necesita aire donde apoyarse. La Tierra te atrae hacia abajo con tu peso y tú atraes la Tierra hacia arriba con la misma fuerza. El ROZAMIENTO se opone al deslizamiento; es útil (el agarre de zapatos y neumáticos, los frenos) y es un desperdicio (calor y desgaste; el aceite lo reduce). La distancia de detención de un carro = distancia de reacción + distancia de frenado, y las dos crecen con la velocidad; una carretera mojada, neumáticos gastados, el cansancio y el teléfono la alargan. VELOCIDAD TERMINAL: un objeto que cae va cada vez más rápido, su resistencia del aire crece, hasta igualar su peso; entonces la fuerza resultante es cero y cae con rapidez constante. La gran superficie de un paracaídas hace mucho mayor la resistencia del aire, así que la velocidad terminal es lo bastante pequeña para aterrizar sin peligro.",
+   "LA PRESIÓN. La presión dice cuán concentrada está una fuerza: p = F ÷ A, en pascales (1 Pa = 1 N/m²) o en N/cm². La misma fuerza sobre un área pequeña da una presión grande (un cuchillo afilado, un clavo, una aguja, un tacón de aguja); sobre un área grande da una presión pequeña (las ruedas anchas de un tractor, las raquetas de nieve, las patas anchas de un camello, las correas anchas de una mochila, un paño enrollado bajo una carga llevada en la cabeza). En un LÍQUIDO, la presión aumenta con la profundidad y empuja en todas las direcciones: presión extra = densidad × g × profundidad, p = ρ × g × h. En el agua (ρ = 1000 kg/m³), cada 10 m de profundidad añaden unos 100 000 Pa — por eso una presa es más gruesa abajo y a los buceadores les duelen los oídos. El empuje sale de aquí: el agua empuja más fuerte hacia arriba bajo un objeto que hacia abajo sobre su parte de arriba; un objeto flota cuando el empuje es igual a su peso (Arquímedes: empuje = peso del líquido desalojado). El AIRE también presiona sobre todo: unos 100 000 Pa al nivel del mar (101 325 Pa de media), menos en lo alto de una montaña. HIDRÁULICA: un líquido transmite la presión, así que una fuerza pequeña sobre un pistón pequeño produce una fuerza grande sobre un pistón grande: F₂ = F₁ × A₂ ÷ A₁ (gatos de carro, frenos, el sillón del dentista) — pero el pistón pequeño tiene que moverse mucho más.",
+   "LOS MOMENTOS. Una fuerza puede hacer girar un objeto alrededor de un pivote (punto de apoyo). Su efecto de giro, el MOMENTO, es momento = fuerza × distancia perpendicular al pivote, en newton-metros (N·m). Por eso la manija de una puerta está lejos de las bisagras y una llave larga afloja más fácilmente una tuerca apretada. PRINCIPIO DE LOS MOMENTOS: un objeto está en equilibrio cuando el momento total en el sentido de las agujas del reloj es igual al momento total en sentido contrario. En un balancín, un niño de 300 N a 2 m del pivote equilibra a un niño de 400 N a 1.5 m (300 × 2 = 400 × 1.5 = 600 N·m). Una PALANCA usa esto: un esfuerzo pequeño lejos del pivote puede mover una carga pesada cerca de él (palanca de hierro, carretilla, abrebotellas, tijeras). El CENTRO DE GRAVEDAD es el punto donde parece actuar todo el peso. Un objeto es ESTABLE cuando su centro de gravedad está bajo y su base es ancha; se vuelca cuando la línea de su peso cae fuera de su base (un librero alto debe sujetarse a la pared; a un autobús lo prueban inclinándolo). Seguridad en los experimentos: nunca te subas a sillas ni muebles, nunca pongas los pies o los dedos bajo un objeto pesado, y guarda las monedas y objetos pequeños lejos de los niños pequeños."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A 1,200 kg car starts from rest. The engine gives a forward force of 3,000 N; friction and air resistance together are 600 N backwards. Find the resultant force, the acceleration, and the speed after 5 s.",
+    "fr": "Une voiture de 1 200 kg démarre à l'arrêt. Le moteur donne une force de 3 000 N vers l'avant ; frottements et résistance de l'air font ensemble 600 N vers l'arrière. Trouve la force résultante, l'accélération et la vitesse après 5 s.",
+    "ht": "Yon machin 1 200 kg demare kote l te kanpe. Motè a bay yon fòs 3 000 N devan; frotman ak rezistans lè ansanm fè 600 N dèyè. Jwenn fòs reziltan an, akselerasyon an ak vitès la apre 5 s.",
+    "es": "Un carro de 1200 kg arranca desde el reposo. El motor da una fuerza de 3000 N hacia delante; el rozamiento y la resistencia del aire juntos suman 600 N hacia atrás. Halla la fuerza resultante, la aceleración y la velocidad después de 5 s."
+   },
+   "steps": {
+    "en": [
+     "Typed force list: driving force 3,000 N forward; friction + air resistance 600 N backward; weight 12,000 N down and normal force 12,000 N up (these two balance).",
+     "Resultant force = 3,000 − 600 = 2,400 N forward (opposite directions subtract).",
+     "Second law: a = F ÷ m = 2,400 ÷ 1,200 = 2 m/s².",
+     "Speed gained = acceleration × time = 2 × 5 = 10 m/s. Check the units: N ÷ kg = m/s², and m/s² × s = m/s ✓."
+    ],
+    "fr": [
+     "Liste des forces : force motrice 3 000 N vers l'avant ; frottements + air 600 N vers l'arrière ; poids 12 000 N vers le bas et réaction 12 000 N vers le haut (ces deux-là s'équilibrent).",
+     "Force résultante = 3 000 − 600 = 2 400 N vers l'avant (des sens opposés se soustraient).",
+     "Deuxième loi : a = F ÷ m = 2 400 ÷ 1 200 = 2 m/s².",
+     "Vitesse gagnée = accélération × temps = 2 × 5 = 10 m/s. Vérifie les unités : N ÷ kg = m/s², et m/s² × s = m/s ✓."
+    ],
+    "ht": [
+     "Lis fòs yo: fòs motè 3 000 N devan; frotman + lè 600 N dèyè; pwa 12 000 N anba ak fòs reyaksyon 12 000 N anlè (de sa yo balanse).",
+     "Fòs reziltan = 3 000 − 600 = 2 400 N devan (direksyon opoze soustrè).",
+     "Dezyèm lwa: a = F ÷ m = 2 400 ÷ 1 200 = 2 m/s².",
+     "Vitès li genyen = akselerasyon × tan = 2 × 5 = 10 m/s. Tcheke inite yo: N ÷ kg = m/s², e m/s² × s = m/s ✓."
+    ],
+    "es": [
+     "Lista de fuerzas: fuerza motriz 3000 N hacia delante; rozamiento + aire 600 N hacia atrás; peso 12 000 N hacia abajo y fuerza normal 12 000 N hacia arriba (estas dos se equilibran).",
+     "Fuerza resultante = 3000 − 600 = 2400 N hacia delante (sentidos opuestos se restan).",
+     "Segunda ley: a = F ÷ m = 2400 ÷ 1200 = 2 m/s².",
+     "Velocidad ganada = aceleración × tiempo = 2 × 5 = 10 m/s. Comprueba las unidades: N ÷ kg = m/s², y m/s² × s = m/s ✓."
+    ]
+   },
+   "answer": {
+    "en": "Resultant force 2,400 N forward; acceleration 2 m/s²; speed after 5 s: 10 m/s.",
+    "fr": "Force résultante 2 400 N vers l'avant ; accélération 2 m/s² ; vitesse après 5 s : 10 m/s.",
+    "ht": "Fòs reziltan 2 400 N devan; akselerasyon 2 m/s²; vitès apre 5 s: 10 m/s.",
+    "es": "Fuerza resultante 2400 N hacia delante; aceleración 2 m/s²; velocidad después de 5 s: 10 m/s."
+   }
+  },
+  {
+   "q": {
+    "en": "On a see-saw with the pivot in the middle, Ana (weight 300 N) sits 2 m to the left of the pivot. Ben weighs 400 N. Where must Ben sit to balance the see-saw?",
+    "fr": "Sur une balançoire à bascule avec le pivot au milieu, Ana (poids 300 N) est assise à 2 m à gauche du pivot. Ben pèse 400 N. Où doit-il s'asseoir pour équilibrer la balançoire ?",
+    "ht": "Sou yon balanswa ki gen pivo a nan mitan, Ana (pwa 300 N) chita 2 m sou bò goch pivo a. Ben peze 400 N. Ki kote Ben dwe chita pou balanswa a balanse?",
+    "es": "En un balancín con el pivote en el centro, Ana (peso 300 N) se sienta a 2 m a la izquierda del pivote. Ben pesa 400 N. ¿Dónde debe sentarse Ben para equilibrar el balancín?"
+   },
+   "steps": {
+    "en": [
+     "Ana's moment turns the see-saw anticlockwise: 300 N × 2 m = 600 N·m.",
+     "Ben sits on the right, so his moment is clockwise: 400 N × d.",
+     "Principle of moments: clockwise = anticlockwise, so 400 × d = 600 and d = 600 ÷ 400 = 1.5 m.",
+     "Check: 400 × 1.5 = 600 ✓. The heavier person sits closer to the pivot."
+    ],
+    "fr": [
+     "Le moment d'Ana fait tourner dans le sens inverse des aiguilles d'une montre : 300 N × 2 m = 600 N·m.",
+     "Ben s'assoit à droite, son moment tourne dans le sens des aiguilles d'une montre : 400 N × d.",
+     "Principe des moments : sens horaire = sens antihoraire, donc 400 × d = 600 et d = 600 ÷ 400 = 1,5 m.",
+     "Vérification : 400 × 1,5 = 600 ✓. Le plus lourd s'assoit plus près du pivot."
+    ],
+    "ht": [
+     "Moman Ana a fè balanswa a vire nan sans kontrè egui mont: 300 N × 2 m = 600 N·m.",
+     "Ben chita sou bò dwat, kidonk moman pa l vire nan sans egui mont: 400 N × d.",
+     "Prensip moman yo: sans egui = sans kontrè, kidonk 400 × d = 600 e d = 600 ÷ 400 = 1,5 m.",
+     "Verifikasyon: 400 × 1,5 = 600 ✓. Moun ki pi lou a chita pi pre pivo a."
+    ],
+    "es": [
+     "El momento de Ana gira en sentido contrario a las agujas del reloj: 300 N × 2 m = 600 N·m.",
+     "Ben se sienta a la derecha, así que su momento gira en el sentido de las agujas del reloj: 400 N × d.",
+     "Principio de los momentos: horario = antihorario, así que 400 × d = 600 y d = 600 ÷ 400 = 1.5 m.",
+     "Comprobación: 400 × 1.5 = 600 ✓. La persona más pesada se sienta más cerca del pivote."
+    ]
+   },
+   "answer": {
+    "en": "Ben must sit 1.5 m to the right of the pivot.",
+    "fr": "Ben doit s'asseoir à 1,5 m à droite du pivot.",
+    "ht": "Ben dwe chita 1,5 m sou bò dwat pivo a.",
+    "es": "Ben debe sentarse a 1.5 m a la derecha del pivote."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Forces, resultant force, mass and weight",
+    "fr": "Les forces, la force résultante, la masse et le poids",
+    "ht": "Fòs, fòs reziltan, mas ak pwa",
+    "es": "Las fuerzas, la fuerza resultante, la masa y el peso"
+   },
+   "world": {
+    "en": "On 2 August 1971, on the Apollo 15 mission, astronaut David Scott stood on the Moon and dropped a geologist's hammer and a falcon feather at the same moment, in front of a TV camera. With no air to slow the feather, both hit the ground together — just as Galileo had argued. On the Moon the hammer still had the same mass as on Earth, but its weight was only about one sixth (g ≈ 1.6 N/kg instead of about 10 N/kg).",
+    "fr": "Le 2 août 1971, pendant la mission Apollo 15, l'astronaute David Scott, debout sur la Lune, a lâché en même temps un marteau de géologue et une plume de faucon devant une caméra de télévision. Sans air pour freiner la plume, les deux ont touché le sol ensemble — comme Galilée l'avait affirmé. Sur la Lune, le marteau avait la même masse que sur Terre, mais son poids n'était qu'environ un sixième (g ≈ 1,6 N/kg au lieu d'environ 10 N/kg).",
+    "ht": "Le 2 out 1971, pandan misyon Apollo 15, astwonòt David Scott te kanpe sou Lalin nan e li te lage yon mato jeyològ ak yon plim malfini an menm tan devan yon kamera televizyon. Pa t gen lè pou ralanti plim nan, toude te frape atè a ansanm — jan Galile te di l. Sou Lalin nan mato a te gen menm mas ak sou Tè a, men pwa li te sèlman apeprè yon sizyèm (g ≈ 1,6 N/kg olye apeprè 10 N/kg).",
+    "es": "El 2 de agosto de 1971, en la misión Apolo 15, el astronauta David Scott, de pie en la Luna, soltó a la vez un martillo de geólogo y una pluma de halcón frente a una cámara de televisión. Sin aire que frenara la pluma, los dos llegaron juntos al suelo — tal como había defendido Galileo. En la Luna el martillo tenía la misma masa que en la Tierra, pero su peso era solo alrededor de un sexto (g ≈ 1.6 N/kg en lugar de unos 10 N/kg)."
+   }
+  },
+  {
+   "focus": {
+    "en": "Newton's first and second laws: inertia and F = m × a",
+    "fr": "La première et la deuxième loi de Newton : l'inertie et F = m × a",
+    "ht": "Premye ak dezyèm lwa Newton: inèsi ak F = m × a",
+    "es": "La primera y la segunda ley de Newton: la inercia y F = m × a"
+   },
+   "world": {
+    "en": "Isaac Newton set out his three laws of motion in the Principia (Philosophiæ Naturalis Principia Mathematica), published in London in July 1687; his friend the astronomer Edmond Halley paid for the printing. The first law explains one of the most useful safety inventions: the three-point seat belt, designed by the Swedish engineer Nils Bohlin and introduced by Volvo in 1959. Volvo left the design open for every car maker to use, and seat belts have saved a very large number of lives, because the belt — not the windscreen — supplies the force that stops your body.",
+    "fr": "Isaac Newton a énoncé ses trois lois du mouvement dans les Principia (Philosophiæ Naturalis Principia Mathematica), publiés à Londres en juillet 1687 ; son ami l'astronome Edmond Halley a payé l'impression. La première loi explique l'une des inventions de sécurité les plus utiles : la ceinture de sécurité à trois points, conçue par l'ingénieur suédois Nils Bohlin et lancée par Volvo en 1959. Volvo a laissé tous les constructeurs utiliser ce modèle, et les ceintures ont sauvé un très grand nombre de vies, car c'est la ceinture — et non le pare-brise — qui fournit la force qui arrête ton corps.",
+    "ht": "Isaac Newton te prezante twa lwa mouvman li yo nan Principia (Philosophiæ Naturalis Principia Mathematica), ki te pibliye Lonn an jiyè 1687; zanmi l, astwonòm Edmond Halley, te peye enprimri a. Premye lwa a esplike youn nan envansyon sekirite ki pi itil yo: senti sekirite twa pwen an, enjenyè Swedwa Nils Bohlin te konsevwa l e Volvo te mete l sou mache an 1959. Volvo te kite tout lòt konpayi machin sèvi ak modèl la, e senti sekirite sove yon pakèt vi, paske se senti a — pa vit devan an — ki bay fòs ki fè kò w kanpe.",
+    "es": "Isaac Newton expuso sus tres leyes del movimiento en los Principia (Philosophiæ Naturalis Principia Mathematica), publicados en Londres en julio de 1687; su amigo el astrónomo Edmond Halley pagó la impresión. La primera ley explica uno de los inventos de seguridad más útiles: el cinturón de seguridad de tres puntos, diseñado por el ingeniero sueco Nils Bohlin e introducido por Volvo en 1959. Volvo dejó el diseño libre para todos los fabricantes, y los cinturones han salvado muchísimas vidas, porque es el cinturón — y no el parabrisas — el que da la fuerza que detiene tu cuerpo."
+   }
+  },
+  {
+   "focus": {
+    "en": "Newton's third law, friction and terminal velocity",
+    "fr": "La troisième loi de Newton, le frottement et la vitesse limite",
+    "ht": "Twazyèm lwa Newton, frotman ak vitès limit",
+    "es": "La tercera ley de Newton, el rozamiento y la velocidad terminal"
+   },
+   "world": {
+    "en": "On 16 March 1926, in Auburn, Massachusetts, Robert Goddard launched the first liquid-fuelled rocket; it flew for about 2.5 seconds. In 1920 a New York Times editorial had mocked his idea that a rocket could work in the vacuum of space, saying it would have nothing to push against. Newton's third law says it does not need anything: the rocket pushes its exhaust gas backwards and the gas pushes the rocket forwards. On 17 July 1969, while Apollo 11 was on its way to the Moon, the newspaper printed a short correction admitting the mistake.",
+    "fr": "Le 16 mars 1926, à Auburn (Massachusetts), Robert Goddard a lancé la première fusée à carburant liquide ; elle a volé environ 2,5 secondes. En 1920, un éditorial du New York Times s'était moqué de son idée qu'une fusée puisse fonctionner dans le vide de l'espace, disant qu'elle n'aurait rien sur quoi pousser. La troisième loi de Newton dit qu'elle n'en a pas besoin : la fusée pousse ses gaz vers l'arrière et les gaz poussent la fusée vers l'avant. Le 17 juillet 1969, pendant qu'Apollo 11 allait vers la Lune, le journal a publié une courte rectification reconnaissant l'erreur.",
+    "ht": "Le 16 mas 1926, Auburn (Massachusetts), Robert Goddard te lanse premye fize ki mache ak gaz likid; li te vole apeprè 2,5 segonn. An 1920 yon editoryal New York Times te pase l nan rizib pou lide li ke yon fize ka mache nan vid lespas, paske l pa t ap gen anyen pou l pouse. Twazyèm lwa Newton di li pa bezwen anyen: fize a pouse gaz li dèyè e gaz la pouse fize a devan. Le 17 jiyè 1969, pandan Apollo 11 t ap mache sou Lalin nan, jounal la te pibliye yon ti koreksyon kote li rekonèt erè a.",
+    "es": "El 16 de marzo de 1926, en Auburn (Massachusetts), Robert Goddard lanzó el primer cohete de combustible líquido; voló unos 2.5 segundos. En 1920 un editorial del New York Times se había burlado de su idea de que un cohete pudiera funcionar en el vacío del espacio, porque no tendría nada contra qué empujar. La tercera ley de Newton dice que no lo necesita: el cohete empuja sus gases hacia atrás y los gases empujan el cohete hacia delante. El 17 de julio de 1969, mientras el Apolo 11 iba camino de la Luna, el periódico publicó una breve corrección reconociendo el error."
+   }
+  },
+  {
+   "focus": {
+    "en": "Pressure in solids, liquids and gases",
+    "fr": "La pression dans les solides, les liquides et les gaz",
+    "ht": "Presyon nan solid, likid ak gaz",
+    "es": "La presión en sólidos, líquidos y gases"
+   },
+   "world": {
+    "en": "In 1643 Evangelista Torricelli, in Italy, turned a glass tube full of mercury upside down in a dish: the mercury fell to about 76 cm and stopped, held up by the pressure of the air — the first barometer. Blaise Pascal reasoned that there should be less air pressing down high on a mountain. On 19 September 1648 his brother-in-law Florin Périer carried the tube up the Puy de Dôme, a volcano in central France, and the mercury stood several centimetres lower at the top. The unit of pressure, the pascal, is named after Pascal.",
+    "fr": "En 1643, en Italie, Evangelista Torricelli a retourné dans une cuve un tube de verre plein de mercure : le mercure est descendu jusqu'à environ 76 cm et s'est arrêté, retenu par la pression de l'air — le premier baromètre. Blaise Pascal a raisonné qu'il devait y avoir moins d'air qui presse en haut d'une montagne. Le 19 septembre 1648, son beau-frère Florin Périer a monté le tube au sommet du puy de Dôme, un volcan du centre de la France, et le mercure était plus bas de plusieurs centimètres au sommet. L'unité de pression, le pascal, porte son nom.",
+    "ht": "An 1643, an Itali, Evangelista Torricelli te ranvèse yon tib vè plen mèki nan yon basen: mèki a te desann rive apeprè 76 cm e li te kanpe, se presyon lè a ki te kenbe l — premye bawomèt la. Blaise Pascal te rezone ke ta dwe gen mwens lè k ap peze anwo yon mòn. Le 19 septanm 1648, bòfrè l Florin Périer te monte tib la sou Puy de Dôme, yon vòlkan nan mitan Lafrans, e mèki a te pi ba plizyè santimèt anwo a. Inite presyon an, paskal la, pote non Pascal.",
+    "es": "En 1643, en Italia, Evangelista Torricelli puso boca abajo en un recipiente un tubo de vidrio lleno de mercurio: el mercurio bajó hasta unos 76 cm y se detuvo, sostenido por la presión del aire — el primer barómetro. Blaise Pascal razonó que en lo alto de una montaña debía haber menos aire presionando. El 19 de septiembre de 1648 su cuñado Florin Périer subió el tubo al Puy de Dôme, un volcán del centro de Francia, y arriba el mercurio quedó varios centímetros más bajo. La unidad de presión, el pascal, lleva su nombre."
+   }
+  },
+  {
+   "focus": {
+    "en": "Moments, levers and stability",
+    "fr": "Les moments, les leviers et la stabilité",
+    "ht": "Moman, levye ak estabilite",
+    "es": "Los momentos, las palancas y la estabilidad"
+   },
+   "world": {
+    "en": "The Greek scientist Archimedes of Syracuse (3rd century BCE) worked out the law of the lever; later writers report him saying 'Give me a place to stand and I will move the Earth'. The Leaning Tower of Pisa shows stability at work: building began in 1173, and the tower started to lean within a few years because the soil under one side is soft. By 1990 the lean was so great that the tower was closed. Engineers removed soil from under the high side, so the tower settled back by roughly 40 centimetres; it reopened in 2001 with its centre of gravity safely above its base — still leaning.",
+    "fr": "Le savant grec Archimède de Syracuse (IIIe siècle avant notre ère) a établi la loi du levier ; des auteurs plus tardifs lui font dire : « Donnez-moi un point d'appui et je soulèverai la Terre. » La tour penchée de Pise montre la stabilité en action : la construction a commencé en 1173 et la tour s'est mise à pencher en quelques années, parce que le sol est mou d'un côté. En 1990, elle penchait tant qu'on l'a fermée. Des ingénieurs ont retiré de la terre sous le côté haut ; la tour s'est redressée d'environ 40 centimètres et a rouvert en 2001, son centre de gravité bien au-dessus de sa base — toujours penchée.",
+    "ht": "Syantis grèk Akimèd Sirakiz (3yèm syèk anvan epòk nou an) te jwenn lwa levye a; ekriven ki vin apre di li te konn di: « Ban m yon kote pou m kanpe e m ap deplase Tè a. » Tou panche Piz la montre estabilite an aksyon: konstriksyon an te kòmanse an 1173, e tou a te kòmanse panche apre kèk ane paske tè a mou anba yon bò. An 1990 li te tèlman panche yo te fèmen l. Enjenyè yo te retire tè anba bò ki wo a, kidonk tou a te dwat tounen apeprè 40 santimèt; li te relouvri an 2001 ak sant gravite l byen anwo baz li — li toujou panche.",
+    "es": "El sabio griego Arquímedes de Siracusa (siglo III a. C.) estableció la ley de la palanca; autores posteriores le atribuyen la frase «Dadme un punto de apoyo y moveré la Tierra». La torre inclinada de Pisa muestra la estabilidad en acción: la construcción empezó en 1173 y la torre comenzó a inclinarse a los pocos años porque el suelo es blando bajo un lado. En 1990 se inclinaba tanto que la cerraron. Los ingenieros quitaron tierra bajo el lado alto, así que la torre se enderezó unos 40 centímetros; reabrió en 2001 con su centro de gravedad bien encima de su base — y todavía inclinada."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "A student has a mass of 45 kg. Using g = 10 N/kg, what is the student's weight on Earth, in newtons?",
+    "fr": "Un élève a une masse de 45 kg. Avec g = 10 N/kg, quel est son poids sur Terre, en newtons ?",
+    "ht": "Yon elèv gen yon mas 45 kg. Avèk g = 10 N/kg, ki pwa elèv la sou Tè a, an nyoutonn?",
+    "es": "Un estudiante tiene una masa de 45 kg. Con g = 10 N/kg, ¿cuál es su peso en la Tierra, en newtons?"
+   },
+   "a": "450",
+   "calc": "45*10",
+   "why": {
+    "en": "W = m × g = 45 × 10 = 450 N.",
+    "fr": "P = m × g = 45 × 10 = 450 N.",
+    "ht": "P = m × g = 45 × 10 = 450 N.",
+    "es": "P = m × g = 45 × 10 = 450 N."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same 45 kg student stands on the Moon, where g = 1.6 N/kg. What is the weight there, in newtons?",
+    "fr": "Le même élève de 45 kg est sur la Lune, où g = 1,6 N/kg. Quel est son poids là-bas, en newtons ?",
+    "ht": "Menm elèv 45 kg la kanpe sou Lalin nan, kote g = 1,6 N/kg. Ki pwa li la, an nyoutonn?",
+    "es": "El mismo estudiante de 45 kg está en la Luna, donde g = 1.6 N/kg. ¿Cuál es su peso allí, en newtons?"
+   },
+   "a": "72",
+   "calc": "45*1.6",
+   "why": {
+    "en": "W = 45 × 1.6 = 72 N. The mass is still 45 kg: only the weight changes.",
+    "fr": "P = 45 × 1,6 = 72 N. La masse reste 45 kg : seul le poids change.",
+    "ht": "P = 45 × 1,6 = 72 N. Mas la toujou 45 kg: se pwa a sèlman ki chanje.",
+    "es": "P = 45 × 1.6 = 72 N. La masa sigue siendo 45 kg: solo cambia el peso."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An apple has a mass of 100 g. Using g = 10 N/kg, what is its weight in newtons?",
+    "fr": "Une pomme a une masse de 100 g. Avec g = 10 N/kg, quel est son poids en newtons ?",
+    "ht": "Yon pòm gen yon mas 100 g. Avèk g = 10 N/kg, ki pwa li an nyoutonn?",
+    "es": "Una manzana tiene una masa de 100 g. Con g = 10 N/kg, ¿cuál es su peso en newtons?"
+   },
+   "a": "1",
+   "calc": "0.1*10",
+   "why": {
+    "en": "Change grams to kilograms first: 100 g = 0.1 kg. W = 0.1 × 10 = 1 N — about the weight of an apple.",
+    "fr": "Convertis d'abord en kilogrammes : 100 g = 0,1 kg. P = 0,1 × 10 = 1 N — environ le poids d'une pomme.",
+    "ht": "Chanje gram an kilogram anvan: 100 g = 0,1 kg. P = 0,1 × 10 = 1 N — apeprè pwa yon pòm.",
+    "es": "Primero pasa a kilogramos: 100 g = 0.1 kg. P = 0.1 × 10 = 1 N — más o menos el peso de una manzana."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box is pushed with 50 N to the right. Friction is 20 N to the left and a child pulls it 10 N to the left. What is the resultant force to the right, in newtons?",
+    "fr": "On pousse une caisse avec 50 N vers la droite. Le frottement fait 20 N vers la gauche et un enfant la tire de 10 N vers la gauche. Quelle est la force résultante vers la droite, en newtons ?",
+    "ht": "Yo pouse yon bwat ak 50 N adwat. Frotman an fè 20 N agoch e yon timoun rale l 10 N agoch. Ki fòs reziltan an adwat, an nyoutonn?",
+    "es": "Se empuja una caja con 50 N a la derecha. El rozamiento es de 20 N a la izquierda y un niño tira de ella con 10 N a la izquierda. ¿Cuál es la fuerza resultante hacia la derecha, en newtons?"
+   },
+   "a": "20",
+   "calc": "50-20-10",
+   "why": {
+    "en": "Opposite directions subtract: 50 − 20 − 10 = 20 N to the right.",
+    "fr": "Les sens opposés se soustraient : 50 − 20 − 10 = 20 N vers la droite.",
+    "ht": "Direksyon opoze soustrè: 50 − 20 − 10 = 20 N adwat.",
+    "es": "Los sentidos opuestos se restan: 50 − 20 − 10 = 20 N a la derecha."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 2,000 kg truck accelerates at 1.5 m/s². What resultant force acts on it, in newtons?",
+    "fr": "Un camion de 2 000 kg accélère à 1,5 m/s². Quelle force résultante agit sur lui, en newtons ?",
+    "ht": "Yon kamyon 2 000 kg akselere a 1,5 m/s². Ki fòs reziltan k ap aji sou li, an nyoutonn?",
+    "es": "Un camión de 2000 kg acelera a 1.5 m/s². ¿Qué fuerza resultante actúa sobre él, en newtons?"
+   },
+   "a": "3000",
+   "calc": "2000*1.5",
+   "why": {
+    "en": "F = m × a = 2,000 × 1.5 = 3,000 N.",
+    "fr": "F = m × a = 2 000 × 1,5 = 3 000 N.",
+    "ht": "F = m × a = 2 000 × 1,5 = 3 000 N.",
+    "es": "F = m × a = 2000 × 1.5 = 3000 N."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A resultant force of 120 N acts on a cyclist and bicycle with a total mass of 60 kg. What is the acceleration, in m/s²?",
+    "fr": "Une force résultante de 120 N agit sur un cycliste et son vélo, de masse totale 60 kg. Quelle est l'accélération, en m/s² ?",
+    "ht": "Yon fòs reziltan 120 N aji sou yon siklis ak bekàn li, mas total 60 kg. Ki akselerasyon an, an m/s²?",
+    "es": "Una fuerza resultante de 120 N actúa sobre un ciclista y su bicicleta, con una masa total de 60 kg. ¿Cuál es la aceleración, en m/s²?"
+   },
+   "a": "2",
+   "calc": "120/60",
+   "why": {
+    "en": "a = F ÷ m = 120 ÷ 60 = 2 m/s².",
+    "fr": "a = F ÷ m = 120 ÷ 60 = 2 m/s².",
+    "ht": "a = F ÷ m = 120 ÷ 60 = 2 m/s².",
+    "es": "a = F ÷ m = 120 ÷ 60 = 2 m/s²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 0.5 kg football is kicked with a resultant force of 40 N. What is its acceleration, in m/s²?",
+    "fr": "Un ballon de 0,5 kg reçoit un coup de pied avec une force résultante de 40 N. Quelle est son accélération, en m/s² ?",
+    "ht": "Yo choute yon boul foutbòl 0,5 kg ak yon fòs reziltan 40 N. Ki akselerasyon li, an m/s²?",
+    "es": "Se patea un balón de 0.5 kg con una fuerza resultante de 40 N. ¿Cuál es su aceleración, en m/s²?"
+   },
+   "a": "80",
+   "calc": "40/0.5",
+   "why": {
+    "en": "a = 40 ÷ 0.5 = 80 m/s² — a small mass gets a large acceleration (but only while the foot touches the ball).",
+    "fr": "a = 40 ÷ 0,5 = 80 m/s² — une petite masse reçoit une grande accélération (mais seulement pendant que le pied touche le ballon).",
+    "ht": "a = 40 ÷ 0,5 = 80 m/s² — yon ti mas jwenn yon gwo akselerasyon (men sèlman pandan pye a ap touche boul la).",
+    "es": "a = 40 ÷ 0.5 = 80 m/s² — una masa pequeña recibe una aceleración grande (pero solo mientras el pie toca el balón)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A car goes from 0 to 20 m/s in 8 s. What is its acceleration, in m/s²?",
+    "fr": "Une voiture passe de 0 à 20 m/s en 8 s. Quelle est son accélération, en m/s² ?",
+    "ht": "Yon machin pase soti 0 rive 20 m/s nan 8 s. Ki akselerasyon li, an m/s²?",
+    "es": "Un carro pasa de 0 a 20 m/s en 8 s. ¿Cuál es su aceleración, en m/s²?"
+   },
+   "a": "2.5",
+   "calc": "20/8",
+   "why": {
+    "en": "Acceleration = change in velocity ÷ time = 20 ÷ 8 = 2.5 m/s².",
+    "fr": "Accélération = variation de vitesse ÷ temps = 20 ÷ 8 = 2,5 m/s².",
+    "ht": "Akselerasyon = chanjman vitès ÷ tan = 20 ÷ 8 = 2,5 m/s².",
+    "es": "Aceleración = cambio de velocidad ÷ tiempo = 20 ÷ 8 = 2.5 m/s²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 1,000 kg car has a driving force of 2,500 N. Friction and air resistance together are 500 N. What is its acceleration, in m/s²?",
+    "fr": "Une voiture de 1 000 kg a une force motrice de 2 500 N. Frottements et résistance de l'air font ensemble 500 N. Quelle est son accélération, en m/s² ?",
+    "ht": "Yon machin 1 000 kg gen yon fòs motè 2 500 N. Frotman ak rezistans lè ansanm fè 500 N. Ki akselerasyon li, an m/s²?",
+    "es": "Un carro de 1000 kg tiene una fuerza motriz de 2500 N. El rozamiento y la resistencia del aire suman 500 N. ¿Cuál es su aceleración, en m/s²?"
+   },
+   "a": "2",
+   "calc": "(2500-500)/1000",
+   "why": {
+    "en": "Resultant force first: 2,500 − 500 = 2,000 N. Then a = 2,000 ÷ 1,000 = 2 m/s². Using 2,500 N alone gives the wrong 2.5.",
+    "fr": "D'abord la force résultante : 2 500 − 500 = 2 000 N. Puis a = 2 000 ÷ 1 000 = 2 m/s². Prendre 2 500 N seul donne le faux 2,5.",
+    "ht": "Fòs reziltan an anvan: 2 500 − 500 = 2 000 N. Apre a = 2 000 ÷ 1 000 = 2 m/s². Si w pran 2 500 N sèlman ou jwenn 2,5 ki fo.",
+    "es": "Primero la fuerza resultante: 2500 − 500 = 2000 N. Luego a = 2000 ÷ 1000 = 2 m/s². Usar solo 2500 N da el incorrecto 2.5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An 80 kg skydiver (with equipment) falls at terminal velocity. Using g = 10 N/kg, how big is the air resistance on the skydiver, in newtons?",
+    "fr": "Un parachutiste de 80 kg (avec son équipement) tombe à sa vitesse limite. Avec g = 10 N/kg, quelle est la résistance de l'air sur lui, en newtons ?",
+    "ht": "Yon parachitis 80 kg (ak ekipman l) ap tonbe a vitès limit li. Avèk g = 10 N/kg, ki valè rezistans lè a sou li, an nyoutonn?",
+    "es": "Un paracaidista de 80 kg (con su equipo) cae a su velocidad terminal. Con g = 10 N/kg, ¿cuánto vale la resistencia del aire sobre él, en newtons?"
+   },
+   "a": "800",
+   "calc": "80*10",
+   "why": {
+    "en": "At terminal velocity the speed is steady, so the forces are balanced: air resistance = weight = 80 × 10 = 800 N.",
+    "fr": "À la vitesse limite, la vitesse est constante, donc les forces s'équilibrent : résistance de l'air = poids = 80 × 10 = 800 N.",
+    "ht": "A vitès limit, vitès la pa chanje, kidonk fòs yo balanse: rezistans lè = pwa = 80 × 10 = 800 N.",
+    "es": "A la velocidad terminal la rapidez es constante, así que las fuerzas se equilibran: resistencia del aire = peso = 80 × 10 = 800 N."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A car's thinking distance is 12 m and its braking distance is 24 m. What is its stopping distance, in metres?",
+    "fr": "La distance de réaction d'une voiture est 12 m et sa distance de freinage 24 m. Quelle est sa distance d'arrêt, en mètres ?",
+    "ht": "Distans reyaksyon yon machin se 12 m e distans frenaj li se 24 m. Ki distans li bezwen pou l kanpe, an mèt?",
+    "es": "La distancia de reacción de un carro es de 12 m y su distancia de frenado de 24 m. ¿Cuál es su distancia de detención, en metros?"
+   },
+   "a": "36",
+   "calc": "12+24",
+   "why": {
+    "en": "Stopping distance = thinking distance + braking distance = 12 + 24 = 36 m.",
+    "fr": "Distance d'arrêt = distance de réaction + distance de freinage = 12 + 24 = 36 m.",
+    "ht": "Distans pou kanpe = distans reyaksyon + distans frenaj = 12 + 24 = 36 m.",
+    "es": "Distancia de detención = distancia de reacción + distancia de frenado = 12 + 24 = 36 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A crate weighing 600 N rests on a floor on a base of area 2 m². What pressure does it put on the floor, in pascals?",
+    "fr": "Une caisse de 600 N repose sur le sol par une base de 2 m². Quelle pression exerce-t-elle sur le sol, en pascals ?",
+    "ht": "Yon kès ki peze 600 N poze atè sou yon baz 2 m². Ki presyon li fè sou atè a, an paskal?",
+    "es": "Un cajón que pesa 600 N descansa en el suelo sobre una base de 2 m². ¿Qué presión ejerce sobre el suelo, en pascales?"
+   },
+   "a": "300",
+   "calc": "600/2",
+   "why": {
+    "en": "p = F ÷ A = 600 ÷ 2 = 300 Pa.",
+    "fr": "p = F ÷ S = 600 ÷ 2 = 300 Pa.",
+    "ht": "p = F ÷ S = 600 ÷ 2 = 300 Pa.",
+    "es": "p = F ÷ A = 600 ÷ 2 = 300 Pa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A student weighing 500 N stands on both feet. Each foot touches the ground over 0.025 m². What is the pressure on the ground, in pascals?",
+    "fr": "Un élève de 500 N est debout sur ses deux pieds. Chaque pied touche le sol sur 0,025 m². Quelle est la pression sur le sol, en pascals ?",
+    "ht": "Yon elèv ki peze 500 N kanpe sou de pye l. Chak pye touche atè a sou 0,025 m². Ki presyon sou atè a, an paskal?",
+    "es": "Un estudiante que pesa 500 N está de pie sobre los dos pies. Cada pie toca el suelo en 0.025 m². ¿Cuál es la presión sobre el suelo, en pascales?"
+   },
+   "a": "10000",
+   "calc": "500/(2*0.025)",
+   "why": {
+    "en": "Area = 2 × 0.025 = 0.05 m². p = 500 ÷ 0.05 = 10,000 Pa. Standing on one foot halves the area and doubles the pressure.",
+    "fr": "Surface = 2 × 0,025 = 0,05 m². p = 500 ÷ 0,05 = 10 000 Pa. Sur un pied, la surface est divisée par deux et la pression doublée.",
+    "ht": "Sifas = 2 × 0,025 = 0,05 m². p = 500 ÷ 0,05 = 10 000 Pa. Sou yon sèl pye, sifas la diminye de mwatye e presyon an double.",
+    "es": "Área = 2 × 0.025 = 0.05 m². p = 500 ÷ 0.05 = 10 000 Pa. Sobre un pie, el área se reduce a la mitad y la presión se duplica."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A loaded cart weighs 2,000 N. On soft mud the pressure must stay at or below 500 Pa. What is the smallest total area its wheels must touch, in m²?",
+    "fr": "Une charrette chargée pèse 2 000 N. Sur de la boue molle, la pression ne doit pas dépasser 500 Pa. Quelle est la plus petite surface totale que ses roues doivent toucher, en m² ?",
+    "ht": "Yon kabwèt chaje peze 2 000 N. Sou labou mou, presyon an pa dwe depase 500 Pa. Ki pi piti sifas total wou l yo dwe touche, an m²?",
+    "es": "Un carro de carga pesa 2000 N. Sobre barro blando la presión no debe pasar de 500 Pa. ¿Cuál es el área total mínima que deben tocar sus ruedas, en m²?"
+   },
+   "a": "4",
+   "calc": "2000/500",
+   "why": {
+    "en": "A = F ÷ p = 2,000 ÷ 500 = 4 m². This is why wide tyres or wide tracks are used on soft ground.",
+    "fr": "S = F ÷ p = 2 000 ÷ 500 = 4 m². C'est pourquoi on met des pneus ou des chenilles larges sur un sol mou.",
+    "ht": "S = F ÷ p = 2 000 ÷ 500 = 4 m². Se poutèt sa yo mete kawoutchou oswa chenn ki laj sou tè mou.",
+    "es": "A = F ÷ p = 2000 ÷ 500 = 4 m². Por eso se usan ruedas u orugas anchas en suelo blando."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An elephant weighs 50,000 N and stands on 4 feet, each of area 0.1 m². What pressure does it put on the ground, in pascals?",
+    "fr": "Un éléphant pèse 50 000 N et se tient sur 4 pieds de 0,1 m² chacun. Quelle pression exerce-t-il sur le sol, en pascals ?",
+    "ht": "Yon elefan peze 50 000 N e li kanpe sou 4 pye ki fè 0,1 m² chak. Ki presyon li fè sou atè a, an paskal?",
+    "es": "Un elefante pesa 50 000 N y se apoya en 4 patas de 0.1 m² cada una. ¿Qué presión ejerce sobre el suelo, en pascales?"
+   },
+   "a": "125000",
+   "calc": "50000/(4*0.1)",
+   "why": {
+    "en": "Total area = 4 × 0.1 = 0.4 m². p = 50,000 ÷ 0.4 = 125,000 Pa.",
+    "fr": "Surface totale = 4 × 0,1 = 0,4 m². p = 50 000 ÷ 0,4 = 125 000 Pa.",
+    "ht": "Sifas total = 4 × 0,1 = 0,4 m². p = 50 000 ÷ 0,4 = 125 000 Pa.",
+    "es": "Área total = 4 × 0.1 = 0.4 m². p = 50 000 ÷ 0.4 = 125 000 Pa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Water has density 1,000 kg/m³. Using g = 10 N/kg, how much extra pressure does the water cause 10 m below the surface, in pascals?",
+    "fr": "L'eau a une masse volumique de 1 000 kg/m³. Avec g = 10 N/kg, quelle pression supplémentaire l'eau exerce-t-elle à 10 m sous la surface, en pascals ?",
+    "ht": "Dlo gen yon mas volimik 1 000 kg/m³. Avèk g = 10 N/kg, konbyen presyon anplis dlo a fè 10 m anba sifas la, an paskal?",
+    "es": "El agua tiene una densidad de 1000 kg/m³. Con g = 10 N/kg, ¿cuánta presión extra causa el agua 10 m bajo la superficie, en pascales?"
+   },
+   "a": "100000",
+   "calc": "1000*10*10",
+   "why": {
+    "en": "p = ρ × g × h = 1,000 × 10 × 10 = 100,000 Pa — about the same as the whole atmosphere pressing down.",
+    "fr": "p = ρ × g × h = 1 000 × 10 × 10 = 100 000 Pa — environ autant que toute l'atmosphère qui presse.",
+    "ht": "p = ρ × g × h = 1 000 × 10 × 10 = 100 000 Pa — apeprè menm jan ak tout atmosfè a k ap peze.",
+    "es": "p = ρ × g × h = 1000 × 10 × 10 = 100 000 Pa — más o menos lo mismo que toda la atmósfera presionando."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a car jack, a force of 100 N pushes a small piston of area 0.01 m². The large piston has an area of 0.5 m². What force does the large piston give, in newtons?",
+    "fr": "Dans un cric, une force de 100 N pousse un petit piston de 0,01 m². Le grand piston a une surface de 0,5 m². Quelle force donne le grand piston, en newtons ?",
+    "ht": "Nan yon djak, yon fòs 100 N pouse yon ti piston 0,01 m². Gwo piston an gen yon sifas 0,5 m². Ki fòs gwo piston an bay, an nyoutonn?",
+    "es": "En un gato hidráulico, una fuerza de 100 N empuja un pistón pequeño de 0.01 m². El pistón grande tiene un área de 0.5 m². ¿Qué fuerza da el pistón grande, en newtons?"
+   },
+   "a": "5000",
+   "calc": "100*0.5/0.01",
+   "why": {
+    "en": "Pressure = 100 ÷ 0.01 = 10,000 Pa, passed on by the liquid. F = 10,000 × 0.5 = 5,000 N (50 times bigger, because the area is 50 times bigger).",
+    "fr": "Pression = 100 ÷ 0,01 = 10 000 Pa, transmise par le liquide. F = 10 000 × 0,5 = 5 000 N (50 fois plus, car la surface est 50 fois plus grande).",
+    "ht": "Presyon = 100 ÷ 0,01 = 10 000 Pa, likid la transmèt li. F = 10 000 × 0,5 = 5 000 N (50 fwa pi gwo, paske sifas la 50 fwa pi gwo).",
+    "es": "Presión = 100 ÷ 0.01 = 10 000 Pa, que el líquido transmite. F = 10 000 × 0.5 = 5000 N (50 veces mayor, porque el área es 50 veces mayor)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You push a door with 20 N at the handle, 0.8 m from the hinges, at right angles to the door. What is the moment, in N·m?",
+    "fr": "Tu pousses une porte avec 20 N sur la poignée, à 0,8 m des gonds, perpendiculairement à la porte. Quel est le moment, en N·m ?",
+    "ht": "Ou pouse yon pòt ak 20 N sou manch lan, 0,8 m de gon yo, pèpandikilè ak pòt la. Ki moman an, an N·m?",
+    "es": "Empujas una puerta con 20 N en la manija, a 0.8 m de las bisagras, perpendicular a la puerta. ¿Cuál es el momento, en N·m?"
+   },
+   "a": "16",
+   "calc": "20*0.8",
+   "why": {
+    "en": "Moment = F × d = 20 × 0.8 = 16 N·m. Pushing near the hinges would need a much larger force for the same moment.",
+    "fr": "Moment = F × d = 20 × 0,8 = 16 N·m. Pousser près des gonds demanderait une force bien plus grande pour le même moment.",
+    "ht": "Moman = F × d = 20 × 0,8 = 16 N·m. Si w pouse pre gon yo ou ta bezwen yon fòs pi gwo anpil pou menm moman an.",
+    "es": "Momento = F × d = 20 × 0.8 = 16 N·m. Empujar cerca de las bisagras necesitaría una fuerza mucho mayor para el mismo momento."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "On a balanced see-saw, a 500 N adult sits 1.2 m from the pivot. A 400 N person sits on the other side. How far from the pivot, in metres?",
+    "fr": "Sur une balançoire à bascule en équilibre, un adulte de 500 N est assis à 1,2 m du pivot. Une personne de 400 N est de l'autre côté. À quelle distance du pivot, en mètres ?",
+    "ht": "Sou yon balanswa ki an ekilib, yon granmoun 500 N chita 1,2 m de pivo a. Yon moun 400 N chita sou lòt bò a. A ki distans de pivo a, an mèt?",
+    "es": "En un balancín en equilibrio, un adulto de 500 N se sienta a 1.2 m del pivote. Una persona de 400 N está al otro lado. ¿A qué distancia del pivote, en metros?"
+   },
+   "a": "1.5",
+   "calc": "500*1.2/400",
+   "why": {
+    "en": "500 × 1.2 = 600 N·m, so 400 × d = 600 and d = 1.5 m.",
+    "fr": "500 × 1,2 = 600 N·m, donc 400 × d = 600 et d = 1,5 m.",
+    "ht": "500 × 1,2 = 600 N·m, kidonk 400 × d = 600 e d = 1,5 m.",
+    "es": "500 × 1.2 = 600 N·m, así que 400 × d = 600 y d = 1.5 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A nut needs a moment of 50 N·m to loosen. The spanner is 0.25 m long. What force at the end of the spanner is needed, in newtons?",
+    "fr": "Il faut un moment de 50 N·m pour desserrer un écrou. La clé mesure 0,25 m. Quelle force faut-il au bout de la clé, en newtons ?",
+    "ht": "Yon ekwou bezwen yon moman 50 N·m pou l devise. Kle a gen 0,25 m longè. Ki fòs ki nesesè nan bout kle a, an nyoutonn?",
+    "es": "Una tuerca necesita un momento de 50 N·m para aflojarse. La llave mide 0.25 m. ¿Qué fuerza hace falta en el extremo de la llave, en newtons?"
+   },
+   "a": "200",
+   "calc": "50/0.25",
+   "why": {
+    "en": "F = moment ÷ d = 50 ÷ 0.25 = 200 N. A spanner twice as long would need only 100 N.",
+    "fr": "F = moment ÷ d = 50 ÷ 0,25 = 200 N. Une clé deux fois plus longue ne demanderait que 100 N.",
+    "ht": "F = moman ÷ d = 50 ÷ 0,25 = 200 N. Yon kle ki de fwa pi long t ap bezwen 100 N sèlman.",
+    "es": "F = momento ÷ d = 50 ÷ 0.25 = 200 N. Una llave el doble de larga necesitaría solo 100 N."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is a contact force?",
+    "fr": "Laquelle de ces forces est une force de contact ?",
+    "ht": "Kiyès nan fòs sa yo ki yon fòs kontak?",
+    "es": "¿Cuál de estas es una fuerza de contacto?"
+   },
+   "o": {
+    "en": [
+     "Friction",
+     "Gravity",
+     "Magnetic force",
+     "Electric force between charged objects"
+    ],
+    "fr": [
+     "Le frottement",
+     "La gravité",
+     "La force magnétique",
+     "La force électrique entre objets chargés"
+    ],
+    "ht": [
+     "Frotman",
+     "Gravite",
+     "Fòs mayetik",
+     "Fòs elektrik ant objè ki chaje"
+    ],
+    "es": [
+     "El rozamiento",
+     "La gravedad",
+     "La fuerza magnética",
+     "La fuerza eléctrica entre objetos cargados"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Friction needs two surfaces touching. Gravity, magnetic and electric forces act at a distance.",
+    "fr": "Le frottement demande deux surfaces en contact. Gravité, forces magnétiques et électriques agissent à distance.",
+    "ht": "Frotman bezwen de sifas k ap touche. Gravite, fòs mayetik ak elektrik aji a distans.",
+    "es": "El rozamiento necesita dos superficies en contacto. La gravedad y las fuerzas magnéticas y eléctricas actúan a distancia."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A car moves along a straight road at a steady 15 m/s. What is the resultant force on it?",
+    "fr": "Une voiture roule sur une route droite à 15 m/s constants. Quelle est la force résultante sur elle ?",
+    "ht": "Yon machin ap woule sou yon wout dwat a 15 m/s ki pa chanje. Ki fòs reziltan sou li?",
+    "es": "Un carro avanza por una carretera recta a 15 m/s constantes. ¿Cuál es la fuerza resultante sobre él?"
+   },
+   "o": {
+    "en": [
+     "Zero: the driving force balances friction and air resistance",
+     "A forward force, or it would stop",
+     "A backward force",
+     "A force equal to its weight"
+    ],
+    "fr": [
+     "Nulle : la force motrice équilibre frottements et résistance de l'air",
+     "Une force vers l'avant, sinon elle s'arrêterait",
+     "Une force vers l'arrière",
+     "Une force égale à son poids"
+    ],
+    "ht": [
+     "Zewo: fòs motè a balanse frotman ak rezistans lè",
+     "Yon fòs devan, sinon li ta kanpe",
+     "Yon fòs dèyè",
+     "Yon fòs ki egal pwa li"
+    ],
+    "es": [
+     "Cero: la fuerza motriz equilibra el rozamiento y la resistencia del aire",
+     "Una fuerza hacia delante, si no se pararía",
+     "Una fuerza hacia atrás",
+     "Una fuerza igual a su peso"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "First law: steady speed in a straight line means balanced forces. A resultant force would change the speed or direction.",
+    "fr": "Première loi : vitesse constante en ligne droite = forces équilibrées. Une force résultante changerait la vitesse ou la direction.",
+    "ht": "Premye lwa: vitès ki pa chanje nan liy dwat vle di fòs yo balanse. Yon fòs reziltan t ap chanje vitès la oswa direksyon an.",
+    "es": "Primera ley: rapidez constante en línea recta significa fuerzas equilibradas. Una fuerza resultante cambiaría la rapidez o la dirección."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The Earth pulls you down with a force of 500 N (your weight). By Newton's third law, what is the other force of this pair?",
+    "fr": "La Terre t'attire vers le bas avec 500 N (ton poids). D'après la troisième loi de Newton, quelle est l'autre force de cette paire ?",
+    "ht": "Tè a rale w anba ak yon fòs 500 N (pwa w). Dapre twazyèm lwa Newton, ki lòt fòs nan pè sa a?",
+    "es": "La Tierra te atrae hacia abajo con 500 N (tu peso). Según la tercera ley de Newton, ¿cuál es la otra fuerza de este par?"
+   },
+   "o": {
+    "en": [
+     "You pull the Earth up with 500 N",
+     "The floor pushes you up with 500 N",
+     "Your weight on the Moon",
+     "Air resistance pushing you up"
+    ],
+    "fr": [
+     "Tu attires la Terre vers le haut avec 500 N",
+     "Le sol te pousse vers le haut avec 500 N",
+     "Ton poids sur la Lune",
+     "La résistance de l'air qui te pousse vers le haut"
+    ],
+    "ht": [
+     "Ou rale Tè a anlè ak 500 N",
+     "Atè a pouse w anlè ak 500 N",
+     "Pwa w sou Lalin nan",
+     "Rezistans lè k ap pouse w anlè"
+    ],
+    "es": [
+     "Tú atraes la Tierra hacia arriba con 500 N",
+     "El suelo te empuja hacia arriba con 500 N",
+     "Tu peso en la Luna",
+     "La resistencia del aire que te empuja hacia arriba"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A third-law pair is the same TYPE of force acting on the OTHER object: gravity on you ↔ gravity on the Earth. The floor's push is a different force (a contact force) that happens to balance your weight.",
+    "fr": "Une paire de la troisième loi est le même TYPE de force qui agit sur l'AUTRE objet : gravité sur toi ↔ gravité sur la Terre. La poussée du sol est une autre force (de contact) qui équilibre ton poids.",
+    "ht": "Yon pè twazyèm lwa se menm KALITE fòs k ap aji sou LÒT objè a: gravite sou ou ↔ gravite sou Tè a. Pouse atè a se yon lòt fòs (fòs kontak) ki balanse pwa w.",
+    "es": "Un par de la tercera ley es el mismo TIPO de fuerza que actúa sobre el OTRO objeto: gravedad sobre ti ↔ gravedad sobre la Tierra. El empuje del suelo es otra fuerza (de contacto) que equilibra tu peso."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why does a sharp knife cut better than a blunt one, with the same push?",
+    "fr": "Pourquoi un couteau aiguisé coupe-t-il mieux qu'un couteau émoussé, avec la même poussée ?",
+    "ht": "Poukisa yon kouto ki file koupe pi byen pase yon kouto ki pa file, ak menm pouse a?",
+    "es": "¿Por qué un cuchillo afilado corta mejor que uno sin filo, con el mismo empuje?"
+   },
+   "o": {
+    "en": [
+     "Its edge has a smaller area, so the pressure is bigger",
+     "It is heavier",
+     "Its edge has a bigger area, so the pressure is bigger",
+     "It has less friction with the air"
+    ],
+    "fr": [
+     "Son tranchant a une plus petite surface, donc la pression est plus grande",
+     "Il est plus lourd",
+     "Son tranchant a une plus grande surface, donc la pression est plus grande",
+     "Il frotte moins contre l'air"
+    ],
+    "ht": [
+     "Lam li gen yon sifas pi piti, kidonk presyon an pi gwo",
+     "Li pi lou",
+     "Lam li gen yon sifas pi gwo, kidonk presyon an pi gwo",
+     "Li gen mwens frotman ak lè a"
+    ],
+    "es": [
+     "Su filo tiene un área más pequeña, así que la presión es mayor",
+     "Es más pesado",
+     "Su filo tiene un área más grande, así que la presión es mayor",
+     "Tiene menos rozamiento con el aire"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "p = F ÷ A: the same force on a tiny area gives a huge pressure.",
+    "fr": "p = F ÷ S : la même force sur une toute petite surface donne une pression énorme.",
+    "ht": "p = F ÷ S: menm fòs la sou yon ti sifas bay yon gwo presyon.",
+    "es": "p = F ÷ A: la misma fuerza sobre un área diminuta da una presión enorme."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "An astronaut flies from Earth to the Moon. What happens to her mass and her weight?",
+    "fr": "Une astronaute va de la Terre à la Lune. Que deviennent sa masse et son poids ?",
+    "ht": "Yon astwonòt kite Tè a al sou Lalin nan. Kisa ki rive mas li ak pwa li?",
+    "es": "Una astronauta viaja de la Tierra a la Luna. ¿Qué pasa con su masa y su peso?"
+   },
+   "o": {
+    "en": [
+     "Her mass stays the same; her weight becomes smaller",
+     "Both become smaller",
+     "Her mass becomes smaller; her weight stays the same",
+     "Both stay the same"
+    ],
+    "fr": [
+     "Sa masse reste la même ; son poids diminue",
+     "Les deux diminuent",
+     "Sa masse diminue ; son poids reste le même",
+     "Les deux restent les mêmes"
+    ],
+    "ht": [
+     "Mas li rete menm; pwa li vin pi piti",
+     "Toude vin pi piti",
+     "Mas li vin pi piti; pwa li rete menm",
+     "Toude rete menm"
+    ],
+    "es": [
+     "Su masa sigue igual; su peso disminuye",
+     "Las dos disminuyen",
+     "Su masa disminuye; su peso sigue igual",
+     "Las dos siguen igual"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Mass is the amount of matter; weight = m × g, and g is about 1.6 N/kg on the Moon instead of about 10 N/kg.",
+    "fr": "La masse est la quantité de matière ; le poids = m × g, et g vaut environ 1,6 N/kg sur la Lune au lieu d'environ 10 N/kg.",
+    "ht": "Mas se kantite matyè; pwa = m × g, e g se apeprè 1,6 N/kg sou Lalin nan olye apeprè 10 N/kg.",
+    "es": "La masa es la cantidad de materia; el peso = m × g, y g es de unos 1.6 N/kg en la Luna en lugar de unos 10 N/kg."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why is a dam built much thicker at the bottom than at the top?",
+    "fr": "Pourquoi un barrage est-il beaucoup plus épais en bas qu'en haut ?",
+    "ht": "Poukisa yo bati yon baraj pi epè anpil anba pase anwo?",
+    "es": "¿Por qué una presa se construye mucho más gruesa abajo que arriba?"
+   },
+   "o": {
+    "en": [
+     "The water pressure increases with depth",
+     "The water is heavier at the top",
+     "Air pressure is greater at the bottom",
+     "The fish push on the bottom"
+    ],
+    "fr": [
+     "La pression de l'eau augmente avec la profondeur",
+     "L'eau est plus lourde en haut",
+     "La pression de l'air est plus forte en bas",
+     "Les poissons poussent sur le bas"
+    ],
+    "ht": [
+     "Presyon dlo a ogmante ak pwofondè",
+     "Dlo a pi lou anwo",
+     "Presyon lè a pi fò anba",
+     "Pwason yo pouse sou anba a"
+    ],
+    "es": [
+     "La presión del agua aumenta con la profundidad",
+     "El agua pesa más arriba",
+     "La presión del aire es mayor abajo",
+     "Los peces empujan la parte de abajo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "p = ρ × g × h: the deeper the water, the greater the pressure on the wall.",
+    "fr": "p = ρ × g × h : plus l'eau est profonde, plus la pression sur le mur est grande.",
+    "ht": "p = ρ × g × h: plis dlo a fon, plis presyon sou mi an gwo.",
+    "es": "p = ρ × g × h: cuanto más profunda el agua, mayor la presión sobre el muro."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Where should you push a heavy door to open it with the smallest force?",
+    "fr": "Où faut-il pousser une porte lourde pour l'ouvrir avec la plus petite force ?",
+    "ht": "Ki kote pou w pouse yon pòt lou pou w louvri l ak pi piti fòs?",
+    "es": "¿Dónde debes empujar una puerta pesada para abrirla con la menor fuerza?"
+   },
+   "o": {
+    "en": [
+     "At the edge farthest from the hinges",
+     "Right next to the hinges",
+     "In the middle, halfway to the hinges",
+     "It makes no difference"
+    ],
+    "fr": [
+     "Au bord le plus loin des gonds",
+     "Juste à côté des gonds",
+     "Au milieu, à mi-chemin des gonds",
+     "Cela ne change rien"
+    ],
+    "ht": [
+     "Nan bò ki pi lwen gon yo",
+     "Toupre gon yo",
+     "Nan mitan, mwatye chemen ak gon yo",
+     "Sa pa fè okenn diferans"
+    ],
+    "es": [
+     "En el borde más lejano de las bisagras",
+     "Justo al lado de las bisagras",
+     "En el medio, a mitad de camino de las bisagras",
+     "Da igual"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Moment = F × d: the bigger the distance from the pivot (the hinges), the smaller the force needed for the same moment.",
+    "fr": "Moment = F × d : plus la distance au pivot (les gonds) est grande, plus la force nécessaire est petite.",
+    "ht": "Moman = F × d: plis distans ak pivo a (gon yo) gwo, plis fòs ki nesesè a piti.",
+    "es": "Momento = F × d: cuanto mayor la distancia al pivote (las bisagras), menor la fuerza necesaria."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is the most stable, hardest to tip over?",
+    "fr": "Lequel est le plus stable, le plus difficile à renverser ?",
+    "ht": "Kiyès ki pi estab, ki pi difisil pou fè tonbe?",
+    "es": "¿Cuál es el más estable, el más difícil de volcar?"
+   },
+   "o": {
+    "en": [
+     "A wide, low box with heavy things at the bottom",
+     "A tall, narrow box with heavy things at the top",
+     "A tall, narrow box that is empty",
+     "A tall box standing on one corner"
+    ],
+    "fr": [
+     "Une boîte large et basse avec les objets lourds en bas",
+     "Une boîte haute et étroite avec les objets lourds en haut",
+     "Une boîte haute et étroite vide",
+     "Une boîte haute posée sur un coin"
+    ],
+    "ht": [
+     "Yon bwat laj e ba ak bagay lou yo anba",
+     "Yon bwat wo e etwat ak bagay lou yo anwo",
+     "Yon bwat wo e etwat ki vid",
+     "Yon bwat wo ki kanpe sou yon kwen"
+    ],
+    "es": [
+     "Una caja ancha y baja con lo pesado abajo",
+     "Una caja alta y estrecha con lo pesado arriba",
+     "Una caja alta y estrecha vacía",
+     "Una caja alta apoyada en una esquina"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A low centre of gravity and a wide base keep the line of the weight inside the base even when the object is tilted.",
+    "fr": "Un centre de gravité bas et une base large gardent la ligne du poids dans la base même quand l'objet penche.",
+    "ht": "Yon sant gravite ki ba ak yon baz ki laj kenbe liy pwa a anndan baz la menm lè objè a panche.",
+    "es": "Un centro de gravedad bajo y una base ancha mantienen la línea del peso dentro de la base aunque el objeto se incline."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why does a parachute make a skydiver fall slowly?",
+    "fr": "Pourquoi un parachute fait-il tomber lentement un parachutiste ?",
+    "ht": "Poukisa yon parachit fè yon parachitis tonbe dousman?",
+    "es": "¿Por qué un paracaídas hace caer despacio a un paracaidista?"
+   },
+   "o": {
+    "en": [
+     "Its large area makes the air resistance much bigger, so the forces balance at a low speed",
+     "It makes the skydiver lighter",
+     "It removes gravity",
+     "It pushes the air down so the Earth pulls less"
+    ],
+    "fr": [
+     "Sa grande surface augmente beaucoup la résistance de l'air, donc les forces s'équilibrent à faible vitesse",
+     "Il rend le parachutiste plus léger",
+     "Il supprime la gravité",
+     "Il pousse l'air vers le bas, donc la Terre attire moins"
+    ],
+    "ht": [
+     "Gwo sifas li fè rezistans lè a vin pi gwo anpil, kidonk fòs yo balanse a yon ti vitès",
+     "Li fè parachitis la pi lejè",
+     "Li retire gravite",
+     "Li pouse lè a anba kidonk Tè a rale mwens"
+    ],
+    "es": [
+     "Su gran superficie aumenta mucho la resistencia del aire, así que las fuerzas se equilibran a poca velocidad",
+     "Hace más ligero al paracaidista",
+     "Elimina la gravedad",
+     "Empuja el aire hacia abajo y la Tierra atrae menos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The weight does not change. Terminal velocity is reached when air resistance = weight; a big area reaches that at a much lower speed.",
+    "fr": "Le poids ne change pas. La vitesse limite est atteinte quand résistance de l'air = poids ; une grande surface y arrive à une vitesse bien plus faible.",
+    "ht": "Pwa a pa chanje. Vitès limit rive lè rezistans lè = pwa; yon gwo sifas rive la a yon vitès pi ba anpil.",
+    "es": "El peso no cambia. La velocidad terminal se alcanza cuando resistencia del aire = peso; un área grande lo logra a una rapidez mucho menor."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A rocket of mass 20,000 kg stands on the launch pad. Its engines give a thrust of 300,000 N upwards. Using g = 10 N/kg, type a force list, find the resultant force and the acceleration at lift-off (answer: 100,000 N up, 5 m/s²). Then explain, using Newton's three laws, why the rocket rises, why it needs no air to push against, and why its acceleration grows as it burns fuel.",
+   "fr": "Une fusée de 20 000 kg est sur le pas de tir. Ses moteurs donnent une poussée de 300 000 N vers le haut. Avec g = 10 N/kg, tape une liste des forces, trouve la force résultante et l'accélération au décollage (réponse : 100 000 N vers le haut, 5 m/s²). Puis explique avec les trois lois de Newton pourquoi la fusée monte, pourquoi elle n'a pas besoin d'air pour s'appuyer, et pourquoi son accélération augmente quand elle brûle son carburant.",
+   "ht": "Yon fize 20 000 kg kanpe sou platfòm lansman an. Motè l yo bay yon pouse 300 000 N anlè. Avèk g = 10 N/kg, tape yon lis fòs, jwenn fòs reziltan an ak akselerasyon an lè l ap dekole (repons: 100 000 N anlè, 5 m/s²). Apre sa esplike, ak twa lwa Newton yo, poukisa fize a monte, poukisa li pa bezwen lè pou l apiye, e poukisa akselerasyon li ogmante pandan l ap boule gaz li.",
+   "es": "Un cohete de 20 000 kg está en la plataforma de lanzamiento. Sus motores dan un empuje de 300 000 N hacia arriba. Con g = 10 N/kg, escribe una lista de fuerzas, halla la fuerza resultante y la aceleración al despegar (respuesta: 100 000 N hacia arriba, 5 m/s²). Luego explica, con las tres leyes de Newton, por qué el cohete sube, por qué no necesita aire donde apoyarse y por qué su aceleración crece a medida que quema combustible."
+  },
+  {
+   "en": "A garage lift raises a car weighing 12,000 N. The small piston has an area of 0.002 m² and the large piston 0.3 m². What force must push the small piston? (Answer: 80 N.) If the car rises 0.1 m, how far must the small piston move in total? Explain why a hydraulic lift multiplies force but not energy.",
+   "fr": "Un élévateur de garage soulève une voiture de 12 000 N. Le petit piston a une surface de 0,002 m² et le grand de 0,3 m². Quelle force doit pousser le petit piston ? (Réponse : 80 N.) Si la voiture monte de 0,1 m, de combien le petit piston doit-il se déplacer en tout ? Explique pourquoi un élévateur hydraulique multiplie la force mais pas l'énergie.",
+   "ht": "Yon elevatè garaj leve yon machin ki peze 12 000 N. Ti piston an gen yon sifas 0,002 m² e gwo a 0,3 m². Ki fòs ki dwe pouse ti piston an? (Repons: 80 N.) Si machin nan monte 0,1 m, konbyen distans ti piston an dwe fè an tout? Esplike poukisa yon elevatè idwolik miltipliye fòs men li pa miltipliye enèji.",
+   "es": "Un elevador de taller levanta un carro que pesa 12 000 N. El pistón pequeño tiene un área de 0.002 m² y el grande de 0.3 m². ¿Qué fuerza debe empujar el pistón pequeño? (Respuesta: 80 N.) Si el carro sube 0.1 m, ¿cuánto debe moverse en total el pistón pequeño? Explica por qué un elevador hidráulico multiplica la fuerza pero no la energía."
+  },
+  {
+   "en": "A 3 m plank is balanced on a pivot at its middle. A 300 N child sits at the left end (1.5 m from the pivot). A 200 N child sits 1.2 m to the right of the pivot. Where must a third child of 150 N sit, on the right, to balance it? (Answer: 1.4 m from the pivot.) Then explain what would happen if the 150 N child moved to the very end of the plank.",
+   "fr": "Une planche de 3 m est en équilibre sur un pivot en son milieu. Un enfant de 300 N est assis au bout gauche (1,5 m du pivot). Un enfant de 200 N est à 1,2 m à droite du pivot. Où doit s'asseoir un troisième enfant de 150 N, à droite, pour l'équilibrer ? (Réponse : à 1,4 m du pivot.) Puis explique ce qui arriverait si l'enfant de 150 N allait tout au bout de la planche.",
+   "ht": "Yon planch 3 m balanse sou yon pivo nan mitan l. Yon timoun 300 N chita nan bout goch la (1,5 m de pivo a). Yon timoun 200 N chita 1,2 m sou bò dwat pivo a. Ki kote yon twazyèm timoun 150 N dwe chita, sou bò dwat, pou l balanse? (Repons: 1,4 m de pivo a.) Apre sa esplike sa ki ta rive si timoun 150 N lan al chita nan bout planch lan.",
+   "es": "Una tabla de 3 m está en equilibrio sobre un pivote en su centro. Un niño de 300 N se sienta en el extremo izquierdo (1.5 m del pivote). Un niño de 200 N se sienta a 1.2 m a la derecha del pivote. ¿Dónde debe sentarse un tercer niño de 150 N, a la derecha, para equilibrarla? (Respuesta: a 1.4 m del pivote.) Luego explica qué pasaría si el niño de 150 N se fuera al extremo de la tabla."
+  }
+ ],
+ "task": {
+  "en": "This week's investigation, with a parent: moments and pressure at home. You need a 30 cm ruler, a round pencil or marker, 3 identical coins, and later a tray of damp sand or flour, a small bottle cap, a wide jar lid and a 1 kg bag of rice. Part A — the principle of moments. Question: when 2 coins balance 1 coin on a ruler see-saw, how does the distance of the single coin depend on the distance of the 2 coins? Lay the ruler across the pencil so that it balances at the 15 cm mark (the pivot). Stack 2 coins with their centre 4 cm to the left of the pivot, then slide 1 coin on the right until the ruler balances; read its distance from the pivot. Do it 3 times, then repeat with the 2 coins at 6 cm and at 8 cm. The independent variable is the distance of the 2 coins; the dependent variable is the distance of the single coin; the control variables are the same coins, the same ruler and the same pivot point. Prediction: the single coin must sit twice as far away, because 2 × d = 1 × D. Record your results in the sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type Two coins (cm) in A1, One coin mean (cm) in B1 and Ratio in C1. In A2, A3, A4 type 4, 6, 8. In B2 type your mean as a formula, for example =(8+8.5+7.5)/3, and do the same in B3 and B4. In C2 type =B2/A2, in C3 =B3/A3, in C4 =B4/A4. Each ratio should be close to 2. Type 3 sentences: do your results support the principle of moments, why are they not exactly 2 (the ruler's own weight, the pivot moving, coins not centred), and how could you make the test better? Part B — pressure. On a tray of damp sand or flour, stand the 1 kg bag of rice (weight about 10 N) on the small bottle cap, then on the wide jar lid, and compare the dents. Measure the diameter of the cap and the lid in centimetres, work out each area with π r², and the pressure in N/cm² (10 ÷ area). Type which pressure is bigger and why, and name two places in daily life where people make an area large on purpose (a pad under a load carried on the head, wide straps) or small on purpose (a nail, a knife). Safety: a parent is present; nobody stands on a chair or furniture; keep feet and fingers from under anything heavy; keep the coins away from small children; sweep up the sand or flour and wash your hands. No outside websites: use only the lesson, your measurements and the built-in sheet.",
+  "fr": "L'enquête de la semaine, avec un parent : moments et pression à la maison. Il te faut une règle de 30 cm, un crayon ou un marqueur rond, 3 pièces identiques, et plus tard un plateau de sable humide ou de farine, un petit bouchon de bouteille, un large couvercle de bocal et un sac de riz de 1 kg. Partie A — le principe des moments. Question : quand 2 pièces équilibrent 1 pièce sur une règle-balançoire, comment la distance de la pièce seule dépend-elle de la distance des 2 pièces ? Pose la règle en travers du crayon pour qu'elle soit en équilibre au repère 15 cm (le pivot). Empile 2 pièces, leur centre à 4 cm à gauche du pivot, puis fais glisser 1 pièce à droite jusqu'à l'équilibre ; lis sa distance au pivot. Fais-le 3 fois, puis recommence avec les 2 pièces à 6 cm et à 8 cm. La variable indépendante est la distance des 2 pièces ; la variable dépendante est la distance de la pièce seule ; les variables contrôlées sont les mêmes pièces, la même règle et le même pivot. Prédiction : la pièce seule doit être deux fois plus loin, car 2 × d = 1 × D. Note tes résultats dans le tableur : sur ta page d'accueil ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, et touche 🛠 Ouvrir le tableur. Tape Deux pièces (cm) en A1, Une pièce moyenne (cm) en B1 et Rapport en C1. En A2, A3, A4 tape 4, 6, 8. En B2 tape ta moyenne comme formule, par exemple =(8+8.5+7.5)/3, et pareil en B3 et B4. En C2 tape =B2/A2, en C3 =B3/A3, en C4 =B4/A4. Chaque rapport devrait être proche de 2. Tape 3 phrases : tes résultats confirment-ils le principe des moments, pourquoi ne sont-ils pas exactement 2 (le poids de la règle, le pivot qui bouge, des pièces mal centrées), et comment améliorer le test ? Partie B — la pression. Sur un plateau de sable humide ou de farine, pose le sac de riz de 1 kg (poids environ 10 N) sur le petit bouchon, puis sur le large couvercle, et compare les creux. Mesure le diamètre du bouchon et du couvercle en centimètres, calcule chaque surface avec π r², puis la pression en N/cm² (10 ÷ surface). Tape quelle pression est la plus grande et pourquoi, et cite deux situations de la vie où l'on agrandit exprès la surface (un tissu roulé sous une charge portée sur la tête, des bretelles larges) ou on la rend petite exprès (un clou, un couteau). Sécurité : un parent est présent ; personne ne monte sur une chaise ou un meuble ; pieds et doigts jamais sous un objet lourd ; garde les pièces loin des petits enfants ; ramasse le sable ou la farine et lave-toi les mains. Aucun site extérieur : utilise seulement la leçon, tes mesures et le tableur intégré.",
+  "ht": "Ankèt semèn nan, avèk yon paran: moman ak presyon lakay ou. Ou bezwen yon règ 30 cm, yon kreyon oswa yon makè ki won, 3 pyès monnen ki menm, e pita yon plato sab mouye oswa farin, yon ti bouchon boutèy, yon gwo kouvèti bokal ak yon sak diri 1 kg. Pati A — prensip moman yo. Kesyon: lè 2 pyès balanse 1 pyès sou yon règ-balanswa, kijan distans pyès ki pou kont li a depann de distans 2 pyès yo? Mete règ la an travè sou kreyon an pou l balanse sou mak 15 cm nan (pivo a). Mete 2 pyès youn sou lòt, sant yo 4 cm sou bò goch pivo a, apre glise 1 pyès sou bò dwat jiskaske règ la balanse; li distans li ak pivo a. Fè l 3 fwa, apre refè l ak 2 pyès yo a 6 cm ak a 8 cm. Varyab endepandan an se distans 2 pyès yo; varyab depandan an se distans pyès ki pou kont li a; varyab kontwòl yo se menm pyès yo, menm règ la ak menm pivo a. Prediksyon: pyès ki pou kont li a dwe de fwa pi lwen, paske 2 × d = 1 × D. Ekri rezilta w nan fèy kalkil la: sou paj dakèy ou louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la. Tape De pyès (cm) nan A1, Yon pyès mwayèn (cm) nan B1 ak Rapò nan C1. Nan A2, A3, A4 tape 4, 6, 8. Nan B2 tape mwayèn ou kòm fòmil, pa egzanp =(8+8.5+7.5)/3, e fè menm bagay la nan B3 ak B4. Nan C2 tape =B2/A2, nan C3 =B3/A3, nan C4 =B4/A4. Chak rapò ta dwe pre 2. Tape 3 fraz: èske rezilta w yo sipòte prensip moman yo, poukisa yo pa egzakteman 2 (pwa règ la menm, pivo a ki deplase, pyès ki pa byen santre), e kijan ou ta ka fè tès la pi bon? Pati B — presyon. Sou yon plato sab mouye oswa farin, kanpe sak diri 1 kg la (pwa apeprè 10 N) sou ti bouchon an, apre sou gwo kouvèti a, e konpare twou yo fè. Mezire dyamèt bouchon an ak kouvèti a an santimèt, kalkile chak sifas ak π r², ak presyon an an N/cm² (10 ÷ sifas). Tape ki presyon ki pi gwo e poukisa, e bay de kote nan lavi chak jou kote moun fè sifas la gwo espre (yon twal woule anba yon chay sou tèt, bretèl laj) oswa piti espre (yon klou, yon kouto). Sekirite: yon paran la; pèsonn pa kanpe sou chèz oswa mèb; pa mete pye ni dwèt anba anyen ki lou; kenbe pyès monnen yo lwen ti timoun; bale sab la oswa farin nan e lave men w. Pa gen sit deyò: sèvi sèlman ak leson an, mezi w yo ak fèy kalkil ki nan Akademi an.",
+  "es": "La investigación de la semana, con tu padre o tu madre: momentos y presión en casa. Necesitas una regla de 30 cm, un lápiz o marcador redondo, 3 monedas iguales y, más tarde, una bandeja con arena húmeda o harina, una tapita de botella pequeña, una tapa ancha de frasco y una bolsa de arroz de 1 kg. Parte A — el principio de los momentos. Pregunta: cuando 2 monedas equilibran 1 moneda en una regla-balancín, ¿cómo depende la distancia de la moneda sola de la distancia de las 2 monedas? Coloca la regla atravesada sobre el lápiz para que se equilibre en la marca de 15 cm (el pivote). Apila 2 monedas con su centro a 4 cm a la izquierda del pivote, y desliza 1 moneda a la derecha hasta que la regla se equilibre; lee su distancia al pivote. Hazlo 3 veces y repite con las 2 monedas a 6 cm y a 8 cm. La variable independiente es la distancia de las 2 monedas; la variable dependiente es la distancia de la moneda sola; las variables controladas son las mismas monedas, la misma regla y el mismo pivote. Predicción: la moneda sola debe estar al doble de distancia, porque 2 × d = 1 × D. Anota los resultados en la hoja de cálculo: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja de cálculo, y toca 🛠 Abrir la hoja. Escribe Dos monedas (cm) en A1, Una moneda media (cm) en B1 y Razón en C1. En A2, A3, A4 escribe 4, 6, 8. En B2 escribe tu media como fórmula, por ejemplo =(8+8.5+7.5)/3, y lo mismo en B3 y B4. En C2 escribe =B2/A2, en C3 =B3/A3, en C4 =B4/A4. Cada razón debería estar cerca de 2. Escribe 3 oraciones: ¿apoyan tus resultados el principio de los momentos?, ¿por qué no dan exactamente 2 (el peso de la propia regla, el pivote que se mueve, monedas mal centradas)?, ¿cómo mejorarías la prueba? Parte B — la presión. En una bandeja con arena húmeda o harina, pon la bolsa de arroz de 1 kg (peso de unos 10 N) sobre la tapita pequeña y luego sobre la tapa ancha, y compara las marcas. Mide el diámetro de la tapita y de la tapa en centímetros, calcula cada área con π r² y la presión en N/cm² (10 ÷ área). Escribe qué presión es mayor y por qué, y nombra dos situaciones de la vida diaria en que la gente hace el área grande a propósito (un paño enrollado bajo una carga en la cabeza, correas anchas) o pequeña a propósito (un clavo, un cuchillo). Seguridad: tu padre o tu madre está presente; nadie se sube a sillas ni muebles; nunca pies ni dedos bajo algo pesado; guarda las monedas lejos de los niños pequeños; barre la arena o la harina y lávate las manos. Ningún sitio de fuera: usa solo la lección, tus medidas y la hoja de cálculo integrada."
+ }
+}
