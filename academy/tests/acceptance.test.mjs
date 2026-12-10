@@ -1071,7 +1071,7 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
 
-test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds) and English (E8.VOC, academic vocabulary, etymology and nuance) have full answer-checked lessons in four languages, and the week-10 and week-11 blocks teach them instead of a substitute', async () => {
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) have full answer-checked lessons in four languages, and the week-10 and week-11 blocks teach them instead of a substitute', async () => {
   const { needsSubstitute } = await import('../js/engine/substitute.js');
   const index = J('../content/lessons/index.json');
   const OL = cur.outline.find((o) => o.week === 10);
@@ -1084,7 +1084,9 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     'F8.1': [/scarcity/i, /next best alternative/i, /opportunity cost of time/i, /at the margin/i, /specialisation/i],
     'AI8.1': [/rules or learning/i, /training a model/i, /next-word probabilities/i, /images, voices and video/i, /where AI fails/i],
     'M8.N2': [/rational and irrational/i, /square and cube roots/i, /estimating roots/i, /surds/i, /exact or approximate/i],
-    'E8.VOC': [/context clues/i, /greek and latin roots/i, /etymology/i, /nuance/i, /figurative language/i] };
+    'E8.VOC': [/context clues/i, /greek and latin roots/i, /etymology/i, /nuance/i, /figurative language/i],
+    'S8.GEN': [/DNA, genes and chromosomes/i, /punnett squares/i, /codominance, sex-linked and polygenic/i, /mutations/i, /genetic technology and ethics/i],
+    'W8.ECO': [/supply and demand/i, /shortages and surpluses/i, /monopoly/i, /tariffs, quotas and exchange rates/i, /GDP, inflation, unemployment and inequality/i] };
   for (const [id, days] of Object.entries(topics)) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
@@ -1176,10 +1178,33 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     if (p.type === 'mc' && p.o.en.every((o) => o.startsWith('“'))) assert.deepEqual(p.o[l], p.o.en, 'E8.VOC: English word options stay in English');
   }
   assert.ok(voc.practice.some((p) => /Dèyè mòn gen mòn/.test(p.q.en)), 'E8.VOC: a Haitian proverb as figurative language');
+  // week 11 science: genetics — Punnett squares are typed (nothing to draw), every typed answer is checked, the week's
+  // experiment (coin Punnett square + fruit DNA extraction) names its variables, keeps the student safe, stays within the
+  // built-in sheet and keeps the student's own DNA private
+  assert.deepEqual(N2.science, ['S8.GEN']); assert.deepEqual(N2.world, ['W8.ECO']);
+  const gn = J('../content/lessons/S8.GEN.json');
+  assert.ok(gn.practice.filter((p) => p.type === 'num').length >= 12, 'S8.GEN: 12+ typed answers, each checked by its calculation');
+  assert.equal(canonNum(gn.practice.find((p) => /30% of the bases are adenine/.test(p.q.en)).a), canonNum('20'));
+  assert.equal(canonNum(gn.practice.find((p) => /Two Tt pea plants give 200 seeds/.test(p.q.en)).a), canonNum('50'));
+  assert.ok(/independent variable/.test(gn.task.en) && /dependent variable/.test(gn.task.en) && /control variables/.test(gn.task.en), 'S8.GEN experiment names its variables');
+  assert.ok(/your parent handles it/.test(gn.task.en) && /never drink or taste/.test(gn.task.en) && /far from any flame/.test(gn.task.en), 'S8.GEN experiment safety');
+  assert.match(gn.task.en, /Your own DNA stays private/);
+  for (const ref of gn.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `S8.GEN sheet cell ${ref} is inside A1–C10`);
+  assert.ok(!/AVERAGE|COUNT\(/.test(gn.task.en), 'S8.GEN: only SUM in the sheet');
+  // week 11 world: economics — the mango-market table gives one equilibrium, every typed answer is checked, a trade
+  // deficit is typed with a minus sign, and the family price watch stays within the sheet and keeps family money private
+  const eco = J('../content/lessons/W8.ECO.json');
+  assert.ok(eco.practice.filter((p) => p.type === 'num').length >= 12, 'W8.ECO: 12+ typed answers, each checked by its calculation');
+  assert.equal(canonNum(eco.practice.find((p) => /equilibrium price/.test(p.q.en)).a), canonNum('3'));
+  assert.equal(canonNum(eco.practice.find((p) => /trade balance/.test(p.q.en)).a), canonNum('−3.3'));
+  assert.equal(canonNum(eco.practice.find((p) => /15% tariff/.test(p.q.en)).a), canonNum('$23'));
+  assert.match(eco.task.en, /family money stays private/); assert.match(eco.task.en, /Open the sheet|built-in sheet/);
+  for (const ref of eco.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `W8.ECO sheet cell ${ref} is inside A1–C10`);
+  assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(eco.task.en), 'W8.ECO: only SUM in the sheet');
   for (const day of ['2027-03-15', '2027-03-17', '2027-03-19']) {
     const p = buildPlan(sampleRecord(), cur, day);
     assert.equal(p.week, 11);
-    for (const [subj, id] of [['math', 'M8.N2'], ['english', 'E8.VOC']]) {
+    for (const [subj, id] of [['math', 'M8.N2'], ['english', 'E8.VOC'], ['science', 'S8.GEN'], ['world', 'W8.ECO']]) {
       const b = p.blocks.find((x) => x.subject === subj);
       assert.ok(b?.curated, `week 11 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
       assert.equal(needsSubstitute(b, index, null).need, false, `week 11 ${subj} needs no substitute`);
