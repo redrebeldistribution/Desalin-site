@@ -1071,7 +1071,7 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
 
-test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) and AI Studio (AI8.2, AI ethics: bias, copyright, consent, disclosure), and week 12 math (M8.A6, quadratic graphs and solving by factorising), English (E8.SPK, public speaking), science (S8.EVO, evolution evidence and natural selection) and world (W8.HS, historical inquiry), and week 13 math (M8.G2, congruence, similarity, transformations and Thales’ theorem), science (S8.INQ, full investigations: hypothesis, controls, uncertainty, evaluation) and world (W8.EXC, encounters 1450–1750: exploration, Columbian exchange, Atlantic slave trade), and week 14 math (M8.G4, angle and polygon reasoning with proofs), science (S8.MAT, atoms, the periodic table, bonding and balanced equations) and world (W8.REV, the age of revolutions: American, French, Haitian, Latin American), and week 15 math (M8.G3, volume and surface area of pyramids, cones and spheres) and science (S8.RXN, reactions: conservation of mass, acids and bases, neutralisation, rates), and week 16 math (M8.PS, non-routine problems and justification) and science (S8.FOR, forces, pressure, moments and Newton’s laws), and week 17 math (M8.A1, equations with the unknown on both sides and changing the subject) have full answer-checked lessons in four languages, and the week-10 to week-16 blocks teach them instead of a substitute', async () => {
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) and AI Studio (AI8.2, AI ethics: bias, copyright, consent, disclosure), and week 12 math (M8.A6, quadratic graphs and solving by factorising), English (E8.SPK, public speaking), science (S8.EVO, evolution evidence and natural selection) and world (W8.HS, historical inquiry), and week 13 math (M8.G2, congruence, similarity, transformations and Thales’ theorem), science (S8.INQ, full investigations: hypothesis, controls, uncertainty, evaluation) and world (W8.EXC, encounters 1450–1750: exploration, Columbian exchange, Atlantic slave trade), and week 14 math (M8.G4, angle and polygon reasoning with proofs), science (S8.MAT, atoms, the periodic table, bonding and balanced equations) and world (W8.REV, the age of revolutions: American, French, Haitian, Latin American), and week 15 math (M8.G3, volume and surface area of pyramids, cones and spheres) and science (S8.RXN, reactions: conservation of mass, acids and bases, neutralisation, rates), and week 16 math (M8.PS, non-routine problems and justification) and science (S8.FOR, forces, pressure, moments and Newton’s laws), and week 17 math (M8.A1, equations with the unknown on both sides and changing the subject; M8.A2, direct and inverse proportion), and week 18 math (M8.A3, functions, slope as a rate of change and y = mx + c) have full answer-checked lessons in four languages, and the week-10 to week-16 blocks teach them instead of a substitute', async () => {
   const { needsSubstitute } = await import('../js/engine/substitute.js');
   const index = J('../content/lessons/index.json');
   const OL = cur.outline.find((o) => o.week === 10);
@@ -1602,7 +1602,9 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
   const W17 = cur.outline.find((o) => o.week === 17);
   assert.deepEqual(W16.science, ['S8.FOR']); assert.deepEqual(W17.math, ['M8.A1', 'M8.A2']);
   const topics9 = { 'S8.FOR': [/Forces, resultant force, mass and weight/i, /first and second laws/i, /third law, friction and terminal velocity/i, /Pressure in solids, liquids and gases/i, /Moments, levers and stability/i],
-    'M8.A1': [/unknown on both sides: the balance method/i, /Brackets, fractions and decimals/i, /One solution, no solution or infinitely many/i, /Equations from word problems/i, /Changing the subject of a formula/i] };
+    'M8.A1': [/unknown on both sides: the balance method/i, /Brackets, fractions and decimals/i, /One solution, no solution or infinitely many/i, /Equations from word problems/i, /Changing the subject of a formula/i],
+    'M8.A2': [/Direct proportion: y = kx/i, /Solving direct-proportion problems/i, /Inverse proportion: y = k\/x/i, /Solving inverse-proportion problems/i, /squares, inverse squares, and choosing a model/i],
+    'M8.A3': [/Functions: one output for each input/i, /Slope as a rate of change/i, /y = mx \+ c: slope, intercept/i, /Finding the equation/i, /Comparing functions and describing graphs/i] };
   for (const [id, days] of Object.entries(topics9)) {
     const les = J(`../content/lessons/${id}.json`);
     assert.ok(index.skills[id], `${id} is in the lesson index`);
@@ -1652,8 +1654,32 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
   assert.ok(eq.practice.some((p) => p.type === 'mc' && /3x \+ 1 = 3x \+ 5/.test(p.q.en) && /None/.test(p.o.en[p.a])), 'a no-solution equation is recognised');
   assert.ok(eq.practice.some((p) => p.type === 'mc' && /2\(x \+ 3\) = 2x \+ 6/.test(p.q.en) && /Infinitely many/.test(p.o.en[p.a])), 'an identity is recognised');
   assert.match(eq.task.en, /=20\+0.05\*A2/); assert.match(eq.task.en, /only prices your parent agrees to share/);
-  // the week-16 science block and the week-17 math block (M8.A2 not written yet) teach them with no substitute
-  for (const [week, subj, id, skills, dates] of [[16, 'science', 'S8.FOR', ['S8.FOR'], ['2027-04-19', '2027-04-21', '2027-04-23']], [17, 'math', 'M8.A1', ['M8.A1', 'M8.A2'], ['2027-04-26', '2027-04-28', '2027-04-30']]]) {
+  // proportion: direct (constant ratio), inverse (constant product), squares and inverse squares checked; the model
+  // test tells proportional from merely increasing; the home task keeps family numbers private and names its safety
+  const pr = J('../content/lessons/M8.A2.json');
+  assert.equal(canonNum(pr.practice.find((p) => /5 m of cloth cost \$35/.test(p.q.en)).a), canonNum('56'));
+  assert.equal(canonNum(pr.practice.find((p) => /6 workers paint a school/.test(p.q.en)).a), canonNum('15'));
+  assert.equal(canonNum(pr.practice.find((p) => /stretches 3 cm/.test(p.q.en)).a), canonNum('7,5'));
+  assert.equal(canonNum(pr.practice.find((p) => /proportional to x², and y = 12/.test(p.q.en)).a), canonNum('75'));
+  assert.equal(canonNum(pr.practice.find((p) => /small lamp/.test(p.q.en)).a), canonNum('4'));
+  const prText = pr.explain.en.join(' ');
+  assert.match(prText, /THROUGH THE ORIGIN/); assert.match(prText, /the PRODUCT stays the same/); assert.match(prText, /NOT proportional/); assert.match(prText, /ASSUMPTIONS/);
+  assert.ok(pr.practice.some((p) => p.type === 'mc' && /taxi charges \$3 plus \$2 per km/.test(p.q.en) && /does not pass through the origin/.test(p.o.en[p.a])), 'a fixed fee is not proportional');
+  assert.match(pr.task.en, /=75\*A2/); assert.match(pr.task.en, /=B2\/A2/); assert.match(pr.task.en, /a parent is present/);
+  // functions and lines: slope from points, tables and forms, c from a point, rates with units, comparing functions
+  const fn = J('../content/lessons/M8.A3.json');
+  assert.equal(canonNum(fn.practice.find((p) => /through \(2, 1\) and \(6, −7\)/.test(p.q.en)).a), canonNum('−2'));
+  assert.equal(canonNum(fn.practice.find((p) => /slope 3 and passes through \(2, 7\)/.test(p.q.en)).a), canonNum('1'));
+  assert.equal(canonNum(fn.practice.find((p) => /Rewrite 2x \+ y = 6/.test(p.q.en)).a), canonNum('-2'));
+  assert.equal(canonNum(fn.practice.find((p) => /rises 30 m over/.test(p.q.en)).a), canonNum('7,5'));
+  assert.equal(canonNum(fn.practice.find((p) => /freezes at 0 °C = 32 °F/.test(p.q.en)).a), canonNum('1,8'));
+  const fnText = fn.explain.en.join(' ');
+  assert.match(fnText, /EXACTLY ONE output/); assert.match(fnText, /m = rise ÷ run/); assert.match(fnText, /SIMILAR/); assert.match(fnText, /F = 1.8C \+ 32/);
+  assert.ok(fn.practice.some((p) => p.type === 'mc' && /NOT a function/.test(p.q.en) && /1, 2, 2, 3/.test(p.o.en[p.a])), 'a repeated input is not a function');
+  assert.match(fn.task.en, /=0.3\*A2\+12/); assert.match(fn.task.en, /=B3-B2/); assert.match(fn.task.en, /only numbers your parent agrees to share/);
+  // the week-16 science block, the week-17 math block (M8.A1 + M8.A2) and the week-18 math block (M8.A3; M8.A4 not
+  // written yet) teach them with no substitute
+  for (const [week, subj, id, skills, dates] of [[16, 'science', 'S8.FOR', ['S8.FOR'], ['2027-04-19', '2027-04-21', '2027-04-23']], [17, 'math', 'M8.A1', ['M8.A1', 'M8.A2'], ['2027-04-26', '2027-04-28', '2027-04-30']], [17, 'math', 'M8.A2', ['M8.A1', 'M8.A2'], ['2027-04-26', '2027-04-28', '2027-04-30']], [18, 'math', 'M8.A3', ['M8.A3', 'M8.A4'], ['2027-05-03', '2027-05-05', '2027-05-07']]]) {
     for (const day of dates) {
       const p = buildPlan(sampleRecord(), cur, day);
       assert.equal(p.week, week);
