@@ -1,0 +1,824 @@
+{
+ "skill": "M8.G3",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Volume and surface area: prisms, cylinders, pyramids, cones and spheres",
+  "fr": "Volume et aire : prismes, cylindres, pyramides, cônes et boules",
+  "ht": "Volim ak sifas: pris, silenn, piramid, kòn ak esfè",
+  "es": "Volumen y área: prismas, cilindros, pirámides, conos y esferas"
+ },
+ "goals": {
+  "en": [
+   "Find the volume and surface area of prisms and cylinders, exactly in terms of π or with π = 3.14, with the right units",
+   "Use V = ⅓ × base area × height for pyramids and cones, and Pythagoras' theorem to find slant heights",
+   "Find the surface area of pyramids and cones, and the volume and surface area of spheres and hemispheres",
+   "Solve problems with composite solids, work backwards from a volume to a length, and use the scale factor k³ for similar solids"
+  ],
+  "fr": [
+   "Calculer le volume et l'aire de prismes et de cylindres, exactement en fonction de π ou avec π = 3,14, avec les bonnes unités",
+   "Utiliser V = ⅓ × aire de la base × hauteur pour les pyramides et les cônes, et le théorème de Pythagore pour trouver les apothèmes et les génératrices",
+   "Calculer l'aire de pyramides et de cônes, et le volume et l'aire de boules et de demi-boules",
+   "Résoudre des problèmes avec des solides composés, remonter d'un volume à une longueur et utiliser le facteur k³ pour des solides semblables"
+  ],
+  "ht": [
+   "Kalkile volim ak sifas pris ak silenn, egzakteman an fonksyon π oswa ak π = 3,14, ak bon inite yo",
+   "Sèvi ak V = ⅓ × sifas baz la × wotè pou piramid ak kòn, ak teyorèm Pitagò pou jwenn wotè an pant yo",
+   "Kalkile sifas piramid ak kòn, ak volim ak sifas esfè ak demi-esfè",
+   "Rezoud pwoblèm ak solid konpoze, soti nan yon volim pou jwenn yon longè, epi sèvi ak faktè k³ pou solid ki sanble"
+  ],
+  "es": [
+   "Hallar el volumen y el área de prismas y cilindros, de forma exacta en función de π o con π = 3,14, con las unidades correctas",
+   "Usar V = ⅓ × área de la base × altura para pirámides y conos, y el teorema de Pitágoras para hallar las alturas inclinadas",
+   "Hallar el área de pirámides y conos, y el volumen y el área de esferas y semiesferas",
+   "Resolver problemas con sólidos compuestos, ir de un volumen a una longitud y usar el factor k³ en sólidos semejantes"
+  ]
+ },
+ "explain": {
+  "en": [
+   "PRISMS AND CYLINDERS. Volume is the space inside a solid, measured in cubic units (cm³, m³); surface area is the total area of all its outside faces, in square units (cm², m²). For any prism — a solid with the same cross-section all the way through — and for a cylinder: VOLUME = AREA OF THE BASE × HEIGHT. A cylinder's base is a circle, so V = πr²h. To find a surface area, imagine unfolding the solid flat and add the areas of every piece: a cylinder unrolls into two circles and a rectangle whose length is the circumference 2πr and whose width is the height h, so its total surface area is 2πr² + 2πrh. Useful facts: 1 cm³ holds exactly 1 mL, and 1,000 cm³ = 1 litre. You can leave π in an exact answer (63π cm³) or use π = 3.14 for a decimal (197.82 cm³). The π key is among the math keys under the answer box; you can also type pi. Round only at the very end.",
+   "PYRAMIDS. A pyramid has a polygon base and triangular faces that meet at one point, the apex. Its volume is one third of the prism with the same base and height: V = ⅓ × AREA OF THE BASE × HEIGHT. Why one third? A cube can be cut into three identical square-based pyramids, each with a face of the cube as its base and the cube's edge as its height. The height h is the PERPENDICULAR height, straight down from the apex to the base — not the slant height along a face. For the surface area, add the base and every triangular face. Each triangle's height is the slant height of that face, and you usually find it with Pythagoras' theorem (M8.G1): in a square pyramid, the perpendicular height, half the base side and the slant height make a right triangle. Example: base side 6 cm, height 4 cm → slant height √(4² + 3²) = 5 cm, each face ½ × 6 × 5 = 15 cm², surface area 36 + 4 × 15 = 96 cm², volume ⅓ × 36 × 4 = 48 cm³.",
+   "CONES. A cone is like a pyramid with a circular base, so V = ⅓πr²h — one third of the cylinder with the same base and height. Three words matter: the radius r of the base, the perpendicular height h, and the slant height l, measured along the side from the tip to the edge of the base. They make a right triangle, so l = √(r² + h²). If you cut a cone's curved surface from the tip to the base and flatten it, you get a sector of a circle; its area is the CURVED SURFACE AREA = πrl. The total surface area of a solid cone adds the base: πr² + πrl. Example: r = 3 cm, h = 4 cm → l = √(9 + 16) = 5 cm; V = ⅓ × π × 9 × 4 = 12π cm³ (37.68 cm³ with π = 3.14); curved surface 15π cm²; total 24π cm². A party hat or a paper cup has a curved surface but no base — read each question carefully to see which surfaces count.",
+   "SPHERES AND HEMISPHERES. A sphere is the set of all points at the same distance r from a centre — a ball. VOLUME = 4/3 × π × r³ and SURFACE AREA = 4πr². A hemisphere is half a sphere: its volume is ⅔πr³; its curved surface is 2πr², and a solid hemisphere also has a flat circle πr², so its total surface area is 3πr². Archimedes discovered that a sphere fitting exactly inside a cylinder (the cylinder's radius r and height 2r) has two thirds of the cylinder's volume — 4/3πr³ out of 2πr³ — and also two thirds of its total surface area. Notice the powers: volume uses r³, so doubling the radius multiplies the volume by 2³ = 8; area uses r², so it multiplies the surface area by 2² = 4. To work backwards from a volume, undo the steps: if V = 36π, then 4/3 × r³ = 36, r³ = 27 and r = 3 (the cube root, M8.N2).",
+   "COMPOSITE SOLIDS, WORKING BACKWARDS AND SCALE. Real objects are often made of simple solids: a silo is a cylinder with a cone on top, an ice-cream cone is a cone with a hemisphere. For the volume, add the parts (or subtract a part that is cut away, like a hole). For the surface area, count only the surfaces on the OUTSIDE: where a hemisphere sits on a cone, the circle where they join is hidden and is not counted. To find a missing length, put the numbers you know into the formula and solve the equation (for a cone with V = 12π and r = 3: ⅓ × 9 × h = 12, so h = 4). For similar solids with scale factor k (M8.G2), lengths are multiplied by k, areas by k² and volumes by k³: a model that is 2 times taller holds 8 times as much. Always check units — cm with cm, and cm³ for volume — and ask whether the answer is sensible: a drinking glass holds about 250 mL, not 25 L."
+  ],
+  "fr": [
+   "PRISMES ET CYLINDRES. Le volume est l'espace à l'intérieur d'un solide, mesuré en unités cubes (cm³, m³) ; l'aire (la surface) est l'aire totale de toutes ses faces extérieures, en unités carrées (cm², m²). Pour tout prisme — un solide qui a la même section d'un bout à l'autre — et pour un cylindre : VOLUME = AIRE DE LA BASE × HAUTEUR. La base d'un cylindre est un disque, donc V = πr²h. Pour trouver une aire totale, imagine le solide déplié à plat et additionne les aires de chaque morceau : un cylindre se déroule en deux disques et un rectangle dont la longueur est la circonférence 2πr et la largeur la hauteur h ; son aire totale est donc 2πr² + 2πrh. À retenir : 1 cm³ contient exactement 1 mL, et 1 000 cm³ = 1 litre. Tu peux garder π dans une réponse exacte (63π cm³) ou prendre π = 3,14 pour une valeur décimale (197,82 cm³). La touche π est parmi les touches de maths sous la case réponse ; tu peux aussi taper pi. N'arrondis qu'à la toute fin.",
+   "PYRAMIDES. Une pyramide a une base polygonale et des faces triangulaires qui se rejoignent en un point, le sommet. Son volume est le tiers de celui du prisme de même base et de même hauteur : V = ⅓ × AIRE DE LA BASE × HAUTEUR. Pourquoi un tiers ? On peut découper un cube en trois pyramides identiques à base carrée, chacune ayant pour base une face du cube et pour hauteur l'arête du cube. La hauteur h est la hauteur PERPENDICULAIRE, du sommet tout droit jusqu'à la base — pas la hauteur inclinée le long d'une face (l'apothème). Pour l'aire, additionne la base et chaque face triangulaire. La hauteur de chaque triangle est l'apothème de cette face, que l'on trouve souvent avec le théorème de Pythagore (M8.G1) : dans une pyramide à base carrée, la hauteur, la moitié du côté de la base et l'apothème forment un triangle rectangle. Exemple : côté de la base 6 cm, hauteur 4 cm → apothème √(4² + 3²) = 5 cm, chaque face ½ × 6 × 5 = 15 cm², aire totale 36 + 4 × 15 = 96 cm², volume ⅓ × 36 × 4 = 48 cm³.",
+   "CÔNES. Un cône est comme une pyramide à base circulaire, donc V = ⅓πr²h — le tiers du cylindre de même base et de même hauteur. Trois mots comptent : le rayon r de la base, la hauteur perpendiculaire h, et la génératrice l (la longueur inclinée), mesurée le long du côté, de la pointe jusqu'au bord de la base. Ils forment un triangle rectangle, donc l = √(r² + h²). Si l'on coupe la surface courbe d'un cône de la pointe jusqu'à la base et qu'on l'aplatit, on obtient un secteur de disque ; son aire est l'AIRE LATÉRALE = πrl. L'aire totale d'un cône plein ajoute la base : πr² + πrl. Exemple : r = 3 cm, h = 4 cm → l = √(9 + 16) = 5 cm ; V = ⅓ × π × 9 × 4 = 12π cm³ (37,68 cm³ avec π = 3,14) ; aire latérale 15π cm² ; aire totale 24π cm². Un chapeau de fête ou un gobelet en papier a une surface courbe mais pas de base — lis bien chaque question pour savoir quelles surfaces comptent.",
+   "BOULES ET DEMI-BOULES. Une sphère est l'ensemble des points situés à la même distance r d'un centre ; la boule est le solide qu'elle entoure. VOLUME = 4/3 × π × r³ et AIRE = 4πr². Une demi-boule (hémisphère) est la moitié d'une boule : son volume est ⅔πr³ ; sa surface courbe est 2πr², et une demi-boule pleine a aussi un disque plat πr², donc son aire totale est 3πr². Archimède découvrit qu'une boule qui tient exactement dans un cylindre (rayon r et hauteur 2r) a les deux tiers du volume du cylindre — 4/3πr³ sur 2πr³ — et aussi les deux tiers de son aire totale. Remarque les puissances : le volume utilise r³, donc doubler le rayon multiplie le volume par 2³ = 8 ; l'aire utilise r², donc elle est multipliée par 2² = 4. Pour remonter d'un volume au rayon, défais les étapes : si V = 36π, alors 4/3 × r³ = 36, r³ = 27 et r = 3 (la racine cubique, M8.N2).",
+   "SOLIDES COMPOSÉS, CALCUL À REBOURS ET ÉCHELLE. Les objets réels sont souvent faits de solides simples : un silo est un cylindre surmonté d'un cône, un cornet de glace est un cône avec une demi-boule. Pour le volume, additionne les parties (ou soustrais une partie enlevée, comme un trou). Pour l'aire, ne compte que les surfaces EXTÉRIEURES : là où une demi-boule repose sur un cône, le disque de jonction est caché et ne compte pas. Pour trouver une longueur manquante, remplace dans la formule ce que tu connais et résous l'équation (pour un cône avec V = 12π et r = 3 : ⅓ × 9 × h = 12, donc h = 4). Pour des solides semblables de rapport k (M8.G2), les longueurs sont multipliées par k, les aires par k² et les volumes par k³ : une maquette 2 fois plus haute contient 8 fois plus. Vérifie toujours les unités — cm avec cm, et cm³ pour un volume — et demande-toi si la réponse est sensée : un verre contient environ 250 mL, pas 25 L."
+  ],
+  "ht": [
+   "PRIS AK SILENN. Volim se espas ki anndan yon solid, yo mezire l an inite kib (cm³, m³); sifas la se sifas total tout fas deyò li yo, an inite kare (cm², m²). Pou nenpòt pris — yon solid ki gen menm koup la depi yon bout rive nan lòt — ak pou yon silenn: VOLIM = SIFAS BAZ LA × WOTÈ. Baz yon silenn se yon sèk, kidonk V = πr²h. Pou jwenn yon sifas total, imajine w louvri solid la plat sou tab la epi adisyone sifas chak moso: yon silenn louvri fè de sèk ak yon rektang ki gen longè sikonferans lan 2πr e lajè wotè h la; kidonk sifas total li se 2πr² + 2πrh. Pou sonje: 1 cm³ kenbe egzakteman 1 mL, e 1 000 cm³ = 1 lit. Ou ka kite π nan yon repons egzak (63π cm³) oswa pran π = 3,14 pou yon repons desimal (197,82 cm³). Touch π a nan mitan touch matematik yo anba bwat repons lan; ou ka tape pi tou. Awondi sèlman nan fen nèt.",
+   "PIRAMID. Yon piramid gen yon baz ki se yon poligòn ak fas triyangilè ki kontre nan yon pwen, somè a. Volim li se yon tyè volim pris ki gen menm baz ak menm wotè: V = ⅓ × SIFAS BAZ LA × WOTÈ. Poukisa yon tyè? Ou ka koupe yon kib an twa piramid idantik ki gen baz kare, chak gen yon fas kib la kòm baz e arèt kib la kòm wotè. Wotè h la se wotè PÈPANDIKILÈ a, depi somè a desann dwat rive sou baz la — se pa wotè an pant lan sou yon fas. Pou sifas la, adisyone baz la ak chak fas triyangilè. Wotè chak triyang se wotè an pant fas sa a, e ou souvan jwenn li ak teyorèm Pitagò (M8.G1): nan yon piramid baz kare, wotè a, mwatye kote baz la ak wotè an pant lan fè yon triyang rektang. Egzanp: kote baz la 6 cm, wotè 4 cm → wotè an pant √(4² + 3²) = 5 cm, chak fas ½ × 6 × 5 = 15 cm², sifas total 36 + 4 × 15 = 96 cm², volim ⅓ × 36 × 4 = 48 cm³.",
+   "KÒN. Yon kòn tankou yon piramid ki gen yon baz sèk, kidonk V = ⅓πr²h — yon tyè silenn ki gen menm baz ak menm wotè. Twa mo enpòtan: reyon r baz la, wotè pèpandikilè h la, ak wotè an pant l la, yo mezire l sou kote a depi pwent lan rive nan bò baz la. Yo fè yon triyang rektang, kidonk l = √(r² + h²). Si w koupe sifas koube yon kòn depi pwent lan rive nan baz la epi w aplati l, ou jwenn yon sektè sèk; sifas li se SIFAS KOUBE A = πrl. Sifas total yon kòn plen ajoute baz la: πr² + πrl. Egzanp: r = 3 cm, h = 4 cm → l = √(9 + 16) = 5 cm; V = ⅓ × π × 9 × 4 = 12π cm³ (37,68 cm³ ak π = 3,14); sifas koube 15π cm²; total 24π cm². Yon chapo fèt oswa yon gode papye gen yon sifas koube men li pa gen baz — li chak kesyon byen pou w konnen ki sifas ki konte.",
+   "ESFÈ AK DEMI-ESFÈ. Yon esfè se tout pwen ki a menm distans r ak yon sant — yon boul. VOLIM = 4/3 × π × r³ e SIFAS = 4πr². Yon demi-esfè se mwatye yon esfè: volim li se ⅔πr³; sifas koube li se 2πr², e yon demi-esfè plen gen yon sèk plat πr² tou, kidonk sifas total li se 3πr². Achimèd te dekouvri ke yon esfè ki antre egzakteman nan yon silenn (reyon r ak wotè 2r) gen de tyè volim silenn lan — 4/3πr³ sou 2πr³ — e de tyè sifas total li tou. Gade pisans yo: volim sèvi ak r³, kidonk si w double reyon an, volim lan miltipliye pa 2³ = 8; sifas sèvi ak r², kidonk li miltipliye pa 2² = 4. Pou soti nan yon volim pou jwenn reyon an, defèt etap yo: si V = 36π, alò 4/3 × r³ = 36, r³ = 27 e r = 3 (rasin kib la, M8.N2).",
+   "SOLID KONPOZE, KALKILE ANNAVAN AK ECHÈL. Objè nan lavi reyèl yo souvan fèt ak solid senp: yon silo se yon silenn ak yon kòn anlè l, yon kòne krèm se yon kòn ak yon demi-esfè. Pou volim lan, adisyone pati yo (oswa retire yon pati yo koupe, tankou yon twou). Pou sifas la, konte sèlman sifas ki DEYÒ yo: kote yon demi-esfè chita sou yon kòn, sèk kote yo kole a kache e li pa konte. Pou jwenn yon longè ki manke, mete sa w konnen nan fòmil la epi rezoud ekwasyon an (pou yon kòn ki gen V = 12π ak r = 3: ⅓ × 9 × h = 12, kidonk h = 4). Pou solid ki sanble ak faktè k (M8.G2), longè yo miltipliye pa k, sifas yo pa k² e volim yo pa k³: yon maket ki 2 fwa pi wo kenbe 8 fwa plis. Toujou verifye inite yo — cm ak cm, e cm³ pou volim — e mande tèt ou si repons lan gen sans: yon vè kenbe anviwon 250 mL, pa 25 L."
+  ],
+  "es": [
+   "PRISMAS Y CILINDROS. El volumen es el espacio dentro de un sólido y se mide en unidades cúbicas (cm³, m³); el área total es la suma de las áreas de todas sus caras exteriores, en unidades cuadradas (cm², m²). Para cualquier prisma —un sólido con la misma sección de un extremo a otro— y para un cilindro: VOLUMEN = ÁREA DE LA BASE × ALTURA. La base de un cilindro es un círculo, así que V = πr²h. Para hallar un área total, imagina el sólido desplegado sobre la mesa y suma las áreas de cada pieza: un cilindro se desenrolla en dos círculos y un rectángulo cuyo largo es la circunferencia 2πr y cuyo ancho es la altura h; por eso su área total es 2πr² + 2πrh. Datos útiles: 1 cm³ contiene exactamente 1 mL, y 1000 cm³ = 1 litro. Puedes dejar π en una respuesta exacta (63π cm³) o usar π = 3,14 para un decimal (197,82 cm³). La tecla π está entre las teclas de matemáticas bajo la casilla de respuesta; también puedes escribir pi. Redondea solo al final.",
+   "PIRÁMIDES. Una pirámide tiene una base poligonal y caras triangulares que se juntan en un punto, el vértice (o cúspide). Su volumen es un tercio del prisma con la misma base y la misma altura: V = ⅓ × ÁREA DE LA BASE × ALTURA. ¿Por qué un tercio? Un cubo se puede cortar en tres pirámides idénticas de base cuadrada, cada una con una cara del cubo como base y la arista del cubo como altura. La altura h es la altura PERPENDICULAR, del vértice en línea recta hasta la base, no la altura inclinada a lo largo de una cara (la apotema). Para el área total, suma la base y cada cara triangular. La altura de cada triángulo es la apotema de esa cara, y normalmente se halla con el teorema de Pitágoras (M8.G1): en una pirámide de base cuadrada, la altura, la mitad del lado de la base y la apotema forman un triángulo rectángulo. Ejemplo: lado de la base 6 cm, altura 4 cm → apotema √(4² + 3²) = 5 cm, cada cara ½ × 6 × 5 = 15 cm², área total 36 + 4 × 15 = 96 cm², volumen ⅓ × 36 × 4 = 48 cm³.",
+   "CONOS. Un cono es como una pirámide de base circular, así que V = ⅓πr²h: un tercio del cilindro con la misma base y la misma altura. Importan tres palabras: el radio r de la base, la altura perpendicular h y la generatriz l (la altura inclinada), medida por el lado desde la punta hasta el borde de la base. Forman un triángulo rectángulo, así que l = √(r² + h²). Si cortas la superficie curva de un cono desde la punta hasta la base y la aplanas, obtienes un sector circular; su área es el ÁREA LATERAL = πrl. El área total de un cono macizo suma la base: πr² + πrl. Ejemplo: r = 3 cm, h = 4 cm → l = √(9 + 16) = 5 cm; V = ⅓ × π × 9 × 4 = 12π cm³ (37,68 cm³ con π = 3,14); área lateral 15π cm²; total 24π cm². Un gorro de fiesta o un vaso de papel tiene superficie curva pero no base: lee bien cada pregunta para saber qué superficies cuentan.",
+   "ESFERAS Y SEMIESFERAS. Una esfera es el conjunto de todos los puntos a la misma distancia r de un centro: una pelota. VOLUMEN = 4/3 × π × r³ y ÁREA = 4πr². Una semiesfera es media esfera: su volumen es ⅔πr³; su superficie curva es 2πr², y una semiesfera maciza tiene además un círculo plano πr², así que su área total es 3πr². Arquímedes descubrió que una esfera que cabe exactamente dentro de un cilindro (radio r y altura 2r) tiene dos tercios del volumen del cilindro —4/3πr³ de 2πr³— y también dos tercios de su área total. Fíjate en las potencias: el volumen usa r³, así que duplicar el radio multiplica el volumen por 2³ = 8; el área usa r², así que se multiplica por 2² = 4. Para ir de un volumen al radio, deshaz los pasos: si V = 36π, entonces 4/3 × r³ = 36, r³ = 27 y r = 3 (la raíz cúbica, M8.N2).",
+   "SÓLIDOS COMPUESTOS, CÁLCULO HACIA ATRÁS Y ESCALA. Los objetos reales suelen estar hechos de sólidos simples: un silo es un cilindro con un cono encima, un cucurucho de helado es un cono con una semiesfera. Para el volumen, suma las partes (o resta una parte quitada, como un agujero). Para el área, cuenta solo las superficies EXTERIORES: donde una semiesfera se apoya en un cono, el círculo de unión queda oculto y no cuenta. Para hallar una longitud que falta, pon en la fórmula lo que sabes y resuelve la ecuación (para un cono con V = 12π y r = 3: ⅓ × 9 × h = 12, así que h = 4). En sólidos semejantes con razón k (M8.G2), las longitudes se multiplican por k, las áreas por k² y los volúmenes por k³: una maqueta 2 veces más alta contiene 8 veces más. Comprueba siempre las unidades —cm con cm, y cm³ para el volumen— y pregúntate si la respuesta tiene sentido: un vaso contiene unos 250 mL, no 25 L."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A square-based pyramid has base side 6 cm and perpendicular height 4 cm. Find its volume and its total surface area.",
+    "fr": "Une pyramide à base carrée a un côté de base de 6 cm et une hauteur de 4 cm. Calcule son volume et son aire totale.",
+    "ht": "Yon piramid baz kare gen kote baz 6 cm ak wotè pèpandikilè 4 cm. Jwenn volim li ak sifas total li.",
+    "es": "Una pirámide de base cuadrada tiene 6 cm de lado de la base y 4 cm de altura perpendicular. Halla su volumen y su área total."
+   },
+   "steps": {
+    "en": [
+     "Base area: 6 × 6 = 36 cm².",
+     "Volume: V = ⅓ × 36 × 4 = 48 cm³.",
+     "Slant height of a face: the height (4 cm), half the base side (3 cm) and the slant height make a right triangle, so the slant height is √(4² + 3²) = √25 = 5 cm.",
+     "Each triangular face: ½ × 6 × 5 = 15 cm²; four faces: 60 cm².",
+     "Total surface area: 36 + 60 = 96 cm². Check the units: cm³ for volume, cm² for area."
+    ],
+    "fr": [
+     "Aire de la base : 6 × 6 = 36 cm².",
+     "Volume : V = ⅓ × 36 × 4 = 48 cm³.",
+     "Apothème d'une face : la hauteur (4 cm), la moitié du côté (3 cm) et l'apothème forment un triangle rectangle, donc l'apothème vaut √(4² + 3²) = √25 = 5 cm.",
+     "Chaque face triangulaire : ½ × 6 × 5 = 15 cm² ; quatre faces : 60 cm².",
+     "Aire totale : 36 + 60 = 96 cm². Vérifie les unités : cm³ pour le volume, cm² pour l'aire."
+    ],
+    "ht": [
+     "Sifas baz la: 6 × 6 = 36 cm².",
+     "Volim: V = ⅓ × 36 × 4 = 48 cm³.",
+     "Wotè an pant yon fas: wotè a (4 cm), mwatye kote a (3 cm) ak wotè an pant lan fè yon triyang rektang, kidonk wotè an pant lan se √(4² + 3²) = √25 = 5 cm.",
+     "Chak fas triyangilè: ½ × 6 × 5 = 15 cm²; kat fas: 60 cm².",
+     "Sifas total: 36 + 60 = 96 cm². Verifye inite yo: cm³ pou volim, cm² pou sifas."
+    ],
+    "es": [
+     "Área de la base: 6 × 6 = 36 cm².",
+     "Volumen: V = ⅓ × 36 × 4 = 48 cm³.",
+     "Apotema de una cara: la altura (4 cm), la mitad del lado (3 cm) y la apotema forman un triángulo rectángulo, así que la apotema es √(4² + 3²) = √25 = 5 cm.",
+     "Cada cara triangular: ½ × 6 × 5 = 15 cm²; cuatro caras: 60 cm².",
+     "Área total: 36 + 60 = 96 cm². Comprueba las unidades: cm³ para el volumen, cm² para el área."
+    ]
+   },
+   "answer": {
+    "en": "V = 48 cm³; surface area = 96 cm².",
+    "fr": "V = 48 cm³ ; aire totale = 96 cm².",
+    "ht": "V = 48 cm³; sifas total = 96 cm².",
+    "es": "V = 48 cm³; área total = 96 cm²."
+   }
+  },
+  {
+   "q": {
+    "en": "An ice-cream cone has radius 3 cm and height 10 cm, and it is filled with ice cream that also makes a hemisphere of radius 3 cm on top. Find the total volume of ice cream, exactly and with π = 3.14.",
+    "fr": "Un cornet de glace a un rayon de 3 cm et une hauteur de 10 cm ; il est rempli de glace qui forme aussi une demi-boule de rayon 3 cm au-dessus. Calcule le volume total de glace, exactement puis avec π = 3,14.",
+    "ht": "Yon kòne krèm gen reyon 3 cm ak wotè 10 cm, e li plen krèm ki fè yon demi-esfè reyon 3 cm anlè l tou. Jwenn volim total krèm nan, egzakteman epi ak π = 3,14.",
+    "es": "Un cucurucho tiene 3 cm de radio y 10 cm de altura, y está lleno de helado que además forma una semiesfera de 3 cm de radio encima. Halla el volumen total de helado, de forma exacta y con π = 3,14."
+   },
+   "steps": {
+    "en": [
+     "Split the solid: a cone + a hemisphere with the same radius.",
+     "Cone: ⅓ × π × 3² × 10 = ⅓ × π × 90 = 30π cm³.",
+     "Hemisphere: ⅔ × π × 3³ = ⅔ × π × 27 = 18π cm³.",
+     "Total: 30π + 18π = 48π cm³ exactly. With π = 3.14: 48 × 3.14 = 150.72 cm³, about 151 mL.",
+     "Sense check: a small cup of about 150 mL — reasonable for an ice-cream cone."
+    ],
+    "fr": [
+     "Découpe le solide : un cône + une demi-boule de même rayon.",
+     "Cône : ⅓ × π × 3² × 10 = ⅓ × π × 90 = 30π cm³.",
+     "Demi-boule : ⅔ × π × 3³ = ⅔ × π × 27 = 18π cm³.",
+     "Total : 30π + 18π = 48π cm³ exactement. Avec π = 3,14 : 48 × 3,14 = 150,72 cm³, soit environ 151 mL.",
+     "Vérification : un petit gobelet d'environ 150 mL — raisonnable pour un cornet."
+    ],
+    "ht": [
+     "Separe solid la: yon kòn + yon demi-esfè ki gen menm reyon.",
+     "Kòn: ⅓ × π × 3² × 10 = ⅓ × π × 90 = 30π cm³.",
+     "Demi-esfè: ⅔ × π × 3³ = ⅔ × π × 27 = 18π cm³.",
+     "Total: 30π + 18π = 48π cm³ egzakteman. Ak π = 3,14: 48 × 3,14 = 150,72 cm³, anviwon 151 mL.",
+     "Verifikasyon: yon ti gode anviwon 150 mL — sa rezonab pou yon kòne krèm."
+    ],
+    "es": [
+     "Divide el sólido: un cono + una semiesfera con el mismo radio.",
+     "Cono: ⅓ × π × 3² × 10 = ⅓ × π × 90 = 30π cm³.",
+     "Semiesfera: ⅔ × π × 3³ = ⅔ × π × 27 = 18π cm³.",
+     "Total: 30π + 18π = 48π cm³ exactamente. Con π = 3,14: 48 × 3,14 = 150,72 cm³, unos 151 mL.",
+     "Comprobación: un vasito de unos 150 mL, razonable para un cucurucho."
+    ]
+   },
+   "answer": {
+    "en": "48π cm³ ≈ 150.72 cm³.",
+    "fr": "48π cm³ ≈ 150,72 cm³.",
+    "ht": "48π cm³ ≈ 150,72 cm³.",
+    "es": "48π cm³ ≈ 150,72 cm³."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Prisms and cylinders: volume and surface area",
+    "fr": "Prismes et cylindres : volume et aire",
+    "ht": "Pris ak silenn: volim ak sifas",
+    "es": "Prismas y cilindros: volumen y área"
+   },
+   "world": {
+    "en": "The Rhind Mathematical Papyrus, copied by the Egyptian scribe Ahmes around 1550 BCE, asks for the volume of a round granary 9 cubits across and 10 cubits high. Its method squares eight ninths of the diameter to get the area of the circle — (8/9 × 9)² = 64 — and multiplies by the height: 640 cubic cubits. That method is the same as using π ≈ 3.16, very close to the real value, more than 3,500 years ago. Granaries, water tanks and drums are still cylinders today.",
+    "fr": "Le papyrus Rhind, copié par le scribe égyptien Ahmès vers 1550 av. J.-C., demande le volume d'un grenier rond de 9 coudées de diamètre et 10 coudées de haut. Sa méthode élève au carré les huit neuvièmes du diamètre pour obtenir l'aire du disque — (8/9 × 9)² = 64 — puis multiplie par la hauteur : 640 coudées cubes. Cette méthode revient à prendre π ≈ 3,16, très proche de la vraie valeur, il y a plus de 3 500 ans. Greniers, réservoirs d'eau et fûts sont encore des cylindres aujourd'hui.",
+    "ht": "Papiris Rhind lan, yon grefye ejipsyen ki rele Ahmès te kopye vè ane 1550 anvan Jezikri, mande volim yon grenye won ki gen 9 koude dyamèt ak 10 koude wotè. Metòd li a pran wit nevyèm dyamèt la, li mete l o kare pou jwenn sifas sèk la — (8/9 × 9)² = 64 — epi li miltipliye pa wotè a: 640 koude kib. Metòd sa a menm jan ak pran π ≈ 3,16, trè pre vrè valè a, sa gen plis pase 3 500 ane. Grenye, rezèvwa dlo ak doum yo toujou silenn jodi a.",
+    "es": "El papiro Rhind, copiado por el escriba egipcio Ahmes hacia 1550 a. C., pide el volumen de un granero redondo de 9 codos de diámetro y 10 codos de alto. Su método eleva al cuadrado ocho novenos del diámetro para obtener el área del círculo —(8/9 × 9)² = 64— y lo multiplica por la altura: 640 codos cúbicos. Ese método equivale a usar π ≈ 3,16, muy cerca del valor real, hace más de 3500 años. Graneros, tanques de agua y bidones siguen siendo cilindros hoy."
+   }
+  },
+  {
+   "focus": {
+    "en": "Pyramids: one third of a prism",
+    "fr": "Pyramides : le tiers d'un prisme",
+    "ht": "Piramid: yon tyè yon pris",
+    "es": "Pirámides: un tercio de un prisma"
+   },
+   "world": {
+    "en": "The Great Pyramid of Giza was built around 2560 BCE for the pharaoh Khufu. Its square base is about 230 m on each side and it was originally about 146–147 m tall, so its volume was roughly ⅓ × 230² × 147 ≈ 2.6 million m³ of stone. Egyptian scribes knew how to calculate such volumes: problem 14 of the Moscow Mathematical Papyrus (about 1850 BCE) correctly finds the volume of a truncated pyramid — a pyramid with its top cut off — one of the oldest volume formulas we know.",
+    "fr": "La grande pyramide de Gizeh fut construite vers 2560 av. J.-C. pour le pharaon Khéops. Sa base carrée mesure environ 230 m de côté et elle mesurait à l'origine environ 146–147 m de haut ; son volume était donc d'environ ⅓ × 230² × 147 ≈ 2,6 millions de m³ de pierre. Les scribes égyptiens savaient calculer de tels volumes : le problème 14 du papyrus mathématique de Moscou (vers 1850 av. J.-C.) trouve correctement le volume d'un tronc de pyramide — une pyramide dont on a coupé le haut —, l'une des plus anciennes formules de volume connues.",
+    "ht": "Gwo piramid Giza a te bati vè ane 2560 anvan Jezikri pou farawon Keyòps (Khufu). Baz kare li mezire anviwon 230 m chak kote e okòmansman li te gen anviwon 146–147 m wotè; kidonk volim li te anviwon ⅓ × 230² × 147 ≈ 2,6 milyon m³ wòch. Grefye ejipsyen yo te konn kalkile volim konsa: pwoblèm 14 nan papiris matematik Moskou a (vè 1850 anvan Jezikri) jwenn bon volim yon piramid yo koupe tèt li — youn nan pi ansyen fòmil volim nou konnen.",
+    "es": "La Gran Pirámide de Guiza se construyó hacia 2560 a. C. para el faraón Keops (Jufu). Su base cuadrada mide unos 230 m de lado y originalmente tenía unos 146–147 m de altura, así que su volumen era aproximadamente ⅓ × 230² × 147 ≈ 2,6 millones de m³ de piedra. Los escribas egipcios sabían calcular esos volúmenes: el problema 14 del papiro matemático de Moscú (hacia 1850 a. C.) halla correctamente el volumen de un tronco de pirámide —una pirámide con la punta cortada—, una de las fórmulas de volumen más antiguas que conocemos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Cones: slant height, volume and curved surface",
+    "fr": "Cônes : génératrice, volume et aire latérale",
+    "ht": "Kòn: wotè an pant, volim ak sifas koube",
+    "es": "Conos: generatriz, volumen y área lateral"
+   },
+   "world": {
+    "en": "Who first knew that a cone is one third of a cylinder? Archimedes, writing in the 200s BCE in a work known as The Method, says that the Greek thinker Democritus first stated it, and that Eudoxus of Cnidus later proved it. Today cones are everywhere: traffic cones, funnels, paper cups, the roofs of round houses and the shape of many volcanoes, which grow as lava and ash pile up around a vent.",
+    "fr": "Qui a su le premier qu'un cône est le tiers d'un cylindre ? Archimède, écrivant au IIIe siècle av. J.-C. dans un ouvrage appelé La Méthode, dit que le penseur grec Démocrite l'énonça le premier, et qu'Eudoxe de Cnide le démontra ensuite. Aujourd'hui, les cônes sont partout : cônes de signalisation, entonnoirs, gobelets en papier, toits des cases rondes et forme de beaucoup de volcans, qui grandissent à mesure que la lave et les cendres s'entassent autour d'une cheminée.",
+    "ht": "Ki moun ki te konnen an premye yon kòn se yon tyè yon silenn? Achimèd, ki t ap ekri nan ane 200 yo anvan Jezikri nan yon liv yo rele Metòd la, di se pansè grèk Demokrit ki te di l an premye, e se Edòks Knid ki te demontre l apre. Jodi a kòn toupatou: kòn sikilasyon, antonwa, gode papye, do kay won ak fòm anpil vòlkan, ki grandi pandan lav ak sann ap anpile otou yon twou.",
+    "es": "¿Quién supo primero que un cono es un tercio de un cilindro? Arquímedes, escribiendo en el siglo III a. C. en una obra conocida como El Método, dice que el pensador griego Demócrito lo enunció primero y que Eudoxo de Cnido lo demostró después. Hoy los conos están en todas partes: conos de tráfico, embudos, vasos de papel, techos de casas redondas y la forma de muchos volcanes, que crecen a medida que la lava y la ceniza se amontonan alrededor de una boca."
+   }
+  },
+  {
+   "focus": {
+    "en": "Spheres and hemispheres",
+    "fr": "Boules et demi-boules",
+    "ht": "Esfè ak demi-esfè",
+    "es": "Esferas y semiesferas"
+   },
+   "world": {
+    "en": "In On the Sphere and Cylinder (around 225 BCE) Archimedes proved that a sphere has two thirds of the volume and two thirds of the surface area of the cylinder that just fits around it. He was so proud of this that he asked for a sphere inside a cylinder to be carved on his tomb. In 75 BCE the Roman writer Cicero, working in Sicily, found the forgotten tomb near Syracuse overgrown with bushes — and recognised it by that carving.",
+    "fr": "Dans De la sphère et du cylindre (vers 225 av. J.-C.), Archimède démontra qu'une boule a les deux tiers du volume et les deux tiers de l'aire du cylindre qui l'entoure exactement. Il en était si fier qu'il demanda qu'une sphère dans un cylindre soit gravée sur sa tombe. En 75 av. J.-C., l'écrivain romain Cicéron, alors en Sicile, retrouva près de Syracuse la tombe oubliée, envahie de buissons — et la reconnut grâce à ce dessin gravé.",
+    "ht": "Nan Sou esfè ak silenn (vè 225 anvan Jezikri), Achimèd te demontre yon esfè gen de tyè volim ak de tyè sifas silenn ki antoure l egzakteman an. Li te tèlman fyè de sa, li te mande pou yo grave yon esfè anndan yon silenn sou tonm li. An 75 anvan Jezikri, ekriven women Siseron, ki t ap travay Sisil, te jwenn tonm yo te bliye a toupre Sirakiz, tout raje te kouvri l — e li te rekonèt li gras a fòm ki te grave a.",
+    "es": "En Sobre la esfera y el cilindro (hacia 225 a. C.), Arquímedes demostró que una esfera tiene dos tercios del volumen y dos tercios del área del cilindro que la rodea justo. Estaba tan orgulloso que pidió que tallaran una esfera dentro de un cilindro en su tumba. En el año 75 a. C., el escritor romano Cicerón, que trabajaba en Sicilia, encontró cerca de Siracusa la tumba olvidada, cubierta de matorrales, y la reconoció por esa figura tallada."
+   }
+  },
+  {
+   "focus": {
+    "en": "Composite solids, working backwards and scale",
+    "fr": "Solides composés, calcul à rebours et échelle",
+    "ht": "Solid konpoze, kalkile annavan ak echèl",
+    "es": "Sólidos compuestos, cálculo hacia atrás y escala"
+   },
+   "world": {
+    "en": "In 1613, at his wedding, the astronomer Johannes Kepler watched a wine merchant measure the volume of barrels by pushing a rod in through the bung hole and reading one number. Kepler doubted the method and worked out the volumes of barrels and many other solids of revolution himself; he published the results in 1615 as New Solid Geometry of Wine Barrels. Measuring the volume of curved containers fairly — for taxes, trade or medicine — has always mattered.",
+    "fr": "En 1613, à son mariage, l'astronome Johannes Kepler vit un marchand de vin mesurer le volume des tonneaux en enfonçant une jauge par la bonde et en lisant un seul nombre. Kepler douta de la méthode et calcula lui-même le volume des tonneaux et de nombreux autres solides de révolution ; il publia ses résultats en 1615 sous le titre Nouvelle stéréométrie des tonneaux de vin. Mesurer avec justice le volume de récipients courbes — pour les taxes, le commerce ou la médecine — a toujours compté.",
+    "ht": "An 1613, nan maryaj li, astwonòm Johannes Kepler te wè yon machann diven ki t ap mezire volim barik yo lè l foure yon baton nan twou bouchon an epi l li yon sèl nonb. Kepler pa t kwè nan metòd la e li te kalkile volim barik yo ak anpil lòt solid ki fèt pa wotasyon li menm; li te pibliye rezilta yo an 1615 nan Nouvo jewometri solid pou barik diven. Mezire volim veso ki koube yo ak jistis — pou taks, komès oswa medikaman — toujou enpòtan.",
+    "es": "En 1613, en su boda, el astrónomo Johannes Kepler vio a un comerciante de vino medir el volumen de los barriles metiendo una vara por el agujero del tapón y leyendo un solo número. Kepler dudó del método y calculó él mismo el volumen de barriles y de muchos otros sólidos de revolución; publicó los resultados en 1615 como Nueva estereometría de los barriles de vino. Medir con justicia el volumen de recipientes curvos —para impuestos, comercio o medicina— siempre ha importado."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "A cylinder has radius 5 cm and height 10 cm. Find its volume in cm³. Use π = 3.14.",
+    "fr": "Un cylindre a un rayon de 5 cm et une hauteur de 10 cm. Calcule son volume en cm³. Prends π = 3,14.",
+    "ht": "Yon silenn gen reyon 5 cm ak wotè 10 cm. Jwenn volim li an cm³. Pran π = 3,14.",
+    "es": "Un cilindro tiene 5 cm de radio y 10 cm de altura. Halla su volumen en cm³. Usa π = 3,14."
+   },
+   "a": "785",
+   "calc": "3.14*5^2*10",
+   "why": {
+    "en": "V = πr²h = 3.14 × 25 × 10 = 785 cm³ — it would hold 785 mL.",
+    "fr": "V = πr²h = 3,14 × 25 × 10 = 785 cm³ — il contiendrait 785 mL.",
+    "ht": "V = πr²h = 3,14 × 25 × 10 = 785 cm³ — li ta kenbe 785 mL.",
+    "es": "V = πr²h = 3,14 × 25 × 10 = 785 cm³: cabrían 785 mL."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A cylinder has radius 3 cm and height 7 cm. Find its volume in cm³. Give the exact answer in terms of π (for example 36π — the π key is among the math keys).",
+    "fr": "Un cylindre a un rayon de 3 cm et une hauteur de 7 cm. Calcule son volume en cm³. Donne la réponse exacte en fonction de π (par exemple 36π — la touche π est parmi les touches de maths).",
+    "ht": "Yon silenn gen reyon 3 cm ak wotè 7 cm. Jwenn volim li an cm³. Bay repons egzak la an fonksyon π (pa egzanp 36π — touch π a nan mitan touch matematik yo).",
+    "es": "Un cilindro tiene 3 cm de radio y 7 cm de altura. Halla su volumen en cm³. Da la respuesta exacta en función de π (por ejemplo 36π; la tecla π está entre las teclas de matemáticas)."
+   },
+   "a": "63π",
+   "calc": "63*pi",
+   "why": {
+    "en": "V = π × 3² × 7 = π × 9 × 7 = 63π cm³ (about 197.8 cm³).",
+    "fr": "V = π × 3² × 7 = π × 9 × 7 = 63π cm³ (environ 197,8 cm³).",
+    "ht": "V = π × 3² × 7 = π × 9 × 7 = 63π cm³ (anviwon 197,8 cm³).",
+    "es": "V = π × 3² × 7 = π × 9 × 7 = 63π cm³ (unos 197,8 cm³)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A closed cylinder has radius 2 cm and height 5 cm. Find its total surface area in cm². Give the exact answer in terms of π (for example 36π — the π key is among the math keys).",
+    "fr": "Un cylindre fermé a un rayon de 2 cm et une hauteur de 5 cm. Calcule son aire totale en cm². Donne la réponse exacte en fonction de π (par exemple 36π — la touche π est parmi les touches de maths).",
+    "ht": "Yon silenn fèmen gen reyon 2 cm ak wotè 5 cm. Jwenn sifas total li an cm². Bay repons egzak la an fonksyon π (pa egzanp 36π — touch π a nan mitan touch matematik yo).",
+    "es": "Un cilindro cerrado tiene 2 cm de radio y 5 cm de altura. Halla su área total en cm². Da la respuesta exacta en función de π (por ejemplo 36π; la tecla π está entre las teclas de matemáticas)."
+   },
+   "a": "28π",
+   "calc": "2*pi*2^2+2*pi*2*5",
+   "why": {
+    "en": "Two circles: 2 × π × 2² = 8π. Curved surface: 2πrh = 2 × π × 2 × 5 = 20π. Total: 8π + 20π = 28π cm².",
+    "fr": "Deux disques : 2 × π × 2² = 8π. Surface courbe : 2πrh = 2 × π × 2 × 5 = 20π. Total : 8π + 20π = 28π cm².",
+    "ht": "De sèk: 2 × π × 2² = 8π. Sifas koube: 2πrh = 2 × π × 2 × 5 = 20π. Total: 8π + 20π = 28π cm².",
+    "es": "Dos círculos: 2 × π × 2² = 8π. Superficie curva: 2πrh = 2 × π × 2 × 5 = 20π. Total: 8π + 20π = 28π cm²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A square-based pyramid has base side 6 cm and perpendicular height 10 cm. Find its volume in cm³.",
+    "fr": "Une pyramide à base carrée a un côté de base de 6 cm et une hauteur de 10 cm. Calcule son volume en cm³.",
+    "ht": "Yon piramid baz kare gen kote baz 6 cm ak wotè pèpandikilè 10 cm. Jwenn volim li an cm³.",
+    "es": "Una pirámide de base cuadrada tiene 6 cm de lado de la base y 10 cm de altura perpendicular. Halla su volumen en cm³."
+   },
+   "a": "120",
+   "calc": "6^2*10/3",
+   "why": {
+    "en": "V = ⅓ × base area × height = ⅓ × 36 × 10 = 120 cm³ — one third of the 360 cm³ prism with the same base and height.",
+    "fr": "V = ⅓ × aire de base × hauteur = ⅓ × 36 × 10 = 120 cm³ — le tiers du prisme de 360 cm³ de même base et même hauteur.",
+    "ht": "V = ⅓ × sifas baz × wotè = ⅓ × 36 × 10 = 120 cm³ — yon tyè pris 360 cm³ ki gen menm baz ak menm wotè a.",
+    "es": "V = ⅓ × área de la base × altura = ⅓ × 36 × 10 = 120 cm³: un tercio del prisma de 360 cm³ con la misma base y altura."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A pyramid has a rectangular base 8 cm by 5 cm and a perpendicular height of 6 cm. Find its volume in cm³.",
+    "fr": "Une pyramide a une base rectangulaire de 8 cm sur 5 cm et une hauteur de 6 cm. Calcule son volume en cm³.",
+    "ht": "Yon piramid gen yon baz rektang 8 cm sou 5 cm ak yon wotè pèpandikilè 6 cm. Jwenn volim li an cm³.",
+    "es": "Una pirámide tiene una base rectangular de 8 cm por 5 cm y una altura perpendicular de 6 cm. Halla su volumen en cm³."
+   },
+   "a": "80",
+   "calc": "8*5*6/3",
+   "why": {
+    "en": "Base area 8 × 5 = 40 cm²; V = ⅓ × 40 × 6 = 80 cm³.",
+    "fr": "Aire de la base 8 × 5 = 40 cm² ; V = ⅓ × 40 × 6 = 80 cm³.",
+    "ht": "Sifas baz 8 × 5 = 40 cm²; V = ⅓ × 40 × 6 = 80 cm³.",
+    "es": "Área de la base 8 × 5 = 40 cm²; V = ⅓ × 40 × 6 = 80 cm³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A square-based pyramid has base side 10 cm and perpendicular height 12 cm. Find the slant height of one triangular face (from the apex to the middle of a base edge), in cm.",
+    "fr": "Une pyramide à base carrée a un côté de base de 10 cm et une hauteur de 12 cm. Calcule l'apothème d'une face (du sommet au milieu d'une arête de la base), en cm.",
+    "ht": "Yon piramid baz kare gen kote baz 10 cm ak wotè pèpandikilè 12 cm. Jwenn wotè an pant yon fas triyangilè (depi somè a rive nan mitan yon kote baz la), an cm.",
+    "es": "Una pirámide de base cuadrada tiene 10 cm de lado de la base y 12 cm de altura perpendicular. Halla la apotema de una cara triangular (del vértice al punto medio de una arista de la base), en cm."
+   },
+   "a": "13",
+   "calc": "sqrt(12^2+5^2)",
+   "why": {
+    "en": "The height 12, half the base side 5 and the slant height form a right triangle: √(12² + 5²) = √169 = 13 cm.",
+    "fr": "La hauteur 12, la moitié du côté 5 et l'apothème forment un triangle rectangle : √(12² + 5²) = √169 = 13 cm.",
+    "ht": "Wotè 12 la, mwatye kote 5 la ak wotè an pant lan fè yon triyang rektang: √(12² + 5²) = √169 = 13 cm.",
+    "es": "La altura 12, la mitad del lado 5 y la apotema forman un triángulo rectángulo: √(12² + 5²) = √169 = 13 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same pyramid (base side 10 cm, slant height of each face 13 cm): find its total surface area in cm².",
+    "fr": "La même pyramide (côté de base 10 cm, apothème de chaque face 13 cm) : calcule son aire totale en cm².",
+    "ht": "Menm piramid la (kote baz 10 cm, wotè an pant chak fas 13 cm): jwenn sifas total li an cm².",
+    "es": "La misma pirámide (lado de la base 10 cm, apotema de cada cara 13 cm): halla su área total en cm²."
+   },
+   "a": "360",
+   "calc": "10^2+4*10*13/2",
+   "why": {
+    "en": "Base: 10 × 10 = 100. Each face: ½ × 10 × 13 = 65; four faces: 260. Total: 100 + 260 = 360 cm².",
+    "fr": "Base : 10 × 10 = 100. Chaque face : ½ × 10 × 13 = 65 ; quatre faces : 260. Total : 100 + 260 = 360 cm².",
+    "ht": "Baz: 10 × 10 = 100. Chak fas: ½ × 10 × 13 = 65; kat fas: 260. Total: 100 + 260 = 360 cm².",
+    "es": "Base: 10 × 10 = 100. Cada cara: ½ × 10 × 13 = 65; cuatro caras: 260. Total: 100 + 260 = 360 cm²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A cone has radius 6 cm and perpendicular height 8 cm. Find its slant height in cm.",
+    "fr": "Un cône a un rayon de 6 cm et une hauteur de 8 cm. Calcule sa génératrice en cm.",
+    "ht": "Yon kòn gen reyon 6 cm ak wotè pèpandikilè 8 cm. Jwenn wotè an pant li an cm.",
+    "es": "Un cono tiene 6 cm de radio y 8 cm de altura perpendicular. Halla su generatriz en cm."
+   },
+   "a": "10",
+   "calc": "sqrt(6^2+8^2)",
+   "why": {
+    "en": "l = √(r² + h²) = √(36 + 64) = √100 = 10 cm (a 6-8-10 right triangle).",
+    "fr": "l = √(r² + h²) = √(36 + 64) = √100 = 10 cm (un triangle rectangle 6-8-10).",
+    "ht": "l = √(r² + h²) = √(36 + 64) = √100 = 10 cm (yon triyang rektang 6-8-10).",
+    "es": "l = √(r² + h²) = √(36 + 64) = √100 = 10 cm (un triángulo rectángulo 6-8-10)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A cone has radius 3 cm and height 10 cm. Find its volume in cm³. Use π = 3.14.",
+    "fr": "Un cône a un rayon de 3 cm et une hauteur de 10 cm. Calcule son volume en cm³. Prends π = 3,14.",
+    "ht": "Yon kòn gen reyon 3 cm ak wotè 10 cm. Jwenn volim li an cm³. Pran π = 3,14.",
+    "es": "Un cono tiene 3 cm de radio y 10 cm de altura. Halla su volumen en cm³. Usa π = 3,14."
+   },
+   "a": "94.2",
+   "calc": "3.14*3^2*10/3",
+   "why": {
+    "en": "V = ⅓πr²h = ⅓ × 3.14 × 9 × 10 = 94.2 cm³ — one third of the 282.6 cm³ cylinder with the same base and height.",
+    "fr": "V = ⅓πr²h = ⅓ × 3,14 × 9 × 10 = 94,2 cm³ — le tiers du cylindre de 282,6 cm³ de même base et même hauteur.",
+    "ht": "V = ⅓πr²h = ⅓ × 3,14 × 9 × 10 = 94,2 cm³ — yon tyè silenn 282,6 cm³ ki gen menm baz ak menm wotè a.",
+    "es": "V = ⅓πr²h = ⅓ × 3,14 × 9 × 10 = 94,2 cm³: un tercio del cilindro de 282,6 cm³ con la misma base y altura."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A solid cone has radius 6 cm, height 8 cm and slant height 10 cm. Find its total surface area (base and curved surface) in cm². Give the exact answer in terms of π (for example 36π — the π key is among the math keys).",
+    "fr": "Un cône plein a un rayon de 6 cm, une hauteur de 8 cm et une génératrice de 10 cm. Calcule son aire totale (base et surface latérale) en cm². Donne la réponse exacte en fonction de π (par exemple 36π — la touche π est parmi les touches de maths).",
+    "ht": "Yon kòn plen gen reyon 6 cm, wotè 8 cm ak wotè an pant 10 cm. Jwenn sifas total li (baz ak sifas koube) an cm². Bay repons egzak la an fonksyon π (pa egzanp 36π — touch π a nan mitan touch matematik yo).",
+    "es": "Un cono macizo tiene 6 cm de radio, 8 cm de altura y 10 cm de generatriz. Halla su área total (base y superficie lateral) en cm². Da la respuesta exacta en función de π (por ejemplo 36π; la tecla π está entre las teclas de matemáticas)."
+   },
+   "a": "96π",
+   "calc": "pi*6^2+pi*6*10",
+   "why": {
+    "en": "Base: π × 6² = 36π. Curved surface: πrl = π × 6 × 10 = 60π. Total: 96π cm². The height 8 is not needed here.",
+    "fr": "Base : π × 6² = 36π. Surface latérale : πrl = π × 6 × 10 = 60π. Total : 96π cm². La hauteur 8 ne sert pas ici.",
+    "ht": "Baz: π × 6² = 36π. Sifas koube: πrl = π × 6 × 10 = 60π. Total: 96π cm². Ou pa bezwen wotè 8 la la a.",
+    "es": "Base: π × 6² = 36π. Superficie lateral: πrl = π × 6 × 10 = 60π. Total: 96π cm². Aquí no hace falta la altura 8."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A sphere has radius 6 cm. Find its volume in cm³. Give the exact answer in terms of π (for example 36π — the π key is among the math keys).",
+    "fr": "Une boule a un rayon de 6 cm. Calcule son volume en cm³. Donne la réponse exacte en fonction de π (par exemple 36π — la touche π est parmi les touches de maths).",
+    "ht": "Yon esfè gen reyon 6 cm. Jwenn volim li an cm³. Bay repons egzak la an fonksyon π (pa egzanp 36π — touch π a nan mitan touch matematik yo).",
+    "es": "Una esfera tiene 6 cm de radio. Halla su volumen en cm³. Da la respuesta exacta en función de π (por ejemplo 36π; la tecla π está entre las teclas de matemáticas)."
+   },
+   "a": "288π",
+   "calc": "4/3*pi*6^3",
+   "why": {
+    "en": "V = 4/3 × π × 6³ = 4/3 × π × 216 = 288π cm³.",
+    "fr": "V = 4/3 × π × 6³ = 4/3 × π × 216 = 288π cm³.",
+    "ht": "V = 4/3 × π × 6³ = 4/3 × π × 216 = 288π cm³.",
+    "es": "V = 4/3 × π × 6³ = 4/3 × π × 216 = 288π cm³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A ball has radius 10 cm. Find its surface area in cm². Use π = 3.14.",
+    "fr": "Un ballon a un rayon de 10 cm. Calcule son aire en cm². Prends π = 3,14.",
+    "ht": "Yon boul gen reyon 10 cm. Jwenn sifas li an cm². Pran π = 3,14.",
+    "es": "Un balón tiene 10 cm de radio. Halla su área en cm². Usa π = 3,14."
+   },
+   "a": "1256",
+   "calc": "4*3.14*10^2",
+   "why": {
+    "en": "Surface area = 4πr² = 4 × 3.14 × 100 = 1,256 cm².",
+    "fr": "Aire = 4πr² = 4 × 3,14 × 100 = 1 256 cm².",
+    "ht": "Sifas = 4πr² = 4 × 3,14 × 100 = 1 256 cm².",
+    "es": "Área = 4πr² = 4 × 3,14 × 100 = 1256 cm²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A solid hemisphere has radius 3 cm. Find its volume in cm³. Give the exact answer in terms of π (for example 36π — the π key is among the math keys).",
+    "fr": "Une demi-boule pleine a un rayon de 3 cm. Calcule son volume en cm³. Donne la réponse exacte en fonction de π (par exemple 36π — la touche π est parmi les touches de maths).",
+    "ht": "Yon demi-esfè plen gen reyon 3 cm. Jwenn volim li an cm³. Bay repons egzak la an fonksyon π (pa egzanp 36π — touch π a nan mitan touch matematik yo).",
+    "es": "Una semiesfera maciza tiene 3 cm de radio. Halla su volumen en cm³. Da la respuesta exacta en función de π (por ejemplo 36π; la tecla π está entre las teclas de matemáticas)."
+   },
+   "a": "18π",
+   "calc": "2/3*pi*3^3",
+   "why": {
+    "en": "Half of 4/3πr³ is ⅔πr³ = ⅔ × π × 27 = 18π cm³.",
+    "fr": "La moitié de 4/3πr³ est ⅔πr³ = ⅔ × π × 27 = 18π cm³.",
+    "ht": "Mwatye 4/3πr³ se ⅔πr³ = ⅔ × π × 27 = 18π cm³.",
+    "es": "La mitad de 4/3πr³ es ⅔πr³ = ⅔ × π × 27 = 18π cm³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A sphere has volume 36π cm³. Find its radius in cm.",
+    "fr": "Une boule a un volume de 36π cm³. Calcule son rayon en cm.",
+    "ht": "Yon esfè gen volim 36π cm³. Jwenn reyon li an cm.",
+    "es": "Una esfera tiene un volumen de 36π cm³. Halla su radio en cm."
+   },
+   "a": "3",
+   "calc": "(36*3/4)^(1/3)",
+   "why": {
+    "en": "4/3 × π × r³ = 36π → 4/3 × r³ = 36 → r³ = 36 × 3 ÷ 4 = 27 → r = ∛27 = 3 cm.",
+    "fr": "4/3 × π × r³ = 36π → 4/3 × r³ = 36 → r³ = 36 × 3 ÷ 4 = 27 → r = ∛27 = 3 cm.",
+    "ht": "4/3 × π × r³ = 36π → 4/3 × r³ = 36 → r³ = 36 × 3 ÷ 4 = 27 → r = ∛27 = 3 cm.",
+    "es": "4/3 × π × r³ = 36π → 4/3 × r³ = 36 → r³ = 36 × 3 ÷ 4 = 27 → r = ∛27 = 3 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A cone has volume 12π cm³ and radius 3 cm. Find its height in cm.",
+    "fr": "Un cône a un volume de 12π cm³ et un rayon de 3 cm. Calcule sa hauteur en cm.",
+    "ht": "Yon kòn gen volim 12π cm³ ak reyon 3 cm. Jwenn wotè li an cm.",
+    "es": "Un cono tiene un volumen de 12π cm³ y 3 cm de radio. Halla su altura en cm."
+   },
+   "a": "4",
+   "calc": "3*12/3^2",
+   "why": {
+    "en": "⅓ × π × 3² × h = 12π → 3h = 12 → h = 4 cm. Check: ⅓ × π × 9 × 4 = 12π ✓.",
+    "fr": "⅓ × π × 3² × h = 12π → 3h = 12 → h = 4 cm. Vérification : ⅓ × π × 9 × 4 = 12π ✓.",
+    "ht": "⅓ × π × 3² × h = 12π → 3h = 12 → h = 4 cm. Verifikasyon: ⅓ × π × 9 × 4 = 12π ✓.",
+    "es": "⅓ × π × 3² × h = 12π → 3h = 12 → h = 4 cm. Comprobación: ⅓ × π × 9 × 4 = 12π ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two cones are similar. The larger one is 2 times as tall. The smaller one holds 50 cm³. How many cm³ does the larger one hold?",
+    "fr": "Deux cônes sont semblables. Le grand est 2 fois plus haut. Le petit contient 50 cm³. Combien de cm³ contient le grand ?",
+    "ht": "De kòn sanble. Gwo a 2 fwa pi wo. Ti a kenbe 50 cm³. Konbyen cm³ gwo a kenbe?",
+    "es": "Dos conos son semejantes. El grande es 2 veces más alto. El pequeño contiene 50 cm³. ¿Cuántos cm³ contiene el grande?"
+   },
+   "a": "400",
+   "calc": "50*2^3",
+   "why": {
+    "en": "Volumes scale by k³ = 2³ = 8: 50 × 8 = 400 cm³ — not 100, because all three dimensions double.",
+    "fr": "Les volumes sont multipliés par k³ = 2³ = 8 : 50 × 8 = 400 cm³ — pas 100, car les trois dimensions doublent.",
+    "ht": "Volim yo miltipliye pa k³ = 2³ = 8: 50 × 8 = 400 cm³ — pa 100, paske twa dimansyon yo double.",
+    "es": "Los volúmenes se multiplican por k³ = 2³ = 8: 50 × 8 = 400 cm³, no 100, porque las tres dimensiones se duplican."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box-shaped water tank is 50 cm long, 40 cm wide and 30 cm high. How many litres does it hold when full? (1,000 cm³ = 1 L)",
+    "fr": "Un réservoir d'eau en forme de pavé mesure 50 cm de long, 40 cm de large et 30 cm de haut. Combien de litres contient-il plein ? (1 000 cm³ = 1 L)",
+    "ht": "Yon rezèvwa dlo ki gen fòm bwat mezire 50 cm longè, 40 cm lajè ak 30 cm wotè. Konbyen lit li kenbe lè l plen? (1 000 cm³ = 1 L)",
+    "es": "Un depósito de agua con forma de caja mide 50 cm de largo, 40 cm de ancho y 30 cm de alto. ¿Cuántos litros contiene lleno? (1000 cm³ = 1 L)"
+   },
+   "a": "60",
+   "calc": "50*40*30/1000",
+   "why": {
+    "en": "V = 50 × 40 × 30 = 60,000 cm³ = 60,000 ÷ 1,000 = 60 L.",
+    "fr": "V = 50 × 40 × 30 = 60 000 cm³ = 60 000 ÷ 1 000 = 60 L.",
+    "ht": "V = 50 × 40 × 30 = 60 000 cm³ = 60 000 ÷ 1 000 = 60 L.",
+    "es": "V = 50 × 40 × 30 = 60 000 cm³ = 60 000 ÷ 1000 = 60 L."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A cone of radius 3 cm and height 8 cm is filled with ice cream, with a hemisphere of radius 3 cm on top. Find the total volume of ice cream in cm³. Give the exact answer in terms of π (for example 36π — the π key is among the math keys).",
+    "fr": "Un cône de rayon 3 cm et de hauteur 8 cm est rempli de glace, avec une demi-boule de rayon 3 cm au-dessus. Calcule le volume total de glace en cm³. Donne la réponse exacte en fonction de π (par exemple 36π — la touche π est parmi les touches de maths).",
+    "ht": "Yon kòn reyon 3 cm ak wotè 8 cm plen krèm, ak yon demi-esfè reyon 3 cm anlè l. Jwenn volim total krèm nan an cm³. Bay repons egzak la an fonksyon π (pa egzanp 36π — touch π a nan mitan touch matematik yo).",
+    "es": "Un cono de 3 cm de radio y 8 cm de altura está lleno de helado, con una semiesfera de 3 cm de radio encima. Halla el volumen total de helado en cm³. Da la respuesta exacta en función de π (por ejemplo 36π; la tecla π está entre las teclas de matemáticas)."
+   },
+   "a": "42π",
+   "calc": "1/3*pi*3^2*8+2/3*pi*3^3",
+   "why": {
+    "en": "Cone: ⅓ × π × 9 × 8 = 24π. Hemisphere: ⅔ × π × 27 = 18π. Total: 42π cm³.",
+    "fr": "Cône : ⅓ × π × 9 × 8 = 24π. Demi-boule : ⅔ × π × 27 = 18π. Total : 42π cm³.",
+    "ht": "Kòn: ⅓ × π × 9 × 8 = 24π. Demi-esfè: ⅔ × π × 27 = 18π. Total: 42π cm³.",
+    "es": "Cono: ⅓ × π × 9 × 8 = 24π. Semiesfera: ⅔ × π × 27 = 18π. Total: 42π cm³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Model the Great Pyramid as a square pyramid with base side 230 m and height 147 m. Find its volume in m³.",
+    "fr": "Modélise la grande pyramide par une pyramide à base carrée de côté 230 m et de hauteur 147 m. Calcule son volume en m³.",
+    "ht": "Konsidere Gwo piramid la tankou yon piramid baz kare ki gen kote 230 m ak wotè 147 m. Jwenn volim li an m³.",
+    "es": "Modela la Gran Pirámide como una pirámide de base cuadrada de 230 m de lado y 147 m de altura. Halla su volumen en m³."
+   },
+   "a": "2592100",
+   "calc": "230^2*147/3",
+   "why": {
+    "en": "V = ⅓ × 230² × 147 = ⅓ × 52,900 × 147 = 2,592,100 m³ — about 2.6 million cubic metres of stone.",
+    "fr": "V = ⅓ × 230² × 147 = ⅓ × 52 900 × 147 = 2 592 100 m³ — environ 2,6 millions de mètres cubes de pierre.",
+    "ht": "V = ⅓ × 230² × 147 = ⅓ × 52 900 × 147 = 2 592 100 m³ — anviwon 2,6 milyon mèt kib wòch.",
+    "es": "V = ⅓ × 230² × 147 = ⅓ × 52 900 × 147 = 2 592 100 m³: unos 2,6 millones de metros cúbicos de piedra."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The Rhind Papyrus finds the volume of a round granary 9 cubits across and 10 cubits high by taking the area of the circle as (8/9 × 9)² and multiplying by the height. What volume does this give, in cubic cubits?",
+    "fr": "Le papyrus Rhind calcule le volume d'un grenier rond de 9 coudées de diamètre et 10 coudées de haut en prenant pour aire du disque (8/9 × 9)², multipliée par la hauteur. Quel volume obtient-il, en coudées cubes ?",
+    "ht": "Papiris Rhind lan kalkile volim yon grenye won 9 koude dyamèt ak 10 koude wotè lè l pran sifas sèk la kòm (8/9 × 9)² epi l miltipliye pa wotè a. Ki volim sa bay, an koude kib?",
+    "es": "El papiro Rhind halla el volumen de un granero redondo de 9 codos de diámetro y 10 de alto tomando como área del círculo (8/9 × 9)² y multiplicando por la altura. ¿Qué volumen da, en codos cúbicos?"
+   },
+   "a": "640",
+   "calc": "(8/9*9)^2*10",
+   "why": {
+    "en": "8/9 × 9 = 8; 8² = 64; 64 × 10 = 640 cubic cubits. With π = 3.14 the true value would be about 636 — the Egyptian method is less than 1% too big.",
+    "fr": "8/9 × 9 = 8 ; 8² = 64 ; 64 × 10 = 640 coudées cubes. Avec π = 3,14, la vraie valeur serait d'environ 636 — la méthode égyptienne est trop grande de moins de 1 %.",
+    "ht": "8/9 × 9 = 8; 8² = 64; 64 × 10 = 640 koude kib. Ak π = 3,14, vrè valè a ta anviwon 636 — metòd ejipsyen an twò gwo pa mwens pase 1 %.",
+    "es": "8/9 × 9 = 8; 8² = 64; 64 × 10 = 640 codos cúbicos. Con π = 3,14 el valor real sería unos 636: el método egipcio se pasa en menos del 1 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A sphere of radius 3 cm fits exactly inside a cylinder of radius 3 cm and height 6 cm. How much space inside the cylinder is not filled by the sphere, in cm³? Give the exact answer in terms of π (for example 36π — the π key is among the math keys).",
+    "fr": "Une boule de rayon 3 cm tient exactement dans un cylindre de rayon 3 cm et de hauteur 6 cm. Quel volume du cylindre n'est pas occupé par la boule, en cm³ ? Donne la réponse exacte en fonction de π (par exemple 36π — la touche π est parmi les touches de maths).",
+    "ht": "Yon esfè reyon 3 cm antre egzakteman nan yon silenn reyon 3 cm ak wotè 6 cm. Konbyen espas nan silenn lan esfè a pa ranpli, an cm³? Bay repons egzak la an fonksyon π (pa egzanp 36π — touch π a nan mitan touch matematik yo).",
+    "es": "Una esfera de 3 cm de radio cabe exactamente en un cilindro de 3 cm de radio y 6 cm de altura. ¿Cuánto espacio del cilindro no ocupa la esfera, en cm³? Da la respuesta exacta en función de π (por ejemplo 36π; la tecla π está entre las teclas de matemáticas)."
+   },
+   "a": "18π",
+   "calc": "pi*3^2*6-4/3*pi*3^3",
+   "why": {
+    "en": "Cylinder: π × 9 × 6 = 54π. Sphere: 4/3 × π × 27 = 36π — two thirds of the cylinder, as Archimedes proved. Empty space: 54π − 36π = 18π cm³.",
+    "fr": "Cylindre : π × 9 × 6 = 54π. Boule : 4/3 × π × 27 = 36π — les deux tiers du cylindre, comme l'a démontré Archimède. Espace vide : 54π − 36π = 18π cm³.",
+    "ht": "Silenn: π × 9 × 6 = 54π. Esfè: 4/3 × π × 27 = 36π — de tyè silenn lan, jan Achimèd te demontre l. Espas vid: 54π − 36π = 18π cm³.",
+    "es": "Cilindro: π × 9 × 6 = 54π. Esfera: 4/3 × π × 27 = 36π, dos tercios del cilindro, como demostró Arquímedes. Espacio vacío: 54π − 36π = 18π cm³."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A cone and a cylinder have the same base and the same height. How does the cone's volume compare with the cylinder's?",
+    "fr": "Un cône et un cylindre ont la même base et la même hauteur. Comment le volume du cône se compare-t-il à celui du cylindre ?",
+    "ht": "Yon kòn ak yon silenn gen menm baz ak menm wotè. Kijan volim kòn nan konpare ak pa silenn lan?",
+    "es": "Un cono y un cilindro tienen la misma base y la misma altura. ¿Cómo es el volumen del cono comparado con el del cilindro?"
+   },
+   "o": {
+    "en": [
+     "It is one third of it",
+     "It is half of it",
+     "It is two thirds of it",
+     "They are equal"
+    ],
+    "fr": [
+     "Il en est le tiers",
+     "Il en est la moitié",
+     "Il en est les deux tiers",
+     "Ils sont égaux"
+    ],
+    "ht": [
+     "Li se yon tyè",
+     "Li se mwatye",
+     "Li se de tyè",
+     "Yo egal"
+    ],
+    "es": [
+     "Es un tercio",
+     "Es la mitad",
+     "Son dos tercios",
+     "Son iguales"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "V(cone) = ⅓πr²h and V(cylinder) = πr²h, so the cone is one third. Two thirds is the sphere inside its cylinder.",
+    "fr": "V(cône) = ⅓πr²h et V(cylindre) = πr²h, donc le cône en est le tiers. Les deux tiers, c'est la boule dans son cylindre.",
+    "ht": "V(kòn) = ⅓πr²h e V(silenn) = πr²h, kidonk kòn nan se yon tyè. De tyè se esfè a anndan silenn li.",
+    "es": "V(cono) = ⅓πr²h y V(cilindro) = πr²h, así que el cono es un tercio. Dos tercios es la esfera dentro de su cilindro."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "To find the volume of a pyramid, which height must you use?",
+    "fr": "Pour calculer le volume d'une pyramide, quelle hauteur faut-il utiliser ?",
+    "ht": "Pou jwenn volim yon piramid, ki wotè ou dwe sèvi?",
+    "es": "Para hallar el volumen de una pirámide, ¿qué altura debes usar?"
+   },
+   "o": {
+    "en": [
+     "The perpendicular height, straight down from the apex to the base",
+     "The slant height along a face",
+     "The length of a side edge",
+     "Any height — they all give the same answer"
+    ],
+    "fr": [
+     "La hauteur perpendiculaire, du sommet tout droit jusqu'à la base",
+     "La hauteur inclinée le long d'une face (l'apothème)",
+     "La longueur d'une arête latérale",
+     "N'importe laquelle — elles donnent toutes le même résultat"
+    ],
+    "ht": [
+     "Wotè pèpandikilè a, depi somè a desann dwat rive sou baz la",
+     "Wotè an pant lan sou yon fas",
+     "Longè yon arèt sou kote",
+     "Nenpòt wotè — yo tout bay menm repons lan"
+    ],
+    "es": [
+     "La altura perpendicular, del vértice en línea recta hasta la base",
+     "La altura inclinada a lo largo de una cara (la apotema)",
+     "La longitud de una arista lateral",
+     "Cualquiera: todas dan el mismo resultado"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "V = ⅓ × base area × PERPENDICULAR height. The slant height is longer and is used for the area of the triangular faces, not for the volume.",
+    "fr": "V = ⅓ × aire de base × hauteur PERPENDICULAIRE. L'apothème est plus long et sert à l'aire des faces triangulaires, pas au volume.",
+    "ht": "V = ⅓ × sifas baz × wotè PÈPANDIKILÈ. Wotè an pant lan pi long e li sèvi pou sifas fas triyangilè yo, pa pou volim lan.",
+    "es": "V = ⅓ × área de la base × altura PERPENDICULAR. La apotema es más larga y sirve para el área de las caras triangulares, no para el volumen."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The radius of a ball is doubled. What happens to its volume?",
+    "fr": "On double le rayon d'un ballon. Que devient son volume ?",
+    "ht": "Yo double reyon yon boul. Ki sa ki rive volim li?",
+    "es": "Se duplica el radio de un balón. ¿Qué le pasa a su volumen?"
+   },
+   "o": {
+    "en": [
+     "It is multiplied by 8",
+     "It is multiplied by 2",
+     "It is multiplied by 4",
+     "It stays the same"
+    ],
+    "fr": [
+     "Il est multiplié par 8",
+     "Il est multiplié par 2",
+     "Il est multiplié par 4",
+     "Il ne change pas"
+    ],
+    "ht": [
+     "Li miltipliye pa 8",
+     "Li miltipliye pa 2",
+     "Li miltipliye pa 4",
+     "Li pa chanje"
+    ],
+    "es": [
+     "Se multiplica por 8",
+     "Se multiplica por 2",
+     "Se multiplica por 4",
+     "No cambia"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "V = 4/3πr³ uses r³: (2r)³ = 8r³, so the volume is 8 times as big. The surface area (r²) would be 4 times as big.",
+    "fr": "V = 4/3πr³ utilise r³ : (2r)³ = 8r³, donc le volume est 8 fois plus grand. L'aire (r²) serait 4 fois plus grande.",
+    "ht": "V = 4/3πr³ sèvi ak r³: (2r)³ = 8r³, kidonk volim lan 8 fwa pi gwo. Sifas la (r²) ta 4 fwa pi gwo.",
+    "es": "V = 4/3πr³ usa r³: (2r)³ = 8r³, así que el volumen es 8 veces mayor. El área (r²) sería 4 veces mayor."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which formula gives the surface area of a sphere of radius r?",
+    "fr": "Quelle formule donne l'aire d'une sphère de rayon r ?",
+    "ht": "Ki fòmil ki bay sifas yon esfè reyon r?",
+    "es": "¿Qué fórmula da el área de una esfera de radio r?"
+   },
+   "o": {
+    "en": [
+     "4πr²",
+     "4/3πr³",
+     "2πr",
+     "πr²h"
+    ],
+    "fr": [
+     "4πr²",
+     "4/3πr³",
+     "2πr",
+     "πr²h"
+    ],
+    "ht": [
+     "4πr²",
+     "4/3πr³",
+     "2πr",
+     "πr²h"
+    ],
+    "es": [
+     "4πr²",
+     "4/3πr³",
+     "2πr",
+     "πr²h"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Surface area 4πr² (square units, r²). 4/3πr³ is the volume, 2πr the circumference of a circle and πr²h the volume of a cylinder.",
+    "fr": "Aire 4πr² (unités carrées, r²). 4/3πr³ est le volume, 2πr la circonférence d'un cercle et πr²h le volume d'un cylindre.",
+    "ht": "Sifas 4πr² (inite kare, r²). 4/3πr³ se volim lan, 2πr sikonferans yon sèk e πr²h volim yon silenn.",
+    "es": "Área 4πr² (unidades cuadradas, r²). 4/3πr³ es el volumen, 2πr la circunferencia de un círculo y πr²h el volumen de un cilindro."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A cylinder's volume is 250 cm³. How much water can it hold?",
+    "fr": "Le volume d'un cylindre est de 250 cm³. Combien d'eau peut-il contenir ?",
+    "ht": "Volim yon silenn se 250 cm³. Konbyen dlo li ka kenbe?",
+    "es": "El volumen de un cilindro es de 250 cm³. ¿Cuánta agua puede contener?"
+   },
+   "o": {
+    "en": [
+     "250 mL",
+     "250 L",
+     "25 mL",
+     "2.5 L"
+    ],
+    "fr": [
+     "250 mL",
+     "250 L",
+     "25 mL",
+     "2,5 L"
+    ],
+    "ht": [
+     "250 mL",
+     "250 L",
+     "25 mL",
+     "2,5 L"
+    ],
+    "es": [
+     "250 mL",
+     "250 L",
+     "25 mL",
+     "2,5 L"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "1 cm³ = 1 mL, so 250 cm³ = 250 mL — about one glass. 1,000 cm³ would be 1 L.",
+    "fr": "1 cm³ = 1 mL, donc 250 cm³ = 250 mL — environ un verre. 1 000 cm³ feraient 1 L.",
+    "ht": "1 cm³ = 1 mL, kidonk 250 cm³ = 250 mL — anviwon yon vè. 1 000 cm³ ta fè 1 L.",
+    "es": "1 cm³ = 1 mL, así que 250 cm³ = 250 mL: más o menos un vaso. 1000 cm³ serían 1 L."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "The tennis-ball can. Three balls of radius r fit exactly in a cylindrical can of radius r and height 6r. Using algebra (keep r as a letter), find the volume of the three balls, the volume of the can, and what fraction of the can is empty air. Type each step. Then check your answer with r = 3.3 cm and π = 3.14 in the sheet.",
+   "fr": "La boîte de balles de tennis. Trois balles de rayon r tiennent exactement dans une boîte cylindrique de rayon r et de hauteur 6r. Avec l'algèbre (garde r comme lettre), calcule le volume des trois balles, le volume de la boîte et la fraction de la boîte remplie d'air. Tape chaque étape. Vérifie ensuite avec r = 3,3 cm et π = 3,14 dans le tableur.",
+   "ht": "Bwat boul tenis la. Twa boul reyon r antre egzakteman nan yon bwat silenn reyon r ak wotè 6r. Ak aljèb (kite r kòm lèt), jwenn volim twa boul yo, volim bwat la, ak ki fraksyon bwat la ki plen lè. Tape chak etap. Apre sa, verifye repons ou ak r = 3,3 cm ak π = 3,14 nan fèy kalkil la.",
+   "es": "El bote de pelotas de tenis. Tres pelotas de radio r caben exactamente en un bote cilíndrico de radio r y altura 6r. Con álgebra (deja r como letra), halla el volumen de las tres pelotas, el volumen del bote y qué fracción del bote es aire. Escribe cada paso. Luego comprueba tu respuesta con r = 3,3 cm y π = 3,14 en la hoja."
+  },
+  {
+   "en": "Design a paper cup. A cone-shaped paper cup (no lid) must hold 200 mL and have a radius of 4 cm at the top. Find its height to 1 decimal place, then its slant height, then the area of paper needed for the curved surface (πrl), using π = 3.14. Explain in two sentences why a cup maker might choose a wider, shorter cone instead.",
+   "fr": "Conçois un gobelet en papier. Un gobelet conique (sans couvercle) doit contenir 200 mL et avoir un rayon de 4 cm en haut. Calcule sa hauteur au dixième près, puis sa génératrice, puis l'aire de papier nécessaire pour la surface latérale (πrl), avec π = 3,14. Explique en deux phrases pourquoi un fabricant pourrait choisir un cône plus large et plus court.",
+   "ht": "Fè plan yon gode papye. Yon gode papye ki gen fòm kòn (san kouvèti) dwe kenbe 200 mL e li dwe gen reyon 4 cm anlè. Jwenn wotè li a 1 chif apre vigil, apre sa wotè an pant li, apre sa konbyen papye ki nesesè pou sifas koube a (πrl), ak π = 3,14. Esplike nan de fraz poukisa yon faktori gode ta ka chwazi yon kòn ki pi laj e ki pi kout.",
+   "es": "Diseña un vaso de papel. Un vaso de papel en forma de cono (sin tapa) debe contener 200 mL y tener 4 cm de radio arriba. Halla su altura con 1 decimal, luego su generatriz y luego el área de papel necesaria para la superficie lateral (πrl), con π = 3,14. Explica en dos frases por qué un fabricante podría elegir un cono más ancho y más bajo."
+  },
+  {
+   "en": "Earth as a sphere. Earth's radius is about 6,371 km. Using π = 3.14, estimate Earth's volume and surface area, and write both in standard form to 3 significant figures (M8.N1). About 71% of the surface is covered by oceans: estimate the area of the oceans in km². Then explain in two sentences why these are estimates (Earth is not a perfect sphere).",
+   "fr": "La Terre comme une boule. Le rayon de la Terre est d'environ 6 371 km. Avec π = 3,14, estime le volume et l'aire de la Terre, et écris-les en notation scientifique avec 3 chiffres significatifs (M8.N1). Environ 71 % de la surface est couverte par les océans : estime l'aire des océans en km². Explique ensuite en deux phrases pourquoi ce sont des estimations (la Terre n'est pas une boule parfaite).",
+   "ht": "Latè tankou yon esfè. Reyon Latè anviwon 6 371 km. Ak π = 3,14, estime volim ak sifas Latè, epi ekri yo an notasyon syantifik ak 3 chif siyifikatif (M8.N1). Anviwon 71 % sifas la kouvri ak oseyan: estime sifas oseyan yo an km². Apre sa, esplike nan de fraz poukisa se estimasyon (Latè pa yon esfè pafè).",
+   "es": "La Tierra como una esfera. El radio de la Tierra es de unos 6371 km. Con π = 3,14, estima el volumen y el área de la Tierra y escríbelos en notación científica con 3 cifras significativas (M8.N1). Alrededor del 71 % de la superficie está cubierta por océanos: estima el área de los océanos en km². Luego explica en dos frases por qué son estimaciones (la Tierra no es una esfera perfecta)."
+  }
+ ],
+ "task": {
+  "en": "Volume detective in the kitchen — with your parent. (1) With your parent, choose three things: a cylinder (a clean empty can or a straight-sided cup), a cone (roll a sheet of scrap paper into a cone, tape it, and trim the top flat with scissors with your parent's help), and a sphere (an orange or a ball that can get wet). (2) Measure them with a ruler or a tape measure in cm: the can's inside radius and height; the cone's top radius and height; for the sphere, wrap a strip of paper or string around its widest part, measure that length (the circumference) and find the radius as circumference ÷ 6.28. (3) Open the sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type Object in A1, Formula volume (cm³) in B1 and Measured (mL) in C1. In A2 type Can and in B2 type the formula with your numbers, for example =3.14*4*4*12. In A3 type Cone and in B3 type, for example, =3.14*5*5*12/3. In A4 type Sphere and in B4 type, for example, =4*3.14*4*4*4/3. (4) Check with real measuring: over a tray or the sink, fill the can with water and pour it into a measuring cup; fill the paper cone with dry rice and pour it into the measuring cup; for the sphere, stand a bowl in a tray, fill the bowl to the brim, gently push the orange or ball under the water with one finger and measure the water that spills into the tray. Type each result in C2, C3 and C4 (1 cm³ = 1 mL). (5) In A6 type Can difference and in B6 type =B2-C2; do the same for the cone in row 7 (=B3-C3) and the sphere in row 8 (=B4-C4). Type two sentences on which object was closest and why the others were not (measuring errors, the can's rim, rice leaves gaps). Safety: no glass, wipe up spills at once, and use food only if your parent agrees — the rice can go back in its bag. No outside websites: everything is done in the Academy and with your parent.",
+  "fr": "Détective des volumes dans la cuisine — avec ton parent. (1) Avec ton parent, choisis trois objets : un cylindre (une boîte de conserve vide et propre ou un gobelet à bords droits), un cône (roule une feuille de papier de brouillon en cône, scotche-la et coupe le haut bien droit aux ciseaux avec l'aide de ton parent) et une boule (une orange ou un ballon qui peut être mouillé). (2) Mesure-les avec une règle ou un mètre ruban en cm : le rayon intérieur et la hauteur de la boîte ; le rayon du haut et la hauteur du cône ; pour la boule, entoure sa partie la plus large d'une bande de papier ou d'une ficelle, mesure cette longueur (la circonférence) et trouve le rayon par circonférence ÷ 6,28. (3) Ouvre le tableur : sur ta page d'accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, et touche 🛠 Ouvrir le tableur. Tape Objet en A1, Volume par la formule (cm³) en B1 et Mesuré (mL) en C1. En A2 tape Boîte et en B2 tape la formule avec tes nombres, par exemple =3.14*4*4*12. En A3 tape Cône et en B3 tape, par exemple, =3.14*5*5*12/3. En A4 tape Boule et en B4 tape, par exemple, =4*3.14*4*4*4/3. (4) Vérifie en mesurant vraiment : au-dessus d'un plateau ou de l'évier, remplis la boîte d'eau et verse-la dans un verre doseur ; remplis le cône en papier de riz sec et verse-le dans le verre doseur ; pour la boule, pose un bol dans un plateau, remplis le bol à ras bord, enfonce doucement l'orange ou le ballon sous l'eau avec un doigt et mesure l'eau qui déborde dans le plateau. Tape chaque résultat en C2, C3 et C4 (1 cm³ = 1 mL). (5) En A6 tape Écart boîte et en B6 tape =B2-C2 ; fais de même pour le cône à la ligne 7 (=B3-C3) et pour la boule à la ligne 8 (=B4-C4). Tape deux phrases : quel objet était le plus proche, et pourquoi les autres ne l'étaient pas (erreurs de mesure, rebord de la boîte, le riz laisse des vides). Sécurité : pas de verre, essuie tout de suite ce qui coule, et n'utilise de la nourriture que si ton parent est d'accord — le riz peut retourner dans son sac. Aucun site extérieur : tout se fait dans l'Académie et avec ton parent.",
+  "ht": "Detektif volim nan kizin nan — ak paran w. (1) Avèk paran w, chwazi twa bagay: yon silenn (yon mamit vid ki pwòp oswa yon gode ki gen bò dwat), yon kòn (woule yon fèy papye bouyon an kòn, mete tep sou li, epi koupe tèt li byen dwat ak sizo avèk èd paran w), ak yon esfè (yon zoranj oswa yon boul ki ka mouye). (2) Mezire yo ak yon règ oswa yon mèt riban an cm: reyon anndan ak wotè mamit la; reyon anlè ak wotè kòn nan; pou esfè a, vlope yon bann papye oswa yon fisèl otou pati ki pi laj la, mezire longè sa a (sikonferans lan) epi jwenn reyon an ak sikonferans ÷ 6,28. (3) Louvri fèy kalkil la: sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la. Tape Objè nan A1, Volim ak fòmil (cm³) nan B1 ak Mezire (mL) nan C1. Nan A2 tape Mamit e nan B2 tape fòmil la ak nonb pa w yo, pa egzanp =3.14*4*4*12. Nan A3 tape Kòn e nan B3 tape, pa egzanp, =3.14*5*5*12/3. Nan A4 tape Esfè e nan B4 tape, pa egzanp, =4*3.14*4*4*4/3. (4) Verifye ak vrè mezi: anlè yon plato oswa nan lavabo a, ranpli mamit la ak dlo epi vide l nan yon gode mezi; ranpli kòn papye a ak diri sèk epi vide l nan gode mezi a; pou esfè a, mete yon bòl nan yon plato, ranpli bòl la ra bò, pouse zoranj lan oswa boul la anba dlo a dousman ak yon dwèt epi mezire dlo ki debòde nan plato a. Tape chak rezilta nan C2, C3 ak C4 (1 cm³ = 1 mL). (5) Nan A6 tape Diferans mamit e nan B6 tape =B2-C2; fè menm bagay la pou kòn nan nan liy 7 (=B3-C3) ak pou esfè a nan liy 8 (=B4-C4). Tape de fraz: ki objè ki te pi pre, e poukisa lòt yo pa t pre konsa (erè mezi, rebò mamit la, diri a kite espas vid). Sekirite: pa sèvi ak vè, siye dlo ki koule touswit, e sèvi ak manje sèlman si paran w dakò — diri a ka tounen nan sache l. Pa gen sit deyò: tout bagay fèt nan Akademi an ak paran w.",
+  "es": "Detective de volúmenes en la cocina, con tu padre o tu madre. (1) Con tu padre o tu madre, elige tres cosas: un cilindro (una lata limpia y vacía o un vaso de lados rectos), un cono (enrolla una hoja de papel usado en forma de cono, pégala con cinta y recorta la parte de arriba recta con tijeras con su ayuda) y una esfera (una naranja o una pelota que se pueda mojar). (2) Mídelas con una regla o una cinta métrica en cm: el radio interior y la altura de la lata; el radio de arriba y la altura del cono; para la esfera, rodea su parte más ancha con una tira de papel o un hilo, mide esa longitud (la circunferencia) y halla el radio con circunferencia ÷ 6,28. (3) Abre la hoja: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja, y toca 🛠 Abrir la hoja. Escribe Objeto en A1, Volumen por fórmula (cm³) en B1 y Medido (mL) en C1. En A2 escribe Lata y en B2 escribe la fórmula con tus números, por ejemplo =3.14*4*4*12. En A3 escribe Cono y en B3 escribe, por ejemplo, =3.14*5*5*12/3. En A4 escribe Esfera y en B4 escribe, por ejemplo, =4*3.14*4*4*4/3. (4) Compruébalo midiendo de verdad: sobre una bandeja o el fregadero, llena la lata de agua y viértela en una taza medidora; llena el cono de papel con arroz seco y viértelo en la taza medidora; para la esfera, pon un bol dentro de una bandeja, llena el bol hasta el borde, hunde despacio la naranja o la pelota bajo el agua con un dedo y mide el agua que se derrama en la bandeja. Escribe cada resultado en C2, C3 y C4 (1 cm³ = 1 mL). (5) En A6 escribe Diferencia lata y en B6 escribe =B2-C2; haz lo mismo con el cono en la fila 7 (=B3-C3) y con la esfera en la fila 8 (=B4-C4). Escribe dos frases: qué objeto salió más cerca y por qué los otros no (errores de medida, el borde de la lata, el arroz deja huecos). Seguridad: nada de vidrio, seca enseguida lo que se derrame y usa comida solo si tu padre o tu madre está de acuerdo; el arroz puede volver a su bolsa. Sin sitios externos: todo se hace en la Academia y con tu padre o tu madre."
+ }
+}
