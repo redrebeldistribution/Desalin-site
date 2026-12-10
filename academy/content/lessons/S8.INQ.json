@@ -1,0 +1,978 @@
+{
+ "skill": "S8.INQ",
+ "subject": "science",
+ "v": 1,
+ "title": {
+  "en": "Full investigations: hypothesis, controls, uncertainty and evaluation",
+  "fr": "Les investigations complètes : hypothèse, contrôles, incertitude et évaluation",
+  "ht": "Envestigasyon konplè: ipotèz, kontwòl, ensètitid ak evalyasyon",
+  "es": "Investigaciones completas: hipótesis, controles, incertidumbre y evaluación"
+ },
+ "goals": {
+  "en": [
+   "Turn an observation into a testable question and a hypothesis with a reason",
+   "Plan a fair test: name the independent, dependent and control variables, and use a control group when one is needed",
+   "Measure carefully: choose the instrument, repeat, find the mean and the range, spot anomalies and state the uncertainty",
+   "Present data in a table and the right kind of graph, describe the pattern and write a conclusion the data really supports",
+   "Evaluate an investigation: random and systematic errors, accuracy and precision, reliability, validity and how to improve it"
+  ],
+  "fr": [
+   "Transformer une observation en question testable et en hypothèse justifiée",
+   "Planifier un test équitable : nommer les variables indépendante, dépendante et contrôlées, et utiliser un groupe témoin quand il le faut",
+   "Mesurer avec soin : choisir l’instrument, répéter, calculer la moyenne et l’étendue, repérer les valeurs aberrantes et donner l’incertitude",
+   "Présenter les données dans un tableau et le bon type de graphique, décrire la tendance et écrire une conclusion vraiment appuyée par les données",
+   "Évaluer une investigation : erreurs aléatoires et systématiques, exactitude et précision, fiabilité, validité et améliorations"
+  ],
+  "ht": [
+   "Fè yon obsèvasyon tounen yon kesyon ou ka teste ak yon ipotèz ki gen yon rezon",
+   "Planifye yon tès jis: nonmen varyab endepandan an, varyab depandan an ak varyab kontwòl yo, epi sèvi ak yon gwoup temwen lè sa nesesè",
+   "Mezire ak swen: chwazi enstriman an, repete, jwenn mwayèn nan ak etandi a, wè valè ki pa nòmal yo epi bay ensètitid la",
+   "Prezante done yo nan yon tablo ak bon kalite graf la, dekri tandans lan epi ekri yon konklizyon done yo vrèman sipòte",
+   "Evalye yon envestigasyon: erè o aza ak erè sistematik, egzaktitid ak presizyon, fyabilite, validite ak kijan pou amelyore l"
+  ],
+  "es": [
+   "Convertir una observación en una pregunta que se pueda poner a prueba y en una hipótesis con una razón",
+   "Planear una prueba justa: nombrar las variables independiente, dependiente y controladas, y usar un grupo de control cuando haga falta",
+   "Medir con cuidado: elegir el instrumento, repetir, calcular la media y el rango, detectar datos anómalos y dar la incertidumbre",
+   "Presentar los datos en una tabla y en el tipo de gráfica adecuado, describir la tendencia y escribir una conclusión que los datos de verdad apoyen",
+   "Evaluar una investigación: errores aleatorios y sistemáticos, exactitud y precisión, fiabilidad, validez y cómo mejorarla"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A full investigation starts with an OBSERVATION and a QUESTION. 'Why does my ball bounce lower on the grass?' becomes a testable question when it names two things you can change and measure: 'How does the height a ball is dropped from affect how high it bounces?' A HYPOTHESIS is a possible answer with a scientific reason, written so it can be shown wrong: 'If the drop height increases, the bounce height will increase, because a ball dropped from higher has more gravitational potential energy to turn into kinetic energy (S8.ENE).' A PREDICTION says what you expect to measure: 'Doubling the drop height will roughly double the bounce height.' A good hypothesis is not a guess with no reason ('I think it will bounce higher') and not a question that cannot be tested ('Is the ball happy?'). A hypothesis is never 'proved' by one test: results SUPPORT it or do NOT SUPPORT it, and a hypothesis that turns out wrong is still useful — it taught you something.",
+   "A FAIR TEST changes ONE thing and keeps everything else the same, so any change in the result can only come from that one thing. The INDEPENDENT VARIABLE is what you change on purpose (drop height). The DEPENDENT VARIABLE is what you measure (bounce height). The CONTROL VARIABLES are everything you keep the same (the same ball, the same floor, the same way of letting go, the same person reading the height). If you change two things at once — a new ball AND a new height — you cannot tell which one caused the difference. Choose a useful RANGE for the independent variable (for example 5 heights from 20 cm to 100 cm, evenly spaced) rather than just two values. When you test whether something has an effect (a plant food, a medicine), you also need a CONTROL GROUP that gets everything except the thing being tested: plants with plain water next to plants with plant food, treated the same way in every other way. Without it you cannot know whether the plants would have grown anyway. In tests on people, a fair comparison also needs the groups to be alike at the start and chosen at random.",
+   "Every measurement has some UNCERTAINTY. The RESOLUTION of an instrument is the smallest change it can show: a ruler marked in millimetres has a resolution of 1 mm; a phone stopwatch shows 0.01 s, but your reaction time is about 0.2 s, so the real uncertainty in a hand-timed result is much larger than 0.01 s. That is why you REPEAT each measurement (at least 3 times) and use the MEAN: add the results and divide by how many there are. The RANGE (largest − smallest) shows how spread out the repeats are; half the range is a simple estimate of the uncertainty: results 12.4 s, 12.8 s and 12.6 s give a mean of 12.6 s and a range of 0.4 s, so you write 12.6 ± 0.2 s. An ANOMALY (an outlier) is a result that does not fit the pattern of the others, like 58 s among 29–31 s. Do not just delete it: check for a mistake, repeat that measurement, and if you leave it out of the mean, say so and why. Percentage uncertainty = uncertainty ÷ measurement × 100: ±1 mm is 5% of 20 mm but only 0.5% of 200 mm, so measuring larger amounts (10 swings instead of 1, a longer distance) makes results more exact.",
+   "Record results in a TABLE as you go: the independent variable in the first column, the repeats next, then the mean, with the UNIT in each column heading (Drop height (cm)), not after every number. Choose the graph for the data: when the independent variable is a number that can take any value (height, temperature, time), use a LINE GRAPH or scatter graph with the independent variable along the bottom (x-axis) and the dependent variable up the side (y-axis); when it is a category (type of ball, kind of soil), use a BAR CHART. In the Academy you make bar charts in the built-in sheet and check lines in the built-in grapher — nothing on paper. Then describe the PATTERN in words with numbers: 'As the drop height increased from 20 cm to 100 cm, the mean bounce height increased from 12 cm to 61 cm; the bounce was always about 60% of the drop height.' If the points lie close to a straight line through (0, 0), the two quantities are proportional. The CONCLUSION answers the question, says whether the hypothesis is supported, and explains the pattern with science. It goes only as far as the data: a test of one ball on one floor from 20–100 cm does not tell you what happens from 10 metres, or for every ball.",
+   "An EVALUATION asks how much you can trust the results and how to make them better. RANDOM ERRORS make repeats scatter in both directions (reading a moving ball by eye, reaction time); you reduce their effect by repeating and taking the mean, or by filming the bounce and reading it from the video. SYSTEMATIC ERRORS push every result the same way, so repeating does not help: a kitchen scale that shows 0.5 g with nothing on it (a zero error), or always reading the height from the top of the ball instead of the bottom. You fix them by checking and correcting the instrument or the method. ACCURACY means close to the true value; PRECISION means repeats close to each other: four darts in a tight group far from the centre are precise but not accurate. Results are REPEATABLE when you get the same again, and REPRODUCIBLE when someone else, with other equipment, gets them too — that is how science checks itself. A test is VALID when it really measures what the question asks and only one variable changed. A good evaluation names a specific problem, its effect on the results, and a specific improvement ('use a metre stick taped to the wall and film in slow motion, because judging the top of the bounce by eye varied by up to 4 cm'). Safety is part of the plan: name the hazards and how you reduce them before you start."
+  ],
+  "fr": [
+   "Une investigation complète commence par une OBSERVATION et une QUESTION. « Pourquoi ma balle rebondit-elle moins haut sur l’herbe ? » devient une question testable quand elle nomme deux choses que l’on peut changer et mesurer : « Comment la hauteur de lâcher d’une balle influence-t-elle la hauteur de son rebond ? » Une HYPOTHÈSE est une réponse possible avec une raison scientifique, écrite pour pouvoir être démentie : « Si la hauteur de lâcher augmente, la hauteur du rebond augmentera, parce qu’une balle lâchée de plus haut a plus d’énergie potentielle de pesanteur à transformer en énergie cinétique (S8.ENE). » Une PRÉDICTION dit ce qu’on s’attend à mesurer : « Doubler la hauteur de lâcher doublera à peu près la hauteur du rebond. » Une bonne hypothèse n’est pas une supposition sans raison (« je pense qu’elle rebondira plus haut ») ni une question impossible à tester (« La balle est-elle contente ? »). Une hypothèse n’est jamais « prouvée » par un seul test : les résultats l’APPUIENT ou ne l’APPUIENT PAS, et une hypothèse fausse reste utile — elle t’a appris quelque chose.",
+   "Un TEST ÉQUITABLE change UNE seule chose et garde tout le reste identique, pour que tout changement du résultat ne puisse venir que de cette chose. La VARIABLE INDÉPENDANTE est ce que tu changes exprès (la hauteur de lâcher). La VARIABLE DÉPENDANTE est ce que tu mesures (la hauteur du rebond). Les VARIABLES CONTRÔLÉES sont tout ce que tu gardes identique (la même balle, le même sol, la même façon de lâcher, la même personne qui lit la hauteur). Si tu changes deux choses à la fois — une nouvelle balle ET une nouvelle hauteur — tu ne peux pas savoir laquelle a causé la différence. Choisis une PLAGE utile pour la variable indépendante (par exemple 5 hauteurs de 20 cm à 100 cm, également espacées) plutôt que deux valeurs seulement. Quand tu testes si quelque chose a un effet (un engrais, un médicament), il faut aussi un GROUPE TÉMOIN qui reçoit tout sauf ce que l’on teste : des plantes arrosées à l’eau simple à côté de plantes qui reçoivent l’engrais, traitées de la même façon pour tout le reste. Sans lui, tu ne sais pas si les plantes auraient poussé de toute façon. Dans les essais sur des personnes, une comparaison équitable demande aussi des groupes semblables au départ et tirés au hasard.",
+   "Toute mesure a une INCERTITUDE. La RÉSOLUTION d’un instrument est le plus petit changement qu’il peut montrer : une règle graduée en millimètres a une résolution de 1 mm ; un chronomètre de téléphone affiche 0,01 s, mais ton temps de réaction est d’environ 0,2 s, donc l’incertitude réelle d’une mesure chronométrée à la main est bien plus grande que 0,01 s. C’est pourquoi on RÉPÈTE chaque mesure (au moins 3 fois) et on prend la MOYENNE : on additionne les résultats et on divise par leur nombre. L’ÉTENDUE (plus grand − plus petit) montre la dispersion des répétitions ; la moitié de l’étendue est une estimation simple de l’incertitude : 12,4 s, 12,8 s et 12,6 s donnent une moyenne de 12,6 s et une étendue de 0,4 s, donc on écrit 12,6 ± 0,2 s. Une VALEUR ABERRANTE (anomalie) est un résultat qui ne suit pas les autres, comme 58 s parmi des 29–31 s. Ne l’efface pas simplement : cherche une erreur, refais cette mesure, et si tu l’écartes de la moyenne, dis-le et explique pourquoi. Incertitude en pourcentage = incertitude ÷ mesure × 100 : ±1 mm vaut 5 % de 20 mm mais seulement 0,5 % de 200 mm ; mesurer de plus grandes quantités (10 oscillations au lieu d’une, une distance plus longue) rend donc les résultats plus exacts.",
+   "Note les résultats dans un TABLEAU au fur et à mesure : la variable indépendante dans la première colonne, puis les répétitions, puis la moyenne, avec l’UNITÉ dans le titre de chaque colonne (Hauteur de lâcher (cm)) et non après chaque nombre. Choisis le graphique selon les données : quand la variable indépendante est un nombre qui peut prendre n’importe quelle valeur (hauteur, température, temps), utilise une COURBE ou un nuage de points, avec la variable indépendante en bas (axe des x) et la variable dépendante sur le côté (axe des y) ; quand c’est une catégorie (type de balle, sorte de sol), utilise un DIAGRAMME EN BARRES. Dans l’Académie, tu fais les diagrammes en barres dans le tableur intégré et tu vérifies les droites dans le grapheur intégré — rien sur papier. Décris ensuite la TENDANCE avec des mots et des nombres : « Quand la hauteur de lâcher est passée de 20 cm à 100 cm, la hauteur moyenne du rebond est passée de 12 cm à 61 cm ; le rebond valait toujours environ 60 % de la hauteur de lâcher. » Si les points sont proches d’une droite passant par (0, 0), les deux grandeurs sont proportionnelles. La CONCLUSION répond à la question, dit si l’hypothèse est appuyée et explique la tendance par la science. Elle ne va pas plus loin que les données : un test d’une balle sur un sol entre 20 et 100 cm ne dit pas ce qui se passe à 10 mètres, ni pour toutes les balles.",
+   "Une ÉVALUATION se demande à quel point on peut se fier aux résultats et comment les améliorer. Les ERREURS ALÉATOIRES dispersent les répétitions dans les deux sens (lire à l’œil une balle en mouvement, le temps de réaction) ; on réduit leur effet en répétant et en prenant la moyenne, ou en filmant le rebond pour le lire sur la vidéo. Les ERREURS SYSTÉMATIQUES poussent tous les résultats dans le même sens, donc répéter n’aide pas : une balance de cuisine qui affiche 0,5 g à vide (une erreur de zéro), ou lire toujours la hauteur au sommet de la balle au lieu du bas. On les corrige en vérifiant et en corrigeant l’instrument ou la méthode. L’EXACTITUDE veut dire proche de la vraie valeur ; la PRÉCISION veut dire des répétitions proches les unes des autres : quatre fléchettes groupées loin du centre sont précises mais pas exactes. Des résultats sont RÉPÉTABLES quand tu les retrouves, et REPRODUCTIBLES quand quelqu’un d’autre, avec un autre matériel, les retrouve aussi — c’est ainsi que la science se vérifie. Un test est VALIDE quand il mesure vraiment ce que demande la question et qu’une seule variable a changé. Une bonne évaluation nomme un problème précis, son effet sur les résultats et une amélioration précise (« utiliser un mètre fixé au mur et filmer au ralenti, car repérer le haut du rebond à l’œil variait jusqu’à 4 cm »). La sécurité fait partie du plan : nomme les dangers et comment tu les réduis avant de commencer."
+  ],
+  "ht": [
+   "Yon envestigasyon konplè kòmanse ak yon OBSÈVASYON ak yon KESYON. « Poukisa boul mwen an rebondi pi ba sou zèb la? » vin tounen yon kesyon ou ka teste lè li nonmen de bagay ou ka chanje ak mezire: « Kijan wotè yo lage yon boul afekte wotè rebondisman li? » Yon IPOTÈZ se yon repons ki posib ak yon rezon syantifik, ekri yon fason pou yo ka montre li fo: « Si wotè lage a ogmante, wotè rebondisman an ap ogmante, paske yon boul yo lage pi wo gen plis enèji potansyèl gravitasyonèl pou l tounen enèji sinetik (S8.ENE). » Yon PREDIKSYON di sa ou kwè ou pral mezire: « Si nou double wotè lage a, wotè rebondisman an ap double apeprè. » Yon bon ipotèz se pa yon devinèt san rezon (« m kwè l ap rebondi pi wo ») ni yon kesyon ou pa ka teste (« Èske boul la kontan? »). Yon sèl tès pa janm « pwouve » yon ipotèz: rezilta yo SIPÒTE l oswa yo PA SIPÒTE l, e yon ipotèz ki fo toujou itil — li aprann ou yon bagay.",
+   "Yon TÈS JIS chanje YON sèl bagay e kenbe tout lòt bagay yo menm jan, pou nenpòt chanjman nan rezilta a ka sèlman soti nan bagay sa a. VARYAB ENDEPANDAN an se sa ou chanje espre (wotè lage a). VARYAB DEPANDAN an se sa ou mezire (wotè rebondisman an). VARYAB KONTWÒL yo se tout sa ou kenbe menm jan (menm boul la, menm planche a, menm fason pou lage l, menm moun k ap li wotè a). Si ou chanje de bagay an menm tan — yon lòt boul AK yon lòt wotè — ou pa ka konnen kilès ki lakòz diferans lan. Chwazi yon BANN valè ki itil pou varyab endepandan an (pa egzanp 5 wotè soti 20 cm rive 100 cm, ak menm espas ant yo) olye de sèlman de valè. Lè w ap teste si yon bagay gen yon efè (yon angrè, yon medikaman), ou bezwen tou yon GWOUP TEMWEN ki resevwa tout bagay eksepte sa w ap teste a: plant ki wouze ak dlo senp akote plant ki resevwa angrè, ak menm swen pou tout lòt bagay. San li, ou pa ka konnen si plant yo t ap grandi kanmenm. Nan tès sou moun, yon konparezon jis mande tou pou gwoup yo sanble depi nan kòmansman e pou yo chwazi yo o aza.",
+   "Chak mezi gen yon ENSÈTITID. REZOLISYON yon enstriman se pi piti chanjman li ka montre: yon règ ki gen mak milimèt gen yon rezolisyon 1 mm; kwonomèt yon telefòn montre 0,01 s, men tan reyaksyon ou se anviwon 0,2 s, kidonk vrè ensètitid yon tan ou mezire ak men w pi gwo anpil pase 0,01 s. Se poutèt sa ou REPETE chak mezi (omwen 3 fwa) epi ou sèvi ak MWAYÈN nan: ou adisyone rezilta yo epi ou divize pa kantite yo. ETANDI a (pi gwo − pi piti) montre kijan repetisyon yo gaye; mwatye etandi a se yon fason senp pou estime ensètitid la: 12,4 s, 12,8 s ak 12,6 s bay yon mwayèn 12,6 s ak yon etandi 0,4 s, kidonk ou ekri 12,6 ± 0,2 s. Yon VALÈ ABERAN (anomali) se yon rezilta ki pa mache ak lòt yo, tankou 58 s pami 29–31 s. Pa senpleman efase l: chèche si gen yon erè, refè mezi sa a, e si ou retire l nan mwayèn nan, di sa ak poukisa. Ensètitid an pousantaj = ensètitid ÷ mezi × 100: ±1 mm se 5% nan 20 mm men sèlman 0,5% nan 200 mm, kidonk lè ou mezire pi gwo kantite (10 balansman olye de 1, yon pi long distans) rezilta yo vin pi egzak.",
+   "Ekri rezilta yo nan yon TABLO pandan w ap travay: varyab endepandan an nan premye kolòn nan, repetisyon yo apre, answit mwayèn nan, ak INITE a nan tit chak kolòn (Wotè lage (cm)), pa apre chak nonb. Chwazi graf la dapre done yo: lè varyab endepandan an se yon nonb ki ka pran nenpòt valè (wotè, tanperati, tan), sèvi ak yon GRAF LIY oswa yon nwaj pwen, ak varyab endepandan an anba (aks x) e varyab depandan an sou kote (aks y); lè se yon kategori (kalite boul, kalite tè), sèvi ak yon GRAF BA. Nan Akademi an, ou fè graf ba nan fèy kalkil entegre a e ou verifye liy yo nan grafè entegre a — anyen sou papye. Answit dekri TANDANS lan ak mo ak nonb: « Lè wotè lage a te monte soti 20 cm rive 100 cm, wotè mwayèn rebondisman an te monte soti 12 cm rive 61 cm; rebondisman an te toujou anviwon 60% wotè lage a. » Si pwen yo toupre yon liy dwat ki pase nan (0, 0), de kantite yo pwopòsyonèl. KONKLIZYON an reponn kesyon an, di si ipotèz la sipòte, epi esplike tandans lan ak syans. Li pa ale pi lwen pase done yo: yon tès ak yon sèl boul sou yon sèl planche soti 20 rive 100 cm pa di ou sa k ap pase depi 10 mèt, ni pou tout boul.",
+   "Yon EVALYASYON mande konbyen ou ka fè rezilta yo konfyans e kijan pou amelyore yo. ERÈ O AZA fè repetisyon yo gaye nan tou de sans (li yon boul k ap deplase ak je, tan reyaksyon); ou diminye efè yo lè ou repete epi pran mwayèn nan, oswa lè ou filme rebondisman an pou li l nan videyo a. ERÈ SISTEMATIK pouse tout rezilta yo nan menm sans, kidonk repete pa ede: yon balans kizin ki montre 0,5 g lè pa gen anyen sou li (yon erè zewo), oswa toujou li wotè a nan tèt boul la olye de anba l. Ou korije yo lè ou verifye epi korije enstriman an oswa metòd la. EGZAKTITID vle di toupre vrè valè a; PREZISYON vle di repetisyon yo toupre youn ak lòt: kat flechèt ki byen sere ansanm lwen sant lan presi men yo pa egzak. Rezilta yo REPETAB lè ou jwenn yo ankò, e REPWODIKTIB lè yon lòt moun, ak lòt materyèl, jwenn yo tou — se konsa syans verifye tèt li. Yon tès VALID lè li vrèman mezire sa kesyon an mande e yon sèl varyab te chanje. Yon bon evalyasyon nonmen yon pwoblèm presi, efè li sou rezilta yo, ak yon amelyorasyon presi (« sèvi ak yon mèt ki kole sou mi an epi filme an ralanti, paske lè nou chèche tèt rebondisman an ak je, sa te varye jiska 4 cm »). Sekirite fè pati plan an: nonmen danje yo ak kijan ou diminye yo anvan ou kòmanse."
+  ],
+  "es": [
+   "Una investigación completa empieza con una OBSERVACIÓN y una PREGUNTA. «¿Por qué mi pelota rebota menos en el césped?» se convierte en una pregunta que se puede poner a prueba cuando nombra dos cosas que se pueden cambiar y medir: «¿Cómo influye la altura desde la que se suelta una pelota en la altura de su rebote?» Una HIPÓTESIS es una respuesta posible con una razón científica, escrita de forma que se pueda demostrar falsa: «Si la altura de caída aumenta, la altura del rebote aumentará, porque una pelota soltada desde más alto tiene más energía potencial gravitatoria para convertir en energía cinética (S8.ENE).» Una PREDICCIÓN dice lo que esperas medir: «Duplicar la altura de caída duplicará más o menos la altura del rebote.» Una buena hipótesis no es una suposición sin razón («creo que rebotará más alto») ni una pregunta imposible de poner a prueba («¿Está contenta la pelota?»). Una hipótesis nunca queda «demostrada» con una sola prueba: los resultados la APOYAN o NO la apoyan, y una hipótesis que resulta falsa sigue siendo útil: te enseñó algo.",
+   "Una PRUEBA JUSTA cambia UNA sola cosa y mantiene todo lo demás igual, para que cualquier cambio en el resultado solo pueda venir de esa cosa. La VARIABLE INDEPENDIENTE es la que cambias a propósito (la altura de caída). La VARIABLE DEPENDIENTE es la que mides (la altura del rebote). Las VARIABLES CONTROLADAS son todo lo que mantienes igual (la misma pelota, el mismo suelo, la misma forma de soltarla, la misma persona que lee la altura). Si cambias dos cosas a la vez —otra pelota Y otra altura— no puedes saber cuál causó la diferencia. Elige un INTERVALO útil para la variable independiente (por ejemplo 5 alturas de 20 cm a 100 cm, igual de separadas) en vez de solo dos valores. Cuando pruebas si algo tiene un efecto (un abono, un medicamento), también necesitas un GRUPO DE CONTROL que reciba todo menos lo que se está probando: plantas regadas con agua sola junto a plantas con abono, tratadas igual en todo lo demás. Sin él no puedes saber si las plantas habrían crecido de todos modos. En los ensayos con personas, una comparación justa también necesita grupos parecidos al principio y elegidos al azar.",
+   "Toda medida tiene INCERTIDUMBRE. La RESOLUCIÓN de un instrumento es el cambio más pequeño que puede mostrar: una regla marcada en milímetros tiene una resolución de 1 mm; el cronómetro de un teléfono muestra 0.01 s, pero tu tiempo de reacción es de unos 0.2 s, así que la incertidumbre real de un tiempo medido a mano es mucho mayor que 0.01 s. Por eso REPITES cada medida (al menos 3 veces) y usas la MEDIA: sumas los resultados y divides entre cuántos hay. El RANGO (mayor − menor) muestra cuánto se separan las repeticiones; la mitad del rango es una forma sencilla de estimar la incertidumbre: 12.4 s, 12.8 s y 12.6 s dan una media de 12.6 s y un rango de 0.4 s, así que escribes 12.6 ± 0.2 s. Un DATO ANÓMALO (valor atípico) es un resultado que no encaja con los demás, como 58 s entre resultados de 29–31 s. No lo borres sin más: busca un error, repite esa medida y, si lo dejas fuera de la media, dilo y explica por qué. Incertidumbre porcentual = incertidumbre ÷ medida × 100: ±1 mm es el 5 % de 20 mm pero solo el 0.5 % de 200 mm, así que medir cantidades más grandes (10 oscilaciones en vez de 1, una distancia más larga) hace los resultados más exactos.",
+   "Anota los resultados en una TABLA mientras trabajas: la variable independiente en la primera columna, luego las repeticiones y después la media, con la UNIDAD en el título de cada columna (Altura de caída (cm)), no detrás de cada número. Elige la gráfica según los datos: cuando la variable independiente es un número que puede tomar cualquier valor (altura, temperatura, tiempo), usa una GRÁFICA DE LÍNEAS o de dispersión, con la variable independiente abajo (eje x) y la dependiente en el lado (eje y); cuando es una categoría (tipo de pelota, clase de suelo), usa una GRÁFICA DE BARRAS. En la Academia haces las gráficas de barras en la hoja de cálculo integrada y compruebas las rectas en el graficador integrado: nada en papel. Después describe la TENDENCIA con palabras y números: «Cuando la altura de caída pasó de 20 cm a 100 cm, la altura media del rebote pasó de 12 cm a 61 cm; el rebote fue siempre cerca del 60 % de la altura de caída.» Si los puntos quedan cerca de una recta que pasa por (0, 0), las dos magnitudes son proporcionales. La CONCLUSIÓN responde a la pregunta, dice si la hipótesis queda apoyada y explica la tendencia con ciencia. No va más allá de los datos: una prueba con una pelota en un suelo entre 20 y 100 cm no dice qué pasa desde 10 metros, ni con todas las pelotas.",
+   "Una EVALUACIÓN se pregunta cuánto se puede confiar en los resultados y cómo mejorarlos. Los ERRORES ALEATORIOS hacen que las repeticiones se dispersen hacia los dos lados (leer a ojo una pelota en movimiento, el tiempo de reacción); reduces su efecto repitiendo y sacando la media, o filmando el rebote para leerlo en el video. Los ERRORES SISTEMÁTICOS empujan todos los resultados hacia el mismo lado, así que repetir no ayuda: una báscula de cocina que marca 0.5 g sin nada encima (un error de cero), o leer siempre la altura en la parte de arriba de la pelota en vez de la de abajo. Se corrigen revisando y corrigiendo el instrumento o el método. La EXACTITUD significa cerca del valor verdadero; la PRECISIÓN significa repeticiones cercanas entre sí: cuatro dardos muy juntos lejos del centro son precisos pero no exactos. Los resultados son REPETIBLES cuando tú vuelves a obtenerlos, y REPRODUCIBLES cuando otra persona, con otro material, también los obtiene: así es como la ciencia se comprueba a sí misma. Una prueba es VÁLIDA cuando de verdad mide lo que pide la pregunta y solo cambió una variable. Una buena evaluación nombra un problema concreto, su efecto en los resultados y una mejora concreta («usar una cinta métrica pegada a la pared y filmar a cámara lenta, porque al juzgar a ojo el punto más alto del rebote había diferencias de hasta 4 cm»). La seguridad es parte del plan: nombra los peligros y cómo los reduces antes de empezar."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Plan a fair test of this question: 'Does the amount of sugar dissolved in water affect how long it takes to freeze?' Name the hypothesis, the three kinds of variable and the safety points.",
+    "fr": "Planifie un test équitable pour cette question : « La quantité de sucre dissous dans l’eau influence-t-elle le temps qu’elle met à geler ? » Donne l’hypothèse, les trois sortes de variables et les points de sécurité.",
+    "ht": "Planifye yon tès jis pou kesyon sa a: « Èske kantite sik ki fonn nan dlo a afekte konbyen tan li pran pou l glase? » Bay ipotèz la, twa kalite varyab yo ak pwen sekirite yo.",
+    "es": "Planea una prueba justa para esta pregunta: «¿Influye la cantidad de azúcar disuelta en el agua en el tiempo que tarda en congelarse?» Da la hipótesis, los tres tipos de variables y los puntos de seguridad."
+   },
+   "steps": {
+    "en": [
+     "Hypothesis with a reason: 'If more sugar is dissolved, the water will take longer to freeze, because dissolved particles get in the way of the water particles forming ice.' Prediction: the cup with the most sugar freezes last.",
+     "Independent variable: the mass of sugar in 100 mL of water — 0 g (the control), 10 g, 20 g, 30 g and 40 g (5 evenly spaced values). Dependent variable: the time until the water is frozen solid, checked every 15 minutes.",
+     "Control variables: the same volume of water (100 mL), the same kind of cup, the same starting temperature (tap water left to stand for an hour), the same shelf of the same freezer, the same test for 'frozen' (a spoon cannot go in).",
+     "Repeats: 3 cups for each amount (15 cups if the freezer has room, or run it on three days). Safety: wipe up spills, use plastic cups not glass, ask before using the freezer, and do not taste — it is an experiment, not food."
+    ],
+    "fr": [
+     "Hypothèse avec une raison : « Si on dissout plus de sucre, l’eau mettra plus de temps à geler, parce que les particules dissoutes gênent les particules d’eau qui forment la glace. » Prédiction : le gobelet le plus sucré gèle en dernier.",
+     "Variable indépendante : la masse de sucre dans 100 mL d’eau — 0 g (le témoin), 10 g, 20 g, 30 g et 40 g (5 valeurs également espacées). Variable dépendante : le temps jusqu’à ce que l’eau soit entièrement gelée, vérifiée toutes les 15 minutes.",
+     "Variables contrôlées : le même volume d’eau (100 mL), le même type de gobelet, la même température de départ (eau du robinet laissée une heure), la même étagère du même congélateur, le même test pour « gelé » (une cuillère ne peut pas entrer).",
+     "Répétitions : 3 gobelets par quantité (15 gobelets si le congélateur a la place, ou sur trois jours). Sécurité : essuyer ce qui coule, gobelets en plastique et pas en verre, demander avant d’utiliser le congélateur, ne pas goûter — c’est une expérience, pas un aliment."
+    ],
+    "ht": [
+     "Ipotèz ak yon rezon: « Si plis sik fonn, dlo a ap pran plis tan pou l glase, paske patikil ki fonn yo jennen patikil dlo yo k ap fòme glas la. » Prediksyon: gode ki gen plis sik la ap glase dènye.",
+     "Varyab endepandan: mas sik nan 100 mL dlo — 0 g (temwen an), 10 g, 20 g, 30 g ak 40 g (5 valè ak menm espas). Varyab depandan: tan jiskaske dlo a glase nèt, ou tcheke chak 15 minit.",
+     "Varyab kontwòl: menm volim dlo (100 mL), menm kalite gode, menm tanperati nan kòmansman (dlo tiyo ou kite kanpe inèdtan), menm etajè nan menm frizè a, menm tès pou « glase » (yon kiyè pa ka antre).",
+     "Repetisyon: 3 gode pou chak kantite (15 gode si frizè a gen plas, oswa fè l sou twa jou). Sekirite: siye dlo ki koule, gode plastik pa gode vè, mande anvan ou sèvi ak frizè a, pa goute — se yon eksperyans, se pa manje."
+    ],
+    "es": [
+     "Hipótesis con una razón: «Si se disuelve más azúcar, el agua tardará más en congelarse, porque las partículas disueltas estorban a las partículas de agua que forman el hielo.» Predicción: el vaso con más azúcar se congela el último.",
+     "Variable independiente: la masa de azúcar en 100 mL de agua: 0 g (el control), 10 g, 20 g, 30 g y 40 g (5 valores igual de separados). Variable dependiente: el tiempo hasta que el agua está congelada del todo, revisada cada 15 minutos.",
+     "Variables controladas: el mismo volumen de agua (100 mL), el mismo tipo de vaso, la misma temperatura inicial (agua del grifo reposada una hora), el mismo estante del mismo congelador, la misma prueba de «congelado» (una cuchara no entra).",
+     "Repeticiones: 3 vasos por cada cantidad (15 vasos si cabe en el congelador, o en tres días). Seguridad: limpiar lo que se derrame, vasos de plástico y no de vidrio, pedir permiso antes de usar el congelador, no probar: es un experimento, no comida."
+    ]
+   },
+   "answer": {
+    "en": "A fair test changes only the sugar, keeps 0 g as the control, repeats each amount 3 times and names its safety steps.",
+    "fr": "Un test équitable ne change que le sucre, garde 0 g comme témoin, répète chaque quantité 3 fois et nomme ses mesures de sécurité.",
+    "ht": "Yon tès jis chanje sèlman sik la, kenbe 0 g kòm temwen, repete chak kantite 3 fwa e nonmen pwen sekirite li yo.",
+    "es": "Una prueba justa cambia solo el azúcar, mantiene 0 g como control, repite cada cantidad 3 veces y nombra sus pasos de seguridad."
+   }
+  },
+  {
+   "q": {
+    "en": "Three times for 10 swings of a pendulum: 14.2 s, 14.6 s and 17.9 s; a fourth try gives 14.4 s. Find the mean, the uncertainty and the time for one swing, and say what to do about 17.9 s.",
+    "fr": "Trois temps pour 10 oscillations d’un pendule : 14,2 s, 14,6 s et 17,9 s ; un quatrième essai donne 14,4 s. Trouve la moyenne, l’incertitude et le temps d’une oscillation, et dis quoi faire de 17,9 s.",
+    "ht": "Twa tan pou 10 balansman yon pandil: 14,2 s, 14,6 s ak 17,9 s; yon katriyèm esè bay 14,4 s. Jwenn mwayèn nan, ensètitid la ak tan pou yon sèl balansman, epi di kisa pou fè ak 17,9 s.",
+    "es": "Tres tiempos para 10 oscilaciones de un péndulo: 14.2 s, 14.6 s y 17.9 s; un cuarto intento da 14.4 s. Halla la media, la incertidumbre y el tiempo de una oscilación, y di qué hacer con 17.9 s."
+   },
+   "steps": {
+    "en": [
+     "17.9 s does not fit the others (they are all within 0.4 s of each other). It is an anomaly — perhaps a swing was miscounted. That is why the fourth try was done.",
+     "Leave out 17.9 s and say why. Mean of the other three: (14.2 + 14.6 + 14.4) ÷ 3 = 43.2 ÷ 3 = 14.4 s.",
+     "Range = 14.6 − 14.2 = 0.4 s, so the uncertainty is about ± 0.2 s: 14.4 ± 0.2 s for 10 swings.",
+     "One swing = 14.4 ÷ 10 = 1.44 s, ± 0.02 s. Timing 10 swings and dividing makes the reaction-time error 10 times smaller for one swing."
+    ],
+    "fr": [
+     "17,9 s ne colle pas avec les autres (ils sont tous à moins de 0,4 s les uns des autres). C’est une valeur aberrante — peut-être une oscillation mal comptée. C’est pour cela qu’on a fait un quatrième essai.",
+     "On écarte 17,9 s en disant pourquoi. Moyenne des trois autres : (14,2 + 14,6 + 14,4) ÷ 3 = 43,2 ÷ 3 = 14,4 s.",
+     "Étendue = 14,6 − 14,2 = 0,4 s, donc l’incertitude vaut environ ± 0,2 s : 14,4 ± 0,2 s pour 10 oscillations.",
+     "Une oscillation = 14,4 ÷ 10 = 1,44 s, ± 0,02 s. Chronométrer 10 oscillations et diviser rend l’erreur due au temps de réaction 10 fois plus petite pour une oscillation."
+    ],
+    "ht": [
+     "17,9 s pa mache ak lòt yo (yo tout pa depase 0,4 s diferans youn ak lòt). Se yon valè aberan — petèt yo te konte yon balansman mal. Se poutèt sa yo te fè yon katriyèm esè.",
+     "Retire 17,9 s epi di poukisa. Mwayèn twa lòt yo: (14,2 + 14,6 + 14,4) ÷ 3 = 43,2 ÷ 3 = 14,4 s.",
+     "Etandi = 14,6 − 14,2 = 0,4 s, kidonk ensètitid la se anviwon ± 0,2 s: 14,4 ± 0,2 s pou 10 balansman.",
+     "Yon balansman = 14,4 ÷ 10 = 1,44 s, ± 0,02 s. Lè ou mezire 10 balansman epi divize, erè tan reyaksyon an vin 10 fwa pi piti pou yon sèl balansman."
+    ],
+    "es": [
+     "17.9 s no encaja con los demás (todos están a menos de 0.4 s entre sí). Es un dato anómalo: quizá se contó mal una oscilación. Por eso se hizo un cuarto intento.",
+     "Deja fuera 17.9 s y di por qué. Media de los otros tres: (14.2 + 14.6 + 14.4) ÷ 3 = 43.2 ÷ 3 = 14.4 s.",
+     "Rango = 14.6 − 14.2 = 0.4 s, así que la incertidumbre es de unos ± 0.2 s: 14.4 ± 0.2 s para 10 oscilaciones.",
+     "Una oscilación = 14.4 ÷ 10 = 1.44 s, ± 0.02 s. Cronometrar 10 oscilaciones y dividir hace que el error del tiempo de reacción sea 10 veces menor para una oscilación."
+    ]
+   },
+   "answer": {
+    "en": "Mean 14.4 ± 0.2 s for 10 swings (1.44 s for one); 17.9 s is an anomaly, left out with a reason after a repeat.",
+    "fr": "Moyenne 14,4 ± 0,2 s pour 10 oscillations (1,44 s pour une) ; 17,9 s est une valeur aberrante, écartée avec une raison après un nouvel essai.",
+    "ht": "Mwayèn 14,4 ± 0,2 s pou 10 balansman (1,44 s pou youn); 17,9 s se yon valè aberan, yo retire l ak yon rezon apre yon lòt esè.",
+    "es": "Media 14.4 ± 0.2 s para 10 oscilaciones (1.44 s para una); 17.9 s es un dato anómalo, que se deja fuera con una razón tras repetir."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Questions and hypotheses: from an observation to a testable prediction",
+    "fr": "Questions et hypothèses : d’une observation à une prédiction testable",
+    "ht": "Kesyon ak ipotèz: soti nan yon obsèvasyon rive nan yon prediksyon ou ka teste",
+    "es": "Preguntas e hipótesis: de una observación a una predicción que se puede poner a prueba"
+   },
+   "world": {
+    "en": "In 1668 the Italian doctor Francesco Redi tested an old belief: that maggots grow out of rotting meat by themselves. His hypothesis was that they come from eggs laid by flies. He put meat in jars: some open, some sealed, and some covered with fine gauze that let air in but kept flies out. Maggots appeared only in the open jars, where flies could land — on the gauze flies tried to reach the meat, but the meat under it got none. One clear question, one variable changed, and a long-held idea was shown to be wrong.",
+    "fr": "En 1668, le médecin italien Francesco Redi a testé une vieille croyance : que les asticots naissent tout seuls de la viande pourrie. Son hypothèse : ils viennent d’œufs pondus par des mouches. Il a mis de la viande dans des bocaux : certains ouverts, d’autres fermés, d’autres couverts d’une gaze fine qui laissait passer l’air mais pas les mouches. Les asticots n’apparurent que dans les bocaux ouverts, où les mouches pouvaient se poser — sur la gaze, les mouches essayaient d’atteindre la viande, mais la viande dessous n’en eut aucun. Une question claire, une seule variable changée, et une idée ancienne s’est révélée fausse.",
+    "ht": "An 1668, doktè Italyen Francesco Redi te teste yon vye kwayans: ke vè (asticots) soti pou kont yo nan vyann ki pouri. Ipotèz li: yo soti nan ze mouch ponn. Li te mete vyann nan bokal: kèk louvri, kèk fèmen, e kèk kouvri ak yon twal gaz fen ki kite lè pase men ki pa kite mouch antre. Vè yo te parèt sèlman nan bokal ki te louvri yo, kote mouch te ka poze — sou twal gaz la, mouch yo t ap eseye rive jwenn vyann nan, men vyann anba a pa t gen okenn vè. Yon kesyon klè, yon sèl varyab chanje, e yo te montre yon vye lide te fo.",
+    "es": "En 1668, el médico italiano Francesco Redi puso a prueba una vieja creencia: que los gusanos nacen solos de la carne podrida. Su hipótesis era que vienen de huevos puestos por moscas. Puso carne en frascos: unos abiertos, otros cerrados y otros cubiertos con una gasa fina que dejaba pasar el aire pero no las moscas. Los gusanos aparecieron solo en los frascos abiertos, donde las moscas podían posarse; sobre la gasa las moscas intentaban llegar a la carne, pero la carne de debajo no tuvo ninguno. Una pregunta clara, una sola variable cambiada, y una idea muy antigua quedó demostrada falsa."
+   }
+  },
+  {
+   "focus": {
+    "en": "Variables and fair tests: independent, dependent and control variables, and control groups",
+    "fr": "Variables et tests équitables : variables indépendante, dépendante et contrôlées, et groupes témoins",
+    "ht": "Varyab ak tès jis: varyab endepandan, depandan ak kontwòl, ak gwoup temwen",
+    "es": "Variables y pruebas justas: variables independiente, dependiente y controladas, y grupos de control"
+   },
+   "world": {
+    "en": "In 1747, on the British ship HMS Salisbury, the surgeon James Lind took 12 sailors sick with scurvy, whose cases were as alike as he could find, kept them in the same part of the ship and gave them the same food. He split them into six pairs and gave each pair a different extra treatment, such as cider, vinegar, sea water — or two oranges and a lemon a day. The pair given citrus fruit got better fastest. It is often called one of the first controlled comparisons in medicine. Today we know scurvy is caused by a lack of vitamin C.",
+    "fr": "En 1747, à bord du navire britannique HMS Salisbury, le chirurgien James Lind a pris 12 marins atteints du scorbut, aux cas aussi semblables que possible, les a gardés dans la même partie du navire et leur a donné la même nourriture. Il les a répartis en six paires et a donné à chaque paire un traitement supplémentaire différent, comme du cidre, du vinaigre, de l’eau de mer — ou deux oranges et un citron par jour. La paire qui recevait les agrumes guérit le plus vite. On parle souvent d’une des premières comparaisons contrôlées en médecine. On sait aujourd’hui que le scorbut vient d’un manque de vitamine C.",
+    "ht": "An 1747, sou bato Britanik HMS Salisbury, chirijyen James Lind te pran 12 maren ki te malad ak eskòbit, ki te sanble otan ke li te ka jwenn, li te kenbe yo nan menm pati bato a e li te ba yo menm manje. Li te separe yo an sis pè e li te bay chak pè yon tretman anplis ki diferan, tankou sidre, vinèg, dlo lanmè — oswa de zoranj ak yon sitwon chak jou. Pè ki te resevwa fwi sitris yo te geri pi vit. Yo souvan di se youn nan premye konparezon kontwole nan medsin. Jodi a nou konnen eskòbit soti nan yon mank vitamin C.",
+    "es": "En 1747, a bordo del barco británico HMS Salisbury, el cirujano James Lind tomó a 12 marineros enfermos de escorbuto, con casos tan parecidos como pudo encontrar, los mantuvo en la misma parte del barco y les dio la misma comida. Los dividió en seis parejas y dio a cada pareja un tratamiento extra distinto, como sidra, vinagre, agua de mar… o dos naranjas y un limón al día. La pareja que recibió cítricos se recuperó más rápido. A menudo se considera una de las primeras comparaciones controladas de la medicina. Hoy sabemos que el escorbuto se debe a la falta de vitamina C."
+   }
+  },
+  {
+   "focus": {
+    "en": "Measurement, uncertainty and repeats: resolution, mean, range and anomalies",
+    "fr": "Mesure, incertitude et répétitions : résolution, moyenne, étendue et valeurs aberrantes",
+    "ht": "Mezi, ensètitid ak repetisyon: rezolisyon, mwayèn, etandi ak valè aberan",
+    "es": "Medida, incertidumbre y repeticiones: resolución, media, rango y datos anómalos"
+   },
+   "world": {
+    "en": "Around 240 BCE, Eratosthenes, the librarian of Alexandria in Egypt, measured the size of the whole Earth with shadows. At noon on midsummer's day the Sun was straight overhead at Syene (today's Aswan), while at Alexandria a stick's shadow showed the Sun about 7.2° from overhead — 1/50 of a full circle. The distance between the two cities was about 5,000 stadia, so the Earth's circumference was about 50 × 5,000 = 250,000 stadia. How close he came is still debated, because we do not know exactly how long his 'stadion' was: his method was excellent, and the uncertainty lies in a unit.",
+    "fr": "Vers 240 av. J.-C., Ératosthène, le bibliothécaire d’Alexandrie en Égypte, a mesuré la taille de toute la Terre avec des ombres. À midi le jour du solstice d’été, le Soleil était juste au-dessus de Syène (aujourd’hui Assouan), tandis qu’à Alexandrie l’ombre d’un bâton montrait le Soleil à environ 7,2° de la verticale — 1/50 d’un tour complet. La distance entre les deux villes était d’environ 5 000 stades, donc la circonférence de la Terre valait environ 50 × 5 000 = 250 000 stades. On discute encore de sa précision, car on ne sait pas exactement combien mesurait son « stade » : sa méthode était excellente, et l’incertitude vient d’une unité.",
+    "ht": "Vè lane 240 anvan Jezikri, Eratostèn, bibliyotekè Aleksandri an Ejip, te mezire gwosè tout Latè ak lonbraj. A midi jou solstis ete a, Solèy la te dwat anlè Syèn (jodi a Asouan), pandan ke nan Aleksandri lonbraj yon baton te montre Solèy la te anviwon 7,2° lwen vètikal la — 1/50 yon tou konplè. Distans ant de vil yo te anviwon 5 000 estad, kidonk sikonferans Latè te anviwon 50 × 5 000 = 250 000 estad. Moun toujou ap diskite konbyen li te pre vrè valè a, paske nou pa konnen egzakteman konbyen yon « estad » li te mezire: metòd li te ekselan, e ensètitid la soti nan yon inite.",
+    "es": "Hacia el año 240 a. C., Eratóstenes, el bibliotecario de Alejandría en Egipto, midió el tamaño de toda la Tierra con sombras. Al mediodía del solsticio de verano, el Sol estaba justo encima de Siena (hoy Asuán), mientras que en Alejandría la sombra de un palo mostraba el Sol a unos 7.2° de la vertical: 1/50 de una vuelta completa. La distancia entre las dos ciudades era de unos 5000 estadios, así que la circunferencia de la Tierra era de unos 50 × 5000 = 250 000 estadios. Todavía se discute cuánto se acercó, porque no sabemos exactamente cuánto medía su «estadio»: su método era excelente y la incertidumbre está en una unidad."
+   }
+  },
+  {
+   "focus": {
+    "en": "Analysing data: tables, graphs, patterns and conclusions",
+    "fr": "Analyser les données : tableaux, graphiques, tendances et conclusions",
+    "ht": "Analize done: tablo, graf, tandans ak konklizyon",
+    "es": "Analizar datos: tablas, gráficas, tendencias y conclusiones"
+   },
+   "world": {
+    "en": "During the Crimean War, the nurse Florence Nightingale collected the causes of death of British soldiers in the army hospitals. In 1858 she showed them in a new kind of chart — wedges around a circle, one for each month — which made one pattern impossible to miss: far more soldiers died of diseases that could be prevented, spread by dirt and crowding, than of their wounds. Her clear presentation of data helped persuade the government to improve hospital sanitation. A good graph does not decorate the data; it makes the pattern visible.",
+    "fr": "Pendant la guerre de Crimée, l’infirmière Florence Nightingale a recueilli les causes de décès des soldats britanniques dans les hôpitaux de l’armée. En 1858, elle les a présentées dans un nouveau type de graphique — des secteurs autour d’un cercle, un par mois — qui rendait une tendance impossible à manquer : beaucoup plus de soldats mouraient de maladies évitables, répandues par la saleté et l’entassement, que de leurs blessures. Sa présentation claire des données a aidé à convaincre le gouvernement d’améliorer l’hygiène des hôpitaux. Un bon graphique ne décore pas les données : il rend la tendance visible.",
+    "ht": "Pandan lagè Krime a, enfimyè Florence Nightingale te ranmase koz lanmò sòlda Britanik yo nan lopital lame a. An 1858, li te montre yo nan yon nouvo kalite graf — moso won ozalantou yon sèk, youn pou chak mwa — ki te fè yon tandans pa t ka pase inapèsi: anpil plis sòlda te mouri ak maladi yo te ka anpeche, ki te gaye ak salte ak twòp moun ansanm, pase ak blesi yo. Fason klè li te prezante done yo te ede konvenk gouvènman an pou amelyore ijyèn lopital yo. Yon bon graf pa dekore done yo; li fè tandans lan parèt.",
+    "es": "Durante la guerra de Crimea, la enfermera Florence Nightingale reunió las causas de muerte de los soldados británicos en los hospitales del ejército. En 1858 las mostró en un nuevo tipo de gráfica —sectores alrededor de un círculo, uno por mes— que hacía imposible no ver una tendencia: muchos más soldados morían de enfermedades evitables, propagadas por la suciedad y el hacinamiento, que de sus heridas. Su presentación clara de los datos ayudó a convencer al gobierno de mejorar la higiene de los hospitales. Una buena gráfica no decora los datos: hace visible la tendencia."
+   }
+  },
+  {
+   "focus": {
+    "en": "Evaluating an investigation: errors, accuracy and precision, reliability, validity and improvements",
+    "fr": "Évaluer une investigation : erreurs, exactitude et précision, fiabilité, validité et améliorations",
+    "ht": "Evalye yon envestigasyon: erè, egzaktitid ak prezisyon, fyabilite, validite ak amelyorasyon",
+    "es": "Evaluar una investigación: errores, exactitud y precisión, fiabilidad, validez y mejoras"
+   },
+   "world": {
+    "en": "In March 1989, two chemists at the University of Utah, Martin Fleischmann and Stanley Pons, announced at a press conference that they had produced 'cold fusion' — nuclear energy from a simple tabletop cell. Laboratories around the world rushed to repeat the experiment, and most could not reproduce the results. Within months most scientists had concluded that the claim was not supported. The story shows why results must be reproducible by others, and why scientists publish their methods so that anyone can check them.",
+    "fr": "En mars 1989, deux chimistes de l’université de l’Utah, Martin Fleischmann et Stanley Pons, ont annoncé lors d’une conférence de presse qu’ils avaient obtenu la « fusion froide » — de l’énergie nucléaire dans une simple cellule posée sur une table. Des laboratoires du monde entier se sont précipités pour refaire l’expérience, et la plupart n’ont pas pu reproduire les résultats. En quelques mois, la plupart des scientifiques avaient conclu que l’affirmation n’était pas appuyée. Cette histoire montre pourquoi des résultats doivent pouvoir être reproduits par d’autres, et pourquoi les scientifiques publient leurs méthodes pour que chacun puisse les vérifier.",
+    "ht": "Nan mwa mas 1989, de chimis nan Inivèsite Utah, Martin Fleischmann ak Stanley Pons, te anonse nan yon konferans pou laprès ke yo te fè « fizyon frèt » — enèji nikleyè nan yon ti aparèy senp sou yon tab. Laboratwa toupatou nan lemonn te prese refè eksperyans lan, e pifò pa t ka repwodui rezilta yo. Nan kèk mwa, pifò syantis te konkli ke deklarasyon an pa t sipòte. Istwa sa a montre poukisa lòt moun dwe ka repwodui rezilta yo, e poukisa syantis yo pibliye metòd yo pou nenpòt moun ka verifye yo.",
+    "es": "En marzo de 1989, dos químicos de la Universidad de Utah, Martin Fleischmann y Stanley Pons, anunciaron en una rueda de prensa que habían logrado la «fusión fría»: energía nuclear en una simple celda de mesa. Laboratorios de todo el mundo se apresuraron a repetir el experimento, y la mayoría no pudo reproducir los resultados. En pocos meses, la mayoría de los científicos había concluido que la afirmación no estaba respaldada. La historia muestra por qué otros deben poder reproducir los resultados, y por qué los científicos publican sus métodos para que cualquiera pueda comprobarlos."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Three repeats of a timing: 12.4 s, 12.8 s and 12.6 s. What is the mean, in seconds? Type the number only.",
+    "fr": "Trois répétitions d’un chronométrage : 12,4 s, 12,8 s et 12,6 s. Quelle est la moyenne, en secondes ? Tape seulement le nombre.",
+    "ht": "Twa repetisyon yon mezi tan: 12,4 s, 12,8 s ak 12,6 s. Ki mwayèn nan, an segonn? Tape sèlman nonb lan.",
+    "es": "Tres repeticiones de un tiempo: 12.4 s, 12.8 s y 12.6 s. ¿Cuál es la media, en segundos? Escribe solo el número."
+   },
+   "a": "12.6",
+   "calc": "(12.4+12.8+12.6)/3",
+   "why": {
+    "en": "(12.4 + 12.8 + 12.6) ÷ 3 = 37.8 ÷ 3 = 12.6 s.",
+    "fr": "(12,4 + 12,8 + 12,6) ÷ 3 = 37,8 ÷ 3 = 12,6 s.",
+    "ht": "(12,4 + 12,8 + 12,6) ÷ 3 = 37,8 ÷ 3 = 12,6 s.",
+    "es": "(12.4 + 12.8 + 12.6) ÷ 3 = 37.8 ÷ 3 = 12.6 s."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same repeats: 12.4 s, 12.8 s and 12.6 s. Using half the range, what is the uncertainty, in seconds? Type the number only.",
+    "fr": "Mêmes répétitions : 12,4 s, 12,8 s et 12,6 s. Avec la moitié de l’étendue, quelle est l’incertitude, en secondes ? Tape seulement le nombre.",
+    "ht": "Menm repetisyon yo: 12,4 s, 12,8 s ak 12,6 s. Avèk mwatye etandi a, ki ensètitid la, an segonn? Tape sèlman nonb lan.",
+    "es": "Mismas repeticiones: 12.4 s, 12.8 s y 12.6 s. Con la mitad del rango, ¿cuál es la incertidumbre, en segundos? Escribe solo el número."
+   },
+   "a": "0.2",
+   "calc": "(12.8-12.4)/2",
+   "why": {
+    "en": "Range = 12.8 − 12.4 = 0.4 s; half of it is 0.2 s, so the result is 12.6 ± 0.2 s.",
+    "fr": "Étendue = 12,8 − 12,4 = 0,4 s ; la moitié vaut 0,2 s, donc le résultat est 12,6 ± 0,2 s.",
+    "ht": "Etandi = 12,8 − 12,4 = 0,4 s; mwatye l se 0,2 s, kidonk rezilta a se 12,6 ± 0,2 s.",
+    "es": "Rango = 12.8 − 12.4 = 0.4 s; la mitad es 0.2 s, así que el resultado es 12.6 ± 0.2 s."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Five repeats: 31 s, 29 s, 30 s, 58 s and 30 s. The 58 s was checked and found to be a mistake. What is the mean of the other four, in seconds? Type the number only.",
+    "fr": "Cinq répétitions : 31 s, 29 s, 30 s, 58 s et 30 s. On a vérifié que 58 s était une erreur. Quelle est la moyenne des quatre autres, en secondes ? Tape seulement le nombre.",
+    "ht": "Senk repetisyon: 31 s, 29 s, 30 s, 58 s ak 30 s. Yo verifye ke 58 s te yon erè. Ki mwayèn kat lòt yo, an segonn? Tape sèlman nonb lan.",
+    "es": "Cinco repeticiones: 31 s, 29 s, 30 s, 58 s y 30 s. Se comprobó que 58 s fue un error. ¿Cuál es la media de los otros cuatro, en segundos? Escribe solo el número."
+   },
+   "a": "30",
+   "calc": "(31+29+30+30)/4",
+   "why": {
+    "en": "Leave out the anomaly (and say so): (31 + 29 + 30 + 30) ÷ 4 = 120 ÷ 4 = 30 s. With 58 s included the mean would be 35.6 s — a value that fits none of the real results.",
+    "fr": "On écarte la valeur aberrante (en le disant) : (31 + 29 + 30 + 30) ÷ 4 = 120 ÷ 4 = 30 s. Avec 58 s, la moyenne serait 35,6 s — une valeur qui ne correspond à aucun vrai résultat.",
+    "ht": "Retire valè aberan an (epi di sa): (31 + 29 + 30 + 30) ÷ 4 = 120 ÷ 4 = 30 s. Si 58 s te ladan, mwayèn nan t ap 35,6 s — yon valè ki pa koresponn ak okenn vrè rezilta.",
+    "es": "Deja fuera el dato anómalo (y dilo): (31 + 29 + 30 + 30) ÷ 4 = 120 ÷ 4 = 30 s. Con 58 s la media sería 35.6 s, un valor que no se parece a ningún resultado real."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A ruler can be read to ±1 mm. You measure a length of 20 mm. What is the percentage uncertainty? Type the number only.",
+    "fr": "Une règle se lit à ±1 mm près. Tu mesures une longueur de 20 mm. Quelle est l’incertitude en pourcentage ? Tape seulement le nombre.",
+    "ht": "Ou ka li yon règ a ±1 mm pre. Ou mezire yon longè 20 mm. Ki ensètitid la an pousantaj? Tape sèlman nonb lan.",
+    "es": "Una regla se lee con ±1 mm. Mides una longitud de 20 mm. ¿Cuál es la incertidumbre porcentual? Escribe solo el número."
+   },
+   "a": "5",
+   "calc": "1/20*100",
+   "why": {
+    "en": "1 ÷ 20 × 100 = 5%. For 200 mm the same ±1 mm would be only 0.5% — measure bigger amounts when you can.",
+    "fr": "1 ÷ 20 × 100 = 5 %. Pour 200 mm, le même ±1 mm ne ferait que 0,5 % — mesure de plus grandes quantités quand tu peux.",
+    "ht": "1 ÷ 20 × 100 = 5%. Pou 200 mm, menm ±1 mm nan t ap sèlman 0,5% — mezire pi gwo kantite lè ou kapab.",
+    "es": "1 ÷ 20 × 100 = 5 %. Para 200 mm, el mismo ±1 mm sería solo el 0.5 %: mide cantidades más grandes cuando puedas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Eratosthenes found that the Sun's angle at Alexandria was 7.2°. How many times does 7.2° go into a full circle of 360°? Type the number only.",
+    "fr": "Ératosthène a trouvé que l’angle du Soleil à Alexandrie était de 7,2°. Combien de fois 7,2° entre-t-il dans un tour complet de 360° ? Tape seulement le nombre.",
+    "ht": "Eratostèn te jwenn ang Solèy la nan Aleksandri te 7,2°. Konbyen fwa 7,2° antre nan yon tou konplè 360°? Tape sèlman nonb lan.",
+    "es": "Eratóstenes halló que el ángulo del Sol en Alejandría era de 7.2°. ¿Cuántas veces cabe 7.2° en una vuelta completa de 360°? Escribe solo el número."
+   },
+   "a": "50",
+   "calc": "360/7.2",
+   "why": {
+    "en": "360 ÷ 7.2 = 50, so the distance Syene–Alexandria is 1/50 of the way round the Earth.",
+    "fr": "360 ÷ 7,2 = 50, donc la distance Syène–Alexandrie vaut 1/50 du tour de la Terre.",
+    "ht": "360 ÷ 7,2 = 50, kidonk distans Syèn–Aleksandri se 1/50 tou Latè a.",
+    "es": "360 ÷ 7.2 = 50, así que la distancia Siena–Alejandría es 1/50 de la vuelta a la Tierra."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The cities were about 5,000 stadia apart and that is 1/50 of the Earth's circumference. What circumference, in stadia, did Eratosthenes get? Type the number only, with no spaces or commas.",
+    "fr": "Les villes étaient à environ 5 000 stades l’une de l’autre, soit 1/50 de la circonférence de la Terre. Quelle circonférence, en stades, Ératosthène a-t-il trouvée ? Tape seulement le nombre, sans espace ni virgule.",
+    "ht": "Vil yo te anviwon 5 000 estad youn ak lòt, sa ki se 1/50 sikonferans Latè. Ki sikonferans, an estad, Eratostèn te jwenn? Tape sèlman nonb lan, san espas ni vigil.",
+    "es": "Las ciudades estaban a unos 5000 estadios, que es 1/50 de la circunferencia de la Tierra. ¿Qué circunferencia, en estadios, obtuvo Eratóstenes? Escribe solo el número, sin espacios ni comas."
+   },
+   "a": "250000",
+   "calc": "50*5000",
+   "why": {
+    "en": "50 × 5,000 = 250,000 stadia. The method is sound; the uncertainty is in the length of a stadion.",
+    "fr": "50 × 5 000 = 250 000 stades. La méthode est solide ; l’incertitude vient de la longueur du stade.",
+    "ht": "50 × 5 000 = 250 000 estad. Metòd la solid; ensètitid la soti nan longè yon estad.",
+    "es": "50 × 5000 = 250 000 estadios. El método es sólido; la incertidumbre está en la longitud del estadio."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A ball dropped from 100 cm bounces to 62 cm. What percent of the drop height is the bounce? Type the number only.",
+    "fr": "Une balle lâchée de 100 cm rebondit à 62 cm. Quel pourcentage de la hauteur de lâcher représente le rebond ? Tape seulement le nombre.",
+    "ht": "Yon boul yo lage depi 100 cm rebondi rive 62 cm. Ki pousantaj wotè lage a rebondisman an ye? Tape sèlman nonb lan.",
+    "es": "Una pelota soltada desde 100 cm rebota hasta 62 cm. ¿Qué porcentaje de la altura de caída es el rebote? Escribe solo el número."
+   },
+   "a": "62",
+   "calc": "62/100*100",
+   "why": {
+    "en": "62 ÷ 100 × 100 = 62%. The other 38% of the energy went to heat and sound when the ball squashed and hit the floor.",
+    "fr": "62 ÷ 100 × 100 = 62 %. Les 38 % restants de l’énergie sont partis en chaleur et en son quand la balle s’est écrasée sur le sol.",
+    "ht": "62 ÷ 100 × 100 = 62%. Lòt 38% enèji a tounen chalè ak son lè boul la plati e frape planche a.",
+    "es": "62 ÷ 100 × 100 = 62 %. El otro 38 % de la energía se fue en calor y sonido cuando la pelota se aplastó contra el suelo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Your results show the bounce height is about 0.6 × the drop height for drops from 20 cm to 100 cm. Predict the bounce, in cm, for a drop of 80 cm. Type the number only.",
+    "fr": "Tes résultats montrent que la hauteur du rebond vaut environ 0,6 × la hauteur de lâcher, pour des lâchers de 20 cm à 100 cm. Prédis le rebond, en cm, pour un lâcher de 80 cm. Tape seulement le nombre.",
+    "ht": "Rezilta ou yo montre wotè rebondisman an se anviwon 0,6 × wotè lage a, pou lage soti 20 cm rive 100 cm. Predi rebondisman an, an cm, pou yon lage 80 cm. Tape sèlman nonb lan.",
+    "es": "Tus resultados muestran que la altura del rebote es de unos 0.6 × la altura de caída, para caídas de 20 cm a 100 cm. Predice el rebote, en cm, para una caída de 80 cm. Escribe solo el número."
+   },
+   "a": "48",
+   "calc": "0.6*80",
+   "why": {
+    "en": "0.6 × 80 = 48 cm. This is interpolation — inside the range you tested — so it is a safe prediction. Predicting for 10 m would be extrapolation far outside your data.",
+    "fr": "0,6 × 80 = 48 cm. C’est une interpolation — à l’intérieur de la plage testée — donc une prédiction sûre. Prédire pour 10 m serait une extrapolation loin de tes données.",
+    "ht": "0,6 × 80 = 48 cm. Se yon entèpolasyon — anndan bann valè ou te teste yo — kidonk se yon prediksyon ou ka fè konfyans. Predi pou 10 m t ap yon ekstrapolasyon byen lwen done ou yo.",
+    "es": "0.6 × 80 = 48 cm. Es una interpolación —dentro del intervalo que probaste—, así que es una predicción segura. Predecir para 10 m sería una extrapolación muy fuera de tus datos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You plan 5 drop heights and 3 repeats at each height. How many drops will you make in all? Type the number only.",
+    "fr": "Tu prévois 5 hauteurs de lâcher et 3 répétitions à chaque hauteur. Combien de lâchers feras-tu en tout ? Tape seulement le nombre.",
+    "ht": "Ou planifye 5 wotè lage ak 3 repetisyon pou chak wotè. Konbyen lage ou pral fè an tou? Tape sèlman nonb lan.",
+    "es": "Planeas 5 alturas de caída y 3 repeticiones en cada altura. ¿Cuántas caídas harás en total? Escribe solo el número."
+   },
+   "a": "15",
+   "calc": "5*3",
+   "why": {
+    "en": "5 × 3 = 15 drops — plus a few extra if a result looks like an anomaly and needs repeating.",
+    "fr": "5 × 3 = 15 lâchers — plus quelques-uns si un résultat semble aberrant et doit être refait.",
+    "ht": "5 × 3 = 15 lage — plis kèk anplis si yon rezilta sanble aberan e ou bezwen refè l.",
+    "es": "5 × 3 = 15 caídas, más algunas extra si un resultado parece anómalo y hay que repetirlo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A class measures the speed of sound as 323 m/s. The accepted value at that temperature is 340 m/s. What is the percentage error? Type the number only.",
+    "fr": "Une classe mesure la vitesse du son : 323 m/s. La valeur admise à cette température est 340 m/s. Quelle est l’erreur en pourcentage ? Tape seulement le nombre.",
+    "ht": "Yon klas mezire vitès son an: 323 m/s. Valè yo aksepte pou tanperati sa a se 340 m/s. Ki erè an pousantaj la? Tape sèlman nonb lan.",
+    "es": "Una clase mide la velocidad del sonido: 323 m/s. El valor aceptado a esa temperatura es 340 m/s. ¿Cuál es el error porcentual? Escribe solo el número."
+   },
+   "a": "5",
+   "calc": "(340-323)/340*100",
+   "why": {
+    "en": "(340 − 323) ÷ 340 × 100 = 17 ÷ 340 × 100 = 5%. The result is 5% too low — if every repeat was low, look for a systematic error such as a late start of the timer.",
+    "fr": "(340 − 323) ÷ 340 × 100 = 17 ÷ 340 × 100 = 5 %. Le résultat est 5 % trop bas — si toutes les répétitions étaient basses, cherche une erreur systématique, comme un chronomètre déclenché trop tard.",
+    "ht": "(340 − 323) ÷ 340 × 100 = 17 ÷ 340 × 100 = 5%. Rezilta a 5% twò ba — si tout repetisyon yo te ba, chèche yon erè sistematik, tankou yon kwonomèt ki kòmanse twò ta.",
+    "es": "(340 − 323) ÷ 340 × 100 = 17 ÷ 340 × 100 = 5 %. El resultado es un 5 % demasiado bajo: si todas las repeticiones fueron bajas, busca un error sistemático, como poner en marcha el cronómetro tarde."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "50 bean seeds are planted and 42 sprout. What percent sprouted? Type the number only.",
+    "fr": "On sème 50 graines de haricot et 42 germent. Quel pourcentage a germé ? Tape seulement le nombre.",
+    "ht": "Yo plante 50 grenn pwa e 42 jèmen. Ki pousantaj ki jèmen? Tape sèlman nonb lan.",
+    "es": "Se siembran 50 semillas de frijol y germinan 42. ¿Qué porcentaje germinó? Escribe solo el número."
+   },
+   "a": "84",
+   "calc": "42/50*100",
+   "why": {
+    "en": "42 ÷ 50 × 100 = 84%. Using 50 seeds rather than 2 makes the result much more reliable.",
+    "fr": "42 ÷ 50 × 100 = 84 %. Utiliser 50 graines au lieu de 2 rend le résultat beaucoup plus fiable.",
+    "ht": "42 ÷ 50 × 100 = 84%. Lè ou sèvi ak 50 grenn olye de 2, rezilta a pi fyab anpil.",
+    "es": "42 ÷ 50 × 100 = 84 %. Usar 50 semillas en lugar de 2 hace el resultado mucho más fiable."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Plants given plant food grew a mean of 14 cm; the control group with plain water grew a mean of 10 cm. By what percent is the treated group's growth greater than the control's? Type the number only.",
+    "fr": "Les plantes avec engrais ont poussé en moyenne de 14 cm ; le groupe témoin à l’eau simple, de 10 cm. De quel pourcentage la croissance du groupe traité dépasse-t-elle celle du témoin ? Tape seulement le nombre.",
+    "ht": "Plant ki te resevwa angrè yo te grandi an mwayèn 14 cm; gwoup temwen ak dlo senp lan te grandi an mwayèn 10 cm. Ak ki pousantaj kwasans gwoup ki resevwa tretman an pi gwo pase pa temwen an? Tape sèlman nonb lan.",
+    "es": "Las plantas con abono crecieron una media de 14 cm; el grupo de control con agua sola, una media de 10 cm. ¿En qué porcentaje supera el crecimiento del grupo tratado al del control? Escribe solo el número."
+   },
+   "a": "40",
+   "calc": "(14-10)/10*100",
+   "why": {
+    "en": "(14 − 10) ÷ 10 × 100 = 40%. Compare with the control, not with zero: the control shows how much the plants grow anyway.",
+    "fr": "(14 − 10) ÷ 10 × 100 = 40 %. Compare au témoin, pas à zéro : le témoin montre combien les plantes poussent de toute façon.",
+    "ht": "(14 − 10) ÷ 10 × 100 = 40%. Konpare ak temwen an, pa ak zewo: temwen an montre konbyen plant yo grandi kanmenm.",
+    "es": "(14 − 10) ÷ 10 × 100 = 40 %. Compara con el control, no con cero: el control muestra cuánto crecen las plantas de todos modos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "James Lind split 12 sailors into pairs, one pair per treatment. How many different treatments did he compare? Type the number only.",
+    "fr": "James Lind a réparti 12 marins en paires, une paire par traitement. Combien de traitements différents a-t-il comparés ? Tape seulement le nombre.",
+    "ht": "James Lind te separe 12 maren an pè, yon pè pou chak tretman. Konbyen tretman diferan li te konpare? Tape sèlman nonb lan.",
+    "es": "James Lind dividió a 12 marineros en parejas, una pareja por tratamiento. ¿Cuántos tratamientos distintos comparó? Escribe solo el número."
+   },
+   "a": "6",
+   "calc": "12/2",
+   "why": {
+    "en": "12 ÷ 2 = 6 treatments. With only 2 sailors per treatment the comparison was small — today a trial uses many more people, chosen at random.",
+    "fr": "12 ÷ 2 = 6 traitements. Avec seulement 2 marins par traitement, la comparaison était petite — aujourd’hui un essai utilise beaucoup plus de personnes, tirées au hasard.",
+    "ht": "12 ÷ 2 = 6 tretman. Ak sèlman 2 maren pou chak tretman, konparezon an te piti — jodi a yon esè sèvi ak anpil plis moun, yo chwazi o aza.",
+    "es": "12 ÷ 2 = 6 tratamientos. Con solo 2 marineros por tratamiento la comparación era pequeña: hoy un ensayo usa muchas más personas, elegidas al azar."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is a testable hypothesis?",
+    "fr": "Laquelle est une hypothèse testable ?",
+    "ht": "Kilès ki se yon ipotèz ou ka teste?",
+    "es": "¿Cuál es una hipótesis que se puede poner a prueba?"
+   },
+   "o": {
+    "en": [
+     "If the drop height increases, the bounce height will increase, because the ball has more energy to turn into motion",
+     "The ball will bounce well because it is a good ball",
+     "Balls are more fun than other toys",
+     "I wonder what bouncing is"
+    ],
+    "fr": [
+     "Si la hauteur de lâcher augmente, la hauteur du rebond augmentera, parce que la balle a plus d’énergie à transformer en mouvement",
+     "La balle rebondira bien parce que c’est une bonne balle",
+     "Les balles sont plus amusantes que les autres jouets",
+     "Je me demande ce qu’est un rebond"
+    ],
+    "ht": [
+     "Si wotè lage a ogmante, wotè rebondisman an ap ogmante, paske boul la gen plis enèji pou l tounen mouvman",
+     "Boul la ap rebondi byen paske se yon bon boul",
+     "Boul pi amizan pase lòt jwèt",
+     "M ap mande tèt mwen kisa rebondi ye"
+    ],
+    "es": [
+     "Si la altura de caída aumenta, la altura del rebote aumentará, porque la pelota tiene más energía para convertir en movimiento",
+     "La pelota rebotará bien porque es una buena pelota",
+     "Las pelotas son más divertidas que otros juguetes",
+     "Me pregunto qué es rebotar"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A hypothesis links two variables you can measure, gives a scientific reason, and could turn out wrong. The others are an opinion, a vague claim or a question.",
+    "fr": "Une hypothèse relie deux variables mesurables, donne une raison scientifique et pourrait se révéler fausse. Les autres sont une opinion, une affirmation vague ou une question.",
+    "ht": "Yon ipotèz mete de varyab ou ka mezire ansanm, bay yon rezon syantifik, e li ka vin fo. Lòt yo se yon opinyon, yon deklarasyon ki pa klè oswa yon kesyon.",
+    "es": "Una hipótesis relaciona dos variables que se pueden medir, da una razón científica y podría resultar falsa. Las demás son una opinión, una afirmación vaga o una pregunta."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student tests how the temperature of water affects how fast sugar dissolves. What is the dependent variable?",
+    "fr": "Un élève teste comment la température de l’eau influence la vitesse de dissolution du sucre. Quelle est la variable dépendante ?",
+    "ht": "Yon elèv ap teste kijan tanperati dlo a afekte vitès sik fonn. Kilès ki varyab depandan an?",
+    "es": "Un estudiante prueba cómo influye la temperatura del agua en lo rápido que se disuelve el azúcar. ¿Cuál es la variable dependiente?"
+   },
+   "o": {
+    "en": [
+     "The time the sugar takes to dissolve",
+     "The temperature of the water",
+     "The amount of water",
+     "The kind of sugar"
+    ],
+    "fr": [
+     "Le temps que met le sucre à se dissoudre",
+     "La température de l’eau",
+     "La quantité d’eau",
+     "La sorte de sucre"
+    ],
+    "ht": [
+     "Tan sik la pran pou l fonn",
+     "Tanperati dlo a",
+     "Kantite dlo a",
+     "Kalite sik la"
+    ],
+    "es": [
+     "El tiempo que tarda el azúcar en disolverse",
+     "La temperatura del agua",
+     "La cantidad de agua",
+     "El tipo de azúcar"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The dependent variable is what you measure. Temperature is the independent variable (changed on purpose); the amount of water and kind of sugar are control variables.",
+    "fr": "La variable dépendante est ce que l’on mesure. La température est la variable indépendante (changée exprès) ; la quantité d’eau et la sorte de sucre sont des variables contrôlées.",
+    "ht": "Varyab depandan an se sa ou mezire. Tanperati a se varyab endepandan an (ou chanje l espre); kantite dlo ak kalite sik se varyab kontwòl.",
+    "es": "La variable dependiente es la que mides. La temperatura es la independiente (se cambia a propósito); la cantidad de agua y el tipo de azúcar son variables controladas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why does a test of a new plant food need a control group of plants given only water?",
+    "fr": "Pourquoi un test d’un nouvel engrais a-t-il besoin d’un groupe témoin de plantes arrosées à l’eau seule ?",
+    "ht": "Poukisa yon tès sou yon nouvo angrè bezwen yon gwoup temwen plant ki resevwa sèlman dlo?",
+    "es": "¿Por qué una prueba de un abono nuevo necesita un grupo de control de plantas regadas solo con agua?"
+   },
+   "o": {
+    "en": [
+     "To show how much the plants grow without the plant food, so any extra growth can be linked to it",
+     "To use up the extra plants",
+     "To make the experiment take longer",
+     "Because plant food is dangerous"
+    ],
+    "fr": [
+     "Pour montrer combien les plantes poussent sans engrais, afin de relier toute croissance en plus à l’engrais",
+     "Pour utiliser les plantes en trop",
+     "Pour que l’expérience dure plus longtemps",
+     "Parce que l’engrais est dangereux"
+    ],
+    "ht": [
+     "Pou montre konbyen plant yo grandi san angrè a, pou nou ka lye nenpòt kwasans anplis ak angrè a",
+     "Pou itilize plant ki te rete yo",
+     "Pou eksperyans lan dire pi lontan",
+     "Paske angrè danjere"
+    ],
+    "es": [
+     "Para mostrar cuánto crecen las plantas sin el abono, y así relacionar cualquier crecimiento extra con él",
+     "Para gastar las plantas que sobran",
+     "Para que el experimento dure más",
+     "Porque el abono es peligroso"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Plants grow anyway. Only by comparing with an identical group without the plant food can you see the effect of the plant food itself — as Lind compared his six pairs.",
+    "fr": "Les plantes poussent de toute façon. Ce n’est qu’en comparant avec un groupe identique sans engrais qu’on voit l’effet de l’engrais lui-même — comme Lind a comparé ses six paires.",
+    "ht": "Plant yo grandi kanmenm. Se sèlman lè ou konpare ak yon gwoup idantik san angrè a ou ka wè efè angrè a li menm — menm jan Lind te konpare sis pè li yo.",
+    "es": "Las plantas crecen de todos modos. Solo comparando con un grupo idéntico sin abono puedes ver el efecto del propio abono, como Lind comparó sus seis parejas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student tests a new ball AND drops it from a new height at the same time, and the bounce changes. What can she conclude?",
+    "fr": "Une élève teste une nouvelle balle ET la lâche d’une nouvelle hauteur en même temps, et le rebond change. Que peut-elle conclure ?",
+    "ht": "Yon elèv teste yon nouvo boul E li lage l depi yon nouvo wotè an menm tan, e rebondisman an chanje. Kisa li ka konkli?",
+    "es": "Una estudiante prueba una pelota nueva Y la suelta desde una altura nueva a la vez, y el rebote cambia. ¿Qué puede concluir?"
+   },
+   "o": {
+    "en": [
+     "Nothing certain about either cause — two variables changed, so the test is not fair",
+     "The new ball caused the change",
+     "The new height caused the change",
+     "Both caused exactly half of the change"
+    ],
+    "fr": [
+     "Rien de sûr sur aucune des causes — deux variables ont changé, donc le test n’est pas équitable",
+     "La nouvelle balle a causé le changement",
+     "La nouvelle hauteur a causé le changement",
+     "Chacune a causé exactement la moitié du changement"
+    ],
+    "ht": [
+     "Anyen sèten sou okenn nan koz yo — de varyab chanje, kidonk tès la pa jis",
+     "Nouvo boul la lakòz chanjman an",
+     "Nouvo wotè a lakòz chanjman an",
+     "Chak te lakòz egzakteman mwatye chanjman an"
+    ],
+    "es": [
+     "Nada seguro sobre ninguna de las causas: cambiaron dos variables, así que la prueba no es justa",
+     "La pelota nueva causó el cambio",
+     "La altura nueva causó el cambio",
+     "Cada una causó exactamente la mitad del cambio"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Change one variable at a time. With two changes the effects are mixed together and cannot be separated.",
+    "fr": "Change une variable à la fois. Avec deux changements, les effets se mélangent et ne peuvent pas être séparés.",
+    "ht": "Chanje yon varyab alafwa. Ak de chanjman, efè yo melanje e ou pa ka separe yo.",
+    "es": "Cambia una variable cada vez. Con dos cambios los efectos se mezclan y no se pueden separar."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Four darts land in a tight group, but far from the centre of the board. The throws are…",
+    "fr": "Quatre fléchettes se plantent bien groupées, mais loin du centre de la cible. Les lancers sont…",
+    "ht": "Kat flechèt tonbe byen sere ansanm, men lwen sant sib la. Lanse yo…",
+    "es": "Cuatro dardos quedan muy juntos, pero lejos del centro de la diana. Los lanzamientos son…"
+   },
+   "o": {
+    "en": [
+     "precise but not accurate",
+     "accurate but not precise",
+     "both accurate and precise",
+     "neither — precision and accuracy mean the same"
+    ],
+    "fr": [
+     "précis mais pas exacts",
+     "exacts mais pas précis",
+     "à la fois exacts et précis",
+     "ni l’un ni l’autre — précision et exactitude veulent dire la même chose"
+    ],
+    "ht": [
+     "presi men pa egzak",
+     "egzak men pa presi",
+     "toulède egzak e presi",
+     "ni youn ni lòt — prezisyon ak egzaktitid vle di menm bagay"
+    ],
+    "es": [
+     "precisos pero no exactos",
+     "exactos pero no precisos",
+     "exactos y precisos a la vez",
+     "ninguna de las dos: precisión y exactitud significan lo mismo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Precise = close to each other. Accurate = close to the true value (the centre). A tight group off-centre often means a systematic error.",
+    "fr": "Précis = proches les uns des autres. Exact = proche de la vraie valeur (le centre). Un groupe serré décalé signale souvent une erreur systématique.",
+    "ht": "Presi = toupre youn ak lòt. Egzak = toupre vrè valè a (sant lan). Yon gwoup sere ki pa nan sant souvan vle di gen yon erè sistematik.",
+    "es": "Precisos = cerca unos de otros. Exactos = cerca del valor verdadero (el centro). Un grupo apretado desviado suele indicar un error sistemático."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A kitchen scale shows 0.5 g with nothing on it, and every mass you measure is 0.5 g too big. This is…",
+    "fr": "Une balance de cuisine affiche 0,5 g à vide, et chaque masse mesurée est trop grande de 0,5 g. C’est…",
+    "ht": "Yon balans kizin montre 0,5 g lè pa gen anyen sou li, e chak mas ou mezire 0,5 g twò gwo. Sa se…",
+    "es": "Una báscula de cocina marca 0.5 g sin nada encima, y cada masa que mides sale 0.5 g de más. Esto es…"
+   },
+   "o": {
+    "en": [
+     "a systematic (zero) error — repeating will not remove it; correct the scale or subtract 0.5 g",
+     "a random error — taking more repeats will remove it",
+     "an anomaly — delete the largest result",
+     "not an error, because the scale is digital"
+    ],
+    "fr": [
+     "une erreur systématique (de zéro) — répéter ne l’enlève pas ; il faut régler la balance ou retirer 0,5 g",
+     "une erreur aléatoire — plus de répétitions l’enlèveront",
+     "une valeur aberrante — efface le plus grand résultat",
+     "pas une erreur, car la balance est numérique"
+    ],
+    "ht": [
+     "yon erè sistematik (erè zewo) — repete p ap retire l; regle balans lan oswa retire 0,5 g",
+     "yon erè o aza — plis repetisyon ap retire l",
+     "yon valè aberan — efase pi gwo rezilta a",
+     "se pa yon erè, paske balans lan nimerik"
+    ],
+    "es": [
+     "un error sistemático (de cero): repetir no lo quita; hay que ajustar la báscula o restar 0.5 g",
+     "un error aleatorio: más repeticiones lo quitarán",
+     "un dato anómalo: borra el resultado más grande",
+     "no es un error, porque la báscula es digital"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "It pushes every result the same way by the same amount, so the mean of many repeats is still 0.5 g too big. Fix the instrument (press 'zero' / tare) or correct each value.",
+    "fr": "Elle décale chaque résultat dans le même sens de la même quantité, donc la moyenne de nombreuses répétitions reste trop grande de 0,5 g. Il faut corriger l’instrument (touche « zéro » / tare) ou chaque valeur.",
+    "ht": "Li pouse chak rezilta nan menm sans ak menm kantite, kidonk mwayèn anpil repetisyon toujou 0,5 g twò gwo. Korije enstriman an (peze « zewo » / tare) oswa korije chak valè.",
+    "es": "Empuja cada resultado hacia el mismo lado en la misma cantidad, así que la media de muchas repeticiones sigue siendo 0.5 g de más. Corrige el instrumento (botón «cero» / tara) o cada valor."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "One result in your table looks far from all the others. What is the best thing to do?",
+    "fr": "Un résultat de ton tableau semble très loin de tous les autres. Que vaut-il mieux faire ?",
+    "ht": "Yon rezilta nan tablo ou a sanble byen lwen tout lòt yo. Kisa ki pi bon pou fè?",
+    "es": "Un resultado de tu tabla parece muy lejos de todos los demás. ¿Qué es lo mejor que puedes hacer?"
+   },
+   "o": {
+    "en": [
+     "Check for a mistake, repeat that measurement, and if you leave it out of the mean, say so and why",
+     "Delete it quietly so the table looks neat",
+     "Change it to match the others",
+     "Keep it in the mean and say nothing"
+    ],
+    "fr": [
+     "Chercher une erreur, refaire cette mesure, et si tu l’écartes de la moyenne, le dire et expliquer pourquoi",
+     "L’effacer discrètement pour que le tableau soit propre",
+     "Le modifier pour qu’il ressemble aux autres",
+     "Le garder dans la moyenne sans rien dire"
+    ],
+    "ht": [
+     "Chèche si gen yon erè, refè mezi sa a, e si ou retire l nan mwayèn nan, di sa ak poukisa",
+     "Efase l an kachèt pou tablo a parèt pwòp",
+     "Chanje l pou l sanble ak lòt yo",
+     "Kite l nan mwayèn nan epi pa di anyen"
+    ],
+    "es": [
+     "Buscar un error, repetir esa medida y, si lo dejas fuera de la media, decirlo y explicar por qué",
+     "Borrarlo en silencio para que la tabla quede bonita",
+     "Cambiarlo para que se parezca a los demás",
+     "Dejarlo en la media sin decir nada"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Honest science never hides or changes data. An anomaly may be a mistake — or a real discovery — so you check, repeat and report what you did.",
+    "fr": "Une science honnête ne cache ni ne modifie jamais des données. Une valeur aberrante peut être une erreur — ou une vraie découverte — donc on vérifie, on refait et on dit ce qu’on a fait.",
+    "ht": "Syans onèt pa janm kache ni chanje done. Yon valè aberan ka yon erè — oswa yon vrè dekouvèt — kidonk ou verifye, ou refè e ou di sa ou fè.",
+    "es": "La ciencia honesta nunca oculta ni cambia datos. Un dato anómalo puede ser un error… o un descubrimiento real, así que compruebas, repites e informas de lo que hiciste."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You measure how the temperature of water (20, 40, 60 and 80 °C) affects dissolving time. Which graph fits best?",
+    "fr": "Tu mesures comment la température de l’eau (20, 40, 60 et 80 °C) influence le temps de dissolution. Quel graphique convient le mieux ?",
+    "ht": "Ou mezire kijan tanperati dlo a (20, 40, 60 ak 80 °C) afekte tan pou fonn. Ki graf ki pi bon?",
+    "es": "Mides cómo influye la temperatura del agua (20, 40, 60 y 80 °C) en el tiempo de disolución. ¿Qué gráfica es la mejor?"
+   },
+   "o": {
+    "en": [
+     "A line graph or scatter graph, temperature along the x-axis and time up the y-axis",
+     "A bar chart, because there are four temperatures",
+     "A pie chart of the four times",
+     "A line graph with time along the x-axis and temperature up the y-axis"
+    ],
+    "fr": [
+     "Une courbe ou un nuage de points, la température sur l’axe des x et le temps sur l’axe des y",
+     "Un diagramme en barres, parce qu’il y a quatre températures",
+     "Un diagramme circulaire des quatre temps",
+     "Une courbe avec le temps sur l’axe des x et la température sur l’axe des y"
+    ],
+    "ht": [
+     "Yon graf liy oswa yon nwaj pwen, tanperati sou aks x e tan sou aks y",
+     "Yon graf ba, paske gen kat tanperati",
+     "Yon graf an sèk pou kat tan yo",
+     "Yon graf liy ak tan sou aks x e tanperati sou aks y"
+    ],
+    "es": [
+     "Una gráfica de líneas o de dispersión, con la temperatura en el eje x y el tiempo en el eje y",
+     "Una gráfica de barras, porque hay cuatro temperaturas",
+     "Una gráfica circular de los cuatro tiempos",
+     "Una gráfica de líneas con el tiempo en el eje x y la temperatura en el eje y"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Temperature is a number that can take any value, so a line or scatter graph shows the pattern between the points. The independent variable (temperature) goes along the x-axis.",
+    "fr": "La température est un nombre qui peut prendre n’importe quelle valeur, donc une courbe ou un nuage de points montre la tendance entre les points. La variable indépendante (température) va sur l’axe des x.",
+    "ht": "Tanperati se yon nonb ki ka pran nenpòt valè, kidonk yon graf liy oswa yon nwaj pwen montre tandans lan ant pwen yo. Varyab endepandan an (tanperati) ale sou aks x.",
+    "es": "La temperatura es un número que puede tomar cualquier valor, así que una gráfica de líneas o de dispersión muestra la tendencia entre los puntos. La variable independiente (temperatura) va en el eje x."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student tested one ball on one floor, from 20 cm to 100 cm. Which conclusion goes no further than her data?",
+    "fr": "Une élève a testé une balle sur un sol, de 20 cm à 100 cm. Quelle conclusion ne va pas plus loin que ses données ?",
+    "ht": "Yon elèv te teste yon sèl boul sou yon sèl planche, soti 20 cm rive 100 cm. Ki konklizyon ki pa ale pi lwen pase done li yo?",
+    "es": "Una estudiante probó una pelota en un suelo, de 20 cm a 100 cm. ¿Qué conclusión no va más allá de sus datos?"
+   },
+   "o": {
+    "en": [
+     "For this ball on this floor, between 20 and 100 cm, the bounce height increased steadily with the drop height",
+     "All balls always bounce to 60% of their height",
+     "Dropped from a 10-metre roof, the ball would bounce 6 metres",
+     "Drop height is the only thing that affects bouncing"
+    ],
+    "fr": [
+     "Pour cette balle sur ce sol, entre 20 et 100 cm, la hauteur du rebond a augmenté régulièrement avec la hauteur de lâcher",
+     "Toutes les balles rebondissent toujours à 60 % de leur hauteur",
+     "Lâchée d’un toit de 10 mètres, la balle rebondirait de 6 mètres",
+     "La hauteur de lâcher est la seule chose qui influence le rebond"
+    ],
+    "ht": [
+     "Pou boul sa a sou planche sa a, ant 20 ak 100 cm, wotè rebondisman an te ogmante regilyèman ak wotè lage a",
+     "Tout boul toujou rebondi rive 60% wotè yo",
+     "Si yo lage l depi yon do kay 10 mèt, boul la t ap rebondi 6 mèt",
+     "Wotè lage se sèl bagay ki afekte rebondisman"
+    ],
+    "es": [
+     "Para esta pelota en este suelo, entre 20 y 100 cm, la altura del rebote aumentó de forma regular con la altura de caída",
+     "Todas las pelotas rebotan siempre al 60 % de su altura",
+     "Soltada desde un techo de 10 metros, la pelota rebotaría 6 metros",
+     "La altura de caída es lo único que influye en el rebote"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A conclusion is limited to what was tested. Other balls, other floors and much bigger heights (where air resistance matters) were never tested.",
+    "fr": "Une conclusion se limite à ce qui a été testé. D’autres balles, d’autres sols et des hauteurs bien plus grandes (où la résistance de l’air compte) n’ont jamais été testés.",
+    "ht": "Yon konklizyon limite a sa yo te teste. Lòt boul, lòt planche ak wotè ki pi gwo anpil (kote rezistans lè a konte) pa t janm teste.",
+    "es": "Una conclusión se limita a lo que se probó. Otras pelotas, otros suelos y alturas mucho mayores (donde cuenta la resistencia del aire) nunca se probaron."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Other laboratories could not get the same 'cold fusion' results as the Utah chemists in 1989. In science, this means the results were not…",
+    "fr": "D’autres laboratoires n’ont pas obtenu les mêmes résultats de « fusion froide » que les chimistes de l’Utah en 1989. En science, cela veut dire que les résultats n’étaient pas…",
+    "ht": "Lòt laboratwa pa t ka jwenn menm rezilta « fizyon frèt » ak chimis Utah yo an 1989. Nan syans, sa vle di rezilta yo pa t…",
+    "es": "Otros laboratorios no pudieron obtener los mismos resultados de «fusión fría» que los químicos de Utah en 1989. En ciencia, esto significa que los resultados no eran…"
+   },
+   "o": {
+    "en": [
+     "reproducible",
+     "precise",
+     "published",
+     "interesting"
+    ],
+    "fr": [
+     "reproductibles",
+     "précis",
+     "publiés",
+     "intéressants"
+    ],
+    "ht": [
+     "repwodiktib",
+     "presi",
+     "pibliye",
+     "enteresan"
+    ],
+    "es": [
+     "reproducibles",
+     "precisos",
+     "publicados",
+     "interesantes"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Reproducible = other people, with other equipment, get the same results. A claim that no one else can reproduce is not accepted, however exciting it sounds.",
+    "fr": "Reproductible = d’autres personnes, avec un autre matériel, obtiennent les mêmes résultats. Une affirmation que personne ne peut reproduire n’est pas acceptée, même si elle semble passionnante.",
+    "ht": "Repwodiktib = lòt moun, ak lòt materyèl, jwenn menm rezilta yo. Yon deklarasyon pèsonn lòt pa ka repwodui pa aksepte, kèlkeswa jan li sanble enteresan.",
+    "es": "Reproducible = otras personas, con otro material, obtienen los mismos resultados. Una afirmación que nadie más puede reproducir no se acepta, por emocionante que parezca."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which improvement best reduces the random error in reading how high a ball bounces?",
+    "fr": "Quelle amélioration réduit le mieux l’erreur aléatoire dans la lecture de la hauteur du rebond ?",
+    "ht": "Ki amelyorasyon ki pi byen diminye erè o aza lè w ap li wotè yon boul rebondi?",
+    "es": "¿Qué mejora reduce mejor el error aleatorio al leer la altura del rebote?"
+   },
+   "o": {
+    "en": [
+     "Film the bounce next to a measuring tape and read the height from the video, then repeat and average",
+     "Use a different ball each time",
+     "Measure only once, very carefully",
+     "Round every result to the nearest metre"
+    ],
+    "fr": [
+     "Filmer le rebond à côté d’un mètre ruban, lire la hauteur sur la vidéo, puis répéter et faire la moyenne",
+     "Utiliser une balle différente à chaque fois",
+     "Mesurer une seule fois, très soigneusement",
+     "Arrondir chaque résultat au mètre près"
+    ],
+    "ht": [
+     "Filme rebondisman an akote yon mèt riban, li wotè a nan videyo a, answit repete e fè mwayèn",
+     "Sèvi ak yon lòt boul chak fwa",
+     "Mezire yon sèl fwa, ak anpil atansyon",
+     "Awondi chak rezilta nan mèt ki pi pre a"
+    ],
+    "es": [
+     "Filmar el rebote junto a una cinta métrica, leer la altura en el video y luego repetir y sacar la media",
+     "Usar una pelota distinta cada vez",
+     "Medir una sola vez, con mucho cuidado",
+     "Redondear cada resultado al metro más cercano"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The top of a bounce lasts an instant, so eye readings scatter. A video lets you pause at the highest point; repeats and a mean reduce what scatter is left. Changing the ball breaks the fair test.",
+    "fr": "Le sommet d’un rebond ne dure qu’un instant, donc les lectures à l’œil se dispersent. Une vidéo permet de s’arrêter au point le plus haut ; répéter et faire la moyenne réduisent la dispersion qui reste. Changer de balle casse le test équitable.",
+    "ht": "Tèt yon rebondisman dire yon ti moman, kidonk lekti ak je gaye. Yon videyo pèmèt ou kanpe nan pi wo pwen an; repetisyon ak mwayèn diminye sa ki rete. Chanje boul kraze tès jis la.",
+    "es": "El punto más alto de un rebote dura un instante, así que las lecturas a ojo se dispersan. Un video te deja pausar en el punto más alto; repetir y sacar la media reduce la dispersión que queda. Cambiar de pelota rompe la prueba justa."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A phone stopwatch shows 0.01 s. Why is the real uncertainty of a hand-timed result much bigger than 0.01 s?",
+    "fr": "Un chronomètre de téléphone affiche 0,01 s. Pourquoi l’incertitude réelle d’un temps mesuré à la main est-elle bien plus grande que 0,01 s ?",
+    "ht": "Yon kwonomèt telefòn montre 0,01 s. Poukisa vrè ensètitid yon tan ou mezire ak men w pi gwo anpil pase 0,01 s?",
+    "es": "El cronómetro de un teléfono muestra 0.01 s. ¿Por qué la incertidumbre real de un tiempo medido a mano es mucho mayor que 0.01 s?"
+   },
+   "o": {
+    "en": [
+     "Your reaction time in starting and stopping it is about 0.2 s",
+     "Phones are always wrong",
+     "The display is too small",
+     "Time cannot be measured"
+    ],
+    "fr": [
+     "Ton temps de réaction pour le lancer et l’arrêter est d’environ 0,2 s",
+     "Les téléphones se trompent toujours",
+     "L’écran est trop petit",
+     "On ne peut pas mesurer le temps"
+    ],
+    "ht": [
+     "Tan reyaksyon ou pou kòmanse l ak kanpe l se anviwon 0,2 s",
+     "Telefòn toujou fè erè",
+     "Ekran an twò piti",
+     "Ou pa ka mezire tan"
+    ],
+    "es": [
+     "Tu tiempo de reacción al ponerlo en marcha y pararlo es de unos 0.2 s",
+     "Los teléfonos siempre se equivocan",
+     "La pantalla es demasiado pequeña",
+     "El tiempo no se puede medir"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The resolution of the display is not the uncertainty of the measurement. The person is part of the instrument — time 10 swings or a long fall, and repeat.",
+    "fr": "La résolution de l’affichage n’est pas l’incertitude de la mesure. La personne fait partie de l’instrument — chronomètre 10 oscillations ou une longue chute, et répète.",
+    "ht": "Rezolisyon ekran an se pa ensètitid mezi a. Moun nan fè pati enstriman an — mezire 10 balansman oswa yon long tonbe, e repete.",
+    "es": "La resolución de la pantalla no es la incertidumbre de la medida. La persona es parte del instrumento: cronometra 10 oscilaciones o una caída larga, y repite."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Plan a full investigation, typed in numbered parts: 'How does the length of a paper spinner's wings affect how long it takes to fall 2 metres?' Give (a) a hypothesis with a reason, (b) the independent, dependent and control variables, (c) five values for the wing length, (d) how many repeats and how you will spot anomalies, (e) your results table with headings and units, (f) the kind of graph and why, and (g) two hazards and how you will reduce them.",
+   "fr": "Planifie une investigation complète, tapée en parties numérotées : « Comment la longueur des ailes d’une hélice en papier influence-t-elle le temps qu’elle met à tomber de 2 mètres ? » Donne (a) une hypothèse avec une raison, (b) les variables indépendante, dépendante et contrôlées, (c) cinq valeurs de longueur d’aile, (d) le nombre de répétitions et comment tu repéreras les valeurs aberrantes, (e) ton tableau de résultats avec titres et unités, (f) le type de graphique et pourquoi, et (g) deux dangers et comment tu les réduiras.",
+   "ht": "Planifye yon envestigasyon konplè, tape an pati ki gen nimewo: « Kijan longè zèl yon ti elis papye afekte konbyen tan li pran pou l tonbe 2 mèt? » Bay (a) yon ipotèz ak yon rezon, (b) varyab endepandan, depandan ak kontwòl yo, (c) senk valè pou longè zèl la, (d) konbyen repetisyon ak kijan ou pral wè valè aberan yo, (e) tablo rezilta ou ak tit ak inite, (f) kalite graf la ak poukisa, ak (g) de danje ak kijan ou pral diminye yo.",
+   "es": "Planea una investigación completa, escrita en partes numeradas: «¿Cómo influye la longitud de las alas de un helicóptero de papel en el tiempo que tarda en caer 2 metros?» Da (a) una hipótesis con una razón, (b) las variables independiente, dependiente y controladas, (c) cinco valores para la longitud de las alas, (d) cuántas repeticiones y cómo detectarás los datos anómalos, (e) tu tabla de resultados con títulos y unidades, (f) el tipo de gráfica y por qué, y (g) dos peligros y cómo los reducirás."
+  },
+  {
+   "en": "Evaluate this made-up study: 'Ana wanted to show that her plant food works. She gave plant food to one bean plant on a sunny window and plain water to one bean plant in a dark hallway. After a week the plant with plant food was taller, so she wrote: plant food makes all plants grow faster.' Type at least four problems with the method and the conclusion, then type a better plan that fixes every one of them.",
+   "fr": "Évalue cette étude inventée : « Ana voulait montrer que son engrais marche. Elle a donné de l’engrais à un plant de haricot sur une fenêtre ensoleillée et de l’eau simple à un plant de haricot dans un couloir sombre. Au bout d’une semaine, le plant avec engrais était plus grand, alors elle a écrit : l’engrais fait pousser plus vite toutes les plantes. » Tape au moins quatre problèmes de la méthode et de la conclusion, puis un meilleur plan qui les corrige tous.",
+   "ht": "Evalye etid envante sa a: « Ana te vle montre angrè li a mache. Li te bay yon pye pwa ki sou yon fenèt ki gen solèy angrè, e li te bay yon pye pwa ki nan yon koridò ki fè nwa dlo senp. Apre yon semèn, pye ki te resevwa angrè a te pi wo, kidonk li te ekri: angrè fè tout plant grandi pi vit. » Tape omwen kat pwoblèm nan metòd la ak nan konklizyon an, answit tape yon pi bon plan ki korije yo tout.",
+   "es": "Evalúa este estudio inventado: «Ana quería demostrar que su abono funciona. Puso abono a una planta de frijol en una ventana soleada y agua sola a otra planta de frijol en un pasillo oscuro. Al cabo de una semana, la planta con abono era más alta, así que escribió: el abono hace crecer más rápido a todas las plantas.» Escribe al menos cuatro problemas del método y de la conclusión, y luego un plan mejor que los corrija todos."
+  },
+  {
+   "en": "Two groups timed the same toy car down the same ramp. Group A: 2.41 s, 2.43 s, 2.42 s. Group B: 2.1 s, 2.8 s, 2.4 s. A video showed the true time was 2.30 s. Type (a) the mean and the uncertainty (half the range) for each group, (b) which group was more precise and which was more accurate, and (c) what kind of error each group most likely had, and one way each group could fix it.",
+   "fr": "Deux groupes ont chronométré la même petite voiture sur la même rampe. Groupe A : 2,41 s, 2,43 s, 2,42 s. Groupe B : 2,1 s, 2,8 s, 2,4 s. Une vidéo a montré que le vrai temps était 2,30 s. Tape (a) la moyenne et l’incertitude (moitié de l’étendue) de chaque groupe, (b) quel groupe était le plus précis et lequel le plus exact, et (c) quel type d’erreur chaque groupe a le plus probablement eu, et un moyen pour chacun de la corriger.",
+   "ht": "De gwoup te mezire tan menm ti machin jwèt la sou menm pant lan. Gwoup A: 2,41 s, 2,43 s, 2,42 s. Gwoup B: 2,1 s, 2,8 s, 2,4 s. Yon videyo te montre vrè tan an se te 2,30 s. Tape (a) mwayèn nan ak ensètitid la (mwatye etandi a) pou chak gwoup, (b) ki gwoup ki te pi presi e kilès ki te pi egzak, ak (c) ki kalite erè chak gwoup te gen pi plis chans fè, ak yon fason chak gwoup ta ka korije l.",
+   "es": "Dos grupos cronometraron el mismo carrito de juguete en la misma rampa. Grupo A: 2.41 s, 2.43 s, 2.42 s. Grupo B: 2.1 s, 2.8 s, 2.4 s. Un video mostró que el tiempo verdadero era 2.30 s. Escribe (a) la media y la incertidumbre (mitad del rango) de cada grupo, (b) qué grupo fue más preciso y cuál más exacto, y (c) qué tipo de error tuvo probablemente cada grupo y una forma en que cada uno podría corregirlo."
+  }
+ ],
+ "task": {
+  "en": "This week's investigation, with a parent: how does drop height affect bounce height? You need a ball that bounces well (a tennis ball or rubber ball), a measuring tape or metre stick, a little tape, a hard floor next to a wall, and a phone to film. (1) Type your question, your hypothesis with a reason, and your prediction. (2) Make it a fair test: the independent variable is the drop height — 20, 40, 60, 80 and 100 cm, measured to the bottom of the ball; the dependent variable is the bounce height, measured to the bottom of the ball at the top of its first bounce; the control variables are the same ball, the same spot on the same floor, letting go without pushing, and the same person reading the height. Tape the measuring tape upright against the wall. (3) Drop the ball 3 times from each height. Film each bounce next to the tape and pause the video at the highest point to read it. If one result is far from the other two, drop it a fourth time and say which result you left out and why. (4) Open the sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type Drop (cm) in A1, Total of 3 bounces (cm) in B1 and Mean bounce (cm) in C1. In A2 to A6 type 20, 40, 60, 80 and 100. In B2 type your three bounces for 20 cm added together, for example =12+13+11, and the same in B3 to B6 for the other heights. In C2 type =B2/3, in C3 =B3/3, and so on to C6. Make the bar chart of the means. (5) For each height type the range of the three bounces and the uncertainty (half the range). (6) Type the pattern in words with numbers, and check it in the built-in grapher: if the bounce is about the same fraction of the drop every time, type y = that fraction × x (for example y = 0.6x) and compare the line with your means. (7) Type a conclusion: does the data support your hypothesis, and why, in terms of energy? Then type an evaluation: one random error, one possible systematic error, how precise your repeats were, and two specific improvements. Safety: clear the space of anything that can break, keep away from stairs, the parent holds the ball for the highest drops — nobody stands on a chair — and nobody plays near the wall while you measure. No outside websites: everything is done in the Academy and at home.",
+  "fr": "L’investigation de la semaine, avec un parent : comment la hauteur de lâcher influence-t-elle la hauteur du rebond ? Il te faut une balle qui rebondit bien (balle de tennis ou balle en caoutchouc), un mètre ruban ou un mètre rigide, un peu de ruban adhésif, un sol dur contre un mur et un téléphone pour filmer. (1) Tape ta question, ton hypothèse avec une raison et ta prédiction. (2) Fais un test équitable : la variable indépendante est la hauteur de lâcher — 20, 40, 60, 80 et 100 cm, mesurée jusqu’au bas de la balle ; la variable dépendante est la hauteur du rebond, mesurée au bas de la balle au sommet de son premier rebond ; les variables contrôlées sont la même balle, le même endroit du même sol, lâcher sans pousser et la même personne qui lit la hauteur. Fixe le mètre ruban droit contre le mur. (3) Lâche la balle 3 fois de chaque hauteur. Filme chaque rebond à côté du mètre et mets la vidéo en pause au point le plus haut pour lire la hauteur. Si un résultat est loin des deux autres, lâche-la une quatrième fois et dis quel résultat tu as écarté et pourquoi. (4) Ouvre le tableur : sur ta page d’accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, puis touche 🛠 Ouvrir le tableur (Open the sheet). Tape Lâcher (cm) en A1, Total des 3 rebonds (cm) en B1 et Rebond moyen (cm) en C1. De A2 à A6, tape 20, 40, 60, 80 et 100. En B2, tape tes trois rebonds pour 20 cm additionnés, par exemple =12+13+11, et de même de B3 à B6 pour les autres hauteurs. En C2 tape =B2/3, en C3 =B3/3, et ainsi de suite jusqu’à C6. Fais le diagramme en barres des moyennes. (5) Pour chaque hauteur, tape l’étendue des trois rebonds et l’incertitude (moitié de l’étendue). (6) Tape la tendance avec des mots et des nombres, et vérifie-la dans le grapheur intégré : si le rebond est à peu près la même fraction du lâcher à chaque fois, tape y = cette fraction × x (par exemple y = 0.6x) et compare la droite à tes moyennes. (7) Tape une conclusion : les données appuient-elles ton hypothèse, et pourquoi, en termes d’énergie ? Puis tape une évaluation : une erreur aléatoire, une erreur systématique possible, la précision de tes répétitions et deux améliorations précises. Sécurité : dégage l’espace de tout ce qui peut casser, reste loin des escaliers, le parent tient la balle pour les lâchers les plus hauts — personne ne monte sur une chaise — et personne ne joue près du mur pendant que tu mesures. Pas de sites extérieurs : tout se fait dans l’Académie et à la maison.",
+  "ht": "Envestigasyon semèn nan, avèk yon paran: kijan wotè lage a afekte wotè rebondisman an? Ou bezwen yon boul ki rebondi byen (yon boul tenis oswa yon boul kawoutchou), yon mèt riban oswa yon mèt rijid, yon ti tep, yon planche di akote yon mi, ak yon telefòn pou filme. (1) Tape kesyon ou, ipotèz ou ak yon rezon, ak prediksyon ou. (2) Fè l yon tès jis: varyab endepandan an se wotè lage a — 20, 40, 60, 80 ak 100 cm, mezire jous anba boul la; varyab depandan an se wotè rebondisman an, mezire anba boul la lè l rive nan tèt premye rebondisman an; varyab kontwòl yo se menm boul la, menm kote sou menm planche a, lage l san pouse l, ak menm moun k ap li wotè a. Kole mèt riban an dwat sou mi an. (3) Lage boul la 3 fwa depi chak wotè. Filme chak rebondisman akote mèt la epi kanpe videyo a nan pi wo pwen an pou li wotè a. Si yon rezilta lwen de lòt yo, lage l yon katriyèm fwa epi di ki rezilta ou retire ak poukisa. (4) Louvri fèy kalkil la: sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la (Open the sheet). Tape Lage (cm) nan A1, Total 3 rebondisman (cm) nan B1 ak Rebondisman mwayen (cm) nan C1. Nan A2 rive A6 tape 20, 40, 60, 80 ak 100. Nan B2 tape twa rebondisman ou yo pou 20 cm adisyone, pa egzanp =12+13+11, e menm jan an nan B3 rive B6 pou lòt wotè yo. Nan C2 tape =B2/3, nan C3 =B3/3, e konsa jous C6. Fè graf ba mwayèn yo. (5) Pou chak wotè, tape etandi twa rebondisman yo ak ensètitid la (mwatye etandi a). (6) Tape tandans lan ak mo ak nonb, epi verifye l nan grafè entegre a: si rebondisman an se apeprè menm fraksyon lage a chak fwa, tape y = fraksyon sa a × x (pa egzanp y = 0.6x) epi konpare liy lan ak mwayèn ou yo. (7) Tape yon konklizyon: èske done yo sipòte ipotèz ou, e poukisa, an tèm enèji? Answit tape yon evalyasyon: yon erè o aza, yon erè sistematik ki posib, kijan repetisyon ou yo te presi, ak de amelyorasyon presi. Sekirite: retire tout sa ki ka kraze nan espas la, rete lwen eskalye, paran an kenbe boul la pou lage ki pi wo yo — pèsonn pa monte sou yon chèz — e pèsonn pa jwe toupre mi an pandan w ap mezire. Pa gen sit deyò: tout bagay fèt nan Akademi an ak lakay ou.",
+  "es": "La investigación de la semana, con tu padre o tu madre: ¿cómo influye la altura de caída en la altura del rebote? Necesitas una pelota que rebote bien (una pelota de tenis o de goma), una cinta métrica o un metro rígido, un poco de cinta adhesiva, un suelo duro junto a una pared y un teléfono para filmar. (1) Escribe tu pregunta, tu hipótesis con una razón y tu predicción. (2) Haz una prueba justa: la variable independiente es la altura de caída —20, 40, 60, 80 y 100 cm, medida hasta la parte de abajo de la pelota—; la variable dependiente es la altura del rebote, medida en la parte de abajo de la pelota en lo más alto de su primer rebote; las variables controladas son la misma pelota, el mismo lugar del mismo suelo, soltarla sin empujar y la misma persona leyendo la altura. Pega la cinta métrica derecha contra la pared. (3) Suelta la pelota 3 veces desde cada altura. Filma cada rebote junto a la cinta y pausa el video en el punto más alto para leer la altura. Si un resultado está lejos de los otros dos, suéltala una cuarta vez y di qué resultado dejaste fuera y por qué. (4) Abre la hoja: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja, y toca 🛠 Abrir la hoja (Open the sheet). Escribe Caída (cm) en A1, Total de 3 rebotes (cm) en B1 y Rebote medio (cm) en C1. De A2 a A6 escribe 20, 40, 60, 80 y 100. En B2 escribe tus tres rebotes para 20 cm sumados, por ejemplo =12+13+11, y lo mismo de B3 a B6 para las otras alturas. En C2 escribe =B2/3, en C3 =B3/3, y así hasta C6. Haz la gráfica de barras de las medias. (5) Para cada altura escribe el rango de los tres rebotes y la incertidumbre (mitad del rango). (6) Escribe la tendencia con palabras y números, y compruébala en el graficador integrado: si el rebote es más o menos la misma fracción de la caída cada vez, escribe y = esa fracción × x (por ejemplo y = 0.6x) y compara la recta con tus medias. (7) Escribe una conclusión: ¿apoyan los datos tu hipótesis, y por qué, en términos de energía? Luego escribe una evaluación: un error aleatorio, un posible error sistemático, lo precisas que fueron tus repeticiones y dos mejoras concretas. Seguridad: quita del espacio todo lo que pueda romperse, mantente lejos de las escaleras, tu padre o tu madre sostiene la pelota en las caídas más altas —nadie se sube a una silla— y nadie juega cerca de la pared mientras mides. Sin sitios externos: todo se hace en la Academia y en casa."
+ }
+}
