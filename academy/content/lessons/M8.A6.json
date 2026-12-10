@@ -1,0 +1,945 @@
+{
+ "skill": "M8.A6",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Quadratic graphs and solving by factorising: parabolas, turning points and roots",
+  "fr": "Graphiques du second degré et résolution par factorisation : paraboles, sommets et racines",
+  "ht": "Graf fonksyon dezyèm degre ak rezoud pa faktorizasyon: parabòl, somè ak rasin",
+  "es": "Gráficas cuadráticas y resolución por factorización: parábolas, vértices y raíces"
+ },
+ "goals": {
+  "en": [
+   "Make a table of values for y = ax² + bx + c and describe its parabola: which way it opens, its turning point (vertex), its axis of symmetry and where it meets the axes",
+   "Solve quadratic equations by making one side 0, factorising and using the zero-product rule — and check each solution by substituting",
+   "Connect the solutions of ax² + bx + c = 0 with the x-intercepts of the graph: two, one or none",
+   "Model real problems (areas, consecutive numbers, a thrown ball) with a quadratic, solve it, and keep only the answers that make sense"
+  ],
+  "fr": [
+   "Dresser un tableau de valeurs pour y = ax² + bx + c et décrire sa parabole : dans quel sens elle s'ouvre, son sommet, son axe de symétrie et où elle coupe les axes",
+   "Résoudre des équations du second degré en ramenant un membre à 0, en factorisant et en utilisant la règle du produit nul — puis vérifier chaque solution en remplaçant",
+   "Relier les solutions de ax² + bx + c = 0 aux points où la courbe coupe l'axe des x : deux, un ou aucun",
+   "Modéliser des problèmes réels (aires, nombres consécutifs, balle lancée) par une équation du second degré, la résoudre et ne garder que les réponses qui ont un sens"
+  ],
+  "ht": [
+   "Fè yon tablo valè pou y = ax² + bx + c epi dekri parabòl li: nan ki sans li louvri, somè li, aks simetri li ak kote li koupe aks yo",
+   "Rezoud ekwasyon dezyèm degre lè w mete yon bò a 0, faktorize, epi sèvi ak règ pwodui ki egal zewo a — epi verifye chak solisyon lè w ranplase l",
+   "Konekte solisyon ax² + bx + c = 0 yo ak kote graf la koupe aks x la: de, youn oswa okenn",
+   "Modelize pwoblèm reyèl (sifas, nonm ki swiv youn lòt, yon boul yo voye) ak yon ekwasyon dezyèm degre, rezoud li, epi kenbe sèlman repons ki gen sans"
+  ],
+  "es": [
+   "Hacer una tabla de valores para y = ax² + bx + c y describir su parábola: hacia dónde abre, su vértice, su eje de simetría y dónde corta los ejes",
+   "Resolver ecuaciones cuadráticas igualando un lado a 0, factorizando y usando la regla del producto cero — y comprobar cada solución sustituyendo",
+   "Relacionar las soluciones de ax² + bx + c = 0 con los puntos donde la gráfica corta el eje x: dos, uno o ninguno",
+   "Modelar problemas reales (áreas, números consecutivos, una pelota lanzada) con una ecuación cuadrática, resolverla y quedarse solo con las respuestas que tienen sentido"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A quadratic function has x² as its highest power: y = ax² + bx + c, with a ≠ 0. Its graph is a smooth U-shaped curve called a parabola. Start with a table of values. For y = x² − 2x − 3 and x = −2, −1, 0, 1, 2, 3, 4 you get y = 5, 0, −3, −4, −3, 0, 5. Square first, then multiply, then add or subtract: at x = −2, x² = (−2)² = 4 (not −4), so y = 4 + 4 − 3 = 5. Look at the y-row: 5, 0, −3, −4, −3, 0, 5 reads the same from both ends — the parabola is symmetric. Nothing has to be drawn: type x^2 − 2x − 3 in the built-in grapher (🧰 How to show your work on a phone → Graphs with the grapher) and tap \"Table of values\" to check your table.",
+   "The sign of a decides the shape. If a > 0, the parabola opens upward (∪) and has a lowest point, a minimum. If a < 0, it opens downward (∩) and has a highest point, a maximum. The bigger the size of a, the narrower the curve: y = 3x² is narrower than y = x², and y = 0.5x² is wider. The turning point is called the vertex. The parabola is symmetric about the vertical line through the vertex, the axis of symmetry, x = −b/(2a). For y = x² − 2x − 3: x = −(−2)/(2 × 1) = 1, and y = 1 − 2 − 3 = −4, so the vertex is (1, −4), a minimum. The y-intercept is c, because x = 0 leaves only c: the point (0, −3).",
+   "Some quadratics are written to show their vertex: y = (x − h)² + k has its vertex at (h, k). In y = (x − 3)² + 2, the square (x − 3)² is never negative and is 0 when x = 3, so the smallest value of y is 2, at x = 3: the vertex is (3, 2), a minimum. y = −(x + 1)² + 5 opens downward and has a maximum at (−1, 5). Watch the sign: x + 1 = x − (−1), so h = −1. Expanding gives the usual form back: (x − 3)² + 2 = x² − 6x + 9 + 2 = x² − 6x + 11.",
+   "To solve a quadratic equation: first rearrange so that one side is 0, then factorise, then use the zero-product rule — if A × B = 0, then A = 0 or B = 0 (a product is 0 only when one of its factors is 0). x² − 2x − 3 = 0 → (x − 3)(x + 1) = 0 → x − 3 = 0 or x + 1 = 0 → x = 3 or x = −1. Check by substituting: 9 − 6 − 3 = 0 ✓ and 1 + 2 − 3 = 0 ✓. The rule works only with 0: (x − 3)(x + 1) = 5 does NOT mean x − 3 = 5. So x² + x = 12 must first become x² + x − 12 = 0 → (x + 4)(x − 3) = 0 → x = −4 or x = 3. Every way of factorising from the last unit works here. A common factor: x² − 5x = 0 → x(x − 5) = 0 → x = 0 or x = 5 (never divide both sides by x: you would lose x = 0). The difference of two squares: x² − 49 = 0 → (x − 7)(x + 7) = 0 → x = 7 or x = −7. Splitting the middle term: 2x² + 7x + 3 = 0 → (2x + 1)(x + 3) = 0 → x = −1/2 or x = −3.",
+   "The solutions of ax² + bx + c = 0 are the values of x where y = 0: the points where the graph meets the x-axis, called the x-intercepts, roots or zeros. y = x² − 2x − 3 crosses the x-axis at x = −1 and x = 3 — exactly the solutions of x² − 2x − 3 = 0. The vertex sits halfway between the two roots: (−1 + 3) ÷ 2 = 1. A parabola can cross the x-axis twice (two solutions), touch it once at its vertex (one repeated solution: x² − 6x + 9 = (x − 3)² = 0 gives only x = 3), or miss it completely (no real solution: x² + 4 = 0 has none, because x² + 4 is always at least 4). In the grapher, tap the points where the curve meets the x-axis to read the roots.",
+   "Word problems in four steps: (1) name the unknown and write every length or number in terms of it; (2) write the equation and make one side 0; (3) factorise and solve; (4) check each solution in the STORY and reject what is impossible — a length or a time cannot be negative. Example: a rectangle is 3 m longer than it is wide and its area is 40 m². x(x + 3) = 40 → x² + 3x − 40 = 0 → (x + 8)(x − 5) = 0 → x = 5 (x = −8 is rejected). It is 5 m by 8 m, and 5 × 8 = 40 ✓. A ball thrown straight up at 20 m/s has, in a simple model (no air resistance, g ≈ 10 m/s²), the height h = 20t − 5t² metres after t seconds. It is back on the ground when h = 0: 5t(4 − t) = 0 → t = 0 (the moment of the throw) or t = 4 s. Its highest point is halfway, at t = 2: h = 40 − 20 = 20 m."
+  ],
+  "fr": [
+   "Une fonction du second degré a x² comme plus grande puissance : y = ax² + bx + c, avec a ≠ 0. Sa courbe est une courbe lisse en forme de U appelée parabole. Commence par un tableau de valeurs. Pour y = x² − 2x − 3 et x = −2, −1, 0, 1, 2, 3, 4, on obtient y = 5, 0, −3, −4, −3, 0, 5. D'abord le carré, puis la multiplication, puis l'addition ou la soustraction : en x = −2, x² = (−2)² = 4 (pas −4), donc y = 4 + 4 − 3 = 5. Regarde la ligne des y : 5, 0, −3, −4, −3, 0, 5 se lit pareil dans les deux sens — la parabole est symétrique. Rien à dessiner à la main : tape x^2 − 2x − 3 dans le grapheur intégré (🧰 Montrer ton travail sur un téléphone → Graphiques avec le grapheur) et touche « Tableau de valeurs » pour vérifier ton tableau.",
+   "Le signe de a décide de la forme. Si a > 0, la parabole s'ouvre vers le haut (∪) et a un point le plus bas, un minimum. Si a < 0, elle s'ouvre vers le bas (∩) et a un point le plus haut, un maximum. Plus a est grand en valeur absolue, plus la courbe est étroite : y = 3x² est plus étroite que y = x², et y = 0,5x² est plus large. Le point où la courbe tourne s'appelle le sommet. La parabole est symétrique par rapport à la droite verticale qui passe par le sommet, l'axe de symétrie, x = −b/(2a). Pour y = x² − 2x − 3 : x = −(−2)/(2 × 1) = 1, et y = 1 − 2 − 3 = −4, donc le sommet est (1 ; −4), un minimum. L'ordonnée à l'origine est c, car x = 0 ne laisse que c : le point (0 ; −3).",
+   "Certaines fonctions du second degré sont écrites pour montrer leur sommet : y = (x − h)² + k a son sommet en (h ; k). Dans y = (x − 3)² + 2, le carré (x − 3)² n'est jamais négatif et vaut 0 quand x = 3, donc la plus petite valeur de y est 2, en x = 3 : le sommet est (3 ; 2), un minimum. y = −(x + 1)² + 5 s'ouvre vers le bas et a un maximum en (−1 ; 5). Attention au signe : x + 1 = x − (−1), donc h = −1. En développant, on retrouve la forme habituelle : (x − 3)² + 2 = x² − 6x + 9 + 2 = x² − 6x + 11.",
+   "Pour résoudre une équation du second degré : d'abord, réarrange pour qu'un membre soit 0, puis factorise, puis utilise la règle du produit nul — si A × B = 0, alors A = 0 ou B = 0 (un produit vaut 0 seulement si l'un de ses facteurs vaut 0). x² − 2x − 3 = 0 → (x − 3)(x + 1) = 0 → x − 3 = 0 ou x + 1 = 0 → x = 3 ou x = −1. Vérifie en remplaçant : 9 − 6 − 3 = 0 ✓ et 1 + 2 − 3 = 0 ✓. La règle ne marche qu'avec 0 : (x − 3)(x + 1) = 5 ne veut PAS dire x − 3 = 5. Donc x² + x = 12 doit d'abord devenir x² + x − 12 = 0 → (x + 4)(x − 3) = 0 → x = −4 ou x = 3. Toutes les façons de factoriser vues dans le chapitre précédent servent ici. Un facteur commun : x² − 5x = 0 → x(x − 5) = 0 → x = 0 ou x = 5 (ne divise jamais les deux membres par x : tu perdrais x = 0). La différence de deux carrés : x² − 49 = 0 → (x − 7)(x + 7) = 0 → x = 7 ou x = −7. Le terme du milieu coupé en deux : 2x² + 7x + 3 = 0 → (2x + 1)(x + 3) = 0 → x = −1/2 ou x = −3.",
+   "Les solutions de ax² + bx + c = 0 sont les valeurs de x pour lesquelles y = 0 : les points où la courbe rencontre l'axe des x, appelés racines ou zéros. y = x² − 2x − 3 coupe l'axe des x en x = −1 et x = 3 — exactement les solutions de x² − 2x − 3 = 0. Le sommet est à mi-chemin entre les deux racines : (−1 + 3) ÷ 2 = 1. Une parabole peut couper l'axe des x deux fois (deux solutions), le toucher une seule fois en son sommet (une solution double : x² − 6x + 9 = (x − 3)² = 0 donne seulement x = 3), ou ne pas le rencontrer du tout (aucune solution réelle : x² + 4 = 0 n'en a pas, car x² + 4 vaut toujours au moins 4). Dans le grapheur, touche les points où la courbe rencontre l'axe des x pour lire les racines.",
+   "Les problèmes en quatre étapes : (1) nomme l'inconnue et écris chaque longueur ou nombre en fonction d'elle ; (2) écris l'équation et ramène un membre à 0 ; (3) factorise et résous ; (4) vérifie chaque solution dans l'HISTOIRE et rejette ce qui est impossible — une longueur ou une durée ne peut pas être négative. Exemple : un rectangle est 3 m plus long que large et son aire est 40 m². x(x + 3) = 40 → x² + 3x − 40 = 0 → (x + 8)(x − 5) = 0 → x = 5 (x = −8 est rejeté). Il mesure 5 m sur 8 m, et 5 × 8 = 40 ✓. Une balle lancée verticalement à 20 m/s a, dans un modèle simple (sans frottement de l'air, g ≈ 10 m/s²), une hauteur h = 20t − 5t² mètres après t secondes. Elle revient au sol quand h = 0 : 5t(4 − t) = 0 → t = 0 (le moment du lancer) ou t = 4 s. Son point le plus haut est à mi-chemin, en t = 2 : h = 40 − 20 = 20 m."
+  ],
+  "ht": [
+   "Yon fonksyon dezyèm degre gen x² kòm pi gwo pisans: y = ax² + bx + c, avèk a ≠ 0. Graf li se yon koub lis ki gen fòm U, yo rele l parabòl. Kòmanse ak yon tablo valè. Pou y = x² − 2x − 3 ak x = −2, −1, 0, 1, 2, 3, 4, ou jwenn y = 5, 0, −3, −4, −3, 0, 5. Fè kare a anvan, apre sa miltiplikasyon an, apre sa adisyon oswa soustraksyon an: lè x = −2, x² = (−2)² = 4 (pa −4), kidonk y = 4 + 4 − 3 = 5. Gade liy y yo: 5, 0, −3, −4, −3, 0, 5 li menm jan nan de bout yo — parabòl la simetrik. Ou pa bezwen fè desen: tape x^2 − 2x − 3 nan grafè entegre a (🧰 Kijan pou montre travay ou sou yon telefòn → Graf ak grafè a) epi peze « Tablo valè » pou verifye tablo ou.",
+   "Siy a deside fòm nan. Si a > 0, parabòl la louvri anlè (∪) epi li gen yon pwen ki pi ba, yon minimòm. Si a < 0, li louvri anba (∩) epi li gen yon pwen ki pi wo, yon maksimòm. Plis gwosè a gwo, plis koub la jis: y = 3x² pi jis pase y = x², epi y = 0,5x² pi laj. Pwen kote koub la vire a rele somè. Parabòl la simetrik parapò ak liy vètikal ki pase nan somè a, aks simetri a, x = −b/(2a). Pou y = x² − 2x − 3: x = −(−2)/(2 × 1) = 1, epi y = 1 − 2 − 3 = −4, kidonk somè a se (1, −4), yon minimòm. Kote graf la koupe aks y la se c, paske lè x = 0 se c sèlman ki rete: pwen (0, −3).",
+   "Gen kèk fonksyon dezyèm degre yo ekri yon fason ki montre somè yo: y = (x − h)² + k gen somè li nan (h, k). Nan y = (x − 3)² + 2, kare (x − 3)² pa janm negatif epi li vo 0 lè x = 3, kidonk pi piti valè y se 2, lè x = 3: somè a se (3, 2), yon minimòm. y = −(x + 1)² + 5 louvri anba epi li gen yon maksimòm nan (−1, 5). Atansyon ak siy la: x + 1 = x − (−1), kidonk h = −1. Lè w devlope, ou jwenn fòm abityèl la ankò: (x − 3)² + 2 = x² − 6x + 9 + 2 = x² − 6x + 11.",
+   "Pou rezoud yon ekwasyon dezyèm degre: anvan, ranje l pou yon bò vo 0, apre sa faktorize, apre sa sèvi ak règ pwodui ki egal zewo a — si A × B = 0, lè sa a A = 0 oswa B = 0 (yon pwodui vo 0 sèlman lè youn nan faktè li yo vo 0). x² − 2x − 3 = 0 → (x − 3)(x + 1) = 0 → x − 3 = 0 oswa x + 1 = 0 → x = 3 oswa x = −1. Verifye lè w ranplase: 9 − 6 − 3 = 0 ✓ ak 1 + 2 − 3 = 0 ✓. Règ la mache sèlman ak 0: (x − 3)(x + 1) = 5 PA vle di x − 3 = 5. Kidonk x² + x = 12 dwe vin x² + x − 12 = 0 anvan → (x + 4)(x − 3) = 0 → x = −4 oswa x = 3. Tout fason pou faktorize ou te aprann nan dènye inite a sèvi la a. Yon faktè komen: x² − 5x = 0 → x(x − 5) = 0 → x = 0 oswa x = 5 (pa janm divize de bò yo pa x: ou ta pèdi x = 0). Diferans de kare: x² − 49 = 0 → (x − 7)(x + 7) = 0 → x = 7 oswa x = −7. Koupe tèm nan mitan an an de: 2x² + 7x + 3 = 0 → (2x + 1)(x + 3) = 0 → x = −1/2 oswa x = −3.",
+   "Solisyon ax² + bx + c = 0 yo se valè x kote y = 0: pwen kote graf la rankontre aks x la, yo rele yo rasin oswa zewo. y = x² − 2x − 3 koupe aks x la nan x = −1 ak x = 3 — egzakteman solisyon x² − 2x − 3 = 0 yo. Somè a chita nan mitan de rasin yo: (−1 + 3) ÷ 2 = 1. Yon parabòl ka koupe aks x la de fwa (de solisyon), touche l yon sèl fwa nan somè li (yon solisyon doub: x² − 6x + 9 = (x − 3)² = 0 bay sèlman x = 3), oswa pa rankontre l ditou (pa gen solisyon reyèl: x² + 4 = 0 pa genyen, paske x² + 4 toujou vo omwen 4). Nan grafè a, touche pwen kote koub la rankontre aks x la pou li rasin yo.",
+   "Pwoblèm ak mo an kat etap: (1) bay enkoni an yon non epi ekri chak longè oswa chak nonm an fonksyon li; (2) ekri ekwasyon an epi mete yon bò a 0; (3) faktorize epi rezoud; (4) verifye chak solisyon nan ISTWA a epi voye jete sa ki enposib — yon longè oswa yon tan pa ka negatif. Egzanp: yon rektang gen 3 m plis nan longè pase nan lajè epi sifas li se 40 m². x(x + 3) = 40 → x² + 3x − 40 = 0 → (x + 8)(x − 5) = 0 → x = 5 (nou voye x = −8 jete). Li mezire 5 m sou 8 m, epi 5 × 8 = 40 ✓. Yon boul yo voye dwat anlè a 20 m/s gen, nan yon modèl senp (san fwotman lè, g ≈ 10 m/s²), wotè h = 20t − 5t² mèt apre t segonn. Li tounen atè lè h = 0: 5t(4 − t) = 0 → t = 0 (moman yo voye l la) oswa t = 4 s. Pwen ki pi wo li a nan mitan, lè t = 2: h = 40 − 20 = 20 m."
+  ],
+  "es": [
+   "Una función cuadrática tiene x² como potencia más alta: y = ax² + bx + c, con a ≠ 0. Su gráfica es una curva suave en forma de U llamada parábola. Empieza con una tabla de valores. Para y = x² − 2x − 3 y x = −2, −1, 0, 1, 2, 3, 4 se obtiene y = 5, 0, −3, −4, −3, 0, 5. Primero el cuadrado, luego la multiplicación, luego la suma o la resta: en x = −2, x² = (−2)² = 4 (no −4), así que y = 4 + 4 − 3 = 5. Mira la fila de las y: 5, 0, −3, −4, −3, 0, 5 se lee igual desde los dos extremos — la parábola es simétrica. No hay que dibujar nada a mano: escribe x^2 − 2x − 3 en el graficador integrado (🧰 Cómo mostrar tu trabajo en un teléfono → Gráficos con el graficador) y toca «Tabla de valores» para comprobar tu tabla.",
+   "El signo de a decide la forma. Si a > 0, la parábola abre hacia arriba (∪) y tiene un punto más bajo, un mínimo. Si a < 0, abre hacia abajo (∩) y tiene un punto más alto, un máximo. Cuanto mayor es el tamaño de a, más estrecha es la curva: y = 3x² es más estrecha que y = x², y y = 0.5x² es más ancha. El punto donde la curva da la vuelta se llama vértice. La parábola es simétrica respecto a la recta vertical que pasa por el vértice, el eje de simetría, x = −b/(2a). Para y = x² − 2x − 3: x = −(−2)/(2 × 1) = 1, y y = 1 − 2 − 3 = −4, así que el vértice es (1, −4), un mínimo. La ordenada al origen es c, porque con x = 0 solo queda c: el punto (0, −3).",
+   "Algunas cuadráticas se escriben de modo que muestran su vértice: y = (x − h)² + k tiene el vértice en (h, k). En y = (x − 3)² + 2, el cuadrado (x − 3)² nunca es negativo y vale 0 cuando x = 3, así que el menor valor de y es 2, en x = 3: el vértice es (3, 2), un mínimo. y = −(x + 1)² + 5 abre hacia abajo y tiene un máximo en (−1, 5). Cuidado con el signo: x + 1 = x − (−1), así que h = −1. Al desarrollar se vuelve a la forma habitual: (x − 3)² + 2 = x² − 6x + 9 + 2 = x² − 6x + 11.",
+   "Para resolver una ecuación cuadrática: primero reordena para que un lado sea 0, luego factoriza, luego usa la regla del producto cero — si A × B = 0, entonces A = 0 o B = 0 (un producto vale 0 solo cuando uno de sus factores vale 0). x² − 2x − 3 = 0 → (x − 3)(x + 1) = 0 → x − 3 = 0 o x + 1 = 0 → x = 3 o x = −1. Comprueba sustituyendo: 9 − 6 − 3 = 0 ✓ y 1 + 2 − 3 = 0 ✓. La regla solo funciona con 0: (x − 3)(x + 1) = 5 NO significa x − 3 = 5. Por eso x² + x = 12 primero debe convertirse en x² + x − 12 = 0 → (x + 4)(x − 3) = 0 → x = −4 o x = 3. Todas las formas de factorizar de la unidad anterior sirven aquí. Un factor común: x² − 5x = 0 → x(x − 5) = 0 → x = 0 o x = 5 (nunca dividas los dos lados entre x: perderías x = 0). La diferencia de cuadrados: x² − 49 = 0 → (x − 7)(x + 7) = 0 → x = 7 o x = −7. Partir el término del medio: 2x² + 7x + 3 = 0 → (2x + 1)(x + 3) = 0 → x = −1/2 o x = −3.",
+   "Las soluciones de ax² + bx + c = 0 son los valores de x donde y = 0: los puntos donde la gráfica toca el eje x, llamados cortes con el eje x, raíces o ceros. y = x² − 2x − 3 corta el eje x en x = −1 y x = 3 — justo las soluciones de x² − 2x − 3 = 0. El vértice está a mitad de camino entre las dos raíces: (−1 + 3) ÷ 2 = 1. Una parábola puede cortar el eje x dos veces (dos soluciones), tocarlo una sola vez en su vértice (una solución doble: x² − 6x + 9 = (x − 3)² = 0 da solo x = 3) o no tocarlo nunca (ninguna solución real: x² + 4 = 0 no tiene, porque x² + 4 siempre vale al menos 4). En el graficador, toca los puntos donde la curva toca el eje x para leer las raíces.",
+   "Problemas con palabras en cuatro pasos: (1) nombra la incógnita y escribe cada longitud o número en función de ella; (2) escribe la ecuación y deja un lado en 0; (3) factoriza y resuelve; (4) comprueba cada solución en la HISTORIA y descarta lo imposible — una longitud o un tiempo no pueden ser negativos. Ejemplo: un rectángulo mide 3 m más de largo que de ancho y su área es 40 m². x(x + 3) = 40 → x² + 3x − 40 = 0 → (x + 8)(x − 5) = 0 → x = 5 (se descarta x = −8). Mide 5 m por 8 m, y 5 × 8 = 40 ✓. Una pelota lanzada hacia arriba a 20 m/s tiene, en un modelo sencillo (sin resistencia del aire, g ≈ 10 m/s²), una altura h = 20t − 5t² metros después de t segundos. Vuelve al suelo cuando h = 0: 5t(4 − t) = 0 → t = 0 (el momento del lanzamiento) o t = 4 s. Su punto más alto está a mitad de camino, en t = 2: h = 40 − 20 = 20 m."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Describe the graph of y = x² − 4x − 5 without drawing it: its shape, the y-intercept, the axis of symmetry, the vertex and the x-intercepts.",
+    "fr": "Décris la courbe de y = x² − 4x − 5 sans la tracer : sa forme, l'ordonnée à l'origine, l'axe de symétrie, le sommet et les points d'intersection avec l'axe des x.",
+    "ht": "Dekri graf y = x² − 4x − 5 san w pa fè desen l: fòm li, kote li koupe aks y la, aks simetri a, somè a ak kote li koupe aks x la.",
+    "es": "Describe la gráfica de y = x² − 4x − 5 sin dibujarla: su forma, la ordenada al origen, el eje de simetría, el vértice y los cortes con el eje x."
+   },
+   "steps": {
+    "en": [
+     "a = 1 > 0, so the parabola opens upward (∪) and has a minimum.",
+     "y-intercept: put x = 0 → y = −5, the point (0, −5).",
+     "Axis of symmetry: x = −b/(2a) = −(−4)/(2 × 1) = 2.",
+     "Vertex: y = 2² − 4 × 2 − 5 = 4 − 8 − 5 = −9, so the vertex is (2, −9).",
+     "x-intercepts: solve x² − 4x − 5 = 0 → (x − 5)(x + 1) = 0 → x = 5 or x = −1. Check that the vertex is halfway: (−1 + 5) ÷ 2 = 2 ✓.",
+     "Table of values to compare in the grapher: x = −1, 0, 1, 2, 3, 4, 5 → y = 0, −5, −8, −9, −8, −5, 0 (symmetric about x = 2)."
+    ],
+    "fr": [
+     "a = 1 > 0, donc la parabole s'ouvre vers le haut (∪) et a un minimum.",
+     "Ordonnée à l'origine : x = 0 → y = −5, le point (0 ; −5).",
+     "Axe de symétrie : x = −b/(2a) = −(−4)/(2 × 1) = 2.",
+     "Sommet : y = 2² − 4 × 2 − 5 = 4 − 8 − 5 = −9, donc le sommet est (2 ; −9).",
+     "Intersections avec l'axe des x : résous x² − 4x − 5 = 0 → (x − 5)(x + 1) = 0 → x = 5 ou x = −1. Vérifie que le sommet est à mi-chemin : (−1 + 5) ÷ 2 = 2 ✓.",
+     "Tableau de valeurs à comparer dans le grapheur : x = −1, 0, 1, 2, 3, 4, 5 → y = 0, −5, −8, −9, −8, −5, 0 (symétrique par rapport à x = 2)."
+    ],
+    "ht": [
+     "a = 1 > 0, kidonk parabòl la louvri anlè (∪) epi li gen yon minimòm.",
+     "Kote li koupe aks y la: mete x = 0 → y = −5, pwen (0, −5).",
+     "Aks simetri: x = −b/(2a) = −(−4)/(2 × 1) = 2.",
+     "Somè: y = 2² − 4 × 2 − 5 = 4 − 8 − 5 = −9, kidonk somè a se (2, −9).",
+     "Kote li koupe aks x la: rezoud x² − 4x − 5 = 0 → (x − 5)(x + 1) = 0 → x = 5 oswa x = −1. Verifye somè a nan mitan: (−1 + 5) ÷ 2 = 2 ✓.",
+     "Tablo valè pou konpare nan grafè a: x = −1, 0, 1, 2, 3, 4, 5 → y = 0, −5, −8, −9, −8, −5, 0 (simetrik parapò ak x = 2)."
+    ],
+    "es": [
+     "a = 1 > 0, así que la parábola abre hacia arriba (∪) y tiene un mínimo.",
+     "Ordenada al origen: x = 0 → y = −5, el punto (0, −5).",
+     "Eje de simetría: x = −b/(2a) = −(−4)/(2 × 1) = 2.",
+     "Vértice: y = 2² − 4 × 2 − 5 = 4 − 8 − 5 = −9, así que el vértice es (2, −9).",
+     "Cortes con el eje x: resuelve x² − 4x − 5 = 0 → (x − 5)(x + 1) = 0 → x = 5 o x = −1. Comprueba que el vértice está a mitad de camino: (−1 + 5) ÷ 2 = 2 ✓.",
+     "Tabla de valores para comparar en el graficador: x = −1, 0, 1, 2, 3, 4, 5 → y = 0, −5, −8, −9, −8, −5, 0 (simétrica respecto a x = 2)."
+    ]
+   },
+   "answer": {
+    "en": "Opens upward; y-intercept (0, −5); axis x = 2; vertex (2, −9), a minimum; x-intercepts x = −1 and x = 5.",
+    "fr": "S'ouvre vers le haut ; ordonnée à l'origine (0 ; −5) ; axe x = 2 ; sommet (2 ; −9), un minimum ; intersections avec l'axe des x en x = −1 et x = 5.",
+    "ht": "Louvri anlè; koupe aks y nan (0, −5); aks x = 2; somè (2, −9), yon minimòm; koupe aks x nan x = −1 ak x = 5.",
+    "es": "Abre hacia arriba; ordenada al origen (0, −5); eje x = 2; vértice (2, −9), un mínimo; cortes con el eje x en x = −1 y x = 5."
+   }
+  },
+  {
+   "q": {
+    "en": "A family's rectangular vegetable plot is 4 m longer than it is wide, and its area is 45 m². Find its width and its length.",
+    "fr": "Le potager rectangulaire d'une famille est 4 m plus long que large, et son aire est 45 m². Trouve sa largeur et sa longueur.",
+    "ht": "Jaden legim rektangilè yon fanmi gen 4 m plis nan longè pase nan lajè, epi sifas li se 45 m². Jwenn lajè li ak longè li.",
+    "es": "El huerto rectangular de una familia mide 4 m más de largo que de ancho y su área es 45 m². Halla su ancho y su largo."
+   },
+   "steps": {
+    "en": [
+     "Name the unknown: let the width be x m. Then the length is x + 4 m.",
+     "Area = width × length: x(x + 4) = 45.",
+     "Make one side 0: x² + 4x − 45 = 0.",
+     "Factorise: two numbers that multiply to −45 and add to +4 are 9 and −5, so (x + 9)(x − 5) = 0.",
+     "Zero-product rule: x = −9 or x = 5. A width cannot be negative, so reject x = −9.",
+     "Width 5 m, length 9 m. Check in the story: 5 × 9 = 45 m² ✓ and 9 − 5 = 4 m ✓."
+    ],
+    "fr": [
+     "Nomme l'inconnue : la largeur vaut x m. Alors la longueur vaut x + 4 m.",
+     "Aire = largeur × longueur : x(x + 4) = 45.",
+     "Ramène un membre à 0 : x² + 4x − 45 = 0.",
+     "Factorise : deux nombres dont le produit est −45 et la somme +4 sont 9 et −5, donc (x + 9)(x − 5) = 0.",
+     "Règle du produit nul : x = −9 ou x = 5. Une largeur ne peut pas être négative, donc on rejette x = −9.",
+     "Largeur 5 m, longueur 9 m. Vérifie dans l'histoire : 5 × 9 = 45 m² ✓ et 9 − 5 = 4 m ✓."
+    ],
+    "ht": [
+     "Bay enkoni an yon non: lajè a se x m. Lè sa a longè a se x + 4 m.",
+     "Sifas = lajè × longè: x(x + 4) = 45.",
+     "Mete yon bò a 0: x² + 4x − 45 = 0.",
+     "Faktorize: de nonm ki bay −45 lè w miltipliye yo epi +4 lè w adisyone yo se 9 ak −5, kidonk (x + 9)(x − 5) = 0.",
+     "Règ pwodui ki egal zewo: x = −9 oswa x = 5. Yon lajè pa ka negatif, kidonk nou voye x = −9 jete.",
+     "Lajè 5 m, longè 9 m. Verifye nan istwa a: 5 × 9 = 45 m² ✓ epi 9 − 5 = 4 m ✓."
+    ],
+    "es": [
+     "Nombra la incógnita: el ancho mide x m. Entonces el largo mide x + 4 m.",
+     "Área = ancho × largo: x(x + 4) = 45.",
+     "Deja un lado en 0: x² + 4x − 45 = 0.",
+     "Factoriza: dos números que multiplicados dan −45 y sumados dan +4 son 9 y −5, así que (x + 9)(x − 5) = 0.",
+     "Regla del producto cero: x = −9 o x = 5. Un ancho no puede ser negativo, así que se descarta x = −9.",
+     "Ancho 5 m, largo 9 m. Comprueba en la historia: 5 × 9 = 45 m² ✓ y 9 − 5 = 4 m ✓."
+    ]
+   },
+   "answer": {
+    "en": "5 m wide and 9 m long (x = −9 is rejected).",
+    "fr": "5 m de large et 9 m de long (x = −9 est rejeté).",
+    "ht": "5 m lajè ak 9 m longè (nou voye x = −9 jete).",
+    "es": "5 m de ancho y 9 m de largo (se descarta x = −9)."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Parabolas: tables of values and the shape of y = ax² + bx + c",
+    "fr": "Paraboles : tableaux de valeurs et forme de y = ax² + bx + c",
+    "ht": "Parabòl: tablo valè ak fòm y = ax² + bx + c",
+    "es": "Parábolas: tablas de valores y la forma de y = ax² + bx + c"
+   },
+   "world": {
+    "en": "The name \"parabola\" comes from the Conics of Apollonius of Perga, a Greek mathematician who worked around 200 BCE. He studied the curves you get by slicing a cone and gave three of them the names still used today: ellipse, parabola and hyperbola.",
+    "fr": "Le nom « parabole » vient des Coniques d'Apollonius de Perga, un mathématicien grec qui travaillait vers 200 avant notre ère. Il a étudié les courbes obtenues en coupant un cône et a donné à trois d'entre elles les noms encore utilisés aujourd'hui : ellipse, parabole et hyperbole.",
+    "ht": "Non « parabòl » la soti nan liv Konik Apolonyis de Pèj, yon matematisyen grèk ki t ap travay anviwon 200 ane anvan epòk nou an. Li te etidye koub ou jwenn lè w koupe yon kòn, epi li te bay twa nan yo non nou toujou itilize jodi a: elips, parabòl ak ipèbòl.",
+    "es": "El nombre «parábola» viene de las Cónicas de Apolonio de Perge, un matemático griego que trabajó hacia el año 200 a. C. Estudió las curvas que se obtienen al cortar un cono y dio a tres de ellas los nombres que se usan todavía: elipse, parábola e hipérbola."
+   }
+  },
+  {
+   "focus": {
+    "en": "The vertex, the axis of symmetry and the intercepts",
+    "fr": "Le sommet, l'axe de symétrie et les points d'intersection avec les axes",
+    "ht": "Somè a, aks simetri a ak kote graf la koupe aks yo",
+    "es": "El vértice, el eje de simetría y los cortes con los ejes"
+   },
+   "world": {
+    "en": "Around 200 BCE the Greek mathematician Diocles wrote On Burning Mirrors, showing that a mirror shaped like a parabola sends all the Sun's rays that arrive parallel to its axis of symmetry to one point, the focus. Satellite dishes and solar cookers use the same property today.",
+    "fr": "Vers 200 avant notre ère, le mathématicien grec Dioclès a écrit Sur les miroirs ardents, où il montre qu'un miroir en forme de parabole renvoie vers un seul point, le foyer, tous les rayons du Soleil qui arrivent parallèlement à son axe de symétrie. Les antennes paraboliques et les fours solaires utilisent la même propriété aujourd'hui.",
+    "ht": "Anviwon 200 ane anvan epòk nou an, matematisyen grèk Diyoklès te ekri Sou miwa ki boule yo, kote li montre yon miwa ki gen fòm parabòl voye tout reyon solèy ki rive paralèl ak aks simetri li nan yon sèl pwen, fwaye a. Antèn parabolik ak recho solè sèvi ak menm pwopriyete sa a jodi a.",
+    "es": "Hacia el año 200 a. C., el matemático griego Diocles escribió Sobre los espejos ustorios, donde muestra que un espejo con forma de parábola envía a un solo punto, el foco, todos los rayos del Sol que llegan paralelos a su eje de simetría. Las antenas parabólicas y las cocinas solares usan hoy la misma propiedad."
+   }
+  },
+  {
+   "focus": {
+    "en": "Solving by factorising: make one side 0 and use the zero-product rule",
+    "fr": "Résoudre en factorisant : ramener un membre à 0 et utiliser la règle du produit nul",
+    "ht": "Rezoud pa faktorizasyon: mete yon bò a 0 epi sèvi ak règ pwodui ki egal zewo a",
+    "es": "Resolver factorizando: dejar un lado en 0 y usar la regla del producto cero"
+   },
+   "world": {
+    "en": "In La Géométrie (1637), René Descartes used letters at the end of the alphabet (x, y, z) for unknowns and letters at the start (a, b, c) for known numbers — the habit we still follow. He also explained that when a number is a solution of an equation, the expression can be divided by x minus that number: the link between solutions and factors that this lesson uses.",
+    "fr": "Dans La Géométrie (1637), René Descartes a utilisé les dernières lettres de l'alphabet (x, y, z) pour les inconnues et les premières (a, b, c) pour les nombres connus — l'habitude que nous gardons encore. Il a aussi expliqué que, lorsqu'un nombre est solution d'une équation, l'expression peut être divisée par x moins ce nombre : le lien entre solutions et facteurs qu'utilise cette leçon.",
+    "ht": "Nan La Géométrie (1637), René Descartes te sèvi ak dènye lèt alfabè a (x, y, z) pou enkoni yo ak premye lèt yo (a, b, c) pou nonm nou konnen yo — abitid nou toujou kenbe a. Li te eksplike tou ke lè yon nonm se solisyon yon ekwasyon, ou ka divize ekspresyon an pa x mwens nonm sa a: lyen ant solisyon ak faktè leson sa a sèvi a.",
+    "es": "En La Géométrie (1637), René Descartes usó las últimas letras del alfabeto (x, y, z) para las incógnitas y las primeras (a, b, c) para los números conocidos — la costumbre que seguimos hoy. También explicó que, cuando un número es solución de una ecuación, la expresión se puede dividir entre x menos ese número: la relación entre soluciones y factores que usa esta lección."
+   }
+  },
+  {
+   "focus": {
+    "en": "Roots and the graph: two, one or no x-intercepts",
+    "fr": "Racines et courbe : deux, un ou aucun point d'intersection avec l'axe des x",
+    "ht": "Rasin ak graf la: de, youn oswa okenn kote li koupe aks x la",
+    "es": "Raíces y gráfica: dos, uno o ningún corte con el eje x"
+   },
+   "world": {
+    "en": "When the weight of a bridge deck is spread evenly along it, the main cables of a suspension bridge hang very close to a parabola — as on the Golden Gate Bridge in San Francisco, opened in 1937. A chain hanging only under its own weight makes a different curve, a catenary; the Gateway Arch in St. Louis (completed in 1965) is built on a catenary-type curve, not a parabola. Two curves can look alike and still be different — check with numbers.",
+    "fr": "Quand le poids du tablier d'un pont est réparti de façon égale, les câbles principaux d'un pont suspendu prennent presque la forme d'une parabole — comme sur le Golden Gate Bridge de San Francisco, ouvert en 1937. Une chaîne qui pend sous son seul poids forme une autre courbe, une chaînette ; la Gateway Arch de Saint-Louis (terminée en 1965) est construite sur une courbe de type chaînette, pas sur une parabole. Deux courbes peuvent se ressembler et pourtant être différentes — vérifie avec des nombres.",
+    "ht": "Lè pwa platfòm yon pon simaye egal sou tout longè li, gwo kab yon pon sispandi pran prèske fòm yon parabòl — tankou sou pon Golden Gate nan San Francisco, yo te louvri an 1937. Yon chèn ki pandye anba pwa pa li sèlman fè yon lòt koub, yon chènèt; Gateway Arch nan St. Louis (yo te fini l an 1965) bati sou yon koub kalite chènèt, pa sou yon parabòl. De koub ka sanble epi poutan yo diferan — verifye ak nonm.",
+    "es": "Cuando el peso del tablero de un puente se reparte por igual, los cables principales de un puente colgante toman casi la forma de una parábola — como en el puente Golden Gate de San Francisco, abierto en 1937. Una cadena que cuelga solo por su propio peso forma otra curva, una catenaria; el Gateway Arch de San Luis (terminado en 1965) está construido sobre una curva de tipo catenaria, no sobre una parábola. Dos curvas pueden parecerse y ser distintas — compruébalo con números."
+   }
+  },
+  {
+   "focus": {
+    "en": "Quadratics in context: areas, numbers and a thrown ball",
+    "fr": "Le second degré en situation : aires, nombres et balle lancée",
+    "ht": "Ekwasyon dezyèm degre nan lavi reyèl: sifas, nonm ak yon boul yo voye",
+    "es": "Cuadráticas en contexto: áreas, números y una pelota lanzada"
+   },
+   "world": {
+    "en": "In his Two New Sciences, published in Leiden in 1638, Galileo Galilei showed that an object thrown through the air follows a parabola if air resistance is ignored. Engineers and sports scientists still start from his model, then add the effects of air and spin.",
+    "fr": "Dans ses Discours sur deux sciences nouvelles, publiés à Leyde en 1638, Galilée a montré qu'un objet lancé dans l'air suit une parabole si l'on néglige la résistance de l'air. Les ingénieurs et les spécialistes du sport partent encore de son modèle, puis ajoutent les effets de l'air et de la rotation.",
+    "ht": "Nan liv li Diskou sou de nouvo syans, yo te pibliye nan Leyde an 1638, Galile te montre yon objè yo voye nan lè a swiv yon parabòl si nou pa konte rezistans lè a. Enjenyè ak espesyalis espò toujou kòmanse ak modèl li a, apre sa yo ajoute efè lè a ak efè boul la k ap vire.",
+    "es": "En sus Dos nuevas ciencias, publicadas en Leiden en 1638, Galileo Galilei mostró que un objeto lanzado por el aire sigue una parábola si no se tiene en cuenta la resistencia del aire. Ingenieros y especialistas del deporte siguen partiendo de su modelo y luego añaden los efectos del aire y del giro."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "y = x² − 4x + 3. What is y when x = 5?",
+    "fr": "y = x² − 4x + 3. Combien vaut y quand x = 5 ?",
+    "ht": "y = x² − 4x + 3. Konbyen y vo lè x = 5?",
+    "es": "y = x² − 4x + 3. ¿Cuánto vale y cuando x = 5?"
+   },
+   "a": "8",
+   "calc": "5^2-4*5+3",
+   "why": {
+    "en": "25 − 20 + 3 = 8. Square first, then multiply, then add and subtract.",
+    "fr": "25 − 20 + 3 = 8. D'abord le carré, puis la multiplication, puis l'addition et la soustraction.",
+    "ht": "25 − 20 + 3 = 8. Kare a anvan, apre sa miltiplikasyon, apre sa adisyon ak soustraksyon.",
+    "es": "25 − 20 + 3 = 8. Primero el cuadrado, luego la multiplicación, luego la suma y la resta."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "y = x² + 2x − 1. What is y when x = −3? (Careful: square first.)",
+    "fr": "y = x² + 2x − 1. Combien vaut y quand x = −3 ? (Attention : d'abord le carré.)",
+    "ht": "y = x² + 2x − 1. Konbyen y vo lè x = −3? (Atansyon: kare a anvan.)",
+    "es": "y = x² + 2x − 1. ¿Cuánto vale y cuando x = −3? (Cuidado: primero el cuadrado.)"
+   },
+   "a": "2",
+   "calc": "(-3)^2+2*(-3)-1",
+   "why": {
+    "en": "(−3)² = 9, not −9. Then 2 × (−3) = −6. So y = 9 − 6 − 1 = 2.",
+    "fr": "(−3)² = 9, et non −9. Puis 2 × (−3) = −6. Donc y = 9 − 6 − 1 = 2.",
+    "ht": "(−3)² = 9, pa −9. Apre sa 2 × (−3) = −6. Kidonk y = 9 − 6 − 1 = 2.",
+    "es": "(−3)² = 9, no −9. Luego 2 × (−3) = −6. Así que y = 9 − 6 − 1 = 2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Where does y = 2x² − 5x + 7 cross the y-axis? Type the y-value.",
+    "fr": "Où la courbe de y = 2x² − 5x + 7 coupe-t-elle l'axe des y ? Tape la valeur de y.",
+    "ht": "Ki kote y = 2x² − 5x + 7 koupe aks y la? Tape valè y a.",
+    "es": "¿Dónde corta y = 2x² − 5x + 7 el eje y? Escribe el valor de y."
+   },
+   "a": "7",
+   "calc": "2*0^2-5*0+7",
+   "why": {
+    "en": "On the y-axis x = 0, so y = 0 − 0 + 7 = 7: the y-intercept is c.",
+    "fr": "Sur l'axe des y, x = 0, donc y = 0 − 0 + 7 = 7 : l'ordonnée à l'origine est c.",
+    "ht": "Sou aks y la x = 0, kidonk y = 0 − 0 + 7 = 7: kote li koupe aks y la se c.",
+    "es": "En el eje y, x = 0, así que y = 0 − 0 + 7 = 7: la ordenada al origen es c."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The axis of symmetry of y = x² − 6x + 5 is x = ?",
+    "fr": "L'axe de symétrie de y = x² − 6x + 5 est x = ?",
+    "ht": "Aks simetri y = x² − 6x + 5 se x = ?",
+    "es": "El eje de simetría de y = x² − 6x + 5 es x = ?"
+   },
+   "a": "3",
+   "calc": "6/(2*1)",
+   "why": {
+    "en": "x = −b/(2a) = −(−6)/(2 × 1) = 6/2 = 3.",
+    "fr": "x = −b/(2a) = −(−6)/(2 × 1) = 6/2 = 3.",
+    "ht": "x = −b/(2a) = −(−6)/(2 × 1) = 6/2 = 3.",
+    "es": "x = −b/(2a) = −(−6)/(2 × 1) = 6/2 = 3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the y-coordinate of the vertex of y = x² − 6x + 5?",
+    "fr": "Quelle est l'ordonnée du sommet de y = x² − 6x + 5 ?",
+    "ht": "Ki òdone somè y = x² − 6x + 5?",
+    "es": "¿Cuál es la coordenada y del vértice de y = x² − 6x + 5?"
+   },
+   "a": "-4",
+   "calc": "3^2-6*3+5",
+   "why": {
+    "en": "The vertex is on the axis x = 3: y = 9 − 18 + 5 = −4. The vertex (3, −4) is a minimum, because a = 1 > 0.",
+    "fr": "Le sommet est sur l'axe x = 3 : y = 9 − 18 + 5 = −4. Le sommet (3 ; −4) est un minimum, car a = 1 > 0.",
+    "ht": "Somè a sou aks x = 3: y = 9 − 18 + 5 = −4. Somè (3, −4) a se yon minimòm, paske a = 1 > 0.",
+    "es": "El vértice está en el eje x = 3: y = 9 − 18 + 5 = −4. El vértice (3, −4) es un mínimo, porque a = 1 > 0."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "y = −x² + 8x − 7 has a maximum. At what value of x?",
+    "fr": "y = −x² + 8x − 7 a un maximum. Pour quelle valeur de x ?",
+    "ht": "y = −x² + 8x − 7 gen yon maksimòm. Pou ki valè x?",
+    "es": "y = −x² + 8x − 7 tiene un máximo. ¿Para qué valor de x?"
+   },
+   "a": "4",
+   "calc": "-8/(2*(-1))",
+   "why": {
+    "en": "a = −1 < 0, so the parabola opens downward. x = −b/(2a) = −8/(2 × (−1)) = 4 (and the maximum value is −16 + 32 − 7 = 9).",
+    "fr": "a = −1 < 0, donc la parabole s'ouvre vers le bas. x = −b/(2a) = −8/(2 × (−1)) = 4 (et la valeur maximale est −16 + 32 − 7 = 9).",
+    "ht": "a = −1 < 0, kidonk parabòl la louvri anba. x = −b/(2a) = −8/(2 × (−1)) = 4 (epi valè maksimòm nan se −16 + 32 − 7 = 9).",
+    "es": "a = −1 < 0, así que la parábola abre hacia abajo. x = −b/(2a) = −8/(2 × (−1)) = 4 (y el valor máximo es −16 + 32 − 7 = 9)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "y = (x − 3)² + 2. What is the smallest value y can take?",
+    "fr": "y = (x − 3)² + 2. Quelle est la plus petite valeur que peut prendre y ?",
+    "ht": "y = (x − 3)² + 2. Ki pi piti valè y ka pran?",
+    "es": "y = (x − 3)² + 2. ¿Cuál es el menor valor que puede tomar y?"
+   },
+   "a": "2",
+   "calc": "(3-3)^2+2",
+   "why": {
+    "en": "A square is never negative, and (x − 3)² = 0 when x = 3. So the smallest y is 0 + 2 = 2, at the vertex (3, 2).",
+    "fr": "Un carré n'est jamais négatif, et (x − 3)² = 0 quand x = 3. Donc le plus petit y est 0 + 2 = 2, au sommet (3 ; 2).",
+    "ht": "Yon kare pa janm negatif, epi (x − 3)² = 0 lè x = 3. Kidonk pi piti y a se 0 + 2 = 2, nan somè (3, 2) a.",
+    "es": "Un cuadrado nunca es negativo, y (x − 3)² = 0 cuando x = 3. Así que el menor y es 0 + 2 = 2, en el vértice (3, 2)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve x² − 7x + 12 = 0. Type the larger solution.",
+    "fr": "Résous x² − 7x + 12 = 0. Tape la plus grande solution.",
+    "ht": "Rezoud x² − 7x + 12 = 0. Tape pi gwo solisyon an.",
+    "es": "Resuelve x² − 7x + 12 = 0. Escribe la solución mayor."
+   },
+   "a": "4",
+   "calc": "(7+sqrt(49-48))/2",
+   "why": {
+    "en": "−3 × −4 = 12 and −3 + (−4) = −7, so (x − 3)(x − 4) = 0 → x = 3 or x = 4. Check: 16 − 28 + 12 = 0 ✓.",
+    "fr": "−3 × −4 = 12 et −3 + (−4) = −7, donc (x − 3)(x − 4) = 0 → x = 3 ou x = 4. Vérification : 16 − 28 + 12 = 0 ✓.",
+    "ht": "−3 × −4 = 12 epi −3 + (−4) = −7, kidonk (x − 3)(x − 4) = 0 → x = 3 oswa x = 4. Verifikasyon: 16 − 28 + 12 = 0 ✓.",
+    "es": "−3 × −4 = 12 y −3 + (−4) = −7, así que (x − 3)(x − 4) = 0 → x = 3 o x = 4. Comprobación: 16 − 28 + 12 = 0 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve x² + 2x − 15 = 0. Type the positive solution.",
+    "fr": "Résous x² + 2x − 15 = 0. Tape la solution positive.",
+    "ht": "Rezoud x² + 2x − 15 = 0. Tape solisyon pozitif la.",
+    "es": "Resuelve x² + 2x − 15 = 0. Escribe la solución positiva."
+   },
+   "a": "3",
+   "calc": "(-2+sqrt(4+60))/2",
+   "why": {
+    "en": "5 × (−3) = −15 and 5 + (−3) = 2, so (x + 5)(x − 3) = 0 → x = −5 or x = 3. Check: 9 + 6 − 15 = 0 ✓.",
+    "fr": "5 × (−3) = −15 et 5 + (−3) = 2, donc (x + 5)(x − 3) = 0 → x = −5 ou x = 3. Vérification : 9 + 6 − 15 = 0 ✓.",
+    "ht": "5 × (−3) = −15 epi 5 + (−3) = 2, kidonk (x + 5)(x − 3) = 0 → x = −5 oswa x = 3. Verifikasyon: 9 + 6 − 15 = 0 ✓.",
+    "es": "5 × (−3) = −15 y 5 + (−3) = 2, así que (x + 5)(x − 3) = 0 → x = −5 o x = 3. Comprobación: 9 + 6 − 15 = 0 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve x² − 5x = 0. One solution is x = 0. Type the other.",
+    "fr": "Résous x² − 5x = 0. Une solution est x = 0. Tape l'autre.",
+    "ht": "Rezoud x² − 5x = 0. Youn nan solisyon yo se x = 0. Tape lòt la.",
+    "es": "Resuelve x² − 5x = 0. Una solución es x = 0. Escribe la otra."
+   },
+   "a": "5",
+   "calc": "(5+sqrt(25))/2",
+   "why": {
+    "en": "Common factor: x(x − 5) = 0 → x = 0 or x = 5. Dividing both sides by x would have lost x = 0.",
+    "fr": "Facteur commun : x(x − 5) = 0 → x = 0 ou x = 5. Diviser les deux membres par x aurait fait perdre x = 0.",
+    "ht": "Faktè komen: x(x − 5) = 0 → x = 0 oswa x = 5. Si w te divize de bò yo pa x, ou ta pèdi x = 0.",
+    "es": "Factor común: x(x − 5) = 0 → x = 0 o x = 5. Dividir los dos lados entre x habría hecho perder x = 0."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve x² − 49 = 0. Type the negative solution.",
+    "fr": "Résous x² − 49 = 0. Tape la solution négative.",
+    "ht": "Rezoud x² − 49 = 0. Tape solisyon negatif la.",
+    "es": "Resuelve x² − 49 = 0. Escribe la solución negativa."
+   },
+   "a": "-7",
+   "calc": "-sqrt(49)",
+   "why": {
+    "en": "Difference of two squares: (x − 7)(x + 7) = 0 → x = 7 or x = −7. Both work, because 7² = (−7)² = 49.",
+    "fr": "Différence de deux carrés : (x − 7)(x + 7) = 0 → x = 7 ou x = −7. Les deux conviennent, car 7² = (−7)² = 49.",
+    "ht": "Diferans de kare: (x − 7)(x + 7) = 0 → x = 7 oswa x = −7. Tou de bon, paske 7² = (−7)² = 49.",
+    "es": "Diferencia de cuadrados: (x − 7)(x + 7) = 0 → x = 7 o x = −7. Las dos sirven, porque 7² = (−7)² = 49."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve 2x² + 7x + 3 = 0. Type the solution that is a whole number.",
+    "fr": "Résous 2x² + 7x + 3 = 0. Tape la solution qui est un nombre entier.",
+    "ht": "Rezoud 2x² + 7x + 3 = 0. Tape solisyon ki se yon nonm antye a.",
+    "es": "Resuelve 2x² + 7x + 3 = 0. Escribe la solución que es un número entero."
+   },
+   "a": "-3",
+   "calc": "(-7-sqrt(49-24))/4",
+   "why": {
+    "en": "a × c = 6, and 6 + 1 = 7: 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3) = 0 → x = −1/2 or x = −3.",
+    "fr": "a × c = 6, et 6 + 1 = 7 : 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3) = 0 → x = −1/2 ou x = −3.",
+    "ht": "a × c = 6, epi 6 + 1 = 7: 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3) = 0 → x = −1/2 oswa x = −3.",
+    "es": "a × c = 6, y 6 + 1 = 7: 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3) = 0 → x = −1/2 o x = −3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve x² + x = 12. Type the positive solution. (First make one side 0.)",
+    "fr": "Résous x² + x = 12. Tape la solution positive. (Ramène d'abord un membre à 0.)",
+    "ht": "Rezoud x² + x = 12. Tape solisyon pozitif la. (Anvan, mete yon bò a 0.)",
+    "es": "Resuelve x² + x = 12. Escribe la solución positiva. (Primero deja un lado en 0.)"
+   },
+   "a": "3",
+   "calc": "(-1+sqrt(1+48))/2",
+   "why": {
+    "en": "x² + x − 12 = 0 → (x + 4)(x − 3) = 0 → x = −4 or x = 3. Check: 9 + 3 = 12 ✓.",
+    "fr": "x² + x − 12 = 0 → (x + 4)(x − 3) = 0 → x = −4 ou x = 3. Vérification : 9 + 3 = 12 ✓.",
+    "ht": "x² + x − 12 = 0 → (x + 4)(x − 3) = 0 → x = −4 oswa x = 3. Verifikasyon: 9 + 3 = 12 ✓.",
+    "es": "x² + x − 12 = 0 → (x + 4)(x − 3) = 0 → x = −4 o x = 3. Comprobación: 9 + 3 = 12 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve 3x² − 12 = 0. Type the positive solution.",
+    "fr": "Résous 3x² − 12 = 0. Tape la solution positive.",
+    "ht": "Rezoud 3x² − 12 = 0. Tape solisyon pozitif la.",
+    "es": "Resuelve 3x² − 12 = 0. Escribe la solución positiva."
+   },
+   "a": "2",
+   "calc": "sqrt(12/3)",
+   "why": {
+    "en": "Common factor first: 3(x² − 4) = 0 → 3(x − 2)(x + 2) = 0 → x = 2 or x = −2.",
+    "fr": "D'abord le facteur commun : 3(x² − 4) = 0 → 3(x − 2)(x + 2) = 0 → x = 2 ou x = −2.",
+    "ht": "Faktè komen an anvan: 3(x² − 4) = 0 → 3(x − 2)(x + 2) = 0 → x = 2 oswa x = −2.",
+    "es": "Primero el factor común: 3(x² − 4) = 0 → 3(x − 2)(x + 2) = 0 → x = 2 o x = −2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A parabola crosses the x-axis at x = 2 and x = 8. What is the x-coordinate of its vertex?",
+    "fr": "Une parabole coupe l'axe des x en x = 2 et x = 8. Quelle est l'abscisse de son sommet ?",
+    "ht": "Yon parabòl koupe aks x la nan x = 2 ak x = 8. Ki absis somè li?",
+    "es": "Una parábola corta el eje x en x = 2 y x = 8. ¿Cuál es la coordenada x de su vértice?"
+   },
+   "a": "5",
+   "calc": "(2+8)/2",
+   "why": {
+    "en": "By symmetry the vertex is halfway between the roots: (2 + 8) ÷ 2 = 5.",
+    "fr": "Par symétrie, le sommet est à mi-chemin entre les racines : (2 + 8) ÷ 2 = 5.",
+    "ht": "Akoz simetri a, somè a nan mitan rasin yo: (2 + 8) ÷ 2 = 5.",
+    "es": "Por simetría, el vértice está a mitad de camino entre las raíces: (2 + 8) ÷ 2 = 5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangle's length is 3 cm more than its width, and its area is 40 cm². What is its width, in cm?",
+    "fr": "La longueur d'un rectangle dépasse sa largeur de 3 cm, et son aire est 40 cm². Quelle est sa largeur, en cm ?",
+    "ht": "Longè yon rektang gen 3 cm plis pase lajè li, epi sifas li se 40 cm². Ki lajè li, an cm?",
+    "es": "El largo de un rectángulo mide 3 cm más que su ancho y su área es 40 cm². ¿Cuál es su ancho, en cm?"
+   },
+   "a": "5",
+   "calc": "(-3+sqrt(9+160))/2",
+   "why": {
+    "en": "x(x + 3) = 40 → x² + 3x − 40 = 0 → (x + 8)(x − 5) = 0 → x = 5 (−8 is rejected: a width cannot be negative). 5 × 8 = 40 ✓.",
+    "fr": "x(x + 3) = 40 → x² + 3x − 40 = 0 → (x + 8)(x − 5) = 0 → x = 5 (−8 est rejeté : une largeur ne peut pas être négative). 5 × 8 = 40 ✓.",
+    "ht": "x(x + 3) = 40 → x² + 3x − 40 = 0 → (x + 8)(x − 5) = 0 → x = 5 (nou voye −8 jete: yon lajè pa ka negatif). 5 × 8 = 40 ✓.",
+    "es": "x(x + 3) = 40 → x² + 3x − 40 = 0 → (x + 8)(x − 5) = 0 → x = 5 (se descarta −8: un ancho no puede ser negativo). 5 × 8 = 40 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The product of two consecutive positive whole numbers is 132. What is the smaller number?",
+    "fr": "Le produit de deux nombres entiers positifs consécutifs est 132. Quel est le plus petit ?",
+    "ht": "Pwodui de nonm antye pozitif ki swiv youn lòt se 132. Kilès ki pi piti a?",
+    "es": "El producto de dos números enteros positivos consecutivos es 132. ¿Cuál es el menor?"
+   },
+   "a": "11",
+   "calc": "(-1+sqrt(1+528))/2",
+   "why": {
+    "en": "n(n + 1) = 132 → n² + n − 132 = 0 → (n + 12)(n − 11) = 0 → n = 11 (−12 is not positive). 11 × 12 = 132 ✓.",
+    "fr": "n(n + 1) = 132 → n² + n − 132 = 0 → (n + 12)(n − 11) = 0 → n = 11 (−12 n'est pas positif). 11 × 12 = 132 ✓.",
+    "ht": "n(n + 1) = 132 → n² + n − 132 = 0 → (n + 12)(n − 11) = 0 → n = 11 (−12 pa pozitif). 11 × 12 = 132 ✓.",
+    "es": "n(n + 1) = 132 → n² + n − 132 = 0 → (n + 12)(n − 11) = 0 → n = 11 (−12 no es positivo). 11 × 12 = 132 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A ball's height after t seconds is h = 20t − 5t² metres. After how many seconds does it land (h = 0 and t > 0)?",
+    "fr": "La hauteur d'une balle après t secondes est h = 20t − 5t² mètres. Après combien de secondes retombe-t-elle au sol (h = 0 et t > 0) ?",
+    "ht": "Wotè yon boul apre t segonn se h = 20t − 5t² mèt. Apre konbyen segonn li tonbe atè (h = 0 epi t > 0)?",
+    "es": "La altura de una pelota después de t segundos es h = 20t − 5t² metros. ¿Después de cuántos segundos cae al suelo (h = 0 y t > 0)?"
+   },
+   "a": "4",
+   "calc": "20/5",
+   "why": {
+    "en": "20t − 5t² = 0 → 5t(4 − t) = 0 → t = 0 (the throw) or t = 4 s (the landing).",
+    "fr": "20t − 5t² = 0 → 5t(4 − t) = 0 → t = 0 (le lancer) ou t = 4 s (l'arrivée au sol).",
+    "ht": "20t − 5t² = 0 → 5t(4 − t) = 0 → t = 0 (lè yo voye l) oswa t = 4 s (lè li tonbe atè).",
+    "es": "20t − 5t² = 0 → 5t(4 − t) = 0 → t = 0 (el lanzamiento) o t = 4 s (cuando cae)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same ball (h = 20t − 5t²): what is its greatest height, in metres?",
+    "fr": "La même balle (h = 20t − 5t²) : quelle est sa hauteur maximale, en mètres ?",
+    "ht": "Menm boul la (h = 20t − 5t²): ki pi gwo wotè li rive, an mèt?",
+    "es": "La misma pelota (h = 20t − 5t²): ¿cuál es su altura máxima, en metros?"
+   },
+   "a": "20",
+   "calc": "20*2-5*2^2",
+   "why": {
+    "en": "The top is halfway between t = 0 and t = 4, at t = 2: h = 40 − 20 = 20 m.",
+    "fr": "Le sommet est à mi-chemin entre t = 0 et t = 4, en t = 2 : h = 40 − 20 = 20 m.",
+    "ht": "Pwen ki pi wo a nan mitan t = 0 ak t = 4, lè t = 2: h = 40 − 20 = 20 m.",
+    "es": "El punto más alto está a mitad de camino entre t = 0 y t = 4, en t = 2: h = 40 − 20 = 20 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Where does y = −x² + 9 cross the x-axis? Type the positive x-intercept.",
+    "fr": "Où la courbe de y = −x² + 9 coupe-t-elle l'axe des x ? Tape l'abscisse positive.",
+    "ht": "Ki kote y = −x² + 9 koupe aks x la? Tape absis pozitif la.",
+    "es": "¿Dónde corta y = −x² + 9 el eje x? Escribe el corte positivo."
+   },
+   "a": "3",
+   "calc": "sqrt(9)",
+   "why": {
+    "en": "−x² + 9 = 0 → 9 − x² = 0 → (3 − x)(3 + x) = 0 → x = 3 or x = −3.",
+    "fr": "−x² + 9 = 0 → 9 − x² = 0 → (3 − x)(3 + x) = 0 → x = 3 ou x = −3.",
+    "ht": "−x² + 9 = 0 → 9 − x² = 0 → (3 − x)(3 + x) = 0 → x = 3 oswa x = −3.",
+    "es": "−x² + 9 = 0 → 9 − x² = 0 → (3 − x)(3 + x) = 0 → x = 3 o x = −3."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which describes the graph of y = −2x² + 3?",
+    "fr": "Quelle phrase décrit la courbe de y = −2x² + 3 ?",
+    "ht": "Kilès ki dekri graf y = −2x² + 3?",
+    "es": "¿Qué describe la gráfica de y = −2x² + 3?"
+   },
+   "o": {
+    "en": [
+     "It opens downward (∩), with a maximum at (0, 3)",
+     "It opens upward (∪), with a minimum at (0, 3)",
+     "It opens downward (∩), with a maximum at (3, 0)",
+     "It is a straight line with slope −2"
+    ],
+    "fr": [
+     "Elle s'ouvre vers le bas (∩), avec un maximum en (0 ; 3)",
+     "Elle s'ouvre vers le haut (∪), avec un minimum en (0 ; 3)",
+     "Elle s'ouvre vers le bas (∩), avec un maximum en (3 ; 0)",
+     "C'est une droite de pente −2"
+    ],
+    "ht": [
+     "Li louvri anba (∩), ak yon maksimòm nan (0, 3)",
+     "Li louvri anlè (∪), ak yon minimòm nan (0, 3)",
+     "Li louvri anba (∩), ak yon maksimòm nan (3, 0)",
+     "Se yon liy dwat ak pant −2"
+    ],
+    "es": [
+     "Abre hacia abajo (∩), con un máximo en (0, 3)",
+     "Abre hacia arriba (∪), con un mínimo en (0, 3)",
+     "Abre hacia abajo (∩), con un máximo en (3, 0)",
+     "Es una recta de pendiente −2"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "a = −2 < 0, so it opens downward. With no x term, the axis is x = 0, and at x = 0, y = 3: the maximum is (0, 3).",
+    "fr": "a = −2 < 0, donc elle s'ouvre vers le bas. Sans terme en x, l'axe est x = 0, et en x = 0, y = 3 : le maximum est (0 ; 3).",
+    "ht": "a = −2 < 0, kidonk li louvri anba. Pa gen tèm an x, kidonk aks la se x = 0, epi lè x = 0, y = 3: maksimòm nan se (0, 3).",
+    "es": "a = −2 < 0, así que abre hacia abajo. Sin término en x, el eje es x = 0, y en x = 0, y = 3: el máximo es (0, 3)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "How many times does y = x² + 4 meet the x-axis?",
+    "fr": "Combien de fois la courbe de y = x² + 4 rencontre-t-elle l'axe des x ?",
+    "ht": "Konbyen fwa y = x² + 4 rankontre aks x la?",
+    "es": "¿Cuántas veces toca y = x² + 4 el eje x?"
+   },
+   "o": {
+    "en": [
+     "Never — x² + 4 is always at least 4",
+     "Once",
+     "Twice: at x = 2 and x = −2",
+     "Infinitely many times"
+    ],
+    "fr": [
+     "Jamais — x² + 4 vaut toujours au moins 4",
+     "Une fois",
+     "Deux fois : en x = 2 et x = −2",
+     "Une infinité de fois"
+    ],
+    "ht": [
+     "Janm — x² + 4 toujou vo omwen 4",
+     "Yon fwa",
+     "De fwa: nan x = 2 ak x = −2",
+     "Yon kantite fwa ki pa fini"
+    ],
+    "es": [
+     "Nunca — x² + 4 siempre vale al menos 4",
+     "Una vez",
+     "Dos veces: en x = 2 y x = −2",
+     "Infinitas veces"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "x² is never negative, so x² + 4 ≥ 4 and y is never 0. The equation x² + 4 = 0 has no real solution. (x² − 4 = 0 would have x = ±2.)",
+    "fr": "x² n'est jamais négatif, donc x² + 4 ≥ 4 et y ne vaut jamais 0. L'équation x² + 4 = 0 n'a aucune solution réelle. (x² − 4 = 0 aurait x = ±2.)",
+    "ht": "x² pa janm negatif, kidonk x² + 4 ≥ 4 epi y pa janm vo 0. Ekwasyon x² + 4 = 0 pa gen solisyon reyèl. (x² − 4 = 0 ta genyen x = ±2.)",
+    "es": "x² nunca es negativo, así que x² + 4 ≥ 4 y y nunca vale 0. La ecuación x² + 4 = 0 no tiene solución real. (x² − 4 = 0 tendría x = ±2.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Rosa solves x² = 5x by dividing both sides by x, and gets x = 5. What went wrong?",
+    "fr": "Rosa résout x² = 5x en divisant les deux membres par x et trouve x = 5. Qu'est-ce qui ne va pas ?",
+    "ht": "Roza rezoud x² = 5x lè l divize de bò yo pa x, epi li jwenn x = 5. Kisa ki pa mache?",
+    "es": "Rosa resuelve x² = 5x dividiendo los dos lados entre x y obtiene x = 5. ¿Qué salió mal?"
+   },
+   "o": {
+    "en": [
+     "She lost the solution x = 0: x² − 5x = 0 → x(x − 5) = 0 → x = 0 or x = 5",
+     "Nothing — x = 5 is the only solution",
+     "She should have taken the square root of 5",
+     "x² = 5x has no solution"
+    ],
+    "fr": [
+     "Elle a perdu la solution x = 0 : x² − 5x = 0 → x(x − 5) = 0 → x = 0 ou x = 5",
+     "Rien — x = 5 est la seule solution",
+     "Elle aurait dû prendre la racine carrée de 5",
+     "x² = 5x n'a pas de solution"
+    ],
+    "ht": [
+     "Li pèdi solisyon x = 0 a: x² − 5x = 0 → x(x − 5) = 0 → x = 0 oswa x = 5",
+     "Anyen — x = 5 se sèl solisyon an",
+     "Li te dwe pran rasin kare 5",
+     "x² = 5x pa gen solisyon"
+    ],
+    "es": [
+     "Perdió la solución x = 0: x² − 5x = 0 → x(x − 5) = 0 → x = 0 o x = 5",
+     "Nada — x = 5 es la única solución",
+     "Debería haber sacado la raíz cuadrada de 5",
+     "x² = 5x no tiene solución"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "0² = 5 × 0, so x = 0 is a solution too. Dividing by x is not allowed when x might be 0: make one side 0 and factorise instead.",
+    "fr": "0² = 5 × 0, donc x = 0 est aussi une solution. Diviser par x est interdit quand x peut valoir 0 : ramène plutôt un membre à 0 et factorise.",
+    "ht": "0² = 5 × 0, kidonk x = 0 se yon solisyon tou. Ou pa gen dwa divize pa x lè x ka vo 0: pito mete yon bò a 0 epi faktorize.",
+    "es": "0² = 5 × 0, así que x = 0 también es solución. No se puede dividir entre x cuando x puede valer 0: mejor deja un lado en 0 y factoriza."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which equation has the solutions x = 3 and x = −5?",
+    "fr": "Quelle équation a pour solutions x = 3 et x = −5 ?",
+    "ht": "Ki ekwasyon ki gen solisyon x = 3 ak x = −5?",
+    "es": "¿Qué ecuación tiene las soluciones x = 3 y x = −5?"
+   },
+   "o": {
+    "en": [
+     "(x − 3)(x + 5) = 0",
+     "(x + 3)(x − 5) = 0",
+     "(x − 3)(x − 5) = 0",
+     "(x + 3)(x + 5) = 0"
+    ],
+    "fr": [
+     "(x − 3)(x + 5) = 0",
+     "(x + 3)(x − 5) = 0",
+     "(x − 3)(x − 5) = 0",
+     "(x + 3)(x + 5) = 0"
+    ],
+    "ht": [
+     "(x − 3)(x + 5) = 0",
+     "(x + 3)(x − 5) = 0",
+     "(x − 3)(x − 5) = 0",
+     "(x + 3)(x + 5) = 0"
+    ],
+    "es": [
+     "(x − 3)(x + 5) = 0",
+     "(x + 3)(x − 5) = 0",
+     "(x − 3)(x − 5) = 0",
+     "(x + 3)(x + 5) = 0"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "x = 3 makes x − 3 = 0, and x = −5 makes x + 5 = 0. Each solution r gives a factor (x − r).",
+    "fr": "x = 3 annule x − 3, et x = −5 annule x + 5. Chaque solution r donne un facteur (x − r).",
+    "ht": "x = 3 fè x − 3 = 0, epi x = −5 fè x + 5 = 0. Chak solisyon r bay yon faktè (x − r).",
+    "es": "x = 3 hace x − 3 = 0, y x = −5 hace x + 5 = 0. Cada solución r da un factor (x − r)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Leo writes: (x − 2)(x − 4) = 3, so x − 2 = 3 or x − 4 = 3. Why is this wrong?",
+    "fr": "Léo écrit : (x − 2)(x − 4) = 3, donc x − 2 = 3 ou x − 4 = 3. Pourquoi est-ce faux ?",
+    "ht": "Leyo ekri: (x − 2)(x − 4) = 3, kidonk x − 2 = 3 oswa x − 4 = 3. Poukisa sa pa bon?",
+    "es": "Leo escribe: (x − 2)(x − 4) = 3, así que x − 2 = 3 o x − 4 = 3. ¿Por qué está mal?"
+   },
+   "o": {
+    "en": [
+     "The zero-product rule only works when the product is 0: expand and rearrange to x² − 6x + 5 = 0",
+     "It is right: x = 5 or x = 7",
+     "He should add 2 and 4",
+     "A product can never equal 3"
+    ],
+    "fr": [
+     "La règle du produit nul ne marche que si le produit vaut 0 : développe et réarrange en x² − 6x + 5 = 0",
+     "C'est juste : x = 5 ou x = 7",
+     "Il devrait additionner 2 et 4",
+     "Un produit ne peut jamais valoir 3"
+    ],
+    "ht": [
+     "Règ pwodui ki egal zewo a mache sèlman lè pwodui a vo 0: devlope epi ranje l pou l vin x² − 6x + 5 = 0",
+     "Li bon: x = 5 oswa x = 7",
+     "Li ta dwe adisyone 2 ak 4",
+     "Yon pwodui pa janm ka vo 3"
+    ],
+    "es": [
+     "La regla del producto cero solo funciona cuando el producto es 0: desarrolla y reordena a x² − 6x + 5 = 0",
+     "Está bien: x = 5 o x = 7",
+     "Debería sumar 2 y 4",
+     "Un producto nunca puede valer 3"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Many pairs of numbers multiply to 3, so neither factor has to be 3. x² − 6x + 8 = 3 → x² − 6x + 5 = 0 → (x − 1)(x − 5) = 0 → x = 1 or x = 5. Check: (5 − 2)(5 − 4) = 3 × 1 = 3 ✓.",
+    "fr": "Beaucoup de paires de nombres ont 3 pour produit, donc aucun facteur n'est obligé de valoir 3. x² − 6x + 8 = 3 → x² − 6x + 5 = 0 → (x − 1)(x − 5) = 0 → x = 1 ou x = 5. Vérification : (5 − 2)(5 − 4) = 3 × 1 = 3 ✓.",
+    "ht": "Anpil pè nonm bay 3 lè w miltipliye yo, kidonk okenn faktè pa oblije vo 3. x² − 6x + 8 = 3 → x² − 6x + 5 = 0 → (x − 1)(x − 5) = 0 → x = 1 oswa x = 5. Verifikasyon: (5 − 2)(5 − 4) = 3 × 1 = 3 ✓.",
+    "es": "Muchos pares de números multiplicados dan 3, así que ningún factor tiene que valer 3. x² − 6x + 8 = 3 → x² − 6x + 5 = 0 → (x − 1)(x − 5) = 0 → x = 1 o x = 5. Comprobación: (5 − 2)(5 − 4) = 3 × 1 = 3 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A table of values for a parabola: x = 0, 1, 2, 3, 4 → y = 7, 2, −1, −2, −1. Where is the vertex?",
+    "fr": "Tableau de valeurs d'une parabole : x = 0, 1, 2, 3, 4 → y = 7, 2, −1, −2, −1. Où est le sommet ?",
+    "ht": "Tablo valè yon parabòl: x = 0, 1, 2, 3, 4 → y = 7, 2, −1, −2, −1. Ki kote somè a ye?",
+    "es": "Tabla de valores de una parábola: x = 0, 1, 2, 3, 4 → y = 7, 2, −1, −2, −1. ¿Dónde está el vértice?"
+   },
+   "o": {
+    "en": [
+     "(3, −2)",
+     "(2, −1)",
+     "(0, 7)",
+     "(4, −1)"
+    ],
+    "fr": [
+     "(3 ; −2)",
+     "(2 ; −1)",
+     "(0 ; 7)",
+     "(4 ; −1)"
+    ],
+    "ht": [
+     "(3, −2)",
+     "(2, −1)",
+     "(0, 7)",
+     "(4, −1)"
+    ],
+    "es": [
+     "(3, −2)",
+     "(2, −1)",
+     "(0, 7)",
+     "(4, −1)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "y = −1 at both x = 2 and x = 4, so the axis of symmetry is halfway, x = 3, where y = −2 is the lowest value. (The function is y = (x − 3)² − 2.)",
+    "fr": "y = −1 en x = 2 et en x = 4, donc l'axe de symétrie est à mi-chemin, x = 3, où y = −2 est la plus petite valeur. (La fonction est y = (x − 3)² − 2.)",
+    "ht": "y = −1 ni lè x = 2 ni lè x = 4, kidonk aks simetri a nan mitan, x = 3, kote y = −2 se pi piti valè a. (Fonksyon an se y = (x − 3)² − 2.)",
+    "es": "y = −1 tanto en x = 2 como en x = 4, así que el eje de simetría está a mitad de camino, x = 3, donde y = −2 es el valor más bajo. (La función es y = (x − 3)² − 2.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The width of a garden comes out as x = 6 or x = −10. What should you write?",
+    "fr": "La largeur d'un jardin donne x = 6 ou x = −10. Que faut-il écrire ?",
+    "ht": "Lajè yon jaden bay x = 6 oswa x = −10. Kisa pou w ekri?",
+    "es": "El ancho de un jardín da x = 6 o x = −10. ¿Qué debes escribir?"
+   },
+   "o": {
+    "en": [
+     "The width is 6 m; −10 is rejected because a length cannot be negative",
+     "The width is −10 m",
+     "The width is 6 m or −10 m",
+     "There is no answer"
+    ],
+    "fr": [
+     "La largeur est 6 m ; −10 est rejeté car une longueur ne peut pas être négative",
+     "La largeur est −10 m",
+     "La largeur est 6 m ou −10 m",
+     "Il n'y a pas de réponse"
+    ],
+    "ht": [
+     "Lajè a se 6 m; nou voye −10 jete paske yon longè pa ka negatif",
+     "Lajè a se −10 m",
+     "Lajè a se 6 m oswa −10 m",
+     "Pa gen repons"
+    ],
+    "es": [
+     "El ancho es 6 m; se descarta −10 porque una longitud no puede ser negativa",
+     "El ancho es −10 m",
+     "El ancho es 6 m o −10 m",
+     "No hay respuesta"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Both numbers solve the equation, but only 6 makes sense in the story. Always check solutions against the situation.",
+    "fr": "Les deux nombres résolvent l'équation, mais seul 6 a un sens dans l'histoire. Vérifie toujours les solutions par rapport à la situation.",
+    "ht": "De nonm yo rezoud ekwasyon an, men se 6 sèlman ki gen sans nan istwa a. Toujou verifye solisyon yo ak sitiyasyon an.",
+    "es": "Los dos números resuelven la ecuación, pero solo 6 tiene sentido en la historia. Comprueba siempre las soluciones con la situación."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which graph is the narrowest?",
+    "fr": "Quelle courbe est la plus étroite ?",
+    "ht": "Ki graf ki pi jis la?",
+    "es": "¿Qué gráfica es la más estrecha?"
+   },
+   "o": {
+    "en": [
+     "y = 4x²",
+     "y = x²",
+     "y = 0.5x²",
+     "y = 0.1x²"
+    ],
+    "fr": [
+     "y = 4x²",
+     "y = x²",
+     "y = 0,5x²",
+     "y = 0,1x²"
+    ],
+    "ht": [
+     "y = 4x²",
+     "y = x²",
+     "y = 0,5x²",
+     "y = 0,1x²"
+    ],
+    "es": [
+     "y = 4x²",
+     "y = x²",
+     "y = 0.5x²",
+     "y = 0.1x²"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The bigger the size of a, the faster y grows as you move away from the vertex, so the narrower the curve: at x = 1, y = 4 instead of 1. Check all four in the grapher.",
+    "fr": "Plus a est grand, plus y augmente vite quand on s'éloigne du sommet, donc plus la courbe est étroite : en x = 1, y = 4 au lieu de 1. Vérifie les quatre dans le grapheur.",
+    "ht": "Plis a gwo, plis y monte vit lè w ap elwaye somè a, kidonk plis koub la jis: lè x = 1, y = 4 olye de 1. Verifye kat yo nan grafè a.",
+    "es": "Cuanto mayor es a, más rápido crece y al alejarse del vértice, así que más estrecha es la curva: en x = 1, y = 4 en vez de 1. Comprueba las cuatro en el graficador."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A ball is kicked from the ground, and its height is h = 15t − 5t² metres after t seconds. (a) When is it 10 m high? Write 15t − 5t² = 10, make one side 0, divide every term by 5 and factorise — you should find two times. Why are there two? (b) When does it land? (c) Use the built-in grapher with y = 15x − 5x^2 (x from 0 to 3) to find its greatest height and when it happens, and explain why that time is halfway between the two times in (a).",
+   "fr": "Une balle est frappée depuis le sol ; sa hauteur est h = 15t − 5t² mètres après t secondes. (a) Quand est-elle à 10 m de haut ? Écris 15t − 5t² = 10, ramène un membre à 0, divise chaque terme par 5 et factorise — tu dois trouver deux instants. Pourquoi deux ? (b) Quand retombe-t-elle au sol ? (c) Utilise le grapheur intégré avec y = 15x − 5x^2 (x de 0 à 3) pour trouver sa hauteur maximale et le moment où elle l'atteint, et explique pourquoi ce moment est à mi-chemin entre les deux instants de (a).",
+   "ht": "Yo choute yon boul soti atè, epi wotè li se h = 15t − 5t² mèt apre t segonn. (a) Kilè li rive 10 m wotè? Ekri 15t − 5t² = 10, mete yon bò a 0, divize chak tèm pa 5 epi faktorize — ou dwe jwenn de moman. Poukisa gen de? (b) Kilè li tonbe atè? (c) Sèvi ak grafè entegre a ak y = 15x − 5x^2 (x soti 0 rive 3) pou jwenn pi gwo wotè li ak kilè sa rive, epi eksplike poukisa moman sa a nan mitan de moman ki nan (a) yo.",
+   "es": "Se patea una pelota desde el suelo y su altura es h = 15t − 5t² metros después de t segundos. (a) ¿Cuándo está a 10 m de altura? Escribe 15t − 5t² = 10, deja un lado en 0, divide cada término entre 5 y factoriza — debes encontrar dos momentos. ¿Por qué hay dos? (b) ¿Cuándo cae al suelo? (c) Usa el graficador integrado con y = 15x − 5x^2 (x de 0 a 3) para hallar su altura máxima y cuándo ocurre, y explica por qué ese momento está a mitad de camino entre los dos momentos de (a)."
+  },
+  {
+   "en": "Write three different quadratic equations of your own: one with two solutions, one with exactly one solution and one with no real solution. Start from factors for the first two (for example (x − 1)(x − 6) = 0 and (x − 4)² = 0), and use something like x² + 5 = 0 for the third. For each, expand it, say how its parabola meets the x-axis (crosses twice, touches once, never meets it), and check in the grapher.",
+   "fr": "Écris trois équations du second degré à toi : une avec deux solutions, une avec exactement une solution et une sans solution réelle. Pars de facteurs pour les deux premières (par exemple (x − 1)(x − 6) = 0 et (x − 4)² = 0), et utilise quelque chose comme x² + 5 = 0 pour la troisième. Pour chacune, développe-la, dis comment sa parabole rencontre l'axe des x (le coupe deux fois, le touche une fois, ne le rencontre jamais), et vérifie dans le grapheur.",
+   "ht": "Ekri twa ekwasyon dezyèm degre pa w: youn ki gen de solisyon, youn ki gen egzakteman yon sèl solisyon ak youn ki pa gen solisyon reyèl. Kòmanse ak faktè pou de premye yo (pa egzanp (x − 1)(x − 6) = 0 ak (x − 4)² = 0), epi sèvi ak yon bagay tankou x² + 5 = 0 pou twazyèm nan. Pou chak, devlope l, di kijan parabòl li rankontre aks x la (koupe l de fwa, touche l yon fwa, pa janm rankontre l), epi verifye nan grafè a.",
+   "es": "Escribe tres ecuaciones cuadráticas tuyas: una con dos soluciones, una con exactamente una solución y una sin solución real. Parte de factores para las dos primeras (por ejemplo (x − 1)(x − 6) = 0 y (x − 4)² = 0), y usa algo como x² + 5 = 0 para la tercera. Para cada una, desarróllala, di cómo su parábola toca el eje x (lo corta dos veces, lo toca una vez, no lo toca nunca) y compruébalo en el graficador."
+  },
+  {
+   "en": "Two numbers add up to 14. (a) Their product is 45. Call one number x, so the other is 14 − x; write x(14 − x) = 45, make one side 0 and solve by factorising. (b) Put y = x(14 − x) in the grapher and find the largest possible product of two numbers that add up to 14. (c) Can the product be 50? Explain with the graph and with the equation.",
+   "fr": "Deux nombres ont pour somme 14. (a) Leur produit est 45. Appelle l'un des nombres x, l'autre est alors 14 − x ; écris x(14 − x) = 45, ramène un membre à 0 et résous en factorisant. (b) Mets y = x(14 − x) dans le grapheur et trouve le plus grand produit possible de deux nombres dont la somme est 14. (c) Le produit peut-il valoir 50 ? Explique avec la courbe et avec l'équation.",
+   "ht": "De nonm fè 14 lè w adisyone yo. (a) Pwodui yo se 45. Rele youn nan nonm yo x, kidonk lòt la se 14 − x; ekri x(14 − x) = 45, mete yon bò a 0 epi rezoud pa faktorizasyon. (b) Mete y = x(14 − x) nan grafè a epi jwenn pi gwo pwodui posib pou de nonm ki fè 14. (c) Èske pwodui a ka vo 50? Eksplike ak graf la epi ak ekwasyon an.",
+   "es": "Dos números suman 14. (a) Su producto es 45. Llama x a uno de los números, así que el otro es 14 − x; escribe x(14 − x) = 45, deja un lado en 0 y resuelve factorizando. (b) Pon y = x(14 − x) en el graficador y halla el mayor producto posible de dos números que suman 14. (c) ¿Puede el producto valer 50? Explícalo con la gráfica y con la ecuación."
+  }
+ ],
+ "task": {
+  "en": "Rectangles with the same perimeter — with your parent. A loop of string 24 cm long makes rectangles whose width and length add up to 12 cm, so a rectangle of width x has length 12 − x and area A = x(12 − x). (1) Open the Academy's built-in sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type Width in A1, Length in B1 and Area in C1. Put the widths 1, 2, 3, 4, 5, 6, 7, 8, 9 in A2 to A10. In B2 type =12-A2 and in C2 type =A2*B2, then do the same in rows 3 to 10 (=12-A3 and =A3*B3, and so on). (2) Look at column C: which two widths give an area of 32 cm²? Check by solving x(12 − x) = 32: make one side 0 and factorise. (3) Which width gives the largest area, and what shape is that rectangle? (4) Type x(12 − x) in the grapher (🧰 How to show your work on a phone → Graphs with the grapher) with x from 0 to 12, tap the top of the curve and the two points where it meets the x-axis, and say what those three points mean for the rectangles. (5) With your parent, make a real loop: tie a 24 cm piece of string (or line up 24 cm of paper clips) and use a ruler to set it out on the table as the 4 cm × 8 cm and the 6 cm × 6 cm rectangles; check the lengths with the ruler. (6) Type four sentences: why the areas in column C go up and then down, why the table is symmetric, what the vertex tells you, and one real use (a fence, a garden bed, a picture frame). No outside websites: everything is done in the Academy and with your parent.",
+  "fr": "Des rectangles de même périmètre — avec ton parent. Une boucle de ficelle de 24 cm forme des rectangles dont la largeur et la longueur font 12 cm à elles deux : un rectangle de largeur x a donc une longueur 12 − x et une aire A = x(12 − x). (1) Ouvre le tableur intégré de l'Académie : sur ta page d'accueil, ouvre 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, et touche 🛠 Ouvrir le tableur. Tape Largeur en A1, Longueur en B1 et Aire en C1. Mets les largeurs 1, 2, 3, 4, 5, 6, 7, 8, 9 de A2 à A10. En B2, tape =12-A2 et en C2, tape =A2*B2, puis fais de même dans les lignes 3 à 10 (=12-A3 et =A3*B3, et ainsi de suite). (2) Regarde la colonne C : quelles sont les deux largeurs qui donnent une aire de 32 cm² ? Vérifie en résolvant x(12 − x) = 32 : ramène un membre à 0 et factorise. (3) Quelle largeur donne la plus grande aire, et quelle est la forme de ce rectangle ? (4) Tape x(12 − x) dans le grapheur (🧰 Montrer ton travail sur un téléphone → Graphiques avec le grapheur) avec x de 0 à 12, touche le haut de la courbe et les deux points où elle rencontre l'axe des x, et dis ce que ces trois points signifient pour les rectangles. (5) Avec ton parent, fais une vraie boucle : noue un morceau de ficelle de 24 cm (ou aligne 24 cm de trombones) et dispose-la sur la table avec une règle pour former le rectangle 4 cm × 8 cm et le rectangle 6 cm × 6 cm ; vérifie les longueurs avec la règle. (6) Tape quatre phrases : pourquoi les aires de la colonne C montent puis descendent, pourquoi le tableau est symétrique, ce que t'apprend le sommet, et une utilisation réelle (une clôture, un carré de potager, un cadre). Aucun site extérieur : tout se fait dans l'Académie et avec ton parent.",
+  "ht": "Rektang ki gen menm perimèt — avèk paran ou. Yon wonn fisèl 24 cm fè rektang kote lajè ak longè yo fè 12 cm ansanm, kidonk yon rektang ki gen lajè x gen longè 12 − x ak sifas A = x(12 − x). (1) Louvri fèy kalkil entegre Akademi an: sou paj akèy ou, louvri 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la. Tape Lajè nan A1, Longè nan B1 ak Sifas nan C1. Mete lajè 1, 2, 3, 4, 5, 6, 7, 8, 9 yo soti nan A2 rive nan A10. Nan B2 tape =12-A2 epi nan C2 tape =A2*B2, apre sa fè menm bagay la nan liy 3 rive 10 (=12-A3 ak =A3*B3, elatriye). (2) Gade kolòn C: ki de lajè ki bay yon sifas 32 cm²? Verifye lè w rezoud x(12 − x) = 32: mete yon bò a 0 epi faktorize. (3) Ki lajè ki bay pi gwo sifas la, epi ki fòm rektang sa a genyen? (4) Tape x(12 − x) nan grafè a (🧰 Kijan pou montre travay ou sou yon telefòn → Graf ak grafè a) ak x soti 0 rive 12, touche tèt koub la ak de pwen kote li rankontre aks x la, epi di kisa twa pwen sa yo vle di pou rektang yo. (5) Avèk paran ou, fè yon vrè wonn: mare yon moso fisèl 24 cm (oswa ranje 24 cm klips) epi sèvi ak yon règ pou ranje l sou tab la pou fè rektang 4 cm × 8 cm lan ak rektang 6 cm × 6 cm lan; verifye longè yo ak règ la. (6) Tape kat fraz: poukisa sifas ki nan kolòn C yo monte epi apre sa desann, poukisa tablo a simetrik, kisa somè a di w, ak yon fason yo sèvi ak sa nan lavi reyèl (yon kloti, yon kare jaden, yon ankadreman foto). Pa gen sit deyò: tout bagay fèt nan Akademi an ak paran ou.",
+  "es": "Rectángulos con el mismo perímetro — con tu padre o tu madre. Un lazo de cuerda de 24 cm forma rectángulos cuyo ancho y largo suman 12 cm, así que un rectángulo de ancho x tiene largo 12 − x y área A = x(12 − x). (1) Abre la hoja de cálculo integrada de la Academia: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja, y toca 🛠 Abrir la hoja. Escribe Ancho en A1, Largo en B1 y Área en C1. Pon los anchos 1, 2, 3, 4, 5, 6, 7, 8, 9 de A2 a A10. En B2 escribe =12-A2 y en C2 escribe =A2*B2, y haz lo mismo en las filas 3 a 10 (=12-A3 y =A3*B3, y así sucesivamente). (2) Mira la columna C: ¿qué dos anchos dan un área de 32 cm²? Compruébalo resolviendo x(12 − x) = 32: deja un lado en 0 y factoriza. (3) ¿Qué ancho da el área mayor, y qué forma tiene ese rectángulo? (4) Escribe x(12 − x) en el graficador (🧰 Cómo mostrar tu trabajo en un teléfono → Gráficos con el graficador) con x de 0 a 12, toca la parte más alta de la curva y los dos puntos donde toca el eje x, y di qué significan esos tres puntos para los rectángulos. (5) Con tu padre o tu madre, haz un lazo de verdad: ata un trozo de cuerda de 24 cm (o pon en fila 24 cm de clips) y, con una regla, colócalo sobre la mesa formando el rectángulo de 4 cm × 8 cm y el de 6 cm × 6 cm; comprueba las medidas con la regla. (6) Escribe cuatro oraciones: por qué las áreas de la columna C suben y luego bajan, por qué la tabla es simétrica, qué te dice el vértice y un uso real (una cerca, un cantero del huerto, un marco). Sin sitios externos: todo se hace en la Academia y con tu padre o tu madre."
+ }
+}

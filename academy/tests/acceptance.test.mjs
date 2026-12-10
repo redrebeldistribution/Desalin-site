@@ -1071,7 +1071,7 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
   assert.match(app, /needsSubstitute\(b, S\.C\.lessons, src\)/);
 });
 
-test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) have full answer-checked lessons in four languages, and the week-10 and week-11 blocks teach them instead of a substitute', async () => {
+test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 2026, priority (c)): week 10 math (M8.A7, linear inequalities in context), English (E8.GRAM, verbals, voice, mood and advanced punctuation), science (S8.ENE, energy calculations, efficiency, power) world (W8.NOW, globalisation, development, migration, climate), money (F8.1, needs, wants and opportunity cost) and AI Studio (AI8.1, how generative AI works and where it fails), and week 11 math (M8.N2, real numbers, roots and surds), English (E8.VOC, academic vocabulary, etymology and nuance), science (S8.GEN, DNA, inheritance patterns and mutation) and world (W8.ECO, markets, trade and economic indicators) and AI Studio (AI8.2, AI ethics: bias, copyright, consent, disclosure), and week 12 math (M8.A6, quadratic graphs and solving by factorising) have full answer-checked lessons in four languages, and the week-10, week-11 and week-12 blocks teach them instead of a substitute', async () => {
   const { needsSubstitute } = await import('../js/engine/substitute.js');
   const index = J('../content/lessons/index.json');
   const OL = cur.outline.find((o) => o.week === 10);
@@ -1209,5 +1209,58 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
       assert.ok(b?.curated, `week 11 ${subj} (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, [id]);
       assert.equal(needsSubstitute(b, index, null).need, false, `week 11 ${subj} needs no substitute`);
     }
+  }
+  // week 11 AI Studio (AI8.2, AI ethics: bias, copyright, consent, disclosure) and week 12 math (M8.A6, quadratic graphs
+  // and solving by factorising): full lessons in four languages, every typed answer checked, nothing to draw or print
+  assert.deepEqual(N2.ai, ['AI8.2']);
+  const W12 = cur.outline.find((o) => o.week === 12);
+  assert.deepEqual(W12.math, ['M8.A6']);
+  const topics2 = { 'AI8.2': [/bias and fairness/i, /copyright: who owns what/i, /copyright and AI/i, /consent and privacy/i, /deepfakes and the ethics checklist/i],
+    'M8.A6': [/parabolas/i, /vertex, the axis of symmetry/i, /zero-product rule/i, /two, one or no x-intercepts/i, /in context/i] };
+  for (const [id, days] of Object.entries(topics2)) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.ok(index.skills[id], `${id} is in the lesson index`);
+    for (const l of ['en', 'fr', 'ht', 'es']) {
+      assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length && les.goals[l]?.length === les.goals.en.length, `${id} has ${l}`);
+      assert.ok(les.task[l]?.length > les.task.en.length * 0.7, `${id} task in ${l}`);
+      assert.ok(les.days.every((d) => d.focus[l] && d.world?.[l]), `${id}: every day has a focus and a world connection in ${l}`);
+    }
+    for (const w of days) assert.ok(les.days.some((d) => w.test(d.focus.en)), `${id} day focus ${w}`);
+    assert.ok(les.practice.length >= 15 && les.examples.length >= 2 && les.stretch.length >= 3, `${id}: 15+ practice items, 2 worked examples, 3 stretch`);
+    for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
+    const blob = JSON.stringify(les);
+    assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
+    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
+    assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
+  }
+  // AI ethics: fairness is measured with error rates per group and the four-fifths rule; consent and privacy are kept;
+  // the Academy opens no AI website and names no outside tool
+  const eth = J('../content/lessons/AI8.2.json');
+  assert.ok(eth.practice.filter((p) => p.type === 'num').length >= 10, 'AI8.2: 10+ typed answers, each checked by its calculation');
+  assert.equal(canonNum(eth.practice.find((p) => /How many times higher is the Kreyòl error rate/.test(p.q.en)).a), canonNum('5'));
+  assert.equal(canonNum(eth.practice.find((p) => /lower rate is what percent/.test(p.q.en)).a), canonNum('75'));
+  assert.match(eth.task.en, /does not open any AI website/); assert.match(eth.task.en, /no new accounts/); assert.match(eth.task.en, /Open the sheet/);
+  assert.match(eth.task.en, /no names of people outside the family/); assert.match(eth.task.en, /may say no or change their mind/);
+  assert.ok(!/ChatGPT|Gemini|Copilot|Midjourney|Kdenlive|DaVinci|Canva|CapCut|YouTube|TikTok|Instagram/i.test(JSON.stringify(eth)), 'AI8.2 names no outside tool or site');
+  assert.match(eth.explain.en.join(' '), /no deepfakes and no voice clones of real people, ever/);
+  // quadratics: most answers are typed and checked; a negative root is read; the context answers reject negative lengths
+  const quad = J('../content/lessons/M8.A6.json');
+  assert.ok(quad.practice.filter((p) => p.type === 'num').length >= 15, 'M8.A6: 15+ typed answers, each checked by its calculation');
+  assert.equal(canonNum(quad.practice.find((p) => /x² − 49 = 0/.test(p.q.en)).a), canonNum('−7'));
+  assert.equal(canonNum(quad.practice.find((p) => /length is 3 cm more than its width/.test(p.q.en)).a), canonNum('5 cm'));
+  assert.match(quad.task.en, /Graphs with the grapher/); assert.match(quad.task.en, /Open the sheet/);
+  // the week-11 AI Studio block (days 1, 3, 5) teaches AI8.2 and the week-12 math block teaches M8.A6, with no substitute
+  for (const day of ['2027-03-15', '2027-03-17', '2027-03-19']) {
+    const st = buildPlan(sampleRecord(), cur, day).blocks.find((x) => x.subject === 'studio');
+    assert.ok(st?.curated, `week 11 AI Studio (${day}) is taught from its curated lesson`); assert.deepEqual(st.skills8, ['AI8.2']);
+    assert.equal(needsSubstitute(st, index, null).need, false, 'week 11 AI Studio needs no substitute');
+  }
+  for (const day of ['2027-03-22', '2027-03-24', '2027-03-26']) {
+    const p = buildPlan(sampleRecord(), cur, day);
+    assert.equal(p.week, 12);
+    const b = p.blocks.find((x) => x.subject === 'math');
+    assert.ok(b?.curated, `week 12 math (${day}) is taught from its curated lesson`); assert.deepEqual(b.skills8, ['M8.A6']);
+    assert.equal(needsSubstitute(b, index, null).need, false, 'week 12 math needs no substitute');
   }
 });
