@@ -1,0 +1,941 @@
+{
+ "skill": "M8.G2",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Congruence and similarity: transformations, scale factors and Thales' theorem",
+  "fr": "Triangles égaux et triangles semblables : transformations, agrandissements et théorème de Thalès",
+  "ht": "Figi kongriyan ak figi sanblab: transfòmasyon, rapò agrandisman ak teyorèm Talès",
+  "es": "Congruencia y semejanza: transformaciones, razón de semejanza y teorema de Tales"
+ },
+ "goals": {
+  "en": [
+   "Carry out and describe translations, reflections, rotations and enlargements on coordinates, using rules such as (x, y) → (−x, y)",
+   "Decide whether two shapes are congruent, using rigid motions and the triangle tests SSS, SAS, ASA and RHS, and match corresponding sides and angles",
+   "Recognise similar shapes, find a scale factor and missing lengths, and use the area factor k² and the volume factor k³",
+   "Use Thales' theorem (the intercept theorem) and similar triangles to find unknown lengths and heights, and justify every step"
+  ],
+  "fr": [
+   "Effectuer et décrire des translations, des symétries, des rotations et des agrandissements sur des coordonnées, avec des règles comme (x, y) → (−x, y)",
+   "Décider si deux figures sont égales (superposables) grâce aux transformations et aux cas d'égalité des triangles CCC, CAC, ACA et le cas du triangle rectangle, et associer les côtés et les angles homologues",
+   "Reconnaître des figures semblables, trouver le rapport d'agrandissement ou de réduction et des longueurs manquantes, et utiliser le facteur k² pour les aires et k³ pour les volumes",
+   "Utiliser le théorème de Thalès et les triangles semblables pour trouver des longueurs et des hauteurs inconnues, en justifiant chaque étape"
+  ],
+  "ht": [
+   "Fè epi dekri translasyon, refleksyon, wotasyon ak agrandisman sou kowòdone, ak règ tankou (x, y) → (−x, y)",
+   "Deside si de figi kongriyan, avèk mouvman rijid yo ak tès triyang yo KKK, KAK, AKA ak tès triyang rektang lan, epi mete kote ak ang ki koresponn yo ansanm",
+   "Rekonèt figi sanblab, jwenn rapò agrandisman an ak longè ki manke yo, epi sèvi ak faktè k² pou sifas ak k³ pou volim",
+   "Sèvi ak teyorèm Talès ak triyang sanblab pou jwenn longè ak wotè nou pa konnen, epi jistifye chak etap"
+  ],
+  "es": [
+   "Realizar y describir traslaciones, reflexiones, rotaciones y ampliaciones en coordenadas, con reglas como (x, y) → (−x, y)",
+   "Decidir si dos figuras son congruentes, con los movimientos rígidos y los criterios de triángulos LLL, LAL, ALA y el del triángulo rectángulo, y emparejar lados y ángulos correspondientes",
+   "Reconocer figuras semejantes, hallar la razón de semejanza y longitudes que faltan, y usar el factor k² para las áreas y k³ para los volúmenes",
+   "Usar el teorema de Tales y los triángulos semejantes para hallar longitudes y alturas desconocidas, justificando cada paso"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A transformation moves every point of a shape by the same rule; the new shape is the image, and the image of A is called A′ (\"A prime\"). You can work only with coordinates, so nothing needs to be sketched. A translation slides a shape: \"4 right and 3 up\" is the vector (4, 3), and the rule is (x, y) → (x + 4, y + 3), so (2, −1) → (6, 2). Reflections: in the x-axis (x, y) → (x, −y); in the y-axis (x, y) → (−x, y); in the line y = x (x, y) → (y, x). Rotations about the origin O: 90° anticlockwise (x, y) → (−y, x); 180° (x, y) → (−x, −y); 90° clockwise (x, y) → (y, −x). Test a rule on one easy point first: (1, 0) turned 90° anticlockwise must land on the y-axis at (0, 1), and the rule gives (−0, 1) = (0, 1) ✓. To keep a table of points, use the built-in sheet (🧰 How to show your work on a phone → Tables and formulas with the sheet): x in column A, y in column B, and a formula such as =-A2 in column C.",
+   "Translations, reflections and rotations are rigid motions: they keep every length and every angle, so the image is congruent to the original — exactly the same shape and size (the sign is ≅). A reflection flips the order of the letters (A → B → C clockwise becomes anticlockwise); translations and rotations keep it. For triangles you do not need to check all six parts. Two triangles are congruent if they have: SSS — three pairs of equal sides; SAS — two pairs of equal sides and the angle BETWEEN them; ASA — two pairs of equal angles and one pair of corresponding sides (AAS works too, because the third angle is then equal as well); RHS — a right angle, equal hypotenuses and one other pair of equal sides. AAA is NOT a test (the same angles can belong to a small and a large triangle), and SSA is not a test either (two different triangles can share two sides and an angle that is not between them). Write congruent shapes with the letters in matching order: △ABC ≅ △DEF means A ↔ D, B ↔ E, C ↔ F, so BC = EF and ∠C = ∠F.",
+   "An enlargement (a dilation) with centre O and scale factor k multiplies every distance from O by k. With centre the origin the rule is (x, y) → (kx, ky): k = 2 doubles, k = 0.5 halves (a reduction). Angles do not change. Two shapes are similar (∼) when one is an enlargement of the other, possibly after a rigid motion: same angles, and every length multiplied by the same scale factor k = image length ÷ original length. Triangles are similar if two pairs of angles are equal (AA — the third pair then matches because angles add to 180°), or if all three pairs of sides are in the same ratio. Similar does not mean congruent: congruent shapes are similar with k = 1. All squares are similar and all circles are similar, but not all rectangles (a 1 × 2 and a 1 × 5 rectangle have different shapes). When lengths are multiplied by k, areas are multiplied by k² and volumes by k³: with k = 3, lengths × 3, areas × 9, volumes × 27. A map at the scale 1 : 50 000 is a reduction with k = 1/50 000, so 1 cm on the map is 50 000 cm = 500 m on the ground.",
+   "Thales' theorem (the intercept theorem). In a triangle ABC, put M on side AB and N on side AC so that MN is parallel to BC. The triangles AMN and ABC are similar (AA): they share the angle A, and ∠AMN = ∠ABC because they are corresponding angles on parallel lines. So AM/AB = AN/AC = MN/BC. Use whole sides from A: AM over AB, not AM over MB. Example: AM = 3, AB = 5, BC = 10 → MN = 10 × 3/5 = 6. The same equal ratios hold in the \"butterfly\" (crossed) picture, where two lines cross at A, with M and N on one side of A, B and C on the other side, and MN ∥ BC: AM/AB = AN/AC = MN/BC. The converse is a test for parallel lines: if A, M, B and A, N, C are in the same order on two lines and AM/AB = AN/AC, then MN ∥ BC. If the two ratios are different, the lines are NOT parallel. Compare ratios as decimals or with cross-multiplication: 3/5 = 0.6 but 4/7 ≈ 0.571, so not parallel.",
+   "Similar triangles let you measure what you cannot reach. The shadow method: at the same moment, the Sun's rays are parallel, so a stick and its shadow make a triangle similar to a tree and its shadow, and height ÷ shadow is the same for both. A 1.5 m stick with a 2 m shadow and a tree with a 12 m shadow give tree height = 1.5 × 12/2 = 9 m. Never look at the Sun; measure only the shadows on the ground. The mirror method works on cloudy days: put a small mirror flat on the ground and step back until you see the top of the tree in it; the angles of the light are equal on both sides of the mirror, so the two right triangles are similar. Write a justification in four lines: (1) what you know (\"MN ∥ BC\", \"both angles are right angles\"); (2) the reason (\"corresponding angles are equal\", \"angle A is shared\"); (3) the conclusion (\"so △AMN ∼ △ABC by AA\"); (4) the ratio you use and the answer with its unit."
+  ],
+  "fr": [
+   "Une transformation déplace chaque point d'une figure selon la même règle ; la nouvelle figure est l'image, et l'image de A se note A′ (« A prime »). On peut travailler seulement avec les coordonnées : rien n'a besoin d'être tracé. Une translation fait glisser une figure : « 4 vers la droite et 3 vers le haut » est le vecteur (4, 3), et la règle est (x, y) → (x + 4, y + 3), donc (2, −1) → (6, 2). Symétries (réflexions) : par rapport à l'axe des x, (x, y) → (x, −y) ; par rapport à l'axe des y, (x, y) → (−x, y) ; par rapport à la droite y = x, (x, y) → (y, x). Rotations de centre l'origine O : 90° dans le sens inverse des aiguilles d'une montre, (x, y) → (−y, x) ; 180°, (x, y) → (−x, −y) ; 90° dans le sens des aiguilles d'une montre, (x, y) → (y, −x). Teste d'abord une règle sur un point facile : (1, 0) tourné de 90° dans le sens inverse doit arriver sur l'axe des y en (0, 1), et la règle donne (−0, 1) = (0, 1) ✓. Pour garder un tableau de points, utilise le tableur intégré (🧰 Montrer ton travail sur un téléphone → Tableaux et formules avec le tableur) : x dans la colonne A, y dans la colonne B, et une formule comme =-A2 dans la colonne C.",
+   "Les translations, les symétries et les rotations sont des isométries : elles conservent toutes les longueurs et tous les angles, donc l'image est égale (superposable) à la figure de départ — exactement la même forme et la même taille (on dit aussi « congruente », symbole ≅). Une symétrie axiale inverse l'ordre des lettres (A → B → C dans le sens des aiguilles d'une montre devient le sens inverse) ; les translations et les rotations le conservent. Pour des triangles, inutile de vérifier les six éléments. Deux triangles sont égaux s'ils ont : CCC — trois paires de côtés égaux ; CAC — deux paires de côtés égaux et l'angle COMPRIS entre eux ; ACA — deux paires d'angles égaux et une paire de côtés homologues (AAC marche aussi, car le troisième angle est alors égal) ; et pour deux triangles rectangles : l'hypoténuse et un autre côté égaux. AAA n'est PAS un cas d'égalité (les mêmes angles peuvent appartenir à un petit et à un grand triangle), et CCA non plus (deux triangles différents peuvent avoir deux côtés et un angle non compris en commun). Écris les figures égales avec les lettres dans le même ordre : △ABC ≅ △DEF signifie A ↔ D, B ↔ E, C ↔ F, donc BC = EF et ∠C = ∠F.",
+   "Un agrandissement (une homothétie) de centre O et de rapport k multiplie toutes les distances à O par k. Avec l'origine pour centre, la règle est (x, y) → (kx, ky) : k = 2 double, k = 0,5 divise par deux (c'est une réduction). Les angles ne changent pas. Deux figures sont semblables (∼) quand l'une est un agrandissement ou une réduction de l'autre, éventuellement après une isométrie : mêmes angles, et toutes les longueurs multipliées par le même rapport k = longueur de l'image ÷ longueur de départ. Deux triangles sont semblables s'ils ont deux paires d'angles égaux (AA — la troisième paire suit, car la somme des angles vaut 180°), ou si les trois paires de côtés sont proportionnelles. Semblables ne veut pas dire égaux : des figures égales sont semblables avec k = 1. Tous les carrés sont semblables, tous les cercles aussi, mais pas tous les rectangles (un rectangle 1 × 2 et un rectangle 1 × 5 n'ont pas la même forme). Quand les longueurs sont multipliées par k, les aires sont multipliées par k² et les volumes par k³ : avec k = 3, longueurs × 3, aires × 9, volumes × 27. Une carte à l'échelle 1 : 50 000 est une réduction de rapport 1/50 000 : 1 cm sur la carte représente 50 000 cm = 500 m sur le terrain.",
+   "Le théorème de Thalès. Dans un triangle ABC, place M sur le côté [AB] et N sur le côté [AC] de sorte que (MN) soit parallèle à (BC). Les triangles AMN et ABC sont semblables (AA) : ils ont l'angle A en commun, et ∠AMN = ∠ABC car ce sont des angles correspondants formés par des parallèles. Donc AM/AB = AN/AC = MN/BC. Utilise les côtés entiers depuis A : AM sur AB, pas AM sur MB. Exemple : AM = 3, AB = 5, BC = 10 → MN = 10 × 3/5 = 6. Les mêmes rapports égaux valent dans la configuration « papillon » (croisée), où deux droites se coupent en A, avec M et N d'un côté de A, B et C de l'autre, et (MN) ∥ (BC) : AM/AB = AN/AC = MN/BC. La réciproque permet de prouver que des droites sont parallèles : si A, M, B et A, N, C sont alignés dans le même ordre et AM/AB = AN/AC, alors (MN) ∥ (BC). Si les deux rapports sont différents, les droites ne sont PAS parallèles. Compare les rapports en écriture décimale ou par produits en croix : 3/5 = 0,6 mais 4/7 ≈ 0,571, donc pas parallèles.",
+   "Les triangles semblables permettent de mesurer ce qu'on ne peut pas atteindre. La méthode de l'ombre : au même moment, les rayons du Soleil sont parallèles, donc un bâton et son ombre forment un triangle semblable à celui d'un arbre et de son ombre, et hauteur ÷ ombre est la même pour les deux. Un bâton de 1,5 m avec une ombre de 2 m et un arbre avec une ombre de 12 m donnent : hauteur de l'arbre = 1,5 × 12/2 = 9 m. Ne regarde jamais le Soleil ; mesure seulement les ombres au sol. La méthode du miroir marche par temps nuageux : pose un petit miroir à plat sur le sol et recule jusqu'à voir le sommet de l'arbre dedans ; la lumière fait des angles égaux de chaque côté du miroir, donc les deux triangles rectangles sont semblables. Rédige une justification en quatre lignes : (1) ce que tu sais (« (MN) ∥ (BC) », « les deux angles sont droits ») ; (2) la raison (« les angles correspondants sont égaux », « l'angle A est commun ») ; (3) la conclusion (« donc △AMN ∼ △ABC par AA ») ; (4) le rapport que tu utilises et la réponse avec son unité."
+  ],
+  "ht": [
+   "Yon transfòmasyon deplase chak pwen yon figi dapre menm règ la; nouvo figi a se imaj la, e nou ekri imaj A a A′ (« A prim »). Ou ka travay sèlman ak kowòdone, kidonk ou pa bezwen fè okenn desen. Yon translasyon fè yon figi glise: « 4 adwat ak 3 anwo » se vektè (4, 3), e règ la se (x, y) → (x + 4, y + 3), kidonk (2, −1) → (6, 2). Refleksyon (simetri): parapò ak aks x la, (x, y) → (x, −y); parapò ak aks y la, (x, y) → (−x, y); parapò ak dwat y = x, (x, y) → (y, x). Wotasyon otou orijin O: 90° nan sans opoze ak egwi revèy, (x, y) → (−y, x); 180°, (x, y) → (−x, −y); 90° nan sans egwi revèy, (x, y) → (y, −x). Toujou teste yon règ sou yon pwen fasil anvan: (1, 0) ki vire 90° nan sans opoze ak egwi revèy dwe tonbe sou aks y la nan (0, 1), e règ la bay (−0, 1) = (0, 1) ✓. Pou kenbe yon tablo pwen, sèvi ak fèy kalkil ki nan Akademi an (🧰 Kijan pou montre travay ou sou telefòn → Tablo ak fòmil ak fèy kalkil la): x nan kolòn A, y nan kolòn B, ak yon fòmil tankou =-A2 nan kolòn C.",
+   "Translasyon, refleksyon ak wotasyon se mouvman rijid: yo kenbe tout longè ak tout ang, kidonk imaj la kongriyan ak figi depa a — egzakteman menm fòm ak menm gwosè (siy la se ≅). Yon refleksyon ranvèse lòd lèt yo (A → B → C nan sans egwi revèy vin nan sans opoze); translasyon ak wotasyon kenbe lòd la. Pou triyang, ou pa bezwen tcheke tout sis eleman yo. De triyang kongriyan si yo genyen: KKK — twa pè kote ki egal; KAK — de pè kote ki egal ak ang ki ANTRE yo a; AKA — de pè ang ki egal ak yon pè kote ki koresponn (AAK mache tou, paske twazyèm ang lan vin egal tou); pou de triyang rektang: ipoteniz yo egal ak yon lòt pè kote egal. AAA PA yon tès (menm ang yo ka nan yon ti triyang ak nan yon gwo triyang), e KKA pa yon tès nonplis (de triyang diferan ka gen de kote ak yon ang ki pa ant yo an komen). Ekri figi kongriyan yo ak lèt yo nan menm lòd: △ABC ≅ △DEF vle di A ↔ D, B ↔ E, C ↔ F, kidonk BC = EF e ∠C = ∠F.",
+   "Yon agrandisman (yon omoteti) ak sant O ak rapò k miltipliye chak distans soti nan O pa k. Lè sant lan se orijin lan, règ la se (x, y) → (kx, ky): k = 2 double, k = 0,5 koupe an de (se yon rediksyon). Ang yo pa chanje. De figi sanblab (∼) lè youn se yon agrandisman lòt la, petèt apre yon mouvman rijid: menm ang, e tout longè miltipliye pa menm rapò k = longè imaj la ÷ longè depa a. De triyang sanblab si yo gen de pè ang ki egal (AA — twazyèm pè a swiv, paske ang yo fè 180° ansanm), oswa si twa pè kote yo nan menm rapò. Sanblab pa vle di kongriyan: figi kongriyan se figi sanblab ak k = 1. Tout kare sanblab, tout sèk sanblab, men se pa tout rektang (yon rektang 1 × 2 ak yon rektang 1 × 5 pa gen menm fòm). Lè longè yo miltipliye pa k, sifas yo miltipliye pa k² e volim yo pa k³: ak k = 3, longè × 3, sifas × 9, volim × 27. Yon kat ak echèl 1 : 50 000 se yon rediksyon ak k = 1/50 000, kidonk 1 cm sou kat la se 50 000 cm = 500 m sou teren an.",
+   "Teyorèm Talès. Nan yon triyang ABC, mete M sou kote AB ak N sou kote AC yon fason pou MN paralèl ak BC. Triyang AMN ak ABC sanblab (AA): yo pataje ang A, e ∠AMN = ∠ABC paske se ang ki koresponn sou dwat paralèl. Kidonk AM/AB = AN/AC = MN/BC. Sèvi ak kote antye yo soti nan A: AM sou AB, pa AM sou MB. Egzanp: AM = 3, AB = 5, BC = 10 → MN = 10 × 3/5 = 6. Menm rapò egal yo vre nan pozisyon « papiyon » an (kwaze), kote de dwat kwaze nan A, ak M ak N sou yon bò A, B ak C sou lòt bò a, e MN ∥ BC: AM/AB = AN/AC = MN/BC. Resipwòk la se yon tès pou dwat paralèl: si A, M, B ak A, N, C nan menm lòd sou de dwat e AM/AB = AN/AC, lè sa a MN ∥ BC. Si de rapò yo diferan, dwat yo PA paralèl. Konpare rapò yo an desimal oswa ak pwodui kwaze: 3/5 = 0,6 men 4/7 ≈ 0,571, kidonk yo pa paralèl.",
+   "Triyang sanblab pèmèt ou mezire sa ou pa ka rive touche. Metòd lonbraj la: nan menm moman an, reyon solèy yo paralèl, kidonk yon baton ak lonbraj li fè yon triyang ki sanblab ak triyang yon pyebwa ak lonbraj li, e wotè ÷ lonbraj se menm bagay pou toude. Yon baton 1,5 m ak yon lonbraj 2 m, ak yon pyebwa ki gen yon lonbraj 12 m, bay wotè pyebwa a = 1,5 × 12/2 = 9 m. Pa janm gade solèy la; mezire sèlman lonbraj yo atè. Metòd miwa a mache lè tan an mare: mete yon ti miwa plat atè epi fè bak jiskaske ou wè tèt pyebwa a ladan l; limyè a fè ang egal toude bò miwa a, kidonk de triyang rektang yo sanblab. Ekri yon jistifikasyon an kat liy: (1) sa ou konnen (« MN ∥ BC », « toude ang yo dwat »); (2) rezon an (« ang ki koresponn yo egal », « ang A se pou toude »); (3) konklizyon an (« kidonk △AMN ∼ △ABC pa AA »); (4) rapò ou itilize a ak repons lan ak inite li."
+  ],
+  "es": [
+   "Una transformación mueve cada punto de una figura con la misma regla; la figura nueva es la imagen, y la imagen de A se escribe A′ («A prima»). Puedes trabajar solo con coordenadas, así que no hace falta hacer ningún dibujo. Una traslación desliza una figura: «4 a la derecha y 3 hacia arriba» es el vector (4, 3), y la regla es (x, y) → (x + 4, y + 3), así que (2, −1) → (6, 2). Reflexiones (simetrías): respecto al eje x, (x, y) → (x, −y); respecto al eje y, (x, y) → (−x, y); respecto a la recta y = x, (x, y) → (y, x). Rotaciones con centro en el origen O: 90° en sentido antihorario, (x, y) → (−y, x); 180°, (x, y) → (−x, −y); 90° en sentido horario, (x, y) → (y, −x). Prueba primero la regla con un punto fácil: (1, 0) girado 90° en sentido antihorario debe caer en el eje y en (0, 1), y la regla da (−0, 1) = (0, 1) ✓. Para llevar una tabla de puntos, usa la hoja de cálculo integrada (🧰 Cómo mostrar tu trabajo en el teléfono → Tablas y fórmulas con la hoja de cálculo): x en la columna A, y en la columna B y una fórmula como =-A2 en la columna C.",
+   "Las traslaciones, reflexiones y rotaciones son movimientos rígidos: conservan todas las longitudes y todos los ángulos, así que la imagen es congruente con la figura original — exactamente la misma forma y el mismo tamaño (el signo es ≅). Una reflexión invierte el orden de las letras (A → B → C en sentido horario pasa a sentido antihorario); las traslaciones y rotaciones lo conservan. Con triángulos no hace falta comprobar las seis partes. Dos triángulos son congruentes si tienen: LLL — tres pares de lados iguales; LAL — dos pares de lados iguales y el ángulo COMPRENDIDO entre ellos; ALA — dos pares de ángulos iguales y un par de lados correspondientes (AAL también sirve, porque entonces el tercer ángulo también es igual); y en triángulos rectángulos: hipotenusas iguales y otro par de lados iguales. AAA NO es un criterio (los mismos ángulos pueden ser de un triángulo pequeño y de uno grande), y LLA tampoco (dos triángulos distintos pueden compartir dos lados y un ángulo que no está entre ellos). Escribe las figuras congruentes con las letras en el mismo orden: △ABC ≅ △DEF significa A ↔ D, B ↔ E, C ↔ F, así que BC = EF y ∠C = ∠F.",
+   "Una ampliación (una homotecia) con centro O y razón k multiplica por k cada distancia desde O. Con centro en el origen la regla es (x, y) → (kx, ky): k = 2 duplica, k = 0.5 reduce a la mitad (una reducción). Los ángulos no cambian. Dos figuras son semejantes (∼) cuando una es una ampliación o reducción de la otra, quizá después de un movimiento rígido: mismos ángulos, y todas las longitudes multiplicadas por la misma razón k = longitud de la imagen ÷ longitud original. Dos triángulos son semejantes si tienen dos pares de ángulos iguales (AA — el tercer par coincide porque los ángulos suman 180°), o si los tres pares de lados están en la misma razón. Semejante no significa congruente: las figuras congruentes son semejantes con k = 1. Todos los cuadrados son semejantes y todos los círculos también, pero no todos los rectángulos (un rectángulo de 1 × 2 y uno de 1 × 5 tienen formas distintas). Cuando las longitudes se multiplican por k, las áreas se multiplican por k² y los volúmenes por k³: con k = 3, longitudes × 3, áreas × 9, volúmenes × 27. Un mapa a escala 1 : 50 000 es una reducción con k = 1/50 000, así que 1 cm en el mapa son 50 000 cm = 500 m en el terreno.",
+   "El teorema de Tales. En un triángulo ABC, coloca M en el lado AB y N en el lado AC de modo que MN sea paralelo a BC. Los triángulos AMN y ABC son semejantes (AA): comparten el ángulo A, y ∠AMN = ∠ABC porque son ángulos correspondientes entre paralelas. Por eso AM/AB = AN/AC = MN/BC. Usa los lados enteros desde A: AM entre AB, no AM entre MB. Ejemplo: AM = 3, AB = 5, BC = 10 → MN = 10 × 3/5 = 6. Las mismas razones iguales valen en la figura «de mariposa» (cruzada), donde dos rectas se cortan en A, con M y N a un lado de A, B y C al otro lado, y MN ∥ BC: AM/AB = AN/AC = MN/BC. El recíproco sirve para probar que dos rectas son paralelas: si A, M, B y A, N, C están en el mismo orden en dos rectas y AM/AB = AN/AC, entonces MN ∥ BC. Si las dos razones son distintas, las rectas NO son paralelas. Compara las razones en decimales o multiplicando en cruz: 3/5 = 0.6 pero 4/7 ≈ 0.571, así que no son paralelas.",
+   "Los triángulos semejantes permiten medir lo que no puedes alcanzar. El método de la sombra: en el mismo momento, los rayos del Sol son paralelos, así que un palo y su sombra forman un triángulo semejante al de un árbol y su sombra, y altura ÷ sombra es igual en los dos. Un palo de 1.5 m con una sombra de 2 m y un árbol con una sombra de 12 m dan: altura del árbol = 1.5 × 12/2 = 9 m. Nunca mires al Sol; mide solo las sombras en el suelo. El método del espejo sirve en días nublados: pon un espejo pequeño plano en el suelo y retrocede hasta ver en él la copa del árbol; la luz forma ángulos iguales a los dos lados del espejo, así que los dos triángulos rectángulos son semejantes. Escribe una justificación en cuatro líneas: (1) lo que sabes («MN ∥ BC», «los dos ángulos son rectos»); (2) la razón («los ángulos correspondientes son iguales», «el ángulo A es común»); (3) la conclusión («así que △AMN ∼ △ABC por AA»); (4) la razón que usas y la respuesta con su unidad."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Triangle A(1, 1), B(4, 1), C(1, 3) is rotated 90° anticlockwise about the origin. Find the image and show that it is congruent to ABC.",
+    "fr": "Le triangle A(1, 1), B(4, 1), C(1, 3) subit une rotation de 90° dans le sens inverse des aiguilles d'une montre autour de l'origine. Trouve l'image et montre qu'elle est égale au triangle ABC.",
+    "ht": "Triyang A(1, 1), B(4, 1), C(1, 3) vire 90° nan sans opoze ak egwi revèy otou orijin lan. Jwenn imaj la epi montre li kongriyan ak ABC.",
+    "es": "El triángulo A(1, 1), B(4, 1), C(1, 3) gira 90° en sentido antihorario alrededor del origen. Halla la imagen y demuestra que es congruente con ABC."
+   },
+   "steps": {
+    "en": [
+     "Rule for 90° anticlockwise about O: (x, y) → (−y, x). Test it on (1, 0) → (0, 1) ✓.",
+     "A(1, 1) → A′(−1, 1); B(4, 1) → B′(−1, 4); C(1, 3) → C′(−3, 1).",
+     "Lengths: AB = 4 − 1 = 3 and A′B′ = 4 − 1 = 3; AC = 3 − 1 = 2 and A′C′ = −1 − (−3) = 2. The angle at A is a right angle (AB is horizontal, AC vertical) and so is the angle at A′ (A′B′ vertical, A′C′ horizontal).",
+     "Two pairs of equal sides with the equal angle between them: △ABC ≅ △A′B′C′ by SAS — as expected, because a rotation is a rigid motion. You can keep the three points in the built-in sheet: x in A2–A4, y in B2–B4, and the new x =-B2 in C2."
+    ],
+    "fr": [
+     "Règle pour 90° dans le sens inverse autour de O : (x, y) → (−y, x). Test sur (1, 0) → (0, 1) ✓.",
+     "A(1, 1) → A′(−1, 1) ; B(4, 1) → B′(−1, 4) ; C(1, 3) → C′(−3, 1).",
+     "Longueurs : AB = 4 − 1 = 3 et A′B′ = 4 − 1 = 3 ; AC = 3 − 1 = 2 et A′C′ = −1 − (−3) = 2. L'angle en A est droit ([AB] horizontal, [AC] vertical) et celui en A′ aussi ([A′B′] vertical, [A′C′] horizontal).",
+     "Deux paires de côtés égaux et l'angle compris égal : △ABC ≅ △A′B′C′ (cas CAC) — normal, car une rotation est une isométrie. Tu peux garder les trois points dans le tableur intégré : x dans A2–A4, y dans B2–B4, et le nouveau x =-B2 dans C2."
+    ],
+    "ht": [
+     "Règ pou 90° nan sans opoze otou O: (x, y) → (−y, x). Tès sou (1, 0) → (0, 1) ✓.",
+     "A(1, 1) → A′(−1, 1); B(4, 1) → B′(−1, 4); C(1, 3) → C′(−3, 1).",
+     "Longè: AB = 4 − 1 = 3 e A′B′ = 4 − 1 = 3; AC = 3 − 1 = 2 e A′C′ = −1 − (−3) = 2. Ang nan A a dwat (AB orizontal, AC vètikal) e ang nan A′ a dwat tou (A′B′ vètikal, A′C′ orizontal).",
+     "De pè kote egal ak ang ki antre yo a egal: △ABC ≅ △A′B′C′ pa KAK — sa nòmal, paske yon wotasyon se yon mouvman rijid. Ou ka kenbe twa pwen yo nan fèy kalkil Akademi an: x nan A2–A4, y nan B2–B4, ak nouvo x la =-B2 nan C2."
+    ],
+    "es": [
+     "Regla para 90° en sentido antihorario alrededor de O: (x, y) → (−y, x). Prueba con (1, 0) → (0, 1) ✓.",
+     "A(1, 1) → A′(−1, 1); B(4, 1) → B′(−1, 4); C(1, 3) → C′(−3, 1).",
+     "Longitudes: AB = 4 − 1 = 3 y A′B′ = 4 − 1 = 3; AC = 3 − 1 = 2 y A′C′ = −1 − (−3) = 2. El ángulo en A es recto (AB horizontal, AC vertical) y también el ángulo en A′ (A′B′ vertical, A′C′ horizontal).",
+     "Dos pares de lados iguales y el ángulo comprendido igual: △ABC ≅ △A′B′C′ por LAL — como se esperaba, porque una rotación es un movimiento rígido. Puedes guardar los tres puntos en la hoja de cálculo integrada: x en A2–A4, y en B2–B4, y la nueva x =-B2 en C2."
+    ]
+   },
+   "answer": {
+    "en": "A′(−1, 1), B′(−1, 4), C′(−3, 1); the triangles are congruent (rigid motion; SAS).",
+    "fr": "A′(−1, 1), B′(−1, 4), C′(−3, 1) ; les triangles sont égaux (isométrie ; cas CAC).",
+    "ht": "A′(−1, 1), B′(−1, 4), C′(−3, 1); triyang yo kongriyan (mouvman rijid; KAK).",
+    "es": "A′(−1, 1), B′(−1, 4), C′(−3, 1); los triángulos son congruentes (movimiento rígido; LAL)."
+   }
+  },
+  {
+   "q": {
+    "en": "In triangle ABC, M is on AB and N is on AC, with MN ∥ BC. AM = 4 cm, MB = 2 cm, AN = 5 cm and BC = 9 cm. Find MN and NC.",
+    "fr": "Dans le triangle ABC, M est sur [AB] et N sur [AC], avec (MN) ∥ (BC). AM = 4 cm, MB = 2 cm, AN = 5 cm et BC = 9 cm. Calcule MN et NC.",
+    "ht": "Nan triyang ABC, M sou AB e N sou AC, ak MN ∥ BC. AM = 4 cm, MB = 2 cm, AN = 5 cm e BC = 9 cm. Jwenn MN ak NC.",
+    "es": "En el triángulo ABC, M está en AB y N en AC, con MN ∥ BC. AM = 4 cm, MB = 2 cm, AN = 5 cm y BC = 9 cm. Halla MN y NC."
+   },
+   "steps": {
+    "en": [
+     "Whole side first: AB = AM + MB = 4 + 2 = 6 cm.",
+     "Reason: ∠A is shared and ∠AMN = ∠ABC (corresponding angles, MN ∥ BC), so △AMN ∼ △ABC by AA (Thales' theorem).",
+     "Ratio: k = AM/AB = 4/6 = 2/3. Then MN = 2/3 × BC = 2/3 × 9 = 6 cm.",
+     "AN/AC = 2/3, so AC = 5 ÷ (2/3) = 7.5 cm and NC = 7.5 − 5 = 2.5 cm. Check: 5/7.5 = 2/3 ✓."
+    ],
+    "fr": [
+     "D'abord le côté entier : AB = AM + MB = 4 + 2 = 6 cm.",
+     "Raison : l'angle A est commun et ∠AMN = ∠ABC (angles correspondants, (MN) ∥ (BC)), donc △AMN ∼ △ABC (AA ; théorème de Thalès).",
+     "Rapport : k = AM/AB = 4/6 = 2/3. Donc MN = 2/3 × BC = 2/3 × 9 = 6 cm.",
+     "AN/AC = 2/3, donc AC = 5 ÷ (2/3) = 7,5 cm et NC = 7,5 − 5 = 2,5 cm. Vérification : 5/7,5 = 2/3 ✓."
+    ],
+    "ht": [
+     "Premye bagay, kote antye a: AB = AM + MB = 4 + 2 = 6 cm.",
+     "Rezon: ang A se pou toude, e ∠AMN = ∠ABC (ang ki koresponn, MN ∥ BC), kidonk △AMN ∼ △ABC pa AA (teyorèm Talès).",
+     "Rapò: k = AM/AB = 4/6 = 2/3. Kidonk MN = 2/3 × BC = 2/3 × 9 = 6 cm.",
+     "AN/AC = 2/3, kidonk AC = 5 ÷ (2/3) = 7,5 cm e NC = 7,5 − 5 = 2,5 cm. Verifikasyon: 5/7,5 = 2/3 ✓."
+    ],
+    "es": [
+     "Primero el lado entero: AB = AM + MB = 4 + 2 = 6 cm.",
+     "Razón: el ángulo A es común y ∠AMN = ∠ABC (ángulos correspondientes, MN ∥ BC), así que △AMN ∼ △ABC por AA (teorema de Tales).",
+     "Razón de semejanza: k = AM/AB = 4/6 = 2/3. Entonces MN = 2/3 × BC = 2/3 × 9 = 6 cm.",
+     "AN/AC = 2/3, así que AC = 5 ÷ (2/3) = 7.5 cm y NC = 7.5 − 5 = 2.5 cm. Comprobación: 5/7.5 = 2/3 ✓."
+    ]
+   },
+   "answer": {
+    "en": "MN = 6 cm and NC = 2.5 cm.",
+    "fr": "MN = 6 cm et NC = 2,5 cm.",
+    "ht": "MN = 6 cm e NC = 2,5 cm.",
+    "es": "MN = 6 cm y NC = 2.5 cm."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Transformations on the coordinate plane: translations, reflections and rotations",
+    "fr": "Transformations dans le repère : translations, symétries et rotations",
+    "ht": "Transfòmasyon nan plan kowòdone a: translasyon, refleksyon ak wotasyon",
+    "es": "Transformaciones en el plano de coordenadas: traslaciones, reflexiones y rotaciones"
+   },
+   "world": {
+    "en": "The walls of the Alhambra in Granada, Spain, built mainly in the 13th and 14th centuries by the Nasrid rulers, are covered with tile patterns that repeat by translation, rotation and reflection. The Dutch artist M. C. Escher studied them on visits in 1922 and 1936 and went on to make his famous interlocking patterns of birds, fish and lizards.",
+    "fr": "Les murs de l'Alhambra de Grenade, en Espagne, construite surtout aux XIIIe et XIVe siècles par les souverains nasrides, sont couverts de motifs de carreaux qui se répètent par translation, rotation et symétrie. L'artiste néerlandais M. C. Escher les a étudiés lors de visites en 1922 et en 1936, puis a créé ses célèbres pavages d'oiseaux, de poissons et de lézards qui s'emboîtent.",
+    "ht": "Mi Alanbra nan Grenad, an Espay, ke wa Nasrid yo te bati sitou nan 13yèm ak 14yèm syèk, kouvri ak desen mozayik ki repete pa translasyon, wotasyon ak refleksyon. Atis Olandè M. C. Escher te etidye yo lè l te vizite an 1922 ak an 1936, epi li te fè pi popilè desen li yo kote zwazo, pwason ak zandolit anbrike youn nan lòt.",
+    "es": "Las paredes de la Alhambra de Granada, en España, construida sobre todo en los siglos XIII y XIV por los gobernantes nazaríes, están cubiertas de azulejos con motivos que se repiten por traslación, rotación y reflexión. El artista neerlandés M. C. Escher los estudió en sus visitas de 1922 y 1936 y después creó sus famosos mosaicos de pájaros, peces y lagartos que encajan entre sí."
+   }
+  },
+  {
+   "focus": {
+    "en": "Congruence: rigid motions and the triangle tests SSS, SAS, ASA and RHS",
+    "fr": "Figures égales : isométries et cas d'égalité des triangles",
+    "ht": "Kongriyans: mouvman rijid ak tès triyang yo KKK, KAK, AKA ak tès triyang rektang lan",
+    "es": "Congruencia: movimientos rígidos y los criterios LLL, LAL, ALA y del triángulo rectángulo"
+   },
+   "world": {
+    "en": "A triangle whose three sides are fixed cannot change its shape (SSS), but a square made of four rods can be pushed into a rhombus. That is why roof frames, cranes, bridges and the Eiffel Tower — finished in 1889 for the Paris World's Fair — are built from triangles. Factories rely on congruence too: parts made to the same measurements fit any machine of the same model.",
+    "fr": "Un triangle dont les trois côtés sont fixés ne peut pas changer de forme (CCC), mais un carré fait de quatre barres peut s'écraser en losange. C'est pourquoi les charpentes, les grues, les ponts et la tour Eiffel — achevée en 1889 pour l'Exposition universelle de Paris — sont faits de triangles. Les usines comptent aussi sur l'égalité des figures : des pièces fabriquées aux mêmes mesures s'adaptent à toutes les machines du même modèle.",
+    "ht": "Yon triyang ki gen twa kote fiks pa ka chanje fòm (KKK), men yon kare ki fèt ak kat ba ka vin tounen yon lozanj si ou peze l. Se pou sa chapant twati, grou, pon ak Tou Eifèl la — ki te fini an 1889 pou Ekspozisyon inivèsèl Pari a — fèt ak triyang. Faktori yo konte sou kongriyans tou: pyès ki fèt ak menm mezi yo ka mache sou nenpòt machin menm modèl.",
+    "es": "Un triángulo con sus tres lados fijos no puede cambiar de forma (LLL), pero un cuadrado hecho con cuatro barras se puede aplastar hasta formar un rombo. Por eso los armazones de los techos, las grúas, los puentes y la torre Eiffel — terminada en 1889 para la Exposición Universal de París — se construyen con triángulos. Las fábricas también dependen de la congruencia: piezas hechas con las mismas medidas encajan en cualquier máquina del mismo modelo."
+   }
+  },
+  {
+   "focus": {
+    "en": "Similarity: enlargements, scale factors, and the area and volume factors k² and k³",
+    "fr": "Figures semblables : agrandissements, réductions, rapport k, et les facteurs k² et k³ pour les aires et les volumes",
+    "ht": "Figi sanblab: agrandisman, rapò k, ak faktè k² ak k³ pou sifas ak volim",
+    "es": "Semejanza: ampliaciones, razón de semejanza y los factores k² y k³ de áreas y volúmenes"
+   },
+   "world": {
+    "en": "In his book Two New Sciences (1638), Galileo explained why a giant could not simply be an enlarged human: if every length is multiplied by k, the weight (a volume) grows by k³ but the strength of a bone (its cross-section, an area) grows only by k². Large animals such as elephants therefore need much thicker bones for their size — the square–cube law.",
+    "fr": "Dans son livre Discours concernant deux sciences nouvelles (1638), Galilée a expliqué pourquoi un géant ne pourrait pas être un simple humain agrandi : si toutes les longueurs sont multipliées par k, le poids (un volume) est multiplié par k³ mais la solidité d'un os (sa section, une aire) seulement par k². Les grands animaux comme les éléphants ont donc besoin d'os beaucoup plus épais pour leur taille — c'est la loi du carré et du cube.",
+    "ht": "Nan liv li Diskou sou de syans nouvo (1638), Galile te esplike poukisa yon jeyan pa t ka senpleman yon moun yo agrandi: si chak longè miltipliye pa k, pwa a (yon volim) monte pa k³, men fòs yon zo (koup li, yon sifas) monte sèlman pa k². Se pou sa gwo bèt tankou elefan bezwen zo ki pi epè anpil pou gwosè yo — se lwa kare ak kib la.",
+    "es": "En su libro Dos nuevas ciencias (1638), Galileo explicó por qué un gigante no podría ser simplemente un humano ampliado: si cada longitud se multiplica por k, el peso (un volumen) crece k³ veces, pero la resistencia de un hueso (su sección, un área) solo k². Por eso los animales grandes, como los elefantes, necesitan huesos mucho más gruesos para su tamaño: es la ley del cuadrado y el cubo."
+   }
+  },
+  {
+   "focus": {
+    "en": "Thales' theorem: parallel lines and proportional lengths, and its converse",
+    "fr": "Le théorème de Thalès et sa réciproque : droites parallèles et longueurs proportionnelles",
+    "ht": "Teyorèm Talès ak resipwòk li: dwat paralèl ak longè pwopòsyonèl",
+    "es": "El teorema de Tales y su recíproco: rectas paralelas y longitudes proporcionales"
+   },
+   "world": {
+    "en": "Thales of Miletus, a Greek thinker of around 600 BCE, is said to have measured the height of an Egyptian pyramid by its shadow, at the hour when a person's shadow is as long as the person is tall. The story comes from writers who lived centuries later (Diogenes Laërtius and Plutarch), so treat it as a story — but the method works. In France and Haiti the intercept theorem is still taught as \"le théorème de Thalès\".",
+    "fr": "Thalès de Milet, penseur grec des environs de 600 avant notre ère, aurait mesuré la hauteur d'une pyramide d'Égypte grâce à son ombre, à l'heure où l'ombre d'une personne est aussi longue que la personne est grande. Le récit vient d'auteurs qui ont vécu des siècles plus tard (Diogène Laërce et Plutarque) : c'est donc une histoire racontée — mais la méthode fonctionne. En France et en Haïti, ce théorème s'appelle toujours « le théorème de Thalès ».",
+    "ht": "Yo di Talès de Milè, yon filozòf grèk ki te viv anviwon 600 anvan epòk nou an, te mezire wotè yon piramid an Ejip ak lonbraj li, lè lonbraj yon moun te menm longè ak wotè moun nan. Istwa a soti nan ekriven ki te viv plizyè syèk apre (Diyojèn Laès ak Plitak), kidonk konsidere l kòm yon istwa — men metòd la mache. An Frans ak an Ayiti, yo toujou anseye l sou non « teyorèm Talès ».",
+    "es": "Se cuenta que Tales de Mileto, un pensador griego de hacia el 600 a. C., midió la altura de una pirámide de Egipto por su sombra, a la hora en que la sombra de una persona es tan larga como su estatura. La historia viene de autores que vivieron siglos después (Diógenes Laercio y Plutarco), así que tómala como un relato — pero el método funciona. En Francia y en Haití este teorema se sigue enseñando como «le théorème de Thalès»."
+   }
+  },
+  {
+   "focus": {
+    "en": "Proof and problems with similar triangles: shadows, mirrors, maps and models",
+    "fr": "Démontrer et résoudre avec des triangles semblables : ombres, miroirs, cartes et maquettes",
+    "ht": "Demontre ak rezoud pwoblèm ak triyang sanblab: lonbraj, miwa, kat ak maket",
+    "es": "Demostrar y resolver con triángulos semejantes: sombras, espejos, mapas y maquetas"
+   },
+   "world": {
+    "en": "From 1802 the Great Trigonometrical Survey of India mapped the land with chains of triangles: one baseline was measured on the ground, the rest came from angles and ratios. Its calculations showed that \"Peak XV\" was the highest mountain on Earth, announced in 1856 at 29,002 feet and later named Everest. In 2020 China and Nepal jointly announced a new height of 8,848.86 m.",
+    "fr": "À partir de 1802, le Grand relevé trigonométrique de l'Inde a cartographié le pays avec des chaînes de triangles : une seule base était mesurée au sol, le reste venait des angles et des rapports. Ses calculs ont montré que le « Pic XV » était la plus haute montagne de la Terre, annoncée en 1856 à 29 002 pieds puis appelée Everest. En 2020, la Chine et le Népal ont annoncé ensemble une nouvelle hauteur de 8 848,86 m.",
+    "ht": "Apati 1802, Gran Sondaj Trigonometrik peyi Lend lan te fè kat peyi a ak chèn triyang: yo te mezire yon sèl baz atè, rès la te soti nan ang ak rapò. Kalkil li yo te montre « Pik XV » se mòn ki pi wo sou Latè, yo te anonse l an 1856 ak 29 002 pye, epi pita yo te ba l non Evrès. An 2020, Lachin ak Nepal te anonse ansanm yon nouvo wotè 8 848,86 m.",
+    "es": "Desde 1802, el Gran Levantamiento Trigonométrico de la India cartografió el país con cadenas de triángulos: se medía una sola base en el suelo y lo demás salía de ángulos y razones. Sus cálculos mostraron que el «Pico XV» era la montaña más alta de la Tierra, anunciada en 1856 con 29 002 pies y llamada después Everest. En 2020, China y Nepal anunciaron juntos una nueva altura de 8848.86 m."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "mc",
+   "q": {
+    "en": "The point (2, −1) is translated 4 units right and 3 units up. Where does it land?",
+    "fr": "Le point (2, −1) subit une translation de 4 unités vers la droite et 3 vers le haut. Où arrive-t-il ?",
+    "ht": "Pwen (2, −1) fè yon translasyon 4 inite adwat ak 3 anwo. Ki kote li tonbe?",
+    "es": "El punto (2, −1) se traslada 4 unidades a la derecha y 3 hacia arriba. ¿Dónde queda?"
+   },
+   "o": {
+    "en": [
+     "(6, 2)",
+     "(−2, 2)",
+     "(6, −4)",
+     "(5, 3)"
+    ],
+    "fr": [
+     "(6, 2)",
+     "(−2, 2)",
+     "(6, −4)",
+     "(5, 3)"
+    ],
+    "ht": [
+     "(6, 2)",
+     "(−2, 2)",
+     "(6, −4)",
+     "(5, 3)"
+    ],
+    "es": [
+     "(6, 2)",
+     "(−2, 2)",
+     "(6, −4)",
+     "(5, 3)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Add 4 to x and 3 to y: (2 + 4, −1 + 3) = (6, 2).",
+    "fr": "On ajoute 4 à x et 3 à y : (2 + 4, −1 + 3) = (6, 2).",
+    "ht": "Ajoute 4 sou x ak 3 sou y: (2 + 4, −1 + 3) = (6, 2).",
+    "es": "Suma 4 a x y 3 a y: (2 + 4, −1 + 3) = (6, 2)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point (5, −3) is reflected in the y-axis. What is the x-coordinate of its image?",
+    "fr": "Le point (5, −3) subit une symétrie par rapport à l'axe des y. Quelle est l'abscisse (x) de son image ?",
+    "ht": "Pwen (5, −3) fè yon refleksyon parapò ak aks y la. Ki kowòdone x imaj li?",
+    "es": "El punto (5, −3) se refleja respecto al eje y. ¿Cuál es la coordenada x de su imagen?"
+   },
+   "a": "-5",
+   "calc": "-5",
+   "why": {
+    "en": "Reflection in the y-axis: (x, y) → (−x, y), so (5, −3) → (−5, −3).",
+    "fr": "Symétrie par rapport à l'axe des y : (x, y) → (−x, y), donc (5, −3) → (−5, −3).",
+    "ht": "Refleksyon parapò ak aks y: (x, y) → (−x, y), kidonk (5, −3) → (−5, −3).",
+    "es": "Reflexión respecto al eje y: (x, y) → (−x, y), así que (5, −3) → (−5, −3)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The point (4, 1) is rotated 90° anticlockwise about the origin. Where does it land?",
+    "fr": "Le point (4, 1) subit une rotation de 90° dans le sens inverse des aiguilles d'une montre autour de l'origine. Où arrive-t-il ?",
+    "ht": "Pwen (4, 1) vire 90° nan sans opoze ak egwi revèy otou orijin lan. Ki kote li tonbe?",
+    "es": "El punto (4, 1) gira 90° en sentido antihorario alrededor del origen. ¿Dónde queda?"
+   },
+   "o": {
+    "en": [
+     "(1, −4)",
+     "(−1, 4)",
+     "(−4, −1)",
+     "(4, −1)"
+    ],
+    "fr": [
+     "(1, −4)",
+     "(−1, 4)",
+     "(−4, −1)",
+     "(4, −1)"
+    ],
+    "ht": [
+     "(1, −4)",
+     "(−1, 4)",
+     "(−4, −1)",
+     "(4, −1)"
+    ],
+    "es": [
+     "(1, −4)",
+     "(−1, 4)",
+     "(−4, −1)",
+     "(4, −1)"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "90° anticlockwise: (x, y) → (−y, x) = (−1, 4). (1, −4) is the 90° clockwise turn.",
+    "fr": "90° sens inverse : (x, y) → (−y, x) = (−1, 4). (1, −4) est la rotation de 90° dans le sens des aiguilles.",
+    "ht": "90° sans opoze: (x, y) → (−y, x) = (−1, 4). (1, −4) se wotasyon 90° nan sans egwi revèy.",
+    "es": "90° antihorario: (x, y) → (−y, x) = (−1, 4). (1, −4) es el giro de 90° en sentido horario."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The point (2, 7) is reflected in the line y = x. Where does it land?",
+    "fr": "Le point (2, 7) subit une symétrie par rapport à la droite y = x. Où arrive-t-il ?",
+    "ht": "Pwen (2, 7) fè refleksyon parapò ak dwat y = x. Ki kote li tonbe?",
+    "es": "El punto (2, 7) se refleja respecto a la recta y = x. ¿Dónde queda?"
+   },
+   "o": {
+    "en": [
+     "(−2, 7)",
+     "(2, −7)",
+     "(7, 2)",
+     "(−7, −2)"
+    ],
+    "fr": [
+     "(−2, 7)",
+     "(2, −7)",
+     "(7, 2)",
+     "(−7, −2)"
+    ],
+    "ht": [
+     "(−2, 7)",
+     "(2, −7)",
+     "(7, 2)",
+     "(−7, −2)"
+    ],
+    "es": [
+     "(−2, 7)",
+     "(2, −7)",
+     "(7, 2)",
+     "(−7, −2)"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "In the line y = x the coordinates swap: (x, y) → (y, x) = (7, 2).",
+    "fr": "Par rapport à y = x, les coordonnées s'échangent : (x, y) → (y, x) = (7, 2).",
+    "ht": "Parapò ak y = x, kowòdone yo chanje plas: (x, y) → (y, x) = (7, 2).",
+    "es": "Respecto a y = x, las coordenadas se intercambian: (x, y) → (y, x) = (7, 2)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A triangle has a vertex at (1, 5). The triangle is rotated 180° about the origin. What is the y-coordinate of the image of this vertex?",
+    "fr": "Un triangle a un sommet en (1, 5). Il subit une rotation de 180° autour de l'origine. Quelle est l'ordonnée (y) de l'image de ce sommet ?",
+    "ht": "Yon triyang gen yon somè nan (1, 5). Triyang lan vire 180° otou orijin lan. Ki kowòdone y imaj somè sa a?",
+    "es": "Un triángulo tiene un vértice en (1, 5). El triángulo gira 180° alrededor del origen. ¿Cuál es la coordenada y de la imagen de ese vértice?"
+   },
+   "a": "-5",
+   "calc": "-1*5",
+   "why": {
+    "en": "A 180° turn changes both signs: (x, y) → (−x, −y), so (1, 5) → (−1, −5).",
+    "fr": "Une rotation de 180° change les deux signes : (x, y) → (−x, −y), donc (1, 5) → (−1, −5).",
+    "ht": "Yon wotasyon 180° chanje toude siy yo: (x, y) → (−x, −y), kidonk (1, 5) → (−1, −5).",
+    "es": "Un giro de 180° cambia los dos signos: (x, y) → (−x, −y), así que (1, 5) → (−1, −5)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which transformation does NOT always give an image congruent to the original shape?",
+    "fr": "Quelle transformation ne donne PAS toujours une image égale (superposable) à la figure de départ ?",
+    "ht": "Ki transfòmasyon ki PA toujou bay yon imaj ki kongriyan ak figi depa a?",
+    "es": "¿Qué transformación NO siempre da una imagen congruente con la figura original?"
+   },
+   "o": {
+    "en": [
+     "A translation",
+     "A reflection",
+     "A rotation",
+     "An enlargement with scale factor 2"
+    ],
+    "fr": [
+     "Une translation",
+     "Une symétrie axiale",
+     "Une rotation",
+     "Un agrandissement de rapport 2"
+    ],
+    "ht": [
+     "Yon translasyon",
+     "Yon refleksyon",
+     "Yon wotasyon",
+     "Yon agrandisman ak rapò 2"
+    ],
+    "es": [
+     "Una traslación",
+     "Una reflexión",
+     "Una rotación",
+     "Una ampliación de razón 2"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "Translations, reflections and rotations keep lengths (rigid motions). An enlargement with k = 2 doubles every length: the image is similar, not congruent.",
+    "fr": "Translations, symétries et rotations conservent les longueurs (isométries). Un agrandissement de rapport 2 double les longueurs : l'image est semblable, pas égale.",
+    "ht": "Translasyon, refleksyon ak wotasyon kenbe longè yo (mouvman rijid). Yon agrandisman ak k = 2 double chak longè: imaj la sanblab, li pa kongriyan.",
+    "es": "Las traslaciones, reflexiones y rotaciones conservan las longitudes (movimientos rígidos). Una ampliación con k = 2 duplica cada longitud: la imagen es semejante, no congruente."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is NOT enough to prove that two triangles are congruent?",
+    "fr": "Lequel de ces cas ne suffit PAS pour prouver que deux triangles sont égaux ?",
+    "ht": "Kiyès nan sa yo ki PA ase pou pwouve de triyang kongriyan?",
+    "es": "¿Cuál de estos NO basta para demostrar que dos triángulos son congruentes?"
+   },
+   "o": {
+    "en": [
+     "SSS: three pairs of equal sides",
+     "SAS: two pairs of equal sides and the angle between them",
+     "AAA: three pairs of equal angles",
+     "RHS: right angle, equal hypotenuses and another pair of equal sides"
+    ],
+    "fr": [
+     "CCC : trois paires de côtés égaux",
+     "CAC : deux paires de côtés égaux et l'angle compris",
+     "AAA : trois paires d'angles égaux",
+     "Triangles rectangles : hypoténuses égales et une autre paire de côtés égaux"
+    ],
+    "ht": [
+     "KKK: twa pè kote egal",
+     "KAK: de pè kote egal ak ang ki antre yo a",
+     "AAA: twa pè ang egal",
+     "Triyang rektang: ipoteniz egal ak yon lòt pè kote egal"
+    ],
+    "es": [
+     "LLL: tres pares de lados iguales",
+     "LAL: dos pares de lados iguales y el ángulo comprendido",
+     "AAA: tres pares de ángulos iguales",
+     "Triángulos rectángulos: hipotenusas iguales y otro par de lados iguales"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Equal angles fix the shape but not the size: a small and a large triangle can have the same three angles (they are similar).",
+    "fr": "Des angles égaux fixent la forme mais pas la taille : un petit et un grand triangle peuvent avoir les mêmes angles (ils sont semblables).",
+    "ht": "Ang egal fikse fòm lan men pa gwosè a: yon ti triyang ak yon gwo triyang ka gen menm twa ang (yo sanblab).",
+    "es": "Los ángulos iguales fijan la forma pero no el tamaño: un triángulo pequeño y uno grande pueden tener los mismos tres ángulos (son semejantes)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "△ABC ≅ △PQR. Which side is equal to BC?",
+    "fr": "△ABC ≅ △PQR. Quel côté est égal à BC ?",
+    "ht": "△ABC ≅ △PQR. Ki kote ki egal ak BC?",
+    "es": "△ABC ≅ △PQR. ¿Qué lado es igual a BC?"
+   },
+   "o": {
+    "en": [
+     "PQ",
+     "QR",
+     "PR",
+     "RP + PQ"
+    ],
+    "fr": [
+     "PQ",
+     "QR",
+     "PR",
+     "RP + PQ"
+    ],
+    "ht": [
+     "PQ",
+     "QR",
+     "PR",
+     "RP + PQ"
+    ],
+    "es": [
+     "PQ",
+     "QR",
+     "PR",
+     "RP + PQ"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The letters match in order: A ↔ P, B ↔ Q, C ↔ R, so BC ↔ QR.",
+    "fr": "Les lettres se correspondent dans l'ordre : A ↔ P, B ↔ Q, C ↔ R, donc BC ↔ QR.",
+    "ht": "Lèt yo koresponn nan lòd: A ↔ P, B ↔ Q, C ↔ R, kidonk BC ↔ QR.",
+    "es": "Las letras se corresponden en orden: A ↔ P, B ↔ Q, C ↔ R, así que BC ↔ QR."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "△ABC ≅ △DEF. ∠B = 48° and ∠C = 71°. How many degrees is ∠D?",
+    "fr": "△ABC ≅ △DEF. ∠B = 48° et ∠C = 71°. Combien de degrés mesure ∠D ?",
+    "ht": "△ABC ≅ △DEF. ∠B = 48° e ∠C = 71°. Konbyen degre ∠D mezire?",
+    "es": "△ABC ≅ △DEF. ∠B = 48° y ∠C = 71°. ¿Cuántos grados mide ∠D?"
+   },
+   "a": "61",
+   "calc": "180-48-71",
+   "why": {
+    "en": "∠D matches ∠A. ∠A = 180° − 48° − 71° = 61°.",
+    "fr": "∠D correspond à ∠A. ∠A = 180° − 48° − 71° = 61°.",
+    "ht": "∠D koresponn ak ∠A. ∠A = 180° − 48° − 71° = 61°.",
+    "es": "∠D corresponde a ∠A. ∠A = 180° − 48° − 71° = 61°."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Two triangles each have sides of 5 cm and 7 cm with an angle of 40° between them. Why are they congruent?",
+    "fr": "Deux triangles ont chacun des côtés de 5 cm et 7 cm avec un angle de 40° entre eux. Pourquoi sont-ils égaux ?",
+    "ht": "De triyang chak gen kote 5 cm ak 7 cm ak yon ang 40° ant yo. Poukisa yo kongriyan?",
+    "es": "Dos triángulos tienen cada uno lados de 5 cm y 7 cm con un ángulo de 40° entre ellos. ¿Por qué son congruentes?"
+   },
+   "o": {
+    "en": [
+     "SAS",
+     "SSS",
+     "AAA",
+     "They are not necessarily congruent"
+    ],
+    "fr": [
+     "Cas CAC",
+     "Cas CCC",
+     "AAA",
+     "Ils ne sont pas forcément égaux"
+    ],
+    "ht": [
+     "KAK",
+     "KKK",
+     "AAA",
+     "Yo pa fòseman kongriyan"
+    ],
+    "es": [
+     "LAL",
+     "LLL",
+     "AAA",
+     "No son necesariamente congruentes"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Two sides and the angle BETWEEN them: SAS.",
+    "fr": "Deux côtés et l'angle COMPRIS entre eux : cas CAC.",
+    "ht": "De kote ak ang ki ANTRE yo a: KAK.",
+    "es": "Dos lados y el ángulo COMPRENDIDO entre ellos: LAL."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 4 cm by 6 cm rectangle is enlarged by scale factor 2.5. How long is the longer side of the image, in cm?",
+    "fr": "Un rectangle de 4 cm sur 6 cm est agrandi avec le rapport 2,5. Quelle est la longueur du grand côté de l'image, en cm ?",
+    "ht": "Yo agrandi yon rektang 4 cm sou 6 cm ak rapò 2,5. Konbyen cm kote ki pi long imaj la mezire?",
+    "es": "Un rectángulo de 4 cm por 6 cm se amplía con razón 2.5. ¿Cuánto mide el lado mayor de la imagen, en cm?"
+   },
+   "a": "15",
+   "calc": "6*2.5",
+   "why": {
+    "en": "Every length × 2.5: 6 × 2.5 = 15 cm (the other side becomes 10 cm).",
+    "fr": "Chaque longueur × 2,5 : 6 × 2,5 = 15 cm (l'autre côté devient 10 cm).",
+    "ht": "Chak longè × 2,5: 6 × 2,5 = 15 cm (lòt kote a vin 10 cm).",
+    "es": "Cada longitud × 2.5: 6 × 2.5 = 15 cm (el otro lado pasa a 10 cm)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A side of 8 cm corresponds to a side of 20 cm in a similar shape. What is the scale factor from the small shape to the large one?",
+    "fr": "Un côté de 8 cm correspond à un côté de 20 cm dans une figure semblable. Quel est le rapport d'agrandissement de la petite figure à la grande ?",
+    "ht": "Yon kote 8 cm koresponn ak yon kote 20 cm nan yon figi sanblab. Ki rapò agrandisman an soti nan ti figi a rive nan gwo a?",
+    "es": "Un lado de 8 cm corresponde a un lado de 20 cm en una figura semejante. ¿Cuál es la razón de semejanza de la figura pequeña a la grande?"
+   },
+   "a": "2.5",
+   "calc": "20/8",
+   "why": {
+    "en": "k = image ÷ original = 20 ÷ 8 = 2.5.",
+    "fr": "k = image ÷ départ = 20 ÷ 8 = 2,5.",
+    "ht": "k = imaj ÷ depa = 20 ÷ 8 = 2,5.",
+    "es": "k = imagen ÷ original = 20 ÷ 8 = 2.5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A triangle has sides 6 cm, 8 cm and 10 cm. A similar triangle has its shortest side 9 cm. How long is its longest side, in cm?",
+    "fr": "Un triangle a des côtés de 6 cm, 8 cm et 10 cm. Un triangle semblable a 9 cm pour plus petit côté. Combien mesure son plus grand côté, en cm ?",
+    "ht": "Yon triyang gen kote 6 cm, 8 cm ak 10 cm. Yon triyang sanblab gen 9 cm pou kote ki pi kout li. Konbyen cm kote ki pi long li mezire?",
+    "es": "Un triángulo tiene lados de 6 cm, 8 cm y 10 cm. Un triángulo semejante tiene 9 cm como lado más corto. ¿Cuánto mide su lado más largo, en cm?"
+   },
+   "a": "15",
+   "calc": "10*9/6",
+   "why": {
+    "en": "Shortest matches shortest: k = 9 ÷ 6 = 1.5, so the longest side is 10 × 1.5 = 15 cm.",
+    "fr": "Le plus petit correspond au plus petit : k = 9 ÷ 6 = 1,5, donc le plus grand côté vaut 10 × 1,5 = 15 cm.",
+    "ht": "Pi kout ak pi kout: k = 9 ÷ 6 = 1,5, kidonk kote ki pi long lan se 10 × 1,5 = 15 cm.",
+    "es": "El más corto con el más corto: k = 9 ÷ 6 = 1.5, así que el lado más largo es 10 × 1.5 = 15 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A shape with area 12 cm² is enlarged by scale factor 3. What is the area of the image, in cm²?",
+    "fr": "Une figure d'aire 12 cm² est agrandie avec le rapport 3. Quelle est l'aire de l'image, en cm² ?",
+    "ht": "Yo agrandi yon figi ki gen sifas 12 cm² ak rapò 3. Ki sifas imaj la, an cm²?",
+    "es": "Una figura de área 12 cm² se amplía con razón 3. ¿Cuál es el área de la imagen, en cm²?"
+   },
+   "a": "108",
+   "calc": "12*3^2",
+   "why": {
+    "en": "Areas are multiplied by k² = 3² = 9: 12 × 9 = 108 cm². (Not 36: that multiplies by k only.)",
+    "fr": "Les aires sont multipliées par k² = 3² = 9 : 12 × 9 = 108 cm². (Pas 36 : ce serait multiplier par k seulement.)",
+    "ht": "Sifas yo miltipliye pa k² = 3² = 9: 12 × 9 = 108 cm². (Pa 36: sa se miltipliye pa k sèlman.)",
+    "es": "Las áreas se multiplican por k² = 3² = 9: 12 × 9 = 108 cm². (No 36: eso sería multiplicar solo por k.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two similar jugs are 10 cm and 20 cm tall. The small jug holds 500 mL. How many mL does the large jug hold?",
+    "fr": "Deux pichets semblables mesurent 10 cm et 20 cm de haut. Le petit contient 500 mL. Combien de mL contient le grand ?",
+    "ht": "De krich sanblab gen 10 cm ak 20 cm wotè. Ti krich la kenbe 500 mL. Konbyen mL gwo krich la kenbe?",
+    "es": "Dos jarras semejantes miden 10 cm y 20 cm de alto. La pequeña contiene 500 mL. ¿Cuántos mL contiene la grande?"
+   },
+   "a": "4000",
+   "calc": "500*2^3",
+   "why": {
+    "en": "k = 20 ÷ 10 = 2, and volumes are multiplied by k³ = 8: 500 × 8 = 4000 mL (4 litres).",
+    "fr": "k = 20 ÷ 10 = 2, et les volumes sont multipliés par k³ = 8 : 500 × 8 = 4000 mL (4 litres).",
+    "ht": "k = 20 ÷ 10 = 2, e volim yo miltipliye pa k³ = 8: 500 × 8 = 4000 mL (4 lit).",
+    "es": "k = 20 ÷ 10 = 2, y los volúmenes se multiplican por k³ = 8: 500 × 8 = 4000 mL (4 litros)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two similar shapes have areas of 25 cm² and 100 cm². What is the scale factor of their lengths, from small to large?",
+    "fr": "Deux figures semblables ont des aires de 25 cm² et 100 cm². Quel est le rapport de leurs longueurs, de la petite à la grande ?",
+    "ht": "De figi sanblab gen sifas 25 cm² ak 100 cm². Ki rapò longè yo, soti nan ti a rive nan gwo a?",
+    "es": "Dos figuras semejantes tienen áreas de 25 cm² y 100 cm². ¿Cuál es la razón de sus longitudes, de la pequeña a la grande?"
+   },
+   "a": "2",
+   "calc": "(100/25)^0.5",
+   "why": {
+    "en": "The area factor is 100 ÷ 25 = 4 = k², so k = √4 = 2.",
+    "fr": "Le facteur des aires est 100 ÷ 25 = 4 = k², donc k = √4 = 2.",
+    "ht": "Faktè sifas la se 100 ÷ 25 = 4 = k², kidonk k = √4 = 2.",
+    "es": "El factor de áreas es 100 ÷ 25 = 4 = k², así que k = √4 = 2."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which pair of shapes is ALWAYS similar?",
+    "fr": "Quelle paire de figures est TOUJOURS semblable ?",
+    "ht": "Ki pè figi ki TOUJOU sanblab?",
+    "es": "¿Qué par de figuras es SIEMPRE semejante?"
+   },
+   "o": {
+    "en": [
+     "Any two rectangles",
+     "Any two squares",
+     "Any two isosceles triangles",
+     "Any two right triangles"
+    ],
+    "fr": [
+     "Deux rectangles quelconques",
+     "Deux carrés quelconques",
+     "Deux triangles isocèles quelconques",
+     "Deux triangles rectangles quelconques"
+    ],
+    "ht": [
+     "Nenpòt de rektang",
+     "Nenpòt de kare",
+     "Nenpòt de triyang izosèl",
+     "Nenpòt de triyang rektang"
+    ],
+    "es": [
+     "Dos rectángulos cualesquiera",
+     "Dos cuadrados cualesquiera",
+     "Dos triángulos isósceles cualesquiera",
+     "Dos triángulos rectángulos cualesquiera"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Every square has four 90° angles and four equal sides, so one is always an enlargement of another. A 1 × 2 and a 1 × 5 rectangle have different shapes.",
+    "fr": "Tout carré a quatre angles de 90° et quatre côtés égaux : l'un est toujours un agrandissement de l'autre. Un rectangle 1 × 2 et un rectangle 1 × 5 n'ont pas la même forme.",
+    "ht": "Chak kare gen kat ang 90° ak kat kote egal, kidonk youn toujou yon agrandisman lòt la. Yon rektang 1 × 2 ak yon rektang 1 × 5 pa gen menm fòm.",
+    "es": "Todo cuadrado tiene cuatro ángulos de 90° y cuatro lados iguales, así que uno siempre es una ampliación de otro. Un rectángulo de 1 × 2 y uno de 1 × 5 tienen formas distintas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In triangle ABC, MN ∥ BC with M on AB and N on AC. AM = 3, AB = 5 and BC = 10. How long is MN?",
+    "fr": "Dans le triangle ABC, (MN) ∥ (BC) avec M sur [AB] et N sur [AC]. AM = 3, AB = 5 et BC = 10. Combien mesure MN ?",
+    "ht": "Nan triyang ABC, MN ∥ BC ak M sou AB e N sou AC. AM = 3, AB = 5 e BC = 10. Konbyen MN mezire?",
+    "es": "En el triángulo ABC, MN ∥ BC con M en AB y N en AC. AM = 3, AB = 5 y BC = 10. ¿Cuánto mide MN?"
+   },
+   "a": "6",
+   "calc": "10*3/5",
+   "why": {
+    "en": "Thales: MN/BC = AM/AB = 3/5, so MN = 10 × 3/5 = 6.",
+    "fr": "Thalès : MN/BC = AM/AB = 3/5, donc MN = 10 × 3/5 = 6.",
+    "ht": "Talès: MN/BC = AM/AB = 3/5, kidonk MN = 10 × 3/5 = 6.",
+    "es": "Tales: MN/BC = AM/AB = 3/5, así que MN = 10 × 3/5 = 6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In triangle ABC, MN ∥ BC with M on AB and N on AC. AM = 4, MB = 6 and AN = 5. How long is AC? (Careful: use the whole side AB.)",
+    "fr": "Dans le triangle ABC, (MN) ∥ (BC) avec M sur [AB] et N sur [AC]. AM = 4, MB = 6 et AN = 5. Combien mesure AC ? (Attention : utilise le côté entier AB.)",
+    "ht": "Nan triyang ABC, MN ∥ BC ak M sou AB e N sou AC. AM = 4, MB = 6 e AN = 5. Konbyen AC mezire? (Atansyon: sèvi ak kote antye AB a.)",
+    "es": "En el triángulo ABC, MN ∥ BC con M en AB y N en AC. AM = 4, MB = 6 y AN = 5. ¿Cuánto mide AC? (Cuidado: usa el lado entero AB.)"
+   },
+   "a": "12.5",
+   "calc": "5*(4+6)/4",
+   "why": {
+    "en": "AB = 4 + 6 = 10. AN/AC = AM/AB = 4/10, so AC = 5 × 10/4 = 12.5. Using MB instead of AB would give the wrong 7.5.",
+    "fr": "AB = 4 + 6 = 10. AN/AC = AM/AB = 4/10, donc AC = 5 × 10/4 = 12,5. Utiliser MB au lieu de AB donnerait 7,5, ce qui est faux.",
+    "ht": "AB = 4 + 6 = 10. AN/AC = AM/AB = 4/10, kidonk AC = 5 × 10/4 = 12,5. Si ou sèvi ak MB olye AB, w ap jwenn 7,5, ki fo.",
+    "es": "AB = 4 + 6 = 10. AN/AC = AM/AB = 4/10, así que AC = 5 × 10/4 = 12.5. Usar MB en lugar de AB daría 7.5, que es incorrecto."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A, M, B are on one line and A, N, C on another, in that order. AM/AB = 3/5 and AN/AC = 4/7. Are MN and BC parallel?",
+    "fr": "A, M, B sont alignés, ainsi que A, N, C, dans cet ordre. AM/AB = 3/5 et AN/AC = 4/7. Les droites (MN) et (BC) sont-elles parallèles ?",
+    "ht": "A, M, B sou yon dwat, e A, N, C sou yon lòt, nan lòd sa a. AM/AB = 3/5 e AN/AC = 4/7. Èske MN ak BC paralèl?",
+    "es": "A, M, B están en una recta y A, N, C en otra, en ese orden. AM/AB = 3/5 y AN/AC = 4/7. ¿Son paralelas MN y BC?"
+   },
+   "o": {
+    "en": [
+     "Yes, because both ratios are less than 1",
+     "No, because 3/5 = 0.6 but 4/7 ≈ 0.571: the ratios are different",
+     "Yes, because 3 + 4 = 7",
+     "We cannot know without measuring the angles"
+    ],
+    "fr": [
+     "Oui, car les deux rapports sont inférieurs à 1",
+     "Non, car 3/5 = 0,6 mais 4/7 ≈ 0,571 : les rapports sont différents",
+     "Oui, car 3 + 4 = 7",
+     "On ne peut pas savoir sans mesurer les angles"
+    ],
+    "ht": [
+     "Wi, paske toude rapò yo pi piti pase 1",
+     "Non, paske 3/5 = 0,6 men 4/7 ≈ 0,571: rapò yo diferan",
+     "Wi, paske 3 + 4 = 7",
+     "Nou pa ka konnen san nou pa mezire ang yo"
+    ],
+    "es": [
+     "Sí, porque las dos razones son menores que 1",
+     "No, porque 3/5 = 0.6 pero 4/7 ≈ 0.571: las razones son distintas",
+     "Sí, porque 3 + 4 = 7",
+     "No se puede saber sin medir los ángulos"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "If the lines were parallel, Thales would make the two ratios equal. Cross-multiply: 3 × 7 = 21 but 4 × 5 = 20, so they are not equal and the lines are not parallel.",
+    "fr": "Si les droites étaient parallèles, Thalès rendrait les deux rapports égaux. Produits en croix : 3 × 7 = 21 mais 4 × 5 = 20, donc ils ne sont pas égaux et les droites ne sont pas parallèles.",
+    "ht": "Si dwat yo te paralèl, Talès t ap fè de rapò yo egal. Pwodui kwaze: 3 × 7 = 21 men 4 × 5 = 20, kidonk yo pa egal e dwat yo pa paralèl.",
+    "es": "Si las rectas fueran paralelas, por Tales las dos razones serían iguales. Multiplica en cruz: 3 × 7 = 21 pero 4 × 5 = 20, así que no son iguales y las rectas no son paralelas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "At the same moment, a 1.5 m stick has a 2 m shadow and a tree has a 12 m shadow. How tall is the tree, in metres?",
+    "fr": "Au même moment, un bâton de 1,5 m a une ombre de 2 m et un arbre une ombre de 12 m. Quelle est la hauteur de l'arbre, en mètres ?",
+    "ht": "Nan menm moman an, yon baton 1,5 m gen yon lonbraj 2 m e yon pyebwa gen yon lonbraj 12 m. Ki wotè pyebwa a, an mèt?",
+    "es": "En el mismo momento, un palo de 1.5 m da una sombra de 2 m y un árbol una sombra de 12 m. ¿Cuánto mide el árbol, en metros?"
+   },
+   "a": "9",
+   "calc": "1.5*12/2",
+   "why": {
+    "en": "Parallel sun rays make similar triangles: height/shadow = 1.5/2 = 0.75, so the tree is 12 × 0.75 = 9 m.",
+    "fr": "Les rayons parallèles du Soleil donnent des triangles semblables : hauteur/ombre = 1,5/2 = 0,75, donc l'arbre mesure 12 × 0,75 = 9 m.",
+    "ht": "Reyon solèy paralèl yo fè triyang sanblab: wotè/lonbraj = 1,5/2 = 0,75, kidonk pyebwa a mezire 12 × 0,75 = 9 m.",
+    "es": "Los rayos paralelos del Sol forman triángulos semejantes: altura/sombra = 1.5/2 = 0.75, así que el árbol mide 12 × 0.75 = 9 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two lines cross at A. M and N are on one side of A, B and C on the other, and MN ∥ BC (the \"butterfly\"). AM = 4, AB = 6 and MN = 10. How long is BC?",
+    "fr": "Deux droites se coupent en A. M et N sont d'un côté de A, B et C de l'autre, et (MN) ∥ (BC) (le « papillon »). AM = 4, AB = 6 et MN = 10. Combien mesure BC ?",
+    "ht": "De dwat kwaze nan A. M ak N sou yon bò A, B ak C sou lòt bò a, e MN ∥ BC (« papiyon » an). AM = 4, AB = 6 e MN = 10. Konbyen BC mezire?",
+    "es": "Dos rectas se cortan en A. M y N están a un lado de A, B y C al otro, y MN ∥ BC (la «mariposa»). AM = 4, AB = 6 y MN = 10. ¿Cuánto mide BC?"
+   },
+   "a": "15",
+   "calc": "10*6/4",
+   "why": {
+    "en": "The crossed triangles are similar: BC/MN = AB/AM = 6/4 = 1.5, so BC = 10 × 1.5 = 15.",
+    "fr": "Les triangles croisés sont semblables : BC/MN = AB/AM = 6/4 = 1,5, donc BC = 10 × 1,5 = 15.",
+    "ht": "Triyang kwaze yo sanblab: BC/MN = AB/AM = 6/4 = 1,5, kidonk BC = 10 × 1,5 = 15.",
+    "es": "Los triángulos cruzados son semejantes: BC/MN = AB/AM = 6/4 = 1.5, así que BC = 10 × 1.5 = 15."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A map has the scale 1 : 50 000. Two villages are 7 cm apart on the map. How many km apart are they on the ground?",
+    "fr": "Une carte est à l'échelle 1 : 50 000. Deux villages sont à 7 cm l'un de l'autre sur la carte. À combien de km sont-ils sur le terrain ?",
+    "ht": "Yon kat gen echèl 1 : 50 000. De vilaj gen 7 cm distans sou kat la. Konbyen km distans yo genyen sou teren an?",
+    "es": "Un mapa tiene escala 1 : 50 000. Dos pueblos están a 7 cm en el mapa. ¿A cuántos km están en el terreno?"
+   },
+   "a": "3.5",
+   "calc": "7*50000/100000",
+   "why": {
+    "en": "7 cm × 50 000 = 350 000 cm. 100 000 cm = 1 km, so 350 000 cm = 3.5 km.",
+    "fr": "7 cm × 50 000 = 350 000 cm. 100 000 cm = 1 km, donc 350 000 cm = 3,5 km.",
+    "ht": "7 cm × 50 000 = 350 000 cm. 100 000 cm = 1 km, kidonk 350 000 cm = 3,5 km.",
+    "es": "7 cm × 50 000 = 350 000 cm. 100 000 cm = 1 km, así que 350 000 cm = 3.5 km."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A model car is made at the scale 1 : 18 and is 25 cm long. How long is the real car, in cm?",
+    "fr": "Une voiture miniature est à l'échelle 1 : 18 et mesure 25 cm. Combien mesure la vraie voiture, en cm ?",
+    "ht": "Yon ti machin modèl fèt ak echèl 1 : 18 e li mezire 25 cm. Konbyen cm vrè machin lan mezire?",
+    "es": "Un coche a escala 1 : 18 mide 25 cm. ¿Cuánto mide el coche real, en cm?"
+   },
+   "a": "450",
+   "calc": "25*18",
+   "why": {
+    "en": "Real lengths are 18 times the model's: 25 × 18 = 450 cm = 4.5 m.",
+    "fr": "Les longueurs réelles valent 18 fois celles de la miniature : 25 × 18 = 450 cm = 4,5 m.",
+    "ht": "Vrè longè yo se 18 fwa pa modèl la: 25 × 18 = 450 cm = 4,5 m.",
+    "es": "Las longitudes reales son 18 veces las del modelo: 25 × 18 = 450 cm = 4.5 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The enlargement (x, y) → (3x, 3y) with centre the origin is applied to the point (−2, 4). What is the x-coordinate of the image?",
+    "fr": "L'agrandissement (x, y) → (3x, 3y) de centre l'origine est appliqué au point (−2, 4). Quelle est l'abscisse (x) de l'image ?",
+    "ht": "Yo aplike agrandisman (x, y) → (3x, 3y) ak sant orijin lan sou pwen (−2, 4). Ki kowòdone x imaj la?",
+    "es": "Se aplica la ampliación (x, y) → (3x, 3y) con centro en el origen al punto (−2, 4). ¿Cuál es la coordenada x de la imagen?"
+   },
+   "a": "-6",
+   "calc": "3*(-2)",
+   "why": {
+    "en": "Multiply both coordinates by 3: (−2, 4) → (−6, 12). The image stays on the same line through the origin, 3 times as far.",
+    "fr": "On multiplie les deux coordonnées par 3 : (−2, 4) → (−6, 12). L'image reste sur la même droite passant par l'origine, 3 fois plus loin.",
+    "ht": "Miltipliye toude kowòdone yo pa 3: (−2, 4) → (−6, 12). Imaj la rete sou menm dwat ki pase nan orijin lan, 3 fwa pi lwen.",
+    "es": "Multiplica las dos coordenadas por 3: (−2, 4) → (−6, 12). La imagen queda en la misma recta que pasa por el origen, 3 veces más lejos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "For the mirror method, you see the top of a tree in a mirror lying flat on the ground. Why are the two right triangles similar?",
+    "fr": "Pour la méthode du miroir, tu vois le sommet d'un arbre dans un miroir posé à plat sur le sol. Pourquoi les deux triangles rectangles sont-ils semblables ?",
+    "ht": "Pou metòd miwa a, ou wè tèt yon pyebwa nan yon miwa ki kouche plat atè. Poukisa de triyang rektang yo sanblab?",
+    "es": "En el método del espejo, ves la copa de un árbol en un espejo plano en el suelo. ¿Por qué son semejantes los dos triángulos rectángulos?"
+   },
+   "o": {
+    "en": [
+     "Because the tree and you are the same height",
+     "Because both have a right angle and the light makes equal angles with the mirror: AA",
+     "Because the mirror doubles all lengths",
+     "Because all right triangles are congruent"
+    ],
+    "fr": [
+     "Parce que l'arbre et toi avez la même taille",
+     "Parce que les deux ont un angle droit et que la lumière fait des angles égaux avec le miroir : AA",
+     "Parce que le miroir double toutes les longueurs",
+     "Parce que tous les triangles rectangles sont égaux"
+    ],
+    "ht": [
+     "Paske pyebwa a ak ou menm gen menm wotè",
+     "Paske toude gen yon ang dwat e limyè a fè ang egal ak miwa a: AA",
+     "Paske miwa a double tout longè",
+     "Paske tout triyang rektang kongriyan"
+    ],
+    "es": [
+     "Porque el árbol y tú miden lo mismo",
+     "Porque los dos tienen un ángulo recto y la luz forma ángulos iguales con el espejo: AA",
+     "Porque el espejo duplica todas las longitudes",
+     "Porque todos los triángulos rectángulos son congruentes"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Two pairs of equal angles (the right angles and the equal angles of the light at the mirror) are enough: AA similarity.",
+    "fr": "Deux paires d'angles égaux (les angles droits et les angles égaux de la lumière sur le miroir) suffisent : triangles semblables par AA.",
+    "ht": "De pè ang egal (ang dwat yo ak ang egal limyè a fè sou miwa a) ase: triyang sanblab pa AA.",
+    "es": "Dos pares de ángulos iguales (los rectos y los ángulos iguales de la luz en el espejo) bastan: semejanza por AA."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Two reflections make a rotation. Take the point (2, 5). Reflect it in the x-axis, then reflect the image in the y-axis. Where does it land? Compare with a 180° rotation about the origin. Then explain, using the rules (x, y) → (x, −y) and (x, y) → (−x, y), why this works for every point, not only (2, 5).",
+   "fr": "Deux symétries font une rotation. Prends le point (2, 5). Applique la symétrie d'axe des x, puis celle d'axe des y à l'image. Où arrive-t-il ? Compare avec une rotation de 180° autour de l'origine. Puis explique, avec les règles (x, y) → (x, −y) et (x, y) → (−x, y), pourquoi cela marche pour tous les points, pas seulement (2, 5).",
+   "ht": "De refleksyon fè yon wotasyon. Pran pwen (2, 5). Fè refleksyon l parapò ak aks x la, apre sa fè refleksyon imaj la parapò ak aks y la. Ki kote li tonbe? Konpare ak yon wotasyon 180° otou orijin lan. Apre sa esplike, ak règ (x, y) → (x, −y) ak (x, y) → (−x, y), poukisa sa mache pou tout pwen, pa sèlman (2, 5).",
+   "es": "Dos reflexiones hacen una rotación. Toma el punto (2, 5). Refléjalo respecto al eje x y luego refleja la imagen respecto al eje y. ¿Dónde queda? Compáralo con una rotación de 180° alrededor del origen. Después explica, con las reglas (x, y) → (x, −y) y (x, y) → (−x, y), por qué funciona para todos los puntos, no solo para (2, 5)."
+  },
+  {
+   "en": "A 10 cm × 15 cm photo is enlarged to fill a frame 24 cm wide, keeping its shape (the 10 cm side becomes 24 cm). (a) What is the scale factor, and how tall is the enlarged photo? (b) How many times bigger is its area? Check by working out both areas. (c) A pizza with twice the diameter of another costs twice as much. Is it a good deal? Explain with k².",
+   "fr": "Une photo de 10 cm × 15 cm est agrandie pour remplir un cadre de 24 cm de large en gardant sa forme (le côté de 10 cm devient 24 cm). (a) Quel est le rapport d'agrandissement, et quelle est la hauteur de la photo agrandie ? (b) Combien de fois son aire est-elle plus grande ? Vérifie en calculant les deux aires. (c) Une pizza de diamètre double coûte deux fois plus cher. Est-ce une bonne affaire ? Explique avec k².",
+   "ht": "Yo agrandi yon foto 10 cm × 15 cm pou l ranpli yon ankadreman 24 cm lajè, san chanje fòm li (kote 10 cm nan vin 24 cm). (a) Ki rapò agrandisman an, e ki wotè foto agrandi a? (b) Konbyen fwa sifas li pi gwo? Verifye lè w kalkile toude sifas yo. (c) Yon pitza ki gen de fwa dyamèt yon lòt koute de fwa pi chè. Èske se yon bon kou? Esplike ak k².",
+   "es": "Una foto de 10 cm × 15 cm se amplía para llenar un marco de 24 cm de ancho sin cambiar su forma (el lado de 10 cm pasa a 24 cm). (a) ¿Cuál es la razón de semejanza y cuánto mide de alto la foto ampliada? (b) ¿Cuántas veces más grande es su área? Compruébalo calculando las dos áreas. (c) Una pizza con el doble de diámetro que otra cuesta el doble. ¿Es buen negocio? Explícalo con k²."
+  },
+  {
+   "en": "The square–cube law. A small bronze statue is enlarged by scale factor 4 for a town square. (a) How many times more paint is needed to cover it? (b) How many times more bronze is needed? (c) Using Galileo's idea, explain in 3–4 sentences why an ant enlarged to the size of a dog, with exactly the same shape, could not stand on its legs.",
+   "fr": "La loi du carré et du cube. Une petite statue de bronze est agrandie avec le rapport 4 pour une place publique. (a) Combien de fois plus de peinture faut-il pour la couvrir ? (b) Combien de fois plus de bronze faut-il ? (c) Avec l'idée de Galilée, explique en 3 ou 4 phrases pourquoi une fourmi agrandie à la taille d'un chien, avec exactement la même forme, ne pourrait pas tenir sur ses pattes.",
+   "ht": "Lwa kare ak kib la. Yo agrandi yon ti estati an bwonz ak rapò 4 pou yon plas piblik. (a) Konbyen fwa plis penti ki nesesè pou kouvri l? (b) Konbyen fwa plis bwonz ki nesesè? (c) Avèk lide Galile a, esplike nan 3 oswa 4 fraz poukisa yon foumi yo ta agrandi pou l gwosè yon chen, ak egzakteman menm fòm lan, pa t ap ka kanpe sou pat li.",
+   "es": "La ley del cuadrado y el cubo. Una estatua pequeña de bronce se amplía con razón 4 para una plaza. (a) ¿Cuántas veces más pintura hace falta para cubrirla? (b) ¿Cuántas veces más bronce hace falta? (c) Con la idea de Galileo, explica en 3 o 4 oraciones por qué una hormiga ampliada al tamaño de un perro, exactamente con la misma forma, no podría sostenerse sobre sus patas."
+  }
+ ],
+ "task": {
+  "en": "Measure a tall thing with Thales — with your parent. On a sunny day, together with your parent, choose something tall near home that you cannot climb: a tree, a pole or a wall. (1) Stand a straight stick of known length (for example 1 m) upright on flat ground; a parent checks it is straight up. Never look at the Sun: look only at the shadows on the ground, and stay out of the road. (2) With a tape measure, measure the stick's shadow and the tall object's shadow at the same moment (from the foot of the object to the tip of its shadow). Do this three times, a few minutes apart. (3) Open the Academy's built-in sheet: on your home page open 🧰 How to show your work on a phone → Tables and formulas with the sheet, and tap 🛠 Open the sheet. Type Stick shadow in A1, Object shadow in B1 and Height in C1. Put your three stick shadows in A2 to A4 and the object shadows in B2 to B4. If your stick is 1 m long, type =B2/A2 in C2, =B3/A3 in C3 and =B4/A4 in C4 (for a 1.5 m stick, use =1.5*B2/A2, and so on). In C5 type =SUM(C2:C4)/3 for the mean height. (4) Type four lines of justification for one measurement: what you know, the reason (parallel sun rays, right angles), the conclusion (similar triangles, AA), and the ratio with your answer and its unit. (5) If the day is cloudy, use the mirror method instead: a small mirror flat on the ground, step back until you see the top of the object, and measure your eye height and the two distances along the ground. (6) Type three sentences: why your three heights are not exactly equal, which measurement you trust most, and one way to make the result more accurate. No outside websites: everything is done in the Academy and with your parent.",
+  "fr": "Mesurer une chose haute avec Thalès — avec ton parent. Un jour de soleil, avec ton parent, choisis près de chez toi quelque chose de haut que tu ne peux pas escalader : un arbre, un poteau ou un mur. (1) Plante bien droit un bâton de longueur connue (par exemple 1 m) sur un sol plat ; un parent vérifie qu'il est bien vertical. Ne regarde jamais le Soleil : regarde seulement les ombres au sol, et reste loin de la route. (2) Avec un mètre ruban, mesure au même moment l'ombre du bâton et celle de l'objet (du pied de l'objet au bout de son ombre). Fais-le trois fois, à quelques minutes d'intervalle. (3) Ouvre le tableur intégré de l'Académie : sur ta page d'accueil, ouvre 🧰 Montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, et touche 🛠 Ouvrir le tableur. Tape Ombre bâton en A1, Ombre objet en B1 et Hauteur en C1. Mets tes trois ombres du bâton en A2 à A4 et celles de l'objet en B2 à B4. Si ton bâton mesure 1 m, tape =B2/A2 en C2, =B3/A3 en C3 et =B4/A4 en C4 (pour un bâton de 1,5 m, utilise =1.5*B2/A2, et ainsi de suite). En C5, tape =SUM(C2:C4)/3 pour la hauteur moyenne. (4) Rédige quatre lignes de justification pour une mesure : ce que tu sais, la raison (rayons du Soleil parallèles, angles droits), la conclusion (triangles semblables, AA), et le rapport avec ta réponse et son unité. (5) Si le temps est nuageux, utilise plutôt la méthode du miroir : un petit miroir à plat sur le sol, recule jusqu'à voir le sommet de l'objet, puis mesure la hauteur de tes yeux et les deux distances au sol. (6) Écris trois phrases : pourquoi tes trois hauteurs ne sont pas exactement égales, quelle mesure t'inspire le plus confiance, et un moyen de rendre le résultat plus précis. Aucun site extérieur : tout se fait dans l'Académie et avec ton parent.",
+  "ht": "Mezire yon bagay ki wo ak Talès — avèk paran w. Yon jou ki gen solèy, avèk paran w, chwazi toupre lakay ou yon bagay ki wo ou pa ka monte: yon pyebwa, yon poto oswa yon mi. (1) Kanpe yon baton dwat ou konnen longè li (pa egzanp 1 m) byen dwat sou yon tè ki plat; yon paran verifye li kanpe byen dwat. Pa janm gade solèy la: gade sèlman lonbraj yo atè, e rete lwen wout la. (2) Ak yon mèt riban, mezire lonbraj baton an ak lonbraj gwo bagay la nan menm moman an (soti nan pye bagay la rive nan pwent lonbraj li). Fè sa twa fwa, kèk minit apa. (3) Louvri fèy kalkil ki nan Akademi an: sou paj dakèy ou, louvri 🧰 Kijan pou montre travay ou sou telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 Louvri fèy kalkil la. Tape Lonbraj baton nan A1, Lonbraj bagay la nan B1 ak Wotè nan C1. Mete twa lonbraj baton yo nan A2 rive A4 ak lonbraj bagay la nan B2 rive B4. Si baton an mezire 1 m, tape =B2/A2 nan C2, =B3/A3 nan C3 ak =B4/A4 nan C4 (pou yon baton 1,5 m, sèvi ak =1.5*B2/A2, elatriye). Nan C5 tape =SUM(C2:C4)/3 pou wotè mwayèn lan. (4) Tape kat liy jistifikasyon pou yon mezi: sa ou konnen, rezon an (reyon solèy paralèl, ang dwat), konklizyon an (triyang sanblab, AA), ak rapò a ak repons ou ak inite li. (5) Si tan an mare, sèvi ak metòd miwa a pito: yon ti miwa plat atè, fè bak jiskaske ou wè tèt bagay la, epi mezire wotè je w ak de distans yo atè a. (6) Tape twa fraz: poukisa twa wotè ou yo pa egzakteman egal, ki mezi ou plis fè konfyans, ak yon fason pou fè rezilta a pi presi. Pa gen sit deyò: tout bagay fèt nan Akademi an e avèk paran w.",
+  "es": "Mide algo alto con Tales — con tu padre o tu madre. Un día de sol, con tu padre o tu madre, elige cerca de casa algo alto que no puedas escalar: un árbol, un poste o una pared. (1) Clava bien derecho un palo de longitud conocida (por ejemplo 1 m) en suelo plano; un adulto comprueba que está vertical. Nunca mires al Sol: mira solo las sombras en el suelo, y mantente lejos de la calle. (2) Con una cinta métrica, mide en el mismo momento la sombra del palo y la del objeto alto (desde el pie del objeto hasta la punta de su sombra). Hazlo tres veces, con unos minutos de diferencia. (3) Abre la hoja de cálculo integrada de la Academia: en tu página de inicio abre 🧰 Cómo mostrar tu trabajo en el teléfono → Tablas y fórmulas con la hoja de cálculo, y toca 🛠 Abrir la hoja. Escribe Sombra palo en A1, Sombra objeto en B1 y Altura en C1. Pon tus tres sombras del palo en A2 a A4 y las del objeto en B2 a B4. Si el palo mide 1 m, escribe =B2/A2 en C2, =B3/A3 en C3 y =B4/A4 en C4 (para un palo de 1.5 m, usa =1.5*B2/A2, y así sucesivamente). En C5 escribe =SUM(C2:C4)/3 para la altura media. (4) Escribe cuatro líneas de justificación para una medida: lo que sabes, la razón (rayos del Sol paralelos, ángulos rectos), la conclusión (triángulos semejantes, AA) y la razón que usas con tu respuesta y su unidad. (5) Si el día está nublado, usa el método del espejo: un espejo pequeño plano en el suelo, retrocede hasta ver la parte más alta del objeto y mide la altura de tus ojos y las dos distancias en el suelo. (6) Escribe tres oraciones: por qué tus tres alturas no son exactamente iguales, en qué medida confías más y una forma de hacer el resultado más preciso. Nada de sitios externos: todo se hace en la Academia y con tu padre o tu madre."
+ }
+}
