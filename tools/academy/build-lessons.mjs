@@ -46,7 +46,9 @@ export function checkLesson(les, skillmap, k12 = null) {
   // harder checked practice and a longer project, shown in the 'Go deeper' card
   if (les.advanced !== undefined) {
     const A = les.advanced; tri(A.explain, 'advanced explain', true); if (A.project) tri(A.project, 'advanced project');
-    if (!Array.isArray(A.practice) || A.practice.length < 5) E('advanced needs at least 5 practice items');
+    if (!Array.isArray(A.practice) || A.practice.length < 8) E('advanced needs at least 8 practice items');   // owner, Dec 11: 8+ harder checked items
+    if (!A.project) E('advanced needs a project (a 20–30 minute typed extension task)');
+    (A.practice || []).forEach((p, i) => { if (p.type === 'num' && p.calc === undefined) E(`advanced practice ${i + 1}: a typed key needs its independent calculation (calc)`); });
   }
   const checkItems = (list, label) => (list || []).forEach((p, i) => {
     const w = `${label} ${i + 1}`; tri(p.q, w); tri(p.why, w + ' why');
