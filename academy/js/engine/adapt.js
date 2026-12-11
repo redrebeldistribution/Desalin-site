@@ -35,6 +35,12 @@ export function schoolDayIndex(startISO, dateISO, days) {
 }
 export function weekDay(index) { return { week: Math.floor((index - 1) / 5) + 1, day: ((index - 1) % 5) + 1 }; }
 
+// a repair session for today: which of the skill's sessions it is (slot) out of how many (slots), so the repair
+// lesson can walk the root chain from the lowest grade up (engine/repair.js pickRepairLesson)
+function repairEntry(r, week, day) {
+  const slot = (r.slots || []).findIndex((x) => x.week === week && x.day === day);
+  return { skill: r.skill, kind: r.kind, root: r.root, fixFirst: r.fixFirst || [], slot: Math.max(0, slot), slots: (r.slots || []).length || 1 };
+}
 // ctx (optional): { k12: content/k12/skills.json, lessons: content/lessons/index.json }. Without it, a subject taught
 // from the K–12 map gets its grade but no skill yet (the app always passes it).
 export function buildPlan(rec, cur, dateISO, ctx = {}) {
@@ -50,7 +56,7 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
   if (s.schedule.hoursPerDay * 60 < FLOORS.dayMinutes) plan.notes.push(`Day raised to ${FLOORS.dayMinutes / 60} hours (the minimum).`);
   if (week === 1) {
     plan.week1 = cur.week1.find((d) => d.day === day)?.blocks || [];
-    plan.repair = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === 1 && x.day === day)).map((r) => ({ skill: r.skill, kind: r.kind, root: r.root, fixFirst: r.fixFirst || [] }));
+    plan.repair = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === 1 && x.day === day)).map((r) => repairEntry(r, 1, day));
     return plan;
   }
   const OL = cur.outline?.find((o) => o.week === week);
@@ -99,7 +105,7 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
     // reteach and repair
     if (a.reteach) { block.reteach = a.reteach; block.notes = [`Reteach of ${a.reteach.topic} using ${a.format}`]; }
     const rp = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === week && x.day === day) && subjOf(r.skill) === subj);
-    if (rp.length) block.repair = rp.map((r) => ({ skill: r.skill, kind: r.kind, root: r.root, fixFirst: r.fixFirst || [] }));
+    if (rp.length) block.repair = rp.map((r) => repairEntry(r, week, day));
     // split into parts, chunked to the focus span
     // a K–12 map block has no stretch challenge: that time goes to practice
     const parts = block.k12 ? BLOCK_PARTS.filter(([p]) => p !== 'stretch').map(([p, f]) => [p, p === 'practice' ? f + 0.13 : f]) : BLOCK_PARTS;

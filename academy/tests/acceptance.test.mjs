@@ -1708,3 +1708,58 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     }
   }
 });
+
+test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 2026): every root-finder node is repaired by a curated K–12 lesson at or below its grade; the written ones (M5.OA1 order of operations, M5.NBT1 decimals, and the grade-4 lessons) are full answer-checked lessons in four languages; a repair day opens the lesson of the lowest weak node first and walks up the chain session by session', async () => {
+  const { REPAIR_LESSONS, pickRepairLesson, repairLessonList } = await import('../js/engine/repair.js');
+  const index = J('../content/lessons/index.json'), k12 = J('../content/k12/skills.json');
+  for (const [node, n] of Object.entries(tests.rootmap.nodes)) {
+    assert.ok(REPAIR_LESSONS[node]?.length, `${node} has a repair lesson planned`);
+    for (const id of REPAIR_LESSONS[node]) {
+      const sk = k12.skills[id]; assert.ok(sk && sk.subject === 'math', `${node} → ${id} is a K–12 math skill`);
+      assert.ok(sk.grade <= n.grade, `${node} (grade ${n.grade}) is repaired at or below its grade (${id}: grade ${sk.grade})`);
+    }
+  }
+  // written so far (raise this list as repair lessons are added)
+  const WRITTEN = ['M4.OA1', 'M4.OA2', 'M4.NF1', 'M4.OA3', 'M4.G1', 'M5.OA1', 'M5.NBT1'];
+  for (const id of WRITTEN) assert.ok(index.skills[id], `${id} is written`);
+  const topics = { 'M5.OA1': [/multiply and divide before/i, /brackets first/i, /powers/i, /left to right/i, /word problems/i],
+    'M5.NBT1': [/place value to thousandths/i, /comparing, ordering and rounding/i, /line up the decimal points/i, /count the decimal places/i, /dividing decimals/i] };
+  for (const [id, days] of Object.entries(topics)) {
+    const les = J(`../content/lessons/${id}.json`);
+    for (const l of ['en', 'fr', 'ht', 'es']) {
+      assert.ok(les.title[l] && les.explain[l]?.length === les.explain.en.length && les.goals[l]?.length === les.goals.en.length, `${id} has ${l}`);
+      assert.ok(les.task[l]?.length > les.task.en.length * 0.7, `${id} task in ${l}`);
+      assert.ok(les.days.every((d) => d.focus[l] && d.world?.[l]), `${id}: every day has a focus and a world connection in ${l}`);
+    }
+    for (const w of days) assert.ok(les.days.some((d) => w.test(d.focus.en)), `${id} day focus ${w}`);
+    assert.ok(les.practice.length >= 15 && les.examples.length >= 2 && les.stretch.length >= 3, `${id}: 15+ practice items, 2 worked examples, 3 stretch`);
+    for (const p of les.practice) if (p.type === 'num') assert.equal(canonNum(p.a), canonNum(p.calc), `${id}: ${p.q.en} — key matches its independent calculation`);
+    const blob = JSON.stringify(les);
+    assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
+    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+  }
+  // the mistakes the root finder looks for are taught and practised
+  const ord = J('../content/lessons/M5.OA1.json'), dec = J('../content/lessons/M5.NBT1.json');
+  const key = (les, re) => les.practice.find((p) => re.test(p.q.en))?.a;
+  assert.equal(key(ord, /^3 \+ 4 × 5/), '23'); assert.equal(key(ord, /^20 − 12 ÷ 4/), '17'); assert.equal(key(ord, /^\(8 − 2\) × 3 \+ 4²/), '34');
+  assert.equal(key(dec, /^3\.7 \+ 0\.45/), '4.15'); assert.equal(key(dec, /^0\.6 × 0\.3/), '0.18');
+  // the chain: lowest grade first, unwritten lessons skipped, never an invented lesson
+  const chain = { fixFirst: ['R.ORDER', 'R.EXPR', 'R.DEC'], slots: 4 };
+  assert.deepEqual(repairLessonList(chain.fixFirst, index), ['M5.OA1', ...(index.skills['M6.EE2'] ? ['M6.EE2'] : []), 'M5.NBT1'], 'chain order, written lessons only');
+  assert.equal(pickRepairLesson({ ...chain, slot: 0 }, index).lesson, 'M5.OA1');
+  assert.equal(pickRepairLesson({ ...chain, slot: 0 }, index).node, 'R.ORDER');
+  assert.equal(pickRepairLesson({ ...chain, slot: 3 }, index).lesson, repairLessonList(chain.fixFirst, index).at(-1));
+  assert.equal(pickRepairLesson({ fixFirst: [], slot: 0, slots: 3 }, index), null, 'no weak earlier skill → no repair lesson');
+  assert.equal(pickRepairLesson({ fixFirst: ['R.NOPE'], slot: 0, slots: 3 }, index), null, 'an unknown node gets nothing invented');
+  // the daily plan tells the block which repair session today is
+  const rec = sampleRecord();
+  rec.baseline = { ...(rec.baseline || {}), repair: [{ skill: 'M7.EE2', kind: 'repair', status: 'gap', root: 'grade 5', fixFirst: chain.fixFirst, sessions: 4, slots: [1, 2, 3, 4].map((d) => ({ week: 2, day: d, when: 'before' })) }] };
+  const plan = buildPlan(rec, cur, '2027-01-12');      // week 2 day 2
+  assert.equal(plan.week, 2); assert.equal(plan.day, 2);
+  const rp = plan.blocks.find((b) => b.subject === 'math').repair?.[0];
+  assert.ok(rp, 'the math block carries the repair');
+  assert.equal(rp.slot, 1); assert.equal(rp.slots, 4); assert.deepEqual(rp.fixFirst, chain.fixFirst);
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /pickRepairLesson\(r, S\.C\.lessons\)/, 'the block view opens the repair lesson');
+  assert.match(readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), /js\/engine\/repair\.js/, 'repair.js works offline');
+});
