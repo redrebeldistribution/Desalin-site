@@ -972,10 +972,10 @@ test('22. typing math (owner, Dec 9 2026: "we are missing the pi symbol"): answe
   for (const c of ['π', '√', '²', '×', '÷', '≤', '≥', '°']) assert.ok(app.includes(`'${c}'`), `symbol key ${c} exists for typed working`);
 });
 
-test('23. language units for weeks 6–25 (owner, Dec 9 2026: the whole year written in advance): French A1 and A2 and Spanish A1 and A2 have a full unit every week 2–9, and Jake\'s tracks (French A1, Spanish A2) every week 2–25 — explanation in four languages, table, examples, 5 day focuses, 8 practice and 5 check questions with one right answer, stretch, listening text — and a Jake-like student gets them in his plan', async () => {
+test('23. language units for weeks 6–27 (owner, Dec 9 2026: the whole year written in advance): French A1 and A2 and Spanish A1 and A2 have a full unit every week 2–9, and Jake\'s tracks (French A1, Spanish A2) every week 2–27 — explanation in four languages, table, examples, 5 day focuses, 8 practice and 5 check questions with one right answer, stretch, listening text — and a Jake-like student gets them in his plan', async () => {
   const { settingsFromAnswers } = await import('../js/engine/settings.js');
   const L = cur.languages;
-  const LAST = { 'french A1': 25, 'french A2': 9, 'spanish A1': 9, 'spanish A2': 25 };   // raise as units for weeks 10–36 are written (priority (d))
+  const LAST = { 'french A1': 27, 'french A2': 9, 'spanish A1': 9, 'spanish A2': 27 };   // raise as units for weeks 10–36 are written (priority (d))
   for (const [lg, track] of [['french', 'A1'], ['french', 'A2'], ['spanish', 'A1'], ['spanish', 'A2']]) for (let w = 2; w <= Math.max(LAST[`${lg} ${track}`], ...L[lg][track].map((x) => x.week)); w++) {
     const u = L[lg][track].find((x) => x.week === w), at = `${lg} ${track} week ${w}`;
     assert.ok(u, `${at} exists`);
