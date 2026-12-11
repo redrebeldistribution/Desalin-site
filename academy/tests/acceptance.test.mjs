@@ -1897,3 +1897,17 @@ test('31. language basics (owner, Dec 11 2026: "teach students the basics for la
   assert.equal(drillItems(V, 'spanish', { track: 'A2' }, stats, '2026-12-15', 8)[0].id, first[5].id, 'a missed form comes back first');
   assert.equal(checkForm('etes', 'êtes'), 'accent'); assert.equal(checkForm(' Êtes ', 'êtes'), 'right'); assert.equal(checkForm('est', 'êtes'), 'wrong');
 });
+
+test('32. audit fixes (owner, Dec 11 2026: "Looks like you made lots of mistakes can you correct them"): no lesson sends the student to an outside chatbot or website; a block\'s parts add up to its minutes; the AI Studio toolkit names outside tools only to the parent; hooks appear only when they fit the lesson', async () => {
+  const W = J('../content/curriculum/weeks.json');
+  const { buildPlan, newAdaptState } = await import('../js/engine/adapt.js');
+  const { settingsFromAnswers } = await import('../js/engine/settings.js');
+  const outside = /free chatbot|ask a chatbot|public archive|search online|look it up online|on the internet/i;
+  const scan = (x, p) => { if (typeof x === 'string') assert.ok(!outside.test(x), `${p}: sends the student outside the Academy — "${x.slice(0, 80)}"`); else if (Array.isArray(x)) x.forEach((y, i) => scan(y, p + i)); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if (k !== 'practice' && k !== 'check') scan(v, p + '.' + k); };
+  for (const w of W.weeks) for (const k of ['math', 'english', 'science', 'world', 'ai', 'finance']) if (w[k]) { scan(w[k].task, `week ${w.week} ${k} task`); scan(w[k].days, `week ${w.week} ${k} days`); }
+  const rec = { settings: settingsFromAnswers({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en', days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: ['fr', 'es'] }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() };
+  for (const d of ['2026-12-14', '2026-12-15', '2027-01-13', '2027-02-16']) for (const b of buildPlan(rec, W, d, {}).blocks) if (b.parts?.length) assert.equal(b.parts.reduce((a, x) => a + x.minutes, 0), b.minutes, `${d} ${b.subject}: parts add up to ${b.minutes} min`);
+  const fs = await import('node:fs'); const app = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.ok(/S\.session\?\.role === 'parent' \? `<table><tr><th>Job<\/th>/.test(app), 'toolkit table only for the parent');
+  assert.ok(/function hookFits\(b\)/.test(app) && !/\$\{b\.hook \? /.test(app), 'hooks are shown only through hookFits');
+});
