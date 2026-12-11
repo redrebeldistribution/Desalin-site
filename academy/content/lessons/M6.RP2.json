@@ -1,0 +1,708 @@
+{
+ "skill": "M6.RP2",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Percents: percent of a quantity and percent as a rate per 100",
+  "fr": "Pourcentages : pourcentage d'une quantité et taux sur 100",
+  "ht": "Pousantaj: pousantaj yon kantite ak to sou 100",
+  "es": "Porcentajes: porcentaje de una cantidad y tasa por cada 100"
+ },
+ "goals": {
+  "en": [
+   "Understand a percent as a rate per 100 and change between percents, fractions and decimals",
+   "Find a percent of a quantity, with mental steps (10%, 5%, 1%) and with a decimal multiplier",
+   "Find what percent one number is of another (part ÷ whole × 100)",
+   "Find the whole when a part and its percent are known, and solve problems about discounts, tips and scores"
+  ],
+  "fr": [
+   "Comprendre un pourcentage comme un taux sur 100 et passer des pourcentages aux fractions et aux décimaux",
+   "Calculer un pourcentage d'une quantité, de tête (10 %, 5 %, 1 %) et avec un multiplicateur décimal",
+   "Trouver quel pourcentage un nombre représente par rapport à un autre (partie ÷ tout × 100)",
+   "Retrouver le tout quand on connaît une partie et son pourcentage, et résoudre des problèmes de remises, de pourboires et de notes"
+  ],
+  "ht": [
+   "Konprann yon pousantaj kòm yon to sou 100 epi pase de pousantaj a fraksyon ak desimal",
+   "Kalkile yon pousantaj yon kantite, nan tèt (10%, 5%, 1%) ak avèk yon miltiplikatè desimal",
+   "Jwenn ki pousantaj yon nonb reprezante pa rapò ak yon lòt (pati ÷ tout × 100)",
+   "Jwenn tout la lè w konnen yon pati ak pousantaj li, epi rezoud pwoblèm sou rabè, poubwa ak nòt"
+  ],
+  "es": [
+   "Entender un porcentaje como una tasa por cada 100 y pasar de porcentajes a fracciones y decimales",
+   "Calcular el porcentaje de una cantidad, mentalmente (10 %, 5 %, 1 %) y con un multiplicador decimal",
+   "Hallar qué porcentaje es un número de otro (parte ÷ todo × 100)",
+   "Hallar el todo cuando se conocen una parte y su porcentaje, y resolver problemas de descuentos, propinas y calificaciones"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Percent means \"per hundred\" (per cent). 37% means 37 out of every 100, so 37% = 37/100 = 0.37. 100% is the whole amount, 50% is half, 25% is a quarter, 10% is a tenth, and 1% is one hundredth. A percent can be more than 100: 150% of something is one and a half times it.",
+   "To change a percent to a decimal, divide by 100 (move the point two places left): 7% = 0.07, 45% = 0.45. To change a decimal to a percent, multiply by 100: 0.4 = 40%. To change a fraction to a percent, make it out of 100 or divide: 3/5 = 60/100 = 60%, and 3 ÷ 4 = 0.75 = 75%. Careful: 3/5 is not 35% — the digits are not just written side by side.",
+   "To find a percent of a quantity, multiply: 25% of 80 = 0.25 × 80 = 20 (or 80 ÷ 4, since 25% is a quarter). Mental steps work well: 10% is the amount ÷ 10, 5% is half of 10%, 1% is the amount ÷ 100. For 35% of 60: 10% = 6, so 30% = 18, 5% = 3, and 35% = 21. Do not divide the amount by the percent: 80 ÷ 25 = 3.2 is not 25% of 80.",
+   "To find what percent one number is of another, divide the part by the whole and multiply by 100. 12 is what percent of 48? 12 ÷ 48 = 0.25 = 25%. The part goes on top: 48 ÷ 12 = 4 would say 400%, which is too big, because 12 is smaller than 48. A test score of 18 out of 20 is 18 ÷ 20 = 0.9 = 90%.",
+   "To find the whole when you know a part and its percent, work back to 1% or 10%. If 30% of a number is 12, then 10% is 12 ÷ 3 = 4, so 100% is 40. Or divide: 12 ÷ 0.30 = 40. Check: 30% of 40 = 12. For a discount, the sale price is the price minus the discount: 30% off $50 saves $15, so you pay $35 (that is 70% of $50)."
+  ],
+  "fr": [
+   "Pour cent veut dire « sur cent ». 37 % signifie 37 sur 100, donc 37 % = 37/100 = 0,37. 100 %, c'est la quantité entière, 50 % la moitié, 25 % un quart, 10 % un dixième et 1 % un centième. Un pourcentage peut dépasser 100 : 150 % d'une quantité, c'est une fois et demie cette quantité.",
+   "Pour passer d'un pourcentage à un décimal, divise par 100 (déplace la virgule de deux rangs vers la gauche) : 7 % = 0,07, 45 % = 0,45. Pour passer d'un décimal à un pourcentage, multiplie par 100 : 0,4 = 40 %. Pour passer d'une fraction à un pourcentage, mets-la sur 100 ou divise : 3/5 = 60/100 = 60 %, et 3 ÷ 4 = 0,75 = 75 %. Attention : 3/5, ce n'est pas 35 % — on n'écrit pas simplement les chiffres côte à côte.",
+   "Pour calculer un pourcentage d'une quantité, multiplie : 25 % de 80 = 0,25 × 80 = 20 (ou 80 ÷ 4, car 25 % est un quart). Le calcul mental marche bien : 10 %, c'est la quantité ÷ 10, 5 % la moitié de 10 %, 1 % la quantité ÷ 100. Pour 35 % de 60 : 10 % = 6, donc 30 % = 18, 5 % = 3, et 35 % = 21. Ne divise pas la quantité par le pourcentage : 80 ÷ 25 = 3,2 n'est pas 25 % de 80.",
+   "Pour trouver quel pourcentage un nombre représente par rapport à un autre, divise la partie par le tout et multiplie par 100. 12 représente quel pourcentage de 48 ? 12 ÷ 48 = 0,25 = 25 %. La partie va en haut : 48 ÷ 12 = 4 donnerait 400 %, beaucoup trop, puisque 12 est plus petit que 48. Une note de 18 sur 20, c'est 18 ÷ 20 = 0,9 = 90 %.",
+   "Pour retrouver le tout quand tu connais une partie et son pourcentage, reviens à 1 % ou à 10 %. Si 30 % d'un nombre font 12, alors 10 % font 12 ÷ 3 = 4, donc 100 % font 40. Ou divise : 12 ÷ 0,30 = 40. Vérifie : 30 % de 40 = 12. Pour une remise, le prix soldé est le prix moins la remise : 30 % de remise sur 50 $ fait économiser 15 $, donc tu paies 35 $ (c'est 70 % de 50 $)."
+  ],
+  "ht": [
+   "Pousan vle di « sou san ». 37% vle di 37 sou chak 100, kidonk 37% = 37/100 = 0.37. 100% se tout kantite a, 50% se mwatye, 25% se yon ka, 10% se yon dizyèm epi 1% se yon santyèm. Yon pousantaj ka depase 100: 150% yon bagay se youn fwa edmi bagay sa a.",
+   "Pou chanje yon pousantaj an desimal, divize pa 100 (deplase vigil la de plas sou bò goch): 7% = 0.07, 45% = 0.45. Pou chanje yon desimal an pousantaj, miltipliye pa 100: 0.4 = 40%. Pou chanje yon fraksyon an pousantaj, mete l sou 100 oswa divize: 3/5 = 60/100 = 60%, epi 3 ÷ 4 = 0.75 = 75%. Atansyon: 3/5 pa 35% — ou pa jis ekri chif yo youn bò lòt.",
+   "Pou jwenn yon pousantaj yon kantite, miltipliye: 25% nan 80 = 0.25 × 80 = 20 (oswa 80 ÷ 4, paske 25% se yon ka). Kalkil nan tèt mache byen: 10% se kantite a ÷ 10, 5% se mwatye 10%, 1% se kantite a ÷ 100. Pou 35% nan 60: 10% = 6, kidonk 30% = 18, 5% = 3, epi 35% = 21. Pa divize kantite a pa pousantaj la: 80 ÷ 25 = 3.2 pa 25% nan 80.",
+   "Pou jwenn ki pousantaj yon nonb ye pa rapò ak yon lòt, divize pati a pa tout la epi miltipliye pa 100. 12 se ki pousantaj 48? 12 ÷ 48 = 0.25 = 25%. Pati a ale anlè: 48 ÷ 12 = 4 ta bay 400%, twòp, paske 12 pi piti pase 48. Yon nòt 18 sou 20 se 18 ÷ 20 = 0.9 = 90%.",
+   "Pou jwenn tout la lè w konnen yon pati ak pousantaj li, retounen nan 1% oswa 10%. Si 30% yon nonb se 12, alò 10% se 12 ÷ 3 = 4, kidonk 100% se 40. Oswa divize: 12 ÷ 0.30 = 40. Verifye: 30% nan 40 = 12. Pou yon rabè, pri rabè a se pri a mwens rabè a: 30% rabè sou 50 dola fè w ekonomize 15 dola, kidonk ou peye 35 dola (sa se 70% nan 50 dola)."
+  ],
+  "es": [
+   "Por ciento significa «por cada cien». 37 % significa 37 de cada 100, así que 37 % = 37/100 = 0.37. El 100 % es la cantidad entera, el 50 % la mitad, el 25 % un cuarto, el 10 % un décimo y el 1 % un centésimo. Un porcentaje puede pasar de 100: el 150 % de algo es una vez y media ese algo.",
+   "Para pasar un porcentaje a decimal, divide entre 100 (mueve el punto dos lugares a la izquierda): 7 % = 0.07, 45 % = 0.45. Para pasar un decimal a porcentaje, multiplica por 100: 0.4 = 40 %. Para pasar una fracción a porcentaje, ponla sobre 100 o divide: 3/5 = 60/100 = 60 %, y 3 ÷ 4 = 0.75 = 75 %. Cuidado: 3/5 no es 35 %; no se escriben las cifras una al lado de la otra.",
+   "Para hallar el porcentaje de una cantidad, multiplica: el 25 % de 80 = 0.25 × 80 = 20 (o 80 ÷ 4, porque el 25 % es un cuarto). El cálculo mental funciona bien: el 10 % es la cantidad ÷ 10, el 5 % la mitad del 10 %, el 1 % la cantidad ÷ 100. Para el 35 % de 60: 10 % = 6, así que 30 % = 18, 5 % = 3, y 35 % = 21. No dividas la cantidad entre el porcentaje: 80 ÷ 25 = 3.2 no es el 25 % de 80.",
+   "Para hallar qué porcentaje es un número de otro, divide la parte entre el todo y multiplica por 100. ¿Qué porcentaje de 48 es 12? 12 ÷ 48 = 0.25 = 25 %. La parte va arriba: 48 ÷ 12 = 4 diría 400 %, demasiado, porque 12 es menor que 48. Una calificación de 18 de 20 es 18 ÷ 20 = 0.9 = 90 %.",
+   "Para hallar el todo cuando conoces una parte y su porcentaje, vuelve al 1 % o al 10 %. Si el 30 % de un número es 12, entonces el 10 % es 12 ÷ 3 = 4, así que el 100 % es 40. O divide: 12 ÷ 0.30 = 40. Comprueba: el 30 % de 40 = 12. En un descuento, el precio rebajado es el precio menos el descuento: un 30 % de descuento sobre $50 ahorra $15, así que pagas $35 (que es el 70 % de $50)."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Find 35% of 60.",
+    "fr": "Calcule 35 % de 60.",
+    "ht": "Kalkile 35% nan 60.",
+    "es": "Halla el 35 % de 60."
+   },
+   "steps": {
+    "en": [
+     "10% of 60 = 60 ÷ 10 = 6.",
+     "30% = 3 × 6 = 18, and 5% = half of 6 = 3.",
+     "35% = 30% + 5% = 18 + 3 = 21.",
+     "Check with a multiplier: 0.35 × 60 = 21."
+    ],
+    "fr": [
+     "10 % de 60 = 60 ÷ 10 = 6.",
+     "30 % = 3 × 6 = 18, et 5 % = la moitié de 6 = 3.",
+     "35 % = 30 % + 5 % = 18 + 3 = 21.",
+     "Vérifie avec un multiplicateur : 0,35 × 60 = 21."
+    ],
+    "ht": [
+     "10% nan 60 = 60 ÷ 10 = 6.",
+     "30% = 3 × 6 = 18, epi 5% = mwatye 6 = 3.",
+     "35% = 30% + 5% = 18 + 3 = 21.",
+     "Verifye ak yon miltiplikatè: 0.35 × 60 = 21."
+    ],
+    "es": [
+     "El 10 % de 60 = 60 ÷ 10 = 6.",
+     "El 30 % = 3 × 6 = 18, y el 5 % = la mitad de 6 = 3.",
+     "El 35 % = 30 % + 5 % = 18 + 3 = 21.",
+     "Comprueba con un multiplicador: 0.35 × 60 = 21."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 21",
+    "fr": "Réponse : 21",
+    "ht": "Repons: 21",
+    "es": "Respuesta: 21"
+   }
+  },
+  {
+   "q": {
+    "en": "18 is what percent of 24?",
+    "fr": "18 représente quel pourcentage de 24 ?",
+    "ht": "18 se ki pousantaj 24?",
+    "es": "¿Qué porcentaje de 24 es 18?"
+   },
+   "steps": {
+    "en": [
+     "Part = 18, whole = 24.",
+     "18 ÷ 24 = 0.75 (or simplify: 18/24 = 3/4).",
+     "0.75 × 100 = 75%.",
+     "Not 24 ÷ 18: the part goes on top. 18 is less than 24, so the answer must be less than 100%."
+    ],
+    "fr": [
+     "Partie = 18, tout = 24.",
+     "18 ÷ 24 = 0,75 (ou simplifie : 18/24 = 3/4).",
+     "0,75 × 100 = 75 %.",
+     "Pas 24 ÷ 18 : la partie va en haut. 18 est plus petit que 24, donc la réponse doit être inférieure à 100 %."
+    ],
+    "ht": [
+     "Pati = 18, tout = 24.",
+     "18 ÷ 24 = 0.75 (oswa senplifye: 18/24 = 3/4).",
+     "0.75 × 100 = 75%.",
+     "Se pa 24 ÷ 18: pati a ale anlè. 18 pi piti pase 24, kidonk repons lan dwe pi piti pase 100%."
+    ],
+    "es": [
+     "Parte = 18, todo = 24.",
+     "18 ÷ 24 = 0.75 (o simplifica: 18/24 = 3/4).",
+     "0.75 × 100 = 75 %.",
+     "No 24 ÷ 18: la parte va arriba. 18 es menor que 24, así que el resultado debe ser menor que 100 %."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 75%",
+    "fr": "Réponse : 75 %",
+    "ht": "Repons: 75%",
+    "es": "Respuesta: 75 %"
+   }
+  },
+  {
+   "q": {
+    "en": "A shirt is on sale. The $9 discount is 30% of the original price. What was the original price?",
+    "fr": "Une chemise est en solde. La remise de 9 $ représente 30 % du prix de départ. Quel était le prix de départ ?",
+    "ht": "Yon chemiz an rabè. Rabè 9 dola a se 30% pri orijinal la. Ki pri orijinal la te ye?",
+    "es": "Una camisa está en oferta. El descuento de $9 es el 30 % del precio original. ¿Cuál era el precio original?"
+   },
+   "steps": {
+    "en": [
+     "30% of the price is $9.",
+     "10% = 9 ÷ 3 = $3.",
+     "100% = 10 × 3 = $30.",
+     "Check: 30% of 30 = 0.3 × 30 = 9. The sale price is 30 − 9 = $21."
+    ],
+    "fr": [
+     "30 % du prix font 9 $.",
+     "10 % = 9 ÷ 3 = 3 $.",
+     "100 % = 10 × 3 = 30 $.",
+     "Vérifie : 30 % de 30 = 0,3 × 30 = 9. Le prix soldé est 30 − 9 = 21 $."
+    ],
+    "ht": [
+     "30% pri a se 9 dola.",
+     "10% = 9 ÷ 3 = 3 dola.",
+     "100% = 10 × 3 = 30 dola.",
+     "Verifye: 30% nan 30 = 0.3 × 30 = 9. Pri rabè a se 30 − 9 = 21 dola."
+    ],
+    "es": [
+     "El 30 % del precio es $9.",
+     "El 10 % = 9 ÷ 3 = $3.",
+     "El 100 % = 10 × 3 = $30.",
+     "Comprueba: el 30 % de 30 = 0.3 × 30 = 9. El precio rebajado es 30 − 9 = $21."
+    ]
+   },
+   "answer": {
+    "en": "Answer: $30",
+    "fr": "Réponse : 30 $",
+    "ht": "Repons: 30 dola",
+    "es": "Respuesta: $30"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Percent means per hundred",
+    "fr": "Pour cent veut dire sur cent",
+    "ht": "Pousan vle di sou san",
+    "es": "Por ciento significa por cada cien"
+   },
+   "world": {
+    "en": "A phone shows its battery as a percent: 100% is a full charge and 45% means 45 hundredths of a full charge are left. At 50% the battery is half full.",
+    "fr": "Un téléphone affiche sa batterie en pourcentage : 100 %, c'est une charge complète, et 45 % veut dire qu'il reste 45 centièmes d'une charge complète. À 50 %, la batterie est à moitié pleine.",
+    "ht": "Yon telefòn montre batri li an pousantaj: 100% se yon chaj konplè epi 45% vle di 45 santyèm yon chaj konplè ki rete. A 50% batri a mwatye plen.",
+    "es": "Un teléfono muestra la batería en porcentaje: el 100 % es una carga completa y el 45 % significa que quedan 45 centésimas de una carga completa. Al 50 % la batería está a la mitad."
+   }
+  },
+  {
+   "focus": {
+    "en": "Percents, fractions and decimals",
+    "fr": "Pourcentages, fractions et décimaux",
+    "ht": "Pousantaj, fraksyon ak desimal",
+    "es": "Porcentajes, fracciones y decimales"
+   },
+   "world": {
+    "en": "In this Academy a skill counts as mastered at 90% or more on three different days. A daily check of 5 questions with 4 right is 4/5 = 0.8 = 80%, which is not yet enough; 5 out of 5 is 100%.",
+    "fr": "Dans cette Académie, une compétence est maîtrisée à 90 % ou plus sur trois jours différents. Un contrôle du jour de 5 questions avec 4 bonnes réponses, c'est 4/5 = 0,8 = 80 %, ce qui ne suffit pas encore ; 5 sur 5, c'est 100 %.",
+    "ht": "Nan Akademi sa a, yon konpetans metrize lè w fè 90% oswa plis sou twa jou diferan. Yon tès jounen 5 kesyon ak 4 bon repons se 4/5 = 0.8 = 80%, sa poko ase; 5 sou 5 se 100%.",
+    "es": "En esta Academia una habilidad se considera dominada con un 90 % o más en tres días distintos. Una prueba diaria de 5 preguntas con 4 correctas es 4/5 = 0.8 = 80 %, que todavía no basta; 5 de 5 es el 100 %."
+   }
+  },
+  {
+   "focus": {
+    "en": "Finding a percent of a quantity",
+    "fr": "Calculer un pourcentage d'une quantité",
+    "ht": "Jwenn yon pousantaj yon kantite",
+    "es": "Hallar el porcentaje de una cantidad"
+   },
+   "world": {
+    "en": "In the United States many people leave a tip of about 15% to 20% at a restaurant. A quick way: find 10% of the bill by moving the decimal point one place left, then double it for 20%.",
+    "fr": "Aux États-Unis, beaucoup de gens laissent un pourboire d'environ 15 % à 20 % au restaurant. Un truc rapide : trouve 10 % de l'addition en déplaçant la virgule d'un rang vers la gauche, puis double pour avoir 20 %.",
+    "ht": "Ozetazini, anpil moun kite yon poubwa anviwon 15% a 20% nan restoran. Yon fason rapid: jwenn 10% fakti a lè w deplase vigil la yon plas sou bò goch, apre sa double l pou 20%.",
+    "es": "En Estados Unidos mucha gente deja una propina de alrededor del 15 % al 20 % en un restaurante. Un truco rápido: halla el 10 % de la cuenta moviendo el punto decimal un lugar a la izquierda y luego duplícalo para el 20 %."
+   }
+  },
+  {
+   "focus": {
+    "en": "Finding what percent one number is of another",
+    "fr": "Trouver quel pourcentage un nombre représente d'un autre",
+    "ht": "Jwenn ki pousantaj yon nonb ye pa rapò ak yon lòt",
+    "es": "Hallar qué porcentaje es un número de otro"
+   },
+   "world": {
+    "en": "Sports statistics are percents: a basketball player who makes 12 of 16 free throws has a free-throw percentage of 12 ÷ 16 = 75%. Comparing percents is fairer than comparing totals when players took different numbers of shots.",
+    "fr": "Les statistiques sportives sont des pourcentages : une joueuse de basket qui réussit 12 lancers francs sur 16 a un pourcentage de réussite de 12 ÷ 16 = 75 %. Comparer des pourcentages est plus juste que comparer des totaux quand les joueuses n'ont pas tiré le même nombre de fois.",
+    "ht": "Estatistik espò se pousantaj: yon jwè baskèt ki reyisi 12 lanse fran sou 16 gen yon pousantaj 12 ÷ 16 = 75%. Konpare pousantaj pi jis pase konpare total lè jwè yo pa t tire menm kantite fwa.",
+    "es": "Las estadísticas deportivas son porcentajes: una jugadora de baloncesto que anota 12 de 16 tiros libres tiene un porcentaje de 12 ÷ 16 = 75 %. Comparar porcentajes es más justo que comparar totales cuando las jugadoras tiraron distinto número de veces."
+   }
+  },
+  {
+   "focus": {
+    "en": "Finding the whole from a part and a percent",
+    "fr": "Retrouver le tout à partir d'une partie et d'un pourcentage",
+    "ht": "Jwenn tout la apati yon pati ak yon pousantaj",
+    "es": "Hallar el todo a partir de una parte y un porcentaje"
+   },
+   "world": {
+    "en": "A receipt may say \"You saved $12 (20%)\". Working back — 20% is $12, so 10% is $6 and 100% is $60 — tells you the price before the discount, and you paid $48.",
+    "fr": "Un ticket de caisse peut indiquer « Vous avez économisé 12 $ (20 %) ». En revenant en arrière — 20 % font 12 $, donc 10 % font 6 $ et 100 % font 60 $ — on retrouve le prix avant la remise, et on a payé 48 $.",
+    "ht": "Yon resi ka di « Ou ekonomize 12 dola (20%) ». Lè w retounen dèyè — 20% se 12 dola, kidonk 10% se 6 dola epi 100% se 60 dola — ou jwenn pri a anvan rabè a, epi ou te peye 48 dola.",
+    "es": "Un recibo puede decir «Ahorró $12 (20 %)». Trabajando hacia atrás —el 20 % es $12, así que el 10 % es $6 y el 100 % es $60— sabes el precio antes del descuento, y pagaste $48."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A price of $80 goes up by 25%, and then the new price goes down by 25%. Is the final price $80 again? Find it, and explain in words why the two changes do not cancel out.",
+   "fr": "Un prix de 80 $ augmente de 25 %, puis le nouveau prix baisse de 25 %. Le prix final est-il de nouveau 80 $ ? Calcule-le et explique avec des mots pourquoi les deux changements ne s'annulent pas.",
+   "ht": "Yon pri 80 dola monte 25%, apre sa nouvo pri a desann 25%. Èske pri final la retounen 80 dola? Kalkile l epi eksplike ak mo poukisa de chanjman yo pa anile youn lòt.",
+   "es": "Un precio de $80 sube un 25 % y luego el nuevo precio baja un 25 %. ¿El precio final vuelve a ser $80? Hállalo y explica con palabras por qué los dos cambios no se anulan."
+  },
+  {
+   "en": "A class has 30 students, and 60% of them are girls. 12 of the girls and 6 of the boys wear glasses. What percent of the whole class wears glasses? What percent of the boys? Type each step.",
+   "fr": "Une classe compte 30 élèves, dont 60 % sont des filles. 12 filles et 6 garçons portent des lunettes. Quel pourcentage de toute la classe porte des lunettes ? Quel pourcentage des garçons ? Tape chaque étape.",
+   "ht": "Yon klas gen 30 elèv, epi 60% ladan yo se tifi. 12 tifi ak 6 tigason mete linèt. Ki pousantaj tout klas la ki mete linèt? Ki pousantaj tigason yo? Tape chak etap.",
+   "es": "Una clase tiene 30 estudiantes y el 60 % son niñas. 12 de las niñas y 6 de los niños usan lentes. ¿Qué porcentaje de toda la clase usa lentes? ¿Qué porcentaje de los niños? Escribe cada paso."
+  },
+  {
+   "en": "Without a calculator, find 10%, 5%, 1%, 50% and 25% of 240. Then use only those results to find 35%, 15% and 76% of 240. Type every step, and check one answer with a decimal multiplier.",
+   "fr": "Sans calculatrice, trouve 10 %, 5 %, 1 %, 50 % et 25 % de 240. Puis utilise seulement ces résultats pour trouver 35 %, 15 % et 76 % de 240. Tape chaque étape et vérifie une réponse avec un multiplicateur décimal.",
+   "ht": "San kalkilatris, jwenn 10%, 5%, 1%, 50% ak 25% nan 240. Apre sa sèvi sèlman ak rezilta sa yo pou jwenn 35%, 15% ak 76% nan 240. Tape chak etap epi verifye yon repons ak yon miltiplikatè desimal.",
+   "es": "Sin calculadora, halla el 10 %, el 5 %, el 1 %, el 50 % y el 25 % de 240. Luego usa solo esos resultados para hallar el 35 %, el 15 % y el 76 % de 240. Escribe cada paso y comprueba una respuesta con un multiplicador decimal."
+  }
+ ],
+ "task": {
+  "en": "Be a percent detective for one week. With a parent, find 5 real percents at home (a food label, a receipt with a discount, a sports result, a test score). In the built-in sheet (🛠), type each one on a row: what it is in column A, the percent in column B and the whole amount in column C (for example the bill or the number of questions). Below them, add a formula that finds the part for one row (for example =B2*C2/100). Then type three sentences: which percent was the biggest part, one percent you changed into a fraction, and one whole you found from a part. No outside websites.",
+  "fr": "Sois détective des pourcentages pendant une semaine. Avec un parent, trouve 5 vrais pourcentages à la maison (une étiquette d'aliment, un ticket de caisse avec une remise, un résultat sportif, une note). Dans le tableur intégré (🛠), tape chacun sur une ligne : ce que c'est dans la colonne A, le pourcentage dans la colonne B et la quantité totale dans la colonne C (par exemple l'addition ou le nombre de questions). En dessous, ajoute une formule qui calcule la partie pour une ligne (par exemple =B2*C2/100). Puis tape trois phrases : quel pourcentage représentait la plus grande partie, un pourcentage que tu as changé en fraction, et un tout que tu as retrouvé à partir d'une partie. Pas de sites extérieurs.",
+  "ht": "Fè detektif pousantaj pandan yon semèn. Avèk yon paran, jwenn 5 vrè pousantaj lakay ou (yon etikèt manje, yon resi ak yon rabè, yon rezilta espò, yon nòt). Nan fèy kalkil ki entegre a (🛠), tape chak sou yon ranje: sa li ye nan kolòn A, pousantaj la nan kolòn B ak kantite total la nan kolòn C (pa egzanp fakti a oswa kantite kesyon yo). Anba yo, ajoute yon fòmil ki jwenn pati a pou yon ranje (pa egzanp =B2*C2/100). Apre sa tape twa fraz: ki pousantaj ki te pi gwo pati a, yon pousantaj ou chanje an fraksyon, ak yon tout ou jwenn apati yon pati. Pa gen sit deyò.",
+  "es": "Sé detective de porcentajes durante una semana. Con un padre o una madre, encuentra 5 porcentajes reales en casa (una etiqueta de alimentos, un recibo con descuento, un resultado deportivo, una calificación). En la hoja de cálculo integrada (🛠), escribe cada uno en una fila: qué es en la columna A, el porcentaje en la columna B y la cantidad total en la columna C (por ejemplo la cuenta o el número de preguntas). Debajo, añade una fórmula que halle la parte para una fila (por ejemplo =B2*C2/100). Luego escribe tres oraciones: qué porcentaje era la parte más grande, un porcentaje que cambiaste a fracción y un todo que hallaste a partir de una parte. Sin sitios web externos."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "What is 25% of 80?",
+    "fr": "Combien font 25 % de 80 ?",
+    "ht": "Konbyen 25% nan 80 fè?",
+    "es": "¿Cuánto es el 25 % de 80?"
+   },
+   "a": "20",
+   "calc": "0.25*80",
+   "why": {
+    "en": "25% is a quarter: 80 ÷ 4 = 20 (or 0.25 × 80). Not 3.2 — that divides 80 by 25.",
+    "fr": "25 %, c'est un quart : 80 ÷ 4 = 20 (ou 0,25 × 80). Pas 3,2 — c'est diviser 80 par 25.",
+    "ht": "25% se yon ka: 80 ÷ 4 = 20 (oswa 0.25 × 80). Se pa 3.2 — sa se divize 80 pa 25.",
+    "es": "El 25 % es un cuarto: 80 ÷ 4 = 20 (o 0.25 × 80). No 3.2: eso divide 80 entre 25."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 3/5 as a percent.",
+    "fr": "Écris 3/5 en pourcentage.",
+    "ht": "Ekri 3/5 an pousantaj.",
+    "es": "Escribe 3/5 como porcentaje."
+   },
+   "a": "60",
+   "calc": "3/5*100",
+   "why": {
+    "en": "3/5 = 6/10 = 60/100 = 60%. Not 35%: the two digits are not written side by side.",
+    "fr": "3/5 = 6/10 = 60/100 = 60 %. Pas 35 % : on n'écrit pas les deux chiffres côte à côte.",
+    "ht": "3/5 = 6/10 = 60/100 = 60%. Se pa 35%: ou pa ekri de chif yo youn bò lòt.",
+    "es": "3/5 = 6/10 = 60/100 = 60 %. No 35 %: no se escriben las dos cifras una al lado de la otra."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "12 is what percent of 48?",
+    "fr": "12 représente quel pourcentage de 48 ?",
+    "ht": "12 se ki pousantaj 48?",
+    "es": "¿Qué porcentaje de 48 es 12?"
+   },
+   "a": "25",
+   "calc": "12/48*100",
+   "why": {
+    "en": "Part ÷ whole = 12 ÷ 48 = 0.25 = 25%. Not 400% — that divides the wrong way round (48 ÷ 12).",
+    "fr": "Partie ÷ tout = 12 ÷ 48 = 0,25 = 25 %. Pas 400 % — c'est diviser dans le mauvais sens (48 ÷ 12).",
+    "ht": "Pati ÷ tout = 12 ÷ 48 = 0.25 = 25%. Se pa 400% — sa se divize nan move sans (48 ÷ 12).",
+    "es": "Parte ÷ todo = 12 ÷ 48 = 0.25 = 25 %. No 400 %: eso divide al revés (48 ÷ 12)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does 37% mean?",
+    "fr": "Que veut dire 37 % ?",
+    "ht": "Kisa 37% vle di?",
+    "es": "¿Qué significa 37 %?"
+   },
+   "o": {
+    "en": [
+     "37 out of every 100",
+     "37 out of every 10",
+     "3.7 out of every 100",
+     "37 out of every 1,000"
+    ],
+    "fr": [
+     "37 sur 100",
+     "37 sur 10",
+     "3,7 sur 100",
+     "37 sur 1 000"
+    ],
+    "ht": [
+     "37 sou chak 100",
+     "37 sou chak 10",
+     "3.7 sou chak 100",
+     "37 sou chak 1,000"
+    ],
+    "es": [
+     "37 de cada 100",
+     "37 de cada 10",
+     "3.7 de cada 100",
+     "37 de cada 1,000"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Percent means per hundred: 37% = 37/100 = 0.37.",
+    "fr": "Pour cent veut dire sur cent : 37 % = 37/100 = 0,37.",
+    "ht": "Pousan vle di sou san: 37% = 37/100 = 0.37.",
+    "es": "Por ciento significa por cada cien: 37 % = 37/100 = 0.37."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 0.4 as a percent.",
+    "fr": "Écris 0,4 en pourcentage.",
+    "ht": "Ekri 0.4 an pousantaj.",
+    "es": "Escribe 0.4 como porcentaje."
+   },
+   "a": "40",
+   "calc": "0.4*100",
+   "why": {
+    "en": "Multiply by 100: 0.4 × 100 = 40%. (0.4 = 4 tenths = 40 hundredths.) Not 4%.",
+    "fr": "Multiplie par 100 : 0,4 × 100 = 40 %. (0,4 = 4 dixièmes = 40 centièmes.) Pas 4 %.",
+    "ht": "Miltipliye pa 100: 0.4 × 100 = 40%. (0.4 = 4 dizyèm = 40 santyèm.) Se pa 4%.",
+    "es": "Multiplica por 100: 0.4 × 100 = 40 %. (0.4 = 4 décimos = 40 centésimos.) No 4 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 7% as a decimal.",
+    "fr": "Écris 7 % sous forme de nombre décimal.",
+    "ht": "Ekri 7% an desimal.",
+    "es": "Escribe 7 % como decimal."
+   },
+   "a": "0.07",
+   "calc": "7/100",
+   "why": {
+    "en": "Divide by 100: 7% = 7/100 = 0.07. Not 0.7 — that would be 70%.",
+    "fr": "Divise par 100 : 7 % = 7/100 = 0,07. Pas 0,7 — ce serait 70 %.",
+    "ht": "Divize pa 100: 7% = 7/100 = 0.07. Se pa 0.7 — sa ta 70%.",
+    "es": "Divide entre 100: 7 % = 7/100 = 0.07. No 0.7: eso sería 70 %."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is equal to 3/4?",
+    "fr": "Lequel est égal à 3/4 ?",
+    "ht": "Kilès ki egal ak 3/4?",
+    "es": "¿Cuál es igual a 3/4?"
+   },
+   "o": {
+    "en": [
+     "75%",
+     "34%",
+     "0.34",
+     "3.4%"
+    ],
+    "fr": [
+     "75 %",
+     "34 %",
+     "0,34",
+     "3,4 %"
+    ],
+    "ht": [
+     "75%",
+     "34%",
+     "0.34",
+     "3.4%"
+    ],
+    "es": [
+     "75 %",
+     "34 %",
+     "0.34",
+     "3.4 %"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "3 ÷ 4 = 0.75 = 75/100 = 75%. 34% only puts the digits 3 and 4 side by side.",
+    "fr": "3 ÷ 4 = 0,75 = 75/100 = 75 %. 34 % met seulement les chiffres 3 et 4 côte à côte.",
+    "ht": "3 ÷ 4 = 0.75 = 75/100 = 75%. 34% jis mete chif 3 ak 4 youn bò lòt.",
+    "es": "3 ÷ 4 = 0.75 = 75/100 = 75 %. 34 % solo pone las cifras 3 y 4 una al lado de la otra."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is 10% of 350?",
+    "fr": "Combien font 10 % de 350 ?",
+    "ht": "Konbyen 10% nan 350 fè?",
+    "es": "¿Cuánto es el 10 % de 350?"
+   },
+   "a": "35",
+   "calc": "350/10",
+   "why": {
+    "en": "10% is a tenth: 350 ÷ 10 = 35.",
+    "fr": "10 %, c'est un dixième : 350 ÷ 10 = 35.",
+    "ht": "10% se yon dizyèm: 350 ÷ 10 = 35.",
+    "es": "El 10 % es un décimo: 350 ÷ 10 = 35."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is 15% of 60?",
+    "fr": "Combien font 15 % de 60 ?",
+    "ht": "Konbyen 15% nan 60 fè?",
+    "es": "¿Cuánto es el 15 % de 60?"
+   },
+   "a": "9",
+   "calc": "0.15*60",
+   "why": {
+    "en": "10% of 60 = 6 and 5% = 3, so 15% = 6 + 3 = 9 (or 0.15 × 60 = 9).",
+    "fr": "10 % de 60 = 6 et 5 % = 3, donc 15 % = 6 + 3 = 9 (ou 0,15 × 60 = 9).",
+    "ht": "10% nan 60 = 6 epi 5% = 3, kidonk 15% = 6 + 3 = 9 (oswa 0.15 × 60 = 9).",
+    "es": "El 10 % de 60 = 6 y el 5 % = 3, así que el 15 % = 6 + 3 = 9 (o 0.15 × 60 = 9)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is 150% of 40?",
+    "fr": "Combien font 150 % de 40 ?",
+    "ht": "Konbyen 150% nan 40 fè?",
+    "es": "¿Cuánto es el 150 % de 40?"
+   },
+   "a": "60",
+   "calc": "1.5*40",
+   "why": {
+    "en": "150% = 1.5, so 1.5 × 40 = 60: all of 40 (100%) plus half of 40 (50%). A percent over 100 gives more than the whole.",
+    "fr": "150 % = 1,5, donc 1,5 × 40 = 60 : tout 40 (100 %) plus la moitié de 40 (50 %). Un pourcentage de plus de 100 donne plus que le tout.",
+    "ht": "150% = 1.5, kidonk 1.5 × 40 = 60: tout 40 (100%) plis mwatye 40 (50%). Yon pousantaj ki depase 100 bay plis pase tout la.",
+    "es": "150 % = 1.5, así que 1.5 × 40 = 60: todo el 40 (100 %) más la mitad de 40 (50 %). Un porcentaje mayor que 100 da más que el todo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A restaurant bill is $40. You leave a 20% tip. How much is the tip, in dollars?",
+    "fr": "L'addition au restaurant est de 40 $. Tu laisses un pourboire de 20 %. Combien fait le pourboire, en dollars ?",
+    "ht": "Fakti restoran an se 40 dola. Ou kite yon poubwa 20%. Konbyen poubwa a ye, an dola?",
+    "es": "La cuenta del restaurante es de $40. Dejas una propina del 20 %. ¿Cuánto es la propina, en dólares?"
+   },
+   "a": "8",
+   "calc": "0.2*40",
+   "why": {
+    "en": "10% of 40 = 4, so 20% = 8. (0.2 × 40 = 8.)",
+    "fr": "10 % de 40 = 4, donc 20 % = 8. (0,2 × 40 = 8.)",
+    "ht": "10% nan 40 = 4, kidonk 20% = 8. (0.2 × 40 = 8.)",
+    "es": "El 10 % de 40 = 4, así que el 20 % = 8. (0.2 × 40 = 8.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A $50 jacket is 30% off. What is the sale price, in dollars?",
+    "fr": "Une veste à 50 $ bénéficie d'une remise de 30 %. Quel est le prix soldé, en dollars ?",
+    "ht": "Yon jakèt 50 dola gen 30% rabè. Konbyen ou peye apre rabè a, an dola?",
+    "es": "Una chaqueta de $50 tiene un 30 % de descuento. ¿Cuál es el precio rebajado, en dólares?"
+   },
+   "a": "35",
+   "calc": "50-0.3*50",
+   "why": {
+    "en": "The discount is 30% of 50 = 15, so you pay 50 − 15 = $35 (70% of 50). $15 is the saving, not the price.",
+    "fr": "La remise est de 30 % de 50 = 15, donc tu paies 50 − 15 = 35 $ (70 % de 50). 15 $, c'est l'économie, pas le prix.",
+    "ht": "Rabè a se 30% nan 50 = 15, kidonk ou peye 50 − 15 = 35 dola (70% nan 50). 15 dola se sa ou ekonomize, se pa pri a.",
+    "es": "El descuento es el 30 % de 50 = 15, así que pagas 50 − 15 = $35 (el 70 % de 50). $15 es el ahorro, no el precio."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A basketball player makes 12 of her 16 free throws. What percent of her free throws did she make?",
+    "fr": "Une joueuse de basket réussit 12 de ses 16 lancers francs. Quel pourcentage de ses lancers francs a-t-elle réussi ?",
+    "ht": "Yon jwè baskèt reyisi 12 nan 16 lanse fran li yo. Ki pousantaj lanse fran li reyisi?",
+    "es": "Una jugadora de baloncesto anota 12 de sus 16 tiros libres. ¿Qué porcentaje de sus tiros libres anotó?"
+   },
+   "a": "75",
+   "calc": "12/16*100",
+   "why": {
+    "en": "12 ÷ 16 = 0.75 = 75%. (12/16 = 3/4.)",
+    "fr": "12 ÷ 16 = 0,75 = 75 %. (12/16 = 3/4.)",
+    "ht": "12 ÷ 16 = 0.75 = 75%. (12/16 = 3/4.)",
+    "es": "12 ÷ 16 = 0.75 = 75 %. (12/16 = 3/4.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "On a test, Mia gets 18 out of 20 questions right. What is her score as a percent?",
+    "fr": "À un contrôle, Mia a 18 bonnes réponses sur 20 questions. Quelle est sa note en pourcentage ?",
+    "ht": "Nan yon egzamen, Mia jwenn 18 bon repons sou 20 kesyon. Ki nòt li an pousantaj?",
+    "es": "En un examen, Mia contesta bien 18 de 20 preguntas. ¿Cuál es su calificación en porcentaje?"
+   },
+   "a": "90",
+   "calc": "18/20*100",
+   "why": {
+    "en": "18 ÷ 20 = 0.9 = 90%. (Each question is worth 100 ÷ 20 = 5%, and 18 × 5 = 90.)",
+    "fr": "18 ÷ 20 = 0,9 = 90 %. (Chaque question vaut 100 ÷ 20 = 5 %, et 18 × 5 = 90.)",
+    "ht": "18 ÷ 20 = 0.9 = 90%. (Chak kesyon vo 100 ÷ 20 = 5%, epi 18 × 5 = 90.)",
+    "es": "18 ÷ 20 = 0.9 = 90 %. (Cada pregunta vale 100 ÷ 20 = 5 %, y 18 × 5 = 90.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a school of 600 students, 45% walk to school. How many students walk?",
+    "fr": "Dans une école de 600 élèves, 45 % viennent à pied. Combien d'élèves viennent à pied ?",
+    "ht": "Nan yon lekòl 600 elèv, 45% vin apye. Konbyen elèv ki vin apye?",
+    "es": "En una escuela de 600 estudiantes, el 45 % va caminando. ¿Cuántos estudiantes van caminando?"
+   },
+   "a": "270",
+   "calc": "0.45*600",
+   "why": {
+    "en": "1% of 600 = 6, so 45% = 45 × 6 = 270 (or 0.45 × 600).",
+    "fr": "1 % de 600 = 6, donc 45 % = 45 × 6 = 270 (ou 0,45 × 600).",
+    "ht": "1% nan 600 = 6, kidonk 45% = 45 × 6 = 270 (oswa 0.45 × 600).",
+    "es": "El 1 % de 600 = 6, así que el 45 % = 45 × 6 = 270 (o 0.45 × 600)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "30% of a number is 12. What is the number?",
+    "fr": "30 % d'un nombre font 12. Quel est ce nombre ?",
+    "ht": "30% yon nonb se 12. Ki nonb li ye?",
+    "es": "El 30 % de un número es 12. ¿Cuál es el número?"
+   },
+   "a": "40",
+   "calc": "12/0.3",
+   "why": {
+    "en": "30% → 12, so 10% → 4 and 100% → 40. Check: 30% of 40 = 12. Not 3.6 — that is 30% of 12.",
+    "fr": "30 % → 12, donc 10 % → 4 et 100 % → 40. Vérifie : 30 % de 40 = 12. Pas 3,6 — c'est 30 % de 12.",
+    "ht": "30% → 12, kidonk 10% → 4 epi 100% → 40. Verifye: 30% nan 40 = 12. Se pa 3.6 — sa se 30% nan 12.",
+    "es": "30 % → 12, así que 10 % → 4 y 100 % → 40. Comprueba: el 30 % de 40 = 12. No 3.6: eso es el 30 % de 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A receipt says: \"You saved $12. That is 20% off.\" What was the price before the discount, in dollars?",
+    "fr": "Un ticket de caisse indique : « Vous avez économisé 12 $. C'est 20 % de remise. » Quel était le prix avant la remise, en dollars ?",
+    "ht": "Yon resi di: « Ou ekonomize 12 dola. Sa se 20% rabè. » Ki pri a te ye anvan rabè a, an dola?",
+    "es": "Un recibo dice: «Ahorró $12. Es un 20 % de descuento». ¿Cuál era el precio antes del descuento, en dólares?"
+   },
+   "a": "60",
+   "calc": "12/0.2",
+   "why": {
+    "en": "20% → $12, so 10% → $6 and 100% → $60. You paid 60 − 12 = $48.",
+    "fr": "20 % → 12 $, donc 10 % → 6 $ et 100 % → 60 $. On a payé 60 − 12 = 48 $.",
+    "ht": "20% → 12 dola, kidonk 10% → 6 dola epi 100% → 60 dola. Ou te peye 60 − 12 = 48 dola.",
+    "es": "20 % → $12, así que 10 % → $6 y 100 % → $60. Pagaste 60 − 12 = $48."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student says 12 is 400% of 48, because 48 ÷ 12 = 4. What is the mistake?",
+    "fr": "Un élève dit que 12 représente 400 % de 48, parce que 48 ÷ 12 = 4. Quelle est l'erreur ?",
+    "ht": "Yon elèv di 12 se 400% 48, paske 48 ÷ 12 = 4. Ki erè a?",
+    "es": "Un estudiante dice que 12 es el 400 % de 48, porque 48 ÷ 12 = 4. ¿Cuál es el error?"
+   },
+   "o": {
+    "en": [
+     "Divided the wrong way round: part ÷ whole = 12 ÷ 48 = 0.25 = 25%",
+     "There is no mistake",
+     "Should have multiplied 12 × 48",
+     "Should have added 12 + 48"
+    ],
+    "fr": [
+     "Il a divisé dans le mauvais sens : partie ÷ tout = 12 ÷ 48 = 0,25 = 25 %",
+     "Il n'y a pas d'erreur",
+     "Il fallait multiplier 12 × 48",
+     "Il fallait additionner 12 + 48"
+    ],
+    "ht": [
+     "Li divize nan move sans: pati ÷ tout = 12 ÷ 48 = 0.25 = 25%",
+     "Pa gen erè",
+     "Li te dwe miltipliye 12 × 48",
+     "Li te dwe adisyone 12 + 48"
+    ],
+    "es": [
+     "Dividió al revés: parte ÷ todo = 12 ÷ 48 = 0.25 = 25 %",
+     "No hay error",
+     "Debió multiplicar 12 × 48",
+     "Debió sumar 12 + 48"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "12 is smaller than 48, so it must be less than 100% of 48. The part goes on top: 12 ÷ 48 = 25%.",
+    "fr": "12 est plus petit que 48, donc il représente moins de 100 % de 48. La partie va en haut : 12 ÷ 48 = 25 %.",
+    "ht": "12 pi piti pase 48, kidonk li dwe mwens pase 100% 48. Pati a ale anlè: 12 ÷ 48 = 25%.",
+    "es": "12 es menor que 48, así que debe ser menos del 100 % de 48. La parte va arriba: 12 ÷ 48 = 25 %."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is greater: 40% of 50, or 50% of 40?",
+    "fr": "Lequel est le plus grand : 40 % de 50 ou 50 % de 40 ?",
+    "ht": "Kilès ki pi gwo: 40% nan 50, oswa 50% nan 40?",
+    "es": "¿Qué es mayor: el 40 % de 50 o el 50 % de 40?"
+   },
+   "o": {
+    "en": [
+     "They are equal (both are 20)",
+     "40% of 50",
+     "50% of 40"
+    ],
+    "fr": [
+     "Ils sont égaux (les deux font 20)",
+     "40 % de 50",
+     "50 % de 40"
+    ],
+    "ht": [
+     "Yo egal (tou de fè 20)",
+     "40% nan 50",
+     "50% nan 40"
+    ],
+    "es": [
+     "Son iguales (los dos son 20)",
+     "El 40 % de 50",
+     "El 50 % de 40"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "0.4 × 50 = 20 and 0.5 × 40 = 20. Swapping the percent and the amount gives the same result, because both are 40 × 50 ÷ 100.",
+    "fr": "0,4 × 50 = 20 et 0,5 × 40 = 20. Échanger le pourcentage et la quantité donne le même résultat, car les deux font 40 × 50 ÷ 100.",
+    "ht": "0.4 × 50 = 20 epi 0.5 × 40 = 20. Chanje plas pousantaj la ak kantite a bay menm rezilta a, paske tou de se 40 × 50 ÷ 100.",
+    "es": "0.4 × 50 = 20 y 0.5 × 40 = 20. Intercambiar el porcentaje y la cantidad da el mismo resultado, porque los dos son 40 × 50 ÷ 100."
+   }
+  }
+ ]
+}
