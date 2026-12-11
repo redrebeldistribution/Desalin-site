@@ -1,4 +1,4 @@
-# K–12 history, geography, civics and economics, with world, US/Georgia and Haitian history woven through.
+# K–12 history, geography, civics and economics on combined international standards, with world, regional (Americas/Caribbean, incl. the US) and Haitian history woven through.
 # Strands: H history, G geography, C civics, E economics, HS historical thinking. Grades 7–8 keep the Academy's ids.
 from common import S
 
@@ -22,7 +22,7 @@ S('W2.3', 2, 'HS', ['WK.4'], 'Timelines and change over time', 'Frises chronolog
 S('W2.4', 2, 'E', ['W1.4'], 'Producers, consumers and trade', 'Producteurs, consommateurs et échanges', 'Pwodiktè, konsomatè ak komès'),
 S('W2.5', 2, 'H', ['W1.5'], 'People who made a difference, in Haiti and the world', 'Des personnes qui ont changé les choses, en Haïti et dans le monde', 'Moun ki te fè yon diferans, an Ayiti ak nan mond lan'),
 # ---------- 3 ----------
-S('W3.1', 3, 'H', ['W2.3', 'W2.1'], 'Local history: Georgia and the regions of Haiti', 'Histoire locale : la Géorgie et les départements d’Haïti', 'Istwa lokal: Jòji ak depatman Ayiti yo'),
+S('W3.1', 3, 'H', ['W2.3', 'W2.1'], 'Local history: your own community and the regions of Haiti', 'Histoire locale : ta communauté et les départements d’Haïti', 'Istwa lokal: kominote pa w ak depatman Ayiti yo'),
 S('W3.2', 3, 'G', ['W2.2'], 'Landforms, climate and natural resources', 'Reliefs, climats et ressources naturelles', 'Fòm tè, klima ak resous natirèl'),
 S('W3.3', 3, 'C', ['W1.3'], 'Local, state and national government', 'Gouvernement local, de l’État et national', 'Gouvènman lokal, eta ak nasyonal'),
 S('W3.4', 3, 'E', ['W2.4'], 'Scarcity, choices and money', 'Rareté, choix et monnaie', 'Rate, chwa ak lajan'),

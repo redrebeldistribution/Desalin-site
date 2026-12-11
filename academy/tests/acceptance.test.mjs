@@ -1820,3 +1820,11 @@ test('28. learning science (owner, Dec 11 2026: "You are using georgia instead o
   assert.equal(SPACING.length, 3);
   assert.equal(focusRounds(20), 1); assert.equal(focusRounds(55), 2); assert.equal(focusRounds(45), 2);
 });
+
+test('29. international standards (owner, Dec 11 2026: "You still go back to Georgia when we were working with international standards"): the school day follows the OECD average instruction time for the level; no Georgia rule or Georgia content remains', async () => {
+  const { OECD_DAY, dayFloor } = await import('../js/engine/adapt.js');
+  assert.equal(OECD_DAY.lowerSecondary, 300, '919 h ÷ 184 days ≈ 5 h'); assert.equal(OECD_DAY.primary, 260, '799 h ÷ 186 days ≈ 4.3 h');
+  assert.equal(dayFloor(8), 300); assert.equal(dayFloor(4), 260);
+  const fs = await import('node:fs');
+  for (const f of ['../js/engine/adapt.js', '../js/app.js', '../content/k12/skills.json']) assert.ok(!/georgia|O\.C\.G\.A/i.test(fs.readFileSync(new URL(f, import.meta.url), 'utf8')), `${f} has no Georgia rule or content`);
+});
