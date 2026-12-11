@@ -1821,7 +1821,15 @@ test('28. learning science (owner, Dec 11 2026: "You are using georgia instead o
   assert.equal(focusRounds(20), 1); assert.equal(focusRounds(55), 2); assert.equal(focusRounds(45), 2);
 });
 
-test('29. advanced parts (owner, Dec 11 2026: "he goes through them really fast"): Jake\'s next lessons carry an advanced part — a harder explanation in four languages, 8+ harder answer-checked items (every typed key with its independent calculation) and a 20–30 minute typed project — shown in the Go deeper card; build-lessons refuses a thinner one', async () => {
+test('29. international standards (owner, Dec 11 2026: "You still go back to Georgia when we were working with international standards"): the school day follows the OECD average instruction time for the level; no Georgia rule or Georgia content remains', async () => {
+  const { OECD_DAY, dayFloor } = await import('../js/engine/adapt.js');
+  assert.equal(OECD_DAY.lowerSecondary, 300, '919 h ÷ 184 days ≈ 5 h'); assert.equal(OECD_DAY.primary, 260, '799 h ÷ 186 days ≈ 4.3 h');
+  assert.equal(dayFloor(8), 300); assert.equal(dayFloor(4), 260);
+  const fs = await import('node:fs');
+  for (const f of ['../js/engine/adapt.js', '../js/app.js', '../content/k12/skills.json']) assert.ok(!/georgia|O\.C\.G\.A/i.test(fs.readFileSync(new URL(f, import.meta.url), 'utf8')), `${f} has no Georgia rule or content`);
+});
+
+test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"): Jake\'s next lessons carry an advanced part — a harder explanation in four languages, 8+ harder answer-checked items (every typed key with its independent calculation) and a 20–30 minute typed project — shown in the Go deeper card; build-lessons refuses a thinner one', async () => {
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)

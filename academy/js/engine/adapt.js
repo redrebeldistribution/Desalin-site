@@ -7,9 +7,15 @@ export const RULES = {
   LIGHT: 'low mood several days in a row → lighter day + flag for the parent',
 };
 // Minimum standards: the plan adapts HOW he learns (format, level, hooks, order) to what works for him,
-// but never goes below these. 4.5 hours a day is Georgia's home-study requirement (O.C.G.A. 20-2-690(c)(5)).
+// but never goes below these. The Academy follows combined international standards (owner, Dec 3 and Dec 11 2026),
+// so the length of the day follows the international benchmark: the OECD average of compulsory instruction time —
+// about 919 hours a year in lower secondary (grades 7–9) and 799 in primary, over about 184–186 school days
+// (OECD, Education at a Glance 2019 and 2025) — about 5 hours a day in lower secondary and 4.3 in primary.
+// The parent's own setting (hours per day) can only make the day longer.
+export const OECD_DAY = { primary: Math.round(799 / 186 * 60 / 5) * 5, lowerSecondary: Math.round(919 / 184 * 60 / 5) * 5, upperSecondary: Math.round(919 / 183 * 60 / 5) * 5 };
+export const dayFloor = (grade) => (grade >= 10 ? OECD_DAY.upperSecondary : grade >= 7 ? OECD_DAY.lowerSecondary : OECD_DAY.primary);
 export const FLOORS = {
-  dayMinutes: 270,                                  // at least 4.5 hours every school day, lighter days included
+  dayMinutes: 270,                                  // legacy default (4.5 h); the real floor is dayFloor(grade) below, lighter days included
   core: ['math', 'english', 'science', 'world', 'lengua'],   // every school day, never dropped ('lengua' = Spanish
                                                     // language arts, only for a Spanish speaker, who also keeps 'english' as a second language)
   coreMinutes: 30,                                  // per core subject
@@ -18,7 +24,7 @@ export const FLOORS = {
 };
 const FORMATS = ['worked examples', 'video', 'project', 'game', 'debate', 'build', 'story', 'experiment'];
 // Share of the day by subject (sums ≈ 1). Spanish only on its 3 days; minutes are redistributed otherwise.
-// Time per subject (owner, Dec 11 2026: "You are using georgia instead of psychology"). Learning research does not
+// Time per subject (owner, Dec 11 2026: base it on psychology, not on one state's rules). Learning research does not
 // prescribe minutes per subject; it says how the time should be used. What the plan applies from it:
 //  - practice testing and distributed practice are the two most effective techniques (Dunlosky et al., 2013): every
 //    block starts with spaced retrieval (engine/review.js: questions from about 1 day, 1 week and 1 month ago) and ends
@@ -28,8 +34,8 @@ const FORMATS = ['worked examples', 'video', 'project', 'game', 'debate', 'build
 //  - difficulty matched to skill keeps engagement (flow theory): Go deeper when a check is easy and fast.
 // Shares: math and language arts get the most time because they are cumulative and practised daily (about 2 focus
 // rounds each); science and world studies about 1½–2 rounds; each language a short daily round (frequent short
-// practice suits vocabulary — the spacing effect); AI Studio, money and movement one short round. The 4.5-hour day is
-// Georgia's legal home-study minimum (O.C.G.A. 20-2-690), not a learning-science figure.
+// practice suits vocabulary — the spacing effect); AI Studio, money and movement one short round. The length of the day is
+// the international (OECD) average school day for the level — see FLOORS above — not a learning-science figure.
 const SHARE = { math: 0.2, english: 0.2, lengua: 0.2, french: 0.09, science: 0.17, world: 0.17, spanish: 0.07, studio: 0.07, finance: 0.05, movement: 0.07 };
 const BLOCK_PARTS = [['warmup', 0.12], ['core', 0.38], ['practice', 0.25], ['stretch', 0.13], ['check', 0.12]];
 
@@ -62,10 +68,11 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
   const { week, day } = weekDay(idx);
   const light = !!rec.lightNext && rec.lightNext === dateISO;
   // a lighter day keeps the full time but swaps the stretch for review (difficulty eases, discipline does not)
-  let total = Math.max(FLOORS.dayMinutes, Math.round(s.schedule.hoursPerDay * 60));
+  const floor = dayFloor(programGrade(rec));
+  let total = Math.max(floor, Math.round(s.schedule.hoursPerDay * 60));
   const plan = { date: dateISO, schoolDay: true, index: idx, week, day, light, minutes: total, blocks: [], choice: null, notes: [] };
   if (light) plan.notes.push('Lighter day: same time, more review and no stretch challenge (see adaptation log).');
-  if (s.schedule.hoursPerDay * 60 < FLOORS.dayMinutes) plan.notes.push(`Day raised to ${FLOORS.dayMinutes / 60} hours (the minimum).`);
+  if (s.schedule.hoursPerDay * 60 < floor) plan.notes.push(`Day raised to ${+(floor / 60).toFixed(2)} hours (the international average school day for this level, OECD).`);
   if (week === 1) {
     plan.week1 = cur.week1.find((d) => d.day === day)?.blocks || [];
     plan.repair = (rec.baseline?.repair || []).filter((r) => r.slots?.some((x) => x.week === 1 && x.day === day)).map((r) => repairEntry(r, 1, day));

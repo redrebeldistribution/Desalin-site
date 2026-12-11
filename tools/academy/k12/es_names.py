@@ -86,7 +86,7 @@ ES = {
 'S5.ES2': 'El Sol y las estrellas, las sombras, el día y la noche',
 'S5.SP1': 'Pruebas justas y mediciones cuidadosas',
 # ---------- World studies, grades 3–5 ----------
-'W3.1': 'Historia local: Georgia y los departamentos de Haití',
+'W3.1': 'Historia local: tu comunidad y los departamentos de Haití',
 'W3.2': 'Relieve, clima y recursos naturales',
 'W3.3': 'Gobierno local, estatal y nacional',
 'W3.4': 'Escasez, decisiones y dinero',
