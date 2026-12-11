@@ -989,7 +989,7 @@ test('23. language units for weeks 6–27 (owner, Dec 9 2026: the whole year wri
   }
   // a Jake-like student (French A1, Spanish A2) gets the written unit — not the old /learn fallback — every week 6–13
   const rec = { settings: settingsFromAnswers({ ...ANSWERS, grade: '8', country: 'US', homeLangs: ['en'], uiLang: 'en', learnLangs: ['fr', 'es'] }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() };
-  rec.settings.languages.spanish.confirmed = 'A1'; delete rec.settings.languages.french.confirmed;
+  rec.settings.languages.spanish.confirmed = 'A1'; delete rec.settings.languages.french.confirmed; rec.settings.languages.french.level = 'A1';   // since Dec 11 2026 a student with no French result starts in the foundations (test 30); A1 is chosen here
   for (let w = 6; w <= LAST['french A1']; w++) {
     const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7)).toISOString().slice(0, 10), p = buildPlan(rec, cur, d);   // a Monday: French and Spanish both
     assert.equal(p.week, w);
@@ -1000,7 +1000,7 @@ test('23. language units for weeks 6–27 (owner, Dec 9 2026: the whole year wri
   }
   // the other two tracks: a student placed in French A2 (French baseline A1) and Spanish A1 (no Spanish yet) gets them every week 6 to the last written week
   const rec2 = { ...rec, settings: structuredClone(rec.settings), adapt: newAdaptState() };
-  rec2.settings.languages.french.confirmed = 'A1'; delete rec2.settings.languages.spanish.confirmed;
+  rec2.settings.languages.french.confirmed = 'A1'; delete rec2.settings.languages.french.level; delete rec2.settings.languages.spanish.confirmed;
   for (let w = 6; w <= Math.min(LAST['french A2'], LAST['spanish A1']); w++) {
     const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7)).toISOString().slice(0, 10), p = buildPlan(rec2, cur, d);
     const fr = p.blocks.find((b) => b.subject === 'french'), es = p.blocks.find((b) => b.subject === 'spanish');
@@ -1856,3 +1856,44 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   assert.match(app, /les\?\.advanced/, 'the Go deeper card shows the lesson\'s advanced part');
 });
 
+test('31. language basics (owner, Dec 11 2026: "teach students the basics for language … verbs and grammar … his French is below beginner level, pay attention and focus more"): French foundations taught one unit at a time until mastered, with more time; a daily typed verb trainer in French and Spanish with correct tables', async () => {
+  const V = J('../content/verbs.json'), W = J('../content/curriculum/weeks.json');
+  const { f0Unit, f0Key, drillItems, checkForm, recordForm, unlockedVerbs, F0_TOTAL } = await import('../js/engine/verbs.js');
+  const { buildPlan, newAdaptState, frenchTrack } = await import('../js/engine/adapt.js');
+  const { settingsFromAnswers } = await import('../js/engine/settings.js');
+  // tables: 6 French forms, 5 Spanish forms (no vosotros); regular verbs follow their pattern
+  for (const v of V.french.verbs) assert.equal(v.forms.length, 6, v.inf);
+  for (const v of V.spanish.verbs) assert.equal(v.forms.length, 5, v.inf);
+  const er = (st) => [st + 'e', st + 'es', st + 'e', st + 'ons', st + 'ez', st + 'ent'];
+  for (const inf of ['parler', 'aimer', 'habiter']) assert.deepEqual(V.french.verbs.find((v) => v.inf === inf).forms, er(inf.slice(0, -2)));
+  assert.deepEqual(V.french.verbs.find((v) => v.inf === 'être').forms, ['suis', 'es', 'est', 'sommes', 'êtes', 'sont']);
+  assert.deepEqual(V.french.verbs.find((v) => v.inf === 'avoir').forms, ['ai', 'as', 'a', 'avons', 'avez', 'ont']);
+  const sp = (inf, tense) => V.spanish.verbs.find((v) => v.inf === inf && v.tense === tense).forms;
+  assert.deepEqual(sp('hablar', 'presente'), ['hablo', 'hablas', 'habla', 'hablamos', 'hablan']);
+  assert.deepEqual(sp('ser', 'presente'), ['soy', 'eres', 'es', 'somos', 'son']);
+  assert.deepEqual(sp('hablar', 'pretérito'), ['hablé', 'hablaste', 'habló', 'hablamos', 'hablaron']);
+  // foundations units: written in order from 1, 5 checks, explanation in 4 languages, a verb table
+  const F0 = W.languages.french.F0; assert.ok(F0.length >= 4 && F0.length <= F0_TOTAL);
+  F0.forEach((u, i) => { assert.equal(u.week, i + 1); assert.equal(u.check.length, 5); for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(u.teach[l]); assert.ok(u.table.length >= 3); assert.equal(u.days.length, 5); });
+  // a below-beginner student: F0 unit 1, about 40 min of French; the unit stays until mastered
+  const rec = { settings: settingsFromAnswers({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en', days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: ['fr', 'es'] }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() };
+  rec.settings.languages.french.confirmed = 'pre-A1';
+  assert.equal(frenchTrack(rec), 'F0');
+  let fb = buildPlan(rec, W, '2026-12-14', {}).blocks.find((b) => b.subject === 'french');
+  assert.equal(fb.track, 'F0'); assert.equal(fb.unit, 1); assert.deepEqual(fb.skills8, ['FR0.1']); assert.ok(fb.minutes >= 35, `French ${fb.minutes} min`);
+  rec.mastery[f0Key(1)] = { evidence: [{ date: '2026-12-14', pct: 100, items: ['a', 'b', 'c'] }] };
+  assert.equal(f0Unit(rec, F0).unit, 1, 'one good day is not mastery');
+  rec.mastery[f0Key(1)].evidence.push({ date: '2026-12-15', pct: 100, items: ['d', 'e'] }, { date: '2026-12-16', pct: 100, items: ['f', 'a'] });
+  assert.equal(f0Unit(rec, F0).unit, 2, 'mastered → next unit');
+  // the parent's choice wins; an A1 student who keeps failing goes back to the foundations
+  rec.settings.languages.french.level = 'A1'; assert.equal(frenchTrack(rec), 'A1'); delete rec.settings.languages.french.level;
+  rec.settings.languages.french.confirmed = 'A1'; assert.equal(frenchTrack(rec), 'A2');
+  rec.days = ['2026-12-10', '2026-12-11', '2026-12-14'].map((date) => ({ date, results: { french: { check: 40 } } }));
+  assert.equal(frenchTrack(rec), 'F0', 'struggling → foundations');
+  // verb trainer: only unlocked verbs; missed forms first; accents forgiven but shown
+  const lv = { track: 'F0', unit: 2 }; assert.deepEqual(unlockedVerbs(V, 'french', lv).map((v) => v.inf), ['être']); assert.deepEqual(unlockedVerbs(V, 'french', { track: 'F0', unit: 1 }).map((v) => v.inf), ['être'], 'être from the first day');
+  const stats = {}; const first = drillItems(V, 'spanish', { track: 'A2' }, stats, '2026-12-14', 8);
+  assert.equal(first.length, 8); recordForm(stats, first[5].id, 'wrong', '2026-12-14');
+  assert.equal(drillItems(V, 'spanish', { track: 'A2' }, stats, '2026-12-15', 8)[0].id, first[5].id, 'a missed form comes back first');
+  assert.equal(checkForm('etes', 'êtes'), 'accent'); assert.equal(checkForm(' Êtes ', 'êtes'), 'right'); assert.equal(checkForm('est', 'êtes'), 'wrong');
+});
