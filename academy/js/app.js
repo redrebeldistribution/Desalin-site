@@ -272,7 +272,7 @@ async function student() {
         <p class="parts">${(b.parts || []).map((p) => `<span>${esc(t(p.part))} ${p.minutes}′</span>`).join('')}${b.breakAfter ? `<span>☕ ${L(['break after', 'pause après'])} ${b.breakAfter}′</span>` : ''}</p>
         <a class="btn sm" href="#/block/${b.subject}">${r?.check != null ? L(['Open', 'Ouvrir']) : t('start')}</a></div>`;
     }
-    const stretches = plan.blocks.filter((b) => b.stretch);
+    const stretches = await challengeOptions(plan, d);
     if (stretches.length) body += `<div class="card c"><h3>🏔 ${t('challenge')}</h3><div class="opts">${stretches.map((b, i) => `<label class="opt"><input type="radio" name="ch" value="${i}" ${d.challenge?.subject === b.subject ? 'checked' : ''}> <span><b>${esc(subjName(b.subject))}</b>: ${esc(b.stretch)}</span></label>`).join('')}</div>
       ${txtBox(`<textarea id="chw" placeholder="${L(['Your work…', 'Ton travail…'])}">${esc(d.challenge?.text || '')}</textarea>`)}<button class="btn" id="chs">${t('save')}</button></div>`;
     if (plan.cadence) body += `<div class="notice">📅 ${plan.cadence.map(esc).join(' · ')}</div>`;
@@ -287,6 +287,29 @@ async function student() {
     if (d.challenge.text.trim()) upsertWork({ id: `stretch-${today()}`, kind: 'stretch', category: 'daily', subject: b.subject, title: b.stretch, text: d.challenge.text, date: today() });
     await save(); $('#chs').textContent = '✓';
   };
+}
+// Choose your challenge (owner, Dec 11 2026: "choose your challenge doesn't change daily"): one challenge per core
+// subject, never one the student was already offered, until the subject's pool is used up (then the one seen
+// longest ago). Pool: the current week's challenges for the subject, then the challenges of the curated lessons in
+// today's block (and their advanced project), then earlier weeks'. Chosen once per day and kept for that day.
+async function challengeOptions(plan, d) {
+  if (d.challengeOptions?.length) return d.challengeOptions;
+  const R = S.rec, seen = (R.challengeSeen ||= {}), C = S.C.cur, out = [];
+  for (const b of plan.blocks.filter((x) => ['math', 'english', 'lengua', 'science', 'world'].includes(x.subject))) {
+    const key = b.subject === 'studio' ? 'ai' : b.subject, pool = [];
+    const W = C.weeks.find((w) => w.week === plan.week)?.[key]; (W?.stretch || []).forEach((x) => pool.push(x));
+    for (const id of [...(b.skills8 || []), ...(b.k12?.lesson ? [b.k12.lesson] : [])]) {
+      const les = await curated(id); if (!les) continue;
+      (les.stretch || []).forEach((x) => pool.push(Lx(x)));
+      if (les.advanced?.project) pool.push(Lx(les.advanced.project));
+    }
+    if (!b.k12) for (const w of C.weeks.filter((w) => w.week < plan.week).sort((a, c) => c.week - a.week)) (w[key]?.stretch || []).forEach((x) => pool.push(x));
+    const uniq = [...new Set(pool.filter(Boolean))]; if (!uniq.length) continue;
+    const pick = uniq.find((x) => !seen[x]) || uniq.slice().sort((a, c) => (seen[a] < seen[c] ? -1 : 1))[0];
+    seen[pick] = today(); out.push({ subject: b.subject, stretch: pick });
+  }
+  d.challengeOptions = out; await save();
+  return out;
 }
 function upsertWork(w) { S.rec.work ||= []; const i = S.rec.work.findIndex((x) => x.id === w.id); if (i >= 0) S.rec.work[i] = { ...S.rec.work[i], ...w }; else S.rec.work.push(w); }
 function progressCard(K) {
