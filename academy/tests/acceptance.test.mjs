@@ -1709,7 +1709,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
   }
 });
 
-test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 2026): every root-finder node is repaired by a curated K–12 lesson at or below its grade; the written ones (M5.OA1 order of operations, M5.NBT1 decimals, and the grade-4 lessons) are full answer-checked lessons in four languages; a repair day opens the lesson of the lowest weak node first and walks up the chain session by session', async () => {
+test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 2026): every root-finder node is repaired by a curated K–12 lesson at or below its grade; the written ones (M5.OA1 order of operations, M5.NBT1 decimals, M5.NF1 and M5.NF2 fractions, and the grade-4 lessons) are full answer-checked lessons in four languages; a repair day opens the lesson of the lowest weak node first and walks up the chain session by session', async () => {
   const { REPAIR_LESSONS, pickRepairLesson, repairLessonList } = await import('../js/engine/repair.js');
   const index = J('../content/lessons/index.json'), k12 = J('../content/k12/skills.json');
   for (const [node, n] of Object.entries(tests.rootmap.nodes)) {
@@ -1720,10 +1720,12 @@ test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 
     }
   }
   // written so far (raise this list as repair lessons are added)
-  const WRITTEN = ['M4.OA1', 'M4.OA2', 'M4.NF1', 'M4.OA3', 'M4.G1', 'M5.OA1', 'M5.NBT1'];
+  const WRITTEN = ['M4.OA1', 'M4.OA2', 'M4.NF1', 'M4.OA3', 'M4.G1', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'M5.NF2'];
   for (const id of WRITTEN) assert.ok(index.skills[id], `${id} is written`);
   const topics = { 'M5.OA1': [/multiply and divide before/i, /brackets first/i, /powers/i, /left to right/i, /word problems/i],
-    'M5.NBT1': [/place value to thousandths/i, /comparing, ordering and rounding/i, /line up the decimal points/i, /count the decimal places/i, /dividing decimals/i] };
+    'M5.NBT1': [/place value to thousandths/i, /comparing, ordering and rounding/i, /line up the decimal points/i, /count the decimal places/i, /dividing decimals/i],
+    'M5.NF1': [/equivalent fractions and common denominators/i, /adding fractions with unlike/i, /subtracting fractions with unlike/i, /mixed numbers/i, /benchmarks/i],
+    'M5.NF2': [/fraction of a quantity/i, /multiplying fractions/i, /mixed numbers and area/i, /dividing fractions/i, /choosing the operation/i] };
   for (const [id, days] of Object.entries(topics)) {
     const les = J(`../content/lessons/${id}.json`);
     for (const l of ['en', 'fr', 'ht', 'es']) {
@@ -1743,6 +1745,9 @@ test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 
   const key = (les, re) => les.practice.find((p) => re.test(p.q.en))?.a;
   assert.equal(key(ord, /^3 \+ 4 × 5/), '23'); assert.equal(key(ord, /^20 − 12 ÷ 4/), '17'); assert.equal(key(ord, /^\(8 − 2\) × 3 \+ 4²/), '34');
   assert.equal(key(dec, /^3\.7 \+ 0\.45/), '4.15'); assert.equal(key(dec, /^0\.6 × 0\.3/), '0.18');
+  const fop = J('../content/lessons/M5.NF1.json'), fmul = J('../content/lessons/M5.NF2.json');
+  assert.equal(canonNum(key(fop, /^1\/2 \+ 1\/3/)), canonNum('5/6')); assert.equal(canonNum(key(fop, /^3\/4 − 1\/6/)), canonNum('7/12')); assert.equal(canonNum(key(fop, /^2 1\/2 \+ 1 3\/4/)), canonNum('4.25'));
+  assert.equal(canonNum(key(fmul, /^2\/3 × 3\/4/)), canonNum('1/2')); assert.equal(canonNum(key(fmul, /^3\/4 ÷ 1\/2/)), canonNum('1.5')); assert.equal(canonNum(key(fmul, /^What is 2\/5 of 30/)), '12');
   // the chain: lowest grade first, unwritten lessons skipped, never an invented lesson
   const chain = { fixFirst: ['R.ORDER', 'R.EXPR', 'R.DEC'], slots: 4 };
   assert.deepEqual(repairLessonList(chain.fixFirst, index), ['M5.OA1', ...(index.skills['M6.EE2'] ? ['M6.EE2'] : []), 'M5.NBT1'], 'chain order, written lessons only');
