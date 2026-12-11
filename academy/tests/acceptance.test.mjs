@@ -1805,3 +1805,18 @@ test('27. time per subject and Go deeper (owner, Dec 11 2026): an 8th grader get
   const g4 = pickChallenge({ mastery: {} }, K, lessons, 'math', 4, ['M4.NF1'], 1);
   assert.ok(g4 && K.skills[g4.lesson.replace(/-es$/, '')].grade >= 4 && K.skills[g4.lesson.replace(/-es$/, '')].grade <= 6);
 });
+
+test('28. learning science (owner, Dec 11 2026: "You are using georgia instead of psychology"): warm-ups use spaced retrieval from lessons done about a day, a week and a month ago; blocks are split into focus rounds of about 25 minutes', async () => {
+  const { spacedLessons, focusRounds, SPACING } = await import('../js/engine/review.js');
+  const lessons = J('../content/lessons/index.json');
+  const math = Object.entries(lessons.skills).filter(([id, v]) => v.subject === 'math' && !id.endsWith('-es')).map(([id]) => id);
+  assert.ok(math.length >= 4);
+  const rec = { mastery: {} }, ev = (date) => ({ evidence: [{ date, pct: 100, items: ['a'] }] });
+  rec.mastery[math[0]] = ev('2026-12-10'); rec.mastery[math[1]] = ev('2026-12-03'); rec.mastery[math[2]] = ev('2026-11-10'); rec.mastery[math[3]] = ev('2026-12-11');
+  const s = spacedLessons(rec, lessons, 'math', '2026-12-11');
+  assert.deepEqual(s.map((x) => x.tier), ['day', 'week', 'month']);
+  assert.deepEqual(s.map((x) => x.lesson), [math[0], math[1], math[2]], 'today\'s own work is not a review');
+  assert.equal(spacedLessons(rec, lessons, 'math', '2026-12-11', [math[0]]).some((x) => x.lesson === math[0]), false, 'today\'s lesson is skipped');
+  assert.equal(SPACING.length, 3);
+  assert.equal(focusRounds(20), 1); assert.equal(focusRounds(55), 2); assert.equal(focusRounds(45), 2);
+});

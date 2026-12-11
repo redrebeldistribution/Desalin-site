@@ -10,6 +10,7 @@ import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
+import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
 import { pickRepairLesson } from './engine/repair.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
@@ -879,7 +880,16 @@ async function block(subject) {
   }
   let rev = repairQs.length ? repairQs : await reviewItems(subject, plan, b); if (!rev.length) rev = pool.filter((x) => !check.includes(x) && !practice.includes(x));
   const nWarm = repairQs.length ? repairQs.length : 3;
-  const warm = rev.length ? Array.from({ length: Math.min(nWarm, rev.length) }, (_, k) => ({ ...rev[(repairQs.length ? k : (plan.day - 1) * 3 + k) % rev.length], id: 'w-' + rev[(repairQs.length ? k : (plan.day - 1) * 3 + k) % rev.length].id })) : [];
+  let warm = rev.length ? Array.from({ length: Math.min(nWarm, rev.length) }, (_, k) => ({ ...rev[(repairQs.length ? k : (plan.day - 1) * 3 + k) % rev.length], id: 'w-' + rev[(repairQs.length ? k : (plan.day - 1) * 3 + k) % rev.length].id })) : [];
+  // spaced retrieval (engine/review.js): one question each from lessons done about a day, a week and a month ago
+  if (!repairQs.length && !['french', 'spanish', 'movement'].includes(subject)) {
+    const spaced = [];
+    for (const sp of spacedLessons(S.rec, S.C.lessons, subject, today(), b.skills8 || [])) {
+      const les = await curated(sp.lesson); const its = les ? curatedItems(les) : []; if (!its.length) continue;
+      const it = its[(plan.day * 7 + sp.gap) % its.length]; spaced.push({ ...it, id: 'sr-' + it.id, tier: sp.tier });
+    }
+    if (spaced.length) warm = spaced.concat(warm.filter((w) => !spaced.some((x) => x.id.slice(3) === w.id.slice(2)))).slice(0, Math.max(3, spaced.length + 1));
+  }
   lastPool = pool.concat(warm);
   // Go deeper (owner, Dec 11 2026): a check at 80%+ in under half the planned time opens harder material
   let deepHtml = '';
@@ -915,8 +925,8 @@ async function block(subject) {
     ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
     ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
-    ${repairHtml}${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${repairQs.length ? L(['Questions from your repair lesson above. Check each answer with ✓.', 'Questions de ta leçon de réparation ci-dessus. Vérifie chaque réponse avec ✓.', 'Kesyon sou leson reparasyon ki anwo a. Verifye chak repons ak ✓.', 'Preguntas de tu lección de repaso de arriba. Comprueba cada respuesta con ✓.']) : L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.'])}</p>${warm.map((it) => itemHtml(it, 'p')).join('')}</div>` : ''}
-    ${b.minutes && subject !== 'movement' ? `<p class="small mut">⏱ ${L(['Planned time for this subject', 'Temps prévu pour cette matière', 'Tan ki prevwa pou matyè sa a', 'Tiempo previsto para esta materia'])}: <b>${b.minutes} min</b></p>` : ''}
+    ${repairHtml}${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${repairQs.length ? L(['Questions from your repair lesson above. Check each answer with ✓.', 'Questions de ta leçon de réparation ci-dessus. Vérifie chaque réponse avec ✓.', 'Kesyon sou leson reparasyon ki anwo a. Verifye chak repons ak ✓.', 'Preguntas de tu lección de repaso de arriba. Comprueba cada respuesta con ✓.']) : L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.'])}</p>${warm.some((it) => it.tier) ? `<p class="small">🧠 ${L(['Remembering is what makes learning last: these questions come from lessons you did about a day, a week and a month ago.', 'Se rappeler, c\'est ce qui fait durer l\'apprentissage : ces questions viennent de leçons faites il y a environ un jour, une semaine et un mois.', 'Sonje se sa ki fè sa w aprann rete: kesyon sa yo soti nan leson ou te fè gen anviwon yon jou, yon semèn ak yon mwa.', 'Recordar es lo que hace que lo aprendido dure: estas preguntas vienen de lecciones de hace un día, una semana y un mes.'])}</p>` : ''}${warm.map((it) => (it.tier ? `<p class="small mut">↺ ${{ day: L(['from about a day ago', 'd\'il y a environ un jour', 'sa gen anviwon yon jou', 'de hace un día']), week: L(['from about a week ago', 'd\'il y a environ une semaine', 'sa gen anviwon yon semèn', 'de hace una semana']), month: L(['from about a month ago', 'd\'il y a environ un mois', 'sa gen anviwon yon mwa', 'de hace un mes']) }[it.tier]}</p>` : '') + itemHtml(it, 'p')).join('')}</div>` : ''}
+    ${b.minutes && subject !== 'movement' ? `<p class="small mut">⏱ ${L(['Planned time for this subject', 'Temps prévu pour cette matière', 'Tan ki prevwa pou matyè sa a', 'Tiempo previsto para esta materia'])}: <b>${b.minutes} min</b>${focusRounds(b.minutes) > 1 ? ` · ${L([`${focusRounds(b.minutes)} focus rounds of about ${ROUND_MIN} min, with a ${BREAK_MIN}-min stretch break between them`, `${focusRounds(b.minutes)} séances de concentration d'environ ${ROUND_MIN} min, avec ${BREAK_MIN} min de pause entre elles`, `${focusRounds(b.minutes)} wonn konsantrasyon anviwon ${ROUND_MIN} minit, ak ${BREAK_MIN} minit poz ant yo`, `${focusRounds(b.minutes)} rondas de concentración de unos ${ROUND_MIN} min, con ${BREAK_MIN} min de pausa entre ellas`])}` : ''}</p><div id="brk" class="notice" hidden></div>` : ''}
     ${watchNotice()}${subHtml}${lessonsHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
@@ -936,6 +946,14 @@ async function block(subject) {
     await save(); block(subject);
   };
   if ($('#fin')) $('#fin').onclick = async () => { res.endedAt = new Date().toISOString(); try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {} await save(); go('#/student'); };
+  // break reminder between focus rounds (engine/review.js)
+  clearInterval(S.brkTimer);
+  if ($('#brk') && res.startedAt && res.check == null && focusRounds(b.minutes) > 1) {
+    const tick = () => { if (!document.body.contains($('#brk'))) return clearInterval(S.brkTimer);
+      const min = (Date.now() - new Date(res.startedAt)) / 60000, k = Math.floor(min / (ROUND_MIN + BREAK_MIN)), inBreak = min - k * (ROUND_MIN + BREAK_MIN) >= ROUND_MIN && k < focusRounds(b.minutes) - 1;
+      $('#brk').hidden = !inBreak; if (inBreak) $('#brk').textContent = '⏸ ' + L([`Break time (${BREAK_MIN} min): stand up, stretch, drink some water, then come back for the next round.`, `Pause (${BREAK_MIN} min) : lève-toi, étire-toi, bois de l'eau, puis reviens pour la séance suivante.`, `Poz (${BREAK_MIN} minit): kanpe, detire kò w, bwè yon ti dlo, apre sa tounen pou pwochen wonn nan.`, `Pausa (${BREAK_MIN} min): levántate, estírate, bebe agua y vuelve para la siguiente ronda.`]); };
+    tick(); S.brkTimer = setInterval(tick, 30000);
+  }
   if ($('#deepsave')) $('#deepsave').onclick = async () => { const tx = $('#deepw').value; if (!tx.trim()) return; upsertWork({ id: `deep-${today()}-${subject}`, kind: 'go deeper', category: 'daily', subject: gradeSubject(subject), title: (b.title || subject) + ' — ' + L(['go deeper', 'aller plus loin', 'ale pi fon', 'profundizar']), text: tx, date: today() }); await save(); $('#deepsave').textContent = '✓'; };
   if ($('#subsave')) $('#subsave').onclick = async () => { const tx = $('#subch').value; if (!tx.trim()) return; upsertWork({ id: `sub-${today()}-${subject}`, kind: 'substitute challenge', category: 'daily', subject: gradeSubject(subject), title: b.substitute?.name || b.title || subject, text: tx, date: today() }); await save(); $('#subsave').textContent = '✓'; };
   if ($('#labsave')) $('#labsave').onclick = async () => { upsertWork({ id: `lab-${today()}-${subject}`, kind: 'lab report', category: 'project', subject: gradeSubject(subject), title: b.experiment.title, text: $('#lab').value, date: today() }); await save(); $('#labsave').textContent = '✓'; };

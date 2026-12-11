@@ -18,11 +18,18 @@ export const FLOORS = {
 };
 const FORMATS = ['worked examples', 'video', 'project', 'game', 'debate', 'build', 'story', 'experiment'];
 // Share of the day by subject (sums ≈ 1). Spanish only on its 3 days; minutes are redistributed otherwise.
-// Rebalanced Dec 11 2026 (owner: "tell me the recommended time a student should spend on a subject and apply it"):
-// school-system guidance for middle school gives math, English/language arts, science and social studies a full
-// period each, about 45–60 minutes a day (e.g. Richmond County, GA: 60 min each in grades 6–8; Arizona: 55–60 min in
-// high school). In a 4.5-hour day that is about 55 min math, 55 min language arts, 45 min science, 45 min world
-// studies, then about 20–25 min for each language, AI Studio, money and movement.
+// Time per subject (owner, Dec 11 2026: "You are using georgia instead of psychology"). Learning research does not
+// prescribe minutes per subject; it says how the time should be used. What the plan applies from it:
+//  - practice testing and distributed practice are the two most effective techniques (Dunlosky et al., 2013): every
+//    block starts with spaced retrieval (engine/review.js: questions from about 1 day, 1 week and 1 month ago) and ends
+//    with a check, with feedback;
+//  - sustained attention on demanding work rarely lasts beyond about 25 minutes: blocks are split into focus rounds
+//    of about 25 minutes with a short movement break (engine/review.js);
+//  - difficulty matched to skill keeps engagement (flow theory): Go deeper when a check is easy and fast.
+// Shares: math and language arts get the most time because they are cumulative and practised daily (about 2 focus
+// rounds each); science and world studies about 1½–2 rounds; each language a short daily round (frequent short
+// practice suits vocabulary — the spacing effect); AI Studio, money and movement one short round. The 4.5-hour day is
+// Georgia's legal home-study minimum (O.C.G.A. 20-2-690), not a learning-science figure.
 const SHARE = { math: 0.2, english: 0.2, lengua: 0.2, french: 0.09, science: 0.17, world: 0.17, spanish: 0.07, studio: 0.07, finance: 0.05, movement: 0.07 };
 const BLOCK_PARTS = [['warmup', 0.12], ['core', 0.38], ['practice', 0.25], ['stretch', 0.13], ['check', 0.12]];
 

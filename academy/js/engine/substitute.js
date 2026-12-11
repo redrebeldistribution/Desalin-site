@@ -9,6 +9,7 @@
 import { masteryLevel, K12_MASTERY_PCT } from './records.js';
 
 const LESSON_SUBJECT = { math: 'math', english: 'english', lengua: 'english', science: 'science', world: 'world', studio: 'ai', finance: 'finance' };
+export const lessonSubjectOf = (subj) => LESSON_SUBJECT[subj] || null;
 
 const gradeOf = (K, id) => K?.skills?.[id.replace(/-es$/, '')]?.grade ?? 8;
 const evKey = (subj, id) => (subj === 'lengua' ? 'es:' + id.replace(/-es$/, '') : id);
