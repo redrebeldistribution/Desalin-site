@@ -10,6 +10,7 @@ import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute } from './engine/substitute.js';
+import { pickRepairLesson } from './engine/repair.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
@@ -865,15 +866,27 @@ async function block(subject) {
   const practice = pool.filter((x) => !check.includes(x)).slice(0, 6);
   // Warm-up (every block): 3 quick review questions from last week's lesson in this subject, else from today's
   // questions that are not in the practice or the check. Instant feedback, not graded.
-  let rev = await reviewItems(subject, plan, b); if (!rev.length) rev = pool.filter((x) => !check.includes(x) && !practice.includes(x));
-  const warm = rev.length ? Array.from({ length: Math.min(3, rev.length) }, (_, k) => ({ ...rev[((plan.day - 1) * 3 + k) % rev.length], id: 'w-' + rev[((plan.day - 1) * 3 + k) % rev.length].id })) : [];
+  // Repair (build plan item 10): on a repair day the warm-up becomes a repair session — the curated lesson of the
+  // weakest earlier skill the root finder found (lowest grade first, engine/repair.js), with 5 of its questions.
+  let repairHtml = '', repairQs = [];
+  for (const r of b.repair || []) {
+    const pick = pickRepairLesson(r, S.C.lessons); if (!pick || repairQs.some((x) => x.id.startsWith(`les:${pick.lesson}:`))) continue;
+    const les = await curated(pick.lesson); if (!les) continue;
+    const g = S.C.tests.rootmap?.nodes?.[pick.node]?.grade;
+    repairHtml += `<div class="card c"><h3>🧩 ${L(['Repair lesson', 'Leçon de réparation', 'Leson reparasyon', 'Lección de repaso'])}${g ? ` · ${L(['grade', 'niveau', 'klas', 'grado'])} ${g}` : ''}</h3><p class="small mut">${L(['Your test showed this earlier skill needs fixing before', 'Ton test a montré que cette notion plus ancienne doit être réparée avant', 'Tès ou a montre fò n ranje konpetans pi ansyen sa a anvan', 'Tu prueba mostró que hay que reforzar esta habilidad anterior antes de'])} <b>${esc(r.skill)} — ${esc(skillName(r.skill))}</b>. ${L(['Read it, then answer the warm-up questions.', 'Lis-la, puis réponds aux questions d\'échauffement.', 'Li l, apre sa reponn kesyon pou chofe yo.', 'Léela y luego responde las preguntas de calentamiento.'])}</p></div>${curatedHtml(les, Math.min(5, r.slot + 1))}`;
+    const qs = curatedItems(les), off = (r.slot || 0) * 5;
+    repairQs.push(...Array.from({ length: Math.min(5, qs.length) }, (_, k) => qs[(off + k) % qs.length]));
+  }
+  let rev = repairQs.length ? repairQs : await reviewItems(subject, plan, b); if (!rev.length) rev = pool.filter((x) => !check.includes(x) && !practice.includes(x));
+  const nWarm = repairQs.length ? repairQs.length : 3;
+  const warm = rev.length ? Array.from({ length: Math.min(nWarm, rev.length) }, (_, k) => ({ ...rev[(repairQs.length ? k : (plan.day - 1) * 3 + k) % rev.length], id: 'w-' + rev[(repairQs.length ? k : (plan.day - 1) * 3 + k) % rev.length].id })) : [];
   lastPool = pool.concat(warm);
   let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
     ${b.hook ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
     ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
     ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
-    ${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.'])}</p>${warm.map((it) => itemHtml(it, 'p')).join('')}</div>` : ''}
+    ${repairHtml}${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${repairQs.length ? L(['Questions from your repair lesson above. Check each answer with ✓.', 'Questions de ta leçon de réparation ci-dessus. Vérifie chaque réponse avec ✓.', 'Kesyon sou leson reparasyon ki anwo a. Verifye chak repons ak ✓.', 'Preguntas de tu lección de repaso de arriba. Comprueba cada respuesta con ✓.']) : L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.'])}</p>${warm.map((it) => itemHtml(it, 'p')).join('')}</div>` : ''}
     ${watchNotice()}${subHtml}${lessonsHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
