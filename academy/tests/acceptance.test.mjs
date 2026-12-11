@@ -1828,3 +1828,31 @@ test('29. international standards (owner, Dec 11 2026: "You still go back to Geo
   const fs = await import('node:fs');
   for (const f of ['../js/engine/adapt.js', '../js/app.js', '../content/k12/skills.json']) assert.ok(!/georgia|O\.C\.G\.A/i.test(fs.readFileSync(new URL(f, import.meta.url), 'utf8')), `${f} has no Georgia rule or content`);
 });
+
+test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"): Jake\'s next lessons carry an advanced part — a harder explanation in four languages, 8+ harder answer-checked items (every typed key with its independent calculation) and a 20–30 minute typed project — shown in the Go deeper card; build-lessons refuses a thinner one', async () => {
+  const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
+  const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
+  // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG'];
+  for (const id of WITH_ADVANCED) {
+    const les = J(`../content/lessons/${id}.json`), A = les.advanced;
+    assert.ok(A, `${id} has an advanced part`);
+    for (const l of ['en', 'fr', 'ht', 'es']) {
+      assert.ok(A.explain[l]?.length >= 2 && A.explain[l].length === A.explain.en.length, `${id}: advanced explanation in ${l}`);
+      assert.ok(typeof A.project?.[l] === 'string' && A.project[l].length > 300, `${id}: advanced project in ${l}`);
+    }
+    assert.ok(A.practice.length >= 8, `${id}: 8+ advanced items`);
+    for (const p of A.practice) {
+      for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(p.q[l] && p.why[l], `${id}: every advanced item has a question and a why in ${l}`);
+      if (p.type === 'num') assert.equal(canonNum(p.calc), canonNum(p.a), `${id}: ${p.q.en}`);
+    }
+    if (les.subject === 'math') assert.ok(A.practice.filter((p) => p.type === 'num').length >= A.practice.length * 0.7, `${id}: math advanced practice is mostly typed (recall)`);
+    const ids = new Set(les.practice.map((p) => p.q.en)); assert.ok(A.practice.every((p) => !ids.has(p.q.en)), `${id}: advanced items are new, not copies of the practice`);
+    assert.deepEqual(checkLesson(les, skillmap, K), [], `${id} passes the lesson build`);
+  }
+  const thin = J('../content/lessons/M8.A2.json'); thin.advanced = { ...thin.advanced, practice: thin.advanced.practice.slice(0, 5) };
+  assert.ok(checkLesson(thin, skillmap, K).some((e) => /at least 8/.test(e)), 'fewer than 8 advanced items is refused');
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /les\?\.advanced/, 'the Go deeper card shows the lesson\'s advanced part');
+});
+
