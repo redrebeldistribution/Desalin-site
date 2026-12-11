@@ -139,6 +139,11 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
     // a K–12 map block has no stretch challenge: that time goes to practice
     const parts = block.k12 ? BLOCK_PARTS.filter(([p]) => p !== 'stretch').map(([p, f]) => [p, p === 'practice' ? f + 0.13 : f]) : BLOCK_PARTS;
     for (const [p, f] of parts) block.parts.push({ part: p, minutes: Math.max(3, Math.round(mins * f)) });
+    // the parts must add up to the block's minutes (rounding used to give 56 for a 55-minute block): adjust the core part
+    let drift = block.parts.reduce((a, x) => a + x.minutes, 0) - mins;
+    const core = block.parts.find((x) => x.part === 'core') || block.parts[0];
+    if (drift < 0) core.minutes -= drift;
+    while (drift > 0) { const big = block.parts.reduce((m, x) => (x.minutes > m.minutes ? x : m)); if (big.minutes <= 2) break; big.minutes--; drift--; }
     if (mins > focus) block.breakAfter = focus;
     plan.blocks.push(block);
   }
