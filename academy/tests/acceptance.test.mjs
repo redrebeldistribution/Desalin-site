@@ -1781,3 +1781,27 @@ test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 
   assert.match(app, /pickRepairLesson\(r, S\.C\.lessons\)/, 'the block view opens the repair lesson');
   assert.match(readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), /js\/engine\/repair\.js/, 'repair.js works offline');
 });
+
+test('27. time per subject and Go deeper (owner, Dec 11 2026): an 8th grader gets about 50–60 min of math and English and about 45 min of science and world studies a day; a check at 80%+ in under half the planned time opens harder material — the course\'s next lesson or one up to 2 grades higher, never a mastered one', async () => {
+  const { buildPlan, newAdaptState } = await import('../js/engine/adapt.js');
+  const { settingsFromAnswers } = await import('../js/engine/settings.js');
+  const { finishedTooFast, pickChallenge } = await import('../js/engine/substitute.js');
+  const W = J('../content/curriculum/weeks.json'), K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
+  const rec = { settings: settingsFromAnswers({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en', days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: ['fr', 'es'] }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() };
+  for (const d of ['2026-12-14', '2026-12-15', '2026-12-16']) {
+    const p = buildPlan(rec, { ...W, languages: W.languages || {} }, d, {}), m = Object.fromEntries(p.blocks.map((b) => [b.subject, b.minutes]));
+    assert.ok(m.math >= 50 && m.english >= 50, `${d}: math ${m.math}, English ${m.english}`);
+    assert.ok(m.science >= 40 && m.world >= 40, `${d}: science ${m.science}, world ${m.world}`);
+    assert.ok(p.blocks.reduce((a, b) => a + b.minutes, 0) >= 270, 'at least 4.5 hours');
+  }
+  assert.ok(finishedTooFast(10, 55, 100)); assert.ok(!finishedTooFast(40, 55, 100)); assert.ok(!finishedTooFast(10, 55, 60), 'a low score is not too fast: no harder work');
+  const up = (W.outline || []).filter((o) => o.week > 7).flatMap((o) => o.math || []).filter((id) => lessons.skills[id]);
+  const c = pickChallenge(rec, K, lessons, 'math', 8, ['M8.G1'], 1, up);
+  assert.ok(c && c.lesson !== 'M8.G1');
+  if (up.length) assert.equal(c.lesson, up[0], 'the course\'s next math lesson');
+  rec.mastery[c.lesson] = { evidence: ['2026-12-01', '2026-12-02', '2026-12-03'].map((date, i) => ({ date, pct: 100, items: ['a' + i, 'b' + i] })) };
+  const c2 = pickChallenge(rec, K, lessons, 'math', 8, ['M8.G1'], 1, up);
+  assert.ok(!c2 || c2.lesson !== c.lesson, 'a mastered lesson is not a challenge');
+  const g4 = pickChallenge({ mastery: {} }, K, lessons, 'math', 4, ['M4.NF1'], 1);
+  assert.ok(g4 && K.skills[g4.lesson.replace(/-es$/, '')].grade >= 4 && K.skills[g4.lesson.replace(/-es$/, '')].grade <= 6);
+});

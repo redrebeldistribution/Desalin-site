@@ -76,3 +76,28 @@ export function needsSubstitute(b, lessons, weekSrc) {
   }
   return { need: !b.core?.length && !weekSrc, missing8: [] };
 }
+
+// "Go deeper" (owner, Dec 11 2026: "when he finishes a lesson way too fast add more challenging material so he can
+// learn better and feel challenged"). A block counts as finished too fast when the mastery check is 80%+ and the
+// student used less than half of the subject's planned minutes. The extra material is harder, never invented:
+// the lesson's own advanced part when written, then a curated lesson ABOVE the current one in the same subject —
+// an upcoming lesson of his grade not started yet, or one up to 2 grades higher — never one already mastered.
+export const FAST_SHARE = 0.5, FAST_MIN_CHECK = 80;
+export function finishedTooFast(minutesUsed, minutesPlanned, check) {
+  return check != null && check >= FAST_MIN_CHECK && minutesPlanned > 0 && minutesUsed < minutesPlanned * FAST_SHARE;
+}
+export function pickChallenge(rec, K, lessons, subj, grade, current = [], day = 1, upcoming = []) {
+  const ls = LESSON_SUBJECT[subj]; if (!ls || !lessons?.skills) return null;
+  const es = subj === 'lengua', cur = new Set(current);
+  const cands = Object.entries(lessons.skills)
+    .filter(([id, v]) => v.subject === ls && id.endsWith('-es') === es && !cur.has(id))
+    .map(([id]) => ({ id, grade: gradeOf(K, id), ev: rec?.mastery?.[evKey(subj, id)]?.evidence || [] }))
+    .filter((c) => c.grade >= grade && c.grade <= grade + 2 && !(c.ev.length && masteryLevel(c.ev, K12_MASTERY_PCT) === 'mastered'));
+  if (!cands.length) return null;
+  const next = upcoming.map((id) => cands.find((c) => c.id === id && !c.ev.length)).find(Boolean);   // the course's next lesson
+  if (next) return { lesson: next.id, skill: evKey(subj, next.id), grade: next.grade, upcoming: true };
+  // not started first, then the same grade before higher grades (the next thing he would meet), stable by id
+  cands.sort((a, b) => (a.ev.length > 0) - (b.ev.length > 0) || a.grade - b.grade || a.id.localeCompare(b.id));
+  const c = cands[(day - 1) % Math.min(cands.length, 3)];
+  return { lesson: c.id, skill: evKey(subj, c.id), grade: c.grade };
+}

@@ -9,7 +9,7 @@ import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } 
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
-import { pickSubstitute, challengeText, needsSubstitute } from './engine/substitute.js';
+import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
 import { pickRepairLesson } from './engine/repair.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
@@ -881,17 +881,48 @@ async function block(subject) {
   const nWarm = repairQs.length ? repairQs.length : 3;
   const warm = rev.length ? Array.from({ length: Math.min(nWarm, rev.length) }, (_, k) => ({ ...rev[(repairQs.length ? k : (plan.day - 1) * 3 + k) % rev.length], id: 'w-' + rev[(repairQs.length ? k : (plan.day - 1) * 3 + k) % rev.length].id })) : [];
   lastPool = pool.concat(warm);
+  // Go deeper (owner, Dec 11 2026): a check at 80%+ in under half the planned time opens harder material
+  let deepHtml = '';
+  const usedMin = res.startedAt && res.endedAt ? Math.round((new Date(res.endedAt) - new Date(res.startedAt)) / 60000) : null;
+  if (usedMin != null && finishedTooFast(usedMin, b.minutes, res.check)) {
+    const K = await k12().catch(() => null), extra = [];
+    let inner = '';
+    for (const id of b.skills8 || []) {
+      const les = await curated(id), A = les?.advanced; if (!A) continue;
+      inner += `<h4>📘 ${L(['Advanced', 'Avancé', 'Avanse', 'Avanzado'])}: ${esc(Lx(les.title))}</h4>${Lx(A.explain).map((x) => `<p>${esc(x)}</p>`).join('')}`;
+      A.practice.forEach((p0, k) => { const it = curatedItems({ ...les, practice: [p0] })[0]; extra.push({ ...it, id: `adv:${id}:${k}` }); });
+      if (A.project) inner += `<p class="notice">🛠 ${esc(Lx(A.project))}</p>`;
+    }
+    const upcoming = (S.C.cur.outline || []).filter((o) => o.week > plan.week).flatMap((o) => o[subject === 'studio' ? 'ai' : subject] || []);
+    const ch = pickChallenge(S.rec, K, S.C.lessons, subject, b.k12?.grade ?? programGrade(S.rec), b.skills8 || [], plan.day, upcoming);
+    const chLes = ch && await curated(ch.lesson);
+    if (chLes) {
+      inner += `<h4>⬆ ${ch.upcoming ? L(['Get ahead: your next lesson in this subject', 'Prends de l\'avance : ta prochaine leçon', 'Pran devan: pwochen leson ou', 'Adelántate: tu próxima lección']) : L(['A harder lesson', 'Une leçon plus difficile', 'Yon leson ki pi difisil', 'Una lección más difícil'])} — ${esc(Lx(chLes.title))}</h4>${Lx(chLes.explain).slice(0, 3).map((x) => `<p>${esc(x)}</p>`).join('')}`;
+      curatedItems(chLes).slice(0, 8).forEach((it) => extra.push({ ...it, id: 'deep-' + it.id }));
+      if (chLes.stretch?.length) inner += `<p>🏔 ${esc(Lx(chLes.stretch[0]))}</p>`;
+    }
+    const prevDeep = (S.rec.work || []).find((w) => w.id === `deep-${today()}-${subject}`)?.text || '';
+    deepHtml = `<div class="card c" id="deep"><h3>🚀 ${L(['Go deeper', 'Va plus loin', 'Ale pi fon', 'Profundiza'])}</h3>
+      <p>${L([`You finished in ${usedMin} min — the planned time for this subject is ${b.minutes} min. Use the rest to learn more with harder material:`, `Tu as fini en ${usedMin} min — le temps prévu pour cette matière est de ${b.minutes} min. Utilise le reste pour apprendre plus avec des exercices plus difficiles :`, `Ou fini nan ${usedMin} minit — tan ki prevwa pou matyè sa a se ${b.minutes} minit. Sèvi ak rès la pou aprann plis ak travay ki pi difisil:`, `Terminaste en ${usedMin} min; el tiempo previsto para esta materia es de ${b.minutes} min. Usa el resto para aprender más con material más difícil:`])}</p>
+      ${inner}${extra.map((it) => itemHtml(it, 'p')).join('')}
+      <p>✍️ ${L(['Explain the hardest question you did today as if you were teaching it to someone, step by step, and make up one harder question of your own with its answer.', 'Explique la question la plus difficile d\'aujourd\'hui comme si tu l\'enseignais, étape par étape, et invente une question plus difficile avec sa réponse.', 'Esplike kesyon ki te pi difisil jodi a tankou w ap anseye l, etap pa etap, epi envante yon kesyon ki pi difisil ak repons li.', 'Explica la pregunta más difícil de hoy como si se la enseñaras a alguien, paso a paso, e inventa una pregunta más difícil con su respuesta.'])}</p>
+      ${txtBox(`<textarea id="deepw">${esc(prevDeep)}</textarea>`)}<button class="btn" id="deepsave">${t('save')}</button></div>`;
+    lastPool = lastPool.concat(extra);
+    if (!res.fast) { res.fast = { usedMin, planned: b.minutes }; await save(); }
+  }
   let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
     ${b.hook ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
     ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
     ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
     ${repairHtml}${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${repairQs.length ? L(['Questions from your repair lesson above. Check each answer with ✓.', 'Questions de ta leçon de réparation ci-dessus. Vérifie chaque réponse avec ✓.', 'Kesyon sou leson reparasyon ki anwo a. Verifye chak repons ak ✓.', 'Preguntas de tu lección de repaso de arriba. Comprueba cada respuesta con ✓.']) : L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.'])}</p>${warm.map((it) => itemHtml(it, 'p')).join('')}</div>` : ''}
+    ${b.minutes && subject !== 'movement' ? `<p class="small mut">⏱ ${L(['Planned time for this subject', 'Temps prévu pour cette matière', 'Tan ki prevwa pou matyè sa a', 'Tiempo previsto para esta materia'])}: <b>${b.minutes} min</b></p>` : ''}
     ${watchNotice()}${subHtml}${lessonsHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
   if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
   else h += `<button class="btn red" id="fin">${t('finish')}</button>`;
+  h += deepHtml;
   app.innerHTML = h;
   bindPractice();
   if ($('#ckgo')) $('#ckgo').onclick = async () => {
@@ -905,6 +936,7 @@ async function block(subject) {
     await save(); block(subject);
   };
   if ($('#fin')) $('#fin').onclick = async () => { res.endedAt = new Date().toISOString(); try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {} await save(); go('#/student'); };
+  if ($('#deepsave')) $('#deepsave').onclick = async () => { const tx = $('#deepw').value; if (!tx.trim()) return; upsertWork({ id: `deep-${today()}-${subject}`, kind: 'go deeper', category: 'daily', subject: gradeSubject(subject), title: (b.title || subject) + ' — ' + L(['go deeper', 'aller plus loin', 'ale pi fon', 'profundizar']), text: tx, date: today() }); await save(); $('#deepsave').textContent = '✓'; };
   if ($('#subsave')) $('#subsave').onclick = async () => { const tx = $('#subch').value; if (!tx.trim()) return; upsertWork({ id: `sub-${today()}-${subject}`, kind: 'substitute challenge', category: 'daily', subject: gradeSubject(subject), title: b.substitute?.name || b.title || subject, text: tx, date: today() }); await save(); $('#subsave').textContent = '✓'; };
   if ($('#labsave')) $('#labsave').onclick = async () => { upsertWork({ id: `lab-${today()}-${subject}`, kind: 'lab report', category: 'project', subject: gradeSubject(subject), title: b.experiment.title, text: $('#lab').value, date: today() }); await save(); $('#labsave').textContent = '✓'; };
   if ($('#aigo')) $('#aigo').onclick = () => aiLesson(b);

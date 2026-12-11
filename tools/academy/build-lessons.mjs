@@ -42,8 +42,14 @@ export function checkLesson(les, skillmap, k12 = null) {
   if (!Array.isArray(les.stretch) || les.stretch.length < 2) E('needs at least 2 stretch problems');
   (les.stretch || []).forEach((x, i) => tri(x, `stretch ${i + 1}`));
   if (!Array.isArray(les.practice) || les.practice.length < 10) E('needs at least 10 practice items');
-  (les.practice || []).forEach((p, i) => {
-    const w = `practice ${i + 1}`; tri(p.q, w); tri(p.why, w + ' why');
+  // optional "advanced" part (owner, Dec 9/11 2026: challenge a student who finishes too fast): harder explanation,
+  // harder checked practice and a longer project, shown in the 'Go deeper' card
+  if (les.advanced !== undefined) {
+    const A = les.advanced; tri(A.explain, 'advanced explain', true); if (A.project) tri(A.project, 'advanced project');
+    if (!Array.isArray(A.practice) || A.practice.length < 5) E('advanced needs at least 5 practice items');
+  }
+  const checkItems = (list, label) => (list || []).forEach((p, i) => {
+    const w = `${label} ${i + 1}`; tri(p.q, w); tri(p.why, w + ' why');
     if (p.type === 'num') {
       const a = canonNum(p.a); if (a === null) E(`${w}: answer "${p.a}" is not a readable number`);
       if (p.calc !== undefined && canonNum(p.calc) !== a) E(`${w}: answer ${p.a} ≠ independent calculation ${p.calc} = ${canonNum(p.calc)}`);
@@ -60,8 +66,9 @@ export function checkLesson(les, skillmap, k12 = null) {
       }
     } else E(`${w}: type must be num or mc`);
   });
+  checkItems(les.practice, 'practice'); checkItems(les.advanced?.practice, 'advanced practice');
   // items with "run": "py" | "js" are executed; what they print must be the answer key
-  (les.practice || []).forEach((p, i) => {
+  [...(les.practice || []), ...(les.advanced?.practice || [])].forEach((p, i) => {
     if (!p.run) return;
     let out;
     try { out = execFileSync(p.run === 'js' ? 'node' : 'python3', [p.run === 'js' ? '-e' : '-c', p.code], { timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); }
