@@ -975,7 +975,7 @@ test('22. typing math (owner, Dec 9 2026: "we are missing the pi symbol"): answe
 test('23. language units for weeks 6–27 (owner, Dec 9 2026: the whole year written in advance): French A1 and A2 and Spanish A1 and A2 have a full unit every week 2–9, and Jake\'s tracks (French A1, Spanish A2) every week 2–27 — explanation in four languages, table, examples, 5 day focuses, 8 practice and 5 check questions with one right answer, stretch, listening text — and a Jake-like student gets them in his plan', async () => {
   const { settingsFromAnswers } = await import('../js/engine/settings.js');
   const L = cur.languages;
-  const LAST = { 'french A1': 35, 'french A2': 9, 'spanish A1': 9, 'spanish A2': 35 };   // raise as units for weeks 10–36 are written (priority (d))
+  const LAST = { 'french A1': 36, 'french A2': 10, 'spanish A1': 10, 'spanish A2': 36 };   // raise as units for weeks 10–36 are written (priority (d))
   for (const [lg, track] of [['french', 'A1'], ['french', 'A2'], ['spanish', 'A1'], ['spanish', 'A2']]) for (let w = 2; w <= Math.max(LAST[`${lg} ${track}`], ...L[lg][track].map((x) => x.week)); w++) {
     const u = L[lg][track].find((x) => x.week === w), at = `${lg} ${track} week ${w}`;
     assert.ok(u, `${at} exists`);
@@ -998,10 +998,10 @@ test('23. language units for weeks 6–27 (owner, Dec 9 2026: the whole year wri
     assert.equal(fr.lesson.theme, L.french.A1.find((x) => x.week === w).theme, `week ${w} French unit`);
     assert.equal(es.lesson.theme, L.spanish.A2.find((x) => x.week === w).theme, `week ${w} Spanish unit`);
   }
-  // the other two tracks: a student placed in French A2 (French baseline A1) and Spanish A1 (no Spanish yet) gets them every week 6–9
+  // the other two tracks: a student placed in French A2 (French baseline A1) and Spanish A1 (no Spanish yet) gets them every week 6 to the last written week
   const rec2 = { ...rec, settings: structuredClone(rec.settings), adapt: newAdaptState() };
   rec2.settings.languages.french.confirmed = 'A1'; delete rec2.settings.languages.spanish.confirmed;
-  for (let w = 6; w <= 9; w++) {
+  for (let w = 6; w <= Math.min(LAST['french A2'], LAST['spanish A1']); w++) {
     const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7)).toISOString().slice(0, 10), p = buildPlan(rec2, cur, d);
     const fr = p.blocks.find((b) => b.subject === 'french'), es = p.blocks.find((b) => b.subject === 'spanish');
     assert.equal(fr?.track, 'A2'); assert.equal(es?.track, 'A1');
