@@ -1,0 +1,721 @@
+{
+ "skill": "M6.NS2",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Negative numbers: the number line, comparing, adding and subtracting",
+  "fr": "Nombres négatifs : droite graduée, comparer, additionner et soustraire",
+  "ht": "Nonb negatif: liy nimewo, konpare, adisyone ak soustrè",
+  "es": "Números negativos: la recta numérica, comparar, sumar y restar"
+ },
+ "goals": {
+  "en": [
+   "Place negative numbers on a number line and find opposites and absolute values",
+   "Compare and order negative and positive numbers",
+   "Add positive and negative numbers, with and without a number line",
+   "Subtract negative numbers by adding the opposite, and solve problems about temperature, height and money"
+  ],
+  "fr": [
+   "Placer des nombres négatifs sur une droite graduée et trouver les opposés et les valeurs absolues",
+   "Comparer et ranger des nombres négatifs et positifs",
+   "Additionner des nombres positifs et négatifs, avec et sans droite graduée",
+   "Soustraire des nombres négatifs en ajoutant l'opposé, et résoudre des problèmes de température, d'altitude et d'argent"
+  ],
+  "ht": [
+   "Mete nonb negatif sou yon liy nimewo epi jwenn opoze ak valè absoli",
+   "Konpare epi mete nonb negatif ak pozitif nan lòd",
+   "Adisyone nonb pozitif ak negatif, avèk oswa san liy nimewo",
+   "Soustrè nonb negatif lè w adisyone opoze a, epi rezoud pwoblèm sou tanperati, wotè ak lajan"
+  ],
+  "es": [
+   "Ubicar números negativos en la recta numérica y hallar opuestos y valores absolutos",
+   "Comparar y ordenar números negativos y positivos",
+   "Sumar números positivos y negativos, con y sin recta numérica",
+   "Restar números negativos sumando el opuesto, y resolver problemas de temperatura, altura y dinero"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Negative numbers are less than zero. On a number line, zero is in the middle, positive numbers go to the right and negative numbers go to the left: … −3, −2, −1, 0, 1, 2, 3 … The opposite of 5 is −5: the same distance from 0 on the other side. The absolute value is the distance from 0, so |−5| = 5 and |5| = 5.",
+   "Further left means smaller. −7 is further left than −2, so −7 < −2, even though 7 is bigger than 2. Think of temperature: −7 °C is colder than −2 °C. Every negative number is less than 0, and 0 is less than every positive number.",
+   "Adding: start at the first number and move along the line. Adding a positive number moves right; adding a negative number moves left. −5 + 8: start at −5 and move 8 to the right; you land on 3. The shortcut: if the signs are the same, add the sizes and keep the sign (−6 + (−4) = −10); if the signs are different, subtract the smaller size from the bigger one and keep the sign of the bigger one (−5 + 8 = +3, 7 + (−10) = −3). Do not add the sizes and keep the minus sign: −5 + 8 is not −13.",
+   "Subtracting a number is the same as adding its opposite. 4 − (−6) = 4 + 6 = 10. Taking away a debt of 6 dollars leaves you 6 dollars better off. −2 − 5 = −2 + (−5) = −7. Two minus signs side by side, as in − (−6), become a plus. 4 − (−6) is not −2: that would be subtracting a positive 6.",
+   "The difference between two numbers is the bigger one minus the smaller one, the distance between them on the line. From −5 °C up to 8 °C is 8 − (−5) = 13 degrees. Sea level is 0 for heights: a diver 18 m below the surface is at −18 m. A bank balance below 0 means money is owed."
+  ],
+  "fr": [
+   "Les nombres négatifs sont plus petits que zéro. Sur une droite graduée, zéro est au milieu, les nombres positifs vont vers la droite et les nombres négatifs vers la gauche : … −3, −2, −1, 0, 1, 2, 3 … L'opposé de 5 est −5 : la même distance de 0, de l'autre côté. La valeur absolue est la distance à 0, donc |−5| = 5 et |5| = 5.",
+   "Plus à gauche veut dire plus petit. −7 est plus à gauche que −2, donc −7 < −2, même si 7 est plus grand que 2. Pense à la température : −7 °C est plus froid que −2 °C. Tout nombre négatif est plus petit que 0, et 0 est plus petit que tout nombre positif.",
+   "Additionner : pars du premier nombre et déplace-toi sur la droite graduée. Ajouter un nombre positif fait aller à droite ; ajouter un nombre négatif fait aller à gauche. −5 + 8 : pars de −5 et avance de 8 vers la droite ; tu arrives à 3. Le raccourci : si les signes sont pareils, additionne les grandeurs et garde le signe (−6 + (−4) = −10) ; si les signes sont différents, soustrais la plus petite grandeur de la plus grande et garde le signe de la plus grande (−5 + 8 = +3, 7 + (−10) = −3). N'additionne pas les grandeurs en gardant le signe moins : −5 + 8 ne fait pas −13.",
+   "Soustraire un nombre, c'est ajouter son opposé. 4 − (−6) = 4 + 6 = 10. Effacer une dette de 6 dollars te laisse 6 dollars de plus. −2 − 5 = −2 + (−5) = −7. Deux signes moins côte à côte, comme dans − (−6), deviennent un plus. 4 − (−6) ne fait pas −2 : ce serait soustraire 6 positif.",
+   "L'écart entre deux nombres, c'est le plus grand moins le plus petit, la distance entre eux sur la droite. De −5 °C à 8 °C, il y a 8 − (−5) = 13 degrés. Le niveau de la mer est le 0 des altitudes : une plongeuse à 18 m sous la surface est à −18 m. Un solde bancaire sous 0 veut dire qu'on doit de l'argent."
+  ],
+  "ht": [
+   "Nonb negatif yo pi piti pase zewo. Sou yon liy nimewo, zewo nan mitan, nonb pozitif yo ale sou bò dwat epi nonb negatif yo ale sou bò goch: … −3, −2, −1, 0, 1, 2, 3 … Opoze 5 se −5: menm distans ak 0, lòt bò a. Valè absoli a se distans ak 0, kidonk |−5| = 5 epi |5| = 5.",
+   "Plis sou bò goch vle di pi piti. −7 pi lwen sou bò goch pase −2, kidonk −7 < −2, menm si 7 pi gwo pase 2. Panse ak tanperati: −7 °C pi frèt pase −2 °C. Tout nonb negatif pi piti pase 0, epi 0 pi piti pase tout nonb pozitif.",
+   "Adisyone: kòmanse sou premye nonb lan epi deplase sou liy lan. Lè w adisyone yon nonb pozitif, ou ale adwat; lè w adisyone yon nonb negatif, ou ale agoch. −5 + 8: kòmanse sou −5 epi avanse 8 adwat; ou rive sou 3. Rakousi a: si siy yo menm, adisyone gwosè yo epi kenbe siy lan (−6 + (−4) = −10); si siy yo diferan, retire pi piti gwosè a nan pi gwo a epi kenbe siy pi gwo a (−5 + 8 = +3, 7 + (−10) = −3). Pa adisyone gwosè yo epi kenbe siy mwens lan: −5 + 8 pa bay −13.",
+   "Soustrè yon nonb se menm bagay ak adisyone opoze l. 4 − (−6) = 4 + 6 = 10. Lè yo efase yon dèt 6 dola, ou gen 6 dola anplis. −2 − 5 = −2 + (−5) = −7. De siy mwens kole youn ak lòt, tankou nan − (−6), tounen yon plis. 4 − (−6) pa bay −2: sa t ap soustrè 6 pozitif.",
+   "Diferans ant de nonb se pi gwo a mwens pi piti a, distans ant yo sou liy lan. Soti −5 °C rive 8 °C, gen 8 − (−5) = 13 degre. Nivo lanmè a se 0 pou wotè: yon plonjè ki 18 m anba sifas dlo a nan −18 m. Yon balans labank anba 0 vle di ou dwe lajan."
+  ],
+  "es": [
+   "Los números negativos son menores que cero. En la recta numérica, el cero está en el medio, los positivos van a la derecha y los negativos a la izquierda: … −3, −2, −1, 0, 1, 2, 3 … El opuesto de 5 es −5: la misma distancia al 0, del otro lado. El valor absoluto es la distancia al 0, así que |−5| = 5 y |5| = 5.",
+   "Más a la izquierda significa menor. −7 está más a la izquierda que −2, así que −7 < −2, aunque 7 sea mayor que 2. Piensa en la temperatura: −7 °C es más frío que −2 °C. Todo número negativo es menor que 0, y 0 es menor que todo número positivo.",
+   "Sumar: empieza en el primer número y muévete por la recta. Sumar un positivo te mueve a la derecha; sumar un negativo te mueve a la izquierda. −5 + 8: empieza en −5 y muévete 8 a la derecha; llegas a 3. El atajo: si los signos son iguales, suma los tamaños y deja el signo (−6 + (−4) = −10); si los signos son distintos, resta el tamaño menor del mayor y deja el signo del mayor (−5 + 8 = +3, 7 + (−10) = −3). No sumes los tamaños dejando el signo menos: −5 + 8 no es −13.",
+   "Restar un número es lo mismo que sumar su opuesto. 4 − (−6) = 4 + 6 = 10. Que te perdonen una deuda de 6 dólares te deja con 6 dólares más a tu favor. −2 − 5 = −2 + (−5) = −7. Dos signos menos juntos, como en − (−6), se convierten en un más. 4 − (−6) no es −2: eso sería restar un 6 positivo.",
+   "La diferencia entre dos números es el mayor menos el menor, la distancia entre ellos en la recta. De −5 °C a 8 °C hay 8 − (−5) = 13 grados. El nivel del mar es el 0 de las alturas: una buceadora a 18 m bajo la superficie está a −18 m. Un saldo bancario por debajo de 0 significa que se debe dinero."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Calculate −5 + 8.",
+    "fr": "Calcule −5 + 8.",
+    "ht": "Kalkile −5 + 8.",
+    "es": "Calcula −5 + 8."
+   },
+   "steps": {
+    "en": [
+     "Start at −5 on the number line.",
+     "Adding 8 means moving 8 steps to the right: −4, −3, −2, −1, 0, 1, 2, 3.",
+     "Shortcut: the signs are different, so 8 − 5 = 3, and 8 is the bigger size, so the answer is positive.",
+     "Not −13 (that adds the sizes) and not −3 (wrong sign)."
+    ],
+    "fr": [
+     "Pars de −5 sur la droite graduée.",
+     "Ajouter 8 veut dire avancer de 8 pas vers la droite : −4, −3, −2, −1, 0, 1, 2, 3.",
+     "Raccourci : les signes sont différents, donc 8 − 5 = 3, et 8 est la plus grande grandeur, donc la réponse est positive.",
+     "Pas −13 (ça additionne les grandeurs) ni −3 (mauvais signe)."
+    ],
+    "ht": [
+     "Kòmanse sou −5 sou liy nimewo a.",
+     "Adisyone 8 vle di fè 8 pa adwat: −4, −3, −2, −1, 0, 1, 2, 3.",
+     "Rakousi: siy yo diferan, kidonk 8 − 5 = 3, epi 8 se pi gwo gwosè a, kidonk repons lan pozitif.",
+     "Se pa −13 (sa adisyone gwosè yo) ni −3 (move siy)."
+    ],
+    "es": [
+     "Empieza en −5 en la recta numérica.",
+     "Sumar 8 significa moverse 8 pasos a la derecha: −4, −3, −2, −1, 0, 1, 2, 3.",
+     "Atajo: los signos son distintos, así que 8 − 5 = 3, y 8 es el tamaño mayor, así que el resultado es positivo.",
+     "No −13 (eso suma los tamaños) ni −3 (signo equivocado)."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 3",
+    "fr": "Réponse : 3",
+    "ht": "Repons: 3",
+    "es": "Respuesta: 3"
+   }
+  },
+  {
+   "q": {
+    "en": "Calculate 4 − (−6).",
+    "fr": "Calcule 4 − (−6).",
+    "ht": "Kalkile 4 − (−6).",
+    "es": "Calcula 4 − (−6)."
+   },
+   "steps": {
+    "en": [
+     "Subtracting a number = adding its opposite. The opposite of −6 is 6.",
+     "4 − (−6) = 4 + 6 = 10.",
+     "On the line: the distance from −6 up to 4 is 10 steps.",
+     "Not −2: that would be 4 − 6."
+    ],
+    "fr": [
+     "Soustraire un nombre = ajouter son opposé. L'opposé de −6 est 6.",
+     "4 − (−6) = 4 + 6 = 10.",
+     "Sur la droite : la distance de −6 jusqu'à 4 est de 10 pas.",
+     "Pas −2 : ce serait 4 − 6."
+    ],
+    "ht": [
+     "Soustrè yon nonb = adisyone opoze l. Opoze −6 se 6.",
+     "4 − (−6) = 4 + 6 = 10.",
+     "Sou liy lan: distans soti −6 rive 4 se 10 pa.",
+     "Se pa −2: sa ta 4 − 6."
+    ],
+    "es": [
+     "Restar un número = sumar su opuesto. El opuesto de −6 es 6.",
+     "4 − (−6) = 4 + 6 = 10.",
+     "En la recta: la distancia de −6 hasta 4 es de 10 pasos.",
+     "No −2: eso sería 4 − 6."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 10",
+    "fr": "Réponse : 10",
+    "ht": "Repons: 10",
+    "es": "Respuesta: 10"
+   }
+  },
+  {
+   "q": {
+    "en": "Which is smaller, −7 or −2?",
+    "fr": "Lequel est le plus petit, −7 ou −2 ?",
+    "ht": "Kiyès ki pi piti, −7 oswa −2?",
+    "es": "¿Cuál es menor, −7 o −2?"
+   },
+   "steps": {
+    "en": [
+     "On the number line, −7 is 7 steps left of 0 and −2 is 2 steps left of 0.",
+     "Further left means smaller, so −7 < −2.",
+     "Check with temperature: −7 °C is colder than −2 °C."
+    ],
+    "fr": [
+     "Sur la droite, −7 est à 7 pas à gauche de 0 et −2 à 2 pas à gauche de 0.",
+     "Plus à gauche veut dire plus petit, donc −7 < −2.",
+     "Vérifie avec la température : −7 °C est plus froid que −2 °C."
+    ],
+    "ht": [
+     "Sou liy lan, −7 se 7 pa agoch 0 epi −2 se 2 pa agoch 0.",
+     "Plis agoch vle di pi piti, kidonk −7 < −2.",
+     "Verifye ak tanperati: −7 °C pi frèt pase −2 °C."
+    ],
+    "es": [
+     "En la recta, −7 está 7 pasos a la izquierda del 0 y −2 está 2 pasos a la izquierda del 0.",
+     "Más a la izquierda significa menor, así que −7 < −2.",
+     "Compruébalo con la temperatura: −7 °C es más frío que −2 °C."
+    ]
+   },
+   "answer": {
+    "en": "Answer: −7",
+    "fr": "Réponse : −7",
+    "ht": "Repons: −7",
+    "es": "Respuesta: −7"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "The number line, opposites and absolute value",
+    "fr": "La droite graduée, les opposés et la valeur absolue",
+    "ht": "Liy nimewo a, opoze ak valè absoli",
+    "es": "La recta numérica, los opuestos y el valor absoluto"
+   },
+   "world": {
+    "en": "In many buildings the elevator buttons below the ground floor read −1 and −2 (or B1 and B2): the ground floor is 0, the floors above are positive and the parking levels below are negative.",
+    "fr": "Dans beaucoup d'immeubles, les boutons de l'ascenseur sous le rez-de-chaussée indiquent −1 et −2 : le rez-de-chaussée est 0, les étages au-dessus sont positifs et les parkings en dessous sont négatifs.",
+    "ht": "Nan anpil bilding, bouton asansè yo anba rezdechose a make −1 ak −2: rezdechose a se 0, etaj anlè yo pozitif epi pakin anba yo negatif.",
+    "es": "En muchos edificios los botones del ascensor por debajo de la planta baja dicen −1 y −2 (o S1 y S2): la planta baja es 0, los pisos de arriba son positivos y los estacionamientos de abajo son negativos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Comparing and ordering negative numbers",
+    "fr": "Comparer et ranger des nombres négatifs",
+    "ht": "Konpare epi mete nonb negatif nan lòd",
+    "es": "Comparar y ordenar números negativos"
+   },
+   "world": {
+    "en": "In golf, scores are given compared with \"par\": a player at −3 took 3 strokes fewer than par and beats a player at −1. The lowest score wins, so reading which negative number is smaller decides the winner.",
+    "fr": "Au golf, les scores sont donnés par rapport au « par » : un joueur à −3 a joué 3 coups de moins que le par et bat un joueur à −1. Le score le plus bas gagne, donc savoir quel nombre négatif est le plus petit désigne le gagnant.",
+    "ht": "Nan gòlf, yo bay nòt yo konpare ak « pa » a: yon jwè ki nan −3 frape 3 kou mwens pase pa a epi li bat yon jwè ki nan −1. Nòt ki pi ba a genyen, kidonk lè w konnen ki nonb negatif ki pi piti, ou konnen kiyès ki genyen.",
+    "es": "En el golf, los resultados se dan respecto al «par»: un jugador con −3 hizo 3 golpes menos que el par y le gana a uno con −1. Gana el resultado más bajo, así que saber qué número negativo es menor decide quién gana."
+   }
+  },
+  {
+   "focus": {
+    "en": "Adding positive and negative numbers",
+    "fr": "Additionner des nombres positifs et négatifs",
+    "ht": "Adisyone nonb pozitif ak negatif",
+    "es": "Sumar números positivos y negativos"
+   },
+   "world": {
+    "en": "A money diary works with signed numbers: money earned is positive and money spent or owed is negative. Adding them in order gives the running balance, and a balance below 0 means you owe.",
+    "fr": "Un carnet de comptes marche avec des nombres signés : l'argent gagné est positif, l'argent dépensé ou dû est négatif. Les additionner dans l'ordre donne le solde, et un solde sous 0 veut dire qu'on doit de l'argent.",
+    "ht": "Yon kaye lajan mache ak nonb ki gen siy: lajan ou touche pozitif, lajan ou depanse oswa ou dwe negatif. Lè w adisyone yo nan lòd, ou jwenn balans lan, epi yon balans anba 0 vle di ou dwe.",
+    "es": "Un cuaderno de cuentas funciona con números con signo: el dinero ganado es positivo y el dinero gastado o debido es negativo. Al sumarlos en orden se obtiene el saldo, y un saldo por debajo de 0 significa que debes."
+   }
+  },
+  {
+   "focus": {
+    "en": "Subtracting negative numbers: add the opposite",
+    "fr": "Soustraire des nombres négatifs : ajouter l'opposé",
+    "ht": "Soustrè nonb negatif: adisyone opoze a",
+    "es": "Restar números negativos: sumar el opuesto"
+   },
+   "world": {
+    "en": "Weather reports give the change in temperature between night and day. If the night was −6 °F and the afternoon 15 °F, the change is 15 − (−6) = 21 degrees, not 9.",
+    "fr": "Les bulletins météo donnent la variation de température entre la nuit et le jour. Si la nuit était à −6 °F et l'après-midi à 15 °F, la variation est 15 − (−6) = 21 degrés, pas 9.",
+    "ht": "Bilten meteyo bay chanjman tanperati ant lannwit ak lajounen. Si lannwit lan te −6 °F epi apremidi a 15 °F, chanjman an se 15 − (−6) = 21 degre, se pa 9.",
+    "es": "Los partes del tiempo dan el cambio de temperatura entre la noche y el día. Si la noche estuvo a −6 °F y la tarde a 15 °F, el cambio es 15 − (−6) = 21 grados, no 9."
+   }
+  },
+  {
+   "focus": {
+    "en": "Word problems: temperature, height and money",
+    "fr": "Problèmes : température, altitude et argent",
+    "ht": "Pwoblèm: tanperati, wotè ak lajan",
+    "es": "Problemas: temperatura, altura y dinero"
+   },
+   "world": {
+    "en": "Heights on maps are measured from sea level, which is 0. The shore of the Dead Sea, between Jordan and Israel, is the lowest land on Earth, more than 400 m below sea level; divers and submarines also work with negative depths.",
+    "fr": "Les altitudes sur les cartes se mesurent à partir du niveau de la mer, qui vaut 0. Le rivage de la mer Morte, entre la Jordanie et Israël, est la terre la plus basse du monde, à plus de 400 m sous le niveau de la mer ; les plongeurs et les sous-marins travaillent aussi avec des profondeurs négatives.",
+    "ht": "Yo mezire wotè sou kat yo apati nivo lanmè a, ki vo 0. Rivaj Lanmè Mouri a, ant Jòdani ak Izrayèl, se tè ki pi ba sou Latè, plis pase 400 m anba nivo lanmè a; plonjè ak soumaren travay tou ak pwofondè negatif.",
+    "es": "Las alturas de los mapas se miden desde el nivel del mar, que vale 0. La orilla del mar Muerto, entre Jordania e Israel, es la tierra más baja del planeta, a más de 400 m bajo el nivel del mar; los buzos y los submarinos también trabajan con profundidades negativas."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Find two whole numbers (positive or negative) whose sum is −3 and whose difference (first − second) is 7. Then find two whose sum is 0 and whose difference is 10. Type how you found them and check each pair.",
+   "fr": "Trouve deux nombres entiers (positifs ou négatifs) dont la somme fait −3 et dont la différence (le premier − le deuxième) fait 7. Puis trouve-en deux dont la somme fait 0 et la différence 10. Tape comment tu les as trouvés et vérifie chaque paire.",
+   "ht": "Jwenn de nonb antye (pozitif oswa negatif) ki bay −3 lè w adisyone yo epi 7 lè w soustrè yo (premye a − dezyèm lan). Apre sa jwenn de ki bay 0 lè w adisyone yo epi 10 lè w soustrè yo. Tape kijan ou jwenn yo epi verifye chak pè.",
+   "es": "Encuentra dos números enteros (positivos o negativos) cuya suma sea −3 y cuya diferencia (el primero − el segundo) sea 7. Luego encuentra dos cuya suma sea 0 y cuya diferencia sea 10. Escribe cómo los encontraste y comprueba cada pareja."
+  },
+  {
+   "en": "The pattern 10, 6, 2, −2, … goes down by 4 each time. What are the next four numbers? What is the 10th number? Which number in the pattern is the first one below −30?",
+   "fr": "La suite 10, 6, 2, −2, … baisse de 4 à chaque fois. Quels sont les quatre nombres suivants ? Quel est le 10e nombre ? Quel est le premier nombre de la suite plus petit que −30 ?",
+   "ht": "Seri 10, 6, 2, −2, … desann 4 chak fwa. Ki kat nonb ki vini apre yo? Ki 10yèm nonb lan? Ki premye nonb nan seri a ki pi piti pase −30?",
+   "es": "La sucesión 10, 6, 2, −2, … baja 4 cada vez. ¿Cuáles son los cuatro números siguientes? ¿Cuál es el décimo número? ¿Cuál es el primer número de la sucesión menor que −30?"
+  },
+  {
+   "en": "Explain to a younger child, in your own words and with a temperature or money story, why 4 − (−6) is 10 and not −2. Type your explanation and one more example of your own with its answer.",
+   "fr": "Explique à un enfant plus jeune, avec tes mots et une histoire de température ou d'argent, pourquoi 4 − (−6) fait 10 et non −2. Tape ton explication et un autre exemple à toi avec sa réponse.",
+   "ht": "Eksplike yon timoun ki pi piti, ak pwòp mo pa w epi ak yon istwa tanperati oswa lajan, poukisa 4 − (−6) bay 10 epi pa −2. Tape eksplikasyon ou ak yon lòt egzanp pa w ak repons li.",
+   "es": "Explícale a un niño más pequeño, con tus palabras y con una historia de temperatura o de dinero, por qué 4 − (−6) es 10 y no −2. Escribe tu explicación y otro ejemplo tuyo con su respuesta."
+  }
+ ],
+ "task": {
+  "en": "Keep a pretend money diary for one week in the built-in sheet (🛠). Start at 0 in cell B1. Each day type at least one change in column B: money earned as a positive number and money spent or owed as a negative number, with a short label in column A. Use =SUM to find the balance after each day and mark every day the balance was below 0. Then write three questions about your diary for a family member (for example \"How much lower was Tuesday's balance than Monday's?\") and type the answers with your working. No outside websites.",
+  "fr": "Tiens un carnet de comptes imaginaire pendant une semaine dans le tableur intégré (🛠). Commence à 0 dans la cellule B1. Chaque jour, tape au moins un changement dans la colonne B : l'argent gagné en nombre positif et l'argent dépensé ou dû en nombre négatif, avec une petite étiquette dans la colonne A. Utilise =SUM pour trouver le solde après chaque jour et repère chaque jour où le solde était sous 0. Puis écris trois questions sur ton carnet pour quelqu'un de ta famille (par exemple « De combien le solde de mardi était-il plus bas que celui de lundi ? ») et tape les réponses avec ton calcul. Pas de sites extérieurs.",
+  "ht": "Kenbe yon kaye lajan pou jwe pandan yon semèn nan fèy kalkil ki entegre a (🛠). Kòmanse ak 0 nan selil B1. Chak jou, tape omwen yon chanjman nan kolòn B: lajan ou touche kòm nonb pozitif epi lajan ou depanse oswa ou dwe kòm nonb negatif, ak yon ti etikèt nan kolòn A. Sèvi ak =SUM pou jwenn balans lan apre chak jou epi make chak jou balans lan te anba 0. Apre sa ekri twa kesyon sou kaye ou pou yon moun nan fanmi ou (pa egzanp « Konbyen balans madi a te pi ba pase balans lendi a? ») epi tape repons yo ak kalkil ou. Pa gen sit deyò.",
+  "es": "Lleva un cuaderno de cuentas inventado durante una semana en la hoja de cálculo integrada (🛠). Empieza en 0 en la celda B1. Cada día escribe al menos un cambio en la columna B: el dinero ganado como número positivo y el dinero gastado o que debes como número negativo, con una etiqueta corta en la columna A. Usa =SUM para hallar el saldo después de cada día y marca cada día en que el saldo estuvo por debajo de 0. Luego escribe tres preguntas sobre tu cuaderno para alguien de tu familia (por ejemplo «¿Cuánto más bajo fue el saldo del martes que el del lunes?») y escribe las respuestas con tus cálculos. Sin sitios externos."
+ },
+ "practice": [
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is smaller, −7 or −2?",
+    "fr": "Quel nombre est le plus petit, −7 ou −2 ?",
+    "ht": "Ki nonb ki pi piti, −7 oswa −2?",
+    "es": "¿Qué número es menor, −7 o −2?"
+   },
+   "o": {
+    "en": [
+     "−7",
+     "−2",
+     "They are equal"
+    ],
+    "fr": [
+     "−7",
+     "−2",
+     "Ils sont égaux"
+    ],
+    "ht": [
+     "−7",
+     "−2",
+     "Yo egal"
+    ],
+    "es": [
+     "−7",
+     "−2",
+     "Son iguales"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "−7 is further left on the number line, so −7 < −2 (−7 °C is colder than −2 °C). With negatives, the bigger size is the smaller number.",
+    "fr": "−7 est plus à gauche sur la droite, donc −7 < −2 (−7 °C est plus froid que −2 °C). Avec les négatifs, la plus grande grandeur donne le plus petit nombre.",
+    "ht": "−7 pi lwen agoch sou liy lan, kidonk −7 < −2 (−7 °C pi frèt pase −2 °C). Ak nonb negatif, pi gwo gwosè a se pi piti nonb lan.",
+    "es": "−7 está más a la izquierda en la recta, así que −7 < −2 (−7 °C es más frío que −2 °C). Con los negativos, el tamaño mayor es el número menor."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "−5 + 8 = ?",
+    "fr": "−5 + 8 = ?",
+    "ht": "−5 + 8 = ?",
+    "es": "−5 + 8 = ?"
+   },
+   "a": "3",
+   "calc": "8-5",
+   "why": {
+    "en": "Start at −5 and move 8 to the right: you reach 3. Different signs: 8 − 5 = 3, positive because 8 is bigger. Not −13 or −3.",
+    "fr": "Pars de −5 et avance de 8 vers la droite : tu arrives à 3. Signes différents : 8 − 5 = 3, positif car 8 est plus grand. Pas −13 ni −3.",
+    "ht": "Kòmanse sou −5 epi avanse 8 adwat: ou rive sou 3. Siy diferan: 8 − 5 = 3, pozitif paske 8 pi gwo. Se pa −13 ni −3.",
+    "es": "Empieza en −5 y muévete 8 a la derecha: llegas a 3. Signos distintos: 8 − 5 = 3, positivo porque 8 es mayor. No −13 ni −3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "4 − (−6) = ?",
+    "fr": "4 − (−6) = ?",
+    "ht": "4 − (−6) = ?",
+    "es": "4 − (−6) = ?"
+   },
+   "a": "10",
+   "calc": "4+6",
+   "why": {
+    "en": "Subtracting −6 is adding 6: 4 + 6 = 10. Not −2 — that is 4 − 6.",
+    "fr": "Soustraire −6, c'est ajouter 6 : 4 + 6 = 10. Pas −2 — c'est 4 − 6.",
+    "ht": "Soustrè −6 se adisyone 6: 4 + 6 = 10. Se pa −2 — sa se 4 − 6.",
+    "es": "Restar −6 es sumar 6: 4 + 6 = 10. No −2: eso es 4 − 6."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Put in order from least to greatest: −3, 5, −8, 0",
+    "fr": "Range du plus petit au plus grand : −3, 5, −8, 0",
+    "ht": "Mete nan lòd soti nan pi piti rive nan pi gwo: −3, 5, −8, 0",
+    "es": "Ordena de menor a mayor: −3, 5, −8, 0"
+   },
+   "o": {
+    "en": [
+     "−8, −3, 0, 5",
+     "−3, −8, 0, 5",
+     "0, −3, 5, −8",
+     "5, 0, −3, −8"
+    ],
+    "fr": [
+     "−8, −3, 0, 5",
+     "−3, −8, 0, 5",
+     "0, −3, 5, −8",
+     "5, 0, −3, −8"
+    ],
+    "ht": [
+     "−8, −3, 0, 5",
+     "−3, −8, 0, 5",
+     "0, −3, 5, −8",
+     "5, 0, −3, −8"
+    ],
+    "es": [
+     "−8, −3, 0, 5",
+     "−3, −8, 0, 5",
+     "0, −3, 5, −8",
+     "5, 0, −3, −8"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "From left to right on the number line: −8, −3, 0, 5. −8 comes before −3 because it is further below 0.",
+    "fr": "De gauche à droite sur la droite : −8, −3, 0, 5. −8 vient avant −3 parce qu'il est plus loin sous 0.",
+    "ht": "Soti agoch rive adwat sou liy lan: −8, −3, 0, 5. −8 vini anvan −3 paske li pi lwen anba 0.",
+    "es": "De izquierda a derecha en la recta: −8, −3, 0, 5. −8 va antes que −3 porque está más por debajo de 0."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the opposite of −12?",
+    "fr": "Quel est l'opposé de −12 ?",
+    "ht": "Ki opoze −12?",
+    "es": "¿Cuál es el opuesto de −12?"
+   },
+   "a": "12",
+   "calc": "0-(-12)",
+   "why": {
+    "en": "The opposite is the same distance from 0 on the other side: 12.",
+    "fr": "L'opposé est à la même distance de 0, de l'autre côté : 12.",
+    "ht": "Opoze a nan menm distans ak 0, lòt bò a: 12.",
+    "es": "El opuesto está a la misma distancia del 0, del otro lado: 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the absolute value |−9|?",
+    "fr": "Quelle est la valeur absolue |−9| ?",
+    "ht": "Ki valè absoli |−9|?",
+    "es": "¿Cuál es el valor absoluto |−9|?"
+   },
+   "a": "9",
+   "calc": "0-(-9)",
+   "why": {
+    "en": "Absolute value is the distance from 0, and −9 is 9 steps from 0. A distance is never negative.",
+    "fr": "La valeur absolue est la distance à 0, et −9 est à 9 pas de 0. Une distance n'est jamais négative.",
+    "ht": "Valè absoli se distans ak 0, epi −9 se 9 pa lwen 0. Yon distans pa janm negatif.",
+    "es": "El valor absoluto es la distancia al 0, y −9 está a 9 pasos del 0. Una distancia nunca es negativa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "−6 + (−4) = ?",
+    "fr": "−6 + (−4) = ?",
+    "ht": "−6 + (−4) = ?",
+    "es": "−6 + (−4) = ?"
+   },
+   "a": "-10",
+   "calc": "-6-4",
+   "why": {
+    "en": "Same signs: add the sizes (6 + 4 = 10) and keep the minus sign: −10.",
+    "fr": "Signes pareils : additionne les grandeurs (6 + 4 = 10) et garde le signe moins : −10.",
+    "ht": "Menm siy: adisyone gwosè yo (6 + 4 = 10) epi kenbe siy mwens lan: −10.",
+    "es": "Signos iguales: suma los tamaños (6 + 4 = 10) y deja el signo menos: −10."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "−9 + 3 = ?",
+    "fr": "−9 + 3 = ?",
+    "ht": "−9 + 3 = ?",
+    "es": "−9 + 3 = ?"
+   },
+   "a": "-6",
+   "calc": "3-9",
+   "why": {
+    "en": "Different signs: 9 − 3 = 6, and 9 (negative) is the bigger size, so −6. Start at −9 and move 3 right.",
+    "fr": "Signes différents : 9 − 3 = 6, et 9 (négatif) est la plus grande grandeur, donc −6. Pars de −9 et avance de 3 vers la droite.",
+    "ht": "Siy diferan: 9 − 3 = 6, epi 9 (negatif) se pi gwo gwosè a, kidonk −6. Kòmanse sou −9 epi avanse 3 adwat.",
+    "es": "Signos distintos: 9 − 3 = 6, y 9 (negativo) es el tamaño mayor, así que −6. Empieza en −9 y muévete 3 a la derecha."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "7 + (−10) = ?",
+    "fr": "7 + (−10) = ?",
+    "ht": "7 + (−10) = ?",
+    "es": "7 + (−10) = ?"
+   },
+   "a": "-3",
+   "calc": "7-10",
+   "why": {
+    "en": "Adding −10 moves 10 to the left from 7: you pass 0 and land on −3. (10 − 7 = 3, sign of the 10.)",
+    "fr": "Ajouter −10 fait reculer de 10 depuis 7 : tu passes 0 et tu arrives à −3. (10 − 7 = 3, signe du 10.)",
+    "ht": "Adisyone −10 fè w rekile 10 apati 7: ou pase 0 epi ou rive sou −3. (10 − 7 = 3, siy 10 an.)",
+    "es": "Sumar −10 te mueve 10 a la izquierda desde 7: pasas el 0 y llegas a −3. (10 − 7 = 3, signo del 10.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "−2 − 5 = ?",
+    "fr": "−2 − 5 = ?",
+    "ht": "−2 − 5 = ?",
+    "es": "−2 − 5 = ?"
+   },
+   "a": "-7",
+   "calc": "-2+(-5)",
+   "why": {
+    "en": "−2 − 5 = −2 + (−5): start at −2 and move 5 more to the left: −7.",
+    "fr": "−2 − 5 = −2 + (−5) : pars de −2 et recule encore de 5 : −7.",
+    "ht": "−2 − 5 = −2 + (−5): kòmanse sou −2 epi rekile 5 ankò: −7.",
+    "es": "−2 − 5 = −2 + (−5): empieza en −2 y muévete 5 más a la izquierda: −7."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "−3 − (−8) = ?",
+    "fr": "−3 − (−8) = ?",
+    "ht": "−3 − (−8) = ?",
+    "es": "−3 − (−8) = ?"
+   },
+   "a": "5",
+   "calc": "-3+8",
+   "why": {
+    "en": "Subtracting −8 is adding 8: −3 + 8 = 5.",
+    "fr": "Soustraire −8, c'est ajouter 8 : −3 + 8 = 5.",
+    "ht": "Soustrè −8 se adisyone 8: −3 + 8 = 5.",
+    "es": "Restar −8 es sumar 8: −3 + 8 = 5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "At 6 a.m. the temperature is −4 °C. By noon it has risen 11 degrees. What is the temperature at noon, in °C?",
+    "fr": "À 6 h, il fait −4 °C. À midi, la température a monté de 11 degrés. Quelle est la température à midi, en °C ?",
+    "ht": "A 6 è nan maten tanperati a se −4 °C. Rive midi li monte 11 degre. Ki tanperati a midi, an °C?",
+    "es": "A las 6 de la mañana la temperatura es de −4 °C. Al mediodía ha subido 11 grados. ¿Qué temperatura hace al mediodía, en °C?"
+   },
+   "a": "7",
+   "calc": "-4+11",
+   "why": {
+    "en": "Rising means adding: −4 + 11 = 7 °C.",
+    "fr": "Monter veut dire ajouter : −4 + 11 = 7 °C.",
+    "ht": "Monte vle di adisyone: −4 + 11 = 7 °C.",
+    "es": "Subir significa sumar: −4 + 11 = 7 °C."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The night temperature was −6 °F and the afternoon temperature was 15 °F. How many degrees warmer was the afternoon?",
+    "fr": "La nuit, il faisait −6 °F et l'après-midi 15 °F. De combien de degrés l'après-midi était-il plus chaud ?",
+    "ht": "Lannwit tanperati a te −6 °F epi apremidi a 15 °F. Konbyen degre apremidi a te pi cho?",
+    "es": "En la noche la temperatura fue de −6 °F y en la tarde de 15 °F. ¿Cuántos grados más cálida fue la tarde?"
+   },
+   "a": "21",
+   "calc": "15-(-6)",
+   "why": {
+    "en": "Difference = 15 − (−6) = 15 + 6 = 21 degrees: 6 degrees up to 0, then 15 more. Not 9.",
+    "fr": "Écart = 15 − (−6) = 15 + 6 = 21 degrés : 6 degrés jusqu'à 0, puis 15 de plus. Pas 9.",
+    "ht": "Diferans = 15 − (−6) = 15 + 6 = 21 degre: 6 degre pou rive 0, apre sa 15 anplis. Se pa 9.",
+    "es": "Diferencia = 15 − (−6) = 15 + 6 = 21 grados: 6 grados hasta el 0 y luego 15 más. No 9."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A diver is at −18 m (18 m below the surface). She swims up 7 m. What is her position now, in meters, as a signed number (below the surface is negative)?",
+    "fr": "Une plongeuse est à −18 m (18 m sous la surface). Elle remonte de 7 m. Quelle est sa position maintenant, en mètres, en nombre relatif (sous la surface, c'est négatif) ?",
+    "ht": "Yon plonjè nan −18 m (18 m anba sifas dlo a). Li naje monte 7 m. Ki pozisyon li kounye a, an mèt, ak yon siy (anba sifas la se negatif)?",
+    "es": "Una buceadora está a −18 m (18 m bajo la superficie). Sube nadando 7 m. ¿En qué posición está ahora, en metros, como número con signo (bajo la superficie es negativo)?"
+   },
+   "a": "-11",
+   "calc": "-18+7",
+   "why": {
+    "en": "Up means adding: −18 + 7 = −11 m. She is still below the surface, 11 m down.",
+    "fr": "Remonter veut dire ajouter : −18 + 7 = −11 m. Elle est encore sous la surface, à 11 m.",
+    "ht": "Monte vle di adisyone: −18 + 7 = −11 m. Li toujou anba sifas la, 11 m anba.",
+    "es": "Subir significa sumar: −18 + 7 = −11 m. Sigue bajo la superficie, a 11 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You are on floor −2 of a building (two floors below the ground floor, which is 0). You go up 5 floors. Which floor are you on?",
+    "fr": "Tu es à l'étage −2 d'un immeuble (deux niveaux sous le rez-de-chaussée, qui est 0). Tu montes de 5 étages. À quel étage es-tu ?",
+    "ht": "Ou nan etaj −2 yon bilding (de nivo anba rezdechose a, ki se 0). Ou monte 5 etaj. Nan ki etaj ou ye?",
+    "es": "Estás en el piso −2 de un edificio (dos niveles por debajo de la planta baja, que es 0). Subes 5 pisos. ¿En qué piso estás?"
+   },
+   "a": "3",
+   "calc": "-2+5",
+   "why": {
+    "en": "−2 + 5 = 3: two floors up to 0, then three more.",
+    "fr": "−2 + 5 = 3 : deux étages jusqu'à 0, puis trois de plus.",
+    "ht": "−2 + 5 = 3: de etaj pou rive 0, apre sa twa ankò.",
+    "es": "−2 + 5 = 3: dos pisos hasta el 0 y luego tres más."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In golf, Ana scores −3 (3 under par) and Ben scores +1 (1 over par). How many strokes fewer than Ben did Ana take?",
+    "fr": "Au golf, Ana fait −3 (3 sous le par) et Ben fait +1 (1 au-dessus du par). Combien de coups de moins que Ben Ana a-t-elle joués ?",
+    "ht": "Nan gòlf, Ana fè −3 (3 anba pa a) epi Ben fè +1 (1 anwo pa a). Konbyen kou mwens pase Ben Ana frape?",
+    "es": "En el golf, Ana hace −3 (3 bajo par) y Ben hace +1 (1 sobre par). ¿Cuántos golpes menos que Ben dio Ana?"
+   },
+   "a": "4",
+   "calc": "1-(-3)",
+   "why": {
+    "en": "The difference is 1 − (−3) = 1 + 3 = 4 strokes.",
+    "fr": "L'écart est 1 − (−3) = 1 + 3 = 4 coups.",
+    "ht": "Diferans lan se 1 − (−3) = 1 + 3 = 4 kou.",
+    "es": "La diferencia es 1 − (−3) = 1 + 3 = 4 golpes."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You have 15 dollars and you owe your sister 22 dollars. If you pay her everything you have, what is your balance (money you have minus money you owe), in dollars, as a signed number?",
+    "fr": "Tu as 15 dollars et tu dois 22 dollars à ta sœur. Si tu lui donnes tout ce que tu as, quel est ton solde (ce que tu as moins ce que tu dois), en dollars, en nombre relatif ?",
+    "ht": "Ou gen 15 dola epi ou dwe sè ou 22 dola. Si ou ba li tout sa ou genyen, ki balans ou (sa ou genyen mwens sa ou dwe), an dola, ak yon siy?",
+    "es": "Tienes 15 dólares y le debes 22 dólares a tu hermana. Si le das todo lo que tienes, ¿cuál es tu saldo (lo que tienes menos lo que debes), en dólares, como número con signo?"
+   },
+   "a": "-7",
+   "calc": "15-22",
+   "why": {
+    "en": "15 − 22 = −7: you still owe 7 dollars.",
+    "fr": "15 − 22 = −7 : tu dois encore 7 dollars.",
+    "ht": "15 − 22 = −7: ou toujou dwe 7 dola.",
+    "es": "15 − 22 = −7: todavía debes 7 dólares."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The lowest temperature one winter day was −12 °C and the highest was 5 °C. What was the difference, in degrees?",
+    "fr": "Un jour d'hiver, la température la plus basse était −12 °C et la plus haute 5 °C. Quel était l'écart, en degrés ?",
+    "ht": "Yon jou ivè, tanperati ki pi ba a te −12 °C epi pi wo a te 5 °C. Ki diferans lan, an degre?",
+    "es": "Un día de invierno la temperatura más baja fue de −12 °C y la más alta de 5 °C. ¿Cuál fue la diferencia, en grados?"
+   },
+   "a": "17",
+   "calc": "5-(-12)",
+   "why": {
+    "en": "5 − (−12) = 5 + 12 = 17 degrees.",
+    "fr": "5 − (−12) = 5 + 12 = 17 degrés.",
+    "ht": "5 − (−12) = 5 + 12 = 17 degre.",
+    "es": "5 − (−12) = 5 + 12 = 17 grados."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which statement is true?",
+    "fr": "Quelle affirmation est vraie ?",
+    "ht": "Ki fraz ki vre?",
+    "es": "¿Qué afirmación es verdadera?"
+   },
+   "o": {
+    "en": [
+     "−5 > −9",
+     "−5 < −9",
+     "−5 = −9",
+     "0 < −1"
+    ],
+    "fr": [
+     "−5 > −9",
+     "−5 < −9",
+     "−5 = −9",
+     "0 < −1"
+    ],
+    "ht": [
+     "−5 > −9",
+     "−5 < −9",
+     "−5 = −9",
+     "0 < −1"
+    ],
+    "es": [
+     "−5 > −9",
+     "−5 < −9",
+     "−5 = −9",
+     "0 < −1"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "−5 is to the right of −9 on the number line, so −5 is greater: −5 > −9. And 0 is greater than −1.",
+    "fr": "−5 est à droite de −9 sur la droite, donc −5 est plus grand : −5 > −9. Et 0 est plus grand que −1.",
+    "ht": "−5 adwat −9 sou liy lan, kidonk −5 pi gwo: −5 > −9. Epi 0 pi gwo pase −1.",
+    "es": "−5 está a la derecha de −9 en la recta, así que −5 es mayor: −5 > −9. Y 0 es mayor que −1."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student writes −5 + 8 = −13. What mistake did the student make?",
+    "fr": "Un élève écrit −5 + 8 = −13. Quelle erreur a-t-il faite ?",
+    "ht": "Yon elèv ekri −5 + 8 = −13. Ki erè li fè?",
+    "es": "Un estudiante escribe −5 + 8 = −13. ¿Qué error cometió?"
+   },
+   "o": {
+    "en": [
+     "Added the sizes and kept the minus sign (the answer is 3)",
+     "No mistake: −13 is right",
+     "Moved to the right instead of the left",
+     "Forgot to write the units"
+    ],
+    "fr": [
+     "Il a additionné les grandeurs en gardant le signe moins (la réponse est 3)",
+     "Aucune erreur : −13 est juste",
+     "Il a avancé vers la droite au lieu de la gauche",
+     "Il a oublié d'écrire les unités"
+    ],
+    "ht": [
+     "Li adisyone gwosè yo epi li kenbe siy mwens lan (repons lan se 3)",
+     "Pa gen erè: −13 bon",
+     "Li ale adwat olye li ale agoch",
+     "Li bliye ekri inite yo"
+    ],
+    "es": [
+     "Sumó los tamaños y dejó el signo menos (la respuesta es 3)",
+     "Ningún error: −13 está bien",
+     "Se movió a la derecha en vez de a la izquierda",
+     "Olvidó escribir las unidades"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "5 + 8 = 13 with a minus sign is the mistake. The signs are different, so subtract: 8 − 5 = 3, positive.",
+    "fr": "5 + 8 = 13 avec un signe moins, c'est l'erreur. Les signes sont différents, donc on soustrait : 8 − 5 = 3, positif.",
+    "ht": "5 + 8 = 13 ak yon siy mwens, se sa ki erè a. Siy yo diferan, kidonk soustrè: 8 − 5 = 3, pozitif.",
+    "es": "5 + 8 = 13 con signo menos es el error. Los signos son distintos, así que se resta: 8 − 5 = 3, positivo."
+   }
+  }
+ ]
+}

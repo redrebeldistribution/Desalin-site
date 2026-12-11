@@ -1,0 +1,662 @@
+{
+ "skill": "M5.MD1",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Volume of rectangular boxes",
+  "fr": "Volume du pavé droit",
+  "ht": "Volim bwat rektangilè",
+  "es": "Volumen de cajas rectangulares"
+ },
+ "goals": {
+  "en": [
+   "Understand volume as the number of unit cubes that fill a solid",
+   "Find the volume of a box with length × width × height, or base area × height",
+   "Find the volume of shapes made of boxes by adding or subtracting",
+   "Use cubic units, find a missing edge and solve real problems with liters and cubic yards"
+  ],
+  "fr": [
+   "Comprendre le volume comme le nombre de cubes unités qui remplissent un solide",
+   "Trouver le volume d'un pavé avec longueur × largeur × hauteur, ou aire de la base × hauteur",
+   "Trouver le volume de solides faits de pavés en additionnant ou en soustrayant",
+   "Utiliser les unités cubes, trouver une arête manquante et résoudre de vrais problèmes avec des litres et des yards cubes"
+  ],
+  "ht": [
+   "Konprann volim kòm kantite ti kib inite ki ranpli yon solid",
+   "Jwenn volim yon bwat ak longè × lajè × wotè, oswa sifas baz la × wotè",
+   "Jwenn volim fòm ki fèt ak plizyè bwat lè w adisyone oswa soustrè",
+   "Sèvi ak inite kib, jwenn yon kote ki manke epi rezoud vrè pwoblèm ak lit ak yad kib"
+  ],
+  "es": [
+   "Entender el volumen como el número de cubos unidad que llenan un cuerpo",
+   "Hallar el volumen de una caja con largo × ancho × alto, o área de la base × altura",
+   "Hallar el volumen de cuerpos formados por cajas sumando o restando",
+   "Usar unidades cúbicas, hallar una arista que falta y resolver problemas reales con litros y yardas cúbicas"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Volume is how much space a solid takes up. We measure it by counting unit cubes: a cube 1 cm on each edge has a volume of 1 cubic centimeter (1 cm³); a cube 1 inch on each edge has a volume of 1 cubic inch (1 in³). Length is in units (cm), area in square units (cm²), volume in cubic units (cm³).",
+   "Fill a box layer by layer. A box 4 cubes long and 3 cubes wide holds 4 × 3 = 12 cubes in the bottom layer. If it is 5 cubes tall, there are 5 layers: 12 × 5 = 60 cubes. So Volume = length × width × height. Do not add the edges: 4 + 3 + 5 = 12 is not the volume.",
+   "Length × width is the area of the base, so Volume = base area × height. A box whose base has an area of 24 ft² and whose height is 3 ft has a volume of 24 × 3 = 72 ft³. You can multiply the three edges in any order: 3 × 4 × 5 = 5 × 4 × 3 = 60.",
+   "A solid made of boxes: split it into boxes, find each volume and add them. A block with a hole cut through it: find the volume of the whole block and subtract the hole. Volumes add like this because no space is counted twice.",
+   "Missing edge: divide the volume by the area of the base: a 120 in³ box with a 6 in × 5 in base is 120 ÷ 30 = 4 in tall. Liquids: 1 cm³ = 1 mL, so 1000 cm³ = 1 liter, and 1 m³ = 1000 liters. In the United States concrete is sold by the cubic yard: 1 yd³ = 3 × 3 × 3 = 27 ft³. Always check that all the edges are in the same unit before you multiply."
+  ],
+  "fr": [
+   "Le volume, c'est la place qu'occupe un solide. On le mesure en comptant des cubes unités : un cube de 1 cm d'arête a un volume de 1 centimètre cube (1 cm³) ; un cube de 1 pouce d'arête a un volume de 1 pouce cube (1 in³). Une longueur est en unités (cm), une aire en unités carrées (cm²), un volume en unités cubes (cm³).",
+   "Remplis la boîte couche par couche. Une boîte de 4 cubes de long et 3 cubes de large contient 4 × 3 = 12 cubes dans la couche du bas. Si elle a 5 cubes de haut, il y a 5 couches : 12 × 5 = 60 cubes. Donc Volume = longueur × largeur × hauteur. N'additionne pas les arêtes : 4 + 3 + 5 = 12 n'est pas le volume.",
+   "Longueur × largeur, c'est l'aire de la base, donc Volume = aire de la base × hauteur. Une boîte dont la base a une aire de 24 ft² et dont la hauteur est 3 ft a un volume de 24 × 3 = 72 ft³. On peut multiplier les trois arêtes dans n'importe quel ordre : 3 × 4 × 5 = 5 × 4 × 3 = 60.",
+   "Un solide fait de pavés : découpe-le en pavés, trouve chaque volume et additionne. Un bloc percé d'un trou qui le traverse : trouve le volume du bloc entier et soustrais le trou. Les volumes s'additionnent ainsi parce qu'aucune place n'est comptée deux fois.",
+   "Arête manquante : divise le volume par l'aire de la base : une boîte de 120 in³ avec une base de 6 in × 5 in a une hauteur de 120 ÷ 30 = 4 in. Les liquides : 1 cm³ = 1 mL, donc 1000 cm³ = 1 litre, et 1 m³ = 1000 litres. Aux États-Unis, le béton se vend au yard cube : 1 yd³ = 3 × 3 × 3 = 27 ft³. Vérifie toujours que toutes les arêtes sont dans la même unité avant de multiplier."
+  ],
+  "ht": [
+   "Volim se kantite espas yon solid okipe. Nou mezire l lè nou konte ti kib inite: yon kib ki gen 1 cm sou chak kote gen yon volim 1 santimèt kib (1 cm³); yon kib ki gen 1 pous sou chak kote gen yon volim 1 pous kib (1 in³). Yon longè an inite (cm), yon sifas an inite kare (cm²), yon volim an inite kib (cm³).",
+   "Ranpli bwat la kouch pa kouch. Yon bwat ki gen 4 kib nan longè ak 3 kib nan lajè kenbe 4 × 3 = 12 kib nan kouch anba a. Si li gen 5 kib nan wotè, gen 5 kouch: 12 × 5 = 60 kib. Kidonk Volim = longè × lajè × wotè. Pa adisyone kote yo: 4 + 3 + 5 = 12 se pa volim lan.",
+   "Longè × lajè se sifas baz la, kidonk Volim = sifas baz × wotè. Yon bwat ki gen yon baz 24 ft² ak yon wotè 3 ft gen yon volim 24 × 3 = 72 ft³. Ou ka miltipliye twa kote yo nan nenpòt lòd: 3 × 4 × 5 = 5 × 4 × 3 = 60.",
+   "Yon solid ki fèt ak plizyè bwat: koupe l an bwat, jwenn volim chak bwat epi adisyone yo. Yon blòk ki gen yon twou ki travèse l: jwenn volim tout blòk la epi retire volim twou a. Volim yo adisyone konsa paske okenn espas pa konte de fwa.",
+   "Kote ki manke: divize volim lan pa sifas baz la: yon bwat 120 in³ ki gen yon baz 6 in × 5 in gen 120 ÷ 30 = 4 in wotè. Likid: 1 cm³ = 1 mL, kidonk 1000 cm³ = 1 lit, epi 1 m³ = 1000 lit. Ozetazini, yo vann beton pa yad kib: 1 yd³ = 3 × 3 × 3 = 27 ft³. Toujou verifye tout kote yo nan menm inite a anvan ou miltipliye."
+  ],
+  "es": [
+   "El volumen es cuánto espacio ocupa un cuerpo. Se mide contando cubos unidad: un cubo de 1 cm de arista tiene un volumen de 1 centímetro cúbico (1 cm³); un cubo de 1 pulgada de arista tiene un volumen de 1 pulgada cúbica (1 in³). Una longitud se da en unidades (cm), un área en unidades cuadradas (cm²) y un volumen en unidades cúbicas (cm³).",
+   "Llena la caja capa por capa. Una caja de 4 cubos de largo y 3 cubos de ancho tiene 4 × 3 = 12 cubos en la capa de abajo. Si mide 5 cubos de alto, hay 5 capas: 12 × 5 = 60 cubos. Así que Volumen = largo × ancho × alto. No sumes las aristas: 4 + 3 + 5 = 12 no es el volumen.",
+   "Largo × ancho es el área de la base, así que Volumen = área de la base × altura. Una caja cuya base tiene un área de 24 ft² y cuya altura es 3 ft tiene un volumen de 24 × 3 = 72 ft³. Las tres aristas se pueden multiplicar en cualquier orden: 3 × 4 × 5 = 5 × 4 × 3 = 60.",
+   "Un cuerpo formado por cajas: divídelo en cajas, halla cada volumen y súmalos. Un bloque con un hueco que lo atraviesa: halla el volumen del bloque entero y resta el hueco. Los volúmenes se suman así porque ningún espacio se cuenta dos veces.",
+   "Arista que falta: divide el volumen entre el área de la base: una caja de 120 in³ con una base de 6 in × 5 in mide 120 ÷ 30 = 4 in de alto. Líquidos: 1 cm³ = 1 mL, así que 1000 cm³ = 1 litro, y 1 m³ = 1000 litros. En Estados Unidos el concreto se vende por yarda cúbica: 1 yd³ = 3 × 3 × 3 = 27 ft³. Comprueba siempre que todas las aristas están en la misma unidad antes de multiplicar."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A box is 3 in by 4 in by 5 in. What is its volume?",
+    "fr": "Une boîte mesure 3 in sur 4 in sur 5 in. Quel est son volume ?",
+    "ht": "Yon bwat mezire 3 in sou 4 in sou 5 in. Ki volim li?",
+    "es": "Una caja mide 3 in por 4 in por 5 in. ¿Cuál es su volumen?"
+   },
+   "steps": {
+    "en": [
+     "Bottom layer: 3 × 4 = 12 one-inch cubes.",
+     "There are 5 layers: 12 × 5 = 60 cubes.",
+     "So the volume is 3 × 4 × 5 = 60 cubic inches.",
+     "Not 12: 3 + 4 + 5 adds the edges and does not count the cubes."
+    ],
+    "fr": [
+     "Couche du bas : 3 × 4 = 12 cubes de 1 pouce.",
+     "Il y a 5 couches : 12 × 5 = 60 cubes.",
+     "Donc le volume est 3 × 4 × 5 = 60 pouces cubes.",
+     "Pas 12 : 3 + 4 + 5 additionne les arêtes et ne compte pas les cubes."
+    ],
+    "ht": [
+     "Kouch anba a: 3 × 4 = 12 kib 1 pous.",
+     "Gen 5 kouch: 12 × 5 = 60 kib.",
+     "Kidonk volim lan se 3 × 4 × 5 = 60 pous kib.",
+     "Se pa 12: 3 + 4 + 5 adisyone kote yo, li pa konte kib yo."
+    ],
+    "es": [
+     "Capa de abajo: 3 × 4 = 12 cubos de 1 pulgada.",
+     "Hay 5 capas: 12 × 5 = 60 cubos.",
+     "Así que el volumen es 3 × 4 × 5 = 60 pulgadas cúbicas.",
+     "No 12: 3 + 4 + 5 suma las aristas y no cuenta los cubos."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 60 in³",
+    "fr": "Réponse : 60 in³",
+    "ht": "Repons: 60 in³",
+    "es": "Respuesta: 60 in³"
+   }
+  },
+  {
+   "q": {
+    "en": "A fish tank is 50 cm long, 30 cm wide and 40 cm tall. How many liters does it hold when full?",
+    "fr": "Un aquarium mesure 50 cm de long, 30 cm de large et 40 cm de haut. Combien de litres contient-il quand il est plein ?",
+    "ht": "Yon akwaryòm gen 50 cm longè, 30 cm lajè ak 40 cm wotè. Konbyen lit li kenbe lè l plen?",
+    "es": "Una pecera mide 50 cm de largo, 30 cm de ancho y 40 cm de alto. ¿Cuántos litros le caben cuando está llena?"
+   },
+   "steps": {
+    "en": [
+     "Volume = 50 × 30 × 40 = 60,000 cm³.",
+     "1 liter = 1000 cm³.",
+     "60,000 ÷ 1000 = 60 liters."
+    ],
+    "fr": [
+     "Volume = 50 × 30 × 40 = 60 000 cm³.",
+     "1 litre = 1000 cm³.",
+     "60 000 ÷ 1000 = 60 litres."
+    ],
+    "ht": [
+     "Volim = 50 × 30 × 40 = 60 000 cm³.",
+     "1 lit = 1000 cm³.",
+     "60 000 ÷ 1000 = 60 lit."
+    ],
+    "es": [
+     "Volumen = 50 × 30 × 40 = 60 000 cm³.",
+     "1 litro = 1000 cm³.",
+     "60 000 ÷ 1000 = 60 litros."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 60 liters",
+    "fr": "Réponse : 60 litres",
+    "ht": "Repons: 60 lit",
+    "es": "Respuesta: 60 litros"
+   }
+  },
+  {
+   "q": {
+    "en": "A box has a volume of 120 in³. Its base is 6 in by 5 in. How tall is it?",
+    "fr": "Une boîte a un volume de 120 in³. Sa base mesure 6 in sur 5 in. Quelle est sa hauteur ?",
+    "ht": "Yon bwat gen yon volim 120 in³. Baz li mezire 6 in sou 5 in. Ki wotè li?",
+    "es": "Una caja tiene un volumen de 120 in³. Su base mide 6 in por 5 in. ¿Qué altura tiene?"
+   },
+   "steps": {
+    "en": [
+     "Area of the base: 6 × 5 = 30 in².",
+     "Volume = base area × height, so height = 120 ÷ 30 = 4 in.",
+     "Check: 6 × 5 × 4 = 120. ✓"
+    ],
+    "fr": [
+     "Aire de la base : 6 × 5 = 30 in².",
+     "Volume = aire de la base × hauteur, donc hauteur = 120 ÷ 30 = 4 in.",
+     "Vérification : 6 × 5 × 4 = 120. ✓"
+    ],
+    "ht": [
+     "Sifas baz la: 6 × 5 = 30 in².",
+     "Volim = sifas baz × wotè, kidonk wotè = 120 ÷ 30 = 4 in.",
+     "Verifikasyon: 6 × 5 × 4 = 120. ✓"
+    ],
+    "es": [
+     "Área de la base: 6 × 5 = 30 in².",
+     "Volumen = área de la base × altura, así que altura = 120 ÷ 30 = 4 in.",
+     "Comprobación: 6 × 5 × 4 = 120. ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: 4 in",
+    "fr": "Réponse : 4 in",
+    "ht": "Repons: 4 in",
+    "es": "Respuesta: 4 in"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Volume as counting unit cubes, layer by layer",
+    "fr": "Le volume : compter des cubes unités, couche par couche",
+    "ht": "Volim: konte ti kib inite, kouch pa kouch",
+    "es": "El volumen: contar cubos unidad, capa por capa"
+   },
+   "world": {
+    "en": "Warehouse workers load a truck the same way: they count how many boxes fit in one layer on the floor, then multiply by the number of layers that fit up to the roof.",
+    "fr": "Les manutentionnaires chargent un camion de la même façon : ils comptent combien de cartons tiennent dans une couche au sol, puis multiplient par le nombre de couches qui tiennent jusqu'au toit.",
+    "ht": "Moun k ap chaje yon kamyon nan depo fè l menm jan an: yo konte konbyen bwat ki antre nan yon kouch atè a, apre sa yo miltipliye pa kantite kouch ki antre jis rive anlè nan kamyon an.",
+    "es": "Los trabajadores de un almacén cargan un camión igual: cuentan cuántas cajas caben en una capa en el piso y luego multiplican por el número de capas que caben hasta el techo."
+   }
+  },
+  {
+   "focus": {
+    "en": "Length × width × height",
+    "fr": "Longueur × largeur × hauteur",
+    "ht": "Longè × lajè × wotè",
+    "es": "Largo × ancho × alto"
+   },
+   "world": {
+    "en": "When you send a parcel or move house, the size of each box matters: its volume tells how much space it takes in a truck or a van, so movers measure length, width and height.",
+    "fr": "Quand on envoie un colis ou qu'on déménage, la taille de chaque carton compte : son volume dit quelle place il prend dans un camion ou une camionnette, alors les déménageurs mesurent la longueur, la largeur et la hauteur.",
+    "ht": "Lè w voye yon koli oswa lè w ap demenaje, gwosè chak bwat konte: volim li di konbyen espas li pran nan yon kamyon oswa yon kamyonèt, se pou sa moun k ap demenaje yo mezire longè, lajè ak wotè.",
+    "es": "Cuando envías un paquete o te mudas, el tamaño de cada caja importa: su volumen dice cuánto espacio ocupa en un camión o una camioneta, por eso los de la mudanza miden el largo, el ancho y el alto."
+   }
+  },
+  {
+   "focus": {
+    "en": "Base area × height; liters and cubic meters",
+    "fr": "Aire de la base × hauteur ; litres et mètres cubes",
+    "ht": "Sifas baz × wotè; lit ak mèt kib",
+    "es": "Área de la base × altura; litros y metros cúbicos"
+   },
+   "world": {
+    "en": "Many Haitian homes store rainwater in a cistern (sitèn). For a cistern shaped like a box, base area × depth gives its volume in cubic meters, and each cubic meter holds 1000 liters of water.",
+    "fr": "Beaucoup de maisons en Haïti gardent l'eau de pluie dans une citerne (sitèn). Pour une citerne en forme de pavé, aire de la base × profondeur donne son volume en mètres cubes, et chaque mètre cube contient 1000 litres d'eau.",
+    "ht": "Anpil kay ann Ayiti sere dlo lapli nan yon sitèn. Pou yon sitèn ki gen fòm yon bwat, sifas baz × pwofondè bay volim li an mèt kib, epi chak mèt kib kenbe 1000 lit dlo.",
+    "es": "Muchas casas en Haití guardan el agua de lluvia en una cisterna (sitèn). En una cisterna con forma de caja, área de la base × profundidad da su volumen en metros cúbicos, y cada metro cúbico contiene 1000 litros de agua."
+   }
+  },
+  {
+   "focus": {
+    "en": "Composite solids: adding and subtracting boxes",
+    "fr": "Solides composés : additionner et soustraire des pavés",
+    "ht": "Solid konpoze: adisyone ak soustrè bwat",
+    "es": "Cuerpos compuestos: sumar y restar cajas"
+   },
+   "world": {
+    "en": "Masons work out the concrete for steps or an L-shaped foundation by splitting it into boxes, finding each volume and adding; a concrete block with holes is the whole block minus the holes.",
+    "fr": "Les maçons calculent le béton d'un escalier ou d'une fondation en L en le découpant en pavés, en trouvant chaque volume et en additionnant ; un bloc de béton à trous, c'est le bloc entier moins les trous.",
+    "ht": "Bòs mason kalkile beton pou yon eskalye oswa yon fondasyon an fòm L lè yo koupe l an bwat, jwenn volim chak bwat epi adisyone; yon blòk ki gen twou se tout blòk la mwens twou yo.",
+    "es": "Los albañiles calculan el concreto de unas escaleras o de unos cimientos en forma de L dividiéndolos en cajas, hallando cada volumen y sumando; un bloque con huecos es el bloque entero menos los huecos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Cubic units, missing edges and word problems",
+    "fr": "Unités cubes, arêtes manquantes et problèmes",
+    "ht": "Inite kib, kote ki manke ak pwoblèm",
+    "es": "Unidades cúbicas, aristas que faltan y problemas"
+   },
+   "world": {
+    "en": "Concrete is sold by the cubic yard in the United States (1 cubic yard = 27 cubic feet) and by the cubic meter in most other countries. Ordering in the wrong unit means far too little or far too much.",
+    "fr": "Le béton se vend au yard cube aux États-Unis (1 yard cube = 27 pieds cubes) et au mètre cube dans la plupart des autres pays. Commander dans la mauvaise unité, c'est en avoir beaucoup trop peu ou beaucoup trop.",
+    "ht": "Ozetazini yo vann beton pa yad kib (1 yad kib = 27 pye kib), epi pa mèt kib nan pifò lòt peyi. Si w kòmande nan move inite a, w ap genyen twò piti oswa twòp.",
+    "es": "En Estados Unidos el concreto se vende por yarda cúbica (1 yarda cúbica = 27 pies cúbicos) y en casi todos los demás países por metro cúbico. Pedir en la unidad equivocada significa recibir muchísimo menos o muchísimo más."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Find as many boxes as you can with whole-number edges (in cm) and a volume of exactly 24 cm³ (for example 1 × 1 × 24). Type them all. Which one is closest to a cube?",
+   "fr": "Trouve le plus de boîtes possible avec des arêtes entières (en cm) et un volume d'exactement 24 cm³ (par exemple 1 × 1 × 24). Tape-les toutes. Laquelle ressemble le plus à un cube ?",
+   "ht": "Jwenn otan bwat ou kapab ki gen kote ki se nonb antye (an cm) ak yon volim egzakteman 24 cm³ (pa egzanp 1 × 1 × 24). Tape yo tout. Kiyès ki pi pre yon kib?",
+   "es": "Encuentra todas las cajas que puedas con aristas de números enteros (en cm) y un volumen de exactamente 24 cm³ (por ejemplo 1 × 1 × 24). Escríbelas todas. ¿Cuál se parece más a un cubo?"
+  },
+  {
+   "en": "Double every edge of a 1 × 2 × 3 box, then of a 2 × 2 × 5 box, then of a box of your choice. By how many times does the volume grow each time? Explain why with layers of cubes.",
+   "fr": "Double chaque arête d'une boîte de 1 × 2 × 3, puis d'une boîte de 2 × 2 × 5, puis d'une boîte de ton choix. Par combien le volume est-il multiplié à chaque fois ? Explique pourquoi avec des couches de cubes.",
+   "ht": "Double chak kote yon bwat 1 × 2 × 3, apre sa yon bwat 2 × 2 × 5, apre sa yon bwat ou chwazi. Konbyen fwa volim lan vin pi gwo chak fwa? Eksplike poukisa ak kouch kib.",
+   "es": "Duplica cada arista de una caja de 1 × 2 × 3, luego de una caja de 2 × 2 × 5 y luego de una caja que tú elijas. ¿Por cuánto se multiplica el volumen cada vez? Explica por qué con capas de cubos."
+  },
+  {
+   "en": "A family wants a box-shaped cistern that holds 6000 liters, with a floor 2 m by 2 m. How deep must it be? Then find two other floor sizes that work with a depth of 1.5 m or less.",
+   "fr": "Une famille veut une citerne en forme de pavé qui contient 6000 litres, avec un fond de 2 m sur 2 m. Quelle profondeur doit-elle avoir ? Puis trouve deux autres tailles de fond qui marchent avec une profondeur de 1,5 m ou moins.",
+   "ht": "Yon fanmi vle yon sitèn ki gen fòm bwat ki kenbe 6000 lit, ak yon fon 2 m sou 2 m. Ki pwofondè li dwe genyen? Apre sa jwenn de lòt gwosè fon ki mache ak yon pwofondè 1,5 m oswa mwens.",
+   "es": "Una familia quiere una cisterna con forma de caja que contenga 6000 litros, con un fondo de 2 m por 2 m. ¿Qué profundidad debe tener? Luego encuentra otras dos medidas de fondo que sirvan con una profundidad de 1.5 m o menos."
+  }
+ ],
+ "task": {
+  "en": "Find three real boxes or box-shaped containers at home (a cereal box, a shoebox, a drawer or a cooler). Measure the length, width and height of each with a ruler or a tape measure, in centimeters or inches, and type your measurements. Work out each volume, then put the three in order from smallest to largest. Check one of them in the built-in sheet (🛠) with a formula such as =30*20*10. For a container measured in centimeters, also find how many liters it would hold (1000 cm³ = 1 liter). No outside websites.",
+  "fr": "Trouve chez toi trois vraies boîtes ou récipients en forme de pavé (une boîte de céréales, une boîte à chaussures, un tiroir ou une glacière). Mesure la longueur, la largeur et la hauteur de chacun avec une règle ou un mètre ruban, en centimètres ou en pouces, et tape tes mesures. Calcule chaque volume, puis range les trois du plus petit au plus grand. Vérifie l'un d'eux dans le tableur intégré (🛠) avec une formule comme =30*20*10. Pour un récipient mesuré en centimètres, trouve aussi combien de litres il contiendrait (1000 cm³ = 1 litre). Pas de sites extérieurs.",
+  "ht": "Jwenn twa vrè bwat oswa veso ki gen fòm bwat lakay ou (yon bwat sereyal, yon bwat soulye, yon tiwa oswa yon glasyè). Mezire longè, lajè ak wotè chak ak yon règ oswa yon mèt riban, an santimèt oswa an pous, epi tape mezi ou yo. Kalkile volim chak, apre sa mete twa yo nan lòd soti nan pi piti a rive nan pi gwo a. Verifye youn ladan yo nan fèy kalkil ki entegre a (🛠) ak yon fòmil tankou =30*20*10. Pou yon veso ou mezire an santimèt, jwenn tou konbyen lit li ta kenbe (1000 cm³ = 1 lit). Pa gen sit deyò.",
+  "es": "Busca en casa tres cajas o recipientes reales con forma de caja (una caja de cereal, una caja de zapatos, un cajón o una nevera portátil). Mide el largo, el ancho y el alto de cada uno con una regla o una cinta métrica, en centímetros o en pulgadas, y escribe tus medidas. Calcula cada volumen y luego ordena los tres del más pequeño al más grande. Comprueba uno de ellos en la hoja de cálculo integrada (🛠) con una fórmula como =30*20*10. Para un recipiente medido en centímetros, halla también cuántos litros cabrían (1000 cm³ = 1 litro). Sin sitios externos."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "A box is 3 in by 4 in by 5 in. What is its volume, in cubic inches?",
+    "fr": "Une boîte mesure 3 in sur 4 in sur 5 in. Quel est son volume, en pouces cubes ?",
+    "ht": "Yon bwat mezire 3 in sou 4 in sou 5 in. Ki volim li, an pous kib?",
+    "es": "Una caja mide 3 in por 4 in por 5 in. ¿Cuál es su volumen, en pulgadas cúbicas?"
+   },
+   "a": "60",
+   "calc": "3*4*5",
+   "why": {
+    "en": "3 × 4 = 12 cubes in each layer, 5 layers: 12 × 5 = 60 in³. Not 12 — that is 3 + 4 + 5, the edges added.",
+    "fr": "3 × 4 = 12 cubes par couche, 5 couches : 12 × 5 = 60 in³. Pas 12 — c'est 3 + 4 + 5, les arêtes additionnées.",
+    "ht": "3 × 4 = 12 kib nan chak kouch, 5 kouch: 12 × 5 = 60 in³. Se pa 12 — sa se 3 + 4 + 5, kote yo adisyone.",
+    "es": "3 × 4 = 12 cubos por capa, 5 capas: 12 × 5 = 60 in³. No 12: eso es 3 + 4 + 5, las aristas sumadas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many 1-inch cubes fill a box that is 2 in by 2 in by 6 in?",
+    "fr": "Combien de cubes de 1 pouce remplissent une boîte de 2 in sur 2 in sur 6 in ?",
+    "ht": "Konbyen kib 1 pous ki ranpli yon bwat 2 in sou 2 in sou 6 in?",
+    "es": "¿Cuántos cubos de 1 pulgada llenan una caja de 2 in por 2 in por 6 in?"
+   },
+   "a": "24",
+   "calc": "2*2*6",
+   "why": {
+    "en": "2 × 2 = 4 cubes in a layer, 6 layers: 4 × 6 = 24 cubes (not 2 + 2 + 6 = 10).",
+    "fr": "2 × 2 = 4 cubes par couche, 6 couches : 4 × 6 = 24 cubes (et non 2 + 2 + 6 = 10).",
+    "ht": "2 × 2 = 4 kib nan yon kouch, 6 kouch: 4 × 6 = 24 kib (se pa 2 + 2 + 6 = 10).",
+    "es": "2 × 2 = 4 cubos por capa, 6 capas: 4 × 6 = 24 cubos (no 2 + 2 + 6 = 10)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Volume is measured in…",
+    "fr": "Le volume se mesure en…",
+    "ht": "Yo mezire volim an…",
+    "es": "El volumen se mide en…"
+   },
+   "o": {
+    "en": [
+     "cubic units, like cm³",
+     "square units, like cm²",
+     "centimeters",
+     "kilograms"
+    ],
+    "fr": [
+     "unités cubes, comme cm³",
+     "unités carrées, comme cm²",
+     "centimètres",
+     "kilogrammes"
+    ],
+    "ht": [
+     "inite kib, tankou cm³",
+     "inite kare, tankou cm²",
+     "santimèt",
+     "kilogram"
+    ],
+    "es": [
+     "unidades cúbicas, como cm³",
+     "unidades cuadradas, como cm²",
+     "centímetros",
+     "kilogramos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Volume counts cubes, so it is in cubic units (cm³, in³, m³). Square units (cm²) are for area, and kilograms measure mass.",
+    "fr": "Le volume compte des cubes, donc il est en unités cubes (cm³, in³, m³). Les unités carrées (cm²) sont pour l'aire, et les kilogrammes mesurent la masse.",
+    "ht": "Volim konte kib, kidonk li an inite kib (cm³, in³, m³). Inite kare (cm²) se pou sifas, epi kilogram mezire mas.",
+    "es": "El volumen cuenta cubos, así que va en unidades cúbicas (cm³, in³, m³). Las unidades cuadradas (cm²) son para el área, y los kilogramos miden la masa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "One layer in a box is 4 rows of 5 cubes. The box holds 3 layers. How many cubes fill it?",
+    "fr": "Une couche dans une boîte fait 4 rangées de 5 cubes. La boîte contient 3 couches. Combien de cubes la remplissent ?",
+    "ht": "Yon kouch nan yon bwat se 4 ranje 5 kib. Bwat la kenbe 3 kouch. Konbyen kib ki ranpli l?",
+    "es": "Una capa de una caja tiene 4 filas de 5 cubos. La caja tiene 3 capas. ¿Cuántos cubos la llenan?"
+   },
+   "a": "60",
+   "calc": "4*5*3",
+   "why": {
+    "en": "One layer: 4 × 5 = 20 cubes; 3 layers: 20 × 3 = 60.",
+    "fr": "Une couche : 4 × 5 = 20 cubes ; 3 couches : 20 × 3 = 60.",
+    "ht": "Yon kouch: 4 × 5 = 20 kib; 3 kouch: 20 × 3 = 60.",
+    "es": "Una capa: 4 × 5 = 20 cubos; 3 capas: 20 × 3 = 60."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A cube has edges of 4 cm. What is its volume, in cm³?",
+    "fr": "Un cube a des arêtes de 4 cm. Quel est son volume, en cm³ ?",
+    "ht": "Yon kib gen kote 4 cm. Ki volim li, an cm³?",
+    "es": "Un cubo tiene aristas de 4 cm. ¿Cuál es su volumen, en cm³?"
+   },
+   "a": "64",
+   "calc": "4^3",
+   "why": {
+    "en": "All three edges are 4 cm: 4 × 4 × 4 = 64 cm³ (not 4 × 3 = 12).",
+    "fr": "Les trois arêtes font 4 cm : 4 × 4 × 4 = 64 cm³ (et non 4 × 3 = 12).",
+    "ht": "Twa kote yo fè 4 cm: 4 × 4 × 4 = 64 cm³ (se pa 4 × 3 = 12).",
+    "es": "Las tres aristas miden 4 cm: 4 × 4 × 4 = 64 cm³ (no 4 × 3 = 12)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box has a base with an area of 24 square feet and a height of 3 feet. What is its volume, in cubic feet?",
+    "fr": "Une boîte a une base d'aire 24 pieds carrés et une hauteur de 3 pieds. Quel est son volume, en pieds cubes ?",
+    "ht": "Yon bwat gen yon baz ki gen sifas 24 pye kare ak yon wotè 3 pye. Ki volim li, an pye kib?",
+    "es": "Una caja tiene una base de 24 pies cuadrados de área y una altura de 3 pies. ¿Cuál es su volumen, en pies cúbicos?"
+   },
+   "a": "72",
+   "calc": "24*3",
+   "why": {
+    "en": "Volume = base area × height = 24 × 3 = 72 ft³.",
+    "fr": "Volume = aire de la base × hauteur = 24 × 3 = 72 ft³.",
+    "ht": "Volim = sifas baz × wotè = 24 × 3 = 72 ft³.",
+    "es": "Volumen = área de la base × altura = 24 × 3 = 72 ft³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A fish tank is 50 cm long, 30 cm wide and 40 cm tall. What is its volume, in cm³?",
+    "fr": "Un aquarium mesure 50 cm de long, 30 cm de large et 40 cm de haut. Quel est son volume, en cm³ ?",
+    "ht": "Yon akwaryòm gen 50 cm longè, 30 cm lajè ak 40 cm wotè. Ki volim li, an cm³?",
+    "es": "Una pecera mide 50 cm de largo, 30 cm de ancho y 40 cm de alto. ¿Cuál es su volumen, en cm³?"
+   },
+   "a": "60000",
+   "calc": "50*30*40",
+   "why": {
+    "en": "50 × 30 = 1500 cm² for the base, × 40 = 60,000 cm³.",
+    "fr": "50 × 30 = 1500 cm² pour la base, × 40 = 60 000 cm³.",
+    "ht": "50 × 30 = 1500 cm² pou baz la, × 40 = 60 000 cm³.",
+    "es": "50 × 30 = 1500 cm² de base, × 40 = 60 000 cm³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same fish tank (50 cm by 30 cm by 40 cm) is filled with water. How many liters does it hold? (1 liter = 1000 cm³)",
+    "fr": "Le même aquarium (50 cm sur 30 cm sur 40 cm) est rempli d'eau. Combien de litres contient-il ? (1 litre = 1000 cm³)",
+    "ht": "Yo ranpli menm akwaryòm nan (50 cm sou 30 cm sou 40 cm) ak dlo. Konbyen lit li kenbe? (1 lit = 1000 cm³)",
+    "es": "La misma pecera (50 cm por 30 cm por 40 cm) se llena de agua. ¿Cuántos litros contiene? (1 litro = 1000 cm³)"
+   },
+   "a": "60",
+   "calc": "50*30*40/1000",
+   "why": {
+    "en": "60,000 cm³ ÷ 1000 = 60 liters.",
+    "fr": "60 000 cm³ ÷ 1000 = 60 litres.",
+    "ht": "60 000 cm³ ÷ 1000 = 60 lit.",
+    "es": "60 000 cm³ ÷ 1000 = 60 litros."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box has a volume of 120 cubic inches. It is 6 in long and 5 in wide. How tall is it, in inches?",
+    "fr": "Une boîte a un volume de 120 pouces cubes. Elle mesure 6 in de long et 5 in de large. Quelle est sa hauteur, en pouces ?",
+    "ht": "Yon bwat gen yon volim 120 pous kib. Li gen 6 in longè ak 5 in lajè. Ki wotè li, an pous?",
+    "es": "Una caja tiene un volumen de 120 pulgadas cúbicas. Mide 6 in de largo y 5 in de ancho. ¿Qué altura tiene, en pulgadas?"
+   },
+   "a": "4",
+   "calc": "120/(6*5)",
+   "why": {
+    "en": "Base area 6 × 5 = 30 in²; height = 120 ÷ 30 = 4 in. Check: 6 × 5 × 4 = 120.",
+    "fr": "Aire de la base 6 × 5 = 30 in² ; hauteur = 120 ÷ 30 = 4 in. Vérification : 6 × 5 × 4 = 120.",
+    "ht": "Sifas baz 6 × 5 = 30 in²; wotè = 120 ÷ 30 = 4 in. Verifikasyon: 6 × 5 × 4 = 120.",
+    "es": "Área de la base 6 × 5 = 30 in²; altura = 120 ÷ 30 = 4 in. Comprobación: 6 × 5 × 4 = 120."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box-shaped cistern is 2 m long, 3 m wide and 1.5 m deep. What is its volume, in cubic meters?",
+    "fr": "Une citerne en forme de pavé mesure 2 m de long, 3 m de large et 1,5 m de profondeur. Quel est son volume, en mètres cubes ?",
+    "ht": "Yon sitèn ki gen fòm bwat gen 2 m longè, 3 m lajè ak 1,5 m pwofondè. Ki volim li, an mèt kib?",
+    "es": "Una cisterna con forma de caja mide 2 m de largo, 3 m de ancho y 1.5 m de profundidad. ¿Cuál es su volumen, en metros cúbicos?"
+   },
+   "a": "9",
+   "calc": "2*3*1.5",
+   "why": {
+    "en": "Base 2 × 3 = 6 m², × 1.5 m deep = 9 m³.",
+    "fr": "Base 2 × 3 = 6 m², × 1,5 m de profondeur = 9 m³.",
+    "ht": "Baz 2 × 3 = 6 m², × 1,5 m pwofondè = 9 m³.",
+    "es": "Base 2 × 3 = 6 m², × 1.5 m de profundidad = 9 m³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many liters of water does that cistern (2 m by 3 m by 1.5 m) hold when full? (1 m³ = 1000 liters)",
+    "fr": "Combien de litres d'eau cette citerne (2 m sur 3 m sur 1,5 m) contient-elle quand elle est pleine ? (1 m³ = 1000 litres)",
+    "ht": "Konbyen lit dlo sitèn sa a (2 m sou 3 m sou 1,5 m) kenbe lè l plen? (1 m³ = 1000 lit)",
+    "es": "¿Cuántos litros de agua contiene esa cisterna (2 m por 3 m por 1.5 m) cuando está llena? (1 m³ = 1000 litros)"
+   },
+   "a": "9000",
+   "calc": "2*3*1.5*1000",
+   "why": {
+    "en": "9 m³ × 1000 = 9000 liters.",
+    "fr": "9 m³ × 1000 = 9000 litres.",
+    "ht": "9 m³ × 1000 = 9000 lit.",
+    "es": "9 m³ × 1000 = 9000 litros."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An L-shaped solid is made of two boxes that do not overlap: one is 4 ft by 3 ft by 2 ft, the other 2 ft by 3 ft by 2 ft. What is its total volume, in cubic feet?",
+    "fr": "Un solide en L est fait de deux pavés qui ne se chevauchent pas : l'un mesure 4 ft sur 3 ft sur 2 ft, l'autre 2 ft sur 3 ft sur 2 ft. Quel est son volume total, en pieds cubes ?",
+    "ht": "Yon solid an fòm L fèt ak de bwat ki pa monte youn sou lòt: youn mezire 4 ft sou 3 ft sou 2 ft, lòt la 2 ft sou 3 ft sou 2 ft. Ki volim total li, an pye kib?",
+    "es": "Un cuerpo en forma de L está formado por dos cajas que no se superponen: una mide 4 ft por 3 ft por 2 ft y la otra 2 ft por 3 ft por 2 ft. ¿Cuál es su volumen total, en pies cúbicos?"
+   },
+   "a": "36",
+   "calc": "4*3*2+2*3*2",
+   "why": {
+    "en": "4 × 3 × 2 = 24 and 2 × 3 × 2 = 12; 24 + 12 = 36 ft³.",
+    "fr": "4 × 3 × 2 = 24 et 2 × 3 × 2 = 12 ; 24 + 12 = 36 ft³.",
+    "ht": "4 × 3 × 2 = 24 ak 2 × 3 × 2 = 12; 24 + 12 = 36 ft³.",
+    "es": "4 × 3 × 2 = 24 y 2 × 3 × 2 = 12; 24 + 12 = 36 ft³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A solid block is 10 cm by 6 cm by 4 cm. A square hole 2 cm by 2 cm is cut straight through its 4 cm height. What volume is left, in cm³?",
+    "fr": "Un bloc plein mesure 10 cm sur 6 cm sur 4 cm. Un trou carré de 2 cm sur 2 cm le traverse sur toute sa hauteur de 4 cm. Quel volume reste-t-il, en cm³ ?",
+    "ht": "Yon blòk plen mezire 10 cm sou 6 cm sou 4 cm. Yo fè yon twou kare 2 cm sou 2 cm ki travèse tout wotè 4 cm li. Ki volim ki rete, an cm³?",
+    "es": "Un bloque macizo mide 10 cm por 6 cm por 4 cm. Un hueco cuadrado de 2 cm por 2 cm lo atraviesa en toda su altura de 4 cm. ¿Qué volumen queda, en cm³?"
+   },
+   "a": "224",
+   "calc": "10*6*4-2*2*4",
+   "why": {
+    "en": "Whole block 10 × 6 × 4 = 240 cm³; the hole is 2 × 2 × 4 = 16 cm³; 240 − 16 = 224 cm³.",
+    "fr": "Bloc entier 10 × 6 × 4 = 240 cm³ ; le trou fait 2 × 2 × 4 = 16 cm³ ; 240 − 16 = 224 cm³.",
+    "ht": "Tout blòk la 10 × 6 × 4 = 240 cm³; twou a se 2 × 2 × 4 = 16 cm³; 240 − 16 = 224 cm³.",
+    "es": "Bloque entero 10 × 6 × 4 = 240 cm³; el hueco mide 2 × 2 × 4 = 16 cm³; 240 − 16 = 224 cm³."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student says the volume of a 2 cm by 3 cm by 4 cm box is 9 cm³. What went wrong?",
+    "fr": "Un élève dit que le volume d'une boîte de 2 cm sur 3 cm sur 4 cm est 9 cm³. Qu'est-ce qui ne va pas ?",
+    "ht": "Yon elèv di volim yon bwat 2 cm sou 3 cm sou 4 cm se 9 cm³. Kisa ki pa bon?",
+    "es": "Un estudiante dice que el volumen de una caja de 2 cm por 3 cm por 4 cm es 9 cm³. ¿Qué hizo mal?"
+   },
+   "o": {
+    "en": [
+     "He added the edges instead of multiplying (the volume is 24 cm³)",
+     "Nothing: 9 cm³ is right",
+     "He found the area of one face",
+     "He multiplied but used the wrong unit"
+    ],
+    "fr": [
+     "Il a additionné les arêtes au lieu de multiplier (le volume est 24 cm³)",
+     "Rien : 9 cm³ est juste",
+     "Il a trouvé l'aire d'une face",
+     "Il a multiplié mais avec la mauvaise unité"
+    ],
+    "ht": [
+     "Li adisyone kote yo olye li miltipliye (volim lan se 24 cm³)",
+     "Anyen: 9 cm³ bon",
+     "Li jwenn sifas yon sèl fas",
+     "Li miltipliye men li sèvi ak move inite"
+    ],
+    "es": [
+     "Sumó las aristas en vez de multiplicarlas (el volumen es 24 cm³)",
+     "Nada: 9 cm³ está bien",
+     "Halló el área de una cara",
+     "Multiplicó pero usó una unidad equivocada"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "2 + 3 + 4 = 9 adds the edges. The volume is 2 × 3 × 4 = 24 cm³.",
+    "fr": "2 + 3 + 4 = 9 additionne les arêtes. Le volume est 2 × 3 × 4 = 24 cm³.",
+    "ht": "2 + 3 + 4 = 9 adisyone kote yo. Volim lan se 2 × 3 × 4 = 24 cm³.",
+    "es": "2 + 3 + 4 = 9 suma las aristas. El volumen es 2 × 3 × 4 = 24 cm³."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A concrete slab is 12 ft long, 9 ft wide and 1/2 ft thick. Concrete is sold by the cubic yard (1 cubic yard = 27 cubic feet). How many cubic yards are needed?",
+    "fr": "Une dalle de béton mesure 12 ft de long, 9 ft de large et 1/2 ft d'épaisseur. Le béton se vend au yard cube (1 yard cube = 27 pieds cubes). Combien de yards cubes faut-il ?",
+    "ht": "Yon dal beton gen 12 ft longè, 9 ft lajè ak 1/2 ft epesè. Yo vann beton pa yad kib (1 yad kib = 27 pye kib). Konbyen yad kib ki nesesè?",
+    "es": "Una losa de concreto mide 12 ft de largo, 9 ft de ancho y 1/2 ft de grosor. El concreto se vende por yarda cúbica (1 yarda cúbica = 27 pies cúbicos). ¿Cuántas yardas cúbicas hacen falta?"
+   },
+   "a": "2",
+   "calc": "12*9*0.5/27",
+   "why": {
+    "en": "12 × 9 × 1/2 = 54 ft³; 54 ÷ 27 = 2 cubic yards.",
+    "fr": "12 × 9 × 1/2 = 54 ft³ ; 54 ÷ 27 = 2 yards cubes.",
+    "ht": "12 × 9 × 1/2 = 54 ft³; 54 ÷ 27 = 2 yad kib.",
+    "es": "12 × 9 × 1/2 = 54 ft³; 54 ÷ 27 = 2 yardas cúbicas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Every edge of a 1 cm by 2 cm by 3 cm box is doubled. How many times bigger is the new volume?",
+    "fr": "Chaque arête d'une boîte de 1 cm sur 2 cm sur 3 cm est doublée. Combien de fois le nouveau volume est-il plus grand ?",
+    "ht": "Yo double chak kote yon bwat 1 cm sou 2 cm sou 3 cm. Konbyen fwa nouvo volim lan pi gwo?",
+    "es": "Se duplica cada arista de una caja de 1 cm por 2 cm por 3 cm. ¿Cuántas veces más grande es el nuevo volumen?"
+   },
+   "a": "8",
+   "calc": "(2*4*6)/(1*2*3)",
+   "why": {
+    "en": "Old: 1 × 2 × 3 = 6 cm³. New: 2 × 4 × 6 = 48 cm³. 48 ÷ 6 = 8 times (2 × 2 × 2), not 2 times.",
+    "fr": "Avant : 1 × 2 × 3 = 6 cm³. Après : 2 × 4 × 6 = 48 cm³. 48 ÷ 6 = 8 fois (2 × 2 × 2), pas 2 fois.",
+    "ht": "Anvan: 1 × 2 × 3 = 6 cm³. Apre: 2 × 4 × 6 = 48 cm³. 48 ÷ 6 = 8 fwa (2 × 2 × 2), se pa 2 fwa.",
+    "es": "Antes: 1 × 2 × 3 = 6 cm³. Después: 2 × 4 × 6 = 48 cm³. 48 ÷ 6 = 8 veces (2 × 2 × 2), no 2 veces."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many 2-inch cubes fit in a box that is 6 in by 4 in by 4 in?",
+    "fr": "Combien de cubes de 2 pouces tiennent dans une boîte de 6 in sur 4 in sur 4 in ?",
+    "ht": "Konbyen kib 2 pous ki antre nan yon bwat 6 in sou 4 in sou 4 in?",
+    "es": "¿Cuántos cubos de 2 pulgadas caben en una caja de 6 in por 4 in por 4 in?"
+   },
+   "a": "12",
+   "calc": "(6/2)*(4/2)*(4/2)",
+   "why": {
+    "en": "Along each edge: 6 ÷ 2 = 3, 4 ÷ 2 = 2, 4 ÷ 2 = 2 cubes; 3 × 2 × 2 = 12. (Each 2-inch cube is 2 × 2 × 2 = 8 in³, and 96 ÷ 8 = 12 too.)",
+    "fr": "Le long de chaque arête : 6 ÷ 2 = 3, 4 ÷ 2 = 2, 4 ÷ 2 = 2 cubes ; 3 × 2 × 2 = 12. (Chaque cube de 2 pouces fait 2 × 2 × 2 = 8 in³, et 96 ÷ 8 = 12 aussi.)",
+    "ht": "Sou chak kote: 6 ÷ 2 = 3, 4 ÷ 2 = 2, 4 ÷ 2 = 2 kib; 3 × 2 × 2 = 12. (Chak kib 2 pous fè 2 × 2 × 2 = 8 in³, epi 96 ÷ 8 = 12 tou.)",
+    "es": "A lo largo de cada arista: 6 ÷ 2 = 3, 4 ÷ 2 = 2, 4 ÷ 2 = 2 cubos; 3 × 2 × 2 = 12. (Cada cubo de 2 pulgadas mide 2 × 2 × 2 = 8 in³, y 96 ÷ 8 = 12 también.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which box holds the most?",
+    "fr": "Quelle boîte contient le plus ?",
+    "ht": "Ki bwat ki kenbe plis?",
+    "es": "¿Qué caja tiene más capacidad?"
+   },
+   "o": {
+    "en": [
+     "5 cm × 4 cm × 4 cm",
+     "6 cm × 6 cm × 2 cm",
+     "3 cm × 5 cm × 5 cm",
+     "9 cm × 4 cm × 2 cm"
+    ],
+    "fr": [
+     "5 cm × 4 cm × 4 cm",
+     "6 cm × 6 cm × 2 cm",
+     "3 cm × 5 cm × 5 cm",
+     "9 cm × 4 cm × 2 cm"
+    ],
+    "ht": [
+     "5 cm × 4 cm × 4 cm",
+     "6 cm × 6 cm × 2 cm",
+     "3 cm × 5 cm × 5 cm",
+     "9 cm × 4 cm × 2 cm"
+    ],
+    "es": [
+     "5 cm × 4 cm × 4 cm",
+     "6 cm × 6 cm × 2 cm",
+     "3 cm × 5 cm × 5 cm",
+     "9 cm × 4 cm × 2 cm"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Volumes: 80, 72, 75 and 72 cm³, so 5 × 4 × 4 = 80 cm³ is the largest.",
+    "fr": "Volumes : 80, 72, 75 et 72 cm³, donc 5 × 4 × 4 = 80 cm³ est le plus grand.",
+    "ht": "Volim yo: 80, 72, 75 ak 72 cm³, kidonk 5 × 4 × 4 = 80 cm³ pi gwo.",
+    "es": "Volúmenes: 80, 72, 75 y 72 cm³, así que 5 × 4 × 4 = 80 cm³ es el mayor."
+   }
+  }
+ ]
+}
