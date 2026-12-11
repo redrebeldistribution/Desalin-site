@@ -4,6 +4,9 @@
 import fs from 'node:fs';
 const W = new URL('../../../academy/content/curriculum/weeks.json', import.meta.url), U = new URL('./lang-units.json', import.meta.url);
 const cur = JSON.parse(fs.readFileSync(W, 'utf8')), add = JSON.parse(fs.readFileSync(U, 'utf8'));
+// French foundations (track F0, owner Dec 11 2026) live in their own file; 'week' = unit number
+const F0 = new URL('./f0-units.json', import.meta.url);
+if (fs.existsSync(F0)) Object.assign(add.french, JSON.parse(fs.readFileSync(F0, 'utf8')).french);
 const need = ['teach', 'table', 'examples', 'days', 'practice', 'stretch'];
 let n = 0;
 for (const lg of ['french', 'spanish']) for (const [track, weeks] of Object.entries(add[lg])) {

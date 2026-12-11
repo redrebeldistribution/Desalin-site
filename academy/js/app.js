@@ -7,10 +7,11 @@ import { langProfile, placementSubjects, englishIsSecond, LANG_NAMES as LANG_FUL
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
 import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
-import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS } from './engine/adapt.js';
+import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
 import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
+import { drillItems, checkForm, recordForm, F0_TOTAL } from './engine/verbs.js';
 import { pickRepairLesson } from './engine/repair.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
@@ -509,7 +510,8 @@ function gradeCard(R) {
 function langCard(R) {
   const st = R.settings || {}, pr = langProfile(st), auto = langProfile({ ...st, primaryLang: null }).primary;
   return `<p class="small">🗣 ${L(['Primary language (reading and writing are taught and tested in it)', 'Langue première (lecture et écriture enseignées et testées dans cette langue)', 'Premye lang (lekti ak ekriti anseye e teste nan lang sa a)', 'Lengua principal (la lectura y la escritura se enseñan y evalúan en ella)'])}: <select id="plprim"><option value="">${L(['automatic', 'automatique', 'otomatik', 'automático'])} (${LANG_FULL[auto]})</option>${Object.entries(LANG_FULL).map(([k, v]) => `<option value="${k}" ${st.primaryLang === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-    · ${L(['second', 'seconde', 'dezyèm', 'segunda'])}: <b>${pr.secondary.map((x) => LANG_FULL[x]).join(', ') || '—'}</b> · ${L(['country', 'pays', 'peyi', 'país'])}: <b>${esc(st.country || '—')}</b></p>`;
+    · ${L(['second', 'seconde', 'dezyèm', 'segunda'])}: <b>${pr.secondary.map((x) => LANG_FULL[x]).join(', ') || '—'}</b> · ${L(['country', 'pays', 'peyi', 'país'])}: <b>${esc(st.country || '—')}</b></p>
+    ${st.languages?.french?.track ? `<p class="small">🇫🇷 ${L(['French level', 'Niveau de français', 'Nivo franse', 'Nivel de francés'])}: <select id="frlvl"><option value="">${L(['automatic', 'automatique', 'otomatik', 'automático'])} (${esc(frenchTrack({ ...R, settings: { ...st, languages: { ...st.languages, french: { ...st.languages.french, level: undefined } } } }))})</option>${[['F0', L(['Foundations — below beginner', 'Fondations — en dessous de débutant', 'Fondasyon — anba debitan', 'Bases — por debajo de principiante'])], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1']].map(([k, v]) => `<option value="${k}" ${st.languages.french.level === k ? 'selected' : ''}>${v}</option>`).join('')}</select> <span class="mut">${L(['Foundations: verbs, grammar and sounds from zero, one unit at a time until mastered, about 40 min a day.', 'Fondations : verbes, grammaire et sons depuis zéro, une unité à la fois jusqu\'à la maîtrise, environ 40 min par jour.', 'Fondasyon: vèb, gramè ak son depi zewo, yon inite alafwa jiskaske li metrize, anviwon 40 minit pa jou.', 'Bases: verbos, gramática y sonidos desde cero, una unidad a la vez hasta dominarla, unos 40 min al día.'])}</span></p>` : ''}`;
 }
 function placementResults(R) {
   if (!R.placement && !placementOn()) return '';
@@ -781,7 +783,7 @@ function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, 
 // and their /learn unit quiz; for an outline week, the curated lessons of its skills). Returns [] when there is no
 // earlier week, and for a K–12 map block (a subject taught below or above grade 8 must not get 8th-grade questions).
 async function reviewItems(subject, plan, b) {
-  const prev = plan.week - 1, C = S.C.cur, out = [];
+  const prev = b.track === 'F0' ? (b.unit || 1) - 1 : plan.week - 1, C = S.C.cur, out = [];
   if (b.k12) return [];
   if (subject === 'french' || subject === 'spanish') {
     const U = C.languages[subject]?.[b.track]?.find((x) => x.week === prev);
@@ -820,7 +822,7 @@ async function block(subject) {
     if (sub) b = { ...b, curated: true, skills8: [sub.lesson], substitute: { ...sub, missing: b.k12?.skill || missing8[0] || null, name } };
   }
   if (subject === 'french' || subject === 'spanish') {
-    const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === plan.week);
+    const Ls = S.C.cur.languages[subject]?.[b.track]?.find((x) => x.week === (b.track === 'F0' ? b.unit : plan.week));
     if (Ls) {
       const sl = subject === 'spanish' ? 'es-ES' : 'fr-FR', say = (w, cls = 'btn sm ghost') => `<button type="button" class="${cls}" data-say="${esc(w)}" data-sayl="${sl}" style="margin:2px">${esc(w)}</button>`;
       pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)).concat((Ls.practice || []).map((p, k) => normItem(p, `${subject}-w${plan.week}-p${k}`)));
@@ -860,6 +862,16 @@ async function block(subject) {
     const u = b.core.find((r) => r.startsWith('learn:')); const unit = u && await learnUnit(u);
     if (unit) pool = pool.concat(unit.quiz.map((q, k) => ({ id: `${u}-q${k}`, type: 'mc', q: q[0], o: q[1], a: q[2], why: q[3] })));
   }
+  // Verb trainer (engine/verbs.js): typed conjugation recall at the student's level, missed forms first
+  let verbHtml = '', verbItems = [];
+  if (subject === 'french' || subject === 'spanish') {
+    S.C.verbs ||= await fetch('content/verbs.json').then((r) => r.json()).catch(() => null);
+    verbItems = drillItems(S.C.verbs, subject, { track: b.track, unit: b.unit }, S.rec.verbs || {}, today() + subject, b.track === 'F0' ? 10 : 8);
+    if (verbItems.length) verbHtml = `<div class="card c" id="verbs"><h3>🔤 ${L(['Verb trainer', 'Entraîneur de verbes', 'Antrenè vèb', 'Entrenador de verbos'])} (${verbItems.length})</h3><p class="small mut">${L(['Type the right form of the verb, then ✓. Forms you miss come back tomorrow.', 'Écris la bonne forme du verbe, puis ✓. Les formes ratées reviennent demain.', 'Ekri bon fòm vèb la, apre sa ✓. Fòm ou rate yo ap tounen demen.', 'Escribe la forma correcta del verbo y pulsa ✓. Las formas que falles vuelven mañana.'])}</p>
+      <details class="small"><summary>📋 ${L(['See the forms (learn them, then hide them and answer from memory)', 'Voir les formes (apprends-les, puis cache-les et réponds de mémoire)', 'Gade fòm yo (aprann yo, apre sa kache yo epi reponn pa kè)', 'Ver las formas (apréndelas, luego escóndelas y responde de memoria)'])}</summary>${[...new Set(verbItems.map((it) => it.inf + '|' + it.tense))].map((k) => { const [inf, tense] = k.split('|'), v = S.C.verbs[subject].verbs.find((x) => (x.verb || x.inf) === inf && x.tense === tense); return v ? `<p><b>${esc(inf)}</b> (${esc(tense)}): ${v.forms.map((f, i) => esc(S.C.verbs[subject].pronouns[i] + ' ' + f)).join(' · ')}</p>` : ''; }).join('')}</details>
+      ${verbItems.map((it, k) => `<div class="card" data-verb="${k}"><p class="q"><b>${esc(it.pronoun)}</b> ___ <span class="mut">(${esc(it.inf)} — ${esc(it.tense)}${it.en ? ', ' + esc(it.en) : ''})</span></p>${txtBox(`<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:240px">`, subject === 'french' ? 'fr' : 'es')}<button class="btn sm ghost" data-vchk>✓</button><span class="fb"></span></div>`).join('')}</div>`;
+  }
+  if (b.track === 'F0') lessonsHtml = `<p class="notice">🧱 ${L([`French foundations — unit ${b.unit} of ${F0_TOTAL}. You stay on this unit until you know it (90%+ on 3 days), then the next one opens.`, `Fondations du français — unité ${b.unit} sur ${F0_TOTAL}. Tu restes sur cette unité jusqu'à la maîtriser (90 % ou plus sur 3 jours), puis la suivante s'ouvre.`, `Fondasyon franse — inite ${b.unit} sou ${F0_TOTAL}. Ou rete sou inite sa a jiskaske ou konnen l (90% oswa plis sou 3 jou), apre sa pwochen an louvri.`, `Bases del francés — unidad ${b.unit} de ${F0_TOTAL}. Te quedas en esta unidad hasta dominarla (90 % o más en 3 días); luego se abre la siguiente.`])}</p>` + lessonsHtml;
   if (b.curated && b.title && res.topic === subject) res.topic = b.title;
   pool = pool.filter(Boolean); lastPool = pool;
   // 5 check items rotating through the pool by day; the rest are practice
@@ -927,7 +939,7 @@ async function block(subject) {
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
     ${repairHtml}${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${repairQs.length ? L(['Questions from your repair lesson above. Check each answer with ✓.', 'Questions de ta leçon de réparation ci-dessus. Vérifie chaque réponse avec ✓.', 'Kesyon sou leson reparasyon ki anwo a. Verifye chak repons ak ✓.', 'Preguntas de tu lección de repaso de arriba. Comprueba cada respuesta con ✓.']) : L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.'])}</p>${warm.some((it) => it.tier) ? `<p class="small">🧠 ${L(['Remembering is what makes learning last: these questions come from lessons you did about a day, a week and a month ago.', 'Se rappeler, c\'est ce qui fait durer l\'apprentissage : ces questions viennent de leçons faites il y a environ un jour, une semaine et un mois.', 'Sonje se sa ki fè sa w aprann rete: kesyon sa yo soti nan leson ou te fè gen anviwon yon jou, yon semèn ak yon mwa.', 'Recordar es lo que hace que lo aprendido dure: estas preguntas vienen de lecciones de hace un día, una semana y un mes.'])}</p>` : ''}${warm.map((it) => (it.tier ? `<p class="small mut">↺ ${{ day: L(['from about a day ago', 'd\'il y a environ un jour', 'sa gen anviwon yon jou', 'de hace un día']), week: L(['from about a week ago', 'd\'il y a environ une semaine', 'sa gen anviwon yon semèn', 'de hace una semana']), month: L(['from about a month ago', 'd\'il y a environ un mois', 'sa gen anviwon yon mwa', 'de hace un mes']) }[it.tier]}</p>` : '') + itemHtml(it, 'p')).join('')}</div>` : ''}
     ${b.minutes && subject !== 'movement' ? `<p class="small mut">⏱ ${L(['Planned time for this subject', 'Temps prévu pour cette matière', 'Tan ki prevwa pou matyè sa a', 'Tiempo previsto para esta materia'])}: <b>${b.minutes} min</b>${focusRounds(b.minutes) > 1 ? ` · ${L([`${focusRounds(b.minutes)} focus rounds of about ${ROUND_MIN} min, with a ${BREAK_MIN}-min stretch break between them`, `${focusRounds(b.minutes)} séances de concentration d'environ ${ROUND_MIN} min, avec ${BREAK_MIN} min de pause entre elles`, `${focusRounds(b.minutes)} wonn konsantrasyon anviwon ${ROUND_MIN} minit, ak ${BREAK_MIN} minit poz ant yo`, `${focusRounds(b.minutes)} rondas de concentración de unos ${ROUND_MIN} min, con ${BREAK_MIN} min de pausa entre ellas`])}` : ''}</p><div id="brk" class="notice" hidden></div>` : ''}
-    ${watchNotice()}${subHtml}${lessonsHtml}${aiLessonSlot(b)}`;
+    ${watchNotice()}${subHtml}${lessonsHtml}${verbHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
   if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
@@ -954,6 +966,13 @@ async function block(subject) {
       $('#brk').hidden = !inBreak; if (inBreak) $('#brk').textContent = '⏸ ' + L([`Break time (${BREAK_MIN} min): stand up, stretch, drink some water, then come back for the next round.`, `Pause (${BREAK_MIN} min) : lève-toi, étire-toi, bois de l'eau, puis reviens pour la séance suivante.`, `Poz (${BREAK_MIN} minit): kanpe, detire kò w, bwè yon ti dlo, apre sa tounen pou pwochen wonn nan.`, `Pausa (${BREAK_MIN} min): levántate, estírate, bebe agua y vuelve para la siguiente ronda.`]); };
     tick(); S.brkTimer = setInterval(tick, 30000);
   }
+  $$('[data-vchk]').forEach((btn) => btn.onclick = async () => {
+    const card = btn.closest('[data-verb]'), it = verbItems[+card.dataset.verb], v = $('input', card).value, fb = $('.fb', card);
+    const r = checkForm(v, it.answer); if (r === 'blank') return;
+    fb.className = 'fb ' + (r === 'wrong' ? 'no' : 'ok');
+    fb.textContent = r === 'right' ? ' ✓' : r === 'accent' ? ` ✓ ${L(['— check the accent:', '— attention à l\'accent :', '— gade aksan an:', '— revisa el acento:'])} ${it.answer}` : ` ✗ ${it.pronoun} ${it.answer}`;
+    S.rec.verbs ||= {}; recordForm(S.rec.verbs, it.id, r, today()); await save();
+  });
   if ($('#deepsave')) $('#deepsave').onclick = async () => { const tx = $('#deepw').value; if (!tx.trim()) return; upsertWork({ id: `deep-${today()}-${subject}`, kind: 'go deeper', category: 'daily', subject: gradeSubject(subject), title: (b.title || subject) + ' — ' + L(['go deeper', 'aller plus loin', 'ale pi fon', 'profundizar']), text: tx, date: today() }); await save(); $('#deepsave').textContent = '✓'; };
   if ($('#subsave')) $('#subsave').onclick = async () => { const tx = $('#subch').value; if (!tx.trim()) return; upsertWork({ id: `sub-${today()}-${subject}`, kind: 'substitute challenge', category: 'daily', subject: gradeSubject(subject), title: b.substitute?.name || b.title || subject, text: tx, date: today() }); await save(); $('#subsave').textContent = '✓'; };
   if ($('#labsave')) $('#labsave').onclick = async () => { upsertWork({ id: `lab-${today()}-${subject}`, kind: 'lab report', category: 'project', subject: gradeSubject(subject), title: b.experiment.title, text: $('#lab').value, date: today() }); await save(); $('#labsave').textContent = '✓'; };
@@ -1548,6 +1567,7 @@ async function parent(tab = 'overview') {
     if (R.settings.languages.spanish.track && B.sections.spanish?.submittedAt) R.settings.languages.spanish.confirmed = cefr(['ES.R1', 'ES.L1', 'ES.G1', 'ES.V1']) >= 3 ? 'A1' : 'pre-A1';
     rebuildProfile(); await save();
   }
+  if ($('#frlvl')) $('#frlvl').onchange = async () => { const fr = R.settings.languages.french; if ($('#frlvl').value) fr.level = $('#frlvl').value; else delete fr.level; await save(); };
   if ($('#plprim')) $('#plprim').onchange = async () => {
     R.settings ||= {}; if ($('#plprim').value) R.settings.primaryLang = $('#plprim').value; else delete R.settings.primaryLang;
     await save(); parent('baseline');

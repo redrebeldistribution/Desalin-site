@@ -1,4 +1,5 @@
 // Module 2 — Today's Plan + feedback + adaptation engine. Every change is logged with its reason.
+import { f0Unit, f0DoneDate, f0Key, struggling } from './verbs.js';
 import { PLAN_SUBJECTS, usesMap, mapBlock, planGrade, programGrade, hasLengua, PROGRAM_GRADE } from './grades.js';
 export const RULES = {
   RETEACH: 'mastery check under 70% → reteach in a new way next day',
@@ -91,18 +92,27 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
   const spanishDay = [1, 3, 5].includes(day) && s.languages.spanish?.track;
   const subjects = Object.keys(SHARE).filter((k) => (k !== 'spanish' || spanishDay) && (k !== 'french' || s.languages.french?.track) && (k !== 'finance' || [2, 4].includes(day))
     && (k !== 'lengua' || hasLengua(s)) && (!young || (k !== 'studio' && k !== 'finance')));
-  const shareSum = subjects.reduce((a, k) => a + SHARE[k], 0);
+  const frF0 = s.languages.french?.track && frenchTrack(rec) === 'F0';
+  const share = (k) => (k === 'french' && frF0 ? 0.14 : SHARE[k]);   // foundations: about 40 min of French a day instead of 25
+  const shareSum = subjects.reduce((a, k) => a + share(k), 0);
   const focus = prof?.focus?.minutes || 25;
 
   for (const subj of subjects) {
-    const mins = Math.max(FLOORS.core.includes(subj) ? FLOORS.coreMinutes : 10, Math.round((SHARE[subj] / shareSum) * total / 5) * 5);
+    const mins = Math.max(FLOORS.core.includes(subj) ? FLOORS.coreMinutes : 10, Math.round((share(subj) / shareSum) * total / 5) * 5);
     const a = (st[subj] ||= { level: 'core', format: 'worked examples', reteach: null, streak90: 0, hookIdx: 0 });
     const block = { subject: subj, minutes: mins, level: a.level, format: a.format, parts: [] };
     const src = W && (W[subj === 'studio' ? 'ai' : subj] || null);
     if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || OL?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
     if (subj === 'french' || subj === 'spanish') {
-      const lvl = subj === 'french' ? frenchTrack(rec) : spanishTrack(rec);
-      const L = cur.languages[subj]?.[lvl]?.find?.((x) => x.week === week);
+      let lvl = subj === 'french' ? frenchTrack(rec) : spanishTrack(rec), unitWeek = week;
+      if (subj === 'french' && lvl === 'F0') {
+        const f = f0Unit(rec, cur.languages.french?.F0);
+        if (f.done) lvl = 'A1';
+        else { unitWeek = f.unit; block.unit = f.unit; block.skills8 = [f0Key(f.unit)]; block.curated = false; if (f.review) block.f0review = true;
+          plan.notes.push(`French foundations unit ${f.unit}${f.review ? ' (review while the next unit is written)' : ''}: the unit stays until its check is mastered (90%+ on 3 days).`); }
+      }
+      if (subj === 'french' && lvl === 'A1' && f0DoneDate(rec)) unitWeek = Math.min(36, 2 + Math.floor(Math.max(0, schoolDayIndex(f0DoneDate(rec), dateISO, s.schedule.days) - 1) / 5));   // A1 starts at its first unit after the foundations
+      const L = cur.languages[subj]?.[lvl]?.find?.((x) => x.week === unitWeek);
       block.track = lvl; block.lesson = L ? { theme: L.theme, grammar: L.grammar, vocab: L.vocab, listen: L.listen, speak: L.speak, write: L.write } : { ref: 'learn:fr:lang:lfr' + Math.min(8, week - 1) };
     } else if (onMap(subj)) {
       // K–12 map: today's skill at this subject's grade; curated lesson when written, never an invented one
@@ -156,10 +166,17 @@ export function spanishTrack(rec) {
   const c = rec.settings?.languages?.spanish?.confirmed;
   return c && c !== 'pre-A1' ? 'A2' : 'A1';
 }
+// French level (owner, Dec 11 2026: start from the basics when the student is below beginner, and pay attention):
+// the parent's choice (settings.languages.french.level: F0 foundations, A1, A2, B1) wins; otherwise no result or
+// pre-A1 → F0 foundations; a student whose last 3 French checks average under 70% goes back to the foundations
+// until they are mastered. After the foundations: A1.
 export function frenchTrack(rec) {
-  const c = rec.settings?.languages?.french?.confirmed;
-  if (!c) return 'A1';
-  return c === 'pre-A1' ? 'A1' : c === 'A1' ? 'A2' : 'B1';
+  const L = rec.settings?.languages?.french || {};
+  if (L.level) return L.level;
+  const c = L.confirmed;
+  if (!c || c === 'pre-A1') return f0DoneDate(rec) ? 'A1' : 'F0';
+  if (struggling(rec, 'french') && !f0DoneDate(rec)) return 'F0';
+  return c === 'A1' ? 'A2' : 'B1';
 }
 
 function isLastSchoolDayOfMonth(iso, days) {
