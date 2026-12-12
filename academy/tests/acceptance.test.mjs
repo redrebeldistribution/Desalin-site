@@ -1875,9 +1875,11 @@ test('31. language basics (owner, Dec 11 2026: "teach students the basics for la
   // foundations units: written in order from 1, 5 checks, explanation in 4 languages, a verb table
   const F0 = W.languages.french.F0; assert.ok(F0.length >= 4 && F0.length <= F0_TOTAL);
   F0.forEach((u, i) => { assert.equal(u.week, i + 1); assert.equal(u.check.length, 5); for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(u.teach[l]); assert.ok(u.table.length >= 3); assert.equal(u.days.length, 5); });
-  // units are written in the owner's order (Dec 11 2026); at least units 1–8 exist now
-  assert.ok(F0.length >= 8, `F0 units written: ${F0.length}`);
-  const TOPIC = { 5: /parlons.*parlez|-ons/, 6: /ne … pas/, 7: /petite.*belle.*vieille.*blanche/, 8: /vais.*allons.*vont.*au.*à la.*à l'.*aux.*infinitif/ };
+  // units are written in the owner's order (Dec 11 2026); all 10 foundations units exist now
+  assert.equal(F0.length, F0_TOTAL, `F0 units written: ${F0.length}`);
+  const TOPIC = { 5: /parlons.*parlez|-ons/, 6: /ne … pas/, 7: /petite.*belle.*vieille.*blanche/, 8: /vais.*allons.*vont.*au.*à la.*à l'.*aux.*infinitif/,
+    9: /fais.*faisons.*faites.*font.*prends.*prenons.*prennent.*il fait.*il pleut.*une heure.*midi.*minuit.*et quart.*et demie.*moins le quart/,
+    10: /mon.*ma.*mes.*ton.*ta.*tes.*son.*sa.*ses.*notre.*nos.*votre.*vos.*leur.*leurs.*mon amie.*sommes.*avons.*parlons.*allons.*faites/ };
   for (const [n, re] of Object.entries(TOPIC)) if (F0[n - 1]) assert.ok(re.test(JSON.stringify(F0[n - 1].table)), `unit ${n} table teaches its topic`);
   // verbs unlock with the unit that teaches them: a written unit N names every verb that unlocks at F0.N
   for (const v of V.french.verbs.filter((x) => x.unlock.startsWith('F0.'))) {
@@ -1905,6 +1907,13 @@ test('31. language basics (owner, Dec 11 2026: "teach students the basics for la
   assert.equal(f0Unit(rec, F0).unit, 1, 'one good day is not mastery');
   rec.mastery[f0Key(1)].evidence.push({ date: '2026-12-15', pct: 100, items: ['d', 'e'] }, { date: '2026-12-16', pct: 100, items: ['f', 'a'] });
   assert.equal(f0Unit(rec, F0).unit, 2, 'mastered → next unit');
+  // every unit mastered → the foundations are done (no review loop once all 10 are written)
+  const all = { mastery: {} }; for (let n = 1; n <= F0_TOTAL; n++) all.mastery[f0Key(n)] = rec.mastery[f0Key(1)];
+  assert.deepEqual(f0Unit(all, F0), { done: true });
+  // the verb trainer reaches faire and prendre at unit 9, and they follow the irregular tables
+  assert.deepEqual(V.french.verbs.find((v) => v.inf === 'faire').forms, ['fais', 'fais', 'fait', 'faisons', 'faites', 'font']);
+  assert.deepEqual(V.french.verbs.find((v) => v.inf === 'prendre').forms, ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent']);
+  assert.ok(unlockedVerbs(V, 'french', { track: 'F0', unit: 9 }).some((v) => v.inf === 'prendre') && !unlockedVerbs(V, 'french', { track: 'F0', unit: 8 }).some((v) => v.inf === 'faire'));
   // the parent's choice wins; an A1 student who keeps failing goes back to the foundations
   rec.settings.languages.french.level = 'A1'; assert.equal(frenchTrack(rec), 'A1'); delete rec.settings.languages.french.level;
   rec.settings.languages.french.confirmed = 'A1'; assert.equal(frenchTrack(rec), 'A2');
