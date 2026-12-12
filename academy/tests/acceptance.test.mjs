@@ -198,7 +198,7 @@ test('2f. answers saved in a section that was never submitted do not count', { s
 });
 
 test('2b. numeric answers accept equivalent forms', () => {
-  assert.equal(canonNum('3/2'), canonNum('1.5')); assert.equal(canonNum('−2'), '-2'); assert.equal(canonNum('$60'), '60'); assert.equal(canonNum('74,1'), '74.1'); assert.equal(canonNum('abc'), null);
+  assert.equal(canonNum('3/2'), canonNum('1.5')); assert.equal(canonNum('−2'), '-2'); assert.equal(canonNum('$60'), '60'); assert.equal(canonNum('74,1'), '74.1'); assert.equal(canonNum('4,8×10^7'), '48000000'); assert.equal(canonNum('2,5 × 10^-3'), '0.0025'); assert.equal(canonNum('1,000'), '1000'); assert.equal(canonNum('abc'), null);
   assert.equal(canonNum('4 1/2'), '4.5', 'mixed number'); assert.equal(canonNum('1,000'), '1000'); assert.equal(canonNum('0,25'), '0.25');
   assert.equal(canonNum('2^3'), '8'); assert.equal(canonNum('√49'), '7'); assert.equal(canonNum('(2+1)/4'), '0.75'); assert.equal(canonNum('3π'), '9.424778');
   assert.equal(canonNum('60 mph'), '60'); assert.equal(canonNum('64 oz'), '64'); assert.equal(canonNum('180 min'), '180'); assert.equal(canonNum('40 cm²'), '40'); assert.equal(canonNum('49 m²'), '49'); assert.equal(canonNum('750 mL'), '750'); assert.equal(canonNum('3 h'), '3'); assert.equal(canonNum('2 h 15 min'), null, 'a mixed measure is not read as a number'); assert.equal(canonNum('alert(1)'), null, 'typed text is never run as code'); assert.equal(canonNum('1/0'), null);
@@ -1919,7 +1919,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);

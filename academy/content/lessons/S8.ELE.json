@@ -110,5 +110,384 @@
   {"en": "Resistors of 2 Ω, 3 Ω and 6 Ω are connected in parallel. Use 1/R = 1/R₁ + 1/R₂ + 1/R₃ to find the total resistance. Why is it smaller than every single resistor?", "fr": "Des résistances de 2 Ω, 3 Ω et 6 Ω sont branchées en dérivation. Utilise 1/R = 1/R₁ + 1/R₂ + 1/R₃ pour trouver la résistance totale. Pourquoi est-elle plus petite que chacune des résistances ?", "ht": "Rezistans 2 Ω, 3 Ω ak 6 Ω konekte an paralèl. Sèvi ak 1/R = 1/R₁ + 1/R₂ + 1/R₃ pou jwenn rezistans total la. Poukisa li pi piti pase chak rezistans yo?"},
   {"en": "Design a circuit with one battery where two switches each control their own bulb. Describe it in words (what is on each branch, in order) and explain why it must be parallel.", "fr": "Conçois un circuit avec une seule pile où deux interrupteurs commandent chacun leur propre lampe. Décris-le avec des mots (ce qu'il y a sur chaque branche, dans l'ordre) et explique pourquoi il doit être en dérivation.", "ht": "Fè plan yon sikui ak yon sèl pil kote de entèriptè chak kontwole pwòp anpoul pa yo. Dekri l ak mo (sa ki sou chak branch, nan lòd) epi eksplike poukisa li dwe an paralèl."},
   {"en": "A solar system charges a 12 V battery. A fan uses 2 A. How many watts is that? If the battery stores 1,200 watt-hours, about how many hours can the fan run?", "fr": "Un système solaire charge une batterie de 12 V. Un ventilateur consomme 2 A. Combien de watts cela fait-il ? Si la batterie stocke 1 200 wattheures, pendant combien d'heures environ le ventilateur peut-il tourner ?", "ht": "Yon sistèm solè chaje yon batri 12 V. Yon vantilatè rale 2 A. Konbyen wat sa fè? Si batri a kenbe 1 200 wat-èdtan, anviwon konbyen èdtan vantilatè a ka mache?"}
- ]
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "CHARGE, ENERGY AND THE ELECTRICITY BILL (one step beyond this lesson). Current is charge per second, so charge Q = I × t, measured in coulombs (C): 0.5 A for 2 minutes moves 0.5 × 120 = 60 C. Each coulomb pushed through U volts transfers U joules, so energy E = U × Q = U × I × t = P × t. A 1,500 W kettle on for 4 minutes uses 1,500 × 240 = 360,000 J = 360 kJ. Electricity companies sell energy in kilowatt-hours: 1 kWh is 1,000 W for one hour (3.6 million joules). A 100 W fan used 8 hours a day for 30 days uses 0.1 × 8 × 30 = 24 kWh; at 0.20 dollars per kWh that costs 4.80 dollars. Power can also be written P = I² × R (put U = I × R into P = U × I): the heating in a wire grows with the SQUARE of the current, which is why a thin cable carrying a big current gets dangerously hot. Phone batteries are labelled in milliamp-hours: a 3.7 V, 3,000 mAh battery stores about 3.7 × 3 = 11.1 watt-hours.",
+    "RESISTORS IN PARALLEL AND POTENTIAL DIVIDERS. In parallel, each new branch gives the current another path, so the total resistance goes DOWN: 1/R = 1/R₁ + 1/R₂. For two resistors, 'product over sum' is a shortcut: 6 Ω and 3 Ω give (6 × 3) ÷ (6 + 3) = 2 Ω — less than the smaller one. Two equal resistors in parallel give half of one. Mixed circuits are solved in steps: two 10 Ω resistors in parallel (5 Ω) in series with 5 Ω give 10 Ω. Two resistors in series share the battery voltage in proportion to their resistances — a potential divider: 9 V across 2 kΩ and 1 kΩ gives 6 V and 3 V. Replace one resistor with a thermistor (its resistance falls as it warms) or an LDR, a light-dependent resistor (its resistance falls in light), and the output voltage changes with temperature or light: that is how thermostats and automatic street lights sense the world.",
+    "WHAT CONTROLS RESISTANCE — AND SAFETY. A longer wire has more resistance (double the length, double the resistance) and a thicker wire less (double the cross-sectional area, half the resistance); the material matters too — copper conducts well, while nichrome is used in heaters. A resistor at constant temperature is OHMIC: its current–voltage graph is a straight line through the origin. A filament lamp's graph bends because the filament heats up and its resistance rises. A diode lets current through in one direction only. Efficiency = useful output ÷ total input × 100%: an old filament bulb turns only about 5% of its energy into light, and an LED several times more, which is why many countries phased out filament bulbs. A fuse or circuit breaker cuts the circuit when the current is too big; choose the fuse just above the normal current. A 2,300 W kettle on 230 V mains draws 10 A, so of the common British plug fuses (3 A, 5 A, 13 A) it needs the 13 A one. Many countries use about 230 V mains; Haiti, the United States and others use about 110–120 V. Georg Ohm published his law in Germany in 1827."
+   ],
+   "fr": [
+    "CHARGE, ÉNERGIE ET FACTURE D'ÉLECTRICITÉ (un pas plus loin que la leçon). Le courant est une charge par seconde, donc la charge Q = I × t, en coulombs (C) : 0,5 A pendant 2 minutes déplace 0,5 × 120 = 60 C. Chaque coulomb poussé à travers U volts transfère U joules, donc l'énergie E = U × Q = U × I × t = P × t. Une bouilloire de 1 500 W allumée 4 minutes utilise 1 500 × 240 = 360 000 J = 360 kJ. Les compagnies d'électricité vendent l'énergie en kilowattheures : 1 kWh, c'est 1 000 W pendant une heure (3,6 millions de joules). Un ventilateur de 100 W utilisé 8 heures par jour pendant 30 jours consomme 0,1 × 8 × 30 = 24 kWh ; à 0,20 dollar le kWh, cela coûte 4,80 dollars. La puissance s'écrit aussi P = I² × R (on remplace U = I × R dans P = U × I) : l'échauffement d'un fil croît avec le CARRÉ du courant, c'est pourquoi un câble fin qui transporte un fort courant chauffe dangereusement. Les batteries de téléphone sont étiquetées en milliampères-heures : une batterie de 3,7 V et 3 000 mAh stocke environ 3,7 × 3 = 11,1 wattheures.",
+    "RÉSISTANCES EN PARALLÈLE ET DIVISEURS DE TENSION. En parallèle, chaque nouvelle branche offre un autre chemin au courant, donc la résistance totale DIMINUE : 1/R = 1/R₁ + 1/R₂. Pour deux résistances, « produit sur somme » est un raccourci : 6 Ω et 3 Ω donnent (6 × 3) ÷ (6 + 3) = 2 Ω — moins que la plus petite. Deux résistances égales en parallèle donnent la moitié d'une seule. Les circuits mixtes se résolvent par étapes : deux résistances de 10 Ω en parallèle (5 Ω) en série avec 5 Ω donnent 10 Ω. Deux résistances en série se partagent la tension de la pile en proportion de leurs valeurs — c'est un diviseur de tension : 9 V aux bornes de 2 kΩ et 1 kΩ donne 6 V et 3 V. Remplace une résistance par une thermistance (sa résistance baisse quand elle chauffe) ou une photorésistance, LDR (sa résistance baisse à la lumière), et la tension de sortie change avec la température ou la lumière : c'est ainsi que les thermostats et les lampadaires automatiques « sentent » le monde.",
+    "CE QUI FIXE LA RÉSISTANCE — ET LA SÉCURITÉ. Un fil plus long a plus de résistance (longueur doublée, résistance doublée) et un fil plus épais moins (section doublée, résistance divisée par deux) ; le matériau compte aussi — le cuivre conduit bien, le nichrome sert dans les radiateurs. Une résistance à température constante est OHMIQUE : sa caractéristique courant–tension est une droite qui passe par l'origine. Celle d'une lampe à filament se courbe parce que le filament chauffe et que sa résistance augmente. Une diode ne laisse passer le courant que dans un sens. Rendement = énergie utile ÷ énergie reçue × 100 % : une vieille ampoule à filament ne transforme qu'environ 5 % de son énergie en lumière, une LED plusieurs fois plus, c'est pourquoi beaucoup de pays ont retiré les ampoules à filament. Un fusible ou un disjoncteur coupe le circuit quand le courant est trop fort ; on choisit le fusible juste au-dessus du courant normal. Une bouilloire de 2 300 W sur le secteur à 230 V tire 10 A : parmi les fusibles courants des fiches britanniques (3 A, 5 A, 13 A), il lui faut celui de 13 A. Beaucoup de pays utilisent un secteur d'environ 230 V ; Haïti, les États-Unis et d'autres utilisent environ 110 à 120 V. Georg Ohm publia sa loi en Allemagne en 1827."
+   ],
+   "ht": [
+    "CHAJ, ENÈJI AK FAKTI KOURAN (yon pa pi lwen pase leson an). Kouran se chaj pa segonn, kidonk chaj Q = I × t, an koulonb (C): 0,5 A pandan 2 minit deplase 0,5 × 120 = 60 C. Chak koulonb ki pouse atravè U vòlt transfere U joul, kidonk enèji E = U × Q = U × I × t = P × t. Yon bouywa 1 500 W ki limen pandan 4 minit itilize 1 500 × 240 = 360 000 J = 360 kJ. Konpayi elektrisite yo vann enèji an kilowat-è: 1 kWh se 1 000 W pandan inèdtan (3,6 milyon joul). Yon vantilatè 100 W ki mache 8 èdtan pa jou pandan 30 jou itilize 0,1 × 8 × 30 = 24 kWh; a 0,20 dola pou chak kWh, sa koute 4,80 dola. Ou ka ekri pisans lan P = I² × R tou (mete U = I × R nan P = U × I): chalè nan yon fil grandi ak KARE kouran an, se poutèt sa yon fil fen ki pote yon gwo kouran vin cho yon fason ki danjere. Batri telefòn make an miliyanpè-è: yon batri 3,7 V, 3 000 mAh estoke anviwon 3,7 × 3 = 11,1 wat-è.",
+    "REZISTANS AN PARALÈL AK DIVIZÈ VOLTAJ. An paralèl, chak nouvo branch bay kouran an yon lòt chemen, kidonk rezistans total la BESE: 1/R = 1/R₁ + 1/R₂. Pou de rezistans, « pwodui sou sòm » se yon chemen kout: 6 Ω ak 3 Ω bay (6 × 3) ÷ (6 + 3) = 2 Ω — mwens pase pi piti a. De rezistans egal an paralèl bay mwatye yon sèl. Sikui melanje rezoud pa etap: de rezistans 10 Ω an paralèl (5 Ω) an seri ak 5 Ω bay 10 Ω. De rezistans an seri pataje voltaj pil la an pwopòsyon ak valè yo — se yon divizè voltaj: 9 V sou 2 kΩ ak 1 kΩ bay 6 V ak 3 V. Ranplase yon rezistans ak yon tèmistans (rezistans li bese lè l chofe) oswa yon LDR, yon rezistans ki depann de limyè (rezistans li bese nan limyè), epi voltaj sòti a chanje ak tanperati oswa limyè: se konsa tèmostat ak limyè lari otomatik yo « santi » mond lan.",
+    "SA KI DETÈMINE REZISTANS — AK SEKIRITE. Yon fil ki pi long gen plis rezistans (longè double, rezistans double) epi yon fil ki pi epè gen mwens (seksyon double, rezistans divize pa de); materyèl la konte tou — kuiv kondui byen, nikwòm sèvi nan radyatè. Yon rezistans ak tanperati ki pa chanje se OMIK: graf kouran–voltaj li se yon liy dwat ki pase nan orijin lan. Graf yon anpoul filaman koube paske filaman an chofe epi rezistans li monte. Yon dyòd kite kouran pase nan yon sèl direksyon. Rannman = enèji itil ÷ enèji resevwa × 100 %: yon vye anpoul filaman transfòme sèlman anviwon 5 % enèji li an limyè, yon LED plizyè fwa plis, se poutèt sa anpil peyi retire anpoul filaman yo. Yon fizib oswa yon disjonktè koupe sikui a lè kouran an twò fò; chwazi fizib ki jis anwo kouran nòmal la. Yon bouywa 2 300 W sou kouran 230 V rale 10 A, kidonk pami fizib priz britanik ki pi komen yo (3 A, 5 A, 13 A), li bezwen sa ki 13 A a. Anpil peyi sèvi ak kouran anviwon 230 V; Ayiti, Etazini ak lòt peyi sèvi ak anviwon 110 a 120 V. Georg Ohm te pibliye lwa li an Almay an 1827."
+   ],
+   "es": [
+    "CARGA, ENERGÍA Y LA FACTURA DE LA LUZ (un paso más allá de la lección). La corriente es carga por segundo, así que la carga Q = I × t, en culombios (C): 0.5 A durante 2 minutos mueve 0.5 × 120 = 60 C. Cada culombio empujado a través de U voltios transfiere U julios, así que la energía E = U × Q = U × I × t = P × t. Un hervidor de 1500 W encendido 4 minutos usa 1500 × 240 = 360 000 J = 360 kJ. Las compañías eléctricas venden la energía en kilovatios-hora: 1 kWh es 1000 W durante una hora (3.6 millones de julios). Un ventilador de 100 W usado 8 horas al día durante 30 días consume 0.1 × 8 × 30 = 24 kWh; a 0.20 dólares el kWh, cuesta 4.80 dólares. La potencia también se escribe P = I² × R (se pone U = I × R en P = U × I): el calentamiento de un cable crece con el CUADRADO de la corriente, por eso un cable fino que lleva una corriente grande se calienta peligrosamente. Las baterías de teléfono se etiquetan en miliamperios-hora: una batería de 3.7 V y 3000 mAh almacena unos 3.7 × 3 = 11.1 vatios-hora.",
+    "RESISTENCIAS EN PARALELO Y DIVISORES DE TENSIÓN. En paralelo, cada rama nueva le da a la corriente otro camino, así que la resistencia total BAJA: 1/R = 1/R₁ + 1/R₂. Para dos resistencias, «producto entre suma» es un atajo: 6 Ω y 3 Ω dan (6 × 3) ÷ (6 + 3) = 2 Ω — menos que la menor. Dos resistencias iguales en paralelo dan la mitad de una. Los circuitos mixtos se resuelven por pasos: dos resistencias de 10 Ω en paralelo (5 Ω) en serie con 5 Ω dan 10 Ω. Dos resistencias en serie se reparten el voltaje de la pila en proporción a sus valores — un divisor de tensión: 9 V sobre 2 kΩ y 1 kΩ dan 6 V y 3 V. Cambia una resistencia por un termistor (su resistencia baja al calentarse) o una LDR, una resistencia que depende de la luz (su resistencia baja con la luz), y el voltaje de salida cambia con la temperatura o la luz: así «sienten» el mundo los termostatos y las farolas automáticas.",
+    "QUÉ DETERMINA LA RESISTENCIA — Y LA SEGURIDAD. Un cable más largo tiene más resistencia (doble de largo, doble de resistencia) y uno más grueso menos (doble de sección, mitad de resistencia); el material también importa — el cobre conduce bien y el nicromo se usa en calefactores. Una resistencia a temperatura constante es ÓHMICA: su gráfica corriente–voltaje es una recta que pasa por el origen. La de una bombilla de filamento se curva porque el filamento se calienta y su resistencia sube. Un diodo deja pasar la corriente en un solo sentido. Rendimiento = energía útil ÷ energía recibida × 100 %: una bombilla de filamento antigua convierte solo un 5 % de su energía en luz, y un LED varias veces más; por eso muchos países retiraron las bombillas de filamento. Un fusible o un interruptor automático corta el circuito cuando la corriente es demasiado grande; se elige el fusible justo por encima de la corriente normal. Un hervidor de 2300 W en una red de 230 V toma 10 A, así que de los fusibles comunes de los enchufes británicos (3 A, 5 A, 13 A) necesita el de 13 A. Muchos países usan unos 230 V en la red; Haití, Estados Unidos y otros usan unos 110 a 120 V. Georg Ohm publicó su ley en Alemania en 1827."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "A current of 0.5 A flows for 2 minutes. How much charge passes, in coulombs? Type the number only.",
+     "fr": "Un courant de 0,5 A circule pendant 2 minutes. Quelle charge passe, en coulombs ? Tape seulement le nombre.",
+     "ht": "Yon kouran 0,5 A pase pandan 2 minit. Konbyen chaj ki pase, an koulonb? Tape nonm lan sèlman.",
+     "es": "Una corriente de 0.5 A circula durante 2 minutos. ¿Cuánta carga pasa, en culombios? Escribe solo el número."
+    },
+    "a": "60",
+    "calc": "0.5*2*60",
+    "why": {
+     "en": "Change minutes to seconds first: 2 × 60 = 120 s. Then Q = I × t = 0.5 × 120 = 60 C.",
+     "fr": "D'abord les minutes en secondes : 2 × 60 = 120 s. Puis Q = I × t = 0,5 × 120 = 60 C.",
+     "ht": "Chanje minit yo an segonn anvan: 2 × 60 = 120 s. Apre sa Q = I × t = 0,5 × 120 = 60 C.",
+     "es": "Primero pasa los minutos a segundos: 2 × 60 = 120 s. Luego Q = I × t = 0.5 × 120 = 60 C."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 6 Ω resistor and a 3 Ω resistor are connected in PARALLEL. What is their total resistance, in ohms? Type the number only.",
+     "fr": "Une résistance de 6 Ω et une de 3 Ω sont branchées en PARALLÈLE. Quelle est leur résistance totale, en ohms ? Tape seulement le nombre.",
+     "ht": "Yon rezistans 6 Ω ak yon rezistans 3 Ω branche an PARALÈL. Ki rezistans total yo, an om? Tape nonm lan sèlman.",
+     "es": "Una resistencia de 6 Ω y una de 3 Ω se conectan en PARALELO. ¿Cuál es su resistencia total, en ohmios? Escribe solo el número."
+    },
+    "a": "2",
+    "calc": "1/(1/6+1/3)",
+    "why": {
+     "en": "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2, so R = 2 Ω. Product over sum: 18 ÷ 9 = 2. In parallel the total is smaller than either resistor.",
+     "fr": "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2, donc R = 2 Ω. Produit sur somme : 18 ÷ 9 = 2. En parallèle, le total est plus petit que chaque résistance.",
+     "ht": "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2, kidonk R = 2 Ω. Pwodui sou sòm: 18 ÷ 9 = 2. An paralèl, total la pi piti pase chak rezistans.",
+     "es": "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2, así que R = 2 Ω. Producto entre suma: 18 ÷ 9 = 2. En paralelo el total es menor que cada resistencia."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two 10 Ω resistors are in parallel, and that pair is in series with a 5 Ω resistor. What is the total resistance, in ohms? Type the number only.",
+     "fr": "Deux résistances de 10 Ω sont en parallèle, et cette paire est en série avec une résistance de 5 Ω. Quelle est la résistance totale, en ohms ? Tape seulement le nombre.",
+     "ht": "De rezistans 10 Ω an paralèl, epi pè sa a an seri ak yon rezistans 5 Ω. Ki rezistans total la, an om? Tape nonm lan sèlman.",
+     "es": "Dos resistencias de 10 Ω están en paralelo, y esa pareja está en serie con una resistencia de 5 Ω. ¿Cuál es la resistencia total, en ohmios? Escribe solo el número."
+    },
+    "a": "10",
+    "calc": "5+1/(1/10+1/10)",
+    "why": {
+     "en": "Two equal resistors in parallel give half of one: 10 ÷ 2 = 5 Ω. In series, add: 5 + 5 = 10 Ω.",
+     "fr": "Deux résistances égales en parallèle donnent la moitié d'une : 10 ÷ 2 = 5 Ω. En série, on additionne : 5 + 5 = 10 Ω.",
+     "ht": "De rezistans egal an paralèl bay mwatye yon sèl: 10 ÷ 2 = 5 Ω. An seri, adisyone: 5 + 5 = 10 Ω.",
+     "es": "Dos resistencias iguales en paralelo dan la mitad de una: 10 ÷ 2 = 5 Ω. En serie se suman: 5 + 5 = 10 Ω."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 9 V battery is connected across a 2 kΩ resistor and a 1 kΩ resistor in series. What is the voltage across the 1 kΩ resistor, in volts? Type the number only.",
+     "fr": "Une pile de 9 V alimente une résistance de 2 kΩ et une de 1 kΩ en série. Quelle est la tension aux bornes de la résistance de 1 kΩ, en volts ? Tape seulement le nombre.",
+     "ht": "Yon pil 9 V branche sou yon rezistans 2 kΩ ak yon rezistans 1 kΩ an seri. Ki voltaj ki genyen sou rezistans 1 kΩ a, an vòlt? Tape nonm lan sèlman.",
+     "es": "Una pila de 9 V se conecta a una resistencia de 2 kΩ y otra de 1 kΩ en serie. ¿Cuál es el voltaje en la resistencia de 1 kΩ, en voltios? Escribe solo el número."
+    },
+    "a": "3",
+    "calc": "9*1/(2+1)",
+    "why": {
+     "en": "In series the voltage is shared in proportion to resistance: the 1 kΩ has 1 of the 3 shares, so 9 × 1/3 = 3 V (and the 2 kΩ has 6 V; 3 + 6 = 9 ✓).",
+     "fr": "En série, la tension se partage en proportion des résistances : la 1 kΩ a 1 part sur 3, donc 9 × 1/3 = 3 V (et la 2 kΩ a 6 V ; 3 + 6 = 9 ✓).",
+     "ht": "An seri, voltaj la pataje an pwopòsyon ak rezistans yo: 1 kΩ a gen 1 pati sou 3, kidonk 9 × 1/3 = 3 V (epi 2 kΩ a gen 6 V; 3 + 6 = 9 ✓).",
+     "es": "En serie el voltaje se reparte en proporción a las resistencias: la de 1 kΩ tiene 1 de las 3 partes, así que 9 × 1/3 = 3 V (y la de 2 kΩ tiene 6 V; 3 + 6 = 9 ✓)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 1,500 W kettle is switched on for 4 minutes. How much energy does it use, in kilojoules (kJ)? Type the number only.",
+     "fr": "Une bouilloire de 1 500 W est allumée pendant 4 minutes. Quelle énergie utilise-t-elle, en kilojoules (kJ) ? Tape seulement le nombre.",
+     "ht": "Yon bouywa 1 500 W limen pandan 4 minit. Konbyen enèji li itilize, an kilojoul (kJ)? Tape nonm lan sèlman.",
+     "es": "Un hervidor de 1500 W se enciende durante 4 minutos. ¿Cuánta energía usa, en kilojulios (kJ)? Escribe solo el número."
+    },
+    "a": "360",
+    "calc": "1500*4*60/1000",
+    "why": {
+     "en": "E = P × t = 1,500 W × 240 s = 360,000 J. Divide by 1,000: 360 kJ.",
+     "fr": "E = P × t = 1 500 W × 240 s = 360 000 J. On divise par 1 000 : 360 kJ.",
+     "ht": "E = P × t = 1 500 W × 240 s = 360 000 J. Divize pa 1 000: 360 kJ.",
+     "es": "E = P × t = 1500 W × 240 s = 360 000 J. Divide entre 1000: 360 kJ."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 100 W fan runs 8 hours a day for 30 days. How many kilowatt-hours (kWh) does it use? Type the number only.",
+     "fr": "Un ventilateur de 100 W fonctionne 8 heures par jour pendant 30 jours. Combien de kilowattheures (kWh) consomme-t-il ? Tape seulement le nombre.",
+     "ht": "Yon vantilatè 100 W mache 8 èdtan pa jou pandan 30 jou. Konbyen kilowat-è (kWh) li itilize? Tape nonm lan sèlman.",
+     "es": "Un ventilador de 100 W funciona 8 horas al día durante 30 días. ¿Cuántos kilovatios-hora (kWh) consume? Escribe solo el número."
+    },
+    "a": "24",
+    "calc": "100/1000*8*30",
+    "why": {
+     "en": "100 W = 0.1 kW. Hours: 8 × 30 = 240 h. Energy = 0.1 × 240 = 24 kWh.",
+     "fr": "100 W = 0,1 kW. Heures : 8 × 30 = 240 h. Énergie = 0,1 × 240 = 24 kWh.",
+     "ht": "100 W = 0,1 kW. Èdtan: 8 × 30 = 240 h. Enèji = 0,1 × 240 = 24 kWh.",
+     "es": "100 W = 0.1 kW. Horas: 8 × 30 = 240 h. Energía = 0.1 × 240 = 24 kWh."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Electricity costs 0.20 dollars per kWh. How many dollars do those 24 kWh cost? Type the number only.",
+     "fr": "L'électricité coûte 0,20 dollar le kWh. Combien de dollars coûtent ces 24 kWh ? Tape seulement le nombre.",
+     "ht": "Kouran koute 0,20 dola pou chak kWh. Konbyen dola 24 kWh sa yo koute? Tape nonm lan sèlman.",
+     "es": "La electricidad cuesta 0.20 dólares por kWh. ¿Cuántos dólares cuestan esos 24 kWh? Escribe solo el número."
+    },
+    "a": "4.8",
+    "calc": "24/5",
+    "why": {
+     "en": "Cost = energy × price = 24 × 0.20 = 4.80 dollars.",
+     "fr": "Coût = énergie × prix = 24 × 0,20 = 4,80 dollars.",
+     "ht": "Pri = enèji × pri pa kWh = 24 × 0,20 = 4,80 dola.",
+     "es": "Costo = energía × precio = 24 × 0.20 = 4.80 dólares."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A current of 2 A flows through a 5 Ω resistor. What power is turned into heat, in watts? Type the number only.",
+     "fr": "Un courant de 2 A traverse une résistance de 5 Ω. Quelle puissance est transformée en chaleur, en watts ? Tape seulement le nombre.",
+     "ht": "Yon kouran 2 A pase nan yon rezistans 5 Ω. Ki pisans ki tounen chalè, an wat? Tape nonm lan sèlman.",
+     "es": "Una corriente de 2 A pasa por una resistencia de 5 Ω. ¿Qué potencia se convierte en calor, en vatios? Escribe solo el número."
+    },
+    "a": "20",
+    "calc": "(2*5)*2",
+    "why": {
+     "en": "P = I² × R = 2² × 5 = 4 × 5 = 20 W. (Check: U = I × R = 10 V and P = U × I = 10 × 2 = 20 W ✓.)",
+     "fr": "P = I² × R = 2² × 5 = 4 × 5 = 20 W. (Vérification : U = I × R = 10 V et P = U × I = 10 × 2 = 20 W ✓.)",
+     "ht": "P = I² × R = 2² × 5 = 4 × 5 = 20 W. (Verifikasyon: U = I × R = 10 V epi P = U × I = 10 × 2 = 20 W ✓.)",
+     "es": "P = I² × R = 2² × 5 = 4 × 5 = 20 W. (Comprobación: U = I × R = 10 V y P = U × I = 10 × 2 = 20 W ✓.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 2,300 W kettle is used on 230 V mains. What current does it draw, in amperes? Type the number only.",
+     "fr": "Une bouilloire de 2 300 W est branchée sur un secteur de 230 V. Quel courant tire-t-elle, en ampères ? Tape seulement le nombre.",
+     "ht": "Yon bouywa 2 300 W branche sou kouran 230 V. Ki kouran li rale, an anpè? Tape nonm lan sèlman.",
+     "es": "Un hervidor de 2300 W se usa en una red de 230 V. ¿Qué corriente toma, en amperios? Escribe solo el número."
+    },
+    "a": "10",
+    "calc": "2300/230",
+    "why": {
+     "en": "I = P ÷ U = 2,300 ÷ 230 = 10 A.",
+     "fr": "I = P ÷ U = 2 300 ÷ 230 = 10 A.",
+     "ht": "I = P ÷ U = 2 300 ÷ 230 = 10 A.",
+     "es": "I = P ÷ U = 2300 ÷ 230 = 10 A."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "That kettle draws 10 A. Its plug can take a 3 A, 5 A or 13 A fuse. Which fuse should it have?",
+     "fr": "Cette bouilloire tire 10 A. Sa fiche peut recevoir un fusible de 3 A, 5 A ou 13 A. Lequel faut-il ?",
+     "ht": "Bouywa sa a rale 10 A. Priz li ka pran yon fizib 3 A, 5 A oswa 13 A. Kilès li dwe genyen?",
+     "es": "Ese hervidor toma 10 A. Su enchufe admite un fusible de 3 A, 5 A o 13 A. ¿Cuál debe llevar?"
+    },
+    "o": {
+     "en": [
+      "13 A: the smallest fuse that is above the normal current",
+      "5 A: smaller is always safer, even if it blows at once",
+      "3 A: the fuse should match the smallest appliance in the house",
+      "No fuse: a kettle is safe without one"
+     ],
+     "fr": [
+      "13 A : le plus petit fusible au-dessus du courant normal",
+      "5 A : plus petit est toujours plus sûr, même s'il fond aussitôt",
+      "3 A : le fusible doit correspondre au plus petit appareil de la maison",
+      "Aucun fusible : une bouilloire est sûre sans fusible"
+     ],
+     "ht": [
+      "13 A: pi piti fizib ki anwo kouran nòmal la",
+      "5 A: pi piti toujou pi an sekirite, menm si l boule touswit",
+      "3 A: fizib la dwe koresponn ak pi piti aparèy nan kay la",
+      "Pa gen fizib: yon bouywa an sekirite san fizib"
+     ],
+     "es": [
+      "13 A: el fusible más pequeño que supera la corriente normal",
+      "5 A: más pequeño siempre es más seguro, aunque se funda enseguida",
+      "3 A: el fusible debe coincidir con el aparato más pequeño de la casa",
+      "Ninguno: un hervidor es seguro sin fusible"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "A 3 A or 5 A fuse would melt as soon as the kettle draws its normal 10 A. The 13 A fuse lets 10 A through but melts if a fault makes the current much bigger.",
+     "fr": "Un fusible de 3 A ou 5 A fondrait dès que la bouilloire tire ses 10 A normaux. Celui de 13 A laisse passer 10 A mais fond si un défaut fait monter le courant bien plus haut.",
+     "ht": "Yon fizib 3 A oswa 5 A ta boule depi bouywa a rale 10 A nòmal li. Fizib 13 A a kite 10 A pase men li boule si yon pàn fè kouran an monte pi wo anpil.",
+     "es": "Un fusible de 3 A o 5 A se fundiría en cuanto el hervidor tomara sus 10 A normales. El de 13 A deja pasar 10 A pero se funde si una avería sube mucho la corriente."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 2 m length of wire has a resistance of 6 Ω. What is the resistance of 5 m of the same wire, in ohms? Type the number only.",
+     "fr": "Un fil de 2 m a une résistance de 6 Ω. Quelle est la résistance de 5 m du même fil, en ohms ? Tape seulement le nombre.",
+     "ht": "Yon fil 2 m gen yon rezistans 6 Ω. Ki rezistans 5 m menm fil la, an om? Tape nonm lan sèlman.",
+     "es": "Un cable de 2 m tiene una resistencia de 6 Ω. ¿Cuál es la resistencia de 5 m del mismo cable, en ohmios? Escribe solo el número."
+    },
+    "a": "15",
+    "calc": "6*5/2",
+    "why": {
+     "en": "Resistance is proportional to length: 6 ÷ 2 = 3 Ω per metre, so 5 m has 5 × 3 = 15 Ω.",
+     "fr": "La résistance est proportionnelle à la longueur : 6 ÷ 2 = 3 Ω par mètre, donc 5 m font 5 × 3 = 15 Ω.",
+     "ht": "Rezistans pwopòsyonèl ak longè: 6 ÷ 2 = 3 Ω pa mèt, kidonk 5 m fè 5 × 3 = 15 Ω.",
+     "es": "La resistencia es proporcional a la longitud: 6 ÷ 2 = 3 Ω por metro, así que 5 m tienen 5 × 3 = 15 Ω."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A wire has a resistance of 6 Ω. A wire of the same material and length but with TWICE the cross-sectional area would have what resistance, in ohms? Type the number only.",
+     "fr": "Un fil a une résistance de 6 Ω. Un fil du même matériau et de même longueur, mais de section DEUX fois plus grande, aurait quelle résistance, en ohms ? Tape seulement le nombre.",
+     "ht": "Yon fil gen yon rezistans 6 Ω. Yon fil menm materyèl, menm longè, men ak yon seksyon DE fwa pi gwo ta gen ki rezistans, an om? Tape nonm lan sèlman.",
+     "es": "Un cable tiene una resistencia de 6 Ω. Un cable del mismo material y longitud, pero con el DOBLE de sección, ¿qué resistencia tendría, en ohmios? Escribe solo el número."
+    },
+    "a": "3",
+    "calc": "6/2",
+    "why": {
+     "en": "A thicker wire is like two wires side by side in parallel: twice the area gives half the resistance, 6 ÷ 2 = 3 Ω.",
+     "fr": "Un fil plus épais est comme deux fils côte à côte en parallèle : section doublée, résistance divisée par deux, 6 ÷ 2 = 3 Ω.",
+     "ht": "Yon fil ki pi epè se tankou de fil youn bò lòt an paralèl: seksyon double bay mwatye rezistans lan, 6 ÷ 2 = 3 Ω.",
+     "es": "Un cable más grueso es como dos cables juntos en paralelo: el doble de sección da la mitad de resistencia, 6 ÷ 2 = 3 Ω."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An old filament bulb uses 60 W and gives out 3 W as light. What is its efficiency, as a percentage? Type the number only.",
+     "fr": "Une vieille ampoule à filament consomme 60 W et émet 3 W sous forme de lumière. Quel est son rendement, en pourcentage ? Tape seulement le nombre.",
+     "ht": "Yon vye anpoul filaman itilize 60 W epi li bay 3 W an limyè. Ki rannman li, an pousantaj? Tape nonm lan sèlman.",
+     "es": "Una bombilla de filamento antigua usa 60 W y emite 3 W como luz. ¿Cuál es su rendimiento, en porcentaje? Escribe solo el número."
+    },
+    "a": "5",
+    "calc": "3/60*100",
+    "why": {
+     "en": "Efficiency = useful output ÷ input × 100 = 3 ÷ 60 × 100 = 5%. The other 57 W heat the room.",
+     "fr": "Rendement = énergie utile ÷ énergie reçue × 100 = 3 ÷ 60 × 100 = 5 %. Les 57 W restants chauffent la pièce.",
+     "ht": "Rannman = enèji itil ÷ enèji resevwa × 100 = 3 ÷ 60 × 100 = 5 %. Lòt 57 W yo chofe chanm nan.",
+     "es": "Rendimiento = energía útil ÷ energía recibida × 100 = 3 ÷ 60 × 100 = 5 %. Los otros 57 W calientan la habitación."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A phone battery is labelled 3.7 V and 3,000 mAh (3 amp-hours). About how many watt-hours of energy does it store? (Energy in Wh = volts × amp-hours.) Type the number only.",
+     "fr": "Une batterie de téléphone porte l'étiquette 3,7 V et 3 000 mAh (3 ampères-heures). Environ combien de wattheures stocke-t-elle ? (Énergie en Wh = volts × ampères-heures.) Tape seulement le nombre.",
+     "ht": "Yon batri telefòn make 3,7 V ak 3 000 mAh (3 anpè-è). Anviwon konbyen wat-è enèji li estoke? (Enèji an Wh = vòlt × anpè-è.) Tape nonm lan sèlman.",
+     "es": "Una batería de teléfono indica 3.7 V y 3000 mAh (3 amperios-hora). ¿Aproximadamente cuántos vatios-hora almacena? (Energía en Wh = voltios × amperios-hora.) Escribe solo el número."
+    },
+    "a": "11.1",
+    "calc": "3.7*3000/1000",
+    "why": {
+     "en": "3,000 mAh = 3 Ah. Energy ≈ 3.7 × 3 = 11.1 Wh — enough to run a 1 W phone screen for about 11 hours.",
+     "fr": "3 000 mAh = 3 Ah. Énergie ≈ 3,7 × 3 = 11,1 Wh — de quoi alimenter un écran de 1 W pendant environ 11 heures.",
+     "ht": "3 000 mAh = 3 Ah. Enèji ≈ 3,7 × 3 = 11,1 Wh — ase pou fè yon ekran 1 W mache pandan anviwon 11 èdtan.",
+     "es": "3000 mAh = 3 Ah. Energía ≈ 3.7 × 3 = 11.1 Wh — suficiente para una pantalla de 1 W durante unas 11 horas."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Why is the current–voltage graph of a filament lamp a curve and not a straight line?",
+     "fr": "Pourquoi la caractéristique courant–tension d'une lampe à filament est-elle une courbe et non une droite ?",
+     "ht": "Poukisa graf kouran–voltaj yon anpoul filaman se yon koub epi li pa yon liy dwat?",
+     "es": "¿Por qué la gráfica corriente–voltaje de una bombilla de filamento es una curva y no una recta?"
+    },
+    "o": {
+     "en": [
+      "The filament gets hotter as the current rises, and a hotter filament has more resistance",
+      "The lamp lets current flow in one direction only",
+      "The battery runs out as the voltage rises",
+      "Light has no energy, so the energy is lost"
+     ],
+     "fr": [
+      "Le filament chauffe quand le courant augmente, et un filament plus chaud a plus de résistance",
+      "La lampe ne laisse passer le courant que dans un sens",
+      "La pile se vide quand la tension augmente",
+      "La lumière n'a pas d'énergie, donc l'énergie se perd"
+     ],
+     "ht": [
+      "Filaman an vin pi cho lè kouran an monte, epi yon filaman ki pi cho gen plis rezistans",
+      "Anpoul la kite kouran pase nan yon sèl direksyon",
+      "Pil la fini lè voltaj la monte",
+      "Limyè pa gen enèji, kidonk enèji a pèdi"
+     ],
+     "es": [
+      "El filamento se calienta al subir la corriente, y un filamento más caliente tiene más resistencia",
+      "La bombilla deja pasar la corriente en un solo sentido",
+      "La pila se agota al subir el voltaje",
+      "La luz no tiene energía, así que la energía se pierde"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Ohm's law gives a straight line only at constant temperature. In the lamp, R = U ÷ I grows as it heats, so each extra volt adds less current and the graph bends. One-way flow describes a diode.",
+     "fr": "La loi d'Ohm donne une droite seulement à température constante. Dans la lampe, R = U ÷ I augmente en chauffant, donc chaque volt en plus ajoute moins de courant et la courbe s'infléchit. Le passage dans un seul sens décrit une diode.",
+     "ht": "Lwa Ohm bay yon liy dwat sèlman lè tanperati a pa chanje. Nan anpoul la, R = U ÷ I ogmante lè l chofe, kidonk chak vòlt anplis ajoute mwens kouran epi graf la koube. Kouran ki pase nan yon sèl direksyon se yon dyòd.",
+     "es": "La ley de Ohm da una recta solo a temperatura constante. En la bombilla, R = U ÷ I crece al calentarse, así que cada voltio extra añade menos corriente y la gráfica se curva. El paso en un solo sentido describe un diodo."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A thermistor's resistance falls as it gets warmer. It is in series with a FIXED resistor in a potential divider. As the room heats up, what happens to the voltage across the thermistor?",
+     "fr": "La résistance d'une thermistance baisse quand elle chauffe. Elle est en série avec une résistance FIXE dans un diviseur de tension. Quand la pièce se réchauffe, que devient la tension aux bornes de la thermistance ?",
+     "ht": "Rezistans yon tèmistans bese lè l chofe. Li an seri ak yon rezistans FIKS nan yon divizè voltaj. Lè chanm nan chofe, sa k rive voltaj ki sou tèmistans lan?",
+     "es": "La resistencia de un termistor baja al calentarse. Está en serie con una resistencia FIJA en un divisor de tensión. Cuando la habitación se calienta, ¿qué pasa con el voltaje en el termistor?"
+    },
+    "o": {
+     "en": [
+      "It falls, because it now has a smaller share of the total resistance",
+      "It rises, because heat adds voltage",
+      "It stays the same, because the battery has not changed",
+      "It becomes exactly zero"
+     ],
+     "fr": [
+      "Elle baisse, car elle a maintenant une plus petite part de la résistance totale",
+      "Elle augmente, car la chaleur ajoute de la tension",
+      "Elle ne change pas, car la pile n'a pas changé",
+      "Elle devient exactement nulle"
+     ],
+     "ht": [
+      "Li bese, paske kounye a li gen yon pi piti pati nan rezistans total la",
+      "Li monte, paske chalè ajoute voltaj",
+      "Li pa chanje, paske pil la pa chanje",
+      "Li vin egzakteman zewo"
+     ],
+     "es": [
+      "Baja, porque ahora tiene una parte menor de la resistencia total",
+      "Sube, porque el calor añade voltaje",
+      "No cambia, porque la pila no ha cambiado",
+      "Se vuelve exactamente cero"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "A potential divider shares the voltage in proportion to resistance. Smaller resistance → smaller share of the voltage. A thermostat circuit uses this change to switch a fan or heater.",
+     "fr": "Un diviseur de tension partage la tension en proportion des résistances. Résistance plus petite → plus petite part de la tension. Un thermostat utilise ce changement pour allumer un ventilateur ou un chauffage.",
+     "ht": "Yon divizè voltaj pataje voltaj la an pwopòsyon ak rezistans yo. Rezistans pi piti → pi piti pati nan voltaj la. Yon tèmostat sèvi ak chanjman sa a pou limen yon vantilatè oswa yon chofaj.",
+     "es": "Un divisor de tensión reparte el voltaje en proporción a las resistencias. Resistencia menor → parte menor del voltaje. Un termostato usa este cambio para encender un ventilador o una calefacción."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal, with the built-in sheet and circuit tester). Safety first: read power ratings only from labels on unplugged appliances, with an adult, and never open a plug or an appliance. (1) A home energy audit. With a parent, choose 5 appliances (for example a fan, a fridge, a phone charger, a light, a television) and read the power in watts on each label. In the sheet, type their names in A1 to A5, their power in watts in B1 to B5, and the hours each is used per day in C1 to C5. In A6 type the label kWh per day and in B6 type =(B1*C1+B2*C2+B3*C3+B4*C4+B5*C5)/1000. In A7 type kWh per month and in B7 type =B6*30. In A8 type price per kWh and in B8 the price from a real bill your parent shows you (or 0.20 as an example, typed with a point). In A9 type cost per month and in B9 type =B7*B8. Which appliance uses the most energy, and what one change would save the most? (2) Design a night light. An LDR has about 1 kΩ in daylight and about 100 kΩ in the dark (example values). It is in series with a 10 kΩ resistor on a 6 V battery. Calculate the voltage across the LDR in daylight and in the dark (round to 2 decimal places), show your working, and explain which voltage could switch a lamp ON when night falls. (3) In the circuit tester, build two bulbs in series and then in parallel, and take one bulb out each time. Use 1/R = 1/R₁ + 1/R₂ and the fact that each parallel branch gets the full battery voltage to explain why the parallel bulbs glow brighter. (4) Reflection: in three sentences, use P = I² × R to explain why plugging a big heater into a thin extension cable is dangerous.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal, avec le tableur et le testeur de circuits intégrés). La sécurité d'abord : lis la puissance seulement sur l'étiquette d'appareils débranchés, avec un adulte, et n'ouvre jamais une fiche ni un appareil. (1) Un bilan énergétique de la maison. Avec un parent, choisis 5 appareils (par exemple un ventilateur, un réfrigérateur, un chargeur de téléphone, une lampe, une télévision) et lis la puissance en watts sur chaque étiquette. Dans le tableur, tape leurs noms de A1 à A5, leur puissance en watts de B1 à B5 et le nombre d'heures d'utilisation par jour de C1 à C5. En A6, tape l'étiquette kWh par jour et en B6 tape =(B1*C1+B2*C2+B3*C3+B4*C4+B5*C5)/1000. En A7, tape kWh par mois et en B7 tape =B6*30. En A8, tape prix du kWh et en B8 le prix d'une vraie facture que ton parent te montre (ou 0.20 comme exemple, tapé avec un point). En A9, tape coût par mois et en B9 tape =B7*B8. Quel appareil consomme le plus d'énergie, et quel changement ferait économiser le plus ? (2) Conçois une veilleuse. Une LDR a environ 1 kΩ en plein jour et environ 100 kΩ dans le noir (valeurs d'exemple). Elle est en série avec une résistance de 10 kΩ sur une pile de 6 V. Calcule la tension aux bornes de la LDR le jour et la nuit (arrondie à 2 décimales), montre tes calculs et explique quelle tension pourrait allumer une lampe à la tombée de la nuit. (3) Dans le testeur de circuits, monte deux ampoules en série puis en parallèle, et retire une ampoule à chaque fois. Utilise 1/R = 1/R₁ + 1/R₂ et le fait que chaque branche en parallèle reçoit toute la tension de la pile pour expliquer pourquoi les ampoules en parallèle brillent plus. (4) Réflexion : en trois phrases, utilise P = I² × R pour expliquer pourquoi brancher un gros radiateur sur une rallonge fine est dangereux.",
+   "ht": "Pwojè pou ale pi fon (20 a 30 minit, tape nan jounal ou, ak fèy kalkil la ak tèstè sikui ki nan aplikasyon an). Sekirite anvan: li pisans lan sèlman sou etikèt aparèy ki pa branche, ak yon granmoun, epi pa janm louvri yon priz oswa yon aparèy. (1) Yon bilan enèji lakay. Avèk yon paran, chwazi 5 aparèy (pa egzanp yon vantilatè, yon frijidè, yon chajè telefòn, yon limyè, yon televizyon) epi li pisans an wat sou chak etikèt. Nan fèy kalkil la, tape non yo nan A1 rive A5, pisans yo an wat nan B1 rive B5, ak konbyen èdtan pa jou yo sèvi ak chak nan C1 rive C5. Nan A6 tape non kWh pa jou epi nan B6 tape =(B1*C1+B2*C2+B3*C3+B4*C4+B5*C5)/1000. Nan A7 tape kWh pa mwa epi nan B7 tape =B6*30. Nan A8 tape pri pou chak kWh epi nan B8 pri ki sou yon vre fakti paran ou montre w (oswa 0.20 kòm egzanp, tape ak yon pwen). Nan A9 tape pri pa mwa epi nan B9 tape =B7*B8. Ki aparèy ki itilize plis enèji, epi ki yon sèl chanjman ki ta fè ekonomize plis? (2) Fè plan yon ti limyè lannwit. Yon LDR gen anviwon 1 kΩ lajounen epi anviwon 100 kΩ nan fènwa (valè egzanp). Li an seri ak yon rezistans 10 kΩ sou yon pil 6 V. Kalkile voltaj ki sou LDR a lajounen ak nan fènwa (awondi a 2 chif apre vigil), montre kalkil ou epi esplike ki voltaj ki ta ka limen yon lanp lè nwit lan tonbe. (3) Nan tèstè sikui a, monte de anpoul an seri apre sa an paralèl, epi retire yon anpoul chak fwa. Sèvi ak 1/R = 1/R₁ + 1/R₂ ak lefèt chak branch an paralèl resevwa tout voltaj pil la pou esplike poukisa anpoul an paralèl yo klere pi fò. (4) Refleksyon: nan twa fraz, sèvi ak P = I² × R pou esplike poukisa branche yon gwo radyatè sou yon ralonj fen danjere.",
+   "es": "Proyecto para ir más a fondo (20 a 30 minutos, escrito en tu diario, con la hoja de cálculo y el probador de circuitos integrados). Primero la seguridad: lee la potencia solo en la etiqueta de aparatos desenchufados, con una persona adulta, y nunca abras un enchufe ni un aparato. (1) Un balance de energía de la casa. Con tu padre o tu madre, elige 5 aparatos (por ejemplo un ventilador, una nevera, un cargador de teléfono, una lámpara, un televisor) y lee la potencia en vatios en cada etiqueta. En la hoja, escribe sus nombres de A1 a A5, su potencia en vatios de B1 a B5 y las horas de uso al día de C1 a C5. En A6 escribe la etiqueta kWh por día y en B6 escribe =(B1*C1+B2*C2+B3*C3+B4*C4+B5*C5)/1000. En A7 escribe kWh por mes y en B7 escribe =B6*30. En A8 escribe precio del kWh y en B8 el precio de una factura real que te muestren (o 0.20 como ejemplo, escrito con punto). En A9 escribe costo por mes y en B9 escribe =B7*B8. ¿Qué aparato usa más energía y qué cambio ahorraría más? (2) Diseña una luz nocturna. Una LDR tiene unos 1 kΩ con luz de día y unos 100 kΩ a oscuras (valores de ejemplo). Está en serie con una resistencia de 10 kΩ y una pila de 6 V. Calcula el voltaje en la LDR de día y de noche (redondeado a 2 decimales), muestra tus cálculos y explica qué voltaje podría encender una lámpara al caer la noche. (3) En el probador de circuitos, monta dos bombillas en serie y luego en paralelo, y quita una bombilla cada vez. Usa 1/R = 1/R₁ + 1/R₂ y el hecho de que cada rama en paralelo recibe todo el voltaje de la pila para explicar por qué las bombillas en paralelo brillan más. (4) Reflexión: en tres oraciones, usa P = I² × R para explicar por qué es peligroso conectar un calefactor grande a un alargador de cable fino."
+  }
+ }
 }
