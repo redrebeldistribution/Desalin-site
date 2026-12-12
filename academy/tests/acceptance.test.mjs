@@ -1874,7 +1874,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
