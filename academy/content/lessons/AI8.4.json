@@ -5,7 +5,8 @@
  "title": {
   "en": "Build your own tools: first programs in Python and JavaScript",
   "fr": "Crée tes propres outils : premiers programmes en Python et JavaScript",
-  "ht": "Bati pwòp zouti pa w: premye pwogram an Python ak JavaScript"
+  "ht": "Bati pwòp zouti pa w: premye pwogram an Python ak JavaScript",
+  "es": "Construye tus propias herramientas: primeros programas en Python y JavaScript"
  },
  "goals": {
   "en": [
@@ -532,5 +533,438 @@
    "fr": "Écris une fonction qui prend une liste de prix et renvoie le total et la moyenne. Que doit-elle faire si la liste est vide ? Fais-lui gérer ce cas.",
    "ht": "Ekri yon fonksyon ki pran yon lis pri epi ki bay total la ak mwayèn nan. Kisa li dwe fè si lis la vid? Fè l jere ka sa a."
   }
- ]
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "LISTS AND THE ACCUMULATOR PATTERN (one step beyond this lesson). A list holds many values under one name: sales = [12, 7, 30, 5]. Each value has a position called an INDEX, and counting starts at 0: sales[0] is 12, sales[1] is 7, and sales[-1] is the last one, 5. len(sales) gives how many there are (4). To process every value, loop over the list and keep a running result in a variable — the ACCUMULATOR pattern: total = 0, then for s in sales: total = total + s (short form total += s). After the loop, total is 54 and the average is total / len(sales) = 13.5. The same pattern counts (count += 1 when a test is true), finds the biggest value (best = sales[0], then replace it whenever a bigger one appears) or builds new text. In JavaScript a list is an ARRAY: const sales = [12, 7, 30, 5]; for (const s of sales) { total += s; } and sales.length gives 4. Text can be split into a list of words: \"the cat and the hat\".split() gives 5 words, and words.count(\"the\") gives 2.",
+    "WHILE LOOPS, RANGES AND WHOLE-NUMBER MATHS. A for loop repeats a known number of times; a WHILE loop repeats as long as a condition is true, which is useful when you do not know how many steps you need: money = 100; years = 0; while money < 200: money = money * 1.1; years += 1 counts how many years 10% growth takes to double the money (8). Something inside the loop must change the condition, or it never stops — an INFINITE LOOP. range(start, stop, step) counts from start up to but NOT including stop: range(2, 11, 3) gives 2, 5, 8. Forgetting that the stop is left out causes OFF-BY-ONE errors, the most common bug in loops. Two operators handle whole numbers: // is whole-number division (17 // 5 is 3) and % is the remainder (17 % 5 is 2). Together they take numbers apart: n % 10 is the last digit of n, and n // 10 removes it, so a while loop can add up the digits of 4096 (4 + 0 + 9 + 6 = 19). Decimals are stored in binary and are sometimes slightly off: 0.1 + 0.2 gives 0.30000000000000004, so never test decimals with == — round them or compare with a small tolerance.",
+    "FUNCTIONS THAT CAN BE TESTED, AND FASTER ALGORITHMS. A good function takes inputs (parameters), RETURNS a result instead of printing it, and does one job, so you can test it: def area(w, h=2): return w * h — h=2 is a DEFAULT used when you give only one input, so area(5) is 10 and area(3, 4) is 12. Test with assert: assert area(3, 4) == 12 does nothing if it is true and stops the program with an error if it is false, so a list of asserts checks your function every time you change it — include normal inputs, edge cases (0, an empty list, a single item) and negative numbers. Choosing a smart starting value matters: a 'biggest number' function that starts at best = 0 fails for a list of all negative numbers; start with the first item instead. An ALGORITHM is a method, and some are much faster than others. Looking for a name in a list one by one (linear search) can take 1,000 checks for 1,000 names. If the list is SORTED, binary search looks at the middle, throws away the half that cannot contain the name, and repeats: 1,000 → 500 → 250 → … so it needs at most 10 checks, because 2¹⁰ = 1,024 is more than 1,000."
+   ],
+   "fr": [
+    "LES LISTES ET LE MOTIF DE L'ACCUMULATEUR (un pas plus loin que cette leçon). Une liste range plusieurs valeurs sous un seul nom : ventes = [12, 7, 30, 5]. Chaque valeur a une position appelée INDICE, et on commence à compter à 0 : ventes[0] vaut 12, ventes[1] vaut 7, et ventes[-1] est la dernière, 5. len(ventes) donne leur nombre (4). Pour traiter chaque valeur, on parcourt la liste avec une boucle et on garde un résultat qui grandit dans une variable — le motif de l'ACCUMULATEUR : total = 0, puis for v in ventes: total = total + v (forme courte total += v). Après la boucle, total vaut 54 et la moyenne est total / len(ventes) = 13,5. Le même motif sert à compter (compte += 1 quand un test est vrai), à trouver la plus grande valeur (meilleur = ventes[0], puis on le remplace dès qu'une valeur plus grande apparaît) ou à construire un texte. En JavaScript, une liste est un TABLEAU : const ventes = [12, 7, 30, 5]; for (const v of ventes) { total += v; } et ventes.length donne 4. Un texte peut être découpé en liste de mots : \"the cat and the hat\".split() donne 5 mots, et mots.count(\"the\") donne 2.",
+    "LES BOUCLES WHILE, LES INTERVALLES ET LES CALCULS EN NOMBRES ENTIERS. Une boucle for se répète un nombre de fois connu ; une boucle WHILE se répète tant qu'une condition est vraie, ce qui est utile quand on ne sait pas combien d'étapes il faudra : argent = 100; annees = 0; while argent < 200: argent = argent * 1.1; annees += 1 compte combien d'années une croissance de 10 % met pour doubler l'argent (8). Quelque chose dans la boucle doit changer la condition, sinon elle ne s'arrête jamais — une BOUCLE INFINIE. range(début, fin, pas) compte depuis début jusqu'à fin, mais SANS fin : range(2, 11, 3) donne 2, 5, 8. Oublier que la fin est exclue provoque des erreurs « à un près », le bogue le plus fréquent dans les boucles. Deux opérateurs servent aux nombres entiers : // est la division entière (17 // 5 vaut 3) et % le reste (17 % 5 vaut 2). Ensemble, ils démontent les nombres : n % 10 est le dernier chiffre de n, et n // 10 l'enlève ; une boucle while peut donc additionner les chiffres de 4096 (4 + 0 + 9 + 6 = 19). Les décimaux sont stockés en binaire et sont parfois un tout petit peu faux : 0.1 + 0.2 donne 0.30000000000000004 ; ne teste donc jamais des décimaux avec == — arrondis-les ou compare-les avec une petite marge.",
+    "DES FONCTIONS QU'ON PEUT TESTER, ET DES ALGORITHMES PLUS RAPIDES. Une bonne fonction prend des entrées (paramètres), RENVOIE un résultat au lieu de l'afficher et fait un seul travail, pour qu'on puisse la tester : def aire(l, h=2): return l * h — h=2 est une valeur PAR DÉFAUT utilisée quand on ne donne qu'une entrée : aire(5) vaut 10 et aire(3, 4) vaut 12. On teste avec assert : assert aire(3, 4) == 12 ne fait rien si c'est vrai et arrête le programme avec une erreur si c'est faux ; une liste d'assert vérifie donc ta fonction à chaque modification — mets des entrées normales, des cas limites (0, une liste vide, un seul élément) et des nombres négatifs. Bien choisir la valeur de départ compte : une fonction « plus grand nombre » qui commence par meilleur = 0 se trompe pour une liste de nombres tous négatifs ; commence plutôt par le premier élément. Un ALGORITHME est une méthode, et certains sont bien plus rapides que d'autres. Chercher un nom dans une liste un par un (recherche linéaire) peut demander 1 000 vérifications pour 1 000 noms. Si la liste est TRIÉE, la recherche dichotomique regarde le milieu, élimine la moitié qui ne peut pas contenir le nom, et recommence : 1 000 → 500 → 250 → … ; il faut donc au plus 10 vérifications, car 2¹⁰ = 1 024 dépasse 1 000."
+   ],
+   "ht": [
+    "LIS AK MODÈL AKIMILATÈ A (yon etap pi lwen pase leson sa a). Yon lis kenbe plizyè valè anba yon sèl non: lavant = [12, 7, 30, 5]. Chak valè gen yon pozisyon yo rele ENDIS, e konte a kòmanse a 0: lavant[0] se 12, lavant[1] se 7, e lavant[-1] se dènye a, 5. len(lavant) bay konbyen valè ki genyen (4). Pou travay sou chak valè, fè yon bouk sou lis la epi kenbe yon rezilta k ap grandi nan yon varyab — modèl AKIMILATÈ a: total = 0, apre sa for v in lavant: total = total + v (fòm kout total += v). Apre bouk la, total se 54 e mwayèn nan se total / len(lavant) = 13,5. Menm modèl la sèvi pou konte (konte += 1 lè yon tès vre), pou jwenn pi gwo valè a (pi_gwo = lavant[0], apre sa ranplase l chak fwa yon valè ki pi gwo parèt) oswa pou bati yon tèks. An JavaScript, yon lis se yon TABLO (array): const lavant = [12, 7, 30, 5]; for (const v of lavant) { total += v; } e lavant.length bay 4. Ou ka koupe yon tèks an yon lis mo: \"the cat and the hat\".split() bay 5 mo, e mo.count(\"the\") bay 2.",
+    "BOUK WHILE, ENTÈVAL AK KALKIL AK NONB ANTYE. Yon bouk for repete yon kantite fwa ou konnen; yon bouk WHILE repete toutotan yon kondisyon vre, sa itil lè ou pa konnen konbyen etap ou pral bezwen: lajan = 100; ane = 0; while lajan < 200: lajan = lajan * 1.1; ane += 1 konte konbyen ane yon kwasans 10% pran pou double lajan an (8). Fòk yon bagay andedan bouk la chanje kondisyon an, sinon li pa janm kanpe — se yon BOUK SAN FEN. range(kòmansman, fen, etap) konte soti nan kòmansman rive jis anvan fen, SAN fen an: range(2, 11, 3) bay 2, 5, 8. Lè w bliye fen an pa ladan, ou fè erè « youn twòp oswa youn manke », erè ki pi souvan nan bouk yo. De operatè travay ak nonb antye: // se divizyon antye (17 // 5 se 3) e % se rès la (17 % 5 se 2). Ansanm yo demonte nonb: n % 10 se dènye chif n, e n // 10 retire l, kidonk yon bouk while ka adisyone chif 4096 yo (4 + 0 + 9 + 6 = 19). Desimal yo estoke an binè e pafwa yo yon ti kras fo: 0.1 + 0.2 bay 0.30000000000000004, kidonk pa janm teste desimal ak == — awondi yo oswa konpare yo ak yon ti maj.",
+    "FONKSYON OU KA TESTE, AK ALGORITM KI PI RAPID. Yon bon fonksyon pran antre (paramèt), li RETOUNE yon rezilta olye li afiche l, e li fè yon sèl travay, konsa ou ka teste l: def sifas(l, h=2): return l * h — h=2 se yon valè PA DEFO li sèvi lè ou bay yon sèl antre, kidonk sifas(5) se 10 e sifas(3, 4) se 12. Teste ak assert: assert sifas(3, 4) == 12 pa fè anyen si sa vre e li kanpe pwogram nan ak yon erè si sa fo, kidonk yon lis assert verifye fonksyon w chak fwa ou chanje l — mete antre nòmal, ka limit (0, yon lis vid, yon sèl eleman) ak nonb negatif. Chwazi yon bon valè kòmansman enpòtan: yon fonksyon « pi gwo nonb » ki kòmanse ak pi_gwo = 0 fè erè pou yon lis kote tout nonb yo negatif; kòmanse pito ak premye eleman an. Yon ALGORITM se yon metòd, e gen sa ki pi rapid pase lòt anpil. Chèche yon non nan yon lis youn apre lòt (rechèch lineyè) ka mande 1 000 verifikasyon pou 1 000 non. Si lis la RANJE nan lòd, rechèch binè gade nan mitan, li jete mwatye ki pa ka gen non an, epi li rekòmanse: 1 000 → 500 → 250 → … kidonk li bezwen 10 verifikasyon pou pi plis, paske 2¹⁰ = 1 024 pi gwo pase 1 000."
+   ],
+   "es": [
+    "LISTAS Y EL PATRÓN DEL ACUMULADOR (un paso más allá de esta lección). Una lista guarda muchos valores con un solo nombre: ventas = [12, 7, 30, 5]. Cada valor tiene una posición llamada ÍNDICE, y se empieza a contar en 0: ventas[0] es 12, ventas[1] es 7 y ventas[-1] es el último, 5. len(ventas) da cuántos hay (4). Para procesar cada valor, se recorre la lista con un bucle y se guarda un resultado que va creciendo en una variable: el patrón del ACUMULADOR: total = 0, luego for v in ventas: total = total + v (forma corta total += v). Tras el bucle, total es 54 y el promedio es total / len(ventas) = 13.5. El mismo patrón sirve para contar (cuenta += 1 cuando una prueba es verdadera), para hallar el valor mayor (mayor = ventas[0] y se cambia cada vez que aparece uno mayor) o para construir un texto. En JavaScript una lista es un ARREGLO (array): const ventas = [12, 7, 30, 5]; for (const v of ventas) { total += v; } y ventas.length da 4. Un texto se puede partir en una lista de palabras: \"the cat and the hat\".split() da 5 palabras, y palabras.count(\"the\") da 2.",
+    "BUCLES WHILE, RANGOS Y CÁLCULOS CON NÚMEROS ENTEROS. Un bucle for se repite un número de veces conocido; un bucle WHILE se repite mientras una condición sea verdadera, lo que sirve cuando no sabes cuántos pasos harán falta: dinero = 100; contador = 0; while dinero < 200: dinero = dinero * 1.1; contador += 1 cuenta cuántos años tarda un crecimiento del 10 % en duplicar el dinero (8). Algo dentro del bucle debe cambiar la condición, o nunca se detiene: un BUCLE INFINITO. range(inicio, fin, paso) cuenta desde inicio hasta fin pero SIN incluir fin: range(2, 11, 3) da 2, 5, 8. Olvidar que el fin queda fuera provoca errores de «uno de más o uno de menos», el fallo más común en los bucles. Dos operadores trabajan con enteros: // es la división entera (17 // 5 es 3) y % es el resto (17 % 5 es 2). Juntos desarman números: n % 10 es la última cifra de n, y n // 10 la quita, así que un bucle while puede sumar las cifras de 4096 (4 + 0 + 9 + 6 = 19). Los decimales se guardan en binario y a veces quedan un poquito desviados: 0.1 + 0.2 da 0.30000000000000004, así que nunca compares decimales con ==: redondéalos o compáralos con un pequeño margen.",
+    "FUNCIONES QUE SE PUEDEN PROBAR Y ALGORITMOS MÁS RÁPIDOS. Una buena función recibe entradas (parámetros), DEVUELVE un resultado en vez de imprimirlo y hace una sola tarea, para poder probarla: def area(b, h=2): return b * h; h=2 es un valor POR DEFECTO que se usa cuando das una sola entrada, así que area(5) es 10 y area(3, 4) es 12. Se prueba con assert: assert area(3, 4) == 12 no hace nada si es verdad y detiene el programa con un error si es falso, así que una lista de assert revisa tu función cada vez que la cambias; incluye entradas normales, casos límite (0, una lista vacía, un solo elemento) y números negativos. Elegir bien el valor inicial importa: una función de «número mayor» que empieza con mayor = 0 falla con una lista de números todos negativos; empieza mejor con el primer elemento. Un ALGORITMO es un método, y unos son mucho más rápidos que otros. Buscar un nombre en una lista uno por uno (búsqueda lineal) puede requerir 1000 comprobaciones para 1000 nombres. Si la lista está ORDENADA, la búsqueda binaria mira el centro, descarta la mitad que no puede contener el nombre y repite: 1000 → 500 → 250 → …, así que necesita como mucho 10 comprobaciones, porque 2¹⁰ = 1024 es más que 1000."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this Python program print? Type the number only.",
+     "fr": "Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "24",
+    "calc": "4+7+1+9+3",
+    "why": {
+     "en": "The accumulator starts at 0 and adds each value: 4 + 7 + 1 + 9 + 3 = 24.",
+     "fr": "L'accumulateur part de 0 et ajoute chaque valeur : 4 + 7 + 1 + 9 + 3 = 24.",
+     "ht": "Akimilatè a kòmanse a 0 epi li ajoute chak valè: 4 + 7 + 1 + 9 + 3 = 24.",
+     "es": "El acumulador empieza en 0 y suma cada valor: 4 + 7 + 1 + 9 + 3 = 24."
+    },
+    "code": "nums = [4, 7, 1, 9, 3]\ntotal = 0\nfor n in nums:\n    total += n\nprint(total)",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this Python program print? Type the number only.",
+     "fr": "Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "10",
+    "calc": "7+3",
+    "why": {
+     "en": "Indexes start at 0, so nums[1] is the SECOND value, 7, and nums[-1] is the last value, 3: 7 + 3 = 10. Reading nums[1] as 4 is the classic off-by-one mistake.",
+     "fr": "Les indices commencent à 0 : nums[1] est la DEUXIÈME valeur, 7, et nums[-1] la dernière, 3 : 7 + 3 = 10. Lire nums[1] comme 4 est l'erreur « à un près » classique.",
+     "ht": "Endis yo kòmanse a 0, kidonk nums[1] se DEZYÈM valè a, 7, e nums[-1] se dènye a, 3: 7 + 3 = 10. Li nums[1] kòm 4 se erè klasik « youn manke » a.",
+     "es": "Los índices empiezan en 0, así que nums[1] es el SEGUNDO valor, 7, y nums[-1] el último, 3: 7 + 3 = 10. Leer nums[1] como 4 es el clásico error de uno de menos."
+    },
+    "code": "nums = [4, 7, 1, 9, 3]\nprint(nums[1] + nums[-1])",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this Python program print? Type the number only.",
+     "fr": "Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "7",
+    "calc": "7",
+    "why": {
+     "en": "n goes 1 → 2 → 4 → 8 → 16 → 32 → 64 → 128. That is 7 doublings; when n is 128 the condition n < 100 is false and the loop stops.",
+     "fr": "n passe par 1 → 2 → 4 → 8 → 16 → 32 → 64 → 128. Cela fait 7 doublements ; quand n vaut 128, la condition n < 100 est fausse et la boucle s'arrête.",
+     "ht": "n pase 1 → 2 → 4 → 8 → 16 → 32 → 64 → 128. Sa fè 7 fwa li double; lè n rive 128, kondisyon n < 100 fo e bouk la kanpe.",
+     "es": "n pasa por 1 → 2 → 4 → 8 → 16 → 32 → 64 → 128. Son 7 duplicaciones; cuando n vale 128 la condición n < 100 es falsa y el bucle se detiene."
+    },
+    "code": "n = 1\ncount = 0\nwhile n < 100:\n    n = n * 2\n    count += 1\nprint(count)",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this Python program print? Type the number only.",
+     "fr": "Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "5",
+    "calc": "3+2",
+    "why": {
+     "en": "17 // 5 is whole-number division: 3 (because 3 × 5 = 15). 17 % 5 is the remainder: 2. 3 + 2 = 5.",
+     "fr": "17 // 5 est la division entière : 3 (car 3 × 5 = 15). 17 % 5 est le reste : 2. 3 + 2 = 5.",
+     "ht": "17 // 5 se divizyon antye: 3 (paske 3 × 5 = 15). 17 % 5 se rès la: 2. 3 + 2 = 5.",
+     "es": "17 // 5 es la división entera: 3 (porque 3 × 5 = 15). 17 % 5 es el resto: 2. 3 + 2 = 5."
+    },
+    "code": "print(17 // 5 + 17 % 5)",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this Python program print? Type the number only.",
+     "fr": "Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "22",
+    "calc": "5*2+3*4",
+    "why": {
+     "en": "area(5) uses the default h = 2: 5 × 2 = 10. area(3, 4) gives both inputs: 3 × 4 = 12. 10 + 12 = 22.",
+     "fr": "area(5) utilise la valeur par défaut h = 2 : 5 × 2 = 10. area(3, 4) donne les deux entrées : 3 × 4 = 12. 10 + 12 = 22.",
+     "ht": "area(5) sèvi ak valè pa defo h = 2: 5 × 2 = 10. area(3, 4) bay de antre yo: 3 × 4 = 12. 10 + 12 = 22.",
+     "es": "area(5) usa el valor por defecto h = 2: 5 × 2 = 10. area(3, 4) da las dos entradas: 3 × 4 = 12. 10 + 12 = 22."
+    },
+    "code": "def area(w, h=2):\n    return w * h\n\nprint(area(5) + area(3, 4))",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this Python program print? Type the number only.",
+     "fr": "Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "19",
+    "calc": "4+0+9+6",
+    "why": {
+     "en": "Each turn adds the last digit (n % 10) and removes it (n // 10): 6, then 9, then 0, then 4. 6 + 9 + 0 + 4 = 19, and the loop stops when n reaches 0.",
+     "fr": "À chaque tour, on ajoute le dernier chiffre (n % 10) et on l'enlève (n // 10) : 6, puis 9, puis 0, puis 4. 6 + 9 + 0 + 4 = 19, et la boucle s'arrête quand n vaut 0.",
+     "ht": "Chak tou, li ajoute dènye chif la (n % 10) epi li retire l (n // 10): 6, apre 9, apre 0, apre 4. 6 + 9 + 0 + 4 = 19, e bouk la kanpe lè n rive 0.",
+     "es": "En cada vuelta suma la última cifra (n % 10) y la quita (n // 10): 6, luego 9, luego 0, luego 4. 6 + 9 + 0 + 4 = 19, y el bucle se detiene cuando n llega a 0."
+    },
+    "code": "n = 4096\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this JavaScript print? Type the number only.",
+     "fr": "Qu'affiche ce JavaScript ? Tape seulement le nombre.",
+     "ht": "Kisa JavaScript sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este JavaScript? Escribe solo el número."
+    },
+    "a": "2",
+    "calc": "2",
+    "why": {
+     "en": "x % 2 === 0 is true for even numbers. In [2, 5, 8, 11] only 2 and 8 are even, so c ends at 2.",
+     "fr": "x % 2 === 0 est vrai pour les nombres pairs. Dans [2, 5, 8, 11], seuls 2 et 8 sont pairs : c finit à 2.",
+     "ht": "x % 2 === 0 vre pou nonb pè. Nan [2, 5, 8, 11], se 2 ak 8 sèlman ki pè, kidonk c fini a 2.",
+     "es": "x % 2 === 0 es verdadero para los números pares. En [2, 5, 8, 11] solo 2 y 8 son pares, así que c termina en 2."
+    },
+    "code": "const a = [2, 5, 8, 11];\nlet c = 0;\nfor (const x of a) {\n  if (x % 2 === 0) c++;\n}\nconsole.log(c);",
+    "run": "js"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this JavaScript print? Type the number only.",
+     "fr": "Qu'affiche ce JavaScript ? Tape seulement le nombre.",
+     "ht": "Kisa JavaScript sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este JavaScript? Escribe solo el número."
+    },
+    "a": "55",
+    "calc": "10*11/2",
+    "why": {
+     "en": "i runs from 1 to 10 INCLUDING 10 (the test is i <= 10): 1 + 2 + … + 10 = 10 × 11 ÷ 2 = 55. With i < 10 it would stop at 9 and print 45.",
+     "fr": "i va de 1 à 10 EN INCLUANT 10 (le test est i <= 10) : 1 + 2 + … + 10 = 10 × 11 ÷ 2 = 55. Avec i < 10, il s'arrêterait à 9 et afficherait 45.",
+     "ht": "i soti 1 rive 10 AK 10 LADAN (tès la se i <= 10): 1 + 2 + … + 10 = 10 × 11 ÷ 2 = 55. Ak i < 10, li ta kanpe a 9 e li ta montre 45.",
+     "es": "i va de 1 a 10 INCLUYENDO el 10 (la prueba es i <= 10): 1 + 2 + … + 10 = 10 × 11 ÷ 2 = 55. Con i < 10 se detendría en 9 e imprimiría 45."
+    },
+    "code": "let s = 0;\nfor (let i = 1; i <= 10; i++) {\n  s += i;\n}\nconsole.log(s);",
+    "run": "js"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The money grows by 10% a year. What does this Python program print? Type the number only.",
+     "fr": "L'argent augmente de 10 % par an. Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Lajan an ogmante 10% chak ane. Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "El dinero crece un 10 % al año. ¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "8",
+    "calc": "8",
+    "why": {
+     "en": "100 × 1.1⁷ ≈ 194.87, still under 200; 100 × 1.1⁸ ≈ 214.36. The loop runs 8 times. (The 'rule of 72' gives a quick estimate: 72 ÷ 10 ≈ 7.2 years.)",
+     "fr": "100 × 1,1⁷ ≈ 194,87, encore sous 200 ; 100 × 1,1⁸ ≈ 214,36. La boucle tourne 8 fois. (La « règle de 72 » donne une estimation rapide : 72 ÷ 10 ≈ 7,2 ans.)",
+     "ht": "100 × 1,1⁷ ≈ 194,87, toujou anba 200; 100 × 1,1⁸ ≈ 214,36. Bouk la fè 8 tou. (« Règ 72 » bay yon estimasyon rapid: 72 ÷ 10 ≈ 7,2 an.)",
+     "es": "100 × 1.1⁷ ≈ 194.87, todavía menos de 200; 100 × 1.1⁸ ≈ 214.36. El bucle se ejecuta 8 veces. (La «regla del 72» da una estimación rápida: 72 ÷ 10 ≈ 7.2 años.)"
+    },
+    "code": "money = 100\nyears = 0\nwhile money < 200:\n    money = money * 1.1\n    years += 1\nprint(years)",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this Python program print? Type the number only.",
+     "fr": "Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "10",
+    "calc": "2*5",
+    "why": {
+     "en": "split() makes the list ['the', 'cat', 'and', 'the', 'hat']: len is 5 and 'the' appears 2 times. 2 × 5 = 10.",
+     "fr": "split() fait la liste ['the', 'cat', 'and', 'the', 'hat'] : len vaut 5 et 'the' apparaît 2 fois. 2 × 5 = 10.",
+     "ht": "split() fè lis ['the', 'cat', 'and', 'the', 'hat']: len se 5 e 'the' parèt 2 fwa. 2 × 5 = 10.",
+     "es": "split() crea la lista ['the', 'cat', 'and', 'the', 'hat']: len es 5 y 'the' aparece 2 veces. 2 × 5 = 10."
+    },
+    "code": "words = \"the cat and the hat\".split()\nprint(words.count(\"the\") * len(words))",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What does this Python program print? Type the number only.",
+     "fr": "Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "15",
+    "calc": "2+5+8",
+    "why": {
+     "en": "range(2, 11, 3) gives 2, 5, 8 — the next value, 11, is the stop and is left out. 2 + 5 + 8 = 15.",
+     "fr": "range(2, 11, 3) donne 2, 5, 8 — la valeur suivante, 11, est la fin et elle est exclue. 2 + 5 + 8 = 15.",
+     "ht": "range(2, 11, 3) bay 2, 5, 8 — valè apre a, 11, se fen an e li pa ladan. 2 + 5 + 8 = 15.",
+     "es": "range(2, 11, 3) da 2, 5, 8; el valor siguiente, 11, es el fin y queda fuera. 2 + 5 + 8 = 15."
+    },
+    "code": "total = 0\nfor i in range(2, 11, 3):\n    total += i\nprint(total)",
+    "run": "py"
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "This program counts how many times 1,000 can be halved (whole-number division) before it reaches 0 — the most checks a binary search needs in a sorted list of 1,000 names. What does this Python program print? Type the number only.",
+     "fr": "Ce programme compte combien de fois on peut diviser 1 000 par 2 (division entière) avant d'arriver à 0 — le nombre maximal de vérifications d'une recherche dichotomique dans une liste triée de 1 000 noms. Qu'affiche ce programme Python ? Tape seulement le nombre.",
+     "ht": "Pwogram sa a konte konbyen fwa ou ka divize 1 000 pa 2 (divizyon antye) anvan li rive 0 — pi plis verifikasyon yon rechèch binè bezwen nan yon lis 1 000 non ki ranje nan lòd. Kisa pwogram Python sa a montre? Tape nonb lan sèlman.",
+     "es": "Este programa cuenta cuántas veces se puede dividir 1000 entre 2 (división entera) antes de llegar a 0: el máximo de comprobaciones de una búsqueda binaria en una lista ordenada de 1000 nombres. ¿Qué imprime este programa de Python? Escribe solo el número."
+    },
+    "a": "10",
+    "calc": "10",
+    "why": {
+     "en": "1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1 → 0: 10 halvings. A one-by-one search could need 1,000 checks; binary search needs at most 10 because 2¹⁰ = 1,024 ≥ 1,000.",
+     "fr": "1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1 → 0 : 10 divisions. Une recherche un par un pourrait demander 1 000 vérifications ; la dichotomie en demande au plus 10, car 2¹⁰ = 1 024 ≥ 1 000.",
+     "ht": "1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1 → 0: 10 fwa. Yon rechèch youn pa youn ta ka bezwen 1 000 verifikasyon; rechèch binè bezwen 10 pou pi plis paske 2¹⁰ = 1 024 ≥ 1 000.",
+     "es": "1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1 → 0: 10 divisiones. Una búsqueda uno por uno podría necesitar 1000 comprobaciones; la binaria necesita como mucho 10, porque 2¹⁰ = 1024 ≥ 1000."
+    },
+    "code": "n = 1000\nsteps = 0\nwhile n >= 1:\n    n = n // 2\n    steps += 1\nprint(steps)",
+    "run": "py"
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Predict the output before you run it: what does this Python program print?",
+     "fr": "Prédis le résultat avant de l'exécuter : qu'affiche ce programme Python ?",
+     "ht": "Devine rezilta a anvan ou egzekite l: kisa pwogram Python sa a montre?",
+     "es": "Predice el resultado antes de ejecutarlo: ¿qué imprime este programa de Python?"
+    },
+    "o": {
+     "en": [
+      "555",
+      "15",
+      "an error",
+      "5 5 5"
+     ],
+     "fr": [
+      "555",
+      "15",
+      "une erreur",
+      "5 5 5"
+     ],
+     "ht": [
+      "555",
+      "15",
+      "yon erè",
+      "5 5 5"
+     ],
+     "es": [
+      "555",
+      "15",
+      "un error",
+      "5 5 5"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "\"5\" is text. Multiplying text by a whole number repeats it: \"5\" * 3 is \"555\". int(\"5\") * 3 would give 15.",
+     "fr": "\"5\" est du texte. Multiplier un texte par un entier le répète : \"5\" * 3 donne \"555\". int(\"5\") * 3 donnerait 15.",
+     "ht": "\"5\" se tèks. Lè w miltipliye tèks pa yon nonb antye, li repete l: \"5\" * 3 bay \"555\". int(\"5\") * 3 ta bay 15.",
+     "es": "\"5\" es texto. Multiplicar texto por un entero lo repite: \"5\" * 3 da \"555\". int(\"5\") * 3 daría 15."
+    },
+    "code": "print(\"5\" * 3)",
+    "run": "py"
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Predict the output before you run it: what does this JavaScript print?",
+     "fr": "Prédis le résultat avant de l'exécuter : qu'affiche ce JavaScript ?",
+     "ht": "Devine rezilta a anvan ou egzekite l: kisa JavaScript sa a montre?",
+     "es": "Predice el resultado antes de ejecutarlo: ¿qué imprime este JavaScript?"
+    },
+    "o": {
+     "en": [
+      "false",
+      "true",
+      "0.3",
+      "an error"
+     ],
+     "fr": [
+      "false",
+      "true",
+      "0.3",
+      "une erreur"
+     ],
+     "ht": [
+      "false",
+      "true",
+      "0.3",
+      "yon erè"
+     ],
+     "es": [
+      "false",
+      "true",
+      "0.3",
+      "un error"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Decimals are stored in binary, so 0.1 + 0.2 is 0.30000000000000004, not exactly 0.3, and === says false. Compare with a small tolerance: Math.abs(a - b) < 0.000001.",
+     "fr": "Les décimaux sont stockés en binaire : 0.1 + 0.2 vaut 0.30000000000000004 et non exactement 0.3, donc === répond false. Compare avec une petite marge : Math.abs(a - b) < 0.000001.",
+     "ht": "Desimal yo estoke an binè, kidonk 0.1 + 0.2 se 0.30000000000000004, pa egzakteman 0.3, e === di false. Konpare ak yon ti maj: Math.abs(a - b) < 0.000001.",
+     "es": "Los decimales se guardan en binario, así que 0.1 + 0.2 es 0.30000000000000004, no exactamente 0.3, y === dice false. Compara con un pequeño margen: Math.abs(a - b) < 0.000001."
+    },
+    "code": "console.log(0.1 + 0.2 === 0.3);",
+    "run": "js"
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "This function should return the biggest number in a list, but biggest([-3, -8, -1]) returns 0. Why?",
+     "fr": "Cette fonction devrait renvoyer le plus grand nombre d'une liste, mais biggest([-3, -8, -1]) renvoie 0. Pourquoi ?",
+     "ht": "Fonksyon sa a ta dwe retounen pi gwo nonb nan yon lis, men biggest([-3, -8, -1]) retounen 0. Poukisa?",
+     "es": "Esta función debería devolver el número mayor de una lista, pero biggest([-3, -8, -1]) devuelve 0. ¿Por qué?"
+    },
+    "o": {
+     "en": [
+      "best starts at 0, which is bigger than every number in the list, so it is never replaced; start with best = xs[0]",
+      "The loop stops one item early, so -1 is never compared",
+      "Python cannot compare negative numbers",
+      "return is inside the loop"
+     ],
+     "fr": [
+      "best commence à 0, plus grand que tous les nombres de la liste, donc il n'est jamais remplacé ; commence par best = xs[0]",
+      "La boucle s'arrête un élément trop tôt, donc -1 n'est jamais comparé",
+      "Python ne sait pas comparer des nombres négatifs",
+      "return est dans la boucle"
+     ],
+     "ht": [
+      "best kòmanse a 0, ki pi gwo pase tout nonb ki nan lis la, kidonk li pa janm ranplase; kòmanse ak best = xs[0]",
+      "Bouk la kanpe yon eleman twò bonè, kidonk -1 pa janm konpare",
+      "Python pa ka konpare nonb negatif",
+      "return andedan bouk la"
+     ],
+     "es": [
+      "best empieza en 0, que es mayor que todos los números de la lista, así que nunca se reemplaza; empieza con best = xs[0]",
+      "El bucle se detiene un elemento antes, así que -1 nunca se compara",
+      "Python no puede comparar números negativos",
+      "return está dentro del bucle"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "No item is bigger than 0, so the if never runs and 0 comes back — a number that is not even in the list. Testing with all-negative numbers is exactly the kind of edge case that finds this bug.",
+     "fr": "Aucun élément n'est plus grand que 0 : le if ne s'exécute jamais et 0 revient — un nombre qui n'est même pas dans la liste. Tester avec des nombres tous négatifs est justement le cas limite qui trouve ce bogue.",
+     "ht": "Pa gen okenn eleman ki pi gwo pase 0, kidonk if la pa janm egzekite e se 0 ki retounen — yon nonb ki pa menm nan lis la. Teste ak nonb ki tout negatif se egzakteman kalite ka limit ki jwenn erè sa a.",
+     "es": "Ningún elemento es mayor que 0, así que el if nunca se ejecuta y vuelve 0, un número que ni siquiera está en la lista. Probar con números todos negativos es justo el caso límite que encuentra este fallo."
+    },
+    "code": "def biggest(xs):\n    best = 0\n    for x in xs:\n        if x > best:\n            best = x\n    return best"
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "What does the line assert round(to_kg(100), 2) == 45.36 do in a program? (to_kg changes pounds into kilograms.)",
+     "fr": "Que fait la ligne assert round(to_kg(100), 2) == 45.36 dans un programme ? (to_kg change des livres en kilogrammes.)",
+     "ht": "Kisa liy assert round(to_kg(100), 2) == 45.36 fè nan yon pwogram? (to_kg chanje liv an kilogram.)",
+     "es": "¿Qué hace la línea assert round(to_kg(100), 2) == 45.36 en un programa? (to_kg convierte libras en kilogramos.)"
+    },
+    "o": {
+     "en": [
+      "Nothing if the test is true; it stops the program with an error if it is false",
+      "It changes to_kg so that it always returns 45.36 from now on",
+      "It prints 45.36 on the screen",
+      "It asks the user to type 100"
+     ],
+     "fr": [
+      "Rien si le test est vrai ; il arrête le programme avec une erreur s'il est faux",
+      "Il modifie to_kg pour qu'elle renvoie toujours 45.36 à partir de maintenant",
+      "Il affiche 45.36 à l'écran",
+      "Il demande à l'utilisateur de taper 100"
+     ],
+     "ht": [
+      "Anyen si tès la vre; li kanpe pwogram nan ak yon erè si li fo",
+      "Li chanje to_kg pou l toujou retounen 45.36 apati kounye a",
+      "Li montre 45.36 sou ekran an",
+      "Li mande moun nan tape 100"
+     ],
+     "es": [
+      "Nada si la prueba es verdadera; detiene el programa con un error si es falsa",
+      "Cambia to_kg para que a partir de ahora devuelva siempre 45.36",
+      "Imprime 45.36 en la pantalla",
+      "Pide al usuario que escriba 100"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "assert is an automatic check. Keep a few of them under your function and they test it every time you change the code. Rounding first matters: 100 lb is 45.359237 kg, so a test with == on the unrounded decimal would fail.",
+     "fr": "assert est une vérification automatique. Garde-en quelques-uns sous ta fonction : ils la testent à chaque modification du code. Arrondir d'abord compte : 100 lb font 45,359237 kg, donc un test avec == sur le décimal non arrondi échouerait.",
+     "ht": "assert se yon verifikasyon otomatik. Kenbe kèk ladan yo anba fonksyon w, y ap teste l chak fwa ou chanje kòd la. Awondi anvan an enpòtan: 100 lb se 45,359237 kg, kidonk yon tès ak == sou desimal ki pa awondi a ta echwe.",
+     "es": "assert es una comprobación automática. Deja unos cuantos bajo tu función y la probarán cada vez que cambies el código. Redondear primero importa: 100 lb son 45.359237 kg, así que una prueba con == sobre el decimal sin redondear fallaría."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal; code only where your parent has set up a code editor, otherwise trace the code by hand). Build and test a small 'market day' tool. (1) Plan it in writing: problem (a seller wants the total, the average and the best day of a week of sales), inputs (a list of 7 daily sales in gourdes, example numbers), outputs (total, average rounded to 2 decimals, best day number). (2) Write three Python functions with return, not print: total(xs) using the accumulator pattern; average(xs) that uses total and len — and returns 0 for an empty list instead of crashing; best_day(xs) that returns the position (1 to 7) of the biggest sale, starting from the FIRST item, not from 0. Type the code in your journal. (3) Under the functions, write at least five assert tests: a normal week such as [120, 80, 150, 95, 200, 60, 175] (total 880, best day 5), a week of all zeros, a single-item list, a week where the best value appears twice (say which day your function returns and why), and an empty list for average. If you can run the code, run it; if not, trace each test by hand in a small typed table (step, xs value, running total). (4) Break it on purpose: change range or a starting value to create an off-by-one bug, say which assert catches it, then fix it. (5) In 3–4 sentences, explain why binary search could find a name in a sorted list of 1,000 customers in at most 10 checks, and why it does not work on an unsorted list. Show your parent the plan, the tests and what you learned from the bug. No outside websites.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal ; du code seulement si ton parent a installé un éditeur de code, sinon déroule le code à la main). Construis et teste un petit outil « jour de marché ». (1) Planifie par écrit : problème (une vendeuse veut le total, la moyenne et le meilleur jour d'une semaine de ventes), entrées (une liste de 7 ventes journalières en gourdes, des exemples), sorties (total, moyenne arrondie à 2 décimales, numéro du meilleur jour). (2) Écris trois fonctions Python avec return, pas print : total(xs) avec le motif de l'accumulateur ; average(xs) qui utilise total et len — et renvoie 0 pour une liste vide au lieu de planter ; best_day(xs) qui renvoie la position (de 1 à 7) de la plus grande vente, en partant du PREMIER élément, pas de 0. Tape le code dans ton journal. (3) Sous les fonctions, écris au moins cinq tests assert : une semaine normale comme [120, 80, 150, 95, 200, 60, 175] (total 880, meilleur jour 5), une semaine de zéros, une liste d'un seul élément, une semaine où la meilleure valeur apparaît deux fois (dis quel jour ta fonction renvoie et pourquoi) et une liste vide pour average. Si tu peux exécuter le code, fais-le ; sinon, déroule chaque test à la main dans un petit tableau tapé (étape, valeur de xs, total en cours). (4) Casse-le exprès : change range ou une valeur de départ pour créer un bogue « à un près », dis quel assert le détecte, puis corrige-le. (5) En 3–4 phrases, explique pourquoi une recherche dichotomique trouverait un nom dans une liste triée de 1 000 clients en 10 vérifications au plus, et pourquoi elle ne marche pas sur une liste non triée. Montre à ton parent le plan, les tests et ce que le bogue t'a appris. Pas de sites web extérieurs.",
+   "ht": "Pwojè pou ale pi fon (20–30 minit, tape nan jounal ou; ekri kòd sèlman si paran w te enstale yon editè kòd, sinon swiv kòd la alamen). Bati epi teste yon ti zouti « jou mache ». (1) Planifye l alekri: pwoblèm (yon machann vle total, mwayèn ak pi bon jou yon semèn lavant), antre (yon lis 7 lavant pa jou an goud, chif egzanp), soti (total, mwayèn awondi a 2 desimal, nimewo pi bon jou a). (2) Ekri twa fonksyon Python ak return, pa print: total(xs) ak modèl akimilatè a; average(xs) ki sèvi ak total ak len — e ki retounen 0 pou yon lis vid olye li kraze; best_day(xs) ki retounen pozisyon (1 rive 7) pi gwo lavant lan, kòmanse ak PREMYE eleman an, pa ak 0. Tape kòd la nan jounal ou. (3) Anba fonksyon yo, ekri omwen senk tès assert: yon semèn nòmal tankou [120, 80, 150, 95, 200, 60, 175] (total 880, pi bon jou 5), yon semèn tout zewo, yon lis ak yon sèl eleman, yon semèn kote pi bon valè a parèt de fwa (di ki jou fonksyon w retounen e poukisa), ak yon lis vid pou average. Si ou ka egzekite kòd la, fè l; sinon, swiv chak tès alamen nan yon ti tablo ou tape (etap, valè xs, total k ap monte). (4) Kase l espre: chanje range oswa yon valè kòmansman pou kreye yon erè « youn manke », di ki assert ki jwenn li, epi korije l. (5) Nan 3–4 fraz, esplike poukisa yon rechèch binè ta jwenn yon non nan yon lis 1 000 kliyan ki ranje nan lòd nan 10 verifikasyon pou pi plis, e poukisa li pa mache sou yon lis ki pa ranje. Montre paran w plan an, tès yo ak sa erè a te aprann ou. Pa sèvi ak sit entènèt deyò.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito en tu diario; código solo si tu padre o tu madre instaló un editor de código; si no, sigue el código a mano). Construye y prueba una pequeña herramienta de «día de mercado». (1) Planéala por escrito: problema (una vendedora quiere el total, el promedio y el mejor día de una semana de ventas), entradas (una lista de 7 ventas diarias en gourdes, números de ejemplo), salidas (total, promedio redondeado a 2 decimales, número del mejor día). (2) Escribe tres funciones de Python con return, no print: total(xs) con el patrón del acumulador; average(xs) que use total y len, y que devuelva 0 para una lista vacía en vez de fallar; best_day(xs) que devuelva la posición (de 1 a 7) de la venta mayor, empezando por el PRIMER elemento, no por 0. Escribe el código en tu diario. (3) Bajo las funciones, escribe al menos cinco pruebas assert: una semana normal como [120, 80, 150, 95, 200, 60, 175] (total 880, mejor día 5), una semana de ceros, una lista de un solo elemento, una semana en la que el mejor valor aparece dos veces (di qué día devuelve tu función y por qué) y una lista vacía para average. Si puedes ejecutar el código, hazlo; si no, sigue cada prueba a mano en una pequeña tabla escrita (paso, valor de xs, total acumulado). (4) Rómpelo a propósito: cambia range o un valor inicial para crear un error de uno de más o de menos, di qué assert lo detecta y corrígelo. (5) En 3–4 oraciones, explica por qué una búsqueda binaria encontraría un nombre en una lista ordenada de 1000 clientes en 10 comprobaciones como mucho, y por qué no funciona en una lista desordenada. Enséñale a tu padre o a tu madre el plan, las pruebas y lo que aprendiste del error. Sin sitios web externos."
+  }
+ }
 }
