@@ -126,5 +126,384 @@
   "fr": "Avec un parent et un mètre ruban, vérifie si un coin de la maison est un angle droit grâce à la règle 3-4-5 (dessus de table, cadre de porte ou tapis) : mesure 3 unités sur un bord et 4 sur l'autre, marque les deux points, puis mesure entre les marques. Tape tes trois mesures et dis si le coin est d'équerre. Pour un grand coin, utilise 6-8-10.",
   "ht": "Avèk yon paran ak yon mèt riban, teste si yon kwen lakay ou se yon ang dwat ak règ 3-4-5 la (sou yon tab, yon chanbrann pòt oswa yon tapi): mezire 3 inite sou yon bò ak 4 inite sou lòt bò a, make de pwen yo, epi mezire ant mak yo. Tape twa mezi ou yo epi di si kwen an byen kare. Pou yon pi gwo kwen, sèvi ak 6-8-10.",
   "es": "Con tu padre o tu madre y una cinta métrica, comprueba si una esquina de la casa es un ángulo recto con la regla 3-4-5 (una mesa, el marco de una puerta o una alfombra): mide 3 unidades en un borde y 4 en el otro, marca los dos puntos y mide entre las marcas. Escribe tus tres medidas y di si la esquina está a escuadra. Para una esquina grande, usa 6-8-10."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "PYTHAGORAS IN THREE DIMENSIONS (one step beyond this lesson). The theorem works inside solids too: use it twice. In a box (a cuboid) 3 cm by 4 cm by 12 cm, the diagonal across the floor is √(3² + 4²) = 5 cm. That floor diagonal and the 12 cm upright edge make a new right triangle standing inside the box, so the longest straight line from one corner to the opposite corner (the space diagonal) is √(5² + 12²) = 13 cm. The two steps join into one rule: d² = a² + b² + c², so d = √(9 + 16 + 144) = √169 = 13. Builders, packers and engineers use it: a suitcase 70 cm by 50 cm by 40 cm has a space diagonal of √(4,900 + 2,500 + 1,600) = √9,000, about 94.9 cm, so a 1 m stick will not fit in it, not even corner to corner.",
+    "EXACT LENGTHS AND TWO SPECIAL TRIANGLES. Mathematicians keep exact answers as surds (square roots). To simplify one, take out a square factor: √50 = √(25 × 2) = 5√2 and √72 = √(36 × 2) = 6√2. Two triangles appear everywhere. Cut a square of side 1 along its diagonal: you get a right triangle with sides 1, 1 and √2 and angles 45°, 45°, 90°. Cut an equilateral triangle of side 2 down the middle: you get sides 1, √3 and 2 and angles 30°, 60°, 90°. So an equilateral triangle of side 6 has height √(6² − 3²) = √27 = 3√3 and area ½ × 6 × 3√3 = 9√3. Whole-number solutions such as 3, 4, 5 are called Pythagorean triples, and any two whole numbers m > n make one: m² − n², 2mn and m² + n² (m = 2, n = 1 gives 3, 4, 5; m = 3, n = 2 gives 5, 12, 13). Euclid's Elements (Alexandria, about 300 BCE) gives a method equivalent to this one, but the rule is far older than Pythagoras: a Babylonian clay tablet called Plimpton 322, from about 1800 BCE, lists numbers that belong to such triangles; the Indian Sulba Sutras (perhaps 800–500 BCE) and the later Chinese Zhoubi Suanjing also state the rule.",
+    "COORDINATE GEOMETRY. From (x₁, y₁) to (x₂, y₂) the distance is d = √((x₂ − x₁)² + (y₂ − y₁)²), and the midpoint is the average of the coordinates: ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). A circle with centre (0, 0) and radius r is every point at distance r from the centre, so its equation is x² + y² = r². The point (6, 8) is on the circle x² + y² = 100 because 36 + 64 = 100; the point (7, 7) gives 49 + 49 = 98, less than 100, so it is just inside. You can also find a right angle without a protractor: work out the three squared distances and test the converse. For A (0, 0), B (4, 2) and C (2, 6): AB² = 16 + 4 = 20, BC² = 4 + 16 = 20 and AC² = 4 + 36 = 40. Since 20 + 20 = 40, the angle at B is a right angle. Plot the points in the built-in grapher to see it."
+   ],
+   "fr": [
+    "PYTHAGORE EN TROIS DIMENSIONS (un pas plus loin que cette leçon). Le théorème marche aussi dans les solides : on l'utilise deux fois. Dans une boîte (un pavé droit) de 3 cm sur 4 cm sur 12 cm, la diagonale du fond mesure √(3² + 4²) = 5 cm. Cette diagonale et l'arête verticale de 12 cm forment un nouveau triangle rectangle debout dans la boîte, donc la plus longue ligne droite d'un coin au coin opposé (la grande diagonale) mesure √(5² + 12²) = 13 cm. Les deux étapes donnent une seule règle : d² = a² + b² + c², donc d = √(9 + 16 + 144) = √169 = 13. Maçons, déménageurs et ingénieurs s'en servent : une valise de 70 cm sur 50 cm sur 40 cm a une grande diagonale de √(4 900 + 2 500 + 1 600) = √9 000, environ 94,9 cm, donc un bâton de 1 m n'y entre pas, même d'un coin à l'autre.",
+    "LONGUEURS EXACTES ET DEUX TRIANGLES SPÉCIAUX. Les mathématiciens gardent les réponses exactes sous forme de racines carrées. Pour en simplifier une, on sort un facteur carré : √50 = √(25 × 2) = 5√2 et √72 = √(36 × 2) = 6√2. Deux triangles reviennent partout. Coupe un carré de côté 1 selon sa diagonale : tu obtiens un triangle rectangle de côtés 1, 1 et √2, avec des angles de 45°, 45° et 90°. Coupe un triangle équilatéral de côté 2 par le milieu : tu obtiens les côtés 1, √3 et 2, avec des angles de 30°, 60° et 90°. Ainsi un triangle équilatéral de côté 6 a une hauteur de √(6² − 3²) = √27 = 3√3 et une aire de ½ × 6 × 3√3 = 9√3. Les solutions en nombres entiers comme 3, 4, 5 s'appellent des triplets pythagoriciens, et deux nombres entiers m > n en donnent toujours un : m² − n², 2mn et m² + n² (m = 2, n = 1 donne 3, 4, 5 ; m = 3, n = 2 donne 5, 12, 13). Les Éléments d'Euclide (Alexandrie, vers 300 av. J.-C.) donnent cette méthode, mais la règle est bien plus ancienne que Pythagore : une tablette d'argile babylonienne appelée Plimpton 322, datant d'environ 1800 av. J.-C., donne des nombres qui appartiennent à de tels triangles ; les Sulba Sutras indiens (peut-être 800–500 av. J.-C.) et, plus tard, le texte chinois Zhoubi Suanjing énoncent aussi la règle.",
+    "GÉOMÉTRIE DANS UN REPÈRE. De (x₁, y₁) à (x₂, y₂), la distance est d = √((x₂ − x₁)² + (y₂ − y₁)²), et le milieu est la moyenne des coordonnées : ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Un cercle de centre (0, 0) et de rayon r est l'ensemble des points à la distance r du centre, donc son équation est x² + y² = r². Le point (6, 8) est sur le cercle x² + y² = 100 car 36 + 64 = 100 ; le point (7, 7) donne 49 + 49 = 98, moins que 100, donc il est juste à l'intérieur. On peut aussi trouver un angle droit sans rapporteur : calcule les trois distances au carré et applique la réciproque. Pour A (0, 0), B (4, 2) et C (2, 6) : AB² = 16 + 4 = 20, BC² = 4 + 16 = 20 et AC² = 4 + 36 = 40. Comme 20 + 20 = 40, l'angle en B est droit. Place les points dans le grapheur intégré pour le voir."
+   ],
+   "ht": [
+    "PITAGÒ AN TWA DIMANSYON (yon etap pi lwen pase leson sa a). Teyorèm lan mache anndan bagay solid tou: ou sèvi avè l de fwa. Nan yon bwat (yon pave) 3 cm sou 4 cm sou 12 cm, dyagonal atè a mezire √(3² + 4²) = 5 cm. Dyagonal sa a ak arèt vètikal 12 cm lan fè yon nouvo triyang rektang ki kanpe anndan bwat la, kidonk pi long liy dwat soti nan yon kwen rive nan kwen ki anfas li a (gwo dyagonal la) mezire √(5² + 12²) = 13 cm. De etap yo fè yon sèl règ: d² = a² + b² + c², kidonk d = √(9 + 16 + 144) = √169 = 13. Bòs mason, moun k ap ranje chay ak enjenyè sèvi ak sa: yon valiz 70 cm sou 50 cm sou 40 cm gen yon gwo dyagonal √(4 900 + 2 500 + 1 600) = √9 000, anviwon 94,9 cm, kidonk yon baton 1 m pa ka antre ladan l, menm soti nan yon kwen rive nan lòt la.",
+    "LONGÈ EGZAK AK DE TRIYANG ESPESYAL. Matematisyen yo kenbe repons egzak yo an rasin kare. Pou senplifye youn, rale yon faktè kare deyò: √50 = √(25 × 2) = 5√2 epi √72 = √(36 × 2) = 6√2. De triyang parèt toupatou. Koupe yon kare ki gen kote 1 sou dyagonal li: ou jwenn yon triyang rektang ki gen kote 1, 1 ak √2, ak ang 45°, 45° ak 90°. Koupe yon triyang ekilateral ki gen kote 2 nan mitan: ou jwenn kote 1, √3 ak 2, ak ang 30°, 60° ak 90°. Konsa yon triyang ekilateral ki gen kote 6 gen yon wotè √(6² − 3²) = √27 = 3√3 ak yon sifas ½ × 6 × 3√3 = 9√3. Solisyon an nonm antye tankou 3, 4, 5 rele triplè pitagoryen (triplets pythagoriciens), epi nenpòt de nonm antye m > n bay youn: m² − n², 2mn ak m² + n² (m = 2, n = 1 bay 3, 4, 5; m = 3, n = 2 bay 5, 12, 13). Liv Eleman Euclid la (Aleksandri, anviwon 300 anvan Jezikri) bay metòd sa a, men règ la pi ansyen anpil pase Pitagò: yon tablèt ajil babilonyen yo rele Plimpton 322, ki soti anviwon 1800 anvan Jezikri, bay nonm ki fè pati triyang konsa; Sulba Sutra endyen yo (petèt 800–500 anvan Jezikri) ak, pi ta, tèks chinwa Zhoubi Suanjing lan bay règ la tou.",
+    "JEYOMETRI AK KOWÒDONE. Soti (x₁, y₁) rive (x₂, y₂), distans lan se d = √((x₂ − x₁)² + (y₂ − y₁)²), epi pwen mitan an se mwayèn kowòdone yo: ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Yon sèk ki gen sant (0, 0) ak reyon r se tout pwen ki a distans r de sant lan, kidonk ekwasyon li se x² + y² = r². Pwen (6, 8) sou sèk x² + y² = 100 paske 36 + 64 = 100; pwen (7, 7) bay 49 + 49 = 98, mwens pase 100, kidonk li jis anndan. Ou ka jwenn yon ang dwat san rapòtè tou: kalkile twa distans yo o kare epi teste resipwòk la. Pou A (0, 0), B (4, 2) ak C (2, 6): AB² = 16 + 4 = 20, BC² = 4 + 16 = 20 epi AC² = 4 + 36 = 40. Piske 20 + 20 = 40, ang ki nan B a se yon ang dwat. Mete pwen yo nan grafè Akademi an pou wè l."
+   ],
+   "es": [
+    "PITÁGORAS EN TRES DIMENSIONES (un paso más allá de esta lección). El teorema también funciona dentro de los sólidos: se usa dos veces. En una caja (un prisma rectangular) de 3 cm por 4 cm por 12 cm, la diagonal del fondo mide √(3² + 4²) = 5 cm. Esa diagonal y la arista vertical de 12 cm forman un nuevo triángulo rectángulo de pie dentro de la caja, así que la línea recta más larga de una esquina a la esquina opuesta (la diagonal del espacio) mide √(5² + 12²) = 13 cm. Los dos pasos forman una sola regla: d² = a² + b² + c², así que d = √(9 + 16 + 144) = √169 = 13. Albañiles, empacadores e ingenieros la usan: una maleta de 70 cm por 50 cm por 40 cm tiene una diagonal del espacio de √(4900 + 2500 + 1600) = √9000, unos 94.9 cm, así que un palo de 1 m no cabe, ni siquiera de esquina a esquina.",
+    "LONGITUDES EXACTAS Y DOS TRIÁNGULOS ESPECIALES. Los matemáticos guardan las respuestas exactas como raíces cuadradas. Para simplificar una, se saca un factor cuadrado: √50 = √(25 × 2) = 5√2 y √72 = √(36 × 2) = 6√2. Dos triángulos aparecen en todas partes. Corta un cuadrado de lado 1 por su diagonal: obtienes un triángulo rectángulo de lados 1, 1 y √2, con ángulos de 45°, 45° y 90°. Corta un triángulo equilátero de lado 2 por la mitad: obtienes los lados 1, √3 y 2, con ángulos de 30°, 60° y 90°. Así, un triángulo equilátero de lado 6 tiene una altura de √(6² − 3²) = √27 = 3√3 y un área de ½ × 6 × 3√3 = 9√3. Las soluciones con números enteros como 3, 4, 5 se llaman ternas pitagóricas, y dos números enteros cualesquiera m > n dan una: m² − n², 2mn y m² + n² (m = 2, n = 1 da 3, 4, 5; m = 3, n = 2 da 5, 12, 13). Los Elementos de Euclides (Alejandría, hacia el 300 a. C.) dan este método, pero la regla es mucho más antigua que Pitágoras: una tablilla de arcilla babilónica llamada Plimpton 322, de hacia el 1800 a. C., da números que pertenecen a esos triángulos; los Sulba Sutras de la India (quizá 800–500 a. C.) y, más tarde, el texto chino Zhoubi Suanjing también enuncian la regla.",
+    "GEOMETRÍA CON COORDENADAS. De (x₁, y₁) a (x₂, y₂), la distancia es d = √((x₂ − x₁)² + (y₂ − y₁)²), y el punto medio es el promedio de las coordenadas: ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Una circunferencia con centro (0, 0) y radio r es el conjunto de puntos a distancia r del centro, así que su ecuación es x² + y² = r². El punto (6, 8) está en la circunferencia x² + y² = 100 porque 36 + 64 = 100; el punto (7, 7) da 49 + 49 = 98, menos de 100, así que está justo dentro. También puedes encontrar un ángulo recto sin transportador: calcula las tres distancias al cuadrado y aplica el recíproco. Para A (0, 0), B (4, 2) y C (2, 6): AB² = 16 + 4 = 20, BC² = 4 + 16 = 20 y AC² = 4 + 36 = 40. Como 20 + 20 = 40, el ángulo en B es recto. Pon los puntos en el graficador integrado para verlo."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "A box is 2 m by 3 m by 6 m. How long is its space diagonal (corner to opposite corner), in metres? Type the number only.",
+     "fr": "Une boîte mesure 2 m sur 3 m sur 6 m. Combien mesure sa grande diagonale (d'un coin au coin opposé), en mètres ? Tape seulement le nombre.",
+     "ht": "Yon bwat mezire 2 m sou 3 m sou 6 m. Konbyen gwo dyagonal li (soti nan yon kwen rive nan kwen ki anfas la) mezire, an mèt? Tape nonm lan sèlman.",
+     "es": "Una caja mide 2 m por 3 m por 6 m. ¿Cuánto mide su diagonal del espacio (de una esquina a la esquina opuesta), en metros? Escribe solo el número."
+    },
+    "a": "7",
+    "calc": "sqrt(4+9+36)",
+    "why": {
+     "en": "d² = 2² + 3² + 6² = 4 + 9 + 36 = 49, so d = 7 m. (In two steps: floor diagonal √13, then √(13 + 36) = √49 = 7.)",
+     "fr": "d² = 2² + 3² + 6² = 4 + 9 + 36 = 49, donc d = 7 m. (En deux étapes : diagonale du fond √13, puis √(13 + 36) = √49 = 7.)",
+     "ht": "d² = 2² + 3² + 6² = 4 + 9 + 36 = 49, kidonk d = 7 m. (An de etap: dyagonal atè a √13, apre sa √(13 + 36) = √49 = 7.)",
+     "es": "d² = 2² + 3² + 6² = 4 + 9 + 36 = 49, así que d = 7 m. (En dos pasos: diagonal del fondo √13, luego √(13 + 36) = √49 = 7.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A box is 1 ft by 4 ft by 8 ft. How long is the longest straight pole that fits inside it, in feet? Type the number only.",
+     "fr": "Une boîte mesure 1 pied sur 4 pieds sur 8 pieds. Quelle est la longueur de la plus longue perche droite qui y entre, en pieds ? Tape seulement le nombre.",
+     "ht": "Yon bwat mezire 1 pye sou 4 pye sou 8 pye. Ki longè pi long poto dwat ki ka antre ladan l, an pye? Tape nonm lan sèlman.",
+     "es": "Una caja mide 1 pie por 4 pies por 8 pies. ¿Cuánto mide el palo recto más largo que cabe dentro, en pies? Escribe solo el número."
+    },
+    "a": "9",
+    "calc": "sqrt(1^2+4^2+8^2)",
+    "why": {
+     "en": "The longest pole lies along the space diagonal: √(1 + 16 + 64) = √81 = 9 ft.",
+     "fr": "La plus longue perche suit la grande diagonale : √(1 + 16 + 64) = √81 = 9 pieds.",
+     "ht": "Pi long poto a kouche sou gwo dyagonal la: √(1 + 16 + 64) = √81 = 9 pye.",
+     "es": "El palo más largo va por la diagonal del espacio: √(1 + 16 + 64) = √81 = 9 pies."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A cube has edges of 5 cm. How long is its space diagonal, in cm? Give the exact answer, for example 2√7 or sqrt(28).",
+     "fr": "Un cube a des arêtes de 5 cm. Combien mesure sa grande diagonale, en cm ? Donne la valeur exacte, par exemple 2√7 ou sqrt(28).",
+     "ht": "Yon kib gen arèt 5 cm. Konbyen gwo dyagonal li mezire, an cm? Bay repons egzak la, pa egzanp 2√7 oswa sqrt(28).",
+     "es": "Un cubo tiene aristas de 5 cm. ¿Cuánto mide su diagonal del espacio, en cm? Da la respuesta exacta, por ejemplo 2√7 o sqrt(28)."
+    },
+    "a": "5√3",
+    "calc": "sqrt(3*5^2)",
+    "why": {
+     "en": "d² = 5² + 5² + 5² = 75, so d = √75 = √(25 × 3) = 5√3 cm (about 8.66 cm). Any cube's space diagonal is its edge × √3.",
+     "fr": "d² = 5² + 5² + 5² = 75, donc d = √75 = √(25 × 3) = 5√3 cm (environ 8,66 cm). La grande diagonale d'un cube vaut toujours l'arête × √3.",
+     "ht": "d² = 5² + 5² + 5² = 75, kidonk d = √75 = √(25 × 3) = 5√3 cm (anviwon 8,66 cm). Gwo dyagonal nenpòt kib se arèt la × √3.",
+     "es": "d² = 5² + 5² + 5² = 75, así que d = √75 = √(25 × 3) = 5√3 cm (unos 8.66 cm). La diagonal del espacio de cualquier cubo es la arista × √3."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Write √72 in the form a√2. What is a? Type the number only.",
+     "fr": "Écris √72 sous la forme a√2. Combien vaut a ? Tape seulement le nombre.",
+     "ht": "Ekri √72 sou fòm a√2. Konbyen a vo? Tape nonm lan sèlman.",
+     "es": "Escribe √72 en la forma a√2. ¿Cuánto vale a? Escribe solo el número."
+    },
+    "a": "6",
+    "calc": "sqrt(72/2)",
+    "why": {
+     "en": "72 = 36 × 2 and 36 is a square, so √72 = √36 × √2 = 6√2. Check: 6² × 2 = 72.",
+     "fr": "72 = 36 × 2 et 36 est un carré, donc √72 = √36 × √2 = 6√2. Vérification : 6² × 2 = 72.",
+     "ht": "72 = 36 × 2 epi 36 se yon kare, kidonk √72 = √36 × √2 = 6√2. Verifikasyon: 6² × 2 = 72.",
+     "es": "72 = 36 × 2 y 36 es un cuadrado, así que √72 = √36 × √2 = 6√2. Comprobación: 6² × 2 = 72."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An equilateral triangle has sides of 6 cm. How tall is it, in cm? Give the exact answer, for example 2√7 or sqrt(28).",
+     "fr": "Un triangle équilatéral a des côtés de 6 cm. Quelle est sa hauteur, en cm ? Donne la valeur exacte, par exemple 2√7 ou sqrt(28).",
+     "ht": "Yon triyang ekilateral gen kote 6 cm. Ki wotè li, an cm? Bay repons egzak la, pa egzanp 2√7 oswa sqrt(28).",
+     "es": "Un triángulo equilátero tiene lados de 6 cm. ¿Cuánto mide su altura, en cm? Da la respuesta exacta, por ejemplo 2√7 o sqrt(28)."
+    },
+    "a": "3√3",
+    "calc": "sqrt(6^2-3^2)",
+    "why": {
+     "en": "The height cuts the base in half, making a right triangle with hypotenuse 6 and leg 3: h = √(36 − 9) = √27 = 3√3 cm (about 5.2 cm).",
+     "fr": "La hauteur coupe la base en deux et forme un triangle rectangle d'hypoténuse 6 et de côté 3 : h = √(36 − 9) = √27 = 3√3 cm (environ 5,2 cm).",
+     "ht": "Wotè a koupe baz la an de epi fè yon triyang rektang ki gen ipoteniz 6 ak yon kote 3: h = √(36 − 9) = √27 = 3√3 cm (anviwon 5,2 cm).",
+     "es": "La altura corta la base por la mitad y forma un triángulo rectángulo de hipotenusa 6 y cateto 3: h = √(36 − 9) = √27 = 3√3 cm (unos 5.2 cm)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An equilateral triangle has sides of 10 cm. What is its area, in cm²? Give the exact answer, for example 2√7 or sqrt(28).",
+     "fr": "Un triangle équilatéral a des côtés de 10 cm. Quelle est son aire, en cm² ? Donne la valeur exacte, par exemple 2√7 ou sqrt(28).",
+     "ht": "Yon triyang ekilateral gen kote 10 cm. Ki sifas li, an cm²? Bay repons egzak la, pa egzanp 2√7 oswa sqrt(28).",
+     "es": "Un triángulo equilátero tiene lados de 10 cm. ¿Cuál es su área, en cm²? Da la respuesta exacta, por ejemplo 2√7 o sqrt(28)."
+    },
+    "a": "25√3",
+    "calc": "0.5*10*sqrt(10^2-5^2)",
+    "why": {
+     "en": "Height = √(10² − 5²) = √75 = 5√3. Area = ½ × base × height = ½ × 10 × 5√3 = 25√3 cm² (about 43.3 cm²).",
+     "fr": "Hauteur = √(10² − 5²) = √75 = 5√3. Aire = ½ × base × hauteur = ½ × 10 × 5√3 = 25√3 cm² (environ 43,3 cm²).",
+     "ht": "Wotè = √(10² − 5²) = √75 = 5√3. Sifas = ½ × baz × wotè = ½ × 10 × 5√3 = 25√3 cm² (anviwon 43,3 cm²).",
+     "es": "Altura = √(10² − 5²) = √75 = 5√3. Área = ½ × base × altura = ½ × 10 × 5√3 = 25√3 cm² (unos 43.3 cm²)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The diagonal of a square is 10 cm. How long is each side, in cm? Give the exact answer, for example 2√7 or sqrt(28).",
+     "fr": "La diagonale d'un carré mesure 10 cm. Combien mesure chaque côté, en cm ? Donne la valeur exacte, par exemple 2√7 ou sqrt(28).",
+     "ht": "Dyagonal yon kare mezire 10 cm. Konbyen chak kote mezire, an cm? Bay repons egzak la, pa egzanp 2√7 oswa sqrt(28).",
+     "es": "La diagonal de un cuadrado mide 10 cm. ¿Cuánto mide cada lado, en cm? Da la respuesta exacta, por ejemplo 2√7 o sqrt(28)."
+    },
+    "a": "5√2",
+    "calc": "sqrt(10^2/2)",
+    "why": {
+     "en": "s² + s² = 10², so 2s² = 100, s² = 50 and s = √50 = 5√2 cm (about 7.07 cm). In a 45°-45°-90° triangle the hypotenuse is the side × √2.",
+     "fr": "s² + s² = 10², donc 2s² = 100, s² = 50 et s = √50 = 5√2 cm (environ 7,07 cm). Dans un triangle 45°-45°-90°, l'hypoténuse vaut le côté × √2.",
+     "ht": "s² + s² = 10², kidonk 2s² = 100, s² = 50 epi s = √50 = 5√2 cm (anviwon 7,07 cm). Nan yon triyang 45°-45°-90°, ipoteniz la se kote a × √2.",
+     "es": "s² + s² = 10², así que 2s² = 100, s² = 50 y s = √50 = 5√2 cm (unos 7.07 cm). En un triángulo 45°-45°-90°, la hipotenusa es el lado × √2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Use m = 4 and n = 1 in the triple rule m² − n², 2mn, m² + n². How long is the hypotenuse of the triangle it makes? Type the number only.",
+     "fr": "Utilise m = 4 et n = 1 dans la règle des triplets m² − n², 2mn, m² + n². Combien mesure l'hypoténuse du triangle obtenu ? Tape seulement le nombre.",
+     "ht": "Sèvi ak m = 4 ak n = 1 nan règ triplè a m² − n², 2mn, m² + n². Konbyen ipoteniz triyang li bay la mezire? Tape nonm lan sèlman.",
+     "es": "Usa m = 4 y n = 1 en la regla de las ternas m² − n², 2mn, m² + n². ¿Cuánto mide la hipotenusa del triángulo que resulta? Escribe solo el número."
+    },
+    "a": "17",
+    "calc": "sqrt((4^2-1)^2+(2*4*1)^2)",
+    "why": {
+     "en": "m² − n² = 15, 2mn = 8 and m² + n² = 17. Check with Pythagoras: 15² + 8² = 225 + 64 = 289 = 17².",
+     "fr": "m² − n² = 15, 2mn = 8 et m² + n² = 17. Vérification avec Pythagore : 15² + 8² = 225 + 64 = 289 = 17².",
+     "ht": "m² − n² = 15, 2mn = 8 epi m² + n² = 17. Verifye ak Pitagò: 15² + 8² = 225 + 64 = 289 = 17².",
+     "es": "m² − n² = 15, 2mn = 8 y m² + n² = 17. Comprobación con Pitágoras: 15² + 8² = 225 + 64 = 289 = 17²."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A right triangle has legs 20 and 21. How long is the hypotenuse? Type the number only.",
+     "fr": "Un triangle rectangle a des côtés de l'angle droit de 20 et 21. Combien mesure l'hypoténuse ? Tape seulement le nombre.",
+     "ht": "Yon triyang rektang gen kote ang dwat 20 ak 21. Konbyen ipoteniz la mezire? Tape nonm lan sèlman.",
+     "es": "Un triángulo rectángulo tiene catetos de 20 y 21. ¿Cuánto mide la hipotenusa? Escribe solo el número."
+    },
+    "a": "29",
+    "calc": "sqrt(20^2+21^2)",
+    "why": {
+     "en": "20² + 21² = 400 + 441 = 841 = 29². It is the triple made by m = 5, n = 2: 25 − 4 = 21, 2 × 5 × 2 = 20, 25 + 4 = 29.",
+     "fr": "20² + 21² = 400 + 441 = 841 = 29². C'est le triplet donné par m = 5, n = 2 : 25 − 4 = 21, 2 × 5 × 2 = 20, 25 + 4 = 29.",
+     "ht": "20² + 21² = 400 + 441 = 841 = 29². Se triplè m = 5, n = 2 bay la: 25 − 4 = 21, 2 × 5 × 2 = 20, 25 + 4 = 29.",
+     "es": "20² + 21² = 400 + 441 = 841 = 29². Es la terna que dan m = 5, n = 2: 25 − 4 = 21, 2 × 5 × 2 = 20, 25 + 4 = 29."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the y-coordinate of the midpoint of (−3, 7) and (5, −1)? Type the number only.",
+     "fr": "Quelle est l'ordonnée (la coordonnée y) du milieu de (−3, 7) et (5, −1) ? Tape seulement le nombre.",
+     "ht": "Ki kowòdone y pwen mitan (−3, 7) ak (5, −1)? Tape nonm lan sèlman.",
+     "es": "¿Cuál es la coordenada y del punto medio de (−3, 7) y (5, −1)? Escribe solo el número."
+    },
+    "a": "3",
+    "calc": "(7+(-1))/2",
+    "why": {
+     "en": "Average the y-coordinates: (7 + (−1)) ÷ 2 = 6 ÷ 2 = 3. The whole midpoint is ((−3 + 5) ÷ 2, 3) = (1, 3).",
+     "fr": "On fait la moyenne des y : (7 + (−1)) ÷ 2 = 6 ÷ 2 = 3. Le milieu complet est ((−3 + 5) ÷ 2, 3) = (1, 3).",
+     "ht": "Fè mwayèn y yo: (7 + (−1)) ÷ 2 = 6 ÷ 2 = 3. Tout pwen mitan an se ((−3 + 5) ÷ 2, 3) = (1, 3).",
+     "es": "Promedia las y: (7 + (−1)) ÷ 2 = 6 ÷ 2 = 3. El punto medio completo es ((−3 + 5) ÷ 2, 3) = (1, 3)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The circle x² + y² = 169 passes through the point (5, y), with y above the x-axis. What is y? Type the number only.",
+     "fr": "Le cercle x² + y² = 169 passe par le point (5, y), avec y au-dessus de l'axe des x. Combien vaut y ? Tape seulement le nombre.",
+     "ht": "Sèk x² + y² = 169 pase sou pwen (5, y), ak y anwo aks x la. Konbyen y vo? Tape nonm lan sèlman.",
+     "es": "La circunferencia x² + y² = 169 pasa por el punto (5, y), con y por encima del eje x. ¿Cuánto vale y? Escribe solo el número."
+    },
+    "a": "12",
+    "calc": "sqrt(169-5^2)",
+    "why": {
+     "en": "25 + y² = 169, so y² = 144 and y = 12 (the point above the axis). The radius is √169 = 13, so this is the 5-12-13 triangle again.",
+     "fr": "25 + y² = 169, donc y² = 144 et y = 12 (le point au-dessus de l'axe). Le rayon est √169 = 13 : c'est encore le triangle 5-12-13.",
+     "ht": "25 + y² = 169, kidonk y² = 144 epi y = 12 (pwen ki anwo aks la). Reyon an se √169 = 13: se triyang 5-12-13 la ankò.",
+     "es": "25 + y² = 169, así que y² = 144 e y = 12 (el punto por encima del eje). El radio es √169 = 13: es otra vez el triángulo 5-12-13."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A circle has centre (0, 0) and passes through (−8, 15). What is its radius? Type the number only.",
+     "fr": "Un cercle a pour centre (0, 0) et passe par (−8, 15). Quel est son rayon ? Tape seulement le nombre.",
+     "ht": "Yon sèk gen sant (0, 0) epi li pase sou (−8, 15). Ki reyon li? Tape nonm lan sèlman.",
+     "es": "Una circunferencia tiene centro (0, 0) y pasa por (−8, 15). ¿Cuál es su radio? Escribe solo el número."
+    },
+    "a": "17",
+    "calc": "sqrt((-8)^2+15^2)",
+    "why": {
+     "en": "The radius is the distance from (0, 0): √((−8)² + 15²) = √(64 + 225) = √289 = 17. Squaring removes the minus sign.",
+     "fr": "Le rayon est la distance à (0, 0) : √((−8)² + 15²) = √(64 + 225) = √289 = 17. Le carré fait disparaître le signe moins.",
+     "ht": "Reyon an se distans soti (0, 0): √((−8)² + 15²) = √(64 + 225) = √289 = 17. Lè ou mete o kare, siy mwens lan disparèt.",
+     "es": "El radio es la distancia desde (0, 0): √((−8)² + 15²) = √(64 + 225) = √289 = 17. Al elevar al cuadrado desaparece el signo menos."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Where is the point (9, 9) compared with the circle x² + y² = 169?",
+     "fr": "Où se trouve le point (9, 9) par rapport au cercle x² + y² = 169 ?",
+     "ht": "Ki kote pwen (9, 9) ye konpare ak sèk x² + y² = 169?",
+     "es": "¿Dónde está el punto (9, 9) respecto a la circunferencia x² + y² = 169?"
+    },
+    "o": {
+     "en": [
+      "Inside it, because 81 + 81 = 162 is less than 169",
+      "On it, because 9 + 9 is close to 13",
+      "Outside it, because 9 × 9 = 81 is more than 13",
+      "You cannot tell without drawing the circle"
+     ],
+     "fr": [
+      "À l'intérieur, car 81 + 81 = 162 est inférieur à 169",
+      "Dessus, car 9 + 9 est proche de 13",
+      "À l'extérieur, car 9 × 9 = 81 est plus grand que 13",
+      "On ne peut pas savoir sans dessiner le cercle"
+     ],
+     "ht": [
+      "Anndan l, paske 81 + 81 = 162 pi piti pase 169",
+      "Sou li, paske 9 + 9 pre 13",
+      "Deyò l, paske 9 × 9 = 81 pi gwo pase 13",
+      "Ou pa ka konnen san ou pa desine sèk la"
+     ],
+     "es": [
+      "Dentro, porque 81 + 81 = 162 es menor que 169",
+      "Sobre ella, porque 9 + 9 se acerca a 13",
+      "Fuera, porque 9 × 9 = 81 es mayor que 13",
+      "No se puede saber sin dibujar la circunferencia"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Compare x² + y² with r² = 169: 9² + 9² = 162 < 169, so the point is closer to the centre than the radius — inside (its distance is √162, about 12.7).",
+     "fr": "Compare x² + y² avec r² = 169 : 9² + 9² = 162 < 169, donc le point est plus près du centre que le rayon — à l'intérieur (sa distance est √162, environ 12,7).",
+     "ht": "Konpare x² + y² ak r² = 169: 9² + 9² = 162 < 169, kidonk pwen an pi pre sant lan pase reyon an — anndan (distans li se √162, anviwon 12,7).",
+     "es": "Compara x² + y² con r² = 169: 9² + 9² = 162 < 169, así que el punto está más cerca del centro que el radio: dentro (su distancia es √162, unos 12.7)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Triangle P (0, 0), Q (6, 3), R (4, 7). Where is its right angle, if it has one?",
+     "fr": "Triangle P (0, 0), Q (6, 3), R (4, 7). Où est son angle droit, s'il en a un ?",
+     "ht": "Triyang P (0, 0), Q (6, 3), R (4, 7). Ki kote ang dwat li ye, si li genyen youn?",
+     "es": "Triángulo P (0, 0), Q (6, 3), R (4, 7). ¿Dónde está su ángulo recto, si tiene uno?"
+    },
+    "o": {
+     "en": [
+      "At Q",
+      "At P",
+      "At R",
+      "It has no right angle"
+     ],
+     "fr": [
+      "En Q",
+      "En P",
+      "En R",
+      "Il n'a pas d'angle droit"
+     ],
+     "ht": [
+      "Nan Q",
+      "Nan P",
+      "Nan R",
+      "Li pa gen ang dwat"
+     ],
+     "es": [
+      "En Q",
+      "En P",
+      "En R",
+      "No tiene ángulo recto"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "PQ² = 36 + 9 = 45, QR² = 4 + 16 = 20, PR² = 16 + 49 = 65. Since 45 + 20 = 65, the right angle is opposite the longest side PR — at Q.",
+     "fr": "PQ² = 36 + 9 = 45, QR² = 4 + 16 = 20, PR² = 16 + 49 = 65. Comme 45 + 20 = 65, l'angle droit est en face du plus grand côté PR — en Q.",
+     "ht": "PQ² = 36 + 9 = 45, QR² = 4 + 16 = 20, PR² = 16 + 49 = 65. Piske 45 + 20 = 65, ang dwat la anfas pi long kote a, PR — nan Q.",
+     "es": "PQ² = 36 + 9 = 45, QR² = 4 + 16 = 20, PR² = 16 + 49 = 65. Como 45 + 20 = 65, el ángulo recto está frente al lado más largo PR: en Q."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 6.5 m ladder leans on a wall with its top 6 m up the wall. The foot slides 1.4 m further away from the wall. How far down the wall does the top slide, in metres? Type the number only.",
+     "fr": "Une échelle de 6,5 m est appuyée contre un mur, son sommet à 6 m de haut. Le pied glisse de 1,4 m en s'éloignant du mur. De combien le sommet descend-il, en mètres ? Tape seulement le nombre.",
+     "ht": "Yon nechèl 6,5 m apiye sou yon mi, tèt li a 6 m wotè. Pye a glise 1,4 m pi lwen mi an. Konbyen mèt tèt la desann sou mi an? Tape nonm lan sèlman.",
+     "es": "Una escalera de 6.5 m está apoyada en una pared, con la parte de arriba a 6 m de altura. El pie se desliza 1.4 m más lejos de la pared. ¿Cuánto baja la parte de arriba, en metros? Escribe solo el número."
+    },
+    "a": "0.8",
+    "calc": "6-sqrt(6.5^2-(sqrt(6.5^2-6^2)+1.4)^2)",
+    "why": {
+     "en": "At first the foot is √(6.5² − 6²) = √6.25 = 2.5 m out. After sliding it is 3.9 m out, so the top is at √(6.5² − 3.9²) = √27.04 = 5.2 m. It drops 6 − 5.2 = 0.8 m — not 1.4 m.",
+     "fr": "Au début, le pied est à √(6,5² − 6²) = √6,25 = 2,5 m. Après, il est à 3,9 m, donc le sommet est à √(6,5² − 3,9²) = √27,04 = 5,2 m. Il descend de 6 − 5,2 = 0,8 m — pas de 1,4 m.",
+     "ht": "Okòmansman pye a a √(6,5² − 6²) = √6,25 = 2,5 m. Apre li glise li a 3,9 m, kidonk tèt la a √(6,5² − 3,9²) = √27,04 = 5,2 m. Li desann 6 − 5,2 = 0,8 m — pa 1,4 m.",
+     "es": "Al principio el pie está a √(6.5² − 6²) = √6.25 = 2.5 m. Después está a 3.9 m, así que la parte de arriba está a √(6.5² − 3.9²) = √27.04 = 5.2 m. Baja 6 − 5.2 = 0.8 m, no 1.4 m."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which is equal to √48?",
+     "fr": "Lequel est égal à √48 ?",
+     "ht": "Kilès ki egal √48?",
+     "es": "¿Cuál es igual a √48?"
+    },
+    "o": {
+     "en": [
+      "4√3",
+      "3√4",
+      "6√2",
+      "16√3"
+     ],
+     "fr": [
+      "4√3",
+      "3√4",
+      "6√2",
+      "16√3"
+     ],
+     "ht": [
+      "4√3",
+      "3√4",
+      "6√2",
+      "16√3"
+     ],
+     "es": [
+      "4√3",
+      "3√4",
+      "6√2",
+      "16√3"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "48 = 16 × 3 and √16 = 4, so √48 = 4√3. Check by squaring: (4√3)² = 16 × 3 = 48. (3√4 = 6, 6√2 = √72, 16√3 = √768.)",
+     "fr": "48 = 16 × 3 et √16 = 4, donc √48 = 4√3. Vérifie en élevant au carré : (4√3)² = 16 × 3 = 48. (3√4 = 6, 6√2 = √72, 16√3 = √768.)",
+     "ht": "48 = 16 × 3 epi √16 = 4, kidonk √48 = 4√3. Verifye lè ou mete l o kare: (4√3)² = 16 × 3 = 48. (3√4 = 6, 6√2 = √72, 16√3 = √768.)",
+     "es": "48 = 16 × 3 y √16 = 4, así que √48 = 4√3. Comprueba elevando al cuadrado: (4√3)² = 16 × 3 = 48. (3√4 = 6, 6√2 = √72, 16√3 = √768.)"
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal, with the built-in sheet and grapher). (1) A triple factory. In the sheet, type m in A1 and n in B1 (start with 2 and 1). In A3 type =A1^2-B1^2, in B3 =2*A1*B1 and in C3 =A1^2+B1^2: row 3 shows the three sides. In A5 type the test =A3^2+B3^2-C3^2. Now try the pairs (3, 2), (4, 1), (5, 2), (4, 3) and (7, 4), and type the three sides you get for each. A5 should show 0 every time — explain in one sentence why that proves each triangle has a right angle. Which pair makes a triangle with a side of 24? Find one more pair m, n that gives a triangle with a side of 60. (2) Fit test at home. With a parent and a tape measure, measure a box, a drawer or a cupboard (length, width, height). Type the three measurements, work out the floor diagonal and the space diagonal, then measure the space diagonal with the tape (corner to opposite corner, if you can reach) and compare. Measure a broom too: would it fit inside, lying corner to corner? Show the calculation. (3) Coordinates. In the grapher, plot A (0, 0), B (8, 6) and C (2, 14). Use squared distances to decide whether ABC has a right angle and where; then find the midpoint of the longest side and its distance from each of the three corners. What do you notice, and why does it happen? (Hint: a right triangle fits inside a circle whose diameter is the hypotenuse.) (4) In three sentences, tell a younger student how the 3-4-5 rule lets a builder in Haiti check that a wall corner is square, and why it is about 3,800 years older than our calculators.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal, avec le tableur et le grapheur intégrés). (1) Une fabrique de triplets. Dans le tableur, tape m en A1 et n en B1 (commence par 2 et 1). En A3 tape =A1^2-B1^2, en B3 =2*A1*B1 et en C3 =A1^2+B1^2 : la ligne 3 donne les trois côtés. En A5 tape le test =A3^2+B3^2-C3^2. Essaie maintenant les couples (3, 2), (4, 1), (5, 2), (4, 3) et (7, 4), et tape les trois côtés obtenus pour chacun. A5 doit afficher 0 à chaque fois — explique en une phrase pourquoi cela prouve que chaque triangle a un angle droit. Quel couple donne un triangle avec un côté de 24 ? Trouve encore un couple m, n qui donne un triangle avec un côté de 60. (2) Test à la maison. Avec un parent et un mètre ruban, mesure une boîte, un tiroir ou une armoire (longueur, largeur, hauteur). Tape les trois mesures, calcule la diagonale du fond et la grande diagonale, puis mesure la grande diagonale avec le ruban (d'un coin au coin opposé, si tu peux l'atteindre) et compare. Mesure aussi un balai : y entrerait-il, couché d'un coin à l'autre ? Montre le calcul. (3) Repère. Dans le grapheur, place A (0, 0), B (8, 6) et C (2, 14). Utilise les distances au carré pour décider si ABC a un angle droit et où ; puis trouve le milieu du plus grand côté et sa distance à chacun des trois sommets. Que remarques-tu, et pourquoi ? (Indice : un triangle rectangle tient dans un cercle dont le diamètre est l'hypoténuse.) (4) En trois phrases, explique à un élève plus jeune comment la règle 3-4-5 permet à un maçon en Haïti de vérifier qu'un coin de mur est d'équerre, et pourquoi elle a environ 3 800 ans de plus que nos calculatrices.",
+   "ht": "Pwojè pou ale pi fon (20 a 30 minit, tape nan jounal ou, ak tablo kalkil la ak grafè Akademi an). (1) Yon faktori triplè. Nan tablo a, tape m nan A1 ak n nan B1 (kòmanse ak 2 ak 1). Nan A3 tape =A1^2-B1^2, nan B3 =2*A1*B1 epi nan C3 =A1^2+B1^2: liy 3 bay twa kote yo. Nan A5 tape tès la =A3^2+B3^2-C3^2. Kounye a eseye pè (3, 2), (4, 1), (5, 2), (4, 3) ak (7, 4), epi tape twa kote ou jwenn pou chak. A5 dwe montre 0 chak fwa — eksplike nan yon fraz poukisa sa pwouve chak triyang gen yon ang dwat. Ki pè ki bay yon triyang ki gen yon kote 24? Jwenn yon lòt pè m, n ki bay yon triyang ki gen yon kote 60. (2) Tès lakay. Avèk yon paran ak yon mèt riban, mezire yon bwat, yon tiwa oswa yon amwa (longè, lajè, wotè). Tape twa mezi yo, kalkile dyagonal atè a ak gwo dyagonal la, apre sa mezire gwo dyagonal la ak riban an (soti nan yon kwen rive nan kwen ki anfas la, si ou ka rive) epi konpare. Mezire yon bale tou: èske li ta ka antre ladan l, kouche soti nan yon kwen rive nan lòt la? Montre kalkil la. (3) Kowòdone. Nan grafè a, mete A (0, 0), B (8, 6) ak C (2, 14). Sèvi ak distans o kare yo pou deside si ABC gen yon ang dwat epi ki kote; apre sa jwenn pwen mitan pi long kote a ak distans li ak chak nan twa pwent yo. Kisa ou remake, epi poukisa sa rive? (Ti endis: yon triyang rektang antre nan yon sèk ki gen ipoteniz la kòm dyamèt.) (4) Nan twa fraz, eksplike yon elèv ki pi piti kijan règ 3-4-5 la pèmèt yon bòs mason ann Ayiti verifye yon kwen mi byen kare, epi poukisa li gen anviwon 3 800 ane plis pase kalkilatris nou yo.",
+   "es": "Proyecto para profundizar (20 a 30 minutos, escrito en tu diario, con la hoja de cálculo y el graficador integrados). (1) Una fábrica de ternas. En la hoja, escribe m en A1 y n en B1 (empieza con 2 y 1). En A3 escribe =A1^2-B1^2, en B3 =2*A1*B1 y en C3 =A1^2+B1^2: la fila 3 da los tres lados. En A5 escribe la prueba =A3^2+B3^2-C3^2. Ahora prueba los pares (3, 2), (4, 1), (5, 2), (4, 3) y (7, 4), y escribe los tres lados que obtienes con cada uno. A5 debe mostrar 0 cada vez: explica en una oración por qué eso prueba que cada triángulo tiene un ángulo recto. ¿Qué par da un triángulo con un lado de 24? Encuentra otro par m, n que dé un triángulo con un lado de 60. (2) Prueba en casa. Con tu padre o tu madre y una cinta métrica, mide una caja, un cajón o un armario (largo, ancho, alto). Escribe las tres medidas, calcula la diagonal del fondo y la diagonal del espacio, luego mide la diagonal del espacio con la cinta (de una esquina a la opuesta, si llegas) y compara. Mide también una escoba: ¿cabría dentro, acostada de esquina a esquina? Muestra el cálculo. (3) Coordenadas. En el graficador, pon A (0, 0), B (8, 6) y C (2, 14). Usa las distancias al cuadrado para decidir si ABC tiene un ángulo recto y dónde; luego halla el punto medio del lado más largo y su distancia a cada uno de los tres vértices. ¿Qué observas y por qué ocurre? (Pista: un triángulo rectángulo cabe en una circunferencia cuyo diámetro es la hipotenusa.) (4) En tres oraciones, explica a un estudiante más pequeño cómo la regla 3-4-5 permite a un albañil en Haití comprobar que una esquina de pared está en escuadra, y por qué es unos 3800 años más antigua que nuestras calculadoras."
+  }
  }
 }
