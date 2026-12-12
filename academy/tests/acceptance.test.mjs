@@ -705,8 +705,22 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
   const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
   const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 3 && K.skills[id]?.subject === 'english');
   const teach = G.gradeSkills(K, 'english', 3).map((s) => s.id);
-  assert.ok(written.length >= 6, 'the first grade-3 English lessons are written (FS1, FS2, RL1, RI1, W1, W2)');
-  for (const id of ['E3.FS1', 'E3.FS2', 'E3.RL1', 'E3.RI1', 'E3.W1', 'E3.W2']) assert.ok(written.includes(id), `${id} is written`);
+  assert.ok(written.length >= 8, 'the grade-3 English lessons are written (FS1, FS2, RL1, RI1, W1, W2, L1, V1)');
+  for (const id of ['E3.FS1', 'E3.FS2', 'E3.RL1', 'E3.RI1', 'E3.W1', 'E3.W2', 'E3.L1', 'E3.V1']) assert.ok(written.includes(id), `${id} is written`);
+  // lessons written from Dec 12 2026 on (learning-science rule): 2–3 named review items from earlier grade-3 English lessons
+  // (spaced, interleaved retrieval) and a Go-deeper advanced part
+  for (const id of ['E3.L1', 'E3.V1']) {
+    const les = J(`../content/lessons/${id}.json`);
+    const rev = les.practice.filter((p) => /^Review \(E3\.[A-Z]+\d — [^)]+\): /.test(p.q.en));
+    assert.ok(rev.length >= 2 && rev.length <= 3, `${id}: 2–3 review items from earlier lessons`);
+    for (const p of rev) {
+      const src = p.q.en.match(/^Review \((E3\.[A-Z]+\d)/)[1];
+      assert.ok(teach.indexOf(src) >= 0 && teach.indexOf(src) < teach.indexOf(id), `${id}: review item from an earlier lesson (${src})`);
+      assert.match(p.q.fr, /^Révision \(/); assert.match(p.q.ht, /^Revizyon \(/); assert.match(p.q.es, /^Repaso \(/);
+    }
+    assert.ok(les.practice.length - rev.length >= 13, `${id}: 13+ new practice items`);
+    assert.ok(les.advanced?.practice?.length >= 8, `${id}: advanced part`);
+  }
   assert.deepEqual(teach.filter((s) => written.includes(s)), teach.slice(0, written.length), 'written in the teaching order, with no gap');
   for (const id of written) {
     const les = J(`../content/lessons/${id}.json`);
@@ -1874,7 +1888,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
