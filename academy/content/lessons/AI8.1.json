@@ -851,5 +851,350 @@
     "es": "Un modelo solo aprende lo que hay en sus datos. Los grupos que faltan en los datos son a los que peor sirve — eso es sesgo de datos."
    }
   }
- ]
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "MEASURING A MODEL PROPERLY (one step beyond this lesson). Accuracy alone can fool you. Scientists sort every answer of a yes/no model into four boxes, called a confusion matrix: true positives (it said 'spam' and it was spam), false positives (it said 'spam' but it was not — a false alarm), false negatives (it said 'not spam' but it was spam — a miss) and true negatives. Precision = true positives ÷ everything it flagged: when it says 'spam', how often is it right? Recall = true positives ÷ all the real spam: how much of the spam does it catch? Example: 200 emails, 25 of them spam. The filter flags 20 emails, and 16 of those really are spam. Precision = 16 ÷ 20 = 80%; recall = 16 ÷ 25 = 64%. It makes 4 false alarms and misses 9 spam emails, so it is right on 200 − 13 = 187 emails: accuracy 93.5%. But a lazy 'model' that answers 'not spam' every time is right on 175 of the 200 — 87.5% — and catches nothing. When what you are looking for is rare, look at precision and recall, not only accuracy.",
+    "RARE EVENTS AND FALSE ALARMS. Suppose a health-screening model checks 2,000 people, and 20 of them are really sick. It catches 18 of the 20 (recall 90%) and wrongly flags 5% of the 1,980 healthy people, which is 99 people. So it flags 18 + 99 = 117 people, and only 18 of them are sick — fewer than 1 in 6. A model that sounds very accurate can still give mostly false alarms when the condition is rare. This is why a person — here a doctor with a second test — must check before anyone acts, and why the cost of each kind of mistake matters: a missed illness and a false alarm are not equally bad, and a song-recommendation app and a medical tool need very different standards.",
+    "HOW TRAINING NUDGES A WEIGHT, AND WHY LONG ANSWERS GO WRONG. Picture a model with one weight w that predicts y = w × x. For the example x = 4, the right answer is y = 10. If w = 2, the model predicts 8: the error (prediction − truth) is −2. A common training rule, gradient descent, moves the weight a small step against the error: new w = w − (learning rate) × error × x. With a learning rate of 0.1: 2 − 0.1 × (−2) × 4 = 2.8. Repeated over millions of examples and billions of weights, this is how a model learns. Chatbots meet a second kind of maths when they write: the probability of a whole sequence is the product of the probabilities of its steps. If each step of a three-token phrase has probability 0.9, the whole phrase has 0.9 × 0.9 × 0.9 = 0.729. In the same way, if an answer contains 5 facts and each is right with probability 0.9 (independently), the chance that all five are right is 0.9⁵ ≈ 0.59. Long, confident answers can hide several errors: check every fact, not just the first one."
+   ],
+   "fr": [
+    "BIEN MESURER UN MODÈLE (un pas plus loin que cette leçon). L'exactitude seule peut tromper. Les scientifiques rangent chaque réponse d'un modèle oui/non dans quatre cases, appelées matrice de confusion : vrais positifs (il a dit « spam » et c'était du spam), faux positifs (il a dit « spam » mais ce n'en était pas — une fausse alerte), faux négatifs (il a dit « pas spam » mais c'en était — un oubli) et vrais négatifs. Précision = vrais positifs ÷ tout ce qu'il a signalé : quand il dit « spam », combien de fois a-t-il raison ? Rappel = vrais positifs ÷ tout le vrai spam : quelle part du spam attrape-t-il ? Exemple : 200 courriels, dont 25 spams. Le filtre en signale 20, et 16 d'entre eux sont vraiment des spams. Précision = 16 ÷ 20 = 80 % ; rappel = 16 ÷ 25 = 64 %. Il fait 4 fausses alertes et laisse passer 9 spams, donc il a raison sur 200 − 13 = 187 courriels : exactitude 93,5 %. Mais un « modèle » paresseux qui répond toujours « pas spam » a raison sur 175 des 200 — 87,5 % — et n'attrape rien. Quand ce que l'on cherche est rare, regarde la précision et le rappel, pas seulement l'exactitude.",
+    "ÉVÉNEMENTS RARES ET FAUSSES ALERTES. Imagine un modèle de dépistage qui examine 2 000 personnes, dont 20 sont vraiment malades. Il en détecte 18 sur 20 (rappel 90 %) et signale par erreur 5 % des 1 980 personnes en bonne santé, soit 99 personnes. Il signale donc 18 + 99 = 117 personnes, et seulement 18 sont malades — moins d'une sur 6. Un modèle qui semble très exact peut quand même donner surtout de fausses alertes quand la maladie est rare. C'est pourquoi une personne — ici un médecin avec un second test — doit vérifier avant d'agir, et pourquoi le coût de chaque erreur compte : une maladie manquée et une fausse alerte ne sont pas aussi graves l'une que l'autre, et une application qui recommande des chansons et un outil médical n'ont pas du tout les mêmes exigences.",
+    "COMMENT L'ENTRAÎNEMENT AJUSTE UN POIDS, ET POURQUOI LES LONGUES RÉPONSES SE TROMPENT. Imagine un modèle à un seul poids w qui prédit y = w × x. Pour l'exemple x = 4, la bonne réponse est y = 10. Si w = 2, le modèle prédit 8 : l'erreur (prédiction − vérité) vaut −2. Une règle d'entraînement courante, la descente de gradient, déplace le poids d'un petit pas contre l'erreur : nouveau w = w − (taux d'apprentissage) × erreur × x. Avec un taux d'apprentissage de 0,1 : 2 − 0,1 × (−2) × 4 = 2,8. Répété sur des millions d'exemples et des milliards de poids, c'est ainsi qu'un modèle apprend. Les chatbots rencontrent un second type de calcul quand ils écrivent : la probabilité d'une suite entière est le produit des probabilités de ses étapes. Si chaque étape d'une expression de trois tokens a une probabilité de 0,9, l'expression entière a 0,9 × 0,9 × 0,9 = 0,729. De même, si une réponse contient 5 faits et que chacun est juste avec une probabilité de 0,9 (indépendamment), la chance que les cinq soient justes est 0,9⁵ ≈ 0,59. Les réponses longues et sûres d'elles peuvent cacher plusieurs erreurs : vérifie chaque fait, pas seulement le premier."
+   ],
+   "ht": [
+    "MEZIRE YON MODÈL BYEN (yon etap pi lwen pase leson sa a). Egzaktitid sèlman ka twonpe w. Syantifik yo ranje chak repons yon modèl wi/non nan kat bwat, yo rele sa yon matris konfizyon: vrè pozitif (li di « spam » e se te spam), fo pozitif (li di « spam » men se pa t sa — yon fo alèt), fo negatif (li di « pa spam » men se te spam — yon ratman) ak vrè negatif. Presizyon = vrè pozitif ÷ tout sa li make: lè li di « spam », konbyen fwa li gen rezon? Rapèl = vrè pozitif ÷ tout vrè spam yo: ki pati nan spam yo li kenbe? Egzanp: 200 imèl, 25 ladan yo se spam. Filt la make 20 imèl, e 16 ladan yo se vrè spam. Presizyon = 16 ÷ 20 = 80%; rapèl = 16 ÷ 25 = 64%. Li fè 4 fo alèt e li rate 9 spam, kidonk li gen rezon sou 200 − 13 = 187 imèl: egzaktitid 93,5%. Men yon « modèl » parese ki toujou reponn « pa spam » gen rezon sou 175 nan 200 yo — 87,5% — e li pa kenbe anyen. Lè sa w ap chèche a ra, gade presizyon ak rapèl, pa sèlman egzaktitid.",
+    "EVÈNMAN KI RA AK FO ALÈT. Imajine yon modèl depistaj ki egzamine 2 000 moun, e 20 ladan yo malad vre. Li jwenn 18 nan 20 yo (rapèl 90%) e li make pa erè 5% nan 1 980 moun ki an sante yo, sa vle di 99 moun. Kidonk li make 18 + 99 = 117 moun, e se sèlman 18 ladan yo ki malad — mwens pase 1 sou 6. Yon modèl ki sanble trè egzak ka bay sitou fo alèt lè maladi a ra. Se pou sa yon moun — isit la yon doktè ak yon dezyèm tès — dwe verifye anvan nenpòt moun aji, e se pou sa pri chak kalite erè enpòtan: yon maladi yo rate ak yon fo alèt pa grav menm jan, e yon aplikasyon ki rekòmande chante ak yon zouti medikal pa bezwen menm nivo egzijans.",
+    "KIJAN ANTRENMAN AN AJISTE YON PWA, AK POUKISA REPONS KI LONG FÈ ERÈ. Imajine yon modèl ak yon sèl pwa w ki predi y = w × x. Pou egzanp x = 4 la, bon repons lan se y = 10. Si w = 2, modèl la predi 8: erè a (prediksyon − verite) se −2. Yon règ antrenman yo itilize souvan, desant gradyan, deplase pwa a yon ti pa kont erè a: nouvo w = w − (to aprantisaj) × erè × x. Ak yon to aprantisaj 0,1: 2 − 0,1 × (−2) × 4 = 2,8. Lè yo repete sa sou plizyè milyon egzanp ak plizyè milya pwa, se konsa yon modèl aprann. Chatbot yo rankontre yon dezyèm kalite matematik lè y ap ekri: pwobabilite yon sekans antye se pwodui pwobabilite chak etap li. Si chak etap nan yon ekspresyon twa token gen pwobabilite 0,9, tout ekspresyon an gen 0,9 × 0,9 × 0,9 = 0,729. Menm jan an, si yon repons gen 5 fè e chak fè gen pwobabilite 0,9 pou l kòrèk (endepandamman), chans pou tout senk yo kòrèk se 0,9⁵ ≈ 0,59. Repons ki long e ki sanble sèten ka kache plizyè erè: verifye chak fè, pa sèlman premye a."
+   ],
+   "es": [
+    "MEDIR BIEN UN MODELO (un paso más allá de esta lección). La exactitud sola puede engañar. Los científicos clasifican cada respuesta de un modelo de sí/no en cuatro casillas, llamadas matriz de confusión: verdaderos positivos (dijo «spam» y era spam), falsos positivos (dijo «spam» pero no lo era: una falsa alarma), falsos negativos (dijo «no spam» pero era spam: un fallo) y verdaderos negativos. Precisión = verdaderos positivos ÷ todo lo que marcó: cuando dice «spam», ¿cuántas veces acierta? Exhaustividad (recall) = verdaderos positivos ÷ todo el spam real: ¿qué parte del spam atrapa? Ejemplo: 200 correos, 25 de ellos spam. El filtro marca 20 correos, y 16 de ellos son spam de verdad. Precisión = 16 ÷ 20 = 80 %; exhaustividad = 16 ÷ 25 = 64 %. Da 4 falsas alarmas y deja pasar 9 correos spam, así que acierta en 200 − 13 = 187 correos: exactitud 93.5 %. Pero un «modelo» perezoso que responde siempre «no spam» acierta en 175 de los 200 —un 87.5 %— y no atrapa nada. Cuando lo que buscas es raro, mira la precisión y la exhaustividad, no solo la exactitud.",
+    "SUCESOS RAROS Y FALSAS ALARMAS. Imagina un modelo de detección que examina a 2000 personas, y 20 de ellas están enfermas de verdad. Detecta a 18 de las 20 (exhaustividad del 90 %) y marca por error al 5 % de las 1980 personas sanas, es decir, a 99 personas. Así que marca a 18 + 99 = 117 personas, y solo 18 están enfermas: menos de 1 de cada 6. Un modelo que parece muy exacto puede dar sobre todo falsas alarmas cuando la enfermedad es rara. Por eso una persona —aquí un médico con una segunda prueba— debe comprobar antes de actuar, y por eso importa el costo de cada tipo de error: una enfermedad no detectada y una falsa alarma no son igual de graves, y una aplicación que recomienda canciones y una herramienta médica necesitan exigencias muy distintas.",
+    "CÓMO EL ENTRENAMIENTO AJUSTA UN PESO, Y POR QUÉ LAS RESPUESTAS LARGAS FALLAN. Imagina un modelo con un solo peso w que predice y = w × x. Para el ejemplo x = 4, la respuesta correcta es y = 10. Si w = 2, el modelo predice 8: el error (predicción − verdad) es −2. Una regla de entrenamiento común, el descenso de gradiente, mueve el peso un pequeño paso en contra del error: nuevo w = w − (tasa de aprendizaje) × error × x. Con una tasa de aprendizaje de 0.1: 2 − 0.1 × (−2) × 4 = 2.8. Repetido sobre millones de ejemplos y miles de millones de pesos, así aprende un modelo. Los chatbots se encuentran con un segundo tipo de matemáticas cuando escriben: la probabilidad de una secuencia entera es el producto de las probabilidades de sus pasos. Si cada paso de una frase de tres tokens tiene probabilidad 0.9, la frase entera tiene 0.9 × 0.9 × 0.9 = 0.729. Del mismo modo, si una respuesta contiene 5 datos y cada uno es correcto con probabilidad 0.9 (de forma independiente), la probabilidad de que los cinco sean correctos es 0.9⁵ ≈ 0.59. Las respuestas largas y seguras pueden esconder varios errores: comprueba cada dato, no solo el primero."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "A spam filter is tested on 400 emails; 40 of them are really spam. It flags 32 emails as spam, and 28 of those really are spam. What is its precision, in percent? Type the number.",
+     "fr": "Un filtre anti-spam est testé sur 400 courriels ; 40 sont vraiment des spams. Il en signale 32 comme spam, et 28 d'entre eux sont vraiment des spams. Quelle est sa précision, en pourcentage ? Tape le nombre.",
+     "ht": "Yo teste yon filt spam sou 400 imèl; 40 ladan yo se vrè spam. Li make 32 imèl kòm spam, e 28 ladan yo se vrè spam. Ki presizyon li, an pousantaj? Tape nonb lan.",
+     "es": "Un filtro de spam se prueba con 400 correos; 40 de ellos son spam de verdad. Marca 32 correos como spam, y 28 de ellos son spam de verdad. ¿Cuál es su precisión, en porcentaje? Escribe el número."
+    },
+    "a": "87.5",
+    "calc": "28/32*100",
+    "why": {
+     "en": "Precision = true positives ÷ everything flagged = 28 ÷ 32 = 0.875 = 87.5%. When it says 'spam', it is right 7 times out of 8.",
+     "fr": "Précision = vrais positifs ÷ tout ce qui est signalé = 28 ÷ 32 = 0,875 = 87,5 %. Quand il dit « spam », il a raison 7 fois sur 8.",
+     "ht": "Presizyon = vrè pozitif ÷ tout sa li make = 28 ÷ 32 = 0,875 = 87,5%. Lè li di « spam », li gen rezon 7 fwa sou 8.",
+     "es": "Precisión = verdaderos positivos ÷ todo lo marcado = 28 ÷ 32 = 0.875 = 87.5 %. Cuando dice «spam», acierta 7 de cada 8 veces."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A spam filter is tested on 400 emails; 40 of them are really spam. It flags 32 emails as spam, and 28 of those really are spam. What is its recall, in percent? Type the number.",
+     "fr": "Un filtre anti-spam est testé sur 400 courriels ; 40 sont vraiment des spams. Il en signale 32 comme spam, et 28 d'entre eux sont vraiment des spams. Quel est son rappel, en pourcentage ? Tape le nombre.",
+     "ht": "Yo teste yon filt spam sou 400 imèl; 40 ladan yo se vrè spam. Li make 32 imèl kòm spam, e 28 ladan yo se vrè spam. Ki rapèl li, an pousantaj? Tape nonb lan.",
+     "es": "Un filtro de spam se prueba con 400 correos; 40 de ellos son spam de verdad. Marca 32 correos como spam, y 28 de ellos son spam de verdad. ¿Cuál es su exhaustividad (recall), en porcentaje? Escribe el número."
+    },
+    "a": "70",
+    "calc": "28/40*100",
+    "why": {
+     "en": "Recall = true positives ÷ all the real spam = 28 ÷ 40 = 0.7 = 70%. It misses 12 of the 40 spam emails. Divide by the REAL spam (40), not by what it flagged (32).",
+     "fr": "Rappel = vrais positifs ÷ tout le vrai spam = 28 ÷ 40 = 0,7 = 70 %. Il laisse passer 12 des 40 spams. On divise par le VRAI spam (40), pas par ce qui est signalé (32).",
+     "ht": "Rapèl = vrè pozitif ÷ tout vrè spam yo = 28 ÷ 40 = 0,7 = 70%. Li rate 12 nan 40 spam yo. Divize pa VRÈ spam yo (40), pa pa sa li make (32).",
+     "es": "Exhaustividad = verdaderos positivos ÷ todo el spam real = 28 ÷ 40 = 0.7 = 70 %. Deja pasar 12 de los 40 correos spam. Divide entre el spam REAL (40), no entre lo marcado (32)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A spam filter is tested on 400 emails; 40 of them are really spam. It flags 32 emails as spam, and 28 of those really are spam. What is its accuracy (right answers ÷ all 400), in percent? Type the number.",
+     "fr": "Un filtre anti-spam est testé sur 400 courriels ; 40 sont vraiment des spams. Il en signale 32 comme spam, et 28 d'entre eux sont vraiment des spams. Quelle est son exactitude (bonnes réponses ÷ les 400), en pourcentage ? Tape le nombre.",
+     "ht": "Yo teste yon filt spam sou 400 imèl; 40 ladan yo se vrè spam. Li make 32 imèl kòm spam, e 28 ladan yo se vrè spam. Ki egzaktitid li (bon repons ÷ tout 400 yo), an pousantaj? Tape nonb lan.",
+     "es": "Un filtro de spam se prueba con 400 correos; 40 de ellos son spam de verdad. Marca 32 correos como spam, y 28 de ellos son spam de verdad. ¿Cuál es su exactitud (aciertos ÷ los 400), en porcentaje? Escribe el número."
+    },
+    "a": "96",
+    "calc": "(400-(32-28)-(40-28))/400*100",
+    "why": {
+     "en": "False alarms = 32 − 28 = 4; misses = 40 − 28 = 12; wrong = 16, right = 384. Accuracy = 384 ÷ 400 = 96%. It sounds excellent, yet it misses almost a third of the spam.",
+     "fr": "Fausses alertes = 32 − 28 = 4 ; oublis = 40 − 28 = 12 ; erreurs = 16, bonnes réponses = 384. Exactitude = 384 ÷ 400 = 96 %. Cela semble excellent, et pourtant il laisse passer presque un tiers du spam.",
+     "ht": "Fo alèt = 32 − 28 = 4; ratman = 40 − 28 = 12; erè = 16, bon repons = 384. Egzaktitid = 384 ÷ 400 = 96%. Sa sanble ekselan, men li rate prèske yon tyè nan spam yo.",
+     "es": "Falsas alarmas = 32 − 28 = 4; fallos = 40 − 28 = 12; errores = 16, aciertos = 384. Exactitud = 384 ÷ 400 = 96 %. Suena excelente, y sin embargo deja pasar casi un tercio del spam."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same 400 emails, 40 of them spam. A lazy 'model' answers 'not spam' for every email. What is its accuracy, in percent?",
+     "fr": "Mêmes 400 courriels, dont 40 spams. Un « modèle » paresseux répond « pas spam » pour chaque courriel. Quelle est son exactitude, en pourcentage ?",
+     "ht": "Menm 400 imèl yo, 40 ladan yo se spam. Yon « modèl » parese reponn « pa spam » pou chak imèl. Ki egzaktitid li, an pousantaj?",
+     "es": "Los mismos 400 correos, 40 de ellos spam. Un «modelo» perezoso responde «no spam» a todos. ¿Cuál es su exactitud, en porcentaje?"
+    },
+    "a": "90",
+    "calc": "(400-40)/400*100",
+    "why": {
+     "en": "It is right on the 360 normal emails: 360 ÷ 400 = 90%, while its recall is 0% — it catches no spam at all. A high accuracy can hide a useless model when the thing you look for is rare.",
+     "fr": "Il a raison sur les 360 courriels normaux : 360 ÷ 400 = 90 %, alors que son rappel est 0 % — il n'attrape aucun spam. Une exactitude élevée peut cacher un modèle inutile quand ce qu'on cherche est rare.",
+     "ht": "Li gen rezon sou 360 imèl nòmal yo: 360 ÷ 400 = 90%, men rapèl li se 0% — li pa kenbe okenn spam. Yon egzaktitid ki wo ka kache yon modèl ki pa sèvi anyen lè sa w ap chèche a ra.",
+     "es": "Acierta en los 360 correos normales: 360 ÷ 400 = 90 %, mientras que su exhaustividad es 0 %: no atrapa ningún spam. Una exactitud alta puede esconder un modelo inútil cuando lo que buscas es raro."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A screening model checks 5,000 people; 50 of them really have an illness. It catches 45 of the 50 and wrongly flags 2% of the 4,950 healthy people. How many people does it flag in total?",
+     "fr": "Un modèle de dépistage examine 5 000 personnes ; 50 ont vraiment une maladie. Il en détecte 45 sur 50 et signale par erreur 2 % des 4 950 personnes en bonne santé. Combien de personnes signale-t-il en tout ?",
+     "ht": "Yon modèl depistaj egzamine 5 000 moun; 50 ladan yo gen yon maladi vre. Li jwenn 45 nan 50 yo e li make pa erè 2% nan 4 950 moun ki an sante yo. Konbyen moun li make an tout?",
+     "es": "Un modelo de detección examina a 5000 personas; 50 de ellas tienen de verdad una enfermedad. Detecta a 45 de las 50 y marca por error al 2 % de las 4950 personas sanas. ¿A cuántas personas marca en total?"
+    },
+    "a": "144",
+    "calc": "45+0.02*4950",
+    "why": {
+     "en": "False alarms = 2% of 4,950 = 0.02 × 4,950 = 99. Flagged = 45 true positives + 99 false positives = 144.",
+     "fr": "Fausses alertes = 2 % de 4 950 = 0,02 × 4 950 = 99. Signalés = 45 vrais positifs + 99 faux positifs = 144.",
+     "ht": "Fo alèt = 2% nan 4 950 = 0,02 × 4 950 = 99. Moun ki make = 45 vrè pozitif + 99 fo pozitif = 144.",
+     "es": "Falsas alarmas = 2 % de 4950 = 0.02 × 4950 = 99. Marcadas = 45 verdaderos positivos + 99 falsos positivos = 144."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same screening (45 really ill people and 99 false alarms among the 144 flagged). What percent of the flagged people are really ill? Type the number.",
+     "fr": "Même dépistage (45 vrais malades et 99 fausses alertes parmi les 144 signalés). Quel pourcentage des personnes signalées sont vraiment malades ? Tape le nombre.",
+     "ht": "Menm depistaj la (45 vrè malad ak 99 fo alèt pami 144 moun ki make yo). Ki pousantaj moun ki make yo ki malad vre? Tape nonb lan.",
+     "es": "La misma detección (45 enfermos de verdad y 99 falsas alarmas entre las 144 personas marcadas). ¿Qué porcentaje de las personas marcadas están enfermas de verdad? Escribe el número."
+    },
+    "a": "31.25",
+    "calc": "45/144*100",
+    "why": {
+     "en": "Precision = 45 ÷ 144 = 0.3125 = 31.25%: about 2 of every 3 people flagged are healthy. Because the illness is rare (1%), even a small false-alarm rate produces many false alarms, so a second test by a doctor is essential.",
+     "fr": "Précision = 45 ÷ 144 = 0,3125 = 31,25 % : environ 2 personnes signalées sur 3 sont en bonne santé. Comme la maladie est rare (1 %), même un petit taux de fausses alertes en produit beaucoup ; un second test par un médecin est donc indispensable.",
+     "ht": "Presizyon = 45 ÷ 144 = 0,3125 = 31,25%: apeprè 2 sou chak 3 moun ki make an sante. Paske maladi a ra (1%), menm yon ti to fo alèt bay anpil fo alèt, kidonk yon dezyèm tès pa yon doktè nesesè.",
+     "es": "Precisión = 45 ÷ 144 = 0.3125 = 31.25 %: unas 2 de cada 3 personas marcadas están sanas. Como la enfermedad es rara (1 %), incluso una tasa pequeña de falsas alarmas produce muchas, así que una segunda prueba hecha por un médico es imprescindible."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A one-weight model predicts y = w × x. For the example x = 5 the right answer is y = 20, and now w = 3. Use the rule new w = w − 0.02 × (prediction − truth) × x. What is the new w?",
+     "fr": "Un modèle à un poids prédit y = w × x. Pour l'exemple x = 5, la bonne réponse est y = 20, et maintenant w = 3. Utilise la règle nouveau w = w − 0,02 × (prédiction − vérité) × x. Quel est le nouveau w ?",
+     "ht": "Yon modèl ak yon sèl pwa predi y = w × x. Pou egzanp x = 5 la, bon repons lan se y = 20, e kounye a w = 3. Sèvi ak règ nouvo w = w − 0,02 × (prediksyon − verite) × x. Ki nouvo w a?",
+     "es": "Un modelo de un solo peso predice y = w × x. Para el ejemplo x = 5 la respuesta correcta es y = 20, y ahora w = 3. Usa la regla nuevo w = w − 0.02 × (predicción − verdad) × x. ¿Cuál es el nuevo w?"
+    },
+    "a": "3.5",
+    "calc": "3-0.02*(3*5-20)*5",
+    "why": {
+     "en": "Prediction = 3 × 5 = 15; error = 15 − 20 = −5. New w = 3 − 0.02 × (−5) × 5 = 3 + 0.5 = 3.5. The prediction was too small, so the weight went up.",
+     "fr": "Prédiction = 3 × 5 = 15 ; erreur = 15 − 20 = −5. Nouveau w = 3 − 0,02 × (−5) × 5 = 3 + 0,5 = 3,5. La prédiction était trop petite, donc le poids a augmenté.",
+     "ht": "Prediksyon = 3 × 5 = 15; erè = 15 − 20 = −5. Nouvo w = 3 − 0,02 × (−5) × 5 = 3 + 0,5 = 3,5. Prediksyon an te twò piti, kidonk pwa a monte.",
+     "es": "Predicción = 3 × 5 = 15; error = 15 − 20 = −5. Nuevo w = 3 − 0.02 × (−5) × 5 = 3 + 0.5 = 3.5. La predicción era demasiado pequeña, así que el peso subió."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Continue: now w = 3.5, with the same example (x = 5, right answer 20) and the same rule (learning rate 0.02). What is the next w?",
+     "fr": "Continue : maintenant w = 3,5, avec le même exemple (x = 5, bonne réponse 20) et la même règle (taux d'apprentissage 0,02). Quel est le w suivant ?",
+     "ht": "Kontinye: kounye a w = 3,5, ak menm egzanp lan (x = 5, bon repons 20) e menm règ la (to aprantisaj 0,02). Ki pwochen w a?",
+     "es": "Continúa: ahora w = 3.5, con el mismo ejemplo (x = 5, respuesta correcta 20) y la misma regla (tasa de aprendizaje 0.02). ¿Cuál es el siguiente w?"
+    },
+    "a": "3.75",
+    "calc": "3.5-0.02*(3.5*5-20)*5",
+    "why": {
+     "en": "Prediction = 17.5; error = −2.5; new w = 3.5 − 0.02 × (−2.5) × 5 = 3.75. Each step halves the gap to the best weight (4): 3 → 3.5 → 3.75 → … This is training in miniature.",
+     "fr": "Prédiction = 17,5 ; erreur = −2,5 ; nouveau w = 3,5 − 0,02 × (−2,5) × 5 = 3,75. Chaque pas divise par deux l'écart avec le meilleur poids (4) : 3 → 3,5 → 3,75 → … C'est l'entraînement en miniature.",
+     "ht": "Prediksyon = 17,5; erè = −2,5; nouvo w = 3,5 − 0,02 × (−2,5) × 5 = 3,75. Chak etap koupe distans ak pi bon pwa a (4) an de: 3 → 3,5 → 3,75 → … Se antrenman an an miniati.",
+     "es": "Predicción = 17.5; error = −2.5; nuevo w = 3.5 − 0.02 × (−2.5) × 5 = 3.75. Cada paso reduce a la mitad la distancia al mejor peso (4): 3 → 3.5 → 3.75 → … Es el entrenamiento en miniatura."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A model predicted 12, 15, 9 and 20 for four houses' electricity bills (in dollars). The real bills were 10, 16, 12 and 20. What is its mean absolute error (the average size of the errors), in dollars?",
+     "fr": "Un modèle a prédit 12, 15, 9 et 20 pour les factures d'électricité de quatre maisons (en dollars). Les vraies factures étaient 10, 16, 12 et 20. Quelle est son erreur absolue moyenne (la taille moyenne des erreurs), en dollars ?",
+     "ht": "Yon modèl te predi 12, 15, 9 ak 20 pou fakti kouran kat kay (an dola). Vrè fakti yo te 10, 16, 12 ak 20. Ki erè absoli mwayèn li (gwosè mwayèn erè yo), an dola?",
+     "es": "Un modelo predijo 12, 15, 9 y 20 para las facturas de electricidad de cuatro casas (en dólares). Las facturas reales fueron 10, 16, 12 y 20. ¿Cuál es su error absoluto medio (el tamaño medio de los errores), en dólares?"
+    },
+    "a": "1.5",
+    "calc": "(2+1+3+0)/4",
+    "why": {
+     "en": "Error sizes (ignore the signs): |12 − 10| = 2, |15 − 16| = 1, |9 − 12| = 3, |20 − 20| = 0. Mean = (2 + 1 + 3 + 0) ÷ 4 = 1.5 dollars. Without ignoring the signs, +2 and −1 −3 would partly cancel and hide the errors.",
+     "fr": "Tailles des erreurs (sans les signes) : |12 − 10| = 2, |15 − 16| = 1, |9 − 12| = 3, |20 − 20| = 0. Moyenne = (2 + 1 + 3 + 0) ÷ 4 = 1,5 dollar. Si l'on gardait les signes, +2, −1 et −3 s'annuleraient en partie et cacheraient les erreurs.",
+     "ht": "Gwosè erè yo (san siy yo): |12 − 10| = 2, |15 − 16| = 1, |9 − 12| = 3, |20 − 20| = 0. Mwayèn = (2 + 1 + 3 + 0) ÷ 4 = 1,5 dola. Si nou te kenbe siy yo, +2, −1 ak −3 ta anile youn lòt an pati e kache erè yo.",
+     "es": "Tamaño de los errores (sin signos): |12 − 10| = 2, |15 − 16| = 1, |9 − 12| = 3, |20 − 20| = 0. Media = (2 + 1 + 3 + 0) ÷ 4 = 1.5 dólares. Si se dejaran los signos, +2, −1 y −3 se anularían en parte y esconderían los errores."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A chatbot writes a three-token phrase. The probabilities it gave to the tokens it chose were 0.5, then 0.8, then 0.6. What is the probability of the whole phrase? Type a decimal.",
+     "fr": "Un chatbot écrit une expression de trois tokens. Les probabilités qu'il a données aux tokens choisis étaient 0,5, puis 0,8, puis 0,6. Quelle est la probabilité de l'expression entière ? Tape un nombre décimal.",
+     "ht": "Yon chatbot ekri yon ekspresyon twa token. Pwobabilite li te bay token li chwazi yo se te 0,5, apre 0,8, apre 0,6. Ki pwobabilite tout ekspresyon an? Tape yon nonb desimal.",
+     "es": "Un chatbot escribe una frase de tres tokens. Las probabilidades que dio a los tokens que eligió fueron 0.5, luego 0.8 y luego 0.6. ¿Cuál es la probabilidad de la frase entera? Escribe un decimal."
+    },
+    "a": "0.24",
+    "calc": "0.5*0.8*0.6",
+    "why": {
+     "en": "Multiply the steps: 0.5 × 0.8 × 0.6 = 0.24. Every extra step multiplies by a number below 1, so long sequences have small probabilities — and the model is choosing among many possible sequences.",
+     "fr": "On multiplie les étapes : 0,5 × 0,8 × 0,6 = 0,24. Chaque étape de plus multiplie par un nombre inférieur à 1, donc les longues suites ont de petites probabilités — et le modèle choisit parmi beaucoup de suites possibles.",
+     "ht": "Miltipliye etap yo: 0,5 × 0,8 × 0,6 = 0,24. Chak etap anplis miltipliye pa yon nonb ki pi piti pase 1, kidonk sekans ki long gen ti pwobabilite — e modèl la ap chwazi pami anpil sekans posib.",
+     "es": "Multiplica los pasos: 0.5 × 0.8 × 0.6 = 0.24. Cada paso más multiplica por un número menor que 1, así que las secuencias largas tienen probabilidades pequeñas, y el modelo elige entre muchas secuencias posibles."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An answer contains 4 separate facts, and each one is right with probability 0.9 (independently). What is the probability that ALL 4 are right? Type the exact decimal.",
+     "fr": "Une réponse contient 4 faits distincts, et chacun est juste avec une probabilité de 0,9 (indépendamment). Quelle est la probabilité que les 4 soient TOUS justes ? Tape le nombre décimal exact.",
+     "ht": "Yon repons gen 4 fè separe, e chak fè gen pwobabilite 0,9 pou l kòrèk (endepandamman). Ki pwobabilite pou TOUT 4 yo kòrèk? Tape nonb desimal egzak la.",
+     "es": "Una respuesta contiene 4 datos distintos, y cada uno es correcto con probabilidad 0.9 (de forma independiente). ¿Cuál es la probabilidad de que los 4 sean TODOS correctos? Escribe el decimal exacto."
+    },
+    "a": "0.6561",
+    "calc": "0.9^4",
+    "why": {
+     "en": "0.9 × 0.9 × 0.9 × 0.9 = 0.9⁴ = 0.6561 — only about 2 chances in 3 that the whole answer is right, even though each fact is '90% right'. So check every fact.",
+     "fr": "0,9 × 0,9 × 0,9 × 0,9 = 0,9⁴ = 0,6561 — seulement environ 2 chances sur 3 que toute la réponse soit juste, même si chaque fait est « juste à 90 % ». Vérifie donc chaque fait.",
+     "ht": "0,9 × 0,9 × 0,9 × 0,9 = 0,9⁴ = 0,6561 — sèlman apeprè 2 chans sou 3 pou tout repons lan kòrèk, menm si chak fè « kòrèk a 90% ». Kidonk verifye chak fè.",
+     "es": "0.9 × 0.9 × 0.9 × 0.9 = 0.9⁴ = 0.6561: solo unas 2 posibilidades de cada 3 de que toda la respuesta sea correcta, aunque cada dato sea «correcto al 90 %». Así que comprueba cada dato."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "You raise a chatbot's 'temperature' setting. What is most likely to happen?",
+     "fr": "Tu augmentes le réglage « température » d'un chatbot. Que va-t-il se passer le plus probablement ?",
+     "ht": "Ou monte paramèt « tanperati » yon chatbot. Kisa ki gen plis chans rive?",
+     "es": "Subes el ajuste de «temperatura» de un chatbot. ¿Qué es lo más probable que ocurra?"
+    },
+    "o": {
+     "en": [
+      "Its answers become more varied, and it picks less likely words more often",
+      "It always gives exactly the same answer",
+      "Its facts become more accurate",
+      "It starts looking things up on the internet"
+     ],
+     "fr": [
+      "Ses réponses deviennent plus variées, et il choisit plus souvent des mots moins probables",
+      "Il donne toujours exactement la même réponse",
+      "Ses faits deviennent plus exacts",
+      "Il se met à chercher sur Internet"
+     ],
+     "ht": [
+      "Repons li yo vin pi varye, e li chwazi mo ki gen mwens chans pi souvan",
+      "Li toujou bay egzakteman menm repons lan",
+      "Fè li bay yo vin pi egzak",
+      "Li kòmanse chèche sou entènèt"
+     ],
+     "es": [
+      "Sus respuestas se vuelven más variadas y elige más a menudo palabras menos probables",
+      "Siempre da exactamente la misma respuesta",
+      "Sus datos se vuelven más exactos",
+      "Empieza a buscar en internet"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Temperature controls randomness in sampling: higher = more variety (and more risk of odd choices), lower = more predictable. It does not make facts more accurate or connect the model to a search tool.",
+     "fr": "La température règle le hasard du tirage : plus haute = plus de variété (et plus de risque de choix bizarres), plus basse = plus prévisible. Elle ne rend pas les faits plus exacts et ne connecte pas le modèle à un outil de recherche.",
+     "ht": "Tanperati kontwole aza nan tiraj la: pi wo = plis varyete (ak plis risk pou chwa ki dwòl), pi ba = pi previzib. Li pa fè fè yo pi egzak e li pa konekte modèl la ak yon zouti rechèch.",
+     "es": "La temperatura controla el azar al elegir: más alta = más variedad (y más riesgo de elecciones raras), más baja = más previsible. No hace los datos más exactos ni conecta el modelo a un buscador."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Model A scores 100% on its training photos and 71% on new test photos. Model B scores 91% on training and 89% on test. Which should a farm use on new photos, and why?",
+     "fr": "Le modèle A obtient 100 % sur ses photos d'entraînement et 71 % sur de nouvelles photos de test. Le modèle B obtient 91 % à l'entraînement et 89 % au test. Lequel une ferme devrait-elle utiliser sur de nouvelles photos, et pourquoi ?",
+     "ht": "Modèl A fè 100% sou foto antrenman li yo e 71% sou nouvo foto tès yo. Modèl B fè 91% nan antrenman e 89% nan tès. Kilès yon fèm ta dwe sèvi ak li sou nouvo foto, e poukisa?",
+     "es": "El modelo A saca 100 % en sus fotos de entrenamiento y 71 % en fotos nuevas de prueba. El modelo B saca 91 % en entrenamiento y 89 % en prueba. ¿Cuál debería usar una granja con fotos nuevas, y por qué?"
+    },
+    "o": {
+     "en": [
+      "Model B: the test score shows how it does on new photos, and A has overfitted",
+      "Model A: 100% is the highest score",
+      "Either one: they have the same average",
+      "Neither: no model can ever be trusted"
+     ],
+     "fr": [
+      "Le modèle B : le score de test montre ce qu'il fait sur de nouvelles photos, et A a fait du surapprentissage",
+      "Le modèle A : 100 % est le meilleur score",
+      "N'importe lequel : ils ont la même moyenne",
+      "Aucun : on ne peut jamais faire confiance à un modèle"
+     ],
+     "ht": [
+      "Modèl B: nòt tès la montre kijan li fè sou nouvo foto, e A te fè twòp aprantisaj pa kè",
+      "Modèl A: 100% se pi gwo nòt la",
+      "Nenpòt nan yo: yo gen menm mwayèn",
+      "Okenn: yo pa janm ka fè yon modèl konfyans"
+     ],
+     "es": [
+      "El modelo B: la nota de prueba muestra cómo funciona con fotos nuevas, y A se ha sobreajustado",
+      "El modelo A: 100 % es la nota más alta",
+      "Cualquiera: tienen la misma media",
+      "Ninguno: nunca se puede confiar en un modelo"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "A big gap between training (100%) and test (71%) is the sign of overfitting — memorising instead of learning. The test set stands for the new photos the farm will really use, so B (89%) is better. (Their averages are 85.5% and 90%, so they are not the same either.)",
+     "fr": "Un grand écart entre l'entraînement (100 %) et le test (71 %) est le signe du surapprentissage — mémoriser au lieu d'apprendre. Le test représente les nouvelles photos que la ferme utilisera vraiment, donc B (89 %) est meilleur. (Leurs moyennes sont 85,5 % et 90 % : elles ne sont pas égales non plus.)",
+     "ht": "Yon gwo diferans ant antrenman (100%) ak tès (71%) se siy twòp aprantisaj pa kè — memorize olye aprann. Seri tès la reprezante nouvo foto fèm nan pral sèvi vre, kidonk B (89%) pi bon. (Mwayèn yo se 85,5% ak 90%, kidonk yo pa menm non plis.)",
+     "es": "Una gran diferencia entre entrenamiento (100 %) y prueba (71 %) es la señal del sobreajuste: memorizar en vez de aprender. La prueba representa las fotos nuevas que la granja usará de verdad, así que B (89 %) es mejor. (Sus medias son 85.5 % y 90 %, así que tampoco son iguales.)"
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A tool screens for a serious illness that can be treated if found early. Every person it flags gets a second, careful test by a doctor. Which number should its builders work hardest to raise?",
+     "fr": "Un outil dépiste une maladie grave qui se soigne si on la découvre tôt. Chaque personne signalée passe un second test soigneux chez un médecin. Quel chiffre ses créateurs devraient-ils surtout chercher à augmenter ?",
+     "ht": "Yon zouti fè depistaj pou yon maladi grav yo ka trete si yo jwenn li bonè. Chak moun li make pase yon dezyèm tès serye kay yon doktè. Ki nonb moun ki fè l yo ta dwe travay plis pou fè monte?",
+     "es": "Una herramienta detecta una enfermedad grave que se puede tratar si se descubre pronto. Cada persona marcada pasa una segunda prueba cuidadosa con un médico. ¿Qué número deberían esforzarse más por subir sus creadores?"
+    },
+    "o": {
+     "en": [
+      "Recall — so that as few ill people as possible are missed",
+      "Precision — even if many ill people are missed",
+      "Neither — accuracy is the only number that matters",
+      "The number of people it flags, as high as possible"
+     ],
+     "fr": [
+      "Le rappel — pour que le moins possible de malades soient manqués",
+      "La précision — même si beaucoup de malades sont manqués",
+      "Aucun — l'exactitude est le seul chiffre qui compte",
+      "Le nombre de personnes signalées, le plus haut possible"
+     ],
+     "ht": [
+      "Rapèl la — pou yo rate mwens moun malad posib",
+      "Presizyon an — menm si yo rate anpil moun malad",
+      "Okenn — egzaktitid se sèl nonb ki konte",
+      "Kantite moun li make a, pi wo posib"
+     ],
+     "es": [
+      "La exhaustividad (recall), para que se escapen los menos enfermos posible",
+      "La precisión, aunque se escapen muchos enfermos",
+      "Ninguno: la exactitud es el único número que importa",
+      "El número de personas marcadas, lo más alto posible"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "A missed illness (false negative) can cost a life, while a false alarm is caught by the doctor's second test. So recall comes first here — but flagging everyone would be useless, so precision still matters. Which mistake is worse decides the design.",
+     "fr": "Une maladie manquée (faux négatif) peut coûter une vie, tandis qu'une fausse alerte est corrigée par le second test du médecin. Ici, le rappel passe donc en premier — mais signaler tout le monde ne servirait à rien, donc la précision compte aussi. C'est l'erreur la plus grave qui décide de la conception.",
+     "ht": "Yon maladi yo rate (fo negatif) ka koute yon lavi, alòske dezyèm tès doktè a korije yon fo alèt. Kidonk isit la rapèl vin an premye — men make tout moun pa ta sèvi anyen, kidonk presizyon toujou enpòtan. Se erè ki pi grav la ki deside kijan pou fè zouti a.",
+     "es": "Una enfermedad no detectada (falso negativo) puede costar una vida, mientras que una falsa alarma se corrige con la segunda prueba del médico. Por eso aquí la exhaustividad va primero; pero marcar a todo el mundo no serviría de nada, así que la precisión también importa. El error más grave decide el diseño."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed, using the built-in sheet: 🧰 How to show your work on a phone → Tables and formulas with the sheet → 🛠 Open the sheet). Evaluate an imaginary 'ripe mango' detector. A farm cooperative tested it on 500 mangoes: 120 were really ripe; the detector said 'ripe' for 110 mangoes, and 96 of those were really ripe. (1) Build the confusion matrix in the sheet: type Said ripe in B1 and Said not ripe in C1, Really ripe in A2 and Really not ripe in A3, then fill B2, C2, B3 and C3. Work out the missing boxes with formulas (for example =120-96 in C2), and check with =SUM(B2:C3) that the four boxes add up to 500. (2) Type the labels Accuracy, Precision and Recall in A5, A6 and A7, and next to each, in B5, B6 and B7, a formula that gives it in percent. (3) Lazy model: type Lazy in A8 and, in B8, the accuracy of a 'detector' that always says 'not ripe'; explain in one sentence why accuracy alone is misleading here. (4) Decide which mistake costs the cooperative more — a ripe mango left on the tree (it may rot) or an unripe one picked (it cannot be sold) — and write 3–4 sentences on whether you would tune the detector for higher precision or higher recall, and what a person should still check. (5) Training by hand: for the model y = w × x with the example x = 2 and right answer y = 6, start at w = 1. Type 1 in C5; in C6 type =C5-0.1*(C5*2-6)*2, and type the same formula in C7 to C10, each using the cell just above it. Say what number w is moving towards and why. Use only these made-up numbers; no outside websites.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé, avec la feuille de calcul intégrée : 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec la feuille → 🛠 Ouvrir la feuille). Évalue un détecteur imaginaire de « mangues mûres ». Une coopérative agricole l'a testé sur 500 mangues : 120 étaient vraiment mûres ; le détecteur a dit « mûre » pour 110 mangues, et 96 d'entre elles étaient vraiment mûres. (1) Construis la matrice de confusion dans la feuille : tape Dit mûre en B1 et Dit pas mûre en C1, Vraiment mûre en A2 et Vraiment pas mûre en A3, puis remplis B2, C2, B3 et C3. Calcule les cases manquantes avec des formules (par exemple =120-96 en C2) et vérifie avec =SUM(B2:C3) que les quatre cases font 500. (2) Tape les étiquettes Exactitude, Précision et Rappel en A5, A6 et A7 et, à côté de chacune, en B5, B6 et B7, une formule qui la donne en pourcentage. (3) Modèle paresseux : tape Paresseux en A8 et, en B8, l'exactitude d'un « détecteur » qui dit toujours « pas mûre » ; explique en une phrase pourquoi l'exactitude seule est trompeuse ici. (4) Décide quelle erreur coûte le plus à la coopérative — une mangue mûre laissée sur l'arbre (elle peut pourrir) ou une mangue pas mûre cueillie (elle ne peut pas être vendue) — et écris 3 ou 4 phrases pour dire si tu réglerais le détecteur pour plus de précision ou plus de rappel, et ce qu'une personne devrait encore vérifier. (5) Entraînement à la main : pour le modèle y = w × x avec l'exemple x = 2 et la bonne réponse y = 6, commence à w = 1. Tape 1 en C5 ; en C6 tape =C5-0.1*(C5*2-6)*2, puis la même formule en C7 à C10, chacune avec la cellule juste au-dessus. Dis vers quel nombre w se dirige et pourquoi. Utilise seulement ces nombres inventés ; aucun site extérieur.",
+   "ht": "Pwojè pou ale pi fon (20 a 30 minit, tape, ak fèy kalkil ki entegre a: 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy la → 🛠 Louvri fèy la). Evalye yon detektè imajinè « mango mi ». Yon koperativ agrikòl te teste l sou 500 mango: 120 te mi vre; detektè a te di « mi » pou 110 mango, e 96 ladan yo te mi vre. (1) Konstwi matris konfizyon an nan fèy la: tape Di mi nan B1 ak Di pa mi nan C1, Mi vre nan A2 ak Pa mi vre nan A3, apre ranpli B2, C2, B3 ak C3. Kalkile bwat ki manke yo ak fòmil (pa egzanp =120-96 nan C2), e verifye ak =SUM(B2:C3) ke kat bwat yo fè 500. (2) Tape etikèt Egzaktitid, Presizyon ak Rapèl nan A5, A6 ak A7, e bò kote chak, nan B5, B6 ak B7, yon fòmil ki bay li an pousantaj. (3) Modèl parese: tape Parese nan A8 e, nan B8, egzaktitid yon « detektè » ki toujou di « pa mi »; eksplike nan yon fraz poukisa egzaktitid sèlman twonpe isit la. (4) Deside ki erè ki koute koperativ la plis — yon mango mi yo kite sou pye a (li ka pouri) oswa yon mango ki pa mi yo keyi (yo pa ka vann li) — e ekri 3 a 4 fraz pou di si w ta regle detektè a pou plis presizyon oswa plis rapèl, ak sa yon moun ta toujou dwe verifye. (5) Antrenman ak men: pou modèl y = w × x ak egzanp x = 2 e bon repons y = 6, kòmanse ak w = 1. Tape 1 nan C5; nan C6 tape =C5-0.1*(C5*2-6)*2, e tape menm fòmil la nan C7 rive C10, chak ak selil ki jis anlè l la. Di ki nonb w ap pwoche e poukisa. Sèvi sèlman ak nonb envante sa yo; pa gen sit deyò.",
+   "es": "Proyecto para profundizar (20 a 30 minutos, escrito, con la hoja de cálculo integrada: 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja → 🛠 Abrir la hoja). Evalúa un detector imaginario de «mangos maduros». Una cooperativa agrícola lo probó con 500 mangos: 120 estaban maduros de verdad; el detector dijo «maduro» para 110 mangos, y 96 de ellos estaban maduros de verdad. (1) Construye la matriz de confusión en la hoja: escribe Dijo maduro en B1 y Dijo no maduro en C1, Maduro de verdad en A2 y No maduro de verdad en A3, y luego rellena B2, C2, B3 y C3. Calcula las casillas que faltan con fórmulas (por ejemplo =120-96 en C2) y comprueba con =SUM(B2:C3) que las cuatro casillas suman 500. (2) Escribe las etiquetas Exactitud, Precisión y Exhaustividad en A5, A6 y A7 y, al lado de cada una, en B5, B6 y B7, una fórmula que la dé en porcentaje. (3) Modelo perezoso: escribe Perezoso en A8 y, en B8, la exactitud de un «detector» que siempre dice «no maduro»; explica en una frase por qué la exactitud sola engaña aquí. (4) Decide qué error le cuesta más a la cooperativa —un mango maduro que se queda en el árbol (puede pudrirse) o uno verde cosechado (no se puede vender)— y escribe 3 o 4 frases sobre si ajustarías el detector para más precisión o más exhaustividad, y qué debería seguir comprobando una persona. (5) Entrenamiento a mano: para el modelo y = w × x con el ejemplo x = 2 y la respuesta correcta y = 6, empieza con w = 1. Escribe 1 en C5; en C6 escribe =C5-0.1*(C5*2-6)*2, y la misma fórmula en C7 a C10, cada una con la celda justo de arriba. Di hacia qué número se acerca w y por qué. Usa solo estos números inventados; ningún sitio externo."
+  }
+ }
 }
