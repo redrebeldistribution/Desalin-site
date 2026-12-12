@@ -1,0 +1,1015 @@
+{
+ "skill": "M6.EE2",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Expressions with variables: write them and find their value",
+  "fr": "Expressions littérales : les écrire et calculer leur valeur",
+  "ht": "Ekspresyon ak lèt: ekri yo epi kalkile valè yo",
+  "es": "Expresiones con variables: escribirlas y calcular su valor"
+ },
+ "goals": {
+  "en": [
+   "Use the words variable, expression, term, coefficient and constant correctly",
+   "Write an expression from words, with the right order for 'less than' and brackets where they are needed",
+   "Find the value of an expression by substituting numbers, including powers and negative numbers, in the right order",
+   "Use formulas from real life (perimeter, temperature, costs, patterns) and check that the answer makes sense"
+  ],
+  "fr": [
+   "Employer correctement les mots variable, expression, terme, coefficient et constante",
+   "Écrire une expression à partir d'une phrase, dans le bon ordre pour « de moins que » et avec des parenthèses quand il en faut",
+   "Calculer la valeur d'une expression en remplaçant les lettres par des nombres, avec des puissances et des nombres négatifs, dans le bon ordre",
+   "Utiliser des formules de la vie réelle (périmètre, température, coûts, suites) et vérifier que la réponse a du sens"
+  ],
+  "ht": [
+   "Sèvi kòrèkteman ak mo varyab, ekspresyon, tèm, koefisyan ak konstant",
+   "Ekri yon ekspresyon apati yon fraz, nan bon lòd pou « mwens pase » epi ak parantèz lè yo nesesè",
+   "Kalkile valè yon ekspresyon lè w ranplase lèt yo ak nonb, ak pwisans ak nonb negatif, nan bon lòd",
+   "Sèvi ak fòmil lavi chak jou (perimèt, tanperati, pri, sekans) epi verifye repons lan gen sans"
+  ],
+  "es": [
+   "Usar correctamente las palabras variable, expresión, término, coeficiente y constante",
+   "Escribir una expresión a partir de palabras, en el orden correcto para «menos que» y con paréntesis cuando hacen falta",
+   "Calcular el valor de una expresión sustituyendo números, con potencias y números negativos, en el orden correcto",
+   "Usar fórmulas de la vida real (perímetro, temperatura, costos, sucesiones) y comprobar que la respuesta tiene sentido"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A variable is a letter that stands for a number we do not know yet, or a number that can change. An expression is a mix of numbers, letters and operations with no equals sign, for example 5x² − 3x + 8. Its terms are the parts joined by + and −: here 5x², −3x and 8. The number in front of a letter is its coefficient (5 is the coefficient of x², −3 is the coefficient of x — the sign belongs to the term), and a term with no letter is a constant (8). In algebra the multiplication sign is left out: 4x means 4 × x, ab means a × b, x/3 means x ÷ 3 and x² means x × x.",
+   "To write an expression from words, turn each word into an operation: sum, more than, increased by → +; difference, less than, decreased by → −; product, times, twice → ×; quotient, half of, divided by → ÷. Careful with 'less than': '7 less than n' means start with n and take 7 away, so it is n − 7, not 7 − n. Use brackets when a whole sum is multiplied: 'the product of 6 and the sum of x and 2' is 6(x + 2), which is not the same as 6x + 2.",
+   "To find the value of an expression (to evaluate it), replace each letter by its number — put the number in brackets — and then follow the order of operations: brackets, powers, × and ÷, then + and −. For 4x + 3 when x = 5: 4 × (5) + 3 = 20 + 3 = 23. It is not 45 + 3 = 48: 4x is 4 times x, not the digits 4 and 5 written side by side. For 2(a + b) when a = 3 and b = 4: 2 × (3 + 4) = 2 × 7 = 14.",
+   "Powers come before multiplication. x² − 2x when x = 3 is 3² − 2 × 3 = 9 − 6 = 3 (x² is x × x, not 2x). 3x² means 3 × x², so when x = 2 it is 3 × 4 = 12, while (3x)² = 6² = 36 — the brackets change everything. Negative values always go in brackets: when x = −4, x² = (−4)² = 16 (a negative times a negative is positive), and 2x + 10 = 2 × (−4) + 10 = −8 + 10 = 2.",
+   "A formula is an expression with a name, used again and again. The perimeter of a rectangle is P = 2l + 2w; a temperature in degrees Celsius changes into degrees Fahrenheit with F = 1.8C + 32; a cost with a fixed part and a part per unit is C = 50 + 20k; and the terms of the pattern 4, 7, 10, 13, … are given by 3n + 1. After substituting, ask: is the answer sensible, and are the units right?"
+  ],
+  "fr": [
+   "Une variable est une lettre qui représente un nombre qu'on ne connaît pas encore, ou un nombre qui peut changer. Une expression est un mélange de nombres, de lettres et d'opérations, sans signe égal, par exemple 5x² − 3x + 8. Ses termes sont les morceaux reliés par + et − : ici 5x², −3x et 8. Le nombre devant une lettre est son coefficient (5 est le coefficient de x², −3 est le coefficient de x — le signe fait partie du terme), et un terme sans lettre est une constante (8). En algèbre, on n'écrit pas le signe × : 4x veut dire 4 × x, ab veut dire a × b, x/3 veut dire x ÷ 3 et x² veut dire x × x.",
+   "Pour écrire une expression à partir d'une phrase, change chaque mot en opération : somme, de plus que, augmenté de → + ; différence, de moins que, diminué de → − ; produit, fois, le double → × ; quotient, la moitié de, divisé par → ÷. Attention à « de moins que » : « 7 de moins que n » veut dire qu'on part de n et qu'on enlève 7, donc n − 7, pas 7 − n. Mets des parenthèses quand toute une somme est multipliée : « le produit de 6 par la somme de x et de 2 » s'écrit 6(x + 2), ce qui n'est pas pareil que 6x + 2.",
+   "Pour calculer la valeur d'une expression, remplace chaque lettre par son nombre — mets le nombre entre parenthèses — puis respecte les priorités : parenthèses, puissances, × et ÷, puis + et −. Pour 4x + 3 quand x = 5 : 4 × (5) + 3 = 20 + 3 = 23. Ce n'est pas 45 + 3 = 48 : 4x, c'est 4 fois x, pas les chiffres 4 et 5 écrits l'un à côté de l'autre. Pour 2(a + b) quand a = 3 et b = 4 : 2 × (3 + 4) = 2 × 7 = 14.",
+   "Les puissances passent avant la multiplication. x² − 2x quand x = 3 donne 3² − 2 × 3 = 9 − 6 = 3 (x², c'est x × x, pas 2x). 3x² veut dire 3 × x², donc quand x = 2 cela fait 3 × 4 = 12, alors que (3x)² = 6² = 36 — les parenthèses changent tout. Les valeurs négatives se mettent toujours entre parenthèses : quand x = −4, x² = (−4)² = 16 (un négatif fois un négatif donne un positif), et 2x + 10 = 2 × (−4) + 10 = −8 + 10 = 2.",
+   "Une formule est une expression qui porte un nom et qu'on réutilise. Le périmètre d'un rectangle est P = 2L + 2l (L la longueur, l la largeur) ; une température en degrés Celsius se change en degrés Fahrenheit avec F = 1,8C + 32 ; un coût avec une partie fixe et une partie par unité s'écrit C = 50 + 20k ; et les termes de la suite 4, 7, 10, 13, … sont donnés par 3n + 1. Après avoir remplacé, demande-toi : la réponse est-elle raisonnable, et les unités sont-elles justes ?"
+  ],
+  "ht": [
+   "Yon varyab se yon lèt ki kanpe pou yon nonb nou poko konnen, oswa yon nonb ki ka chanje. Yon ekspresyon se yon melanj nonb, lèt ak operasyon, san siy egal, pa egzanp 5x² − 3x + 8. Tèm li yo se moso ki mare ak + ak −: isit la 5x², −3x ak 8. Nonb ki devan yon lèt se koefisyan li (5 se koefisyan x², −3 se koefisyan x — siy la fè pati tèm nan), epi yon tèm ki pa gen lèt se yon konstant (8). Nan aljèb, nou pa ekri siy ×: 4x vle di 4 × x, ab vle di a × b, x/3 vle di x ÷ 3 epi x² vle di x × x.",
+   "Pou ekri yon ekspresyon apati yon fraz, chanje chak mo an operasyon: sòm, plis pase, ogmante pa → +; diferans, mwens pase, diminye pa → −; pwodui, fwa, de fwa → ×; kosyan, mwatye, divize pa → ÷. Atansyon ak « mwens pase »: « 7 mwens pase n » vle di ou kòmanse ak n epi ou retire 7, kidonk se n − 7, se pa 7 − n. Mete parantèz lè yon sòm antye miltipliye: « pwodui 6 ak sòm x ak 2 » ekri 6(x + 2), sa pa menm ak 6x + 2.",
+   "Pou kalkile valè yon ekspresyon, ranplase chak lèt ak nonb li — mete nonb lan nan parantèz — epi swiv lòd operasyon yo: parantèz, pwisans, × ak ÷, apre sa + ak −. Pou 4x + 3 lè x = 5: 4 × (5) + 3 = 20 + 3 = 23. Se pa 45 + 3 = 48: 4x se 4 fwa x, se pa chif 4 ak 5 ekri youn bò lòt. Pou 2(a + b) lè a = 3 epi b = 4: 2 × (3 + 4) = 2 × 7 = 14.",
+   "Pwisans pase anvan miltiplikasyon. x² − 2x lè x = 3 bay 3² − 2 × 3 = 9 − 6 = 3 (x² se x × x, se pa 2x). 3x² vle di 3 × x², kidonk lè x = 2 li fè 3 × 4 = 12, alòske (3x)² = 6² = 36 — parantèz yo chanje tout bagay. Valè negatif toujou ale nan parantèz: lè x = −4, x² = (−4)² = 16 (yon negatif fwa yon negatif bay yon pozitif), epi 2x + 10 = 2 × (−4) + 10 = −8 + 10 = 2.",
+   "Yon fòmil se yon ekspresyon ki gen yon non, ke nou sèvi ak li plizyè fwa. Perimèt yon rektang se P = 2l + 2w (l longè a, w lajè a); yon tanperati an degre Sèlsiyis chanje an degre Farennayt ak F = 1.8C + 32; yon pri ki gen yon pati fiks ak yon pati pou chak inite se C = 50 + 20k; epi tèm sekans 4, 7, 10, 13, … yo bay pa 3n + 1. Apre w fin ranplase, mande tèt ou: èske repons lan rezonab, e èske inite yo bon?"
+  ],
+  "es": [
+   "Una variable es una letra que representa un número que todavía no conocemos, o un número que puede cambiar. Una expresión es una mezcla de números, letras y operaciones sin signo igual, por ejemplo 5x² − 3x + 8. Sus términos son las partes unidas por + y −: aquí 5x², −3x y 8. El número delante de una letra es su coeficiente (5 es el coeficiente de x², −3 es el coeficiente de x — el signo pertenece al término), y un término sin letra es una constante (8). En álgebra no se escribe el signo ×: 4x significa 4 × x, ab significa a × b, x/3 significa x ÷ 3 y x² significa x × x.",
+   "Para escribir una expresión a partir de palabras, convierte cada palabra en una operación: suma, más que, aumentado en → +; diferencia, menos que, disminuido en → −; producto, por, el doble → ×; cociente, la mitad de, dividido entre → ÷. Cuidado con «menos que»: «7 menos que n» significa empezar con n y quitar 7, así que es n − 7, no 7 − n. Usa paréntesis cuando se multiplica una suma entera: «el producto de 6 por la suma de x y 2» es 6(x + 2), que no es lo mismo que 6x + 2.",
+   "Para calcular el valor de una expresión (evaluarla), reemplaza cada letra por su número — pon el número entre paréntesis — y luego sigue el orden de las operaciones: paréntesis, potencias, × y ÷, después + y −. Para 4x + 3 cuando x = 5: 4 × (5) + 3 = 20 + 3 = 23. No es 45 + 3 = 48: 4x es 4 por x, no los dígitos 4 y 5 escritos uno al lado del otro. Para 2(a + b) cuando a = 3 y b = 4: 2 × (3 + 4) = 2 × 7 = 14.",
+   "Las potencias van antes que la multiplicación. x² − 2x cuando x = 3 es 3² − 2 × 3 = 9 − 6 = 3 (x² es x × x, no 2x). 3x² significa 3 × x², así que cuando x = 2 vale 3 × 4 = 12, mientras que (3x)² = 6² = 36: los paréntesis lo cambian todo. Los valores negativos siempre van entre paréntesis: cuando x = −4, x² = (−4)² = 16 (un negativo por un negativo da positivo), y 2x + 10 = 2 × (−4) + 10 = −8 + 10 = 2.",
+   "Una fórmula es una expresión con nombre que se usa una y otra vez. El perímetro de un rectángulo es P = 2l + 2w (l el largo, w el ancho); una temperatura en grados Celsius se convierte en grados Fahrenheit con F = 1.8C + 32; un costo con una parte fija y una parte por unidad es C = 50 + 20k; y los términos de la sucesión 4, 7, 10, 13, … vienen dados por 3n + 1. Después de sustituir, pregúntate: ¿la respuesta es razonable y las unidades son correctas?"
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Find the value of 3a² − 2b when a = 4 and b = 5.",
+    "fr": "Calcule la valeur de 3a² − 2b quand a = 4 et b = 5.",
+    "ht": "Kalkile valè 3a² − 2b lè a = 4 epi b = 5.",
+    "es": "Halla el valor de 3a² − 2b cuando a = 4 y b = 5."
+   },
+   "steps": {
+    "en": [
+     "Substitute, with brackets: 3 × (4)² − 2 × (5).",
+     "Powers first: (4)² = 16.",
+     "Multiply: 3 × 16 = 48 and 2 × 5 = 10.",
+     "Subtract: 48 − 10 = 38."
+    ],
+    "fr": [
+     "Remplace, avec des parenthèses : 3 × (4)² − 2 × (5).",
+     "D'abord la puissance : (4)² = 16.",
+     "Multiplie : 3 × 16 = 48 et 2 × 5 = 10.",
+     "Soustrais : 48 − 10 = 38."
+    ],
+    "ht": [
+     "Ranplase, ak parantèz: 3 × (4)² − 2 × (5).",
+     "Pwisans an premye: (4)² = 16.",
+     "Miltipliye: 3 × 16 = 48 epi 2 × 5 = 10.",
+     "Soustrè: 48 − 10 = 38."
+    ],
+    "es": [
+     "Sustituye, con paréntesis: 3 × (4)² − 2 × (5).",
+     "Primero la potencia: (4)² = 16.",
+     "Multiplica: 3 × 16 = 48 y 2 × 5 = 10.",
+     "Resta: 48 − 10 = 38."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 38",
+    "fr": "Réponse : 38",
+    "ht": "Repons: 38",
+    "es": "Respuesta: 38"
+   }
+  },
+  {
+   "q": {
+    "en": "A phone plan costs $15 a month plus $2 for each gigabyte (GB) of data. Write an expression for the monthly cost with g GB, then find the cost for 6 GB.",
+    "fr": "Un forfait de téléphone coûte 15 $ par mois plus 2 $ par gigaoctet (Go) de données. Écris une expression du coût mensuel pour g Go, puis calcule le coût pour 6 Go.",
+    "ht": "Yon plan telefòn koute 15 dola pa mwa plis 2 dola pou chak jigaoktè (GB) done. Ekri yon ekspresyon pou pri chak mwa ak g GB, epi kalkile pri a pou 6 GB.",
+    "es": "Un plan de teléfono cuesta $15 al mes más $2 por cada gigabyte (GB) de datos. Escribe una expresión para el costo mensual con g GB y luego halla el costo para 6 GB."
+   },
+   "steps": {
+    "en": [
+     "The fixed part is 15; the part that changes is 2 for each GB, so 2 × g = 2g.",
+     "Expression: 15 + 2g (dollars).",
+     "For 6 GB: 15 + 2 × (6) = 15 + 12 = 27.",
+     "Check: 6 GB at $2 is $12, plus the $15 fixed cost, is $27."
+    ],
+    "fr": [
+     "La partie fixe est 15 ; la partie qui change est 2 par Go, donc 2 × g = 2g.",
+     "Expression : 15 + 2g (dollars).",
+     "Pour 6 Go : 15 + 2 × (6) = 15 + 12 = 27.",
+     "Vérification : 6 Go à 2 $ font 12 $, plus les 15 $ fixes, font 27 $."
+    ],
+    "ht": [
+     "Pati fiks la se 15; pati ki chanje a se 2 pou chak GB, kidonk 2 × g = 2g.",
+     "Ekspresyon: 15 + 2g (dola).",
+     "Pou 6 GB: 15 + 2 × (6) = 15 + 12 = 27.",
+     "Verifikasyon: 6 GB a 2 dola fè 12 dola, plis 15 dola fiks yo, fè 27 dola."
+    ],
+    "es": [
+     "La parte fija es 15; la parte que cambia es 2 por cada GB, así que 2 × g = 2g.",
+     "Expresión: 15 + 2g (dólares).",
+     "Para 6 GB: 15 + 2 × (6) = 15 + 12 = 27.",
+     "Comprobación: 6 GB a $2 son $12, más los $15 fijos, son $27."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 15 + 2g; $27",
+    "fr": "Réponse : 15 + 2g ; 27 $",
+    "ht": "Repons: 15 + 2g; 27 dola",
+    "es": "Respuesta: 15 + 2g; $27"
+   }
+  },
+  {
+   "q": {
+    "en": "Find the value of 2x² + 5x − 1 when x = −3.",
+    "fr": "Calcule la valeur de 2x² + 5x − 1 quand x = −3.",
+    "ht": "Kalkile valè 2x² + 5x − 1 lè x = −3.",
+    "es": "Halla el valor de 2x² + 5x − 1 cuando x = −3."
+   },
+   "steps": {
+    "en": [
+     "Substitute with brackets: 2 × (−3)² + 5 × (−3) − 1.",
+     "Power first: (−3)² = 9 (negative × negative is positive).",
+     "Multiply: 2 × 9 = 18 and 5 × (−3) = −15.",
+     "Add and subtract from left to right: 18 − 15 − 1 = 2."
+    ],
+    "fr": [
+     "Remplace avec des parenthèses : 2 × (−3)² + 5 × (−3) − 1.",
+     "D'abord la puissance : (−3)² = 9 (négatif × négatif donne positif).",
+     "Multiplie : 2 × 9 = 18 et 5 × (−3) = −15.",
+     "Additionne et soustrais de gauche à droite : 18 − 15 − 1 = 2."
+    ],
+    "ht": [
+     "Ranplase ak parantèz: 2 × (−3)² + 5 × (−3) − 1.",
+     "Pwisans an premye: (−3)² = 9 (negatif × negatif bay pozitif).",
+     "Miltipliye: 2 × 9 = 18 epi 5 × (−3) = −15.",
+     "Adisyone epi soustrè de goch a dwat: 18 − 15 − 1 = 2."
+    ],
+    "es": [
+     "Sustituye con paréntesis: 2 × (−3)² + 5 × (−3) − 1.",
+     "Primero la potencia: (−3)² = 9 (negativo × negativo es positivo).",
+     "Multiplica: 2 × 9 = 18 y 5 × (−3) = −15.",
+     "Suma y resta de izquierda a derecha: 18 − 15 − 1 = 2."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 2",
+    "fr": "Réponse : 2",
+    "ht": "Repons: 2",
+    "es": "Respuesta: 2"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Variables, terms and coefficients",
+    "fr": "Variables, termes et coefficients",
+    "ht": "Varyab, tèm ak koefisyan",
+    "es": "Variables, términos y coeficientes"
+   },
+   "world": {
+    "en": "In the Academy's built-in sheet a cell name such as A1 works like a variable: the formula =4*A1+3 gives a new answer every time you change the number in A1. Spreadsheets used by shops, schools and banks everywhere run on this idea.",
+    "fr": "Dans le tableur intégré de l'Académie, un nom de cellule comme A1 fonctionne comme une variable : la formule =4*A1+3 donne une nouvelle réponse chaque fois que tu changes le nombre dans A1. Les tableurs des magasins, des écoles et des banques du monde entier marchent sur cette idée.",
+    "ht": "Nan fèy kalkil Akademi an, yon non selil tankou A1 travay tankou yon varyab: fòmil =4*A1+3 bay yon nouvo repons chak fwa ou chanje nonb ki nan A1. Fèy kalkil boutik, lekòl ak bank toupatou nan monn nan mache sou lide sa a.",
+    "es": "En la hoja de cálculo de la Academia, un nombre de celda como A1 funciona como una variable: la fórmula =4*A1+3 da una respuesta nueva cada vez que cambias el número de A1. Las hojas de cálculo de tiendas, escuelas y bancos de todo el mundo funcionan con esta idea."
+   }
+  },
+  {
+   "focus": {
+    "en": "Writing expressions from words",
+    "fr": "Écrire des expressions à partir de phrases",
+    "ht": "Ekri ekspresyon apati fraz",
+    "es": "Escribir expresiones a partir de palabras"
+   },
+   "world": {
+    "en": "A market seller in Port-au-Prince who sells bags of rice at the same price can write the takings as p × n = pn, where p is the price of one bag and n the number of bags sold. One short expression replaces a whole table of sums.",
+    "fr": "Une marchande de Port-au-Prince qui vend des sacs de riz au même prix peut écrire sa recette p × n = pn, où p est le prix d'un sac et n le nombre de sacs vendus. Une seule petite expression remplace tout un tableau de calculs.",
+    "ht": "Yon machann nan Pòtoprens ki vann sak diri menm pri a ka ekri lajan li fè a p × n = pn, kote p se pri yon sak epi n se kantite sak li vann. Yon ti ekspresyon ranplase tout yon tablo kalkil.",
+    "es": "Una vendedora de Puerto Príncipe que vende bolsas de arroz al mismo precio puede escribir lo que gana como p × n = pn, donde p es el precio de una bolsa y n el número de bolsas vendidas. Una sola expresión corta sustituye toda una tabla de cuentas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Substituting and evaluating in the right order",
+    "fr": "Remplacer et calculer dans le bon ordre",
+    "ht": "Ranplase epi kalkile nan bon lòd",
+    "es": "Sustituir y evaluar en el orden correcto"
+   },
+   "world": {
+    "en": "Most countries, Haiti and France among them, give temperatures in degrees Celsius, while the United States uses degrees Fahrenheit. The formula F = 1.8C + 32 converts them: a hot afternoon of 30 °C is 1.8 × 30 + 32 = 86 °F.",
+    "fr": "La plupart des pays, dont Haïti et la France, donnent les températures en degrés Celsius, alors que les États-Unis utilisent les degrés Fahrenheit. La formule F = 1,8C + 32 fait la conversion : un après-midi chaud de 30 °C correspond à 1,8 × 30 + 32 = 86 °F.",
+    "ht": "Pifò peyi, tankou Ayiti ak Lafrans, bay tanperati an degre Sèlsiyis, alòske Etazini sèvi ak degre Farennayt. Fòmil F = 1.8C + 32 fè konvèsyon an: yon apremidi cho 30 °C se 1.8 × 30 + 32 = 86 °F.",
+    "es": "La mayoría de los países, entre ellos Haití y Francia, dan la temperatura en grados Celsius, mientras que Estados Unidos usa grados Fahrenheit. La fórmula F = 1.8C + 32 los convierte: una tarde calurosa de 30 °C son 1.8 × 30 + 32 = 86 °F."
+   }
+  },
+  {
+   "focus": {
+    "en": "Powers and negative values in expressions",
+    "fr": "Puissances et valeurs négatives dans les expressions",
+    "ht": "Pwisans ak valè negatif nan ekspresyon",
+    "es": "Potencias y valores negativos en las expresiones"
+   },
+   "world": {
+    "en": "Winters in Montreal or Moscow often fall below −10 °C. With F = 1.8C + 32 and C = −10, the brackets matter: 1.8 × (−10) + 32 = −18 + 32 = 14 °F. A wrong sign would give 50 °F, a mild spring day.",
+    "fr": "À Montréal ou à Moscou, l'hiver descend souvent sous −10 °C. Avec F = 1,8C + 32 et C = −10, les parenthèses comptent : 1,8 × (−10) + 32 = −18 + 32 = 14 °F. Une erreur de signe donnerait 50 °F, une douce journée de printemps.",
+    "ht": "Nan Monreyal oswa Moskou, livè a souvan desann anba −10 °C. Ak F = 1.8C + 32 epi C = −10, parantèz yo enpòtan: 1.8 × (−10) + 32 = −18 + 32 = 14 °F. Yon erè siy ta bay 50 °F, yon jounen prentan dous.",
+    "es": "En Montreal o Moscú, el invierno suele bajar de −10 °C. Con F = 1.8C + 32 y C = −10, los paréntesis importan: 1.8 × (−10) + 32 = −18 + 32 = 14 °F. Un error de signo daría 50 °F, un día suave de primavera."
+   }
+  },
+  {
+   "focus": {
+    "en": "Formulas from real life",
+    "fr": "Des formules de la vie réelle",
+    "ht": "Fòmil lavi chak jou",
+    "es": "Fórmulas de la vida real"
+   },
+   "world": {
+    "en": "Many ride services in cities from Lagos to Mexico City price a trip as a fixed fee plus an amount for each kilometre, C = a + bk. In the Academy, typing speed is words ÷ minutes: 180 words in 4 minutes is 45 words per minute.",
+    "fr": "Beaucoup de services de taxi, de Lagos à Mexico, calculent le prix d'une course comme un montant fixe plus un montant par kilomètre, C = a + bk. Dans l'Académie, la vitesse de frappe vaut mots ÷ minutes : 180 mots en 4 minutes font 45 mots par minute.",
+    "ht": "Anpil sèvis taksi nan vil soti Lagòs rive Meksiko kalkile pri yon kous kòm yon montan fiks plis yon montan pou chak kilomèt, C = a + bk. Nan Akademi an, vitès tape se mo ÷ minit: 180 mo nan 4 minit fè 45 mo pa minit.",
+    "es": "Muchos servicios de transporte en ciudades desde Lagos hasta Ciudad de México cobran un viaje como una tarifa fija más una cantidad por kilómetro, C = a + bk. En la Academia, la velocidad de escritura es palabras ÷ minutos: 180 palabras en 4 minutos son 45 palabras por minuto."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A triangle has sides of x, x + 3 and 2x − 1 centimetres. Write an expression for its perimeter, collect the x terms and the numbers to make it shorter, and find the perimeter when x = 6. Check by adding the three side lengths for x = 6. Type each step.",
+   "fr": "Un triangle a des côtés de x, x + 3 et 2x − 1 centimètres. Écris une expression de son périmètre, regroupe les termes en x et les nombres pour la raccourcir, et calcule le périmètre quand x = 6. Vérifie en additionnant les trois côtés pour x = 6. Tape chaque étape.",
+   "ht": "Yon triyang gen kote ki mezire x, x + 3 ak 2x − 1 santimèt. Ekri yon ekspresyon pou perimèt li, rasanble tèm x yo ak nonb yo pou fè l pi kout, epi kalkile perimèt la lè x = 6. Verifye lè w adisyone twa kote yo pou x = 6. Tape chak etap.",
+   "es": "Un triángulo tiene lados de x, x + 3 y 2x − 1 centímetros. Escribe una expresión para su perímetro, agrupa los términos con x y los números para acortarla, y halla el perímetro cuando x = 6. Comprueba sumando los tres lados para x = 6. Escribe cada paso."
+  },
+  {
+   "en": "Is 2x always bigger than x + 2? Find the value of both expressions for x = 0, 1, 2, 3, 10 and −1, and type a table. Say for which values 2x is bigger, equal or smaller, and explain why in one or two sentences.",
+   "fr": "Est-ce que 2x est toujours plus grand que x + 2 ? Calcule les deux expressions pour x = 0, 1, 2, 3, 10 et −1, et tape un tableau. Dis pour quelles valeurs 2x est plus grand, égal ou plus petit, et explique pourquoi en une ou deux phrases.",
+   "ht": "Èske 2x toujou pi gwo pase x + 2? Kalkile toude ekspresyon yo pou x = 0, 1, 2, 3, 10 ak −1, epi tape yon tablo. Di pou ki valè 2x pi gwo, egal oswa pi piti, epi esplike poukisa nan youn oswa de fraz.",
+   "es": "¿Es 2x siempre mayor que x + 2? Calcula las dos expresiones para x = 0, 1, 2, 3, 10 y −1, y escribe una tabla. Di para qué valores 2x es mayor, igual o menor, y explica por qué en una o dos oraciones."
+  },
+  {
+   "en": "Plan A costs $10 a month plus $3 per GB of data; Plan B costs $25 a month plus $1 per GB. Write an expression for each plan, find each cost for 4 GB and for 10 GB, and find the number of GB where both cost the same. Then say which plan you would choose for a light user and for a heavy user, and why.",
+   "fr": "Le forfait A coûte 10 $ par mois plus 3 $ par Go ; le forfait B coûte 25 $ par mois plus 1 $ par Go. Écris une expression pour chaque forfait, calcule chaque coût pour 4 Go et pour 10 Go, et trouve le nombre de Go pour lequel les deux coûtent pareil. Puis dis quel forfait tu choisirais pour quelqu'un qui utilise peu de données et pour quelqu'un qui en utilise beaucoup, et pourquoi.",
+   "ht": "Plan A koute 10 dola pa mwa plis 3 dola pou chak GB; plan B koute 25 dola pa mwa plis 1 dola pou chak GB. Ekri yon ekspresyon pou chak plan, kalkile chak pri pou 4 GB ak pou 10 GB, epi jwenn kantite GB kote toude koute menm pri. Apre sa di ki plan ou ta chwazi pou yon moun ki sèvi ak ti kras done ak pou yon moun ki sèvi ak anpil, epi poukisa.",
+   "es": "El plan A cuesta $10 al mes más $3 por GB; el plan B cuesta $25 al mes más $1 por GB. Escribe una expresión para cada plan, halla cada costo para 4 GB y para 10 GB, y encuentra el número de GB en que los dos cuestan lo mismo. Luego di qué plan elegirías para alguien que usa pocos datos y para alguien que usa muchos, y por qué."
+  }
+ ],
+ "task": {
+  "en": "Build a formula machine in the built-in sheet (🛠). Type a value of x in A1. In B1 to B4 type four formulas from this lesson: =4*A1+3, =A1^2-2*A1, =3*A1^2 and =(3*A1)^2. Change A1 to five different values — include a negative number, a decimal and 0 — and each time type the four results in a table in your answer (one row per value of x). Then type three sentences: which expression grew fastest as x got bigger, for which value of x 3x² and (3x)² are equal, and one mistake (a sign, a power or the order of operations) that the sheet helped you catch. No outside websites.",
+  "fr": "Construis une machine à formules dans le tableur intégré (🛠). Tape une valeur de x dans A1. Dans B1 à B4, tape quatre formules de cette leçon : =4*A1+3, =A1^2-2*A1, =3*A1^2 et =(3*A1)^2. Change A1 pour cinq valeurs différentes — dont un nombre négatif, un nombre décimal et 0 — et à chaque fois tape les quatre résultats dans un tableau dans ta réponse (une ligne par valeur de x). Puis tape trois phrases : quelle expression a grandi le plus vite quand x devenait grand, pour quelle valeur de x 3x² et (3x)² sont égaux, et une erreur (un signe, une puissance ou l'ordre des opérations) que le tableur t'a aidé à repérer. Pas de sites extérieurs.",
+  "ht": "Bati yon machin fòmil nan fèy kalkil Akademi an (🛠). Tape yon valè x nan A1. Nan B1 rive B4, tape kat fòmil leson sa a: =4*A1+3, =A1^2-2*A1, =3*A1^2 ak =(3*A1)^2. Chanje A1 pou senk valè diferan — ladan yo yon nonb negatif, yon nonb desimal ak 0 — epi chak fwa tape kat rezilta yo nan yon tablo nan repons ou (yon liy pou chak valè x). Apre sa tape twa fraz: ki ekspresyon ki grandi pi vit lè x vin pi gwo, pou ki valè x 3x² ak (3x)² egal, ak yon erè (yon siy, yon pwisans oswa lòd operasyon yo) fèy kalkil la te ede w wè. Pa gen sit deyò.",
+  "es": "Construye una máquina de fórmulas en la hoja de cálculo de la Academia (🛠). Escribe un valor de x en A1. En B1 a B4 escribe cuatro fórmulas de esta lección: =4*A1+3, =A1^2-2*A1, =3*A1^2 y =(3*A1)^2. Cambia A1 a cinco valores distintos — entre ellos un número negativo, un decimal y 0 — y cada vez escribe los cuatro resultados en una tabla en tu respuesta (una fila por cada valor de x). Luego escribe tres oraciones: qué expresión creció más rápido al crecer x, para qué valor de x 3x² y (3x)² son iguales, y un error (un signo, una potencia o el orden de las operaciones) que la hoja te ayudó a detectar. Sin sitios web externos."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the value of 4x + 3 when x = 5.",
+    "fr": "Calcule la valeur de 4x + 3 quand x = 5.",
+    "ht": "Kalkile valè 4x + 3 lè x = 5.",
+    "es": "Halla el valor de 4x + 3 cuando x = 5."
+   },
+   "a": "23",
+   "calc": "4*5+3",
+   "why": {
+    "en": "4x means 4 × x: 4 × 5 + 3 = 20 + 3 = 23. Not 48 — that reads 4x as the digits 45.",
+    "fr": "4x veut dire 4 × x : 4 × 5 + 3 = 20 + 3 = 23. Pas 48 — ce serait lire 4x comme le nombre 45.",
+    "ht": "4x vle di 4 × x: 4 × 5 + 3 = 20 + 3 = 23. Se pa 48 — sa se li 4x tankou nonb 45.",
+    "es": "4x significa 4 × x: 4 × 5 + 3 = 20 + 3 = 23. No 48: eso lee 4x como el número 45."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which expression means \"7 less than a number n\"?",
+    "fr": "Quelle expression veut dire « 7 de moins qu'un nombre n » ?",
+    "ht": "Ki ekspresyon ki vle di « 7 mwens pase yon nonb n »?",
+    "es": "¿Qué expresión significa «7 menos que un número n»?"
+   },
+   "o": {
+    "en": [
+     "n − 7",
+     "7 − n",
+     "7n",
+     "n + 7"
+    ],
+    "fr": [
+     "n − 7",
+     "7 − n",
+     "7n",
+     "n + 7"
+    ],
+    "ht": [
+     "n − 7",
+     "7 − n",
+     "7n",
+     "n + 7"
+    ],
+    "es": [
+     "n − 7",
+     "7 − n",
+     "7n",
+     "n + 7"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Start with n and take 7 away: n − 7. 7 − n reverses the order.",
+    "fr": "On part de n et on enlève 7 : n − 7. 7 − n inverse l'ordre.",
+    "ht": "Ou kòmanse ak n epi ou retire 7: n − 7. 7 − n chanje lòd la.",
+    "es": "Empiezas con n y quitas 7: n − 7. 7 − n invierte el orden."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the value of x² − 2x when x = 3.",
+    "fr": "Calcule la valeur de x² − 2x quand x = 3.",
+    "ht": "Kalkile valè x² − 2x lè x = 3.",
+    "es": "Halla el valor de x² − 2x cuando x = 3."
+   },
+   "a": "3",
+   "calc": "3^2-2*3",
+   "why": {
+    "en": "x² = 3 × 3 = 9 and 2x = 6, so 9 − 6 = 3. Not 0 — x² is x × x, not 2x.",
+    "fr": "x² = 3 × 3 = 9 et 2x = 6, donc 9 − 6 = 3. Pas 0 — x², c'est x × x, pas 2x.",
+    "ht": "x² = 3 × 3 = 9 epi 2x = 6, kidonk 9 − 6 = 3. Se pa 0 — x² se x × x, se pa 2x.",
+    "es": "x² = 3 × 3 = 9 y 2x = 6, así que 9 − 6 = 3. No 0: x² es x × x, no 2x."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In the expression 5x² − 3x + 8, what is the coefficient of x?",
+    "fr": "Dans l'expression 5x² − 3x + 8, quel est le coefficient de x ?",
+    "ht": "Nan ekspresyon 5x² − 3x + 8, ki koefisyan x?",
+    "es": "En la expresión 5x² − 3x + 8, ¿cuál es el coeficiente de x?"
+   },
+   "a": "-3",
+   "calc": "-3",
+   "why": {
+    "en": "The term with x is −3x; the sign belongs to the term, so the coefficient is −3 (5 is the coefficient of x², 8 is the constant).",
+    "fr": "Le terme en x est −3x ; le signe fait partie du terme, donc le coefficient est −3 (5 est le coefficient de x², 8 est la constante).",
+    "ht": "Tèm ki gen x la se −3x; siy la fè pati tèm nan, kidonk koefisyan an se −3 (5 se koefisyan x², 8 se konstant lan).",
+    "es": "El término con x es −3x; el signo pertenece al término, así que el coeficiente es −3 (5 es el coeficiente de x², 8 es la constante)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many terms are in the expression 6a − 2b + 7 − c?",
+    "fr": "Combien de termes y a-t-il dans l'expression 6a − 2b + 7 − c ?",
+    "ht": "Konbyen tèm ki genyen nan ekspresyon 6a − 2b + 7 − c?",
+    "es": "¿Cuántos términos hay en la expresión 6a − 2b + 7 − c?"
+   },
+   "a": "4",
+   "calc": "4",
+   "why": {
+    "en": "The terms are the parts joined by + and −: 6a, −2b, 7 and −c. That is 4 terms.",
+    "fr": "Les termes sont les morceaux reliés par + et − : 6a, −2b, 7 et −c. Cela fait 4 termes.",
+    "ht": "Tèm yo se moso ki mare ak + ak −: 6a, −2b, 7 ak −c. Sa fè 4 tèm.",
+    "es": "Los términos son las partes unidas por + y −: 6a, −2b, 7 y −c. Son 4 términos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which expression means \"the product of 6 and the sum of x and 2\"?",
+    "fr": "Quelle expression veut dire « le produit de 6 par la somme de x et de 2 » ?",
+    "ht": "Ki ekspresyon ki vle di « pwodui 6 ak sòm x ak 2 »?",
+    "es": "¿Qué expresión significa «el producto de 6 por la suma de x y 2»?"
+   },
+   "o": {
+    "en": [
+     "6(x + 2)",
+     "6x + 2",
+     "6 + x + 2",
+     "x + 12"
+    ],
+    "fr": [
+     "6(x + 2)",
+     "6x + 2",
+     "6 + x + 2",
+     "x + 12"
+    ],
+    "ht": [
+     "6(x + 2)",
+     "6x + 2",
+     "6 + x + 2",
+     "x + 12"
+    ],
+    "es": [
+     "6(x + 2)",
+     "6x + 2",
+     "6 + x + 2",
+     "x + 12"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The whole sum x + 2 is multiplied by 6, so it needs brackets: 6(x + 2). 6x + 2 multiplies only x.",
+    "fr": "Toute la somme x + 2 est multipliée par 6, il faut donc des parenthèses : 6(x + 2). 6x + 2 ne multiplie que x.",
+    "ht": "Tout sòm x + 2 la miltipliye pa 6, kidonk li bezwen parantèz: 6(x + 2). 6x + 2 miltipliye sèlman x.",
+    "es": "Toda la suma x + 2 se multiplica por 6, así que necesita paréntesis: 6(x + 2). 6x + 2 solo multiplica x."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which expression means \"half of a number n, increased by 9\"?",
+    "fr": "Quelle expression veut dire « la moitié d'un nombre n, augmentée de 9 » ?",
+    "ht": "Ki ekspresyon ki vle di « mwatye yon nonb n, ogmante pa 9 »?",
+    "es": "¿Qué expresión significa «la mitad de un número n, aumentada en 9»?"
+   },
+   "o": {
+    "en": [
+     "n/2 + 9",
+     "(n + 9)/2",
+     "2n + 9",
+     "9 − n/2"
+    ],
+    "fr": [
+     "n/2 + 9",
+     "(n + 9)/2",
+     "2n + 9",
+     "9 − n/2"
+    ],
+    "ht": [
+     "n/2 + 9",
+     "(n + 9)/2",
+     "2n + 9",
+     "9 − n/2"
+    ],
+    "es": [
+     "n/2 + 9",
+     "(n + 9)/2",
+     "2n + 9",
+     "9 − n/2"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "First take half of n (n/2), then add 9: n/2 + 9. (n + 9)/2 would halve the 9 too.",
+    "fr": "D'abord la moitié de n (n/2), puis on ajoute 9 : n/2 + 9. (n + 9)/2 diviserait aussi le 9 par 2.",
+    "ht": "Anvan, pran mwatye n (n/2), apre sa ajoute 9: n/2 + 9. (n + 9)/2 ta divize 9 la tou pa 2.",
+    "es": "Primero la mitad de n (n/2) y luego se suma 9: n/2 + 9. (n + 9)/2 también dividiría el 9 entre 2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the value of 2(a + b) when a = 3 and b = 4.",
+    "fr": "Calcule la valeur de 2(a + b) quand a = 3 et b = 4.",
+    "ht": "Kalkile valè 2(a + b) lè a = 3 epi b = 4.",
+    "es": "Halla el valor de 2(a + b) cuando a = 3 y b = 4."
+   },
+   "a": "14",
+   "calc": "2*(3+4)",
+   "why": {
+    "en": "Brackets first: 3 + 4 = 7, then 2 × 7 = 14. Not 10 (2 × 3 + 4): the 2 multiplies the whole bracket.",
+    "fr": "D'abord la parenthèse : 3 + 4 = 7, puis 2 × 7 = 14. Pas 10 (2 × 3 + 4) : le 2 multiplie toute la parenthèse.",
+    "ht": "Parantèz an premye: 3 + 4 = 7, apre sa 2 × 7 = 14. Se pa 10 (2 × 3 + 4): 2 a miltipliye tout parantèz la.",
+    "es": "Primero el paréntesis: 3 + 4 = 7, luego 2 × 7 = 14. No 10 (2 × 3 + 4): el 2 multiplica todo el paréntesis."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the value of 3x² when x = 2.",
+    "fr": "Calcule la valeur de 3x² quand x = 2.",
+    "ht": "Kalkile valè 3x² lè x = 2.",
+    "es": "Halla el valor de 3x² cuando x = 2."
+   },
+   "a": "12",
+   "calc": "3*2^2",
+   "why": {
+    "en": "The power belongs only to x: x² = 4, then 3 × 4 = 12. Not 36 — that would be (3x)².",
+    "fr": "La puissance ne porte que sur x : x² = 4, puis 3 × 4 = 12. Pas 36 — ce serait (3x)².",
+    "ht": "Pwisans lan se pou x sèlman: x² = 4, apre sa 3 × 4 = 12. Se pa 36 — sa ta (3x)².",
+    "es": "La potencia solo afecta a x: x² = 4, luego 3 × 4 = 12. No 36: eso sería (3x)²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the value of (3x)² when x = 2.",
+    "fr": "Calcule la valeur de (3x)² quand x = 2.",
+    "ht": "Kalkile valè (3x)² lè x = 2.",
+    "es": "Halla el valor de (3x)² cuando x = 2."
+   },
+   "a": "36",
+   "calc": "(3*2)^2",
+   "why": {
+    "en": "Brackets first: 3x = 6, then 6² = 36. Compare with 3x² = 12: the brackets change the answer.",
+    "fr": "D'abord la parenthèse : 3x = 6, puis 6² = 36. Compare avec 3x² = 12 : les parenthèses changent la réponse.",
+    "ht": "Parantèz an premye: 3x = 6, apre sa 6² = 36. Konpare ak 3x² = 12: parantèz yo chanje repons lan.",
+    "es": "Primero el paréntesis: 3x = 6, luego 6² = 36. Compara con 3x² = 12: los paréntesis cambian la respuesta."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the value of 2x + 10 when x = −4.",
+    "fr": "Calcule la valeur de 2x + 10 quand x = −4.",
+    "ht": "Kalkile valè 2x + 10 lè x = −4.",
+    "es": "Halla el valor de 2x + 10 cuando x = −4."
+   },
+   "a": "2",
+   "calc": "2*(-4)+10",
+   "why": {
+    "en": "2 × (−4) = −8, and −8 + 10 = 2. Putting −4 in brackets keeps the sign safe.",
+    "fr": "2 × (−4) = −8, et −8 + 10 = 2. Mettre −4 entre parenthèses protège le signe.",
+    "ht": "2 × (−4) = −8, epi −8 + 10 = 2. Mete −4 nan parantèz pwoteje siy lan.",
+    "es": "2 × (−4) = −8, y −8 + 10 = 2. Poner −4 entre paréntesis protege el signo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the value of x² when x = −4.",
+    "fr": "Calcule la valeur de x² quand x = −4.",
+    "ht": "Kalkile valè x² lè x = −4.",
+    "es": "Halla el valor de x² cuando x = −4."
+   },
+   "a": "16",
+   "calc": "(-4)^2",
+   "why": {
+    "en": "x² = (−4) × (−4) = 16: a negative times a negative is positive. Not −16 and not −8.",
+    "fr": "x² = (−4) × (−4) = 16 : un négatif fois un négatif donne un positif. Ni −16 ni −8.",
+    "ht": "x² = (−4) × (−4) = 16: yon negatif fwa yon negatif bay yon pozitif. Ni −16 ni −8.",
+    "es": "x² = (−4) × (−4) = 16: un negativo por un negativo es positivo. Ni −16 ni −8."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the value of (p + q)/r when p = 7, q = 5 and r = 4.",
+    "fr": "Calcule la valeur de (p + q)/r quand p = 7, q = 5 et r = 4.",
+    "ht": "Kalkile valè (p + q)/r lè p = 7, q = 5 epi r = 4.",
+    "es": "Halla el valor de (p + q)/r cuando p = 7, q = 5 y r = 4."
+   },
+   "a": "3",
+   "calc": "(7+5)/4",
+   "why": {
+    "en": "Top first: 7 + 5 = 12, then 12 ÷ 4 = 3. A fraction bar works like brackets around the top.",
+    "fr": "D'abord le haut : 7 + 5 = 12, puis 12 ÷ 4 = 3. Une barre de fraction agit comme des parenthèses autour du haut.",
+    "ht": "Anwo a an premye: 7 + 5 = 12, apre sa 12 ÷ 4 = 3. Yon ba fraksyon aji tankou parantèz alantou sa ki anwo a.",
+    "es": "Primero arriba: 7 + 5 = 12, luego 12 ÷ 4 = 3. La raya de fracción actúa como paréntesis alrededor de lo de arriba."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The perimeter of a rectangle is P = 2l + 2w. Find P, in cm, when l = 8.5 cm and w = 4 cm.",
+    "fr": "Le périmètre d'un rectangle est P = 2L + 2l. Calcule P, en cm, quand L = 8,5 cm et l = 4 cm.",
+    "ht": "Perimèt yon rektang se P = 2l + 2w. Kalkile P, an cm, lè l = 8.5 cm epi w = 4 cm.",
+    "es": "El perímetro de un rectángulo es P = 2l + 2w. Halla P, en cm, cuando l = 8.5 cm y w = 4 cm."
+   },
+   "a": "25",
+   "calc": "2*8.5+2*4",
+   "why": {
+    "en": "2 × 8.5 = 17 and 2 × 4 = 8, so P = 17 + 8 = 25 cm.",
+    "fr": "2 × 8,5 = 17 et 2 × 4 = 8, donc P = 17 + 8 = 25 cm.",
+    "ht": "2 × 8.5 = 17 epi 2 × 4 = 8, kidonk P = 17 + 8 = 25 cm.",
+    "es": "2 × 8.5 = 17 y 2 × 4 = 8, así que P = 17 + 8 = 25 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Temperatures convert with F = 1.8C + 32. What is 30 °C in °F?",
+    "fr": "Les températures se convertissent avec F = 1,8C + 32. Combien font 30 °C en °F ?",
+    "ht": "Tanperati yo konvèti ak F = 1.8C + 32. Konbyen 30 °C fè an °F?",
+    "es": "Las temperaturas se convierten con F = 1.8C + 32. ¿Cuánto son 30 °C en °F?"
+   },
+   "a": "86",
+   "calc": "1.8*30+32",
+   "why": {
+    "en": "Multiply first: 1.8 × 30 = 54, then add 32: 54 + 32 = 86 °F.",
+    "fr": "D'abord la multiplication : 1,8 × 30 = 54, puis on ajoute 32 : 54 + 32 = 86 °F.",
+    "ht": "Miltipliye an premye: 1.8 × 30 = 54, apre sa ajoute 32: 54 + 32 = 86 °F.",
+    "es": "Primero se multiplica: 1.8 × 30 = 54, luego se suma 32: 54 + 32 = 86 °F."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Suppose a ride costs a fixed 50 gourdes plus 20 gourdes for each kilometre: C = 50 + 20k. What does a 7 km ride cost, in gourdes?",
+    "fr": "Imagine qu'une course coûte 50 gourdes fixes plus 20 gourdes par kilomètre : C = 50 + 20k. Combien coûte une course de 7 km, en gourdes ?",
+    "ht": "Sipoze yon kous koute 50 goud fiks plis 20 goud pou chak kilomèt: C = 50 + 20k. Konbyen yon kous 7 km koute, an goud?",
+    "es": "Supón que un viaje cuesta 50 gourdes fijas más 20 gourdes por cada kilómetro: C = 50 + 20k. ¿Cuánto cuesta un viaje de 7 km, en gourdes?"
+   },
+   "a": "190",
+   "calc": "50+20*7",
+   "why": {
+    "en": "20 × 7 = 140 for the distance, plus the fixed 50: 50 + 140 = 190 gourdes. Not 490 (70 × 7): multiply before adding.",
+    "fr": "20 × 7 = 140 pour la distance, plus les 50 fixes : 50 + 140 = 190 gourdes. Pas 490 (70 × 7) : on multiplie avant d'additionner.",
+    "ht": "20 × 7 = 140 pou distans lan, plis 50 fiks yo: 50 + 140 = 190 goud. Se pa 490 (70 × 7): miltipliye anvan ou adisyone.",
+    "es": "20 × 7 = 140 por la distancia, más las 50 fijas: 50 + 140 = 190 gourdes. No 490 (70 × 7): se multiplica antes de sumar."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The pattern 4, 7, 10, 13, … has terms 3n + 1, where n is the position. What is the 20th term?",
+    "fr": "La suite 4, 7, 10, 13, … a pour termes 3n + 1, où n est le rang. Quel est le 20e terme ?",
+    "ht": "Sekans 4, 7, 10, 13, … gen tèm 3n + 1, kote n se pozisyon an. Ki 20yèm tèm nan?",
+    "es": "La sucesión 4, 7, 10, 13, … tiene términos 3n + 1, donde n es la posición. ¿Cuál es el término 20?"
+   },
+   "a": "61",
+   "calc": "3*20+1",
+   "why": {
+    "en": "n = 20: 3 × 20 + 1 = 61. Check the rule on the first term: 3 × 1 + 1 = 4.",
+    "fr": "n = 20 : 3 × 20 + 1 = 61. Vérifie la règle sur le premier terme : 3 × 1 + 1 = 4.",
+    "ht": "n = 20: 3 × 20 + 1 = 61. Verifye règ la sou premye tèm nan: 3 × 1 + 1 = 4.",
+    "es": "n = 20: 3 × 20 + 1 = 61. Comprueba la regla con el primer término: 3 × 1 + 1 = 4."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student says that the value of 4x when x = 5 is 45. What is the mistake?",
+    "fr": "Un élève dit que la valeur de 4x quand x = 5 est 45. Quelle est l'erreur ?",
+    "ht": "Yon elèv di valè 4x lè x = 5 se 45. Ki erè a?",
+    "es": "Un estudiante dice que el valor de 4x cuando x = 5 es 45. ¿Cuál es el error?"
+   },
+   "o": {
+    "en": [
+     "4x means 4 × x, so it is 20, not the digits side by side",
+     "There is no mistake",
+     "It should be 9, because 4 + 5 = 9",
+     "It should be 1, because 5 − 4 = 1"
+    ],
+    "fr": [
+     "4x veut dire 4 × x, donc c'est 20, pas les chiffres côte à côte",
+     "Il n'y a pas d'erreur",
+     "Ce devrait être 9, car 4 + 5 = 9",
+     "Ce devrait être 1, car 5 − 4 = 1"
+    ],
+    "ht": [
+     "4x vle di 4 × x, kidonk se 20, se pa chif yo youn bò lòt",
+     "Pa gen erè",
+     "Li ta dwe 9, paske 4 + 5 = 9",
+     "Li ta dwe 1, paske 5 − 4 = 1"
+    ],
+    "es": [
+     "4x significa 4 × x, así que es 20, no los dígitos uno al lado del otro",
+     "No hay ningún error",
+     "Debería ser 9, porque 4 + 5 = 9",
+     "Debería ser 1, porque 5 − 4 = 1"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A number next to a letter means multiply: 4x = 4 × 5 = 20.",
+    "fr": "Un nombre collé à une lettre veut dire multiplier : 4x = 4 × 5 = 20.",
+    "ht": "Yon nonb kole ak yon lèt vle di miltipliye: 4x = 4 × 5 = 20.",
+    "es": "Un número junto a una letra significa multiplicar: 4x = 4 × 5 = 20."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M5.OA1 — order of operations): Calculate 18 − 4 × 3 + 2.",
+    "fr": "Révision (M5.OA1 — priorités des opérations) : calcule 18 − 4 × 3 + 2.",
+    "ht": "Revizyon (M5.OA1 — lòd operasyon yo): kalkile 18 − 4 × 3 + 2.",
+    "es": "Repaso (M5.OA1 — orden de las operaciones): calcula 18 − 4 × 3 + 2."
+   },
+   "a": "8",
+   "calc": "18-4*3+2",
+   "why": {
+    "en": "Multiply first: 4 × 3 = 12. Then left to right: 18 − 12 = 6, 6 + 2 = 8. The same order is used when you evaluate expressions.",
+    "fr": "D'abord la multiplication : 4 × 3 = 12. Puis de gauche à droite : 18 − 12 = 6, 6 + 2 = 8. On suit le même ordre pour calculer une expression.",
+    "ht": "Miltipliye an premye: 4 × 3 = 12. Apre sa de goch a dwat: 18 − 12 = 6, 6 + 2 = 8. Se menm lòd la ou swiv pou kalkile yon ekspresyon.",
+    "es": "Primero la multiplicación: 4 × 3 = 12. Luego de izquierda a derecha: 18 − 12 = 6, 6 + 2 = 8. Es el mismo orden que usas al evaluar expresiones."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.NS2 — negative numbers): Calculate −9 + 4 − (−3).",
+    "fr": "Révision (M6.NS2 — nombres négatifs) : calcule −9 + 4 − (−3).",
+    "ht": "Revizyon (M6.NS2 — nonb negatif): kalkile −9 + 4 − (−3).",
+    "es": "Repaso (M6.NS2 — números negativos): calcula −9 + 4 − (−3)."
+   },
+   "a": "-2",
+   "calc": "-9+4+3",
+   "why": {
+    "en": "−9 + 4 = −5; subtracting −3 is adding 3: −5 + 3 = −2.",
+    "fr": "−9 + 4 = −5 ; soustraire −3, c'est ajouter 3 : −5 + 3 = −2.",
+    "ht": "−9 + 4 = −5; soustrè −3 se ajoute 3: −5 + 3 = −2.",
+    "es": "−9 + 4 = −5; restar −3 es sumar 3: −5 + 3 = −2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.RP2 — percents): What is 15% of 80?",
+    "fr": "Révision (M6.RP2 — pourcentages) : combien font 15 % de 80 ?",
+    "ht": "Revizyon (M6.RP2 — pousantaj): konbyen 15% nan 80 fè?",
+    "es": "Repaso (M6.RP2 — porcentajes): ¿cuánto es el 15 % de 80?"
+   },
+   "a": "12",
+   "calc": "0.15*80",
+   "why": {
+    "en": "10% of 80 = 8 and 5% = 4, so 15% = 12 (or 0.15 × 80 = 12).",
+    "fr": "10 % de 80 = 8 et 5 % = 4, donc 15 % = 12 (ou 0,15 × 80 = 12).",
+    "ht": "10% nan 80 = 8 epi 5% = 4, kidonk 15% = 12 (oswa 0.15 × 80 = 12).",
+    "es": "El 10 % de 80 = 8 y el 5 % = 4, así que el 15 % = 12 (o 0.15 × 80 = 12)."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "EXPRESSIONS WITH SEVERAL LETTERS, FRACTIONS AND NEGATIVES (a step towards grade 7). Substitute every letter with brackets, then follow the order of operations exactly. A fraction bar groups everything above it and everything below it: (a − b)/(2c) with a = 7, b = −5 and c = 3 is (7 − (−5)) ÷ (2 × 3) = 12 ÷ 6 = 2. Watch the difference between −x² and (−x)²: the power is done first, so −x² when x = −2 is −(4) = −4, while (−x)² = (2)² = 4. One expression can feed another: if y = 2x − 1 and z = y² + 3, first find y, then use it to find z.",
+    "WRITING EXPRESSIONS FOR PATTERNS AND SITUATIONS. Three consecutive whole numbers can be written n, n + 1 and n + 2, so their sum is 3n + 3. Even numbers are 2n and odd numbers 2n + 1. A percent change is a multiplier: a price p with 15% tax becomes 1.15p, and a 20% discount leaves 0.8p — a 20% discount followed by 10% tax gives 1.1 × 0.8 × p = 0.88p. Real formulas from science use the same skills: kinetic energy E = ½mv² (m in kg, v in m/s, E in joules) and the sum 1 + 2 + … + n = n(n + 1)/2.",
+    "CHECKING WHETHER TWO EXPRESSIONS ARE EQUAL. Two expressions are equivalent when they give the same value for EVERY value of the letters. Testing a few values is good evidence, but one value that gives different results — a counterexample — proves they are NOT equivalent. x² and 2x are equal when x = 0 and when x = 2, but x = 3 gives 9 and 6, so they are not equivalent. The next lesson (M6.EE3) shows how to prove that two expressions are equivalent with the distributive property."
+   ],
+   "fr": [
+    "EXPRESSIONS AVEC PLUSIEURS LETTRES, FRACTIONS ET NÉGATIFS (un pas vers la 5e / grade 7). Remplace chaque lettre en mettant des parenthèses, puis suis exactement les priorités. Une barre de fraction regroupe tout ce qui est au-dessus et tout ce qui est en dessous : (a − b)/(2c) avec a = 7, b = −5 et c = 3 donne (7 − (−5)) ÷ (2 × 3) = 12 ÷ 6 = 2. Attention à la différence entre −x² et (−x)² : la puissance se calcule d'abord, donc −x² quand x = −2 vaut −(4) = −4, alors que (−x)² = (2)² = 4. Une expression peut en nourrir une autre : si y = 2x − 1 et z = y² + 3, calcule d'abord y, puis utilise-le pour calculer z.",
+    "ÉCRIRE DES EXPRESSIONS POUR DES SUITES ET DES SITUATIONS. Trois nombres entiers consécutifs s'écrivent n, n + 1 et n + 2, donc leur somme est 3n + 3. Les nombres pairs s'écrivent 2n et les impairs 2n + 1. Une variation en pourcentage est un multiplicateur : un prix p avec 15 % de taxe devient 1,15p, et une remise de 20 % laisse 0,8p — une remise de 20 % suivie d'une taxe de 10 % donne 1,1 × 0,8 × p = 0,88p. Les vraies formules des sciences demandent les mêmes savoir-faire : l'énergie cinétique E = ½mv² (m en kg, v en m/s, E en joules) et la somme 1 + 2 + … + n = n(n + 1)/2.",
+    "VÉRIFIER SI DEUX EXPRESSIONS SONT ÉGALES. Deux expressions sont équivalentes quand elles donnent la même valeur pour TOUTES les valeurs des lettres. Tester quelques valeurs est un bon indice, mais une seule valeur qui donne des résultats différents — un contre-exemple — prouve qu'elles ne sont PAS équivalentes. x² et 2x sont égaux quand x = 0 et quand x = 2, mais x = 3 donne 9 et 6, donc elles ne sont pas équivalentes. La leçon suivante (M6.EE3) montre comment prouver que deux expressions sont équivalentes avec la distributivité."
+   ],
+   "ht": [
+    "EKSPRESYON AK PLIZYÈ LÈT, FRAKSYON AK NEGATIF (yon pa pou rive nan klas 7yèm ane). Ranplase chak lèt ak parantèz, epi swiv lòd operasyon yo egzakteman. Yon ba fraksyon mete ansanm tout sa ki anwo l ak tout sa ki anba l: (a − b)/(2c) ak a = 7, b = −5 epi c = 3 bay (7 − (−5)) ÷ (2 × 3) = 12 ÷ 6 = 2. Veye diferans ant −x² ak (−x)²: pwisans lan fèt an premye, kidonk −x² lè x = −2 se −(4) = −4, alòske (−x)² = (2)² = 4. Yon ekspresyon ka bay yon lòt manje: si y = 2x − 1 epi z = y² + 3, jwenn y an premye, apre sa sèvi ak li pou jwenn z.",
+    "EKRI EKSPRESYON POU SEKANS AK SITIYASYON. Twa nonb antye youn dèyè lòt ka ekri n, n + 1 ak n + 2, kidonk sòm yo se 3n + 3. Nonb pè yo se 2n epi nonb enpè yo se 2n + 1. Yon chanjman an pousantaj se yon miltiplikatè: yon pri p ak 15% taks vin 1.15p, epi yon rabè 20% kite 0.8p — yon rabè 20% swiv pa 10% taks bay 1.1 × 0.8 × p = 0.88p. Vrè fòmil syans yo mande menm konpetans yo: enèji sinetik E = ½mv² (m an kg, v an m/s, E an joul) ak sòm 1 + 2 + … + n = n(n + 1)/2.",
+    "VERIFYE SI DE EKSPRESYON EGAL. De ekspresyon ekivalan lè yo bay menm valè pou TOUT valè lèt yo. Eseye kèk valè se yon bon endis, men yon sèl valè ki bay rezilta diferan — yon kontr-egzanp — pwouve yo PA ekivalan. x² ak 2x egal lè x = 0 ak lè x = 2, men x = 3 bay 9 ak 6, kidonk yo pa ekivalan. Pwochen leson an (M6.EE3) montre kijan pou pwouve de ekspresyon ekivalan ak pwopriyete distribitif la."
+   ],
+   "es": [
+    "EXPRESIONES CON VARIAS LETRAS, FRACCIONES Y NEGATIVOS (un paso hacia el grado 7). Sustituye cada letra con paréntesis y luego sigue exactamente el orden de las operaciones. La raya de fracción agrupa todo lo que está encima y todo lo que está debajo: (a − b)/(2c) con a = 7, b = −5 y c = 3 es (7 − (−5)) ÷ (2 × 3) = 12 ÷ 6 = 2. Fíjate en la diferencia entre −x² y (−x)²: la potencia se hace primero, así que −x² cuando x = −2 es −(4) = −4, mientras que (−x)² = (2)² = 4. Una expresión puede alimentar a otra: si y = 2x − 1 y z = y² + 3, primero halla y y luego úsalo para hallar z.",
+    "ESCRIBIR EXPRESIONES PARA SUCESIONES Y SITUACIONES. Tres números enteros consecutivos se escriben n, n + 1 y n + 2, así que su suma es 3n + 3. Los números pares son 2n y los impares 2n + 1. Un cambio porcentual es un multiplicador: un precio p con 15 % de impuesto se convierte en 1.15p, y un descuento del 20 % deja 0.8p; un descuento del 20 % seguido de un impuesto del 10 % da 1.1 × 0.8 × p = 0.88p. Las fórmulas reales de las ciencias usan las mismas destrezas: la energía cinética E = ½mv² (m en kg, v en m/s, E en julios) y la suma 1 + 2 + … + n = n(n + 1)/2.",
+    "COMPROBAR SI DOS EXPRESIONES SON IGUALES. Dos expresiones son equivalentes cuando dan el mismo valor para TODOS los valores de las letras. Probar algunos valores es una buena pista, pero un solo valor que dé resultados distintos — un contraejemplo — demuestra que NO son equivalentes. x² y 2x son iguales cuando x = 0 y cuando x = 2, pero x = 3 da 9 y 6, así que no son equivalentes. La próxima lección (M6.EE3) muestra cómo demostrar que dos expresiones son equivalentes con la propiedad distributiva."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the value of (a − b)/(2c) when a = 7, b = −5 and c = 3.",
+     "fr": "Calcule la valeur de (a − b)/(2c) quand a = 7, b = −5 et c = 3.",
+     "ht": "Kalkile valè (a − b)/(2c) lè a = 7, b = −5 epi c = 3.",
+     "es": "Halla el valor de (a − b)/(2c) cuando a = 7, b = −5 y c = 3."
+    },
+    "a": "2",
+    "calc": "(7-(-5))/(2*3)",
+    "why": {
+     "en": "Top: 7 − (−5) = 12. Bottom: 2 × 3 = 6. 12 ÷ 6 = 2.",
+     "fr": "Haut : 7 − (−5) = 12. Bas : 2 × 3 = 6. 12 ÷ 6 = 2.",
+     "ht": "Anwo: 7 − (−5) = 12. Anba: 2 × 3 = 6. 12 ÷ 6 = 2.",
+     "es": "Arriba: 7 − (−5) = 12. Abajo: 2 × 3 = 6. 12 ÷ 6 = 2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the value of −x² + 3x when x = −2.",
+     "fr": "Calcule la valeur de −x² + 3x quand x = −2.",
+     "ht": "Kalkile valè −x² + 3x lè x = −2.",
+     "es": "Halla el valor de −x² + 3x cuando x = −2."
+    },
+    "a": "-10",
+    "calc": "-1*(-2)^2+3*(-2)",
+    "why": {
+     "en": "The power first: x² = (−2)² = 4, so −x² = −4. Then 3x = 3 × (−2) = −6. −4 + (−6) = −10.",
+     "fr": "D'abord la puissance : x² = (−2)² = 4, donc −x² = −4. Puis 3x = 3 × (−2) = −6. −4 + (−6) = −10.",
+     "ht": "Pwisans lan an premye: x² = (−2)² = 4, kidonk −x² = −4. Apre sa 3x = 3 × (−2) = −6. −4 + (−6) = −10.",
+     "es": "Primero la potencia: x² = (−2)² = 4, así que −x² = −4. Luego 3x = 3 × (−2) = −6. −4 + (−6) = −10."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the value of a² + b² − 2ab when a = 7 and b = 4.",
+     "fr": "Calcule la valeur de a² + b² − 2ab quand a = 7 et b = 4.",
+     "ht": "Kalkile valè a² + b² − 2ab lè a = 7 epi b = 4.",
+     "es": "Halla el valor de a² + b² − 2ab cuando a = 7 y b = 4."
+    },
+    "a": "9",
+    "calc": "7^2+4^2-2*7*4",
+    "why": {
+     "en": "49 + 16 − 56 = 9. (It equals (a − b)² = 3² = 9 — you will meet this identity later.)",
+     "fr": "49 + 16 − 56 = 9. (Cela vaut (a − b)² = 3² = 9 — tu retrouveras cette identité plus tard.)",
+     "ht": "49 + 16 − 56 = 9. (Sa egal (a − b)² = 3² = 9 — w ap rekontre idantite sa a pita.)",
+     "es": "49 + 16 − 56 = 9. (Es igual a (a − b)² = 3² = 9; verás esta identidad más adelante.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The sum of three consecutive whole numbers is 3n + 3, where n is the smallest. The sum is 126. What is the smallest number?",
+     "fr": "La somme de trois nombres entiers consécutifs est 3n + 3, où n est le plus petit. La somme vaut 126. Quel est le plus petit nombre ?",
+     "ht": "Sòm twa nonb antye youn dèyè lòt se 3n + 3, kote n se pi piti a. Sòm lan se 126. Ki pi piti nonb lan?",
+     "es": "La suma de tres números enteros consecutivos es 3n + 3, donde n es el menor. La suma es 126. ¿Cuál es el número menor?"
+    },
+    "a": "41",
+    "calc": "(126-3)/3",
+    "why": {
+     "en": "3n + 3 = 126, so 3n = 123 and n = 41. Check: 41 + 42 + 43 = 126.",
+     "fr": "3n + 3 = 126, donc 3n = 123 et n = 41. Vérification : 41 + 42 + 43 = 126.",
+     "ht": "3n + 3 = 126, kidonk 3n = 123 epi n = 41. Verifikasyon: 41 + 42 + 43 = 126.",
+     "es": "3n + 3 = 126, así que 3n = 123 y n = 41. Comprobación: 41 + 42 + 43 = 126."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A jacket costs p dollars. It is reduced by 20%, then 10% tax is added to the reduced price, so the total is 1.1 × 0.8 × p. Find the total, in dollars, when p = 50.",
+     "fr": "Une veste coûte p dollars. Elle est soldée de 20 %, puis on ajoute 10 % de taxe au prix soldé ; le total est donc 1,1 × 0,8 × p. Calcule le total, en dollars, quand p = 50.",
+     "ht": "Yon vès koute p dola. Yo bay 20% rabè sou li, apre sa yo ajoute 10% taks sou pri rabè a, kidonk total la se 1.1 × 0.8 × p. Kalkile total la, an dola, lè p = 50.",
+     "es": "Una chaqueta cuesta p dólares. Se rebaja un 20 % y luego se añade un 10 % de impuesto al precio rebajado, así que el total es 1.1 × 0.8 × p. Halla el total, en dólares, cuando p = 50."
+    },
+    "a": "44",
+    "calc": "1.1*0.8*50",
+    "why": {
+     "en": "0.8 × 50 = 40 after the discount; 1.1 × 40 = 44 with tax. Not $45: the 10% is taken of $40, not of $50.",
+     "fr": "0,8 × 50 = 40 après la remise ; 1,1 × 40 = 44 avec la taxe. Pas 45 $ : les 10 % se prennent sur 40 $, pas sur 50 $.",
+     "ht": "0.8 × 50 = 40 apre rabè a; 1.1 × 40 = 44 ak taks la. Se pa 45 dola: 10% la kalkile sou 40 dola, se pa sou 50 dola.",
+     "es": "0.8 × 50 = 40 después del descuento; 1.1 × 40 = 44 con el impuesto. No $45: el 10 % se calcula sobre $40, no sobre $50."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The area of a ring between two circles of radius R and r is π(R² − r²). Using π = 3.14, find the area, in cm², when R = 5 cm and r = 3 cm.",
+     "fr": "L'aire d'une couronne entre deux cercles de rayons R et r est π(R² − r²). Avec π = 3,14, calcule l'aire, en cm², quand R = 5 cm et r = 3 cm.",
+     "ht": "Sifas yon bag ant de sèk ki gen reyon R ak r se π(R² − r²). Ak π = 3.14, kalkile sifas la, an cm², lè R = 5 cm epi r = 3 cm.",
+     "es": "El área de un anillo entre dos círculos de radios R y r es π(R² − r²). Con π = 3.14, halla el área, en cm², cuando R = 5 cm y r = 3 cm."
+    },
+    "a": "50.24",
+    "calc": "3.14*(5^2-3^2)",
+    "why": {
+     "en": "R² − r² = 25 − 9 = 16, then 3.14 × 16 = 50.24 cm². Not 3.14 × 2² = 12.56: square each radius first, then subtract.",
+     "fr": "R² − r² = 25 − 9 = 16, puis 3,14 × 16 = 50,24 cm². Pas 3,14 × 2² = 12,56 : on élève chaque rayon au carré d'abord, puis on soustrait.",
+     "ht": "R² − r² = 25 − 9 = 16, apre sa 3.14 × 16 = 50.24 cm². Se pa 3.14 × 2² = 12.56: mete chak reyon o kare an premye, apre sa soustrè.",
+     "es": "R² − r² = 25 − 9 = 16, luego 3.14 × 16 = 50.24 cm². No 3.14 × 2² = 12.56: primero se eleva al cuadrado cada radio y después se resta."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Kinetic energy is E = ½mv². Find E, in joules, when m = 4 kg and v = 3 m/s.",
+     "fr": "L'énergie cinétique est E = ½mv². Calcule E, en joules, quand m = 4 kg et v = 3 m/s.",
+     "ht": "Enèji sinetik se E = ½mv². Kalkile E, an joul, lè m = 4 kg epi v = 3 m/s.",
+     "es": "La energía cinética es E = ½mv². Halla E, en julios, cuando m = 4 kg y v = 3 m/s."
+    },
+    "a": "18",
+    "calc": "0.5*4*3^2",
+    "why": {
+     "en": "Only v is squared: v² = 9. Then ½ × 4 × 9 = 18 J. Not ½ × (4 × 3)² = 72.",
+     "fr": "Seul v est au carré : v² = 9. Puis ½ × 4 × 9 = 18 J. Pas ½ × (4 × 3)² = 72.",
+     "ht": "Se sèlman v ki o kare: v² = 9. Apre sa ½ × 4 × 9 = 18 J. Se pa ½ × (4 × 3)² = 72.",
+     "es": "Solo v está al cuadrado: v² = 9. Luego ½ × 4 × 9 = 18 J. No ½ × (4 × 3)² = 72."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "1 + 2 + 3 + … + n = n(n + 1)/2. Find 1 + 2 + 3 + … + 40.",
+     "fr": "1 + 2 + 3 + … + n = n(n + 1)/2. Calcule 1 + 2 + 3 + … + 40.",
+     "ht": "1 + 2 + 3 + … + n = n(n + 1)/2. Kalkile 1 + 2 + 3 + … + 40.",
+     "es": "1 + 2 + 3 + … + n = n(n + 1)/2. Calcula 1 + 2 + 3 + … + 40."
+    },
+    "a": "820",
+    "calc": "40*41/2",
+    "why": {
+     "en": "n = 40: 40 × 41 ÷ 2 = 1640 ÷ 2 = 820.",
+     "fr": "n = 40 : 40 × 41 ÷ 2 = 1640 ÷ 2 = 820.",
+     "ht": "n = 40: 40 × 41 ÷ 2 = 1640 ÷ 2 = 820.",
+     "es": "n = 40: 40 × 41 ÷ 2 = 1640 ÷ 2 = 820."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "y = 2x − 1 and z = y² + 3. Find z when x = 4.",
+     "fr": "y = 2x − 1 et z = y² + 3. Calcule z quand x = 4.",
+     "ht": "y = 2x − 1 epi z = y² + 3. Kalkile z lè x = 4.",
+     "es": "y = 2x − 1 y z = y² + 3. Halla z cuando x = 4."
+    },
+    "a": "52",
+    "calc": "(2*4-1)^2+3",
+    "why": {
+     "en": "First y = 2 × 4 − 1 = 7, then z = 7² + 3 = 49 + 3 = 52.",
+     "fr": "D'abord y = 2 × 4 − 1 = 7, puis z = 7² + 3 = 49 + 3 = 52.",
+     "ht": "Anvan y = 2 × 4 − 1 = 7, apre sa z = 7² + 3 = 49 + 3 = 52.",
+     "es": "Primero y = 2 × 4 − 1 = 7, luego z = 7² + 3 = 49 + 3 = 52."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which value of x shows that x² and 2x are NOT equivalent?",
+     "fr": "Quelle valeur de x montre que x² et 2x ne sont PAS équivalentes ?",
+     "ht": "Ki valè x ki montre x² ak 2x PA ekivalan?",
+     "es": "¿Qué valor de x muestra que x² y 2x NO son equivalentes?"
+    },
+    "o": {
+     "en": [
+      "x = 3",
+      "x = 0",
+      "x = 2",
+      "No value: they are always equal"
+     ],
+     "fr": [
+      "x = 3",
+      "x = 0",
+      "x = 2",
+      "Aucune valeur : elles sont toujours égales"
+     ],
+     "ht": [
+      "x = 3",
+      "x = 0",
+      "x = 2",
+      "Pa gen valè: yo toujou egal"
+     ],
+     "es": [
+      "x = 3",
+      "x = 0",
+      "x = 2",
+      "Ningún valor: siempre son iguales"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "x = 0 gives 0 and 0, x = 2 gives 4 and 4, but x = 3 gives 9 and 6 — one counterexample is enough.",
+     "fr": "x = 0 donne 0 et 0, x = 2 donne 4 et 4, mais x = 3 donne 9 et 6 — un seul contre-exemple suffit.",
+     "ht": "x = 0 bay 0 ak 0, x = 2 bay 4 ak 4, men x = 3 bay 9 ak 6 — yon sèl kontr-egzanp ase.",
+     "es": "x = 0 da 0 y 0, x = 2 da 4 y 4, pero x = 3 da 9 y 6: un solo contraejemplo basta."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "n is a whole number. Which expression is always odd?",
+     "fr": "n est un nombre entier. Quelle expression est toujours impaire ?",
+     "ht": "n se yon nonb antye. Ki ekspresyon ki toujou enpè?",
+     "es": "n es un número entero. ¿Qué expresión es siempre impar?"
+    },
+    "o": {
+     "en": [
+      "2n + 1",
+      "2n",
+      "n + 1",
+      "3n"
+     ],
+     "fr": [
+      "2n + 1",
+      "2n",
+      "n + 1",
+      "3n"
+     ],
+     "ht": [
+      "2n + 1",
+      "2n",
+      "n + 1",
+      "3n"
+     ],
+     "es": [
+      "2n + 1",
+      "2n",
+      "n + 1",
+      "3n"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "2n is always even, so 2n + 1 is always one more than an even number: odd. n + 1 and 3n are odd only for some n.",
+     "fr": "2n est toujours pair, donc 2n + 1 est toujours un de plus qu'un nombre pair : impair. n + 1 et 3n ne sont impairs que pour certains n.",
+     "ht": "2n toujou pè, kidonk 2n + 1 toujou youn plis pase yon nonb pè: enpè. n + 1 ak 3n enpè sèlman pou kèk n.",
+     "es": "2n siempre es par, así que 2n + 1 siempre es uno más que un número par: impar. n + 1 y 3n solo son impares para algunos n."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal). (1) A number trick: think of a number n, add 5, double the result, subtract 4, halve it, then subtract the number you started with. Type the expression after each step (n + 5, then 2(n + 5) = 2n + 10, and so on) and explain why everyone ends with 3. Test the trick with three starting numbers, one of them negative and one a decimal. (2) Invent your own trick of at least five steps that always ends with 7. Type its expression after every step, then test it in the built-in sheet (🛠): starting number in A1 and the whole trick as one formula in B1, for example =((A1+5)*2-4)/2-A1 for the trick in part 1; try five values of A1. (3) Notebooks cost 35 gourdes each and a shop gives 10% off. Write the total for n notebooks in two ways — 35n − 0.1 × 35n and 0.9 × 35n — and check with three values of n that both give the same total. Explain in one sentence why they always agree. No outside websites: only this lesson and the built-in sheet.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal). (1) Un tour de magie : pense à un nombre n, ajoute 5, double le résultat, enlève 4, prends la moitié, puis enlève le nombre de départ. Tape l'expression après chaque étape (n + 5, puis 2(n + 5) = 2n + 10, etc.) et explique pourquoi tout le monde tombe sur 3. Teste le tour avec trois nombres de départ, dont un négatif et un décimal. (2) Invente ton propre tour d'au moins cinq étapes qui tombe toujours sur 7. Tape son expression après chaque étape, puis teste-le dans le tableur intégré (🛠) : le nombre de départ dans A1 et tout le tour en une seule formule dans B1, par exemple =((A1+5)*2-4)/2-A1 pour le tour de la partie 1 ; essaie cinq valeurs de A1. (3) Des cahiers coûtent 35 gourdes chacun et un magasin fait 10 % de remise. Écris le total pour n cahiers de deux façons — 35n − 0,1 × 35n et 0,9 × 35n — et vérifie avec trois valeurs de n que les deux donnent le même total. Explique en une phrase pourquoi elles sont toujours d'accord. Pas de sites extérieurs : seulement cette leçon et le tableur intégré.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou). (1) Yon trik nonb: panse ak yon nonb n, ajoute 5, double rezilta a, retire 4, pran mwatye li, apre sa retire nonb ou te kòmanse a. Tape ekspresyon an apre chak etap (n + 5, apre sa 2(n + 5) = 2n + 10, elatriye) epi esplike poukisa tout moun rive sou 3. Eseye trik la ak twa nonb depa, youn negatif ak youn desimal. (2) Envante pwòp trik pa w ki gen omwen senk etap epi ki toujou rive sou 7. Tape ekspresyon li apre chak etap, apre sa eseye l nan fèy kalkil Akademi an (🛠): nonb depa a nan A1 ak tout trik la an yon sèl fòmil nan B1, pa egzanp =((A1+5)*2-4)/2-A1 pou trik pati 1 la; eseye senk valè pou A1. (3) Kaye koute 35 goud chak epi yon magazen bay 10% rabè. Ekri total la pou n kaye an de fason — 35n − 0.1 × 35n ak 0.9 × 35n — epi verifye ak twa valè n ke toude bay menm total. Esplike nan yon fraz poukisa yo toujou dakò. Pa gen sit deyò: sèlman leson sa a ak fèy kalkil la.",
+   "es": "Proyecto para ir más lejos (20 a 30 minutos, escrito en tu diario). (1) Un truco de números: piensa un número n, súmale 5, duplica el resultado, réstale 4, toma la mitad y luego resta el número con el que empezaste. Escribe la expresión después de cada paso (n + 5, luego 2(n + 5) = 2n + 10, etc.) y explica por qué todos terminan en 3. Prueba el truco con tres números iniciales, uno negativo y uno decimal. (2) Inventa tu propio truco de al menos cinco pasos que siempre termine en 7. Escribe su expresión después de cada paso y pruébalo en la hoja de cálculo de la Academia (🛠): el número inicial en A1 y todo el truco en una sola fórmula en B1, por ejemplo =((A1+5)*2-4)/2-A1 para el truco de la parte 1; prueba cinco valores de A1. (3) Los cuadernos cuestan 35 gourdes cada uno y una tienda hace un 10 % de descuento. Escribe el total para n cuadernos de dos maneras — 35n − 0.1 × 35n y 0.9 × 35n — y comprueba con tres valores de n que las dos dan el mismo total. Explica en una oración por qué siempre coinciden. Sin sitios web externos: solo esta lección y la hoja de cálculo."
+  }
+ }
+}
