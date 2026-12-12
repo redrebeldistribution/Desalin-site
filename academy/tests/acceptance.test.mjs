@@ -1875,6 +1875,26 @@ test('31. language basics (owner, Dec 11 2026: "teach students the basics for la
   // foundations units: written in order from 1, 5 checks, explanation in 4 languages, a verb table
   const F0 = W.languages.french.F0; assert.ok(F0.length >= 4 && F0.length <= F0_TOTAL);
   F0.forEach((u, i) => { assert.equal(u.week, i + 1); assert.equal(u.check.length, 5); for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(u.teach[l]); assert.ok(u.table.length >= 3); assert.equal(u.days.length, 5); });
+  // units are written in the owner's order (Dec 11 2026); at least units 1–6 exist now
+  assert.ok(F0.length >= 6, `F0 units written: ${F0.length}`);
+  const TOPIC = { 5: /parlons.*parlez|-ons/, 6: /ne … pas/ };
+  for (const [n, re] of Object.entries(TOPIC)) if (F0[n - 1]) assert.ok(re.test(JSON.stringify(F0[n - 1].table)), `unit ${n} table teaches its topic`);
+  // verbs unlock with the unit that teaches them: a written unit N names every verb that unlocks at F0.N
+  for (const v of V.french.verbs.filter((x) => x.unlock.startsWith('F0.'))) {
+    const n = +v.unlock.slice(3); assert.ok(n >= 1 && n <= F0_TOTAL, v.inf);
+    if (F0[n - 1] && v.inf !== 'être') assert.ok(   // être is drilled from day 1 and taught in unit 2
+      F0[n - 1].vocab.includes(v.inf) || JSON.stringify(F0[n - 1].teach.fr).includes(v.inf), `unit ${n} teaches ${v.inf}`);
+  }
+  // from unit 5 on (learning science, owner Dec 11 2026): 5 checks + 8 new practice items + 2–3 review items from
+  // earlier units (named), every item with a 'why' in 4 languages, 6–8 examples
+  for (const u of F0.filter((x) => x.week >= 5)) {
+    const review = u.practice.filter((p) => /^Révision \(unité (\d+)/.test(p[0]));
+    assert.ok(u.practice.length - review.length >= 8, `unit ${u.week}: 8 new practice items`);
+    assert.ok(review.length >= 2 && review.length <= 3, `unit ${u.week}: 2–3 review items`);
+    for (const p of review) assert.ok(+/unité (\d+)/.exec(p[0])[1] < u.week, `unit ${u.week}: review comes from an earlier unit`);
+    for (const p of [...u.check, ...u.practice]) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(p[3]?.[l], `unit ${u.week}: why.${l} for "${p[0]}"`);
+    assert.ok(u.examples.length >= 6 && u.examples.length <= 8, `unit ${u.week}: 6–8 examples`);
+  }
   // a below-beginner student: F0 unit 1, about 40 min of French; the unit stays until mastered
   const rec = { settings: settingsFromAnswers({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en', days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: ['fr', 'es'] }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() };
   rec.settings.languages.french.confirmed = 'pre-A1';

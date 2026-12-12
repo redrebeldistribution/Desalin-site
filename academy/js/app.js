@@ -809,7 +809,7 @@ function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, 
   if (p[0] === 'num') return { id: k, type: 'num', q: p[1], a: p[2] };
   if (p[0] === 'mc') return { id: k, type: 'mc', q: p[1], o: p[2], a: p[3] };
   // language units are written right-answer-first: show the options in a seeded order (same order on every visit)
-  if (Array.isArray(p[1]) && typeof p[2] === 'number') { const ord = seededOrder(p[1].length, k); return { id: k, type: 'mc', q: p[0], o: ord.map((i) => p[1][i]), a: ord.indexOf(p[2]), why: p[3] }; }
+  if (Array.isArray(p[1]) && typeof p[2] === 'number') { const ord = seededOrder(p[1].length, k); return { id: k, type: 'mc', q: p[0], o: ord.map((i) => p[1][i]), a: ord.indexOf(p[2]), why: Lx(p[3]) }; }   // why: a string, or {en,fr,ht,es} (F0 units 5+)
   return null;
 }
 // Review items for the warm-up: last week's practice and check in the same subject (language units, written weeks
