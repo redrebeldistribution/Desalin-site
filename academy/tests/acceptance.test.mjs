@@ -723,7 +723,27 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
     assert.ok(les.advanced?.practice?.length >= 8, `${id}: advanced part`);
   }
   assert.deepEqual(teach.filter((s) => written.includes(s)), teach.slice(0, written.length), 'written in the teaching order, with no gap');
-  for (const id of written) {
+  // English basics one grade further down (build plan item 5 'ESL basics', Dec 12 2026): grade-2 English lessons (E2.*),
+  // same form, written in the K–12 teaching order; each new one has 2–3 named review items from EARLIER skills
+  // (grade 1 or earlier in grade 2) and a Go-deeper advanced part
+  const teach2 = G.gradeSkills(K, 'english', 2).map((s) => s.id), before2 = [...G.gradeSkills(K, 'english', 1).map((s) => s.id), ...teach2];
+  const written2 = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 2 && K.skills[id]?.subject === 'english');
+  for (const id of ['E2.FS1', 'E2.FS2']) assert.ok(written2.includes(id), `${id} is written`);
+  assert.deepEqual(teach2.filter((s) => written2.includes(s)), teach2.slice(0, written2.length), 'grade-2 English written in the teaching order, with no gap');
+  for (const id of written2) {
+    const les = J(`../content/lessons/${id}.json`);
+    const rev = les.practice.filter((p) => /^Review \(E[12]\.[A-Z]+\d — [^)]+\): /.test(p.q.en));
+    assert.ok(rev.length >= 2 && rev.length <= 3, `${id}: 2–3 review items from earlier skills`);
+    for (const p of rev) {
+      const src = p.q.en.match(/^Review \((E[12]\.[A-Z]+\d)/)[1];
+      assert.ok(before2.indexOf(src) >= 0 && before2.indexOf(src) < before2.indexOf(id), `${id}: review item from an earlier skill (${src})`);
+      assert.match(p.q.fr, /^Révision \(/); assert.match(p.q.ht, /^Revizyon \(/); assert.match(p.q.es, /^Repaso \(/);
+    }
+    assert.ok(les.practice.length - rev.length >= 13, `${id}: 13+ new practice items`);
+    assert.ok(les.advanced?.practice?.length >= 8, `${id}: advanced part`);
+    assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en), `${id}: every day has a world connection`);
+  }
+  for (const id of [...written, ...written2]) {
     const les = J(`../content/lessons/${id}.json`);
     assert.equal(les.skill, id); assert.equal(les.subject, 'english'); assert.equal(les.lang, undefined, `${id}: an English-text lesson has no "lang"`);
     for (const f of ['title', 'explain', 'goals']) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les[f][l]?.length, `${id} ${f} in ${l}`);
@@ -751,9 +771,19 @@ test('19. grade-3 English language arts (build plan item 5, for English as a sec
       date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
     }
   }
+  // a Spanish-speaking 3rd grader whose English placement found grade 2: the grade-2 English lessons, in order, each until mastered
+  const beto = mk({ grade: '3', ageRange: '8', country: 'DO', homeLangs: ['es'], uiLang: 'es' }, { placement: { reading: { done: 'x', solid: 1, startGrade: 2 } } });
+  let d2 = new Date('2027-01-11T12:00:00Z');
+  for (const sid of teach2.filter((s) => written2.includes(s))) for (let k = 0; k < 3; k++) {
+    const day = d2.toISOString().slice(0, 10), p = buildPlan(beto, cur, day, { k12: K, lessons });
+    const en = p.blocks.find((b) => b.subject === 'english');
+    assert.equal(en.k12.grade, 2); assert.equal(en.k12.skill, sid, `grade-2 English taught in order, day ${k + 1} of the lesson`); assert.ok(en.curated);
+    addEvidence(beto, G.evidenceKey('english', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
+    d2 = new Date(d2.getTime() + 86400000); if (d2.getUTCDay() === 6) d2 = new Date(d2.getTime() + 2 * 86400000);
+  }
 });
 
-test('20. 8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV), world (W8.CIV), money (F8.4) and AI Studio (AI8.5), and week 8 math (M8.A5), English (E8.LIT, E8.CRAFT), science (S8.BIO), world (W8.MED) and money (F8.2) have their answer-checked lessons, and week 9 math (M8.S1, M8.S2), English (E8.ARG), science (S8.EAR), world (W8.C20), money (F8.3) and AI Studio (AI8.3) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
+test('20.8th-grade weeks 6–9 (build plan item 0): each outline skill with a written lesson is taught from it, week 7 math (M8.G1), English (E8.RES), science (S8.WAV), world (W8.CIV), money (F8.4) and AI Studio (AI8.5), and week 8 math (M8.A5), English (E8.LIT, E8.CRAFT), science (S8.BIO), world (W8.MED) and money (F8.2) have their answer-checked lessons, and week 9 math (M8.S1, M8.S2), English (E8.ARG), science (S8.EAR), world (W8.C20), money (F8.3) and AI Studio (AI8.3) have their answer-checked lessons, and every outline week has its own movement routine', async () => {
   const index = J('../content/lessons/index.json');
   // lessons written for weeks 6–9 by item 0 (week 7: math M8.G1, English E8.RES, science S8.WAV, world W8.CIV, money F8.4, AI Studio AI8.5)
   for (const id of ['M8.G1', 'E8.RES', 'S8.WAV', 'W8.CIV', 'F8.4', 'AI8.5', 'M8.A5', 'E8.LIT', 'E8.CRAFT', 'S8.BIO', 'W8.MED', 'F8.2', 'M8.S1', 'M8.S2', 'E8.ARG', 'S8.EAR', 'W8.C20', 'F8.3', 'AI8.3']) {
@@ -1889,7 +1919,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
