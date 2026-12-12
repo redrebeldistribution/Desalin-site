@@ -1,0 +1,1092 @@
+{
+ "skill": "M6.PR1",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Probability as a fraction: how likely is it?",
+  "fr": "La probabilité sous forme de fraction : quelles sont les chances ?",
+  "ht": "Pwobabilite an fraksyon: ki chans genyen?",
+  "es": "La probabilidad como fracción: ¿qué tan probable es?"
+ },
+ "goals": {
+  "en": [
+   "Place events on the probability scale from 0 (impossible) to 1 (certain) and use the words impossible, unlikely, even chance, likely and certain",
+   "Find the probability of an event with equally likely outcomes as favourable outcomes ÷ ALL possible outcomes",
+   "Find the probability that an event does NOT happen as 1 − P, and write probabilities as fractions, decimals and percents",
+   "Estimate a probability from an experiment (relative frequency) and predict the expected number of results in many trials"
+  ],
+  "fr": [
+   "Placer des événements sur l'échelle des probabilités, de 0 (impossible) à 1 (certain), avec les mots impossible, peu probable, une chance sur deux, probable et certain",
+   "Trouver la probabilité d'un événement dont les issues sont équiprobables : issues favorables ÷ TOUTES les issues possibles",
+   "Trouver la probabilité qu'un événement NE se produise PAS avec 1 − P, et écrire une probabilité en fraction, en décimal et en pourcentage",
+   "Estimer une probabilité à partir d'une expérience (fréquence) et prévoir le nombre de résultats attendus sur beaucoup d'essais"
+  ],
+  "ht": [
+   "Mete evènman sou echèl pwobabilite a soti 0 (enposib) rive 1 (sèten) epi sèvi ak mo enposib, pa twò posib, mwatye chans, gen anpil chans ak sèten",
+   "Jwenn pwobabilite yon evènman ki gen rezilta ki gen menm chans: rezilta favorab ÷ TOUT rezilta posib yo",
+   "Jwenn pwobabilite pou yon evènman PA rive ak 1 − P, epi ekri pwobabilite an fraksyon, an desimal ak an pousantaj",
+   "Estime yon pwobabilite apati yon eksperyans (frekans relatif) epi prevwa kantite rezilta nou ka atann sou anpil esè"
+  ],
+  "es": [
+   "Situar sucesos en la escala de probabilidad, de 0 (imposible) a 1 (seguro), con las palabras imposible, poco probable, mitad de probabilidad, probable y seguro",
+   "Hallar la probabilidad de un suceso con resultados igualmente probables: casos favorables ÷ TODOS los casos posibles",
+   "Hallar la probabilidad de que un suceso NO ocurra con 1 − P, y escribir probabilidades como fracciones, decimales y porcentajes",
+   "Estimar una probabilidad a partir de un experimento (frecuencia relativa) y predecir el número esperado de resultados en muchos intentos"
+  ]
+ },
+ "explain": {
+  "en": [
+   "PROBABILITY measures how likely an event is, on a scale from 0 to 1. An IMPOSSIBLE event has probability 0 (rolling a 7 on an ordinary die). A CERTAIN event has probability 1 (rolling a number less than 7). Everything else lies in between: close to 0 is UNLIKELY, 1/2 is an EVEN CHANCE (a fair coin landing heads), close to 1 is LIKELY. A probability can never be negative and never bigger than 1: if you get −1/2 or 5/4, something has gone wrong.",
+   "When all the outcomes are EQUALLY LIKELY (a fair die, a fair coin, a counter taken at random from a bag), P(event) = number of favourable outcomes ÷ TOTAL number of possible outcomes. A bag has 3 red and 7 blue counters: there are 3 + 7 = 10 counters in all, so P(red) = 3/10. The most common mistake is to compare red with blue (3/7): the bottom of the fraction must be the TOTAL. For a fair die, P(even number) = 3/6 = 1/2, because 2, 4 and 6 are favourable out of 6 faces. Simplify the fraction when you can.",
+   "An event either happens or it does not, so P(not A) = 1 − P(A). If the probability of rain tomorrow is 0.3, the probability of no rain is 1 − 0.3 = 0.7. If P(red) = 3/10, then P(not red) = 7/10 — the 7 blue counters. A probability can be written as a fraction, a decimal or a percent: 1/4 = 0.25 = 25%. To compare probabilities, turn them into the same form: 2/3 ≈ 0.67 is more likely than 0.6.",
+   "Sometimes the outcomes are not equally likely (a bent coin, a bottle cap, a thumbtack) and the probability can only be ESTIMATED by an experiment: experimental probability (RELATIVE FREQUENCY) = number of times the event happened ÷ number of trials. If a spinner lands on red 18 times in 50 spins, the estimate is 18/50 = 9/25 = 0.36. The more trials, the better the estimate. Going the other way, the EXPECTED number of results = probability × number of trials: with P(red) = 1/4, in 200 spins we expect about 1/4 × 200 = 50 reds — about, not exactly. And chance has no memory: after four heads in a row, a fair coin still has P(heads) = 1/2."
+  ],
+  "fr": [
+   "La PROBABILITÉ mesure les chances qu'un événement se produise, sur une échelle de 0 à 1. Un événement IMPOSSIBLE a une probabilité de 0 (obtenir 7 avec un dé ordinaire). Un événement CERTAIN a une probabilité de 1 (obtenir un nombre plus petit que 7). Tout le reste est entre les deux : près de 0, c'est PEU PROBABLE ; 1/2, c'est UNE CHANCE SUR DEUX (une pièce équilibrée qui tombe sur face) ; près de 1, c'est PROBABLE. Une probabilité n'est jamais négative et jamais plus grande que 1 : si tu trouves −1/2 ou 5/4, il y a une erreur.",
+   "Quand toutes les issues sont ÉQUIPROBABLES (un dé équilibré, une pièce équilibrée, un jeton pris au hasard dans un sac), P(événement) = nombre d'issues favorables ÷ nombre TOTAL d'issues possibles. Un sac contient 3 jetons rouges et 7 bleus : il y a 3 + 7 = 10 jetons en tout, donc P(rouge) = 3/10. L'erreur la plus fréquente est de comparer les rouges aux bleus (3/7) : le bas de la fraction doit être le TOTAL. Pour un dé équilibré, P(nombre pair) = 3/6 = 1/2, car 2, 4 et 6 sont favorables sur 6 faces. Simplifie la fraction quand c'est possible.",
+   "Un événement se produit ou ne se produit pas, donc P(non A) = 1 − P(A). Si la probabilité qu'il pleuve demain est 0,3, la probabilité qu'il ne pleuve pas est 1 − 0,3 = 0,7. Si P(rouge) = 3/10, alors P(pas rouge) = 7/10 — les 7 jetons bleus. Une probabilité peut s'écrire en fraction, en décimal ou en pourcentage : 1/4 = 0,25 = 25 %. Pour comparer des probabilités, mets-les sous la même forme : 2/3 ≈ 0,67 est plus probable que 0,6.",
+   "Parfois les issues ne sont pas équiprobables (une pièce tordue, une capsule de bouteille, une punaise) et on ne peut qu'ESTIMER la probabilité par une expérience : probabilité expérimentale (FRÉQUENCE) = nombre de fois où l'événement s'est produit ÷ nombre d'essais. Si une roue s'arrête sur le rouge 18 fois en 50 lancers, l'estimation est 18/50 = 9/25 = 0,36. Plus il y a d'essais, meilleure est l'estimation. Dans l'autre sens, le nombre ATTENDU de résultats = probabilité × nombre d'essais : avec P(rouge) = 1/4, sur 200 lancers on attend environ 1/4 × 200 = 50 rouges — environ, pas exactement. Et le hasard n'a pas de mémoire : après quatre « face » de suite, une pièce équilibrée a toujours P(face) = 1/2."
+  ],
+  "ht": [
+   "PWOBABILITE mezire ki chans yon evènman genyen pou l rive, sou yon echèl soti 0 rive 1. Yon evènman ENPOSIB gen pwobabilite 0 (fè 7 ak yon zo òdinè). Yon evènman SÈTEN gen pwobabilite 1 (fè yon nonm ki pi piti pase 7). Tout lòt bagay yo ant de a: pre 0 se PA TWÒ POSIB, 1/2 se MWATYE CHANS (yon pyès ekilibre ki tonbe sou tèt), pre 1 se GEN ANPIL CHANS. Yon pwobabilite pa janm negatif epi li pa janm pi gwo pase 1: si w jwenn −1/2 oswa 5/4, gen yon erè.",
+   "Lè tout rezilta yo gen MENM CHANS (yon zo ekilibre, yon pyès ekilibre, yon jeton yo pran o aza nan yon sak), P(evènman) = kantite rezilta favorab ÷ kantite TOTAL rezilta posib. Yon sak gen 3 jeton wouj ak 7 jeton ble: gen 3 + 7 = 10 jeton antou, kidonk P(wouj) = 3/10. Erè ki pi komen an se konpare wouj ak ble (3/7): anba fraksyon an dwe TOTAL la. Pou yon zo ekilibre, P(nonm pè) = 3/6 = 1/2, paske 2, 4 ak 6 favorab sou 6 fas. Senplifye fraksyon an lè w kapab.",
+   "Yon evènman swa rive swa pa rive, kidonk P(pa A) = 1 − P(A). Si pwobabilite pou lapli tonbe demen se 0.3, pwobabilite pou lapli pa tonbe se 1 − 0.3 = 0.7. Si P(wouj) = 3/10, alò P(pa wouj) = 7/10 — 7 jeton ble yo. Ou ka ekri yon pwobabilite an fraksyon, an desimal oswa an pousantaj: 1/4 = 0.25 = 25%. Pou konpare pwobabilite, mete yo sou menm fòm: 2/3 ≈ 0.67 gen plis chans pase 0.6.",
+   "Pafwa rezilta yo pa gen menm chans (yon pyès ki koube, yon bouchon boutèy, yon pinèz) epi ou ka sèlman ESTIME pwobabilite a ak yon eksperyans: pwobabilite eksperimantal (FREKANS RELATIF) = kantite fwa evènman an rive ÷ kantite esè. Si yon wou kanpe sou wouj 18 fwa nan 50 vire, estimasyon an se 18/50 = 9/25 = 0.36. Plis gen esè, pi bon estimasyon an ye. Nan lòt sans lan, kantite rezilta nou ATANN = pwobabilite × kantite esè: ak P(wouj) = 1/4, nan 200 vire nou atann anviwon 1/4 × 200 = 50 wouj — anviwon, pa egzakteman. Epi chans pa gen memwa: apre kat tèt youn dèyè lòt, yon pyès ekilibre toujou gen P(tèt) = 1/2."
+  ],
+  "es": [
+   "La PROBABILIDAD mide qué tan probable es un suceso, en una escala de 0 a 1. Un suceso IMPOSIBLE tiene probabilidad 0 (sacar un 7 con un dado normal). Un suceso SEGURO tiene probabilidad 1 (sacar un número menor que 7). Todo lo demás está entre los dos: cerca de 0 es POCO PROBABLE, 1/2 es MITAD DE PROBABILIDAD (una moneda equilibrada que cae en cara), cerca de 1 es PROBABLE. Una probabilidad nunca es negativa ni mayor que 1: si te sale −1/2 o 5/4, hay un error.",
+   "Cuando todos los resultados son IGUALMENTE PROBABLES (un dado equilibrado, una moneda equilibrada, una ficha sacada al azar de una bolsa), P(suceso) = número de casos favorables ÷ número TOTAL de casos posibles. Una bolsa tiene 3 fichas rojas y 7 azules: hay 3 + 7 = 10 fichas en total, así que P(roja) = 3/10. El error más común es comparar las rojas con las azules (3/7): el denominador debe ser el TOTAL. Con un dado equilibrado, P(número par) = 3/6 = 1/2, porque 2, 4 y 6 son favorables entre 6 caras. Simplifica la fracción cuando puedas.",
+   "Un suceso ocurre o no ocurre, así que P(no A) = 1 − P(A). Si la probabilidad de lluvia mañana es 0.3, la probabilidad de que no llueva es 1 − 0.3 = 0.7. Si P(roja) = 3/10, entonces P(no roja) = 7/10: las 7 fichas azules. Una probabilidad se puede escribir como fracción, decimal o porcentaje: 1/4 = 0.25 = 25 %. Para comparar probabilidades, ponlas en la misma forma: 2/3 ≈ 0.67 es más probable que 0.6.",
+   "A veces los resultados no son igualmente probables (una moneda doblada, una chapa de botella, una chincheta) y la probabilidad solo se puede ESTIMAR con un experimento: probabilidad experimental (FRECUENCIA RELATIVA) = número de veces que ocurrió el suceso ÷ número de intentos. Si una ruleta cae en rojo 18 veces en 50 giros, la estimación es 18/50 = 9/25 = 0.36. Cuantos más intentos, mejor la estimación. Al revés, el número ESPERADO de resultados = probabilidad × número de intentos: con P(rojo) = 1/4, en 200 giros esperamos unos 1/4 × 200 = 50 rojos: aproximadamente, no exactamente. Y el azar no tiene memoria: después de cuatro caras seguidas, una moneda equilibrada sigue teniendo P(cara) = 1/2."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A bag holds 4 green, 5 yellow and 3 white marbles. One marble is taken at random. What is the probability that it is yellow?",
+    "fr": "Un sac contient 4 billes vertes, 5 jaunes et 3 blanches. On prend une bille au hasard. Quelle est la probabilité qu'elle soit jaune ?",
+    "ht": "Yon sak gen 4 mab vèt, 5 mab jòn ak 3 mab blan. Yo pran yon mab o aza. Ki pwobabilite pou l jòn?",
+    "es": "Una bolsa tiene 4 canicas verdes, 5 amarillas y 3 blancas. Se saca una canica al azar. ¿Cuál es la probabilidad de que sea amarilla?"
+   },
+   "steps": {
+    "en": [
+     "Total number of marbles: 4 + 5 + 3 = 12 — each is equally likely to be taken.",
+     "Favourable outcomes: the 5 yellow marbles.",
+     "P(yellow) = 5/12. It cannot be simplified.",
+     "Not 5/7 (yellow compared with the others): the bottom is always the total."
+    ],
+    "fr": [
+     "Nombre total de billes : 4 + 5 + 3 = 12 — chacune a la même chance d'être prise.",
+     "Issues favorables : les 5 billes jaunes.",
+     "P(jaune) = 5/12. On ne peut pas simplifier.",
+     "Pas 5/7 (les jaunes comparées aux autres) : le bas est toujours le total."
+    ],
+    "ht": [
+     "Kantite total mab: 4 + 5 + 3 = 12 — chak mab gen menm chans pou yo pran l.",
+     "Rezilta favorab: 5 mab jòn yo.",
+     "P(jòn) = 5/12. Ou pa ka senplifye l.",
+     "Pa 5/7 (jòn yo konpare ak lòt yo): anba a toujou se total la."
+    ],
+    "es": [
+     "Número total de canicas: 4 + 5 + 3 = 12; cada una tiene la misma probabilidad de salir.",
+     "Casos favorables: las 5 canicas amarillas.",
+     "P(amarilla) = 5/12. No se puede simplificar.",
+     "No 5/7 (las amarillas comparadas con las demás): el denominador siempre es el total."
+    ]
+   },
+   "answer": {
+    "en": "5/12",
+    "fr": "5/12",
+    "ht": "5/12",
+    "es": "5/12"
+   }
+  },
+  {
+   "q": {
+    "en": "A letter is chosen at random from the word HAITI. What is the probability that it is an I? What is the probability that it is not an I?",
+    "fr": "On choisit une lettre au hasard dans le mot HAITI. Quelle est la probabilité que ce soit un I ? Et que ce ne soit pas un I ?",
+    "ht": "Yo chwazi yon lèt o aza nan mo HAITI a. Ki pwobabilite pou se yon I? Ki pwobabilite pou se pa yon I?",
+    "es": "Se elige una letra al azar de la palabra HAITI. ¿Cuál es la probabilidad de que sea una I? ¿Y de que no sea una I?"
+   },
+   "steps": {
+    "en": [
+     "HAITI has 5 letters: H, A, I, T, I — each position is equally likely.",
+     "Two of them are I, so P(I) = 2/5.",
+     "P(not I) = 1 − 2/5 = 3/5 (the letters H, A and T).",
+     "Check: 2/5 + 3/5 = 1, because the letter is either an I or not."
+    ],
+    "fr": [
+     "HAITI a 5 lettres : H, A, I, T, I — chaque position a la même chance.",
+     "Deux sont des I, donc P(I) = 2/5.",
+     "P(pas I) = 1 − 2/5 = 3/5 (les lettres H, A et T).",
+     "Vérification : 2/5 + 3/5 = 1, car la lettre est un I ou n'en est pas un."
+    ],
+    "ht": [
+     "HAITI gen 5 lèt: H, A, I, T, I — chak pozisyon gen menm chans.",
+     "De ladan yo se I, kidonk P(I) = 2/5.",
+     "P(pa I) = 1 − 2/5 = 3/5 (lèt H, A ak T).",
+     "Verifikasyon: 2/5 + 3/5 = 1, paske lèt la swa se yon I swa se pa yon I."
+    ],
+    "es": [
+     "HAITI tiene 5 letras: H, A, I, T, I; cada posición es igualmente probable.",
+     "Dos de ellas son I, así que P(I) = 2/5.",
+     "P(no I) = 1 − 2/5 = 3/5 (las letras H, A y T).",
+     "Comprobación: 2/5 + 3/5 = 1, porque la letra es una I o no lo es."
+    ]
+   },
+   "answer": {
+    "en": "2/5 and 3/5",
+    "fr": "2/5 et 3/5",
+    "ht": "2/5 ak 3/5",
+    "es": "2/5 y 3/5"
+   }
+  },
+  {
+   "q": {
+    "en": "A spinner landed on red 18 times in 50 spins. Estimate the probability of red, then the number of reds expected in 200 spins.",
+    "fr": "Une roue s'est arrêtée sur le rouge 18 fois en 50 lancers. Estime la probabilité du rouge, puis le nombre de rouges attendus sur 200 lancers.",
+    "ht": "Yon wou kanpe sou wouj 18 fwa nan 50 vire. Estime pwobabilite wouj la, epi kantite wouj nou ka atann nan 200 vire.",
+    "es": "Una ruleta cayó en rojo 18 veces en 50 giros. Estima la probabilidad de rojo y luego el número de rojos esperados en 200 giros."
+   },
+   "steps": {
+    "en": [
+     "Relative frequency = 18 ÷ 50 = 18/50 = 9/25 = 0.36.",
+     "Expected number in 200 spins = 0.36 × 200 = 72.",
+     "This is an estimate: in a real set of 200 spins you might get 65 or 79 — but more trials give a more reliable estimate."
+    ],
+    "fr": [
+     "Fréquence = 18 ÷ 50 = 18/50 = 9/25 = 0,36.",
+     "Nombre attendu sur 200 lancers = 0,36 × 200 = 72.",
+     "C'est une estimation : sur 200 vrais lancers, on pourrait avoir 65 ou 79 — mais plus d'essais donnent une estimation plus fiable."
+    ],
+    "ht": [
+     "Frekans relatif = 18 ÷ 50 = 18/50 = 9/25 = 0.36.",
+     "Kantite nou atann nan 200 vire = 0.36 × 200 = 72.",
+     "Se yon estimasyon: nan 200 vrè vire ou ta ka jwenn 65 oswa 79 — men plis esè bay yon estimasyon ki pi serye."
+    ],
+    "es": [
+     "Frecuencia relativa = 18 ÷ 50 = 18/50 = 9/25 = 0.36.",
+     "Número esperado en 200 giros = 0.36 × 200 = 72.",
+     "Es una estimación: en 200 giros reales podrías obtener 65 o 79, pero más intentos dan una estimación más fiable."
+    ]
+   },
+   "answer": {
+    "en": "0.36, about 72",
+    "fr": "0,36, environ 72",
+    "ht": "0.36, anviwon 72",
+    "es": "0.36, unos 72"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "The probability scale from 0 (impossible) to 1 (certain)",
+    "fr": "L'échelle des probabilités, de 0 (impossible) à 1 (certain)",
+    "ht": "Echèl pwobabilite a soti 0 (enposib) rive 1 (sèten)",
+    "es": "La escala de probabilidad, de 0 (imposible) a 1 (seguro)"
+   },
+   "world": {
+    "en": "Before a football match the referee tosses a coin and one captain calls heads or tails: each side has the same probability, 1/2, of winning the toss, so nobody can complain that the choice of ends was unfair. Weather forecasts use the same scale in percent: a '70% chance of rain' means a probability of 0.7 — likely, but not certain.",
+    "fr": "Avant un match de football, l'arbitre lance une pièce et un capitaine choisit pile ou face : chaque équipe a la même probabilité, 1/2, de gagner le tirage, donc personne ne peut dire que le choix du côté était injuste. Les prévisions météo utilisent la même échelle en pourcentage : « 70 % de risque de pluie » veut dire une probabilité de 0,7 — probable, mais pas certain.",
+    "ht": "Anvan yon match foutbòl, abit la voye yon pyès anlè epi yon kapitèn di tèt oswa pil: chak ekip gen menm pwobabilite, 1/2, pou yo genyen, kidonk pèsonn pa ka di chwa bò teren an pa t jis. Previzyon meteyo yo sèvi ak menm echèl la an pousantaj: « 70% chans lapli » vle di yon pwobabilite 0.7 — gen anpil chans, men li pa sèten.",
+    "es": "Antes de un partido de fútbol el árbitro lanza una moneda y un capitán elige cara o cruz: cada equipo tiene la misma probabilidad, 1/2, de ganar el sorteo, así que nadie puede quejarse de que la elección del campo fue injusta. Los pronósticos del tiempo usan la misma escala en porcentaje: «70 % de probabilidad de lluvia» significa una probabilidad de 0.7: probable, pero no seguro."
+   }
+  },
+  {
+   "focus": {
+    "en": "Equally likely outcomes: favourable ÷ total",
+    "fr": "Issues équiprobables : favorables ÷ total",
+    "ht": "Rezilta ki gen menm chans: favorab ÷ total",
+    "es": "Resultados igualmente probables: favorables ÷ total"
+   },
+   "world": {
+    "en": "In the 1860s the monk Gregor Mendel, working in what is now the Czech Republic, crossed pea plants and found that when two plants each carry one 'tall' and one 'short' factor, about 1 offspring in 4 is short. Today we explain it with four equally likely combinations, only one of which gives two 'short' factors: a probability of 1/4. Doctors and farmers still use this reasoning about inherited traits.",
+    "fr": "Dans les années 1860, le moine Gregor Mendel, qui travaillait dans l'actuelle République tchèque, a croisé des pois et constaté que lorsque deux plantes portent chacune un facteur « grand » et un facteur « petit », environ 1 descendant sur 4 est petit. Aujourd'hui on l'explique par quatre combinaisons équiprobables, dont une seule donne deux facteurs « petit » : une probabilité de 1/4. Médecins et agriculteurs utilisent encore ce raisonnement sur les caractères héréditaires.",
+    "ht": "Nan ane 1860 yo, mwàn Gregor Mendel, ki t ap travay nan sa ki se Repiblik Tchèk jodi a, te kwaze plant pwa epi li jwenn lè de plant chak pote yon faktè « wo » ak yon faktè « kout », anviwon 1 pitit sou 4 kout. Jodi a nou esplike sa ak kat konbinezon ki gen menm chans, epi se yon sèl ladan yo ki bay de faktè « kout »: yon pwobabilite 1/4. Doktè ak agrikiltè toujou sèvi ak rezònman sa a sou karakteristik ki pase nan eritaj.",
+    "es": "En la década de 1860 el monje Gregor Mendel, que trabajaba en lo que hoy es la República Checa, cruzó plantas de guisante y vio que cuando dos plantas llevan cada una un factor «alto» y uno «bajo», aproximadamente 1 de cada 4 descendientes es bajo. Hoy se explica con cuatro combinaciones igualmente probables, de las que solo una da dos factores «bajo»: una probabilidad de 1/4. Médicos y agricultores siguen usando este razonamiento sobre los rasgos hereditarios."
+   }
+  },
+  {
+   "focus": {
+    "en": "The probability that an event does not happen: 1 − P",
+    "fr": "La probabilité qu'un événement ne se produise pas : 1 − P",
+    "ht": "Pwobabilite pou yon evènman pa rive: 1 − P",
+    "es": "La probabilidad de que un suceso no ocurra: 1 − P"
+   },
+   "world": {
+    "en": "A fisher on the coast of Haiti hears that the chance of a storm tomorrow is 20%. The chance of no storm is 100% − 20% = 80%. Engineers think the same way about safety: if a part has a 1/1000 chance of failing on a given day, it has a 999/1000 chance of working — and they add spare parts so that a single failure cannot cause an accident.",
+    "fr": "Un pêcheur sur la côte d'Haïti apprend que le risque de tempête demain est de 20 %. La probabilité qu'il n'y ait pas de tempête est 100 % − 20 % = 80 %. Les ingénieurs raisonnent de même pour la sécurité : si une pièce a 1 chance sur 1000 de tomber en panne un jour donné, elle a 999/1000 de chances de marcher — et ils ajoutent des pièces de secours pour qu'une seule panne ne cause pas d'accident.",
+    "ht": "Yon pechè sou kòt Ayiti tande chans pou gen yon tanpèt demen se 20%. Chans pou pa gen tanpèt se 100% − 20% = 80%. Enjenyè yo rezone menm jan pou sekirite: si yon pyès gen 1 chans sou 1000 pou l tonbe an pann yon jou, li gen 999/1000 chans pou l mache — epi yo ajoute pyès rechanj pou yon sèl pann pa lakòz yon aksidan.",
+    "es": "Un pescador de la costa de Haití oye que la probabilidad de tormenta mañana es del 20 %. La probabilidad de que no haya tormenta es 100 % − 20 % = 80 %. Los ingenieros piensan igual sobre la seguridad: si una pieza tiene 1 probabilidad entre 1000 de fallar un día dado, tiene 999/1000 de funcionar, y añaden piezas de repuesto para que un solo fallo no cause un accidente."
+   }
+  },
+  {
+   "focus": {
+    "en": "Experimental probability: relative frequency from trials",
+    "fr": "Probabilité expérimentale : la fréquence obtenue par des essais",
+    "ht": "Pwobabilite eksperimantal: frekans relatif apati esè",
+    "es": "Probabilidad experimental: la frecuencia relativa a partir de intentos"
+   },
+   "world": {
+    "en": "During the Second World War the mathematician John Kerrich, held in an internment camp in Denmark, tossed a coin 10,000 times and got 5,067 heads — a relative frequency of 0.5067, very close to 1/2. Insurance companies and weather services estimate probabilities the same way, from the relative frequency of events in long records.",
+    "fr": "Pendant la Seconde Guerre mondiale, le mathématicien John Kerrich, retenu dans un camp d'internement au Danemark, a lancé une pièce 10 000 fois et obtenu 5 067 fois « face » — une fréquence de 0,5067, très proche de 1/2. Les assureurs et les services météo estiment les probabilités de la même façon, à partir de la fréquence des événements dans de longues archives.",
+    "ht": "Pandan Dezyèm Gè Mondyal la, matematisyen John Kerrich, ki te fèmen nan yon kan entènman nan Dànmak, te voye yon pyès anlè 10 000 fwa epi li te jwenn 5 067 tèt — yon frekans relatif 0.5067, byen pre 1/2. Konpayi asirans ak sèvis meteyo yo estime pwobabilite menm jan an, apati frekans evènman yo nan long achiv.",
+    "es": "Durante la Segunda Guerra Mundial, el matemático John Kerrich, retenido en un campo de internamiento en Dinamarca, lanzó una moneda 10 000 veces y obtuvo 5067 caras: una frecuencia relativa de 0.5067, muy cerca de 1/2. Las aseguradoras y los servicios meteorológicos estiman probabilidades de la misma manera, a partir de la frecuencia de los sucesos en registros largos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Expected results and fair games",
+    "fr": "Résultats attendus et jeux équitables",
+    "ht": "Rezilta nou atann ak jwèt ki jis",
+    "es": "Resultados esperados y juegos justos"
+   },
+   "world": {
+    "en": "Games of chance in casinos are designed to be unfair. A European roulette wheel has 37 numbers (0 to 36), but a bet on one number that wins pays only 35 times the stake: over many bets the player expects to lose about 1/37 of everything bet, and the casino keeps it. Health services use expected numbers honestly: if a side effect has a probability of 1/1000, about 100 people in 100,000 who take the medicine should be expected to have it.",
+    "fr": "Les jeux de hasard des casinos sont conçus pour être injustes. Une roulette européenne a 37 numéros (de 0 à 36), mais un pari gagnant sur un numéro ne rapporte que 35 fois la mise : sur beaucoup de paris, le joueur s'attend à perdre environ 1/37 de tout ce qu'il mise, et le casino le garde. Les services de santé utilisent honnêtement les nombres attendus : si un effet secondaire a une probabilité de 1/1000, il faut s'attendre à environ 100 cas sur 100 000 personnes qui prennent le médicament.",
+    "ht": "Jwèt aza nan kazino fèt pou yo pa jis. Yon woulèt ewopeyen gen 37 nimewo (0 rive 36), men yon pari sou yon nimewo ki genyen peye sèlman 35 fwa sa w te mize a: sou anpil pari, jwè a ka atann pou l pèdi anviwon 1/37 tout sa li mize, epi kazino a kenbe l. Sèvis sante yo sèvi ak kantite nou atann ann onètete: si yon efè segondè gen yon pwobabilite 1/1000, nou dwe atann anviwon 100 ka sou 100 000 moun ki pran medikaman an.",
+    "es": "Los juegos de azar de los casinos están diseñados para ser injustos. Una ruleta europea tiene 37 números (del 0 al 36), pero una apuesta ganadora a un número solo paga 35 veces lo apostado: en muchas apuestas el jugador espera perder alrededor de 1/37 de todo lo apostado, y el casino se lo queda. Los servicios de salud usan los números esperados con honestidad: si un efecto secundario tiene una probabilidad de 1/1000, cabe esperar unos 100 casos de cada 100 000 personas que toman el medicamento."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Design a bag of red, blue and green counters with at most 20 counters in which P(red) = 1/2 and P(blue) = 1/3. Type how many counters of each colour, check each probability, and explain why the total number of counters must be a multiple of 6.",
+   "fr": "Imagine un sac de jetons rouges, bleus et verts, avec au plus 20 jetons, où P(rouge) = 1/2 et P(bleu) = 1/3. Tape combien de jetons de chaque couleur, vérifie chaque probabilité et explique pourquoi le nombre total de jetons doit être un multiple de 6.",
+   "ht": "Envante yon sak jeton wouj, ble ak vèt ki gen pou pi plis 20 jeton, kote P(wouj) = 1/2 ak P(ble) = 1/3. Tape konbyen jeton chak koulè, verifye chak pwobabilite, epi esplike poukisa kantite total jeton yo dwe yon miltip 6.",
+   "es": "Diseña una bolsa de fichas rojas, azules y verdes con 20 fichas como máximo, en la que P(roja) = 1/2 y P(azul) = 1/3. Escribe cuántas fichas hay de cada color, comprueba cada probabilidad y explica por qué el número total de fichas debe ser múltiplo de 6."
+  },
+  {
+   "en": "Two fair dice are rolled and the two numbers are added. Make a typed table (or use the built-in sheet) of all 36 equally likely results. Which total is the most likely, and what is its probability? Which totals are the least likely?",
+   "fr": "On lance deux dés équilibrés et on additionne les deux nombres. Fais un tableau tapé (ou utilise le tableur intégré) des 36 résultats équiprobables. Quelle somme est la plus probable, et quelle est sa probabilité ? Quelles sommes sont les moins probables ?",
+   "ht": "Yo voye de zo ekilibre epi yo adisyone de nonm yo. Fè yon tablo tape (oswa sèvi ak fèy kalkil Akademi an) ak tout 36 rezilta ki gen menm chans yo. Ki total ki gen plis chans, epi ki pwobabilite li? Ki total ki gen mwens chans?",
+   "es": "Se lanzan dos dados equilibrados y se suman los dos números. Haz una tabla escrita (o usa la hoja de cálculo integrada) con los 36 resultados igualmente probables. ¿Qué suma es la más probable y cuál es su probabilidad? ¿Qué sumas son las menos probables?"
+  },
+  {
+   "en": "Two friends play a game with one die: Ana wins a point if she rolls a 6; Ben wins a point if he rolls a 1 or a 2. Is the game fair? Give both probabilities, then change the rules in a way that makes it fair and explain why it now is.",
+   "fr": "Deux amis jouent avec un dé : Ana gagne un point si elle obtient 6 ; Ben gagne un point s'il obtient 1 ou 2. Le jeu est-il équitable ? Donne les deux probabilités, puis change les règles pour le rendre équitable et explique pourquoi il l'est.",
+   "ht": "De zanmi jwe yon jwèt ak yon zo: Ana genyen yon pwen si li fè 6; Ben genyen yon pwen si li fè 1 oswa 2. Èske jwèt la jis? Bay de pwobabilite yo, epi chanje règ yo yon fason pou l vin jis epi esplike poukisa li jis kounye a.",
+   "es": "Dos amigos juegan con un dado: Ana gana un punto si saca un 6; Ben gana un punto si saca un 1 o un 2. ¿Es justo el juego? Da las dos probabilidades, luego cambia las reglas para que sea justo y explica por qué ahora lo es."
+  }
+ ],
+ "task": {
+  "en": "Run your own probability experiment with a coin and the built-in sheet (🛠). (1) Toss any coin 20 times. After each toss type 1 in the sheet for heads and 0 for tails, filling A1:A10 and then B1:B10. (2) In C1 type =SUM(A1:B10) to count the heads and in C2 type =C1/20 for the experimental probability of heads. Type both results and the fraction of heads in its simplest form. (3) Type the theoretical probability of heads and how far your result is from it. (4) Toss the coin 20 more times, replacing the old 1s and 0s, and type the new count. Add the two counts and type the experimental probability for all 40 tosses. (5) Explain in two or three sentences why the result for 40 tosses is usually closer to 1/2 than the result for 20, and why getting 13 heads in 20 tosses does not prove the coin is unfair. No outside websites.",
+  "fr": "Fais ta propre expérience de probabilité avec une pièce et le tableur intégré (🛠). (1) Lance n'importe quelle pièce 20 fois. Après chaque lancer, tape 1 dans le tableur pour face et 0 pour pile, en remplissant A1:A10 puis B1:B10. (2) Dans C1, tape =SUM(A1:B10) pour compter le nombre de « face » et dans C2, tape =C1/20 pour la probabilité expérimentale de face. Tape les deux résultats et la fraction de « face » sous sa forme la plus simple. (3) Tape la probabilité théorique de face et l'écart entre ton résultat et elle. (4) Lance la pièce 20 fois de plus, en remplaçant les anciens 1 et 0, et tape le nouveau compte. Additionne les deux comptes et tape la probabilité expérimentale pour les 40 lancers. (5) Explique en deux ou trois phrases pourquoi le résultat sur 40 lancers est en général plus proche de 1/2 que celui sur 20, et pourquoi obtenir 13 fois face sur 20 lancers ne prouve pas que la pièce est truquée. Pas de sites extérieurs.",
+  "ht": "Fè pwòp eksperyans pwobabilite pa w ak yon pyès ak fèy kalkil Akademi an (🛠). (1) Voye nenpòt pyès anlè 20 fwa. Apre chak voye, tape 1 nan fèy kalkil la pou tèt ak 0 pou pil, ranpli A1:A10 epi B1:B10. (2) Nan C1, tape =SUM(A1:B10) pou konte tèt yo epi nan C2, tape =C1/20 pou pwobabilite eksperimantal tèt la. Tape de rezilta yo ak fraksyon tèt yo sou fòm ki pi senp lan. (3) Tape pwobabilite teyorik tèt la ak ki distans ki genyen ant rezilta w la ak li. (4) Voye pyès la 20 fwa ankò, ranplase ansyen 1 ak 0 yo, epi tape nouvo kantite a. Adisyone de kantite yo epi tape pwobabilite eksperimantal la pou tout 40 voye yo. (5) Esplike nan de oswa twa fraz poukisa rezilta pou 40 voye a pi pre 1/2 pi souvan pase rezilta pou 20 an, epi poukisa jwenn 13 tèt nan 20 voye pa pwouve pyès la pa jis. Pa gen sit deyò.",
+  "es": "Haz tu propio experimento de probabilidad con una moneda y la hoja de cálculo integrada (🛠). (1) Lanza cualquier moneda 20 veces. Después de cada lanzamiento escribe 1 en la hoja si sale cara y 0 si sale cruz, llenando A1:A10 y luego B1:B10. (2) En C1 escribe =SUM(A1:B10) para contar las caras y en C2 escribe =C1/20 para la probabilidad experimental de cara. Escribe los dos resultados y la fracción de caras en su forma más simple. (3) Escribe la probabilidad teórica de cara y cuánto se aleja tu resultado de ella. (4) Lanza la moneda 20 veces más, reemplazando los 1 y 0 anteriores, y escribe el nuevo recuento. Suma los dos recuentos y escribe la probabilidad experimental de los 40 lanzamientos. (5) Explica en dos o tres oraciones por qué el resultado de 40 lanzamientos suele estar más cerca de 1/2 que el de 20, y por qué sacar 13 caras en 20 lanzamientos no prueba que la moneda esté trucada. Sin sitios externos."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "A bag has 3 red and 7 blue counters. One is taken at random. What is the probability it is red? Give your answer as a fraction.",
+    "fr": "Un sac contient 3 jetons rouges et 7 bleus. On en prend un au hasard. Quelle est la probabilité qu'il soit rouge ? Donne ta réponse sous forme de fraction.",
+    "ht": "Yon sak gen 3 jeton wouj ak 7 jeton ble. Yo pran youn o aza. Ki pwobabilite pou l wouj? Bay repons ou an fraksyon.",
+    "es": "Una bolsa tiene 3 fichas rojas y 7 azules. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja? Da tu respuesta como fracción."
+   },
+   "a": "3/10",
+   "calc": "3/(3+7)",
+   "why": {
+    "en": "3 red out of 3 + 7 = 10 counters in all: 3/10. 3/7 compares red with blue instead of red with the total.",
+    "fr": "3 rouges sur 3 + 7 = 10 jetons en tout : 3/10. 3/7 compare les rouges aux bleus au lieu du total.",
+    "ht": "3 wouj sou 3 + 7 = 10 jeton antou: 3/10. 3/7 konpare wouj ak ble olye wouj ak total la.",
+    "es": "3 rojas de 3 + 7 = 10 fichas en total: 3/10. 3/7 compara las rojas con las azules en vez de con el total."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is the probability of an event that is impossible?",
+    "fr": "Quelle est la probabilité d'un événement impossible ?",
+    "ht": "Ki pwobabilite yon evènman ki enposib?",
+    "es": "¿Cuál es la probabilidad de un suceso imposible?"
+   },
+   "o": {
+    "en": [
+     "0",
+     "1/2",
+     "1",
+     "−1"
+    ],
+    "fr": [
+     "0",
+     "1/2",
+     "1",
+     "−1"
+    ],
+    "ht": [
+     "0",
+     "1/2",
+     "1",
+     "−1"
+    ],
+    "es": [
+     "0",
+     "1/2",
+     "1",
+     "−1"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Impossible = 0, certain = 1. A probability is never negative.",
+    "fr": "Impossible = 0, certain = 1. Une probabilité n'est jamais négative.",
+    "ht": "Enposib = 0, sèten = 1. Yon pwobabilite pa janm negatif.",
+    "es": "Imposible = 0, seguro = 1. Una probabilidad nunca es negativa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A fair six-sided die is rolled. What is the probability of an even number? Give your answer as a fraction.",
+    "fr": "On lance un dé équilibré à six faces. Quelle est la probabilité d'obtenir un nombre pair ? Donne ta réponse sous forme de fraction.",
+    "ht": "Yo voye yon zo ekilibre ki gen sis fas. Ki pwobabilite pou l bay yon nonm pè? Bay repons ou an fraksyon.",
+    "es": "Se lanza un dado equilibrado de seis caras. ¿Cuál es la probabilidad de sacar un número par? Da tu respuesta como fracción."
+   },
+   "a": "1/2",
+   "calc": "3/6",
+   "why": {
+    "en": "Even faces: 2, 4, 6 — 3 out of 6, so 3/6 = 1/2.",
+    "fr": "Faces paires : 2, 4, 6 — 3 sur 6, donc 3/6 = 1/2.",
+    "ht": "Fas pè: 2, 4, 6 — 3 sou 6, kidonk 3/6 = 1/2.",
+    "es": "Caras pares: 2, 4, 6; 3 de 6, así que 3/6 = 1/2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A fair die is rolled. What is the probability of a number greater than 4? Give your answer as a fraction.",
+    "fr": "On lance un dé équilibré. Quelle est la probabilité d'obtenir un nombre plus grand que 4 ? Donne ta réponse sous forme de fraction.",
+    "ht": "Yo voye yon zo ekilibre. Ki pwobabilite pou l bay yon nonm ki pi gwo pase 4? Bay repons ou an fraksyon.",
+    "es": "Se lanza un dado equilibrado. ¿Cuál es la probabilidad de sacar un número mayor que 4? Da tu respuesta como fracción."
+   },
+   "a": "1/3",
+   "calc": "2/6",
+   "why": {
+    "en": "Greater than 4 means 5 or 6 (4 itself does not count): 2/6 = 1/3.",
+    "fr": "Plus grand que 4 veut dire 5 ou 6 (4 ne compte pas) : 2/6 = 1/3.",
+    "ht": "Pi gwo pase 4 vle di 5 oswa 6 (4 limenm pa konte): 2/6 = 1/3.",
+    "es": "Mayor que 4 significa 5 o 6 (el 4 no cuenta): 2/6 = 1/3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A fair die is rolled. What is the probability of rolling a 7?",
+    "fr": "On lance un dé équilibré. Quelle est la probabilité d'obtenir 7 ?",
+    "ht": "Yo voye yon zo ekilibre. Ki pwobabilite pou l bay 7?",
+    "es": "Se lanza un dado equilibrado. ¿Cuál es la probabilidad de sacar un 7?"
+   },
+   "a": "0",
+   "calc": "0/6",
+   "why": {
+    "en": "No face shows 7: 0 favourable outcomes out of 6, so the probability is 0 — impossible.",
+    "fr": "Aucune face ne porte 7 : 0 issue favorable sur 6, la probabilité est 0 — impossible.",
+    "ht": "Pa gen fas ki gen 7: 0 rezilta favorab sou 6, kidonk pwobabilite a se 0 — enposib.",
+    "es": "Ninguna cara tiene un 7: 0 casos favorables de 6, así que la probabilidad es 0: imposible."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which words describe a probability of 1/2?",
+    "fr": "Quels mots décrivent une probabilité de 1/2 ?",
+    "ht": "Ki mo ki dekri yon pwobabilite 1/2?",
+    "es": "¿Qué palabras describen una probabilidad de 1/2?"
+   },
+   "o": {
+    "en": [
+     "even chance",
+     "impossible",
+     "certain",
+     "very unlikely"
+    ],
+    "fr": [
+     "une chance sur deux",
+     "impossible",
+     "certain",
+     "très peu probable"
+    ],
+    "ht": [
+     "mwatye chans",
+     "enposib",
+     "sèten",
+     "prèske pa posib"
+    ],
+    "es": [
+     "mitad de probabilidad",
+     "imposible",
+     "seguro",
+     "muy poco probable"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "1/2 is exactly halfway between 0 (impossible) and 1 (certain): the event is as likely to happen as not.",
+    "fr": "1/2 est exactement à mi-chemin entre 0 (impossible) et 1 (certain) : l'événement a autant de chances de se produire que de ne pas se produire.",
+    "ht": "1/2 egzakteman nan mitan ant 0 (enposib) ak 1 (sèten): evènman an gen menm chans pou l rive ak pou l pa rive.",
+    "es": "1/2 está justo a mitad de camino entre 0 (imposible) y 1 (seguro): el suceso tiene la misma probabilidad de ocurrir que de no ocurrir."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box of 20 pens contains 5 that do not work. One pen is taken at random. What is the probability that it works? Give your answer as a fraction.",
+    "fr": "Une boîte de 20 stylos en contient 5 qui ne marchent pas. On prend un stylo au hasard. Quelle est la probabilité qu'il marche ? Donne ta réponse sous forme de fraction.",
+    "ht": "Yon bwat 20 plim gen 5 ki pa mache. Yo pran yon plim o aza. Ki pwobabilite pou l mache? Bay repons ou an fraksyon.",
+    "es": "Una caja de 20 bolígrafos tiene 5 que no funcionan. Se saca uno al azar. ¿Cuál es la probabilidad de que funcione? Da tu respuesta como fracción."
+   },
+   "a": "3/4",
+   "calc": "(20-5)/20",
+   "why": {
+    "en": "20 − 5 = 15 pens work: 15/20 = 3/4. Or 1 − 5/20 = 1 − 1/4 = 3/4.",
+    "fr": "20 − 5 = 15 stylos marchent : 15/20 = 3/4. Ou 1 − 5/20 = 1 − 1/4 = 3/4.",
+    "ht": "20 − 5 = 15 plim mache: 15/20 = 3/4. Oswa 1 − 5/20 = 1 − 1/4 = 3/4.",
+    "es": "20 − 5 = 15 bolígrafos funcionan: 15/20 = 3/4. O bien 1 − 5/20 = 1 − 1/4 = 3/4."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The probability of rain tomorrow is 0.3. What is the probability that it does not rain? Give a decimal.",
+    "fr": "La probabilité qu'il pleuve demain est 0,3. Quelle est la probabilité qu'il ne pleuve pas ? Donne un nombre décimal.",
+    "ht": "Pwobabilite pou lapli tonbe demen se 0.3. Ki pwobabilite pou lapli pa tonbe? Bay yon desimal.",
+    "es": "La probabilidad de lluvia mañana es 0.3. ¿Cuál es la probabilidad de que no llueva? Da un decimal."
+   },
+   "a": "0.7",
+   "calc": "1-0.3",
+   "why": {
+    "en": "It either rains or it does not, so the two probabilities add up to 1: 1 − 0.3 = 0.7.",
+    "fr": "Il pleut ou il ne pleut pas, donc les deux probabilités font 1 : 1 − 0,3 = 0,7.",
+    "ht": "Swa lapli tonbe swa li pa tonbe, kidonk de pwobabilite yo fè 1: 1 − 0.3 = 0.7.",
+    "es": "Llueve o no llueve, así que las dos probabilidades suman 1: 1 − 0.3 = 0.7."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A letter is chosen at random from the word MATHEMATICS. What is the probability that it is a vowel (A, E, I)? Give your answer as a fraction.",
+    "fr": "On choisit une lettre au hasard dans le mot MATHEMATICS. Quelle est la probabilité que ce soit une voyelle (A, E, I) ? Donne ta réponse sous forme de fraction.",
+    "ht": "Yo chwazi yon lèt o aza nan mo MATHEMATICS la. Ki pwobabilite pou se yon vwayèl (A, E, I)? Bay repons ou an fraksyon.",
+    "es": "Se elige una letra al azar de la palabra MATHEMATICS. ¿Cuál es la probabilidad de que sea una vocal (A, E, I)? Da tu respuesta como fracción."
+   },
+   "a": "4/11",
+   "calc": "4/11",
+   "why": {
+    "en": "MATHEMATICS has 11 letters: M, A, T, H, E, M, A, T, I, C, S. The vowels are A, E, A, I — 4 of them, so 4/11. Count both As.",
+    "fr": "MATHEMATICS a 11 lettres : M, A, T, H, E, M, A, T, I, C, S. Les voyelles sont A, E, A, I — 4, donc 4/11. Compte les deux A.",
+    "ht": "MATHEMATICS gen 11 lèt: M, A, T, H, E, M, A, T, I, C, S. Vwayèl yo se A, E, A, I — 4, kidonk 4/11. Konte de A yo.",
+    "es": "MATHEMATICS tiene 11 letras: M, A, T, H, E, M, A, T, I, C, S. Las vocales son A, E, A, I: 4, así que 4/11. Cuenta las dos A."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A spinner has 8 equal sections numbered 1 to 8. What is the probability of landing on a multiple of 3? Give your answer as a fraction.",
+    "fr": "Une roue a 8 secteurs égaux numérotés de 1 à 8. Quelle est la probabilité de tomber sur un multiple de 3 ? Donne ta réponse sous forme de fraction.",
+    "ht": "Yon wou gen 8 pati egal ki gen nimewo 1 rive 8. Ki pwobabilite pou l kanpe sou yon miltip 3? Bay repons ou an fraksyon.",
+    "es": "Una ruleta tiene 8 sectores iguales numerados del 1 al 8. ¿Cuál es la probabilidad de caer en un múltiplo de 3? Da tu respuesta como fracción."
+   },
+   "a": "1/4",
+   "calc": "2/8",
+   "why": {
+    "en": "Multiples of 3 up to 8: 3 and 6 — 2 out of 8, so 2/8 = 1/4. (9 is not on the spinner.)",
+    "fr": "Multiples de 3 jusqu'à 8 : 3 et 6 — 2 sur 8, donc 2/8 = 1/4. (9 n'est pas sur la roue.)",
+    "ht": "Miltip 3 jiska 8: 3 ak 6 — 2 sou 8, kidonk 2/8 = 1/4. (9 pa sou wou a.)",
+    "es": "Múltiplos de 3 hasta 8: 3 y 6; 2 de 8, así que 2/8 = 1/4. (El 9 no está en la ruleta.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these probabilities is the most likely?",
+    "fr": "Laquelle de ces probabilités est la plus grande ?",
+    "ht": "Kiyès nan pwobabilite sa yo ki gen plis chans?",
+    "es": "¿Cuál de estas probabilidades es la más probable?"
+   },
+   "o": {
+    "en": [
+     "0.7",
+     "2/3",
+     "65%",
+     "3/5"
+    ],
+    "fr": [
+     "0,7",
+     "2/3",
+     "65 %",
+     "3/5"
+    ],
+    "ht": [
+     "0.7",
+     "2/3",
+     "65%",
+     "3/5"
+    ],
+    "es": [
+     "0.7",
+     "2/3",
+     "65 %",
+     "3/5"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Write them all as decimals: 0.7, 2/3 ≈ 0.667, 65% = 0.65, 3/5 = 0.6. The biggest, 0.7, is the most likely.",
+    "fr": "Écris-les toutes en décimal : 0,7 ; 2/3 ≈ 0,667 ; 65 % = 0,65 ; 3/5 = 0,6. La plus grande, 0,7, est la plus probable.",
+    "ht": "Ekri yo tout an desimal: 0.7, 2/3 ≈ 0.667, 65% = 0.65, 3/5 = 0.6. Pi gwo a, 0.7, gen plis chans.",
+    "es": "Escríbelas todas como decimales: 0.7, 2/3 ≈ 0.667, 65 % = 0.65, 3/5 = 0.6. La mayor, 0.7, es la más probable."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write a probability of 3/4 as a percent. Type the number only.",
+    "fr": "Écris une probabilité de 3/4 en pourcentage. Tape seulement le nombre.",
+    "ht": "Ekri yon pwobabilite 3/4 an pousantaj. Tape nonm lan sèlman.",
+    "es": "Escribe una probabilidad de 3/4 como porcentaje. Escribe solo el número."
+   },
+   "a": "75",
+   "calc": "3/4*100",
+   "why": {
+    "en": "3/4 = 0.75 = 75 out of 100 = 75%.",
+    "fr": "3/4 = 0,75 = 75 sur 100 = 75 %.",
+    "ht": "3/4 = 0.75 = 75 sou 100 = 75%.",
+    "es": "3/4 = 0.75 = 75 de cada 100 = 75 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A coin was tossed 40 times and landed heads 22 times. What is the experimental probability of heads? Give your answer as a fraction.",
+    "fr": "Une pièce a été lancée 40 fois et est tombée 22 fois sur face. Quelle est la probabilité expérimentale de face ? Donne ta réponse sous forme de fraction.",
+    "ht": "Yo voye yon pyès anlè 40 fwa epi li tonbe sou tèt 22 fwa. Ki pwobabilite eksperimantal tèt la? Bay repons ou an fraksyon.",
+    "es": "Se lanzó una moneda 40 veces y salió cara 22 veces. ¿Cuál es la probabilidad experimental de cara? Da tu respuesta como fracción."
+   },
+   "a": "11/20",
+   "calc": "22/40",
+   "why": {
+    "en": "Relative frequency = 22 ÷ 40 = 22/40 = 11/20 (= 0.55). It is close to the theoretical 1/2 but not equal — normal in only 40 tosses.",
+    "fr": "Fréquence = 22 ÷ 40 = 22/40 = 11/20 (= 0,55). C'est proche de la probabilité théorique 1/2 mais pas égal — normal sur seulement 40 lancers.",
+    "ht": "Frekans relatif = 22 ÷ 40 = 22/40 = 11/20 (= 0.55). Li pre pwobabilite teyorik 1/2 la men li pa egal — sa nòmal nan sèlman 40 voye.",
+    "es": "Frecuencia relativa = 22 ÷ 40 = 22/40 = 11/20 (= 0.55). Está cerca de la probabilidad teórica 1/2 pero no es igual, algo normal en solo 40 lanzamientos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The probability that a spinner lands on red is 1/4. About how many reds would you expect in 200 spins?",
+    "fr": "La probabilité qu'une roue s'arrête sur le rouge est 1/4. Environ combien de rouges peut-on attendre sur 200 lancers ?",
+    "ht": "Pwobabilite pou yon wou kanpe sou wouj se 1/4. Anviwon konbyen wouj ou ka atann nan 200 vire?",
+    "es": "La probabilidad de que una ruleta caiga en rojo es 1/4. ¿Unos cuántos rojos esperarías en 200 giros?"
+   },
+   "a": "50",
+   "calc": "200/4",
+   "why": {
+    "en": "Expected number = probability × trials = 1/4 × 200 = 50. In a real experiment the result will be near 50, not always exactly 50.",
+    "fr": "Nombre attendu = probabilité × essais = 1/4 × 200 = 50. Dans une vraie expérience, on obtiendra un nombre proche de 50, pas toujours exactement 50.",
+    "ht": "Kantite nou atann = pwobabilite × esè = 1/4 × 200 = 50. Nan yon vrè eksperyans, rezilta a ap pre 50, li pa toujou egzakteman 50.",
+    "es": "Número esperado = probabilidad × intentos = 1/4 × 200 = 50. En un experimento real saldrá un número cercano a 50, no siempre exactamente 50."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A fair die is rolled 60 times. About how many sixes would you expect?",
+    "fr": "On lance un dé équilibré 60 fois. Environ combien de six peut-on attendre ?",
+    "ht": "Yo voye yon zo ekilibre 60 fwa. Anviwon konbyen sis ou ka atann?",
+    "es": "Se lanza un dado equilibrado 60 veces. ¿Unos cuántos seises esperarías?"
+   },
+   "a": "10",
+   "calc": "60/6",
+   "why": {
+    "en": "P(6) = 1/6, so expect 1/6 × 60 = 10 sixes.",
+    "fr": "P(6) = 1/6, donc on attend 1/6 × 60 = 10 six.",
+    "ht": "P(6) = 1/6, kidonk ou atann 1/6 × 60 = 10 sis.",
+    "es": "P(6) = 1/6, así que se esperan 1/6 × 60 = 10 seises."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A bag holds only red and blue counters. The probability of taking a red one is 2/5. There are 12 blue counters. How many red counters are there?",
+    "fr": "Un sac ne contient que des jetons rouges et bleus. La probabilité de prendre un rouge est 2/5. Il y a 12 jetons bleus. Combien y a-t-il de jetons rouges ?",
+    "ht": "Yon sak gen sèlman jeton wouj ak jeton ble. Pwobabilite pou pran yon wouj se 2/5. Gen 12 jeton ble. Konbyen jeton wouj ki genyen?",
+    "es": "Una bolsa solo tiene fichas rojas y azules. La probabilidad de sacar una roja es 2/5. Hay 12 fichas azules. ¿Cuántas fichas rojas hay?"
+   },
+   "a": "8",
+   "calc": "12/3*2",
+   "why": {
+    "en": "P(blue) = 1 − 2/5 = 3/5, so 3/5 of the counters are the 12 blue ones: 1/5 is 4 counters and the total is 20. Red = 2/5 of 20 = 8. Check: 8/20 = 2/5 ✓.",
+    "fr": "P(bleu) = 1 − 2/5 = 3/5, donc les 3/5 des jetons sont les 12 bleus : 1/5 fait 4 jetons et le total est 20. Rouges = 2/5 de 20 = 8. Vérification : 8/20 = 2/5 ✓.",
+    "ht": "P(ble) = 1 − 2/5 = 3/5, kidonk 3/5 jeton yo se 12 ble yo: 1/5 se 4 jeton epi total la se 20. Wouj = 2/5 nan 20 = 8. Verifikasyon: 8/20 = 2/5 ✓.",
+    "es": "P(azul) = 1 − 2/5 = 3/5, así que los 3/5 de las fichas son las 12 azules: 1/5 son 4 fichas y el total es 20. Rojas = 2/5 de 20 = 8. Comprobación: 8/20 = 2/5 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A bag of 5 counters has P(green) = 0. What does this tell you?",
+    "fr": "Dans un sac de 5 jetons, P(vert) = 0. Qu'est-ce que cela t'apprend ?",
+    "ht": "Nan yon sak 5 jeton, P(vèt) = 0. Kisa sa di w?",
+    "es": "En una bolsa de 5 fichas, P(verde) = 0. ¿Qué te dice esto?"
+   },
+   "o": {
+    "en": [
+     "there are no green counters",
+     "all 5 counters are green",
+     "there is exactly one green counter",
+     "green is likely"
+    ],
+    "fr": [
+     "il n'y a aucun jeton vert",
+     "les 5 jetons sont verts",
+     "il y a exactement un jeton vert",
+     "le vert est probable"
+    ],
+    "ht": [
+     "pa gen okenn jeton vèt",
+     "tout 5 jeton yo vèt",
+     "gen egzakteman yon jeton vèt",
+     "vèt gen anpil chans"
+    ],
+    "es": [
+     "no hay ninguna ficha verde",
+     "las 5 fichas son verdes",
+     "hay exactamente una ficha verde",
+     "el verde es probable"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Probability 0 means impossible: 0 favourable outcomes out of 5. All green would be probability 1; one green would be 1/5.",
+    "fr": "Une probabilité de 0 veut dire impossible : 0 issue favorable sur 5. Tout vert donnerait 1 ; un seul vert donnerait 1/5.",
+    "ht": "Pwobabilite 0 vle di enposib: 0 rezilta favorab sou 5. Si tout te vèt, li t ap 1; yon sèl vèt t ap 1/5.",
+    "es": "Probabilidad 0 significa imposible: 0 casos favorables de 5. Todas verdes sería 1; una sola verde sería 1/5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a school, 30 of the 120 students walk to school. A student is chosen at random. Estimate the probability that this student walks to school. Give your answer as a fraction.",
+    "fr": "Dans une école, 30 des 120 élèves viennent à pied. On choisit un élève au hasard. Estime la probabilité qu'il vienne à pied. Donne ta réponse sous forme de fraction.",
+    "ht": "Nan yon lekòl, 30 nan 120 elèv yo vin lekòl a pye. Yo chwazi yon elèv o aza. Estime pwobabilite pou elèv sa a vin a pye. Bay repons ou an fraksyon.",
+    "es": "En una escuela, 30 de los 120 alumnos van caminando. Se elige un alumno al azar. Estima la probabilidad de que vaya caminando. Da tu respuesta como fracción."
+   },
+   "a": "1/4",
+   "calc": "30/120",
+   "why": {
+    "en": "30 out of 120 = 30/120 = 1/4. Not 30/90 (walkers compared with the others).",
+    "fr": "30 sur 120 = 30/120 = 1/4. Pas 30/90 (ceux qui marchent comparés aux autres).",
+    "ht": "30 sou 120 = 30/120 = 1/4. Pa 30/90 (sa k mache konpare ak lòt yo).",
+    "es": "30 de 120 = 30/120 = 1/4. No 30/90 (los que caminan comparados con los demás)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "On a spinner, P(red) = 1/2 and P(blue) = 1/3. The rest is green. What is P(green)? Give your answer as a fraction.",
+    "fr": "Sur une roue, P(rouge) = 1/2 et P(bleu) = 1/3. Le reste est vert. Quelle est P(vert) ? Donne ta réponse sous forme de fraction.",
+    "ht": "Sou yon wou, P(wouj) = 1/2 ak P(ble) = 1/3. Rès la vèt. Ki P(vèt)? Bay repons ou an fraksyon.",
+    "es": "En una ruleta, P(rojo) = 1/2 y P(azul) = 1/3. El resto es verde. ¿Cuánto vale P(verde)? Da tu respuesta como fracción."
+   },
+   "a": "1/6",
+   "calc": "1-1/2-1/3",
+   "why": {
+    "en": "All the probabilities add up to 1: 1 − 1/2 − 1/3 = 6/6 − 3/6 − 2/6 = 1/6.",
+    "fr": "Toutes les probabilités font 1 : 1 − 1/2 − 1/3 = 6/6 − 3/6 − 2/6 = 1/6.",
+    "ht": "Tout pwobabilite yo fè 1: 1 − 1/2 − 1/3 = 6/6 − 3/6 − 2/6 = 1/6.",
+    "es": "Todas las probabilidades suman 1: 1 − 1/2 − 1/3 = 6/6 − 3/6 − 2/6 = 1/6."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A fair coin lands heads 4 times in a row. What is the probability that it lands heads on the next toss?",
+    "fr": "Une pièce équilibrée tombe 4 fois de suite sur face. Quelle est la probabilité qu'elle tombe sur face au lancer suivant ?",
+    "ht": "Yon pyès ekilibre tonbe sou tèt 4 fwa youn dèyè lòt. Ki pwobabilite pou l tonbe sou tèt nan pwochen voye a?",
+    "es": "Una moneda equilibrada sale cara 4 veces seguidas. ¿Cuál es la probabilidad de que salga cara en el siguiente lanzamiento?"
+   },
+   "o": {
+    "en": [
+     "1/2",
+     "more than 1/2",
+     "less than 1/2",
+     "0"
+    ],
+    "fr": [
+     "1/2",
+     "plus de 1/2",
+     "moins de 1/2",
+     "0"
+    ],
+    "ht": [
+     "1/2",
+     "plis pase 1/2",
+     "mwens pase 1/2",
+     "0"
+    ],
+    "es": [
+     "1/2",
+     "más de 1/2",
+     "menos de 1/2",
+     "0"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The coin has no memory: each toss is a fresh 1/2. Believing that tails is 'due' is a famous mistake called the gambler's fallacy.",
+    "fr": "La pièce n'a pas de mémoire : chaque lancer est un nouveau 1/2. Croire que pile « doit » arriver est une erreur célèbre, l'erreur du joueur.",
+    "ht": "Pyès la pa gen memwa: chak voye se yon nouvo 1/2. Kwè pil « dwe » vini se yon erè ki popilè, yo rele l erè jwè a.",
+    "es": "La moneda no tiene memoria: cada lanzamiento es un nuevo 1/2. Creer que «le toca» salir cruz es un error famoso llamado falacia del jugador."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A school sold 250 tickets for its fundraising raffle and you bought 5. What is the probability that you win the prize? Give your answer as a fraction.",
+    "fr": "Une école a vendu 250 billets pour sa tombola et tu en as acheté 5. Quelle est la probabilité que tu gagnes le lot ? Donne ta réponse sous forme de fraction.",
+    "ht": "Yon lekòl vann 250 tikè pou tonbola li epi ou achte 5. Ki pwobabilite pou w genyen pri a? Bay repons ou an fraksyon.",
+    "es": "Una escuela vendió 250 boletos para su rifa y compraste 5. ¿Cuál es la probabilidad de que ganes el premio? Da tu respuesta como fracción."
+   },
+   "a": "1/50",
+   "calc": "5/250",
+   "why": {
+    "en": "5 favourable tickets out of 250: 5/250 = 1/50 — unlikely, but not impossible.",
+    "fr": "5 billets favorables sur 250 : 5/250 = 1/50 — peu probable, mais pas impossible.",
+    "ht": "5 tikè favorab sou 250: 5/250 = 1/50 — pa twò posib, men se pa enposib.",
+    "es": "5 boletos favorables de 250: 5/250 = 1/50: poco probable, pero no imposible."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M4.NF1 — equivalent fractions): 6/8 = ?/4. Type the missing number.",
+    "fr": "Révision (M4.NF1 — fractions équivalentes) : 6/8 = ?/4. Tape le nombre manquant.",
+    "ht": "Revizyon (M4.NF1 — fraksyon ekivalan): 6/8 = ?/4. Tape nonm ki manke a.",
+    "es": "Repaso (M4.NF1 — fracciones equivalentes): 6/8 = ?/4. Escribe el número que falta."
+   },
+   "a": "3",
+   "calc": "6/8*4",
+   "why": {
+    "en": "8 ÷ 2 = 4, so divide the top by 2 as well: 6 ÷ 2 = 3, and 6/8 = 3/4. This is how 15/20 simplifies to 3/4.",
+    "fr": "8 ÷ 2 = 4, donc on divise aussi le haut par 2 : 6 ÷ 2 = 3, et 6/8 = 3/4. C'est ainsi que 15/20 se simplifie en 3/4.",
+    "ht": "8 ÷ 2 = 4, kidonk divize anwo a pa 2 tou: 6 ÷ 2 = 3, epi 6/8 = 3/4. Se konsa 15/20 senplifye an 3/4.",
+    "es": "8 ÷ 2 = 4, así que divide también el numerador entre 2: 6 ÷ 2 = 3, y 6/8 = 3/4. Así se simplifica 15/20 a 3/4."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.RP2 — percents): Write 2/5 as a percent. Type the number only.",
+    "fr": "Révision (M6.RP2 — pourcentages) : écris 2/5 en pourcentage. Tape seulement le nombre.",
+    "ht": "Revizyon (M6.RP2 — pousantaj): ekri 2/5 an pousantaj. Tape nonm lan sèlman.",
+    "es": "Repaso (M6.RP2 — porcentajes): escribe 2/5 como porcentaje. Escribe solo el número."
+   },
+   "a": "40",
+   "calc": "2/5*100",
+   "why": {
+    "en": "2/5 = 4/10 = 40/100 = 40%.",
+    "fr": "2/5 = 4/10 = 40/100 = 40 %.",
+    "ht": "2/5 = 4/10 = 40/100 = 40%.",
+    "es": "2/5 = 4/10 = 40/100 = 40 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.SP1 — mean): Find the mean of 2, 4 and 9.",
+    "fr": "Révision (M6.SP1 — moyenne) : trouve la moyenne de 2, 4 et 9.",
+    "ht": "Revizyon (M6.SP1 — mwayèn): jwenn mwayèn 2, 4 ak 9.",
+    "es": "Repaso (M6.SP1 — media): halla la media de 2, 4 y 9."
+   },
+   "a": "5",
+   "calc": "(2+4+9)/3",
+   "why": {
+    "en": "2 + 4 + 9 = 15, and 15 ÷ 3 = 5. (4 is the median, not the mean.)",
+    "fr": "2 + 4 + 9 = 15, et 15 ÷ 3 = 5. (4 est la médiane, pas la moyenne.)",
+    "ht": "2 + 4 + 9 = 15, epi 15 ÷ 3 = 5. (4 se medyàn nan, se pa mwayèn nan.)",
+    "es": "2 + 4 + 9 = 15, y 15 ÷ 3 = 5. (4 es la mediana, no la media.)"
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "SAMPLE SPACES FOR TWO EVENTS (grade 7). When two things happen — two coins, two dice, a coin and a spinner — list every possible combination: this list is the SAMPLE SPACE. Two coins give HH, HT, TH, TT (4 equally likely outcomes: HT and TH are different), so P(two heads) = 1/4 and P(one head and one tail) = 2/4 = 1/2. Two dice give 6 × 6 = 36 outcomes, best shown in a table with one die across and the other down. Totals of 7 appear 6 times (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), so P(total 7) = 6/36 = 1/6, the most likely total.",
+    "INDEPENDENT EVENTS AND 'AND'. Two events are INDEPENDENT when one does not change the probability of the other (a coin and a die). Then P(A and B) = P(A) × P(B): P(heads and a 6) = 1/2 × 1/6 = 1/12. Taking things out of a bag WITHOUT putting them back makes the second event depend on the first: from 3 red and 2 blue, P(red then red) = 3/5 × 2/4 = 6/20 = 3/10, because after one red is gone only 2 reds remain out of 4. WITH replacement it would be 3/5 × 3/5 = 9/25. 'AT LEAST ONE' is easiest through the complement: P(at least one 6 in two rolls) = 1 − P(no 6) = 1 − 5/6 × 5/6 = 1 − 25/36 = 11/36.",
+    "MUTUALLY EXCLUSIVE EVENTS, 'OR' AND EXPECTED VALUE. Events that cannot happen together (rolling an even number and rolling a 3) are MUTUALLY EXCLUSIVE, and then P(A or B) = P(A) + P(B): P(even or 3) = 3/6 + 1/6 = 4/6 = 2/3. (If they can happen together you must not count the overlap twice.) The EXPECTED VALUE of a game is the average result per play over many plays: probability × prize, minus the cost. A game that costs 10 gourdes and pays 48 gourdes on a 6 has expected value 1/6 × 48 − 10 = 8 − 10 = −2 gourdes: on average the player loses 2 gourdes a game. A game is FAIR when the expected value is 0."
+   ],
+   "fr": [
+    "ENSEMBLE DES ISSUES POUR DEUX ÉPREUVES (niveau 5e–4e). Quand deux choses se produisent — deux pièces, deux dés, une pièce et une roue — on liste toutes les combinaisons possibles : c'est l'UNIVERS des issues. Deux pièces donnent FF, FP, PF, PP (4 issues équiprobables : FP et PF sont différentes), donc P(deux fois face) = 1/4 et P(une fois face et une fois pile) = 2/4 = 1/2. Deux dés donnent 6 × 6 = 36 issues, qu'on présente le mieux dans un tableau à double entrée. La somme 7 apparaît 6 fois (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), donc P(somme 7) = 6/36 = 1/6, la somme la plus probable.",
+    "ÉVÉNEMENTS INDÉPENDANTS ET « ET ». Deux événements sont INDÉPENDANTS quand l'un ne change pas la probabilité de l'autre (une pièce et un dé). Alors P(A et B) = P(A) × P(B) : P(face et 6) = 1/2 × 1/6 = 1/12. Prendre des objets dans un sac SANS les remettre rend le second tirage dépendant du premier : avec 3 rouges et 2 bleus, P(rouge puis rouge) = 3/5 × 2/4 = 6/20 = 3/10, car après le départ d'un rouge il ne reste que 2 rouges sur 4. AVEC remise, ce serait 3/5 × 3/5 = 9/25. « AU MOINS UN » se calcule le plus facilement par le contraire : P(au moins un 6 en deux lancers) = 1 − P(aucun 6) = 1 − 5/6 × 5/6 = 1 − 25/36 = 11/36.",
+    "ÉVÉNEMENTS INCOMPATIBLES, « OU » ET ESPÉRANCE. Des événements qui ne peuvent pas se produire ensemble (obtenir un nombre pair et obtenir 3) sont INCOMPATIBLES, et alors P(A ou B) = P(A) + P(B) : P(pair ou 3) = 3/6 + 1/6 = 4/6 = 2/3. (S'ils peuvent se produire ensemble, il ne faut pas compter deux fois la partie commune.) L'ESPÉRANCE d'un jeu est le résultat moyen par partie sur beaucoup de parties : probabilité × gain, moins le prix. Un jeu qui coûte 10 gourdes et rapporte 48 gourdes sur un 6 a une espérance de 1/6 × 48 − 10 = 8 − 10 = −2 gourdes : en moyenne, le joueur perd 2 gourdes par partie. Un jeu est ÉQUITABLE quand son espérance vaut 0."
+   ],
+   "ht": [
+    "LIS TOUT REZILTA POSIB POU DE EVÈNMAN (nivo 7yèm ane). Lè de bagay rive — de pyès, de zo, yon pyès ak yon wou — fè lis tout konbinezon posib: lis sa a se ESPAS REZILTA yo. De pyès bay TT, TP, PT, PP (4 rezilta ki gen menm chans: TP ak PT diferan), kidonk P(de tèt) = 1/4 ak P(yon tèt ak yon pil) = 2/4 = 1/2. De zo bay 6 × 6 = 36 rezilta, pi bon fason pou montre yo se yon tablo ak yon zo an travè ak lòt la an desann. Total 7 parèt 6 fwa (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), kidonk P(total 7) = 6/36 = 1/6, total ki gen plis chans lan.",
+    "EVÈNMAN ENDEPANDAN AK « EPI ». De evènman ENDEPANDAN lè youn pa chanje pwobabilite lòt la (yon pyès ak yon zo). Lè sa a P(A epi B) = P(A) × P(B): P(tèt epi 6) = 1/2 × 1/6 = 1/12. Pran bagay nan yon sak SAN remete yo fè dezyèm evènman an depann de premye a: ak 3 wouj ak 2 ble, P(wouj epi wouj) = 3/5 × 2/4 = 6/20 = 3/10, paske apre yon wouj soti, se 2 wouj sèlman ki rete sou 4. AVÈK remiz, li t ap 3/5 × 3/5 = 9/25. « OMWEN YOUN » pi fasil ak kontrè a: P(omwen yon 6 nan de voye) = 1 − P(okenn 6) = 1 − 5/6 × 5/6 = 1 − 25/36 = 11/36.",
+    "EVÈNMAN KI PA KA RIVE ANSANM, « OSWA » AK VALÈ NOU ATANN. Evènman ki pa ka rive ansanm (fè yon nonm pè epi fè 3) se evènman ENKONPATIB, epi lè sa a P(A oswa B) = P(A) + P(B): P(pè oswa 3) = 3/6 + 1/6 = 4/6 = 2/3. (Si yo ka rive ansanm, ou pa dwe konte pati komen an de fwa.) VALÈ NOU ATANN nan yon jwèt (esperans) se rezilta mwayèn pa jwèt sou anpil jwèt: pwobabilite × pri, mwens sa li koute. Yon jwèt ki koute 10 goud epi ki peye 48 goud sou yon 6 gen yon esperans 1/6 × 48 − 10 = 8 − 10 = −2 goud: an mwayèn jwè a pèdi 2 goud pa jwèt. Yon jwèt JIS lè esperans li se 0."
+   ],
+   "es": [
+    "ESPACIO MUESTRAL PARA DOS SUCESOS (nivel de 7.º). Cuando ocurren dos cosas —dos monedas, dos dados, una moneda y una ruleta— se hace la lista de todas las combinaciones posibles: esa lista es el ESPACIO MUESTRAL. Dos monedas dan CC, CX, XC, XX (4 resultados igualmente probables: CX y XC son distintos), así que P(dos caras) = 1/4 y P(una cara y una cruz) = 2/4 = 1/2. Dos dados dan 6 × 6 = 36 resultados, que se muestran mejor en una tabla de doble entrada. La suma 7 aparece 6 veces (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), así que P(suma 7) = 6/36 = 1/6, la suma más probable.",
+    "SUCESOS INDEPENDIENTES Y «Y». Dos sucesos son INDEPENDIENTES cuando uno no cambia la probabilidad del otro (una moneda y un dado). Entonces P(A y B) = P(A) × P(B): P(cara y 6) = 1/2 × 1/6 = 1/12. Sacar cosas de una bolsa SIN devolverlas hace que la segunda extracción dependa de la primera: con 3 rojas y 2 azules, P(roja y luego roja) = 3/5 × 2/4 = 6/20 = 3/10, porque después de salir una roja quedan solo 2 rojas de 4. CON reemplazo sería 3/5 × 3/5 = 9/25. «AL MENOS UNO» se calcula más fácil con el complemento: P(al menos un 6 en dos lanzamientos) = 1 − P(ningún 6) = 1 − 5/6 × 5/6 = 1 − 25/36 = 11/36.",
+    "SUCESOS INCOMPATIBLES, «O» Y VALOR ESPERADO. Los sucesos que no pueden ocurrir a la vez (sacar un número par y sacar un 3) son INCOMPATIBLES, y entonces P(A o B) = P(A) + P(B): P(par o 3) = 3/6 + 1/6 = 4/6 = 2/3. (Si pueden ocurrir a la vez, no hay que contar dos veces la parte común.) El VALOR ESPERADO de un juego es el resultado medio por partida en muchas partidas: probabilidad × premio, menos el costo. Un juego que cuesta 10 gourdes y paga 48 gourdes con un 6 tiene un valor esperado de 1/6 × 48 − 10 = 8 − 10 = −2 gourdes: en promedio el jugador pierde 2 gourdes por partida. Un juego es JUSTO cuando su valor esperado es 0."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Two fair coins are tossed. What is the probability of two heads? Give your answer as a fraction.",
+     "fr": "On lance deux pièces équilibrées. Quelle est la probabilité d'obtenir deux fois face ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yo voye de pyès ekilibre anlè. Ki pwobabilite pou de tèt? Bay repons ou an fraksyon.",
+     "es": "Se lanzan dos monedas equilibradas. ¿Cuál es la probabilidad de sacar dos caras? Da tu respuesta como fracción."
+    },
+    "a": "1/4",
+    "calc": "1/2*1/2",
+    "why": {
+     "en": "Sample space HH, HT, TH, TT — one favourable out of 4: 1/4. Not 1/3: HT and TH are two different outcomes.",
+     "fr": "Issues FF, FP, PF, PP — une favorable sur 4 : 1/4. Pas 1/3 : FP et PF sont deux issues différentes.",
+     "ht": "Rezilta TT, TP, PT, PP — youn favorab sou 4: 1/4. Pa 1/3: TP ak PT se de rezilta diferan.",
+     "es": "Espacio CC, CX, XC, XX: uno favorable de 4: 1/4. No 1/3: CX y XC son dos resultados distintos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two fair dice are rolled and the numbers are added. What is the probability of a total of 10? Give your answer as a fraction.",
+     "fr": "On lance deux dés équilibrés et on additionne les nombres. Quelle est la probabilité d'obtenir une somme de 10 ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yo voye de zo ekilibre epi yo adisyone nonm yo. Ki pwobabilite pou total la se 10? Bay repons ou an fraksyon.",
+     "es": "Se lanzan dos dados equilibrados y se suman los números. ¿Cuál es la probabilidad de que la suma sea 10? Da tu respuesta como fracción."
+    },
+    "a": "1/12",
+    "calc": "3/36",
+    "why": {
+     "en": "Totals of 10: 4+6, 5+5, 6+4 — 3 of the 36 outcomes: 3/36 = 1/12.",
+     "fr": "Sommes de 10 : 4+6, 5+5, 6+4 — 3 issues sur 36 : 3/36 = 1/12.",
+     "ht": "Total 10: 4+6, 5+5, 6+4 — 3 rezilta sou 36: 3/36 = 1/12.",
+     "es": "Sumas de 10: 4+6, 5+5, 6+4: 3 de los 36 resultados: 3/36 = 1/12."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two fair dice are rolled. What is the probability that the total is 7? Give your answer as a fraction.",
+     "fr": "On lance deux dés équilibrés. Quelle est la probabilité que la somme soit 7 ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yo voye de zo ekilibre. Ki pwobabilite pou total la se 7? Bay repons ou an fraksyon.",
+     "es": "Se lanzan dos dados equilibrados. ¿Cuál es la probabilidad de que la suma sea 7? Da tu respuesta como fracción."
+    },
+    "a": "1/6",
+    "calc": "6/36",
+    "why": {
+     "en": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1: 6 of 36 outcomes, so 6/36 = 1/6. Not 1/11: the 11 possible totals (2 to 12) are not equally likely.",
+     "fr": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1 : 6 issues sur 36, donc 6/36 = 1/6. Pas 1/11 : les 11 sommes possibles (2 à 12) ne sont pas équiprobables.",
+     "ht": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1: 6 rezilta sou 36, kidonk 6/36 = 1/6. Pa 1/11: 11 total posib yo (2 rive 12) pa gen menm chans.",
+     "es": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1: 6 de 36 resultados, así que 6/36 = 1/6. No 1/11: las 11 sumas posibles (de 2 a 12) no son igualmente probables."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A spinner lands on red with probability 1/3, and a fair coin is tossed. What is the probability of red AND heads? Give your answer as a fraction.",
+     "fr": "Une roue tombe sur le rouge avec une probabilité de 1/3, et on lance une pièce équilibrée. Quelle est la probabilité d'obtenir rouge ET face ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yon wou kanpe sou wouj ak pwobabilite 1/3, epi yo voye yon pyès ekilibre. Ki pwobabilite pou wouj EPI tèt? Bay repons ou an fraksyon.",
+     "es": "Una ruleta cae en rojo con probabilidad 1/3, y se lanza una moneda equilibrada. ¿Cuál es la probabilidad de rojo Y cara? Da tu respuesta como fracción."
+    },
+    "a": "1/6",
+    "calc": "1/3*1/2",
+    "why": {
+     "en": "Independent events: multiply, 1/3 × 1/2 = 1/6. Adding (5/6) would be the rule for 'or' with mutually exclusive events, not 'and'.",
+     "fr": "Événements indépendants : on multiplie, 1/3 × 1/2 = 1/6. Additionner (5/6) serait la règle du « ou » pour des événements incompatibles, pas du « et ».",
+     "ht": "Evènman endepandan: miltipliye, 1/3 × 1/2 = 1/6. Adisyone (5/6) se règ « oswa » pou evènman enkonpatib, pa « epi ».",
+     "es": "Sucesos independientes: se multiplica, 1/3 × 1/2 = 1/6. Sumar (5/6) sería la regla de «o» para sucesos incompatibles, no de «y»."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A bag has 3 red and 2 blue counters. Two are taken out one after the other WITHOUT replacement. What is the probability that both are red? Give your answer as a fraction.",
+     "fr": "Un sac contient 3 jetons rouges et 2 bleus. On en tire deux l'un après l'autre SANS remise. Quelle est la probabilité que les deux soient rouges ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yon sak gen 3 jeton wouj ak 2 ble. Yo pran de, youn apre lòt, SAN remete yo. Ki pwobabilite pou toude wouj? Bay repons ou an fraksyon.",
+     "es": "Una bolsa tiene 3 fichas rojas y 2 azules. Se sacan dos, una tras otra, SIN reemplazo. ¿Cuál es la probabilidad de que las dos sean rojas? Da tu respuesta como fracción."
+    },
+    "a": "3/10",
+    "calc": "3/5*2/4",
+    "why": {
+     "en": "First red: 3/5. Then 2 reds remain among 4 counters: 2/4. Multiply: 3/5 × 2/4 = 6/20 = 3/10.",
+     "fr": "Premier rouge : 3/5. Il reste alors 2 rouges sur 4 jetons : 2/4. On multiplie : 3/5 × 2/4 = 6/20 = 3/10.",
+     "ht": "Premye wouj: 3/5. Apre sa, 2 wouj rete sou 4 jeton: 2/4. Miltipliye: 3/5 × 2/4 = 6/20 = 3/10.",
+     "es": "Primera roja: 3/5. Quedan 2 rojas de 4 fichas: 2/4. Se multiplica: 3/5 × 2/4 = 6/20 = 3/10."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same bag (3 red, 2 blue), but this time the first counter is put back before the second is taken. What is the probability that both are red? Give your answer as a fraction.",
+     "fr": "Même sac (3 rouges, 2 bleus), mais cette fois on remet le premier jeton avant de tirer le second. Quelle est la probabilité que les deux soient rouges ? Donne ta réponse sous forme de fraction.",
+     "ht": "Menm sak la (3 wouj, 2 ble), men fwa sa a yo remete premye jeton an anvan yo pran dezyèm nan. Ki pwobabilite pou toude wouj? Bay repons ou an fraksyon.",
+     "es": "La misma bolsa (3 rojas, 2 azules), pero esta vez se devuelve la primera ficha antes de sacar la segunda. ¿Cuál es la probabilidad de que las dos sean rojas? Da tu respuesta como fracción."
+    },
+    "a": "9/25",
+    "calc": "3/5*3/5",
+    "why": {
+     "en": "With replacement the bag is the same both times: 3/5 × 3/5 = 9/25 (= 0.36, more than 3/10 = 0.3).",
+     "fr": "Avec remise, le sac est le même les deux fois : 3/5 × 3/5 = 9/25 (= 0,36, plus que 3/10 = 0,3).",
+     "ht": "Avèk remiz, sak la menm jan toulède fwa yo: 3/5 × 3/5 = 9/25 (= 0.36, plis pase 3/10 = 0.3).",
+     "es": "Con reemplazo la bolsa es la misma las dos veces: 3/5 × 3/5 = 9/25 (= 0.36, más que 3/10 = 0.3)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A fair die is rolled once. What is the probability of an even number or a 5? Give your answer as a fraction.",
+     "fr": "On lance un dé équilibré une fois. Quelle est la probabilité d'obtenir un nombre pair ou un 5 ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yo voye yon zo ekilibre yon fwa. Ki pwobabilite pou l bay yon nonm pè oswa yon 5? Bay repons ou an fraksyon.",
+     "es": "Se lanza un dado equilibrado una vez. ¿Cuál es la probabilidad de sacar un número par o un 5? Da tu respuesta como fracción."
+    },
+    "a": "2/3",
+    "calc": "3/6+1/6",
+    "why": {
+     "en": "The events cannot happen together (5 is odd), so add: 3/6 + 1/6 = 4/6 = 2/3 — the faces 2, 4, 5, 6.",
+     "fr": "Les événements ne peuvent pas se produire ensemble (5 est impair), donc on additionne : 3/6 + 1/6 = 4/6 = 2/3 — les faces 2, 4, 5, 6.",
+     "ht": "Evènman yo pa ka rive ansanm (5 se enpè), kidonk adisyone: 3/6 + 1/6 = 4/6 = 2/3 — fas 2, 4, 5, 6.",
+     "es": "Los sucesos no pueden ocurrir a la vez (5 es impar), así que se suma: 3/6 + 1/6 = 4/6 = 2/3: las caras 2, 4, 5, 6."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A fair die is rolled twice. What is the probability of getting no 6 at all? Give your answer as a fraction.",
+     "fr": "On lance un dé équilibré deux fois. Quelle est la probabilité de n'obtenir aucun 6 ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yo voye yon zo ekilibre de fwa. Ki pwobabilite pou pa gen okenn 6 ditou? Bay repons ou an fraksyon.",
+     "es": "Se lanza un dado equilibrado dos veces. ¿Cuál es la probabilidad de no sacar ningún 6? Da tu respuesta como fracción."
+    },
+    "a": "25/36",
+    "calc": "5/6*5/6",
+    "why": {
+     "en": "Each roll: P(not 6) = 5/6. The rolls are independent, so 5/6 × 5/6 = 25/36.",
+     "fr": "À chaque lancer : P(pas 6) = 5/6. Les lancers sont indépendants, donc 5/6 × 5/6 = 25/36.",
+     "ht": "Chak voye: P(pa 6) = 5/6. Voye yo endepandan, kidonk 5/6 × 5/6 = 25/36.",
+     "es": "En cada lanzamiento: P(no 6) = 5/6. Los lanzamientos son independientes, así que 5/6 × 5/6 = 25/36."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A fair die is rolled twice. What is the probability of getting at least one 6? Give your answer as a fraction.",
+     "fr": "On lance un dé équilibré deux fois. Quelle est la probabilité d'obtenir au moins un 6 ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yo voye yon zo ekilibre de fwa. Ki pwobabilite pou gen omwen yon 6? Bay repons ou an fraksyon.",
+     "es": "Se lanza un dado equilibrado dos veces. ¿Cuál es la probabilidad de sacar al menos un 6? Da tu respuesta como fracción."
+    },
+    "a": "11/36",
+    "calc": "1-25/36",
+    "why": {
+     "en": "At least one 6 = the opposite of no 6: 1 − 25/36 = 11/36. Not 1/6 + 1/6 = 12/36: that counts the double six twice.",
+     "fr": "Au moins un 6 = le contraire d'aucun 6 : 1 − 25/36 = 11/36. Pas 1/6 + 1/6 = 12/36 : cela compte deux fois le double six.",
+     "ht": "Omwen yon 6 = kontrè okenn 6: 1 − 25/36 = 11/36. Pa 1/6 + 1/6 = 12/36: sa konte doub sis la de fwa.",
+     "es": "Al menos un 6 = lo contrario de ningún 6: 1 − 25/36 = 11/36. No 1/6 + 1/6 = 12/36: eso cuenta dos veces el doble seis."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A game costs 10 gourdes a turn. You roll a fair die and win 48 gourdes if you roll a 6 (and nothing otherwise). What is the expected gain per turn in gourdes? (A loss is negative.)",
+     "fr": "Un jeu coûte 10 gourdes par partie. On lance un dé équilibré et on gagne 48 gourdes si on obtient 6 (et rien sinon). Quel est le gain moyen attendu par partie en gourdes ? (Une perte est négative.)",
+     "ht": "Yon jwèt koute 10 goud pa tou. Ou voye yon zo ekilibre epi ou genyen 48 goud si w fè 6 (epi anyen si se pa sa). Ki benefis mwayèn ou ka atann pa tou an goud? (Yon pèt negatif.)",
+     "es": "Un juego cuesta 10 gourdes por turno. Lanzas un dado equilibrado y ganas 48 gourdes si sacas un 6 (y nada si no). ¿Cuál es la ganancia esperada por turno en gourdes? (Una pérdida es negativa.)"
+    },
+    "a": "-2",
+    "calc": "48/6-10",
+    "why": {
+     "en": "Expected prize = 1/6 × 48 = 8 gourdes, minus the 10-gourde cost: 8 − 10 = −2. On average the player loses 2 gourdes a turn, so the game is not fair.",
+     "fr": "Gain moyen = 1/6 × 48 = 8 gourdes, moins le prix de 10 gourdes : 8 − 10 = −2. En moyenne le joueur perd 2 gourdes par partie : le jeu n'est pas équitable.",
+     "ht": "Pri mwayèn = 1/6 × 48 = 8 goud, mwens 10 goud jwèt la koute: 8 − 10 = −2. An mwayèn jwè a pèdi 2 goud pa tou, kidonk jwèt la pa jis.",
+     "es": "Premio esperado = 1/6 × 48 = 8 gourdes, menos el costo de 10 gourdes: 8 − 10 = −2. En promedio el jugador pierde 2 gourdes por turno, así que el juego no es justo."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A bottle cap landed upside down 45 times in 150 tosses. Estimate how many times it would land upside down in 1000 tosses.",
+     "fr": "Une capsule de bouteille est tombée à l'envers 45 fois en 150 lancers. Estime combien de fois elle tomberait à l'envers en 1000 lancers.",
+     "ht": "Yon bouchon boutèy tonbe tèt anba 45 fwa nan 150 voye. Estime konbyen fwa li ta tonbe tèt anba nan 1000 voye.",
+     "es": "Una chapa de botella cayó boca abajo 45 veces en 150 lanzamientos. Estima cuántas veces caería boca abajo en 1000 lanzamientos."
+    },
+    "a": "300",
+    "calc": "45/150*1000",
+    "why": {
+     "en": "Relative frequency 45/150 = 0.3; expected in 1000 tosses: 0.3 × 1000 = 300. A cap is not symmetrical, so only an experiment can estimate its probability.",
+     "fr": "Fréquence 45/150 = 0,3 ; attendu sur 1000 lancers : 0,3 × 1000 = 300. Une capsule n'est pas symétrique : seule une expérience peut estimer sa probabilité.",
+     "ht": "Frekans relatif 45/150 = 0.3; nou atann nan 1000 voye: 0.3 × 1000 = 300. Yon bouchon pa simetrik, kidonk se sèlman yon eksperyans ki ka estime pwobabilite li.",
+     "es": "Frecuencia relativa 45/150 = 0.3; esperado en 1000 lanzamientos: 0.3 × 1000 = 300. Una chapa no es simétrica, así que solo un experimento puede estimar su probabilidad."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "When one die is rolled, the events 'an even number' and 'a 3' are:",
+     "fr": "Quand on lance un dé, les événements « un nombre pair » et « un 3 » sont :",
+     "ht": "Lè yo voye yon zo, evènman « yon nonm pè » ak « yon 3 » se:",
+     "es": "Al lanzar un dado, los sucesos «un número par» y «un 3» son:"
+    },
+    "o": {
+     "en": [
+      "mutually exclusive",
+      "independent",
+      "certain",
+      "complementary"
+     ],
+     "fr": [
+      "incompatibles",
+      "indépendants",
+      "certains",
+      "contraires"
+     ],
+     "ht": [
+      "enkonpatib (yo pa ka rive ansanm)",
+      "endepandan",
+      "sèten",
+      "kontrè youn ak lòt"
+     ],
+     "es": [
+      "incompatibles",
+      "independientes",
+      "seguros",
+      "complementarios"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "They cannot happen on the same roll, so they are mutually exclusive. They are not complementary (1 and 5 belong to neither) and not independent (if one happens, the other cannot).",
+     "fr": "Ils ne peuvent pas se produire au même lancer : ils sont incompatibles. Ils ne sont pas contraires (1 et 5 n'appartiennent à aucun) ni indépendants (si l'un se produit, l'autre ne peut pas).",
+     "ht": "Yo pa ka rive nan menm voye a, kidonk yo enkonpatib. Yo pa kontrè (1 ak 5 pa nan okenn) epi yo pa endepandan (si youn rive, lòt la pa ka rive).",
+     "es": "No pueden ocurrir en el mismo lanzamiento, así que son incompatibles. No son complementarios (1 y 5 no están en ninguno) ni independientes (si ocurre uno, el otro no puede)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Three fair coins are tossed. What is the probability of exactly two heads? Give your answer as a fraction.",
+     "fr": "On lance trois pièces équilibrées. Quelle est la probabilité d'obtenir exactement deux fois face ? Donne ta réponse sous forme de fraction.",
+     "ht": "Yo voye twa pyès ekilibre. Ki pwobabilite pou gen egzakteman de tèt? Bay repons ou an fraksyon.",
+     "es": "Se lanzan tres monedas equilibradas. ¿Cuál es la probabilidad de sacar exactamente dos caras? Da tu respuesta como fracción."
+    },
+    "a": "3/8",
+    "calc": "3/8",
+    "why": {
+     "en": "There are 2 × 2 × 2 = 8 outcomes; exactly two heads: HHT, HTH, THH — 3 of them, so 3/8.",
+     "fr": "Il y a 2 × 2 × 2 = 8 issues ; exactement deux fois face : FFP, FPF, PFF — 3, donc 3/8.",
+     "ht": "Gen 2 × 2 × 2 = 8 rezilta; egzakteman de tèt: TTP, TPT, PTT — 3, kidonk 3/8.",
+     "es": "Hay 2 × 2 × 2 = 8 resultados; exactamente dos caras: CCX, CXC, XCC: 3, así que 3/8."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal). Is this market game fair? A stall offers a game with two dice: you pay 20 gourdes, roll both dice and add them; a total of 2 or 12 wins 150 gourdes, a total of 7 wins 40 gourdes, anything else wins nothing. (1) Type the full table of 36 totals (one die across, the other down) and count how many outcomes give 2, 12 and 7. (2) Type the probability of each prize as a fraction. (3) In the built-in sheet, put the prizes in A1:A2 (150 and 40), their probabilities as decimals in B1:B2 (2/36 and 6/36, so type =2/36 and =6/36), and in C1 type =A1*B1+A2*B2-20 for the expected gain per game. Type the result and say who the game favours. (4) Change one prize so that the game becomes exactly fair (expected gain 0): type the new prize and show the calculation. (5) Explain in two or three sentences why a stall that plays this game 500 times a day can be almost sure of its profit even though each single game is a matter of chance. No outside websites: only this lesson and the built-in sheet.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal). Ce jeu de marché est-il équitable ? Un stand propose un jeu à deux dés : on paie 20 gourdes, on lance les deux dés et on additionne ; une somme de 2 ou de 12 gagne 150 gourdes, une somme de 7 gagne 40 gourdes, le reste ne gagne rien. (1) Tape le tableau complet des 36 sommes (un dé en ligne, l'autre en colonne) et compte combien d'issues donnent 2, 12 et 7. (2) Tape la probabilité de chaque gain sous forme de fraction. (3) Dans le tableur intégré, mets les gains dans A1:A2 (150 et 40), leurs probabilités en décimal dans B1:B2 (2/36 et 6/36 : tape =2/36 et =6/36), et dans C1 tape =A1*B1+A2*B2-20 pour le gain moyen attendu par partie. Tape le résultat et dis qui le jeu favorise. (4) Change un des gains pour que le jeu devienne exactement équitable (gain moyen 0) : tape le nouveau gain et montre le calcul. (5) Explique en deux ou trois phrases pourquoi un stand qui fait jouer ce jeu 500 fois par jour peut être presque sûr de son bénéfice, même si chaque partie dépend du hasard. Pas de sites extérieurs : seulement cette leçon et le tableur intégré.",
+   "ht": "Pwojè pou ale pi lwen (20–30 minit, tape nan jounal ou). Èske jwèt mache sa a jis? Yon ti kay nan mache a ofri yon jwèt ak de zo: ou peye 20 goud, ou voye de zo yo epi ou adisyone yo; yon total 2 oswa 12 genyen 150 goud, yon total 7 genyen 40 goud, tout lòt total pa genyen anyen. (1) Tape tout tablo 36 total yo (yon zo an travè, lòt la an desann) epi konte konbyen rezilta ki bay 2, 12 ak 7. (2) Tape pwobabilite chak pri an fraksyon. (3) Nan fèy kalkil Akademi an, mete pri yo nan A1:A2 (150 ak 40), pwobabilite yo an desimal nan B1:B2 (2/36 ak 6/36: tape =2/36 ak =6/36), epi nan C1 tape =A1*B1+A2*B2-20 pou benefis mwayèn nou atann pa jwèt. Tape rezilta a epi di kiyès jwèt la avantaje. (4) Chanje youn nan pri yo pou jwèt la vin jis egzakteman (benefis mwayèn 0): tape nouvo pri a epi montre kalkil la. (5) Esplike nan de oswa twa fraz poukisa yon ti kay ki fè moun jwe jwèt sa a 500 fwa pa jou ka prèske sèten li ap fè benefis, menm si chak jwèt depann de chans. Pa gen sit deyò: sèlman leson sa a ak fèy kalkil Akademi an.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito en tu diario). ¿Es justo este juego de mercado? Un puesto ofrece un juego con dos dados: pagas 20 gourdes, lanzas los dos dados y sumas; una suma de 2 o 12 gana 150 gourdes, una suma de 7 gana 40 gourdes y cualquier otra no gana nada. (1) Escribe la tabla completa de las 36 sumas (un dado en horizontal y el otro en vertical) y cuenta cuántos resultados dan 2, 12 y 7. (2) Escribe la probabilidad de cada premio como fracción. (3) En la hoja de cálculo integrada, pon los premios en A1:A2 (150 y 40), sus probabilidades como decimales en B1:B2 (2/36 y 6/36: escribe =2/36 y =6/36), y en C1 escribe =A1*B1+A2*B2-20 para la ganancia esperada por partida. Escribe el resultado y di a quién favorece el juego. (4) Cambia uno de los premios para que el juego sea exactamente justo (ganancia esperada 0): escribe el nuevo premio y muestra el cálculo. (5) Explica en dos o tres oraciones por qué un puesto que hace jugar este juego 500 veces al día puede estar casi seguro de ganar dinero, aunque cada partida dependa del azar. Sin sitios externos: solo esta lección y la hoja de cálculo integrada."
+  }
+ }
+}

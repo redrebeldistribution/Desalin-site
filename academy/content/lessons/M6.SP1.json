@@ -1,0 +1,1054 @@
+{
+ "skill": "M6.SP1",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Mean, median, mode and range: describing a set of data",
+  "fr": "Moyenne, médiane, mode et étendue : décrire une série de données",
+  "ht": "Mwayèn, medyàn, mòd ak etandi: dekri yon seri done",
+  "es": "Media, mediana, moda y rango: describir un conjunto de datos"
+ },
+ "goals": {
+  "en": [
+   "Find the mean by adding all the values and dividing by how many there are",
+   "Find the median by putting the values in order first, including lists with an even number of values",
+   "Find the mode and the range, and know that the range measures spread, not a typical value",
+   "Choose the best average when there is an outlier, and work backwards from a mean to a total or a missing value"
+  ],
+  "fr": [
+   "Trouver la moyenne en additionnant toutes les valeurs et en divisant par leur nombre",
+   "Trouver la médiane en rangeant d'abord les valeurs dans l'ordre, y compris quand il y a un nombre pair de valeurs",
+   "Trouver le mode et l'étendue, et savoir que l'étendue mesure la dispersion, pas une valeur typique",
+   "Choisir la meilleure moyenne quand il y a une valeur extrême, et remonter d'une moyenne à un total ou à une valeur manquante"
+  ],
+  "ht": [
+   "Jwenn mwayèn nan lè w adisyone tout valè yo epi divize pa konbyen valè ki genyen",
+   "Jwenn medyàn nan lè w mete valè yo nan lòd anvan, menm lè gen yon kantite valè pè",
+   "Jwenn mòd la ak etandi a, epi konnen etandi a mezire jan done yo gaye, li pa yon valè tipik",
+   "Chwazi pi bon mwayèn lè gen yon valè ekstrèm, epi travay alanvè soti nan yon mwayèn pou jwenn yon total oswa yon valè ki manke"
+  ],
+  "es": [
+   "Hallar la media sumando todos los valores y dividiendo entre cuántos hay",
+   "Hallar la mediana ordenando primero los valores, también cuando hay un número par de valores",
+   "Hallar la moda y el rango, y saber que el rango mide la dispersión, no un valor típico",
+   "Elegir el mejor promedio cuando hay un valor atípico, y trabajar hacia atrás desde una media hasta un total o un valor que falta"
+  ]
+ },
+ "explain": {
+  "en": [
+   "An average is one number that describes a whole set of data. The MEAN is the one people usually call 'the average': add all the values, then divide by HOW MANY values there are. For 6, 8 and 10: 6 + 8 + 10 = 24, and there are 3 values, so the mean is 24 ÷ 3 = 8. Forgetting to divide (answering 24) is the most common mistake. The mean is what each value would be if the total were shared out equally: 24 sweets shared by 3 children gives 8 each. Because of the order of operations, the sum needs brackets: (6 + 8 + 10) ÷ 3, not 6 + 8 + 10 ÷ 3.",
+   "The MEDIAN is the middle value once the values are IN ORDER from smallest to largest. For 9, 2, 7, 4, 5, first order them: 2, 4, 5, 7, 9. The middle one is 5, so the median is 5. Taking the middle of the unordered list (7) is wrong. When there is an even number of values there are two middle values: the median is halfway between them, so add them and divide by 2. For 3, 4, 6, 8, 9, 11 the middle two are 6 and 8, so the median is (6 + 8) ÷ 2 = 7. With n values in order, the median is in position (n + 1) ÷ 2: the 3rd of 5, or between the 3rd and 4th of 6.",
+   "The MODE is the value that appears most often: in 3, 5, 5, 2, 8, 5, 2 the mode is 5 (three times). It is the only average that also works for words, like the most popular colour or shoe size. A set can have two modes, or none if every value appears once. The RANGE is not an average: it measures how SPREAD OUT the data are. Range = largest value − smallest value. For 14, 9, 22, 17, 11 the range is 22 − 9 = 13. With negative numbers be careful: temperatures from −4 °C to 6 °C have a range of 6 − (−4) = 10 °C.",
+   "An OUTLIER is a value far from the others. It pulls the mean towards it but hardly moves the median. In 12, 13, 14, 15, 46 the mean is 100 ÷ 5 = 20, bigger than four of the five values, while the median is 14, which describes them much better. So: use the median when there are outliers, the mode for the most common item or category, and the mean when the values are close together and you want every value to count. Working backwards: total = mean × number of values. If 4 numbers have a mean of 9, their total is 36; if three of them are 7, 10 and 6 (total 23), the fourth must be 36 − 23 = 13. For a frequency table, multiply each value by its frequency, add, and divide by the total frequency."
+  ],
+  "fr": [
+   "Une moyenne est un seul nombre qui décrit toute une série de données. La MOYENNE (arithmétique) est celle qu'on appelle d'habitude « la moyenne » : on additionne toutes les valeurs, puis on divise par le NOMBRE de valeurs. Pour 6, 8 et 10 : 6 + 8 + 10 = 24, et il y a 3 valeurs, donc la moyenne est 24 ÷ 3 = 8. Oublier de diviser (répondre 24) est l'erreur la plus fréquente. La moyenne est ce que vaudrait chaque valeur si le total était partagé également : 24 bonbons partagés entre 3 enfants donnent 8 chacun. À cause de l'ordre des opérations, la somme a besoin de parenthèses : (6 + 8 + 10) ÷ 3, et non 6 + 8 + 10 ÷ 3.",
+   "La MÉDIANE est la valeur du milieu une fois les valeurs RANGÉES dans l'ordre, de la plus petite à la plus grande. Pour 9, 2, 7, 4, 5, on les range d'abord : 2, 4, 5, 7, 9. Celle du milieu est 5, donc la médiane est 5. Prendre le milieu de la liste non rangée (7) est faux. Quand il y a un nombre pair de valeurs, il y a deux valeurs au milieu : la médiane est à mi-chemin entre elles, on les additionne et on divise par 2. Pour 3, 4, 6, 8, 9, 11, les deux du milieu sont 6 et 8, donc la médiane est (6 + 8) ÷ 2 = 7. Avec n valeurs rangées, la médiane est au rang (n + 1) ÷ 2 : la 3e sur 5, ou entre la 3e et la 4e sur 6.",
+   "Le MODE est la valeur qui apparaît le plus souvent : dans 3, 5, 5, 2, 8, 5, 2, le mode est 5 (trois fois). C'est la seule moyenne qui marche aussi pour des mots, comme la couleur ou la pointure la plus demandée. Une série peut avoir deux modes, ou aucun si chaque valeur n'apparaît qu'une fois. L'ÉTENDUE n'est pas une moyenne : elle mesure à quel point les données sont DISPERSÉES. Étendue = plus grande valeur − plus petite valeur. Pour 14, 9, 22, 17, 11, l'étendue est 22 − 9 = 13. Attention aux nombres négatifs : des températures de −4 °C à 6 °C ont une étendue de 6 − (−4) = 10 °C.",
+   "Une VALEUR EXTRÊME (ou aberrante) est très éloignée des autres. Elle tire la moyenne vers elle mais ne bouge presque pas la médiane. Dans 12, 13, 14, 15, 46, la moyenne est 100 ÷ 5 = 20, plus grande que quatre des cinq valeurs, alors que la médiane est 14, qui les décrit bien mieux. Donc : utilise la médiane quand il y a des valeurs extrêmes, le mode pour l'objet ou la catégorie la plus fréquente, et la moyenne quand les valeurs sont proches et que chacune doit compter. Remonter le calcul : total = moyenne × nombre de valeurs. Si 4 nombres ont une moyenne de 9, leur total est 36 ; si trois d'entre eux sont 7, 10 et 6 (total 23), le quatrième est 36 − 23 = 13. Pour un tableau d'effectifs, multiplie chaque valeur par son effectif, additionne, puis divise par l'effectif total."
+  ],
+  "ht": [
+   "Yon mwayèn se yon sèl nonm ki dekri tout yon seri done. MWAYÈN aritmetik la se sa moun konn rele « mwayèn nan »: adisyone tout valè yo, epi divize pa KONBYEN valè ki genyen. Pou 6, 8 ak 10: 6 + 8 + 10 = 24, epi gen 3 valè, kidonk mwayèn nan se 24 ÷ 3 = 8. Bliye divize (reponn 24) se erè ki pi komen. Mwayèn nan se sa chak valè t ap ye si yo te separe total la egal ego: 24 bonbon separe ant 3 timoun bay 8 chak. Akoz lòd operasyon yo, sòm nan bezwen parantèz: (6 + 8 + 10) ÷ 3, pa 6 + 8 + 10 ÷ 3.",
+   "MEDYÀN nan se valè ki nan mitan an lè valè yo MET NAN LÒD soti nan pi piti a rive nan pi gwo a. Pou 9, 2, 7, 4, 5, mete yo nan lòd anvan: 2, 4, 5, 7, 9. Sa ki nan mitan an se 5, kidonk medyàn nan se 5. Pran mitan lis ki pa nan lòd la (7) se fo. Lè gen yon kantite valè pè, gen de valè nan mitan: medyàn nan se mwatye chemen ant yo, kidonk adisyone yo epi divize pa 2. Pou 3, 4, 6, 8, 9, 11, de valè nan mitan yo se 6 ak 8, kidonk medyàn nan se (6 + 8) ÷ 2 = 7. Avèk n valè nan lòd, medyàn nan nan pozisyon (n + 1) ÷ 2: 3yèm nan 5, oswa ant 3yèm ak 4yèm nan 6.",
+   "MÒD la se valè ki parèt pi souvan: nan 3, 5, 5, 2, 8, 5, 2, mòd la se 5 (twa fwa). Se sèl mwayèn ki mache tou pou mo, tankou koulè oswa nimewo soulye moun plis mande. Yon seri ka gen de mòd, oswa okenn si chak valè parèt yon sèl fwa. ETANDI a pa yon mwayèn: li mezire jan done yo GAYE. Etandi = pi gwo valè − pi piti valè. Pou 14, 9, 22, 17, 11, etandi a se 22 − 9 = 13. Fè atansyon ak nonm negatif: tanperati soti −4 °C rive 6 °C gen yon etandi 6 − (−4) = 10 °C.",
+   "Yon VALÈ EKSTRÈM se yon valè ki byen lwen lòt yo. Li rale mwayèn nan bò kote l men li prèske pa deplase medyàn nan. Nan 12, 13, 14, 15, 46, mwayèn nan se 100 ÷ 5 = 20, pi gwo pase kat nan senk valè yo, alòske medyàn nan se 14, ki dekri yo pi byen anpil. Kidonk: sèvi ak medyàn nan lè gen valè ekstrèm, mòd la pou bagay oswa kategori ki pi komen an, ak mwayèn nan lè valè yo pre youn ak lòt epi ou vle chak valè konte. Travay alanvè: total = mwayèn × kantite valè. Si 4 nonm gen yon mwayèn 9, total yo se 36; si twa ladan yo se 7, 10 ak 6 (total 23), katriyèm nan dwe 36 − 23 = 13. Pou yon tablo frekans, miltipliye chak valè pa frekans li, adisyone, epi divize pa frekans total la."
+  ],
+  "es": [
+   "Un promedio es un solo número que describe todo un conjunto de datos. La MEDIA es lo que la gente suele llamar «el promedio»: se suman todos los valores y se divide entre CUÁNTOS valores hay. Para 6, 8 y 10: 6 + 8 + 10 = 24, y hay 3 valores, así que la media es 24 ÷ 3 = 8. Olvidar dividir (responder 24) es el error más común. La media es lo que valdría cada valor si el total se repartiera en partes iguales: 24 caramelos repartidos entre 3 niños dan 8 a cada uno. Por el orden de las operaciones, la suma necesita paréntesis: (6 + 8 + 10) ÷ 3, no 6 + 8 + 10 ÷ 3.",
+   "La MEDIANA es el valor del medio una vez que los valores están ORDENADOS de menor a mayor. Para 9, 2, 7, 4, 5, primero se ordenan: 2, 4, 5, 7, 9. El del medio es 5, así que la mediana es 5. Tomar el del medio de la lista sin ordenar (7) es un error. Cuando hay un número par de valores hay dos valores en el medio: la mediana está a mitad de camino entre ellos, así que se suman y se divide entre 2. Para 3, 4, 6, 8, 9, 11 los dos del medio son 6 y 8, así que la mediana es (6 + 8) ÷ 2 = 7. Con n valores ordenados, la mediana está en la posición (n + 1) ÷ 2: el 3.º de 5, o entre el 3.º y el 4.º de 6.",
+   "La MODA es el valor que aparece más veces: en 3, 5, 5, 2, 8, 5, 2 la moda es 5 (tres veces). Es el único promedio que sirve también para palabras, como el color o la talla de zapato más pedida. Un conjunto puede tener dos modas, o ninguna si cada valor aparece una sola vez. El RANGO no es un promedio: mide cuánto están DISPERSOS los datos. Rango = valor mayor − valor menor. Para 14, 9, 22, 17, 11 el rango es 22 − 9 = 13. Cuidado con los números negativos: temperaturas de −4 °C a 6 °C tienen un rango de 6 − (−4) = 10 °C.",
+   "Un VALOR ATÍPICO está muy lejos de los demás. Tira de la media hacia él pero casi no mueve la mediana. En 12, 13, 14, 15, 46 la media es 100 ÷ 5 = 20, mayor que cuatro de los cinco valores, mientras que la mediana es 14, que los describe mucho mejor. Por eso: usa la mediana cuando hay valores atípicos, la moda para el objeto o la categoría más común, y la media cuando los valores están cerca unos de otros y quieres que cuente cada valor. Trabajar hacia atrás: total = media × número de valores. Si 4 números tienen una media de 9, su total es 36; si tres de ellos son 7, 10 y 6 (total 23), el cuarto debe ser 36 − 23 = 13. En una tabla de frecuencias, multiplica cada valor por su frecuencia, suma y divide entre la frecuencia total."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Find the mean of 12, 15, 9, 20 and 14.",
+    "fr": "Trouve la moyenne de 12, 15, 9, 20 et 14.",
+    "ht": "Jwenn mwayèn 12, 15, 9, 20 ak 14.",
+    "es": "Halla la media de 12, 15, 9, 20 y 14."
+   },
+   "steps": {
+    "en": [
+     "Add all the values: 12 + 15 + 9 + 20 + 14 = 70.",
+     "Count the values: there are 5.",
+     "Divide: 70 ÷ 5 = 14.",
+     "Check: 14 lies between the smallest value (9) and the largest (20), as a mean always does."
+    ],
+    "fr": [
+     "Additionne toutes les valeurs : 12 + 15 + 9 + 20 + 14 = 70.",
+     "Compte les valeurs : il y en a 5.",
+     "Divise : 70 ÷ 5 = 14.",
+     "Vérifie : 14 est entre la plus petite valeur (9) et la plus grande (20), comme toute moyenne."
+    ],
+    "ht": [
+     "Adisyone tout valè yo: 12 + 15 + 9 + 20 + 14 = 70.",
+     "Konte valè yo: gen 5.",
+     "Divize: 70 ÷ 5 = 14.",
+     "Verifye: 14 ant pi piti valè a (9) ak pi gwo a (20), tankou tout mwayèn."
+    ],
+    "es": [
+     "Suma todos los valores: 12 + 15 + 9 + 20 + 14 = 70.",
+     "Cuenta los valores: hay 5.",
+     "Divide: 70 ÷ 5 = 14.",
+     "Comprueba: 14 está entre el valor menor (9) y el mayor (20), como toda media."
+    ]
+   },
+   "answer": {
+    "en": "14",
+    "fr": "14",
+    "ht": "14",
+    "es": "14"
+   }
+  },
+  {
+   "q": {
+    "en": "Find the median of 8, 3, 11, 6, 9, 4.",
+    "fr": "Trouve la médiane de 8, 3, 11, 6, 9, 4.",
+    "ht": "Jwenn medyàn 8, 3, 11, 6, 9, 4.",
+    "es": "Halla la mediana de 8, 3, 11, 6, 9, 4."
+   },
+   "steps": {
+    "en": [
+     "Put the values in order: 3, 4, 6, 8, 9, 11.",
+     "There are 6 values (an even number), so there are two middle values: the 3rd and 4th, 6 and 8.",
+     "The median is halfway between them: (6 + 8) ÷ 2 = 7.",
+     "Not 11 or 6: the list must be ordered first, and with an even count you use both middle values."
+    ],
+    "fr": [
+     "Range les valeurs : 3, 4, 6, 8, 9, 11.",
+     "Il y a 6 valeurs (un nombre pair), donc deux valeurs au milieu : la 3e et la 4e, 6 et 8.",
+     "La médiane est à mi-chemin : (6 + 8) ÷ 2 = 7.",
+     "Ni 11 ni 6 : il faut d'abord ranger la liste, et avec un nombre pair on utilise les deux valeurs du milieu."
+    ],
+    "ht": [
+     "Mete valè yo nan lòd: 3, 4, 6, 8, 9, 11.",
+     "Gen 6 valè (yon kantite pè), kidonk gen de valè nan mitan: 3yèm ak 4yèm nan, 6 ak 8.",
+     "Medyàn nan se mwatye chemen ant yo: (6 + 8) ÷ 2 = 7.",
+     "Ni 11 ni 6: fòk ou mete lis la nan lòd anvan, epi ak yon kantite pè ou sèvi ak de valè nan mitan yo."
+    ],
+    "es": [
+     "Ordena los valores: 3, 4, 6, 8, 9, 11.",
+     "Hay 6 valores (un número par), así que hay dos valores en el medio: el 3.º y el 4.º, 6 y 8.",
+     "La mediana está a mitad de camino: (6 + 8) ÷ 2 = 7.",
+     "Ni 11 ni 6: primero hay que ordenar la lista, y con un número par se usan los dos valores del medio."
+    ]
+   },
+   "answer": {
+    "en": "7",
+    "fr": "7",
+    "ht": "7",
+    "es": "7"
+   }
+  },
+  {
+   "q": {
+    "en": "A student's first four test marks are 70, 85, 90 and 75. What mark does she need on the fifth test for a mean of 82?",
+    "fr": "Les quatre premières notes d'une élève sont 70, 85, 90 et 75. Quelle note lui faut-il au cinquième contrôle pour avoir une moyenne de 82 ?",
+    "ht": "Kat premye nòt yon elèv se 70, 85, 90 ak 75. Ki nòt li bezwen nan senkyèm egzamen an pou l gen yon mwayèn 82?",
+    "es": "Las cuatro primeras notas de una alumna son 70, 85, 90 y 75. ¿Qué nota necesita en el quinto examen para tener una media de 82?"
+   },
+   "steps": {
+    "en": [
+     "Work backwards: a mean of 82 over 5 tests needs a total of 82 × 5 = 410.",
+     "She already has 70 + 85 + 90 + 75 = 320.",
+     "She needs 410 − 320 = 90.",
+     "Check: (320 + 90) ÷ 5 = 410 ÷ 5 = 82 ✓."
+    ],
+    "fr": [
+     "Remonte le calcul : une moyenne de 82 sur 5 contrôles demande un total de 82 × 5 = 410.",
+     "Elle a déjà 70 + 85 + 90 + 75 = 320.",
+     "Il lui faut 410 − 320 = 90.",
+     "Vérification : (320 + 90) ÷ 5 = 410 ÷ 5 = 82 ✓."
+    ],
+    "ht": [
+     "Travay alanvè: yon mwayèn 82 sou 5 egzamen mande yon total 82 × 5 = 410.",
+     "Li deja genyen 70 + 85 + 90 + 75 = 320.",
+     "Li bezwen 410 − 320 = 90.",
+     "Verifikasyon: (320 + 90) ÷ 5 = 410 ÷ 5 = 82 ✓."
+    ],
+    "es": [
+     "Trabaja hacia atrás: una media de 82 en 5 exámenes exige un total de 82 × 5 = 410.",
+     "Ya tiene 70 + 85 + 90 + 75 = 320.",
+     "Necesita 410 − 320 = 90.",
+     "Comprobación: (320 + 90) ÷ 5 = 410 ÷ 5 = 82 ✓."
+    ]
+   },
+   "answer": {
+    "en": "90",
+    "fr": "90",
+    "ht": "90",
+    "es": "90"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "The mean: add everything, then divide by how many",
+    "fr": "La moyenne : tout additionner, puis diviser par le nombre de valeurs",
+    "ht": "Mwayèn nan: adisyone tout, epi divize pa konbyen valè",
+    "es": "La media: sumar todo y dividir entre cuántos hay"
+   },
+   "world": {
+    "en": "In cricket, popular across the Caribbean, India, Pakistan, South Africa and Australia, a batter's 'batting average' is the total number of runs scored divided by the number of times the batter was out. Weather services work the same way: a month's average temperature is the sum of the daily values divided by the number of days.",
+    "fr": "Au cricket, très populaire dans la Caraïbe anglophone, en Inde, au Pakistan, en Afrique du Sud et en Australie, la « moyenne au bâton » d'un batteur est le nombre total de points marqués divisé par le nombre de fois où il a été éliminé. Les services météo font pareil : la température moyenne d'un mois est la somme des valeurs quotidiennes divisée par le nombre de jours.",
+    "ht": "Nan krikèt, yon espò moun renmen anpil nan Karayib anglofòn nan, nan peyi Lend, Pakistan, Lafrik di Sid ak Ostrali, « mwayèn baton » yon jwè se total pwen li fè divize pa kantite fwa yo elimine l. Sèvis meteyo yo fè menm bagay la: tanperati mwayèn yon mwa se sòm valè chak jou divize pa kantite jou yo.",
+    "es": "En el críquet, muy popular en el Caribe anglófono, la India, Pakistán, Sudáfrica y Australia, el «promedio de bateo» de un bateador es el total de carreras anotadas dividido entre el número de veces que lo eliminaron. Los servicios meteorológicos hacen lo mismo: la temperatura media de un mes es la suma de los valores diarios dividida entre el número de días."
+   }
+  },
+  {
+   "focus": {
+    "en": "The median: put the values in order, then find the middle",
+    "fr": "La médiane : ranger les valeurs, puis trouver le milieu",
+    "ht": "Medyàn nan: mete valè yo nan lòd, epi jwenn mitan an",
+    "es": "La mediana: ordenar los valores y luego buscar el del medio"
+   },
+   "world": {
+    "en": "Statistics offices in many countries report the median income of households rather than the mean, because a small number of very high incomes pulls the mean up. The median tells you what a household in the middle earns: half earn less and half earn more.",
+    "fr": "Dans beaucoup de pays, les instituts de statistique publient le revenu médian des ménages plutôt que la moyenne, car un petit nombre de très hauts revenus tire la moyenne vers le haut. La médiane dit ce que gagne un ménage du milieu : la moitié gagne moins et la moitié gagne plus.",
+    "ht": "Nan anpil peyi, biwo estatistik yo pibliye revni medyàn fwaye yo olye mwayèn nan, paske yon ti kantite revni ki byen wo rale mwayèn nan monte. Medyàn nan di konbyen yon fwaye nan mitan an touche: mwatye touche mwens epi mwatye touche plis.",
+    "es": "En muchos países, las oficinas de estadística publican el ingreso mediano de los hogares en lugar de la media, porque unos pocos ingresos muy altos suben la media. La mediana dice cuánto gana un hogar del medio: la mitad gana menos y la mitad gana más."
+   }
+  },
+  {
+   "focus": {
+    "en": "The mode and the range (spread is not an average)",
+    "fr": "Le mode et l'étendue (la dispersion n'est pas une moyenne)",
+    "ht": "Mòd la ak etandi a (gaye pa yon mwayèn)",
+    "es": "La moda y el rango (la dispersión no es un promedio)"
+   },
+   "world": {
+    "en": "A shoe seller restocks the mode: the size that sells most often. The range describes spread: in the Sahara the difference between the hot afternoon and the cold night can be more than 20 °C, while on a Caribbean coast such as Haiti's the daily range is much smaller, because the sea keeps the air temperature steady.",
+    "fr": "Un vendeur de chaussures réapprovisionne le mode : la pointure qui se vend le plus souvent. L'étendue décrit la dispersion : au Sahara, l'écart entre l'après-midi brûlant et la nuit froide peut dépasser 20 °C, alors que sur une côte caribéenne comme celle d'Haïti l'étendue quotidienne est bien plus petite, car la mer garde la température de l'air stable.",
+    "ht": "Yon machann soulye achte plis nan mòd la: nimewo ki vann pi souvan an. Etandi a dekri jan done gaye: nan Sahara, diferans ant apremidi cho a ak lannwit frèt la ka depase 20 °C, alòske sou yon kòt nan Karayib la tankou kòt Ayiti a etandi chak jou a pi piti anpil, paske lanmè a kenbe tanperati lè a estab.",
+    "es": "Un vendedor de zapatos repone la moda: la talla que más se vende. El rango describe la dispersión: en el Sahara la diferencia entre la tarde calurosa y la noche fría puede superar los 20 °C, mientras que en una costa caribeña como la de Haití el rango diario es mucho menor, porque el mar mantiene estable la temperatura del aire."
+   }
+  },
+  {
+   "focus": {
+    "en": "Outliers and choosing the best average",
+    "fr": "Les valeurs extrêmes et le choix de la meilleure moyenne",
+    "ht": "Valè ekstrèm ak chwazi pi bon mwayèn nan",
+    "es": "Los valores atípicos y cómo elegir el mejor promedio"
+   },
+   "world": {
+    "en": "In diving competitions the judges' top and bottom scores are thrown out before the rest are added, so that one judge who is much too generous or too harsh — an outlier — cannot decide the result. For the same reason a single very rich person walking into a room raises the mean wealth enormously but leaves the median almost unchanged.",
+    "fr": "Dans les compétitions de plongeon, les notes les plus hautes et les plus basses des juges sont écartées avant d'additionner les autres, pour qu'un juge beaucoup trop généreux ou trop sévère — une valeur extrême — ne décide pas du résultat. Pour la même raison, une seule personne très riche qui entre dans une salle fait énormément monter la richesse moyenne mais laisse la médiane presque inchangée.",
+    "ht": "Nan konpetisyon plonje, yo retire nòt ki pi wo ak nòt ki pi ba jij yo bay anvan yo adisyone rès yo, pou yon jij ki twò jenere oswa twò sevè — yon valè ekstrèm — pa deside rezilta a. Pou menm rezon an, yon sèl moun ki rich anpil ki antre nan yon sal fè richès mwayèn nan monte anpil men li prèske pa chanje medyàn nan.",
+    "es": "En las competiciones de saltos de trampolín se descartan las puntuaciones más altas y más bajas de los jueces antes de sumar las demás, para que un juez demasiado generoso o demasiado severo —un valor atípico— no decida el resultado. Por la misma razón, una sola persona muy rica que entra en una sala sube muchísimo la riqueza media pero deja la mediana casi igual."
+   }
+  },
+  {
+   "focus": {
+    "en": "Working backwards and frequency tables",
+    "fr": "Remonter le calcul et les tableaux d'effectifs",
+    "ht": "Travay alanvè ak tablo frekans",
+    "es": "Trabajar hacia atrás y tablas de frecuencias"
+   },
+   "world": {
+    "en": "A national census counts people and households and publishes frequency tables, such as how many households have 1, 2, 3 or more members. From such a table a planner finds the mean household size (sum of value × frequency, divided by the number of households) and uses it to plan housing, water and schools.",
+    "fr": "Un recensement national compte les personnes et les ménages et publie des tableaux d'effectifs, par exemple combien de ménages ont 1, 2, 3 personnes ou plus. À partir d'un tel tableau, un urbaniste trouve la taille moyenne des ménages (somme des valeurs × effectifs, divisée par le nombre de ménages) pour prévoir les logements, l'eau et les écoles.",
+    "ht": "Yon resansman nasyonal konte moun ak fwaye epi li pibliye tablo frekans, pa egzanp konbyen fwaye ki gen 1, 2, 3 moun oswa plis. Apati yon tablo konsa, yon planifikatè jwenn gwosè mwayèn fwaye yo (sòm valè × frekans, divize pa kantite fwaye) pou l planifye lojman, dlo ak lekòl.",
+    "es": "Un censo nacional cuenta personas y hogares y publica tablas de frecuencias, por ejemplo cuántos hogares tienen 1, 2, 3 o más miembros. Con esa tabla, un planificador halla el tamaño medio de los hogares (suma de valor × frecuencia, dividida entre el número de hogares) para planificar viviendas, agua y escuelas."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Find five whole numbers with a mean of 10, a median of 9, a mode of 8 and a range of 7. Type your five numbers and explain, step by step, how each condition helped you find them.",
+   "fr": "Trouve cinq nombres entiers qui ont une moyenne de 10, une médiane de 9, un mode de 8 et une étendue de 7. Tape tes cinq nombres et explique, étape par étape, comment chaque condition t'a aidé à les trouver.",
+   "ht": "Jwenn senk nonm antye ki gen yon mwayèn 10, yon medyàn 9, yon mòd 8 ak yon etandi 7. Tape senk nonm ou yo epi esplike, etap pa etap, kijan chak kondisyon ede w jwenn yo.",
+   "es": "Halla cinco números enteros con una media de 10, una mediana de 9, una moda de 8 y un rango de 7. Escribe tus cinco números y explica, paso a paso, cómo te ayudó cada condición a encontrarlos."
+  },
+  {
+   "en": "Can the mean of a set of numbers be bigger than every number in the set? Can the median? Explain why or why not in two or three sentences, with an example.",
+   "fr": "La moyenne d'une série peut-elle être plus grande que tous les nombres de la série ? Et la médiane ? Explique pourquoi en deux ou trois phrases, avec un exemple.",
+   "ht": "Èske mwayèn yon seri nonm ka pi gwo pase tout nonm ki nan seri a? E medyàn nan? Esplike poukisa oswa poukisa non nan de oswa twa fraz, ak yon egzanp.",
+   "es": "¿Puede la media de un conjunto de números ser mayor que todos los números del conjunto? ¿Y la mediana? Explica por qué sí o por qué no en dos o tres oraciones, con un ejemplo."
+  },
+  {
+   "en": "Class A has 20 students with a mean mark of 65; class B has 30 students with a mean mark of 70. A student says the mean of all 50 students is (65 + 70) ÷ 2 = 67.5. Show why this is wrong and find the correct mean.",
+   "fr": "La classe A a 20 élèves avec une moyenne de 65 ; la classe B a 30 élèves avec une moyenne de 70. Un élève dit que la moyenne des 50 élèves est (65 + 70) ÷ 2 = 67,5. Montre pourquoi c'est faux et trouve la bonne moyenne.",
+   "ht": "Klas A gen 20 elèv ak yon mwayèn 65; klas B gen 30 elèv ak yon mwayèn 70. Yon elèv di mwayèn tout 50 elèv yo se (65 + 70) ÷ 2 = 67.5. Montre poukisa sa fo epi jwenn bon mwayèn nan.",
+   "es": "La clase A tiene 20 alumnos con una media de 65; la clase B tiene 30 alumnos con una media de 70. Un alumno dice que la media de los 50 alumnos es (65 + 70) ÷ 2 = 67.5. Muestra por qué está mal y halla la media correcta."
+  }
+ ],
+ "task": {
+  "en": "Analyse a market seller's week with the built-in sheet (🛠). A fruit seller in Jacmel counted the mangoes she sold on 10 market days: 34, 41, 29, 38, 41, 52, 36, 41, 30, 48. (1) Type the ten numbers in A1:A10. Then type the same numbers IN ORDER from smallest to largest in B1:B10. (2) In C1 type =SUM(A1:A10) for the total and in C2 type =C1/10 for the mean. Type both results. (3) In C3 type =B10-B1 for the range and in C4 type =(B5+B6)/2 for the median (10 values: the median is halfway between the 5th and 6th). Type both results and the mode, which you can read from column B. (4) Use the bar chart of column B to look at the data, then explain in two sentences which average you would give the seller to plan how many mangoes to buy, and why. (5) On one day a hotel bought 120 mangoes instead of 52: change B10 and A6 to 120 and type what happens to the mean and to the median. No outside websites.",
+  "fr": "Analyse la semaine d'une marchande avec le tableur intégré (🛠). Une marchande de fruits de Jacmel a compté les mangues vendues pendant 10 jours de marché : 34, 41, 29, 38, 41, 52, 36, 41, 30, 48. (1) Tape les dix nombres dans A1:A10. Puis tape les mêmes nombres DANS L'ORDRE, du plus petit au plus grand, dans B1:B10. (2) Dans C1, tape =SUM(A1:A10) pour le total et dans C2, tape =C1/10 pour la moyenne. Tape les deux résultats. (3) Dans C3, tape =B10-B1 pour l'étendue et dans C4, tape =(B5+B6)/2 pour la médiane (10 valeurs : la médiane est à mi-chemin entre la 5e et la 6e). Tape les deux résultats et le mode, que tu peux lire dans la colonne B. (4) Utilise le diagramme en barres de la colonne B pour regarder les données, puis explique en deux phrases quelle moyenne tu donnerais à la marchande pour prévoir combien de mangues acheter, et pourquoi. (5) Un jour, un hôtel a acheté 120 mangues au lieu de 52 : change B10 et A6 en 120 et tape ce qui arrive à la moyenne et à la médiane. Pas de sites extérieurs.",
+  "ht": "Analize semèn yon machann ak fèy kalkil ki nan Akademi an (🛠). Yon machann fwi nan Jakmèl konte mango li vann pandan 10 jou mache: 34, 41, 29, 38, 41, 52, 36, 41, 30, 48. (1) Tape dis nonm yo nan A1:A10. Epi tape menm nonm yo NAN LÒD, soti nan pi piti a rive nan pi gwo a, nan B1:B10. (2) Nan C1, tape =SUM(A1:A10) pou total la epi nan C2, tape =C1/10 pou mwayèn nan. Tape de rezilta yo. (3) Nan C3, tape =B10-B1 pou etandi a epi nan C4, tape =(B5+B6)/2 pou medyàn nan (10 valè: medyàn nan se mwatye chemen ant 5yèm ak 6yèm nan). Tape de rezilta yo ak mòd la, ou ka li nan kolòn B. (4) Sèvi ak graf ak ba kolòn B a pou gade done yo, epi esplike nan de fraz ki mwayèn ou ta bay machann nan pou l planifye konbyen mango pou l achte, epi poukisa. (5) Yon jou, yon otèl te achte 120 mango olye 52: chanje B10 ak A6 an 120 epi tape sa k rive mwayèn nan ak medyàn nan. Pa gen sit deyò.",
+  "es": "Analiza la semana de una vendedora con la hoja de cálculo integrada (🛠). Una vendedora de fruta de Jacmel contó los mangos que vendió en 10 días de mercado: 34, 41, 29, 38, 41, 52, 36, 41, 30, 48. (1) Escribe los diez números en A1:A10. Luego escribe los mismos números EN ORDEN, de menor a mayor, en B1:B10. (2) En C1 escribe =SUM(A1:A10) para el total y en C2 escribe =C1/10 para la media. Escribe los dos resultados. (3) En C3 escribe =B10-B1 para el rango y en C4 escribe =(B5+B6)/2 para la mediana (10 valores: la mediana está a mitad de camino entre el 5.º y el 6.º). Escribe los dos resultados y la moda, que puedes leer en la columna B. (4) Usa el gráfico de barras de la columna B para mirar los datos y explica en dos oraciones qué promedio le darías a la vendedora para planear cuántos mangos comprar, y por qué. (5) Un día un hotel compró 120 mangos en lugar de 52: cambia B10 y A6 a 120 y escribe qué les pasa a la media y a la mediana. Sin sitios externos."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the mean of 6, 8 and 10.",
+    "fr": "Trouve la moyenne de 6, 8 et 10.",
+    "ht": "Jwenn mwayèn 6, 8 ak 10.",
+    "es": "Halla la media de 6, 8 y 10."
+   },
+   "a": "8",
+   "calc": "(6+8+10)/3",
+   "why": {
+    "en": "Add, then divide by how many: 24 ÷ 3 = 8. 24 is the total — the division by 3 was forgotten.",
+    "fr": "On additionne, puis on divise par le nombre de valeurs : 24 ÷ 3 = 8. 24 est le total — on a oublié de diviser par 3.",
+    "ht": "Adisyone, epi divize pa konbyen valè: 24 ÷ 3 = 8. 24 se total la — ou bliye divize pa 3.",
+    "es": "Suma y divide entre cuántos hay: 24 ÷ 3 = 8. 24 es el total: falta dividir entre 3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the median of 9, 2, 7, 4, 5.",
+    "fr": "Trouve la médiane de 9, 2, 7, 4, 5.",
+    "ht": "Jwenn medyàn 9, 2, 7, 4, 5.",
+    "es": "Halla la mediana de 9, 2, 7, 4, 5."
+   },
+   "a": "5",
+   "calc": "5",
+   "why": {
+    "en": "Order first: 2, 4, 5, 7, 9 — the middle value is 5. 7 is the middle of the unordered list, which is not the median.",
+    "fr": "On range d'abord : 2, 4, 5, 7, 9 — la valeur du milieu est 5. 7 est le milieu de la liste non rangée, ce n'est pas la médiane.",
+    "ht": "Mete yo nan lòd anvan: 2, 4, 5, 7, 9 — valè nan mitan an se 5. 7 se mitan lis ki pa nan lòd la, se pa medyàn nan.",
+    "es": "Primero ordena: 2, 4, 5, 7, 9; el valor del medio es 5. 7 es el del medio de la lista sin ordenar, no la mediana."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the mean of 3, 5 and 10.",
+    "fr": "Trouve la moyenne de 3, 5 et 10.",
+    "ht": "Jwenn mwayèn 3, 5 ak 10.",
+    "es": "Halla la media de 3, 5 y 10."
+   },
+   "a": "6",
+   "calc": "(3+5+10)/3",
+   "why": {
+    "en": "3 + 5 + 10 = 18 and 18 ÷ 3 = 6. 5 is the median (the middle value), not the mean; 18 forgets to divide.",
+    "fr": "3 + 5 + 10 = 18 et 18 ÷ 3 = 6. 5 est la médiane (la valeur du milieu), pas la moyenne ; 18 oublie de diviser.",
+    "ht": "3 + 5 + 10 = 18 epi 18 ÷ 3 = 6. 5 se medyàn nan (valè nan mitan an), se pa mwayèn nan; 18 bliye divize.",
+    "es": "3 + 5 + 10 = 18 y 18 ÷ 3 = 6. 5 es la mediana (el valor del medio), no la media; 18 olvida dividir."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the mean of 4, 7, 7, 10 and 12.",
+    "fr": "Trouve la moyenne de 4, 7, 7, 10 et 12.",
+    "ht": "Jwenn mwayèn 4, 7, 7, 10 ak 12.",
+    "es": "Halla la media de 4, 7, 7, 10 y 12."
+   },
+   "a": "8",
+   "calc": "(4+7+7+10+12)/5",
+   "why": {
+    "en": "Both 7s count: 4 + 7 + 7 + 10 + 12 = 40, and there are 5 values, so 40 ÷ 5 = 8.",
+    "fr": "Les deux 7 comptent : 4 + 7 + 7 + 10 + 12 = 40, et il y a 5 valeurs, donc 40 ÷ 5 = 8.",
+    "ht": "De 7 yo konte: 4 + 7 + 7 + 10 + 12 = 40, epi gen 5 valè, kidonk 40 ÷ 5 = 8.",
+    "es": "Los dos 7 cuentan: 4 + 7 + 7 + 10 + 12 = 40, y hay 5 valores, así que 40 ÷ 5 = 8."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the median of 15, 4, 10, 7, 12, 20.",
+    "fr": "Trouve la médiane de 15, 4, 10, 7, 12, 20.",
+    "ht": "Jwenn medyàn 15, 4, 10, 7, 12, 20.",
+    "es": "Halla la mediana de 15, 4, 10, 7, 12, 20."
+   },
+   "a": "11",
+   "calc": "(10+12)/2",
+   "why": {
+    "en": "In order: 4, 7, 10, 12, 15, 20. Six values, so the median is halfway between the 3rd and 4th: (10 + 12) ÷ 2 = 11.",
+    "fr": "Dans l'ordre : 4, 7, 10, 12, 15, 20. Six valeurs, donc la médiane est à mi-chemin entre la 3e et la 4e : (10 + 12) ÷ 2 = 11.",
+    "ht": "Nan lòd: 4, 7, 10, 12, 15, 20. Sis valè, kidonk medyàn nan se mwatye chemen ant 3yèm ak 4yèm nan: (10 + 12) ÷ 2 = 11.",
+    "es": "En orden: 4, 7, 10, 12, 15, 20. Seis valores, así que la mediana está a mitad de camino entre el 3.º y el 4.º: (10 + 12) ÷ 2 = 11."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the mode of 3, 5, 5, 2, 8, 5, 2.",
+    "fr": "Trouve le mode de 3, 5, 5, 2, 8, 5, 2.",
+    "ht": "Jwenn mòd 3, 5, 5, 2, 8, 5, 2.",
+    "es": "Halla la moda de 3, 5, 5, 2, 8, 5, 2."
+   },
+   "a": "5",
+   "calc": "5",
+   "why": {
+    "en": "5 appears three times, 2 twice, 3 and 8 once: the mode is the most frequent value, 5.",
+    "fr": "5 apparaît trois fois, 2 deux fois, 3 et 8 une fois : le mode est la valeur la plus fréquente, 5.",
+    "ht": "5 parèt twa fwa, 2 de fwa, 3 ak 8 yon fwa: mòd la se valè ki parèt pi souvan an, 5.",
+    "es": "5 aparece tres veces, 2 dos veces, 3 y 8 una vez: la moda es el valor más frecuente, 5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the range of 14, 9, 22, 17, 11.",
+    "fr": "Trouve l'étendue de 14, 9, 22, 17, 11.",
+    "ht": "Jwenn etandi 14, 9, 22, 17, 11.",
+    "es": "Halla el rango de 14, 9, 22, 17, 11."
+   },
+   "a": "13",
+   "calc": "22-9",
+   "why": {
+    "en": "Range = largest − smallest = 22 − 9 = 13. Not 14 − 11 (first and last in the list): use the largest and smallest values.",
+    "fr": "Étendue = plus grande − plus petite = 22 − 9 = 13. Pas 14 − 11 (premier et dernier de la liste) : on prend la plus grande et la plus petite valeur.",
+    "ht": "Etandi = pi gwo − pi piti = 22 − 9 = 13. Pa 14 − 11 (premye ak dènye nan lis la): pran pi gwo ak pi piti valè a.",
+    "es": "Rango = mayor − menor = 22 − 9 = 13. No 14 − 11 (primero y último de la lista): usa el valor mayor y el menor."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The temperatures at dawn on five winter days were −3, 2, 5, −1 and 4 °C. Find the mean temperature.",
+    "fr": "Les températures à l'aube de cinq jours d'hiver étaient −3, 2, 5, −1 et 4 °C. Trouve la température moyenne.",
+    "ht": "Tanperati granmaten senk jou ivè te −3, 2, 5, −1 ak 4 °C. Jwenn tanperati mwayèn nan.",
+    "es": "Las temperaturas al amanecer de cinco días de invierno fueron −3, 2, 5, −1 y 4 °C. Halla la temperatura media."
+   },
+   "a": "1.4",
+   "calc": "(-3+2+5-1+4)/5",
+   "why": {
+    "en": "Add with the signs: −3 + 2 + 5 − 1 + 4 = 7, then 7 ÷ 5 = 1.4 °C. Adding 3 and 1 instead of subtracting them would give 15 ÷ 5 = 3.",
+    "fr": "On additionne avec les signes : −3 + 2 + 5 − 1 + 4 = 7, puis 7 ÷ 5 = 1,4 °C. Ajouter 3 et 1 au lieu de les soustraire donnerait 15 ÷ 5 = 3.",
+    "ht": "Adisyone ak siy yo: −3 + 2 + 5 − 1 + 4 = 7, epi 7 ÷ 5 = 1.4 °C. Si w ajoute 3 ak 1 olye w retire yo, w ap jwenn 15 ÷ 5 = 3.",
+    "es": "Suma con los signos: −3 + 2 + 5 − 1 + 4 = 7, y 7 ÷ 5 = 1.4 °C. Sumar 3 y 1 en vez de restarlos daría 15 ÷ 5 = 3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In Ulaanbaatar one day, the temperature went from −4 °C at night to 6 °C in the afternoon, with readings of 3 °C and −1 °C in between. What is the range?",
+    "fr": "À Oulan-Bator, un jour, la température est passée de −4 °C la nuit à 6 °C l'après-midi, avec des relevés de 3 °C et −1 °C entre les deux. Quelle est l'étendue ?",
+    "ht": "Nan Oulan-Bator, yon jou, tanperati a soti −4 °C lannwit rive 6 °C apremidi, ak 3 °C ak −1 °C ant yo. Ki etandi a?",
+    "es": "En Ulán Bator, un día, la temperatura pasó de −4 °C de noche a 6 °C por la tarde, con lecturas de 3 °C y −1 °C entre medias. ¿Cuál es el rango?"
+   },
+   "a": "10",
+   "calc": "6-(-4)",
+   "why": {
+    "en": "Largest − smallest = 6 − (−4) = 6 + 4 = 10 °C. Answering 2 (6 − 4) forgets that subtracting a negative adds.",
+    "fr": "Plus grande − plus petite = 6 − (−4) = 6 + 4 = 10 °C. Répondre 2 (6 − 4) oublie que soustraire un négatif revient à ajouter.",
+    "ht": "Pi gwo − pi piti = 6 − (−4) = 6 + 4 = 10 °C. Reponn 2 (6 − 4) bliye retire yon negatif se ajoute.",
+    "es": "Mayor − menor = 6 − (−4) = 6 + 4 = 10 °C. Responder 2 (6 − 4) olvida que restar un negativo es sumar."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is NOT an average?",
+    "fr": "Lequel de ces calculs N'EST PAS une moyenne ?",
+    "ht": "Kiyès nan sa yo ki PA yon mwayèn?",
+    "es": "¿Cuál de estos NO es un promedio?"
+   },
+   "o": {
+    "en": [
+     "the range",
+     "the mean",
+     "the median",
+     "the mode"
+    ],
+    "fr": [
+     "l'étendue",
+     "la moyenne",
+     "la médiane",
+     "le mode"
+    ],
+    "ht": [
+     "etandi a",
+     "mwayèn nan",
+     "medyàn nan",
+     "mòd la"
+    ],
+    "es": [
+     "el rango",
+     "la media",
+     "la mediana",
+     "la moda"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Mean, median and mode each give a typical value. The range measures how spread out the data are.",
+    "fr": "La moyenne, la médiane et le mode donnent chacun une valeur typique. L'étendue mesure la dispersion des données.",
+    "ht": "Mwayèn, medyàn ak mòd chak bay yon valè tipik. Etandi a mezire jan done yo gaye.",
+    "es": "La media, la mediana y la moda dan cada una un valor típico. El rango mide cuánto se dispersan los datos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Five workers in a small company earn 20,000, 22,000, 23,000, 25,000 and 200,000 gourdes a month. Which average best describes a typical worker's pay?",
+    "fr": "Cinq employés d'une petite entreprise gagnent 20 000, 22 000, 23 000, 25 000 et 200 000 gourdes par mois. Quelle moyenne décrit le mieux le salaire d'un employé typique ?",
+    "ht": "Senk travayè nan yon ti konpayi touche 20 000, 22 000, 23 000, 25 000 ak 200 000 goud pa mwa. Ki mwayèn ki pi byen dekri salè yon travayè tipik?",
+    "es": "Cinco trabajadores de una pequeña empresa ganan 20 000, 22 000, 23 000, 25 000 y 200 000 gourdes al mes. ¿Qué promedio describe mejor el sueldo de un trabajador típico?"
+   },
+   "o": {
+    "en": [
+     "the median (23,000)",
+     "the mean (58,000)",
+     "the range (180,000)",
+     "the largest value (200,000)"
+    ],
+    "fr": [
+     "la médiane (23 000)",
+     "la moyenne (58 000)",
+     "l'étendue (180 000)",
+     "la plus grande valeur (200 000)"
+    ],
+    "ht": [
+     "medyàn nan (23 000)",
+     "mwayèn nan (58 000)",
+     "etandi a (180 000)",
+     "pi gwo valè a (200 000)"
+    ],
+    "es": [
+     "la mediana (23 000)",
+     "la media (58 000)",
+     "el rango (180 000)",
+     "el valor mayor (200 000)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "200,000 is an outlier: it pulls the mean up to 290,000 ÷ 5 = 58,000, more than four of the five earn. The median, 23,000, is the typical pay.",
+    "fr": "200 000 est une valeur extrême : elle tire la moyenne à 290 000 ÷ 5 = 58 000, plus que ce que gagnent quatre des cinq. La médiane, 23 000, est le salaire typique.",
+    "ht": "200 000 se yon valè ekstrèm: li rale mwayèn nan rive 290 000 ÷ 5 = 58 000, plis pase sa kat nan senk yo touche. Medyàn nan, 23 000, se salè tipik la.",
+    "es": "200 000 es un valor atípico: sube la media a 290 000 ÷ 5 = 58 000, más de lo que ganan cuatro de los cinco. La mediana, 23 000, es el sueldo típico."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The mean of 5 numbers is 12. What is their total?",
+    "fr": "La moyenne de 5 nombres est 12. Quel est leur total ?",
+    "ht": "Mwayèn 5 nonm se 12. Ki total yo?",
+    "es": "La media de 5 números es 12. ¿Cuál es su total?"
+   },
+   "a": "60",
+   "calc": "5*12",
+   "why": {
+    "en": "Total = mean × number of values = 12 × 5 = 60. Check: 60 ÷ 5 = 12.",
+    "fr": "Total = moyenne × nombre de valeurs = 12 × 5 = 60. Vérification : 60 ÷ 5 = 12.",
+    "ht": "Total = mwayèn × kantite valè = 12 × 5 = 60. Verifikasyon: 60 ÷ 5 = 12.",
+    "es": "Total = media × número de valores = 12 × 5 = 60. Comprobación: 60 ÷ 5 = 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The mean of four numbers is 9. Three of them are 7, 10 and 6. What is the fourth number?",
+    "fr": "La moyenne de quatre nombres est 9. Trois d'entre eux sont 7, 10 et 6. Quel est le quatrième ?",
+    "ht": "Mwayèn kat nonm se 9. Twa ladan yo se 7, 10 ak 6. Ki katriyèm nonm nan?",
+    "es": "La media de cuatro números es 9. Tres de ellos son 7, 10 y 6. ¿Cuál es el cuarto?"
+   },
+   "a": "13",
+   "calc": "4*9-(7+10+6)",
+   "why": {
+    "en": "The total must be 9 × 4 = 36. The three known numbers make 23, so the fourth is 36 − 23 = 13.",
+    "fr": "Le total doit être 9 × 4 = 36. Les trois nombres connus font 23, donc le quatrième vaut 36 − 23 = 13.",
+    "ht": "Total la dwe 9 × 4 = 36. Twa nonm nou konnen yo fè 23, kidonk katriyèm nan se 36 − 23 = 13.",
+    "es": "El total debe ser 9 × 4 = 36. Los tres números conocidos suman 23, así que el cuarto es 36 − 23 = 13."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A student scored 70, 85, 90 and 75 on four quizzes. What score on the fifth quiz makes the mean exactly 80?",
+    "fr": "Un élève a eu 70, 85, 90 et 75 à quatre interrogations. Quelle note à la cinquième rend la moyenne exactement égale à 80 ?",
+    "ht": "Yon elèv te fè 70, 85, 90 ak 75 nan kat ti egzamen. Ki nòt nan senkyèm nan ap fè mwayèn nan egzakteman 80?",
+    "es": "Un alumno sacó 70, 85, 90 y 75 en cuatro pruebas. ¿Qué nota en la quinta hace que la media sea exactamente 80?"
+   },
+   "a": "80",
+   "calc": "5*80-(70+85+90+75)",
+   "why": {
+    "en": "Needed total: 80 × 5 = 400. He has 320, so he needs 400 − 320 = 80. (His mean so far is also 80, so scoring exactly 80 keeps it there.)",
+    "fr": "Total nécessaire : 80 × 5 = 400. Il a 320, il lui faut donc 400 − 320 = 80. (Sa moyenne actuelle est aussi 80 : avoir exactement 80 la garde.)",
+    "ht": "Total ki nesesè: 80 × 5 = 400. Li gen 320, kidonk li bezwen 400 − 320 = 80. (Mwayèn li kounye a se 80 tou, kidonk fè egzakteman 80 kenbe l la.)",
+    "es": "Total necesario: 80 × 5 = 400. Tiene 320, así que necesita 400 − 320 = 80. (Su media actual también es 80, así que sacar exactamente 80 la mantiene.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A football team's goals in 10 matches: 0 goals in 2 matches, 1 goal in 3 matches, 2 goals in 4 matches, 3 goals in 1 match. Find the mean number of goals per match.",
+    "fr": "Les buts d'une équipe de football en 10 matchs : 0 but dans 2 matchs, 1 but dans 3 matchs, 2 buts dans 4 matchs, 3 buts dans 1 match. Trouve le nombre moyen de buts par match.",
+    "ht": "Gòl yon ekip foutbòl nan 10 match: 0 gòl nan 2 match, 1 gòl nan 3 match, 2 gòl nan 4 match, 3 gòl nan 1 match. Jwenn kantite gòl mwayèn pa match.",
+    "es": "Los goles de un equipo de fútbol en 10 partidos: 0 goles en 2 partidos, 1 gol en 3 partidos, 2 goles en 4 partidos, 3 goles en 1 partido. Halla el número medio de goles por partido."
+   },
+   "a": "1.4",
+   "calc": "(0*2+1*3+2*4+3*1)/10",
+   "why": {
+    "en": "Multiply each value by its frequency: 0 + 3 + 8 + 3 = 14 goals in 10 matches, so 14 ÷ 10 = 1.4. Dividing by 4 (the number of rows) is wrong: divide by the number of matches.",
+    "fr": "On multiplie chaque valeur par son effectif : 0 + 3 + 8 + 3 = 14 buts en 10 matchs, donc 14 ÷ 10 = 1,4. Diviser par 4 (le nombre de lignes) est faux : on divise par le nombre de matchs.",
+    "ht": "Miltipliye chak valè pa frekans li: 0 + 3 + 8 + 3 = 14 gòl nan 10 match, kidonk 14 ÷ 10 = 1.4. Divize pa 4 (kantite ranje) fo: divize pa kantite match yo.",
+    "es": "Multiplica cada valor por su frecuencia: 0 + 3 + 8 + 3 = 14 goles en 10 partidos, así que 14 ÷ 10 = 1.4. Dividir entre 4 (el número de filas) es un error: se divide entre el número de partidos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same team (0 goals ×2, 1 goal ×3, 2 goals ×4, 3 goals ×1). Find the median number of goals.",
+    "fr": "Même équipe (0 but ×2, 1 but ×3, 2 buts ×4, 3 buts ×1). Trouve la médiane du nombre de buts.",
+    "ht": "Menm ekip la (0 gòl ×2, 1 gòl ×3, 2 gòl ×4, 3 gòl ×1). Jwenn medyàn kantite gòl yo.",
+    "es": "El mismo equipo (0 goles ×2, 1 gol ×3, 2 goles ×4, 3 goles ×1). Halla la mediana del número de goles."
+   },
+   "a": "1.5",
+   "calc": "(1+2)/2",
+   "why": {
+    "en": "Write the 10 values in order: 0, 0, 1, 1, 1, 2, 2, 2, 2, 3. The middle two (5th and 6th) are 1 and 2, so the median is 1.5.",
+    "fr": "Écris les 10 valeurs dans l'ordre : 0, 0, 1, 1, 1, 2, 2, 2, 2, 3. Les deux du milieu (5e et 6e) sont 1 et 2, donc la médiane est 1,5.",
+    "ht": "Ekri 10 valè yo nan lòd: 0, 0, 1, 1, 1, 2, 2, 2, 2, 3. De nan mitan yo (5yèm ak 6yèm) se 1 ak 2, kidonk medyàn nan se 1.5.",
+    "es": "Escribe los 10 valores en orden: 0, 0, 1, 1, 1, 2, 2, 2, 2, 3. Los dos del medio (5.º y 6.º) son 1 y 2, así que la mediana es 1.5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the median of 2.5, 1.8, 3.1 and 2.2 (heights of seedlings in cm).",
+    "fr": "Trouve la médiane de 2,5 ; 1,8 ; 3,1 et 2,2 (hauteurs de jeunes plants en cm).",
+    "ht": "Jwenn medyàn 2.5, 1.8, 3.1 ak 2.2 (wotè ti plant an cm).",
+    "es": "Halla la mediana de 2.5, 1.8, 3.1 y 2.2 (alturas de plántulas en cm)."
+   },
+   "a": "2.35",
+   "calc": "(2.2+2.5)/2",
+   "why": {
+    "en": "In order: 1.8, 2.2, 2.5, 3.1. The middle two are 2.2 and 2.5: (2.2 + 2.5) ÷ 2 = 4.7 ÷ 2 = 2.35 cm.",
+    "fr": "Dans l'ordre : 1,8 ; 2,2 ; 2,5 ; 3,1. Les deux du milieu sont 2,2 et 2,5 : (2,2 + 2,5) ÷ 2 = 4,7 ÷ 2 = 2,35 cm.",
+    "ht": "Nan lòd: 1.8, 2.2, 2.5, 3.1. De nan mitan yo se 2.2 ak 2.5: (2.2 + 2.5) ÷ 2 = 4.7 ÷ 2 = 2.35 cm.",
+    "es": "En orden: 1.8, 2.2, 2.5, 3.1. Los dos del medio son 2.2 y 2.5: (2.2 + 2.5) ÷ 2 = 4.7 ÷ 2 = 2.35 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the mean of 12, 14, 13, 15 and 46.",
+    "fr": "Trouve la moyenne de 12, 14, 13, 15 et 46.",
+    "ht": "Jwenn mwayèn 12, 14, 13, 15 ak 46.",
+    "es": "Halla la media de 12, 14, 13, 15 y 46."
+   },
+   "a": "20",
+   "calc": "(12+14+13+15+46)/5",
+   "why": {
+    "en": "100 ÷ 5 = 20. The outlier 46 pulls the mean above four of the five values; the median (14) describes this set better.",
+    "fr": "100 ÷ 5 = 20. La valeur extrême 46 tire la moyenne au-dessus de quatre des cinq valeurs ; la médiane (14) décrit mieux cette série.",
+    "ht": "100 ÷ 5 = 20. Valè ekstrèm 46 la rale mwayèn nan pi wo pase kat nan senk valè yo; medyàn nan (14) dekri seri sa a pi byen.",
+    "es": "100 ÷ 5 = 20. El valor atípico 46 sube la media por encima de cuatro de los cinco valores; la mediana (14) describe mejor este conjunto."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The values 10, 20, 30, 40, 50 have a mean of 30. A sixth value, 20, is added. What happens to the mean?",
+    "fr": "Les valeurs 10, 20, 30, 40, 50 ont une moyenne de 30. On ajoute une sixième valeur, 20. Que devient la moyenne ?",
+    "ht": "Valè 10, 20, 30, 40, 50 yo gen yon mwayèn 30. Yo ajoute yon sizyèm valè, 20. Kisa k rive mwayèn nan?",
+    "es": "Los valores 10, 20, 30, 40, 50 tienen una media de 30. Se añade un sexto valor, 20. ¿Qué le pasa a la media?"
+   },
+   "o": {
+    "en": [
+     "it goes down",
+     "it goes up",
+     "it stays the same",
+     "it doubles"
+    ],
+    "fr": [
+     "elle baisse",
+     "elle augmente",
+     "elle reste la même",
+     "elle double"
+    ],
+    "ht": [
+     "li desann",
+     "li monte",
+     "li rete menm jan an",
+     "li double"
+    ],
+    "es": [
+     "baja",
+     "sube",
+     "se queda igual",
+     "se duplica"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A new value below the mean pulls the mean down: 170 ÷ 6 ≈ 28.3, less than 30. A value equal to the mean would leave it unchanged.",
+    "fr": "Une nouvelle valeur plus petite que la moyenne la fait baisser : 170 ÷ 6 ≈ 28,3, moins que 30. Une valeur égale à la moyenne la laisserait inchangée.",
+    "ht": "Yon nouvo valè ki pi piti pase mwayèn nan fè l desann: 170 ÷ 6 ≈ 28.3, mwens pase 30. Yon valè egal ak mwayèn nan pa t ap chanje l.",
+    "es": "Un valor nuevo menor que la media la hace bajar: 170 ÷ 6 ≈ 28.3, menos que 30. Un valor igual a la media la dejaría igual."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The mean height of 3 children is 140 cm. A fourth child, 152 cm tall, joins them. What is the new mean height in cm?",
+    "fr": "La taille moyenne de 3 enfants est 140 cm. Un quatrième enfant, qui mesure 152 cm, les rejoint. Quelle est la nouvelle taille moyenne en cm ?",
+    "ht": "Wotè mwayèn 3 timoun se 140 cm. Yon katriyèm timoun ki mezire 152 cm vin jwenn yo. Ki nouvo wotè mwayèn nan an cm?",
+    "es": "La estatura media de 3 niños es 140 cm. Se les une un cuarto niño que mide 152 cm. ¿Cuál es la nueva estatura media en cm?"
+   },
+   "a": "143",
+   "calc": "(3*140+152)/4",
+   "why": {
+    "en": "Old total: 3 × 140 = 420. New total: 420 + 152 = 572, shared by 4: 572 ÷ 4 = 143 cm. Not (140 + 152) ÷ 2 = 146: the 140 stands for three children.",
+    "fr": "Ancien total : 3 × 140 = 420. Nouveau total : 420 + 152 = 572, pour 4 enfants : 572 ÷ 4 = 143 cm. Pas (140 + 152) ÷ 2 = 146 : le 140 représente trois enfants.",
+    "ht": "Ansyen total: 3 × 140 = 420. Nouvo total: 420 + 152 = 572, pou 4 timoun: 572 ÷ 4 = 143 cm. Pa (140 + 152) ÷ 2 = 146: 140 an reprezante twa timoun.",
+    "es": "Total anterior: 3 × 140 = 420. Total nuevo: 420 + 152 = 572, entre 4: 572 ÷ 4 = 143 cm. No (140 + 152) ÷ 2 = 146: el 140 representa a tres niños."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A shop sells school uniforms. Which average helps the owner most to decide which size to order in the largest number?",
+    "fr": "Une boutique vend des uniformes scolaires. Quelle moyenne aide le plus le propriétaire à choisir la taille à commander en plus grand nombre ?",
+    "ht": "Yon boutik vann inifòm lekòl. Ki mwayèn ki ede mèt boutik la plis pou l chwazi ki gwosè pou l kòmande an pi gwo kantite?",
+    "es": "Una tienda vende uniformes escolares. ¿Qué promedio ayuda más al dueño a decidir qué talla pedir en mayor cantidad?"
+   },
+   "o": {
+    "en": [
+     "the mode",
+     "the mean",
+     "the range",
+     "the median"
+    ],
+    "fr": [
+     "le mode",
+     "la moyenne",
+     "l'étendue",
+     "la médiane"
+    ],
+    "ht": [
+     "mòd la",
+     "mwayèn nan",
+     "etandi a",
+     "medyàn nan"
+    ],
+    "es": [
+     "la moda",
+     "la media",
+     "el rango",
+     "la mediana"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The mode is the size bought most often. A mean size could be a size that does not exist, and the range only tells how far apart the sizes are.",
+    "fr": "Le mode est la taille achetée le plus souvent. Une taille moyenne pourrait ne pas exister, et l'étendue dit seulement l'écart entre les tailles.",
+    "ht": "Mòd la se gwosè moun achte pi souvan an. Yon gwosè mwayèn ka yon gwosè ki pa egziste, epi etandi a di sèlman ki distans ki genyen ant gwosè yo.",
+    "es": "La moda es la talla que más se compra. Una talla media podría no existir, y el rango solo dice cuánto distan las tallas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M5.OA1 — order of operations): Calculate 8 + 4 + 6 ÷ 3.",
+    "fr": "Révision (M5.OA1 — ordre des opérations) : calcule 8 + 4 + 6 ÷ 3.",
+    "ht": "Revizyon (M5.OA1 — lòd operasyon yo): kalkile 8 + 4 + 6 ÷ 3.",
+    "es": "Repaso (M5.OA1 — orden de las operaciones): calcula 8 + 4 + 6 ÷ 3."
+   },
+   "a": "14",
+   "calc": "8+4+6/3",
+   "why": {
+    "en": "Division first: 6 ÷ 3 = 2, then 8 + 4 + 2 = 14. That is why the mean of 8, 4 and 6 must be written (8 + 4 + 6) ÷ 3 = 6, with brackets.",
+    "fr": "La division d'abord : 6 ÷ 3 = 2, puis 8 + 4 + 2 = 14. C'est pourquoi la moyenne de 8, 4 et 6 s'écrit (8 + 4 + 6) ÷ 3 = 6, avec des parenthèses.",
+    "ht": "Divizyon an anvan: 6 ÷ 3 = 2, epi 8 + 4 + 2 = 14. Se pou sa mwayèn 8, 4 ak 6 ekri (8 + 4 + 6) ÷ 3 = 6, ak parantèz.",
+    "es": "Primero la división: 6 ÷ 3 = 2, y luego 8 + 4 + 2 = 14. Por eso la media de 8, 4 y 6 se escribe (8 + 4 + 6) ÷ 3 = 6, con paréntesis."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.RP2 — percents): What is 15% of 60?",
+    "fr": "Révision (M6.RP2 — pourcentages) : combien font 15 % de 60 ?",
+    "ht": "Revizyon (M6.RP2 — pousantaj): konbyen 15% nan 60 fè?",
+    "es": "Repaso (M6.RP2 — porcentajes): ¿cuánto es el 15 % de 60?"
+   },
+   "a": "9",
+   "calc": "15/100*60",
+   "why": {
+    "en": "15% = 15/100 = 0.15, and 0.15 × 60 = 9. Or 10% of 60 is 6, 5% is 3, so 15% is 9.",
+    "fr": "15 % = 15/100 = 0,15, et 0,15 × 60 = 9. Ou bien 10 % de 60 font 6, 5 % font 3, donc 15 % font 9.",
+    "ht": "15% = 15/100 = 0.15, epi 0.15 × 60 = 9. Oswa 10% nan 60 se 6, 5% se 3, kidonk 15% se 9.",
+    "es": "15 % = 15/100 = 0.15, y 0.15 × 60 = 9. O bien el 10 % de 60 es 6, el 5 % es 3, así que el 15 % es 9."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.NS2 — negative numbers): Calculate −7 + 3 − 2.",
+    "fr": "Révision (M6.NS2 — nombres négatifs) : calcule −7 + 3 − 2.",
+    "ht": "Revizyon (M6.NS2 — nonm negatif): kalkile −7 + 3 − 2.",
+    "es": "Repaso (M6.NS2 — números negativos): calcula −7 + 3 − 2."
+   },
+   "a": "-6",
+   "calc": "-7+3-2",
+   "why": {
+    "en": "Start at −7, move 3 right to −4, then 2 left to −6.",
+    "fr": "On part de −7, on avance de 3 vers la droite jusqu'à −4, puis de 2 vers la gauche jusqu'à −6.",
+    "ht": "Kòmanse nan −7, deplase 3 adwat rive −4, epi 2 agoch rive −6.",
+    "es": "Empieza en −7, avanza 3 a la derecha hasta −4 y luego 2 a la izquierda hasta −6."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "FREQUENCY TABLES AND GROUPED DATA (grade 7–8). When data come in a table, the mean is Σ(value × frequency) ÷ Σ(frequency): for shoe sizes 37 ×3, 38 ×5, 39 ×8, 40 ×4 the total is 111 + 190 + 312 + 160 = 773 over 20 people, so the mean is 38.65. The median is found by counting: with 20 values it lies between the 10th and 11th, so run down the cumulative frequencies (3, 8, 16, 20) — both are 39. When data are GROUPED in classes such as 0–10, 10–20, 20–30 minutes, the exact values are lost, so use each class's MIDPOINT (5, 15, 25) as if every value were there: the result is an ESTIMATED mean.",
+    "MEASURES OF SPREAD BEYOND THE RANGE. The range uses only two values, so one outlier ruins it. The INTERQUARTILE RANGE (IQR) uses the middle half: put the data in order, find the median, then Q1 = the median of the lower half and Q3 = the median of the upper half; IQR = Q3 − Q1. For 3, 5, 7, 8, 10, 12, 15, 18: lower half 3, 5, 7, 8 gives Q1 = 6, upper half 10, 12, 15, 18 gives Q3 = 13.5, so IQR = 7.5. (Calculators and spreadsheets sometimes use slightly different quartile methods; this lesson always uses the halves method.) The MEAN ABSOLUTE DEVIATION (MAD) is the mean distance from the mean: for 2, 4, 6, 8, 10 the mean is 6, the distances are 4, 2, 0, 2, 4, and MAD = 12 ÷ 5 = 2.4.",
+    "COMBINING GROUPS AND CHANGING DATA. Two groups' means can only be averaged directly if the groups are the same size; otherwise use totals: 12 boys with mean 150 cm and 18 girls with mean 145 cm give (1800 + 2610) ÷ 30 = 147 cm — a WEIGHTED mean, closer to the bigger group. Weighted marks work the same way: tests worth 60% at 80 and homework worth 40% at 95 give 0.6 × 80 + 0.4 × 95 = 86. If you ADD the same number to every value, the mean, median and mode go up by that number but the range and IQR stay the same; if you MULTIPLY every value by a number, all averages AND all spreads are multiplied by it."
+   ],
+   "fr": [
+    "TABLEAUX D'EFFECTIFS ET DONNÉES GROUPÉES (niveau 5e–4e). Quand les données sont dans un tableau, la moyenne vaut Σ(valeur × effectif) ÷ Σ(effectifs) : pour les pointures 37 ×3, 38 ×5, 39 ×8, 40 ×4, le total est 111 + 190 + 312 + 160 = 773 pour 20 personnes, donc la moyenne est 38,65. On trouve la médiane en comptant : avec 20 valeurs, elle est entre la 10e et la 11e, donc on suit les effectifs cumulés (3, 8, 16, 20) — les deux valent 39. Quand les données sont GROUPÉES en classes comme 0–10, 10–20, 20–30 minutes, on perd les valeurs exactes : on prend le CENTRE de chaque classe (5, 15, 25) comme si toutes les valeurs y étaient, et on obtient une moyenne ESTIMÉE.",
+    "MESURES DE DISPERSION AU-DELÀ DE L'ÉTENDUE. L'étendue n'utilise que deux valeurs, donc une seule valeur extrême la fausse. L'ÉCART INTERQUARTILE (EIQ) utilise la moitié centrale : on range les données, on trouve la médiane, puis Q1 = la médiane de la moitié inférieure et Q3 = la médiane de la moitié supérieure ; EIQ = Q3 − Q1. Pour 3, 5, 7, 8, 10, 12, 15, 18 : la moitié inférieure 3, 5, 7, 8 donne Q1 = 6, la moitié supérieure 10, 12, 15, 18 donne Q3 = 13,5, donc EIQ = 7,5. (Les calculatrices et les tableurs utilisent parfois des méthodes de quartiles un peu différentes ; cette leçon utilise toujours la méthode des moitiés.) L'ÉCART MOYEN ABSOLU est la distance moyenne à la moyenne : pour 2, 4, 6, 8, 10, la moyenne est 6, les distances sont 4, 2, 0, 2, 4, et l'écart moyen vaut 12 ÷ 5 = 2,4.",
+    "REGROUPER DES GROUPES ET TRANSFORMER LES DONNÉES. On ne peut faire la moyenne directe de deux moyennes que si les groupes ont la même taille ; sinon on passe par les totaux : 12 garçons de taille moyenne 150 cm et 18 filles de taille moyenne 145 cm donnent (1800 + 2610) ÷ 30 = 147 cm — une moyenne PONDÉRÉE, plus proche du groupe le plus grand. Les notes pondérées marchent pareil : des contrôles comptant pour 60 % à 80 et des devoirs comptant pour 40 % à 95 donnent 0,6 × 80 + 0,4 × 95 = 86. Si on AJOUTE le même nombre à chaque valeur, la moyenne, la médiane et le mode augmentent de ce nombre mais l'étendue et l'écart interquartile restent les mêmes ; si on MULTIPLIE chaque valeur par un nombre, toutes les moyennes ET toutes les dispersions sont multipliées par ce nombre."
+   ],
+   "ht": [
+    "TABLO FREKANS AK DONE AN GWOUP (nivo 7yèm–8yèm ane). Lè done yo nan yon tablo, mwayèn nan se Σ(valè × frekans) ÷ Σ(frekans): pou nimewo soulye 37 ×3, 38 ×5, 39 ×8, 40 ×4, total la se 111 + 190 + 312 + 160 = 773 pou 20 moun, kidonk mwayèn nan se 38.65. Ou jwenn medyàn nan lè w konte: ak 20 valè, li ant 10yèm ak 11yèm nan, kidonk swiv frekans kimile yo (3, 8, 16, 20) — toude se 39. Lè done yo an GWOUP nan klas tankou 0–10, 10–20, 20–30 minit, ou pèdi valè egzak yo, kidonk sèvi ak MITAN chak klas (5, 15, 25) kòmsi tout valè yo te la: rezilta a se yon mwayèn ESTIME.",
+    "MEZI GAYE APA ETANDI A. Etandi a sèvi ak de valè sèlman, kidonk yon sèl valè ekstrèm gate l. ECA ENTÈKATIL la (EIK) sèvi ak mwatye ki nan mitan an: mete done yo nan lòd, jwenn medyàn nan, epi Q1 = medyàn mwatye anba a ak Q3 = medyàn mwatye anwo a; EIK = Q3 − Q1. Pou 3, 5, 7, 8, 10, 12, 15, 18: mwatye anba 3, 5, 7, 8 bay Q1 = 6, mwatye anwo 10, 12, 15, 18 bay Q3 = 13.5, kidonk EIK = 7.5. (Kalkilatris ak fèy kalkil pafwa sèvi ak metòd katil ki yon ti jan diferan; leson sa a toujou sèvi ak metòd mwatye yo.) ECA MWAYÈN ABSOLI a se distans mwayèn rive nan mwayèn nan: pou 2, 4, 6, 8, 10 mwayèn nan se 6, distans yo se 4, 2, 0, 2, 4, epi eca mwayèn nan se 12 ÷ 5 = 2.4.",
+    "METE GWOUP ANSANM AK CHANJE DONE. Ou ka fè mwayèn dirèk de mwayèn sèlman si de gwoup yo gen menm gwosè; sinon sèvi ak total yo: 12 gason ak wotè mwayèn 150 cm ak 18 fi ak wotè mwayèn 145 cm bay (1800 + 2610) ÷ 30 = 147 cm — yon mwayèn PONDERE, pi pre gwoup ki pi gwo a. Nòt pondere mache menm jan: egzamen ki vo 60% ak 80 ak devwa ki vo 40% ak 95 bay 0.6 × 80 + 0.4 × 95 = 86. Si w AJOUTE menm nonm lan nan chak valè, mwayèn, medyàn ak mòd monte ak nonm sa a men etandi a ak EIK la rete menm jan; si w MILTIPLIYE chak valè pa yon nonm, tout mwayèn yo AK tout mezi gaye yo miltipliye pa nonm sa a."
+   ],
+   "es": [
+    "TABLAS DE FRECUENCIAS Y DATOS AGRUPADOS (nivel de 7.º–8.º). Cuando los datos están en una tabla, la media es Σ(valor × frecuencia) ÷ Σ(frecuencias): para las tallas de zapato 37 ×3, 38 ×5, 39 ×8, 40 ×4 el total es 111 + 190 + 312 + 160 = 773 para 20 personas, así que la media es 38.65. La mediana se halla contando: con 20 valores está entre el 10.º y el 11.º, así que se recorren las frecuencias acumuladas (3, 8, 16, 20): los dos son 39. Cuando los datos están AGRUPADOS en clases como 0–10, 10–20, 20–30 minutos, se pierden los valores exactos, así que se usa la MARCA DE CLASE (el punto medio: 5, 15, 25) como si todos los valores estuvieran ahí: el resultado es una media ESTIMADA.",
+    "MEDIDAS DE DISPERSIÓN MÁS ALLÁ DEL RANGO. El rango solo usa dos valores, así que un solo valor atípico lo estropea. El RANGO INTERCUARTÍLICO (RIC) usa la mitad central: ordena los datos, halla la mediana y luego Q1 = la mediana de la mitad inferior y Q3 = la mediana de la mitad superior; RIC = Q3 − Q1. Para 3, 5, 7, 8, 10, 12, 15, 18: la mitad inferior 3, 5, 7, 8 da Q1 = 6, la mitad superior 10, 12, 15, 18 da Q3 = 13.5, así que RIC = 7.5. (Las calculadoras y las hojas de cálculo a veces usan métodos de cuartiles un poco distintos; esta lección usa siempre el método de las mitades.) La DESVIACIÓN MEDIA ABSOLUTA es la distancia media a la media: para 2, 4, 6, 8, 10 la media es 6, las distancias son 4, 2, 0, 2, 4, y la desviación media es 12 ÷ 5 = 2.4.",
+    "COMBINAR GRUPOS Y TRANSFORMAR DATOS. Solo se puede promediar directamente la media de dos grupos si tienen el mismo tamaño; si no, se usan los totales: 12 chicos con estatura media 150 cm y 18 chicas con estatura media 145 cm dan (1800 + 2610) ÷ 30 = 147 cm, una media PONDERADA, más cerca del grupo mayor. Las notas ponderadas funcionan igual: exámenes que valen el 60 % con 80 y tareas que valen el 40 % con 95 dan 0.6 × 80 + 0.4 × 95 = 86. Si SUMAS el mismo número a cada valor, la media, la mediana y la moda suben ese número pero el rango y el RIC no cambian; si MULTIPLICAS cada valor por un número, todos los promedios Y todas las medidas de dispersión se multiplican por él."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Shoe sizes of 20 people: size 37 ×3, 38 ×5, 39 ×8, 40 ×4. Find the mean shoe size.",
+     "fr": "Pointures de 20 personnes : 37 ×3, 38 ×5, 39 ×8, 40 ×4. Trouve la pointure moyenne.",
+     "ht": "Nimewo soulye 20 moun: 37 ×3, 38 ×5, 39 ×8, 40 ×4. Jwenn nimewo soulye mwayèn nan.",
+     "es": "Tallas de zapato de 20 personas: 37 ×3, 38 ×5, 39 ×8, 40 ×4. Halla la talla media."
+    },
+    "a": "38.65",
+    "calc": "(37*3+38*5+39*8+40*4)/20",
+    "why": {
+     "en": "Σ(size × frequency) = 111 + 190 + 312 + 160 = 773; divide by 20 people: 38.65. Dividing by 4 sizes is the classic error.",
+     "fr": "Σ(pointure × effectif) = 111 + 190 + 312 + 160 = 773 ; on divise par 20 personnes : 38,65. Diviser par les 4 pointures est l'erreur classique.",
+     "ht": "Σ(nimewo × frekans) = 111 + 190 + 312 + 160 = 773; divize pa 20 moun: 38.65. Divize pa 4 nimewo yo se erè klasik la.",
+     "es": "Σ(talla × frecuencia) = 111 + 190 + 312 + 160 = 773; se divide entre 20 personas: 38.65. Dividir entre las 4 tallas es el error clásico."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Travel times to school (grouped): 0–10 min: 4 students, 10–20 min: 10 students, 20–30 min: 6 students. Estimate the mean time in minutes using the midpoints.",
+     "fr": "Temps de trajet jusqu'à l'école (groupés) : 0–10 min : 4 élèves, 10–20 min : 10 élèves, 20–30 min : 6 élèves. Estime le temps moyen en minutes avec les centres des classes.",
+     "ht": "Tan pou rive lekòl (an gwoup): 0–10 min: 4 elèv, 10–20 min: 10 elèv, 20–30 min: 6 elèv. Estime tan mwayèn nan an minit ak mitan klas yo.",
+     "es": "Tiempos de viaje a la escuela (agrupados): 0–10 min: 4 alumnos, 10–20 min: 10 alumnos, 20–30 min: 6 alumnos. Estima el tiempo medio en minutos con las marcas de clase."
+    },
+    "a": "16",
+    "calc": "(5*4+15*10+25*6)/20",
+    "why": {
+     "en": "Midpoints 5, 15, 25: (5 × 4 + 15 × 10 + 25 × 6) ÷ 20 = (20 + 150 + 150) ÷ 20 = 16 minutes — an estimate, because the exact times are unknown.",
+     "fr": "Centres 5, 15, 25 : (5 × 4 + 15 × 10 + 25 × 6) ÷ 20 = (20 + 150 + 150) ÷ 20 = 16 minutes — une estimation, car les temps exacts sont inconnus.",
+     "ht": "Mitan 5, 15, 25: (5 × 4 + 15 × 10 + 25 × 6) ÷ 20 = (20 + 150 + 150) ÷ 20 = 16 minit — yon estimasyon, paske nou pa konnen tan egzak yo.",
+     "es": "Marcas 5, 15, 25: (5 × 4 + 15 × 10 + 25 × 6) ÷ 20 = (20 + 150 + 150) ÷ 20 = 16 minutos; es una estimación, porque no se conocen los tiempos exactos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Using the halves method, find the interquartile range of 3, 5, 7, 8, 10, 12, 15, 18.",
+     "fr": "Avec la méthode des moitiés, trouve l'écart interquartile de 3, 5, 7, 8, 10, 12, 15, 18.",
+     "ht": "Avèk metòd mwatye yo, jwenn eca entèkatil 3, 5, 7, 8, 10, 12, 15, 18.",
+     "es": "Con el método de las mitades, halla el rango intercuartílico de 3, 5, 7, 8, 10, 12, 15, 18."
+    },
+    "a": "7.5",
+    "calc": "(15+12)/2-(5+7)/2",
+    "why": {
+     "en": "Lower half 3, 5, 7, 8 → Q1 = (5 + 7) ÷ 2 = 6. Upper half 10, 12, 15, 18 → Q3 = (12 + 15) ÷ 2 = 13.5. IQR = 13.5 − 6 = 7.5.",
+     "fr": "Moitié inférieure 3, 5, 7, 8 → Q1 = (5 + 7) ÷ 2 = 6. Moitié supérieure 10, 12, 15, 18 → Q3 = (12 + 15) ÷ 2 = 13,5. EIQ = 13,5 − 6 = 7,5.",
+     "ht": "Mwatye anba 3, 5, 7, 8 → Q1 = (5 + 7) ÷ 2 = 6. Mwatye anwo 10, 12, 15, 18 → Q3 = (12 + 15) ÷ 2 = 13.5. EIK = 13.5 − 6 = 7.5.",
+     "es": "Mitad inferior 3, 5, 7, 8 → Q1 = (5 + 7) ÷ 2 = 6. Mitad superior 10, 12, 15, 18 → Q3 = (12 + 15) ÷ 2 = 13.5. RIC = 13.5 − 6 = 7.5."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the mean absolute deviation of 2, 4, 6, 8, 10.",
+     "fr": "Trouve l'écart moyen absolu de 2, 4, 6, 8, 10.",
+     "ht": "Jwenn eca mwayèn absoli 2, 4, 6, 8, 10.",
+     "es": "Halla la desviación media absoluta de 2, 4, 6, 8, 10."
+    },
+    "a": "2.4",
+    "calc": "(4+2+0+2+4)/5",
+    "why": {
+     "en": "Mean = 30 ÷ 5 = 6. Distances from 6: 4, 2, 0, 2, 4 (all positive). Their mean: 12 ÷ 5 = 2.4.",
+     "fr": "Moyenne = 30 ÷ 5 = 6. Distances à 6 : 4, 2, 0, 2, 4 (toutes positives). Leur moyenne : 12 ÷ 5 = 2,4.",
+     "ht": "Mwayèn = 30 ÷ 5 = 6. Distans rive 6: 4, 2, 0, 2, 4 (tout pozitif). Mwayèn yo: 12 ÷ 5 = 2.4.",
+     "es": "Media = 30 ÷ 5 = 6. Distancias a 6: 4, 2, 0, 2, 4 (todas positivas). Su media: 12 ÷ 5 = 2.4."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A data set has mean 12 and range 8. Every value is increased by 5. What is the new mean?",
+     "fr": "Une série a une moyenne de 12 et une étendue de 8. On ajoute 5 à chaque valeur. Quelle est la nouvelle moyenne ?",
+     "ht": "Yon seri done gen mwayèn 12 ak etandi 8. Yo ajoute 5 nan chak valè. Ki nouvo mwayèn nan?",
+     "es": "Un conjunto de datos tiene media 12 y rango 8. Se suma 5 a cada valor. ¿Cuál es la nueva media?"
+    },
+    "a": "17",
+    "calc": "12+5",
+    "why": {
+     "en": "Adding 5 to every value adds 5 to the total for each value, so the mean rises by 5: 17. The range stays 8 (both ends move up by 5).",
+     "fr": "Ajouter 5 à chaque valeur ajoute 5 par valeur au total, donc la moyenne augmente de 5 : 17. L'étendue reste 8 (les deux extrémités montent de 5).",
+     "ht": "Ajoute 5 nan chak valè ajoute 5 pa valè nan total la, kidonk mwayèn nan monte 5: 17. Etandi a rete 8 (de bout yo monte 5).",
+     "es": "Sumar 5 a cada valor añade 5 por valor al total, así que la media sube 5: 17. El rango sigue siendo 8 (los dos extremos suben 5)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A data set has mean 7 and range 4. Every value is multiplied by 3. What is the new range?",
+     "fr": "Une série a une moyenne de 7 et une étendue de 4. On multiplie chaque valeur par 3. Quelle est la nouvelle étendue ?",
+     "ht": "Yon seri done gen mwayèn 7 ak etandi 4. Yo miltipliye chak valè pa 3. Ki nouvo etandi a?",
+     "es": "Un conjunto de datos tiene media 7 y rango 4. Se multiplica cada valor por 3. ¿Cuál es el nuevo rango?"
+    },
+    "a": "12",
+    "calc": "4*3",
+    "why": {
+     "en": "Multiplying stretches the data: largest and smallest are both tripled, so their difference is tripled: 4 × 3 = 12. (The mean becomes 21.)",
+     "fr": "Multiplier étire les données : la plus grande et la plus petite valeur sont triplées, donc leur différence aussi : 4 × 3 = 12. (La moyenne devient 21.)",
+     "ht": "Miltipliye lonje done yo: pi gwo ak pi piti valè a tou de triple, kidonk diferans yo triple tou: 4 × 3 = 12. (Mwayèn nan vin 21.)",
+     "es": "Multiplicar estira los datos: el mayor y el menor se triplican, así que su diferencia también: 4 × 3 = 12. (La media pasa a ser 21.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "12 boys have a mean height of 150 cm and 18 girls have a mean height of 145 cm. What is the mean height of all 30 students in cm?",
+     "fr": "12 garçons ont une taille moyenne de 150 cm et 18 filles une taille moyenne de 145 cm. Quelle est la taille moyenne des 30 élèves en cm ?",
+     "ht": "12 gason gen yon wotè mwayèn 150 cm epi 18 fi gen yon wotè mwayèn 145 cm. Ki wotè mwayèn tout 30 elèv yo an cm?",
+     "es": "12 chicos tienen una estatura media de 150 cm y 18 chicas una estatura media de 145 cm. ¿Cuál es la estatura media de los 30 alumnos en cm?"
+    },
+    "a": "147",
+    "calc": "(12*150+18*145)/30",
+    "why": {
+     "en": "Totals: 12 × 150 = 1800 and 18 × 145 = 2610; (1800 + 2610) ÷ 30 = 147. Not 147.5: the girls' group is bigger, so the mean is closer to 145.",
+     "fr": "Totaux : 12 × 150 = 1800 et 18 × 145 = 2610 ; (1800 + 2610) ÷ 30 = 147. Pas 147,5 : le groupe des filles est plus grand, donc la moyenne est plus proche de 145.",
+     "ht": "Total yo: 12 × 150 = 1800 ak 18 × 145 = 2610; (1800 + 2610) ÷ 30 = 147. Pa 147.5: gwoup fi yo pi gwo, kidonk mwayèn nan pi pre 145.",
+     "es": "Totales: 12 × 150 = 1800 y 18 × 145 = 2610; (1800 + 2610) ÷ 30 = 147. No 147.5: el grupo de chicas es mayor, así que la media está más cerca de 145."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Tests count for 60% of the final mark and homework for 40%. A student has 80 in tests and 95 in homework. What is the final mark?",
+     "fr": "Les contrôles comptent pour 60 % de la note finale et les devoirs pour 40 %. Un élève a 80 aux contrôles et 95 aux devoirs. Quelle est sa note finale ?",
+     "ht": "Egzamen yo vo 60% nòt final la epi devwa yo vo 40%. Yon elèv gen 80 nan egzamen ak 95 nan devwa. Ki nòt final li?",
+     "es": "Los exámenes valen el 60 % de la nota final y las tareas el 40 %. Un alumno tiene 80 en exámenes y 95 en tareas. ¿Cuál es la nota final?"
+    },
+    "a": "86",
+    "calc": "0.6*80+0.4*95",
+    "why": {
+     "en": "Weighted mean: 0.6 × 80 + 0.4 × 95 = 48 + 38 = 86. The plain mean (87.5) would give homework too much weight.",
+     "fr": "Moyenne pondérée : 0,6 × 80 + 0,4 × 95 = 48 + 38 = 86. La moyenne simple (87,5) donnerait trop de poids aux devoirs.",
+     "ht": "Mwayèn pondere: 0.6 × 80 + 0.4 × 95 = 48 + 38 = 86. Mwayèn senp lan (87.5) t ap bay devwa yo twòp pwa.",
+     "es": "Media ponderada: 0.6 × 80 + 0.4 × 95 = 48 + 38 = 86. La media simple (87.5) daría demasiado peso a las tareas."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Five numbers have a mean of 20. One number is removed and the mean of the other four is 18. Which number was removed?",
+     "fr": "Cinq nombres ont une moyenne de 20. On en retire un et la moyenne des quatre autres est 18. Quel nombre a été retiré ?",
+     "ht": "Senk nonm gen yon mwayèn 20. Yo retire youn epi mwayèn kat lòt yo se 18. Ki nonm yo retire?",
+     "es": "Cinco números tienen una media de 20. Se quita uno y la media de los otros cuatro es 18. ¿Qué número se quitó?"
+    },
+    "a": "28",
+    "calc": "5*20-4*18",
+    "why": {
+     "en": "Totals: 5 × 20 = 100 before, 4 × 18 = 72 after, so the removed number is 100 − 72 = 28.",
+     "fr": "Totaux : 5 × 20 = 100 avant, 4 × 18 = 72 après, donc le nombre retiré vaut 100 − 72 = 28.",
+     "ht": "Total: 5 × 20 = 100 anvan, 4 × 18 = 72 apre, kidonk nonm yo retire a se 100 − 72 = 28.",
+     "es": "Totales: 5 × 20 = 100 antes, 4 × 18 = 72 después, así que el número quitado es 100 − 72 = 28."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Number of brothers and sisters of 20 students: 0 ×4, 1 ×7, 2 ×5, 3 ×4. Find the median.",
+     "fr": "Nombre de frères et sœurs de 20 élèves : 0 ×4, 1 ×7, 2 ×5, 3 ×4. Trouve la médiane.",
+     "ht": "Kantite frè ak sè 20 elèv: 0 ×4, 1 ×7, 2 ×5, 3 ×4. Jwenn medyàn nan.",
+     "es": "Número de hermanos de 20 alumnos: 0 ×4, 1 ×7, 2 ×5, 3 ×4. Halla la mediana."
+    },
+    "a": "1",
+    "calc": "(1+1)/2",
+    "why": {
+     "en": "The median is between the 10th and 11th values. Cumulative frequencies: 4, 11, 16, 20 — values 5 to 11 are all 1, so both are 1 and the median is 1.",
+     "fr": "La médiane est entre la 10e et la 11e valeur. Effectifs cumulés : 4, 11, 16, 20 — les valeurs 5 à 11 valent toutes 1, donc les deux valent 1 et la médiane est 1.",
+     "ht": "Medyàn nan ant 10yèm ak 11yèm valè a. Frekans kimile: 4, 11, 16, 20 — valè 5 rive 11 yo tout se 1, kidonk toude se 1 epi medyàn nan se 1.",
+     "es": "La mediana está entre el valor 10.º y el 11.º. Frecuencias acumuladas: 4, 11, 16, 20; los valores 5.º a 11.º son todos 1, así que los dos son 1 y la mediana es 1."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which measure of spread is hardly affected by one extreme value?",
+     "fr": "Quelle mesure de dispersion est à peine touchée par une seule valeur extrême ?",
+     "ht": "Ki mezi gaye ki prèske pa chanje akoz yon sèl valè ekstrèm?",
+     "es": "¿Qué medida de dispersión apenas cambia por un solo valor extremo?"
+    },
+    "o": {
+     "en": [
+      "the interquartile range",
+      "the range",
+      "the largest value",
+      "the sum of the values"
+     ],
+     "fr": [
+      "l'écart interquartile",
+      "l'étendue",
+      "la plus grande valeur",
+      "la somme des valeurs"
+     ],
+     "ht": [
+      "eca entèkatil la",
+      "etandi a",
+      "pi gwo valè a",
+      "sòm valè yo"
+     ],
+     "es": [
+      "el rango intercuartílico",
+      "el rango",
+      "el valor mayor",
+      "la suma de los valores"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "The IQR uses only the middle half of the data, so an extreme value at either end barely moves it; the range uses the extreme value itself.",
+     "fr": "L'écart interquartile n'utilise que la moitié centrale des données : une valeur extrême à un bout le bouge à peine, alors que l'étendue utilise cette valeur elle-même.",
+     "ht": "EIK la sèvi sèlman ak mwatye done ki nan mitan an, kidonk yon valè ekstrèm nan yon bout prèske pa deplase l; etandi a sèvi ak valè ekstrèm nan menm.",
+     "es": "El RIC solo usa la mitad central de los datos, así que un valor extremo en un extremo apenas lo mueve; el rango usa el propio valor extremo."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Six numbers have a mean of 10. A seventh number is added and the mean becomes 11. What is the seventh number?",
+     "fr": "Six nombres ont une moyenne de 10. On ajoute un septième nombre et la moyenne devient 11. Quel est le septième nombre ?",
+     "ht": "Sis nonm gen yon mwayèn 10. Yo ajoute yon setyèm nonm epi mwayèn nan vin 11. Ki setyèm nonm nan?",
+     "es": "Seis números tienen una media de 10. Se añade un séptimo número y la media pasa a 11. ¿Cuál es el séptimo número?"
+    },
+    "a": "17",
+    "calc": "7*11-6*10",
+    "why": {
+     "en": "New total 7 × 11 = 77, old total 6 × 10 = 60, so the new number is 17. It must be well above 10 to lift the mean of seven numbers by 1.",
+     "fr": "Nouveau total 7 × 11 = 77, ancien total 6 × 10 = 60, donc le nouveau nombre vaut 17. Il doit être bien au-dessus de 10 pour faire monter de 1 la moyenne de sept nombres.",
+     "ht": "Nouvo total 7 × 11 = 77, ansyen total 6 × 10 = 60, kidonk nouvo nonm nan se 17. Li dwe byen pi wo pase 10 pou l fè mwayèn sèt nonm monte 1.",
+     "es": "Total nuevo 7 × 11 = 77, total anterior 6 × 10 = 60, así que el número nuevo es 17. Tiene que estar bastante por encima de 10 para subir 1 la media de siete números."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal). Who is the more consistent player? Two basketball players scored these points in 8 games — Player A: 12, 15, 14, 13, 16, 14, 15, 13; Player B: 4, 25, 10, 22, 6, 24, 9, 20. (1) In the built-in sheet, type Player A's points in A1:A8 and Player B's in B1:B8. In C1 type =SUM(A1:A8)/8 and in C2 type =SUM(B1:B8)/8. Type both means. (2) Put each list in order by hand and type the median, the range and the interquartile range (halves method) of each player. (3) Type the mean absolute deviation of Player A (find each distance from the mean, then their mean). (4) Explain in three or four sentences which player a coach should choose for a game where the team needs a steady 14 points, and which for a game where the team must take a risk to win, using your numbers. (5) Invent a third player whose mean is 14 but whose range is exactly 20, type the 8 scores and check them in column C of the sheet. No outside websites: only this lesson and the built-in sheet.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal). Quel joueur est le plus régulier ? Deux joueurs de basket ont marqué ces points en 8 matchs — Joueur A : 12, 15, 14, 13, 16, 14, 15, 13 ; Joueur B : 4, 25, 10, 22, 6, 24, 9, 20. (1) Dans le tableur intégré, tape les points du joueur A dans A1:A8 et ceux du joueur B dans B1:B8. Dans C1, tape =SUM(A1:A8)/8 et dans C2, tape =SUM(B1:B8)/8. Tape les deux moyennes. (2) Range chaque liste à la main et tape la médiane, l'étendue et l'écart interquartile (méthode des moitiés) de chaque joueur. (3) Tape l'écart moyen absolu du joueur A (trouve chaque distance à la moyenne, puis leur moyenne). (4) Explique en trois ou quatre phrases quel joueur un entraîneur devrait choisir pour un match où l'équipe a besoin de 14 points réguliers, et lequel pour un match où l'équipe doit prendre un risque pour gagner, en t'appuyant sur tes nombres. (5) Invente un troisième joueur dont la moyenne est 14 mais l'étendue exactement 20, tape les 8 scores et vérifie-les dans la colonne C du tableur. Pas de sites extérieurs : seulement cette leçon et le tableur intégré.",
+   "ht": "Pwojè pou ale pi lwen (20–30 minit, tape nan jounal ou). Ki jwè ki pi regilye? De jwè baskèt make pwen sa yo nan 8 match — Jwè A: 12, 15, 14, 13, 16, 14, 15, 13; Jwè B: 4, 25, 10, 22, 6, 24, 9, 20. (1) Nan fèy kalkil Akademi an, tape pwen jwè A nan A1:A8 ak pwen jwè B nan B1:B8. Nan C1, tape =SUM(A1:A8)/8 epi nan C2, tape =SUM(B1:B8)/8. Tape de mwayèn yo. (2) Mete chak lis nan lòd ak men w epi tape medyàn, etandi ak eca entèkatil (metòd mwatye yo) chak jwè. (3) Tape eca mwayèn absoli jwè A (jwenn chak distans rive nan mwayèn nan, epi mwayèn distans yo). (4) Esplike nan twa oswa kat fraz ki jwè yon antrenè ta dwe chwazi pou yon match kote ekip la bezwen 14 pwen regilye, ak kiyès pou yon match kote ekip la dwe pran yon risk pou l genyen, avèk nonm ou yo. (5) Envante yon twazyèm jwè ki gen mwayèn 14 men etandi egzakteman 20, tape 8 pwen yo epi verifye yo nan kolòn C fèy kalkil la. Pa gen sit deyò: sèlman leson sa a ak fèy kalkil Akademi an.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito en tu diario). ¿Qué jugador es más regular? Dos jugadores de baloncesto anotaron estos puntos en 8 partidos — Jugador A: 12, 15, 14, 13, 16, 14, 15, 13; Jugador B: 4, 25, 10, 22, 6, 24, 9, 20. (1) En la hoja de cálculo integrada, escribe los puntos del jugador A en A1:A8 y los del jugador B en B1:B8. En C1 escribe =SUM(A1:A8)/8 y en C2 escribe =SUM(B1:B8)/8. Escribe las dos medias. (2) Ordena cada lista a mano y escribe la mediana, el rango y el rango intercuartílico (método de las mitades) de cada jugador. (3) Escribe la desviación media absoluta del jugador A (halla cada distancia a la media y luego su media). (4) Explica en tres o cuatro oraciones qué jugador debería elegir un entrenador para un partido en el que el equipo necesita 14 puntos constantes, y cuál para un partido en el que el equipo debe arriesgar para ganar, usando tus números. (5) Inventa un tercer jugador cuya media sea 14 pero cuyo rango sea exactamente 20, escribe los 8 resultados y compruébalos en la columna C de la hoja. Sin sitios externos: solo esta lección y la hoja de cálculo integrada."
+  }
+ }
+}

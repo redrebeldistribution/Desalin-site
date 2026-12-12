@@ -1709,7 +1709,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
   }
 });
 
-test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 2026): every root-finder node is repaired by a curated K–12 lesson at or below its grade; the written ones (M5.OA1 order of operations, M5.NBT1 decimals, M5.NF1 and M5.NF2 fractions, M5.MD1 volume, M6.NS2 negative numbers, M6.RP1 ratios and unit rates, M6.RP2 percents, M6.EE2 expressions with variables, M6.EE3 equivalent expressions, M6.EE4 one-step equations and inequalities, M6.NS3 coordinates in four quadrants, M6.G1 area of polygons, M6.EE1 powers and square roots, and the grade-4 lessons) are full answer-checked lessons in four languages; a repair day opens the lesson of the lowest weak node first and walks up the chain session by session', async () => {
+test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 2026): every root-finder node is repaired by a curated K–12 lesson at or below its grade; the written ones (M5.OA1 order of operations, M5.NBT1 decimals, M5.NF1 and M5.NF2 fractions, M5.MD1 volume, M6.NS2 negative numbers, M6.RP1 ratios and unit rates, M6.RP2 percents, M6.EE2 expressions with variables, M6.EE3 equivalent expressions, M6.EE4 one-step equations and inequalities, M6.NS3 coordinates in four quadrants, M6.G1 area of polygons, M6.EE1 powers and square roots, M6.SP1 mean, median, mode and range, M6.PR1 simple probability, and the grade-4 lessons) are full answer-checked lessons in four languages; a repair day opens the lesson of the lowest weak node first and walks up the chain session by session', async () => {
   const { REPAIR_LESSONS, pickRepairLesson, repairLessonList } = await import('../js/engine/repair.js');
   const index = J('../content/lessons/index.json'), k12 = J('../content/k12/skills.json');
   for (const [node, n] of Object.entries(tests.rootmap.nodes)) {
@@ -1720,7 +1720,7 @@ test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 
     }
   }
   // written so far (raise this list as repair lessons are added)
-  const WRITTEN = ['M4.OA1', 'M4.OA2', 'M4.NF1', 'M4.OA3', 'M4.G1', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'M5.NF2', 'M5.MD1', 'M6.NS2', 'M6.RP1', 'M6.RP2', 'M6.EE2', 'M6.EE3', 'M6.EE4', 'M6.NS3', 'M6.G1', 'M6.EE1'];
+  const WRITTEN = ['M4.OA1', 'M4.OA2', 'M4.NF1', 'M4.OA3', 'M4.G1', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'M5.NF2', 'M5.MD1', 'M6.NS2', 'M6.RP1', 'M6.RP2', 'M6.EE2', 'M6.EE3', 'M6.EE4', 'M6.NS3', 'M6.G1', 'M6.EE1', 'M6.SP1', 'M6.PR1'];
   for (const id of WRITTEN) assert.ok(index.skills[id], `${id} is written`);
   const topics = { 'M5.OA1': [/multiply and divide before/i, /brackets first/i, /powers/i, /left to right/i, /word problems/i],
     'M5.NBT1': [/place value to thousandths/i, /comparing, ordering and rounding/i, /line up the decimal points/i, /count the decimal places/i, /dividing decimals/i],
@@ -1735,7 +1735,9 @@ test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 
     'M6.EE4': [/equations as balances/i, /adding and subtracting/i, /multiplying and dividing/i, /writing equations from words/i, /inequalities and number lines/i],
     'M6.NS3': [/axes, origin and ordered pairs/i, /four quadrants/i, /distance along/i, /reflections in the axes/i, /shapes, perimeter and area/i],
     'M6.G1': [/area of rectangles and square units/i, /parallelograms: base × perpendicular height/i, /triangles: half/i, /trapezoids/i, /composite shapes and polygons/i],
-    'M6.EE1': [/repeated multiplication: base and exponent/i, /square numbers and square roots/i, /cube numbers and powers of ten/i, /order of operations/i, /growth, area and volume/i] };
+    'M6.EE1': [/repeated multiplication: base and exponent/i, /square numbers and square roots/i, /cube numbers and powers of ten/i, /order of operations/i, /growth, area and volume/i],
+    'M6.SP1': [/the mean: add everything/i, /the median: put the values in order/i, /the mode and the range/i, /outliers and choosing the best average/i, /working backwards and frequency tables/i],
+    'M6.PR1': [/probability scale from 0/i, /equally likely outcomes/i, /does not happen: 1 − P/i, /experimental probability/i, /expected results and fair games/i] };
   for (const [id, days] of Object.entries(topics)) {
     const les = J(`../content/lessons/${id}.json`);
     for (const l of ['en', 'fr', 'ht', 'es']) {
@@ -1783,7 +1785,12 @@ test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 
   const g1 = J('../content/lessons/M6.G1.json'), ee1 = J('../content/lessons/M6.EE1.json');
   assert.equal(key(g1, /^A rectangle is 9 ft by 4 ft/), '36'); assert.equal(key(g1, /^A triangle has base 10 in and height 6 in/), '30'); assert.equal(key(g1, /^A parallelogram has base 8 cm, height 5 cm and slanted side 6 cm/), '40');
   assert.equal(key(ee1, /^What is 2⁵/), '32'); assert.equal(key(ee1, /^What is 10³/), '1000'); assert.equal(key(ee1, /^Calculate 3² \+ 4²/), '25');
-  for (const les of [ee2, ee3, ee4, ns3, g1, ee1]) {
+  // M6.SP1 / M6.PR1 (Dec 12 2026): the root finder's R.STAT and R.PROB mistakes are practised
+  const sp1 = J('../content/lessons/M6.SP1.json'), pr1 = J('../content/lessons/M6.PR1.json');
+  assert.equal(key(sp1, /^Find the mean of 6, 8 and 10/), '8'); assert.equal(key(sp1, /^Find the median of 9, 2, 7, 4, 5/), '5'); assert.equal(key(sp1, /^Find the mean of 3, 5 and 10/), '6');
+  assert.equal(canonNum(key(pr1, /^A bag has 3 red and 7 blue counters/)), canonNum('3/10')); assert.equal(canonNum(key(pr1, /^A fair six-sided die is rolled\. What is the probability of an even number/)), canonNum('1/2'));
+  assert.equal(pr1.practice.find((p) => /^What is the probability of an event that is impossible/.test(p.q.en)).o.en[0], '0');
+  for (const les of [ee2, ee3, ee4, ns3, g1, ee1, sp1, pr1]) {
     const rev = les.practice.filter((p) => /^Review \((M\d\.[A-Z]+\d) — /.test(p.q.en));
     assert.ok(rev.length >= 2 && rev.length <= 3, `${les.skill}: 2–3 interleaved review items`);
     for (const p of rev) { const from = p.q.en.match(/^Review \(([^ ]+) /)[1]; assert.ok(index.skills[from] && from !== les.skill, `${les.skill}: review item names an earlier written lesson (${from})`); assert.match(p.q.fr, /^Révision \(/); assert.match(p.q.ht, /^Revizyon \(/); assert.match(p.q.es, /^Repaso \(/); }
@@ -1862,7 +1869,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
