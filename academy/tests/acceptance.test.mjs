@@ -1875,9 +1875,9 @@ test('31. language basics (owner, Dec 11 2026: "teach students the basics for la
   // foundations units: written in order from 1, 5 checks, explanation in 4 languages, a verb table
   const F0 = W.languages.french.F0; assert.ok(F0.length >= 4 && F0.length <= F0_TOTAL);
   F0.forEach((u, i) => { assert.equal(u.week, i + 1); assert.equal(u.check.length, 5); for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(u.teach[l]); assert.ok(u.table.length >= 3); assert.equal(u.days.length, 5); });
-  // units are written in the owner's order (Dec 11 2026); at least units 1–6 exist now
-  assert.ok(F0.length >= 6, `F0 units written: ${F0.length}`);
-  const TOPIC = { 5: /parlons.*parlez|-ons/, 6: /ne … pas/ };
+  // units are written in the owner's order (Dec 11 2026); at least units 1–8 exist now
+  assert.ok(F0.length >= 8, `F0 units written: ${F0.length}`);
+  const TOPIC = { 5: /parlons.*parlez|-ons/, 6: /ne … pas/, 7: /petite.*belle.*vieille.*blanche/, 8: /vais.*allons.*vont.*au.*à la.*à l'.*aux.*infinitif/ };
   for (const [n, re] of Object.entries(TOPIC)) if (F0[n - 1]) assert.ok(re.test(JSON.stringify(F0[n - 1].table)), `unit ${n} table teaches its topic`);
   // verbs unlock with the unit that teaches them: a written unit N names every verb that unlocks at F0.N
   for (const v of V.french.verbs.filter((x) => x.unlock.startsWith('F0.'))) {
