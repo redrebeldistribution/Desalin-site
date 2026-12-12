@@ -1869,7 +1869,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
@@ -1885,6 +1885,8 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
     if (les.subject === 'math') assert.ok(A.practice.filter((p) => p.type === 'num').length >= A.practice.length * 0.7, `${id}: math advanced practice is mostly typed (recall)`);
     const ids = new Set(les.practice.map((p) => p.q.en)); assert.ok(A.practice.every((p) => !ids.has(p.q.en)), `${id}: advanced items are new, not copies of the practice`);
     assert.deepEqual(checkLesson(les, skillmap, K), [], `${id} passes the lesson build`);
+    // the built-in sheet has columns A–C and rows 1–10 only (js/tools.js): a project must not ask for cells outside it
+    for (const l of ['en', 'fr', 'ht', 'es']) assert.doesNotMatch(A.project[l], /(?:\bin |\bto |\ben |\bnan |\brive |\bhasta |\bà |=|\()\s?(?:[D-Z]\d{1,2}|[A-C](?:1[1-9]|[2-9]\d))\b/, `${id}: the ${l} project only uses sheet cells A1–C10`);
   }
   const thin = J('../content/lessons/M8.A2.json'); thin.advanced = { ...thin.advanced, practice: thin.advanced.practice.slice(0, 5) };
   assert.ok(checkLesson(thin, skillmap, K).some((e) => /at least 8/.test(e)), 'fewer than 8 advanced items is refused');
