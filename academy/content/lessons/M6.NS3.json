@@ -1,0 +1,1254 @@
+{
+ "skill": "M6.NS3",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Coordinates in all four quadrants: plot, read, measure and reflect points",
+  "fr": "Coordonnées dans les quatre quadrants : placer, lire, mesurer des points et trouver leurs symétriques",
+  "ht": "Kowòdone nan kat kadran yo: plase, li, mezire epi fè refleksyon pwen",
+  "es": "Coordenadas en los cuatro cuadrantes: ubicar, leer, medir y reflejar puntos"
+ },
+ "goals": {
+  "en": [
+   "Name the parts of the coordinate plane and locate any point (x, y) from the origin: x first (left or right), then y (down or up)",
+   "Say which quadrant a point is in from the signs of its coordinates, and recognise points that lie on an axis",
+   "Find the distance between two points on the same horizontal or vertical line, including across zero",
+   "Reflect points in the x-axis and the y-axis, and find side lengths, perimeters, areas and missing vertices of shapes on the grid"
+  ],
+  "fr": [
+   "Nommer les parties du repère et placer n'importe quel point (x, y) à partir de l'origine : x d'abord (à gauche ou à droite), puis y (en bas ou en haut)",
+   "Dire dans quel quadrant se trouve un point d'après les signes de ses coordonnées, et reconnaître les points situés sur un axe",
+   "Trouver la distance entre deux points sur une même ligne horizontale ou verticale, y compris de part et d'autre de zéro",
+   "Déterminer le symétrique d'un point par rapport à l'axe des abscisses et à l'axe des ordonnées, et trouver les longueurs, périmètres, aires et sommets manquants de figures du quadrillage"
+  ],
+  "ht": [
+   "Bay non pati plan kowòdone a epi jwenn nenpòt pwen (x, y) apati orijin lan: x anvan (agoch oswa adwat), apre sa y (anba oswa anwo)",
+   "Di nan ki kadran yon pwen ye dapre siy kowòdone li yo, epi rekonèt pwen ki sou yon aks",
+   "Jwenn distans ant de pwen ki sou menm liy orizontal oswa vètikal, menm lè yo chak bò zewo",
+   "Fè refleksyon pwen nan aks x ak aks y, epi jwenn longè kote, perimèt, sifas ak somè ki manke nan fòm sou griy lan"
+  ],
+  "es": [
+   "Nombrar las partes del plano cartesiano y ubicar cualquier punto (x, y) desde el origen: primero x (izquierda o derecha), luego y (abajo o arriba)",
+   "Decir en qué cuadrante está un punto según los signos de sus coordenadas, y reconocer los puntos que están sobre un eje",
+   "Hallar la distancia entre dos puntos de una misma recta horizontal o vertical, también a ambos lados del cero",
+   "Reflejar puntos en el eje x y en el eje y, y hallar longitudes de lados, perímetros, áreas y vértices que faltan de figuras en la cuadrícula"
+  ]
+ },
+ "explain": {
+  "en": [
+   "The coordinate plane is made of two number lines that cross at right angles: the horizontal x-axis and the vertical y-axis. They cross at the origin, the point (0, 0). Every point has an ordered pair of coordinates (x, y): the FIRST number says how far to go left or right from the origin (positive = right, negative = left), the SECOND says how far to go up or down (positive = up, negative = down). So (5, −3) means 5 right, then 3 down. The order matters: (5, −3) and (−3, 5) are different points — swapping x and y is the most common mistake. A way to remember: you walk along the corridor (x) before you take the stairs (y).",
+   "The two axes split the plane into four quadrants, numbered I, II, III, IV anticlockwise starting at the top right. Quadrant I: (+, +), for example (3, 2). Quadrant II, top left: (−, +), for example (−3, 2). Quadrant III, bottom left: (−, −), for example (−3, −2). Quadrant IV, bottom right: (+, −), for example (3, −2). The signs tell you the quadrant without any picture. A point with a 0 coordinate lies ON an axis and is in no quadrant: (0, 4) is on the y-axis, (−2, 0) is on the x-axis.",
+   "When two points have the same y-coordinate, they lie on one horizontal line, and the distance between them is the difference of their x-coordinates: from (−4, 1) to (2, 1) is 2 − (−4) = 6 units. Count it to check: 4 units from −4 to 0, then 2 more to 2, so 4 + 2 = 6. Ignoring the negative sign gives 2, which is wrong. When two points have the same x-coordinate, subtract the y-coordinates instead: (3, −2) to (3, 6) is 6 − (−2) = 8. A distance is never negative: if both points are on the same side of 0, subtract the sizes, for example (−7, −3) to (−1, −3) is 7 − 1 = 6; if they are on opposite sides, add the sizes.",
+   "A reflection in the x-axis flips a point over the horizontal axis: (x, y) becomes (x, −y), so (4, −3) goes to (4, 3). A reflection in the y-axis flips it over the vertical axis: (x, y) becomes (−x, y), so (−2, 5) goes to (2, 5). The point and its image are the same distance from the mirror line. Shapes on the grid are described by their vertices (corners). For a rectangle with vertices (−2, 3), (5, 3), (5, −1) and (−2, −1), the width is 5 − (−2) = 7 units and the height is 3 − (−1) = 4 units, so the perimeter is 2 × (7 + 4) = 22 units and the area is 7 × 4 = 28 square units. A missing vertex of a rectangle or square takes its x from one neighbour and its y from the other."
+  ],
+  "fr": [
+   "Le repère est formé de deux droites graduées qui se coupent à angle droit : l'axe horizontal des abscisses (axe des x) et l'axe vertical des ordonnées (axe des y). Elles se coupent à l'origine, le point (0, 0). Chaque point a un couple de coordonnées (x, y) : le PREMIER nombre dit de combien aller à gauche ou à droite depuis l'origine (positif = à droite, négatif = à gauche), le DEUXIÈME de combien monter ou descendre (positif = en haut, négatif = en bas). Donc (5, −3) veut dire 5 à droite, puis 3 vers le bas. L'ordre compte : (5, −3) et (−3, 5) sont deux points différents — inverser x et y est l'erreur la plus fréquente. Pour t'en souvenir : on marche dans le couloir (x) avant de prendre l'escalier (y).",
+   "Les deux axes partagent le plan en quatre quadrants, numérotés I, II, III, IV dans le sens inverse des aiguilles d'une montre en partant d'en haut à droite. Quadrant I : (+, +), par exemple (3, 2). Quadrant II, en haut à gauche : (−, +), par exemple (−3, 2). Quadrant III, en bas à gauche : (−, −), par exemple (−3, −2). Quadrant IV, en bas à droite : (+, −), par exemple (3, −2). Les signes donnent le quadrant sans aucune figure. Un point dont une coordonnée vaut 0 est SUR un axe et n'est dans aucun quadrant : (0, 4) est sur l'axe des ordonnées, (−2, 0) sur l'axe des abscisses.",
+   "Quand deux points ont la même ordonnée, ils sont sur une même ligne horizontale, et la distance entre eux est la différence de leurs abscisses : de (−4, 1) à (2, 1), il y a 2 − (−4) = 6 unités. Compte pour vérifier : 4 unités de −4 à 0, puis encore 2 jusqu'à 2, donc 4 + 2 = 6. Oublier le signe moins donne 2, ce qui est faux. Quand deux points ont la même abscisse, soustrais plutôt les ordonnées : de (3, −2) à (3, 6), il y a 6 − (−2) = 8. Une distance n'est jamais négative : si les deux points sont du même côté de 0, soustrais les tailles, par exemple de (−7, −3) à (−1, −3) il y a 7 − 1 = 6 ; s'ils sont de part et d'autre, additionne les tailles.",
+   "La symétrie par rapport à l'axe des abscisses retourne un point par-dessus l'axe horizontal : (x, y) devient (x, −y), donc (4, −3) va en (4, 3). La symétrie par rapport à l'axe des ordonnées le retourne par-dessus l'axe vertical : (x, y) devient (−x, y), donc (−2, 5) va en (2, 5). Le point et son image sont à la même distance de l'axe de symétrie. Les figures du quadrillage sont décrites par leurs sommets. Pour un rectangle de sommets (−2, 3), (5, 3), (5, −1) et (−2, −1), la largeur est 5 − (−2) = 7 unités et la hauteur 3 − (−1) = 4 unités, donc le périmètre vaut 2 × (7 + 4) = 22 unités et l'aire 7 × 4 = 28 unités carrées. Le sommet manquant d'un rectangle ou d'un carré prend son x d'un voisin et son y de l'autre."
+  ],
+  "ht": [
+   "Plan kowòdone a fèt ak de liy nimewo ki kwaze fè yon ang dwat: aks orizontal x la ak aks vètikal y la. Yo kwaze nan orijin lan, pwen (0, 0). Chak pwen gen yon pè kowòdone ki gen lòd (x, y): PREMYE nonb lan di konbyen pou ale agoch oswa adwat apati orijin lan (pozitif = adwat, negatif = agoch), DEZYÈM nan di konbyen pou monte oswa desann (pozitif = anwo, negatif = anba). Kidonk (5, −3) vle di 5 adwat, apre sa 3 anba. Lòd la konte: (5, −3) ak (−3, 5) se de pwen diferan — chanje plas x ak y se erè ki rive pi souvan. Pou w sonje: ou mache nan koridò a (x) anvan ou pran eskalye a (y).",
+   "De aks yo separe plan an an kat kadran, nimewote I, II, III, IV nan sans opoze ak zegwi revèy la, kòmanse anwo adwat. Kadran I: (+, +), pa egzanp (3, 2). Kadran II, anwo agoch: (−, +), pa egzanp (−3, 2). Kadran III, anba agoch: (−, −), pa egzanp (−3, −2). Kadran IV, anba adwat: (+, −), pa egzanp (3, −2). Siy yo di w ki kadran san ou pa bezwen okenn figi. Yon pwen ki gen yon kowòdone ki 0 SOU yon aks epi li pa nan okenn kadran: (0, 4) sou aks y la, (−2, 0) sou aks x la.",
+   "Lè de pwen gen menm kowòdone y, yo sou yon menm liy orizontal, epi distans ant yo se diferans kowòdone x yo: soti (−4, 1) rive (2, 1) se 2 − (−4) = 6 inite. Konte pou verifye: 4 inite soti −4 rive 0, apre sa 2 ankò rive 2, kidonk 4 + 2 = 6. Bliye siy mwens lan bay 2, sa pa bon. Lè de pwen gen menm kowòdone x, retire kowòdone y yo pito: (3, −2) rive (3, 6) se 6 − (−2) = 8. Yon distans pa janm negatif: si de pwen yo menm bò zewo, retire gwosè yo, pa egzanp (−7, −3) rive (−1, −3) se 7 − 1 = 6; si yo chak bò zewo, adisyone gwosè yo.",
+   "Yon refleksyon nan aks x la vire yon pwen pa anwo aks orizontal la: (x, y) vin (x, −y), kidonk (4, −3) ale nan (4, 3). Yon refleksyon nan aks y la vire l pa anwo aks vètikal la: (x, y) vin (−x, y), kidonk (−2, 5) ale nan (2, 5). Pwen an ak imaj li gen menm distans ak liy glas la. Yo dekri fòm sou griy lan ak somè yo (kwen yo). Pou yon rektang ki gen somè (−2, 3), (5, 3), (5, −1) ak (−2, −1), lajè a se 5 − (−2) = 7 inite epi wotè a se 3 − (−1) = 4 inite, kidonk perimèt la se 2 × (7 + 4) = 22 inite epi sifas la se 7 × 4 = 28 inite kare. Somè ki manke nan yon rektang oswa yon kare pran x li nan yon vwazen ak y li nan lòt la."
+  ],
+  "es": [
+   "El plano cartesiano está formado por dos rectas numéricas que se cruzan en ángulo recto: el eje horizontal x y el eje vertical y. Se cruzan en el origen, el punto (0, 0). Cada punto tiene un par ordenado de coordenadas (x, y): el PRIMER número dice cuánto ir a la izquierda o a la derecha desde el origen (positivo = derecha, negativo = izquierda), y el SEGUNDO cuánto subir o bajar (positivo = arriba, negativo = abajo). Así, (5, −3) significa 5 a la derecha y luego 3 hacia abajo. El orden importa: (5, −3) y (−3, 5) son puntos distintos; cambiar x por y es el error más frecuente. Para recordarlo: primero caminas por el pasillo (x) y después subes la escalera (y).",
+   "Los dos ejes dividen el plano en cuatro cuadrantes, numerados I, II, III, IV en sentido contrario a las agujas del reloj, empezando arriba a la derecha. Cuadrante I: (+, +), por ejemplo (3, 2). Cuadrante II, arriba a la izquierda: (−, +), por ejemplo (−3, 2). Cuadrante III, abajo a la izquierda: (−, −), por ejemplo (−3, −2). Cuadrante IV, abajo a la derecha: (+, −), por ejemplo (3, −2). Los signos te dicen el cuadrante sin ninguna figura. Un punto con una coordenada 0 está SOBRE un eje y no está en ningún cuadrante: (0, 4) está en el eje y, (−2, 0) en el eje x.",
+   "Cuando dos puntos tienen la misma coordenada y, están en una misma recta horizontal, y la distancia entre ellos es la diferencia de sus coordenadas x: de (−4, 1) a (2, 1) hay 2 − (−4) = 6 unidades. Cuenta para comprobarlo: 4 unidades de −4 a 0 y 2 más hasta 2, así que 4 + 2 = 6. Olvidar el signo menos da 2, que está mal. Cuando dos puntos tienen la misma coordenada x, resta las coordenadas y: de (3, −2) a (3, 6) hay 6 − (−2) = 8. Una distancia nunca es negativa: si los dos puntos están del mismo lado del 0, resta los tamaños, por ejemplo de (−7, −3) a (−1, −3) hay 7 − 1 = 6; si están a lados opuestos, suma los tamaños.",
+   "Una reflexión en el eje x voltea un punto por encima del eje horizontal: (x, y) se convierte en (x, −y), así que (4, −3) va a (4, 3). Una reflexión en el eje y lo voltea por encima del eje vertical: (x, y) se convierte en (−x, y), así que (−2, 5) va a (2, 5). El punto y su imagen están a la misma distancia del eje de reflexión. Las figuras de la cuadrícula se describen por sus vértices (esquinas). Para un rectángulo con vértices (−2, 3), (5, 3), (5, −1) y (−2, −1), el ancho es 5 − (−2) = 7 unidades y la altura 3 − (−1) = 4 unidades, así que el perímetro es 2 × (7 + 4) = 22 unidades y el área 7 × 4 = 28 unidades cuadradas. El vértice que falta de un rectángulo o un cuadrado toma su x de un vecino y su y del otro."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "In which quadrant is each point: A(−3, 5), B(4, −1), C(−2, −6), D(0, 3)?",
+    "fr": "Dans quel quadrant est chaque point : A(−3, 5), B(4, −1), C(−2, −6), D(0, 3) ?",
+    "ht": "Nan ki kadran chak pwen ye: A(−3, 5), B(4, −1), C(−2, −6), D(0, 3)?",
+    "es": "¿En qué cuadrante está cada punto: A(−3, 5), B(4, −1), C(−2, −6), D(0, 3)?"
+   },
+   "steps": {
+    "en": [
+     "Look at the signs (x, y) only.",
+     "A(−3, 5): (−, +) → left and up → Quadrant II. B(4, −1): (+, −) → right and down → Quadrant IV.",
+     "C(−2, −6): (−, −) → left and down → Quadrant III.",
+     "D(0, 3): x = 0, so D is on the y-axis, 3 units above the origin — in no quadrant."
+    ],
+    "fr": [
+     "Regarde seulement les signes (x, y).",
+     "A(−3, 5) : (−, +) → à gauche et en haut → quadrant II. B(4, −1) : (+, −) → à droite et en bas → quadrant IV.",
+     "C(−2, −6) : (−, −) → à gauche et en bas → quadrant III.",
+     "D(0, 3) : x = 0, donc D est sur l'axe des ordonnées, 3 unités au-dessus de l'origine — dans aucun quadrant."
+    ],
+    "ht": [
+     "Gade siy yo sèlman (x, y).",
+     "A(−3, 5): (−, +) → agoch epi anwo → Kadran II. B(4, −1): (+, −) → adwat epi anba → Kadran IV.",
+     "C(−2, −6): (−, −) → agoch epi anba → Kadran III.",
+     "D(0, 3): x = 0, kidonk D sou aks y la, 3 inite anwo orijin lan — li pa nan okenn kadran."
+    ],
+    "es": [
+     "Mira solo los signos (x, y).",
+     "A(−3, 5): (−, +) → izquierda y arriba → cuadrante II. B(4, −1): (+, −) → derecha y abajo → cuadrante IV.",
+     "C(−2, −6): (−, −) → izquierda y abajo → cuadrante III.",
+     "D(0, 3): x = 0, así que D está en el eje y, 3 unidades por encima del origen: en ningún cuadrante."
+    ]
+   },
+   "answer": {
+    "en": "Answer: A in II, B in IV, C in III, D on the y-axis",
+    "fr": "Réponse : A dans II, B dans IV, C dans III, D sur l'axe des ordonnées",
+    "ht": "Repons: A nan II, B nan IV, C nan III, D sou aks y la",
+    "es": "Respuesta: A en II, B en IV, C en III, D en el eje y"
+   }
+  },
+  {
+   "q": {
+    "en": "A rectangle has vertices (−3, 2), (4, 2), (4, −3) and (−3, −3). Find its perimeter and its area.",
+    "fr": "Un rectangle a pour sommets (−3, 2), (4, 2), (4, −3) et (−3, −3). Trouve son périmètre et son aire.",
+    "ht": "Yon rektang gen somè (−3, 2), (4, 2), (4, −3) ak (−3, −3). Jwenn perimèt li ak sifas li.",
+    "es": "Un rectángulo tiene vértices (−3, 2), (4, 2), (4, −3) y (−3, −3). Halla su perímetro y su área."
+   },
+   "steps": {
+    "en": [
+     "Width: (−3, 2) and (4, 2) have the same y, so subtract the x's: 4 − (−3) = 7 units.",
+     "Height: (4, 2) and (4, −3) have the same x, so subtract the y's: 2 − (−3) = 5 units.",
+     "Perimeter = 2 × (7 + 5) = 24 units.",
+     "Area = 7 × 5 = 35 square units."
+    ],
+    "fr": [
+     "Largeur : (−3, 2) et (4, 2) ont la même ordonnée, donc soustrais les abscisses : 4 − (−3) = 7 unités.",
+     "Hauteur : (4, 2) et (4, −3) ont la même abscisse, donc soustrais les ordonnées : 2 − (−3) = 5 unités.",
+     "Périmètre = 2 × (7 + 5) = 24 unités.",
+     "Aire = 7 × 5 = 35 unités carrées."
+    ],
+    "ht": [
+     "Lajè: (−3, 2) ak (4, 2) gen menm y, kidonk retire x yo: 4 − (−3) = 7 inite.",
+     "Wotè: (4, 2) ak (4, −3) gen menm x, kidonk retire y yo: 2 − (−3) = 5 inite.",
+     "Perimèt = 2 × (7 + 5) = 24 inite.",
+     "Sifas = 7 × 5 = 35 inite kare."
+    ],
+    "es": [
+     "Ancho: (−3, 2) y (4, 2) tienen la misma y, así que resta las x: 4 − (−3) = 7 unidades.",
+     "Altura: (4, 2) y (4, −3) tienen la misma x, así que resta las y: 2 − (−3) = 5 unidades.",
+     "Perímetro = 2 × (7 + 5) = 24 unidades.",
+     "Área = 7 × 5 = 35 unidades cuadradas."
+    ]
+   },
+   "answer": {
+    "en": "Answer: perimeter 24 units, area 35 square units",
+    "fr": "Réponse : périmètre 24 unités, aire 35 unités carrées",
+    "ht": "Repons: perimèt 24 inite, sifas 35 inite kare",
+    "es": "Respuesta: perímetro 24 unidades, área 35 unidades cuadradas"
+   }
+  },
+  {
+   "q": {
+    "en": "Reflect P(−5, 2) in the x-axis to get Q, then reflect Q in the y-axis to get R. How far apart are P and Q?",
+    "fr": "Détermine le symétrique Q de P(−5, 2) par rapport à l'axe des abscisses, puis le symétrique R de Q par rapport à l'axe des ordonnées. Quelle distance sépare P et Q ?",
+    "ht": "Fè refleksyon P(−5, 2) nan aks x la pou jwenn Q, apre sa fè refleksyon Q nan aks y la pou jwenn R. Ki distans ki genyen ant P ak Q?",
+    "es": "Refleja P(−5, 2) en el eje x para obtener Q, y luego refleja Q en el eje y para obtener R. ¿A qué distancia están P y Q?"
+   },
+   "steps": {
+    "en": [
+     "In the x-axis, keep x and change the sign of y: Q = (−5, −2).",
+     "In the y-axis, change the sign of x and keep y: R = (5, −2).",
+     "P(−5, 2) and Q(−5, −2) have the same x, so the distance is 2 − (−2) = 4 units.",
+     "Each is 2 units from the mirror line (the x-axis), and 2 + 2 = 4. ✓"
+    ],
+    "fr": [
+     "Par rapport à l'axe des abscisses, on garde x et on change le signe de y : Q = (−5, −2).",
+     "Par rapport à l'axe des ordonnées, on change le signe de x et on garde y : R = (5, −2).",
+     "P(−5, 2) et Q(−5, −2) ont la même abscisse, donc la distance est 2 − (−2) = 4 unités.",
+     "Chacun est à 2 unités de l'axe de symétrie (l'axe des abscisses), et 2 + 2 = 4. ✓"
+    ],
+    "ht": [
+     "Nan aks x la, kenbe x epi chanje siy y: Q = (−5, −2).",
+     "Nan aks y la, chanje siy x epi kenbe y: R = (5, −2).",
+     "P(−5, 2) ak Q(−5, −2) gen menm x, kidonk distans lan se 2 − (−2) = 4 inite.",
+     "Chak 2 inite lwen liy glas la (aks x la), epi 2 + 2 = 4. ✓"
+    ],
+    "es": [
+     "En el eje x, conserva x y cambia el signo de y: Q = (−5, −2).",
+     "En el eje y, cambia el signo de x y conserva y: R = (5, −2).",
+     "P(−5, 2) y Q(−5, −2) tienen la misma x, así que la distancia es 2 − (−2) = 4 unidades.",
+     "Cada uno está a 2 unidades del eje de reflexión (el eje x), y 2 + 2 = 4. ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: Q(−5, −2), R(5, −2); P and Q are 4 units apart",
+    "fr": "Réponse : Q(−5, −2), R(5, −2) ; P et Q sont à 4 unités l'un de l'autre",
+    "ht": "Repons: Q(−5, −2), R(5, −2); P ak Q gen 4 inite ant yo",
+    "es": "Respuesta: Q(−5, −2), R(5, −2); P y Q están a 4 unidades"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Axes, origin and ordered pairs",
+    "fr": "Axes, origine et couples de coordonnées",
+    "ht": "Aks, orijin ak pè kowòdone",
+    "es": "Ejes, origen y pares ordenados"
+   },
+   "world": {
+    "en": "The coordinate plane is called 'Cartesian' after the French thinker René Descartes (1596–1650), who joined algebra and geometry with it. You use the same idea whenever you read a spreadsheet cell like B3 (column, then row) or a seat number in a stadium: one direction first, then the other.",
+    "fr": "Le repère s'appelle « cartésien » en l'honneur du penseur français René Descartes (1596–1650), qui a relié grâce à lui l'algèbre et la géométrie. Tu utilises la même idée chaque fois que tu lis une cellule de tableur comme B3 (colonne, puis ligne) ou un numéro de place dans un stade : une direction d'abord, puis l'autre.",
+    "ht": "Yo rele plan kowòdone a « kartezyen » pou onore pansè fransè René Descartes (1596–1650), ki te sèvi avè l pou mete aljèb ak jeyometri ansanm. Ou sèvi ak menm ide a chak fwa ou li yon selil fèy kalkil tankou B3 (kolòn, apre sa ranje) oswa yon nimewo plas nan yon estad: yon direksyon anvan, apre sa lòt la.",
+    "es": "El plano se llama «cartesiano» por el pensador francés René Descartes (1596–1650), que con él unió el álgebra y la geometría. Usas la misma idea cada vez que lees una celda de hoja de cálculo como B3 (columna y luego fila) o un número de asiento en un estadio: primero una dirección y luego la otra."
+   }
+  },
+  {
+   "focus": {
+    "en": "The four quadrants and the signs of coordinates",
+    "fr": "Les quatre quadrants et les signes des coordonnées",
+    "ht": "Kat kadran yo ak siy kowòdone yo",
+    "es": "Los cuatro cuadrantes y los signos de las coordenadas"
+   },
+   "world": {
+    "en": "A world map works like a coordinate plane if x is longitude (east +, west −) and y is latitude (north +, south −). Port-au-Prince (about 72.3° W, 18.5° N) is in quadrant II, Tokyo (about 139.7° E, 35.7° N) in quadrant I, Rio de Janeiro (about 43.2° W, 22.9° S) in quadrant III and Sydney (about 151.2° E, 33.9° S) in quadrant IV.",
+    "fr": "Une carte du monde fonctionne comme un repère si x est la longitude (est +, ouest −) et y la latitude (nord +, sud −). Port-au-Prince (environ 72,3° O, 18,5° N) est dans le quadrant II, Tokyo (environ 139,7° E, 35,7° N) dans le quadrant I, Rio de Janeiro (environ 43,2° O, 22,9° S) dans le quadrant III et Sydney (environ 151,2° E, 33,9° S) dans le quadrant IV.",
+    "ht": "Yon kat mondyal mache tankou yon plan kowòdone si x se lonjitid (lès +, lwès −) epi y se latitid (nò +, sid −). Pòtoprens (anviwon 72.3° Lwès, 18.5° Nò) nan kadran II, Tokyo (anviwon 139.7° Lès, 35.7° Nò) nan kadran I, Rio de Janeiro (anviwon 43.2° Lwès, 22.9° Sid) nan kadran III epi Sydney (anviwon 151.2° Lès, 33.9° Sid) nan kadran IV.",
+    "es": "Un mapa del mundo funciona como un plano cartesiano si x es la longitud (este +, oeste −) e y la latitud (norte +, sur −). Puerto Príncipe (unos 72.3° O, 18.5° N) está en el cuadrante II, Tokio (unos 139.7° E, 35.7° N) en el cuadrante I, Río de Janeiro (unos 43.2° O, 22.9° S) en el cuadrante III y Sídney (unos 151.2° E, 33.9° S) en el cuadrante IV."
+   }
+  },
+  {
+   "focus": {
+    "en": "Distance along a horizontal or vertical line",
+    "fr": "Distance sur une ligne horizontale ou verticale",
+    "ht": "Distans sou yon liy orizontal oswa vètikal",
+    "es": "Distancia en una recta horizontal o vertical"
+   },
+   "world": {
+    "en": "In a tall building, floors below the street are often numbered −1, −2, −3. A lift going from floor −3 to floor 5 rises 5 − (−3) = 8 floors. City planners in grid-shaped towns measure walking distances the same way, block by block along the streets.",
+    "fr": "Dans un grand immeuble, les étages sous la rue sont souvent numérotés −1, −2, −3. Un ascenseur qui va de l'étage −3 à l'étage 5 monte de 5 − (−3) = 8 étages. Dans les villes en damier, les urbanistes mesurent les distances à pied de la même façon, pâté de maisons par pâté de maisons le long des rues.",
+    "ht": "Nan yon gwo bilding, etaj ki anba lari a souvan nimewote −1, −2, −3. Yon asansè ki soti nan etaj −3 rive nan etaj 5 monte 5 − (−3) = 8 etaj. Nan vil ki fèt an griy, moun ki planifye vil yo mezire distans a pye menm jan an, blòk pa blòk sou lari yo.",
+    "es": "En un edificio alto, los pisos bajo la calle suelen numerarse −1, −2, −3. Un ascensor que va del piso −3 al piso 5 sube 5 − (−3) = 8 pisos. En las ciudades con calles en cuadrícula, los urbanistas miden las distancias a pie del mismo modo, cuadra por cuadra a lo largo de las calles."
+   }
+  },
+  {
+   "focus": {
+    "en": "Reflections in the axes",
+    "fr": "Symétries par rapport aux axes",
+    "ht": "Refleksyon nan aks yo",
+    "es": "Reflexiones en los ejes"
+   },
+   "world": {
+    "en": "Game designers and phone apps flip pictures by changing the sign of one coordinate: a sprite facing right becomes one facing left when every x is replaced by −x. Many flags, logos and buildings are symmetric about a line: the left half is a reflection of the right half.",
+    "fr": "Les créateurs de jeux et les applications de téléphone retournent les images en changeant le signe d'une coordonnée : un personnage tourné vers la droite se tourne vers la gauche quand chaque x est remplacé par −x. Beaucoup de drapeaux, de logos et de bâtiments sont symétriques par rapport à une droite : leur moitié gauche est le symétrique de leur moitié droite.",
+    "ht": "Moun ki kreye jwèt ak aplikasyon telefòn vire imaj lè yo chanje siy yon kowòdone: yon pèsonaj ki gade adwat vin gade agoch lè yo ranplase chak x pa −x. Anpil drapo, logo ak bilding simetrik parapò ak yon liy, se pou sa mwatye goch la se refleksyon mwatye dwat la.",
+    "es": "Los diseñadores de videojuegos y las aplicaciones del teléfono voltean imágenes cambiando el signo de una coordenada: un personaje que mira a la derecha pasa a mirar a la izquierda cuando cada x se cambia por −x. Muchas banderas, logotipos y edificios son simétricos respecto a una recta: su mitad izquierda es el reflejo de la derecha."
+   }
+  },
+  {
+   "focus": {
+    "en": "Shapes, perimeter and area on the grid",
+    "fr": "Figures, périmètre et aire sur le quadrillage",
+    "ht": "Fòm, perimèt ak sifas sou griy lan",
+    "es": "Figuras, perímetro y área en la cuadrícula"
+   },
+   "world": {
+    "en": "Surveyors and farmers describe fields by the coordinates of their corners, in metres from a fixed point. A school garden in Dakar with corners at (−6, 4), (6, 4), (6, −4) and (−6, −4) is 12 m by 8 m: 40 m of fence and 96 m² to plant. GPS maps on phones use the same idea with latitude and longitude.",
+    "fr": "Les géomètres et les agriculteurs décrivent les champs par les coordonnées de leurs coins, en mètres à partir d'un point fixe. Un jardin scolaire à Dakar dont les coins sont (−6, 4), (6, 4), (6, −4) et (−6, −4) mesure 12 m sur 8 m : 40 m de clôture et 96 m² à planter. Les cartes GPS des téléphones utilisent la même idée avec la latitude et la longitude.",
+    "ht": "Moun ki fè apantaj ak kiltivatè dekri jaden ak kowòdone kwen yo, an mèt apati yon pwen fiks. Yon jaden lekòl nan Dakar ki gen kwen nan (−6, 4), (6, 4), (6, −4) ak (−6, −4) mezire 12 m sou 8 m: 40 m kloti ak 96 m² pou plante. Kat GPS nan telefòn sèvi ak menm ide a ak latitid ak lonjitid.",
+    "es": "Los topógrafos y los agricultores describen los terrenos con las coordenadas de sus esquinas, en metros desde un punto fijo. Un huerto escolar en Dakar con esquinas en (−6, 4), (6, 4), (6, −4) y (−6, −4) mide 12 m por 8 m: 40 m de cerca y 96 m² para sembrar. Los mapas GPS de los teléfonos usan la misma idea con la latitud y la longitud."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A(−4, 3), B(2, 3) and C(2, −1) are three corners of a rectangle. Find the fourth corner D, the perimeter and the area. Then reflect the whole rectangle in the y-axis and give the four new corners. Type every step, and explain how you know the new rectangle has the same area.",
+   "fr": "A(−4, 3), B(2, 3) et C(2, −1) sont trois sommets d'un rectangle. Trouve le quatrième sommet D, le périmètre et l'aire. Puis détermine le symétrique du rectangle entier par rapport à l'axe des ordonnées et donne les quatre nouveaux sommets. Tape chaque étape et explique comment tu sais que le nouveau rectangle a la même aire.",
+   "ht": "A(−4, 3), B(2, 3) ak C(2, −1) se twa kwen yon rektang. Jwenn katriyèm kwen D a, perimèt la ak sifas la. Apre sa fè refleksyon tout rektang lan nan aks y la epi bay kat nouvo kwen yo. Tape chak etap, epi esplike kijan ou konnen nouvo rektang lan gen menm sifas.",
+   "es": "A(−4, 3), B(2, 3) y C(2, −1) son tres vértices de un rectángulo. Halla el cuarto vértice D, el perímetro y el área. Luego refleja todo el rectángulo en el eje y y da los cuatro vértices nuevos. Escribe cada paso y explica cómo sabes que el nuevo rectángulo tiene la misma área."
+  },
+  {
+   "en": "Treasure hunt: write directions for a friend that start at the origin, visit one point in each of the four quadrants (moving only left/right or up/down) and come back to the origin. Give the coordinates of each point you visit and the total distance walked, with each part of the walk calculated.",
+   "fr": "Chasse au trésor : écris des indications pour un ami qui partent de l'origine, passent par un point dans chacun des quatre quadrants (en se déplaçant seulement à gauche/à droite ou en haut/en bas) et reviennent à l'origine. Donne les coordonnées de chaque point visité et la distance totale parcourue, avec chaque partie du trajet calculée.",
+   "ht": "Chas trezò: ekri direksyon pou yon zanmi ki kòmanse nan orijin lan, pase nan yon pwen nan chak kat kadran yo (deplase sèlman agoch/adwat oswa anwo/anba) epi tounen nan orijin lan. Bay kowòdone chak pwen ou pase ak distans total ou mache, ak chak pati wout la kalkile.",
+   "es": "Búsqueda del tesoro: escribe indicaciones para un amigo que salgan del origen, pasen por un punto en cada uno de los cuatro cuadrantes (moviéndose solo a la izquierda/derecha o arriba/abajo) y vuelvan al origen. Da las coordenadas de cada punto y la distancia total recorrida, con cada tramo calculado."
+  },
+  {
+   "en": "Explain why the distance between (a, 5) and (b, 5) is found by subtracting the smaller x-coordinate from the larger one. Use one example where a and b have different signs and one where both are negative, and show that counting the units on the number line gives the same answer each time.",
+   "fr": "Explique pourquoi la distance entre (a, 5) et (b, 5) s'obtient en soustrayant la plus petite abscisse de la plus grande. Utilise un exemple où a et b sont de signes différents et un où les deux sont négatifs, et montre qu'en comptant les unités sur la droite graduée on trouve chaque fois la même réponse.",
+   "ht": "Esplike poukisa distans ant (a, 5) ak (b, 5) jwenn lè ou retire pi piti kowòdone x la nan pi gwo a. Sèvi ak yon egzanp kote a ak b gen siy diferan ak yon lòt kote toude negatif, epi montre lè ou konte inite yo sou liy nimewo a ou jwenn menm repons lan chak fwa.",
+   "es": "Explica por qué la distancia entre (a, 5) y (b, 5) se halla restando la coordenada x menor de la mayor. Usa un ejemplo en que a y b tengan signos distintos y otro en que ambos sean negativos, y muestra que contando las unidades en la recta numérica se obtiene la misma respuesta cada vez."
+  }
+ ],
+ "task": {
+  "en": "Explore the four quadrants with the built-in grapher (🛠). (1) Type y = x − 2 for x from −5 to 5 and tap the line at x = −3, x = 0, x = 1 and x = 4. Type the four points you read, and say for each one whether it is in quadrant I, II, III or IV or on an axis. Which quadrant does this line never enter? Explain why from the signs. (2) Do the same with y = −2x + 1 at x = −2, x = 0, x = 1 and x = 3, and name the quadrant it never enters. (3) In the built-in sheet, make a distance table: type the x-coordinates of two points with the same y in A1 and B1 and =B1-A1 in C1; try (−4, 1) and (2, 1), (−7, 3) and (−1, 3), and (5, 0) and (−3, 0), typing each result. Finish with two sentences: what a negative answer in C1 means, and how you turn it into a distance. No outside websites.",
+  "fr": "Explore les quatre quadrants avec le grapheur intégré (🛠). (1) Tape y = x − 2 pour x de −5 à 5 et touche la droite en x = −3, x = 0, x = 1 et x = 4. Tape les quatre points lus, et dis pour chacun s'il est dans le quadrant I, II, III ou IV ou sur un axe. Dans quel quadrant cette droite n'entre-t-elle jamais ? Explique pourquoi grâce aux signes. (2) Fais de même avec y = −2x + 1 en x = −2, x = 0, x = 1 et x = 3, et nomme le quadrant où elle n'entre jamais. (3) Dans le tableur intégré, fais un tableau de distances : tape les abscisses de deux points de même ordonnée dans A1 et B1 et =B1-A1 dans C1 ; essaie (−4, 1) et (2, 1), (−7, 3) et (−1, 3), et (5, 0) et (−3, 0), en tapant chaque résultat. Termine par deux phrases : ce que veut dire une réponse négative dans C1, et comment tu en fais une distance. Pas de sites extérieurs.",
+  "ht": "Eksplore kat kadran yo ak grafè ki nan Akademi an (🛠). (1) Tape y = x − 2 pou x soti −5 rive 5 epi touche liy lan nan x = −3, x = 0, x = 1 ak x = 4. Tape kat pwen ou li yo, epi di pou chak si li nan kadran I, II, III oswa IV oswa sou yon aks. Nan ki kadran liy sa a pa janm antre? Esplike poukisa ak siy yo. (2) Fè menm bagay la ak y = −2x + 1 nan x = −2, x = 0, x = 1 ak x = 3, epi bay non kadran li pa janm antre a. (3) Nan fèy kalkil la, fè yon tablo distans: tape kowòdone x de pwen ki gen menm y nan A1 ak B1 epi =B1-A1 nan C1; eseye (−4, 1) ak (2, 1), (−7, 3) ak (−1, 3), epi (5, 0) ak (−3, 0), epi tape chak rezilta. Fini ak de fraz: sa yon repons negatif nan C1 vle di, ak kijan ou fè l tounen yon distans. Pa gen sit deyò.",
+  "es": "Explora los cuatro cuadrantes con el graficador integrado (🛠). (1) Escribe y = x − 2 para x de −5 a 5 y toca la recta en x = −3, x = 0, x = 1 y x = 4. Escribe los cuatro puntos que leíste y di de cada uno si está en el cuadrante I, II, III o IV o sobre un eje. ¿En qué cuadrante no entra nunca esta recta? Explica por qué con los signos. (2) Haz lo mismo con y = −2x + 1 en x = −2, x = 0, x = 1 y x = 3, y nombra el cuadrante en el que nunca entra. (3) En la hoja de cálculo integrada, haz una tabla de distancias: escribe las coordenadas x de dos puntos con la misma y en A1 y B1, y =B1-A1 en C1; prueba (−4, 1) y (2, 1), (−7, 3) y (−1, 3), y (5, 0) y (−3, 0), escribiendo cada resultado. Termina con dos oraciones: qué significa una respuesta negativa en C1 y cómo la conviertes en una distancia. Sin sitios web externos."
+ },
+ "practice": [
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which point is in the top-left quadrant (2nd quadrant)?",
+    "fr": "Quel point est dans le quadrant en haut à gauche (2e quadrant) ?",
+    "ht": "Ki pwen ki nan kadran anwo agoch la (2yèm kadran)?",
+    "es": "¿Qué punto está en el cuadrante de arriba a la izquierda (2.º cuadrante)?"
+   },
+   "o": {
+    "en": [
+     "(−3, 2)",
+     "(3, −2)",
+     "(3, 2)",
+     "(−3, −2)"
+    ],
+    "fr": [
+     "(−3, 2)",
+     "(3, −2)",
+     "(3, 2)",
+     "(−3, −2)"
+    ],
+    "ht": [
+     "(−3, 2)",
+     "(3, −2)",
+     "(3, 2)",
+     "(−3, −2)"
+    ],
+    "es": [
+     "(−3, 2)",
+     "(3, −2)",
+     "(3, 2)",
+     "(−3, −2)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Top left means left (x negative) and up (y positive): (−3, 2). (3, −2) swaps the signs: it is bottom right.",
+    "fr": "En haut à gauche veut dire à gauche (x négatif) et en haut (y positif) : (−3, 2). (3, −2) inverse les signes : il est en bas à droite.",
+    "ht": "Anwo agoch vle di agoch (x negatif) epi anwo (y pozitif): (−3, 2). (3, −2) chanje siy yo: li anba adwat.",
+    "es": "Arriba a la izquierda significa izquierda (x negativa) y arriba (y positiva): (−3, 2). (3, −2) cambia los signos: está abajo a la derecha."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How far apart are the points (−4, 1) and (2, 1)?",
+    "fr": "Quelle distance sépare les points (−4, 1) et (2, 1) ?",
+    "ht": "Ki distans ki genyen ant pwen (−4, 1) ak (2, 1)?",
+    "es": "¿A qué distancia están los puntos (−4, 1) y (2, 1)?"
+   },
+   "a": "6",
+   "calc": "2-(-4)",
+   "why": {
+    "en": "Same y, so subtract the x's: 2 − (−4) = 6. Counting: 4 units to 0, then 2 more. Not 2: that ignores the negative sign.",
+    "fr": "Même ordonnée, donc soustrais les abscisses : 2 − (−4) = 6. En comptant : 4 unités jusqu'à 0, puis 2 de plus. Pas 2 : ce serait oublier le signe moins.",
+    "ht": "Menm y, kidonk retire x yo: 2 − (−4) = 6. Lè ou konte: 4 inite rive 0, apre sa 2 ankò. Se pa 2: sa bliye siy negatif la.",
+    "es": "Misma y, así que resta las x: 2 − (−4) = 6. Contando: 4 unidades hasta 0 y 2 más. No 2: eso olvida el signo negativo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "To plot the point (5, −3) from the origin, you go…",
+    "fr": "Pour placer le point (5, −3) à partir de l'origine, tu vas…",
+    "ht": "Pou plase pwen (5, −3) apati orijin lan, ou ale…",
+    "es": "Para ubicar el punto (5, −3) desde el origen, vas…"
+   },
+   "o": {
+    "en": [
+     "5 right, 3 down",
+     "3 right, 5 down",
+     "5 left, 3 up",
+     "3 down, 5 left"
+    ],
+    "fr": [
+     "5 à droite, 3 en bas",
+     "3 à droite, 5 en bas",
+     "5 à gauche, 3 en haut",
+     "3 en bas, 5 à gauche"
+    ],
+    "ht": [
+     "5 adwat, 3 anba",
+     "3 adwat, 5 anba",
+     "5 agoch, 3 anwo",
+     "3 anba, 5 agoch"
+    ],
+    "es": [
+     "5 a la derecha, 3 abajo",
+     "3 a la derecha, 5 abajo",
+     "5 a la izquierda, 3 arriba",
+     "3 abajo, 5 a la izquierda"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "x first: +5 is 5 to the right; then y: −3 is 3 down. '3 right, 5 down' swaps x and y.",
+    "fr": "x d'abord : +5, c'est 5 vers la droite ; puis y : −3, c'est 3 vers le bas. « 3 à droite, 5 en bas » inverse x et y.",
+    "ht": "x anvan: +5 se 5 adwat; apre sa y: −3 se 3 anba. « 3 adwat, 5 anba » chanje plas x ak y.",
+    "es": "Primero x: +5 es 5 a la derecha; luego y: −3 es 3 hacia abajo. «3 a la derecha, 5 abajo» cambia x por y."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In which quadrant is the point (−6, −1)?",
+    "fr": "Dans quel quadrant est le point (−6, −1) ?",
+    "ht": "Nan ki kadran pwen (−6, −1) ye?",
+    "es": "¿En qué cuadrante está el punto (−6, −1)?"
+   },
+   "o": {
+    "en": [
+     "Quadrant III",
+     "Quadrant I",
+     "Quadrant II",
+     "Quadrant IV"
+    ],
+    "fr": [
+     "Quadrant III",
+     "Quadrant I",
+     "Quadrant II",
+     "Quadrant IV"
+    ],
+    "ht": [
+     "Kadran III",
+     "Kadran I",
+     "Kadran II",
+     "Kadran IV"
+    ],
+    "es": [
+     "Cuadrante III",
+     "Cuadrante I",
+     "Cuadrante II",
+     "Cuadrante IV"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "(−, −): left and down, the bottom-left quadrant, which is quadrant III.",
+    "fr": "(−, −) : à gauche et en bas, le quadrant en bas à gauche, c'est le quadrant III.",
+    "ht": "(−, −): agoch epi anba, kadran anba agoch la, se kadran III.",
+    "es": "(−, −): izquierda y abajo, el cuadrante de abajo a la izquierda, que es el III."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In which quadrant is the point (7, −2)?",
+    "fr": "Dans quel quadrant est le point (7, −2) ?",
+    "ht": "Nan ki kadran pwen (7, −2) ye?",
+    "es": "¿En qué cuadrante está el punto (7, −2)?"
+   },
+   "o": {
+    "en": [
+     "Quadrant IV",
+     "Quadrant I",
+     "Quadrant II",
+     "Quadrant III"
+    ],
+    "fr": [
+     "Quadrant IV",
+     "Quadrant I",
+     "Quadrant II",
+     "Quadrant III"
+    ],
+    "ht": [
+     "Kadran IV",
+     "Kadran I",
+     "Kadran II",
+     "Kadran III"
+    ],
+    "es": [
+     "Cuadrante IV",
+     "Cuadrante I",
+     "Cuadrante II",
+     "Cuadrante III"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "(+, −): right and down, the bottom-right quadrant, quadrant IV.",
+    "fr": "(+, −) : à droite et en bas, le quadrant en bas à droite, le quadrant IV.",
+    "ht": "(+, −): adwat epi anba, kadran anba adwat la, kadran IV.",
+    "es": "(+, −): derecha y abajo, el cuadrante de abajo a la derecha, el IV."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Where is the point (0, −5)?",
+    "fr": "Où se trouve le point (0, −5) ?",
+    "ht": "Ki kote pwen (0, −5) ye?",
+    "es": "¿Dónde está el punto (0, −5)?"
+   },
+   "o": {
+    "en": [
+     "on the y-axis, below the origin",
+     "on the x-axis, left of the origin",
+     "in quadrant III",
+     "in quadrant IV"
+    ],
+    "fr": [
+     "sur l'axe des ordonnées, sous l'origine",
+     "sur l'axe des abscisses, à gauche de l'origine",
+     "dans le quadrant III",
+     "dans le quadrant IV"
+    ],
+    "ht": [
+     "sou aks y la, anba orijin lan",
+     "sou aks x la, agoch orijin lan",
+     "nan kadran III",
+     "nan kadran IV"
+    ],
+    "es": [
+     "en el eje y, debajo del origen",
+     "en el eje x, a la izquierda del origen",
+     "en el cuadrante III",
+     "en el cuadrante IV"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "x = 0 means no move left or right, so the point is on the y-axis; y = −5 means 5 down. A point on an axis is in no quadrant.",
+    "fr": "x = 0 veut dire qu'on ne bouge ni à gauche ni à droite, donc le point est sur l'axe des ordonnées ; y = −5 veut dire 5 vers le bas. Un point sur un axe n'est dans aucun quadrant.",
+    "ht": "x = 0 vle di ou pa deplase ni agoch ni adwat, kidonk pwen an sou aks y la; y = −5 vle di 5 anba. Yon pwen sou yon aks pa nan okenn kadran.",
+    "es": "x = 0 significa que no te mueves ni a la izquierda ni a la derecha, así que el punto está en el eje y; y = −5 significa 5 hacia abajo. Un punto sobre un eje no está en ningún cuadrante."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A point has a negative x-coordinate and a positive y-coordinate. Which quadrant is it in?",
+    "fr": "Un point a une abscisse négative et une ordonnée positive. Dans quel quadrant est-il ?",
+    "ht": "Yon pwen gen yon kowòdone x negatif ak yon kowòdone y pozitif. Nan ki kadran li ye?",
+    "es": "Un punto tiene la coordenada x negativa y la coordenada y positiva. ¿En qué cuadrante está?"
+   },
+   "o": {
+    "en": [
+     "Quadrant II",
+     "Quadrant I",
+     "Quadrant III",
+     "Quadrant IV"
+    ],
+    "fr": [
+     "Quadrant II",
+     "Quadrant I",
+     "Quadrant III",
+     "Quadrant IV"
+    ],
+    "ht": [
+     "Kadran II",
+     "Kadran I",
+     "Kadran III",
+     "Kadran IV"
+    ],
+    "es": [
+     "Cuadrante II",
+     "Cuadrante I",
+     "Cuadrante III",
+     "Cuadrante IV"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Negative x is left, positive y is up: top left, quadrant II.",
+    "fr": "x négatif, c'est à gauche ; y positif, c'est en haut : en haut à gauche, quadrant II.",
+    "ht": "x negatif se agoch, y pozitif se anwo: anwo agoch, kadran II.",
+    "es": "x negativa es izquierda, y positiva es arriba: arriba a la izquierda, cuadrante II."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How far apart are the points (3, −2) and (3, 6)?",
+    "fr": "Quelle distance sépare les points (3, −2) et (3, 6) ?",
+    "ht": "Ki distans ki genyen ant pwen (3, −2) ak (3, 6)?",
+    "es": "¿A qué distancia están los puntos (3, −2) y (3, 6)?"
+   },
+   "a": "8",
+   "calc": "6-(-2)",
+   "why": {
+    "en": "Same x, so subtract the y's: 6 − (−2) = 8 (2 units up to 0, then 6 more).",
+    "fr": "Même abscisse, donc soustrais les ordonnées : 6 − (−2) = 8 (2 unités jusqu'à 0, puis 6 de plus).",
+    "ht": "Menm x, kidonk retire y yo: 6 − (−2) = 8 (2 inite pou rive 0, apre sa 6 ankò).",
+    "es": "Misma x, así que resta las y: 6 − (−2) = 8 (2 unidades hasta 0 y 6 más)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.NS2 — negative numbers): Calculate −9 + 4.",
+    "fr": "Révision (M6.NS2 — nombres négatifs) : calcule −9 + 4.",
+    "ht": "Revizyon (M6.NS2 — nonb negatif): kalkile −9 + 4.",
+    "es": "Repaso (M6.NS2 — números negativos): calcula −9 + 4."
+   },
+   "a": "-5",
+   "calc": "-9+4",
+   "why": {
+    "en": "Start at −9 and move 4 to the right: −5. The answer keeps the sign of the larger size (9).",
+    "fr": "Pars de −9 et avance de 4 vers la droite : −5. La réponse garde le signe du plus grand en taille (9).",
+    "ht": "Kòmanse nan −9 epi avanse 4 adwat: −5. Repons lan kenbe siy nonb ki pi gwo a (9).",
+    "es": "Empieza en −9 y avanza 4 hacia la derecha: −5. La respuesta conserva el signo del número de mayor tamaño (9)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How far apart are the points (−7, −3) and (−1, −3)?",
+    "fr": "Quelle distance sépare les points (−7, −3) et (−1, −3) ?",
+    "ht": "Ki distans ki genyen ant pwen (−7, −3) ak (−1, −3)?",
+    "es": "¿A qué distancia están los puntos (−7, −3) y (−1, −3)?"
+   },
+   "a": "6",
+   "calc": "-1-(-7)",
+   "why": {
+    "en": "Same y. Both x's are on the same side of 0, so subtract: −1 − (−7) = 6 (or 7 − 1 = 6). Not 8: you only add the sizes when the points are on opposite sides of 0.",
+    "fr": "Même ordonnée. Les deux abscisses sont du même côté de 0, donc soustrais : −1 − (−7) = 6 (ou 7 − 1 = 6). Pas 8 : on n'additionne les tailles que si les points sont de part et d'autre de 0.",
+    "ht": "Menm y. De x yo menm bò zewo, kidonk retire: −1 − (−7) = 6 (oswa 7 − 1 = 6). Se pa 8: ou adisyone gwosè yo sèlman lè pwen yo chak bò zewo.",
+    "es": "Misma y. Las dos x están del mismo lado del 0, así que resta: −1 − (−7) = 6 (o 7 − 1 = 6). No 8: solo se suman los tamaños si los puntos están a lados opuestos del 0."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How far apart are the points (−5, 4) and (−5, −4)?",
+    "fr": "Quelle distance sépare les points (−5, 4) et (−5, −4) ?",
+    "ht": "Ki distans ki genyen ant pwen (−5, 4) ak (−5, −4)?",
+    "es": "¿A qué distancia están los puntos (−5, 4) y (−5, −4)?"
+   },
+   "a": "8",
+   "calc": "4-(-4)",
+   "why": {
+    "en": "Same x; the y's are on opposite sides of 0: 4 − (−4) = 8, or 4 + 4.",
+    "fr": "Même abscisse ; les ordonnées sont de part et d'autre de 0 : 4 − (−4) = 8, ou 4 + 4.",
+    "ht": "Menm x; y yo chak bò zewo: 4 − (−4) = 8, oswa 4 + 4.",
+    "es": "Misma x; las y están a lados opuestos del 0: 4 − (−4) = 8, o 4 + 4."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The point (4, −3) is reflected in the x-axis. Where does it land?",
+    "fr": "Quelles sont les coordonnées du symétrique du point (4, −3) par rapport à l'axe des abscisses ?",
+    "ht": "Yo fè refleksyon pwen (4, −3) nan aks x la. Ki kote li tonbe?",
+    "es": "El punto (4, −3) se refleja en el eje x. ¿Dónde queda?"
+   },
+   "o": {
+    "en": [
+     "(4, 3)",
+     "(−4, −3)",
+     "(−4, 3)",
+     "(−3, 4)"
+    ],
+    "fr": [
+     "(4, 3)",
+     "(−4, −3)",
+     "(−4, 3)",
+     "(−3, 4)"
+    ],
+    "ht": [
+     "(4, 3)",
+     "(−4, −3)",
+     "(−4, 3)",
+     "(−3, 4)"
+    ],
+    "es": [
+     "(4, 3)",
+     "(−4, −3)",
+     "(−4, 3)",
+     "(−3, 4)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A reflection in the x-axis keeps x and changes the sign of y: (4, 3).",
+    "fr": "La symétrie par rapport à l'axe des abscisses garde x et change le signe de y : (4, 3).",
+    "ht": "Refleksyon nan aks x la kenbe x epi chanje siy y: (4, 3).",
+    "es": "La reflexión en el eje x conserva x y cambia el signo de y: (4, 3)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The point (−2, 5) is reflected in the y-axis. Where does it land?",
+    "fr": "Quelles sont les coordonnées du symétrique du point (−2, 5) par rapport à l'axe des ordonnées ?",
+    "ht": "Yo fè refleksyon pwen (−2, 5) nan aks y la. Ki kote li tonbe?",
+    "es": "El punto (−2, 5) se refleja en el eje y. ¿Dónde queda?"
+   },
+   "o": {
+    "en": [
+     "(2, 5)",
+     "(−2, −5)",
+     "(2, −5)",
+     "(5, −2)"
+    ],
+    "fr": [
+     "(2, 5)",
+     "(−2, −5)",
+     "(2, −5)",
+     "(5, −2)"
+    ],
+    "ht": [
+     "(2, 5)",
+     "(−2, −5)",
+     "(2, −5)",
+     "(5, −2)"
+    ],
+    "es": [
+     "(2, 5)",
+     "(−2, −5)",
+     "(2, −5)",
+     "(5, −2)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A reflection in the y-axis changes the sign of x and keeps y: (2, 5).",
+    "fr": "La symétrie par rapport à l'axe des ordonnées change le signe de x et garde y : (2, 5).",
+    "ht": "Refleksyon nan aks y la chanje siy x epi kenbe y: (2, 5).",
+    "es": "La reflexión en el eje y cambia el signo de x y conserva y: (2, 5)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Start at (−3, 4). Move 5 units right and 7 units down. What is the y-coordinate of the new point?",
+    "fr": "Pars de (−3, 4). Déplace-toi de 5 unités vers la droite et de 7 unités vers le bas. Quelle est l'ordonnée du nouveau point ?",
+    "ht": "Kòmanse nan (−3, 4). Deplase 5 inite adwat ak 7 inite anba. Ki kowòdone y nouvo pwen an genyen?",
+    "es": "Empieza en (−3, 4). Muévete 5 unidades a la derecha y 7 hacia abajo. ¿Cuál es la coordenada y del nuevo punto?"
+   },
+   "a": "-3",
+   "calc": "4-7",
+   "why": {
+    "en": "Down changes y: 4 − 7 = −3. (Right changes x: −3 + 5 = 2, so the new point is (2, −3).)",
+    "fr": "Descendre change y : 4 − 7 = −3. (Aller à droite change x : −3 + 5 = 2, donc le nouveau point est (2, −3).)",
+    "ht": "Desann chanje y: 4 − 7 = −3. (Ale adwat chanje x: −3 + 5 = 2, kidonk nouvo pwen an se (2, −3).)",
+    "es": "Bajar cambia y: 4 − 7 = −3. (Ir a la derecha cambia x: −3 + 5 = 2, así que el nuevo punto es (2, −3).)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Start at (2, −1) and move 6 units left. What is the x-coordinate of the new point?",
+    "fr": "Pars de (2, −1) et déplace-toi de 6 unités vers la gauche. Quelle est l'abscisse du nouveau point ?",
+    "ht": "Kòmanse nan (2, −1) epi deplase 6 inite agoch. Ki kowòdone x nouvo pwen an genyen?",
+    "es": "Empieza en (2, −1) y muévete 6 unidades a la izquierda. ¿Cuál es la coordenada x del nuevo punto?"
+   },
+   "a": "-4",
+   "calc": "2-6",
+   "why": {
+    "en": "Left subtracts from x: 2 − 6 = −4. The new point is (−4, −1).",
+    "fr": "Aller à gauche soustrait de x : 2 − 6 = −4. Le nouveau point est (−4, −1).",
+    "ht": "Ale agoch retire sou x: 2 − 6 = −4. Nouvo pwen an se (−4, −1).",
+    "es": "Ir a la izquierda resta de x: 2 − 6 = −4. El nuevo punto es (−4, −1)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.RP1 — ratios and rates): 4 pens cost 60 gourdes. How much do 7 pens cost, in gourdes?",
+    "fr": "Révision (M6.RP1 — ratios et taux) : 4 stylos coûtent 60 gourdes. Combien coûtent 7 stylos, en gourdes ?",
+    "ht": "Revizyon (M6.RP1 — rapò ak to): 4 plim koute 60 goud. Konbyen 7 plim koute, an goud?",
+    "es": "Repaso (M6.RP1 — razones y tasas): 4 bolígrafos cuestan 60 gourdes. ¿Cuánto cuestan 7 bolígrafos, en gourdes?"
+   },
+   "a": "105",
+   "calc": "60/4*7",
+   "why": {
+    "en": "Unit price: 60 ÷ 4 = 15 gourdes per pen, so 7 pens cost 7 × 15 = 105 gourdes.",
+    "fr": "Prix unitaire : 60 ÷ 4 = 15 gourdes le stylo, donc 7 stylos coûtent 7 × 15 = 105 gourdes.",
+    "ht": "Pri inite: 60 ÷ 4 = 15 goud pou yon plim, kidonk 7 plim koute 7 × 15 = 105 goud.",
+    "es": "Precio unitario: 60 ÷ 4 = 15 gourdes por bolígrafo, así que 7 cuestan 7 × 15 = 105 gourdes."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangle has vertices (−2, 3), (5, 3), (5, −1) and (−2, −1). What is its perimeter, in units?",
+    "fr": "Un rectangle a pour sommets (−2, 3), (5, 3), (5, −1) et (−2, −1). Quel est son périmètre, en unités ?",
+    "ht": "Yon rektang gen somè (−2, 3), (5, 3), (5, −1) ak (−2, −1). Ki perimèt li, an inite?",
+    "es": "Un rectángulo tiene vértices (−2, 3), (5, 3), (5, −1) y (−2, −1). ¿Cuál es su perímetro, en unidades?"
+   },
+   "a": "22",
+   "calc": "2*((5-(-2))+(3-(-1)))",
+   "why": {
+    "en": "Width 5 − (−2) = 7, height 3 − (−1) = 4, perimeter 2 × (7 + 4) = 22 units.",
+    "fr": "Largeur 5 − (−2) = 7, hauteur 3 − (−1) = 4, périmètre 2 × (7 + 4) = 22 unités.",
+    "ht": "Lajè 5 − (−2) = 7, wotè 3 − (−1) = 4, perimèt 2 × (7 + 4) = 22 inite.",
+    "es": "Ancho 5 − (−2) = 7, altura 3 − (−1) = 4, perímetro 2 × (7 + 4) = 22 unidades."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangle has vertices (−2, 3), (5, 3), (5, −1) and (−2, −1). What is its area, in square units?",
+    "fr": "Un rectangle a pour sommets (−2, 3), (5, 3), (5, −1) et (−2, −1). Quelle est son aire, en unités carrées ?",
+    "ht": "Yon rektang gen somè (−2, 3), (5, 3), (5, −1) ak (−2, −1). Ki sifas li, an inite kare?",
+    "es": "Un rectángulo tiene vértices (−2, 3), (5, 3), (5, −1) y (−2, −1). ¿Cuál es su área, en unidades cuadradas?"
+   },
+   "a": "28",
+   "calc": "(5-(-2))*(3-(-1))",
+   "why": {
+    "en": "Area = width × height = 7 × 4 = 28 square units.",
+    "fr": "Aire = largeur × hauteur = 7 × 4 = 28 unités carrées.",
+    "ht": "Sifas = lajè × wotè = 7 × 4 = 28 inite kare.",
+    "es": "Área = ancho × altura = 7 × 4 = 28 unidades cuadradas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Three vertices of a square are (−1, 2), (3, 2) and (3, −2). What is the fourth vertex?",
+    "fr": "Trois sommets d'un carré sont (−1, 2), (3, 2) et (3, −2). Quel est le quatrième sommet ?",
+    "ht": "Twa somè yon kare se (−1, 2), (3, 2) ak (3, −2). Ki katriyèm somè a?",
+    "es": "Tres vértices de un cuadrado son (−1, 2), (3, 2) y (3, −2). ¿Cuál es el cuarto vértice?"
+   },
+   "o": {
+    "en": [
+     "(−1, −2)",
+     "(1, −2)",
+     "(−2, −1)",
+     "(−3, −2)"
+    ],
+    "fr": [
+     "(−1, −2)",
+     "(1, −2)",
+     "(−2, −1)",
+     "(−3, −2)"
+    ],
+    "ht": [
+     "(−1, −2)",
+     "(1, −2)",
+     "(−2, −1)",
+     "(−3, −2)"
+    ],
+    "es": [
+     "(−1, −2)",
+     "(1, −2)",
+     "(−2, −1)",
+     "(−3, −2)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The missing corner takes x = −1 from (−1, 2) and y = −2 from (3, −2): (−1, −2). Each side is then 4 units long.",
+    "fr": "Le coin manquant prend x = −1 de (−1, 2) et y = −2 de (3, −2) : (−1, −2). Chaque côté mesure alors 4 unités.",
+    "ht": "Kwen ki manke a pran x = −1 nan (−1, 2) ak y = −2 nan (3, −2): (−1, −2). Chak kote mezire 4 inite.",
+    "es": "La esquina que falta toma x = −1 de (−1, 2) e y = −2 de (3, −2): (−1, −2). Así cada lado mide 4 unidades."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "On a town map each grid unit is 100 m. The school is at (−3, 2) and the market at (4, 2). How many metres apart are they in a straight line?",
+    "fr": "Sur un plan de ville, chaque unité du quadrillage vaut 100 m. L'école est en (−3, 2) et le marché en (4, 2). À combien de mètres sont-ils l'un de l'autre en ligne droite ?",
+    "ht": "Sou yon plan vil, chak inite griy lan vo 100 m. Lekòl la nan (−3, 2) epi mache a nan (4, 2). Konbyen mèt ki genyen ant yo an liy dwat?",
+    "es": "En un plano de la ciudad cada unidad de la cuadrícula vale 100 m. La escuela está en (−3, 2) y el mercado en (4, 2). ¿A cuántos metros están en línea recta?"
+   },
+   "a": "700",
+   "calc": "(4-(-3))*100",
+   "why": {
+    "en": "Same y: 4 − (−3) = 7 units, and 7 × 100 m = 700 m.",
+    "fr": "Même ordonnée : 4 − (−3) = 7 unités, et 7 × 100 m = 700 m.",
+    "ht": "Menm y: 4 − (−3) = 7 inite, epi 7 × 100 m = 700 m.",
+    "es": "Misma y: 4 − (−3) = 7 unidades, y 7 × 100 m = 700 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A lift goes from floor −3 (a basement level) to floor 5. How many floors does it rise?",
+    "fr": "Un ascenseur va de l'étage −3 (un sous-sol) à l'étage 5. De combien d'étages monte-t-il ?",
+    "ht": "Yon asansè soti nan etaj −3 (yon sousòl) rive nan etaj 5. Konbyen etaj li monte?",
+    "es": "Un ascensor va del piso −3 (un sótano) al piso 5. ¿Cuántos pisos sube?"
+   },
+   "a": "8",
+   "calc": "5-(-3)",
+   "why": {
+    "en": "Like a vertical number line: 5 − (−3) = 8 floors (3 up to floor 0, then 5 more).",
+    "fr": "Comme sur une droite graduée verticale : 5 − (−3) = 8 étages (3 jusqu'à l'étage 0, puis 5 de plus).",
+    "ht": "Tankou yon liy nimewo vètikal: 5 − (−3) = 8 etaj (3 pou rive etaj 0, apre sa 5 ankò).",
+    "es": "Como en una recta numérica vertical: 5 − (−3) = 8 pisos (3 hasta el piso 0 y 5 más)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Port-au-Prince is at about 72.3° W, 18.5° N. On a grid with x = longitude (east +, west −) and y = latitude (north +, south −), it is the point (−72.3, 18.5). Which quadrant is that?",
+    "fr": "Port-au-Prince est à environ 72,3° O, 18,5° N. Sur un repère avec x = longitude (est +, ouest −) et y = latitude (nord +, sud −), c'est le point (−72,3 ; 18,5). Quel quadrant est-ce ?",
+    "ht": "Pòtoprens anviwon 72.3° Lwès, 18.5° Nò. Sou yon griy kote x = lonjitid (lès +, lwès −) epi y = latitid (nò +, sid −), se pwen (−72.3, 18.5). Ki kadran sa a ye?",
+    "es": "Puerto Príncipe está a unos 72.3° O, 18.5° N. En una cuadrícula con x = longitud (este +, oeste −) e y = latitud (norte +, sur −), es el punto (−72.3, 18.5). ¿Qué cuadrante es?"
+   },
+   "o": {
+    "en": [
+     "Quadrant II",
+     "Quadrant I",
+     "Quadrant III",
+     "Quadrant IV"
+    ],
+    "fr": [
+     "Quadrant II",
+     "Quadrant I",
+     "Quadrant III",
+     "Quadrant IV"
+    ],
+    "ht": [
+     "Kadran II",
+     "Kadran I",
+     "Kadran III",
+     "Kadran IV"
+    ],
+    "es": [
+     "Cuadrante II",
+     "Cuadrante I",
+     "Cuadrante III",
+     "Cuadrante IV"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "West makes x negative and north makes y positive: (−, +), quadrant II.",
+    "fr": "L'ouest rend x négatif et le nord rend y positif : (−, +), quadrant II.",
+    "ht": "Lwès fè x negatif epi nò fè y pozitif: (−, +), kadran II.",
+    "es": "El oeste hace x negativa y el norte hace y positiva: (−, +), cuadrante II."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A triangle has vertices (−4, 0), (2, 0) and (0, 5). What is its area, in square units?",
+    "fr": "Un triangle a pour sommets (−4, 0), (2, 0) et (0, 5). Quelle est son aire, en unités carrées ?",
+    "ht": "Yon triyang gen somè (−4, 0), (2, 0) ak (0, 5). Ki sifas li, an inite kare?",
+    "es": "Un triángulo tiene vértices (−4, 0), (2, 0) y (0, 5). ¿Cuál es su área, en unidades cuadradas?"
+   },
+   "a": "15",
+   "calc": "(2-(-4))*5/2",
+   "why": {
+    "en": "Base on the x-axis: 2 − (−4) = 6; height: the top vertex is 5 above the x-axis. Area = 6 × 5 ÷ 2 = 15 square units.",
+    "fr": "Base sur l'axe des abscisses : 2 − (−4) = 6 ; hauteur : le sommet du haut est 5 au-dessus de l'axe. Aire = 6 × 5 ÷ 2 = 15 unités carrées.",
+    "ht": "Baz sou aks x la: 2 − (−4) = 6; wotè: somè anwo a 5 anwo aks x la. Sifas = 6 × 5 ÷ 2 = 15 inite kare.",
+    "es": "Base en el eje x: 2 − (−4) = 6; altura: el vértice de arriba está 5 por encima del eje x. Área = 6 × 5 ÷ 2 = 15 unidades cuadradas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.EE4 — one-step equations): Solve: x − 12 = −20.  x = ?",
+    "fr": "Révision (M6.EE4 — équations à une étape) : résous x − 12 = −20.  x = ?",
+    "ht": "Revizyon (M6.EE4 — ekwasyon yon etap): rezoud x − 12 = −20.  x = ?",
+    "es": "Repaso (M6.EE4 — ecuaciones de un paso): resuelve x − 12 = −20.  x = ?"
+   },
+   "a": "-8",
+   "calc": "-20+12",
+   "why": {
+    "en": "Add 12 to both sides: x = −20 + 12 = −8. Check: −8 − 12 = −20.",
+    "fr": "Ajoute 12 des deux côtés : x = −20 + 12 = −8. Vérification : −8 − 12 = −20.",
+    "ht": "Ajoute 12 sou de bò yo: x = −20 + 12 = −8. Verifikasyon: −8 − 12 = −20.",
+    "es": "Suma 12 en los dos lados: x = −20 + 12 = −8. Comprobación: −8 − 12 = −20."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "DISTANCE BETWEEN ANY TWO POINTS (a step towards grade 8). When two points are not on the same horizontal or vertical line, make a right triangle: go across, then up or down. From A(−2, −1) to B(4, 7), the horizontal side is 4 − (−2) = 6 and the vertical side is 7 − (−1) = 8. The straight distance AB is the longest side, found with Pythagoras' theorem: AB² = 6² + 8² = 36 + 64 = 100, so AB = 10. The MIDPOINT of AB is halfway in each direction: ((−2 + 4)/2, (−1 + 7)/2) = (1, 3).",
+    "AREA BY THE BOX METHOD AND MORE TRANSFORMATIONS. For a triangle or other shape with sloping sides, put a rectangle (a 'box') around it on the grid and subtract the right triangles at the corners. Triangle (−3, −2), (3, −2), (1, 4): base along y = −2 is 6, height 4 − (−2) = 6, area 18. Translations move every point the same way: 'right 3, down 5' adds 3 to every x and −5 to every y. A rotation of 180° about the origin changes both signs: (x, y) → (−x, −y), the same as reflecting in both axes. Reflecting in the line y = x swaps the coordinates: (a, b) → (b, a).",
+    "LINES ON THE COORDINATE PLANE. Points with the same x lie on a vertical line such as x = −2; points with the same y lie on a horizontal line such as y = 3. The line y = 2x − 3 contains every point whose y is 2 times its x minus 3, for example (0, −3), (2, 1) and (−1, −5) — substitute to check. Two vertical or horizontal lines meet at the point that has both coordinates: x = −2 and y = 3 meet at (−2, 3)."
+   ],
+   "fr": [
+    "DISTANCE ENTRE DEUX POINTS QUELCONQUES (un pas vers la 4e / grade 8). Quand deux points ne sont pas sur une même ligne horizontale ou verticale, forme un triangle rectangle : va horizontalement, puis verticalement. De A(−2, −1) à B(4, 7), le côté horizontal vaut 4 − (−2) = 6 et le côté vertical 7 − (−1) = 8. La distance AB en ligne droite est le plus grand côté, trouvé avec le théorème de Pythagore : AB² = 6² + 8² = 36 + 64 = 100, donc AB = 10. Le MILIEU de [AB] est à mi-chemin dans chaque direction : ((−2 + 4)/2, (−1 + 7)/2) = (1, 3).",
+    "AIRE PAR LA MÉTHODE DU CADRE ET AUTRES TRANSFORMATIONS. Pour un triangle ou une figure aux côtés obliques, entoure-la d'un rectangle (un « cadre ») sur le quadrillage et soustrais les triangles rectangles des coins. Triangle (−3, −2), (3, −2), (1, 4) : la base sur y = −2 vaut 6, la hauteur 4 − (−2) = 6, l'aire 18. Une translation déplace chaque point de la même façon : « 3 à droite, 5 en bas » ajoute 3 à chaque x et −5 à chaque y. Une rotation de 180° autour de l'origine change les deux signes : (x, y) → (−x, −y), comme une symétrie par rapport aux deux axes. La symétrie par rapport à la droite y = x échange les coordonnées : (a, b) → (b, a).",
+    "DROITES DANS LE REPÈRE. Les points de même abscisse sont sur une droite verticale comme x = −2 ; les points de même ordonnée sur une droite horizontale comme y = 3. La droite y = 2x − 3 contient tous les points dont l'ordonnée vaut 2 fois l'abscisse moins 3, par exemple (0, −3), (2, 1) et (−1, −5) — remplace pour vérifier. Une droite verticale et une droite horizontale se coupent au point qui a les deux coordonnées : x = −2 et y = 3 se coupent en (−2, 3)."
+   ],
+   "ht": [
+    "DISTANS ANT NENPÒT DE PWEN (yon etap nan direksyon 8yèm ane). Lè de pwen pa sou menm liy orizontal oswa vètikal, fè yon triyang rektang: ale atravè, apre sa monte oswa desann. Soti A(−2, −1) rive B(4, 7), kote orizontal la se 4 − (−2) = 6 epi kote vètikal la se 7 − (−1) = 8. Distans dwat AB se kote ki pi long lan, ou jwenn li ak teyorèm Pitagò: AB² = 6² + 8² = 36 + 64 = 100, kidonk AB = 10. MITAN AB se mwatye wout nan chak direksyon: ((−2 + 4)/2, (−1 + 7)/2) = (1, 3).",
+    "SIFAS AK METÒD BWAT LA AK LÒT TRANSFÒMASYON. Pou yon triyang oswa yon lòt fòm ki gen kote panche, mete yon rektang (yon « bwat ») otou l sou griy lan epi retire triyang rektang ki nan kwen yo. Triyang (−3, −2), (3, −2), (1, 4): baz sou y = −2 se 6, wotè 4 − (−2) = 6, sifas 18. Yon translasyon deplase chak pwen menm jan: « 3 adwat, 5 anba » ajoute 3 sou chak x ak −5 sou chak y. Yon wotasyon 180° otou orijin lan chanje de siy yo: (x, y) → (−x, −y), menm jan ak refleksyon nan de aks yo. Refleksyon nan liy y = x chanje plas kowòdone yo: (a, b) → (b, a).",
+    "LIY SOU PLAN KOWÒDONE A. Pwen ki gen menm x sou yon liy vètikal tankou x = −2; pwen ki gen menm y sou yon liy orizontal tankou y = 3. Liy y = 2x − 3 gen tout pwen kote y se 2 fwa x mwens 3, pa egzanp (0, −3), (2, 1) ak (−1, −5) — ranplase pou verifye. Yon liy vètikal ak yon liy orizontal kwaze nan pwen ki gen de kowòdone yo: x = −2 ak y = 3 kwaze nan (−2, 3)."
+   ],
+   "es": [
+    "DISTANCIA ENTRE DOS PUNTOS CUALESQUIERA (un paso hacia el grado 8). Cuando dos puntos no están en la misma recta horizontal o vertical, forma un triángulo rectángulo: avanza en horizontal y luego sube o baja. De A(−2, −1) a B(4, 7), el lado horizontal es 4 − (−2) = 6 y el vertical 7 − (−1) = 8. La distancia AB en línea recta es el lado más largo, que se halla con el teorema de Pitágoras: AB² = 6² + 8² = 36 + 64 = 100, así que AB = 10. El PUNTO MEDIO de AB está a mitad de camino en cada dirección: ((−2 + 4)/2, (−1 + 7)/2) = (1, 3).",
+    "ÁREA CON EL MÉTODO DE LA CAJA Y MÁS TRANSFORMACIONES. Para un triángulo u otra figura con lados inclinados, rodéala con un rectángulo (una «caja») en la cuadrícula y resta los triángulos rectángulos de las esquinas. Triángulo (−3, −2), (3, −2), (1, 4): la base sobre y = −2 mide 6, la altura 4 − (−2) = 6, el área 18. Una traslación mueve todos los puntos igual: «3 a la derecha, 5 abajo» suma 3 a cada x y −5 a cada y. Un giro de 180° alrededor del origen cambia los dos signos: (x, y) → (−x, −y), lo mismo que reflejar en los dos ejes. Reflejar en la recta y = x intercambia las coordenadas: (a, b) → (b, a).",
+    "RECTAS EN EL PLANO CARTESIANO. Los puntos con la misma x están en una recta vertical como x = −2; los puntos con la misma y, en una recta horizontal como y = 3. La recta y = 2x − 3 contiene todos los puntos cuya y es 2 veces su x menos 3, por ejemplo (0, −3), (2, 1) y (−1, −5): sustituye para comprobarlo. Una recta vertical y una horizontal se cortan en el punto que tiene las dos coordenadas: x = −2 e y = 3 se cortan en (−2, 3)."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "How far apart are A(−2, −1) and B(4, 7) in a straight line?",
+     "fr": "Quelle est la distance en ligne droite entre A(−2, −1) et B(4, 7) ?",
+     "ht": "Ki distans an liy dwat ki genyen ant A(−2, −1) ak B(4, 7)?",
+     "es": "¿A qué distancia en línea recta están A(−2, −1) y B(4, 7)?"
+    },
+    "a": "10",
+    "calc": "((4-(-2))^2+(7-(-1))^2)^0.5",
+    "why": {
+     "en": "Across 6, up 8; AB² = 36 + 64 = 100, so AB = 10.",
+     "fr": "Horizontalement 6, verticalement 8 ; AB² = 36 + 64 = 100, donc AB = 10.",
+     "ht": "Atravè 6, monte 8; AB² = 36 + 64 = 100, kidonk AB = 10.",
+     "es": "En horizontal 6, en vertical 8; AB² = 36 + 64 = 100, así que AB = 10."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the x-coordinate of the midpoint of (−7, 2) and (3, 8)?",
+     "fr": "Quelle est l'abscisse du milieu de (−7, 2) et (3, 8) ?",
+     "ht": "Ki kowòdone x mitan (−7, 2) ak (3, 8) genyen?",
+     "es": "¿Cuál es la coordenada x del punto medio de (−7, 2) y (3, 8)?"
+    },
+    "a": "-2",
+    "calc": "(-7+3)/2",
+    "why": {
+     "en": "Halfway between −7 and 3: (−7 + 3) ÷ 2 = −2. (The midpoint is (−2, 5).)",
+     "fr": "À mi-chemin entre −7 et 3 : (−7 + 3) ÷ 2 = −2. (Le milieu est (−2, 5).)",
+     "ht": "Mwatye wout ant −7 ak 3: (−7 + 3) ÷ 2 = −2. (Mitan an se (−2, 5).)",
+     "es": "A mitad de camino entre −7 y 3: (−7 + 3) ÷ 2 = −2. (El punto medio es (−2, 5).)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A triangle has vertices (−3, −2), (3, −2) and (1, 4). What is its area, in square units?",
+     "fr": "Un triangle a pour sommets (−3, −2), (3, −2) et (1, 4). Quelle est son aire, en unités carrées ?",
+     "ht": "Yon triyang gen somè (−3, −2), (3, −2) ak (1, 4). Ki sifas li, an inite kare?",
+     "es": "Un triángulo tiene vértices (−3, −2), (3, −2) y (1, 4). ¿Cuál es su área, en unidades cuadradas?"
+    },
+    "a": "18",
+    "calc": "(3-(-3))*(4-(-2))/2",
+    "why": {
+     "en": "Base along y = −2: 3 − (−3) = 6; height: 4 − (−2) = 6; area = 6 × 6 ÷ 2 = 18.",
+     "fr": "Base sur y = −2 : 3 − (−3) = 6 ; hauteur : 4 − (−2) = 6 ; aire = 6 × 6 ÷ 2 = 18.",
+     "ht": "Baz sou y = −2: 3 − (−3) = 6; wotè: 4 − (−2) = 6; sifas = 6 × 6 ÷ 2 = 18.",
+     "es": "Base sobre y = −2: 3 − (−3) = 6; altura: 4 − (−2) = 6; área = 6 × 6 ÷ 2 = 18."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Use the box method: a triangle has vertices (0, 0), (4, 1) and (1, 3). What is its area, in square units?",
+     "fr": "Utilise la méthode du cadre : un triangle a pour sommets (0, 0), (4, 1) et (1, 3). Quelle est son aire, en unités carrées ?",
+     "ht": "Sèvi ak metòd bwat la: yon triyang gen somè (0, 0), (4, 1) ak (1, 3). Ki sifas li, an inite kare?",
+     "es": "Usa el método de la caja: un triángulo tiene vértices (0, 0), (4, 1) y (1, 3). ¿Cuál es su área, en unidades cuadradas?"
+    },
+    "a": "5.5",
+    "calc": "4*3-(4*1/2+3*2/2+1*3/2)",
+    "why": {
+     "en": "Box 4 × 3 = 12. Corner triangles: (0,0)–(4,1): 4 × 1 ÷ 2 = 2; (4,1)–(1,3): 3 × 2 ÷ 2 = 3; (1,3)–(0,0): 1 × 3 ÷ 2 = 1.5. Area = 12 − 6.5 = 5.5.",
+     "fr": "Cadre 4 × 3 = 12. Triangles des coins : (0,0)–(4,1) : 4 × 1 ÷ 2 = 2 ; (4,1)–(1,3) : 3 × 2 ÷ 2 = 3 ; (1,3)–(0,0) : 1 × 3 ÷ 2 = 1,5. Aire = 12 − 6,5 = 5,5.",
+     "ht": "Bwat 4 × 3 = 12. Triyang nan kwen yo: (0,0)–(4,1): 4 × 1 ÷ 2 = 2; (4,1)–(1,3): 3 × 2 ÷ 2 = 3; (1,3)–(0,0): 1 × 3 ÷ 2 = 1.5. Sifas = 12 − 6.5 = 5.5.",
+     "es": "Caja 4 × 3 = 12. Triángulos de las esquinas: (0,0)–(4,1): 4 × 1 ÷ 2 = 2; (4,1)–(1,3): 3 × 2 ÷ 2 = 3; (1,3)–(0,0): 1 × 3 ÷ 2 = 1.5. Área = 12 − 6.5 = 5.5."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "The point (3, −5) is rotated 180° about the origin. Where does it land?",
+     "fr": "On fait tourner le point (3, −5) de 180° autour de l'origine. Où arrive-t-il ?",
+     "ht": "Yo fè pwen (3, −5) vire 180° otou orijin lan. Ki kote li tonbe?",
+     "es": "El punto (3, −5) se gira 180° alrededor del origen. ¿Dónde queda?"
+    },
+    "o": {
+     "en": [
+      "(−3, 5)",
+      "(3, 5)",
+      "(−3, −5)",
+      "(−5, 3)"
+     ],
+     "fr": [
+      "(−3, 5)",
+      "(3, 5)",
+      "(−3, −5)",
+      "(−5, 3)"
+     ],
+     "ht": [
+      "(−3, 5)",
+      "(3, 5)",
+      "(−3, −5)",
+      "(−5, 3)"
+     ],
+     "es": [
+      "(−3, 5)",
+      "(3, 5)",
+      "(−3, −5)",
+      "(−5, 3)"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "A half-turn about the origin changes both signs: (−3, 5).",
+     "fr": "Un demi-tour autour de l'origine change les deux signes : (−3, 5).",
+     "ht": "Yon mwatye tou otou orijin lan chanje de siy yo: (−3, 5).",
+     "es": "Media vuelta alrededor del origen cambia los dos signos: (−3, 5)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The point (−4, 6) is translated 7 right and 9 down, then reflected in the x-axis. What is the y-coordinate of the final point?",
+     "fr": "Le point (−4, 6) subit une translation de 7 vers la droite et 9 vers le bas, puis une symétrie par rapport à l'axe des abscisses. Quelle est l'ordonnée du point final ?",
+     "ht": "Yo fè pwen (−4, 6) yon translasyon 7 adwat ak 9 anba, apre sa yon refleksyon nan aks x la. Ki kowòdone y pwen final la genyen?",
+     "es": "Al punto (−4, 6) se le aplica una traslación de 7 a la derecha y 9 hacia abajo, y luego una reflexión en el eje x. ¿Cuál es la coordenada y del punto final?"
+    },
+    "a": "3",
+    "calc": "-(6-9)",
+    "why": {
+     "en": "Translation: (−4 + 7, 6 − 9) = (3, −3). Reflection in the x-axis: (3, 3). y = 3.",
+     "fr": "Translation : (−4 + 7, 6 − 9) = (3, −3). Symétrie par rapport à l'axe des abscisses : (3, 3). y = 3.",
+     "ht": "Translasyon: (−4 + 7, 6 − 9) = (3, −3). Refleksyon nan aks x: (3, 3). y = 3.",
+     "es": "Traslación: (−4 + 7, 6 − 9) = (3, −3). Reflexión en el eje x: (3, 3). y = 3."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Square ABCD has A(−2, 1) and B(3, 1), and C and D are below AB. What is the y-coordinate of C?",
+     "fr": "Le carré ABCD a A(−2, 1) et B(3, 1), et C et D sont sous [AB]. Quelle est l'ordonnée de C ?",
+     "ht": "Kare ABCD gen A(−2, 1) ak B(3, 1), epi C ak D anba AB. Ki kowòdone y C genyen?",
+     "es": "El cuadrado ABCD tiene A(−2, 1) y B(3, 1), y C y D están debajo de AB. ¿Cuál es la coordenada y de C?"
+    },
+    "a": "-4",
+    "calc": "1-(3-(-2))",
+    "why": {
+     "en": "Side AB = 3 − (−2) = 5, so C is 5 units below B: y = 1 − 5 = −4, C(3, −4).",
+     "fr": "Côté AB = 3 − (−2) = 5, donc C est 5 unités sous B : y = 1 − 5 = −4, C(3, −4).",
+     "ht": "Kote AB = 3 − (−2) = 5, kidonk C 5 inite anba B: y = 1 − 5 = −4, C(3, −4).",
+     "es": "Lado AB = 3 − (−2) = 5, así que C está 5 unidades debajo de B: y = 1 − 5 = −4, C(3, −4)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The point (a, 7) lies on the line y = 2x − 3. What is a?",
+     "fr": "Le point (a, 7) est sur la droite y = 2x − 3. Combien vaut a ?",
+     "ht": "Pwen (a, 7) sou liy y = 2x − 3. Konbyen a vo?",
+     "es": "El punto (a, 7) está en la recta y = 2x − 3. ¿Cuánto vale a?"
+    },
+    "a": "5",
+    "calc": "(7+3)/2",
+    "why": {
+     "en": "7 = 2a − 3 → 2a = 10 → a = 5. Check: 2 × 5 − 3 = 7.",
+     "fr": "7 = 2a − 3 → 2a = 10 → a = 5. Vérification : 2 × 5 − 3 = 7.",
+     "ht": "7 = 2a − 3 → 2a = 10 → a = 5. Verifikasyon: 2 × 5 − 3 = 7.",
+     "es": "7 = 2a − 3 → 2a = 10 → a = 5. Comprobación: 2 × 5 − 3 = 7."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Where do the lines x = −2 and y = 3 meet?",
+     "fr": "Où se coupent les droites x = −2 et y = 3 ?",
+     "ht": "Ki kote liy x = −2 ak y = 3 kwaze?",
+     "es": "¿Dónde se cortan las rectas x = −2 e y = 3?"
+    },
+    "o": {
+     "en": [
+      "(−2, 3)",
+      "(3, −2)",
+      "(−2, −3)",
+      "(2, 3)"
+     ],
+     "fr": [
+      "(−2, 3)",
+      "(3, −2)",
+      "(−2, −3)",
+      "(2, 3)"
+     ],
+     "ht": [
+      "(−2, 3)",
+      "(3, −2)",
+      "(−2, −3)",
+      "(2, 3)"
+     ],
+     "es": [
+      "(−2, 3)",
+      "(3, −2)",
+      "(−2, −3)",
+      "(2, 3)"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Every point on x = −2 has x = −2, and every point on y = 3 has y = 3; the shared point is (−2, 3).",
+     "fr": "Tout point de x = −2 a x = −2, tout point de y = 3 a y = 3 ; le point commun est (−2, 3).",
+     "ht": "Tout pwen sou x = −2 gen x = −2, tout pwen sou y = 3 gen y = 3; pwen yo pataje a se (−2, 3).",
+     "es": "Todo punto de x = −2 tiene x = −2 y todo punto de y = 3 tiene y = 3; el punto común es (−2, 3)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Walking only along grid lines, how many units is the shortest walk from (−5, −2) to (3, 4)?",
+     "fr": "En marchant seulement le long des lignes du quadrillage, combien d'unités mesure le plus court chemin de (−5, −2) à (3, 4) ?",
+     "ht": "Si ou mache sèlman sou liy griy yo, konbyen inite chemen ki pi kout la mezire soti (−5, −2) rive (3, 4)?",
+     "es": "Caminando solo por las líneas de la cuadrícula, ¿cuántas unidades mide el camino más corto de (−5, −2) a (3, 4)?"
+    },
+    "a": "14",
+    "calc": "(3-(-5))+(4-(-2))",
+    "why": {
+     "en": "Across 3 − (−5) = 8, up 4 − (−2) = 6: 8 + 6 = 14 units. (The straight-line distance is only 10.)",
+     "fr": "Horizontalement 3 − (−5) = 8, verticalement 4 − (−2) = 6 : 8 + 6 = 14 unités. (En ligne droite, ce n'est que 10.)",
+     "ht": "Atravè 3 − (−5) = 8, monte 4 − (−2) = 6: 8 + 6 = 14 inite. (An liy dwat se sèlman 10.)",
+     "es": "En horizontal 3 − (−5) = 8, en vertical 4 − (−2) = 6: 8 + 6 = 14 unidades. (En línea recta son solo 10.)"
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "The point (−6, 2) is reflected in the line y = x. Where does it land?",
+     "fr": "Quelles sont les coordonnées du symétrique du point (−6, 2) par rapport à la droite y = x ?",
+     "ht": "Yo fè refleksyon pwen (−6, 2) nan liy y = x. Ki kote li tonbe?",
+     "es": "El punto (−6, 2) se refleja en la recta y = x. ¿Dónde queda?"
+    },
+    "o": {
+     "en": [
+      "(2, −6)",
+      "(6, −2)",
+      "(−2, 6)",
+      "(−6, −2)"
+     ],
+     "fr": [
+      "(2, −6)",
+      "(6, −2)",
+      "(−2, 6)",
+      "(−6, −2)"
+     ],
+     "ht": [
+      "(2, −6)",
+      "(6, −2)",
+      "(−2, 6)",
+      "(−6, −2)"
+     ],
+     "es": [
+      "(2, −6)",
+      "(6, −2)",
+      "(−2, 6)",
+      "(−6, −2)"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Reflecting in y = x swaps the coordinates: (2, −6).",
+     "fr": "La symétrie par rapport à y = x échange les coordonnées : (2, −6).",
+     "ht": "Refleksyon nan y = x chanje plas kowòdone yo: (2, −6).",
+     "es": "Reflejar en y = x intercambia las coordenadas: (2, −6)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A parallelogram has vertices (−4, −1), (2, −1), (4, 3) and (−2, 3). What is its area, in square units?",
+     "fr": "Un parallélogramme a pour sommets (−4, −1), (2, −1), (4, 3) et (−2, 3). Quelle est son aire, en unités carrées ?",
+     "ht": "Yon paralelogram gen somè (−4, −1), (2, −1), (4, 3) ak (−2, 3). Ki sifas li, an inite kare?",
+     "es": "Un paralelogramo tiene vértices (−4, −1), (2, −1), (4, 3) y (−2, 3). ¿Cuál es su área, en unidades cuadradas?"
+    },
+    "a": "24",
+    "calc": "(2-(-4))*(3-(-1))",
+    "why": {
+     "en": "Base along y = −1: 2 − (−4) = 6; height between y = −1 and y = 3: 4. Area = base × height = 24 (not the slanted side).",
+     "fr": "Base sur y = −1 : 2 − (−4) = 6 ; hauteur entre y = −1 et y = 3 : 4. Aire = base × hauteur = 24 (pas le côté oblique).",
+     "ht": "Baz sou y = −1: 2 − (−4) = 6; wotè ant y = −1 ak y = 3: 4. Sifas = baz × wotè = 24 (pa kote panche a).",
+     "es": "Base sobre y = −1: 2 − (−4) = 6; altura entre y = −1 e y = 3: 4. Área = base × altura = 24 (no el lado inclinado)."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal). Design a small town on a coordinate grid where 1 unit = 100 m and the town square is the origin. (1) Choose coordinates for six places — a school, a market, a clinic, a bus station, a football field and your home — with at least one in each quadrant. Type the list and the quadrant of each place. (2) For three pairs of places, find the walking distance along the streets (across, then up or down) and the straight-line distance with Pythagoras' theorem, in metres; check the square roots in the built-in sheet (for example =(6^2+8^2)^0.5). (3) The football field is a rectangle: give its four corners, then its perimeter and area in metres and in square metres. (4) The town is redesigned as a mirror image: reflect every place in the y-axis and type the new coordinates; explain in two sentences which distances change and which stay the same. No outside websites: only this lesson and the built-in sheet.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal). Conçois une petite ville sur un repère où 1 unité = 100 m et où la place centrale est l'origine. (1) Choisis les coordonnées de six lieux — une école, un marché, un dispensaire, une gare routière, un terrain de football et ta maison — avec au moins un lieu dans chaque quadrant. Tape la liste et le quadrant de chaque lieu. (2) Pour trois paires de lieux, trouve la distance à pied le long des rues (horizontalement, puis verticalement) et la distance en ligne droite avec le théorème de Pythagore, en mètres ; vérifie les racines carrées dans le tableur intégré (par exemple =(6^2+8^2)^0.5). (3) Le terrain de football est un rectangle : donne ses quatre sommets, puis son périmètre et son aire en mètres et en mètres carrés. (4) La ville est refaite en miroir : détermine le symétrique de chaque lieu par rapport à l'axe des ordonnées et tape les nouvelles coordonnées ; explique en deux phrases quelles distances changent et lesquelles restent les mêmes. Pas de sites extérieurs : seulement cette leçon et le tableur intégré.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou). Konsevwa yon ti vil sou yon griy kowòdone kote 1 inite = 100 m epi plas santral la se orijin lan. (1) Chwazi kowòdone pou sis kote — yon lekòl, yon mache, yon klinik, yon estasyon bis, yon teren foutbòl ak kay ou — ak omwen youn nan chak kadran. Tape lis la ak kadran chak kote. (2) Pou twa pè kote, jwenn distans a pye sou lari yo (atravè, apre sa monte oswa desann) ak distans an liy dwat ak teyorèm Pitagò, an mèt; verifye rasin kare yo nan fèy kalkil la (pa egzanp =(6^2+8^2)^0.5). (3) Teren foutbòl la se yon rektang: bay kat kwen li, apre sa perimèt li ak sifas li an mèt ak an mèt kare. (4) Yo refè vil la tankou nan yon glas: fè refleksyon chak kote nan aks y la epi tape nouvo kowòdone yo; esplike nan de fraz ki distans ki chanje ak ki distans ki rete menm. Pa gen sit deyò: sèlman leson sa a ak fèy kalkil la.",
+   "es": "Proyecto para ir más allá (20 a 30 minutos, escrito en tu diario). Diseña un pueblo pequeño en una cuadrícula de coordenadas donde 1 unidad = 100 m y la plaza central es el origen. (1) Elige coordenadas para seis lugares —una escuela, un mercado, una clínica, una estación de autobuses, un campo de fútbol y tu casa— con al menos uno en cada cuadrante. Escribe la lista y el cuadrante de cada lugar. (2) Para tres pares de lugares, halla la distancia a pie por las calles (en horizontal y luego en vertical) y la distancia en línea recta con el teorema de Pitágoras, en metros; comprueba las raíces cuadradas en la hoja de cálculo integrada (por ejemplo =(6^2+8^2)^0.5). (3) El campo de fútbol es un rectángulo: da sus cuatro vértices y luego su perímetro y su área en metros y en metros cuadrados. (4) El pueblo se rediseña como en un espejo: refleja cada lugar en el eje y y escribe las nuevas coordenadas; explica en dos oraciones qué distancias cambian y cuáles siguen iguales. Sin sitios web externos: solo esta lección y la hoja de cálculo."
+  }
+ }
+}
