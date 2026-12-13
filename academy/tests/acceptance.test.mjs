@@ -2136,3 +2136,24 @@ test('34. Claude scoring (owner, Dec 13 2026: "When score with Claude it\'s the 
   assert.match(app, /scoreWithClaude\(aiCfg\(\), pendingExport\(R,/, 'only work not yet scored is sent, unless the parent ticks score everything again');
   assert.match(app, /never lose the scores and messages over one grade/);
 });
+
+test('35. periodic table (owner, Dec 13 2026: "Add a periodic table he can tap through plus the check. Teach him the table with real world examples")', () => {
+  const P = JSON.parse(readFileSync(new URL('../content/ptable.json', import.meta.url), 'utf8'));
+  assert.equal(P.elements.length, 118);
+  P.elements.forEach((e, i) => { assert.equal(e.n, i + 1); for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(e.name[l], `${e.sym} name ${l}`); });
+  const by = Object.fromEntries(P.elements.map((e) => [e.sym, e]));
+  const at = (s) => [by[s].period, by[s].group];
+  assert.deepEqual(at('Na'), [3, 1]); assert.deepEqual(at('Fe'), [4, 8]); assert.deepEqual(at('Au'), [6, 11]); assert.deepEqual(at('Og'), [7, 18]); assert.equal(by.La.group, null);
+  const cells = P.elements.filter((e) => e.group).map((e) => `${e.period}-${e.group}`); assert.equal(new Set(cells).size, cells.length, 'no two elements in one square');
+  assert.deepEqual(by.Ca.shells, [2, 8, 8, 2]); assert.equal(by.Hg.state, 'liquid'); assert.equal(by.Br.state, 'liquid');
+  assert.ok(P.elements.filter((e) => e.use).length >= 45, 'real-world examples for the common elements');
+  assert.equal(P.tour.length, 6); P.tour.forEach((s) => assert.ok(P.elements[s.find.n - 1], s.id));
+  // every check answer agrees with the table data
+  const tap = Object.fromEntries(P.check.filter((c) => c.kind === 'tap').map((c) => [c.id, c.a]));
+  assert.equal(tap.p1, by.O.n); assert.equal(by.Ar.cat, 'noble'); assert.equal(tap.p5, by.Ar.n); assert.equal(tap.p10, by.Li.n);
+  assert.equal(P.check.find((c) => c.id === 'p2').a, by.Mg.n); assert.equal(P.check.find((c) => c.id === 'p3').a, 23 - by.Na.n);
+  P.check.filter((c) => c.kind === 'mc').forEach((c) => assert.ok(c.o.length === 4 && c.a >= 0 && c.a < 4, c.id));
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8'), sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.match(app, /ptable \}\[path\]/); assert.match(app, /ptableLink\(b\)/); assert.match(app, /ptableParentCard\(R\)/);
+  assert.ok(sw.includes("'js/ptable.js'") && sw.includes("'content/ptable.json'"), 'works offline');
+});
