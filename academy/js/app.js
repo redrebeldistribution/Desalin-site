@@ -1302,19 +1302,30 @@ function checkScores(R, d) {
   return { probs, ok, notes: d.notes || {}, feedback };
 }
 const LANG_NAMES = { en: 'English', fr: 'Français', ht: 'Kreyòl', es: 'Español' };
+// Only work nobody has scored yet goes to Claude, unless the parent asks to score everything again.
+const isScoredB = (R, id) => { const it = writtenItems(R).find((x) => x.id === id), r = R.baseline?.rubrics?.[id] || {};
+  return !!it && it.rubric.every(([c]) => Number.isFinite(r[c])); };   // scored = every criterion has a number
+function pendingExport(R, all = false) {
+  const x = writtenExport(R);
+  if (all) return x;
+  return { ...x, baseline: x.baseline.filter((it) => !it.spoken && !isScoredB(R, it.id)), work: x.work.filter((w) => !w.scoredBy && String(w.text || '').trim()) };
+}
 function claudeCard() {
+  const R = S.rec, pend = pendingExport(R), nNew = pend.baseline.length + pend.work.length;
   const sl = S.rec.settings?.uiLang || 'en';
   const langPick = `<p class="small">💬 ${L(['Messages to the student are written in', 'Les messages à l\'élève sont écrits en', 'Mesaj pou elèv la ekri an', 'Los mensajes al alumno se escriben en'])} <select id="cslang">${Object.entries(LANG_NAMES).map(([k, v]) => `<option value="${k}" ${k === sl ? 'selected' : ''}>${v}</option>`).join('')}</select> <span class="mut">${L(['(the student\'s own screen language)', '(langue d\'écran de l\'élève)', '(lang ekran elèv la)', '(idioma de pantalla del alumno)'])}</span></p>`;
   return `<div class="card"><h3>🤖 ${L(['Score written work with Claude', 'Noter les productions avec Claude', 'Nòt travay ekri ak Claude'])}</h3>
     <p class="small">${L(['1. Download the written answers. 2. Send the file to Claude in your chat. 3. Claude sends back a scores file with a reason for every score. 4. Open it here, check the scores, then apply. Nothing is saved until you click Apply.', '1. Téléchargez les réponses écrites. 2. Envoyez le fichier à Claude dans votre conversation. 3. Claude renvoie un fichier de notes avec une raison pour chaque note. 4. Ouvrez-le ici, vérifiez, puis appliquez. Rien n\'est enregistré avant « Appliquer ».', '1. Telechaje repons ekri yo. 2. Voye fichye a bay Claude nan konvèsasyon an. 3. Claude voye yon fichye nòt ak yon rezon pou chak nòt. 4. Louvri l isit la, verifye, epi aplike. Anyen pa anrejistre anvan ou klike Aplike.'])}</p>
     ${langPick}
-    ${aiCfg()?.provider === 'claude' && aiCfg()?.key ? `<button class="btn red" id="cnow">✨ ${L(['Score with Claude now', 'Noter avec Claude maintenant', 'Fè Claude bay nòt kounye a'])}</button> ` : `<p class="small mut">${L(['Or connect Claude in Settings & AI to score with one click.', 'Ou connectez Claude dans Réglages & IA pour noter en un clic.', 'Oswa konekte Claude nan Paramèt & IA pou bay nòt ak yon sèl klik.'])}</p>`}
+    ${aiCfg()?.provider === 'claude' && aiCfg()?.key ? `<p class="small">📝 ${nNew ? `<b>${nNew}</b> ${L(['new pieces of written work not scored yet', 'nouveaux travaux écrits pas encore notés', 'nouvo travay ekri ki poko gen nòt', 'trabajos escritos nuevos sin calificar'])}` : L(['Everything written so far is already scored. New work appears here when the student writes a Go deeper answer, a challenge, a lab report or a project.', 'Tout ce qui a été écrit est déjà noté. Les nouveaux travaux apparaissent ici quand l\'élève écrit une réponse « Approfondir », un défi, un compte rendu de labo ou un projet.', 'Tout sa ki ekri deja gen nòt. Nouvo travay parèt isit lè elèv la ekri yon repons « Ale pi fon », yon defi, yon rapò laboratwa oswa yon pwojè.', 'Todo lo escrito ya está calificado. El trabajo nuevo aparece aquí cuando el alumno escribe una respuesta de «Profundizar», un desafío, un informe de laboratorio o un proyecto.'])}</p>
+    <button class="btn red" id="cnow" ${nNew ? '' : 'disabled'}>✨ ${L(['Score the new work with Claude', 'Noter les nouveaux travaux avec Claude', 'Fè Claude bay nòt nouvo travay yo', 'Calificar el trabajo nuevo con Claude'])}${nNew ? ` (${nNew})` : ''}</button>
+    <label class="small" style="display:block;margin:6px 0"><input type="checkbox" id="call"> ${L(['Score everything again (also work already scored)', 'Tout renoter (aussi les travaux déjà notés)', 'Bay nòt pou tout ankò (menm sa ki deja gen nòt)', 'Calificar todo de nuevo (también lo ya calificado)'])}</label> ` : `<p class="small mut">${L(['Or connect Claude in Settings & AI to score with one click.', 'Ou connectez Claude dans Réglages & IA pour noter en un clic.', 'Oswa konekte Claude nan Paramèt & IA pou bay nòt ak yon sèl klik.'])}</p>`}
     <button class="btn" id="cexp">📤 ${L(['Download written answers', 'Télécharger les réponses écrites', 'Telechaje repons ekri yo'])}</button>
     <label class="btn ghost" style="cursor:pointer">📥 ${L(['Open scores from Claude', 'Ouvrir les notes de Claude', 'Louvri nòt Claude yo'])}<input type="file" id="cimp" accept=".json,application/json" hidden></label>
     <div id="cprev"></div>${notesStatus()}</div>`;
 }
 function notesStatus() {
-  const all = teacherNotes(); if (!all.length) return `<p class="small mut">💬 ${L(['No feedback for the student yet. Tap ✨ Score with Claude now; when Claude is done, a green bar with an Apply button appears — tap Apply to send the messages to the student.', 'Pas encore de message pour l\'élève : il est créé quand vous appliquez les notes de Claude.', 'Poko gen mesaj pou elèv la: li kreye lè ou aplike nòt Claude yo.'])}</p>`;
+  const all = teacherNotes(); if (!all.length) return `<p class="small mut">💬 ${L(['No feedback for the student yet. Tap ✨ Score the new work with Claude; when Claude is done, a green bar with an Apply button appears — tap Apply to send the messages to the student.', 'Pas encore de message pour l\'élève : il est créé quand vous appliquez les notes de Claude.', 'Poko gen mesaj pou elèv la: li kreye lè ou aplike nòt Claude yo.'])}</p>`;
   const done = all.filter((n) => n.seen).length, read = all.filter((n) => n.read && !n.seen).length;
   return `<p class="small">💬 ${L(['Feedback for the student', 'Messages pour l\'élève', 'Mesaj pou elèv la'])}: <b>${all.length}</b> · ✅ ${done} ${L(['understood', 'compris', 'konprann'])} · 📖 ${read} ${L(['opened, not yet confirmed', 'ouverts, pas encore confirmés', 'louvri, poko konfime'])} · ⏳ ${all.length - done - read} ${L(['not opened', 'pas ouverts', 'pa louvri'])}</p>`;
 }
@@ -1327,9 +1338,10 @@ function claudeBind(R) {
     showScores(d);
   };
   if ($('#cslang')) $('#cslang').onchange = async () => { R.settings ||= {}; R.settings.uiLang = $('#cslang').value; await save(); };
+  if ($('#call')) $('#call').onchange = () => { const n = pendingExport(R, $('#call').checked); $('#cnow').disabled = !(n.baseline.filter((x) => !x.spoken).length + n.work.length); };
   if ($('#cnow')) $('#cnow').onclick = async () => {
     const b = $('#cnow'), label = b.textContent; b.disabled = true; b.textContent = L(['Claude is reading the work… (up to 2 minutes)', 'Claude lit les travaux… (jusqu\'à 2 minutes)', 'Claude ap li travay yo… (jiska 2 minit)']);
-    try { showScores(await scoreWithClaude(aiCfg(), writtenExport(R), (i, n) => { b.textContent = `${L(['Claude is reading the work', 'Claude lit les travaux', 'Claude ap li travay yo', 'Claude está leyendo el trabajo'])}… ${i}/${n}`; })); }
+    try { showScores(await scoreWithClaude(aiCfg(), pendingExport(R, !!$('#call')?.checked), (i, n) => { b.textContent = `${L(['Claude is reading the work', 'Claude lit les travaux', 'Claude ap li travay yo', 'Claude está leyendo el trabajo'])}… ${i}/${n}`; })); }
     catch (e) { $('#cprev').innerHTML = err(e); }
     finally { b.disabled = false; b.textContent = label; }
   };
@@ -1354,7 +1366,7 @@ function claudeBind(R) {
       for (const [id, o] of Object.entries(ok.baseline)) { B.rubrics[id] = { ...(B.rubrics[id] || {}), ...o }; B.rubricBy = { ...(B.rubricBy || {}), [id]: 'Claude, approved by parent' }; if (notes[id]) B.rubricNotes[id] = notes[id]; }
       for (const [id, v] of Object.entries(ok.work)) {
         const w = R.work.find((x) => x.id === id), had = w.scoredBy; w.score = v; w.scoredBy = 'Claude, approved by parent'; if (notes[id]) w.note = notes[id];
-        if (!had) addGrade(R, { date: w.date, subject: w.subject, category: w.category, title: w.title.slice(0, 80), score: v, max: 4, source: { kind: 'claude-rubric, parent-approved', ref: w.id } });
+        if (!had) try { addGrade(R, { date: w.date, subject: w.subject, category: w.category, title: String(w.title || w.kind || id).slice(0, 80), score: v, max: 4, source: { kind: 'parent-rubric', ref: w.id } }); } catch (e) { R.flags.push({ date: today(), msg: `Score saved for "${String(w.title || id).slice(0, 60)}" but not added to the gradebook: ${e.message}` }); }   // never lose the scores and messages over one grade
       }
       await save(); await parent(location.hash.includes('work') ? 'work' : 'baseline');
       if (Object.keys(ok.baseline).length && $('#comp')) $('#comp').click();     // recompute the report with the new scores
@@ -1558,7 +1570,7 @@ async function parent(tab = 'overview') {
     h += levelsCard(R);
     h += `<div class="card"><h2>${L(['New PIN for your child', 'Nouveau PIN'])}</h2><input type="password" id="np" inputmode="numeric" placeholder="6+ digits" style="max-width:200px"> <button class="btn sm" id="nps">${t('save')}</button><div id="msg"></div></div>
      <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label></div>
-     <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. For lessons, only the skill and interest hook are sent, never names or answers; generated lessons are shown only after they pass the skill-map check. Written-work scoring sends the questions and his written answers (no name) only when you click "Score with Claude now".', 'Par défaut : leçons vérifiées seulement. Pour les leçons, seuls la compétence et le centre d\'intérêt sont envoyés. La notation envoie les questions et ses réponses écrites (sans nom) seulement quand vous cliquez « Noter avec Claude ».', 'Pa defo: sèlman leson ki verifye. Pou leson yo, se sèlman konpetans lan ak enterè a ki voye. Pou nòt, kesyon yo ak repons ekri l yo (san non) voye sèlman lè ou klike « Fè Claude bay nòt ».'])}</p>
+     <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. For lessons, only the skill and interest hook are sent, never names or answers; generated lessons are shown only after they pass the skill-map check. Written-work scoring sends the questions and his written answers (no name) only when you click "Score the new work with Claude".', 'Par défaut : leçons vérifiées seulement. Pour les leçons, seuls la compétence et le centre d\'intérêt sont envoyés. La notation envoie les questions et ses réponses écrites (sans nom) seulement quand vous cliquez « Noter avec Claude ».', 'Pa defo: sèlman leson ki verifye. Pou leson yo, se sèlman konpetans lan ak enterè a ki voye. Pou nòt, kesyon yo ak repons ekri l yo (san non) voye sèlman lè ou klike « Fè Claude bay nòt ».'])}</p>
      <details class="small" ${cfg.provider === 'claude' ? 'open' : ''}><summary>${L(['Connecting Claude', 'Connecter Claude', 'Konekte Claude'])}</summary><ol>
        <li>${L(['Sign in at console.anthropic.com (separate from a Claude chat subscription; billed per use).', 'Connectez-vous sur console.anthropic.com (séparé d\'un abonnement Claude ; facturé à l\'usage).', 'Konekte sou console.anthropic.com (separe ak abònman Claude; ou peye pou sa ou itilize).'])}</li>
        <li>${L(['Settings → Limits: set a monthly spend limit you are comfortable with.', 'Settings → Limits : fixez une limite mensuelle.', 'Settings → Limits: mete yon limit chak mwa.'])}</li>

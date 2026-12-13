@@ -2074,3 +2074,14 @@ test('33. grade-4 science (build plan item 6): lessons in English, French, KreyÃ
     }
   }
 });
+
+test('34. Claude scoring (owner, Dec 13 2026: "When score with Claude it\'s the same 9 messages that comes back")', async () => {
+  const { addGrade: add } = await import('../js/engine/records.js');
+  const rec = { grades: [], days: [], work: [{ id: 'deep-2026-12-12-math', subject: 'math', category: 'daily', title: 'Go deeper', text: 'answer', scoredBy: 'Claude, approved by parent' }] };
+  // the Apply button records Claude-scored work with this source; an unknown source used to abort the whole save
+  assert.ok(add(rec, { date: '2026-12-12', subject: 'math', category: 'daily', title: 'Go deeper', score: 3, max: 4, source: { kind: 'parent-rubric', ref: 'deep-2026-12-12-math' } }));
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.ok(!app.includes("kind: 'claude-rubric"), 'no grade source the gradebook rejects');
+  assert.match(app, /scoreWithClaude\(aiCfg\(\), pendingExport\(R,/, 'only work not yet scored is sent, unless the parent ticks score everything again');
+  assert.match(app, /never lose the scores and messages over one grade/);
+});
