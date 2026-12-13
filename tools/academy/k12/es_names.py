@@ -91,7 +91,7 @@ ES = {
 'W3.3': 'Gobierno local, estatal y nacional',
 'W3.4': 'Escasez, decisiones y dinero',
 'W3.5': 'Pueblos indígenas de las Américas: taínos, cheroquis, muscogees (creeks)',
-'W4.1': 'Historia de EE. UU.: de las colonias a la Revolución estadounidense',
+'W4.1': 'Las colonias de las Américas y la Revolución estadounidense',
 'W4.2': 'Saint-Domingue, la esclavitud y la Revolución haitiana (1791–1804)',
 'W4.3': 'Regiones de Estados Unidos y del Caribe',
 'W4.4': 'Usar fuentes primarias',
