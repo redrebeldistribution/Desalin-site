@@ -719,5 +719,329 @@
   "fr": "Chasseur de racines avec un parent. Partie 1 — le jeu des racines : ton parent dit 8 entiers entre 2 et 200 qui ne sont pas des carrés parfaits. Pour chacun, sans calculatrice, tape les deux entiers entre lesquels se trouve sa racine carrée et ton estimation au dixième près. Puis vérifie chaque estimation dans le tableur intégré (🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules) : tape tes estimations de A1 à A8 et la formule =A1*A1 en B1 (et ainsi de suite jusqu'à B8), et compare chaque carré au nombre de ton parent. Améliore toute estimation qui se trompe de plus d'un dixième. Partie 2 — la forme du papier : avec ton parent, mesure le grand côté et le petit côté d'une feuille de papier que vous avez à la maison, en millimètres ou en pouces, divise le grand par le petit et compare le rapport avec √2 ≈ 1,414. Plie la feuille en deux et mesure de nouveau : la demi-feuille a-t-elle la même forme ? Tape tes mesures et une phrase sur ce que tu as trouvé. Pas de sites extérieurs : utilise les nombres et le papier que vous avez à la maison.",
   "ht": "Chasè rasin ak yon paran. Pati 1 — jwèt rasin yo: paran w di 8 nonm antye ant 2 ak 200 ki pa kare pafè. Pou chak, san kalkilatris, tape de nonm antye rasin kare l ant yo ak estimasyon w a yon desimal pre. Apre sa, verifye chak estimasyon nan tablo entegre a (🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil): tape estimasyon ou yo soti nan A1 rive nan A8 ak fòmil =A1*A1 nan B1 (epi konsa jiska B8), epi konpare chak kare ak nonm paran w lan. Amelyore nenpòt estimasyon ki twonpe pa plis pase yon dizyèm. Pati 2 — fòm papye: ak paran w, mezire gwo kote ak ti kote yon fèy papye nou genyen lakay, an milimèt oswa an pous, divize gwo a pa piti a epi konpare rapò a ak √2 ≈ 1,414. Pliye fèy la an de epi mezire ankò: èske mwatye fèy la gen menm fòm lan? Tape mezi ou yo ak yon fraz sou sa ou jwenn. Pa gen sit deyò: sèvi ak nonm ak papye nou genyen lakay.",
   "es": "Cazador de raíces con tu padre o tu madre. Parte 1, el juego de las raíces: tu padre o tu madre dice 8 números enteros entre 2 y 200 que no sean cuadrados perfectos. Para cada uno, sin calculadora, escribe los dos enteros entre los que está su raíz cuadrada y tu estimación con una cifra decimal. Luego comprueba cada estimación en la hoja integrada (🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas): escribe tus estimaciones de A1 a A8 y la fórmula =A1*A1 en B1 (y así hasta B8), y compara cada cuadrado con el número que te dieron. Mejora cualquier estimación que se equivoque en más de una décima. Parte 2, la forma del papel: con tu padre o tu madre, mide el lado largo y el lado corto de una hoja de papel que tengan en casa, en milímetros o en pulgadas, divide el largo entre el corto y compara la razón con √2 ≈ 1.414. Dobla la hoja por la mitad y mide otra vez: ¿la media hoja tiene la misma forma? Escribe tus medidas y una oración sobre lo que encontraste. Sin sitios externos: usa los números y el papel que tienen en casa."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "RATIONALISING THE DENOMINATOR (one step beyond this lesson). Mathematicians prefer not to leave a root at the bottom of a fraction. Multiply the top and the bottom by the same root, which does not change the value because you multiply by 1: 6/√3 = (6 × √3)/(√3 × √3) = 6√3/3 = 2√3. In the same way 1/√2 = √2/2 ≈ 0.707. When the bottom is a sum or difference such as √3 − 1, multiply by its CONJUGATE √3 + 1, because (a − b)(a + b) = a² − b² removes the root: (√3 − 1)(√3 + 1) = 3 − 1 = 2, so 1/(√3 − 1) = (√3 + 1)/2. Expanding brackets with surds follows the same rules as algebra: (1 + √2)² = 1 + 2√2 + 2 = 3 + 2√2, and (2 + √3)(2 − √3) = 4 − 3 = 1.",
+    "ROOTS AS POWERS. A root can be written as a fraction power: a^(1/2) = √a and a^(1/3) = ∛a, because (a^(1/2))² = a^(1/2 + 1/2) = a¹. Then a^(m/n) means 'take the n-th root, then raise to the power m': 8^(2/3) = (∛8)² = 2² = 4, and 27^(4/3) = 3⁴ = 81. A negative power means 'one over': 16^(−1/2) = 1/√16 = 1/4. Work out the root first so the numbers stay small. These rules join the index laws from M8.N1 (a^m × a^n = a^(m+n)) into one system that scientists use for growth, the orbits of planets (Kepler's law T = a^(3/2)) and the size of stars.",
+    "WHY √2 CANNOT BE A FRACTION — a proof by contradiction. Suppose √2 = a/b, a fraction in its lowest terms (a and b have no common factor). Squaring gives a² = 2b², so a² is even, and therefore a is even (the square of an odd number is odd). Write a = 2k: then 4k² = 2b², so b² = 2k² and b is even too. But then a and b share the factor 2, which contradicts 'lowest terms'. So no such fraction exists: √2 is irrational. Greek mathematicians knew this result; Aristotle mentions the proof, and a version was later added to Euclid's Elements (about 300 BCE), and the story that a Pythagorean called Hippasus was punished for revealing it is a legend. Long before, a Babylonian clay tablet now at Yale (YBC 7289, about 1800–1600 BCE) gave √2 in base 60 as 1;24,51,10 ≈ 1.414213, and the Indian Śulba-sūtras (around the 8th–5th centuries BCE) used 1 + 1/3 + 1/(3·4) − 1/(3·4·34) = 577/408 ≈ 1.414216. The fraction 577/408 is so good because 577² − 2 × 408² = 1.",
+    "REPEATING DECIMALS THAT START LATE, AND THE GOLDEN RATIO. If the repeat starts after some digits, use two multiplications. x = 0.1666…: 100x = 16.666… and 10x = 1.666…; subtract: 90x = 15, so x = 15/90 = 1/6. Irrational numbers also appear in nature and design. The golden ratio φ = (1 + √5)/2 ≈ 1.618 is the positive solution of x² = x + 1, so φ² = φ + 1 exactly. Ratios of neighbouring Fibonacci numbers (1, 1, 2, 3, 5, 8, 13, 21, …) get closer and closer to it: 13/8 = 1.625, 21/13 ≈ 1.615. Between any two different numbers there are infinitely many rationals AND infinitely many irrationals: the average of two rationals is rational, and adding a tiny multiple of √2 to a rational gives an irrational."
+   ],
+   "fr": [
+    "RENDRE LE DÉNOMINATEUR RATIONNEL (une étape au-delà de cette leçon). Les mathématiciens préfèrent ne pas laisser de racine au bas d'une fraction. On multiplie le haut et le bas par la même racine, ce qui ne change pas la valeur, car on multiplie par 1 : 6/√3 = (6 × √3)/(√3 × √3) = 6√3/3 = 2√3. De même, 1/√2 = √2/2 ≈ 0,707. Quand le bas est une somme ou une différence comme √3 − 1, on multiplie par son CONJUGUÉ √3 + 1, car (a − b)(a + b) = a² − b² fait disparaître la racine : (√3 − 1)(√3 + 1) = 3 − 1 = 2, donc 1/(√3 − 1) = (√3 + 1)/2. Développer des parenthèses avec des radicaux suit les mêmes règles qu'en algèbre : (1 + √2)² = 1 + 2√2 + 2 = 3 + 2√2, et (2 + √3)(2 − √3) = 4 − 3 = 1.",
+    "LES RACINES COMME PUISSANCES. Une racine peut s'écrire comme une puissance fractionnaire : a^(1/2) = √a et a^(1/3) = ∛a, car (a^(1/2))² = a^(1/2 + 1/2) = a¹. Alors a^(m/n) veut dire « prendre la racine n-ième, puis élever à la puissance m » : 8^(2/3) = (∛8)² = 2² = 4, et 27^(4/3) = 3⁴ = 81. Une puissance négative veut dire « un sur » : 16^(−1/2) = 1/√16 = 1/4. Calcule d'abord la racine pour garder de petits nombres. Ces règles rejoignent les lois des exposants de M8.N1 (a^m × a^n = a^(m+n)) en un seul système que les scientifiques utilisent pour la croissance, l'orbite des planètes (loi de Kepler T = a^(3/2)) et la taille des étoiles.",
+    "POURQUOI √2 NE PEUT PAS ÊTRE UNE FRACTION — une démonstration par l'absurde. Supposons que √2 = a/b, une fraction irréductible (a et b n'ont aucun facteur commun). En élevant au carré : a² = 2b², donc a² est pair, et donc a est pair (le carré d'un nombre impair est impair). Écrivons a = 2k : alors 4k² = 2b², donc b² = 2k² et b est pair lui aussi. Mais alors a et b ont le facteur commun 2, ce qui contredit « irréductible ». Une telle fraction n'existe donc pas : √2 est irrationnel. Les mathématiciens grecs connaissaient ce résultat ; Aristote mentionne la démonstration, et une version a ensuite été ajoutée aux Éléments d'Euclide (vers 300 av. J.-C.), et l'histoire d'un pythagoricien nommé Hippase puni pour l'avoir révélé est une légende. Bien avant, une tablette d'argile babylonienne conservée à Yale (YBC 7289, vers 1800–1600 av. J.-C.) donnait √2 en base 60 : 1;24,51,10 ≈ 1,414213, et les Śulba-sūtras indiens (vers les VIIIe–Ve siècles av. J.-C.) utilisaient 1 + 1/3 + 1/(3·4) − 1/(3·4·34) = 577/408 ≈ 1,414216. La fraction 577/408 est si bonne parce que 577² − 2 × 408² = 1.",
+    "LES DÉCIMAUX PÉRIODIQUES QUI COMMENCENT TARD, ET LE NOMBRE D'OR. Si la répétition commence après quelques chiffres, on fait deux multiplications. x = 0,1666… : 100x = 16,666… et 10x = 1,666… ; on soustrait : 90x = 15, donc x = 15/90 = 1/6. Les nombres irrationnels apparaissent aussi dans la nature et le design. Le nombre d'or φ = (1 + √5)/2 ≈ 1,618 est la solution positive de x² = x + 1, donc φ² = φ + 1 exactement. Les quotients de nombres de Fibonacci voisins (1, 1, 2, 3, 5, 8, 13, 21, …) s'en rapprochent de plus en plus : 13/8 = 1,625, 21/13 ≈ 1,615. Entre deux nombres différents, il y a une infinité de rationnels ET une infinité d'irrationnels : la moyenne de deux rationnels est rationnelle, et ajouter un tout petit multiple de √2 à un rationnel donne un irrationnel."
+   ],
+   "ht": [
+    "FÈ DENOMINATÈ A VIN RASYONÈL (yon etap pi lwen pase leson sa a). Matematisyen yo pa renmen kite yon rasin anba yon fraksyon. Ou miltipliye anwo a ak anba a pa menm rasin lan; sa pa chanje valè a, paske se pa 1 ou miltipliye: 6/√3 = (6 × √3)/(√3 × √3) = 6√3/3 = 2√3. Menm jan an, 1/√2 = √2/2 ≈ 0,707. Lè anba a se yon sòm oswa yon diferans tankou √3 − 1, ou miltipliye pa KONJIGE li √3 + 1, paske (a − b)(a + b) = a² − b² fè rasin lan disparèt: (√3 − 1)(√3 + 1) = 3 − 1 = 2, kidonk 1/(√3 − 1) = (√3 + 1)/2. Devlope parantèz ki gen rasin swiv menm règ ak aljèb: (1 + √2)² = 1 + 2√2 + 2 = 3 + 2√2, epi (2 + √3)(2 − √3) = 4 − 3 = 1.",
+    "RASIN KÒM PISANS. Ou ka ekri yon rasin tankou yon pisans fraksyon: a^(1/2) = √a ak a^(1/3) = ∛a, paske (a^(1/2))² = a^(1/2 + 1/2) = a¹. Answit a^(m/n) vle di « pran rasin n-yèm nan, apre sa leve l a pisans m »: 8^(2/3) = (∛8)² = 2² = 4, epi 27^(4/3) = 3⁴ = 81. Yon pisans negatif vle di « 1 sou »: 16^(−1/2) = 1/√16 = 1/4. Kalkile rasin lan an premye pou chif yo rete piti. Règ sa yo mache ansanm ak lwa ekspozan M8.N1 yo (a^m × a^n = a^(m+n)) nan yon sèl sistèm syantis yo itilize pou kwasans, òbit planèt yo (lwa Kepler T = a^(3/2)) ak gwosè zetwal yo.",
+    "POUKISA √2 PA KA YON FRAKSYON — yon demonstrasyon pa kontradiksyon. Ann sipoze √2 = a/b, yon fraksyon ki senplifye nèt (a ak b pa gen okenn faktè komen). Lè nou leve l o kare: a² = 2b², kidonk a² pè, e se sa ki fè a pè (kare yon nonm enpè toujou enpè). Ann ekri a = 2k: lè sa a 4k² = 2b², kidonk b² = 2k² e b pè tou. Men lè sa a a ak b gen faktè komen 2, sa ki kontredi « senplifye nèt ». Kidonk pa gen fraksyon konsa: √2 irasyonèl. Matematisyen grèk yo te konnen rezilta sa a; Aristòt pale de demonstrasyon an, e pita yo te ajoute yon vèsyon nan Eleman Euclide yo (anviwon 300 anvan Jezikri), e istwa yon pitagorisyen yo rele Ipazòs (Hippase) ki te pini paske li te revele l se yon lejann. Lontan anvan sa, yon tablèt ajil babilonyen ki nan Yale kounye a (YBC 7289, anviwon 1800–1600 anvan Jezikri) te bay √2 nan baz 60: 1;24,51,10 ≈ 1,414213, e Śulba-sūtra endyen yo (anviwon 8yèm–5yèm syèk anvan Jezikri) te itilize 1 + 1/3 + 1/(3·4) − 1/(3·4·34) = 577/408 ≈ 1,414216. Fraksyon 577/408 bon konsa paske 577² − 2 × 408² = 1.",
+    "DESIMAL KI REPETE APRE KÈK CHIF, AK NONM DÒ A. Si repetisyon an kòmanse apre kèk chif, fè de miltiplikasyon. x = 0,1666…: 100x = 16,666… ak 10x = 1,666…; retire: 90x = 15, kidonk x = 15/90 = 1/6. Nonm irasyonèl parèt tou nan lanati ak nan desen objè. Nonm dò a φ = (1 + √5)/2 ≈ 1,618 se solisyon pozitif x² = x + 1, kidonk φ² = φ + 1 egzakteman. Rapò ant nonm Fibonacci vwazen yo (1, 1, 2, 3, 5, 8, 13, 21, …) vin pi pre l chak fwa: 13/8 = 1,625, 21/13 ≈ 1,615. Ant nenpòt de nonm diferan, gen yon enfinite nonm rasyonèl E yon enfinite nonm irasyonèl: mwayèn de nonm rasyonèl rasyonèl, e si ou ajoute yon ti miltip √2 sou yon nonm rasyonèl, ou jwenn yon nonm irasyonèl."
+   ],
+   "es": [
+    "RACIONALIZAR EL DENOMINADOR (un paso más allá de esta lección). Los matemáticos prefieren no dejar una raíz abajo en una fracción. Se multiplican el numerador y el denominador por la misma raíz, lo que no cambia el valor porque se multiplica por 1: 6/√3 = (6 × √3)/(√3 × √3) = 6√3/3 = 2√3. Del mismo modo, 1/√2 = √2/2 ≈ 0.707. Cuando el denominador es una suma o una resta como √3 − 1, se multiplica por su CONJUGADO √3 + 1, porque (a − b)(a + b) = a² − b² elimina la raíz: (√3 − 1)(√3 + 1) = 3 − 1 = 2, así que 1/(√3 − 1) = (√3 + 1)/2. Desarrollar paréntesis con radicales sigue las mismas reglas que el álgebra: (1 + √2)² = 1 + 2√2 + 2 = 3 + 2√2, y (2 + √3)(2 − √3) = 4 − 3 = 1.",
+    "LAS RAÍCES COMO POTENCIAS. Una raíz se puede escribir como una potencia fraccionaria: a^(1/2) = √a y a^(1/3) = ∛a, porque (a^(1/2))² = a^(1/2 + 1/2) = a¹. Entonces a^(m/n) significa «saca la raíz n-ésima y luego eleva a la potencia m»: 8^(2/3) = (∛8)² = 2² = 4, y 27^(4/3) = 3⁴ = 81. Una potencia negativa significa «uno entre»: 16^(−1/2) = 1/√16 = 1/4. Calcula primero la raíz para que los números sigan siendo pequeños. Estas reglas se unen a las leyes de los exponentes de M8.N1 (a^m × a^n = a^(m+n)) en un solo sistema que los científicos usan para el crecimiento, las órbitas de los planetas (ley de Kepler T = a^(3/2)) y el tamaño de las estrellas.",
+    "POR QUÉ √2 NO PUEDE SER UNA FRACCIÓN — una demostración por reducción al absurdo. Supongamos que √2 = a/b, una fracción irreducible (a y b no tienen ningún factor común). Al elevar al cuadrado: a² = 2b², así que a² es par y, por lo tanto, a es par (el cuadrado de un número impar es impar). Escribamos a = 2k: entonces 4k² = 2b², así que b² = 2k² y b también es par. Pero entonces a y b comparten el factor 2, lo que contradice «irreducible». Por lo tanto, no existe tal fracción: √2 es irracional. Los matemáticos griegos conocían este resultado; Aristóteles menciona la demostración, y más tarde se añadió una versión a los Elementos de Euclides (hacia el año 300 a. C.), y la historia de un pitagórico llamado Hipaso castigado por revelarlo es una leyenda. Mucho antes, una tablilla de arcilla babilónica que hoy está en Yale (YBC 7289, hacia 1800–1600 a. C.) daba √2 en base 60: 1;24,51,10 ≈ 1.414213, y los Śulba-sūtras de la India (hacia los siglos VIII–V a. C.) usaban 1 + 1/3 + 1/(3·4) − 1/(3·4·34) = 577/408 ≈ 1.414216. La fracción 577/408 es tan buena porque 577² − 2 × 408² = 1.",
+    "DECIMALES PERIÓDICOS QUE EMPIEZAN TARDE, Y EL NÚMERO ÁUREO. Si la repetición empieza después de algunas cifras, haz dos multiplicaciones. x = 0.1666…: 100x = 16.666… y 10x = 1.666…; resta: 90x = 15, así que x = 15/90 = 1/6. Los números irracionales también aparecen en la naturaleza y en el diseño. El número áureo φ = (1 + √5)/2 ≈ 1.618 es la solución positiva de x² = x + 1, así que φ² = φ + 1 exactamente. Los cocientes de números de Fibonacci vecinos (1, 1, 2, 3, 5, 8, 13, 21, …) se acercan cada vez más a él: 13/8 = 1.625, 21/13 ≈ 1.615. Entre dos números distintos cualesquiera hay infinitos racionales E infinitos irracionales: el promedio de dos racionales es racional, y sumar un múltiplo muy pequeño de √2 a un racional da un irracional."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Rationalise the denominator: write 6/√3 in the form a√b.",
+     "fr": "Rends le dénominateur rationnel : écris 6/√3 sous la forme a√b.",
+     "ht": "Fè denominatè a vin rasyonèl: ekri 6/√3 sou fòm a√b.",
+     "es": "Racionaliza el denominador: escribe 6/√3 en la forma a√b."
+    },
+    "a": "2√3",
+    "calc": "6/sqrt(3)",
+    "why": {
+     "en": "Multiply top and bottom by √3: 6√3/(√3 × √3) = 6√3/3 = 2√3. Check: 2√3 ≈ 3.464 and 6 ÷ 1.732 ≈ 3.464 ✓.",
+     "fr": "Multiplie le haut et le bas par √3 : 6√3/(√3 × √3) = 6√3/3 = 2√3. Vérification : 2√3 ≈ 3,464 et 6 ÷ 1,732 ≈ 3,464 ✓.",
+     "ht": "Miltipliye anwo ak anba pa √3: 6√3/(√3 × √3) = 6√3/3 = 2√3. Verifikasyon: 2√3 ≈ 3,464 ak 6 ÷ 1,732 ≈ 3,464 ✓.",
+     "es": "Multiplica arriba y abajo por √3: 6√3/(√3 × √3) = 6√3/3 = 2√3. Comprobación: 2√3 ≈ 3.464 y 6 ÷ 1.732 ≈ 3.464 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Rationalise the denominator of 10/√5 and simplify. Give the exact answer.",
+     "fr": "Rends rationnel le dénominateur de 10/√5 et simplifie. Donne la valeur exacte.",
+     "ht": "Fè denominatè 10/√5 vin rasyonèl epi senplifye. Bay repons egzak la.",
+     "es": "Racionaliza el denominador de 10/√5 y simplifica. Da la respuesta exacta."
+    },
+    "a": "2√5",
+    "calc": "10/sqrt(5)",
+    "why": {
+     "en": "10/√5 = 10√5/5 = 2√5 (about 4.47). Another way: 10 = 2 × 5 = 2 × √5 × √5, so 10/√5 = 2√5.",
+     "fr": "10/√5 = 10√5/5 = 2√5 (environ 4,47). Autre méthode : 10 = 2 × 5 = 2 × √5 × √5, donc 10/√5 = 2√5.",
+     "ht": "10/√5 = 10√5/5 = 2√5 (anviwon 4,47). Yon lòt fason: 10 = 2 × 5 = 2 × √5 × √5, kidonk 10/√5 = 2√5.",
+     "es": "10/√5 = 10√5/5 = 2√5 (unos 4.47). Otra forma: 10 = 2 × 5 = 2 × √5 × √5, así que 10/√5 = 2√5."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Expand and simplify (1 + √2)². Type it in the form a + b√2.",
+     "fr": "Développe et simplifie (1 + √2)². Tape-le sous la forme a + b√2.",
+     "ht": "Devlope epi senplifye (1 + √2)². Tape l sou fòm a + b√2.",
+     "es": "Desarrolla y simplifica (1 + √2)². Escríbelo en la forma a + b√2."
+    },
+    "a": "3+2√2",
+    "calc": "(1+sqrt(2))^2",
+    "why": {
+     "en": "(1 + √2)(1 + √2) = 1 + √2 + √2 + 2 = 3 + 2√2 (about 5.83). The common mistake 1 + 2 = 3 forgets the middle terms 2 × 1 × √2.",
+     "fr": "(1 + √2)(1 + √2) = 1 + √2 + √2 + 2 = 3 + 2√2 (environ 5,83). L'erreur fréquente 1 + 2 = 3 oublie les termes du milieu 2 × 1 × √2.",
+     "ht": "(1 + √2)(1 + √2) = 1 + √2 + √2 + 2 = 3 + 2√2 (anviwon 5,83). Erè moun fè souvan an, 1 + 2 = 3, bliye tèm nan mitan yo 2 × 1 × √2.",
+     "es": "(1 + √2)(1 + √2) = 1 + √2 + √2 + 2 = 3 + 2√2 (unos 5.83). El error frecuente 1 + 2 = 3 olvida los términos del medio 2 × 1 × √2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Calculate (2 + √3)(2 − √3).",
+     "fr": "Calcule (2 + √3)(2 − √3).",
+     "ht": "Kalkile (2 + √3)(2 − √3).",
+     "es": "Calcula (2 + √3)(2 − √3)."
+    },
+    "a": "1",
+    "calc": "(2+sqrt(3))*(2-sqrt(3))",
+    "why": {
+     "en": "Difference of two squares: (a + b)(a − b) = a² − b² = 4 − 3 = 1. The roots cancel — this is why the conjugate removes a root from a denominator.",
+     "fr": "Différence de deux carrés : (a + b)(a − b) = a² − b² = 4 − 3 = 1. Les racines s'annulent — c'est pourquoi le conjugué fait disparaître une racine d'un dénominateur.",
+     "ht": "Diferans de kare: (a + b)(a − b) = a² − b² = 4 − 3 = 1. Rasin yo anile — se poutèt sa konjige a retire rasin nan yon denominatè.",
+     "es": "Diferencia de cuadrados: (a + b)(a − b) = a² − b² = 4 − 3 = 1. Las raíces se anulan: por eso el conjugado elimina una raíz de un denominador."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Rationalise 1/(√3 − 1). Type the exact answer, for example in the form (√3 + c)/d.",
+     "fr": "Rends rationnel 1/(√3 − 1). Tape la valeur exacte, par exemple sous la forme (√3 + c)/d.",
+     "ht": "Fè 1/(√3 − 1) vin rasyonèl. Tape repons egzak la, pa egzanp sou fòm (√3 + c)/d.",
+     "es": "Racionaliza 1/(√3 − 1). Escribe la respuesta exacta, por ejemplo en la forma (√3 + c)/d."
+    },
+    "a": "(√3+1)/2",
+    "calc": "1/(sqrt(3)-1)",
+    "why": {
+     "en": "Multiply top and bottom by the conjugate √3 + 1: the bottom becomes (√3)² − 1² = 2, so the answer is (√3 + 1)/2 ≈ 1.366. Check: 1 ÷ 0.732 ≈ 1.366 ✓.",
+     "fr": "Multiplie le haut et le bas par le conjugué √3 + 1 : le bas devient (√3)² − 1² = 2, donc la réponse est (√3 + 1)/2 ≈ 1,366. Vérification : 1 ÷ 0,732 ≈ 1,366 ✓.",
+     "ht": "Miltipliye anwo ak anba pa konjige a √3 + 1: anba a vin (√3)² − 1² = 2, kidonk repons lan se (√3 + 1)/2 ≈ 1,366. Verifikasyon: 1 ÷ 0,732 ≈ 1,366 ✓.",
+     "es": "Multiplica arriba y abajo por el conjugado √3 + 1: abajo queda (√3)² − 1² = 2, así que la respuesta es (√3 + 1)/2 ≈ 1.366. Comprobación: 1 ÷ 0.732 ≈ 1.366 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Simplify √75 − √27. Give the exact answer in the form a√b.",
+     "fr": "Simplifie √75 − √27. Donne la valeur exacte sous la forme a√b.",
+     "ht": "Senplifye √75 − √27. Bay repons egzak la sou fòm a√b.",
+     "es": "Simplifica √75 − √27. Da la respuesta exacta en la forma a√b."
+    },
+    "a": "2√3",
+    "calc": "sqrt(75)-sqrt(27)",
+    "why": {
+     "en": "√75 = √(25 × 3) = 5√3 and √27 = √(9 × 3) = 3√3. Like surds subtract like terms: 5√3 − 3√3 = 2√3. (√75 − √27 is NOT √48: roots do not subtract that way.)",
+     "fr": "√75 = √(25 × 3) = 5√3 et √27 = √(9 × 3) = 3√3. Les radicaux semblables se soustraient comme des termes semblables : 5√3 − 3√3 = 2√3. (√75 − √27 n'est PAS √48 : les racines ne se soustraient pas ainsi.)",
+     "ht": "√75 = √(25 × 3) = 5√3 ak √27 = √(9 × 3) = 3√3. Rasin ki sanble retire youn nan lòt tankou tèm ki sanble: 5√3 − 3√3 = 2√3. (√75 − √27 PA √48: rasin pa retire konsa.)",
+     "es": "√75 = √(25 × 3) = 5√3 y √27 = √(9 × 3) = 3√3. Los radicales semejantes se restan como términos semejantes: 5√3 − 3√3 = 2√3. (√75 − √27 NO es √48: las raíces no se restan así.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Evaluate 8^(2/3) without a calculator.",
+     "fr": "Calcule 8^(2/3) sans calculatrice.",
+     "ht": "Kalkile 8^(2/3) san kalkilatris.",
+     "es": "Calcula 8^(2/3) sin calculadora."
+    },
+    "a": "4",
+    "calc": "8^(2/3)",
+    "why": {
+     "en": "The bottom 3 means cube root, the top 2 means square: ∛8 = 2, then 2² = 4. Root first keeps the numbers small (8² = 64 and ∛64 = 4 gives the same).",
+     "fr": "Le 3 du bas veut dire racine cubique, le 2 du haut veut dire carré : ∛8 = 2, puis 2² = 4. La racine d'abord garde de petits nombres (8² = 64 et ∛64 = 4 donne la même chose).",
+     "ht": "3 anba a vle di rasin kib, 2 anwo a vle di kare: ∛8 = 2, apre sa 2² = 4. Lè ou fè rasin lan an premye, chif yo rete piti (8² = 64 ak ∛64 = 4 bay menm bagay la).",
+     "es": "El 3 de abajo significa raíz cúbica y el 2 de arriba, cuadrado: ∛8 = 2, luego 2² = 4. Sacar primero la raíz mantiene los números pequeños (8² = 64 y ∛64 = 4 da lo mismo)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Evaluate 16^(−1/2). Give a fraction.",
+     "fr": "Calcule 16^(−1/2). Donne une fraction.",
+     "ht": "Kalkile 16^(−1/2). Bay yon fraksyon.",
+     "es": "Calcula 16^(−1/2). Da una fracción."
+    },
+    "a": "1/4",
+    "calc": "16^(-1/2)",
+    "why": {
+     "en": "The minus sign means 'one over', the 1/2 means square root: 16^(−1/2) = 1/√16 = 1/4. A negative power never makes the answer negative.",
+     "fr": "Le signe moins veut dire « un sur », le 1/2 veut dire racine carrée : 16^(−1/2) = 1/√16 = 1/4. Une puissance négative ne rend jamais la réponse négative.",
+     "ht": "Siy mwens lan vle di « 1 sou », 1/2 a vle di rasin kare: 16^(−1/2) = 1/√16 = 1/4. Yon pisans negatif pa janm fè repons lan negatif.",
+     "es": "El signo menos significa «uno entre» y el 1/2, raíz cuadrada: 16^(−1/2) = 1/√16 = 1/4. Una potencia negativa nunca hace negativa la respuesta."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Evaluate 27^(4/3) without a calculator.",
+     "fr": "Calcule 27^(4/3) sans calculatrice.",
+     "ht": "Kalkile 27^(4/3) san kalkilatris.",
+     "es": "Calcula 27^(4/3) sin calculadora."
+    },
+    "a": "81",
+    "calc": "27^(4/3)",
+    "why": {
+     "en": "∛27 = 3, then 3⁴ = 3 × 3 × 3 × 3 = 81.",
+     "fr": "∛27 = 3, puis 3⁴ = 3 × 3 × 3 × 3 = 81.",
+     "ht": "∛27 = 3, apre sa 3⁴ = 3 × 3 × 3 × 3 = 81.",
+     "es": "∛27 = 3, luego 3⁴ = 3 × 3 × 3 × 3 = 81."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Write 0.1666… (only the 6 repeats) as a fraction in its simplest form.",
+     "fr": "Écris 0,1666… (seul le 6 se répète) sous forme de fraction irréductible.",
+     "ht": "Ekri 0,1666… (se sèlman 6 la ki repete) tankou yon fraksyon senplifye nèt.",
+     "es": "Escribe 0.1666… (solo se repite el 6) como fracción irreducible."
+    },
+    "a": "1/6",
+    "calc": "15/90",
+    "why": {
+     "en": "x = 0.1666…; 100x = 16.666… and 10x = 1.666…. Subtract: 90x = 15, so x = 15/90 = 1/6. Check: 1 ÷ 6 = 0.1666… ✓.",
+     "fr": "x = 0,1666… ; 100x = 16,666… et 10x = 1,666…. On soustrait : 90x = 15, donc x = 15/90 = 1/6. Vérification : 1 ÷ 6 = 0,1666… ✓.",
+     "ht": "x = 0,1666…; 100x = 16,666… ak 10x = 1,666…. Retire: 90x = 15, kidonk x = 15/90 = 1/6. Verifikasyon: 1 ÷ 6 = 0,1666… ✓.",
+     "es": "x = 0.1666…; 100x = 16.666… y 10x = 1.666…. Resta: 90x = 15, así que x = 15/90 = 1/6. Comprobación: 1 ÷ 6 = 0.1666… ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Calculate 577² − 2 × 408². (This is why the ancient Indian value 577/408 for √2 is so accurate.)",
+     "fr": "Calcule 577² − 2 × 408². (C'est pourquoi l'ancienne valeur indienne 577/408 pour √2 est si précise.)",
+     "ht": "Kalkile 577² − 2 × 408². (Se poutèt sa ansyen valè endyen 577/408 pou √2 a tèlman presi.)",
+     "es": "Calcula 577² − 2 × 408². (Por eso el antiguo valor indio 577/408 para √2 es tan preciso.)"
+    },
+    "a": "1",
+    "calc": "577^2-2*408^2",
+    "why": {
+     "en": "577² = 332,929 and 2 × 408² = 2 × 166,464 = 332,928; the difference is 1. Dividing by 408²: (577/408)² = 2 + 1/166,464, so (577/408)² is only about 0.000006 more than 2.",
+     "fr": "577² = 332 929 et 2 × 408² = 2 × 166 464 = 332 928 ; la différence est 1. En divisant par 408² : (577/408)² = 2 + 1/166 464, donc (577/408)² ne dépasse 2 que d'environ 0,000006.",
+     "ht": "577² = 332 929 ak 2 × 408² = 2 × 166 464 = 332 928; diferans lan se 1. Si ou divize pa 408²: (577/408)² = 2 + 1/166 464, kidonk (577/408)² pi gran pase 2 sèlman pa anviwon 0,000006.",
+     "es": "577² = 332 929 y 2 × 408² = 2 × 166 464 = 332 928; la diferencia es 1. Al dividir entre 408²: (577/408)² = 2 + 1/166 464, así que (577/408)² solo supera a 2 en unos 0.000006."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The golden ratio is φ = (1 + √5)/2. Calculate φ² − φ exactly.",
+     "fr": "Le nombre d'or est φ = (1 + √5)/2. Calcule φ² − φ exactement.",
+     "ht": "Nonm dò a se φ = (1 + √5)/2. Kalkile φ² − φ egzakteman.",
+     "es": "El número áureo es φ = (1 + √5)/2. Calcula φ² − φ exactamente."
+    },
+    "a": "1",
+    "calc": "((1+sqrt(5))/2)^2-(1+sqrt(5))/2",
+    "why": {
+     "en": "φ² = (1 + 2√5 + 5)/4 = (6 + 2√5)/4 = (3 + √5)/2. Then φ² − φ = (3 + √5)/2 − (1 + √5)/2 = 2/2 = 1. So φ² = φ + 1: φ solves x² = x + 1.",
+     "fr": "φ² = (1 + 2√5 + 5)/4 = (6 + 2√5)/4 = (3 + √5)/2. Alors φ² − φ = (3 + √5)/2 − (1 + √5)/2 = 2/2 = 1. Donc φ² = φ + 1 : φ est solution de x² = x + 1.",
+     "ht": "φ² = (1 + 2√5 + 5)/4 = (6 + 2√5)/4 = (3 + √5)/2. Answit φ² − φ = (3 + √5)/2 − (1 + √5)/2 = 2/2 = 1. Kidonk φ² = φ + 1: φ se yon solisyon x² = x + 1.",
+     "es": "φ² = (1 + 2√5 + 5)/4 = (6 + 2√5)/4 = (3 + √5)/2. Entonces φ² − φ = (3 + √5)/2 − (1 + √5)/2 = 2/2 = 1. Así que φ² = φ + 1: φ es solución de x² = x + 1."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "In the proof that √2 is irrational, we suppose √2 = a/b in lowest terms and get a² = 2b². What follows next?",
+     "fr": "Dans la démonstration que √2 est irrationnel, on suppose √2 = a/b irréductible et on obtient a² = 2b². Que peut-on en déduire ensuite ?",
+     "ht": "Nan demonstrasyon ki montre √2 irasyonèl la, nou sipoze √2 = a/b senplifye nèt epi nou jwenn a² = 2b². Kisa ki vin apre?",
+     "es": "En la demostración de que √2 es irracional, suponemos √2 = a/b irreducible y obtenemos a² = 2b². ¿Qué se deduce a continuación?"
+    },
+    "o": {
+     "en": [
+      "a² is even, so a must be even",
+      "b must be odd, so the proof is finished",
+      "a = 2 and b = 1",
+      "a² is odd, so a is odd"
+     ],
+     "fr": [
+      "a² est pair, donc a doit être pair",
+      "b doit être impair, donc la démonstration est finie",
+      "a = 2 et b = 1",
+      "a² est impair, donc a est impair"
+     ],
+     "ht": [
+      "a² pè, kidonk a dwe pè",
+      "b dwe enpè, kidonk demonstrasyon an fini",
+      "a = 2 ak b = 1",
+      "a² enpè, kidonk a enpè"
+     ],
+     "es": [
+      "a² es par, así que a debe ser par",
+      "b debe ser impar, así que la demostración ha terminado",
+      "a = 2 y b = 1",
+      "a² es impar, así que a es impar"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "a² = 2 × (a whole number) is even, and only even numbers have even squares, so a is even. Writing a = 2k then forces b to be even too — the contradiction with 'lowest terms'.",
+     "fr": "a² = 2 × (un entier) est pair, et seuls les nombres pairs ont des carrés pairs, donc a est pair. En écrivant a = 2k, on oblige b à être pair aussi — c'est la contradiction avec « irréductible ».",
+     "ht": "a² = 2 × (yon nonm antye) pè, e se sèlman nonm pè ki gen kare pè, kidonk a pè. Lè ou ekri a = 2k, sa fòse b pè tou — se kontradiksyon an ak « senplifye nèt ».",
+     "es": "a² = 2 × (un entero) es par, y solo los números pares tienen cuadrados pares, así que a es par. Al escribir a = 2k, b también tiene que ser par: es la contradicción con «irreducible»."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which of these numbers is rational?",
+     "fr": "Lequel de ces nombres est rationnel ?",
+     "ht": "Kiyès nan nonm sa yo ki rasyonèl?",
+     "es": "¿Cuál de estos números es racional?"
+    },
+    "o": {
+     "en": [
+      "√(16/9)",
+      "√8",
+      "π/2",
+      "1 + √2"
+     ],
+     "fr": [
+      "√(16/9)",
+      "√8",
+      "π/2",
+      "1 + √2"
+     ],
+     "ht": [
+      "√(16/9)",
+      "√8",
+      "π/2",
+      "1 + √2"
+     ],
+     "es": [
+      "√(16/9)",
+      "√8",
+      "π/2",
+      "1 + √2"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "√(16/9) = 4/3, a fraction. √8 = 2√2, π/2 and 1 + √2 are irrational (a non-zero rational times an irrational, or any rational plus an irrational, stays irrational).",
+     "fr": "√(16/9) = 4/3, une fraction. √8 = 2√2, π/2 et 1 + √2 sont irrationnels (un rationnel non nul multiplié par un irrationnel, ou n'importe quel rationnel ajouté à un irrationnel, reste irrationnel).",
+     "ht": "√(16/9) = 4/3, yon fraksyon. √8 = 2√2, π/2 ak 1 + √2 irasyonèl (yon nonm rasyonèl ki pa zewo miltipliye pa yon nonm irasyonèl, oswa nenpòt nonm rasyonèl ajoute sou yon nonm irasyonèl, rete irasyonèl).",
+     "es": "√(16/9) = 4/3, una fracción. √8 = 2√2, π/2 y 1 + √2 son irracionales (un racional distinto de cero multiplicado por un irracional, o cualquier racional sumado a un irracional, sigue siendo irracional)."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal, with the built-in sheet: 🧰 How to show your work on a phone → Tables and formulas with the sheet → 🛠 Open the sheet; use only what this lesson tells you). A square-root machine. (1) Heron's method for √10. Type 3 in A1. In A2 type =(A1+10/A1)/2, in A3 type =(A2+10/A2)/2 and in A4 type =(A3+10/A3)/2. In B1 type =A1*A1 and do the same in B2, B3 and B4. Type the four guesses and their squares, and say after how many steps the square is 10 to at least 6 decimal places. (2) Heron's method for √2 and the Śulba-sūtras. Clear columns A and B. Type 1 in A1, then in A2, A3 and A4 type =(A1+2/A1)/2, =(A2+2/A2)/2 and =(A3+2/A3)/2. Work the same three steps BY HAND as fractions: 1 → 3/2 → 17/12 → ? Type your third fraction, check that it equals 577/408, and type 577 ÷ 408 from the sheet (type =577/408 in C1). (3) Rationalising. Write each of these with a whole-number denominator, typing every step: 3/√6, 4/(√5 + 1) and (√2 + 1)/(√2 − 1). For each, check your answer in the sheet: type an approximate value of the root in C3 (for example 2.449 for √6), then compare the original expression and your answer using formulas in C4 and C5. (4) In 5–6 typed sentences, explain to a younger student why 0.999… = 1 exactly, using the 10x − x method, and why this does not mean that every repeating decimal is a whole number.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal, avec le tableur intégré : 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur → 🛠 Ouvrir le tableur ; utilise seulement ce que dit cette leçon). Une machine à racines carrées. (1) La méthode de Héron pour √10. Tape 3 en A1. En A2 tape =(A1+10/A1)/2, en A3 tape =(A2+10/A2)/2 et en A4 tape =(A3+10/A3)/2. En B1 tape =A1*A1 et fais de même en B2, B3 et B4. Tape les quatre approximations et leurs carrés, et dis après combien d'étapes le carré vaut 10 à au moins 6 décimales près. (2) La méthode de Héron pour √2 et les Śulba-sūtras. Efface les colonnes A et B. Tape 1 en A1, puis en A2, A3 et A4 tape =(A1+2/A1)/2, =(A2+2/A2)/2 et =(A3+2/A3)/2. Fais les trois mêmes étapes À LA MAIN avec des fractions : 1 → 3/2 → 17/12 → ? Tape ta troisième fraction, vérifie qu'elle est égale à 577/408, et tape la valeur de 577 ÷ 408 donnée par le tableur (tape =577/408 en C1). (3) Rendre rationnel. Écris chacun de ces nombres avec un dénominateur entier, en tapant chaque étape : 3/√6, 4/(√5 + 1) et (√2 + 1)/(√2 − 1). Pour chacun, vérifie ta réponse dans le tableur : tape une valeur approchée de la racine en C3 (par exemple 2.449 pour √6 ; dans le tableur, tape le point décimal), puis compare l'expression de départ et ta réponse avec des formules en C4 et C5. (4) En 5–6 phrases tapées, explique à un élève plus jeune pourquoi 0,999… = 1 exactement, avec la méthode 10x − x, et pourquoi cela ne veut pas dire que tout décimal périodique est un nombre entier.",
+   "ht": "Pwojè pou ale pi lwen (20–30 minit, tape nan jounal ou, ak fèy kalkil ki nan aplikasyon an: 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la → 🛠 Louvri fèy kalkil la; sèvi sèlman ak sa leson sa a di ou). Yon machin rasin kare. (1) Metòd Héron pou √10. Tape 3 nan A1. Nan A2 tape =(A1+10/A1)/2, nan A3 tape =(A2+10/A2)/2 epi nan A4 tape =(A3+10/A3)/2. Nan B1 tape =A1*A1 epi fè menm bagay la nan B2, B3 ak B4. Tape kat estimasyon yo ak kare yo, epi di apre konbyen etap kare a egal 10 ak omwen 6 chif apre vigil la. (2) Metòd Héron pou √2 ak Śulba-sūtra yo. Efase kolòn A ak B. Tape 1 nan A1, apre sa nan A2, A3 ak A4 tape =(A1+2/A1)/2, =(A2+2/A2)/2 ak =(A3+2/A3)/2. Fè menm twa etap yo AK MEN OU, ak fraksyon: 1 → 3/2 → 17/12 → ? Tape twazyèm fraksyon ou an, verifye li egal 577/408, epi tape valè 577 ÷ 408 fèy kalkil la bay (tape =577/408 nan C1). (3) Fè denominatè vin rasyonèl. Ekri chak nonm sa yo ak yon denominatè ki se yon nonm antye, epi tape chak etap: 3/√6, 4/(√5 + 1) ak (√2 + 1)/(√2 − 1). Pou chak, verifye repons ou nan fèy kalkil la: tape yon valè apeprè rasin lan nan C3 (pa egzanp 2.449 pou √6; nan fèy kalkil la, tape pwen desimal la), apre sa konpare ekspresyon depa a ak repons ou ak fòmil nan C4 ak C5. (4) Nan 5–6 fraz ou tape, esplike yon elèv ki pi piti poukisa 0,999… = 1 egzakteman, ak metòd 10x − x la, epi poukisa sa pa vle di tout desimal ki repete se yon nonm antye.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito en tu diario, con la hoja de cálculo integrada: 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja → 🛠 Abrir la hoja; usa solo lo que dice esta lección). Una máquina de raíces cuadradas. (1) El método de Herón para √10. Escribe 3 en A1. En A2 escribe =(A1+10/A1)/2, en A3 escribe =(A2+10/A2)/2 y en A4 escribe =(A3+10/A3)/2. En B1 escribe =A1*A1 y haz lo mismo en B2, B3 y B4. Escribe las cuatro aproximaciones y sus cuadrados, y di después de cuántos pasos el cuadrado vale 10 con al menos 6 decimales. (2) El método de Herón para √2 y los Śulba-sūtras. Borra las columnas A y B. Escribe 1 en A1 y luego en A2, A3 y A4 escribe =(A1+2/A1)/2, =(A2+2/A2)/2 y =(A3+2/A3)/2. Haz los mismos tres pasos A MANO con fracciones: 1 → 3/2 → 17/12 → ? Escribe tu tercera fracción, comprueba que es igual a 577/408 y escribe el valor de 577 ÷ 408 que da la hoja (escribe =577/408 en C1). (3) Racionalizar. Escribe cada uno de estos números con un denominador entero, escribiendo cada paso: 3/√6, 4/(√5 + 1) y (√2 + 1)/(√2 − 1). Para cada uno, comprueba tu respuesta en la hoja: escribe un valor aproximado de la raíz en C3 (por ejemplo 2.449 para √6), y luego compara la expresión original y tu respuesta con fórmulas en C4 y C5. (4) En 5–6 oraciones escritas, explica a un estudiante más joven por qué 0.999… = 1 exactamente, con el método 10x − x, y por qué eso no significa que todo decimal periódico sea un número entero."
+  }
  }
 }
