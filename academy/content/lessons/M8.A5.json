@@ -869,5 +869,376 @@
   "fr": "Défi de calcul mental avec un parent. Ton parent choisit cinq paires de nombres situés à la même distance de part et d'autre d'un nombre rond, par exemple 21 × 19, 32 × 28, 45 × 55, 98 × 102 et 67 × 73. Pour chacune, tape l'écriture avec parenthèses, par exemple 21 × 19 = (20 + 1)(20 − 1) = 400 − 1 = 399, et calcule de tête. Ton parent vérifie chaque réponse avec une calculatrice. Puis on échange : tu choisis trois paires pour ton parent. Termine en tapant une phrase qui explique pourquoi (a + b)(a − b) = a² − b² rend ces produits rapides.",
   "ht": "Defi kalkil nan tèt ak yon paran. Paran w chwazi senk pè nonm ki a menm distans de bò yon nonm wonn, tankou 21 × 19, 32 × 28, 45 × 55, 98 × 102 ak 67 × 73. Pou chak pè, tape fòm ak parantèz la, pa egzanp 21 × 19 = (20 + 1)(20 − 1) = 400 − 1 = 399, epi kalkile l nan tèt ou. Paran w verifye chak repons ak yon kalkilatris. Apre sa, nou chanje wòl: ou chwazi twa pè pou paran w. Fini lè ou tape yon fraz ki eksplike poukisa (a + b)(a − b) = a² − b² fè pwodui sa yo vin rapid.",
   "es": "Desafío de cálculo mental con tu padre o tu madre. Tu padre o tu madre elige cinco parejas de números que estén a la misma distancia a cada lado de un número redondo, como 21 × 19, 32 × 28, 45 × 55, 98 × 102 y 67 × 73. Para cada una, escribe la forma con paréntesis, por ejemplo 21 × 19 = (20 + 1)(20 − 1) = 400 − 1 = 399, y calcula de cabeza. Tu padre o tu madre comprueba cada respuesta con una calculadora. Luego cambien: tú eliges tres parejas para él o ella. Termina escribiendo una frase que explique por qué (a + b)(a − b) = a² − b² hace rápidos estos productos."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "COMPLETING THE SQUARE (one step beyond this lesson). Every quadratic x² + bx + c can be rewritten with one bracket squared: take half of b, square the bracket, then correct the constant. x² + 6x + 11 = (x + 3)² − 9 + 11 = (x + 3)² + 2, because (x + 3)² = x² + 6x + 9 adds 9 that was not there. The new form tells you at once that x² + 6x + 11 is never smaller than 2 (a square is never negative), and that it is smallest when x = −3. When the x² term has a number in front, take it out of the first two terms first: 2x² + 12x + 5 = 2(x² + 6x) + 5 = 2[(x + 3)² − 9] + 5 = 2(x + 3)² − 13. The method is about 1,200 years old: in Baghdad, around 820 CE, Muhammad ibn Musa al-Khwarizmi solved 'a square and ten roots equal thirty-nine' (x² + 10x = 39) by completing a real square: add 25 to make x² + 10x + 25 = 64, so (x + 5)² = 64, x + 5 = 8 and x = 3. The word algebra comes from al-jabr in the title of his book. (He accepted only the positive answer; x = −13 also works.)",
+    "SOLVING QUADRATIC EQUATIONS BY FACTORISING (you meet this fully in week 12). If two numbers multiply to make 0, at least one of them is 0. So first make one side 0, then factorise: x² − 5x − 14 = 0 becomes (x − 7)(x + 2) = 0, so x − 7 = 0 or x + 2 = 0, which gives x = 7 or x = −2. Check each one: 49 − 35 − 14 = 0 and 4 + 10 − 14 = 0. Never divide both sides by x: from x² = 4x, dividing by x gives only x = 4 and loses x = 0. Instead write x² − 4x = 0, so x(x − 4) = 0, and x = 0 or x = 4. In word problems, test both answers against the situation: a rectangle whose length is 3 m more than its width and whose area is 40 m² gives x(x + 3) = 40, x² + 3x − 40 = 0, (x + 8)(x − 5) = 0; a width cannot be −8 m, so the width is 5 m and the length 8 m. The Indian mathematician Brahmagupta stated a general rule for such equations in words in 628 CE.",
+    "BEYOND TWO BRACKETS. Three brackets are expanded two at a time: (x + 1)(x + 2)(x + 3) = (x² + 3x + 2)(x + 3) = x³ + 6x² + 11x + 6. Powers of one bracket follow a pattern: (a + b)² = a² + 2ab + b², (a + b)³ = a³ + 3a²b + 3ab² + b³, and the numbers in front come from the triangle 1 / 1 1 / 1 2 1 / 1 3 3 1 / 1 4 6 4 1, where each number is the sum of the two above it. Blaise Pascal wrote about this triangle in 1654, but it was known centuries earlier: by the Persian mathematician al-Karaji, working in Baghdad (around 1000 CE), and in China, where Yang Hui's book of 1261 credits the earlier mathematician Jia Xian. Some expressions with four terms factorise in pairs (grouping): xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (x + 2)(y + 3). And an equation with algebraic fractions is solved by multiplying both sides by the denominators: 2/(x − 1) = 3/(x + 1) gives 2(x + 1) = 3(x − 1), so 2x + 2 = 3x − 3 and x = 5 — then check that no denominator is 0 for that x."
+   ],
+   "fr": [
+    "COMPLÉTER LE CARRÉ (une étape au-delà de cette leçon). Tout trinôme x² + bx + c peut s'écrire avec une seule parenthèse au carré : prends la moitié de b, élève la parenthèse au carré, puis corrige la constante. x² + 6x + 11 = (x + 3)² − 9 + 11 = (x + 3)² + 2, car (x + 3)² = x² + 6x + 9 ajoute un 9 qui n'était pas là. Cette nouvelle forme dit tout de suite que x² + 6x + 11 n'est jamais plus petit que 2 (un carré n'est jamais négatif), et qu'il est le plus petit quand x = −3. Quand le terme en x² a un nombre devant, mets-le d'abord en facteur dans les deux premiers termes : 2x² + 12x + 5 = 2(x² + 6x) + 5 = 2[(x + 3)² − 9] + 5 = 2(x + 3)² − 13. La méthode a environ 1 200 ans : à Bagdad, vers 820 de notre ère, Muhammad ibn Musa al-Khwarizmi résolvait « un carré et dix racines égalent trente-neuf » (x² + 10x = 39) en complétant un vrai carré : ajoute 25 pour obtenir x² + 10x + 25 = 64, donc (x + 5)² = 64, x + 5 = 8 et x = 3. Le mot algèbre vient de al-jabr, dans le titre de son livre. (Il n'acceptait que la réponse positive ; x = −13 marche aussi.)",
+    "RÉSOUDRE UNE ÉQUATION DU SECOND DEGRÉ EN FACTORISANT (tu verras cela en entier à la semaine 12). Si deux nombres ont un produit égal à 0, au moins l'un des deux vaut 0. Rends donc d'abord un côté égal à 0, puis factorise : x² − 5x − 14 = 0 devient (x − 7)(x + 2) = 0, donc x − 7 = 0 ou x + 2 = 0, ce qui donne x = 7 ou x = −2. Vérifie chacune : 49 − 35 − 14 = 0 et 4 + 10 − 14 = 0. Ne divise jamais les deux côtés par x : à partir de x² = 4x, diviser par x donne seulement x = 4 et fait perdre x = 0. Écris plutôt x² − 4x = 0, donc x(x − 4) = 0, et x = 0 ou x = 4. Dans un problème, teste les deux réponses dans la situation : un rectangle dont la longueur dépasse la largeur de 3 m et dont l'aire est 40 m² donne x(x + 3) = 40, x² + 3x − 40 = 0, (x + 8)(x − 5) = 0 ; une largeur ne peut pas valoir −8 m, donc la largeur est 5 m et la longueur 8 m. Le mathématicien indien Brahmagupta a énoncé en mots une règle générale pour ces équations en 628.",
+    "AU-DELÀ DE DEUX PARENTHÈSES. On développe trois parenthèses deux par deux : (x + 1)(x + 2)(x + 3) = (x² + 3x + 2)(x + 3) = x³ + 6x² + 11x + 6. Les puissances d'une parenthèse suivent un motif : (a + b)² = a² + 2ab + b², (a + b)³ = a³ + 3a²b + 3ab² + b³, et les nombres devant viennent du triangle 1 / 1 1 / 1 2 1 / 1 3 3 1 / 1 4 6 4 1, où chaque nombre est la somme des deux nombres au-dessus. Blaise Pascal a écrit sur ce triangle en 1654, mais on le connaissait des siècles plus tôt : chez le mathématicien persan al-Karaji, qui travaillait à Bagdad (vers l'an 1000) et en Chine, où le livre de Yang Hui (1261) l'attribue à un mathématicien plus ancien, Jia Xian. Certaines expressions à quatre termes se factorisent par paires (regroupement) : xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (x + 2)(y + 3). Et on résout une équation avec des fractions algébriques en multipliant les deux côtés par les dénominateurs : 2/(x − 1) = 3/(x + 1) donne 2(x + 1) = 3(x − 1), donc 2x + 2 = 3x − 3 et x = 5 — vérifie ensuite qu'aucun dénominateur ne vaut 0 pour ce x."
+   ],
+   "ht": [
+    "KONPLETE KARE A (yon etap pi lwen pase leson sa a). Nou ka ekri nenpòt ekspresyon x² + bx + c ak yon sèl parantèz ki o kare: pran mwatye b, mete parantèz la o kare, epi korije konstant lan. x² + 6x + 11 = (x + 3)² − 9 + 11 = (x + 3)² + 2, paske (x + 3)² = x² + 6x + 9 ajoute yon 9 ki pa t la. Nouvo fòm sa a di w touswit x² + 6x + 11 pa janm pi piti pase 2 (yon kare pa janm negatif), e li pi piti lè x = −3. Lè gen yon nonb devan x², mete l an faktè nan de premye tèm yo anvan: 2x² + 12x + 5 = 2(x² + 6x) + 5 = 2[(x + 3)² − 9] + 5 = 2(x + 3)² − 13. Metòd la gen anviwon 1 200 an: nan Bagdad, vè ane 820, Muhammad ibn Musa al-Khwarizmi te rezoud « yon kare ak dis rasin egal trant nèf » (x² + 10x = 39) lè l te konplete yon vrè kare: ajoute 25 pou jwenn x² + 10x + 25 = 64, kidonk (x + 5)² = 64, x + 5 = 8 epi x = 3. Mo aljèb la soti nan al-jabr, nan tit liv li a. (Li te aksepte sèlman repons pozitif la; x = −13 mache tou.)",
+    "REZOUD EKASYON DEGRE DE LÈ W FAKTORIZE (w ap wè sa nèt nan semèn 12). Si de nonb miltipliye youn ak lòt bay 0, omwen youn nan yo se 0. Kidonk, anvan, fè yon bò egal 0, epi faktorize: x² − 5x − 14 = 0 tounen (x − 7)(x + 2) = 0, kidonk x − 7 = 0 oswa x + 2 = 0, sa ki bay x = 7 oswa x = −2. Verifye chak: 49 − 35 − 14 = 0 epi 4 + 10 − 14 = 0. Pa janm divize de bò yo pa x: apati x² = 4x, si w divize pa x ou jwenn sèlman x = 4 epi ou pèdi x = 0. Pito ekri x² − 4x = 0, kidonk x(x − 4) = 0, epi x = 0 oswa x = 4. Nan yon pwoblèm, teste de repons yo nan sitiyasyon an: yon rektang ki gen longè li 3 m pi long pase lajè li e ki gen sifas 40 m² bay x(x + 3) = 40, x² + 3x − 40 = 0, (x + 8)(x − 5) = 0; yon lajè pa ka −8 m, kidonk lajè a se 5 m e longè a 8 m. Matematisyen endyen Brahmagupta te bay yon règ jeneral pou ekasyon sa yo an mo nan ane 628.",
+    "PLIS PASE DE PARANTÈZ. Nou devlope twa parantèz de pa de: (x + 1)(x + 2)(x + 3) = (x² + 3x + 2)(x + 3) = x³ + 6x² + 11x + 6. Pisans yon parantèz swiv yon modèl: (a + b)² = a² + 2ab + b², (a + b)³ = a³ + 3a²b + 3ab² + b³, e nonb ki devan yo soti nan triyang 1 / 1 1 / 1 2 1 / 1 3 3 1 / 1 4 6 4 1, kote chak nonb se sòm de nonb ki anwo l yo. Blaise Pascal te ekri sou triyang sa a an 1654, men moun te konnen l plizyè syèk anvan: ak matematisyen pès al-Karaji, ki t ap travay nan Bagdad (vè ane 1000), ak nan Lachin, kote liv Yang Hui (1261) di se yon matematisyen ki te vin anvan, Jia Xian, ki te ba li. Gen kèk ekspresyon ki gen kat tèm ki faktorize pa pè (regwoupman): xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (x + 2)(y + 3). Epi nou rezoud yon ekasyon ki gen fraksyon aljebrik lè nou miltipliye de bò yo pa denominatè yo: 2/(x − 1) = 3/(x + 1) bay 2(x + 1) = 3(x − 1), kidonk 2x + 2 = 3x − 3 epi x = 5 — apre sa verifye pa gen okenn denominatè ki vin 0 pou x sa a."
+   ],
+   "es": [
+    "COMPLETAR EL CUADRADO (un paso más allá de esta lección). Toda expresión x² + bx + c se puede escribir con un solo paréntesis al cuadrado: toma la mitad de b, eleva el paréntesis al cuadrado y luego corrige la constante. x² + 6x + 11 = (x + 3)² − 9 + 11 = (x + 3)² + 2, porque (x + 3)² = x² + 6x + 9 añade un 9 que no estaba. La nueva forma dice enseguida que x² + 6x + 11 nunca es menor que 2 (un cuadrado nunca es negativo) y que es mínimo cuando x = −3. Cuando el término en x² lleva un número delante, sácalo primero como factor de los dos primeros términos: 2x² + 12x + 5 = 2(x² + 6x) + 5 = 2[(x + 3)² − 9] + 5 = 2(x + 3)² − 13. El método tiene unos 1200 años: en Bagdad, hacia el año 820, Muhammad ibn Musa al-Juarismi resolvía «un cuadrado y diez raíces igualan treinta y nueve» (x² + 10x = 39) completando un cuadrado de verdad: suma 25 para obtener x² + 10x + 25 = 64, así que (x + 5)² = 64, x + 5 = 8 y x = 3. La palabra álgebra viene de al-jabr, en el título de su libro. (Él solo aceptaba la respuesta positiva; x = −13 también sirve.)",
+    "RESOLVER ECUACIONES CUADRÁTICAS FACTORIZANDO (lo verás completo en la semana 12). Si dos números multiplicados dan 0, al menos uno de ellos es 0. Así que primero deja un lado igual a 0 y luego factoriza: x² − 5x − 14 = 0 se convierte en (x − 7)(x + 2) = 0, así que x − 7 = 0 o x + 2 = 0, lo que da x = 7 o x = −2. Comprueba cada una: 49 − 35 − 14 = 0 y 4 + 10 − 14 = 0. Nunca dividas los dos lados entre x: a partir de x² = 4x, dividir entre x da solo x = 4 y pierde x = 0. Escribe en cambio x² − 4x = 0, así que x(x − 4) = 0, y x = 0 o x = 4. En un problema, prueba las dos respuestas en la situación: un rectángulo cuyo largo mide 3 m más que su ancho y cuya área es 40 m² da x(x + 3) = 40, x² + 3x − 40 = 0, (x + 8)(x − 5) = 0; un ancho no puede ser −8 m, así que el ancho es 5 m y el largo 8 m. El matemático indio Brahmagupta enunció con palabras una regla general para estas ecuaciones en el año 628.",
+    "MÁS ALLÁ DE DOS PARÉNTESIS. Tres paréntesis se desarrollan de dos en dos: (x + 1)(x + 2)(x + 3) = (x² + 3x + 2)(x + 3) = x³ + 6x² + 11x + 6. Las potencias de un paréntesis siguen un patrón: (a + b)² = a² + 2ab + b², (a + b)³ = a³ + 3a²b + 3ab² + b³, y los números de delante salen del triángulo 1 / 1 1 / 1 2 1 / 1 3 3 1 / 1 4 6 4 1, donde cada número es la suma de los dos de arriba. Blaise Pascal escribió sobre este triángulo en 1654, pero se conocía siglos antes: con el matemático persa al-Karají, que trabajaba en Bagdad (hacia el año 1000) y en China, donde el libro de Yang Hui (1261) lo atribuye a un matemático anterior, Jia Xian. Algunas expresiones de cuatro términos se factorizan por parejas (agrupando): xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (x + 2)(y + 3). Y una ecuación con fracciones algebraicas se resuelve multiplicando los dos lados por los denominadores: 2/(x − 1) = 3/(x + 1) da 2(x + 1) = 3(x − 1), así que 2x + 2 = 3x − 3 y x = 5; después comprueba que ningún denominador vale 0 para ese x."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Complete the square: x² + 8x + 5 = (x + 4)² + k. What is k? Type the number only.",
+     "fr": "Complète le carré : x² + 8x + 5 = (x + 4)² + k. Combien vaut k ? Tape seulement le nombre.",
+     "ht": "Konplete kare a: x² + 8x + 5 = (x + 4)² + k. Konbyen k vo? Tape nonb lan sèlman.",
+     "es": "Completa el cuadrado: x² + 8x + 5 = (x + 4)² + k. ¿Cuánto vale k? Escribe solo el número."
+    },
+    "a": "-11",
+    "calc": "5-4^2",
+    "why": {
+     "en": "(x + 4)² = x² + 8x + 16, which is 16 too many compared with the constant 5. So x² + 8x + 5 = (x + 4)² − 16 + 5 = (x + 4)² − 11.",
+     "fr": "(x + 4)² = x² + 8x + 16, soit 16 de trop par rapport à la constante 5. Donc x² + 8x + 5 = (x + 4)² − 16 + 5 = (x + 4)² − 11.",
+     "ht": "(x + 4)² = x² + 8x + 16, sa fè 16 an plis konpare ak konstant 5 la. Kidonk x² + 8x + 5 = (x + 4)² − 16 + 5 = (x + 4)² − 11.",
+     "es": "(x + 4)² = x² + 8x + 16, que tiene 16 de más comparado con la constante 5. Así que x² + 8x + 5 = (x + 4)² − 16 + 5 = (x + 4)² − 11."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the smallest value that x² − 10x + 30 can take? Type the number only.",
+     "fr": "Quelle est la plus petite valeur que peut prendre x² − 10x + 30 ? Tape seulement le nombre.",
+     "ht": "Ki pi piti valè x² − 10x + 30 ka genyen? Tape nonb lan sèlman.",
+     "es": "¿Cuál es el valor más pequeño que puede tomar x² − 10x + 30? Escribe solo el número."
+    },
+    "a": "5",
+    "calc": "30-(10/2)^2",
+    "why": {
+     "en": "x² − 10x + 30 = (x − 5)² − 25 + 30 = (x − 5)² + 5. A square is never negative, so the smallest value is 0 + 5 = 5, reached when x = 5.",
+     "fr": "x² − 10x + 30 = (x − 5)² − 25 + 30 = (x − 5)² + 5. Un carré n'est jamais négatif, donc la plus petite valeur est 0 + 5 = 5, atteinte quand x = 5.",
+     "ht": "x² − 10x + 30 = (x − 5)² − 25 + 30 = (x − 5)² + 5. Yon kare pa janm negatif, kidonk pi piti valè a se 0 + 5 = 5, lè x = 5.",
+     "es": "x² − 10x + 30 = (x − 5)² − 25 + 30 = (x − 5)² + 5. Un cuadrado nunca es negativo, así que el valor mínimo es 0 + 5 = 5, cuando x = 5."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Like al-Khwarizmi, solve x² + 6x = 16 by completing the square. What is the positive solution? Type the number only.",
+     "fr": "Comme al-Khwarizmi, résous x² + 6x = 16 en complétant le carré. Quelle est la solution positive ? Tape seulement le nombre.",
+     "ht": "Menm jan ak al-Khwarizmi, rezoud x² + 6x = 16 lè w konplete kare a. Ki solisyon pozitif la? Tape nonb lan sèlman.",
+     "es": "Como al-Juarismi, resuelve x² + 6x = 16 completando el cuadrado. ¿Cuál es la solución positiva? Escribe solo el número."
+    },
+    "a": "2",
+    "calc": "sqrt(16+9)-3",
+    "why": {
+     "en": "Add (6 ÷ 2)² = 9 to both sides: x² + 6x + 9 = 25, so (x + 3)² = 25 and x + 3 = 5, x = 2. Check: 4 + 12 = 16. (The other solution, x + 3 = −5, gives x = −8.)",
+     "fr": "Ajoute (6 ÷ 2)² = 9 des deux côtés : x² + 6x + 9 = 25, donc (x + 3)² = 25 et x + 3 = 5, x = 2. Vérification : 4 + 12 = 16. (L'autre solution, x + 3 = −5, donne x = −8.)",
+     "ht": "Ajoute (6 ÷ 2)² = 9 sou de bò yo: x² + 6x + 9 = 25, kidonk (x + 3)² = 25 epi x + 3 = 5, x = 2. Verifikasyon: 4 + 12 = 16. (Lòt solisyon an, x + 3 = −5, bay x = −8.)",
+     "es": "Suma (6 ÷ 2)² = 9 a los dos lados: x² + 6x + 9 = 25, así que (x + 3)² = 25 y x + 3 = 5, x = 2. Comprobación: 4 + 12 = 16. (La otra solución, x + 3 = −5, da x = −8.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Write 2x² + 8x + 3 in the form 2(x + 2)² + k. What is k? Type the number only.",
+     "fr": "Écris 2x² + 8x + 3 sous la forme 2(x + 2)² + k. Combien vaut k ? Tape seulement le nombre.",
+     "ht": "Ekri 2x² + 8x + 3 sou fòm 2(x + 2)² + k. Konbyen k vo? Tape nonb lan sèlman.",
+     "es": "Escribe 2x² + 8x + 3 en la forma 2(x + 2)² + k. ¿Cuánto vale k? Escribe solo el número."
+    },
+    "a": "-5",
+    "calc": "3-2*2^2",
+    "why": {
+     "en": "2x² + 8x + 3 = 2(x² + 4x) + 3 = 2[(x + 2)² − 4] + 3 = 2(x + 2)² − 8 + 3 = 2(x + 2)² − 5. Careful: the −4 inside the bracket is multiplied by 2.",
+     "fr": "2x² + 8x + 3 = 2(x² + 4x) + 3 = 2[(x + 2)² − 4] + 3 = 2(x + 2)² − 8 + 3 = 2(x + 2)² − 5. Attention : le −4 dans le crochet est multiplié par 2.",
+     "ht": "2x² + 8x + 3 = 2(x² + 4x) + 3 = 2[(x + 2)² − 4] + 3 = 2(x + 2)² − 8 + 3 = 2(x + 2)² − 5. Atansyon: −4 ki nan kwochè a miltipliye pa 2.",
+     "es": "2x² + 8x + 3 = 2(x² + 4x) + 3 = 2[(x + 2)² − 4] + 3 = 2(x + 2)² − 8 + 3 = 2(x + 2)² − 5. Cuidado: el −4 dentro del corchete se multiplica por 2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Solve x² − 5x − 14 = 0. What is the larger solution? Type the number only.",
+     "fr": "Résous x² − 5x − 14 = 0. Quelle est la plus grande solution ? Tape seulement le nombre.",
+     "ht": "Rezoud x² − 5x − 14 = 0. Ki pi gwo solisyon an? Tape nonb lan sèlman.",
+     "es": "Resuelve x² − 5x − 14 = 0. ¿Cuál es la solución mayor? Escribe solo el número."
+    },
+    "a": "7",
+    "calc": "(5+sqrt(25+56))/2",
+    "why": {
+     "en": "Two numbers that multiply to −14 and add to −5 are −7 and 2: (x − 7)(x + 2) = 0, so x = 7 or x = −2. The larger is 7. Check: 49 − 35 − 14 = 0.",
+     "fr": "Deux nombres de produit −14 et de somme −5 : −7 et 2. (x − 7)(x + 2) = 0, donc x = 7 ou x = −2. La plus grande est 7. Vérification : 49 − 35 − 14 = 0.",
+     "ht": "De nonb ki bay −14 lè w miltipliye yo e −5 lè w adisyone yo: −7 ak 2. (x − 7)(x + 2) = 0, kidonk x = 7 oswa x = −2. Pi gwo a se 7. Verifikasyon: 49 − 35 − 14 = 0.",
+     "es": "Dos números que multiplicados dan −14 y sumados −5: −7 y 2. (x − 7)(x + 2) = 0, así que x = 7 o x = −2. La mayor es 7. Comprobación: 49 − 35 − 14 = 0."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A vegetable plot in Kenscoff is 3 m longer than it is wide, and its area is 40 m². How wide is it, in metres? Type the number only.",
+     "fr": "Un potager à Kenscoff est 3 m plus long que large, et son aire est 40 m². Quelle est sa largeur, en mètres ? Tape seulement le nombre.",
+     "ht": "Yon jaden legim nan Kenscoff gen 3 m plis nan longè pase nan lajè, e sifas li se 40 m². Ki lajè li, an mèt? Tape nonb lan sèlman.",
+     "es": "Un huerto en Kenscoff mide 3 m más de largo que de ancho, y su área es 40 m². ¿Cuánto mide de ancho, en metros? Escribe solo el número."
+    },
+    "a": "5",
+    "calc": "(-3+sqrt(9+160))/2",
+    "why": {
+     "en": "Width x, length x + 3: x(x + 3) = 40, so x² + 3x − 40 = 0 and (x + 8)(x − 5) = 0. A width cannot be −8, so x = 5 m (and the length is 8 m; 5 × 8 = 40).",
+     "fr": "Largeur x, longueur x + 3 : x(x + 3) = 40, donc x² + 3x − 40 = 0 et (x + 8)(x − 5) = 0. Une largeur ne peut pas valoir −8, donc x = 5 m (et la longueur est 8 m ; 5 × 8 = 40).",
+     "ht": "Lajè x, longè x + 3: x(x + 3) = 40, kidonk x² + 3x − 40 = 0 epi (x + 8)(x − 5) = 0. Yon lajè pa ka −8, kidonk x = 5 m (e longè a se 8 m; 5 × 8 = 40).",
+     "es": "Ancho x, largo x + 3: x(x + 3) = 40, así que x² + 3x − 40 = 0 y (x + 8)(x − 5) = 0. Un ancho no puede ser −8, así que x = 5 m (y el largo es 8 m; 5 × 8 = 40)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Solve 2x² + 7x + 3 = 0. One solution is a whole number and one is not. Type the one that is not, as a decimal.",
+     "fr": "Résous 2x² + 7x + 3 = 0. Une solution est un nombre entier et l'autre non. Tape celle qui n'est pas entière, sous forme décimale.",
+     "ht": "Rezoud 2x² + 7x + 3 = 0. Youn nan solisyon yo se yon nonb antye, lòt la pa sa. Tape sa ki pa antye a, an desimal.",
+     "es": "Resuelve 2x² + 7x + 3 = 0. Una solución es un número entero y la otra no. Escribe la que no es entera, como decimal."
+    },
+    "a": "-0.5",
+    "calc": "(-7+sqrt(49-24))/4",
+    "why": {
+     "en": "2x² + 7x + 3 = (2x + 1)(x + 3) = 0, so 2x + 1 = 0 (x = −0.5) or x + 3 = 0 (x = −3). Check −0.5: 2 × 0.25 − 3.5 + 3 = 0.",
+     "fr": "2x² + 7x + 3 = (2x + 1)(x + 3) = 0, donc 2x + 1 = 0 (x = −0,5) ou x + 3 = 0 (x = −3). Vérifie −0,5 : 2 × 0,25 − 3,5 + 3 = 0.",
+     "ht": "2x² + 7x + 3 = (2x + 1)(x + 3) = 0, kidonk 2x + 1 = 0 (x = −0,5) oswa x + 3 = 0 (x = −3). Verifye −0,5: 2 × 0,25 − 3,5 + 3 = 0.",
+     "es": "2x² + 7x + 3 = (2x + 1)(x + 3) = 0, así que 2x + 1 = 0 (x = −0.5) o x + 3 = 0 (x = −3). Comprueba −0.5: 2 × 0.25 − 3.5 + 3 = 0."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A student solves x² = 4x by dividing both sides by x and writes 'x = 4'. What is wrong?",
+     "fr": "Un élève résout x² = 4x en divisant les deux côtés par x et écrit « x = 4 ». Qu'est-ce qui ne va pas ?",
+     "ht": "Yon elèv rezoud x² = 4x lè l divize de bò yo pa x epi li ekri « x = 4 ». Ki sa ki pa bon?",
+     "es": "Un estudiante resuelve x² = 4x dividiendo los dos lados entre x y escribe «x = 4». ¿Qué está mal?"
+    },
+    "o": {
+     "en": [
+      "Dividing by x loses the solution x = 0: x² − 4x = 0 gives x(x − 4) = 0, so x = 0 or x = 4",
+      "Nothing: x = 4 is the only solution",
+      "The solutions are x = 2 and x = −2",
+      "The solutions are x = 4 and x = −4"
+     ],
+     "fr": [
+      "Diviser par x fait perdre la solution x = 0 : x² − 4x = 0 donne x(x − 4) = 0, donc x = 0 ou x = 4",
+      "Rien : x = 4 est la seule solution",
+      "Les solutions sont x = 2 et x = −2",
+      "Les solutions sont x = 4 et x = −4"
+     ],
+     "ht": [
+      "Lè w divize pa x ou pèdi solisyon x = 0: x² − 4x = 0 bay x(x − 4) = 0, kidonk x = 0 oswa x = 4",
+      "Anyen: x = 4 se sèl solisyon an",
+      "Solisyon yo se x = 2 ak x = −2",
+      "Solisyon yo se x = 4 ak x = −4"
+     ],
+     "es": [
+      "Dividir entre x pierde la solución x = 0: x² − 4x = 0 da x(x − 4) = 0, así que x = 0 o x = 4",
+      "Nada: x = 4 es la única solución",
+      "Las soluciones son x = 2 y x = −2",
+      "Las soluciones son x = 4 y x = −4"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "You may not divide by x when x could be 0. Put everything on one side and factorise: x(x − 4) = 0. Both x = 0 (0 = 0) and x = 4 (16 = 16) work.",
+     "fr": "On ne peut pas diviser par x quand x peut valoir 0. Mets tout d'un côté et factorise : x(x − 4) = 0. x = 0 (0 = 0) et x = 4 (16 = 16) marchent tous les deux.",
+     "ht": "Ou pa gen dwa divize pa x lè x ka vo 0. Mete tout bagay sou yon bò epi faktorize: x(x − 4) = 0. Ni x = 0 (0 = 0) ni x = 4 (16 = 16) mache.",
+     "es": "No se puede dividir entre x cuando x podría ser 0. Pasa todo a un lado y factoriza: x(x − 4) = 0. Sirven x = 0 (0 = 0) y x = 4 (16 = 16)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Expand (x + 1)(x + 2)(x + 3). What is the coefficient of x? Type the number only.",
+     "fr": "Développe (x + 1)(x + 2)(x + 3). Quel est le coefficient de x ? Tape seulement le nombre.",
+     "ht": "Devlope (x + 1)(x + 2)(x + 3). Ki koyefisyan x? Tape nonb lan sèlman.",
+     "es": "Desarrolla (x + 1)(x + 2)(x + 3). ¿Cuál es el coeficiente de x? Escribe solo el número."
+    },
+    "a": "11",
+    "calc": "1*2+1*3+2*3",
+    "why": {
+     "en": "(x + 1)(x + 2) = x² + 3x + 2. Then (x² + 3x + 2)(x + 3) = x³ + 3x² + 3x² + 9x + 2x + 6 = x³ + 6x² + 11x + 6. Check with x = 1: 2 × 3 × 4 = 24 and 1 + 6 + 11 + 6 = 24.",
+     "fr": "(x + 1)(x + 2) = x² + 3x + 2. Puis (x² + 3x + 2)(x + 3) = x³ + 3x² + 3x² + 9x + 2x + 6 = x³ + 6x² + 11x + 6. Vérifie avec x = 1 : 2 × 3 × 4 = 24 et 1 + 6 + 11 + 6 = 24.",
+     "ht": "(x + 1)(x + 2) = x² + 3x + 2. Apre sa (x² + 3x + 2)(x + 3) = x³ + 3x² + 3x² + 9x + 2x + 6 = x³ + 6x² + 11x + 6. Verifye ak x = 1: 2 × 3 × 4 = 24 epi 1 + 6 + 11 + 6 = 24.",
+     "es": "(x + 1)(x + 2) = x² + 3x + 2. Luego (x² + 3x + 2)(x + 3) = x³ + 3x² + 3x² + 9x + 2x + 6 = x³ + 6x² + 11x + 6. Comprueba con x = 1: 2 × 3 × 4 = 24 y 1 + 6 + 11 + 6 = 24."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Expand (x + 2)³. What is the coefficient of x? Type the number only.",
+     "fr": "Développe (x + 2)³. Quel est le coefficient de x ? Tape seulement le nombre.",
+     "ht": "Devlope (x + 2)³. Ki koyefisyan x? Tape nonb lan sèlman.",
+     "es": "Desarrolla (x + 2)³. ¿Cuál es el coeficiente de x? Escribe solo el número."
+    },
+    "a": "12",
+    "calc": "3*2^2",
+    "why": {
+     "en": "(a + b)³ = a³ + 3a²b + 3ab² + b³ with a = x and b = 2: x³ + 6x² + 12x + 8. The x term is 3 × x × 2² = 12x. Check with x = 1: 3³ = 27 and 1 + 6 + 12 + 8 = 27.",
+     "fr": "(a + b)³ = a³ + 3a²b + 3ab² + b³ avec a = x et b = 2 : x³ + 6x² + 12x + 8. Le terme en x est 3 × x × 2² = 12x. Vérifie avec x = 1 : 3³ = 27 et 1 + 6 + 12 + 8 = 27.",
+     "ht": "(a + b)³ = a³ + 3a²b + 3ab² + b³ ak a = x epi b = 2: x³ + 6x² + 12x + 8. Tèm ak x la se 3 × x × 2² = 12x. Verifye ak x = 1: 3³ = 27 epi 1 + 6 + 12 + 8 = 27.",
+     "es": "(a + b)³ = a³ + 3a²b + 3ab² + b³ con a = x y b = 2: x³ + 6x² + 12x + 8. El término en x es 3 × x × 2² = 12x. Comprueba con x = 1: 3³ = 27 y 1 + 6 + 12 + 8 = 27."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Use the row 1 4 6 4 1 of the triangle to expand (x + 2)⁴. What is the coefficient of x²? Type the number only.",
+     "fr": "Utilise la ligne 1 4 6 4 1 du triangle pour développer (x + 2)⁴. Quel est le coefficient de x² ? Tape seulement le nombre.",
+     "ht": "Sèvi ak liy 1 4 6 4 1 triyang lan pou devlope (x + 2)⁴. Ki koyefisyan x²? Tape nonb lan sèlman.",
+     "es": "Usa la fila 1 4 6 4 1 del triángulo para desarrollar (x + 2)⁴. ¿Cuál es el coeficiente de x²? Escribe solo el número."
+    },
+    "a": "24",
+    "calc": "6*2^2",
+    "why": {
+     "en": "(x + 2)⁴ = 1·x⁴ + 4·x³·2 + 6·x²·2² + 4·x·2³ + 1·2⁴ = x⁴ + 8x³ + 24x² + 32x + 16. The x² term is 6 × 4 = 24. Check with x = 1: 3⁴ = 81 and 1 + 8 + 24 + 32 + 16 = 81.",
+     "fr": "(x + 2)⁴ = 1·x⁴ + 4·x³·2 + 6·x²·2² + 4·x·2³ + 1·2⁴ = x⁴ + 8x³ + 24x² + 32x + 16. Le terme en x² vaut 6 × 4 = 24. Vérifie avec x = 1 : 3⁴ = 81 et 1 + 8 + 24 + 32 + 16 = 81.",
+     "ht": "(x + 2)⁴ = 1·x⁴ + 4·x³·2 + 6·x²·2² + 4·x·2³ + 1·2⁴ = x⁴ + 8x³ + 24x² + 32x + 16. Tèm ak x² la se 6 × 4 = 24. Verifye ak x = 1: 3⁴ = 81 epi 1 + 8 + 24 + 32 + 16 = 81.",
+     "es": "(x + 2)⁴ = 1·x⁴ + 4·x³·2 + 6·x²·2² + 4·x·2³ + 1·2⁴ = x⁴ + 8x³ + 24x² + 32x + 16. El término en x² es 6 × 4 = 24. Comprueba con x = 1: 3⁴ = 81 y 1 + 8 + 24 + 32 + 16 = 81."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Without a calculator, work out 2027² − 2023². Type the number only.",
+     "fr": "Sans calculatrice, calcule 2027² − 2023². Tape seulement le nombre.",
+     "ht": "San kalkilatris, kalkile 2027² − 2023². Tape nonb lan sèlman.",
+     "es": "Sin calculadora, calcula 2027² − 2023². Escribe solo el número."
+    },
+    "a": "16200",
+    "calc": "2027^2-2023^2",
+    "why": {
+     "en": "a² − b² = (a + b)(a − b) = (2027 + 2023)(2027 − 2023) = 4050 × 4 = 16,200. Squaring both four-digit numbers would take far longer.",
+     "fr": "a² − b² = (a + b)(a − b) = (2027 + 2023)(2027 − 2023) = 4 050 × 4 = 16 200. Élever les deux nombres au carré serait bien plus long.",
+     "ht": "a² − b² = (a + b)(a − b) = (2027 + 2023)(2027 − 2023) = 4 050 × 4 = 16 200. Si w te mete de nonb sa yo o kare, sa t ap pran pi lontan anpil.",
+     "es": "a² − b² = (a + b)(a − b) = (2027 + 2023)(2027 − 2023) = 4050 × 4 = 16 200. Elevar al cuadrado los dos números llevaría mucho más tiempo."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Factorise xy + 3x + 2y + 6 by grouping, then find its value when x = 3 and y = 7. Type the number only.",
+     "fr": "Factorise xy + 3x + 2y + 6 par regroupement, puis trouve sa valeur quand x = 3 et y = 7. Tape seulement le nombre.",
+     "ht": "Faktorize xy + 3x + 2y + 6 pa regwoupman, epi jwenn valè li lè x = 3 ak y = 7. Tape nonb lan sèlman.",
+     "es": "Factoriza xy + 3x + 2y + 6 agrupando y halla su valor cuando x = 3 e y = 7. Escribe solo el número."
+    },
+    "a": "50",
+    "calc": "3*7+3*3+2*7+6",
+    "why": {
+     "en": "xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (x + 2)(y + 3). With x = 3, y = 7: 5 × 10 = 50. Check without factorising: 21 + 9 + 14 + 6 = 50.",
+     "fr": "xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (x + 2)(y + 3). Avec x = 3, y = 7 : 5 × 10 = 50. Vérifie sans factoriser : 21 + 9 + 14 + 6 = 50.",
+     "ht": "xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (x + 2)(y + 3). Ak x = 3, y = 7: 5 × 10 = 50. Verifye san faktorize: 21 + 9 + 14 + 6 = 50.",
+     "es": "xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (x + 2)(y + 3). Con x = 3, y = 7: 5 × 10 = 50. Comprueba sin factorizar: 21 + 9 + 14 + 6 = 50."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Solve 2/(x − 1) = 3/(x + 1). x = ? Type the number only.",
+     "fr": "Résous 2/(x − 1) = 3/(x + 1). x = ? Tape seulement le nombre.",
+     "ht": "Rezoud 2/(x − 1) = 3/(x + 1). x = ? Tape nonb lan sèlman.",
+     "es": "Resuelve 2/(x − 1) = 3/(x + 1). x = ? Escribe solo el número."
+    },
+    "a": "5",
+    "calc": "(2+3)/(3-2)",
+    "why": {
+     "en": "Multiply both sides by (x − 1)(x + 1): 2(x + 1) = 3(x − 1), so 2x + 2 = 3x − 3 and x = 5. Check: 2/4 = 0.5 and 3/6 = 0.5, and neither denominator is 0.",
+     "fr": "Multiplie les deux côtés par (x − 1)(x + 1) : 2(x + 1) = 3(x − 1), donc 2x + 2 = 3x − 3 et x = 5. Vérification : 2/4 = 0,5 et 3/6 = 0,5, et aucun dénominateur ne vaut 0.",
+     "ht": "Miltipliye de bò yo pa (x − 1)(x + 1): 2(x + 1) = 3(x − 1), kidonk 2x + 2 = 3x − 3 epi x = 5. Verifikasyon: 2/4 = 0,5 epi 3/6 = 0,5, e pa gen denominatè ki vo 0.",
+     "es": "Multiplica los dos lados por (x − 1)(x + 1): 2(x + 1) = 3(x − 1), así que 2x + 2 = 3x − 3 y x = 5. Comprobación: 2/4 = 0.5 y 3/6 = 0.5, y ningún denominador vale 0."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Simplify (x² + x − 6)/(x² − 4), then give its value when x = 4, as a fraction.",
+     "fr": "Simplifie (x² + x − 6)/(x² − 4), puis donne sa valeur quand x = 4, sous forme de fraction.",
+     "ht": "Senplifye (x² + x − 6)/(x² − 4), epi bay valè li lè x = 4, an fraksyon.",
+     "es": "Simplifica (x² + x − 6)/(x² − 4) y da su valor cuando x = 4, como fracción."
+    },
+    "a": "7/6",
+    "calc": "(16+4-6)/(16-4)",
+    "why": {
+     "en": "Top: (x + 3)(x − 2). Bottom: (x + 2)(x − 2). Cancel the common factor (x − 2): (x + 3)/(x + 2). At x = 4: 7/6. Check in the original: (16 + 4 − 6)/(16 − 4) = 14/12 = 7/6. (The original has no value at x = 2 or x = −2.)",
+     "fr": "Haut : (x + 3)(x − 2). Bas : (x + 2)(x − 2). On simplifie par le facteur commun (x − 2) : (x + 3)/(x + 2). Pour x = 4 : 7/6. Vérifie dans l'original : (16 + 4 − 6)/(16 − 4) = 14/12 = 7/6. (L'original n'a pas de valeur pour x = 2 ou x = −2.)",
+     "ht": "Anwo: (x + 3)(x − 2). Anba: (x + 2)(x − 2). Retire faktè komen (x − 2) a: (x + 3)/(x + 2). Lè x = 4: 7/6. Verifye nan orijinal la: (16 + 4 − 6)/(16 − 4) = 14/12 = 7/6. (Orijinal la pa gen valè lè x = 2 oswa x = −2.)",
+     "es": "Arriba: (x + 3)(x − 2). Abajo: (x + 2)(x − 2). Se cancela el factor común (x − 2): (x + 3)/(x + 2). Con x = 4: 7/6. Comprueba en la original: (16 + 4 − 6)/(16 − 4) = 14/12 = 7/6. (La original no tiene valor para x = 2 ni x = −2.)"
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which is equal to (a − b)³?",
+     "fr": "Lequel est égal à (a − b)³ ?",
+     "ht": "Kilès ki egal (a − b)³?",
+     "es": "¿Cuál es igual a (a − b)³?"
+    },
+    "o": {
+     "en": [
+      "a³ − 3a²b + 3ab² − b³",
+      "a³ − b³",
+      "a³ − 3a²b − 3ab² − b³",
+      "a³ + 3a²b − 3ab² − b³"
+     ],
+     "fr": [
+      "a³ − 3a²b + 3ab² − b³",
+      "a³ − b³",
+      "a³ − 3a²b − 3ab² − b³",
+      "a³ + 3a²b − 3ab² − b³"
+     ],
+     "ht": [
+      "a³ − 3a²b + 3ab² − b³",
+      "a³ − b³",
+      "a³ − 3a²b − 3ab² − b³",
+      "a³ + 3a²b − 3ab² − b³"
+     ],
+     "es": [
+      "a³ − 3a²b + 3ab² − b³",
+      "a³ − b³",
+      "a³ − 3a²b − 3ab² − b³",
+      "a³ + 3a²b − 3ab² − b³"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Replace b by −b in (a + b)³ = a³ + 3a²b + 3ab² + b³: odd powers of b change sign, so the signs alternate + − + −. Test with a = 3, b = 1: 2³ = 8 and 27 − 27 + 9 − 1 = 8.",
+     "fr": "Remplace b par −b dans (a + b)³ = a³ + 3a²b + 3ab² + b³ : les puissances impaires de b changent de signe, donc les signes alternent + − + −. Teste avec a = 3, b = 1 : 2³ = 8 et 27 − 27 + 9 − 1 = 8.",
+     "ht": "Ranplase b pa −b nan (a + b)³ = a³ + 3a²b + 3ab² + b³: pisans enpè b yo chanje siy, kidonk siy yo altène + − + −. Teste ak a = 3, b = 1: 2³ = 8 epi 27 − 27 + 9 − 1 = 8.",
+     "es": "Cambia b por −b en (a + b)³ = a³ + 3a²b + 3ab² + b³: las potencias impares de b cambian de signo, así que los signos alternan + − + −. Prueba con a = 3, b = 1: 2³ = 8 y 27 − 27 + 9 − 1 = 8."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two consecutive positive whole numbers multiply to 156. What is the larger number? Type the number only.",
+     "fr": "Deux nombres entiers positifs consécutifs ont pour produit 156. Quel est le plus grand ? Tape seulement le nombre.",
+     "ht": "De nonb antye pozitif youn dèyè lòt bay 156 lè w miltipliye yo. Ki pi gwo a? Tape nonb lan sèlman.",
+     "es": "Dos números enteros positivos consecutivos multiplicados dan 156. ¿Cuál es el mayor? Escribe solo el número."
+    },
+    "a": "13",
+    "calc": "(1+sqrt(1+4*156))/2",
+    "why": {
+     "en": "n(n + 1) = 156 gives n² + n − 156 = 0 = (n + 13)(n − 12), so n = 12 (the positive one we want; n = −13 is rejected), and the numbers are 12 and 13. Check: 12 × 13 = 156.",
+     "fr": "n(n + 1) = 156 donne n² + n − 156 = 0 = (n + 13)(n − 12), donc n = 12 (le nombre entier positif cherché), et les nombres sont 12 et 13. Vérification : 12 × 13 = 156.",
+     "ht": "n(n + 1) = 156 bay n² + n − 156 = 0 = (n + 13)(n − 12), kidonk n = 12 (nonb antye pozitif nou bezwen an), e nonb yo se 12 ak 13. Verifikasyon: 12 × 13 = 156.",
+     "es": "n(n + 1) = 156 da n² + n − 156 = 0 = (n + 13)(n − 12), así que n = 12 (el entero positivo que buscamos), y los números son 12 y 13. Comprobación: 12 × 13 = 156."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal, with the built-in sheet and grapher). (1) The lowest point. Complete the square for x² − 6x + 5 and type the steps. From your answer, predict the lowest value of x² − 6x + 5 and the x where it happens. Then factorise x² − 6x + 5 and predict where it equals 0. In the grapher, type x^2 - 6x + 5 after y =, with x from −1 to 7, and check all three predictions; say what the completed-square form and the factorised form each show you. (2) Two forms, one table. In the sheet, type the numbers 0 to 6 in A1 to A7. In B1 type =A1^2-6*A1+5 and in C1 type =(A1-3)^2-4, then type the same two formulas in rows 2 to 7 with the row number changed (B2 =A2^2-6*A2+5, C2 =(A2-3)^2-4, and so on). Type what you notice about columns B and C, and explain why in one sentence. (3) Al-Khwarizmi's method. In words, describe his picture for x² + 10x = 39: a square of side x, two strips of 5 by x along two sides, and the missing corner of 5 by 5. Then solve x² + 8x = 48 and x² + 4x = 96 the same way, typing every step, and check each answer. (4) A garden in Kenscoff is 4 m longer than it is wide and has an area of 96 m². Write the equation, solve it, explain why you reject one answer, and work out how many metres of fence go all the way round. (5) In three sentences, explain to a younger student why (x + 3)² is not x² + 9, using a square of side x + 3 cut into four pieces (describe the pieces in words).",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal, avec le tableur et le traceur intégrés). (1) Le point le plus bas. Complète le carré pour x² − 6x + 5 et tape les étapes. À partir de ta réponse, prédis la plus petite valeur de x² − 6x + 5 et le x où elle est atteinte. Puis factorise x² − 6x + 5 et prédis où l'expression vaut 0. Dans le traceur, tape x^2 - 6x + 5 après y =, avec x de −1 à 7, et vérifie les trois prédictions ; dis ce que montrent la forme avec le carré complété et la forme factorisée. (2) Deux formes, un tableau. Dans le tableur, tape les nombres 0 à 6 dans les cellules A1 à A7. En B1 tape =A1^2-6*A1+5 et en C1 tape =(A1-3)^2-4, puis tape les deux mêmes formules dans les lignes 2 à 7 en changeant le numéro de ligne (B2 =A2^2-6*A2+5, C2 =(A2-3)^2-4, et ainsi de suite). Tape ce que tu remarques sur les colonnes B et C, et explique pourquoi en une phrase. (3) La méthode d'al-Khwarizmi. Décris en mots son image pour x² + 10x = 39 : un carré de côté x, deux bandes de 5 sur x le long de deux côtés, et le coin manquant de 5 sur 5. Puis résous x² + 8x = 48 et x² + 4x = 96 de la même façon, en tapant chaque étape, et vérifie chaque réponse. (4) Un jardin à Kenscoff est 4 m plus long que large et son aire est 96 m². Écris l'équation, résous-la, explique pourquoi tu rejettes une des réponses, et calcule combien de mètres de clôture il faut pour en faire le tour. (5) En trois phrases, explique à un élève plus jeune pourquoi (x + 3)² n'est pas x² + 9, avec un carré de côté x + 3 coupé en quatre morceaux (décris les morceaux en mots).",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou, ak tablo ak trasè ki nan Akademi an). (1) Pwen ki pi ba a. Konplete kare a pou x² − 6x + 5 epi tape etap yo. Apati repons ou, prevwa pi piti valè x² − 6x + 5 ak x kote sa rive a. Apre sa faktorize x² − 6x + 5 epi prevwa ki kote ekspresyon an vo 0. Nan trasè a, tape x^2 - 6x + 5 apre y =, ak x soti −1 rive 7, epi verifye twa prediksyon yo; di sa fòm kare konplete a ak fòm faktorize a chak montre w. (2) De fòm, yon sèl tablo. Nan tablo a, tape nonb 0 rive 6 nan selil A1 rive A7. Nan B1 tape =A1^2-6*A1+5 epi nan C1 tape =(A1-3)^2-4, apre sa tape menm de fòmil yo nan liy 2 rive 7 epi chanje nimewo liy lan (B2 =A2^2-6*A2+5, C2 =(A2-3)^2-4, elatriye). Tape sa w remake sou kolòn B ak C, epi esplike poukisa nan yon fraz. (3) Metòd al-Khwarizmi. Dekri an mo imaj li pou x² + 10x = 39: yon kare ki gen kote x, de bann 5 sou x sou de kote, ak kwen ki manke a ki 5 sou 5. Apre sa rezoud x² + 8x = 48 ak x² + 4x = 96 menm jan an, tape chak etap, epi verifye chak repons. (4) Yon jaden nan Kenscoff gen 4 m plis nan longè pase nan lajè e sifas li se 96 m². Ekri ekasyon an, rezoud li, esplike poukisa w rejte youn nan repons yo, epi kalkile konbyen mèt kloti ki nesesè pou fè tout wonn li. (5) Nan twa fraz, esplike yon elèv ki pi piti poukisa (x + 3)² pa x² + 9, ak yon kare ki gen kote x + 3 ki koupe an kat moso (dekri moso yo an mo).",
+   "es": "Proyecto para ir más allá (20 a 30 minutos, escrito en tu diario, con la hoja de cálculo y el graficador integrados). (1) El punto más bajo. Completa el cuadrado de x² − 6x + 5 y escribe los pasos. A partir de tu respuesta, predice el valor mínimo de x² − 6x + 5 y el x donde ocurre. Luego factoriza x² − 6x + 5 y predice dónde vale 0. En el graficador, escribe x^2 - 6x + 5 después de y =, con x de −1 a 7, y comprueba las tres predicciones; di qué muestra la forma con el cuadrado completado y qué muestra la forma factorizada. (2) Dos formas, una tabla. En la hoja, escribe los números del 0 al 6 en las celdas A1 a A7. En B1 escribe =A1^2-6*A1+5 y en C1 escribe =(A1-3)^2-4; luego escribe las mismas dos fórmulas en las filas 2 a 7 cambiando el número de fila (B2 =A2^2-6*A2+5, C2 =(A2-3)^2-4, y así sucesivamente). Escribe qué notas en las columnas B y C y explica por qué en una oración. (3) El método de al-Juarismi. Describe con palabras su figura para x² + 10x = 39: un cuadrado de lado x, dos tiras de 5 por x a lo largo de dos lados y la esquina que falta, de 5 por 5. Luego resuelve x² + 8x = 48 y x² + 4x = 96 de la misma manera, escribiendo cada paso, y comprueba cada respuesta. (4) Un huerto en Kenscoff mide 4 m más de largo que de ancho y tiene un área de 96 m². Escribe la ecuación, resuélvela, explica por qué descartas una respuesta y calcula cuántos metros de cerca hacen falta para rodearlo. (5) En tres oraciones, explica a un estudiante más pequeño por qué (x + 3)² no es x² + 9, con un cuadrado de lado x + 3 cortado en cuatro piezas (describe las piezas con palabras)."
+  }
  }
 }
