@@ -88,9 +88,9 @@ ES = {
 # ---------- World studies, grades 3–5 ----------
 'W3.1': 'Historia local: tu comunidad y los departamentos de Haití',
 'W3.2': 'Relieve, clima y recursos naturales',
-'W3.3': 'Gobierno local, estatal y nacional',
+'W3.3': 'El gobierno en cada nivel: local, nacional e internacional',
 'W3.4': 'Escasez, decisiones y dinero',
-'W3.5': 'Pueblos indígenas de las Américas: taínos, cheroquis, muscogees (creeks)',
+'W3.5': 'Pueblos indígenas de las Américas: taínos, kalinagos, mayas, quechuas e inuits',
 'W4.1': 'Las colonias de las Américas y la Revolución estadounidense',
 'W4.2': 'Saint-Domingue, la esclavitud y la Revolución haitiana (1791–1804)',
 'W4.3': 'Regiones de las Américas y del Caribe',
