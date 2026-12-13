@@ -1925,7 +1925,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1', 'W8.NOW', 'F8.1', 'W4.2', 'M8.N2', 'S8.GEN', 'W8.ECO', 'W4.3', 'M8.A6', 'S8.EVO', 'W8.HS', 'W4.4'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1', 'W8.NOW', 'F8.1', 'W4.2', 'M8.N2', 'S8.GEN', 'W8.ECO', 'W4.3', 'M8.A6', 'S8.EVO', 'W8.HS', 'W4.4', 'M8.G2', 'M8.G4', 'M8.G3', 'M8.PS'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
@@ -1948,6 +1948,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   assert.ok(checkLesson(thin, skillmap, K).some((e) => /at least 8/.test(e)), 'fewer than 8 advanced items is refused');
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   assert.match(app, /les\?\.advanced/, 'the Go deeper card shows the lesson\'s advanced part');
+  assert.match(app, /seededOrder\(o\.length, aid\)/, 'each advanced multiple-choice item is shuffled with its own seed, so the right option does not sit in the same place in every item');
 });
 
 test('31. language basics (owner, Dec 11 2026: "teach students the basics for language … verbs and grammar … his French is below beginner level, pay attention and focus more"): French foundations taught one unit at a time until mastered, with more time; a daily typed verb trainer in French and Spanish with correct tables', async () => {

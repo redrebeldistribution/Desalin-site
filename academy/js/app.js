@@ -982,7 +982,12 @@ async function block(subject) {
     for (const id of b.skills8 || []) {
       const les = await curated(id), A = les?.advanced; if (!A) continue;
       inner += `<h4>📘 ${L(['Advanced', 'Avancé', 'Avanse', 'Avanzado'])}: ${esc(Lx(les.title))}</h4>${Lx(A.explain).map((x) => `<p>${esc(x)}</p>`).join('')}`;
-      A.practice.forEach((p0, k) => { const it = curatedItems({ ...les, practice: [p0] })[0]; extra.push({ ...it, id: `adv:${id}:${k}` }); });
+      // each advanced item is shuffled with its own seed (adv:<lesson>:<k>), so the right option is not in the same place every time
+      A.practice.forEach((p0, k) => {
+        const aid = `adv:${id}:${k}`, it = curatedItems({ ...les, practice: [p0] })[0];
+        if (p0.type === 'mc') { const o = Lx(p0.o), ord = seededOrder(o.length, aid); it.o = ord.map((i) => o[i]); it.a = ord.indexOf(p0.a); }
+        extra.push({ ...it, id: aid });
+      });
       if (A.project) inner += `<p class="notice">🛠 ${esc(Lx(A.project))}</p>`;
     }
     const upcoming = (S.C.cur.outline || []).filter((o) => o.week > plan.week).flatMap((o) => o[subject === 'studio' ? 'ai' : subject] || []);
