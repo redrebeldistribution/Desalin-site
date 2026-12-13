@@ -24,9 +24,9 @@ S('W2.5', 2, 'H', ['W1.5'], 'People who made a difference, in Haiti and the worl
 # ---------- 3 ----------
 S('W3.1', 3, 'H', ['W2.3', 'W2.1'], 'Local history: your own community and the regions of Haiti', 'Histoire locale : ta communauté et les départements d’Haïti', 'Istwa lokal: kominote pa w ak depatman Ayiti yo'),
 S('W3.2', 3, 'G', ['W2.2'], 'Landforms, climate and natural resources', 'Reliefs, climats et ressources naturelles', 'Fòm tè, klima ak resous natirèl'),
-S('W3.3', 3, 'C', ['W1.3'], 'Local, state and national government', 'Gouvernement local, de l’État et national', 'Gouvènman lokal, eta ak nasyonal'),
+S('W3.3', 3, 'C', ['W1.3'], 'Government at every level: local, national and international', 'Le gouvernement à chaque niveau : local, national et international', 'Gouvènman nan chak nivo: lokal, nasyonal ak entènasyonal'),
 S('W3.4', 3, 'E', ['W2.4'], 'Scarcity, choices and money', 'Rareté, choix et monnaie', 'Rate, chwa ak lajan'),
-S('W3.5', 3, 'H', ['W2.3'], 'Indigenous peoples of the Americas: Taíno, Cherokee, Muscogee (Creek)', 'Peuples autochtones des Amériques : Taïnos, Cherokees, Muscogees (Creeks)', 'Pèp endijèn Amerik yo: Tayino, Cherokee, Muscogee (Creek)'),
+S('W3.5', 3, 'H', ['W2.3'], 'Indigenous peoples of the Americas: Taíno, Kalinago, Maya, Quechua and Inuit', 'Peuples autochtones des Amériques : Taïnos, Kalinagos, Mayas, Quechuas et Inuits', 'Pèp endijèn Amerik yo: Tayino, Kalinago, Maya, Kechwa ak Inuit'),
 # ---------- 4 ----------
 S('W4.1', 4, 'H', ['W3.5', 'W3.1'], 'Colonies in the Americas and the American Revolution', 'Les colonies des Amériques et la Révolution américaine', 'Koloni nan Amerik yo ak Revolisyon ameriken an'),
 S('W4.2', 4, 'H', ['W3.1', 'W3.5'], 'Saint-Domingue, slavery and the Haitian Revolution (1791–1804)', 'Saint-Domingue, l’esclavage et la Révolution haïtienne (1791–1804)', 'Sendomeng, esklavaj ak Revolisyon ayisyen an (1791–1804)'),
