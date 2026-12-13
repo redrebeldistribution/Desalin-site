@@ -769,5 +769,333 @@
   "fr": "Détective des inéquations avec un parent. Demande à ton parent trois vraies limites de la vie de famille — par exemple l'argent que tu peux dépenser pour des courses et le prix de chaque article, les minutes qui restent avant de partir et la durée de chaque tâche, ou le poids qu'un sac peut porter et le poids de chaque objet. Pour chacune, tape : (1) ce que représente la lettre, (2) l'inéquation, (3) la solution, (4) la réponse entière, arrondie dans le bon sens, et (5) une vérification avec le nombre limite et avec un nombre juste au-delà. Puis tape pour chacune une phrase qui répond à la vraie question. Ton parent vérifie les nombres avec toi. Pas de sites extérieurs : utilise les nombres réels de ta famille.",
   "ht": "Detektif inekwasyon ak yon paran. Mande paran w twa vrè limit nan lavi fanmi an — pa egzanp kòb ou ka depanse pou fè makèt ak pri chak atik, minit ki rete anvan ou dwe pati ak konbyen tan chak travay pran, oswa pwa yon sak ka pote ak pwa chak bagay ladan l. Pou chak, tape: (1) sa lèt la reprezante, (2) inekwasyon an, (3) solisyon an, (4) repons antye a, awondi nan bon sans lan, epi (5) yon verifikasyon ak nonm limit lan ak yon nonm ki jis depase l. Apre sa, tape pou chak yon fraz ki reponn vrè kesyon an. Paran w verifye nonm yo avè w. Pa gen sit deyò: sèvi ak vrè nonm fanmi w genyen.",
   "es": "Detective de inecuaciones con tu padre o tu madre. Pide a tu padre o tu madre tres límites reales de la vida en familia: por ejemplo, el dinero que puedes gastar en una compra y el precio de cada artículo, los minutos que quedan antes de salir y cuánto tarda cada tarea, o el peso que aguanta una bolsa y el peso de cada cosa. Para cada uno, escribe: (1) qué representa la letra, (2) la inecuación, (3) la solución, (4) la respuesta entera, redondeada en el sentido correcto, y (5) una comprobación con el número límite y con un número justo por encima. Después escribe para cada uno una frase que responda a la pregunta real. Tu padre o tu madre comprueba los números contigo. Sin sitios externos: usa los números reales de tu familia."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "FRACTIONS, BRACKETS AND THE UNKNOWN ON BOTH SIDES (one step beyond this lesson). Clear fractions first by multiplying EVERY term by the lowest common denominator — a positive number, so the sign stays. Example: (x − 1)/3 − (x + 2)/4 < 1. Multiply by 12: 4(x − 1) − 3(x + 2) < 12. Expand carefully (the minus in front of the second bracket changes both signs): 4x − 4 − 3x − 6 < 12, so x − 10 < 12 and x < 22. Then collect the unknown on the side where its coefficient stays positive: 7 − 3(x − 2) ≥ 2x − 12 gives 13 − 3x ≥ 2x − 12; add 3x and 12 to both sides: 25 ≥ 5x, so x ≤ 5. Choosing the side this way means you never have to divide by a negative — but if you do, remember to reverse the sign.",
+    "ABSOLUTE VALUE: DISTANCE ON THE NUMBER LINE. |a| is the distance of a from 0, so |x − 5| is the distance between x and 5. |x − 5| ≤ 3 says 'x is at most 3 away from 5': −3 ≤ x − 5 ≤ 3, so 2 ≤ x ≤ 8, one piece. |x| > 4 says 'more than 4 away from 0': x < −4 OR x > 4, two pieces pointing away from each other. The same idea solves squares: x² < 30 holds for every number between −√30 and √30 (about −5.48 and 5.48), and x² > 16 means x < −4 or x > 4. Writing 'x < ±4' or 'x > ±4' is a common mistake: it mixes up the two pieces. Engineers use absolute value for tolerances: a part that must be 50 mm long 'plus or minus 0.4 mm' needs |L − 50| ≤ 0.4.",
+    "INEQUALITIES IN TWO VARIABLES AND LINEAR PROGRAMMING. y ≤ 2x + 1 is true for every point on or below the line y = 2x + 1: test a point such as (0, 0): 0 ≤ 1 is true, so the side containing the origin is the allowed side. Several conditions together make a region (a polygon). To find the plan that gives the most profit (or the least cost) inside that region, you only need to test its CORNERS: a straight-line objective such as P = 2x + 5y is always best at a corner (or along a whole edge). Example: x ≥ 0, y ≥ 0, x + y ≤ 10 and x + 3y ≤ 18. The corners are (0, 0), (10, 0), (0, 6) and (6, 4), where the two lines cross (subtract: 2y = 8, y = 4, x = 6). P = 0, 20, 30 and 32: the best plan is (6, 4). This method was invented by Leonid Kantorovich in the Soviet Union in 1939 to plan a plywood factory; George Dantzig in the United States found a fast general method (the simplex method) in 1947. Today it schedules airlines, power grids and food aid deliveries."
+   ],
+   "fr": [
+    "FRACTIONS, PARENTHÈSES ET INCONNUE DES DEUX CÔTÉS (une étape au-delà de cette leçon). Commence par éliminer les fractions en multipliant CHAQUE terme par le plus petit dénominateur commun — un nombre positif, donc le signe ne change pas. Exemple : (x − 1)/3 − (x + 2)/4 < 1. On multiplie par 12 : 4(x − 1) − 3(x + 2) < 12. Développe avec soin (le moins devant la deuxième parenthèse change les deux signes) : 4x − 4 − 3x − 6 < 12, donc x − 10 < 12 et x < 22. Ensuite, regroupe l'inconnue du côté où son coefficient reste positif : 7 − 3(x − 2) ≥ 2x − 12 donne 13 − 3x ≥ 2x − 12 ; ajoute 3x et 12 aux deux membres : 25 ≥ 5x, donc x ≤ 5. En choisissant ainsi le côté, tu n'as jamais besoin de diviser par un nombre négatif — mais si tu le fais, n'oublie pas de changer le sens de l'inégalité.",
+    "LA VALEUR ABSOLUE : UNE DISTANCE SUR LA DROITE NUMÉRIQUE. |a| est la distance entre a et 0, donc |x − 5| est la distance entre x et 5. |x − 5| ≤ 3 veut dire « x est à 3 au plus de 5 » : −3 ≤ x − 5 ≤ 3, donc 2 ≤ x ≤ 8, un seul morceau. |x| > 4 veut dire « à plus de 4 de 0 » : x < −4 OU x > 4, deux morceaux qui partent dans des directions opposées. La même idée résout les carrés : x² < 30 est vrai pour tous les nombres entre −√30 et √30 (environ −5,48 et 5,48), et x² > 16 veut dire x < −4 ou x > 4. Écrire « x < ±4 » ou « x > ±4 » est une erreur fréquente : cela mélange les deux morceaux. Les ingénieurs utilisent la valeur absolue pour les tolérances : une pièce qui doit mesurer 50 mm « à 0,4 mm près » doit vérifier |L − 50| ≤ 0,4.",
+    "INÉQUATIONS À DEUX INCONNUES ET PROGRAMMATION LINÉAIRE. y ≤ 2x + 1 est vrai pour tous les points sur la droite y = 2x + 1 ou en dessous : teste un point comme (0, 0) : 0 ≤ 1 est vrai, donc le côté qui contient l'origine est le côté permis. Plusieurs conditions ensemble forment une région (un polygone). Pour trouver le plan qui donne le plus grand bénéfice (ou le plus petit coût) dans cette région, il suffit de tester ses SOMMETS : un objectif linéaire comme P = 2x + 5y est toujours le meilleur en un sommet (ou le long de tout un côté). Exemple : x ≥ 0, y ≥ 0, x + y ≤ 10 et x + 3y ≤ 18. Les sommets sont (0, 0), (10, 0), (0, 6) et (6, 4), là où les deux droites se coupent (on soustrait : 2y = 8, y = 4, x = 6). P = 0, 20, 30 et 32 : le meilleur plan est (6, 4). Cette méthode a été inventée par Leonid Kantorovitch en Union soviétique en 1939 pour organiser une usine de contreplaqué ; aux États-Unis, George Dantzig a trouvé en 1947 une méthode générale rapide (la méthode du simplexe). Aujourd'hui, elle sert à organiser les vols des compagnies aériennes, les réseaux électriques et les livraisons d'aide alimentaire."
+   ],
+   "ht": [
+    "FRAKSYON, PARANTÈZ AK ENKONI NAN DE BÒ YO (yon etap pi lwen pase leson sa a). Kòmanse pa retire fraksyon yo: miltipliye CHAK tèm pa pi piti denominatè komen an — yon nonm pozitif, kidonk siy lan pa chanje. Egzanp: (x − 1)/3 − (x + 2)/4 < 1. Miltipliye pa 12: 4(x − 1) − 3(x + 2) < 12. Devlope ak atansyon (mwens ki devan dezyèm parantèz la chanje de siy yo): 4x − 4 − 3x − 6 < 12, kidonk x − 10 < 12 epi x < 22. Apre sa, mete enkoni an sou bò kote koefisyan l rete pozitif: 7 − 3(x − 2) ≥ 2x − 12 bay 13 − 3x ≥ 2x − 12; ajoute 3x ak 12 nan de bò yo: 25 ≥ 5x, kidonk x ≤ 5. Lè ou chwazi bò a konsa, ou pa janm bezwen divize pa yon nonm negatif — men si ou fè l, pa bliye ranvèse siy lan.",
+    "VALÈ ABSOLI: YON DISTANS SOU LIY NONB YO. |a| se distans ant a ak 0, kidonk |x − 5| se distans ant x ak 5. |x − 5| ≤ 3 vle di « x pa pi lwen pase 3 de 5 »: −3 ≤ x − 5 ≤ 3, kidonk 2 ≤ x ≤ 8, yon sèl moso. |x| > 4 vle di « plis pase 4 lwen 0 »: x < −4 OSWA x > 4, de moso ki pati nan direksyon opoze. Menm lide a rezoud kare yo: x² < 30 vre pou tout nonm ant −√30 ak √30 (anviwon −5,48 ak 5,48), epi x² > 16 vle di x < −4 oswa x > 4. Ekri « x < ±4 » oswa « x > ±4 » se yon erè moun fè souvan: li melanje de moso yo. Enjenyè yo sèvi ak valè absoli pou tolerans: yon pyès ki dwe mezire 50 mm « plis oswa mwens 0,4 mm » bezwen |L − 50| ≤ 0,4.",
+    "INEKWASYON AK DE VARYAB AK PWOGRAMASYON LINEYÈ. y ≤ 2x + 1 vre pou tout pwen ki sou dwat y = 2x + 1 la oswa anba l: teste yon pwen tankou (0, 0): 0 ≤ 1 vre, kidonk bò ki gen orijin nan se bò ki pèmèt la. Plizyè kondisyon ansanm fè yon rejyon (yon poligòn). Pou jwenn plan ki bay pi gwo benefis (oswa pi piti pri) andedan rejyon sa a, ou bezwen teste KWEN li yo sèlman: yon objektif lineyè tankou P = 2x + 5y toujou pi bon nan yon kwen (oswa sou tout yon kote). Egzanp: x ≥ 0, y ≥ 0, x + y ≤ 10 ak x + 3y ≤ 18. Kwen yo se (0, 0), (10, 0), (0, 6) ak (6, 4), kote de dwat yo kwaze (soustrè: 2y = 8, y = 4, x = 6). P = 0, 20, 30 ak 32: pi bon plan an se (6, 4). Leonid Kantorovich te envante metòd sa a nan Inyon Sovyetik an 1939 pou planifye yon faktori bwa kontreplake; nan Etazini, George Dantzig te jwenn yon metòd jeneral ki rapid (metòd simplèks la) an 1947. Jodi a, yo sèvi avè l pou òganize vòl avyon, rezo elektrik ak distribisyon èd manje."
+   ],
+   "es": [
+    "FRACCIONES, PARÉNTESIS Y LA INCÓGNITA A AMBOS LADOS (un paso más allá de esta lección). Primero quita las fracciones multiplicando CADA término por el mínimo común denominador — un número positivo, así que el signo no cambia. Ejemplo: (x − 1)/3 − (x + 2)/4 < 1. Multiplica por 12: 4(x − 1) − 3(x + 2) < 12. Desarrolla con cuidado (el menos delante del segundo paréntesis cambia los dos signos): 4x − 4 − 3x − 6 < 12, así que x − 10 < 12 y x < 22. Después, reúne la incógnita en el lado donde su coeficiente queda positivo: 7 − 3(x − 2) ≥ 2x − 12 da 13 − 3x ≥ 2x − 12; suma 3x y 12 a ambos lados: 25 ≥ 5x, así que x ≤ 5. Si eliges el lado de esta manera, nunca tienes que dividir entre un número negativo — pero si lo haces, recuerda invertir el signo.",
+    "EL VALOR ABSOLUTO: UNA DISTANCIA EN LA RECTA NUMÉRICA. |a| es la distancia de a a 0, así que |x − 5| es la distancia entre x y 5. |x − 5| ≤ 3 dice «x está como mucho a 3 de 5»: −3 ≤ x − 5 ≤ 3, así que 2 ≤ x ≤ 8, un solo trozo. |x| > 4 dice «a más de 4 de 0»: x < −4 O x > 4, dos trozos que se alejan en sentidos opuestos. La misma idea resuelve los cuadrados: x² < 30 se cumple para todos los números entre −√30 y √30 (unos −5.48 y 5.48), y x² > 16 significa x < −4 o x > 4. Escribir «x < ±4» o «x > ±4» es un error frecuente: mezcla los dos trozos. Los ingenieros usan el valor absoluto para las tolerancias: una pieza que debe medir 50 mm «más o menos 0.4 mm» necesita |L − 50| ≤ 0.4.",
+    "INECUACIONES CON DOS VARIABLES Y PROGRAMACIÓN LINEAL. y ≤ 2x + 1 se cumple en todos los puntos sobre la recta y = 2x + 1 o por debajo de ella: prueba un punto como (0, 0): 0 ≤ 1 es cierto, así que el lado que contiene el origen es el lado permitido. Varias condiciones juntas forman una región (un polígono). Para encontrar el plan que da la mayor ganancia (o el menor costo) dentro de esa región, basta con probar sus VÉRTICES: un objetivo lineal como P = 2x + 5y siempre es mejor en un vértice (o a lo largo de todo un lado). Ejemplo: x ≥ 0, y ≥ 0, x + y ≤ 10 y x + 3y ≤ 18. Los vértices son (0, 0), (10, 0), (0, 6) y (6, 4), donde se cruzan las dos rectas (resta: 2y = 8, y = 4, x = 6). P = 0, 20, 30 y 32: el mejor plan es (6, 4). Este método lo inventó Leonid Kantoróvich en la Unión Soviética en 1939 para planificar una fábrica de contrachapado; en Estados Unidos, George Dantzig encontró en 1947 un método general rápido (el método símplex). Hoy sirve para organizar los vuelos de las aerolíneas, las redes eléctricas y los repartos de ayuda alimentaria."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Solve (x − 1)/3 − (x + 2)/4 < 1. What is the largest whole number x that satisfies it?",
+     "fr": "Résous (x − 1)/3 − (x + 2)/4 < 1. Quel est le plus grand nombre entier x qui convient ?",
+     "ht": "Rezoud (x − 1)/3 − (x + 2)/4 < 1. Ki pi gran nonm antye x ki satisfè l?",
+     "es": "Resuelve (x − 1)/3 − (x + 2)/4 < 1. ¿Cuál es el mayor número entero x que la cumple?"
+    },
+    "a": "21",
+    "calc": "(12+4+6)-1",
+    "why": {
+     "en": "Multiply every term by 12: 4(x − 1) − 3(x + 2) < 12 → 4x − 4 − 3x − 6 < 12 → x − 10 < 12 → x < 22. 22 is not included, so the largest whole number is 21. Check x = 21: 20/3 − 23/4 = 6.67 − 5.75 = 0.92 < 1 ✓.",
+     "fr": "Multiplie chaque terme par 12 : 4(x − 1) − 3(x + 2) < 12 → 4x − 4 − 3x − 6 < 12 → x − 10 < 12 → x < 22. 22 n'est pas compris, donc le plus grand entier est 21. Vérification avec x = 21 : 20/3 − 23/4 = 6,67 − 5,75 = 0,92 < 1 ✓.",
+     "ht": "Miltipliye chak tèm pa 12: 4(x − 1) − 3(x + 2) < 12 → 4x − 4 − 3x − 6 < 12 → x − 10 < 12 → x < 22. 22 pa ladan l, kidonk pi gran nonm antye a se 21. Verifikasyon ak x = 21: 20/3 − 23/4 = 6,67 − 5,75 = 0,92 < 1 ✓.",
+     "es": "Multiplica cada término por 12: 4(x − 1) − 3(x + 2) < 12 → 4x − 4 − 3x − 6 < 12 → x − 10 < 12 → x < 22. El 22 no está incluido, así que el mayor entero es 21. Comprobación con x = 21: 20/3 − 23/4 = 6.67 − 5.75 = 0.92 < 1 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Solve 7 − 3(x − 2) ≥ 2x − 12. What is the largest value of x?",
+     "fr": "Résous 7 − 3(x − 2) ≥ 2x − 12. Quelle est la plus grande valeur de x ?",
+     "ht": "Rezoud 7 − 3(x − 2) ≥ 2x − 12. Ki pi gran valè x?",
+     "es": "Resuelve 7 − 3(x − 2) ≥ 2x − 12. ¿Cuál es el mayor valor de x?"
+    },
+    "a": "5",
+    "calc": "(7+6+12)/5",
+    "why": {
+     "en": "7 − 3x + 6 ≥ 2x − 12 → 13 − 3x ≥ 2x − 12. Add 3x and 12 to both sides: 25 ≥ 5x, so x ≤ 5. The sign is ≥ (or equal), so 5 itself is allowed: 7 − 9 = −2 and 10 − 12 = −2 ✓.",
+     "fr": "7 − 3x + 6 ≥ 2x − 12 → 13 − 3x ≥ 2x − 12. Ajoute 3x et 12 aux deux membres : 25 ≥ 5x, donc x ≤ 5. Le signe est ≥ (ou égal), donc 5 lui-même est permis : 7 − 9 = −2 et 10 − 12 = −2 ✓.",
+     "ht": "7 − 3x + 6 ≥ 2x − 12 → 13 − 3x ≥ 2x − 12. Ajoute 3x ak 12 nan de bò yo: 25 ≥ 5x, kidonk x ≤ 5. Siy lan se ≥ (oswa egal), kidonk 5 li menm pèmèt: 7 − 9 = −2 ak 10 − 12 = −2 ✓.",
+     "es": "7 − 3x + 6 ≥ 2x − 12 → 13 − 3x ≥ 2x − 12. Suma 3x y 12 a ambos lados: 25 ≥ 5x, así que x ≤ 5. El signo es ≥ (o igual), así que el 5 está permitido: 7 − 9 = −2 y 10 − 12 = −2 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many whole numbers x satisfy |x − 5| ≤ 3?",
+     "fr": "Combien de nombres entiers x vérifient |x − 5| ≤ 3 ?",
+     "ht": "Konbyen nonm antye x ki satisfè |x − 5| ≤ 3?",
+     "es": "¿Cuántos números enteros x cumplen |x − 5| ≤ 3?"
+    },
+    "a": "7",
+    "calc": "8-2+1",
+    "why": {
+     "en": "|x − 5| ≤ 3 means x is at most 3 away from 5: 2 ≤ x ≤ 8. The whole numbers are 2, 3, 4, 5, 6, 7, 8 — that is 8 − 2 + 1 = 7 (both ends count).",
+     "fr": "|x − 5| ≤ 3 veut dire que x est à 3 au plus de 5 : 2 ≤ x ≤ 8. Les entiers sont 2, 3, 4, 5, 6, 7, 8 — soit 8 − 2 + 1 = 7 (les deux bouts comptent).",
+     "ht": "|x − 5| ≤ 3 vle di x pa pi lwen pase 3 de 5: 2 ≤ x ≤ 8. Nonm antye yo se 2, 3, 4, 5, 6, 7, 8 — sa fè 8 − 2 + 1 = 7 (de bout yo konte).",
+     "es": "|x − 5| ≤ 3 significa que x está como mucho a 3 de 5: 2 ≤ x ≤ 8. Los enteros son 2, 3, 4, 5, 6, 7, 8 — es decir, 8 − 2 + 1 = 7 (los dos extremos cuentan)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many integers (positive, zero or negative) satisfy |2x + 1| < 7?",
+     "fr": "Combien d'entiers relatifs (positifs, zéro ou négatifs) vérifient |2x + 1| < 7 ?",
+     "ht": "Konbyen nonm antye (pozitif, zewo oswa negatif) ki satisfè |2x + 1| < 7?",
+     "es": "¿Cuántos números enteros (positivos, cero o negativos) cumplen |2x + 1| < 7?"
+    },
+    "a": "6",
+    "calc": "2-(-3)+1",
+    "why": {
+     "en": "−7 < 2x + 1 < 7 → −8 < 2x < 6 → −4 < x < 3. Neither end is included, so the integers are −3, −2, −1, 0, 1, 2: six of them.",
+     "fr": "−7 < 2x + 1 < 7 → −8 < 2x < 6 → −4 < x < 3. Aucun des deux bouts n'est compris, donc les entiers sont −3, −2, −1, 0, 1, 2 : il y en a six.",
+     "ht": "−7 < 2x + 1 < 7 → −8 < 2x < 6 → −4 < x < 3. Okenn nan de bout yo pa ladan l, kidonk nonm antye yo se −3, −2, −1, 0, 1, 2: gen sis.",
+     "es": "−7 < 2x + 1 < 7 → −8 < 2x < 6 → −4 < x < 3. Ninguno de los dos extremos está incluido, así que los enteros son −3, −2, −1, 0, 1, 2: hay seis."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many integers x satisfy x² < 30?",
+     "fr": "Combien d'entiers relatifs x vérifient x² < 30 ?",
+     "ht": "Konbyen nonm antye x ki satisfè x² < 30?",
+     "es": "¿Cuántos números enteros x cumplen x² < 30?"
+    },
+    "a": "11",
+    "calc": "2*5+1",
+    "why": {
+     "en": "5² = 25 < 30 but 6² = 36 > 30, and negative numbers square to positive ones: (−5)² = 25 too. So x runs from −5 to 5: 5 negatives, 0, and 5 positives = 11.",
+     "fr": "5² = 25 < 30 mais 6² = 36 > 30, et le carré d'un négatif est positif : (−5)² = 25 aussi. Donc x va de −5 à 5 : 5 négatifs, 0 et 5 positifs = 11.",
+     "ht": "5² = 25 < 30 men 6² = 36 > 30, epi kare yon nonm negatif pozitif: (−5)² = 25 tou. Kidonk x soti −5 rive 5: 5 negatif, 0, ak 5 pozitif = 11.",
+     "es": "5² = 25 < 30 pero 6² = 36 > 30, y el cuadrado de un negativo es positivo: (−5)² = 25 también. Así que x va de −5 a 5: 5 negativos, el 0 y 5 positivos = 11."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which is the solution of x² > 16?",
+     "fr": "Quelle est la solution de x² > 16 ?",
+     "ht": "Ki solisyon x² > 16?",
+     "es": "¿Cuál es la solución de x² > 16?"
+    },
+    "o": {
+     "en": [
+      "x < −4 or x > 4",
+      "x > ±4",
+      "x > 4 only",
+      "−4 < x < 4"
+     ],
+     "fr": [
+      "x < −4 ou x > 4",
+      "x > ±4",
+      "x > 4 seulement",
+      "−4 < x < 4"
+     ],
+     "ht": [
+      "x < −4 oswa x > 4",
+      "x > ±4",
+      "x > 4 sèlman",
+      "−4 < x < 4"
+     ],
+     "es": [
+      "x < −4 o x > 4",
+      "x > ±4",
+      "solo x > 4",
+      "−4 < x < 4"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "x² > 16 means x is more than 4 away from 0, on either side: (−5)² = 25 > 16 too. '−4 < x < 4' is the solution of x² < 16, and 'x > ±4' does not say which way each piece goes.",
+     "fr": "x² > 16 veut dire que x est à plus de 4 de 0, d'un côté ou de l'autre : (−5)² = 25 > 16 aussi. « −4 < x < 4 » est la solution de x² < 16, et « x > ±4 » ne dit pas dans quel sens va chaque morceau.",
+     "ht": "x² > 16 vle di x plis pase 4 lwen 0, sou nenpòt bò: (−5)² = 25 > 16 tou. « −4 < x < 4 » se solisyon x² < 16, epi « x > ±4 » pa di nan ki sans chak moso ale.",
+     "es": "x² > 16 significa que x está a más de 4 de 0, por cualquier lado: (−5)² = 25 > 16 también. «−4 < x < 4» es la solución de x² < 16, y «x > ±4» no dice hacia dónde va cada trozo."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A plan must satisfy x ≥ 0, y ≥ 0, x + y ≤ 10 and x + 3y ≤ 18. The profit is P = 2x + 5y. What is the greatest possible profit?",
+     "fr": "Un plan doit vérifier x ≥ 0, y ≥ 0, x + y ≤ 10 et x + 3y ≤ 18. Le bénéfice est P = 2x + 5y. Quel est le plus grand bénéfice possible ?",
+     "ht": "Yon plan dwe satisfè x ≥ 0, y ≥ 0, x + y ≤ 10 ak x + 3y ≤ 18. Benefis la se P = 2x + 5y. Ki pi gwo benefis ki posib?",
+     "es": "Un plan debe cumplir x ≥ 0, y ≥ 0, x + y ≤ 10 y x + 3y ≤ 18. La ganancia es P = 2x + 5y. ¿Cuál es la mayor ganancia posible?"
+    },
+    "a": "32",
+    "calc": "2*6+5*4",
+    "why": {
+     "en": "Test the corners. (0, 0): P = 0. (10, 0): P = 20. (0, 6): P = 30. Where x + y = 10 meets x + 3y = 18: subtract → 2y = 8, y = 4, x = 6, so P = 12 + 20 = 32. The best corner is (6, 4) with P = 32.",
+     "fr": "Teste les sommets. (0, 0) : P = 0. (10, 0) : P = 20. (0, 6) : P = 30. Là où x + y = 10 coupe x + 3y = 18 : on soustrait → 2y = 8, y = 4, x = 6, donc P = 12 + 20 = 32. Le meilleur sommet est (6, 4) avec P = 32.",
+     "ht": "Teste kwen yo. (0, 0): P = 0. (10, 0): P = 20. (0, 6): P = 30. Kote x + y = 10 kwaze x + 3y = 18: soustrè → 2y = 8, y = 4, x = 6, kidonk P = 12 + 20 = 32. Pi bon kwen an se (6, 4) ak P = 32.",
+     "es": "Prueba los vértices. (0, 0): P = 0. (10, 0): P = 20. (0, 6): P = 30. Donde x + y = 10 corta a x + 3y = 18: resta → 2y = 8, y = 4, x = 6, así que P = 12 + 20 = 32. El mejor vértice es (6, 4) con P = 32."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which point satisfies BOTH y ≤ 2x + 1 and y > −x + 4?",
+     "fr": "Quel point vérifie À LA FOIS y ≤ 2x + 1 et y > −x + 4 ?",
+     "ht": "Ki pwen ki satisfè TOU DE y ≤ 2x + 1 ak y > −x + 4?",
+     "es": "¿Qué punto cumple A LA VEZ y ≤ 2x + 1 e y > −x + 4?"
+    },
+    "o": {
+     "en": [
+      "(3, 5)",
+      "(1, 4)",
+      "(0, 0)",
+      "(2, 1)"
+     ],
+     "fr": [
+      "(3, 5)",
+      "(1, 4)",
+      "(0, 0)",
+      "(2, 1)"
+     ],
+     "ht": [
+      "(3, 5)",
+      "(1, 4)",
+      "(0, 0)",
+      "(2, 1)"
+     ],
+     "es": [
+      "(3, 5)",
+      "(1, 4)",
+      "(0, 0)",
+      "(2, 1)"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "(3, 5): 5 ≤ 7 ✓ and 5 > 1 ✓. (1, 4): 4 ≤ 3 ✗. (0, 0): 0 > 4 ✗. (2, 1): 1 > 2 ✗. A point must pass every condition.",
+     "fr": "(3, 5) : 5 ≤ 7 ✓ et 5 > 1 ✓. (1, 4) : 4 ≤ 3 ✗. (0, 0) : 0 > 4 ✗. (2, 1) : 1 > 2 ✗. Un point doit réussir toutes les conditions.",
+     "ht": "(3, 5): 5 ≤ 7 ✓ epi 5 > 1 ✓. (1, 4): 4 ≤ 3 ✗. (0, 0): 0 > 4 ✗. (2, 1): 1 > 2 ✗. Yon pwen dwe pase tout kondisyon yo.",
+     "es": "(3, 5): 5 ≤ 7 ✓ y 5 > 1 ✓. (1, 4): 4 ≤ 3 ✗. (0, 0): 0 > 4 ✗. (2, 1): 1 > 2 ✗. Un punto debe cumplir todas las condiciones."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Kenel (made-up numbers) has $120 and saves $15 every week. What is the fewest number of whole weeks after which he has at least $400?",
+     "fr": "Kenel (nombres inventés) a 120 $ et économise 15 $ chaque semaine. Au bout de combien de semaines entières, au minimum, a-t-il au moins 400 $ ?",
+     "ht": "Kenel (nonm envante) gen 120 $ epi li sere 15 $ chak semèn. Apre konbyen semèn antye, pi piti, li gen omwen 400 $?",
+     "es": "Kenel (números inventados) tiene 120 $ y ahorra 15 $ cada semana. ¿Después de cuántas semanas enteras, como mínimo, tiene al menos 400 $?"
+    },
+    "a": "19",
+    "calc": "18+1",
+    "why": {
+     "en": "120 + 15w ≥ 400 → 15w ≥ 280 → w ≥ 18.67. After 18 weeks he has 120 + 270 = $390 (not enough), so round UP: 19 weeks (120 + 285 = $405 ✓).",
+     "fr": "120 + 15w ≥ 400 → 15w ≥ 280 → w ≥ 18,67. Après 18 semaines il a 120 + 270 = 390 $ (pas assez), donc on arrondit AU-DESSUS : 19 semaines (120 + 285 = 405 $ ✓).",
+     "ht": "120 + 15w ≥ 400 → 15w ≥ 280 → w ≥ 18,67. Apre 18 semèn li gen 120 + 270 = 390 $ (pa ase), kidonk awondi AN WO: 19 semèn (120 + 285 = 405 $ ✓).",
+     "es": "120 + 15w ≥ 400 → 15w ≥ 280 → w ≥ 18.67. Tras 18 semanas tiene 120 + 270 = 390 $ (no basta), así que se redondea HACIA ARRIBA: 19 semanas (120 + 285 = 405 $ ✓)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Vaccines must be stored between 2 °C and 8 °C. Using F = 1.8C + 32, what is the highest allowed temperature in °F?",
+     "fr": "Les vaccins doivent être conservés entre 2 °C et 8 °C. Avec F = 1,8C + 32, quelle est la température maximale permise en °F ?",
+     "ht": "Yo dwe konsève vaksen ant 2 °C ak 8 °C. Avèk F = 1,8C + 32, ki pi wo tanperati yo pèmèt an °F?",
+     "es": "Las vacunas deben guardarse entre 2 °C y 8 °C. Con F = 1.8C + 32, ¿cuál es la temperatura máxima permitida en °F?"
+    },
+    "a": "46.4",
+    "calc": "1.8*8+32",
+    "why": {
+     "en": "2 ≤ C ≤ 8. Multiplying by 1.8 (positive) and adding 32 keeps the signs: 35.6 ≤ F ≤ 46.4. The top limit is 1.8 × 8 + 32 = 46.4 °F.",
+     "fr": "2 ≤ C ≤ 8. Multiplier par 1,8 (positif) et ajouter 32 garde le sens des signes : 35,6 ≤ F ≤ 46,4. La limite haute est 1,8 × 8 + 32 = 46,4 °F.",
+     "ht": "2 ≤ C ≤ 8. Miltipliye pa 1,8 (pozitif) epi ajoute 32 kenbe siy yo jan yo ye: 35,6 ≤ F ≤ 46,4. Limit anwo a se 1,8 × 8 + 32 = 46,4 °F.",
+     "es": "2 ≤ C ≤ 8. Multiplicar por 1.8 (positivo) y sumar 32 mantiene los signos: 35.6 ≤ F ≤ 46.4. El límite superior es 1.8 × 8 + 32 = 46.4 °F."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Moto-taxi company A (made-up prices) charges 50 gourdes plus 25 gourdes per km; company B charges 100 gourdes plus 20 gourdes per km. What is the smallest whole number of km for which B is cheaper?",
+     "fr": "La compagnie de moto-taxi A (prix inventés) demande 50 gourdes plus 25 gourdes par km ; la compagnie B demande 100 gourdes plus 20 gourdes par km. Quel est le plus petit nombre entier de km pour lequel B est moins chère ?",
+     "ht": "Konpayi moto-taksi A (pri envante) mande 50 goud plis 25 goud pa km; konpayi B mande 100 goud plis 20 goud pa km. Ki pi piti nonm antye km kote B pi bon mache?",
+     "es": "La empresa de mototaxi A (precios inventados) cobra 50 gourdes más 25 gourdes por km; la empresa B cobra 100 gourdes más 20 gourdes por km. ¿Cuál es el menor número entero de km para el que B es más barata?"
+    },
+    "a": "11",
+    "calc": "(100-50)/(25-20)+1",
+    "why": {
+     "en": "B cheaper: 100 + 20d < 50 + 25d → 50 < 5d → d > 10. At exactly 10 km both cost 300 gourdes, so B is cheaper only from 11 km (320 < 325).",
+     "fr": "B moins chère : 100 + 20d < 50 + 25d → 50 < 5d → d > 10. À 10 km exactement les deux coûtent 300 gourdes, donc B n'est moins chère qu'à partir de 11 km (320 < 325).",
+     "ht": "B pi bon mache: 100 + 20d < 50 + 25d → 50 < 5d → d > 10. Nan 10 km egzakteman toude koute 300 goud, kidonk B pi bon mache sèlman apati 11 km (320 < 325).",
+     "es": "B más barata: 100 + 20d < 50 + 25d → 50 < 5d → d > 10. A exactamente 10 km las dos cuestan 300 gourdes, así que B solo es más barata desde 11 km (320 < 325)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "What is the solution of 4 − x/2 > 1?",
+     "fr": "Quelle est la solution de 4 − x/2 > 1 ?",
+     "ht": "Ki solisyon 4 − x/2 > 1?",
+     "es": "¿Cuál es la solución de 4 − x/2 > 1?"
+    },
+    "o": {
+     "en": [
+      "x < 6",
+      "x > 6",
+      "x < −6",
+      "x > −6"
+     ],
+     "fr": [
+      "x < 6",
+      "x > 6",
+      "x < −6",
+      "x > −6"
+     ],
+     "ht": [
+      "x < 6",
+      "x > 6",
+      "x < −6",
+      "x > −6"
+     ],
+     "es": [
+      "x < 6",
+      "x > 6",
+      "x < −6",
+      "x > −6"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Subtract 4: −x/2 > −3. Multiply by −2 and REVERSE the sign: x < 6. Check x = 0: 4 > 1 ✓; x = 8: 0 > 1 ✗.",
+     "fr": "On soustrait 4 : −x/2 > −3. On multiplie par −2 et on CHANGE le sens : x < 6. Vérification x = 0 : 4 > 1 ✓ ; x = 8 : 0 > 1 ✗.",
+     "ht": "Retire 4: −x/2 > −3. Miltipliye pa −2 epi RANVÈSE siy lan: x < 6. Verifikasyon x = 0: 4 > 1 ✓; x = 8: 0 > 1 ✗.",
+     "es": "Resta 4: −x/2 > −3. Multiplica por −2 e INVIERTE el signo: x < 6. Comprobación x = 0: 4 > 1 ✓; x = 8: 0 > 1 ✗."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many integers satisfy −5 ≤ 3 − 2x < 7?",
+     "fr": "Combien d'entiers relatifs vérifient −5 ≤ 3 − 2x < 7 ?",
+     "ht": "Konbyen nonm antye ki satisfè −5 ≤ 3 − 2x < 7?",
+     "es": "¿Cuántos números enteros cumplen −5 ≤ 3 − 2x < 7?"
+    },
+    "a": "6",
+    "calc": "4-(-1)+1",
+    "why": {
+     "en": "Subtract 3 from all three parts: −8 ≤ −2x < 4. Divide by −2 and reverse BOTH signs: 4 ≥ x > −2, that is −2 < x ≤ 4. The integers are −1, 0, 1, 2, 3, 4: six of them.",
+     "fr": "On soustrait 3 aux trois parties : −8 ≤ −2x < 4. On divise par −2 et on change le sens des DEUX signes : 4 ≥ x > −2, c'est-à-dire −2 < x ≤ 4. Les entiers sont −1, 0, 1, 2, 3, 4 : il y en a six.",
+     "ht": "Retire 3 nan twa pati yo: −8 ≤ −2x < 4. Divize pa −2 epi ranvèse TOU DE siy yo: 4 ≥ x > −2, sa vle di −2 < x ≤ 4. Nonm antye yo se −1, 0, 1, 2, 3, 4: gen sis.",
+     "es": "Resta 3 a las tres partes: −8 ≤ −2x < 4. Divide entre −2 e invierte LOS DOS signos: 4 ≥ x > −2, es decir −2 < x ≤ 4. Los enteros son −1, 0, 1, 2, 3, 4: hay seis."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal, with the built-in sheet). (1) Quality control. A workshop makes bolts that must be 50 mm long, plus or minus 0.4 mm. Write this rule twice: with absolute value and as a double inequality. Then type these eight measured lengths (in mm) in A1 to A8: 49.7, 50.5, 50.1, 49.5, 50.4, 49.9, 50.0, 50.6. In B1 type =A1-50 and do the same for each row. Using column B, decide which bolts pass and which fail, and type the share that pass as a fraction and as a percentage. (2) Three phone plans (made-up prices). Plan A: $5 a month plus $2 per GB of data. Plan B: $15 a month plus $0.75 per GB. Plan C: $30 a month, unlimited. Type the GB values 0, 4, 8, 12, 16, 20 and 24 in A1 to A7 (they replace part 1; clear A8 and B8), the cost of plan A in column B (for example =5+2*A1) and plan B in column C. Then solve two inequalities by hand — when is A cheaper than B, and when is B cheaper than C — and type a rule that tells a customer which plan to choose for any amount of data, including what happens exactly at the boundaries. (3) Explain in 5–6 typed sentences, with your own numbers, why multiplying or dividing by a negative number reverses an inequality, and why |x| > 4 has two pieces while |x| < 4 has one.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal, avec le tableur intégré). (1) Contrôle de qualité. Un atelier fabrique des boulons qui doivent mesurer 50 mm, à 0,4 mm près. Écris cette règle deux fois : avec une valeur absolue et sous forme d'un encadrement (double inégalité). Puis tape ces huit longueurs mesurées (en mm) de A1 à A8 : 49,7 ; 50,5 ; 50,1 ; 49,5 ; 50,4 ; 49,9 ; 50,0 ; 50,6. En B1, tape =A1-50 et fais de même pour chaque ligne. À l'aide de la colonne B, décide quels boulons sont acceptés et lesquels sont refusés, et tape la part acceptée sous forme de fraction et de pourcentage. (2) Trois forfaits de téléphone (prix inventés). Forfait A : 5 $ par mois plus 2 $ par Go de données. Forfait B : 15 $ par mois plus 0,75 $ par Go. Forfait C : 30 $ par mois, illimité. Tape les valeurs 0, 4, 8, 12, 16, 20 et 24 Go de A1 à A7 (elles remplacent la partie 1 ; efface A8 et B8), le coût du forfait A dans la colonne B (par exemple =5+2*A1) et celui du forfait B dans la colonne C. Ensuite, résous deux inéquations à la main — quand A est-il moins cher que B, et quand B est-il moins cher que C — et tape une règle qui dit à un client quel forfait choisir pour n'importe quelle quantité de données, y compris ce qui se passe exactement aux limites. (3) Explique en 5–6 phrases tapées, avec tes propres nombres, pourquoi multiplier ou diviser par un nombre négatif change le sens d'une inégalité, et pourquoi |x| > 4 a deux morceaux alors que |x| < 4 n'en a qu'un.",
+   "ht": "Pwojè pou ale pi lwen (20–30 minit, tape nan jounal ou, ak tablo entegre a). (1) Kontwòl kalite. Yon atelye fè boulon ki dwe mezire 50 mm, plis oswa mwens 0,4 mm. Ekri règ sa a de fwa: ak valè absoli epi kòm yon doub inegalite. Apre sa, tape uit longè yo mezire sa yo (an mm) nan A1 rive A8: 49,7; 50,5; 50,1; 49,5; 50,4; 49,9; 50,0; 50,6. Nan B1 tape =A1-50 epi fè menm bagay la pou chak liy. Avèk kolòn B, deside ki boulon ki pase ak ki boulon ki pa pase, epi tape pati ki pase a kòm fraksyon ak kòm pousantaj. (2) Twa plan telefòn (pri envante). Plan A: 5 $ pa mwa plis 2 $ pa GB done. Plan B: 15 $ pa mwa plis 0,75 $ pa GB. Plan C: 30 $ pa mwa, san limit. Tape valè 0, 4, 8, 12, 16, 20 ak 24 GB nan A1 rive A7 (yo ranplase pati 1 la; efase A8 ak B8), pri plan A nan kolòn B (pa egzanp =5+2*A1) ak pri plan B nan kolòn C. Apre sa, rezoud de inekwasyon ak men ou — kilè A pi bon mache pase B, ak kilè B pi bon mache pase C — epi tape yon règ ki di yon kliyan ki plan pou l chwazi pou nenpòt kantite done, ansanm ak sa k pase egzakteman nan limit yo. (3) Esplike nan 5–6 fraz ou tape, ak pwòp nonm pa w, poukisa miltipliye oswa divize pa yon nonm negatif ranvèse yon inegalite, epi poukisa |x| > 4 gen de moso alòske |x| < 4 gen yon sèl.",
+   "es": "Proyecto para ir más allá (20–30 minutos, escrito en tu diario, con la hoja de cálculo integrada). (1) Control de calidad. Un taller fabrica tornillos que deben medir 50 mm, con una tolerancia de más o menos 0.4 mm. Escribe esta regla dos veces: con valor absoluto y como una desigualdad doble. Después escribe estas ocho longitudes medidas (en mm) de A1 a A8: 49.7, 50.5, 50.1, 49.5, 50.4, 49.9, 50.0, 50.6. En B1 escribe =A1-50 y haz lo mismo en cada fila. Con la columna B, decide qué tornillos pasan y cuáles no, y escribe la parte que pasa como fracción y como porcentaje. (2) Tres planes de teléfono (precios inventados). Plan A: 5 $ al mes más 2 $ por GB de datos. Plan B: 15 $ al mes más 0.75 $ por GB. Plan C: 30 $ al mes, ilimitado. Escribe los valores 0, 4, 8, 12, 16, 20 y 24 GB de A1 a A7 (sustituyen a la parte 1; borra A8 y B8), el costo del plan A en la columna B (por ejemplo =5+2*A1) y el del plan B en la columna C. Luego resuelve dos inecuaciones a mano — cuándo A es más barato que B y cuándo B es más barato que C — y escribe una regla que le diga a un cliente qué plan elegir para cualquier cantidad de datos, incluido lo que pasa exactamente en los límites. (3) Explica en 5–6 oraciones escritas, con tus propios números, por qué multiplicar o dividir por un número negativo invierte una desigualdad, y por qué |x| > 4 tiene dos trozos mientras que |x| < 4 tiene uno solo."
+  }
  }
 }
