@@ -18,6 +18,7 @@ import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
 import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
 import { graphTool, sheetTool, circuitTool } from './tools.js';
+import { ptableView, ptableSummary } from './ptable.js';
 import { PL_SUBJECTS, PL_LABEL, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade, localItems } from './engine/placement.js';
 
 const app = $('#app');
@@ -154,12 +155,42 @@ async function route() {
   const needStudent = ['student', 'test', 'discover', 'block', 'lesson', 'feedback', 'studio', 'report', 'onboard'];
   if (needStudent.includes(path) && !S.session) return go('#/');
   if (path === 'parent' && S.session?.role !== 'parent') return go('#/');
+  if (path === 'ptable' && !S.session) return go('#/');
   try {
     await freshen();
-    const V = { '': home, setup, onboard, student, test, discover, block, lesson, feedback, studio, report, notes, howto, parent, admin }[path] || home;
+    const V = { '': home, setup, onboard, student, test, discover, block, lesson, feedback, studio, report, notes, howto, parent, admin, ptable }[path] || home;
     await V(arg);
   } catch (e) { console.error(e); app.innerHTML = err(e); }
   app.focus();
+}
+
+// ---------- periodic table (js/ptable.js): explore, a guided tour with real-world examples, and a check ----------
+async function ptable(arg) {
+  const parentView = S.session.role === 'parent';
+  await ptableView({ app, rec: S.rec, save, canSave: !parentView, back: () => go(parentView ? '#/parent/grades' : '#/student') }, ['explore', 'learn', 'check'].includes(arg) ? arg : 'explore');
+}
+// Science lessons about atoms, elements and chemical change link to it.
+const PT_SKILLS = /^S8\.(MAT|RXN)$|^S[6-9]\.(MAT|RXN|CHEM|ATOM)|^S1[0-2]\./;
+function ptableLink(b) {
+  const sk = [...(b.skills8 || []), b.k12?.skill || ''].join(' ') + ' ' + (b.title || '');
+  if (b.subject !== 'science' || !(PT_SKILLS.test((b.skills8 || [])[0] || '') || /atom|element|periodic|chemical/i.test(sk))) return '';
+  return `<div class="card c"><p>🧪 ${L(['Use the periodic table for this lesson: tap any element to see what it is and where it is used.', 'Utilise le tableau périodique pour cette leçon : touche un élément pour voir ce que c\'est et à quoi il sert.', 'Sèvi ak tablo peryodik la pou leson sa a: tape nenpòt eleman pou wè sa l ye ak kote yo itilize l.', 'Usa la tabla periódica en esta lección: toca cualquier elemento para ver qué es y para qué se usa.'])}</p><a class="btn sm" href="#/ptable">${L(['Open the periodic table', 'Ouvrir le tableau périodique', 'Louvri tablo peryodik la', 'Abrir la tabla periódica'])}</a></div>`;
+}
+function ptableStudentCard() {
+  const P = ptableSummary(S.rec), g = programGrade(S.rec);
+  if (g < 6 && !P) return '';
+  const last = P?.last;
+  return `<div class="card"><h3>🧪 ${L(['Periodic table', 'Tableau périodique', 'Tablo peryodik', 'Tabla periódica'])}</h3>
+    <p class="small">${last ? `${L(['Last check', 'Dernière vérification', 'Dènye verifikasyon', 'Última comprobación'])}: <b>${last.pct}%</b> · ` : ''}${L(['Learn', 'Apprendre', 'Aprann', 'Aprender'])}: ${P?.tourDone || 0}/6 ${L(['steps', 'étapes', 'etap', 'pasos'])}</p>
+    <a class="btn sm" href="#/ptable/learn">${L(['Learn the table', 'Apprendre le tableau', 'Aprann tablo a', 'Aprender la tabla'])}</a> <a class="btn ghost sm" href="#/ptable">${L(['Explore', 'Explorer', 'Eksplore', 'Explorar'])}</a> <a class="btn ghost sm" href="#/ptable/check">✅ ${L(['Check', 'Vérifier', 'Verifye', 'Comprobar'])}</a></div>`;
+}
+function ptableParentCard(R) {
+  const P = ptableSummary(R);
+  const rows = (R.ptable?.checks || []).slice(-5).reverse().map((c) => `<tr><td>${esc(c.date)}</td><td><b>${c.score}/${c.of}</b> (${c.pct}%)</td><td>${c.minutes} min</td></tr>`).join('');
+  return `<div class="card"><h3>🧪 ${L(['Periodic table', 'Tableau périodique', 'Tablo peryodik', 'Tabla periódica'])}</h3>
+    ${P ? `<p class="small">${L(['Guided steps done', 'Étapes guidées faites', 'Etap gide fini', 'Pasos guiados hechos'])}: <b>${P.tourDone}/6</b> · ${L(['elements opened', 'éléments ouverts', 'eleman louvri', 'elementos abiertos'])}: ${P.seen}/118${P.best ? ` · ${L(['best check', 'meilleure vérification', 'pi bon verifikasyon', 'mejor comprobación'])}: <b>${P.best}%</b>` : ''}</p>` : `<p class="small mut">${L(['Not opened yet.', 'Pas encore ouvert.', 'Poko louvri.', 'Aún no abierto.'])}</p>`}
+    ${rows ? `<table class="small"><tr><th>${L(['Date', 'Date', 'Dat', 'Fecha'])}</th><th>${L(['Check', 'Vérification', 'Verifikasyon', 'Comprobación'])}</th><th>${L(['Time', 'Temps', 'Tan', 'Tiempo'])}</th></tr>${rows}</table>` : `<p class="small mut">${L(['No check taken yet.', 'Aucune vérification pour l\'instant.', 'Poko gen verifikasyon.', 'Aún no ha hecho la comprobación.'])}</p>`}
+    <a class="btn ghost sm" href="#/ptable">${L(['Look at the table', 'Voir le tableau', 'Gade tablo a', 'Ver la tabla'])}</a></div>`;
 }
 
 // ---------- home / login ----------
@@ -254,7 +285,7 @@ async function student() {
    <div class="grid"><div class="card"><b>🔥 ${streak()}</b> ${t('streak')}</div>
    <div class="card"><b>${t('week')} ${plan.week || '—'} · ${t('day')} ${plan.day || '—'}</b>${plan.light ? ` · <span class="tag warn">${t('lighter')}</span>` : ''}</div>
    <div class="card"><a href="#/studio">🎬 ${t('studio')}</a> · <a href="#/feedback">📝 ${L(['Feedback', 'Bilan'])}</a>${R.baseline.released ? ` · <a href="#/report">📊 ${L(['My baseline', 'Mon bilan'])}</a>` : ''}</div></div>`;
-  body += placementCard() + howtoCard();
+  body += placementCard() + howtoCard() + ptableStudentCard();
   if (!plan.schoolDay) body += `<div class="card">${t('notSchoolDay')}</div>`;
   else if (plan.week === 1) body += retakeCard() + week1(plan);
   else {
@@ -978,7 +1009,7 @@ async function block(subject) {
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
     ${repairHtml}${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${repairQs.length ? L(['Questions from your repair lesson above. Check each answer with ✓.', 'Questions de ta leçon de réparation ci-dessus. Vérifie chaque réponse avec ✓.', 'Kesyon sou leson reparasyon ki anwo a. Verifye chak repons ak ✓.', 'Preguntas de tu lección de repaso de arriba. Comprueba cada respuesta con ✓.']) : (revToday && !warm.some((it) => it.tier) ? L(['Quick start: questions from today\'s lesson. Check each answer with ✓.', 'Pour commencer : questions de la leçon du jour. Vérifie chaque réponse avec ✓.', 'Pou kòmanse: kesyon sou leson jodi a. Verifye chak repons ak ✓.', 'Para empezar: preguntas de la lección de hoy. Comprueba cada respuesta con ✓.']) : L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.']))}</p>${warm.some((it) => it.tier) ? `<p class="small">🧠 ${L(['Remembering is what makes learning last: these questions come from lessons you did about a day, a week and a month ago.', 'Se rappeler, c\'est ce qui fait durer l\'apprentissage : ces questions viennent de leçons faites il y a environ un jour, une semaine et un mois.', 'Sonje se sa ki fè sa w aprann rete: kesyon sa yo soti nan leson ou te fè gen anviwon yon jou, yon semèn ak yon mwa.', 'Recordar es lo que hace que lo aprendido dure: estas preguntas vienen de lecciones de hace un día, una semana y un mes.'])}</p>` : ''}${warm.map((it) => (it.tier ? `<p class="small mut">↺ ${{ day: L(['from about a day ago', 'd\'il y a environ un jour', 'sa gen anviwon yon jou', 'de hace un día']), week: L(['from about a week ago', 'd\'il y a environ une semaine', 'sa gen anviwon yon semèn', 'de hace una semana']), month: L(['from about a month ago', 'd\'il y a environ un mois', 'sa gen anviwon yon mwa', 'de hace un mes']) }[it.tier]}</p>` : '') + itemHtml(it, 'p')).join('')}</div>` : ''}
     ${b.minutes && subject !== 'movement' ? `<p class="small mut">⏱ ${L(['Planned time for this subject', 'Temps prévu pour cette matière', 'Tan ki prevwa pou matyè sa a', 'Tiempo previsto para esta materia'])}: <b>${b.minutes} min</b>${focusRounds(b.minutes) > 1 ? ` · ${L([`${focusRounds(b.minutes)} focus rounds of about ${ROUND_MIN} min, with a ${BREAK_MIN}-min stretch break between them`, `${focusRounds(b.minutes)} séances de concentration d'environ ${ROUND_MIN} min, avec ${BREAK_MIN} min de pause entre elles`, `${focusRounds(b.minutes)} wonn konsantrasyon anviwon ${ROUND_MIN} minit, ak ${BREAK_MIN} minit poz ant yo`, `${focusRounds(b.minutes)} rondas de concentración de unos ${ROUND_MIN} min, con ${BREAK_MIN} min de pausa entre ellas`])}` : ''}</p><div id="brk" class="notice" hidden></div>` : ''}
-    ${watchNotice()}${subHtml}${lessonsHtml}${verbHtml}${aiLessonSlot(b)}`;
+    ${watchNotice()}${subHtml}${ptableLink(b)}${lessonsHtml}${verbHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
   if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
@@ -1535,6 +1566,7 @@ async function parent(tab = 'overview') {
       <h3>${L(['All entries', 'Toutes les notes'])}</h3><table><tr><th>Date</th><th></th><th></th><th></th><th>Score</th><th>Source</th></tr>${R.grades.slice().reverse().map((g) => `<tr><td>${esc(g.date)}</td><td>${esc(g.subject)}</td><td>${esc(g.category)}</td><td class="small">${esc(g.title)}</td><td>${g.score}/${g.max}</td><td class="small mut">${esc(g.source.kind)}</td></tr>`).join('')}</table></div>`;
     h += `<div class="card"><h3>${L(['Mastery by skill', 'Maîtrise par compétence'])}</h3><table>${Object.entries(R.mastery).map(([k, m]) => `<tr><td class="small">${esc(k)}</td><td>${esc(skillName(k))}</td><td>${tag(m.level)}</td><td class="small mut">${m.evidence.length} ${L(['entries', 'preuves'])}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
   }
+  if (tab === 'grades') h += ptableParentCard(R);
   if (tab === 'log') h += `<div class="card"><h2>${L(['Adaptation log', 'Journal des adaptations'])}</h2><table><tr><th>Date</th><th>Rule</th><th></th><th>${L(['Change', 'Changement'])}</th><th>${L(['Reason', 'Raison'])}</th></tr>${R.adaptLog.slice().reverse().map((c) => `<tr><td>${esc(c.date)}</td><td>${esc(c.rule)}</td><td>${esc(c.subject)}</td><td class="small">${esc(c.from)} → ${esc(c.to)}</td><td class="small">${esc(c.reason)}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
   if (tab === 'map') h += await k12MapHtml(R);
   if (tab === 'benchmarks') h += `<div class="card"><h2>${L(['World benchmarks', 'Repères internationaux'])}</h2><p class="small mut">${L(['Share of each program\'s 8th-grade skills at proficient or mastered, against the share expected by week', 'Part des compétences acquises vs attendu en semaine'])} ${wk}/36. ${L(['Blank = no evidence yet (never estimated).', 'Vide = pas encore de preuve.'])}</p><table>${benchmarks(R, S.C.skillmap, wk).map((b) => `<tr><td>${esc(b.name)}</td><td>${b.status ? tag(b.status === 'at level' ? 'at' : b.status, b.status) : tag(null)}</td><td class="small">${b.donePct != null ? `${b.donePct}% / ${b.expectedPct}%` : b.level || ''}</td><td class="small">${esc(b.plan)}</td></tr>`).join('')}</table></div>`;
