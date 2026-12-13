@@ -328,7 +328,8 @@ async function challengeOptions(plan, d) {
   const R = S.rec, seen = (R.challengeSeen ||= {}), C = S.C.cur, out = [];
   for (const b of plan.blocks.filter((x) => ['math', 'english', 'lengua', 'science', 'world'].includes(x.subject))) {
     const key = b.subject === 'studio' ? 'ai' : b.subject, pool = [];
-    const W = C.weeks.find((w) => w.week === plan.week)?.[key]; (W?.stretch || []).forEach((x) => pool.push(x));
+    // a K–12 block (any grade below 8, or a K–12 lesson) never gets the 8th-grade week's challenges (rule: no 8th-grade stretch below grade 8)
+    if (!b.k12) (C.weeks.find((w) => w.week === plan.week)?.[key]?.stretch || []).forEach((x) => pool.push(x));
     for (const id of [...(b.skills8 || []), ...(b.k12?.lesson ? [b.k12.lesson] : [])]) {
       const les = await curated(id); if (!les) continue;
       (les.stretch || []).forEach((x) => pool.push(Lx(x)));
