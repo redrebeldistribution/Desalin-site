@@ -758,5 +758,342 @@
   "fr": "Expérience de probabilités avec un parent. Partie 1 — deux pièces : toi et ton parent, vous lancez chacun deux pièces ensemble 40 fois et comptez les résultats 0 face, 1 face, 2 faces. Ouvre le tableur intégré (🧰 Montrer ton travail sur un téléphone → Tableaux et formules avec le tableur, puis touche 🛠 pour ouvrir le tableur) : tape Résultat en A1, Effectif en B1, Fréq. rel. en C1 ; en A2 à A4 tape 0 face, 1 face, 2 faces ; tes effectifs en B2 à B4 ; en C2 tape =B2/40 (et =B3/40, =B4/40) ; en B5 tape =SUM(B2:B4) — il faut 40. Touche le diagramme en barres de la colonne B. Avant de commencer, tape tes prévisions à partir de l'univers FF, FP, PF, PP (F = face, P = pile ; théorie : 1/4, 1/2, 1/4, donc environ 10, 20, 10). Ensuite, ajoute les 40 résultats de ton parent aux tiens, change les formules pour diviser par 80, et regarde si les fréquences relatives se sont rapprochées de la théorie. Partie 2 — deux dés : lance deux dés ensemble 36 fois et compte combien de fois la somme vaut 7 (théorie : environ 6) et combien de fois elle vaut 2 (théorie : environ 1). Termine en tapant 4 ou 5 phrases : à quel point tes résultats étaient proches de la théorie, pourquoi plus d'essais aident, et une phrase sur l'erreur du joueur avec tes propres mots.",
   "ht": "Eksperyans pwobabilite ak yon paran. Pati 1 — de pyès: ou menm ak paran ou, chak moun voye de pyès ansanm 40 fwa epi konte rezilta yo 0 fas, 1 fas, 2 fas. Louvri fèy kalkil entegre a (🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak fèy kalkil la, epi peze 🛠 pou louvri fèy kalkil la): tape Rezilta nan A1, Kantite nan B1, Frek. rel. nan C1; nan A2 rive A4 tape 0 fas, 1 fas, 2 fas; kantite pa w yo nan B2 rive B4; nan C2 tape =B2/40 (ak =B3/40, =B4/40); nan B5 tape =SUM(B2:B4) — li dwe bay 40. Peze graf ak ba pou kolòn B. Anvan ou kòmanse, tape previzyon w apati inivè FF, FP, PF, PP (F = fas, P = pil; teyori: 1/4, 1/2, 1/4, kidonk anviwon 10, 20, 10). Apre sa, mete 40 rezilta paran ou yo ak pa w yo, chanje fòmil yo pou divize pa 80, epi gade si frekans relatif yo vin pi pre teyori a. Pati 2 — de zo: voye de zo ansanm 36 fwa epi konte konbyen fwa total la se 7 (teyori: anviwon 6) ak konbyen fwa li se 2 (teyori: anviwon 1). Fini lè w tape 4 a 5 fraz: jan rezilta w yo te pre teyori a, poukisa plis esè ede, ak yon fraz sou erè jwè a ak pwòp mo pa w.",
   "es": "Experimento de probabilidad con tu padre o tu madre. Parte 1 — dos monedas: tú y tu padre o tu madre lanzan cada uno dos monedas juntas 40 veces y cuentan los resultados 0 caras, 1 cara, 2 caras. Abre la hoja de cálculo integrada (🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja de cálculo, y toca 🛠 para abrir la hoja): escribe Resultado en A1, Conteo en B1, Frec. rel. en C1; en A2 a A4 escribe 0 caras, 1 cara, 2 caras; tus conteos en B2 a B4; en C2 escribe =B2/40 (y =B3/40, =B4/40); en B5 escribe =SUM(B2:B4): debe dar 40. Toca el gráfico de barras de la columna B. Antes de empezar, escribe tus predicciones a partir del espacio muestral CC, CX, XC, XX (C = cara, X = cruz; teoría: 1/4, 1/2, 1/4, o sea unos 10, 20, 10). Después suma los 40 resultados de tu padre o tu madre a los tuyos, cambia las fórmulas para dividir entre 80 y mira si las frecuencias relativas se acercaron a la teoría. Parte 2 — dos dados: lanza dos dados juntos 36 veces y cuenta cuántas veces la suma es 7 (teoría: unas 6) y cuántas veces es 2 (teoría: más o menos 1). Termina escribiendo 4 o 5 frases: qué tan cerca de la teoría quedaron tus resultados, por qué ayudan más ensayos, y una frase sobre la falacia del jugador con tus propias palabras."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "OVERLAPPING EVENTS AND CONDITIONAL PROBABILITY (one step beyond this lesson). When two events can happen together, adding their probabilities counts the overlap twice, so take it away once: P(A or B) = P(A) + P(B) − P(A and B). Example: in a class of 100, 60 study French, 45 take music and 25 do both. Then P(French or music) = 0.6 + 0.45 − 0.25 = 0.8, and 100 − 80 = 20 students do neither. A typed two-way table makes this clear: rows French / not French, columns music / no music, cells 25, 35, 20, 20. A conditional probability is a probability GIVEN that something is already known: P(music given French) means 'look only at the 60 French students' — 25 of them take music, so it is 25/60 = 5/12. In symbols, P(B given A) = P(A and B) ÷ P(A). Two events are independent exactly when knowing one does not change the other: P(B given A) = P(B), which is the same as P(A and B) = P(A) × P(B). Here 5/12 ≈ 0.42 is not 0.45, so in this class French and music are not quite independent.",
+    "COUNTING WITHOUT LISTING. When the sample space is too big to list, count it. Multiplication principle: if one choice has a ways and the next has b ways, together there are a × b ways. A 4-digit PIN (digits 0–9, repeats allowed) has 10 × 10 × 10 × 10 = 10,000 possibilities, so a single random guess succeeds with probability 1/10,000. When ORDER MATTERS and nothing is repeated (gold, silver and bronze among 6 runners), the choices shrink: 6 × 5 × 4 = 120 — these are permutations. All the orders of 5 different books: 5 × 4 × 3 × 2 × 1 = 5! ('5 factorial') = 120. When order DOES NOT matter (choosing 3 of the 6 runners for a relay team), each group of 3 was counted 3! = 6 times in the 120, so there are 120 ÷ 6 = 20 combinations. These combination numbers are exactly the numbers of Pascal's triangle: row 6 is 1, 6, 15, 20, 15, 6, 1 — the number of ways to choose 0, 1, 2, 3, 4, 5 or 6 of 6. Probability by counting: choosing 2 of 8 counters (5 red, 3 blue) gives 8 × 7 ÷ 2 = 28 equally likely pairs; 5 × 3 = 15 of them are one red and one blue, so P = 15/28.",
+    "EXPECTED VALUE, AND WHERE PROBABILITY CAME FROM. The expected value of a game is the average result per play in the long run: multiply each result by its probability and add. A game costs 2 tokens; you roll a die and win 9 tokens on a six: expected gain = 9 × 1/6 − 2 = 1.5 − 2 = −0.5 token per game. A game is fair when the expected gain is 0; lotteries and casino games are built to have a negative expected gain for the player, so the more you play, the more surely you lose (the law of large numbers). Probability theory began with games. Gerolamo Cardano wrote a book on dice games in the 1500s (published only in 1663). In 1654 Blaise Pascal and Pierre de Fermat solved the 'problem of points' in letters: how should two players split the prize if a game is stopped before the end? Their answer — split it by each player's probability of winning had the game continued — is the start of modern probability. Intuition often fails: in a group of just 23 people, the probability that at least two share a birthday is slightly more than 50%, and with 50 people it is about 97% (use the complement: 1 − P(all different))."
+   ],
+   "fr": [
+    "ÉVÉNEMENTS QUI SE CHEVAUCHENT ET PROBABILITÉ CONDITIONNELLE (une étape au-delà de cette leçon). Quand deux événements peuvent arriver ensemble, additionner leurs probabilités compte deux fois la partie commune, donc on l'enlève une fois : P(A ou B) = P(A) + P(B) − P(A et B). Exemple : dans une classe de 100, 60 étudient le français, 45 font de la musique et 25 font les deux. Alors P(français ou musique) = 0,6 + 0,45 − 0,25 = 0,8, et 100 − 80 = 20 élèves ne font ni l'un ni l'autre. Un tableau à double entrée tapé le rend clair : lignes français / pas français, colonnes musique / pas de musique, cases 25, 35, 20, 20. Une probabilité conditionnelle est une probabilité SACHANT que quelque chose est déjà connu : P(musique sachant français) veut dire « ne regarde que les 60 élèves de français » — 25 d'entre eux font de la musique, donc c'est 25/60 = 5/12. En symboles, P(B sachant A) = P(A et B) ÷ P(A). Deux événements sont indépendants exactement quand connaître l'un ne change pas l'autre : P(B sachant A) = P(B), ce qui revient à P(A et B) = P(A) × P(B). Ici 5/12 ≈ 0,42 n'est pas 0,45 : dans cette classe, le français et la musique ne sont pas (tout à fait) indépendants.",
+    "COMPTER SANS FAIRE DE LISTE. Quand l'univers est trop grand pour être listé, on le compte. Principe multiplicatif : si un choix se fait de a façons et le suivant de b façons, il y a a × b façons en tout. Un code PIN à 4 chiffres (chiffres de 0 à 9, répétitions permises) a 10 × 10 × 10 × 10 = 10 000 possibilités, donc un seul essai au hasard réussit avec une probabilité de 1/10 000. Quand L'ORDRE COMPTE et qu'on ne répète rien (or, argent et bronze parmi 6 coureurs), les choix diminuent : 6 × 5 × 4 = 120 — ce sont des arrangements. Tous les ordres de 5 livres différents : 5 × 4 × 3 × 2 × 1 = 5! (« factorielle 5 ») = 120. Quand l'ordre NE COMPTE PAS (choisir 3 des 6 coureurs pour une équipe de relais), chaque groupe de 3 a été compté 3! = 6 fois dans les 120, donc il y a 120 ÷ 6 = 20 combinaisons. Ces nombres de combinaisons sont exactement ceux du triangle de Pascal : la ligne 6 est 1, 6, 15, 20, 15, 6, 1 — le nombre de façons d'en choisir 0, 1, 2, 3, 4, 5 ou 6 parmi 6. Probabilité par dénombrement : choisir 2 jetons parmi 8 (5 rouges, 3 bleus) donne 8 × 7 ÷ 2 = 28 paires également probables ; 5 × 3 = 15 d'entre elles ont un rouge et un bleu, donc P = 15/28.",
+    "L'ESPÉRANCE, ET D'OÙ VIENNENT LES PROBABILITÉS. L'espérance d'un jeu est le résultat moyen par partie sur le long terme : multiplie chaque résultat par sa probabilité et additionne. Un jeu coûte 2 jetons ; tu lances un dé et tu gagnes 9 jetons si tu fais un six : gain espéré = 9 × 1/6 − 2 = 1,5 − 2 = −0,5 jeton par partie. Un jeu est équitable quand le gain espéré est 0 ; les loteries et les jeux de casino sont conçus pour que le gain espéré du joueur soit négatif, donc plus on joue, plus on est sûr de perdre (la loi des grands nombres). La théorie des probabilités est née des jeux. Gerolamo Cardano a écrit un livre sur les jeux de dés au XVIe siècle (publié seulement en 1663). En 1654, Blaise Pascal et Pierre de Fermat ont résolu par lettres le « problème des partis » : comment deux joueurs doivent-ils partager la mise si une partie est arrêtée avant la fin ? Leur réponse — partager selon la probabilité qu'avait chacun de gagner si la partie avait continué — est le début des probabilités modernes. L'intuition se trompe souvent : dans un groupe de seulement 23 personnes, la probabilité qu'au moins deux aient le même anniversaire dépasse un peu 50 %, et avec 50 personnes elle est d'environ 97 % (utilise le complémentaire : 1 − P(toutes différentes))."
+   ],
+   "ht": [
+    "EVÈNMAN KI KWAZE AK PWOBABILITE KONDISYONÈL (yon etap pi lwen pase leson sa a). Lè de evènman ka rive ansanm, si w adisyone pwobabilite yo, ou konte pati komen an de fwa, kidonk retire l yon fwa: P(A oswa B) = P(A) + P(B) − P(A ak B). Egzanp: nan yon klas 100 elèv, 60 etidye fransè, 45 fè mizik epi 25 fè toude. Alò P(fransè oswa mizik) = 0,6 + 0,45 − 0,25 = 0,8, epi 100 − 80 = 20 elèv pa fè ni youn ni lòt. Yon tablo de antre ou tape fè sa klè: liy fransè / pa fransè, kolòn mizik / pa mizik, kaz 25, 35, 20, 20. Yon pwobabilite kondisyonèl se yon pwobabilite LÈ NOU KONNEN yon bagay deja: P(mizik lè nou konnen se fransè) vle di « gade sèlman 60 elèv fransè yo » — 25 ladan yo fè mizik, kidonk se 25/60 = 5/12. An senbòl, P(B lè nou konnen A) = P(A ak B) ÷ P(A). De evènman endepandan egzakteman lè konnen youn pa chanje lòt la: P(B lè nou konnen A) = P(B), sa ki menm ak P(A ak B) = P(A) × P(B). Isit la 5/12 ≈ 0,42 pa 0,45, kidonk nan klas sa a fransè ak mizik pa (totalman) endepandan.",
+    "KONTE SAN FÈ LIS. Lè espas rezilta yo twò gwo pou w fè lis, konte l. Prensip miltiplikasyon: si yon chwa gen a fason epi chwa apre a gen b fason, ansanm gen a × b fason. Yon kòd PIN 4 chif (chif 0 rive 9, repetisyon pèmèt) gen 10 × 10 × 10 × 10 = 10 000 posiblite, kidonk yon sèl esè o aza reyisi ak pwobabilite 1/10 000. Lè LÒD LA KONTE epi pa gen anyen ki repete (lò, ajan ak bwonz pami 6 kourè), chwa yo diminye: 6 × 5 × 4 = 120 — sa yo se pèmitasyon. Tout lòd 5 liv diferan: 5 × 4 × 3 × 2 × 1 = 5! (« faktoryèl 5 ») = 120. Lè lòd la PA KONTE (chwazi 3 nan 6 kourè yo pou yon ekip relè), chak gwoup 3 te konte 3! = 6 fwa nan 120 yo, kidonk gen 120 ÷ 6 = 20 konbinezon. Nonb konbinezon sa yo se egzakteman nonb triyang Pascal la: liy 6 la se 1, 6, 15, 20, 15, 6, 1 — kantite fason pou chwazi 0, 1, 2, 3, 4, 5 oswa 6 nan 6. Pwobabilite pa kontaj: chwazi 2 jeton nan 8 (5 wouj, 3 ble) bay 8 × 7 ÷ 2 = 28 pè ki gen menm chans; 5 × 3 = 15 ladan yo gen yon wouj ak yon ble, kidonk P = 15/28.",
+    "VALÈ ESPERE, AK KOTE PWOBABILITE SOTI. Valè espere yon jwèt se rezilta mwayen chak fwa w jwe sou yon tan long: miltipliye chak rezilta pa pwobabilite li epi adisyone. Yon jwèt koute 2 jeton; ou voye yon zo epi ou genyen 9 jeton si w fè yon sis: benefis espere = 9 × 1/6 − 2 = 1,5 − 2 = −0,5 jeton chak fwa w jwe. Yon jwèt jis lè benefis espere a se 0; lotri ak jwèt kazino fèt pou benefis espere jwè a negatif, kidonk plis ou jwe, se plis ou sèten pèdi (lwa gwo nonb yo). Teyori pwobabilite te kòmanse ak jwèt. Gerolamo Cardano te ekri yon liv sou jwèt zo nan ane 1500 yo (yo pibliye l sèlman an 1663). An 1654, Blaise Pascal ak Pierre de Fermat te rezoud « pwoblèm pwen yo » nan lèt: kijan de jwè dwe separe pri a si yo kanpe yon jwèt anvan l fini? Repons yo — separe l dapre pwobabilite chak moun te genyen pou l te genyen si jwèt la te kontinye — se kòmansman pwobabilite modèn. Entwisyon souvan twonpe: nan yon gwoup sèlman 23 moun, pwobabilite pou omwen de fèt menm jou a depase 50 % yon ti kras, epi ak 50 moun li anviwon 97 % (sèvi ak konplemantè a: 1 − P(tout diferan))."
+   ],
+   "es": [
+    "SUCESOS QUE SE SOLAPAN Y PROBABILIDAD CONDICIONAL (un paso más allá de esta lección). Cuando dos sucesos pueden ocurrir a la vez, sumar sus probabilidades cuenta dos veces la parte común, así que hay que restarla una vez: P(A o B) = P(A) + P(B) − P(A y B). Ejemplo: en una clase de 100, 60 estudian francés, 45 hacen música y 25 hacen las dos cosas. Entonces P(francés o música) = 0.6 + 0.45 − 0.25 = 0.8, y 100 − 80 = 20 estudiantes no hacen ninguna. Una tabla de doble entrada escrita lo aclara: filas francés / no francés, columnas música / sin música, casillas 25, 35, 20, 20. Una probabilidad condicional es una probabilidad SABIENDO que algo ya se conoce: P(música sabiendo francés) significa «mira solo a los 60 de francés» — 25 de ellos hacen música, así que es 25/60 = 5/12. En símbolos, P(B sabiendo A) = P(A y B) ÷ P(A). Dos sucesos son independientes exactamente cuando conocer uno no cambia el otro: P(B sabiendo A) = P(B), que equivale a P(A y B) = P(A) × P(B). Aquí 5/12 ≈ 0.42 no es 0.45, así que en esta clase francés y música no son (del todo) independientes.",
+    "CONTAR SIN HACER LISTAS. Cuando el espacio muestral es demasiado grande para listarlo, se cuenta. Principio de multiplicación: si una elección se puede hacer de a maneras y la siguiente de b maneras, juntas hay a × b maneras. Un PIN de 4 cifras (cifras del 0 al 9, se pueden repetir) tiene 10 × 10 × 10 × 10 = 10 000 posibilidades, así que un solo intento al azar acierta con probabilidad 1/10 000. Cuando EL ORDEN IMPORTA y nada se repite (oro, plata y bronce entre 6 corredores), las opciones se reducen: 6 × 5 × 4 = 120 — son permutaciones (variaciones). Todos los órdenes de 5 libros distintos: 5 × 4 × 3 × 2 × 1 = 5! («5 factorial») = 120. Cuando el orden NO importa (elegir 3 de los 6 corredores para un relevo), cada grupo de 3 se contó 3! = 6 veces en los 120, así que hay 120 ÷ 6 = 20 combinaciones. Estos números de combinaciones son exactamente los del triángulo de Pascal: la fila 6 es 1, 6, 15, 20, 15, 6, 1 — el número de maneras de elegir 0, 1, 2, 3, 4, 5 o 6 de 6. Probabilidad contando: elegir 2 fichas de 8 (5 rojas, 3 azules) da 8 × 7 ÷ 2 = 28 parejas igual de probables; 5 × 3 = 15 de ellas tienen una roja y una azul, así que P = 15/28.",
+    "EL VALOR ESPERADO, Y DE DÓNDE VIENE LA PROBABILIDAD. El valor esperado de un juego es el resultado medio por partida a la larga: multiplica cada resultado por su probabilidad y suma. Un juego cuesta 2 fichas; lanzas un dado y ganas 9 fichas si sale un seis: ganancia esperada = 9 × 1/6 − 2 = 1.5 − 2 = −0.5 fichas por partida. Un juego es justo cuando la ganancia esperada es 0; las loterías y los juegos de casino están hechos para que la ganancia esperada del jugador sea negativa, así que cuanto más juegas, más seguro es que pierdes (la ley de los grandes números). La teoría de la probabilidad nació de los juegos. Gerolamo Cardano escribió un libro sobre los juegos de dados en el siglo XVI (que no se publicó hasta 1663). En 1654 Blaise Pascal y Pierre de Fermat resolvieron por carta el «problema de los puntos»: ¿cómo deben repartirse el premio dos jugadores si una partida se detiene antes del final? Su respuesta — repartirlo según la probabilidad que tenía cada uno de ganar si la partida hubiera seguido — es el comienzo de la probabilidad moderna. La intuición falla a menudo: en un grupo de solo 23 personas, la probabilidad de que al menos dos cumplan años el mismo día es algo más del 50 %, y con 50 personas es de un 97 % (usa el complemento: 1 − P(todos distintos))."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.2. What is P(A or B)? Type the number only.",
+     "fr": "P(A) = 0,5, P(B) = 0,4 et P(A et B) = 0,2. Combien vaut P(A ou B) ? Tape seulement le nombre.",
+     "ht": "P(A) = 0,5, P(B) = 0,4 epi P(A ak B) = 0,2. Konbyen P(A oswa B) vo? Tape nonb lan sèlman.",
+     "es": "P(A) = 0.5, P(B) = 0.4 y P(A y B) = 0.2. ¿Cuánto vale P(A o B)? Escribe solo el número."
+    },
+    "a": "0.7",
+    "calc": "0.5+0.4-0.2",
+    "why": {
+     "en": "P(A or B) = P(A) + P(B) − P(A and B) = 0.5 + 0.4 − 0.2 = 0.7. Without subtracting, the overlap 0.2 would be counted twice.",
+     "fr": "P(A ou B) = P(A) + P(B) − P(A et B) = 0,5 + 0,4 − 0,2 = 0,7. Sans la soustraction, la partie commune 0,2 serait comptée deux fois.",
+     "ht": "P(A oswa B) = P(A) + P(B) − P(A ak B) = 0,5 + 0,4 − 0,2 = 0,7. San soustraksyon an, pati komen 0,2 a ta konte de fwa.",
+     "es": "P(A o B) = P(A) + P(B) − P(A y B) = 0.5 + 0.4 − 0.2 = 0.7. Sin restar, la parte común 0.2 se contaría dos veces."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Same events: P(A) = 0.5, P(B) = 0.4, P(A and B) = 0.2. Are A and B independent?",
+     "fr": "Mêmes événements : P(A) = 0,5, P(B) = 0,4, P(A et B) = 0,2. A et B sont-ils indépendants ?",
+     "ht": "Menm evènman yo: P(A) = 0,5, P(B) = 0,4, P(A ak B) = 0,2. Èske A ak B endepandan?",
+     "es": "Mismos sucesos: P(A) = 0.5, P(B) = 0.4, P(A y B) = 0.2. ¿Son A y B independientes?"
+    },
+    "o": {
+     "en": [
+      "Yes, because P(A) × P(B) = 0.2 = P(A and B)",
+      "No, because they overlap",
+      "No, because P(A or B) is not 0.9",
+      "Yes, because P(A) is bigger than P(B)"
+     ],
+     "fr": [
+      "Oui, car P(A) × P(B) = 0,2 = P(A et B)",
+      "Non, car ils se chevauchent",
+      "Non, car P(A ou B) n'est pas 0,9",
+      "Oui, car P(A) est plus grand que P(B)"
+     ],
+     "ht": [
+      "Wi, paske P(A) × P(B) = 0,2 = P(A ak B)",
+      "Non, paske yo kwaze",
+      "Non, paske P(A oswa B) pa 0,9",
+      "Wi, paske P(A) pi gwo pase P(B)"
+     ],
+     "es": [
+      "Sí, porque P(A) × P(B) = 0.2 = P(A y B)",
+      "No, porque se solapan",
+      "No, porque P(A o B) no es 0.9",
+      "Sí, porque P(A) es mayor que P(B)"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Independent means P(A and B) = P(A) × P(B): 0.5 × 0.4 = 0.2, which matches. Overlapping is not the same as dependent; mutually exclusive events (no overlap) are in fact NOT independent unless one has probability 0.",
+     "fr": "Indépendants veut dire P(A et B) = P(A) × P(B) : 0,5 × 0,4 = 0,2, ça correspond. Se chevaucher n'est pas la même chose qu'être dépendants ; des événements incompatibles (sans partie commune) ne sont en fait PAS indépendants, sauf si l'un a une probabilité 0.",
+     "ht": "Endepandan vle di P(A ak B) = P(A) × P(B): 0,5 × 0,4 = 0,2, sa koresponn. Kwaze pa menm ak depann; evènman ki pa ka rive ansanm (san pati komen) PA endepandan an reyalite, sòf si youn gen pwobabilite 0.",
+     "es": "Independientes significa P(A y B) = P(A) × P(B): 0.5 × 0.4 = 0.2, coincide. Solaparse no es lo mismo que ser dependientes; los sucesos incompatibles (sin parte común) en realidad NO son independientes, salvo que uno tenga probabilidad 0."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A class of 100: 60 study French, 45 take music, 25 do both. A French student is chosen at random. What is the probability that this student takes music? (Fraction or decimal.)",
+     "fr": "Une classe de 100 : 60 étudient le français, 45 font de la musique, 25 font les deux. On choisit au hasard un élève de français. Quelle est la probabilité qu'il fasse de la musique ? (Fraction ou décimal.)",
+     "ht": "Yon klas 100 elèv: 60 etidye fransè, 45 fè mizik, 25 fè toude. Yo chwazi yon elèv fransè o aza. Ki pwobabilite pou elèv sa a fè mizik? (Fraksyon oswa desimal.)",
+     "es": "Una clase de 100: 60 estudian francés, 45 hacen música, 25 hacen las dos cosas. Se elige al azar a un estudiante de francés. ¿Cuál es la probabilidad de que haga música? (Fracción o decimal.)"
+    },
+    "a": "5/12",
+    "calc": "25/60",
+    "why": {
+     "en": "Given French, look only at the 60 French students: 25 of them take music, so P(music given French) = 25/60 = 5/12 ≈ 0.42.",
+     "fr": "Sachant « français », on ne regarde que les 60 élèves de français : 25 font de la musique, donc P(musique sachant français) = 25/60 = 5/12 ≈ 0,42.",
+     "ht": "Lè nou konnen se fransè, gade sèlman 60 elèv fransè yo: 25 ladan yo fè mizik, kidonk P(mizik lè nou konnen fransè) = 25/60 = 5/12 ≈ 0,42.",
+     "es": "Sabiendo «francés», mira solo a los 60 de francés: 25 hacen música, así que P(música sabiendo francés) = 25/60 = 5/12 ≈ 0.42."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A class of 100: 60 study French, 45 take music, 25 do both. How many students do neither French nor music? Type the number only.",
+     "fr": "Une classe de 100 : 60 étudient le français, 45 font de la musique, 25 font les deux. Combien d'élèves ne font ni français ni musique ? Tape seulement le nombre.",
+     "ht": "Yon klas 100 elèv: 60 etidye fransè, 45 fè mizik, 25 fè toude. Konbyen elèv ki pa fè ni fransè ni mizik? Tape nonb lan sèlman.",
+     "es": "Una clase de 100: 60 estudian francés, 45 hacen música, 25 hacen las dos cosas. ¿Cuántos estudiantes no hacen ni francés ni música? Escribe solo el número."
+    },
+    "a": "20",
+    "calc": "100-(60+45-25)",
+    "why": {
+     "en": "French or music: 60 + 45 − 25 = 80 students. Neither: 100 − 80 = 20.",
+     "fr": "Français ou musique : 60 + 45 − 25 = 80 élèves. Ni l'un ni l'autre : 100 − 80 = 20.",
+     "ht": "Fransè oswa mizik: 60 + 45 − 25 = 80 elèv. Ni youn ni lòt: 100 − 80 = 20.",
+     "es": "Francés o música: 60 + 45 − 25 = 80 estudiantes. Ninguna: 100 − 80 = 20."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A class of 100: 60 study French, 45 take music, 25 do both. A music student is chosen at random. What is the probability that this student does NOT study French? (Fraction or decimal.)",
+     "fr": "Une classe de 100 : 60 étudient le français, 45 font de la musique, 25 font les deux. On choisit au hasard un élève de musique. Quelle est la probabilité qu'il N'étudie PAS le français ? (Fraction ou décimal.)",
+     "ht": "Yon klas 100 elèv: 60 etidye fransè, 45 fè mizik, 25 fè toude. Yo chwazi yon elèv mizik o aza. Ki pwobabilite pou elèv sa a PA etidye fransè? (Fraksyon oswa desimal.)",
+     "es": "Una clase de 100: 60 estudian francés, 45 hacen música, 25 hacen las dos cosas. Se elige al azar a un estudiante de música. ¿Cuál es la probabilidad de que NO estudie francés? (Fracción o decimal.)"
+    },
+    "a": "4/9",
+    "calc": "(45-25)/45",
+    "why": {
+     "en": "Look only at the 45 music students: 25 study French, so 45 − 25 = 20 do not. P = 20/45 = 4/9 ≈ 0.44.",
+     "fr": "On ne regarde que les 45 élèves de musique : 25 étudient le français, donc 45 − 25 = 20 ne l'étudient pas. P = 20/45 = 4/9 ≈ 0,44.",
+     "ht": "Gade sèlman 45 elèv mizik yo: 25 etidye fransè, kidonk 45 − 25 = 20 pa etidye l. P = 20/45 = 4/9 ≈ 0,44.",
+     "es": "Mira solo a los 45 de música: 25 estudian francés, así que 45 − 25 = 20 no. P = 20/45 = 4/9 ≈ 0.44."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two fair dice are rolled and you are told the total is 8. What is the probability that one of the dice shows a 3? (Fraction or decimal.)",
+     "fr": "On lance deux dés équilibrés et on te dit que le total est 8. Quelle est la probabilité qu'un des dés montre un 3 ? (Fraction ou décimal.)",
+     "ht": "Yo voye de zo ki ekilibre epi yo di w total la se 8. Ki pwobabilite pou youn nan zo yo montre yon 3? (Fraksyon oswa desimal.)",
+     "es": "Se lanzan dos dados equilibrados y te dicen que el total es 8. ¿Cuál es la probabilidad de que uno de los dados muestre un 3? (Fracción o decimal.)"
+    },
+    "a": "2/5",
+    "calc": "2/5",
+    "why": {
+     "en": "Knowing the total is 8 leaves only (2,6), (3,5), (4,4), (5,3), (6,2) — 5 equally likely outcomes. Two of them contain a 3, so P = 2/5. (Without the information it would be 11/36 for at least one 3.)",
+     "fr": "Savoir que le total est 8 ne laisse que (2,6), (3,5), (4,4), (5,3), (6,2) — 5 issues également probables. Deux contiennent un 3, donc P = 2/5. (Sans cette information, ce serait 11/36 pour au moins un 3.)",
+     "ht": "Lè w konnen total la se 8, se sèlman (2,6), (3,5), (4,4), (5,3), (6,2) ki rete — 5 rezilta ki gen menm chans. De ladan yo gen yon 3, kidonk P = 2/5. (San enfòmasyon sa a, li ta 11/36 pou omwen yon 3.)",
+     "es": "Saber que el total es 8 deja solo (2,6), (3,5), (4,4), (5,3), (6,2) — 5 resultados igual de probables. Dos tienen un 3, así que P = 2/5. (Sin esa información, sería 11/36 para al menos un 3.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many different 4-digit PIN codes are there, using the digits 0–9 with repeats allowed? Type the number only.",
+     "fr": "Combien de codes PIN différents à 4 chiffres y a-t-il, avec les chiffres de 0 à 9 et les répétitions permises ? Tape seulement le nombre.",
+     "ht": "Konbyen kòd PIN 4 chif diferan ki genyen, ak chif 0 rive 9 epi repetisyon pèmèt? Tape nonb lan sèlman.",
+     "es": "¿Cuántos PIN distintos de 4 cifras hay, con las cifras del 0 al 9 y repeticiones permitidas? Escribe solo el número."
+    },
+    "a": "10000",
+    "calc": "10^4",
+    "why": {
+     "en": "10 choices for each of 4 places: 10 × 10 × 10 × 10 = 10,000. That is why a phone locks after a few wrong guesses: one random guess has only a 1/10,000 chance.",
+     "fr": "10 choix pour chacune des 4 places : 10 × 10 × 10 × 10 = 10 000. C'est pourquoi un téléphone se bloque après quelques erreurs : un seul essai au hasard n'a que 1 chance sur 10 000.",
+     "ht": "10 chwa pou chak 4 plas yo: 10 × 10 × 10 × 10 = 10 000. Se pou sa yon telefòn bloke apre kèk move esè: yon sèl esè o aza gen sèlman 1 chans sou 10 000.",
+     "es": "10 opciones para cada uno de los 4 lugares: 10 × 10 × 10 × 10 = 10 000. Por eso un teléfono se bloquea tras unos pocos fallos: un solo intento al azar tiene solo 1 posibilidad entre 10 000."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Six runners race. In how many different ways can the gold, silver and bronze medals be given? Type the number only.",
+     "fr": "Six coureurs font une course. De combien de façons différentes peut-on attribuer les médailles d'or, d'argent et de bronze ? Tape seulement le nombre.",
+     "ht": "Sis kourè fè yon kous. Nan konbyen fason diferan yo ka bay meday lò, ajan ak bwonz yo? Tape nonb lan sèlman.",
+     "es": "Seis corredores hacen una carrera. ¿De cuántas maneras distintas se pueden dar las medallas de oro, plata y bronce? Escribe solo el número."
+    },
+    "a": "120",
+    "calc": "6*5*4",
+    "why": {
+     "en": "Order matters and nobody wins twice: 6 choices for gold, then 5 for silver, then 4 for bronze: 6 × 5 × 4 = 120.",
+     "fr": "L'ordre compte et personne ne gagne deux fois : 6 choix pour l'or, puis 5 pour l'argent, puis 4 pour le bronze : 6 × 5 × 4 = 120.",
+     "ht": "Lòd la konte epi pèsonn pa genyen de fwa: 6 chwa pou lò, apre 5 pou ajan, apre 4 pou bwonz: 6 × 5 × 4 = 120.",
+     "es": "El orden importa y nadie gana dos veces: 6 opciones para el oro, luego 5 para la plata, luego 4 para el bronce: 6 × 5 × 4 = 120."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many different relay teams of 3 can be chosen from the same 6 runners (order does not matter)? Type the number only.",
+     "fr": "Combien d'équipes de relais différentes de 3 peut-on choisir parmi les mêmes 6 coureurs (l'ordre ne compte pas) ? Tape seulement le nombre.",
+     "ht": "Konbyen ekip relè 3 moun diferan yo ka chwazi nan menm 6 kourè yo (lòd la pa konte)? Tape nonb lan sèlman.",
+     "es": "¿Cuántos equipos de relevo distintos de 3 se pueden elegir entre los mismos 6 corredores (el orden no importa)? Escribe solo el número."
+    },
+    "a": "20",
+    "calc": "6*5*4/(3*2*1)",
+    "why": {
+     "en": "The 120 ordered choices count each team 3 × 2 × 1 = 6 times (its 6 orders), so there are 120 ÷ 6 = 20 teams — the 20 in the middle of row 6 of Pascal's triangle.",
+     "fr": "Les 120 choix ordonnés comptent chaque équipe 3 × 2 × 1 = 6 fois (ses 6 ordres), donc il y a 120 ÷ 6 = 20 équipes — le 20 au milieu de la ligne 6 du triangle de Pascal.",
+     "ht": "120 chwa an lòd yo konte chak ekip 3 × 2 × 1 = 6 fwa (6 lòd li yo), kidonk gen 120 ÷ 6 = 20 ekip — 20 ki nan mitan liy 6 triyang Pascal la.",
+     "es": "Las 120 elecciones ordenadas cuentan cada equipo 3 × 2 × 1 = 6 veces (sus 6 órdenes), así que hay 120 ÷ 6 = 20 equipos — el 20 del centro de la fila 6 del triángulo de Pascal."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A bag has 5 red and 3 blue counters. Two are taken at random without replacement. What is P(one red and one blue)? (Fraction or decimal.)",
+     "fr": "Un sac contient 5 jetons rouges et 3 bleus. On en prend deux au hasard sans remise. Combien vaut P(un rouge et un bleu) ? (Fraction ou décimal.)",
+     "ht": "Yon sak gen 5 jeton wouj ak 3 ble. Yo pran de o aza san yo pa remete premye a. Konbyen P(yon wouj ak yon ble) vo? (Fraksyon oswa desimal.)",
+     "es": "Una bolsa tiene 5 fichas rojas y 3 azules. Se sacan dos al azar sin reposición. ¿Cuánto vale P(una roja y una azul)? (Fracción o decimal.)"
+    },
+    "a": "15/28",
+    "calc": "5/8*3/7+3/8*5/7",
+    "why": {
+     "en": "By counting: 8 × 7 ÷ 2 = 28 pairs, 5 × 3 = 15 mixed, so 15/28. By the tree: red then blue 5/8 × 3/7 = 15/56, blue then red 3/8 × 5/7 = 15/56; total 30/56 = 15/28. Both methods agree.",
+     "fr": "En comptant : 8 × 7 ÷ 2 = 28 paires, dont 5 × 3 = 15 mixtes, donc 15/28. Avec l'arbre : rouge puis bleu 5/8 × 3/7 = 15/56, bleu puis rouge 3/8 × 5/7 = 15/56 ; total 30/56 = 15/28. Les deux méthodes concordent.",
+     "ht": "Pa kontaj: 8 × 7 ÷ 2 = 28 pè, 5 × 3 = 15 melanje, kidonk 15/28. Ak pyebwa a: premye wouj, apre ble 5/8 × 3/7 = 15/56, premye ble, apre wouj 3/8 × 5/7 = 15/56; total 30/56 = 15/28. De metòd yo dakò.",
+     "es": "Contando: 8 × 7 ÷ 2 = 28 parejas, 5 × 3 = 15 mixtas, así que 15/28. Con el árbol: roja y luego azul 5/8 × 3/7 = 15/56, azul y luego roja 3/8 × 5/7 = 15/56; total 30/56 = 15/28. Los dos métodos coinciden."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A school-fair game costs 2 tokens. You roll one die and win 9 tokens if it shows a six (otherwise nothing). What is your expected gain per game, in tokens? Type the number only.",
+     "fr": "Un jeu de kermesse coûte 2 jetons. Tu lances un dé et tu gagnes 9 jetons s'il montre un six (sinon rien). Quel est ton gain espéré par partie, en jetons ? Tape seulement le nombre.",
+     "ht": "Yon jwèt nan yon fèt lekòl koute 2 jeton. Ou voye yon zo epi ou genyen 9 jeton si l montre yon sis (sinon anyen). Ki benefis espere w chak fwa w jwe, an jeton? Tape nonb lan sèlman.",
+     "es": "Un juego de feria cuesta 2 fichas. Lanzas un dado y ganas 9 fichas si sale un seis (si no, nada). ¿Cuál es tu ganancia esperada por partida, en fichas? Escribe solo el número."
+    },
+    "a": "-0.5",
+    "calc": "9*1/6-2",
+    "why": {
+     "en": "Expected winnings = 9 × 1/6 = 1.5 tokens; minus the 2-token cost gives −0.5. On average you lose half a token per game — over 100 games, about 50 tokens.",
+     "fr": "Gain moyen = 9 × 1/6 = 1,5 jeton ; moins le prix de 2 jetons, cela donne −0,5. En moyenne tu perds un demi-jeton par partie — sur 100 parties, environ 50 jetons.",
+     "ht": "Sa w genyen an mwayèn = 9 × 1/6 = 1,5 jeton; retire 2 jeton pri a, sa bay −0,5. An mwayèn ou pèdi mwatye yon jeton chak fwa — sou 100 pati, anviwon 50 jeton.",
+     "es": "Premio medio = 9 × 1/6 = 1.5 fichas; menos el precio de 2 fichas da −0.5. En promedio pierdes media ficha por partida — en 100 partidas, unas 50 fichas."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A spinner pays 20 points with probability 0.1, 5 points with probability 0.3 and 0 points otherwise. What is the expected payout per spin? Type the number only.",
+     "fr": "Une roue rapporte 20 points avec une probabilité de 0,1, 5 points avec une probabilité de 0,3 et 0 point sinon. Quel est le gain espéré par tour ? Tape seulement le nombre.",
+     "ht": "Yon wou bay 20 pwen ak pwobabilite 0,1, 5 pwen ak pwobabilite 0,3 epi 0 pwen sinon. Ki valè espere chak fwa w vire l? Tape nonb lan sèlman.",
+     "es": "Una ruleta paga 20 puntos con probabilidad 0.1, 5 puntos con probabilidad 0.3 y 0 puntos en otro caso. ¿Cuál es el pago esperado por tirada? Escribe solo el número."
+    },
+    "a": "3.5",
+    "calc": "20*0.1+5*0.3+0*0.6",
+    "why": {
+     "en": "20 × 0.1 + 5 × 0.3 + 0 × 0.6 = 2 + 1.5 + 0 = 3.5 points. A fair price to play would be 3.5 points.",
+     "fr": "20 × 0,1 + 5 × 0,3 + 0 × 0,6 = 2 + 1,5 + 0 = 3,5 points. Un prix équitable pour jouer serait 3,5 points.",
+     "ht": "20 × 0,1 + 5 × 0,3 + 0 × 0,6 = 2 + 1,5 + 0 = 3,5 pwen. Yon pri jis pou jwe ta 3,5 pwen.",
+     "es": "20 × 0.1 + 5 × 0.3 + 0 × 0.6 = 2 + 1.5 + 0 = 3.5 puntos. Un precio justo para jugar sería 3.5 puntos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A fair die is rolled 3 times. What is P(at least one six)? (Fraction or decimal.)",
+     "fr": "On lance un dé équilibré 3 fois. Combien vaut P(au moins un six) ? (Fraction ou décimal.)",
+     "ht": "Yo voye yon zo ki ekilibre 3 fwa. Konbyen P(omwen yon sis) vo? (Fraksyon oswa desimal.)",
+     "es": "Se lanza un dado equilibrado 3 veces. ¿Cuánto vale P(al menos un seis)? (Fracción o decimal.)"
+    },
+    "a": "91/216",
+    "calc": "1-(5/6)^3",
+    "why": {
+     "en": "Complement: P(no six) = 5/6 × 5/6 × 5/6 = 125/216, so P(at least one six) = 1 − 125/216 = 91/216 ≈ 0.42 — less than a half, even though 3 × 1/6 would wrongly suggest exactly 1/2.",
+     "fr": "Complémentaire : P(aucun six) = 5/6 × 5/6 × 5/6 = 125/216, donc P(au moins un six) = 1 − 125/216 = 91/216 ≈ 0,42 — moins de la moitié, alors que 3 × 1/6 ferait croire, à tort, exactement 1/2.",
+     "ht": "Konplemantè: P(pa gen sis) = 5/6 × 5/6 × 5/6 = 125/216, kidonk P(omwen yon sis) = 1 − 125/216 = 91/216 ≈ 0,42 — mwens pase mwatye, malgre 3 × 1/6 ta fè w kwè, san rezon, li egzakteman 1/2.",
+     "es": "Complemento: P(ningún seis) = 5/6 × 5/6 × 5/6 = 125/216, así que P(al menos un seis) = 1 − 125/216 = 91/216 ≈ 0.42 — menos de la mitad, aunque 3 × 1/6 haría pensar, por error, que es exactamente 1/2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Pascal and Fermat's problem of points (1654): two equally strong players play rounds, and the first to win 3 rounds takes the prize. The game stops with A leading 2 rounds to 1. What fraction of the prize should A get, by the probability of winning? (Fraction or decimal.)",
+     "fr": "Le problème des partis de Pascal et Fermat (1654) : deux joueurs de même force jouent des manches, et le premier qui en gagne 3 remporte le prix. Le jeu s'arrête alors que A mène 2 manches à 1. Quelle fraction du prix A doit-il recevoir, selon sa probabilité de gagner ? (Fraction ou décimal.)",
+     "ht": "Pwoblèm pwen Pascal ak Fermat (1654): de jwè ki gen menm fòs jwe plizyè pati, epi premye ki genyen 3 pati pran pri a. Jwèt la kanpe pandan A devan 2 pati kont 1. Ki fraksyon pri a A dwe resevwa, dapre pwobabilite l pou l genyen? (Fraksyon oswa desimal.)",
+     "es": "El problema de los puntos de Pascal y Fermat (1654): dos jugadores igual de buenos juegan rondas, y el primero que gana 3 se lleva el premio. El juego se detiene con A ganando 2 rondas a 1. ¿Qué fracción del premio debe recibir A, según su probabilidad de ganar? (Fracción o decimal.)"
+    },
+    "a": "3/4",
+    "calc": "1-(1/2)^2",
+    "why": {
+     "en": "B can only win by winning the next two rounds: 1/2 × 1/2 = 1/4. Otherwise A wins, so A's probability is 1 − 1/4 = 3/4, and A should get 3/4 of the prize (B gets 1/4).",
+     "fr": "B ne peut gagner qu'en gagnant les deux manches suivantes : 1/2 × 1/2 = 1/4. Sinon A gagne, donc la probabilité de A est 1 − 1/4 = 3/4, et A doit recevoir les 3/4 du prix (B reçoit 1/4).",
+     "ht": "B ka genyen sèlman si l genyen de pati ki vin apre yo: 1/2 × 1/2 = 1/4. Sinon se A ki genyen, kidonk pwobabilite A se 1 − 1/4 = 3/4, epi A dwe resevwa 3/4 pri a (B resevwa 1/4).",
+     "es": "B solo puede ganar si gana las dos rondas siguientes: 1/2 × 1/2 = 1/4. Si no, gana A, así que la probabilidad de A es 1 − 1/4 = 3/4, y A debe recibir 3/4 del premio (B recibe 1/4)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "In a group of 23 people (ignore 29 February and assume all birthdays are equally likely), about how likely is it that at least two share a birthday?",
+     "fr": "Dans un groupe de 23 personnes (on ignore le 29 février et on suppose tous les anniversaires également probables), quelle est à peu près la probabilité qu'au moins deux aient le même anniversaire ?",
+     "ht": "Nan yon gwoup 23 moun (pa konte 29 fevriye epi sipoze tout dat fèt gen menm chans), apeprè ki chans pou omwen de moun fèt menm jou?",
+     "es": "En un grupo de 23 personas (sin contar el 29 de febrero y suponiendo que todos los cumpleaños son igual de probables), ¿qué probabilidad aproximada hay de que al menos dos cumplan años el mismo día?"
+    },
+    "o": {
+     "en": [
+      "About 50%",
+      "About 6%",
+      "About 23%",
+      "About 99%"
+     ],
+     "fr": [
+      "Environ 50 %",
+      "Environ 6 %",
+      "Environ 23 %",
+      "Environ 99 %"
+     ],
+     "ht": [
+      "Anviwon 50 %",
+      "Anviwon 6 %",
+      "Anviwon 23 %",
+      "Anviwon 99 %"
+     ],
+     "es": [
+      "Alrededor del 50 %",
+      "Alrededor del 6 %",
+      "Alrededor del 23 %",
+      "Alrededor del 99 %"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "With 23 people there are 253 different pairs, and each pair could match. P(all different) = 365/365 × 364/365 × … × 343/365 ≈ 0.493, so P(at least one shared birthday) ≈ 0.507 — just over a half.",
+     "fr": "Avec 23 personnes, il y a 253 paires différentes, et chacune peut coïncider. P(toutes différentes) = 365/365 × 364/365 × … × 343/365 ≈ 0,493, donc P(au moins un anniversaire commun) ≈ 0,507 — un peu plus de la moitié.",
+     "ht": "Ak 23 moun gen 253 pè diferan, epi chak pè ka tonbe menm jou. P(tout diferan) = 365/365 × 364/365 × … × 343/365 ≈ 0,493, kidonk P(omwen yon dat fèt an komen) ≈ 0,507 — yon ti kras plis pase mwatye.",
+     "es": "Con 23 personas hay 253 parejas distintas, y cualquiera puede coincidir. P(todos distintos) = 365/365 × 364/365 × … × 343/365 ≈ 0.493, así que P(al menos un cumpleaños compartido) ≈ 0.507 — algo más de la mitad."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal, with the built-in sheet). (1) Design a fair game. A spinner has 10 equal sections. You choose the prizes: type a plan with three kinds of result (for example 1 section 'big prize', 3 sections 'small prize', 6 sections 'nothing'). In the sheet, type each prize in A1 to A3, its probability in B1 to B3 and in C1 =A1*B1 (and the same in C2 and C3), then =SUM(C1:C3) in C4: that is the expected payout. Choose the price to play so that the game is exactly fair, then a price that gives the school a small expected profit for its fundraiser; type both, with your reasoning. (2) Counting check. Five friends — call them A, B, C, D and E — must choose 2 to carry the banner. Type the full list of pairs without missing any (AB, AC, …), count them, and check the count with 5 × 4 ÷ 2. Then count the ways to choose a captain AND a vice-captain from the five, and explain in one sentence why this number is twice as big. (3) Pascal and Fermat. Two equally strong players race to 4 wins; the game stops at 3 wins to 1. Type the probability that each player would have won and the fair split of a prize of 80 tokens. (4) Conditional probability from your own data. Ask at least 10 family members or neighbours two yes/no questions (or, if that is not possible today, invent a realistic table of 20 answers and say so) (for example 'Do you drink coffee?' and 'Do you go to bed before 10 p.m.?'). Type the two-way table, P(yes to the second given yes to the first) and P(yes to the second given no to the first), and say in two sentences whether the two answers look associated and why such a small sample cannot prove it.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal, avec le tableur intégré). (1) Invente un jeu équitable. Une roue a 10 secteurs égaux. Tu choisis les lots : tape un plan avec trois sortes de résultats (par exemple 1 secteur « gros lot », 3 secteurs « petit lot », 6 secteurs « rien »). Dans le tableur, tape chaque lot de A1 à A3, sa probabilité de B1 à B3 et en C1 =A1*B1 (et la même chose en C2 et C3), puis =SUM(C1:C3) en C4 : c'est le gain espéré. Choisis le prix pour jouer de façon que le jeu soit exactement équitable, puis un prix qui donne à l'école un petit bénéfice espéré pour sa collecte de fonds ; tape les deux, avec ton raisonnement. (2) Vérification du dénombrement. Cinq amis — appelle-les A, B, C, D et E — doivent en choisir 2 pour porter la banderole. Tape la liste complète des paires sans en oublier (AB, AC, …), compte-les, et vérifie avec 5 × 4 ÷ 2. Puis compte les façons de choisir un capitaine ET un vice-capitaine parmi les cinq, et explique en une phrase pourquoi ce nombre est deux fois plus grand. (3) Pascal et Fermat. Deux joueurs de même force jouent en 4 victoires ; le jeu s'arrête à 3 victoires contre 1. Tape la probabilité qu'aurait eue chaque joueur de gagner et le partage équitable d'un prix de 80 jetons. (4) Probabilité conditionnelle avec tes propres données. Pose deux questions oui/non à au moins 10 membres de ta famille ou voisins (ou, si ce n'est pas possible aujourd'hui, invente un tableau réaliste de 20 réponses et dis-le) (par exemple « Bois-tu du café ? » et « Te couches-tu avant 22 h ? »). Tape le tableau à double entrée, P(oui à la deuxième sachant oui à la première) et P(oui à la deuxième sachant non à la première), et dis en deux phrases si les deux réponses semblent liées et pourquoi un si petit échantillon ne peut pas le prouver.",
+   "ht": "Pwojè pou ale pi lwen (20–30 minit, tape nan jounal ou, ak tablo kalkil entegre a). (1) Envante yon jwèt ki jis. Yon wou gen 10 pòsyon egal. Se ou ki chwazi pri yo: tape yon plan ak twa kalite rezilta (pa egzanp 1 pòsyon « gwo pri », 3 pòsyon « ti pri », 6 pòsyon « anyen »). Nan tablo kalkil la, tape chak pri soti A1 rive A3, pwobabilite li soti B1 rive B3 epi nan C1 =A1*B1 (ak menm bagay la nan C2 ak C3), apre sa =SUM(C1:C3) nan C4: se valè espere a. Chwazi pri pou jwe a pou jwèt la jis egzakteman, apre sa yon pri ki bay lekòl la yon ti benefis espere pou kolèk lajan l; tape toude, ak rezònman w. (2) Verifye kontaj la. Senk zanmi — rele yo A, B, C, D ak E — dwe chwazi 2 pou pote banderòl la. Tape tout lis pè yo san w pa bliye youn (AB, AC, …), konte yo, epi verifye ak 5 × 4 ÷ 2. Apre sa konte konbyen fason pou chwazi yon kapitèn AK yon vis-kapitèn nan senk yo, epi esplike nan yon fraz poukisa nonb sa a de fwa pi gwo. (3) Pascal ak Fermat. De jwè ki gen menm fòs jwe pou premye ki rive 4 viktwa; jwèt la kanpe a 3 viktwa kont 1. Tape pwobabilite chak jwè te genyen pou l genyen ak fason ki jis pou separe yon pri 80 jeton. (4) Pwobabilite kondisyonèl ak pwòp done pa w. Poze omwen 10 manm fanmi w oswa vwazen de kesyon wi/non (oswa, si sa pa posib jodi a, envante yon tablo 20 repons ki rezonab epi di sa) (pa egzanp « Èske w bwè kafe? » ak « Èske w kouche anvan 10 è diswa? »). Tape tablo de antre a, P(wi pou dezyèm nan lè nou konnen wi pou premye a) ak P(wi pou dezyèm nan lè nou konnen non pou premye a), epi di nan de fraz si de repons yo sanble gen rapò ak poukisa yon echantiyon ki piti konsa pa ka pwouve sa.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito en tu diario, con la hoja de cálculo integrada). (1) Diseña un juego justo. Una ruleta tiene 10 sectores iguales. Tú eliges los premios: escribe un plan con tres tipos de resultado (por ejemplo 1 sector «premio grande», 3 sectores «premio pequeño», 6 sectores «nada»). En la hoja, escribe cada premio de A1 a A3, su probabilidad de B1 a B3 y en C1 =A1*B1 (y lo mismo en C2 y C3), luego =SUM(C1:C3) en C4: es el pago esperado. Elige el precio por jugar para que el juego sea exactamente justo, y luego un precio que dé a la escuela un pequeño beneficio esperado para su colecta; escribe los dos, con tu razonamiento. (2) Comprueba el conteo. Cinco amigos — llámalos A, B, C, D y E — deben elegir a 2 para llevar la pancarta. Escribe la lista completa de parejas sin que falte ninguna (AB, AC, …), cuéntalas y compruébalo con 5 × 4 ÷ 2. Luego cuenta las maneras de elegir un capitán Y un subcapitán entre los cinco, y explica en una frase por qué este número es el doble. (3) Pascal y Fermat. Dos jugadores igual de buenos juegan a 4 victorias; el juego se detiene con 3 victorias a 1. Escribe la probabilidad que tenía cada jugador de ganar y el reparto justo de un premio de 80 fichas. (4) Probabilidad condicional con tus propios datos. Haz dos preguntas de sí/no a al menos 10 familiares o vecinos (o, si hoy no es posible, inventa una tabla realista de 20 respuestas y dilo) (por ejemplo «¿Tomas café?» y «¿Te acuestas antes de las 10 de la noche?»). Escribe la tabla de doble entrada, P(sí a la segunda sabiendo sí a la primera) y P(sí a la segunda sabiendo no a la primera), y di en dos frases si las dos respuestas parecen asociadas y por qué una muestra tan pequeña no puede probarlo."
+  }
  }
 }
