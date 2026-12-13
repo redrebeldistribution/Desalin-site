@@ -28,7 +28,7 @@ S('W3.3', 3, 'C', ['W1.3'], 'Local, state and national government', 'Gouvernemen
 S('W3.4', 3, 'E', ['W2.4'], 'Scarcity, choices and money', 'Rareté, choix et monnaie', 'Rate, chwa ak lajan'),
 S('W3.5', 3, 'H', ['W2.3'], 'Indigenous peoples of the Americas: Taíno, Cherokee, Muscogee (Creek)', 'Peuples autochtones des Amériques : Taïnos, Cherokees, Muscogees (Creeks)', 'Pèp endijèn Amerik yo: Tayino, Cherokee, Muscogee (Creek)'),
 # ---------- 4 ----------
-S('W4.1', 4, 'H', ['W3.5', 'W3.1'], 'US history: colonies to the American Revolution', 'Histoire des États-Unis : des colonies à la Révolution américaine', 'Istwa Etazini: koloni rive Revolisyon ameriken an'),
+S('W4.1', 4, 'H', ['W3.5', 'W3.1'], 'Colonies in the Americas and the American Revolution', 'Les colonies des Amériques et la Révolution américaine', 'Koloni nan Amerik yo ak Revolisyon ameriken an'),
 S('W4.2', 4, 'H', ['W3.1', 'W3.5'], 'Saint-Domingue, slavery and the Haitian Revolution (1791–1804)', 'Saint-Domingue, l’esclavage et la Révolution haïtienne (1791–1804)', 'Sendomeng, esklavaj ak Revolisyon ayisyen an (1791–1804)'),
 S('W4.3', 4, 'G', ['W3.2'], 'Regions of the United States and the Caribbean', 'Régions des États-Unis et des Caraïbes', 'Rejyon Etazini ak Karayib la'),
 S('W4.4', 4, 'HS', ['W2.3'], 'Using primary sources', 'Utiliser des sources primaires', 'Sèvi ak sous primè'),

@@ -991,14 +991,17 @@ test('21. never an empty day (owner, Dec 9 2026): a block with no lesson gets a 
   }
   // grade-4 science lessons exist since build plan item 6 (S4.PS1, S4.PS2): a 4th grader's science substitute is one of them, never 8th-grade science
   const sci4 = pickSubstitute(mk({}), K, lessons, 'science', 4, 1); assert.ok(sci4 && sci4.grade === 4 && /^S4\./.test(sci4.lesson), 'a 4th grader\'s science substitute is a grade-4 lesson, never 8th-grade science');
-  assert.equal(pickSubstitute(mk({}), K, lessons, 'world', 4, 1), null, 'no 8th-grade world studies for a 4th grader: challenge only');
+  // grade-4 world lessons exist since build plan item 7 (W4.1): a 4th grader's world substitute is one of them, never 8th-grade world studies
+  const wor4 = pickSubstitute(mk({}), K, lessons, 'world', 4, 1); assert.ok(wor4 && wor4.grade === 4 && /^W4\./.test(wor4.lesson), 'a 4th grader\'s world substitute is a grade-4 lesson, never 8th-grade world studies');
   assert.ok(pickSubstitute(mk({}), K, lessons, 'lengua', 4, 1).lesson.endsWith('-es'), 'Spanish language arts substitutes with a Spanish lesson');
   // the challenge exists in every language for every subject
   for (const subj of ['math', 'english', 'lengua', 'science', 'world', 'studio', 'finance']) for (const li of [0, 1, 2, 3]) assert.ok(challengeText(subj, 'X', li).includes('X'), `${subj} challenge in language ${li}`);
   // every core block of an 8th grader for 20 weeks and of a 4th grader for 10 weeks has a lesson or a substitute lesson or the challenge
   const jake = mk({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en' }), ctx = { k12: K, lessons };
   let subs = 0;
-  for (const [who, weeks] of [[jake, 20], [ana, 10]]) for (let w = 2; w <= weeks; w++) {
+  // a 5th grader too: grade-5 science and world are not written yet, so his blocks must reach the substitute (the 4th grader's no longer do since W4.1)
+  const ben = mk({ grade: '5', ageRange: '10', country: 'US', homeLangs: ['en'], uiLang: 'en' });
+  for (const [who, weeks] of [[jake, 20], [ana, 10], [ben, 10]]) for (let w = 2; w <= weeks; w++) {
     const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7 + 1)).toISOString().slice(0, 10), p = buildPlan(who, cur, d, ctx);
     for (const b of p.blocks || []) {
       if (['french', 'spanish', 'movement'].includes(b.subject)) continue;
@@ -1922,7 +1925,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
@@ -2071,6 +2074,53 @@ test('33. grade-4 science (build plan item 6): lessons in English, French, Krey�
       const day = date.toISOString().slice(0, 10), b = buildPlan(rec, cur, day, { k12: K, lessons }).blocks.find((x) => x.subject === 'science');
       assert.equal(b.k12.grade, 4); assert.equal(b.k12.skill, sid, `taught in order, day ${k + 1} of the lesson`); assert.ok(b.curated); assert.deepEqual(b.skills8, [sid]);
       addEvidence(rec, G.evidenceKey('science', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
+      date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+    }
+  }
+});
+
+test('35. grade-4 world studies (build plan item 7): lessons in English, French, Kreyòl and Spanish, written in the K–12 teaching order, international (no single country\'s or state\'s standards), each with 2–3 named review items from earlier world skills, typed recall, a Go-deeper advanced part and a world connection every day, and taught to a 4th grader in order until mastered', async () => {
+  const G = await import('../js/engine/grades.js');
+  const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
+  const teach = G.gradeSkills(K, 'world', 4).map((s) => s.id);
+  const before = [0, 1, 2, 3, 4].flatMap((g) => G.gradeSkills(K, 'world', g).map((s) => s.id));
+  const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 4 && K.skills[id]?.subject === 'world');
+  for (const id of ['W4.1']) assert.ok(written.includes(id), `${id} is written`);
+  assert.deepEqual(teach.filter((s) => written.includes(s)), teach.slice(0, written.length), 'written in the teaching order, with no gap');
+  // STANDARDS (owner, Dec 11 2026): international framing, no single country's history as the skill
+  assert.ok(!/^US history/.test(K.skills['W4.1'].name.en), 'W4.1 is framed as the Americas, not one country');
+  for (const id of written) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.equal(les.skill, id); assert.equal(les.subject, 'world');
+    for (const f of ['title', 'explain', 'goals', 'task']) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les[f][l]?.length, `${id} ${f} in ${l}`);
+    const rev = les.practice.filter((p) => /^Review \(W[K0-9]\.\d — [^)]+\): /.test(p.q.en));
+    assert.ok(rev.length >= 2 && rev.length <= 3, `${id}: 2–3 review items from earlier skills`);
+    for (const p of rev) {
+      const src = p.q.en.match(/^Review \((W[K0-9]\.\d)/)[1];
+      assert.ok(before.indexOf(src) >= 0 && before.indexOf(src) < before.indexOf(id), `${id}: review item from an earlier skill (${src})`);
+      assert.match(p.q.fr, /^Révision \(/); assert.match(p.q.ht, /^Revizyon \(/); assert.match(p.q.es, /^Repaso \(/);
+    }
+    assert.ok(les.practice.length - rev.length >= 13, `${id}: 13+ new practice items`);
+    for (const p of les.practice) {
+      for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(p.q[l]?.trim() && p.why[l]?.trim(), `${id}: every practice item in ${l}`);
+      if (p.type === 'num') assert.ok(p.calc !== undefined, `${id}: every typed answer has an independent calculation`);
+    }
+    assert.ok(les.practice.filter((p) => p.type === 'num').length >= 5, `${id}: typed recall items, not only multiple choice`);
+    assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
+    assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
+    assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
+    assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
+    assert.match(les.task.en, /No outside websites/);
+    assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
+  }
+  // a 4th grader (English speaker, and a Spanish speaker) gets the written grade-4 world lessons in order, each until mastered
+  const mk = (ans) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() });
+  for (const rec of [mk({ grade: '4', ageRange: '9', country: 'JM', homeLangs: ['en'], uiLang: 'en' }), mk({ grade: '4', ageRange: '9', country: 'DO', homeLangs: ['es'], uiLang: 'es' })]) {
+    let date = new Date('2027-01-11T12:00:00Z');
+    for (const sid of teach.filter((s) => written.includes(s))) for (let k = 0; k < 3; k++) {
+      const day = date.toISOString().slice(0, 10), b = buildPlan(rec, cur, day, { k12: K, lessons }).blocks.find((x) => x.subject === 'world');
+      assert.equal(b.k12.grade, 4); assert.equal(b.k12.skill, sid, `taught in order, day ${k + 1} of the lesson`); assert.ok(b.curated); assert.deepEqual(b.skills8, [sid]);
+      addEvidence(rec, G.evidenceKey('world', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
       date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
     }
   }
