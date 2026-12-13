@@ -93,7 +93,7 @@ ES = {
 'W3.5': 'Pueblos indígenas de las Américas: taínos, cheroquis, muscogees (creeks)',
 'W4.1': 'Las colonias de las Américas y la Revolución estadounidense',
 'W4.2': 'Saint-Domingue, la esclavitud y la Revolución haitiana (1791–1804)',
-'W4.3': 'Regiones de Estados Unidos y del Caribe',
+'W4.3': 'Regiones de las Américas y del Caribe',
 'W4.4': 'Usar fuentes primarias',
 'W4.5': 'Comercio, mercados y cómo empezar un pequeño negocio',
 'W5.1': 'Historia de EE. UU.: de la Constitución a la Guerra Civil y la Reconstrucción',

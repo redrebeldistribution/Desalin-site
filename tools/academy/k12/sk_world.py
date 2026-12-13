@@ -30,7 +30,7 @@ S('W3.5', 3, 'H', ['W2.3'], 'Indigenous peoples of the Americas: Taíno, Cheroke
 # ---------- 4 ----------
 S('W4.1', 4, 'H', ['W3.5', 'W3.1'], 'Colonies in the Americas and the American Revolution', 'Les colonies des Amériques et la Révolution américaine', 'Koloni nan Amerik yo ak Revolisyon ameriken an'),
 S('W4.2', 4, 'H', ['W3.1', 'W3.5'], 'Saint-Domingue, slavery and the Haitian Revolution (1791–1804)', 'Saint-Domingue, l’esclavage et la Révolution haïtienne (1791–1804)', 'Sendomeng, esklavaj ak Revolisyon ayisyen an (1791–1804)'),
-S('W4.3', 4, 'G', ['W3.2'], 'Regions of the United States and the Caribbean', 'Régions des États-Unis et des Caraïbes', 'Rejyon Etazini ak Karayib la'),
+S('W4.3', 4, 'G', ['W3.2'], 'Regions of the Americas and the Caribbean', 'Régions des Amériques et des Caraïbes', 'Rejyon Amerik yo ak Karayib la'),
 S('W4.4', 4, 'HS', ['W2.3'], 'Using primary sources', 'Utiliser des sources primaires', 'Sèvi ak sous primè'),
 S('W4.5', 4, 'E', ['W3.4'], 'Trade, markets and starting a small business', 'Échanges, marchés et créer une petite entreprise', 'Komès, mache ak lanse yon ti biznis'),
 # ---------- 5 ----------
