@@ -2309,3 +2309,12 @@ test('35. periodic table (owner, Dec 13 2026: "Add a periodic table he can tap t
   assert.match(app, /ptable \}\[path\]/); assert.match(app, /ptableLink\(b\)/); assert.match(app, /ptableParentCard\(R\)/);
   assert.ok(sw.includes("'js/ptable.js'") && sw.includes("'content/ptable.json'"), 'works offline');
 });
+
+test('36. Listen button (owner, Dec 14 2026: "There is no sound to listen to")', () => {
+  const ui = readFileSync(new URL('../js/ui.js', import.meta.url), 'utf8'), app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(ui, /u\.onstart = \(\) => end\('ok'\)/, 'a play only counts when speech really starts');
+  assert.match(ui, /return 'novoice'/, 'a missing voice for the language is detected');
+  assert.match(app, /if \(r === 'ok'\) \{ plays\+\+/, 'silent taps do not use up the 2 plays');
+  assert.match(app, /B\.ttsShown \|\|= \{\}/, 'text fallback is recorded'); assert.match(app, /ttsNote\(R\)/, 'and shown to the parent');
+  assert.ok(!/new SpeechSynthesisUtterance/.test(app), 'every read-aloud goes through speak()');
+});
