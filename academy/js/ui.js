@@ -19,9 +19,35 @@ export function bindScales(root, onPick) {
     onPick(g.dataset.scale, Number(b.dataset.v));
   }));
 }
-export function speak(lang, text) {
-  if (!('speechSynthesis' in window)) return alert('Speech is not available in this browser.');
-  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);
+// Read aloud with the device's own voices. Resolves 'ok' when speech really starts, 'novoice' when the device
+// has no voice for that language, 'fail' when nothing started (no speech engine, blocked, or silent failure).
+// Callers only count a play when it is 'ok' (owner, Dec 14 2026: "There is no sound to listen to").
+const voicesReady = () => new Promise((res) => {
+  const v = speechSynthesis.getVoices(); if (v.length) return res(v);
+  const t = setTimeout(() => res(speechSynthesis.getVoices()), 1500);
+  speechSynthesis.addEventListener('voiceschanged', () => { clearTimeout(t); res(speechSynthesis.getVoices()); }, { once: true });
+});
+export async function speak(lang, text, rate = 0.9) {
+  if (!('speechSynthesis' in window)) return 'fail';
+  const voices = await voicesReady(), want = String(lang).toLowerCase().replace('_', '-'), base = want.split('-')[0];
+  const norm = (v) => v.lang.toLowerCase().replace('_', '-');
+  const voice = voices.find((v) => norm(v) === want) || voices.find((v) => norm(v).startsWith(base + '-') || norm(v) === base);
+  if (voices.length && !voice) return 'novoice';
+  return new Promise((res) => {
+    const u = new SpeechSynthesisUtterance(text); u.lang = voice?.lang || lang; if (voice) u.voice = voice; u.rate = rate; u.volume = 1;
+    let done = false; const end = (r) => { if (!done) { done = true; clearTimeout(t); res(r); } };
+    u.onstart = () => end('ok'); u.onerror = (e) => end(e.error === 'interrupted' || e.error === 'canceled' ? 'ok' : 'fail');
+    const t = setTimeout(() => end(speechSynthesis.speaking ? 'ok' : 'fail'), 4000);
+    speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);
+  });
+}
+// What to tell the student when no sound came out.
+export function speakHelp(r, lang) {
+  const name = { es: ['Spanish', 'espagnol', 'panyòl', 'español'], fr: ['French', 'français', 'franse', 'francés'], en: ['English', 'anglais', 'angle', 'inglés'], ht: ['Haitian Creole', 'créole haïtien', 'kreyòl', 'criollo haitiano'] }[String(lang).slice(0, 2)] || [lang, lang, lang, lang];
+  const vol = L(['🔊 Turn up the MEDIA volume: press the volume-up button while this screen is open (silent mode does not matter, the media volume does).', "🔊 Monte le volume MULTIMÉDIA : appuie sur la touche volume + pendant que cet écran est ouvert (le mode silencieux ne compte pas, c'est le volume multimédia).", '🔊 Monte volim MEDYA a: peze bouton volim + pandan ekran sa a ouvè (mòd silans lan pa konte, se volim medya a ki konte).', '🔊 Sube el volumen MULTIMEDIA: pulsa el botón de subir volumen con esta pantalla abierta (el modo silencio no importa, importa el volumen multimedia).']);
+  const install = L([`📥 Your phone needs a ${name[0]} voice: phone Settings → search "Text-to-speech" → Preferred engine: Speech Services by Google → ⚙ → Install voice data → ${name[0]}. Then tap Listen again.`, `📥 Ton téléphone a besoin d'une voix ${name[1]} : Paramètres → cherche « Synthèse vocale » → Moteur préféré : Services de reconnaissance vocale de Google → ⚙ → Installer les données vocales → ${name[1]}. Puis touche Écouter à nouveau.`, `📥 Telefòn ou bezwen yon vwa ${name[2]}: Paramèt telefòn → chèche "Text-to-speech" (Synthèse vocale) → motè: Speech Services by Google → ⚙ → Install voice data → ${name[2]}. Apre sa tape Koute ankò.`, `📥 Tu teléfono necesita una voz en ${name[3]}: Ajustes → busca «Texto a voz» → Motor preferido: Servicios de voz de Google → ⚙ → Instalar datos de voz → ${name[3]}. Luego vuelve a tocar Escuchar.`]);
+  return r === 'novoice' ? `<p class="notice small">${L(['No sound: this phone has no voice for this language yet.', "Pas de son : ce téléphone n'a pas encore de voix pour cette langue.", 'Pa gen son: telefòn sa a poko gen vwa pou lang sa a.', 'Sin sonido: este teléfono aún no tiene voz para este idioma.'])}<br>${install}</p>`
+    : `<p class="notice small">${L(['No sound came out.', "Aucun son n'est sorti.", 'Pa gen son ki soti.', 'No salió ningún sonido.'])}<br>${vol}<br>${install}</p>`;
 }
 
 const T = {
