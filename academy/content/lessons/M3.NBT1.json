@@ -1,0 +1,1037 @@
+{
+ "skill": "M3.NBT1",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Rounding to the nearest 10 and 100",
+  "fr": "Arrondir à la dizaine et à la centaine",
+  "ht": "Awondi a dizèn ak santèn ki pi pre",
+  "es": "Redondear a la decena y a la centena más cercana"
+ },
+ "goals": {
+  "en": [
+   "Find the two tens (or the two hundreds) a number lies between, on a typed number line",
+   "Round any number up to 10,000 to the nearest 10 and to the nearest 100, including halfway numbers and numbers near 9s",
+   "Estimate sums and differences by rounding first, and use the estimate to check an exact answer",
+   "Find every whole number that rounds to a given ten or hundred"
+  ],
+  "fr": [
+   "Trouver entre quelles dizaines (ou quelles centaines) se trouve un nombre, sur une droite graduée tapée",
+   "Arrondir tout nombre jusqu’à 10 000 à la dizaine et à la centaine la plus proche, y compris les nombres au milieu et les nombres proches des 9",
+   "Estimer des sommes et des différences en arrondissant d’abord, et utiliser l’estimation pour vérifier un calcul exact",
+   "Trouver tous les nombres entiers qui s’arrondissent à une dizaine ou à une centaine donnée"
+  ],
+  "ht": [
+   "Jwenn ant ki de dizèn (oswa ki de santèn) yon nonb ye, sou yon liy nimewo tape",
+   "Awondi nenpòt nonb jiska 10 000 a dizèn ak santèn ki pi pre, menm nonb ki nan mitan ak nonb ki toupre 9 yo",
+   "Estime sòm ak diferans lè w awondi anvan, epi sèvi ak estimasyon an pou verifye yon kalkil egzak",
+   "Jwenn tout nonb antye ki awondi a yon dizèn oswa yon santèn"
+  ],
+  "es": [
+   "Encontrar entre qué dos decenas (o qué dos centenas) está un número, en una recta numérica escrita",
+   "Redondear cualquier número hasta 10 000 a la decena y a la centena más cercana, también los números de la mitad y los cercanos a los 9",
+   "Estimar sumas y restas redondeando primero, y usar la estimación para comprobar un cálculo exacto",
+   "Encontrar todos los números enteros que se redondean a una decena o a una centena dada"
+  ]
+ },
+ "explain": {
+  "en": [
+   "Rounding gives a “nice” number that is close to the real one. We round when an exact number is not needed (“about 70 people came”) and to estimate quickly before we calculate. The sign ≈ means “is about”: 68 ≈ 70.",
+   "Nearest 10. Find the two tens the number lies between, then choose the closer one. 68 lies between 60 and 70: 60 … 65 … 68 … 70. It is 2 away from 70 and 8 away from 60, so 68 rounds to 70. A shortcut: look at the ones digit. 0, 1, 2, 3 or 4 → round down (keep the tens); 5, 6, 7, 8 or 9 → round up (one more ten). So 43 → 40 and 47 → 50. A number already ending in 0 stays the same.",
+   "Halfway. 65 is exactly halfway between 60 and 70. It is equally close to both, so we need a rule, and the usual rule in schools around the world is: halfway rounds up. So 65 → 70, 250 → 300 (to the nearest 100) and 1,350 → 1,400.",
+   "Nearest 100. Now look at the tens digit. 0 to 4 → keep the hundreds; 5 to 9 → one more hundred. 349 lies between 300 and 400; its tens digit is 4, so 349 → 300 (even though it is “almost 350”). 351 → 400. For bigger numbers it works the same way: 4,682 lies between 4,600 and 4,700, the tens digit is 8, so 4,682 → 4,700. Round in one step from the original number, never in two steps: 349 → 350 → 400 is wrong.",
+   "Watch the 9s. Rounding up can make several digits change at once: 97 → 100 (nearest 10: one more ten after 9 tens is 10 tens), 3,996 → 4,000 (nearest 10), 1,960 → 2,000 (nearest 100). And a rounded number can be the same for many numbers: every whole number from 65 to 74 rounds to 70.",
+   "Estimating. Round each number, then calculate: 387 + 412 ≈ 400 + 400 = 800. The exact sum, 799, is close, so it is reasonable. If you got 7,990, the estimate shows that something went wrong. Typing tip: type only the number, for example 70 or 4700, with no space or comma inside."
+  ],
+  "fr": [
+   "Arrondir donne un nombre « rond » proche du vrai nombre. On arrondit quand on n’a pas besoin du nombre exact (« environ 70 personnes sont venues ») et pour estimer vite avant de calculer. Le signe ≈ veut dire « est environ égal à » : 68 ≈ 70.",
+   "À la dizaine. Trouve entre quelles dizaines se trouve le nombre, puis choisis la plus proche. 68 est entre 60 et 70 : 60 … 65 … 68 … 70. Il est à 2 de 70 et à 8 de 60, donc 68 s’arrondit à 70. Un raccourci : regarde le chiffre des unités. 0, 1, 2, 3 ou 4 → on arrondit en dessous (on garde les dizaines) ; 5, 6, 7, 8 ou 9 → on arrondit au-dessus (une dizaine de plus). Donc 43 → 40 et 47 → 50. Un nombre qui finit déjà par 0 ne change pas.",
+   "Au milieu. 65 est exactement au milieu entre 60 et 70. Il est aussi proche des deux, alors il faut une règle, et la règle habituelle dans les écoles du monde entier est : au milieu, on arrondit au-dessus. Donc 65 → 70, 250 → 300 (à la centaine) et 1 350 → 1 400.",
+   "À la centaine. Regarde maintenant le chiffre des dizaines. De 0 à 4 → on garde les centaines ; de 5 à 9 → une centaine de plus. 349 est entre 300 et 400 ; son chiffre des dizaines est 4, donc 349 → 300 (même s’il est « presque 350 »). 351 → 400. Pour les grands nombres, c’est pareil : 4 682 est entre 4 600 et 4 700, le chiffre des dizaines est 8, donc 4 682 → 4 700. Arrondis en une seule fois à partir du nombre de départ, jamais en deux fois : 349 → 350 → 400 est faux.",
+   "Attention aux 9. Arrondir au-dessus peut changer plusieurs chiffres d’un coup : 97 → 100 (à la dizaine : une dizaine de plus après 9 dizaines, cela fait 10 dizaines), 3 996 → 4 000 (à la dizaine), 1 960 → 2 000 (à la centaine). Et beaucoup de nombres peuvent avoir le même arrondi : tous les nombres entiers de 65 à 74 s’arrondissent à 70.",
+   "Estimer. Arrondis chaque nombre, puis calcule : 387 + 412 ≈ 400 + 400 = 800. La somme exacte, 799, est proche : elle est vraisemblable. Si tu avais trouvé 7 990, l’estimation montrerait qu’il y a une erreur. Conseil de saisie : tape seulement le nombre, par exemple 70 ou 4700, sans espace ni virgule à l’intérieur."
+  ],
+  "ht": [
+   "Awondi bay yon nonb « won » ki toupre vrè nonb lan. Nou awondi lè nou pa bezwen chif egzak la (« anviwon 70 moun te vini ») epi pou estime vit anvan nou kalkile. Siy ≈ vle di « se anviwon »: 68 ≈ 70.",
+   "A dizèn ki pi pre. Jwenn ant ki de dizèn nonb lan ye, epi chwazi sa ki pi pre a. 68 ant 60 ak 70: 60 … 65 … 68 … 70. Li a 2 de 70 epi a 8 de 60, kidonk 68 awondi a 70. Yon rakousi: gade chif inite a. 0, 1, 2, 3 oswa 4 → awondi anba (kenbe dizèn yo); 5, 6, 7, 8 oswa 9 → awondi anwo (yon dizèn anplis). Kidonk 43 → 40 epi 47 → 50. Yon nonb ki deja fini ak 0 pa chanje.",
+   "Nan mitan. 65 egzakteman nan mitan ant 60 ak 70. Li menm distans ak toude, kidonk nou bezwen yon règ, epi règ abityèl nan lekòl toupatou sou latè se: nan mitan, nou awondi anwo. Kidonk 65 → 70, 250 → 300 (a santèn) epi 1 350 → 1 400.",
+   "A santèn ki pi pre. Kounye a gade chif dizèn nan. 0 rive 4 → kenbe santèn yo; 5 rive 9 → yon santèn anplis. 349 ant 300 ak 400; chif dizèn li se 4, kidonk 349 → 300 (menm si li « prèske 350 »). 351 → 400. Pou gwo nonb se menm bagay: 4 682 ant 4 600 ak 4 700, chif dizèn nan se 8, kidonk 4 682 → 4 700. Awondi an yon sèl fwa apati nonb orijinal la, pa janm an de fwa: 349 → 350 → 400 pa bon.",
+   "Atansyon ak 9 yo. Lè w awondi anwo, plizyè chif ka chanje an menm tan: 97 → 100 (a dizèn: yon dizèn anplis apre 9 dizèn fè 10 dizèn), 3 996 → 4 000 (a dizèn), 1 960 → 2 000 (a santèn). Epi anpil nonb ka gen menm nonb awondi: tout nonb antye soti 65 rive 74 awondi a 70.",
+   "Estime. Awondi chak nonb, apre sa kalkile: 387 + 412 ≈ 400 + 400 = 800. Sòm egzak la, 799, toupre, kidonk li rezonab. Si w te jwenn 7 990, estimasyon an ta montre gen yon bagay ki pa bon. Konsèy pou tape: tape sèlman nonb lan, pa egzanp 70 oswa 4700, san espas ni vigil ladan l."
+  ],
+  "es": [
+   "Redondear da un número «redondo» cercano al número real. Redondeamos cuando no hace falta el número exacto («vinieron unas 70 personas») y para estimar rápido antes de calcular. El signo ≈ significa «es aproximadamente»: 68 ≈ 70.",
+   "A la decena. Busca entre qué dos decenas está el número y elige la más cercana. 68 está entre 60 y 70: 60 … 65 … 68 … 70. Está a 2 de 70 y a 8 de 60, así que 68 se redondea a 70. Un atajo: mira la cifra de las unidades. 0, 1, 2, 3 o 4 → redondea hacia abajo (se quedan las decenas); 5, 6, 7, 8 o 9 → redondea hacia arriba (una decena más). Así, 43 → 40 y 47 → 50. Un número que ya termina en 0 no cambia.",
+   "La mitad. 65 está justo en la mitad entre 60 y 70. Está igual de cerca de los dos, así que hace falta una regla, y la regla habitual en las escuelas de todo el mundo es: en la mitad, se redondea hacia arriba. Así, 65 → 70, 250 → 300 (a la centena) y 1350 → 1400.",
+   "A la centena. Ahora mira la cifra de las decenas. De 0 a 4 → se quedan las centenas; de 5 a 9 → una centena más. 349 está entre 300 y 400; su cifra de las decenas es 4, así que 349 → 300 (aunque sea «casi 350»). 351 → 400. Con números más grandes es igual: 4682 está entre 4600 y 4700, la cifra de las decenas es 8, así que 4682 → 4700. Redondea de una sola vez a partir del número original, nunca en dos pasos: 349 → 350 → 400 está mal.",
+   "Cuidado con los 9. Redondear hacia arriba puede cambiar varias cifras a la vez: 97 → 100 (a la decena: una decena más después de 9 decenas son 10 decenas), 3996 → 4000 (a la decena), 1960 → 2000 (a la centena). Y muchos números pueden tener el mismo redondeo: todos los números enteros de 65 a 74 se redondean a 70.",
+   "Estimar. Redondea cada número y luego calcula: 387 + 412 ≈ 400 + 400 = 800. La suma exacta, 799, está cerca, así que es razonable. Si hubieras obtenido 7990, la estimación mostraría que algo salió mal. Consejo para escribir: escribe solo el número, por ejemplo 70 o 4700, sin espacios ni comas en medio."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Round 368 to the nearest 10 and to the nearest 100.",
+    "fr": "Arrondis 368 à la dizaine et à la centaine.",
+    "ht": "Awondi 368 a dizèn ak a santèn ki pi pre.",
+    "es": "Redondea 368 a la decena y a la centena más cercana."
+   },
+   "steps": {
+    "en": [
+     "Nearest 10: 368 lies between 360 and 370. The ones digit is 8 (5 or more), so round up: 370.",
+     "Nearest 100: 368 lies between 300 and 400. The tens digit is 6 (5 or more), so round up: 400.",
+     "Typed number line to check: 300 … 350 … 368 … 400. 368 is past the halfway point 350, so it is closer to 400.",
+     "Notice: the two answers are different because we rounded to different places."
+    ],
+    "fr": [
+     "À la dizaine : 368 est entre 360 et 370. Le chiffre des unités est 8 (5 ou plus), donc on arrondit au-dessus : 370.",
+     "À la centaine : 368 est entre 300 et 400. Le chiffre des dizaines est 6 (5 ou plus), donc on arrondit au-dessus : 400.",
+     "Droite graduée tapée pour vérifier : 300 … 350 … 368 … 400. 368 a dépassé le milieu, 350, donc il est plus près de 400.",
+     "Remarque : les deux réponses sont différentes parce qu’on a arrondi à des rangs différents."
+    ],
+    "ht": [
+     "A dizèn: 368 ant 360 ak 370. Chif inite a se 8 (5 oswa plis), kidonk awondi anwo: 370.",
+     "A santèn: 368 ant 300 ak 400. Chif dizèn nan se 6 (5 oswa plis), kidonk awondi anwo: 400.",
+     "Liy nimewo tape pou verifye: 300 … 350 … 368 … 400. 368 depase mitan an, 350, kidonk li pi pre 400.",
+     "Remake: de repons yo diferan paske nou awondi a de plas diferan."
+    ],
+    "es": [
+     "A la decena: 368 está entre 360 y 370. La cifra de las unidades es 8 (5 o más), así que se redondea hacia arriba: 370.",
+     "A la centena: 368 está entre 300 y 400. La cifra de las decenas es 6 (5 o más), así que se redondea hacia arriba: 400.",
+     "Recta numérica escrita para comprobar: 300 … 350 … 368 … 400. 368 pasó la mitad, 350, así que está más cerca de 400.",
+     "Fíjate: las dos respuestas son distintas porque redondeamos a lugares distintos."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 370 (nearest 10) and 400 (nearest 100)",
+    "fr": "Réponse : 370 (à la dizaine) et 400 (à la centaine)",
+    "ht": "Repons: 370 (a dizèn) ak 400 (a santèn)",
+    "es": "Respuesta: 370 (a la decena) y 400 (a la centena)"
+   }
+  },
+  {
+   "q": {
+    "en": "Round 2,953 to the nearest 10 and to the nearest 100.",
+    "fr": "Arrondis 2 953 à la dizaine et à la centaine.",
+    "ht": "Awondi 2 953 a dizèn ak a santèn ki pi pre.",
+    "es": "Redondea 2953 a la decena y a la centena más cercana."
+   },
+   "steps": {
+    "en": [
+     "Nearest 10: between 2,950 and 2,960; the ones digit is 3, so round down: 2,950.",
+     "Nearest 100: between 2,900 and 3,000; the tens digit is 5, so round up: one more hundred after 29 hundreds is 30 hundreds = 3,000.",
+     "Two digits changed at once (the 9 became 0 and the 2 became 3). That is normal when you round up past 9s.",
+     "Do not round in two steps (2,953 → 2,950 → 3,000 happens to give the same here, but 349 → 350 → 400 does not): always start from the original number."
+    ],
+    "fr": [
+     "À la dizaine : entre 2 950 et 2 960 ; le chiffre des unités est 3, donc on arrondit en dessous : 2 950.",
+     "À la centaine : entre 2 900 et 3 000 ; le chiffre des dizaines est 5, donc on arrondit au-dessus : une centaine de plus après 29 centaines, cela fait 30 centaines = 3 000.",
+     "Deux chiffres ont changé d’un coup (le 9 est devenu 0 et le 2 est devenu 3). C’est normal quand on arrondit au-dessus en passant les 9.",
+     "N’arrondis pas en deux fois (2 953 → 2 950 → 3 000 donne ici la même chose, mais 349 → 350 → 400 non) : pars toujours du nombre de départ."
+    ],
+    "ht": [
+     "A dizèn: ant 2 950 ak 2 960; chif inite a se 3, kidonk awondi anba: 2 950.",
+     "A santèn: ant 2 900 ak 3 000; chif dizèn nan se 5, kidonk awondi anwo: yon santèn anplis apre 29 santèn fè 30 santèn = 3 000.",
+     "De chif chanje an menm tan (9 la vin 0 epi 2 a vin 3). Sa nòmal lè w awondi anwo epi w pase 9 yo.",
+     "Pa awondi an de fwa (2 953 → 2 950 → 3 000 bay menm bagay la isit la, men 349 → 350 → 400 pa bay li): toujou kòmanse ak chif orijinal la."
+    ],
+    "es": [
+     "A la decena: entre 2950 y 2960; la cifra de las unidades es 3, así que se redondea hacia abajo: 2950.",
+     "A la centena: entre 2900 y 3000; la cifra de las decenas es 5, así que se redondea hacia arriba: una centena más después de 29 centenas son 30 centenas = 3000.",
+     "Cambiaron dos cifras a la vez (el 9 pasó a 0 y el 2 a 3). Es normal cuando se redondea hacia arriba pasando los 9.",
+     "No redondees en dos pasos (2953 → 2950 → 3000 da aquí lo mismo, pero 349 → 350 → 400 no): parte siempre del número original."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 2,950 and 3,000",
+    "fr": "Réponse : 2 950 et 3 000",
+    "ht": "Repons: 2 950 ak 3 000",
+    "es": "Respuesta: 2950 y 3000"
+   }
+  },
+  {
+   "q": {
+    "en": "A school collects 487 bottles in January and 312 in February. Estimate the total by rounding to the nearest 100, then check the exact answer.",
+    "fr": "Une école ramasse 487 bouteilles en janvier et 312 en février. Estime le total en arrondissant à la centaine, puis vérifie la réponse exacte.",
+    "ht": "Yon lekòl ranmase 487 boutèy an janvye ak 312 an fevriye. Estime total la lè w awondi a santèn, apre sa verifye repons egzak la.",
+    "es": "Una escuela recoge 487 botellas en enero y 312 en febrero. Estima el total redondeando a la centena y luego comprueba la respuesta exacta."
+   },
+   "steps": {
+    "en": [
+     "Round: 487 → 500 and 312 → 300.",
+     "Estimate: 500 + 300 = 800.",
+     "Exact: 487 + 312 = 799.",
+     "799 is very close to 800, so the exact answer is reasonable. An answer like 699 or 1,799 would be far from the estimate and should be checked again."
+    ],
+    "fr": [
+     "Arrondis : 487 → 500 et 312 → 300.",
+     "Estimation : 500 + 300 = 800.",
+     "Exact : 487 + 312 = 799.",
+     "799 est très proche de 800, donc la réponse exacte est vraisemblable. Une réponse comme 699 ou 1 799 serait loin de l’estimation et il faudrait refaire le calcul."
+    ],
+    "ht": [
+     "Awondi: 487 → 500 epi 312 → 300.",
+     "Estimasyon: 500 + 300 = 800.",
+     "Egzak: 487 + 312 = 799.",
+     "799 trè pre 800, kidonk repons egzak la rezonab. Yon repons tankou 699 oswa 1 799 ta lwen estimasyon an epi ou ta dwe refè kalkil la."
+    ],
+    "es": [
+     "Redondea: 487 → 500 y 312 → 300.",
+     "Estimación: 500 + 300 = 800.",
+     "Exacto: 487 + 312 = 799.",
+     "799 está muy cerca de 800, así que la respuesta exacta es razonable. Una respuesta como 699 o 1799 quedaría lejos de la estimación y habría que repasar el cálculo."
+    ]
+   },
+   "answer": {
+    "en": "Answer: about 800; exactly 799",
+    "fr": "Réponse : environ 800 ; exactement 799",
+    "ht": "Repons: anviwon 800; egzakteman 799",
+    "es": "Respuesta: unas 800; exactamente 799"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Nearest 10 on a typed number line",
+    "fr": "La dizaine la plus proche sur une droite graduée tapée",
+    "ht": "Dizèn ki pi pre sou yon liy nimewo tape",
+    "es": "La decena más cercana en una recta numérica escrita"
+   },
+   "world": {
+    "en": "Countries round money too. Australia stopped using 1-cent and 2-cent coins in 1992, and Canada stopped giving out 1-cent coins in 2013. In both countries a bill paid in cash is rounded to the nearest 5 cents: in Canada, 1.02 dollars is paid as 1.00 and 1.03 dollars as 1.05. Card payments are still exact.",
+    "fr": "Les pays arrondissent aussi l’argent. L’Australie a cessé d’utiliser les pièces de 1 et 2 cents en 1992, et le Canada a arrêté de distribuer les pièces de 1 cent en 2013. Dans ces deux pays, une somme payée en espèces est arrondie aux 5 cents les plus proches : au Canada, 1,02 dollar se paie 1,00 et 1,03 dollar se paie 1,05. Les paiements par carte restent exacts.",
+    "ht": "Peyi yo awondi lajan tou. Ostrali te sispann sèvi ak pyès 1 ak 2 santim an 1992, epi Kanada te sispann bay pyès 1 santim an 2013. Nan de peyi sa yo, yon kont ou peye kach awondi a 5 santim ki pi pre a: nan Kanada, 1,02 dola peye 1,00 epi 1,03 dola peye 1,05. Lè w peye ak kat, li rete egzak.",
+    "es": "Los países también redondean el dinero. Australia dejó de usar las monedas de 1 y 2 centavos en 1992, y Canadá dejó de repartir las de 1 centavo en 2013. En los dos países, una cuenta pagada en efectivo se redondea a los 5 centavos más cercanos: en Canadá, 1,02 dólares se paga como 1,00 y 1,03 dólares como 1,05. Los pagos con tarjeta siguen siendo exactos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Nearest 100: look at the tens digit",
+    "fr": "La centaine la plus proche : regarde le chiffre des dizaines",
+    "ht": "Santèn ki pi pre: gade chif dizèn nan",
+    "es": "La centena más cercana: mira la cifra de las decenas"
+   },
+   "world": {
+    "en": "Historians round dates when they talk about long periods. Haiti declared its independence in 1804: to the nearest 10 that is 1800, and to the nearest 100 it is also 1800, so we say it happened “at the start of the 1800s”, in the 19th century. The Taíno were living on Ayiti when Columbus arrived in 1492: to the nearest 100, 1492 is 1500. Rounding dates helps you place events on a timeline, but in a history answer always give the exact year when you know it.",
+    "fr": "Les historiens arrondissent les dates quand ils parlent de longues périodes. Haïti a proclamé son indépendance en 1804 : à la dizaine, c’est 1800, et à la centaine aussi 1800, donc on dit que c’était « au début des années 1800 », au XIXe siècle. Les Taïnos vivaient sur Ayiti quand Colomb est arrivé en 1492 : à la centaine, 1492 donne 1500. Arrondir les dates aide à placer les événements sur une frise, mais dans une réponse d’histoire, donne toujours l’année exacte quand tu la connais.",
+    "ht": "Istoryen yo awondi dat lè y ap pale de gwo peryòd. Ayiti te pwoklame endepandans li an 1804: a dizèn sa fè 1800, epi a santèn se 1800 tou, kidonk nou di sa te rive « nan kòmansman ane 1800 yo », nan 19yèm syèk la. Tayino yo t ap viv sou Ayiti lè Kolon te rive an 1492: a santèn, 1492 bay 1500. Awondi dat ede w mete evènman sou yon liy tan, men nan yon repons istwa, toujou bay ane egzak la lè w konnen l.",
+    "es": "Los historiadores redondean las fechas cuando hablan de periodos largos. Haití proclamó su independencia en 1804: a la decena es 1800, y a la centena también 1800, así que decimos que ocurrió «a principios de los años 1800», en el siglo XIX. Los taínos vivían en Ayiti cuando llegó Colón en 1492: a la centena, 1492 da 1500. Redondear fechas ayuda a ubicar los hechos en una línea de tiempo, pero en una respuesta de historia da siempre el año exacto cuando lo sepas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Halfway numbers and the tricky 9s",
+    "fr": "Les nombres au milieu et le piège des 9",
+    "ht": "Chif ki nan mitan ak 9 ki gen pyèj yo",
+    "es": "Los números de la mitad y los 9 tramposos"
+   },
+   "world": {
+    "en": "In sport, distances are often rounded in everyday talk. A marathon is exactly 42.195 km, but people call it “a 42-kilometre race”. The length was fixed at 42.195 km in 1921, after it had been used at the London Olympics of 1908. Runners from Kenya and Ethiopia have won many of the world’s big marathons. A football pitch for international matches is about 100 m long (the rules allow 100 m to 110 m), so “about 100 m” is a good rounded size.",
+    "fr": "Dans le sport, on arrondit souvent les distances quand on en parle. Un marathon mesure exactement 42,195 km, mais on dit « une course de 42 kilomètres ». Cette longueur a été fixée à 42,195 km en 1921, après avoir été utilisée aux Jeux olympiques de Londres en 1908. Des coureurs du Kenya et d’Éthiopie ont gagné beaucoup des grands marathons du monde. Un terrain de football pour les matchs internationaux mesure environ 100 m de long (les règles permettent de 100 m à 110 m), donc « environ 100 m » est une bonne taille arrondie.",
+    "ht": "Nan espò, moun konn awondi distans lè y ap pale. Yon maraton mezire egzakteman 42,195 km, men moun di « yon kous 42 kilomèt ». Longè sa a te fikse a 42,195 km an 1921, apre yo te itilize l nan Jwèt olenpik Lonn an 1908. Kourè ki soti Kenya ak Etyopi genyen anpil nan gwo maraton sou latè. Yon teren foutbòl pou match entènasyonal mezire anviwon 100 m longè (règ yo pèmèt 100 m rive 110 m), kidonk « anviwon 100 m » se yon bon mezi awondi.",
+    "es": "En el deporte, las distancias se redondean a menudo al hablar. Un maratón mide exactamente 42,195 km, pero se dice «una carrera de 42 kilómetros». Esa longitud se fijó en 42,195 km en 1921, después de usarse en los Juegos Olímpicos de Londres de 1908. Corredores de Kenia y Etiopía han ganado muchos de los grandes maratones del mundo. Un campo de fútbol para partidos internacionales mide unos 100 m de largo (las reglas permiten de 100 m a 110 m), así que «unos 100 m» es una buena medida redondeada."
+   }
+  },
+  {
+   "focus": {
+    "en": "Estimating sums and differences",
+    "fr": "Estimer des sommes et des différences",
+    "ht": "Estime sòm ak diferans",
+    "es": "Estimar sumas y restas"
+   },
+   "world": {
+    "en": "A year has 365 days (366 in a leap year). Rounded to the nearest 10 that is 370, and to the nearest 100 it is 400. A week has 7 days, so a year is about 52 weeks (52 × 7 = 364). Calendars in many cultures (the Gregorian calendar used in most countries, the Ethiopian calendar with 13 months, the Islamic calendar of about 354 days) count years of about 354 to 366 days because they follow the Sun or the Moon. Estimating helps you check plans: 3 months is about 90 days, so a 100-day project is a bit more than 3 months.",
+    "fr": "Une année a 365 jours (366 dans une année bissextile). Arrondi à la dizaine, cela fait 370, et à la centaine, 400. Une semaine a 7 jours, donc une année fait environ 52 semaines (52 × 7 = 364). Les calendriers de nombreuses cultures (le calendrier grégorien utilisé dans la plupart des pays, le calendrier éthiopien de 13 mois, le calendrier musulman d’environ 354 jours) comptent des années d’environ 354 à 366 jours parce qu’ils suivent le Soleil ou la Lune. Estimer aide à vérifier des projets : 3 mois, c’est environ 90 jours, donc un projet de 100 jours dure un peu plus de 3 mois.",
+    "ht": "Yon ane gen 365 jou (366 nan yon ane bisekstil). Awondi a dizèn sa fè 370, epi a santèn sa fè 400. Yon semèn gen 7 jou, kidonk yon ane fè anviwon 52 semèn (52 × 7 = 364). Kalandriye nan anpil kilti (kalandriye gregoryen yo itilize nan pifò peyi, kalandriye etyopyen ki gen 13 mwa, kalandriye mizilman ki gen anviwon 354 jou) konte ane ki gen anviwon 354 rive 366 jou paske yo swiv Solèy la oswa Lalin nan. Estime ede w verifye plan: 3 mwa se anviwon 90 jou, kidonk yon pwojè 100 jou dire yon ti kras plis pase 3 mwa.",
+    "es": "Un año tiene 365 días (366 en un año bisiesto). Redondeado a la decena son 370, y a la centena, 400. Una semana tiene 7 días, así que un año son unas 52 semanas (52 × 7 = 364). Los calendarios de muchas culturas (el gregoriano, que usa la mayoría de los países, el etíope de 13 meses, el islámico de unos 354 días) cuentan años de unos 354 a 366 días porque siguen al Sol o a la Luna. Estimar ayuda a comprobar planes: 3 meses son unos 90 días, así que un proyecto de 100 días dura un poco más de 3 meses."
+   }
+  },
+  {
+   "focus": {
+    "en": "Which numbers round to it? Rounding in science",
+    "fr": "Quels nombres s’arrondissent à ce nombre ? L’arrondi en sciences",
+    "ht": "Ki nonb ki awondi a li? Awondi nan syans",
+    "es": "¿Qué números se redondean a él? El redondeo en ciencias"
+   },
+   "world": {
+    "en": "Scientists round measurements to a sensible place. Sound travels through air at about 343 metres per second at 20 °C, which is often rounded to “about 340 m/s”. So sound covers about 1 kilometre in 3 seconds. In a thunderstorm, count the seconds between the lightning flash and the thunder and divide by 3 to estimate how many kilometres away the storm is: 9 seconds means about 3 km. If the gap is very short, go indoors: lightning is dangerous.",
+    "fr": "Les scientifiques arrondissent les mesures à un rang raisonnable. Le son se déplace dans l’air à environ 343 mètres par seconde à 20 °C, qu’on arrondit souvent à « environ 340 m/s ». Le son parcourt donc environ 1 kilomètre en 3 secondes. Pendant un orage, compte les secondes entre l’éclair et le tonnerre et divise par 3 pour estimer à combien de kilomètres est l’orage : 9 secondes, c’est environ 3 km. Si l’écart est très court, rentre à l’intérieur : la foudre est dangereuse.",
+    "ht": "Syantifik yo awondi mezi yo a yon plas ki rezonab. Son vwayaje nan lè a anviwon 343 mèt pa segonn a 20 °C, moun souvan awondi sa a « anviwon 340 m/s ». Kidonk son fè anviwon 1 kilomèt nan 3 segonn. Pandan yon loraj, konte segonn ant zèklè a ak tonnè a epi divize pa 3 pou estime a konbyen kilomèt loraj la ye: 9 segonn vle di anviwon 3 km. Si tan an kout anpil, antre anndan: loraj (kout zèklè) danjere.",
+    "es": "Los científicos redondean las medidas a un lugar razonable. El sonido viaja por el aire a unos 343 metros por segundo a 20 °C, lo que se suele redondear a «unos 340 m/s». Así, el sonido recorre más o menos 1 kilómetro en 3 segundos. En una tormenta, cuenta los segundos entre el relámpago y el trueno y divide entre 3 para estimar a cuántos kilómetros está la tormenta: 9 segundos son unos 3 km. Si el tiempo es muy corto, entra en un lugar cerrado: los rayos son peligrosos."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Find every whole number that rounds to 300 when you round to the nearest 100. Type the smallest one, the largest one and how many there are. Then do the same for 70 to the nearest 10. Explain why one list has 100 numbers and the other has 10.",
+   "fr": "Trouve tous les nombres entiers qui s’arrondissent à 300 quand on arrondit à la centaine. Tape le plus petit, le plus grand et combien il y en a. Fais de même pour 70 à la dizaine. Explique pourquoi une liste a 100 nombres et l’autre 10.",
+   "ht": "Jwenn tout nonb antye ki awondi a 300 lè w awondi a santèn. Tape pi piti a, pi gwo a ak konbyen ki genyen. Apre sa fè menm bagay la pou 70 a dizèn. Esplike poukisa yon lis gen 100 nonb epi lòt la gen 10.",
+   "es": "Encuentra todos los números enteros que se redondean a 300 al redondear a la centena. Escribe el menor, el mayor y cuántos hay. Luego haz lo mismo con 70 a la decena. Explica por qué una lista tiene 100 números y la otra 10."
+  },
+  {
+   "en": "Ben rounds 449 to the nearest 10 (450) and then rounds 450 to the nearest 100 (500). Type what is wrong with his method, the right answer, and two more numbers where rounding in two steps gives a wrong answer.",
+   "fr": "Ben arrondit 449 à la dizaine (450), puis arrondit 450 à la centaine (500). Tape ce qui ne va pas dans sa méthode, la bonne réponse et deux autres nombres pour lesquels arrondir en deux fois donne une mauvaise réponse.",
+   "ht": "Ben awondi 449 a dizèn (450), apre sa li awondi 450 a santèn (500). Tape sa ki pa bon nan metòd li, bon repons lan, ak de lòt nonb kote lè w awondi an de fwa ou jwenn yon move repons.",
+   "es": "Ben redondea 449 a la decena (450) y luego redondea 450 a la centena (500). Escribe qué falla en su método, la respuesta correcta y otros dos números en los que redondear en dos pasos da una respuesta equivocada."
+  },
+  {
+   "en": "Write two numbers between 100 and 999 whose sum is exactly 1,000 but whose sum, after rounding each to the nearest 100, is 1,100. Type your numbers, the rounded numbers and your reasoning. Is it possible to make the rounded sum 900 instead? Explain why or why not.",
+   "fr": "Trouve deux nombres entre 100 et 999 dont la somme est exactement 1 000 mais dont la somme, après avoir arrondi chacun à la centaine, est 1 100. Tape tes nombres, leurs arrondis et ton raisonnement. Est-il possible d’obtenir une somme arrondie de 900 à la place ? Justifie ta réponse.",
+   "ht": "Jwenn de nonb ant 100 ak 999 ki gen yon sòm egzakteman 1 000, men lè w awondi chak a santèn, sòm nan se 1 100. Tape nonb ou yo, nonb awondi yo ak rezònman ou. Èske li posib pou sòm awondi a se 900 pito? Esplike poukisa wi oswa poukisa non.",
+   "es": "Busca dos números entre 100 y 999 cuya suma sea exactamente 1000, pero cuya suma, después de redondear cada uno a la centena, sea 1100. Escribe tus números, sus redondeos y tu razonamiento. ¿Es posible que la suma redondeada sea 900? Explica por qué sí o por qué no."
+  }
+ ],
+ "task": {
+  "en": "Rounding detective in the built-in sheet (🛠). (1) In A1 to A5 type five numbers from your life or your home, for example the number of pages in a book, the steps from your door to the road, or example prices in gourdes (each between 10 and 9,999). (2) In B1 to B5 type each number rounded to the nearest 10, and in C1 to C5 each number rounded to the nearest 100 (work them out yourself). (3) In A6 type =SUM(A1:A5), in B6 =SUM(B1:B5) and in C6 =SUM(C1:C5). (4) Type which rounded total is closer to the exact total, and why. (5) Type one situation where you would use the exact number and one where a rounded number is better. No outside websites: only this lesson and the built-in sheet.",
+  "fr": "Détective de l’arrondi dans le tableur intégré (🛠). (1) En A1 à A5, tape cinq nombres de ta vie ou de ta maison, par exemple le nombre de pages d’un livre, le nombre de pas de ta porte à la route, ou des prix d’exemple en gourdes (chacun entre 10 et 9 999). (2) En B1 à B5, tape chaque nombre arrondi à la dizaine, et en C1 à C5 chaque nombre arrondi à la centaine (calcule-les toi-même). (3) En A6, tape =SUM(A1:A5), en B6 =SUM(B1:B5) et en C6 =SUM(C1:C5). (4) Tape quel total arrondi est le plus proche du total exact, et pourquoi. (5) Tape une situation où tu utiliserais le nombre exact et une où un nombre arrondi est mieux. Pas de sites extérieurs : seulement cette leçon et le tableur intégré.",
+  "ht": "Detektif awondi nan fèy kalkil entegre a (🛠). (1) Nan A1 rive A5, tape senk nonb ki soti nan lavi w oswa lakay ou, pa egzanp kantite paj nan yon liv, kantite pa soti nan pòt ou rive nan wout la, oswa pri egzanp an goud (chak ant 10 ak 9 999). (2) Nan B1 rive B5, tape chak nonb awondi a dizèn, epi nan C1 rive C5 chak nonb awondi a santèn (kalkile yo ou menm). (3) Nan A6, tape =SUM(A1:A5), nan B6 =SUM(B1:B5) epi nan C6 =SUM(C1:C5). (4) Tape ki total awondi ki pi pre total egzak la, epi poukisa. (5) Tape yon sitiyasyon kote ou ta sèvi ak nonb egzak la ak yon sitiyasyon kote yon nonb awondi pi bon. Pa gen sit deyò: sèlman leson sa a ak fèy kalkil entegre a.",
+  "es": "Detective del redondeo en la hoja de cálculo integrada (🛠). (1) En A1 a A5 escribe cinco números de tu vida o de tu casa, por ejemplo el número de páginas de un libro, los pasos desde tu puerta hasta la calle o precios de ejemplo en gourdes (cada uno entre 10 y 9999). (2) En B1 a B5 escribe cada número redondeado a la decena, y en C1 a C5 cada número redondeado a la centena (calcúlalos tú). (3) En A6 escribe =SUM(A1:A5), en B6 =SUM(B1:B5) y en C6 =SUM(C1:C5). (4) Escribe qué total redondeado está más cerca del total exacto y por qué. (5) Escribe una situación en la que usarías el número exacto y otra en la que es mejor un número redondeado. Nada de sitios externos: solo esta lección y la hoja de cálculo integrada."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 68 to the nearest 10.",
+    "fr": "Arrondis 68 à la dizaine la plus proche.",
+    "ht": "Awondi 68 a dizèn ki pi pre.",
+    "es": "Redondea 68 a la decena más cercana."
+   },
+   "a": "70",
+   "calc": "68+2",
+   "why": {
+    "en": "68 is between 60 and 70; the ones digit 8 is 5 or more → 70.",
+    "fr": "68 est entre 60 et 70 ; le chiffre des unités, 8, est 5 ou plus → 70.",
+    "ht": "68 ant 60 ak 70; chif inite a, 8, se 5 oswa plis → 70.",
+    "es": "68 está entre 60 y 70; la cifra de las unidades, 8, es 5 o más → 70."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 43 to the nearest 10.",
+    "fr": "Arrondis 43 à la dizaine la plus proche.",
+    "ht": "Awondi 43 a dizèn ki pi pre.",
+    "es": "Redondea 43 a la decena más cercana."
+   },
+   "a": "40",
+   "calc": "43-3",
+   "why": {
+    "en": "Between 40 and 50; the ones digit 3 is less than 5 → keep 40.",
+    "fr": "Entre 40 et 50 ; le chiffre des unités, 3, est inférieur à 5 → on garde 40.",
+    "ht": "Ant 40 ak 50; chif inite a, 3, pi piti pase 5 → kenbe 40.",
+    "es": "Entre 40 y 50; la cifra de las unidades, 3, es menor que 5 → se queda 40."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 85 to the nearest 10.",
+    "fr": "Arrondis 85 à la dizaine la plus proche.",
+    "ht": "Awondi 85 a dizèn ki pi pre.",
+    "es": "Redondea 85 a la decena más cercana."
+   },
+   "a": "90",
+   "calc": "85+5",
+   "why": {
+    "en": "85 is exactly halfway between 80 and 90. Halfway rounds up → 90.",
+    "fr": "85 est exactement au milieu entre 80 et 90. Au milieu, on arrondit au-dessus → 90.",
+    "ht": "85 egzakteman nan mitan ant 80 ak 90. Nan mitan, awondi anwo → 90.",
+    "es": "85 está justo en la mitad entre 80 y 90. En la mitad se redondea hacia arriba → 90."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 97 to the nearest 10.",
+    "fr": "Arrondis 97 à la dizaine la plus proche.",
+    "ht": "Awondi 97 a dizèn ki pi pre.",
+    "es": "Redondea 97 a la decena más cercana."
+   },
+   "a": "100",
+   "calc": "97+3",
+   "why": {
+    "en": "Between 90 and 100; 7 is 5 or more → round up. One more ten after 9 tens is 10 tens = 100.",
+    "fr": "Entre 90 et 100 ; 7 est 5 ou plus → on arrondit au-dessus. Une dizaine de plus après 9 dizaines, cela fait 10 dizaines = 100.",
+    "ht": "Ant 90 ak 100; 7 se 5 oswa plis → awondi anwo. Yon dizèn anplis apre 9 dizèn fè 10 dizèn = 100.",
+    "es": "Entre 90 y 100; 7 es 5 o más → se redondea hacia arriba. Una decena más después de 9 decenas son 10 decenas = 100."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 234 to the nearest 10.",
+    "fr": "Arrondis 234 à la dizaine la plus proche.",
+    "ht": "Awondi 234 a dizèn ki pi pre.",
+    "es": "Redondea 234 a la decena más cercana."
+   },
+   "a": "230",
+   "calc": "234-4",
+   "why": {
+    "en": "Between 230 and 240; the ones digit 4 → round down: 230.",
+    "fr": "Entre 230 et 240 ; chiffre des unités 4 → on arrondit en dessous : 230.",
+    "ht": "Ant 230 ak 240; chif inite a se 4 → awondi anba: 230.",
+    "es": "Entre 230 y 240; cifra de las unidades 4 → hacia abajo: 230."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 1,996 to the nearest 10.",
+    "fr": "Arrondis 1 996 à la dizaine la plus proche.",
+    "ht": "Awondi 1 996 a dizèn ki pi pre.",
+    "es": "Redondea 1996 a la decena más cercana."
+   },
+   "a": "2000",
+   "calc": "1996+4",
+   "why": {
+    "en": "Between 1,990 and 2,000; the ones digit 6 → round up: 2,000 (three digits change).",
+    "fr": "Entre 1 990 et 2 000 ; chiffre des unités 6 → on arrondit au-dessus : 2 000 (trois chiffres changent).",
+    "ht": "Ant 1 990 ak 2 000; chif inite a se 6 → awondi anwo: 2 000 (twa chif chanje).",
+    "es": "Entre 1990 y 2000; cifra de las unidades 6 → hacia arriba: 2000 (cambian tres cifras)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 349 to the nearest 100.",
+    "fr": "Arrondis 349 à la centaine la plus proche.",
+    "ht": "Awondi 349 a santèn ki pi pre.",
+    "es": "Redondea 349 a la centena más cercana."
+   },
+   "a": "300",
+   "calc": "349-49",
+   "why": {
+    "en": "Look at the tens digit: 4 → keep 300. 349 is closer to 300 (49 away) than to 400 (51 away).",
+    "fr": "Regarde le chiffre des dizaines : 4 → on garde 300. 349 est plus près de 300 (à 49) que de 400 (à 51).",
+    "ht": "Gade chif dizèn nan: 4 → kenbe 300. 349 pi pre 300 (49) pase 400 (51).",
+    "es": "Mira la cifra de las decenas: 4 → se queda 300. 349 está más cerca de 300 (a 49) que de 400 (a 51)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 351 to the nearest 100.",
+    "fr": "Arrondis 351 à la centaine la plus proche.",
+    "ht": "Awondi 351 a santèn ki pi pre.",
+    "es": "Redondea 351 a la centena más cercana."
+   },
+   "a": "400",
+   "calc": "351+49",
+   "why": {
+    "en": "The tens digit is 5 → round up: 400. 351 is 49 from 400 and 51 from 300.",
+    "fr": "Le chiffre des dizaines est 5 → on arrondit au-dessus : 400. 351 est à 49 de 400 et à 51 de 300.",
+    "ht": "Chif dizèn nan se 5 → awondi anwo: 400. 351 a 49 de 400 epi a 51 de 300.",
+    "es": "La cifra de las decenas es 5 → hacia arriba: 400. 351 está a 49 de 400 y a 51 de 300."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 250 to the nearest 100.",
+    "fr": "Arrondis 250 à la centaine la plus proche.",
+    "ht": "Awondi 250 a santèn ki pi pre.",
+    "es": "Redondea 250 a la centena más cercana."
+   },
+   "a": "300",
+   "calc": "250+50",
+   "why": {
+    "en": "250 is exactly halfway between 200 and 300. Halfway rounds up → 300.",
+    "fr": "250 est exactement au milieu entre 200 et 300. Au milieu, on arrondit au-dessus → 300.",
+    "ht": "250 egzakteman nan mitan ant 200 ak 300. Nan mitan, awondi anwo → 300.",
+    "es": "250 está justo en la mitad entre 200 y 300. En la mitad se redondea hacia arriba → 300."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 4,682 to the nearest 100.",
+    "fr": "Arrondis 4 682 à la centaine la plus proche.",
+    "ht": "Awondi 4 682 a santèn ki pi pre.",
+    "es": "Redondea 4682 a la centena más cercana."
+   },
+   "a": "4700",
+   "calc": "4682+18",
+   "why": {
+    "en": "Between 4,600 and 4,700; the tens digit 8 → round up: 4,700.",
+    "fr": "Entre 4 600 et 4 700 ; chiffre des dizaines 8 → on arrondit au-dessus : 4 700.",
+    "ht": "Ant 4 600 ak 4 700; chif dizèn nan se 8 → awondi anwo: 4 700.",
+    "es": "Entre 4600 y 4700; cifra de las decenas 8 → hacia arriba: 4700."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 1,960 to the nearest 100.",
+    "fr": "Arrondis 1 960 à la centaine la plus proche.",
+    "ht": "Awondi 1 960 a santèn ki pi pre.",
+    "es": "Redondea 1960 a la centena más cercana."
+   },
+   "a": "2000",
+   "calc": "1960+40",
+   "why": {
+    "en": "Between 1,900 and 2,000; the tens digit 6 → round up: 2,000.",
+    "fr": "Entre 1 900 et 2 000 ; chiffre des dizaines 6 → on arrondit au-dessus : 2 000.",
+    "ht": "Ant 1 900 ak 2 000; chif dizèn nan se 6 → awondi anwo: 2 000.",
+    "es": "Entre 1900 y 2000; cifra de las decenas 6 → hacia arriba: 2000."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 7,038 to the nearest 100.",
+    "fr": "Arrondis 7 038 à la centaine la plus proche.",
+    "ht": "Awondi 7 038 a santèn ki pi pre.",
+    "es": "Redondea 7038 a la centena más cercana."
+   },
+   "a": "7000",
+   "calc": "7038-38",
+   "why": {
+    "en": "Between 7,000 and 7,100; the tens digit is 3 → round down: 7,000.",
+    "fr": "Entre 7 000 et 7 100 ; le chiffre des dizaines est 3 → on arrondit en dessous : 7 000.",
+    "ht": "Ant 7 000 ak 7 100; chif dizèn nan se 3 → awondi anba: 7 000.",
+    "es": "Entre 7000 y 7100; la cifra de las decenas es 3 → hacia abajo: 7000."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Estimate 387 + 412 by rounding each number to the nearest 100.",
+    "fr": "Estime 387 + 412 en arrondissant chaque nombre à la centaine.",
+    "ht": "Estime 387 + 412 lè w awondi chak nonb a santèn.",
+    "es": "Estima 387 + 412 redondeando cada número a la centena."
+   },
+   "a": "800",
+   "calc": "400+400",
+   "why": {
+    "en": "387 → 400 and 412 → 400; 400 + 400 = 800. (Exact: 799.)",
+    "fr": "387 → 400 et 412 → 400 ; 400 + 400 = 800. (Exact : 799.)",
+    "ht": "387 → 400 ak 412 → 400; 400 + 400 = 800. (Egzak: 799.)",
+    "es": "387 → 400 y 412 → 400; 400 + 400 = 800. (Exacto: 799.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Estimate 82 − 39 by rounding each number to the nearest 10.",
+    "fr": "Estime 82 − 39 en arrondissant chaque nombre à la dizaine.",
+    "ht": "Estime 82 − 39 lè w awondi chak nonb a dizèn.",
+    "es": "Estima 82 − 39 redondeando cada número a la decena."
+   },
+   "a": "40",
+   "calc": "80-40",
+   "why": {
+    "en": "82 → 80 and 39 → 40; 80 − 40 = 40. (Exact: 43.)",
+    "fr": "82 → 80 et 39 → 40 ; 80 − 40 = 40. (Exact : 43.)",
+    "ht": "82 → 80 ak 39 → 40; 80 − 40 = 40. (Egzak: 43.)",
+    "es": "82 → 80 y 39 → 40; 80 − 40 = 40. (Exacto: 43.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Estimate 1,245 + 2,368 by rounding each number to the nearest 100.",
+    "fr": "Estime 1 245 + 2 368 en arrondissant chaque nombre à la centaine.",
+    "ht": "Estime 1 245 + 2 368 lè w awondi chak nonb a santèn.",
+    "es": "Estima 1245 + 2368 redondeando cada número a la centena."
+   },
+   "a": "3600",
+   "calc": "1200+2400",
+   "why": {
+    "en": "1,245 → 1,200 (tens digit 4) and 2,368 → 2,400 (tens digit 6); 1,200 + 2,400 = 3,600. (Exact: 3,613.)",
+    "fr": "1 245 → 1 200 (chiffre des dizaines 4) et 2 368 → 2 400 (chiffre des dizaines 6) ; 1 200 + 2 400 = 3 600. (Exact : 3 613.)",
+    "ht": "1 245 → 1 200 (chif dizèn 4) ak 2 368 → 2 400 (chif dizèn 6); 1 200 + 2 400 = 3 600. (Egzak: 3 613.)",
+    "es": "1245 → 1200 (cifra de las decenas 4) y 2368 → 2400 (cifra de las decenas 6); 1200 + 2400 = 3600. (Exacto: 3613.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the smallest whole number that rounds to 70 when you round to the nearest 10?",
+    "fr": "Quel est le plus petit nombre entier qui s’arrondit à 70 quand on arrondit à la dizaine ?",
+    "ht": "Ki pi piti nonb antye ki awondi a 70 lè w awondi a dizèn?",
+    "es": "¿Cuál es el menor número entero que se redondea a 70 al redondear a la decena?"
+   },
+   "a": "65",
+   "calc": "70-5",
+   "why": {
+    "en": "65 is halfway between 60 and 70 and rounds up to 70; 64 rounds down to 60. So 65 is the smallest.",
+    "fr": "65 est au milieu entre 60 et 70 et s’arrondit au-dessus, à 70 ; 64 s’arrondit en dessous, à 60. Donc 65 est le plus petit.",
+    "ht": "65 nan mitan ant 60 ak 70 epi li awondi anwo a 70; 64 awondi anba a 60. Kidonk 65 se pi piti a.",
+    "es": "65 está en la mitad entre 60 y 70 y se redondea hacia arriba a 70; 64 se redondea hacia abajo a 60. Así que 65 es el menor."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the largest whole number that rounds to 300 when you round to the nearest 100?",
+    "fr": "Quel est le plus grand nombre entier qui s’arrondit à 300 quand on arrondit à la centaine ?",
+    "ht": "Ki pi gwo nonb antye ki awondi a 300 lè w awondi a santèn?",
+    "es": "¿Cuál es el mayor número entero que se redondea a 300 al redondear a la centena?"
+   },
+   "a": "349",
+   "calc": "350-1",
+   "why": {
+    "en": "350 is halfway and rounds up to 400, so the largest number that still rounds to 300 is 349.",
+    "fr": "350 est au milieu et s’arrondit au-dessus, à 400, donc le plus grand nombre qui s’arrondit encore à 300 est 349.",
+    "ht": "350 nan mitan epi li awondi anwo a 400, kidonk pi gwo nonb ki toujou awondi a 300 se 349.",
+    "es": "350 está en la mitad y se redondea hacia arriba a 400, así que el mayor número que todavía se redondea a 300 es 349."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number rounds to 500 when you round to the nearest 100?",
+    "fr": "Quel nombre s’arrondit à 500 quand on arrondit à la centaine ?",
+    "ht": "Ki nonb ki awondi a 500 lè w awondi a santèn?",
+    "es": "¿Qué número se redondea a 500 al redondear a la centena?"
+   },
+   "o": {
+    "en": [
+     "444",
+     "449",
+     "552",
+     "548"
+    ],
+    "fr": [
+     "444",
+     "449",
+     "552",
+     "548"
+    ],
+    "ht": [
+     "444",
+     "449",
+     "552",
+     "548"
+    ],
+    "es": [
+     "444",
+     "449",
+     "552",
+     "548"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "548: the tens digit 4 → keep 500. 444 and 449 round to 400; 552 has tens digit 5 → 600.",
+    "fr": "548 : chiffre des dizaines 4 → on garde 500. 444 et 449 s’arrondissent à 400 ; 552 a un chiffre des dizaines de 5 → 600.",
+    "ht": "548: chif dizèn 4 → kenbe 500. 444 ak 449 awondi a 400; 552 gen 5 kòm chif dizèn → 600.",
+    "es": "548: cifra de las decenas 4 → se queda 500. 444 y 449 se redondean a 400; 552 tiene cifra de las decenas 5 → 600."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A newspaper says “about 1,200 people came to the concert.” The number was rounded to the nearest 100. Which could be the exact number?",
+    "fr": "Un journal écrit : « environ 1 200 personnes sont venues au concert. » Le nombre a été arrondi à la centaine. Lequel peut être le nombre exact ?",
+    "ht": "Yon jounal ekri: « anviwon 1 200 moun te vin nan konsè a. » Yo te awondi chif la a santèn. Kiyès ki ka chif egzak la?",
+    "es": "Un periódico dice: «unas 1200 personas vinieron al concierto». El número se redondeó a la centena. ¿Cuál puede ser el número exacto?"
+   },
+   "o": {
+    "en": [
+     "1,138",
+     "1,249",
+     "1,250",
+     "1,264"
+    ],
+    "fr": [
+     "1 138",
+     "1 249",
+     "1 250",
+     "1 264"
+    ],
+    "ht": [
+     "1 138",
+     "1 249",
+     "1 250",
+     "1 264"
+    ],
+    "es": [
+     "1138",
+     "1249",
+     "1250",
+     "1264"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "1,249 rounds to 1,200 (tens digit 4). 1,138 rounds to 1,100; 1,250 and 1,264 round to 1,300.",
+    "fr": "1 249 s’arrondit à 1 200 (chiffre des dizaines 4). 1 138 s’arrondit à 1 100 ; 1 250 et 1 264 s’arrondissent à 1 300.",
+    "ht": "1 249 awondi a 1 200 (chif dizèn 4). 1 138 awondi a 1 100; 1 250 ak 1 264 awondi a 1 300.",
+    "es": "1249 se redondea a 1200 (cifra de las decenas 4). 1138 se redondea a 1100; 1250 y 1264 se redondean a 1300."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Tomas says 487 + 312 = 1,799. Which estimate shows that this must be wrong?",
+    "fr": "Tomas dit que 487 + 312 = 1 799. Quelle estimation montre que c’est forcément faux ?",
+    "ht": "Tomas di 487 + 312 = 1 799. Ki estimasyon ki montre sa pa ka bon?",
+    "es": "Tomás dice que 487 + 312 = 1799. ¿Qué estimación muestra que tiene que estar mal?"
+   },
+   "o": {
+    "en": [
+     "500 + 300 = 800",
+     "400 + 300 = 700",
+     "1,000 + 800 = 1,800",
+     "490 + 310 = 900"
+    ],
+    "fr": [
+     "500 + 300 = 800",
+     "400 + 300 = 700",
+     "1 000 + 800 = 1 800",
+     "490 + 310 = 900"
+    ],
+    "ht": [
+     "500 + 300 = 800",
+     "400 + 300 = 700",
+     "1 000 + 800 = 1 800",
+     "490 + 310 = 900"
+    ],
+    "es": [
+     "500 + 300 = 800",
+     "400 + 300 = 700",
+     "1000 + 800 = 1800",
+     "490 + 310 = 900"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Rounded to the nearest 100: 487 → 500 and 312 → 300, so the sum is about 800, far from 1,799. (400 + 300 rounds 487 the wrong way, and 490 + 310 is 800, not 900.)",
+    "fr": "À la centaine : 487 → 500 et 312 → 300, donc la somme fait environ 800, loin de 1 799. (400 + 300 arrondit 487 dans le mauvais sens, et 490 + 310 font 800, pas 900.)",
+    "ht": "A santèn: 487 → 500 ak 312 → 300, kidonk sòm nan se anviwon 800, lwen 1 799. (400 + 300 awondi 487 nan move sans, epi 490 + 310 fè 800, pa 900.)",
+    "es": "A la centena: 487 → 500 y 312 → 300, así que la suma es unos 800, lejos de 1799. (400 + 300 redondea 487 en el sentido equivocado, y 490 + 310 son 800, no 900.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A year has 365 days. Round 365 to the nearest 10.",
+    "fr": "Une année a 365 jours. Arrondis 365 à la dizaine.",
+    "ht": "Yon ane gen 365 jou. Awondi 365 a dizèn.",
+    "es": "Un año tiene 365 días. Redondea 365 a la decena."
+   },
+   "a": "370",
+   "calc": "365+5",
+   "why": {
+    "en": "365 is halfway between 360 and 370; halfway rounds up → 370.",
+    "fr": "365 est au milieu entre 360 et 370 ; au milieu, on arrondit au-dessus → 370.",
+    "ht": "365 nan mitan ant 360 ak 370; nan mitan, awondi anwo → 370.",
+    "es": "365 está en la mitad entre 360 y 370; en la mitad se redondea hacia arriba → 370."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M2.NBT1 — place value to 1,000): In 682, what is the value of the digit 6? Type the number.",
+    "fr": "Révision (M2.NBT1 — valeur de position jusqu’à 1 000) : Dans 682, quelle est la valeur du chiffre 6 ? Tape le nombre.",
+    "ht": "Revizyon (M2.NBT1 — valè pozisyon jiska 1 000): Nan 682, ki valè chif 6 la? Tape nonb lan.",
+    "es": "Repaso (M2.NBT1 — valor posicional hasta 1000): En 682, ¿cuál es el valor de la cifra 6? Escribe el número."
+   },
+   "a": "600",
+   "calc": "6*100",
+   "why": {
+    "en": "The 6 is in the hundreds place, so it is worth 6 hundreds = 600. That is the digit that stays or changes when you round to the nearest 100.",
+    "fr": "Le 6 est au rang des centaines, il vaut donc 6 centaines = 600. C’est ce chiffre qui reste ou qui change quand on arrondit à la centaine.",
+    "ht": "6 la nan plas santèn yo, kidonk li vo 6 santèn = 600. Se chif sa a ki rete oswa ki chanje lè w awondi a santèn.",
+    "es": "El 6 está en el lugar de las centenas, así que vale 6 centenas = 600. Es la cifra que se queda o cambia al redondear a la centena."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M3.OA2 — times tables to 10 × 10): What is 9 × 6?",
+    "fr": "Révision (M3.OA2 — tables de multiplication jusqu’à 10 × 10) : Combien font 9 × 6 ?",
+    "ht": "Revizyon (M3.OA2 — tab miltiplikasyon jiska 10 × 10): Konbyen 9 × 6 fè?",
+    "es": "Repaso (M3.OA2 — tablas de multiplicar hasta 10 × 10): ¿Cuánto es 9 × 6?"
+   },
+   "a": "54",
+   "calc": "10*6-6",
+   "why": {
+    "en": "× 9 is × 10 minus one group: 60 − 6 = 54. Check: 5 + 4 = 9.",
+    "fr": "× 9, c’est × 10 moins un groupe : 60 − 6 = 54. Vérifie : 5 + 4 = 9.",
+    "ht": "× 9 se × 10 mwens yon gwoup: 60 − 6 = 54. Verifye: 5 + 4 = 9.",
+    "es": "× 9 es × 10 menos un grupo: 60 − 6 = 54. Comprueba: 5 + 4 = 9."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M3.OA3 — two-step word problems with all four operations): A seller has 6 trays of 8 eggs. She sells 19 eggs. How many eggs are left?",
+    "fr": "Révision (M3.OA3 — problèmes en deux étapes avec les quatre opérations) : Une marchande a 6 plateaux de 8 œufs. Elle vend 19 œufs. Combien d’œufs lui reste-t-il ?",
+    "ht": "Revizyon (M3.OA3 — pwoblèm de etap ak kat operasyon yo): Yon machann gen 6 plato 8 ze. Li vann 19 ze. Konbyen ze ki rete?",
+    "es": "Repaso (M3.OA3 — problemas de dos pasos con las cuatro operaciones): Una vendedora tiene 6 bandejas de 8 huevos. Vende 19 huevos. ¿Cuántos huevos le quedan?"
+   },
+   "a": "29",
+   "calc": "6*8-19",
+   "why": {
+    "en": "Step 1: 6 × 8 = 48. Step 2: 48 − 19 = 29. Estimate to check: about 50 − 20 = 30.",
+    "fr": "Étape 1 : 6 × 8 = 48. Étape 2 : 48 − 19 = 29. Estimation pour vérifier : environ 50 − 20 = 30.",
+    "ht": "Etap 1: 6 × 8 = 48. Etap 2: 48 − 19 = 29. Estime pou verifye: anviwon 50 − 20 = 30.",
+    "es": "Paso 1: 6 × 8 = 48. Paso 2: 48 − 19 = 29. Estima para comprobar: unos 50 − 20 = 30."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "ANY PLACE (grade 4). The rule works for every place: find the digit in the place you round to, then look only at the digit just to its right. 0–4 → that digit stays and everything after it becomes 0; 5–9 → that digit goes up by 1. Nearest 1,000: 46,821 → look at the hundreds digit 8 → 47,000. Nearest 10,000: 46,821 → look at the thousands digit 6 → 50,000.",
+    "THE RANGE THAT ROUNDS TO A NUMBER. Every whole number from 3,450 to 3,549 rounds to 3,500 (nearest 100): 100 numbers. Every whole number from 6,500 to 7,499 rounds to 7,000 (nearest 1,000). So a rounded number hides the exact one: “about 3,500 people” could be up to 50 fewer or up to 49 more. Rounding twice can also move you too far: 445 → 450 → 500, but 445 rounded once to the nearest 100 is 400.",
+    "ESTIMATING PRODUCTS AND SPOTTING ERRORS. Round so the calculation becomes easy: 48 × 7 ≈ 50 × 7 = 350 (exact 336); 6 × 395 ≈ 6 × 400 = 2,400 (exact 2,370). The estimate tells you the size of the answer; it is not the answer. When both numbers are rounded up, the estimate is too big; when both are rounded down, it is too small. Comparing an estimate with an exact answer catches place-value mistakes such as 6 × 395 = 237."
+   ],
+   "fr": [
+    "N’IMPORTE QUEL RANG (CM1). La règle marche pour tous les rangs : trouve le chiffre du rang auquel tu arrondis, puis regarde seulement le chiffre juste à sa droite. De 0 à 4 → ce chiffre reste et tout ce qui suit devient 0 ; de 5 à 9 → ce chiffre augmente de 1. Au millier : 46 821 → regarde le chiffre des centaines, 8 → 47 000. À la dizaine de mille : 46 821 → regarde le chiffre des milliers, 6 → 50 000.",
+    "LES NOMBRES QUI S’ARRONDISSENT À UN NOMBRE. Tous les nombres entiers de 3 450 à 3 549 s’arrondissent à 3 500 (à la centaine) : 100 nombres. Tous les nombres entiers de 6 500 à 7 499 s’arrondissent à 7 000 (au millier). Un nombre arrondi cache donc le nombre exact : « environ 3 500 personnes », cela peut être jusqu’à 50 de moins ou 49 de plus. Arrondir deux fois peut aussi t’emmener trop loin : 445 → 450 → 500, mais 445 arrondi une seule fois à la centaine donne 400.",
+    "ESTIMER DES PRODUITS ET REPÉRER LES ERREURS. Arrondis pour que le calcul devienne facile : 48 × 7 ≈ 50 × 7 = 350 (exact 336) ; 6 × 395 ≈ 6 × 400 = 2 400 (exact 2 370). L’estimation donne l’ordre de grandeur de la réponse ; ce n’est pas la réponse. Quand on arrondit les deux nombres au-dessus, l’estimation est trop grande ; quand on les arrondit en dessous, elle est trop petite. Comparer une estimation et un résultat exact permet de repérer des erreurs de rang, comme 6 × 395 = 237."
+   ],
+   "ht": [
+    "NENPÒT PLAS (4yèm ane). Règ la mache pou tout plas: jwenn chif ki nan plas w ap awondi a, apre sa gade sèlman chif ki touswit adwat li. 0–4 → chif sa a rete epi tout sa ki vin apre l tounen 0; 5–9 → chif sa a monte 1. A mil: 46 821 → gade chif santèn nan, 8 → 47 000. A dizèn mil: 46 821 → gade chif mil la, 6 → 50 000.",
+    "NONB KI AWONDI A YON NONB. Tout nonb antye soti 3 450 rive 3 549 awondi a 3 500 (a santèn): 100 nonb. Tout nonb antye soti 6 500 rive 7 499 awondi a 7 000 (a mil). Kidonk yon nonb awondi kache nonb egzak la: « anviwon 3 500 moun » ka vle di jiska 50 mwens oswa 49 plis. Lè w awondi de fwa, ou ka ale twò lwen tou: 445 → 450 → 500, men 445 awondi yon sèl fwa a santèn bay 400.",
+    "ESTIME PWODWI EPI JWENN ERÈ. Awondi pou kalkil la vin fasil: 48 × 7 ≈ 50 × 7 = 350 (egzak 336); 6 × 395 ≈ 6 × 400 = 2 400 (egzak 2 370). Estimasyon an di w gwosè repons lan; se pa repons lan. Lè w awondi de chif yo anwo, estimasyon an twò gwo; lè w awondi yo anba, li twò piti. Lè w konpare yon estimasyon ak yon repons egzak, ou jwenn erè plas tankou 6 × 395 = 237."
+   ],
+   "es": [
+    "CUALQUIER LUGAR (4.º grado). La regla sirve para todos los lugares: busca la cifra del lugar al que redondeas y mira solo la cifra que está justo a su derecha. De 0 a 4 → esa cifra se queda y todo lo que sigue pasa a 0; de 5 a 9 → esa cifra sube 1. Al millar: 46 821 → mira la cifra de las centenas, 8 → 47 000. A la decena de millar: 46 821 → mira la cifra de los millares, 6 → 50 000.",
+    "LOS NÚMEROS QUE SE REDONDEAN A UN NÚMERO. Todos los números enteros de 3450 a 3549 se redondean a 3500 (a la centena): 100 números. Todos los números enteros de 6500 a 7499 se redondean a 7000 (al millar). Así, un número redondeado esconde el exacto: «unas 3500 personas» pueden ser hasta 50 menos o 49 más. Redondear dos veces también puede alejarte demasiado: 445 → 450 → 500, pero 445 redondeado una sola vez a la centena da 400.",
+    "ESTIMAR PRODUCTOS Y ENCONTRAR ERRORES. Redondea para que el cálculo sea fácil: 48 × 7 ≈ 50 × 7 = 350 (exacto 336); 6 × 395 ≈ 6 × 400 = 2400 (exacto 2370). La estimación dice el tamaño de la respuesta; no es la respuesta. Si redondeas los dos números hacia arriba, la estimación queda grande; si los redondeas hacia abajo, queda pequeña. Comparar una estimación con un resultado exacto descubre errores de valor posicional, como 6 × 395 = 237."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Round 46,821 to the nearest 1,000.",
+     "fr": "Arrondis 46 821 au millier le plus proche.",
+     "ht": "Awondi 46 821 a mil ki pi pre.",
+     "es": "Redondea 46 821 al millar más cercano."
+    },
+    "a": "47000",
+    "calc": "46821+179",
+    "why": {
+     "en": "The thousands digit is 6; the digit to its right (hundreds) is 8 → round up: 47,000.",
+     "fr": "Le chiffre des milliers est 6 ; le chiffre à sa droite (centaines) est 8 → on arrondit au-dessus : 47 000.",
+     "ht": "Chif mil la se 6; chif ki adwat li (santèn) se 8 → awondi anwo: 47 000.",
+     "es": "La cifra de los millares es 6; la de su derecha (centenas) es 8 → hacia arriba: 47 000."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Round 46,821 to the nearest 10,000.",
+     "fr": "Arrondis 46 821 à la dizaine de mille la plus proche.",
+     "ht": "Awondi 46 821 a dizèn mil ki pi pre.",
+     "es": "Redondea 46 821 a la decena de millar más cercana."
+    },
+    "a": "50000",
+    "calc": "46821+3179",
+    "why": {
+     "en": "Between 40,000 and 50,000; the thousands digit 6 → round up: 50,000.",
+     "fr": "Entre 40 000 et 50 000 ; le chiffre des milliers, 6 → on arrondit au-dessus : 50 000.",
+     "ht": "Ant 40 000 ak 50 000; chif mil la, 6 → awondi anwo: 50 000.",
+     "es": "Entre 40 000 y 50 000; la cifra de los millares, 6 → hacia arriba: 50 000."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the smallest whole number that rounds to 3,500 when you round to the nearest 100?",
+     "fr": "Quel est le plus petit nombre entier qui s’arrondit à 3 500 quand on arrondit à la centaine ?",
+     "ht": "Ki pi piti nonb antye ki awondi a 3 500 lè w awondi a santèn?",
+     "es": "¿Cuál es el menor número entero que se redondea a 3500 al redondear a la centena?"
+    },
+    "a": "3450",
+    "calc": "3500-50",
+    "why": {
+     "en": "3,450 is halfway between 3,400 and 3,500 and rounds up; 3,449 rounds down to 3,400.",
+     "fr": "3 450 est au milieu entre 3 400 et 3 500 et s’arrondit au-dessus ; 3 449 s’arrondit en dessous, à 3 400.",
+     "ht": "3 450 nan mitan ant 3 400 ak 3 500 epi li awondi anwo; 3 449 awondi anba a 3 400.",
+     "es": "3450 está en la mitad entre 3400 y 3500 y se redondea hacia arriba; 3449 se redondea hacia abajo a 3400."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many whole numbers round to 3,500 when you round to the nearest 100?",
+     "fr": "Combien de nombres entiers s’arrondissent à 3 500 quand on arrondit à la centaine ?",
+     "ht": "Konbyen nonb antye ki awondi a 3 500 lè w awondi a santèn?",
+     "es": "¿Cuántos números enteros se redondean a 3500 al redondear a la centena?"
+    },
+    "a": "100",
+    "calc": "3549-3450+1",
+    "why": {
+     "en": "From 3,450 to 3,549: 3,549 − 3,450 + 1 = 100 numbers (count both ends).",
+     "fr": "De 3 450 à 3 549 : 3 549 − 3 450 + 1 = 100 nombres (on compte les deux bouts).",
+     "ht": "Soti 3 450 rive 3 549: 3 549 − 3 450 + 1 = 100 nonb (konte de bout yo).",
+     "es": "De 3450 a 3549: 3549 − 3450 + 1 = 100 números (se cuentan los dos extremos)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Ben rounds 445 to the nearest 10 and then rounds that answer to the nearest 100. How far is his final answer from the correct value of 445 rounded once to the nearest 100?",
+     "fr": "Ben arrondit 445 à la dizaine, puis arrondit ce résultat à la centaine. De combien sa réponse finale s’écarte-t-elle de la bonne valeur de 445 arrondi une seule fois à la centaine ?",
+     "ht": "Ben awondi 445 a dizèn, apre sa li awondi repons sa a a santèn. A konbyen repons final li lwen bon valè 445 awondi yon sèl fwa a santèn?",
+     "es": "Ben redondea 445 a la decena y luego redondea ese resultado a la centena. ¿A qué distancia queda su respuesta final del valor correcto de 445 redondeado una sola vez a la centena?"
+    },
+    "a": "100",
+    "calc": "500-400",
+    "why": {
+     "en": "Two steps: 445 → 450 → 500. One step: 445 has tens digit 4 → 400. 500 − 400 = 100.",
+     "fr": "En deux fois : 445 → 450 → 500. En une fois : 445 a un chiffre des dizaines de 4 → 400. 500 − 400 = 100.",
+     "ht": "De fwa: 445 → 450 → 500. Yon fwa: 445 gen 4 kòm chif dizèn → 400. 500 − 400 = 100.",
+     "es": "En dos pasos: 445 → 450 → 500. En uno: 445 tiene cifra de las decenas 4 → 400. 500 − 400 = 100."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Estimate 48 × 7 by rounding 48 to the nearest 10.",
+     "fr": "Estime 48 × 7 en arrondissant 48 à la dizaine.",
+     "ht": "Estime 48 × 7 lè w awondi 48 a dizèn.",
+     "es": "Estima 48 × 7 redondeando 48 a la decena."
+    },
+    "a": "350",
+    "calc": "50*7",
+    "why": {
+     "en": "48 → 50; 50 × 7 = 350. The exact product 336 is a little less, because 48 was rounded up.",
+     "fr": "48 → 50 ; 50 × 7 = 350. Le produit exact, 336, est un peu plus petit, car on a arrondi 48 au-dessus.",
+     "ht": "48 → 50; 50 × 7 = 350. Pwodwi egzak la, 336, yon ti kras pi piti, paske nou te awondi 48 anwo.",
+     "es": "48 → 50; 50 × 7 = 350. El producto exacto, 336, es un poco menor, porque 48 se redondeó hacia arriba."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Estimate 6 × 395 by rounding 395 to the nearest 100.",
+     "fr": "Estime 6 × 395 en arrondissant 395 à la centaine.",
+     "ht": "Estime 6 × 395 lè w awondi 395 a santèn.",
+     "es": "Estima 6 × 395 redondeando 395 a la centena."
+    },
+    "a": "2400",
+    "calc": "6*400",
+    "why": {
+     "en": "395 → 400 (tens digit 9); 6 × 400 = 2,400. Exact: 2,370, so an answer like 237 is a place-value mistake.",
+     "fr": "395 → 400 (chiffre des dizaines 9) ; 6 × 400 = 2 400. Exact : 2 370, donc une réponse comme 237 est une erreur de rang.",
+     "ht": "395 → 400 (chif dizèn 9); 6 × 400 = 2 400. Egzak: 2 370, kidonk yon repons tankou 237 se yon erè plas.",
+     "es": "395 → 400 (cifra de las decenas 9); 6 × 400 = 2400. Exacto: 2370, así que una respuesta como 237 es un error de valor posicional."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The exact sum of 3,627 and 1,488 is 5,115. Round each number to the nearest 100, add, and type the estimate.",
+     "fr": "La somme exacte de 3 627 et 1 488 est 5 115. Arrondis chaque nombre à la centaine, additionne et tape l’estimation.",
+     "ht": "Sòm egzak 3 627 ak 1 488 se 5 115. Awondi chak chif a santèn, adisyone epi tape estimasyon an.",
+     "es": "La suma exacta de 3627 y 1488 es 5115. Redondea cada número a la centena, súmalos y escribe la estimación."
+    },
+    "a": "5100",
+    "calc": "3600+1500",
+    "why": {
+     "en": "3,627 → 3,600 (tens digit 2) and 1,488 → 1,500 (tens digit 8); 3,600 + 1,500 = 5,100, close to 5,115.",
+     "fr": "3 627 → 3 600 (chiffre des dizaines 2) et 1 488 → 1 500 (chiffre des dizaines 8) ; 3 600 + 1 500 = 5 100, proche de 5 115.",
+     "ht": "3 627 → 3 600 (chif dizèn 2) ak 1 488 → 1 500 (chif dizèn 8); 3 600 + 1 500 = 5 100, toupre 5 115.",
+     "es": "3627 → 3600 (cifra de las decenas 2) y 1488 → 1500 (cifra de las decenas 8); 3600 + 1500 = 5100, cerca de 5115."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "In Canada, cash totals are rounded to the nearest 5 cents. A bill is 7.43 dollars. How many dollars do you pay in cash? Type only the number.",
+     "fr": "Au Canada, les totaux payés en espèces sont arrondis aux 5 cents les plus proches. Une note fait 7,43 dollars. Combien de dollars paies-tu en espèces ? Tape seulement le nombre.",
+     "ht": "Nan Kanada, total ou peye kach awondi a 5 santim ki pi pre. Yon kont se 7,43 dola. Konbyen dola ou peye kach? Tape sèlman nonb lan.",
+     "es": "En Canadá, los totales en efectivo se redondean a los 5 centavos más cercanos. Una cuenta es de 7,43 dólares. ¿Cuántos dólares pagas en efectivo? Escribe solo el número."
+    },
+    "a": "7.45",
+    "calc": "7.40+0.05",
+    "why": {
+     "en": "7.43 lies between 7.40 and 7.45; it is 2 cents from 7.45 and 3 cents from 7.40 → 7.45.",
+     "fr": "7,43 est entre 7,40 et 7,45 ; il est à 2 cents de 7,45 et à 3 cents de 7,40 → 7,45.",
+     "ht": "7,43 ant 7,40 ak 7,45; li a 2 santim de 7,45 epi a 3 santim de 7,40 → 7,45.",
+     "es": "7,43 está entre 7,40 y 7,45; está a 2 centavos de 7,45 y a 3 de 7,40 → 7,45."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Thunder is heard 12 seconds after the lightning. Sound travels about 1 km every 3 seconds. About how many kilometres away is the storm?",
+     "fr": "On entend le tonnerre 12 secondes après l’éclair. Le son parcourt environ 1 km toutes les 3 secondes. À environ combien de kilomètres est l’orage ?",
+     "ht": "Ou tande tonnè a 12 segonn apre zèklè a. Son fè anviwon 1 km chak 3 segonn. Anviwon a konbyen kilomèt loraj la ye?",
+     "es": "El trueno se oye 12 segundos después del relámpago. El sonido recorre más o menos 1 km cada 3 segundos. ¿A unos cuántos kilómetros está la tormenta?"
+    },
+    "a": "4",
+    "calc": "12/3",
+    "why": {
+     "en": "12 ÷ 3 = 4, so about 4 km. (With 343 m/s it is about 4.1 km: the rounded rule is good enough.)",
+     "fr": "12 ÷ 3 = 4, donc environ 4 km. (Avec 343 m/s, cela fait environ 4,1 km : la règle arrondie suffit.)",
+     "ht": "12 ÷ 3 = 4, kidonk anviwon 4 km. (Avèk 343 m/s sa fè anviwon 4,1 km: règ awondi a ase bon.)",
+     "es": "12 ÷ 3 = 4, así que unos 4 km. (Con 343 m/s son unos 4,1 km: la regla redondeada basta.)"
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A number rounds to 600 (nearest 100) and to 550 (nearest 10). Which could it be?",
+     "fr": "Un nombre s’arrondit à 600 (à la centaine) et à 550 (à la dizaine). Lequel peut-il être ?",
+     "ht": "Yon nonb awondi a 600 (a santèn) epi a 550 (a dizèn). Kiyès li ka ye?",
+     "es": "Un número se redondea a 600 (a la centena) y a 550 (a la decena). ¿Cuál puede ser?"
+    },
+    "o": {
+     "en": [
+      "546",
+      "553",
+      "556",
+      "601"
+     ],
+     "fr": [
+      "546",
+      "553",
+      "556",
+      "601"
+     ],
+     "ht": [
+      "546",
+      "553",
+      "556",
+      "601"
+     ],
+     "es": [
+      "546",
+      "553",
+      "556",
+      "601"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "553 → 550 (ones digit 3) and → 600 (tens digit 5). 546 → 500 to the nearest 100; 556 → 560; 601 rounds to 600 to the nearest 10, not 550.",
+     "fr": "553 → 550 (chiffre des unités 3) et → 600 (chiffre des dizaines 5). 546 → 500 à la centaine ; 556 → 560 ; 601 s’arrondit à 600 à la dizaine, pas à 550.",
+     "ht": "553 → 550 (chif inite 3) epi → 600 (chif dizèn 5). 546 → 500 a santèn; 556 → 560; 601 awondi a 600 a dizèn, pa a 550.",
+     "es": "553 → 550 (cifra de las unidades 3) y → 600 (cifra de las decenas 5). 546 → 500 a la centena; 556 → 560; 601 se redondea a 600 a la decena, no a 550."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the largest whole number that rounds to 7,000 when you round to the nearest 1,000?",
+     "fr": "Quel est le plus grand nombre entier qui s’arrondit à 7 000 quand on arrondit au millier ?",
+     "ht": "Ki pi gwo nonb antye ki awondi a 7 000 lè w awondi a mil?",
+     "es": "¿Cuál es el mayor número entero que se redondea a 7000 al redondear al millar?"
+    },
+    "a": "7499",
+    "calc": "7500-1",
+    "why": {
+     "en": "7,500 is halfway and rounds up to 8,000, so the largest is 7,499.",
+     "fr": "7 500 est au milieu et s’arrondit au-dessus, à 8 000, donc le plus grand est 7 499.",
+     "ht": "7 500 nan mitan epi li awondi anwo a 8 000, kidonk pi gwo a se 7 499.",
+     "es": "7500 está en la mitad y se redondea hacia arriba a 8000, así que el mayor es 7499."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): how much does rounding change a total? (1) In the built-in sheet type these example market prices in gourdes in A1 to A6: 145, 238, 362, 455, 575, 694. In A7 type =SUM(A1:A6). (2) In B1 to B6 type each price rounded to the nearest 10 and in C1 to C6 each price rounded to the nearest 100 (work them out yourself). In B7 type =SUM(B1:B6) and in C7 type =SUM(C1:C6). (3) In B8 type =B7-A7 and in C8 type =C7-A7. Type what these differences tell you. (4) Change one price in column A so that the nearest-100 total moves further from the exact total, and explain why. (5) A shop rounds every price up to the next 100 gourdes before adding. Type how much more a customer would pay for these six items, with your working in two steps. No outside websites: only this lesson and the built-in sheet.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, à taper dans ton journal) : de combien l’arrondi change-t-il un total ? (1) Dans le tableur intégré, tape ces prix de marché d’exemple en gourdes en A1 à A6 : 145, 238, 362, 455, 575, 694. En A7, tape =SUM(A1:A6). (2) En B1 à B6, tape chaque prix arrondi à la dizaine et en C1 à C6 chaque prix arrondi à la centaine (calcule-les toi-même). En B7, tape =SUM(B1:B6) et en C7 =SUM(C1:C6). (3) En B8, tape =B7-A7 et en C8 =C7-A7. Tape ce que ces écarts t’apprennent. (4) Change un prix de la colonne A pour que le total à la centaine s’éloigne davantage du total exact, et explique pourquoi. (5) Une boutique arrondit chaque prix à la centaine supérieure avant d’additionner. Tape combien un client paierait de plus pour ces six articles, avec ton calcul en deux étapes. Pas de sites extérieurs : seulement cette leçon et le tableur intégré.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou): konbyen awondi chanje yon total? (1) Nan fèy kalkil entegre a, tape pri mache egzanp sa yo an goud nan A1 rive A6: 145, 238, 362, 455, 575, 694. Nan A7, tape =SUM(A1:A6). (2) Nan B1 rive B6, tape chak pri awondi a dizèn epi nan C1 rive C6 chak pri awondi a santèn (kalkile yo ou menm). Nan B7, tape =SUM(B1:B6) epi nan C7 tape =SUM(C1:C6). (3) Nan B8, tape =B7-A7 epi nan C8 tape =C7-A7. Tape sa diferans sa yo di w. (4) Chanje yon pri nan kolòn A pou total a santèn nan vin pi lwen total egzak la, epi esplike poukisa. (5) Yon boutik awondi chak pri anwo, nan santèn ki vin apre a, anvan li adisyone. Tape konbyen plis yon kliyan ta peye pou sis atik sa yo, ak kalkil ou an de etap. Pa gen sit deyò: sèlman leson sa a ak fèy kalkil entegre a.",
+   "es": "Proyecto para ir más allá (20 a 30 minutos, escrito en tu diario): ¿cuánto cambia un total al redondear? (1) En la hoja de cálculo integrada escribe estos precios de mercado de ejemplo en gourdes en A1 a A6: 145, 238, 362, 455, 575, 694. En A7 escribe =SUM(A1:A6). (2) En B1 a B6 escribe cada precio redondeado a la decena y en C1 a C6 cada precio redondeado a la centena (calcúlalos tú). En B7 escribe =SUM(B1:B6) y en C7 =SUM(C1:C6). (3) En B8 escribe =B7-A7 y en C8 =C7-A7. Escribe qué te dicen estas diferencias. (4) Cambia un precio de la columna A para que el total a la centena se aleje más del total exacto, y explica por qué. (5) Una tienda redondea cada precio hacia arriba a la centena siguiente antes de sumar. Escribe cuánto más pagaría un cliente por estos seis artículos, con tu cálculo en dos pasos. Nada de sitios externos: solo esta lección y la hoja de cálculo integrada."
+  }
+ }
+}
