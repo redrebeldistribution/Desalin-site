@@ -49,7 +49,7 @@ S('M3.NF1', 3, 'F', ['M1.G1', 'M3.OA1'], 'Fractions as numbers and on a number l
 S('M3.NF2', 3, 'F', ['M3.NF1'], 'Simple equivalent fractions and comparing fractions', 'Fractions égales simples et comparaison de fractions', 'Fraksyon ekivalan senp ak konpare fraksyon'),
 S('M3.MD1', 3, 'G', ['M3.OA2'], 'Area by counting squares and by multiplying', 'Aire en comptant les carreaux et en multipliant', 'Sifas lè w konte kare ak lè w miltipliye'),
 S('M3.MD2', 3, 'G', ['M2.MD1'], 'Perimeter of shapes', 'Périmètre des figures', 'Perimèt fòm yo'),
-S('M3.MD3', 3, 'G', ['M2.MD2', 'M2.MD1'], 'Time intervals; weight (lb, oz, g, kg) and liquid volume', 'Durées ; masses (lb, oz, g, kg) et contenances', 'Entèval tan; pwa (lb, oz, g, kg) ak volim likid'),
+S('M3.MD3', 3, 'G', ['M2.MD2', 'M2.MD1'], 'Time intervals; mass (g, kg) and liquid volume (mL, L)', 'Durées ; masses (g, kg) et contenances (mL, L)', 'Entèval tan; mas (g, kg) ak volim likid (mL, L)'),
 S('M3.DA1', 3, 'D', ['M2.DA1', 'M3.OA2'], 'Scaled bar graphs and picture graphs', 'Diagrammes en barres avec échelle', 'Grafik ba ak echèl'),
 # ---------- Grade 4 ----------
 S('M4.NBT1', 4, 'N', ['M3.NBT1'], 'Place value to 1,000,000 and rounding', 'Valeur de position jusqu’à 1 000 000 et arrondis', 'Valè pozisyon jiska 1 000 000 ak awondi'),
