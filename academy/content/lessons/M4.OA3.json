@@ -593,5 +593,359 @@
     "es": "8 + 7 = 15, y 15 es divisible entre 3 (87 = 3 × 29)."
    }
   }
- ]
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "PRIME FACTORISATION (a step towards grades 5 and 6). Every whole number greater than 1 is either prime or a product of primes, and it can be split into primes in only one way (the order does not matter). Mathematicians call this the fundamental theorem of arithmetic. Use a factor ladder: keep dividing by the smallest prime that works. 360 ÷ 2 = 180, ÷ 2 = 90, ÷ 2 = 45, ÷ 3 = 15, ÷ 3 = 5, and 5 is prime. So 360 = 2 × 2 × 2 × 3 × 3 × 5, written with powers as 2³ × 3² × 5 (2³ means 2 × 2 × 2). Check by multiplying back: 8 × 9 × 5 = 360. To test whether a number is prime, you only need to try the primes whose square is not bigger than the number: for 97, try 2, 3, 5 and 7 (11 × 11 = 121 is already more than 97). None divides 97, so 97 is prime.",
+    "GREATEST COMMON FACTOR AND LEAST COMMON MULTIPLE FROM PRIMES. Write both numbers as primes: 36 = 2² × 3² and 48 = 2⁴ × 3. The greatest common factor (GCF) takes each prime the FEWEST times it appears in both: 2² × 3 = 12. The least common multiple (LCM) takes each prime the MOST times it appears in either: 2⁴ × 3² = 16 × 9 = 144. A useful check: GCF × LCM = the product of the two numbers (12 × 144 = 1,728 and 36 × 48 = 1,728). Use the GCF to split things into the largest equal groups with nothing left over (48 mangoes and 36 oranges make 12 identical baskets). Use the LCM to find when two repeating events happen together again (a bus every 12 minutes and a tap-tap every 18 minutes leave together again after 36 minutes).",
+    "COUNTING FACTORS, AND PRIMES IN HISTORY. The prime powers tell you how many factors a number has: add 1 to each power and multiply. 72 = 2³ × 3², so it has (3 + 1) × (2 + 1) = 12 factors: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. A square number such as 36 = 2² × 3² has an odd number of factors, (2 + 1) × (2 + 1) = 9, because its middle factor pairs with itself (6 × 6). People have studied primes for more than 2,000 years. Eratosthenes, a scholar in Alexandria (Egypt) about 2,200 years ago, is remembered for a 'sieve': write the numbers in order and cross out the multiples of 2, 3, 5, 7… — the numbers left are the primes. Euclid's Elements, from about 300 BCE, proves that the primes never run out. Some questions are still open: in 1742, letters between Christian Goldbach and Leonhard Euler led to the idea that every even number greater than 2 is the sum of two primes (30 = 13 + 17); nobody has proved it yet. The largest prime known in late 2024, found by a computer search in October 2024, has more than 41 million digits."
+   ],
+   "fr": [
+    "LA DÉCOMPOSITION EN FACTEURS PREMIERS (un pas vers le CM2 et la 6e). Tout nombre entier plus grand que 1 est soit premier, soit un produit de nombres premiers, et il ne se décompose en facteurs premiers que d'une seule façon (l'ordre ne compte pas). Les mathématiciens appellent cela le théorème fondamental de l'arithmétique. Utilise une échelle de divisions : divise chaque fois par le plus petit nombre premier qui marche. 360 ÷ 2 = 180, ÷ 2 = 90, ÷ 2 = 45, ÷ 3 = 15, ÷ 3 = 5, et 5 est premier. Donc 360 = 2 × 2 × 2 × 3 × 3 × 5, qui s'écrit avec des puissances 2³ × 3² × 5 (2³ veut dire 2 × 2 × 2). Vérifie en remultipliant : 8 × 9 × 5 = 360. Pour savoir si un nombre est premier, il suffit d'essayer les nombres premiers dont le carré n'est pas plus grand que ce nombre : pour 97, essaie 2, 3, 5 et 7 (11 × 11 = 121 dépasse déjà 97). Aucun ne divise 97, donc 97 est premier.",
+    "LE PLUS GRAND COMMUN DIVISEUR ET LE PLUS PETIT COMMUN MULTIPLE À PARTIR DES FACTEURS PREMIERS. Écris les deux nombres en facteurs premiers : 36 = 2² × 3² et 48 = 2⁴ × 3. Le plus grand commun diviseur (PGCD) prend chaque nombre premier le MOINS de fois où il apparaît dans les deux : 2² × 3 = 12. Le plus petit commun multiple (PPCM) prend chaque nombre premier le PLUS de fois où il apparaît dans l'un ou l'autre : 2⁴ × 3² = 16 × 9 = 144. Une vérification utile : PGCD × PPCM = le produit des deux nombres (12 × 144 = 1 728 et 36 × 48 = 1 728). Le PGCD sert à partager en groupes égaux les plus grands possible, sans reste (48 mangues et 36 oranges font 12 paniers identiques). Le PPCM sert à trouver quand deux événements qui se répètent arrivent de nouveau en même temps (un bus toutes les 12 minutes et un tap-tap toutes les 18 minutes repartent ensemble au bout de 36 minutes).",
+    "COMPTER LES DIVISEURS, ET LES NOMBRES PREMIERS DANS L'HISTOIRE. Les puissances des facteurs premiers donnent le nombre de diviseurs : ajoute 1 à chaque puissance et multiplie. 72 = 2³ × 3², donc il a (3 + 1) × (2 + 1) = 12 diviseurs : 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Un nombre carré comme 36 = 2² × 3² a un nombre impair de diviseurs, (2 + 1) × (2 + 1) = 9, parce que son diviseur du milieu va avec lui-même (6 × 6). On étudie les nombres premiers depuis plus de 2 000 ans. Ératosthène, un savant d'Alexandrie (en Égypte) il y a environ 2 200 ans, est connu pour son « crible » : on écrit les nombres dans l'ordre et on barre les multiples de 2, 3, 5, 7… — les nombres qui restent sont les nombres premiers. Les Éléments d'Euclide, vers 300 avant notre ère, démontrent que les nombres premiers ne s'arrêtent jamais. Certaines questions restent ouvertes : en 1742, des lettres entre Christian Goldbach et Leonhard Euler ont conduit à l'idée que tout nombre pair plus grand que 2 est la somme de deux nombres premiers (30 = 13 + 17) ; personne ne l'a encore démontré. Le plus grand nombre premier connu fin 2024, trouvé par une recherche sur ordinateur en octobre 2024, a plus de 41 millions de chiffres."
+   ],
+   "ht": [
+    "DEKONPOZE AN FAKTÈ PREMYE (yon pa pou ale nan 5yèm ak 6yèm ane). Chak nonm antye ki pi gwo pase 1 swa li premye, swa li se yon pwodui nonm premye, epi gen yon sèl fason pou dekonpoze l an faktè premye (lòd la pa konte). Matematisyen rele sa teyorèm fondamantal aritmetik la. Sèvi ak yon nechèl divizyon: chak fwa, divize pa pi piti nonm premye ki mache. 360 ÷ 2 = 180, ÷ 2 = 90, ÷ 2 = 45, ÷ 3 = 15, ÷ 3 = 5, epi 5 se yon nonm premye. Kidonk 360 = 2 × 2 × 2 × 3 × 3 × 5, ki ekri ak pisans 2³ × 3² × 5 (2³ vle di 2 × 2 × 2). Verifye lè w miltipliye ankò: 8 × 9 × 5 = 360. Pou konnen si yon nonm premye, ou bezwen eseye sèlman nonm premye ki gen kare yo pa pi gwo pase nonm nan: pou 97, eseye 2, 3, 5 ak 7 (11 × 11 = 121 deja depase 97). Okenn pa divize 97, kidonk 97 se yon nonm premye.",
+    "PI GWO DIVIZÈ KOMEN AK PI PITI MILTIP KOMEN AK FAKTÈ PREMYE. Ekri de nonm yo an faktè premye: 36 = 2² × 3² epi 48 = 2⁴ × 3. Pi gwo divizè komen pran chak nonm premye pi PITI kantite fwa li parèt nan toude: 2² × 3 = 12. Pi piti miltip komen pran chak nonm premye pi PLIS kantite fwa li parèt nan youn ou lòt: 2⁴ × 3² = 16 × 9 = 144. Yon bon verifikasyon: Pi gwo divizè komen × pi piti miltip komen = pwodui de nonm yo (12 × 144 = 1 728 epi 36 × 48 = 1 728). Pi gwo divizè komen an sèvi pou separe bagay an gwoup egal ki pi gwo posib, san anyen pa rete (48 mango ak 36 zoranj fè 12 panye ki menm jan). Pi piti miltip komen an sèvi pou jwenn ki lè de bagay ki repete ap rive ansanm ankò (yon bis chak 12 minit ak yon taptap chak 18 minit ap pati ansanm ankò apre 36 minit).",
+    "KONTE DIVIZÈ YO, AK NONM PREMYE NAN ISTWA. Pisans faktè premye yo di w konbyen divizè yon nonm genyen: ajoute 1 nan chak pisans epi miltipliye. 72 = 2³ × 3², kidonk li gen (3 + 1) × (2 + 1) = 12 divizè: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Yon nonm kare tankou 36 = 2² × 3² gen yon kantite divizè enpè, (2 + 1) × (2 + 1) = 9, paske divizè ki nan mitan an fè pè ak tèt li (6 × 6). Moun ap etidye nonm premye depi plis pase 2 000 an. Eratostèn, yon savan nan Aleksandri (an Ejip) gen anviwon 2 200 an, rete nan memwa pou « kribl » li a: ou ekri nonm yo nan lòd epi ou bare miltip 2, 3, 5, 7… — nonm ki rete yo se nonm premye yo. Liv Eleman Euclid la, anviwon 300 an anvan epòk nou an, montre nonm premye yo pa janm fini. Gen kesyon ki toujou san repons: an 1742, lèt Christian Goldbach ak Leonhard Euler te ekri youn bay lòt te mennen nan lide ke chak nonm pè ki pi gwo pase 2 se sòm de nonm premye (30 = 13 + 17); pèsonn poko demontre sa. Pi gwo nonm premye moun te konnen nan fen 2024, yon rechèch sou òdinatè te jwenn li nan mwa oktòb 2024, li gen plis pase 41 milyon chif."
+   ],
+   "es": [
+    "LA DESCOMPOSICIÓN EN FACTORES PRIMOS (un paso hacia 5.º y 6.º grado). Todo número entero mayor que 1 es primo o es un producto de primos, y solo se puede descomponer en primos de una manera (el orden no importa). Los matemáticos lo llaman el teorema fundamental de la aritmética. Usa una escalera de divisiones: divide cada vez por el primo más pequeño que funcione. 360 ÷ 2 = 180, ÷ 2 = 90, ÷ 2 = 45, ÷ 3 = 15, ÷ 3 = 5, y 5 es primo. Así que 360 = 2 × 2 × 2 × 3 × 3 × 5, que con potencias se escribe 2³ × 3² × 5 (2³ significa 2 × 2 × 2). Comprueba multiplicando de nuevo: 8 × 9 × 5 = 360. Para saber si un número es primo, basta con probar los primos cuyo cuadrado no es mayor que el número: para 97, prueba 2, 3, 5 y 7 (11 × 11 = 121 ya es mayor que 97). Ninguno divide a 97, así que 97 es primo.",
+    "EL MÁXIMO COMÚN DIVISOR Y EL MÍNIMO COMÚN MÚLTIPLO CON FACTORES PRIMOS. Escribe los dos números en factores primos: 36 = 2² × 3² y 48 = 2⁴ × 3. El máximo común divisor (MCD) toma cada primo el MENOR número de veces que aparece en los dos: 2² × 3 = 12. El mínimo común múltiplo (MCM) toma cada primo el MAYOR número de veces que aparece en cualquiera de ellos: 2⁴ × 3² = 16 × 9 = 144. Una comprobación útil: MCD × MCM = el producto de los dos números (12 × 144 = 1728 y 36 × 48 = 1728). El MCD sirve para repartir en los grupos iguales más grandes posibles, sin que sobre nada (48 mangos y 36 naranjas forman 12 canastas iguales). El MCM sirve para saber cuándo dos sucesos que se repiten vuelven a coincidir (un autobús cada 12 minutos y un tap-tap cada 18 minutos vuelven a salir juntos a los 36 minutos).",
+    "CONTAR DIVISORES, Y LOS NÚMEROS PRIMOS EN LA HISTORIA. Las potencias de los factores primos dicen cuántos divisores tiene un número: suma 1 a cada potencia y multiplica. 72 = 2³ × 3², así que tiene (3 + 1) × (2 + 1) = 12 divisores: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Un número cuadrado como 36 = 2² × 3² tiene una cantidad impar de divisores, (2 + 1) × (2 + 1) = 9, porque su divisor del medio forma pareja consigo mismo (6 × 6). Los números primos se estudian desde hace más de 2000 años. Eratóstenes, un sabio de Alejandría (Egipto) de hace unos 2200 años, es recordado por su «criba»: se escriben los números en orden y se tachan los múltiplos de 2, 3, 5, 7…; los números que quedan son los primos. Los Elementos de Euclides, de hacia el año 300 antes de nuestra era, demuestran que los primos nunca se acaban. Algunas preguntas siguen abiertas: en 1742, unas cartas entre Christian Goldbach y Leonhard Euler llevaron a la idea de que todo número par mayor que 2 es la suma de dos primos (30 = 13 + 17); nadie lo ha demostrado todavía. El primo más grande conocido a finales de 2024, encontrado por una búsqueda con computadoras en octubre de 2024, tiene más de 41 millones de cifras."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Finish the factor ladder: 90 = 2 × 3 × 3 × ?. Type the missing prime.",
+     "fr": "Termine l'échelle de divisions : 90 = 2 × 3 × 3 × ?. Tape le nombre premier qui manque.",
+     "ht": "Fini nechèl divizyon an: 90 = 2 × 3 × 3 × ?. Tape nonm premye ki manke a.",
+     "es": "Termina la escalera de divisiones: 90 = 2 × 3 × 3 × ?. Escribe el primo que falta."
+    },
+    "a": "5",
+    "calc": "90/(2*3*3)",
+    "why": {
+     "en": "2 × 3 × 3 = 18, and 90 ÷ 18 = 5. 5 is prime, so the ladder stops: 90 = 2 × 3² × 5.",
+     "fr": "2 × 3 × 3 = 18, et 90 ÷ 18 = 5. 5 est premier, donc l'échelle s'arrête : 90 = 2 × 3² × 5.",
+     "ht": "2 × 3 × 3 = 18, epi 90 ÷ 18 = 5. 5 se yon nonm premye, kidonk nechèl la kanpe la: 90 = 2 × 3² × 5.",
+     "es": "2 × 3 × 3 = 18, y 90 ÷ 18 = 5. 5 es primo, así que la escalera termina: 90 = 2 × 3² × 5."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the largest prime factor of 132?",
+     "fr": "Quel est le plus grand facteur premier de 132 ?",
+     "ht": "Ki pi gwo faktè premye 132?",
+     "es": "¿Cuál es el mayor factor primo de 132?"
+    },
+    "a": "11",
+    "calc": "132/(2*2*3)",
+    "why": {
+     "en": "132 ÷ 2 = 66, ÷ 2 = 33, ÷ 3 = 11, and 11 is prime. 132 = 2² × 3 × 11, so the largest prime factor is 11.",
+     "fr": "132 ÷ 2 = 66, ÷ 2 = 33, ÷ 3 = 11, et 11 est premier. 132 = 2² × 3 × 11, donc le plus grand facteur premier est 11.",
+     "ht": "132 ÷ 2 = 66, ÷ 2 = 33, ÷ 3 = 11, epi 11 se yon nonm premye. 132 = 2² × 3 × 11, kidonk pi gwo faktè premye a se 11.",
+     "es": "132 ÷ 2 = 66, ÷ 2 = 33, ÷ 3 = 11, y 11 es primo. 132 = 2² × 3 × 11, así que el mayor factor primo es 11."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "2³ × 3² × 7 = ?",
+     "fr": "2³ × 3² × 7 = ?",
+     "ht": "2³ × 3² × 7 = ?",
+     "es": "2³ × 3² × 7 = ?"
+    },
+    "a": "504",
+    "calc": "8*9*7",
+    "why": {
+     "en": "2³ = 2 × 2 × 2 = 8 and 3² = 3 × 3 = 9. 8 × 9 = 72 and 72 × 7 = 504.",
+     "fr": "2³ = 2 × 2 × 2 = 8 et 3² = 3 × 3 = 9. 8 × 9 = 72 et 72 × 7 = 504.",
+     "ht": "2³ = 2 × 2 × 2 = 8 epi 3² = 3 × 3 = 9. 8 × 9 = 72 epi 72 × 7 = 504.",
+     "es": "2³ = 2 × 2 × 2 = 8 y 3² = 3 × 3 = 9. 8 × 9 = 72 y 72 × 7 = 504."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "36 = 2² × 3² and 48 = 2⁴ × 3. What is their greatest common factor (GCF)?",
+     "fr": "36 = 2² × 3² et 48 = 2⁴ × 3. Quel est leur plus grand diviseur commun (PGCD) ?",
+     "ht": "36 = 2² × 3² epi 48 = 2⁴ × 3. Ki pi gwo divizè komen yo?",
+     "es": "36 = 2² × 3² y 48 = 2⁴ × 3. ¿Cuál es su máximo común divisor (MCD)?"
+    },
+    "a": "12",
+    "calc": "2^2*3",
+    "why": {
+     "en": "Take each prime the fewest times it appears in both: 2 appears twice in 36 (2²) and 3 appears once in 48. 2² × 3 = 12.",
+     "fr": "Prends chaque nombre premier le moins de fois où il apparaît dans les deux : 2 apparaît deux fois dans 36 (2²) et 3 une fois dans 48. 2² × 3 = 12.",
+     "ht": "Pran chak nonm premye pi piti kantite fwa li parèt nan toude: 2 parèt de fwa nan 36 (2²) epi 3 parèt yon fwa nan 48. 2² × 3 = 12.",
+     "es": "Toma cada primo el menor número de veces que aparece en los dos: el 2 aparece dos veces en 36 (2²) y el 3 una vez en 48. 2² × 3 = 12."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "36 = 2² × 3² and 48 = 2⁴ × 3. What is their least common multiple (LCM)?",
+     "fr": "36 = 2² × 3² et 48 = 2⁴ × 3. Quel est leur plus petit multiple commun (PPCM) ?",
+     "ht": "36 = 2² × 3² epi 48 = 2⁴ × 3. Ki pi piti miltip komen yo?",
+     "es": "36 = 2² × 3² y 48 = 2⁴ × 3. ¿Cuál es su mínimo común múltiplo (MCM)?"
+    },
+    "a": "144",
+    "calc": "2^4*3^2",
+    "why": {
+     "en": "Take each prime the most times it appears in either number: 2⁴ (from 48) and 3² (from 36). 16 × 9 = 144. Check: 144 ÷ 36 = 4 and 144 ÷ 48 = 3.",
+     "fr": "Prends chaque nombre premier le plus de fois où il apparaît : 2⁴ (dans 48) et 3² (dans 36). 16 × 9 = 144. Vérifie : 144 ÷ 36 = 4 et 144 ÷ 48 = 3.",
+     "ht": "Pran chak nonm premye pi plis kantite fwa li parèt: 2⁴ (nan 48) ak 3² (nan 36). 16 × 9 = 144. Verifye: 144 ÷ 36 = 4 epi 144 ÷ 48 = 3.",
+     "es": "Toma cada primo el mayor número de veces que aparece: 2⁴ (de 48) y 3² (de 36). 16 × 9 = 144. Comprueba: 144 ÷ 36 = 4 y 144 ÷ 48 = 3."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The GCF of 18 and 30 is 6. Use GCF × LCM = the product of the two numbers to find the LCM of 18 and 30.",
+     "fr": "Le PGCD de 18 et 30 est 6. Utilise PGCD × PPCM = le produit des deux nombres pour trouver le PPCM de 18 et 30.",
+     "ht": "Pi gwo divizè komen 18 ak 30 se 6. Sèvi ak pi gwo divizè komen × pi piti miltip komen = pwodui de nonm yo pou jwenn pi piti miltip komen 18 ak 30.",
+     "es": "El MCD de 18 y 30 es 6. Usa MCD × MCM = el producto de los dos números para hallar el MCM de 18 y 30."
+    },
+    "a": "90",
+    "calc": "18*30/6",
+    "why": {
+     "en": "18 × 30 = 540, and 540 ÷ 6 = 90. Check: 90 ÷ 18 = 5 and 90 ÷ 30 = 3, and no smaller number works for both.",
+     "fr": "18 × 30 = 540, et 540 ÷ 6 = 90. Vérifie : 90 ÷ 18 = 5 et 90 ÷ 30 = 3, et aucun nombre plus petit ne marche pour les deux.",
+     "ht": "18 × 30 = 540, epi 540 ÷ 6 = 90. Verifye: 90 ÷ 18 = 5 epi 90 ÷ 30 = 3, epi pa gen okenn nonm ki pi piti ki mache pou toude.",
+     "es": "18 × 30 = 540, y 540 ÷ 6 = 90. Comprueba: 90 ÷ 18 = 5 y 90 ÷ 30 = 3, y ningún número más pequeño sirve para los dos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A bus leaves the station every 12 minutes and a tap-tap every 18 minutes. Both leave together at 7:00. After how many minutes do they next leave together?",
+     "fr": "Un bus part de la gare toutes les 12 minutes et un tap-tap toutes les 18 minutes. Ils partent ensemble à 7 h. Au bout de combien de minutes repartent-ils de nouveau ensemble ?",
+     "ht": "Yon bis pati nan estasyon an chak 12 minit epi yon taptap chak 18 minit. Yo pati ansanm a 7è. Apre konbyen minit y ap pati ansanm ankò?",
+     "es": "Un autobús sale de la estación cada 12 minutos y un tap-tap cada 18 minutos. Salen juntos a las 7:00. ¿Después de cuántos minutos vuelven a salir juntos?"
+    },
+    "a": "36",
+    "calc": "2^2*3^2",
+    "why": {
+     "en": "You need the least common multiple: 12 = 2² × 3 and 18 = 2 × 3², so the LCM is 2² × 3² = 36 minutes (at 7:36). Multiples of 12: 12, 24, 36; of 18: 18, 36.",
+     "fr": "Il faut le plus petit commun multiple : 12 = 2² × 3 et 18 = 2 × 3², donc le PPCM est 2² × 3² = 36 minutes (à 7 h 36). Multiples de 12 : 12, 24, 36 ; de 18 : 18, 36.",
+     "ht": "Ou bezwen pi piti miltip komen an: 12 = 2² × 3 epi 18 = 2 × 3², kidonk pi piti miltip komen an se 2² × 3² = 36 minit (a 7è36). Miltip 12: 12, 24, 36; miltip 18: 18, 36.",
+     "es": "Se necesita el mínimo común múltiplo: 12 = 2² × 3 y 18 = 2 × 3², así que el MCM es 2² × 3² = 36 minutos (a las 7:36). Múltiplos de 12: 12, 24, 36; de 18: 18, 36."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "48 mangoes and 36 oranges are shared into identical baskets (each basket has the same fruit as every other), with nothing left over. What is the greatest number of baskets?",
+     "fr": "48 mangues et 36 oranges sont partagées en paniers identiques (chaque panier a les mêmes fruits que les autres), sans reste. Quel est le plus grand nombre de paniers ?",
+     "ht": "Yo separe 48 mango ak 36 zoranj nan panye ki menm jan (chak panye gen menm fwi ak lòt yo), san anyen pa rete. Ki pi gwo kantite panye yo ka fè?",
+     "es": "Se reparten 48 mangos y 36 naranjas en canastas iguales (cada canasta tiene la misma fruta que las demás), sin que sobre nada. ¿Cuál es el mayor número de canastas?"
+    },
+    "a": "12",
+    "calc": "2^2*3",
+    "why": {
+     "en": "The number of baskets must divide 48 and 36, and you want the largest: the GCF. 48 = 2⁴ × 3 and 36 = 2² × 3², so the GCF is 2² × 3 = 12 baskets.",
+     "fr": "Le nombre de paniers doit diviser 48 et 36, et on veut le plus grand : c'est le PGCD. 48 = 2⁴ × 3 et 36 = 2² × 3², donc le PGCD est 2² × 3 = 12 paniers.",
+     "ht": "Kantite panye a dwe divize 48 ak 36, epi ou vle pi gwo a: se pi gwo divizè komen an. 48 = 2⁴ × 3 epi 36 = 2² × 3², kidonk pi gwo divizè komen an se 2² × 3 = 12 panye.",
+     "es": "El número de canastas debe dividir a 48 y a 36, y se quiere el mayor: el MCD. 48 = 2⁴ × 3 y 36 = 2² × 3², así que el MCD es 2² × 3 = 12 canastas."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "With those 12 baskets, how many fruits (mangoes and oranges together) are in each basket?",
+     "fr": "Avec ces 12 paniers, combien de fruits (mangues et oranges ensemble) y a-t-il dans chaque panier ?",
+     "ht": "Ak 12 panye sa yo, konbyen fwi (mango ak zoranj ansanm) ki genyen nan chak panye?",
+     "es": "Con esas 12 canastas, ¿cuántas frutas (mangos y naranjas juntos) hay en cada canasta?"
+    },
+    "a": "7",
+    "calc": "48/12+36/12",
+    "why": {
+     "en": "48 ÷ 12 = 4 mangoes and 36 ÷ 12 = 3 oranges in each basket: 4 + 3 = 7 fruits.",
+     "fr": "48 ÷ 12 = 4 mangues et 36 ÷ 12 = 3 oranges dans chaque panier : 4 + 3 = 7 fruits.",
+     "ht": "48 ÷ 12 = 4 mango epi 36 ÷ 12 = 3 zoranj nan chak panye: 4 + 3 = 7 fwi.",
+     "es": "48 ÷ 12 = 4 mangos y 36 ÷ 12 = 3 naranjas en cada canasta: 4 + 3 = 7 frutas."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "72 = 2³ × 3². How many factors does 72 have?",
+     "fr": "72 = 2³ × 3². Combien de diviseurs 72 a-t-il ?",
+     "ht": "72 = 2³ × 3². Konbyen divizè 72 genyen?",
+     "es": "72 = 2³ × 3². ¿Cuántos divisores tiene 72?"
+    },
+    "a": "12",
+    "calc": "(3+1)*(2+1)",
+    "why": {
+     "en": "Add 1 to each power and multiply: (3 + 1) × (2 + 1) = 12. They are 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36 and 72.",
+     "fr": "Ajoute 1 à chaque puissance et multiplie : (3 + 1) × (2 + 1) = 12. Ce sont 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36 et 72.",
+     "ht": "Ajoute 1 nan chak pisans epi miltipliye: (3 + 1) × (2 + 1) = 12. Se 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36 ak 72.",
+     "es": "Suma 1 a cada potencia y multiplica: (3 + 1) × (2 + 1) = 12. Son 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36 y 72."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many factors does 100 have?",
+     "fr": "Combien de diviseurs 100 a-t-il ?",
+     "ht": "Konbyen divizè 100 genyen?",
+     "es": "¿Cuántos divisores tiene 100?"
+    },
+    "a": "9",
+    "calc": "(2+1)*(2+1)",
+    "why": {
+     "en": "100 = 2² × 5², so it has (2 + 1) × (2 + 1) = 9 factors: 1, 2, 4, 5, 10, 20, 25, 50, 100. An odd number of factors, because 100 is a square (10 × 10).",
+     "fr": "100 = 2² × 5², donc il a (2 + 1) × (2 + 1) = 9 diviseurs : 1, 2, 4, 5, 10, 20, 25, 50, 100. Un nombre impair de diviseurs, parce que 100 est un carré (10 × 10).",
+     "ht": "100 = 2² × 5², kidonk li gen (2 + 1) × (2 + 1) = 9 divizè: 1, 2, 4, 5, 10, 20, 25, 50, 100. Yon kantite enpè, paske 100 se yon kare (10 × 10).",
+     "es": "100 = 2² × 5², así que tiene (2 + 1) × (2 + 1) = 9 divisores: 1, 2, 4, 5, 10, 20, 25, 50, 100. Una cantidad impar, porque 100 es un cuadrado (10 × 10)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "143 is not prime: it is the product of two primes. What is the smaller of the two?",
+     "fr": "143 n'est pas premier : c'est le produit de deux nombres premiers. Quel est le plus petit des deux ?",
+     "ht": "143 pa yon nonm premye: li se pwodui de nonm premye. Ki pi piti nan de a?",
+     "es": "143 no es primo: es el producto de dos primos. ¿Cuál es el menor de los dos?"
+    },
+    "a": "11",
+    "calc": "143/13",
+    "why": {
+     "en": "Try the primes in order: not 2 (odd), not 3 (1 + 4 + 3 = 8), not 5 (does not end in 0 or 5), not 7 (7 × 20 = 140, remainder 3). 11 × 13 = 143, so the smaller prime is 11.",
+     "fr": "Essaie les nombres premiers dans l'ordre : pas 2 (impair), pas 3 (1 + 4 + 3 = 8), pas 5 (ne finit pas par 0 ou 5), pas 7 (7 × 20 = 140, reste 3). 11 × 13 = 143, donc le plus petit est 11.",
+     "ht": "Eseye nonm premye yo nan lòd: se pa 2 (li enpè), se pa 3 (1 + 4 + 3 = 8), se pa 5 (li pa fini ak 0 oswa 5), se pa 7 (7 × 20 = 140, rès 3). 11 × 13 = 143, kidonk pi piti a se 11.",
+     "es": "Prueba los primos en orden: no es 2 (es impar), no es 3 (1 + 4 + 3 = 8), no es 5 (no termina en 0 ni en 5), no es 7 (7 × 20 = 140, sobra 3). 11 × 13 = 143, así que el menor es 11."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the smallest whole number greater than 0 that is divisible by 2, 3, 4, 5 and 6?",
+     "fr": "Quel est le plus petit nombre entier plus grand que 0 qui est divisible par 2, 3, 4, 5 et 6 ?",
+     "ht": "Ki pi piti nonm antye ki pi gwo pase 0 ki divizib pa 2, 3, 4, 5 ak 6?",
+     "es": "¿Cuál es el número entero más pequeño mayor que 0 que es divisible entre 2, 3, 4, 5 y 6?"
+    },
+    "a": "60",
+    "calc": "2^2*3*5",
+    "why": {
+     "en": "Find the LCM. The primes needed: 2² (for 4), 3 (for 3 and 6) and 5. 2² × 3 × 5 = 60. 2 × 3 × 4 × 5 × 6 = 720 also works, but it is not the smallest.",
+     "fr": "Cherche le PPCM. Il faut : 2² (pour 4), 3 (pour 3 et 6) et 5. 2² × 3 × 5 = 60. 2 × 3 × 4 × 5 × 6 = 720 marche aussi, mais ce n'est pas le plus petit.",
+     "ht": "Chèche pi piti miltip komen an. Ou bezwen: 2² (pou 4), 3 (pou 3 ak 6) ak 5. 2² × 3 × 5 = 60. 2 × 3 × 4 × 5 × 6 = 720 mache tou, men se pa pi piti a.",
+     "es": "Busca el MCM. Hacen falta: 2² (por el 4), 3 (por el 3 y el 6) y 5. 2² × 3 × 5 = 60. 2 × 3 × 4 × 5 × 6 = 720 también sirve, pero no es el más pequeño."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the smallest whole number that has exactly 6 factors?",
+     "fr": "Quel est le plus petit nombre entier qui a exactement 6 diviseurs ?",
+     "ht": "Ki pi piti nonm antye ki gen egzakteman 6 divizè?",
+     "es": "¿Cuál es el número entero más pequeño que tiene exactamente 6 divisores?"
+    },
+    "a": "12",
+    "calc": "2^2*3",
+    "why": {
+     "en": "6 = (2 + 1) × (1 + 1), so a number of the form p² × q works; the smallest is 2² × 3 = 12 (factors 1, 2, 3, 4, 6, 12). The other form, p⁵, gives 2⁵ = 32, which is bigger.",
+     "fr": "6 = (2 + 1) × (1 + 1), donc un nombre de la forme p² × q convient ; le plus petit est 2² × 3 = 12 (diviseurs 1, 2, 3, 4, 6, 12). L'autre forme, p⁵, donne 2⁵ = 32, qui est plus grand.",
+     "ht": "6 = (2 + 1) × (1 + 1), kidonk yon nonm ki gen fòm p² × q mache; pi piti a se 2² × 3 = 12 (divizè 1, 2, 3, 4, 6, 12). Lòt fòm nan, p⁵, bay 2⁵ = 32, ki pi gwo.",
+     "es": "6 = (2 + 1) × (1 + 1), así que sirve un número de la forma p² × q; el más pequeño es 2² × 3 = 12 (divisores 1, 2, 3, 4, 6, 12). La otra forma, p⁵, da 2⁵ = 32, que es mayor."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Only one of these numbers is prime. Which one?",
+     "fr": "Un seul de ces nombres est premier. Lequel ?",
+     "ht": "Se yon sèl nan nonm sa yo ki premye. Kilès?",
+     "es": "Solo uno de estos números es primo. ¿Cuál?"
+    },
+    "o": {
+     "en": [
+      "97",
+      "91",
+      "87",
+      "93"
+     ],
+     "fr": [
+      "97",
+      "91",
+      "87",
+      "93"
+     ],
+     "ht": [
+      "97",
+      "91",
+      "87",
+      "93"
+     ],
+     "es": [
+      "97",
+      "91",
+      "87",
+      "93"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "91 = 7 × 13, 87 = 3 × 29 and 93 = 3 × 31. For 97 you only need to try 2, 3, 5 and 7 (11 × 11 = 121 > 97), and none of them divides it.",
+     "fr": "91 = 7 × 13, 87 = 3 × 29 et 93 = 3 × 31. Pour 97, il suffit d'essayer 2, 3, 5 et 7 (11 × 11 = 121 > 97), et aucun ne le divise.",
+     "ht": "91 = 7 × 13, 87 = 3 × 29 epi 93 = 3 × 31. Pou 97, ou bezwen eseye 2, 3, 5 ak 7 sèlman (11 × 11 = 121 > 97), epi okenn pa divize l.",
+     "es": "91 = 7 × 13, 87 = 3 × 29 y 93 = 3 × 31. Para 97 basta con probar 2, 3, 5 y 7 (11 × 11 = 121 > 97), y ninguno lo divide."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Goldbach's idea: which pair writes 30 as the sum of two primes?",
+     "fr": "L'idée de Goldbach : quelle paire écrit 30 comme la somme de deux nombres premiers ?",
+     "ht": "Lide Goldbach la: ki pè ki ekri 30 tankou sòm de nonm premye?",
+     "es": "La idea de Goldbach: ¿qué pareja escribe 30 como la suma de dos primos?"
+    },
+    "o": {
+     "en": [
+      "13 + 17",
+      "9 + 21",
+      "15 + 15",
+      "1 + 29"
+     ],
+     "fr": [
+      "13 + 17",
+      "9 + 21",
+      "15 + 15",
+      "1 + 29"
+     ],
+     "ht": [
+      "13 + 17",
+      "9 + 21",
+      "15 + 15",
+      "1 + 29"
+     ],
+     "es": [
+      "13 + 17",
+      "9 + 21",
+      "15 + 15",
+      "1 + 29"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "13 and 17 are both prime. 9 = 3 × 3, 21 = 3 × 7 and 15 = 3 × 5 are composite, and 1 is not prime (it has only one factor). 7 + 23 and 11 + 19 would also work.",
+     "fr": "13 et 17 sont premiers tous les deux. 9 = 3 × 3, 21 = 3 × 7 et 15 = 3 × 5 sont composés, et 1 n'est pas premier (il n'a qu'un diviseur). 7 + 23 et 11 + 19 marcheraient aussi.",
+     "ht": "13 ak 17 se toude nonm premye. 9 = 3 × 3, 21 = 3 × 7 ak 15 = 3 × 5 se nonm konpoze, epi 1 pa yon nonm premye (li gen yon sèl divizè). 7 + 23 ak 11 + 19 ta mache tou.",
+     "es": "13 y 17 son primos los dos. 9 = 3 × 3, 21 = 3 × 7 y 15 = 3 × 5 son compuestos, y 1 no es primo (tiene un solo divisor). 7 + 23 y 11 + 19 también servirían."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal). (1) Eratosthenes' sieve: type the numbers 2 to 50 in rows of ten. Then go through them: keep 2 and remove all the other multiples of 2, keep 3 and remove all its other multiples, then do the same for 5 and 7. Type the list of numbers that are left: they are the primes up to 50. Count them and type the count (a check: there are 15). Type one sentence explaining why you could stop after 7. (2) Three factor ladders: choose three numbers between 100 and 300 that are not prime. For each one, type its factor ladder, write it with powers (for example 180 = 2² × 3² × 5; on a phone you can type 2^2 for 2²) and say how many factors it has using 'add 1 to each power and multiply'. Check each product in the built-in sheet (🛠): type the multiplication with = in A1, A2 and A3 (for example =2*2*3*3*5) and make sure it shows your number. (3) When do they meet? Invent two things that repeat, with a number of days for each (for example a market every 6 days and a visit from a cousin every 8 days). Use prime factors to find the LCM, type every step, and say after how many days they happen on the same day again. Check it in B1 and B2: if your LCM is right, LCM ÷ first number and LCM ÷ second number (for example =24/6 in B1 and =24/8 in B2) both give whole numbers. (4) In two or three sentences, explain to a younger child why 1 is not a prime number. No outside websites: only this lesson and the built-in sheet.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal). (1) Le crible d'Ératosthène : tape les nombres de 2 à 50 en lignes de dix. Puis parcours-les : garde 2 et enlève les autres multiples de 2, garde 3 et enlève ses autres multiples, puis fais pareil pour 5 et 7. Tape la liste des nombres qui restent : ce sont les nombres premiers jusqu'à 50. Compte-les et tape le total (une vérification : il y en a 15). Tape une phrase qui explique pourquoi tu pouvais t'arrêter après 7. (2) Trois échelles de divisions : choisis trois nombres entre 100 et 300 qui ne sont pas premiers. Pour chacun, tape son échelle de divisions, écris-le avec des puissances (par exemple 180 = 2² × 3² × 5 ; sur un téléphone, tu peux taper 2^2 pour 2²) et dis combien de diviseurs il a avec la règle « ajoute 1 à chaque puissance et multiplie ». Vérifie chaque produit dans la feuille de calcul intégrée (🛠) : tape la multiplication avec = en A1, A2 et A3 (par exemple =2*2*3*3*5) et vérifie qu'elle affiche ton nombre. (3) Quand se retrouvent-ils ? Invente deux choses qui se répètent, avec un nombre de jours pour chacune (par exemple un marché tous les 6 jours et la visite d'un cousin tous les 8 jours). Utilise les facteurs premiers pour trouver le PPCM, tape chaque étape et dis au bout de combien de jours elles arrivent de nouveau le même jour. Vérifie en B1 et B2 : si ton PPCM est juste, PPCM ÷ premier nombre et PPCM ÷ deuxième nombre (par exemple =24/6 en B1 et =24/8 en B2) donnent tous les deux des nombres entiers. (4) En deux ou trois phrases, explique à un enfant plus jeune pourquoi 1 n'est pas un nombre premier. Pas de sites extérieurs : seulement cette leçon et la feuille de calcul intégrée.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou). (1) Kribl Eratostèn nan: tape nonm 2 rive 50 an liy dis. Apre sa, pase sou yo: kenbe 2 epi retire lòt miltip 2 yo, kenbe 3 epi retire lòt miltip li yo, epi fè menm bagay la pou 5 ak 7. Tape lis nonm ki rete yo: se nonm premye yo jiska 50. Konte yo epi tape total la (yon verifikasyon: genyen 15). Tape yon fraz ki esplike poukisa ou te ka kanpe apre 7. (2) Twa nechèl divizyon: chwazi twa nonm ant 100 ak 300 ki pa nonm premye. Pou chak, tape nechèl divizyon li, ekri l ak pisans (pa egzanp 180 = 2² × 3² × 5; sou yon telefòn ou ka tape 2^2 pou 2²) epi di konbyen divizè li genyen ak règ « ajoute 1 nan chak pisans epi miltipliye » a. Verifye chak pwodui nan fèy kalkil ki nan aplikasyon an (🛠): tape miltiplikasyon an ak = nan A1, A2 ak A3 (pa egzanp =2*2*3*3*5) epi asire w li montre nonm ou an. (3) Ki lè yo kontre? Envante de bagay ki repete, ak yon kantite jou pou chak (pa egzanp yon mache chak 6 jou ak yon kouzen ki vin vizite chak 8 jou). Sèvi ak faktè premye pou jwenn pi piti miltip komen an, tape chak etap, epi di apre konbyen jou yo rive menm jou a ankò. Verifye nan B1 ak B2: si pi piti miltip komen ou jwenn nan bon, pi piti miltip komen ÷ premye nonm nan ak pi piti miltip komen ÷ dezyèm nonm nan (pa egzanp =24/6 nan B1 ak =24/8 nan B2) toude bay nonm antye. (4) Nan de oswa twa fraz, esplike yon timoun ki pi piti poukisa 1 pa yon nonm premye. Pa gen sit deyò: sèlman leson sa a ak fèy kalkil ki nan aplikasyon an.",
+   "es": "Proyecto para ir más allá (de 20 a 30 minutos, escrito en tu diario). (1) La criba de Eratóstenes: escribe los números del 2 al 50 en filas de diez. Luego recórrelos: deja el 2 y quita los demás múltiplos de 2, deja el 3 y quita sus demás múltiplos, y haz lo mismo con el 5 y el 7. Escribe la lista de los números que quedan: son los primos hasta 50. Cuéntalos y escribe el total (una comprobación: son 15). Escribe una oración que explique por qué podías parar después del 7. (2) Tres escaleras de divisiones: elige tres números entre 100 y 300 que no sean primos. Para cada uno, escribe su escalera de divisiones, escríbelo con potencias (por ejemplo 180 = 2² × 3² × 5; en un teléfono puedes escribir 2^2 para 2²) y di cuántos divisores tiene con la regla «suma 1 a cada potencia y multiplica». Comprueba cada producto en la hoja de cálculo integrada (🛠): escribe la multiplicación con = en A1, A2 y A3 (por ejemplo =2*2*3*3*5) y asegúrate de que muestra tu número. (3) ¿Cuándo coinciden? Inventa dos cosas que se repiten, con un número de días para cada una (por ejemplo un mercado cada 6 días y la visita de un primo cada 8 días). Usa los factores primos para hallar el MCM, escribe cada paso y di después de cuántos días vuelven a caer el mismo día. Compruébalo en B1 y B2: si tu MCM es correcto, MCM ÷ primer número y MCM ÷ segundo número (por ejemplo =24/6 en B1 y =24/8 en B2) dan los dos números enteros. (4) En dos o tres oraciones, explícale a un niño más pequeño por qué 1 no es un número primo. Nada de sitios externos: solo esta lección y la hoja de cálculo integrada."
+  }
+ }
 }
