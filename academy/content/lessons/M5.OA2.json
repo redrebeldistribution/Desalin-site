@@ -1,0 +1,1003 @@
+{
+ "skill": "M5.OA2",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Number patterns and rules",
+  "fr": "Suites de nombres et règles",
+  "ht": "Modèl nonm ak règ",
+  "es": "Patrones numéricos y reglas"
+ },
+ "goals": {
+  "en": [
+   "Find and test the rule of a number pattern (add, subtract, multiply or divide), continue it and fill in missing terms",
+   "Use a position rule (such as term = 4 × position − 1) to find the 10th, 50th or 100th term without listing every term, including patterns built from shapes",
+   "Make two patterns from two rules, describe how their terms are related, and write the pairs of terms as ordered pairs"
+  ],
+  "fr": [
+   "Trouver et tester la règle d’une suite de nombres (ajouter, soustraire, multiplier ou diviser), la continuer et compléter les termes manquants",
+   "Utiliser une règle de rang (comme terme = 4 × rang − 1) pour trouver le 10e, le 50e ou le 100e terme sans écrire tous les termes, y compris pour des suites de figures",
+   "Construire deux suites à partir de deux règles, décrire le lien entre leurs termes et écrire les paires de termes sous forme de couples"
+  ],
+  "ht": [
+   "Jwenn epi teste règ yon modèl nonm (adisyone, soustrè, miltipliye oswa divize), kontinye l epi ranpli tèm ki manke yo",
+   "Sèvi ak yon règ pozisyon (tankou tèm = 4 × pozisyon − 1) pou jwenn 10yèm, 50yèm oswa 100yèm tèm nan san ekri tout tèm yo, menm pou modèl ki fèt ak fòm",
+   "Fè de modèl ak de règ, dekri relasyon ki genyen ant tèm yo, epi ekri pè tèm yo kòm pè òdone"
+  ],
+  "es": [
+   "Encontrar y comprobar la regla de un patrón numérico (sumar, restar, multiplicar o dividir), continuarlo y completar los términos que faltan",
+   "Usar una regla de posición (como término = 4 × posición − 1) para hallar el término 10, 50 o 100 sin escribir todos los términos, también en patrones hechos con figuras",
+   "Formar dos patrones a partir de dos reglas, describir la relación entre sus términos y escribir los pares de términos como pares ordenados"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A number pattern is a list of numbers made by a rule. The rule “start at 3 and add 4” makes 3, 7, 11, 15, 19, … Each number in the list is a term, and its place in the list is its position: 3 is the 1st term, 7 the 2nd, 11 the 3rd. To find the rule of a pattern, look at how you get from each term to the next one. Patterns can add (3, 7, 11, 15: add 4), subtract (50, 44, 38, 32: subtract 6), multiply (2, 6, 18, 54: multiply by 3) or divide (800, 400, 200, 100: divide by 2).",
+   "Always test a rule on EVERY step, not only the first. In 5, 8, 11, 15, the first two steps add 3 but the last adds 4, so “add 3” does not fit the whole list. With very few terms, more than one rule can fit: 2, 4, … could go on 6, 8 (add 2) or 8, 16 (multiply by 2). That is why a pattern question must give its rule or enough terms to be sure. To fill a missing term, use the rule on both sides of the gap: in 6, 11, __, 21, the rule is add 5, so the gap is 16, and 16 + 5 = 21 checks it.",
+   "To find a term far away, use a position rule instead of listing. For 3, 7, 11, 15 (add 4), every step adds 4, so the term is 4 × position, minus 1: position 1 gives 4 − 1 = 3, position 2 gives 8 − 1 = 7. The 10th term is 4 × 10 − 1 = 39 and the 100th term is 4 × 100 − 1 = 399. Notice: in an adding pattern, the number you add each time is the number that multiplies the position. Another way: the 10th term is the 1st term plus 9 steps, 3 + 9 × 4 = 39.",
+   "Two rules make two patterns that we can compare position by position. Pattern A: start at 0 and add 3 gives 0, 3, 6, 9, 12. Pattern B: start at 0 and add 6 gives 0, 6, 12, 18, 24. Each term of B is twice the term of A in the same position, because B adds twice as much each time. Writing the matching terms together gives ordered pairs: (0, 0), (3, 6), (6, 12), (9, 18), (12, 24). The first number comes from pattern A and the second from pattern B; the order matters. Later you will place such pairs as points on a grid.",
+   "Shapes can make patterns too. Squares made of matchsticks in a row: 1 square needs 4 sticks, 2 squares need 7 and 3 squares need 10, because each new square shares a side and adds only 3 sticks. So sticks = 3 × squares + 1, and a row of 20 squares needs 3 × 20 + 1 = 61 sticks. To find such a rule, make a table — number of shapes and number of sticks — and look at how the sticks grow.",
+   "Some famous patterns have rules of their own. Square numbers 1, 4, 9, 16, 25 are 1 × 1, 2 × 2, 3 × 3, … and the steps between them are the odd numbers 3, 5, 7, 9. Triangular numbers 1, 3, 6, 10, 15 add 2, then 3, then 4, then 5. In the Fibonacci sequence 1, 1, 2, 3, 5, 8, 13, each term is the sum of the two terms before it. These patterns do not add the same amount each time, so look for how the steps themselves change."
+  ],
+  "fr": [
+   "Une suite de nombres est une liste de nombres fabriquée par une règle. La règle « commencer à 3 et ajouter 4 » donne 3, 7, 11, 15, 19, … Chaque nombre de la liste est un terme, et sa place dans la liste est son rang : 3 est le 1er terme, 7 le 2e, 11 le 3e. Pour trouver la règle d’une suite, regarde comment on passe de chaque terme au suivant. Une suite peut ajouter (3, 7, 11, 15 : ajouter 4), soustraire (50, 44, 38, 32 : soustraire 6), multiplier (2, 6, 18, 54 : multiplier par 3) ou diviser (800, 400, 200, 100 : diviser par 2).",
+   "Teste toujours une règle sur CHAQUE étape, pas seulement sur la première. Dans 5, 8, 11, 15, les deux premières étapes ajoutent 3 mais la dernière ajoute 4 : « ajouter 3 » ne convient pas à toute la liste. Avec très peu de termes, plusieurs règles peuvent convenir : 2, 4, … peut continuer par 6, 8 (ajouter 2) ou par 8, 16 (multiplier par 2). C’est pourquoi un exercice de suite doit donner sa règle ou assez de termes pour être sûr. Pour trouver un terme manquant, utilise la règle des deux côtés du trou : dans 6, 11, __, 21, la règle est ajouter 5, le trou vaut donc 16, et 16 + 5 = 21 le confirme.",
+   "Pour trouver un terme très loin, on utilise une règle de rang au lieu de tout écrire. Pour 3, 7, 11, 15 (ajouter 4), chaque étape ajoute 4, donc le terme vaut 4 × rang, moins 1 : le rang 1 donne 4 − 1 = 3, le rang 2 donne 8 − 1 = 7. Le 10e terme vaut 4 × 10 − 1 = 39 et le 100e terme 4 × 100 − 1 = 399. Remarque : dans une suite où l’on ajoute, le nombre ajouté à chaque fois est le nombre qui multiplie le rang. Autre façon : le 10e terme, c’est le 1er terme plus 9 étapes, 3 + 9 × 4 = 39.",
+   "Deux règles donnent deux suites qu’on peut comparer rang par rang. Suite A : commencer à 0 et ajouter 3 donne 0, 3, 6, 9, 12. Suite B : commencer à 0 et ajouter 6 donne 0, 6, 12, 18, 24. Chaque terme de B est le double du terme de A au même rang, car B ajoute deux fois plus à chaque fois. En écrivant ensemble les termes correspondants, on obtient des couples : (0, 0), (3, 6), (6, 12), (9, 18), (12, 24). Le premier nombre vient de la suite A et le second de la suite B ; l’ordre compte. Plus tard, tu placeras ces couples comme des points sur un quadrillage.",
+   "Les figures peuvent aussi former des suites. Des carrés faits d’allumettes, en ligne : 1 carré demande 4 allumettes, 2 carrés 7 et 3 carrés 10, car chaque nouveau carré partage un côté et n’ajoute que 3 allumettes. Donc allumettes = 3 × carrés + 1, et une ligne de 20 carrés demande 3 × 20 + 1 = 61 allumettes. Pour trouver une telle règle, fais un tableau — nombre de figures et nombre d’allumettes — et regarde comment les allumettes augmentent.",
+   "Certaines suites célèbres ont leur propre règle. Les nombres carrés 1, 4, 9, 16, 25 sont 1 × 1, 2 × 2, 3 × 3, … et les écarts entre eux sont les nombres impairs 3, 5, 7, 9. Les nombres triangulaires 1, 3, 6, 10, 15 ajoutent 2, puis 3, puis 4, puis 5. Dans la suite de Fibonacci 1, 1, 2, 3, 5, 8, 13, chaque terme est la somme des deux termes précédents. Ces suites n’ajoutent pas la même quantité à chaque fois : regarde comment les écarts eux-mêmes changent."
+  ],
+  "ht": [
+   "Yon modèl nonm se yon lis nonm ki fèt ak yon règ. Règ «kòmanse nan 3 epi adisyone 4» bay 3, 7, 11, 15, 19, … Chak nonm nan lis la se yon tèm, epi plas li nan lis la se pozisyon li: 3 se 1ye tèm nan, 7 se 2yèm nan, 11 se 3yèm nan. Pou jwenn règ yon modèl, gade kijan ou pase de chak tèm al nan tèm k ap vini an. Yon modèl ka adisyone (3, 7, 11, 15: adisyone 4), soustrè (50, 44, 38, 32: soustrè 6), miltipliye (2, 6, 18, 54: miltipliye pa 3) oswa divize (800, 400, 200, 100: divize pa 2).",
+   "Toujou teste yon règ sou CHAK etap, pa sèlman sou premye a. Nan 5, 8, 11, 15, de premye etap yo adisyone 3 men dènye a adisyone 4, kidonk «adisyone 3» pa mache pou tout lis la. Lè pa gen anpil tèm, plis pase yon règ ka mache: 2, 4, … ka kontinye ak 6, 8 (adisyone 2) oswa ak 8, 16 (miltipliye pa 2). Se poutèt sa yon kesyon sou modèl dwe bay règ li oswa ase tèm pou nou sèten. Pou jwenn yon tèm ki manke, sèvi ak règ la sou de bò twou a: nan 6, 11, __, 21, règ la se adisyone 5, kidonk twou a se 16, epi 16 + 5 = 21 konfime sa.",
+   "Pou jwenn yon tèm ki byen lwen, sèvi ak yon règ pozisyon olye w ekri tout lis la. Pou 3, 7, 11, 15 (adisyone 4), chak etap adisyone 4, kidonk tèm nan se 4 × pozisyon, mwens 1: pozisyon 1 bay 4 − 1 = 3, pozisyon 2 bay 8 − 1 = 7. 10yèm tèm nan se 4 × 10 − 1 = 39 epi 100yèm tèm nan se 4 × 100 − 1 = 399. Remake: nan yon modèl kote w ap adisyone, nonm ou adisyone chak fwa a se nonm ki miltipliye pozisyon an. Yon lòt fason: 10yèm tèm nan se 1ye tèm nan plis 9 etap, 3 + 9 × 4 = 39.",
+   "De règ bay de modèl nou ka konpare pozisyon pa pozisyon. Modèl A: kòmanse nan 0 epi adisyone 3 bay 0, 3, 6, 9, 12. Modèl B: kòmanse nan 0 epi adisyone 6 bay 0, 6, 12, 18, 24. Chak tèm B se doub tèm A ki nan menm pozisyon an, paske B adisyone de fwa plis chak fwa. Lè w ekri tèm ki koresponn yo ansanm, ou jwenn pè òdone: (0, 0), (3, 6), (6, 12), (9, 18), (12, 24). Premye nonm nan soti nan modèl A epi dezyèm nan soti nan modèl B; lòd la konte. Pita, w ap mete pè sa yo kòm pwen sou yon kadriyaj.",
+   "Fòm ka fè modèl tou. Kare ki fèt ak alimèt sou yon liy: 1 kare bezwen 4 alimèt, 2 kare bezwen 7 epi 3 kare bezwen 10, paske chak nouvo kare pataje yon bò epi li ajoute sèlman 3 alimèt. Kidonk alimèt = 3 × kare + 1, epi yon liy 20 kare bezwen 3 × 20 + 1 = 61 alimèt. Pou jwenn yon règ konsa, fè yon tablo — kantite fòm ak kantite alimèt — epi gade kijan alimèt yo ogmante.",
+   "Gen kèk modèl ki popilè ki gen pwòp règ yo. Nonm kare 1, 4, 9, 16, 25 se 1 × 1, 2 × 2, 3 × 3, … epi diferans ant yo se nonm enpè 3, 5, 7, 9. Nonm triyangilè 1, 3, 6, 10, 15 adisyone 2, apre sa 3, apre sa 4, apre sa 5. Nan sekans Fibonacci 1, 1, 2, 3, 5, 8, 13, chak tèm se sòm de tèm ki vin anvan l yo. Modèl sa yo pa adisyone menm kantite chak fwa, kidonk gade kijan diferans yo menm chanje."
+  ],
+  "es": [
+   "Un patrón numérico es una lista de números hecha con una regla. La regla «empezar en 3 y sumar 4» da 3, 7, 11, 15, 19, … Cada número de la lista es un término, y su lugar en la lista es su posición: 3 es el 1.er término, 7 el 2.º y 11 el 3.º. Para hallar la regla de un patrón, mira cómo se pasa de cada término al siguiente. Un patrón puede sumar (3, 7, 11, 15: sumar 4), restar (50, 44, 38, 32: restar 6), multiplicar (2, 6, 18, 54: multiplicar por 3) o dividir (800, 400, 200, 100: dividir entre 2).",
+   "Comprueba siempre una regla en CADA paso, no solo en el primero. En 5, 8, 11, 15, los dos primeros pasos suman 3 pero el último suma 4, así que «sumar 3» no sirve para toda la lista. Con muy pocos términos, puede servir más de una regla: 2, 4, … puede seguir con 6, 8 (sumar 2) o con 8, 16 (multiplicar por 2). Por eso un ejercicio de patrones debe dar su regla o suficientes términos para estar seguros. Para completar un término que falta, usa la regla a los dos lados del hueco: en 6, 11, __, 21, la regla es sumar 5, así que el hueco es 16, y 16 + 5 = 21 lo confirma.",
+   "Para hallar un término muy lejano, se usa una regla de posición en lugar de escribir toda la lista. En 3, 7, 11, 15 (sumar 4), cada paso suma 4, así que el término es 4 × posición, menos 1: la posición 1 da 4 − 1 = 3, la posición 2 da 8 − 1 = 7. El término 10 es 4 × 10 − 1 = 39 y el término 100 es 4 × 100 − 1 = 399. Fíjate: en un patrón que suma, el número que se suma cada vez es el que multiplica a la posición. Otra forma: el término 10 es el 1.er término más 9 pasos, 3 + 9 × 4 = 39.",
+   "Dos reglas dan dos patrones que se pueden comparar posición por posición. Patrón A: empezar en 0 y sumar 3 da 0, 3, 6, 9, 12. Patrón B: empezar en 0 y sumar 6 da 0, 6, 12, 18, 24. Cada término de B es el doble del término de A en la misma posición, porque B suma el doble cada vez. Al escribir juntos los términos que se corresponden se obtienen pares ordenados: (0, 0), (3, 6), (6, 12), (9, 18), (12, 24). El primer número viene del patrón A y el segundo del patrón B; el orden importa. Más adelante colocarás estos pares como puntos en una cuadrícula.",
+   "Las figuras también forman patrones. Cuadrados hechos con palillos, en fila: 1 cuadrado necesita 4 palillos, 2 cuadrados 7 y 3 cuadrados 10, porque cada cuadrado nuevo comparte un lado y solo añade 3 palillos. Así que palillos = 3 × cuadrados + 1, y una fila de 20 cuadrados necesita 3 × 20 + 1 = 61 palillos. Para hallar una regla así, haz una tabla — número de figuras y número de palillos — y mira cómo crecen los palillos.",
+   "Algunos patrones famosos tienen su propia regla. Los números cuadrados 1, 4, 9, 16, 25 son 1 × 1, 2 × 2, 3 × 3, … y los pasos entre ellos son los números impares 3, 5, 7, 9. Los números triangulares 1, 3, 6, 10, 15 suman 2, luego 3, luego 4, luego 5. En la sucesión de Fibonacci 1, 1, 2, 3, 5, 8, 13, cada término es la suma de los dos anteriores. Estos patrones no suman lo mismo cada vez, así que mira cómo cambian los propios pasos."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Find the rule and the next two terms: 7, 12, 17, 22, …",
+    "fr": "Trouve la règle et les deux termes suivants : 7, 12, 17, 22, …",
+    "ht": "Jwenn règ la ak de tèm k ap vini yo: 7, 12, 17, 22, …",
+    "es": "Halla la regla y los dos términos siguientes: 7, 12, 17, 22, …"
+   },
+   "steps": {
+    "en": [
+     "Steps: 12 − 7 = 5, 17 − 12 = 5, 22 − 17 = 5.",
+     "Every step adds 5, so the rule is: start at 7 and add 5.",
+     "Next terms: 22 + 5 = 27 and 27 + 5 = 32."
+    ],
+    "fr": [
+     "Étapes : 12 − 7 = 5, 17 − 12 = 5, 22 − 17 = 5.",
+     "Chaque étape ajoute 5 : la règle est commencer à 7 et ajouter 5.",
+     "Termes suivants : 22 + 5 = 27 et 27 + 5 = 32."
+    ],
+    "ht": [
+     "Etap yo: 12 − 7 = 5, 17 − 12 = 5, 22 − 17 = 5.",
+     "Chak etap adisyone 5, kidonk règ la se: kòmanse nan 7 epi adisyone 5.",
+     "Tèm k ap vini yo: 22 + 5 = 27 ak 27 + 5 = 32."
+    ],
+    "es": [
+     "Pasos: 12 − 7 = 5, 17 − 12 = 5, 22 − 17 = 5.",
+     "Cada paso suma 5, así que la regla es: empezar en 7 y sumar 5.",
+     "Términos siguientes: 22 + 5 = 27 y 27 + 5 = 32."
+    ]
+   },
+   "answer": {
+    "en": "Answer: add 5; 27, 32",
+    "fr": "Réponse : ajouter 5 ; 27, 32",
+    "ht": "Repons: adisyone 5; 27, 32",
+    "es": "Respuesta: sumar 5; 27, 32"
+   }
+  },
+  {
+   "q": {
+    "en": "What is the 10th term of 5, 9, 13, 17, …?",
+    "fr": "Quel est le 10e terme de 5, 9, 13, 17, … ?",
+    "ht": "Ki 10yèm tèm nan modèl 5, 9, 13, 17, …?",
+    "es": "¿Cuál es el término 10 de 5, 9, 13, 17, …?"
+   },
+   "steps": {
+    "en": [
+     "The rule adds 4 each time, so the term is 4 × position + something.",
+     "Position 1: 4 × 1 = 4, and the term is 5, so add 1: term = 4 × position + 1.",
+     "Test position 3: 4 × 3 + 1 = 13 ✓.",
+     "10th term: 4 × 10 + 1 = 41. (Or: 5 + 9 × 4 = 41.)"
+    ],
+    "fr": [
+     "La règle ajoute 4 à chaque fois, donc le terme vaut 4 × rang + quelque chose.",
+     "Rang 1 : 4 × 1 = 4, et le terme est 5, donc on ajoute 1 : terme = 4 × rang + 1.",
+     "Test au rang 3 : 4 × 3 + 1 = 13 ✓.",
+     "10e terme : 4 × 10 + 1 = 41. (Ou : 5 + 9 × 4 = 41.)"
+    ],
+    "ht": [
+     "Règ la adisyone 4 chak fwa, kidonk tèm nan se 4 × pozisyon + yon bagay.",
+     "Pozisyon 1: 4 × 1 = 4, epi tèm nan se 5, kidonk adisyone 1: tèm = 4 × pozisyon + 1.",
+     "Teste pozisyon 3: 4 × 3 + 1 = 13 ✓.",
+     "10yèm tèm: 4 × 10 + 1 = 41. (Oswa: 5 + 9 × 4 = 41.)"
+    ],
+    "es": [
+     "La regla suma 4 cada vez, así que el término es 4 × posición + algo.",
+     "Posición 1: 4 × 1 = 4, y el término es 5, así que se suma 1: término = 4 × posición + 1.",
+     "Prueba en la posición 3: 4 × 3 + 1 = 13 ✓.",
+     "Término 10: 4 × 10 + 1 = 41. (O bien: 5 + 9 × 4 = 41.)"
+    ]
+   },
+   "answer": {
+    "en": "Answer: 41",
+    "fr": "Réponse : 41",
+    "ht": "Repons: 41",
+    "es": "Respuesta: 41"
+   }
+  },
+  {
+   "q": {
+    "en": "Pattern A starts at 0 and adds 2. Pattern B starts at 0 and adds 8. Write the first five terms of each, the relationship, and the ordered pairs.",
+    "fr": "La suite A commence à 0 et ajoute 2. La suite B commence à 0 et ajoute 8. Écris les cinq premiers termes de chacune, le lien entre elles et les couples.",
+    "ht": "Modèl A kòmanse nan 0 epi adisyone 2. Modèl B kòmanse nan 0 epi adisyone 8. Ekri senk premye tèm chak, relasyon ant yo ak pè òdone yo.",
+    "es": "El patrón A empieza en 0 y suma 2. El patrón B empieza en 0 y suma 8. Escribe los cinco primeros términos de cada uno, la relación y los pares ordenados."
+   },
+   "steps": {
+    "en": [
+     "A: 0, 2, 4, 6, 8.",
+     "B: 0, 8, 16, 24, 32.",
+     "B adds 8, which is 4 times as much as 2, so each term of B is 4 times the term of A in the same position (8 = 4 × 2, 16 = 4 × 4).",
+     "Ordered pairs (A, B): (0, 0), (2, 8), (4, 16), (6, 24), (8, 32)."
+    ],
+    "fr": [
+     "A : 0, 2, 4, 6, 8.",
+     "B : 0, 8, 16, 24, 32.",
+     "B ajoute 8, soit 4 fois plus que 2 : chaque terme de B vaut 4 fois le terme de A au même rang (8 = 4 × 2, 16 = 4 × 4).",
+     "Couples (A, B) : (0, 0), (2, 8), (4, 16), (6, 24), (8, 32)."
+    ],
+    "ht": [
+     "A: 0, 2, 4, 6, 8.",
+     "B: 0, 8, 16, 24, 32.",
+     "B adisyone 8, ki se 4 fwa plis pase 2, kidonk chak tèm B se 4 fwa tèm A ki nan menm pozisyon an (8 = 4 × 2, 16 = 4 × 4).",
+     "Pè òdone (A, B): (0, 0), (2, 8), (4, 16), (6, 24), (8, 32)."
+    ],
+    "es": [
+     "A: 0, 2, 4, 6, 8.",
+     "B: 0, 8, 16, 24, 32.",
+     "B suma 8, que es 4 veces más que 2, así que cada término de B es 4 veces el término de A en la misma posición (8 = 4 × 2, 16 = 4 × 4).",
+     "Pares ordenados (A, B): (0, 0), (2, 8), (4, 16), (6, 24), (8, 32)."
+    ]
+   },
+   "answer": {
+    "en": "Answer: each B term = 4 × the A term",
+    "fr": "Réponse : chaque terme de B = 4 × le terme de A",
+    "ht": "Repons: chak tèm B = 4 × tèm A",
+    "es": "Respuesta: cada término de B = 4 × el término de A"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Finding and testing the rule; adding and subtracting patterns; missing terms",
+    "fr": "Trouver et tester la règle ; suites où l’on ajoute ou soustrait ; termes manquants",
+    "ht": "Jwenn epi teste règ la; modèl ki adisyone oswa soustrè; tèm ki manke",
+    "es": "Hallar y comprobar la regla; patrones que suman o restan; términos que faltan"
+   },
+   "world": {
+    "en": "Leap years follow a pattern: 2024, 2028, 2032, … — start at a leap year and add 4. The calendar used in most of the world, the Gregorian calendar introduced in 1582, adds one exception: a year ending in 00 is a leap year only if it can be divided by 400. So 2000 was a leap year, but 1900 was not, and 2100 will not be. A rule with an exception is still a rule — you just have to test it every time.",
+    "fr": "Les années bissextiles suivent une suite : 2024, 2028, 2032, … — on part d’une année bissextile et on ajoute 4. Le calendrier utilisé dans la plus grande partie du monde, le calendrier grégorien introduit en 1582, ajoute une exception : une année qui finit par 00 n’est bissextile que si elle se divise par 400. Ainsi 2000 était bissextile, mais pas 1900, et 2100 ne le sera pas. Une règle avec une exception reste une règle — il faut seulement la tester à chaque fois.",
+    "ht": "Ane bisekstil yo swiv yon modèl: 2024, 2028, 2032, … — kòmanse nan yon ane bisekstil epi adisyone 4. Kalandriye pifò peyi sou latè itilize a, kalandriye gregoryen yo te kòmanse sèvi avè l an 1582, ajoute yon eksepsyon: yon ane ki fini ak 00 se ane bisekstil sèlman si li divize pa 400. Kidonk 2000 te bisekstil, men 1900 pa t bisekstil, epi 2100 p ap bisekstil. Yon règ ki gen yon eksepsyon toujou se yon règ — ou jis bezwen teste l chak fwa.",
+    "es": "Los años bisiestos siguen un patrón: 2024, 2028, 2032, … — se empieza en un año bisiesto y se suma 4. El calendario que usa la mayor parte del mundo, el calendario gregoriano introducido en 1582, añade una excepción: un año que termina en 00 solo es bisiesto si se puede dividir entre 400. Así, 2000 fue bisiesto, pero 1900 no, y 2100 no lo será. Una regla con una excepción sigue siendo una regla: solo hay que comprobarla cada vez."
+   }
+  },
+  {
+   "focus": {
+    "en": "Multiplying and dividing patterns: how fast they grow or shrink",
+    "fr": "Suites où l’on multiplie ou divise : à quelle vitesse elles grandissent ou rapetissent",
+    "ht": "Modèl ki miltipliye oswa divize: ki vitès yo grandi oswa yo diminye",
+    "es": "Patrones que multiplican o dividen: qué tan rápido crecen o se achican"
+   },
+   "world": {
+    "en": "An old legend, told about the invention of chess in India, says a wise man asked a king for rice: 1 grain on the first square of the chessboard, 2 on the second, 4 on the third, doubling each time. The king laughed — until his treasurers found that the 64th square alone would need more rice than the whole world grows. The story is a legend, but the mathematics is true: a doubling pattern 1, 2, 4, 8, 16, … grows faster than any adding pattern in the end.",
+    "fr": "Une vieille légende, racontée à propos de l’invention des échecs en Inde, dit qu’un sage demanda du riz à un roi : 1 grain sur la première case de l’échiquier, 2 sur la deuxième, 4 sur la troisième, en doublant à chaque fois. Le roi rit — jusqu’à ce que ses comptables trouvent que la 64e case à elle seule demanderait plus de riz que le monde entier n’en produit. L’histoire est une légende, mais les mathématiques sont vraies : une suite qui double 1, 2, 4, 8, 16, … finit par grandir plus vite que n’importe quelle suite où l’on ajoute.",
+    "ht": "Yon vye lejand, yo rakonte sou envansyon jwèt echèk nan peyi Lend, di yon saj te mande yon wa diri: 1 grenn sou premye kare tablo echèk la, 2 sou dezyèm nan, 4 sou twazyèm nan, doub chak fwa. Wa a te ri — jiskaske moun ki t ap konte pou li yo jwenn 64yèm kare a pou kont li ta bezwen plis diri pase tout sa latè antye pwodui. Istwa a se yon lejand, men matematik la vre: yon modèl ki double 1, 2, 4, 8, 16, … fini pa grandi pi vit pase nenpòt modèl ki adisyone.",
+    "es": "Una vieja leyenda, contada sobre la invención del ajedrez en la India, dice que un sabio pidió arroz a un rey: 1 grano en la primera casilla del tablero, 2 en la segunda, 4 en la tercera, duplicando cada vez. El rey se rio, hasta que sus contadores descubrieron que solo la casilla 64 necesitaría más arroz del que produce el mundo entero. La historia es una leyenda, pero las matemáticas son ciertas: un patrón que duplica 1, 2, 4, 8, 16, … acaba creciendo más rápido que cualquier patrón que suma."
+   }
+  },
+  {
+   "focus": {
+    "en": "Position rules: the 10th, 50th and 100th term without listing",
+    "fr": "Règles de rang : le 10e, le 50e et le 100e terme sans tout écrire",
+    "ht": "Règ pozisyon: 10yèm, 50yèm ak 100yèm tèm san ekri tout lis la",
+    "es": "Reglas de posición: el término 10, 50 y 100 sin escribir la lista"
+   },
+   "world": {
+    "en": "Halley's Comet comes back near the Sun about every 75 to 76 years. It was seen in 1910 and again in 1986, and astronomers expect it next in 2061. Its pattern is not perfectly exact, because the pull of the planets changes each orbit a little — but knowing the rule lets scientists plan decades ahead. Edmond Halley used old sightings to predict its return of 1758, and he was right.",
+    "fr": "La comète de Halley revient près du Soleil environ tous les 75 à 76 ans. On l’a vue en 1910 puis en 1986, et les astronomes l’attendent en 2061. Sa suite n’est pas parfaitement exacte, car l’attraction des planètes modifie un peu chaque orbite — mais connaître la règle permet aux scientifiques de prévoir des dizaines d’années à l’avance. Edmond Halley a utilisé d’anciennes observations pour prédire son retour de 1758, et il avait raison.",
+    "ht": "Komèt Halley a tounen toupre Solèy la apeprè chak 75 a 76 an. Yo te wè l an 1910 epi ankò an 1986, epi astwonòm yo ap tann li an 2061. Modèl li pa egzak nèt, paske fòs planèt yo ki rale l chanje chak òbit yon ti kras — men lè yo konnen règ la, syantifik yo ka planifye plizyè dizèn ane davans. Edmond Halley te sèvi ak ansyen obsèvasyon pou l predi li t ap tounen an 1758, epi li te gen rezon.",
+    "es": "El cometa Halley vuelve cerca del Sol aproximadamente cada 75 o 76 años. Se vio en 1910 y otra vez en 1986, y los astrónomos lo esperan en 2061. Su patrón no es perfectamente exacto, porque la atracción de los planetas cambia un poco cada órbita, pero conocer la regla permite a los científicos planificar con décadas de antelación. Edmond Halley usó observaciones antiguas para predecir su regreso de 1758, y acertó."
+   }
+  },
+  {
+   "focus": {
+    "en": "Two patterns from two rules: relationships and ordered pairs",
+    "fr": "Deux suites à partir de deux règles : liens et couples",
+    "ht": "De modèl ak de règ: relasyon ak pè òdone",
+    "es": "Dos patrones con dos reglas: relaciones y pares ordenados"
+   },
+   "world": {
+    "en": "Two big sports events follow two “add 4” patterns. Summer Olympic Games: Paris 2024, Los Angeles 2028, Brisbane 2032. Men's FIFA World Cups: 2022 in Qatar, 2026 in Canada, Mexico and the United States, 2030 mainly in Morocco, Portugal and Spain. Put them side by side as ordered pairs (World Cup, Olympics): (2022, 2024), (2026, 2028), (2030, 2032). Both patterns add 4, so the second term is always 2 more than the first.",
+    "fr": "Deux grands événements sportifs suivent deux suites « ajouter 4 ». Jeux olympiques d’été : Paris 2024, Los Angeles 2028, Brisbane 2032. Coupes du monde masculines de la FIFA : 2022 au Qatar, 2026 au Canada, au Mexique et aux États-Unis, 2030 surtout au Maroc, au Portugal et en Espagne. Mets-les côte à côte en couples (Coupe du monde, Jeux) : (2022, 2024), (2026, 2028), (2030, 2032). Les deux suites ajoutent 4 : le second terme a donc toujours 2 de plus que le premier.",
+    "ht": "De gwo evènman espò swiv de modèl «adisyone 4». Jwèt olenpik ete: Pari 2024, Los Angeles 2028, Brisbane 2032. Koup dimonn FIFA gason: 2022 nan Katar, 2026 nan Kanada, Meksik ak Etazini, 2030 sitou nan Mawòk, Pòtigal ak Espay. Mete yo youn bò lòt kòm pè òdone (Koup dimonn, Jwèt olenpik): (2022, 2024), (2026, 2028), (2030, 2032). Toude modèl yo adisyone 4, kidonk dezyèm tèm nan toujou 2 plis pase premye a.",
+    "es": "Dos grandes eventos deportivos siguen dos patrones de «sumar 4». Juegos Olímpicos de verano: París 2024, Los Ángeles 2028, Brisbane 2032. Copas Mundiales masculinas de la FIFA: 2022 en Catar, 2026 en Canadá, México y Estados Unidos, 2030 sobre todo en Marruecos, Portugal y España. Ponlos uno al lado del otro como pares ordenados (Mundial, Juegos): (2022, 2024), (2026, 2028), (2030, 2032). Los dos patrones suman 4, así que el segundo término siempre supera en 2 al primero."
+   }
+  },
+  {
+   "focus": {
+    "en": "Shape patterns and famous sequences: squares, triangles, Fibonacci",
+    "fr": "Suites de figures et suites célèbres : carrés, triangles, Fibonacci",
+    "ht": "Modèl fòm ak sekans popilè: kare, triyang, Fibonacci",
+    "es": "Patrones de figuras y sucesiones famosas: cuadrados, triángulos, Fibonacci"
+   },
+   "world": {
+    "en": "The sequence 1, 1, 2, 3, 5, 8, 13, … is named after Leonardo of Pisa, called Fibonacci, who wrote about it in his book Liber Abaci in 1202 — but scholars in India had described it centuries earlier, when they counted rhythms in poetry. The numbers turn up in nature: the spirals of seeds in a sunflower head often come in 34 and 55, and a pineapple's scales often make 8 and 13 spirals.",
+    "fr": "La suite 1, 1, 2, 3, 5, 8, 13, … porte le nom de Léonard de Pise, dit Fibonacci, qui l’a décrite dans son livre Liber Abaci en 1202 — mais des savants de l’Inde l’avaient décrite des siècles plus tôt, en comptant les rythmes de la poésie. Ces nombres apparaissent dans la nature : les spirales de graines d’un cœur de tournesol vont souvent par 34 et 55, et les écailles d’un ananas forment souvent 8 et 13 spirales.",
+    "ht": "Sekans 1, 1, 2, 3, 5, 8, 13, … pote non Leonardo de Piz, yo rele Fibonacci, ki te ekri sou li nan liv li Liber Abaci an 1202 — men savan nan peyi Lend te dekri l plizyè syèk anvan, lè yo t ap konte ritm nan pwezi. Nonm sa yo parèt nan lanati: espiral grenn nan tèt yon flè solèy souvan vin pa 34 ak 55, epi ekay yon zannanna souvan fè 8 ak 13 espiral.",
+    "es": "La sucesión 1, 1, 2, 3, 5, 8, 13, … lleva el nombre de Leonardo de Pisa, llamado Fibonacci, que escribió sobre ella en su libro Liber Abaci en 1202, aunque sabios de la India la habían descrito siglos antes al contar ritmos de la poesía. Estos números aparecen en la naturaleza: las espirales de semillas de un girasol suelen ser 34 y 55, y las escamas de una piña suelen formar 8 y 13 espirales."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the next term? 6, 13, 20, 27, …",
+    "fr": "Quel est le terme suivant ? 6, 13, 20, 27, …",
+    "ht": "Ki tèm k ap vini an? 6, 13, 20, 27, …",
+    "es": "¿Cuál es el término siguiente? 6, 13, 20, 27, …"
+   },
+   "a": "34",
+   "calc": "27+7",
+   "why": {
+    "en": "Each step adds 7 (13 − 6 = 7, 20 − 13 = 7, 27 − 20 = 7), so 27 + 7 = 34.",
+    "fr": "Chaque étape ajoute 7 (13 − 6 = 7, 20 − 13 = 7, 27 − 20 = 7), donc 27 + 7 = 34.",
+    "ht": "Chak etap adisyone 7 (13 − 6 = 7, 20 − 13 = 7, 27 − 20 = 7), kidonk 27 + 7 = 34.",
+    "es": "Cada paso suma 7 (13 − 6 = 7, 20 − 13 = 7, 27 − 20 = 7), así que 27 + 7 = 34."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the next term? 95, 87, 79, 71, …",
+    "fr": "Quel est le terme suivant ? 95, 87, 79, 71, …",
+    "ht": "Ki tèm k ap vini an? 95, 87, 79, 71, …",
+    "es": "¿Cuál es el término siguiente? 95, 87, 79, 71, …"
+   },
+   "a": "63",
+   "calc": "71-8",
+   "why": {
+    "en": "Each step subtracts 8 (95 − 87 = 8), so 71 − 8 = 63.",
+    "fr": "Chaque étape soustrait 8 (95 − 87 = 8), donc 71 − 8 = 63.",
+    "ht": "Chak etap soustrè 8 (95 − 87 = 8), kidonk 71 − 8 = 63.",
+    "es": "Cada paso resta 8 (95 − 87 = 8), así que 71 − 8 = 63."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the next term? 3, 6, 12, 24, …",
+    "fr": "Quel est le terme suivant ? 3, 6, 12, 24, …",
+    "ht": "Ki tèm k ap vini an? 3, 6, 12, 24, …",
+    "es": "¿Cuál es el término siguiente? 3, 6, 12, 24, …"
+   },
+   "a": "48",
+   "calc": "24*2",
+   "why": {
+    "en": "The steps are +3, +6, +12 — not the same, so it is not an adding pattern. Each term is 2 times the one before: 24 × 2 = 48.",
+    "fr": "Les écarts sont +3, +6, +12 — pas les mêmes, ce n’est donc pas une suite où l’on ajoute. Chaque terme vaut 2 fois le précédent : 24 × 2 = 48.",
+    "ht": "Diferans yo se +3, +6, +12 — yo pa menm, kidonk se pa yon modèl ki adisyone. Chak tèm se 2 fwa sa ki anvan l lan: 24 × 2 = 48.",
+    "es": "Los pasos son +3, +6, +12 — no son iguales, así que no es un patrón que suma. Cada término es 2 veces el anterior: 24 × 2 = 48."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the next term? 1000, 500, 250, …",
+    "fr": "Quel est le terme suivant ? 1 000, 500, 250, …",
+    "ht": "Ki tèm k ap vini an? 1 000, 500, 250, …",
+    "es": "¿Cuál es el término siguiente? 1000, 500, 250, …"
+   },
+   "a": "125",
+   "calc": "250/2",
+   "why": {
+    "en": "Each term is half of the one before (divide by 2): 250 ÷ 2 = 125.",
+    "fr": "Chaque terme est la moitié du précédent (diviser par 2) : 250 ÷ 2 = 125.",
+    "ht": "Chak tèm se mwatye sa ki anvan l lan (divize pa 2): 250 ÷ 2 = 125.",
+    "es": "Cada término es la mitad del anterior (dividir entre 2): 250 ÷ 2 = 125."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the missing term: 4, 9, __, 19, 24",
+    "fr": "Trouve le terme manquant : 4, 9, __, 19, 24",
+    "ht": "Jwenn tèm ki manke a: 4, 9, __, 19, 24",
+    "es": "Halla el término que falta: 4, 9, __, 19, 24"
+   },
+   "a": "14",
+   "calc": "9+5",
+   "why": {
+    "en": "The rule adds 5 (9 − 4 = 5, 24 − 19 = 5): 9 + 5 = 14, and 14 + 5 = 19 checks it.",
+    "fr": "La règle ajoute 5 (9 − 4 = 5, 24 − 19 = 5) : 9 + 5 = 14, et 14 + 5 = 19 le confirme.",
+    "ht": "Règ la adisyone 5 (9 − 4 = 5, 24 − 19 = 5): 9 + 5 = 14, epi 14 + 5 = 19 konfime sa.",
+    "es": "La regla suma 5 (9 − 4 = 5, 24 − 19 = 5): 9 + 5 = 14, y 14 + 5 = 19 lo confirma."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A pattern starts at 2 and multiplies by 3 each time. What is its 5th term?",
+    "fr": "Une suite commence à 2 et multiplie par 3 à chaque fois. Quel est son 5e terme ?",
+    "ht": "Yon modèl kòmanse nan 2 epi li miltipliye pa 3 chak fwa. Ki 5yèm tèm li?",
+    "es": "Un patrón empieza en 2 y multiplica por 3 cada vez. ¿Cuál es su 5.º término?"
+   },
+   "a": "162",
+   "calc": "2*3*3*3*3",
+   "why": {
+    "en": "2, 6, 18, 54, 162: the 5th term is 54 × 3 = 162. (The 1st term is 2, so there are only 4 multiplications.)",
+    "fr": "2, 6, 18, 54, 162 : le 5e terme vaut 54 × 3 = 162. (Le 1er terme est 2, il n’y a donc que 4 multiplications.)",
+    "ht": "2, 6, 18, 54, 162: 5yèm tèm nan se 54 × 3 = 162. (1ye tèm nan se 2, kidonk gen sèlman 4 miltiplikasyon.)",
+    "es": "2, 6, 18, 54, 162: el 5.º término es 54 × 3 = 162. (El 1.er término es 2, así que solo hay 4 multiplicaciones.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the 10th term of 8, 11, 14, 17, …?",
+    "fr": "Quel est le 10e terme de 8, 11, 14, 17, … ?",
+    "ht": "Ki 10yèm tèm nan modèl 8, 11, 14, 17, …?",
+    "es": "¿Cuál es el término 10 de 8, 11, 14, 17, …?"
+   },
+   "a": "35",
+   "calc": "8+9*3",
+   "why": {
+    "en": "From the 1st to the 10th term there are 9 steps of 3: 8 + 9 × 3 = 35. Position rule: 3 × position + 5, and 3 × 10 + 5 = 35.",
+    "fr": "Du 1er au 10e terme, il y a 9 étapes de 3 : 8 + 9 × 3 = 35. Règle de rang : 3 × rang + 5, et 3 × 10 + 5 = 35.",
+    "ht": "Soti nan 1ye a rive nan 10yèm tèm nan, gen 9 etap 3: 8 + 9 × 3 = 35. Règ pozisyon: 3 × pozisyon + 5, epi 3 × 10 + 5 = 35.",
+    "es": "Del 1.er al 10.º término hay 9 pasos de 3: 8 + 9 × 3 = 35. Regla de posición: 3 × posición + 5, y 3 × 10 + 5 = 35."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the 50th term of 4, 8, 12, 16, …?",
+    "fr": "Quel est le 50e terme de 4, 8, 12, 16, … ?",
+    "ht": "Ki 50yèm tèm nan modèl 4, 8, 12, 16, …?",
+    "es": "¿Cuál es el término 50 de 4, 8, 12, 16, …?"
+   },
+   "a": "200",
+   "calc": "4*50",
+   "why": {
+    "en": "These are the multiples of 4: the term is 4 × position, so the 50th term is 4 × 50 = 200.",
+    "fr": "Ce sont les multiples de 4 : le terme vaut 4 × rang, donc le 50e terme vaut 4 × 50 = 200.",
+    "ht": "Se miltip 4 yo: tèm nan se 4 × pozisyon, kidonk 50yèm tèm nan se 4 × 50 = 200.",
+    "es": "Son los múltiplos de 4: el término es 4 × posición, así que el término 50 es 4 × 50 = 200."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the 20th term of 7, 12, 17, 22, …?",
+    "fr": "Quel est le 20e terme de 7, 12, 17, 22, … ?",
+    "ht": "Ki 20yèm tèm nan modèl 7, 12, 17, 22, …?",
+    "es": "¿Cuál es el término 20 de 7, 12, 17, 22, …?"
+   },
+   "a": "102",
+   "calc": "7+19*5",
+   "why": {
+    "en": "Add 5 each time, so term = 5 × position + 2 (position 1: 5 + 2 = 7 ✓). 20th term: 5 × 20 + 2 = 102.",
+    "fr": "On ajoute 5 à chaque fois, donc terme = 5 × rang + 2 (rang 1 : 5 + 2 = 7 ✓). 20e terme : 5 × 20 + 2 = 102.",
+    "ht": "Adisyone 5 chak fwa, kidonk tèm = 5 × pozisyon + 2 (pozisyon 1: 5 + 2 = 7 ✓). 20yèm tèm: 5 × 20 + 2 = 102.",
+    "es": "Se suma 5 cada vez, así que término = 5 × posición + 2 (posición 1: 5 + 2 = 7 ✓). Término 20: 5 × 20 + 2 = 102."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Squares of matchsticks in a row: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks for 12 squares?",
+    "fr": "Des carrés d’allumettes en ligne : 1 carré utilise 4 allumettes, 2 carrés 7, 3 carrés 10. Combien d’allumettes pour 12 carrés ?",
+    "ht": "Kare alimèt sou yon liy: 1 kare sèvi ak 4 alimèt, 2 kare sèvi ak 7, 3 kare sèvi ak 10. Konbyen alimèt pou 12 kare?",
+    "es": "Cuadrados de palillos en fila: 1 cuadrado usa 4 palillos, 2 cuadrados 7, 3 cuadrados 10. ¿Cuántos palillos para 12 cuadrados?"
+   },
+   "a": "37",
+   "calc": "4+11*3",
+   "why": {
+    "en": "Each new square adds 3 sticks, so sticks = 3 × squares + 1: 3 × 12 + 1 = 37.",
+    "fr": "Chaque nouveau carré ajoute 3 allumettes, donc allumettes = 3 × carrés + 1 : 3 × 12 + 1 = 37.",
+    "ht": "Chak nouvo kare ajoute 3 alimèt, kidonk alimèt = 3 × kare + 1: 3 × 12 + 1 = 37.",
+    "es": "Cada cuadrado nuevo añade 3 palillos, así que palillos = 3 × cuadrados + 1: 3 × 12 + 1 = 37."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Triangles of matchsticks in a row, each sharing a side with the next: 1 triangle uses 3 sticks, 2 use 5, 3 use 7. How many sticks for 15 triangles?",
+    "fr": "Des triangles d’allumettes en ligne, chacun partageant un côté avec le suivant : 1 triangle utilise 3 allumettes, 2 en utilisent 5, 3 en utilisent 7. Combien d’allumettes pour 15 triangles ?",
+    "ht": "Triyang alimèt sou yon liy, chak pataje yon bò ak sa k ap vini an: 1 triyang sèvi ak 3 alimèt, 2 sèvi ak 5, 3 sèvi ak 7. Konbyen alimèt pou 15 triyang?",
+    "es": "Triángulos de palillos en fila, cada uno comparte un lado con el siguiente: 1 triángulo usa 3 palillos, 2 usan 5, 3 usan 7. ¿Cuántos palillos para 15 triángulos?"
+   },
+   "a": "31",
+   "calc": "3+14*2",
+   "why": {
+    "en": "Each new triangle adds 2 sticks, so sticks = 2 × triangles + 1: 2 × 15 + 1 = 31.",
+    "fr": "Chaque nouveau triangle ajoute 2 allumettes, donc allumettes = 2 × triangles + 1 : 2 × 15 + 1 = 31.",
+    "ht": "Chak nouvo triyang ajoute 2 alimèt, kidonk alimèt = 2 × triyang + 1: 2 × 15 + 1 = 31.",
+    "es": "Cada triángulo nuevo añade 2 palillos, así que palillos = 2 × triángulos + 1: 2 × 15 + 1 = 31."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Pattern A starts at 0 and adds 5. Pattern B starts at 0 and adds 15. When pattern A reaches 35, what is the term of pattern B in the same position?",
+    "fr": "La suite A commence à 0 et ajoute 5. La suite B commence à 0 et ajoute 15. Quand la suite A arrive à 35, quel est le terme de la suite B au même rang ?",
+    "ht": "Modèl A kòmanse nan 0 epi adisyone 5. Modèl B kòmanse nan 0 epi adisyone 15. Lè modèl A rive nan 35, ki tèm modèl B ki nan menm pozisyon an?",
+    "es": "El patrón A empieza en 0 y suma 5. El patrón B empieza en 0 y suma 15. Cuando el patrón A llega a 35, ¿cuál es el término del patrón B en la misma posición?"
+   },
+   "a": "105",
+   "calc": "15*7",
+   "why": {
+    "en": "B adds 3 times as much as A (15 = 3 × 5), so every B term is 3 times the A term: 3 × 35 = 105. Check: 35 is 7 steps of 5, and 7 steps of 15 is 105.",
+    "fr": "B ajoute 3 fois plus que A (15 = 3 × 5), donc chaque terme de B vaut 3 fois le terme de A : 3 × 35 = 105. Vérification : 35, c’est 7 étapes de 5, et 7 étapes de 15 font 105.",
+    "ht": "B adisyone 3 fwa plis pase A (15 = 3 × 5), kidonk chak tèm B se 3 fwa tèm A: 3 × 35 = 105. Verifye: 35 se 7 etap 5, epi 7 etap 15 fè 105.",
+    "es": "B suma 3 veces más que A (15 = 3 × 5), así que cada término de B es 3 veces el de A: 3 × 35 = 105. Comprobación: 35 son 7 pasos de 5, y 7 pasos de 15 son 105."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Square numbers: 1, 4, 9, 16, 25, 36, … What comes next?",
+    "fr": "Nombres carrés : 1, 4, 9, 16, 25, 36, … Quel est le suivant ?",
+    "ht": "Nonm kare: 1, 4, 9, 16, 25, 36, … Kisa k ap vini apre?",
+    "es": "Números cuadrados: 1, 4, 9, 16, 25, 36, … ¿Cuál sigue?"
+   },
+   "a": "49",
+   "calc": "36+13",
+   "why": {
+    "en": "The 7th square number is 7 × 7 = 49. The steps are the odd numbers 3, 5, 7, 9, 11, so the next step is 13: 36 + 13 = 49.",
+    "fr": "Le 7e nombre carré est 7 × 7 = 49. Les écarts sont les nombres impairs 3, 5, 7, 9, 11, le suivant est donc 13 : 36 + 13 = 49.",
+    "ht": "7yèm nonm kare a se 7 × 7 = 49. Diferans yo se nonm enpè 3, 5, 7, 9, 11, kidonk pwochen an se 13: 36 + 13 = 49.",
+    "es": "El 7.º número cuadrado es 7 × 7 = 49. Los pasos son los impares 3, 5, 7, 9, 11, así que el siguiente es 13: 36 + 13 = 49."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Triangular numbers: 1, 3, 6, 10, 15, 21, … What comes next?",
+    "fr": "Nombres triangulaires : 1, 3, 6, 10, 15, 21, … Quel est le suivant ?",
+    "ht": "Nonm triyangilè: 1, 3, 6, 10, 15, 21, … Kisa k ap vini apre?",
+    "es": "Números triangulares: 1, 3, 6, 10, 15, 21, … ¿Cuál sigue?"
+   },
+   "a": "28",
+   "calc": "21+7",
+   "why": {
+    "en": "The steps grow by one each time: +2, +3, +4, +5, +6, so the next step is +7: 21 + 7 = 28.",
+    "fr": "Les écarts augmentent de un à chaque fois : +2, +3, +4, +5, +6, le suivant est donc +7 : 21 + 7 = 28.",
+    "ht": "Diferans yo ogmante youn chak fwa: +2, +3, +4, +5, +6, kidonk pwochen an se +7: 21 + 7 = 28.",
+    "es": "Los pasos crecen de uno en uno: +2, +3, +4, +5, +6, así que el siguiente es +7: 21 + 7 = 28."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Fibonacci sequence: 1, 1, 2, 3, 5, 8, 13, … What comes next?",
+    "fr": "Suite de Fibonacci : 1, 1, 2, 3, 5, 8, 13, … Quel est le suivant ?",
+    "ht": "Sekans Fibonacci: 1, 1, 2, 3, 5, 8, 13, … Kisa k ap vini apre?",
+    "es": "Sucesión de Fibonacci: 1, 1, 2, 3, 5, 8, 13, … ¿Cuál sigue?"
+   },
+   "a": "21",
+   "calc": "8+13",
+   "why": {
+    "en": "Each term is the sum of the two before it: 8 + 13 = 21.",
+    "fr": "Chaque terme est la somme des deux précédents : 8 + 13 = 21.",
+    "ht": "Chak tèm se sòm de tèm ki anvan l yo: 8 + 13 = 21.",
+    "es": "Cada término es la suma de los dos anteriores: 8 + 13 = 21."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which rule fits 5, 10, 20, 40, …?",
+    "fr": "Quelle règle convient à 5, 10, 20, 40, … ?",
+    "ht": "Ki règ ki mache pou 5, 10, 20, 40, …?",
+    "es": "¿Qué regla sirve para 5, 10, 20, 40, …?"
+   },
+   "o": {
+    "en": [
+     "Add 5",
+     "Multiply by 2",
+     "Add 10",
+     "Multiply by 5"
+    ],
+    "fr": [
+     "Ajouter 5",
+     "Multiplier par 2",
+     "Ajouter 10",
+     "Multiplier par 5"
+    ],
+    "ht": [
+     "Adisyone 5",
+     "Miltipliye pa 2",
+     "Adisyone 10",
+     "Miltipliye pa 5"
+    ],
+    "es": [
+     "Sumar 5",
+     "Multiplicar por 2",
+     "Sumar 10",
+     "Multiplicar por 5"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "5 × 2 = 10, 10 × 2 = 20, 20 × 2 = 40: multiply by 2 fits every step. “Add 5” fits only the first step (10 + 5 = 15, not 20).",
+    "fr": "5 × 2 = 10, 10 × 2 = 20, 20 × 2 = 40 : multiplier par 2 convient à chaque étape. « Ajouter 5 » ne convient qu’à la première (10 + 5 = 15, pas 20).",
+    "ht": "5 × 2 = 10, 10 × 2 = 20, 20 × 2 = 40: miltipliye pa 2 mache pou chak etap. «Adisyone 5» mache sèlman pou premye a (10 + 5 = 15, pa 20).",
+    "es": "5 × 2 = 10, 10 × 2 = 20, 20 × 2 = 40: multiplicar por 2 sirve en cada paso. «Sumar 5» solo sirve en el primero (10 + 5 = 15, no 20)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Pattern A: 0, 4, 8, 12, 16. Pattern B: 0, 2, 4, 6, 8. Which statement is true?",
+    "fr": "Suite A : 0, 4, 8, 12, 16. Suite B : 0, 2, 4, 6, 8. Quelle phrase est vraie ?",
+    "ht": "Modèl A: 0, 4, 8, 12, 16. Modèl B: 0, 2, 4, 6, 8. Ki fraz ki vre?",
+    "es": "Patrón A: 0, 4, 8, 12, 16. Patrón B: 0, 2, 4, 6, 8. ¿Qué afirmación es verdadera?"
+   },
+   "o": {
+    "en": [
+     "Each B term is 2 more than the A term",
+     "Each A term is half of the B term",
+     "Each A term is twice the B term in the same position",
+     "Both patterns have the same rule"
+    ],
+    "fr": [
+     "Chaque terme de B a 2 de plus que celui de A",
+     "Chaque terme de A est la moitié de celui de B",
+     "Chaque terme de A est le double du terme de B au même rang",
+     "Les deux suites ont la même règle"
+    ],
+    "ht": [
+     "Chak tèm B 2 plis pase tèm A a",
+     "Chak tèm A se mwatye tèm B a",
+     "Chak tèm A se doub tèm B ki nan menm pozisyon an",
+     "De modèl yo gen menm règ"
+    ],
+    "es": [
+     "Cada término de B tiene 2 más que el de A",
+     "Cada término de A es la mitad del de B",
+     "Cada término de A es el doble del término de B en la misma posición",
+     "Los dos patrones tienen la misma regla"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "A adds 4 and B adds 2, so A grows twice as fast: 4 = 2 × 2, 8 = 2 × 4, 16 = 2 × 8. A is double B, not half of it.",
+    "fr": "A ajoute 4 et B ajoute 2 : A grandit deux fois plus vite. 4 = 2 × 2, 8 = 2 × 4, 16 = 2 × 8. A est le double de B, pas la moitié.",
+    "ht": "A adisyone 4 epi B adisyone 2, kidonk A grandi de fwa pi vit: 4 = 2 × 2, 8 = 2 × 4, 16 = 2 × 8. A se doub B, pa mwatye l.",
+    "es": "A suma 4 y B suma 2, así que A crece el doble de rápido: 4 = 2 × 2, 8 = 2 × 4, 16 = 2 × 8. A es el doble de B, no la mitad."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Pattern A starts at 1 and adds 2. Pattern B starts at 3 and adds 6. Which are the first three ordered pairs (A, B)?",
+    "fr": "La suite A commence à 1 et ajoute 2. La suite B commence à 3 et ajoute 6. Quels sont les trois premiers couples (A, B) ?",
+    "ht": "Modèl A kòmanse nan 1 epi adisyone 2. Modèl B kòmanse nan 3 epi adisyone 6. Ki twa premye pè òdone (A, B) yo?",
+    "es": "El patrón A empieza en 1 y suma 2. El patrón B empieza en 3 y suma 6. ¿Cuáles son los tres primeros pares ordenados (A, B)?"
+   },
+   "o": {
+    "en": [
+     "(1, 3), (3, 9), (5, 15)",
+     "(1, 3), (2, 9), (3, 15)",
+     "(3, 1), (9, 3), (15, 5)",
+     "(1, 3), (3, 6), (5, 9)"
+    ],
+    "fr": [
+     "(1, 3), (3, 9), (5, 15)",
+     "(1, 3), (2, 9), (3, 15)",
+     "(3, 1), (9, 3), (15, 5)",
+     "(1, 3), (3, 6), (5, 9)"
+    ],
+    "ht": [
+     "(1, 3), (3, 9), (5, 15)",
+     "(1, 3), (2, 9), (3, 15)",
+     "(3, 1), (9, 3), (15, 5)",
+     "(1, 3), (3, 6), (5, 9)"
+    ],
+    "es": [
+     "(1, 3), (3, 9), (5, 15)",
+     "(1, 3), (2, 9), (3, 15)",
+     "(3, 1), (9, 3), (15, 5)",
+     "(1, 3), (3, 6), (5, 9)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A: 1, 3, 5. B: 3, 9, 15. Pairs (A, B): (1, 3), (3, 9), (5, 15) — A first, B second. Each B term is 3 times the A term.",
+    "fr": "A : 1, 3, 5. B : 3, 9, 15. Couples (A, B) : (1, 3), (3, 9), (5, 15) — A d’abord, B ensuite. Chaque terme de B vaut 3 fois le terme de A.",
+    "ht": "A: 1, 3, 5. B: 3, 9, 15. Pè (A, B): (1, 3), (3, 9), (5, 15) — A anvan, B apre. Chak tèm B se 3 fwa tèm A.",
+    "es": "A: 1, 3, 5. B: 3, 9, 15. Pares (A, B): (1, 3), (3, 9), (5, 15) — primero A, después B. Cada término de B es 3 veces el de A."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Kai sees 3, 6, … and says the next two terms MUST be 9, 12. What is true?",
+    "fr": "Kai voit 3, 6, … et dit que les deux termes suivants sont FORCÉMENT 9, 12. Qu’est-ce qui est vrai ?",
+    "ht": "Kai wè 3, 6, … epi li di de tèm k ap vini yo FÒK se 9, 12. Kisa ki vre?",
+    "es": "Kai ve 3, 6, … y dice que los dos términos siguientes TIENEN que ser 9, 12. ¿Qué es verdad?"
+   },
+   "o": {
+    "en": [
+     "Kai is right: patterns always add the same amount",
+     "Kai is wrong: it must be 12, 24",
+     "Kai is right: the rule is always add 3",
+     "Not enough information: add 3 gives 9, 12 and multiply by 2 gives 12, 24"
+    ],
+    "fr": [
+     "Kai a raison : une suite ajoute toujours la même quantité",
+     "Kai a tort : c’est forcément 12, 24",
+     "Kai a raison : la règle est toujours ajouter 3",
+     "Pas assez d’informations : ajouter 3 donne 9, 12 et multiplier par 2 donne 12, 24"
+    ],
+    "ht": [
+     "Kai gen rezon: yon modèl toujou adisyone menm kantite",
+     "Kai pa gen rezon: fòk se 12, 24",
+     "Kai gen rezon: règ la toujou adisyone 3",
+     "Pa gen ase enfòmasyon: adisyone 3 bay 9, 12 epi miltipliye pa 2 bay 12, 24"
+    ],
+    "es": [
+     "Kai tiene razón: un patrón siempre suma lo mismo",
+     "Kai se equivoca: tiene que ser 12, 24",
+     "Kai tiene razón: la regla siempre es sumar 3",
+     "No hay suficiente información: sumar 3 da 9, 12 y multiplicar por 2 da 12, 24"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "Two terms fit more than one rule: 3 + 3 = 6 and 3 × 2 = 6. Without the rule or more terms, we cannot be sure.",
+    "fr": "Deux termes conviennent à plus d’une règle : 3 + 3 = 6 et 3 × 2 = 6. Sans la règle ou d’autres termes, on ne peut pas être sûr.",
+    "ht": "De tèm mache pou plis pase yon règ: 3 + 3 = 6 ak 3 × 2 = 6. San règ la oswa plis tèm, nou pa ka sèten.",
+    "es": "Dos términos sirven para más de una regla: 3 + 3 = 6 y 3 × 2 = 6. Sin la regla o más términos, no se puede estar seguro."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M5.NBT2 — division with two-digit divisors): 1,728 ÷ 24 = ?",
+    "fr": "Révision (M5.NBT2 — division par un nombre à deux chiffres) : 1 728 ÷ 24 = ?",
+    "ht": "Revizyon (M5.NBT2 — divizyon pa yon nonm de chif): 1 728 ÷ 24 = ?",
+    "es": "Repaso (M5.NBT2 — división con divisores de dos cifras): 1728 ÷ 24 = ?"
+   },
+   "a": "72",
+   "calc": "1728/24",
+   "why": {
+    "en": "24 into 172 is 7 (168), 4 left; bring down 8: 48 = 24 × 2. Quotient 72. Check: 72 × 24 = 1,728.",
+    "fr": "24 dans 172 : 7 (168), il reste 4 ; on abaisse le 8 : 48 = 24 × 2. Quotient 72. Vérification : 72 × 24 = 1 728.",
+    "ht": "24 nan 172: 7 (168), li rete 4; desann 8 la: 48 = 24 × 2. Kosyan 72. Verifye: 72 × 24 = 1 728.",
+    "es": "24 en 172: 7 (168), sobran 4; se baja el 8: 48 = 24 × 2. Cociente 72. Comprobación: 72 × 24 = 1728."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M5.OA1 — order of operations): 3 + 4 × (10 − 6) = ?",
+    "fr": "Révision (M5.OA1 — priorités opératoires) : 3 + 4 × (10 − 6) = ?",
+    "ht": "Revizyon (M5.OA1 — lòd operasyon): 3 + 4 × (10 − 6) = ?",
+    "es": "Repaso (M5.OA1 — orden de las operaciones): 3 + 4 × (10 − 6) = ?"
+   },
+   "a": "19",
+   "calc": "3+4*(10-6)",
+   "why": {
+    "en": "Brackets first: 10 − 6 = 4. Then multiplication: 4 × 4 = 16. Then addition: 3 + 16 = 19.",
+    "fr": "D’abord les parenthèses : 10 − 6 = 4. Puis la multiplication : 4 × 4 = 16. Puis l’addition : 3 + 16 = 19.",
+    "ht": "Parantèz anvan: 10 − 6 = 4. Apre sa miltiplikasyon: 4 × 4 = 16. Apre sa adisyon: 3 + 16 = 19.",
+    "es": "Primero los paréntesis: 10 − 6 = 4. Luego la multiplicación: 4 × 4 = 16. Luego la suma: 3 + 16 = 19."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M4.OA3 — factors, multiples and prime numbers): The multiples of 7 make the pattern 7, 14, 21, … What is the 9th multiple of 7?",
+    "fr": "Révision (M4.OA3 — diviseurs, multiples et nombres premiers) : Les multiples de 7 forment la suite 7, 14, 21, … Quel est le 9e multiple de 7 ?",
+    "ht": "Revizyon (M4.OA3 — divizè, miltip ak nonm premye): Miltip 7 yo fè modèl 7, 14, 21, … Ki 9yèm miltip 7?",
+    "es": "Repaso (M4.OA3 — factores, múltiplos y números primos): Los múltiplos de 7 forman el patrón 7, 14, 21, … ¿Cuál es el 9.º múltiplo de 7?"
+   },
+   "a": "63",
+   "calc": "7*9",
+   "why": {
+    "en": "The nth multiple of 7 is 7 × n: 7 × 9 = 63. Multiples are an adding pattern: add 7 each time.",
+    "fr": "Le n-ième multiple de 7 vaut 7 × n : 7 × 9 = 63. Les multiples forment une suite où l’on ajoute 7 à chaque fois.",
+    "ht": "Miltip nimewo n nan se 7 × n: 7 × 9 = 63. Miltip yo se yon modèl ki adisyone 7 chak fwa.",
+    "es": "El múltiplo número n de 7 es 7 × n: 7 × 9 = 63. Los múltiplos son un patrón que suma 7 cada vez."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Make two patterns of your own so that every term of the second is 5 times the term of the first in the same position. Type the two rules, the first six terms of each, the six ordered pairs, and explain why your rules make the second pattern 5 times the first.",
+   "fr": "Invente deux suites telles que chaque terme de la seconde vaut 5 fois le terme de la première au même rang. Tape les deux règles, les six premiers termes de chacune, les six couples, et explique pourquoi tes règles rendent la seconde suite 5 fois plus grande que la première.",
+   "ht": "Envante de modèl pa w kote chak tèm dezyèm nan se 5 fwa tèm premye a nan menm pozisyon an. Tape de règ yo, sis premye tèm chak, sis pè òdone yo, epi eksplike poukisa règ ou yo fè dezyèm modèl la 5 fwa premye a.",
+   "es": "Inventa dos patrones de modo que cada término del segundo sea 5 veces el término del primero en la misma posición. Escribe las dos reglas, los seis primeros términos de cada uno, los seis pares ordenados, y explica por qué tus reglas hacen que el segundo patrón sea 5 veces el primero."
+  },
+  {
+   "en": "Pentagons of matchsticks in a row, each sharing one side with the next: 1 pentagon uses 5 sticks, 2 use 9, 3 use 13. Type a table for 1 to 5 pentagons, the rule for the number of sticks, the number of sticks for 25 pentagons, and how many pentagons 121 sticks make.",
+   "fr": "Des pentagones d’allumettes en ligne, chacun partageant un côté avec le suivant : 1 pentagone utilise 5 allumettes, 2 en utilisent 9, 3 en utilisent 13. Tape un tableau pour 1 à 5 pentagones, la règle du nombre d’allumettes, le nombre d’allumettes pour 25 pentagones, et combien de pentagones on fait avec 121 allumettes.",
+   "ht": "Pentagòn alimèt sou yon liy, chak pataje yon bò ak sa k ap vini an: 1 pentagòn sèvi ak 5 alimèt, 2 sèvi ak 9, 3 sèvi ak 13. Tape yon tablo pou 1 rive 5 pentagòn, règ pou kantite alimèt yo, kantite alimèt pou 25 pentagòn, ak konbyen pentagòn 121 alimèt fè.",
+   "es": "Pentágonos de palillos en fila, cada uno comparte un lado con el siguiente: 1 pentágono usa 5 palillos, 2 usan 9, 3 usan 13. Escribe una tabla de 1 a 5 pentágonos, la regla del número de palillos, el número de palillos para 25 pentágonos y cuántos pentágonos se forman con 121 palillos."
+  },
+  {
+   "en": "Add two triangular numbers that are next to each other: 1 + 3, 3 + 6, 6 + 10, 10 + 15. Type the four sums. What kind of numbers are they? Test your idea on 15 + 21 and 21 + 28, and type the rule you discovered.",
+   "fr": "Additionne deux nombres triangulaires voisins : 1 + 3, 3 + 6, 6 + 10, 10 + 15. Tape les quatre sommes. Quelle sorte de nombres sont-elles ? Teste ton idée avec 15 + 21 et 21 + 28, et tape la règle que tu as découverte.",
+   "ht": "Adisyone de nonm triyangilè ki youn bò lòt: 1 + 3, 3 + 6, 6 + 10, 10 + 15. Tape kat sòm yo. Ki kalite nonm yo ye? Teste lide w ak 15 + 21 ak 21 + 28, epi tape règ ou dekouvri a.",
+   "es": "Suma dos números triangulares vecinos: 1 + 3, 3 + 6, 6 + 10, 10 + 15. Escribe las cuatro sumas. ¿Qué clase de números son? Prueba tu idea con 15 + 21 y 21 + 28, y escribe la regla que descubriste."
+  }
+ ],
+ "task": {
+  "en": "Patterns in your calendar, in the built-in sheet (🛠). (1) Look at this month on a calendar at home or on the phone's calendar. (2) In A1 to A5 type the positions 1, 2, 3, 4, 5. (3) In B1 type the date of the first Monday of the month. In B2 type =B1+7, and do the same in B3 to B5 (=B2+7, …). (4) Find a position rule for the Mondays: date = 7 × position − a number (the number can be 0). In C1 type =7*A1- followed by your number, copy it down to C5 and check that column C matches column B. (5) Type whether this month really has a 5th Monday (compare B5 with the number of days in the month) and explain why the rule stops working at the end of a month. No outside websites: only this lesson, a calendar and the built-in sheet.",
+  "fr": "Des suites dans ton calendrier, dans le tableur intégré (🛠). (1) Regarde ce mois-ci sur un calendrier de la maison ou dans le calendrier du téléphone. (2) En A1 à A5, tape les rangs 1, 2, 3, 4, 5. (3) En B1, tape la date du premier lundi du mois. En B2, tape =B1+7, et fais de même en B3 à B5 (=B2+7, …). (4) Trouve une règle de rang pour les lundis : date = 7 × rang − un nombre (ce nombre peut être 0). En C1, tape =7*A1- suivi de ton nombre, recopie jusqu’en C5 et vérifie que la colonne C est égale à la colonne B. (5) Tape si ce mois a vraiment un 5e lundi (compare B5 au nombre de jours du mois) et explique pourquoi la règle ne marche plus à la fin du mois. Pas de sites web extérieurs : seulement cette leçon, un calendrier et le tableur intégré.",
+  "ht": "Modèl nan kalandriye w, nan tablo entegre a (🛠). (1) Gade mwa sa a nan yon kalandriye lakay ou oswa nan kalandriye telefòn nan. (2) Nan A1 rive A5, tape pozisyon 1, 2, 3, 4, 5. (3) Nan B1, tape dat premye lendi mwa a. Nan B2, tape =B1+7, epi fè menm bagay nan B3 rive B5 (=B2+7, …). (4) Jwenn yon règ pozisyon pou lendi yo: dat = 7 × pozisyon − yon nonm (nonm sa a ka 0). Nan C1, tape =7*A1- epi nonm ou an, kopye l jiska C5 epi verifye kolòn C egal kolòn B. (5) Tape si mwa sa a vrèman gen yon 5yèm lendi (konpare B5 ak kantite jou nan mwa a) epi eksplike poukisa règ la sispann mache nan fen mwa a. Pa gen sit entènèt deyò: sèlman leson sa a, yon kalandriye ak tablo entegre a.",
+  "es": "Patrones en tu calendario, en la hoja de cálculo integrada (🛠). (1) Mira este mes en un calendario de casa o en el calendario del teléfono. (2) En A1 a A5 escribe las posiciones 1, 2, 3, 4, 5. (3) En B1 escribe la fecha del primer lunes del mes. En B2 escribe =B1+7, y haz lo mismo en B3 a B5 (=B2+7, …). (4) Halla una regla de posición para los lunes: fecha = 7 × posición − un número (ese número puede ser 0). En C1 escribe =7*A1- seguido de tu número, cópialo hasta C5 y comprueba que la columna C coincide con la columna B. (5) Escribe si este mes tiene de verdad un 5.º lunes (compara B5 con el número de días del mes) y explica por qué la regla deja de funcionar al final del mes. Sin sitios web externos: solo esta lección, un calendario y la hoja de cálculo integrada."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "THE POSITION RULE OF ANY ADDING PATTERN, AND WORKING BACKWARDS (grade 6–7). If a pattern adds d each time and starts at a, then term = d × position + (a − d). For 11, 17, 23, 29: d = 6 and a = 11, so term = 6 × position + 5. Which position holds 179? 6 × position + 5 = 179, so 6 × position = 174 and position = 174 ÷ 6 = 29. Is 200 in the pattern? 200 − 5 = 195 and 195 ÷ 6 = 32.5, not a whole number, so 200 is NOT a term.",
+    "ADDING UP A PATTERN. To add 1 + 2 + 3 + … + 100, pair the first and last terms: 1 + 100 = 101, 2 + 99 = 101, and so on — 50 pairs of 101 make 50 × 101 = 5,050. A famous story says the young Carl Friedrich Gauss found this trick at school in Germany, though the details of the story may not be exact. The same idea shows that the sum of the first n odd numbers is n × n: 1 + 3 + 5 + 7 = 16 = 4 × 4.",
+    "COMPARING GROWTH: ADDING AGAINST DOUBLING. Plan A saves 100 gourdes in week 1 and adds 100 each week: 100, 200, 300, … (term = 100 × week). Plan B saves 1 gourde in week 1 and doubles each week: 1, 2, 4, 8, … In week 10, A has 1,000 and B has 512; in week 11, A has 1,100 and B has 1,024; in week 12, A has 1,200 but B has 2,048. Doubling starts slowly but always overtakes adding in the end. A rule like y = 3x + 1 links two patterns directly: x = 1, 2, 3 gives y = 4, 7, 10, and each ordered pair (x, y) follows the same rule."
+   ],
+   "fr": [
+    "LA RÈGLE DE RANG DE TOUTE SUITE OÙ L’ON AJOUTE, ET TRAVAILLER À L’ENVERS (niveau 6e–5e). Si une suite ajoute d à chaque fois et commence à a, alors terme = d × rang + (a − d). Pour 11, 17, 23, 29 : d = 6 et a = 11, donc terme = 6 × rang + 5. Quel rang contient 179 ? 6 × rang + 5 = 179, donc 6 × rang = 174 et rang = 174 ÷ 6 = 29. 200 est-il dans la suite ? 200 − 5 = 195 et 195 ÷ 6 = 32,5, ce n’est pas un nombre entier, donc 200 n’est PAS un terme.",
+    "ADDITIONNER UNE SUITE. Pour calculer 1 + 2 + 3 + … + 100, on associe le premier et le dernier terme : 1 + 100 = 101, 2 + 99 = 101, et ainsi de suite — 50 paires de 101 font 50 × 101 = 5 050. Une histoire célèbre dit que le jeune Carl Friedrich Gauss a trouvé cette astuce à l’école en Allemagne, même si les détails de l’histoire ne sont peut-être pas exacts. La même idée montre que la somme des n premiers nombres impairs vaut n × n : 1 + 3 + 5 + 7 = 16 = 4 × 4.",
+    "COMPARER LES CROISSANCES : AJOUTER CONTRE DOUBLER. Le plan A épargne 100 gourdes la semaine 1 et ajoute 100 chaque semaine : 100, 200, 300, … (terme = 100 × semaine). Le plan B épargne 1 gourde la semaine 1 et double chaque semaine : 1, 2, 4, 8, … La semaine 10, A a 1 000 et B a 512 ; la semaine 11, A a 1 100 et B a 1 024 ; la semaine 12, A a 1 200 mais B a 2 048. Doubler commence lentement mais finit toujours par dépasser ajouter. Une règle comme y = 3x + 1 relie directement deux suites : x = 1, 2, 3 donne y = 4, 7, 10, et chaque couple (x, y) suit la même règle."
+   ],
+   "ht": [
+    "RÈG POZISYON NENPÒT MODÈL KI ADISYONE, AK TRAVAY A LANVÈS (nivo 6yèm–7yèm ane). Si yon modèl adisyone d chak fwa epi li kòmanse nan a, lè sa a tèm = d × pozisyon + (a − d). Pou 11, 17, 23, 29: d = 6 epi a = 11, kidonk tèm = 6 × pozisyon + 5. Ki pozisyon ki gen 179? 6 × pozisyon + 5 = 179, kidonk 6 × pozisyon = 174 epi pozisyon = 174 ÷ 6 = 29. Èske 200 nan modèl la? 200 − 5 = 195 epi 195 ÷ 6 = 32,5, se pa yon nonm antye, kidonk 200 PA yon tèm.",
+    "ADISYONE YON MODÈL. Pou adisyone 1 + 2 + 3 + … + 100, mete premye ak dènye tèm nan ansanm: 1 + 100 = 101, 2 + 99 = 101, elatriye — 50 pè 101 fè 50 × 101 = 5 050. Yon istwa popilè di jèn Carl Friedrich Gauss te jwenn ti fason sa a lekòl an Almay, menm si detay istwa a ka pa egzak. Menm lide a montre sòm n premye nonm enpè yo se n × n: 1 + 3 + 5 + 7 = 16 = 4 × 4.",
+    "KONPARE KWASANS: ADISYONE KONTRE DOUBLE. Plan A sere 100 goud nan semèn 1 epi li ajoute 100 chak semèn: 100, 200, 300, … (tèm = 100 × semèn). Plan B sere 1 goud nan semèn 1 epi li double chak semèn: 1, 2, 4, 8, … Nan semèn 10, A gen 1 000 epi B gen 512; nan semèn 11, A gen 1 100 epi B gen 1 024; nan semèn 12, A gen 1 200 men B gen 2 048. Double kòmanse dousman men li toujou fini pa depase adisyone. Yon règ tankou y = 3x + 1 konekte de modèl dirèkteman: x = 1, 2, 3 bay y = 4, 7, 10, epi chak pè òdone (x, y) swiv menm règ la."
+   ],
+   "es": [
+    "LA REGLA DE POSICIÓN DE CUALQUIER PATRÓN QUE SUMA, Y TRABAJAR AL REVÉS (nivel de 6.º–7.º). Si un patrón suma d cada vez y empieza en a, entonces término = d × posición + (a − d). En 11, 17, 23, 29: d = 6 y a = 11, así que término = 6 × posición + 5. ¿Qué posición ocupa 179? 6 × posición + 5 = 179, así que 6 × posición = 174 y posición = 174 ÷ 6 = 29. ¿Está 200 en el patrón? 200 − 5 = 195 y 195 ÷ 6 = 32,5, que no es un número entero, así que 200 NO es un término.",
+    "SUMAR UN PATRÓN. Para sumar 1 + 2 + 3 + … + 100, se emparejan el primer y el último término: 1 + 100 = 101, 2 + 99 = 101, y así sucesivamente — 50 pares de 101 dan 50 × 101 = 5050. Una historia famosa cuenta que el joven Carl Friedrich Gauss descubrió este truco en la escuela en Alemania, aunque puede que los detalles de la historia no sean exactos. La misma idea muestra que la suma de los n primeros números impares es n × n: 1 + 3 + 5 + 7 = 16 = 4 × 4.",
+    "COMPARAR EL CRECIMIENTO: SUMAR FRENTE A DUPLICAR. El plan A ahorra 100 gourdes la semana 1 y suma 100 cada semana: 100, 200, 300, … (término = 100 × semana). El plan B ahorra 1 gourde la semana 1 y duplica cada semana: 1, 2, 4, 8, … En la semana 10, A tiene 1000 y B tiene 512; en la semana 11, A tiene 1100 y B tiene 1024; en la semana 12, A tiene 1200 pero B tiene 2048. Duplicar empieza despacio pero siempre acaba superando a sumar. Una regla como y = 3x + 1 une dos patrones directamente: x = 1, 2, 3 da y = 4, 7, 10, y cada par ordenado (x, y) sigue la misma regla."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the 40th term of 11, 17, 23, 29, …?",
+     "fr": "Quel est le 40e terme de 11, 17, 23, 29, … ?",
+     "ht": "Ki 40yèm tèm nan modèl 11, 17, 23, 29, …?",
+     "es": "¿Cuál es el término 40 de 11, 17, 23, 29, …?"
+    },
+    "a": "245",
+    "calc": "11+39*6",
+    "why": {
+     "en": "Term = 6 × position + 5, so 6 × 40 + 5 = 245. (Or 11 + 39 × 6 = 245.)",
+     "fr": "Terme = 6 × rang + 5, donc 6 × 40 + 5 = 245. (Ou 11 + 39 × 6 = 245.)",
+     "ht": "Tèm = 6 × pozisyon + 5, kidonk 6 × 40 + 5 = 245. (Oswa 11 + 39 × 6 = 245.)",
+     "es": "Término = 6 × posición + 5, así que 6 × 40 + 5 = 245. (O 11 + 39 × 6 = 245.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "In the pattern 11, 17, 23, 29, …, which position holds the term 251?",
+     "fr": "Dans la suite 11, 17, 23, 29, …, à quel rang se trouve le terme 251 ?",
+     "ht": "Nan modèl 11, 17, 23, 29, …, nan ki pozisyon tèm 251 la ye?",
+     "es": "En el patrón 11, 17, 23, 29, …, ¿en qué posición está el término 251?"
+    },
+    "a": "41",
+    "calc": "(251-5)/6",
+    "why": {
+     "en": "6 × position + 5 = 251, so 6 × position = 246 and position = 246 ÷ 6 = 41. Check: 6 × 41 + 5 = 251.",
+     "fr": "6 × rang + 5 = 251, donc 6 × rang = 246 et rang = 246 ÷ 6 = 41. Vérification : 6 × 41 + 5 = 251.",
+     "ht": "6 × pozisyon + 5 = 251, kidonk 6 × pozisyon = 246 epi pozisyon = 246 ÷ 6 = 41. Verifye: 6 × 41 + 5 = 251.",
+     "es": "6 × posición + 5 = 251, así que 6 × posición = 246 y posición = 246 ÷ 6 = 41. Comprobación: 6 × 41 + 5 = 251."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "1 + 2 + 3 + … + 50 = ?",
+     "fr": "1 + 2 + 3 + … + 50 = ?",
+     "ht": "1 + 2 + 3 + … + 50 = ?",
+     "es": "1 + 2 + 3 + … + 50 = ?"
+    },
+    "a": "1275",
+    "calc": "50*51/2",
+    "why": {
+     "en": "Pair first and last: 1 + 50 = 51, 2 + 49 = 51, … There are 25 pairs: 25 × 51 = 1,275.",
+     "fr": "On associe le premier et le dernier : 1 + 50 = 51, 2 + 49 = 51, … Il y a 25 paires : 25 × 51 = 1 275.",
+     "ht": "Mete premye ak dènye ansanm: 1 + 50 = 51, 2 + 49 = 51, … Gen 25 pè: 25 × 51 = 1 275.",
+     "es": "Se empareja el primero con el último: 1 + 50 = 51, 2 + 49 = 51, … Hay 25 pares: 25 × 51 = 1275."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the sum of the first 12 odd numbers (1 + 3 + 5 + … + 23)?",
+     "fr": "Quelle est la somme des 12 premiers nombres impairs (1 + 3 + 5 + … + 23) ?",
+     "ht": "Ki sòm 12 premye nonm enpè yo (1 + 3 + 5 + … + 23)?",
+     "es": "¿Cuál es la suma de los 12 primeros números impares (1 + 3 + 5 + … + 23)?"
+    },
+    "a": "144",
+    "calc": "6*(1+23)",
+    "why": {
+     "en": "The sum of the first n odd numbers is n × n: 12 × 12 = 144. Pairing also works: 6 pairs of 1 + 23 = 24 give 6 × 24 = 144.",
+     "fr": "La somme des n premiers impairs vaut n × n : 12 × 12 = 144. Les paires marchent aussi : 6 paires de 1 + 23 = 24 donnent 6 × 24 = 144.",
+     "ht": "Sòm n premye nonm enpè yo se n × n: 12 × 12 = 144. Pè yo mache tou: 6 pè 1 + 23 = 24 bay 6 × 24 = 144.",
+     "es": "La suma de los n primeros impares es n × n: 12 × 12 = 144. Los pares también sirven: 6 pares de 1 + 23 = 24 dan 6 × 24 = 144."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two patterns are linked by the rule y = 3x + 1. What is y when x = 15?",
+     "fr": "Deux suites sont liées par la règle y = 3x + 1. Combien vaut y quand x = 15 ?",
+     "ht": "De modèl konekte ak règ y = 3x + 1. Konbyen y vo lè x = 15?",
+     "es": "Dos patrones están unidos por la regla y = 3x + 1. ¿Cuánto vale y cuando x = 15?"
+    },
+    "a": "46",
+    "calc": "3*15+1",
+    "why": {
+     "en": "y = 3 × 15 + 1 = 45 + 1 = 46. The ordered pair is (15, 46).",
+     "fr": "y = 3 × 15 + 1 = 45 + 1 = 46. Le couple est (15, 46).",
+     "ht": "y = 3 × 15 + 1 = 45 + 1 = 46. Pè òdone a se (15, 46).",
+     "es": "y = 3 × 15 + 1 = 45 + 1 = 46. El par ordenado es (15, 46)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "With the rule y = 3x + 1, what is x when y = 100?",
+     "fr": "Avec la règle y = 3x + 1, combien vaut x quand y = 100 ?",
+     "ht": "Ak règ y = 3x + 1, konbyen x vo lè y = 100?",
+     "es": "Con la regla y = 3x + 1, ¿cuánto vale x cuando y = 100?"
+    },
+    "a": "33",
+    "calc": "(100-1)/3",
+    "why": {
+     "en": "Work backwards: 100 − 1 = 99, then 99 ÷ 3 = 33. Check: 3 × 33 + 1 = 100.",
+     "fr": "On travaille à l’envers : 100 − 1 = 99, puis 99 ÷ 3 = 33. Vérification : 3 × 33 + 1 = 100.",
+     "ht": "Travay a lanvès: 100 − 1 = 99, apre sa 99 ÷ 3 = 33. Verifye: 3 × 33 + 1 = 100.",
+     "es": "Se trabaja al revés: 100 − 1 = 99, luego 99 ÷ 3 = 33. Comprobación: 3 × 33 + 1 = 100."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A pattern starts at 3 and doubles each time: 3, 6, 12, … What is its 8th term?",
+     "fr": "Une suite commence à 3 et double à chaque fois : 3, 6, 12, … Quel est son 8e terme ?",
+     "ht": "Yon modèl kòmanse nan 3 epi li double chak fwa: 3, 6, 12, … Ki 8yèm tèm li?",
+     "es": "Un patrón empieza en 3 y se duplica cada vez: 3, 6, 12, … ¿Cuál es su 8.º término?"
+    },
+    "a": "384",
+    "calc": "3*2^7",
+    "why": {
+     "en": "From the 1st to the 8th term there are 7 doublings: 3 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 3 × 128 = 384. (3, 6, 12, 24, 48, 96, 192, 384.)",
+     "fr": "Du 1er au 8e terme, il y a 7 doublements : 3 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 3 × 128 = 384. (3, 6, 12, 24, 48, 96, 192, 384.)",
+     "ht": "Soti nan 1ye a rive nan 8yèm tèm nan, gen 7 fwa double: 3 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 3 × 128 = 384. (3, 6, 12, 24, 48, 96, 192, 384.)",
+     "es": "Del 1.er al 8.º término hay 7 duplicaciones: 3 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 3 × 128 = 384. (3, 6, 12, 24, 48, 96, 192, 384.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The pattern 2, 5, 10, 17, 26, … is each square number plus 1. What is its 10th term?",
+     "fr": "La suite 2, 5, 10, 17, 26, … est chaque nombre carré plus 1. Quel est son 10e terme ?",
+     "ht": "Modèl 2, 5, 10, 17, 26, … se chak nonm kare plis 1. Ki 10yèm tèm li?",
+     "es": "El patrón 2, 5, 10, 17, 26, … es cada número cuadrado más 1. ¿Cuál es su término 10?"
+    },
+    "a": "101",
+    "calc": "10*10+1",
+    "why": {
+     "en": "Term = position × position + 1 (1 × 1 + 1 = 2, 2 × 2 + 1 = 5, …), so the 10th term is 10 × 10 + 1 = 101.",
+     "fr": "Terme = rang × rang + 1 (1 × 1 + 1 = 2, 2 × 2 + 1 = 5, …), donc le 10e terme vaut 10 × 10 + 1 = 101.",
+     "ht": "Tèm = pozisyon × pozisyon + 1 (1 × 1 + 1 = 2, 2 × 2 + 1 = 5, …), kidonk 10yèm tèm nan se 10 × 10 + 1 = 101.",
+     "es": "Término = posición × posición + 1 (1 × 1 + 1 = 2, 2 × 2 + 1 = 5, …), así que el término 10 es 10 × 10 + 1 = 101."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Hexagons of matchsticks in a row, each sharing one side with the next: 1 hexagon uses 6 sticks, 2 use 11, 3 use 16. How many hexagons can you make with exactly 101 sticks?",
+     "fr": "Des hexagones d’allumettes en ligne, chacun partageant un côté avec le suivant : 1 hexagone utilise 6 allumettes, 2 en utilisent 11, 3 en utilisent 16. Combien d’hexagones peut-on faire avec exactement 101 allumettes ?",
+     "ht": "Egzagòn alimèt sou yon liy, chak pataje yon bò ak sa k ap vini an: 1 egzagòn sèvi ak 6 alimèt, 2 sèvi ak 11, 3 sèvi ak 16. Konbyen egzagòn ou ka fè ak egzakteman 101 alimèt?",
+     "es": "Hexágonos de palillos en fila, cada uno comparte un lado con el siguiente: 1 hexágono usa 6 palillos, 2 usan 11, 3 usan 16. ¿Cuántos hexágonos se pueden hacer con exactamente 101 palillos?"
+    },
+    "a": "20",
+    "calc": "(101-1)/5",
+    "why": {
+     "en": "Each new hexagon adds 5 sticks, so sticks = 5 × hexagons + 1. 5 × hexagons + 1 = 101, so 5 × hexagons = 100 and hexagons = 20.",
+     "fr": "Chaque nouvel hexagone ajoute 5 allumettes, donc allumettes = 5 × hexagones + 1. 5 × hexagones + 1 = 101, donc 5 × hexagones = 100 et hexagones = 20.",
+     "ht": "Chak nouvo egzagòn ajoute 5 alimèt, kidonk alimèt = 5 × egzagòn + 1. 5 × egzagòn + 1 = 101, kidonk 5 × egzagòn = 100 epi egzagòn = 20.",
+     "es": "Cada hexágono nuevo añade 5 palillos, así que palillos = 5 × hexágonos + 1. 5 × hexágonos + 1 = 101, así que 5 × hexágonos = 100 y hexágonos = 20."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the 12th term of the Fibonacci sequence 1, 1, 2, 3, 5, 8, …?",
+     "fr": "Quel est le 12e terme de la suite de Fibonacci 1, 1, 2, 3, 5, 8, … ?",
+     "ht": "Ki 12yèm tèm nan sekans Fibonacci 1, 1, 2, 3, 5, 8, …?",
+     "es": "¿Cuál es el término 12 de la sucesión de Fibonacci 1, 1, 2, 3, 5, 8, …?"
+    },
+    "a": "144",
+    "calc": "55+89",
+    "why": {
+     "en": "Keep adding the two terms before: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. The 12th term is 55 + 89 = 144 (which is also 12 × 12!).",
+     "fr": "On continue d’additionner les deux termes précédents : 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. Le 12e terme vaut 55 + 89 = 144 (qui est aussi 12 × 12 !).",
+     "ht": "Kontinye adisyone de tèm ki anvan yo: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. 12yèm tèm nan se 55 + 89 = 144 (ki se 12 × 12 tou!).",
+     "es": "Se siguen sumando los dos términos anteriores: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. El término 12 es 55 + 89 = 144 (¡que también es 12 × 12!)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Is 500 a term of the pattern 7, 12, 17, 22, …?",
+     "fr": "500 est-il un terme de la suite 7, 12, 17, 22, … ?",
+     "ht": "Èske 500 se yon tèm nan modèl 7, 12, 17, 22, …?",
+     "es": "¿Es 500 un término del patrón 7, 12, 17, 22, …?"
+    },
+    "o": {
+     "en": [
+      "Yes, it is the 100th term",
+      "No, because 500 − 2 = 498 is not a multiple of 5",
+      "Yes, because 500 is a multiple of 5",
+      "No, because the pattern goes down"
+     ],
+     "fr": [
+      "Oui, c’est le 100e terme",
+      "Non, car 500 − 2 = 498 n’est pas un multiple de 5",
+      "Oui, car 500 est un multiple de 5",
+      "Non, car la suite descend"
+     ],
+     "ht": [
+      "Wi, se 100yèm tèm nan",
+      "Non, paske 500 − 2 = 498 pa yon miltip 5",
+      "Wi, paske 500 se yon miltip 5",
+      "Non, paske modèl la ap desann"
+     ],
+     "es": [
+      "Sí, es el término 100",
+      "No, porque 500 − 2 = 498 no es múltiplo de 5",
+      "Sí, porque 500 es múltiplo de 5",
+      "No, porque el patrón baja"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "Term = 5 × position + 2, so every term is 2 more than a multiple of 5 (it ends in 2 or 7). 498 ÷ 5 = 99.6 is not whole. The 100th term is 502, and the 99th is 497.",
+     "fr": "Terme = 5 × rang + 2 : chaque terme a 2 de plus qu’un multiple de 5 (il finit par 2 ou 7). 498 ÷ 5 = 99,6 n’est pas entier. Le 100e terme est 502 et le 99e 497.",
+     "ht": "Tèm = 5 × pozisyon + 2, kidonk chak tèm 2 plis pase yon miltip 5 (li fini ak 2 oswa 7). 498 ÷ 5 = 99,6 pa yon nonm antye. 100yèm tèm nan se 502, epi 99yèm nan se 497.",
+     "es": "Término = 5 × posición + 2, así que cada término es 2 más que un múltiplo de 5 (termina en 2 o en 7). 498 ÷ 5 = 99,6 no es entero. El término 100 es 502 y el 99 es 497."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): two savings plans in the built-in sheet (amounts are examples only). (1) In A1 to A10 type the weeks 1 to 10. (2) Plan A saves 200 gourdes in week 1 and adds 200 each week: in B1 type 200, in B2 type =B1+200, and do the same down to B10. (3) Plan B saves 1 gourde in week 1 and doubles each week: in C1 type 1, in C2 type =C1*2, and do the same down to C10. (4) Type the position rule for plan A, and check it on week 7. (5) Plan B is still behind in week 10. Predict the week in which plan B first has more than plan A, then check by continuing both patterns in your journal. (6) Write the ordered pairs (week, plan B) for weeks 1 to 5. (7) Write 100–150 words explaining why doubling starts slowly but wins in the end, and which plan you would choose for 6 weeks and for a whole year. No outside websites: only this lesson and the built-in sheet.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : deux plans d’épargne dans le tableur intégré (montants donnés en exemple seulement). (1) En A1 à A10, tape les semaines 1 à 10. (2) Le plan A épargne 200 gourdes la semaine 1 et ajoute 200 chaque semaine : en B1 tape 200, en B2 tape =B1+200, et fais de même jusqu’en B10. (3) Le plan B épargne 1 gourde la semaine 1 et double chaque semaine : en C1 tape 1, en C2 tape =C1*2, et fais de même jusqu’en C10. (4) Tape la règle de rang du plan A et vérifie-la sur la semaine 7. (5) Le plan B est encore derrière la semaine 10. Prédis la semaine où le plan B aura pour la première fois plus que le plan A, puis vérifie en continuant les deux suites dans ton journal. (6) Écris les couples (semaine, plan B) pour les semaines 1 à 5. (7) Écris 100 à 150 mots pour expliquer pourquoi doubler commence lentement mais gagne à la fin, et quel plan tu choisirais pour 6 semaines et pour une année entière. Pas de sites web extérieurs : seulement cette leçon et le tableur intégré.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou): de plan pou sere lajan nan tablo entegre a (montan yo se egzanp sèlman). (1) Nan A1 rive A10, tape semèn 1 rive 10. (2) Plan A sere 200 goud nan semèn 1 epi li ajoute 200 chak semèn: nan B1 tape 200, nan B2 tape =B1+200, epi fè menm bagay jiska B10. (3) Plan B sere 1 goud nan semèn 1 epi li double chak semèn: nan C1 tape 1, nan C2 tape =C1*2, epi fè menm bagay jiska C10. (4) Tape règ pozisyon plan A epi verifye l sou semèn 7. (5) Plan B toujou dèyè nan semèn 10. Predi nan ki semèn plan B ap gen plis pase plan A pou premye fwa, apre sa verifye lè w kontinye de modèl yo nan jounal ou. (6) Ekri pè òdone (semèn, plan B) pou semèn 1 rive 5. (7) Ekri 100 a 150 mo pou eksplike poukisa double kòmanse dousman men li genyen nan fen, ak ki plan ou ta chwazi pou 6 semèn ak pou yon ane antye. Pa gen sit entènèt deyò: sèlman leson sa a ak tablo entegre a.",
+   "es": "Proyecto para ir más allá (20 a 30 minutos, escrito en tu diario): dos planes de ahorro en la hoja de cálculo integrada (cantidades solo de ejemplo). (1) En A1 a A10 escribe las semanas 1 a 10. (2) El plan A ahorra 200 gourdes la semana 1 y suma 200 cada semana: en B1 escribe 200, en B2 escribe =B1+200, y haz lo mismo hasta B10. (3) El plan B ahorra 1 gourde la semana 1 y duplica cada semana: en C1 escribe 1, en C2 escribe =C1*2, y haz lo mismo hasta C10. (4) Escribe la regla de posición del plan A y compruébala en la semana 7. (5) El plan B sigue por detrás en la semana 10. Predice en qué semana el plan B tendrá por primera vez más que el plan A, y compruébalo continuando los dos patrones en tu diario. (6) Escribe los pares ordenados (semana, plan B) de las semanas 1 a 5. (7) Escribe de 100 a 150 palabras explicando por qué duplicar empieza despacio pero gana al final, y qué plan elegirías para 6 semanas y para un año entero. Sin sitios web externos: solo esta lección y la hoja de cálculo integrada."
+  }
+ }
+}
