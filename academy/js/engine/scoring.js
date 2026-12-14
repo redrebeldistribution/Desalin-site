@@ -195,6 +195,8 @@ export async function scoreBaseline(tests, responses, rubrics, skillmap, curricu
     // after a reset the student answers an alternate version: score whichever version has answers (the newest one)
     let items = sec.items;
     for (const f of Object.values(tests.forms?.[sec.id] || {})) if (f.items.some((it) => !isBlank(responses[it.id]))) items = f.items;
+    // a question the parent voided (e.g. a listening question the phone could not play) counts neither for nor against
+    items = items.filter((it) => !extra.voided?.[it.id]);
     const scored = await scoreItems(tests.salt, items, finished(sec.id) ? responses : {}, finished(sec.id) ? rubrics : {});
     const sk = bySkill(scored);
     const sub = (subjects[sec.subject] ||= { skills: {}, items: [] });
@@ -204,7 +206,7 @@ export async function scoreBaseline(tests, responses, rubrics, skillmap, curricu
   const recheckNeed = {}, rc = tests.rechecks || {};
   for (const [subj, s] of Object.entries(subjects)) for (const k of Object.values(s.skills)) {
     if (!isCheck(k, rc)) continue;
-    const items = rc[k.skill];
+    const items = rc[k.skill].filter((it) => !extra.voided?.[it.id]);
     if (!items.some((it) => !isBlank(responses[it.id]))) { k.status = 'check'; (recheckNeed[subj] ||= []).push(k.skill); continue; }
     const extraK = bySkill(await scoreItems(tests.salt, items, responses, rubrics))[k.skill];
     k.earned += extraK.earned; k.max += extraK.max; k.answered += extraK.answered; k.blanks += extraK.blanks; k.items.push(...extraK.items); k.rechecked = true;

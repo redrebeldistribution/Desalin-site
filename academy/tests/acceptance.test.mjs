@@ -2318,3 +2318,16 @@ test('36. Listen button (owner, Dec 14 2026: "There is no sound to listen to")',
   assert.match(app, /B\.ttsShown \|\|= \{\}/, 'text fallback is recorded'); assert.match(app, /ttsNote\(R\)/, 'and shown to the parent');
   assert.ok(!/new SpeechSynthesisUtterance/.test(app), 'every read-aloud goes through speak()');
 });
+
+test('37. void a question (owner, Dec 14 2026: "Void that question if possible I had him move on")', async () => {
+  const resp = {}; for (const s of tests.sections) for (const it of s.items) if (it.type === 'mc') resp[it.id] = '0';
+  const sections = Object.fromEntries(tests.sections.map((s) => [s.id, { submittedAt: '2026-12-14T19:00:00Z' }]));
+  const ids = (r) => Object.values(r.subjects).flatMap((s) => s.items.map((x) => x.id));
+  const before = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur), { sections });
+  const after = await scoreBaseline(tests, resp, {}, skillmap, lessonIndex(cur), { sections, voided: { p09: { by: 'parent' } } });
+  assert.ok(ids(before).includes('p09')); assert.ok(!ids(after).includes('p09'), 'a voided question is not scored');
+  assert.equal(ids(after).length, ids(before).length - 1, 'nothing else changes');
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.equal((app.match(/voided: B\.voided \}\)/g) || []).length, 3, 'every report computation honours voided questions');
+  assert.match(app, /voidCard\(R\)/); assert.match(app, /voidBind\(R\)/);
+});
