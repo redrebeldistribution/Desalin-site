@@ -12,7 +12,7 @@ ES = {
 'M3.NF2': 'Fracciones equivalentes sencillas y comparar fracciones',
 'M3.MD1': 'Área contando cuadrados y multiplicando',
 'M3.MD2': 'Perímetro de figuras',
-'M3.MD3': 'Intervalos de tiempo; peso (lb, oz, g, kg) y volumen de líquidos',
+'M3.MD3': 'Intervalos de tiempo; masa (g, kg) y volumen de líquidos (mL, L)',
 'M3.DA1': 'Gráficas de barras con escala y pictogramas',
 # ---------- Math, grade 4 ----------
 'M4.NBT1': 'Valor posicional hasta 1 000 000 y redondeo',
