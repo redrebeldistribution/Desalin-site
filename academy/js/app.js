@@ -593,6 +593,34 @@ function ttsNote(R) {   // listening questions the phone could not play, shown t
   const ids = Object.keys(R.baseline?.ttsShown || {}); if (!ids.length) return '';
   return `<p class="notice small">🔇 ${L(['Listening questions shown as text because the phone played no sound', "Questions d'écoute affichées en texte car le téléphone n'a pas joué de son", 'Kesyon pou koute ki te montre an tèks paske telefòn nan pa t jwe son', 'Preguntas de escucha mostradas como texto porque el teléfono no reprodujo sonido'])}: <b>${ids.length}</b> (${ids.map(esc).join(', ')}). ${L(['These measured reading, not listening.', "Elles ont mesuré la lecture, pas l'écoute.", 'Yo mezire lekti, pa koute.', 'Midieron la lectura, no la escucha.'])}</p>`;
 }
+// Listening questions: the parent can void one that could not be heard (owner, Dec 14 2026: "Void that question if
+// possible I had him move on"). A voided question counts neither for nor against; it can be restored.
+function voidCard(R) {
+  const B = R.baseline || {}, rows = [];
+  for (const sec of S.C.tests.sections) {
+    const started = B.sections?.[sec.id] || sec.items.some((it) => !isBlank(B.responses?.[it.id]));
+    if (!started) continue;
+    for (const it of sec.items) if (it.tts) rows.push({ sec, it });
+  }
+  if (!rows.length) return '';
+  const st = (it) => B.voided?.[it.id] ? tag('warn', L(['voided', 'annulée', 'anile', 'anulada'])) : isBlank(B.responses?.[it.id]) ? tag('warn', L(['no answer', 'sans réponse', 'pa gen repons', 'sin respuesta'])) : tag('ok', L(['answered', 'répondu', 'reponn', 'respondida']));
+  return `<div class="card"><h3>🎧 ${L(['Listening questions', "Questions d'écoute", 'Kesyon pou koute', 'Preguntas de escucha'])}</h3>
+    <p class="small mut">${L(['If a question could not be heard (no sound on the phone), void it: it then counts neither for nor against your child. You can restore it.', "Si une question n'a pas pu être entendue (pas de son sur le téléphone), annulez-la : elle ne compte alors ni pour ni contre votre enfant. Vous pouvez la rétablir.", 'Si yon kesyon pa t ka tande (pa t gen son sou telefòn nan), anile l: li p ap konte ni pou ni kont pitit ou. Ou ka remete l.', 'Si una pregunta no se pudo oír (sin sonido en el teléfono), anúlela: no contará ni a favor ni en contra de su hijo. Puede restaurarla.'])}</p>
+    <table class="small">${rows.map(({ sec, it }) => `<tr><td>${esc(sec.title)} · ${sec.items.indexOf(it) + 1}</td><td>${esc(it.q)}${B.ttsShown?.[it.id] ? ' 🔇' : ''}</td><td>${st(it)}</td><td><button class="btn ${B.voided?.[it.id] ? 'ghost' : ''} sm" data-void="${esc(it.id)}">${B.voided?.[it.id] ? L(['Restore', 'Rétablir', 'Remete', 'Restaurar']) : L(['Void', 'Annuler', 'Anile', 'Anular'])}</button></td></tr>`).join('')}</table>
+    ${rows.length > 1 ? `<p><button class="btn ghost sm" id="voidall">${L(['Void all listening questions (no sound on this phone)', "Annuler toutes les questions d'écoute (pas de son sur ce téléphone)", 'Anile tout kesyon pou koute yo (pa gen son sou telefòn sa a)', 'Anular todas las preguntas de escucha (sin sonido en este teléfono)'])}</button></p>` : ''}</div>`;
+}
+function voidBind(R) {
+  const B = R.baseline || {};
+  const apply = async (ids, on) => {
+    B.voided ||= {};
+    for (const id of ids) { if (on) B.voided[id] = { date: today(), by: 'parent', why: 'no sound' }; else delete B.voided[id]; }
+    R.flags.push({ date: today(), kind: 'void', msg: `${on ? 'Voided' : 'Restored'} by parent: ${ids.join(', ')}${on ? ' (listening question could not be heard)' : ''}` });
+    if (B.report && $('#comp')) { $('#comp').click(); return; }   // recompute the report without them (saves and redraws)
+    await save(); parent('baseline');
+  };
+  $$('[data-void]').forEach((b) => b.onclick = () => apply([b.dataset.void], !B.voided?.[b.dataset.void]));
+  if ($('#voidall')) $('#voidall').onclick = () => apply($$('[data-void]').map((b) => b.dataset.void).filter((id) => !B.voided?.[id]), true);
+}
 function levelsCard(R) {
   if (!R.settings) return '';
   return `<div class="card" style="border-left:6px solid #6a1b9a"><h3>🗣 ${L(['Languages and levels', 'Langues et niveaux', 'Lang ak nivo', 'Idiomas y niveles'])}</h3>${langCard(R)}</div>`;
@@ -721,7 +749,7 @@ async function afterSection() {
   const B = S.rec.baseline, need = S.C.tests.sections.filter((s) => !sectionOff(s.id));
   if (!need.length || !need.every((s) => B.sections[s.id]?.submittedAt)) return;
   // all main sections done: compute which follow-ups / stretch sections to offer (scores stay hidden from the student)
-  const r = await scoreBaseline(S.C.tests, B.responses, B.rubrics || {}, S.C.skillmap, S.C.idx, { sections: B.sections });
+  const r = await scoreBaseline(S.C.tests, B.responses, B.rubrics || {}, S.C.skillmap, S.C.idx, { sections: B.sections, voided: B.voided });
   // re-checks first (a 1-of-2 skill gets 4 more questions); a started re-check keeps its skill list
   B.recheck ||= {};
   for (const [subj, list] of Object.entries(r.recheckNeed || {})) if (!B.sections['recheck-' + subj]) B.recheck[subj] = list;
@@ -1462,7 +1490,7 @@ async function resetSection(id, reason, note) {
   (B.resets ||= []).push({ section: id, form, at: new Date().toISOString(), by: 'parent', reason, note: note || '', startedAt: meta.startedAt || null, submittedAt: meta.submittedAt || null, responses, rubrics, next, skills: [...new Set(items.map((it) => it.skill))] });
   delete B.sections[id]; (B.form ||= {})[id] = next;
   delete B.mainDoneAt; B.extraDone = false; B.done = false;
-  if (B.report) { B.report = await scoreBaseline(T, B.responses || {}, B.rubrics || {}, S.C.skillmap, S.C.idx, { sections: B.sections }); B.repair = B.report.repair; }
+  if (B.report) { B.report = await scoreBaseline(T, B.responses || {}, B.rubrics || {}, S.C.skillmap, S.C.idx, { sections: B.sections, voided: B.voided }); B.repair = B.report.repair; }
   R.flags.push({ date: today(), kind: 'reset', msg: `Baseline "${sectionTitle(id)}" reset by parent (${reason}${note ? ': ' + note : ''}). Earlier answers kept in the record; results withdrawn; retake uses version ${next}.` });
   await save();
 }
@@ -1563,7 +1591,7 @@ async function parent(tab = 'overview') {
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${B.rubricNotes?.[it.id] ? `<p class="small">🤖 ${esc(B.rubricNotes[it.id])}</p>` : ''}${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
       <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel">${B.released ? L(['Hide from student', 'Cacher à l\'élève', 'Kache l pou elèv la']) : L(['Release to student', 'Montrer à l\'élève', 'Montre elèv la'])}</button>${B.released ? ` <span class="small mut">✓ ${L(['Student can see it', 'L\'élève peut le voir', 'Elèv la ka wè l'])}${B.releasedAt ? ' · ' + esc(new Date(B.releasedAt).toLocaleString()) : ''}</span>` : ''}` : ''}</div>`;
-    h += ttsNote(R) + levelsCard(R) + placementResults(R) + gradeCard(R) + mismatchCard(R) + testLogHtml(R);
+    h += ttsNote(R) + voidCard(R) + levelsCard(R) + placementResults(R) + gradeCard(R) + mismatchCard(R) + testLogHtml(R);
     if (B.report) h += reportHtml(B.report, true);
   }
   if (tab === 'profile') {
@@ -1639,6 +1667,7 @@ async function parent(tab = 'overview') {
   app.innerHTML = h;
   $$('[data-t]').forEach((b) => b.onclick = () => go('#/parent/' + b.dataset.t));
   if (tab === 'map') k12MapBind(R);
+  if (tab === 'baseline') voidBind(R);
   claudeBind(R);
   const on = (id, fn) => $(id) && ($(id).onclick = async () => { try { await fn(); } catch (e) { ($('#msg') || app).insertAdjacentHTML('beforeend', err(e)); } });
   on('#conf', async () => { R.parent.linked = true; R.parent.confirmedAt = new Date().toISOString(); await save(); parent('overview'); });
@@ -1662,7 +1691,7 @@ async function parent(tab = 'overview') {
   async function computeReport() {
     const B = R.baseline; B.rubrics ||= {};
     $$('[data-rub]').forEach((c) => { const id = c.dataset.rub, o = {}; $$('input[data-c]', c).forEach((i) => { if (i.value !== '') o[i.dataset.c] = Number(i.value); }); B.rubrics[id] = o; });
-    B.report = await scoreBaseline(S.C.tests, B.responses || {}, B.rubrics, S.C.skillmap, S.C.idx, { sections: B.sections }); B.repair = B.report.repair;
+    B.report = await scoreBaseline(S.C.tests, B.responses || {}, B.rubrics, S.C.skillmap, S.C.idx, { sections: B.sections, voided: B.voided }); B.repair = B.report.repair;
     // baseline evidence is rebuilt from this report each time (never piled up, never kept from withdrawn or unfinished work)
     for (const m of Object.values(R.mastery || {})) { m.evidence = m.evidence.filter((e) => !String(e.source).startsWith('baseline')); m.level = masteryLevel(m.evidence); }
     for (const k of Object.values(B.report.skills)) if (['mastered', 'likely', 'shaky', 'gap'].includes(k.status)) addEvidence(R, k.skill, B.mainDoneAt?.slice(0, 10) || today(), k.pct ?? (k.status === 'mastered' ? 85 : k.status === 'shaky' ? 70 : 40), 'baseline', k.items);
