@@ -2,7 +2,7 @@
 import { Store, IdbKV, ROLES } from './store.js';
 import { Remote } from './sync.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
-import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, setLang, lang, t, L, tr, subjName, LANGS, SUBJ_CTX } from './ui.js';
+import { esc, $, $$, today, download, tag, bar, scale, bindScales, speak, speakHelp, setLang, lang, t, L, tr, subjName, LANGS, SUBJ_CTX } from './ui.js';
 import { langProfile, placementSubjects, englishIsSecond, LANG_NAMES as LANG_FULL } from './engine/language.js';
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
 import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } from './engine/scoring.js';
@@ -474,11 +474,22 @@ async function test(id) {
       ${BUD[it.id] ? `<p id="qt" class="small" style="font-weight:600">⏱ <span id="qtl"></span> ${L(['for this question', 'pour cette question', 'pou kesyon sa a'])}</p><div id="qtw"></div>` : ''}
       ${i === 0 && sec.note ? `<p class="notice">${esc(sec.note)}</p>` + watchNotice() : ''}
       ${it.passage ? `<details ${['L1', 'L2', 'I1', 'I2', 'WSRC'].includes(it.passage) || true ? 'open' : ''}><summary>${esc(P[it.passage].title)}</summary><div class="passage">${esc(P[it.passage].text)}</div></details>` : ''}
-      ${it.tts ? `<p><button class="btn" id="tts">▶ ${L(['Listen', 'Écouter'])}</button></p>` : ''}
+      ${it.tts ? `<p><button class="btn" id="tts">▶ ${L(['Listen', 'Écouter', 'Koute', 'Escuchar'])}</button></p><div id="ttsh"></div>` : ''}
       ${typeof it.help === 'string' ? `<p class="small mut" lang="es">💬 ${esc(it.help)}</p>` : ''}<p class="q"${it.lang ? ` lang="${it.lang}"` : ''}>${esc(it.q)}</p>${input}${howtoInline(it.q)}<div id="msg"></div>
       <p><button class="btn ghost" id="pv" ${i ? '' : 'disabled'}>${t('back')}</button><button class="btn" id="nx">${i < sec.items.length - 1 ? t('next') : L(['Review & finish', 'Vérifier et terminer'])}</button></p></div>`;
     $$('.opt input').forEach((x) => x.onchange = () => $$('.opt').forEach((o) => o.classList.toggle('sel', $('input', o).checked)));
-    if (it.tts) { let plays = 0; $('#tts').onclick = () => { if (plays++ < 2) speak(it.tts[0], it.tts[1]); if (plays >= 2) $('#tts').disabled = true; }; }
+    if (it.tts) {   // 2 plays, as in listening exams — but only plays that really made sound count
+      let plays = 0, fails = 0; const b = $('#tts');
+      b.onclick = async () => {
+        b.disabled = true; const r = await speak(it.tts[0], it.tts[1]);
+        if (r === 'ok') { plays++; $('#ttsh').innerHTML = `<p class="small mut">🔊 ${L(['Plays left', 'Écoutes restantes', 'Koute ki rete', 'Escuchas restantes'])}: ${2 - plays}. ${L(['No sound? Turn up the media volume.', 'Pas de son ? Monte le volume multimédia.', 'Pa gen son? Monte volim medya a.', '¿Sin sonido? Sube el volumen multimedia.'])}</p>`; }
+        else { fails++; $('#ttsh').innerHTML = speakHelp(r, it.tts[0]) + (fails >= 2 && !B.ttsShown?.[it.id] ? `<p><button class="btn ghost sm" id="ttsw">${L(["Still no sound? Show the words instead", 'Toujours pas de son ? Afficher les mots', 'Toujou pa gen son? Montre mo yo', '¿Sigue sin sonido? Mostrar las palabras'])}</button></p>` : ''); bindW(); }
+        b.disabled = plays >= 2;
+      };
+      const bindW = () => { if ($('#ttsw')) $('#ttsw').onclick = async () => { (B.ttsShown ||= {})[it.id] = true; await save(); showW(); }; };
+      const showW = () => { $('#ttsh').innerHTML = `<p class="passage" lang="${esc(it.tts[0])}">${esc(it.tts[1])}</p><p class="small mut">${L(['Shown as text because the phone could not play sound (your parent will see this).', "Affiché en texte car le téléphone n'a pas pu lire le son (ton parent le verra).", 'Nou montre l an tèks paske telefòn nan pa t ka jwe son an (paran ou ap wè sa).', 'Se muestra como texto porque el teléfono no pudo reproducir el sonido (tu padre o madre lo verá).'])}</p>`; };
+      if (B.ttsShown?.[it.id]) showW();
+    }
     if (it.type === 'speak') recorder(it, draw);
     if (it.type === 'typing') typingBind(it);
     if (it.timed) essayTimer(it, meta);
@@ -577,6 +588,10 @@ function langCard(R) {
   return `<p class="small">🗣 ${L(['Primary language (reading and writing are taught and tested in it)', 'Langue première (lecture et écriture enseignées et testées dans cette langue)', 'Premye lang (lekti ak ekriti anseye e teste nan lang sa a)', 'Lengua principal (la lectura y la escritura se enseñan y evalúan en ella)'])}: <select id="plprim"><option value="">${L(['automatic', 'automatique', 'otomatik', 'automático'])} (${LANG_FULL[auto]})</option>${Object.entries(LANG_FULL).map(([k, v]) => `<option value="${k}" ${st.primaryLang === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     · ${L(['second', 'seconde', 'dezyèm', 'segunda'])}: <b>${pr.secondary.map((x) => LANG_FULL[x]).join(', ') || '—'}</b> · ${L(['country', 'pays', 'peyi', 'país'])}: <b>${esc(st.country || '—')}</b></p>
     ${st.languages ? `<p class="small">🇫🇷 ${L(['French level', 'Niveau de français', 'Nivo franse', 'Nivel de francés'])}: <select id="frlvl">${st.languages.french?.track ? '' : `<option value="off" selected>${L(['not learning French', 'pas de français', 'pa aprann franse', 'no aprende francés'])}</option>`}<option value="">${L(['automatic', 'automatique', 'otomatik', 'automático'])} (${esc(frenchTrack({ ...R, settings: { ...st, languages: { ...st.languages, french: { ...st.languages.french, level: undefined } } } }))})</option>${[['F0', L(['Foundations — below beginner', 'Fondations — en dessous de débutant', 'Fondasyon — anba debitan', 'Bases — por debajo de principiante'])], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1']].map(([k, v]) => `<option value="${k}" ${st.languages.french?.track && st.languages.french.level === k ? 'selected' : ''}>${v}</option>`).join('')}</select> <span class="mut">${L(['Foundations: verbs, grammar and sounds from zero, one unit at a time until mastered, about 40 min a day.', 'Fondations : verbes, grammaire et sons depuis zéro, une unité à la fois jusqu\'à la maîtrise, environ 40 min par jour.', 'Fondasyon: vèb, gramè ak son depi zewo, yon inite alafwa jiskaske li metrize, anviwon 40 minit pa jou.', 'Bases: verbos, gramática y sonidos desde cero, una unidad a la vez hasta dominarla, unos 40 min al día.'])}</span></p>` : ''}`;
+}
+function ttsNote(R) {   // listening questions the phone could not play, shown to the student as text instead
+  const ids = Object.keys(R.baseline?.ttsShown || {}); if (!ids.length) return '';
+  return `<p class="notice small">🔇 ${L(['Listening questions shown as text because the phone played no sound', "Questions d'écoute affichées en texte car le téléphone n'a pas joué de son", 'Kesyon pou koute ki te montre an tèks paske telefòn nan pa t jwe son', 'Preguntas de escucha mostradas como texto porque el teléfono no reprodujo sonido'])}: <b>${ids.length}</b> (${ids.map(esc).join(', ')}). ${L(['These measured reading, not listening.', "Elles ont mesuré la lecture, pas l'écoute.", 'Yo mezire lekti, pa koute.', 'Midieron la lectura, no la escucha.'])}</p>`;
 }
 function levelsCard(R) {
   if (!R.settings) return '';
@@ -1150,7 +1165,7 @@ const toolBtn = (sec) => sec.tool && TOOLS[sec.tool] ? `<p><button type="button"
 // One listener for every tool button: the tool opens in place; "Put in my answer" adds to the answer box on the same card.
 document.addEventListener('click', (e) => {
   const sb = e.target.closest?.('[data-say]');
-  if (sb && 'speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(sb.dataset.say); u.lang = sb.dataset.sayl || 'fr-FR'; u.rate = sb.dataset.slow ? 0.7 : 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); return; }
+  if (sb) { const l = sb.dataset.sayl || 'fr-FR'; speak(l, sb.dataset.say, sb.dataset.slow ? 0.7 : 0.9).then((r) => { const old = sb.parentElement.querySelector('.sayhelp'); if (old) old.remove(); if (r !== 'ok') sb.insertAdjacentHTML('afterend', `<span class="sayhelp">${speakHelp(r, l)}</span>`); }); return; }
   const b = e.target.closest?.('[data-tool]'); if (!b) return;
   const box = b.parentElement.nextElementSibling; if (!box?.classList.contains('toolbox')) return;
   if (box.dataset.open) { box.innerHTML = ''; delete box.dataset.open; return; }
@@ -1548,7 +1563,7 @@ async function parent(tab = 'overview') {
       ${rub.map((it) => `<div class="card" data-rub="${it.id}"><p class="small mut">${esc(it.id)} · ${esc(it.skill)}</p><p><b>${esc(it.q)}</b></p>${B.audio?.[it.id] ? `<audio controls src="${B.audio[it.id]}"></audio>` : `<div class="passage" style="font-family:inherit;font-size:15px">${esc(typeof B.responses[it.id] === 'string' ? B.responses[it.id] : '')}</div>`}
       ${B.rubricNotes?.[it.id] ? `<p class="small">🤖 ${esc(B.rubricNotes[it.id])}</p>` : ''}${it.rubric.map(([c, m]) => `<label>${esc(c)} (0–${m})</label><input type="number" min="0" max="${m}" step="1" data-c="${esc(c)}" value="${B.rubrics?.[it.id]?.[c] ?? ''}" style="max-width:100px">`).join('')}</div>`).join('') || '<p class="mut">—</p>'}
       <button class="btn red" id="comp">${L(['Save scores & compute the report', 'Enregistrer et calculer'])}</button> ${B.report ? `<a class="btn ghost" href="#/report">${L(['View report', 'Voir le bilan'])}</a> <button class="btn" id="rel">${B.released ? L(['Hide from student', 'Cacher à l\'élève', 'Kache l pou elèv la']) : L(['Release to student', 'Montrer à l\'élève', 'Montre elèv la'])}</button>${B.released ? ` <span class="small mut">✓ ${L(['Student can see it', 'L\'élève peut le voir', 'Elèv la ka wè l'])}${B.releasedAt ? ' · ' + esc(new Date(B.releasedAt).toLocaleString()) : ''}</span>` : ''}` : ''}</div>`;
-    h += levelsCard(R) + placementResults(R) + gradeCard(R) + mismatchCard(R) + testLogHtml(R);
+    h += ttsNote(R) + levelsCard(R) + placementResults(R) + gradeCard(R) + mismatchCard(R) + testLogHtml(R);
     if (B.report) h += reportHtml(B.report, true);
   }
   if (tab === 'profile') {
