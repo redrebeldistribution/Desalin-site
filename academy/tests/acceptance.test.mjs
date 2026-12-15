@@ -2397,3 +2397,9 @@ test('38. native Android app (owner, Dec 14 2026: "Make app native" — screen c
   assert.match(ui, /app\(\)\.speak\(id, lang, text, rate\)/); assert.match(ui, /app\(\)\.saveFile/);
   assert.match(wf, /if: github\.ref == 'refs\/heads\/main'/, 'only main publishes a release');
 });
+
+test('39. the Android app asks for screen sharing at sign-in (owner, Dec 14 2026: "The app doesn\'t ask for permission to take screenshot")', () => {
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /async function student\(\) \{[\s\S]{0,300}if \(isAndroidApp\(\) && !\(await captureGate\(\)\)\) return;/);
+  assert.match(app, /📱 \$\{L\(\['Android app'/, 'the footer shows the app is in use');
+});

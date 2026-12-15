@@ -104,7 +104,7 @@ function header() {
   SUBJ_CTX.englishSecond = !!(S.session && S.rec?.settings && englishIsSecond(S.rec.settings));
   const g = S.session ? parseGrade(S.rec?.settings?.grade) : null;
   $('#tagline').textContent = t('tagline') + (g != null ? ` · ${L(['grade', 'classe', 'klas', 'grado'])} ${gradeLabel(g)}` : '');
-  const ft = document.querySelector('footer'); if (ft) ft.textContent = L(['desalin.org · Academy — private, not indexed, no trackers. Data is encrypted.', 'desalin.org · Academy — privé, non indexé, sans traceurs. Données chiffrées.', 'desalin.org · Academy — prive, pa endekse, pa gen traseur. Done yo chifre.']);
+  const ft = document.querySelector('footer'); if (ft) ft.textContent = L(['desalin.org · Academy — private, not indexed, no trackers. Data is encrypted.', 'desalin.org · Academy — privé, non indexé, sans traceurs. Données chiffrées.', 'desalin.org · Academy — prive, pa endekse, pa gen traseur. Done yo chifre.']) + (isAndroidApp() ? ` · 📱 ${L(['Android app', 'appli Android', 'aplikasyon Android', 'app Android'])} ${(() => { try { return globalThis.DesalinNative.version(); } catch { return ''; } })()}${SW.active ? ` · 🖥 ${L(['screen sharing on', 'partage d\'écran actif', 'pataj ekran aktif', 'pantalla compartida'])}` : ''}` : '');
   // The student's language belongs to the student: a parent switching their own screen language must not change it
 // (it also decides the language of Claude's messages to the student).
   $$('[data-lang]').forEach((b) => b.onclick = async () => { setLang(b.dataset.lang);
@@ -278,6 +278,9 @@ function streak() {
   return n;
 }
 async function student() {
+  // In the Android app the student is asked to share the screen as soon as he opens his day (owner, Dec 14 2026:
+  // "The app doesn't ask for permission to take screenshot"), not only when a lesson or test opens.
+  if (isAndroidApp() && !(await captureGate())) return;
   const R = S.rec, plan = await todayPlan(), d = dayRec(), K = S.C.k12;
   if (R.baseline.mainDoneAt) { try { await afterSection(); } catch (e) { console.error(e); } }   // picks up new re-check / follow-up sets
   d.plan = plan; await save();
@@ -731,7 +734,7 @@ async function captureGate() {
         if (r.ok) { await log('screen sharing started'); resolve(true); return; }
         if (r.reason === 'declined') { await log('student declined screen sharing'); draw(L(['Sharing was not allowed. Learning pages need screen sharing — talk to your parent if there is a problem.', 'Partage refusé. Les pages d\'apprentissage demandent le partage d\'écran — parle à ton parent en cas de problème.', 'Ou pa t pèmèt pataj la. Paj aprantisaj yo bezwen pataj ekran — pale ak paran ou si gen yon pwoblèm.'])); }
         else if (r.reason === 'not-entire-screen') draw(L(['Please choose "Entire screen", not a window or a tab.', 'Choisis « Écran entier », pas une fenêtre ni un onglet.', 'Tanpri chwazi « Tout ekran an », pa yon fenèt ni yon onglè.']));
-        else draw(r.detail || 'error');
+        else draw(isAndroidApp() ? L(['Android did not start screen sharing. Close the app completely (swipe it away from Recent apps), open it again and tap the button.', "Android n'a pas démarré le partage d'écran. Ferme complètement l'appli (balaie-la depuis les applis récentes), rouvre-la et touche le bouton.", 'Android pa t kòmanse pataj ekran an. Fèmen aplikasyon an nèt (glise l soti nan aplikasyon resan yo), louvri l ankò epi touche bouton an.', 'Android no inició la pantalla compartida. Cierra la app por completo (deslízala desde Recientes), ábrela de nuevo y toca el botón.']) : (r.detail || 'error'));
       };
     };
     draw();
