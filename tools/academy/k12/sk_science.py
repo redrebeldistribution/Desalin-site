@@ -32,7 +32,7 @@ S('S4.LS1', 4, 'LS', ['S1.LS1', 'S3.LS3'], 'Structures that help living things s
 S('S4.ES1', 4, 'ES', ['S2.ES1'], 'Rock layers, weathering, earthquakes and volcanoes', 'Couches rocheuses, altération, séismes et volcans', 'Kouch wòch, ewozyon, tranblemanntè ak vòlkan'),
 S('S4.ES2', 4, 'ES', ['S4.PS1'], 'Energy resources: renewable and non-renewable', 'Ressources énergétiques renouvelables et non renouvelables', 'Resous enèji ki renouvlab ak ki pa renouvlab'),
 # ---------- 5 ----------
-S('S5.PS1', 5, 'PS', ['S2.PS1'], 'Matter is made of particles; mixtures; conservation of weight', 'La matière est faite de particules ; mélanges ; conservation de la masse', 'Matyè fèt ak patikil; melanj; pwa a pa chanje'),
+S('S5.PS1', 5, 'PS', ['S2.PS1'], 'Matter is made of particles; mixtures; conservation of mass', 'La matière est faite de particules ; mélanges ; conservation de la masse', 'Matyè fèt ak patikil; melanj; mas la pa chanje'),
 S('S5.PS2', 5, 'PS', ['S3.PS1'], 'Gravity pulls objects toward Earth', 'La gravité attire les objets vers la Terre', 'Gravite rale objè yo vin sou Latè'),
 S('S5.LS1', 5, 'LS', ['S2.LS1'], 'Food chains, decomposers and the cycling of matter', 'Chaînes alimentaires, décomposeurs et cycle de la matière', 'Chèn manje, dekonpozè ak sik matyè'),
 S('S5.LS2', 5, 'LS', ['S2.LS2', 'S5.PS1'], 'Plants make food from air, water and light', 'Les plantes fabriquent leur matière avec l’air, l’eau et la lumière', 'Plant fè manje yo ak lè, dlo ak limyè'),
