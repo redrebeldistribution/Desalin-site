@@ -34,7 +34,7 @@ S('W4.3', 4, 'G', ['W3.2'], 'Regions of the Americas and the Caribbean', 'Régio
 S('W4.4', 4, 'HS', ['W2.3'], 'Using primary sources', 'Utiliser des sources primaires', 'Sèvi ak sous primè'),
 S('W4.5', 4, 'E', ['W3.4'], 'Trade, markets and starting a small business', 'Échanges, marchés et créer une petite entreprise', 'Komès, mache ak lanse yon ti biznis'),
 # ---------- 5 ----------
-S('W5.1', 5, 'H', ['W4.1'], 'US history: the Constitution to the Civil War and Reconstruction', 'Histoire des États-Unis : de la Constitution à la guerre de Sécession et à la Reconstruction', 'Istwa Etazini: Konstitisyon rive Lagè Sivil ak Rekonstriksyon'),
+S('W5.1', 5, 'H', ['W4.1', 'W4.2'], 'The abolition of slavery in the Americas (1791–1888)', 'L’abolition de l’esclavage dans les Amériques (1791–1888)', 'Abolisyon esklavaj nan Amerik yo (1791–1888)'),
 S('W5.2', 5, 'H', ['W4.2'], 'Haiti after independence: 1804–1915', 'Haïti après l’indépendance : 1804–1915', 'Ayiti apre endepandans: 1804–1915'),
 S('W5.3', 5, 'H', ['W4.2'], 'Independence movements in Latin America and the Caribbean', 'Indépendances en Amérique latine et dans les Caraïbes', 'Mouvman endepandans an Amerik Latin ak Karayib la'),
 S('W5.4', 5, 'G', ['W4.3', 'M5.G1'], 'Latitude, longitude and map scale (introduction)', 'Latitude, longitude et échelle (introduction)', 'Latitid, lonjitid ak echèl kat (entwodiksyon)'),
