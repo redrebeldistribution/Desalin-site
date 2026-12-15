@@ -78,7 +78,7 @@ ES = {
 'S4.LS1': 'Estructuras que ayudan a los seres vivos a sobrevivir; los sentidos',
 'S4.ES1': 'Capas de roca, meteorización, terremotos y volcanes',
 'S4.ES2': 'Recursos de energía: renovables y no renovables',
-'S5.PS1': 'La materia está hecha de partículas; mezclas; conservación del peso',
+'S5.PS1': 'La materia está hecha de partículas; mezclas; conservación de la masa',
 'S5.PS2': 'La gravedad atrae los objetos hacia la Tierra',
 'S5.LS1': 'Cadenas alimentarias, descomponedores y el ciclo de la materia',
 'S5.LS2': 'Las plantas fabrican su alimento con aire, agua y luz',
