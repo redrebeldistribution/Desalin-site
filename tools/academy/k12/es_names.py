@@ -101,6 +101,16 @@ ES = {
 'W5.3': 'Movimientos de independencia en América Latina y el Caribe',
 'W5.4': 'Latitud, longitud y escala de un mapa (introducción)',
 'W5.5': 'Derechos, responsabilidades y constituciones',
+# ---------- Language arts, grade 6 ----------
+'E6.RL1': 'Citar el texto para justificar las inferencias',
+'E6.RL2': 'Estructura de la trama y evolución de los personajes',
+'E6.RI1': 'Idea central y resumen objetivo',
+'E6.RI2': 'Seguir y evaluar un argumento',
+'E6.W1': 'Textos argumentativos con tesis y pruebas',
+'E6.W2': 'Párrafo de análisis literario (idea–cita–explicación)',
+'E6.L1': 'Pronombres, variedad de oraciones y puntuación de incisos',
+'E6.V1': 'Connotación y raíces de las palabras',
+'E6.SL1': 'Discusión en grupo apoyada en pruebas',
 # ---------- Math, grade 6 ----------
 'M6.RP1': 'Razones y tasas unitarias',
 'M6.RP2': 'Porcentaje de una cantidad; el porcentaje como tasa por cada 100',
