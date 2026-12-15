@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonNum } from '../../academy/js/engine/scoring.js';
+import { parsePlay } from '../../academy/js/music.js';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../academy/content');
@@ -52,6 +53,7 @@ export function checkLesson(les, skillmap, k12 = null) {
   }
   const checkItems = (list, label) => (list || []).forEach((p, i) => {
     const w = `${label} ${i + 1}`; tri(p.q, w); tri(p.why, w + ' why');
+    if (p.play !== undefined && !parsePlay(p.play)) E(`${w}: "play" is not valid notation (see academy/js/music.js)`);
     if (p.type === 'num') {
       const a = canonNum(p.a); if (a === null) E(`${w}: answer "${p.a}" is not a readable number`);
       if (p.calc !== undefined && canonNum(p.calc) !== a) E(`${w}: answer ${p.a} ≠ independent calculation ${p.calc} = ${canonNum(p.calc)}`);

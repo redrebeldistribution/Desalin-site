@@ -18,9 +18,10 @@ import { pickRepairLesson } from './engine/repair.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
-import { ScreenWatch, captureSupported, pruneCaptures, isAndroidApp } from './capture.js';
+import { ScreenWatch, captureSupported, pruneCaptures, isAndroidApp, shrinkPhoto } from './capture.js';
 import { graphTool, sheetTool, circuitTool } from './tools.js';
 import { ptableView, ptableSummary } from './ptable.js';
+import { play as playMusic } from './music.js';
 import { PL_SUBJECTS, PL_LABEL, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade, localItems } from './engine/placement.js';
 
 const app = $('#app');
@@ -45,6 +46,7 @@ const err = (e) => `<div class="err" role="alert">${esc(e.message || e)}</div>`;
 async function loadContent() {
   const get = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
   const [skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json', 'content/lessons/index.json', 'content/howto.json'].map(get));
+  cur.specials = await get('content/curriculum/specials.json').catch(() => null);   // Bible, Art, Music, Health, Computers
   S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto, idx: lessonIndex(cur) }; S.contentAt = Date.now();
   setTimeout(() => Object.keys(lessons.skills).forEach((id) => fetch(`content/lessons/${id}.json`).catch(() => null)), 3000);   // warm the offline cache
 }
@@ -68,7 +70,7 @@ function seededOrder(n, seed) {
 function interleave(lists) { const out = [], n = Math.max(0, ...lists.map((l) => l.length)); for (let i = 0; i < n; i++) for (const l of lists) if (i < l.length) out.push(l[i]); return out; }
 function curatedItems(les) {
   return les.practice.map((p, k) => {
-    const id = `les:${les.skill}${les.lang === 'es' ? '-es' : ''}:${k}`, it = { id, type: p.type, q: Lx(p.q), code: p.code, a: p.a, why: Lx(p.why) };
+    const id = `les:${les.skill}${les.lang === 'es' ? '-es' : ''}:${k}`, it = { id, type: p.type, q: Lx(p.q), code: p.code, play: p.play, a: p.a, why: Lx(p.why) };
     if (p.type === 'mc') { const o = Lx(p.o), ord = seededOrder(o.length, id); it.o = ord.map((i) => o[i]); it.a = ord.indexOf(p.a); }
     return it;
   });
@@ -1099,8 +1101,28 @@ async function block(subject) {
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
   if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>${res.rushedCheck ? `<p class="small warn">⚡ ${L(['answered very fast', 'répondu très vite', 'reponn twò vit', 'respondido muy rápido'])}</p>` : ''}` : `<div id="cklock"></div><div id="ckbody" hidden>${check.map((it) => itemHtml(it, 'c')).join('')}<button class="btn red" id="ckgo">${t('submit')}</button></div>`}</div>`;
   else h += `<button class="btn red" id="fin">${t('finish')}</button>`;
+  if (subject === 'art') h += `<div class="card c" id="artcard"><h3>🎨 ${L(['Your artwork today', "Ton œuvre d'aujourd'hui", 'Travay atizay ou jodi a', 'Tu obra de hoy'])}</h3>
+    <p class="small">${L(['Make today\'s piece on paper (pencil, pen, crayons, paint, collage — whatever you have). Then take a clear photo of it in good light and say what you did.', "Fais l'œuvre du jour sur papier (crayon, stylo, crayons de couleur, peinture, collage — ce que tu as). Puis prends-la en photo, bien éclairée, et explique ce que tu as fait.", 'Fè travay jodi a sou papye (kreyon, plim, kreyon koulè, penti, kolaj — sa ou genyen). Apre sa pran yon bon foto li nan bon limyè epi di sa ou fè.', 'Haz la obra de hoy en papel (lápiz, bolígrafo, colores, pintura, collage: lo que tengas). Luego hazle una foto clara con buena luz y explica lo que hiciste.'])}</p>
+    <input type="file" id="artfile" accept="image/*" capture="environment"><div id="artprev"></div>
+    <label class="small">${L(['What did you make? Which elements and techniques did you use? What would you change next time?', "Qu'as-tu fait ? Quels éléments et techniques as-tu utilisés ? Que changerais-tu la prochaine fois ?", 'Kisa ou fè? Ki eleman ak teknik ou itilize? Kisa ou ta chanje pwochen fwa?', '¿Qué hiciste? ¿Qué elementos y técnicas usaste? ¿Qué cambiarías la próxima vez?'])}</label>
+    ${txtBox(`<textarea id="arttext">${esc((S.rec.work || []).find((w) => w.id === `art-${today()}`)?.text || '')}</textarea>`)}
+    <button class="btn red" id="artsave">${L(['Save my artwork', 'Enregistrer mon œuvre', 'Sere travay mwen', 'Guardar mi obra'])}</button> <span id="artmsg"></span></div>`;
   h += deepHtml;
   app.innerHTML = h;
+  if ($('#artsave')) {
+    let photo = null;
+    $('#artfile').onchange = async () => { const f = $('#artfile').files[0]; if (!f) return; try { photo = await shrinkPhoto(f); $('#artprev').innerHTML = `<img src="${photo}" alt="" style="max-width:100%;border-radius:8px;margin:8px 0">`; } catch { $('#artprev').innerHTML = `<p class="fb no">${L(['That file is not a photo.', "Ce fichier n'est pas une photo.", 'Fichye sa a se pa yon foto.', 'Ese archivo no es una foto.'])}</p>`; } };
+    $('#artsave').onclick = async () => {
+      const tx = $('#arttext').value.trim();
+      if (!photo || !tx) return ($('#artmsg').innerHTML = `<span class="fb no">${L(['Add a photo and a few sentences first.', "Ajoute d'abord une photo et quelques phrases.", 'Mete yon foto ak kèk fraz anvan.', 'Primero añade una foto y unas frases.'])}</span>`);
+      const id = 'art-' + today() + '-' + Date.now().toString(36);
+      const list = pruneCaptures(await S.store.loadCaptures(S.session));
+      list.push({ id, kind: 'art', at: new Date().toISOString(), where: 'art:' + (b.skills8 || []).join(','), img: photo, note: tx.slice(0, 500) });
+      await S.store.saveCaptures(S.session, pruneCaptures(list));
+      upsertWork({ id: `art-${today()}`, kind: 'artwork', category: 'project', subject: 'art', title: (b.title || 'Art') + ' — artwork', text: tx, photo: id, date: today() });
+      await save(); $('#artmsg').innerHTML = `<span class="fb ok">✓ ${L(['Saved for your parent', 'Enregistré pour ton parent', 'Sere pou paran ou', 'Guardado para tu padre o madre'])}</span>`; photo = null; $('#artfile').value = '';
+    };
+  }
   bindPractice();
   // Effort gate (engine/effort.js): the check opens once every practice question is tried — no minimum time, no waiting
   const pIds = practice.map((x) => x.id), ansAt = {};
@@ -1171,7 +1193,7 @@ async function unitHtml(ref, b) {
   return `<div class="card"><h3>📘 ${esc(u.t)}</h3><p class="mut">${esc(u.s)}</p><div class="small"><b>Goals:</b> ${u.goals.map(esc).join(' · ')}</div><div class="body">${u.body}</div><p class="small">💬 ${esc(u.explain)}</p></div>`;   // first-party lesson HTML from /learn (validated by tools/check.js)
 }
 function itemHtml(it, p) {
-  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}"><p class="q">${esc(it.q)}</p>${it.code ? `<pre class="codeblk"><code>${esc(it.code)}</code></pre>` : ''}${it.type === 'mc' ? `<div class="opts">${it.o.map((o, k) => `<label class="opt"><input type="radio" name="${p}-${esc(it.id)}" value="${k}"> ${esc(o)}</label>`).join('')}</div>` : numBox(`<input type="text" inputmode="decimal" autocomplete="off" name="${p}-${esc(it.id)}" style="max-width:220px">`)}${p === 'p' ? `<button class="btn sm ghost" data-chk>✓</button><span class="fb"></span>` : ''}</div>`;
+  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}"><p class="q">${esc(it.q)}</p>${it.code ? `<pre class="codeblk"><code>${esc(it.code)}</code></pre>` : ''}${it.play ? `<p><button type="button" class="btn sm" data-play="${esc(it.play)}">▶ ${L(['Play', 'Écouter', 'Jwe', 'Escuchar'])}</button></p>` : ''}${it.type === 'mc' ? `<div class="opts">${it.o.map((o, k) => `<label class="opt"><input type="radio" name="${p}-${esc(it.id)}" value="${k}"> ${esc(o)}</label>`).join('')}</div>` : numBox(`<input type="text" inputmode="decimal" autocomplete="off" name="${p}-${esc(it.id)}" style="max-width:220px">`)}${p === 'p' ? `<button class="btn sm ghost" data-chk>✓</button><span class="fb"></span>` : ''}</div>`;
 }
 const answerOf = (it, p) => it.type === 'mc' ? $(`input[name="${p}-${CSS.escape(it.id)}"]:checked`)?.value : $(`input[name="${p}-${CSS.escape(it.id)}"]`)?.value;
 const isRight = (it, v) => (it.type === 'mc' ? Number(v) === it.a : canonNum(v) !== null && canonNum(v) === canonNum(it.a));
@@ -1259,6 +1281,8 @@ const TOOLS = { graph: [graphTool, ['🛠 Open the grapher', '🛠 Ouvrir le gra
 const toolBtn = (sec) => sec.tool && TOOLS[sec.tool] ? `<p><button type="button" class="btn sm" data-tool="${sec.tool}">${L(TOOLS[sec.tool][1])}</button></p><div class="toolbox"></div>` : '';
 // One listener for every tool button: the tool opens in place; "Put in my answer" adds to the answer box on the same card.
 document.addEventListener('click', (e) => {
+  const pb = e.target.closest?.('[data-play]');
+  if (pb) { if (!playMusic(pb.dataset.play)) pb.insertAdjacentHTML('afterend', `<span class="small warn"> ${L(['Sound is not available on this device.', 'Le son n\'est pas disponible sur cet appareil.', 'Son pa disponib sou aparèy sa a.', 'El sonido no está disponible en este dispositivo.'])}</span>`); return; }
   const sb = e.target.closest?.('[data-say]');
   if (sb) { const l = sb.dataset.sayl || 'fr-FR'; speak(l, sb.dataset.say, sb.dataset.slow ? 0.7 : 0.9).then((r) => { const old = sb.parentElement.querySelector('.sayhelp'); if (old) old.remove(); if (r !== 'ok') sb.insertAdjacentHTML('afterend', `<span class="sayhelp">${speakHelp(r, l)}</span>`); }); return; }
   const b = e.target.closest?.('[data-tool]'); if (!b) return;
@@ -1684,6 +1708,7 @@ async function parent(tab = 'overview') {
     h += `<div class="card"><h3>${L(['Mastery by skill', 'Maîtrise par compétence'])}</h3><table>${Object.entries(R.mastery).map(([k, m]) => `<tr><td class="small">${esc(k)}</td><td>${esc(skillName(k))}</td><td>${tag(m.level)}</td><td class="small mut">${m.evidence.length} ${L(['entries', 'preuves'])}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
   }
   if (tab === 'grades') h += ptableParentCard(R);
+  if (tab === 'grades') h += `<div class="card"><h3>🎨 ${L(['Art portfolio', 'Portfolio d\'art', 'Pòtfolyo atizay', 'Portafolio de arte'])}</h3><div id="artport" class="small mut">…</div></div>`;
   if (tab === 'log') h += `<div class="card"><h2>${L(['Adaptation log', 'Journal des adaptations'])}</h2><table><tr><th>Date</th><th>Rule</th><th></th><th>${L(['Change', 'Changement'])}</th><th>${L(['Reason', 'Raison'])}</th></tr>${R.adaptLog.slice().reverse().map((c) => `<tr><td>${esc(c.date)}</td><td>${esc(c.rule)}</td><td>${esc(c.subject)}</td><td class="small">${esc(c.from)} → ${esc(c.to)}</td><td class="small">${esc(c.reason)}</td></tr>`).join('') || '<tr><td class="mut">—</td></tr>'}</table></div>`;
   if (tab === 'map') h += await k12MapHtml(R);
   if (tab === 'benchmarks') h += `<div class="card"><h2>${L(['World benchmarks', 'Repères internationaux'])}</h2><p class="small mut">${L(['Share of each program\'s 8th-grade skills at proficient or mastered, against the share expected by week', 'Part des compétences acquises vs attendu en semaine'])} ${wk}/36. ${L(['Blank = no evidence yet (never estimated).', 'Vide = pas encore de preuve.'])}</p><table>${benchmarks(R, S.C.skillmap, wk).map((b) => `<tr><td>${esc(b.name)}</td><td>${b.status ? tag(b.status === 'at level' ? 'at' : b.status, b.status) : tag(null)}</td><td class="small">${b.donePct != null ? `${b.donePct}% / ${b.expectedPct}%` : b.level || ''}</td><td class="small">${esc(b.plan)}</td></tr>`).join('')}</table></div>`;
@@ -1807,10 +1832,14 @@ async function parent(tab = 'overview') {
   on('#rel', async () => { const B = R.baseline; B.released = !B.released; if (B.released) B.releasedAt = new Date().toISOString(); else delete B.releasedAt; await save(); parent('baseline'); });
   on('#rb', async () => { rebuildProfile(); await save(); parent('profile'); });
   on('#ws', async () => { const w = {}; $$('[data-w]').forEach((i) => (w[i.dataset.w] = Number(i.value))); if (Object.values(w).reduce((a, x) => a + x, 0) !== 100) throw new Error(L(['Weights must add up to 100.', 'Le total doit faire 100.'])); R.parent.weights = w; await save(); parent('grades'); });
+  if ($('#artport')) (async () => {
+    const art = pruneCaptures(await S.store.loadCaptures(S.session)).filter((c) => c.kind === 'art').reverse();
+    $('#artport').innerHTML = art.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${art.map((c) => `<figure class="card" style="margin:0"><img src="${c.img}" alt="artwork" style="width:100%;border-radius:6px"><figcaption>${esc(new Date(c.at).toLocaleDateString())}<br>${esc(c.note || '')}</figcaption></figure>`).join('')}</div>` : L(['No artwork photos yet.', "Pas encore de photo d'œuvre.", 'Poko gen foto travay atizay.', 'Aún no hay fotos de obras.']);
+  })();
   if ($('#caps')) (async () => {
-    const list = pruneCaptures(await S.store.loadCaptures(S.session));
+    const all = pruneCaptures(await S.store.loadCaptures(S.session)), list = all.filter((c) => c.kind !== 'art');
     $('#caps').innerHTML = list.length ? list.slice().reverse().map((c) => `<figure class="card" style="margin:0"><img src="${c.img}" alt="screen capture" style="width:100%;border-radius:8px"><figcaption class="small">${esc(new Date(c.at).toLocaleString())} · ${esc(c.where)} <button class="btn sm ghost" data-del="${esc(c.id)}" aria-label="delete">🗑</button></figcaption></figure>`).join('') : '<p class="mut">—</p>';
-    $$('[data-del]').forEach((b) => b.onclick = async () => { await S.store.saveCaptures(S.session, list.filter((c) => c.id !== b.dataset.del)); parent('records'); });
+    $$('[data-del]').forEach((b) => b.onclick = async () => { await S.store.saveCaptures(S.session, all.filter((c) => c.id !== b.dataset.del)); parent('records'); });
   })();
   on('#oadd', async () => { logTime(R, { date: $('#od').value, subject: $('#os').value, minutes: Number($('#om').value), description: $('#odesc').value.trim(), attestedBy: 'parent' }); await save(); parent('records'); });
   on('#ladd', async () => { addLedger(R, { date: $('#ld').value, type: $('#lt').value, amount: Number($('#la').value), currency: $('#lc').value.trim().toUpperCase(), document: $('#ldoc').value.trim(), desc: $('#lde').value.trim() }, S.session); await save(); parent('ledger'); });
