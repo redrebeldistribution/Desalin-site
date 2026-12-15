@@ -10,6 +10,7 @@ import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
+import { gate, rushed, minLessonMin, RETAKE_WAIT_MIN } from './engine/effort.js';
 import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundItems, addRound } from './engine/timeontask.js';
 import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
 import { drillItems, checkForm, recordForm, F0_TOTAL } from './engine/verbs.js';
@@ -594,6 +595,19 @@ function langCard(R) {
     · ${L(['second', 'seconde', 'dezyèm', 'segunda'])}: <b>${pr.secondary.map((x) => LANG_FULL[x]).join(', ') || '—'}</b> · ${L(['country', 'pays', 'peyi', 'país'])}: <b>${esc(st.country || '—')}</b></p>
     ${st.languages ? `<p class="small">🇫🇷 ${L(['French level', 'Niveau de français', 'Nivo franse', 'Nivel de francés'])}: <select id="frlvl">${st.languages.french?.track ? '' : `<option value="off" selected>${L(['not learning French', 'pas de français', 'pa aprann franse', 'no aprende francés'])}</option>`}<option value="">${L(['automatic', 'automatique', 'otomatik', 'automático'])} (${esc(frenchTrack({ ...R, settings: { ...st, languages: { ...st.languages, french: { ...st.languages.french, level: undefined } } } }))})</option>${[['F0', L(['Foundations — below beginner', 'Fondations — en dessous de débutant', 'Fondasyon — anba debitan', 'Bases — por debajo de principiante'])], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1']].map(([k, v]) => `<option value="${k}" ${st.languages.french?.track && st.languages.french.level === k ? 'selected' : ''}>${v}</option>`).join('')}</select> <span class="mut">${L(['Foundations: verbs, grammar and sounds from zero, one unit at a time until mastered, about 40 min a day.', 'Fondations : verbes, grammaire et sons depuis zéro, une unité à la fois jusqu\'à la maîtrise, environ 40 min par jour.', 'Fondasyon: vèb, gramè ak son depi zewo, yon inite alafwa jiskaske li metrize, anviwon 40 minit pa jou.', 'Bases: verbos, gramática y sonidos desde cero, una unidad a la vez hasta dominarla, unos 40 min al día.'])}</span></p>` : ''}`;
 }
+// Time per subject (owner, Dec 15 2026): planned vs used minutes today and over the last 7 school days.
+function todayTimeCard(R) {
+  const rows = (d) => (d?.plan?.blocks || []).filter((b) => b.subject !== 'movement').map((b) => ({ b, r: d.results?.[b.subject] }));
+  const d = R.days.find((x) => x.date === today()), list = rows(d);
+  const cell = ({ b, r }) => { const u = r ? minutesUsed(r) : 0, pct = b.minutes ? Math.round((u / b.minutes) * 100) : 0;
+    return `<tr><td>${esc(subjName(b.subject))}</td><td>${b.minutes}</td><td><b>${r?.check != null ? u : r?.startedAt ? '…' : '—'}</b>${r?.check != null ? ` (${pct}%)` : ''}</td><td>${r?.check != null ? `${r.check}%` : '—'}${r?.rushedOnce ? ' ⚡' : ''}</td><td>${(r?.more?.rounds || []).filter((x) => !x.written).length || ''}</td></tr>`; };
+  const week = R.days.filter((x) => x.date <= today()).slice(-7).flatMap(rows).filter(({ r }) => r?.check != null);
+  const wu = week.reduce((a, { r }) => a + minutesUsed(r), 0), wp = week.reduce((a, { b }) => a + b.minutes, 0);
+  return `<div class="card"><h3>⏱ ${L(['Time on each subject today', 'Temps par matière aujourd\'hui', 'Tan sou chak matyè jodi a', 'Tiempo por materia hoy'])}</h3>
+    ${list.length ? `<table class="small"><tr><th>${L(['Subject', 'Matière', 'Matyè', 'Materia'])}</th><th>${L(['Planned', 'Prévu', 'Prevwa', 'Previsto'])}</th><th>${L(['Used (min)', 'Utilisé (min)', 'Itilize (min)', 'Usado (min)'])}</th><th>${L(['Check', 'Vérif.', 'Verif.', 'Comprob.'])}</th><th>${L(['Extra rounds', 'Séries en plus', 'Wonn anplis', 'Rondas extra'])}</th></tr>${list.map(cell).join('')}</table>` : `<p class="small mut">${L(['No lessons today yet.', 'Pas encore de leçon aujourd\'hui.', 'Poko gen leson jodi a.', 'Aún no hay lecciones hoy.'])}</p>`}
+    ${wp ? `<p class="small">${L(['Last 7 school days', '7 derniers jours d\'école', '7 dènye jou lekòl', 'Últimos 7 días de clase'])}: <b>${wu}</b> / ${wp} min (${Math.round((wu / wp) * 100)}%)</p>` : ''}
+    <p class="small mut">⚡ = ${L(['a check answered too fast to have been read (not counted, retaken)', 'vérification répondue trop vite pour avoir été lue (non comptée, refaite)', 'verifikasyon reponn twò vit pou l te li (pa konte, refè)', 'comprobación respondida demasiado rápido para haberla leído (no contó, repetida)'])}. ${L(['A subject counts as finished at about 85% of its planned time.', 'Une matière compte comme finie à environ 85 % du temps prévu.', 'Yon matyè konte kòm fini lè l rive apeprè 85% tan ki prevwa a.', 'Una materia cuenta como terminada al 85 % aprox. del tiempo previsto.'])}</p></div>`;
+}
 function ttsNote(R) {   // listening questions the phone could not play, shown to the student as text instead
   const ids = Object.keys(R.baseline?.ttsShown || {}); if (!ids.length) return '';
   return `<p class="notice small">🔇 ${L(['Listening questions shown as text because the phone played no sound', "Questions d'écoute affichées en texte car le téléphone n'a pas joué de son", 'Kesyon pou koute ki te montre an tèks paske telefòn nan pa t jwe son', 'Preguntas de escucha mostradas como texto porque el teléfono no reprodujo sonido'])}: <b>${ids.length}</b> (${ids.map(esc).join(', ')}). ${L(['These measured reading, not listening.', "Elles ont mesuré la lecture, pas l'écoute.", 'Yo mezire lekti, pa koute.', 'Midieron la lectura, no la escucha.'])}</p>`;
@@ -994,7 +1008,7 @@ async function block(subject) {
   if (b.curated && b.title && res.topic === subject) res.topic = b.title;
   pool = pool.filter(Boolean); lastPool = pool;
   // 5 check items rotating through the pool by day; the rest are practice
-  const start = ((plan.day - 1) * 3) % Math.max(1, pool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), pool.length) }, (_, k) => pool[(start + k) % pool.length]);
+  const start = ((plan.day - 1) * 3 + (res.rotation || 0) * 5) % Math.max(1, pool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), pool.length) }, (_, k) => pool[(start + k) % pool.length]);
   const practice = pool.filter((x) => !check.includes(x)).slice(0, 6);
   // Warm-up (every block): 3 quick review questions from last week's lesson in this subject, else from today's
   // questions that are not in the practice or the check. Instant feedback, not graded.
@@ -1083,16 +1097,38 @@ async function block(subject) {
     ${watchNotice()}${subHtml}${ptableLink(b)}${lessonsHtml}${verbHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
-  if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>` : check.map((it) => itemHtml(it, 'c')).join('') + `<button class="btn red" id="ckgo">${t('submit')}</button>`}</div>`;
+  if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>${res.rushedCheck ? `<p class="small warn">⚡ ${L(['answered very fast', 'répondu très vite', 'reponn twò vit', 'respondido muy rápido'])}</p>` : ''}` : `<div id="cklock"></div><div id="ckbody" hidden>${check.map((it) => itemHtml(it, 'c')).join('')}<button class="btn red" id="ckgo">${t('submit')}</button></div>`}</div>`;
   else h += `<button class="btn red" id="fin">${t('finish')}</button>`;
   h += deepHtml;
   app.innerHTML = h;
   bindPractice();
+  // Effort gate (engine/effort.js): the check opens after every practice question is tried and a minimum time on the lesson
+  const pIds = practice.map((x) => x.id), ansAt = {};
+  let ckOpenedAt = Date.now();
+  const updateGate = () => {
+    if (!$('#cklock')) return;
+    const g = gate(res, pIds, subject === 'movement' ? 0 : b.minutes);
+    if (!g.practiceLeft && !res.practiceOk) { res.practiceOk = true; save(); }
+    if (g.open) { if ($('#ckbody').hidden) { $('#ckbody').hidden = false; ckOpenedAt = Date.now(); } $('#cklock').innerHTML = ''; return; }
+    $('#cklock').innerHTML = `<p class="notice">🔒 ${res.retakeAt && new Date(res.retakeAt) > new Date() ? L(['You answered the check too fast to have read the questions, so it did not count. Read the lesson again; the check reopens with other questions in', "Tu as répondu trop vite pour avoir lu les questions : la vérification ne compte pas. Relis la leçon ; elle rouvre avec d'autres questions dans", 'Ou reponn twò vit pou w te li kesyon yo, kidonk verifikasyon an pa konte. Li leson an ankò; li ap relouvri ak lòt kesyon nan', 'Respondiste demasiado rápido para haber leído las preguntas, así que no cuenta. Vuelve a leer la lección; se reabre con otras preguntas en']) + ` ${g.minutesLeft} min.` : L(['The check opens when you have:', 'La vérification s\'ouvre quand tu as :', 'Verifikasyon an ap louvri lè ou fin:', 'La comprobación se abre cuando hayas:'])}</p>
+      ${res.retakeAt && new Date(res.retakeAt) > new Date() ? '' : `<ul class="small">${pIds.length ? `<li>${g.practiceLeft ? '⬜' : '✅'} ${L(['tried every practice question with ✓', 'essayé chaque question d\'entraînement avec ✓', 'eseye chak kesyon pratik ak ✓', 'intentado cada pregunta de práctica con ✓'])} (${pIds.length - g.practiceLeft}/${pIds.length})</li>` : ''}
+      <li>${g.minutesLeft ? '⬜' : '✅'} ${L(['spent at least', 'passé au moins', 'pase omwen', 'dedicado al menos'])} ${minLessonMin(b.minutes)} min ${L(['on the lesson', 'sur la leçon', 'sou leson an', 'a la lección'])}${g.minutesLeft ? ` (${g.minutesLeft} min ${L(['to go', 'restantes', 'ki rete', 'restantes'])})` : ''}</li></ul>`}`;
+  };
+  S.onTried = async (id) => { if (!pIds.includes(id) || (res.tried ||= []).includes(id)) return; res.tried.push(id); updateGate(); await save(); };
+  updateGate(); clearInterval(S.gateTimer); if ($('#cklock')) S.gateTimer = setInterval(() => { if (!document.body.contains($('#cklock'))) return clearInterval(S.gateTimer); updateGate(); }, 15000);
+  if ($('#ckbody')) ['change', 'input'].forEach((ev) => $('#ckbody').addEventListener(ev, (e) => { const id = e.target.closest('[data-item]')?.dataset.item; if (id && !ansAt[id]) ansAt[id] = Date.now(); }));
   if ($('#ckgo')) $('#ckgo').onclick = async () => {
+    // rapid guessing: most answers within a few seconds of each other → this check does not count (once)
+    if (rushed(ckOpenedAt, Object.values(ansAt)) && !res.rushedOnce) {
+      res.rushedOnce = true; res.rotation = (res.rotation || 0) + 1; res.retakeAt = new Date(Date.now() + RETAKE_WAIT_MIN * 60000).toISOString();
+      S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check answered too fast to have been read (rapid guessing) — not counted; retake with other questions` });
+      await save(); block(subject); return;
+    }
     let right = 0, answered = 0;
     for (const it of check) { const v = answerOf(it, 'c'); if (!isBlank(v)) { answered++; if (isRight(it, v)) right++; } }
     if (answered < check.length && !confirm(L([`${check.length - answered} blank — submit anyway? Blanks count as not correct for today's check.`, `${check.length - answered} vide(s) — envoyer quand même ?`]))) return;
     res.check = Math.round((right / check.length) * 100); res.items = check.map((x) => x.id); res.endedAt = new Date().toISOString();
+    if (rushed(ckOpenedAt, Object.values(ansAt))) { res.rushedCheck = true; S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check retaken and again answered very fast (${res.check}%)` }); }
     try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {}
     addGrade(S.rec, { date: today(), subject: gradeSubject(subject), category: plan.day === 5 ? 'test' : 'daily', title: `${plan.day === 5 ? 'Friday review' : 'Mastery check'} W${plan.week}D${plan.day}: ${res.topic}`, score: right, max: check.length, source: { kind: 'check', ref: { date: today(), subject } } });
     for (const sk of b.substitute ? [b.substitute.skill] : b.k12?.skill ? [evidenceKey(subject, b.k12.skill)] : b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`, check.map((x) => x.id));
@@ -1147,6 +1183,7 @@ function bindPractice() {
     const mc = !!$('input[type=radio]', card);
     const src = practiceLookup[card.dataset.item]; if (!src || !inp?.value) return;
     const ok = isRight(src, inp.value); fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = ok ? ' ✓' : ` ✗ ${src.why ? '— ' + src.why : ''}`;
+    S.onTried?.(card.dataset.item);
   });
 }
 const practiceLookup = new Proxy({}, { get: (_, id) => lastPool.find((x) => x.id === id) });
@@ -1611,6 +1648,7 @@ async function parent(tab = 'overview') {
       <table>${R.settings ? Object.entries({ grade: R.settings.grade, age: R.settings.ageRange, country: R.settings.country, 'home languages': R.settings.homeLangs.join(', '), days: R.settings.schedule.days.join(', '), 'hours/day': R.settings.schedule.hoursPerDay, 'best time': R.settings.schedule.bestTime, devices: R.settings.devices.join(', '), internet: R.settings.internet, 'AI tool tier': R.settings.hardware.tier, French: R.settings.languages.french.track ? (R.settings.languages.french.confirmed || R.settings.languages.french.self) : '—', Spanish: R.settings.languages.spanish.track ? (R.settings.languages.spanish.confirmed || R.settings.languages.spanish.self) : '—' }).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') : `<tr><td>${L(['Onboarding not done yet.', 'Pas encore fait.'])}</td></tr>`}</table>
       <button class="btn" id="conf">${L(['Confirm details', 'Confirmer'])}</button><a class="btn ghost" href="#/onboard">${L(['Change answers (same questions)', 'Modifier (mêmes questions)'])}</a></div>`;
     h += `<div class="card"><h3>${L(['Approvals waiting', 'En attente'])}</h3>${R.approvals.length ? R.approvals.map((a, k) => `<p>🎬 ${esc(a.title)} <button class="btn sm" data-ap="${k}">${L(['Approve', 'Approuver'])}</button><button class="btn sm ghost" data-rj="${k}">${L(['Send back', 'Renvoyer'])}</button></p>`).join('') : '<p class="mut">—</p>'}</div>`;
+    h += todayTimeCard(R);
     h += mismatchCard(R);
     h += `<div class="card"><h3>${L(['Flags for you', 'Signalements'])}</h3>${R.flags.slice(-10).reverse().map((f) => `<p class="small">${esc(f.date || '')} · ${esc(f.msg)}</p>`).join('') || '<p class="mut">—</p>'}</div>`;
     h += `<div class="card"><h3>${L(['Weekly check-in prompts', 'Questions du point hebdo'])}</h3><ul>${checkinPrompts(R, wk).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
