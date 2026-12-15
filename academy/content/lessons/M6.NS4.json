@@ -1,0 +1,1024 @@
+{
+ "skill": "M6.NS4",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Greatest common factor and least common multiple",
+  "fr": "PGCD et PPCM : plus grand commun diviseur et plus petit commun multiple",
+  "ht": "PGKD ak PPKM: pi gwo divizè komen ak pi piti miltip komen",
+  "es": "Máximo común divisor y mínimo común múltiplo"
+ },
+ "goals": {
+  "en": [
+   "Find the greatest common factor (GCF) and the least common multiple (LCM) of two numbers by listing and by prime factorisation",
+   "Decide whether a problem needs the GCF (the biggest equal groups or pieces) or the LCM (when repeating events meet again), and solve it",
+   "Use the GCF to simplify fractions and to factor a sum, such as 30 + 42 = 6(5 + 7), and the LCM to find common denominators"
+  ],
+  "fr": [
+   "Trouver le plus grand commun diviseur (PGCD) et le plus petit commun multiple (PPCM) de deux nombres par des listes et par la décomposition en facteurs premiers",
+   "Décider si un problème demande le PGCD (les plus grands groupes ou morceaux égaux) ou le PPCM (quand des événements qui se répètent se retrouvent), et le résoudre",
+   "Utiliser le PGCD pour simplifier des fractions et factoriser une somme, comme 30 + 42 = 6(5 + 7), et le PPCM pour trouver des dénominateurs communs"
+  ],
+  "ht": [
+   "Jwenn pi gwo divizè komen (PGKD) ak pi piti miltip komen (PPKM) de nonm ak lis epi ak dekonpozisyon an faktè premye",
+   "Deside si yon pwoblèm bezwen PGKD a (pi gwo gwoup oswa moso egal yo) oswa PPKM a (kilè evènman k ap repete yo rejwenn), epi rezoud li",
+   "Sèvi ak PGKD a pou senplifye fraksyon ak pou faktorize yon sòm, tankou 30 + 42 = 6(5 + 7), ak PPKM a pou jwenn denominatè komen"
+  ],
+  "es": [
+   "Hallar el máximo común divisor (MCD) y el mínimo común múltiplo (mcm) de dos números con listas y con la descomposición en factores primos",
+   "Decidir si un problema pide el MCD (los grupos o trozos iguales más grandes) o el mcm (cuándo vuelven a coincidir sucesos que se repiten) y resolverlo",
+   "Usar el MCD para simplificar fracciones y sacar factor común de una suma, como 30 + 42 = 6(5 + 7), y el mcm para hallar denominadores comunes"
+  ]
+ },
+ "explain": {
+  "en": [
+   "FACTORS AND MULTIPLES. A factor of a number divides it exactly: the factors of 12 are 1, 2, 3, 4, 6 and 12. A multiple of a number is that number times a whole number: the multiples of 12 are 12, 24, 36, 48 and so on, forever. A number has only a few factors, but endlessly many multiples. A COMMON factor of two numbers is a factor of both; a COMMON multiple is a multiple of both.",
+   "THE GCF BY LISTING. The greatest common factor (GCF), also called the highest common factor (HCF) or greatest common divisor (GCD), is the biggest number that divides both numbers exactly. For 12 and 18: factors of 12 are 1, 2, 3, 4, 6, 12; factors of 18 are 1, 2, 3, 6, 9, 18; the common ones are 1, 2, 3, 6, so the GCF is 6. If the only common factor is 1 (like 15 and 28), the numbers are called coprime. THE LCM BY LISTING. The least common multiple (LCM) is the smallest number that is a multiple of both. For 4 and 6: multiples of 4 are 4, 8, 12, 16, 20, 24…; multiples of 6 are 6, 12, 18, 24…; the first one in both lists is 12, so the LCM is 12. Tip: list the multiples of the bigger number and stop at the first one the smaller number divides.",
+   "PRIME FACTORISATION. Every whole number greater than 1 is a product of primes in exactly one way (apart from order): 84 = 2 × 2 × 3 × 7 = 2² × 3 × 7 and 90 = 2 × 3 × 3 × 5 = 2 × 3² × 5. Split the number into any two factors, then keep splitting until every factor is prime (a factor tree typed as lines: 84 → 4 × 21 → 2 × 2 × 3 × 7). Then: the GCF takes each prime that appears in BOTH numbers, with the SMALLER power: 2 × 3 = 6. The LCM takes every prime that appears in EITHER number, with the BIGGER power: 2² × 3² × 5 × 7 = 1,260. A useful check for two numbers: GCF × LCM = the product of the numbers (6 × 1,260 = 7,560 = 84 × 90).",
+   "GCF OR LCM? The GCF answers “what is the BIGGEST size of equal groups or pieces that fits exactly?”: 24 pencils and 36 erasers make at most GCF(24, 36) = 12 identical kits; a 180 cm by 240 cm floor is covered with no cutting by square tiles of side at most GCF(180, 240) = 60 cm. The LCM answers “WHEN do two repeating things happen together again?” or “what is the smallest amount that both fit into?”: buses every 12 and every 20 minutes leave together again after LCM(12, 20) = 60 minutes. The GCF is never bigger than the smaller number; the LCM is never smaller than the bigger number.",
+   "GCF AND LCM IN OTHER MATHS. To simplify a fraction in one step, divide the top and bottom by their GCF: 36/48 → GCF 12 → 3/4. To add fractions, the least common denominator is the LCM of the denominators: 5/6 + 3/8 → LCM(6, 8) = 24 → 20/24 + 9/24 = 29/24. And the GCF lets you factor a sum with the distributive property: 30 + 42 = 6 × 5 + 6 × 7 = 6(5 + 7). In algebra you will factor 6x + 9 = 3(2x + 3) the same way."
+  ],
+  "fr": [
+   "DIVISEURS ET MULTIPLES. Un diviseur d’un nombre le divise exactement : les diviseurs de 12 sont 1, 2, 3, 4, 6 et 12. Un multiple d’un nombre est ce nombre multiplié par un nombre entier : les multiples de 12 sont 12, 24, 36, 48, et ainsi de suite, sans fin. Un nombre n’a que quelques diviseurs, mais une infinité de multiples. Un diviseur COMMUN à deux nombres divise les deux ; un multiple COMMUN est un multiple des deux.",
+   "LE PGCD PAR DES LISTES. Le plus grand commun diviseur (PGCD) est le plus grand nombre qui divise exactement les deux nombres. Pour 12 et 18 : les diviseurs de 12 sont 1, 2, 3, 4, 6, 12 ; ceux de 18 sont 1, 2, 3, 6, 9, 18 ; les communs sont 1, 2, 3, 6, donc le PGCD est 6. Si le seul diviseur commun est 1 (comme pour 15 et 28), les nombres sont dits premiers entre eux. LE PPCM PAR DES LISTES. Le plus petit commun multiple (PPCM) est le plus petit nombre qui est multiple des deux. Pour 4 et 6 : les multiples de 4 sont 4, 8, 12, 16, 20, 24… ; ceux de 6 sont 6, 12, 18, 24… ; le premier présent dans les deux listes est 12, donc le PPCM est 12. Astuce : écris les multiples du plus grand nombre et arrête-toi au premier que le plus petit divise.",
+   "DÉCOMPOSITION EN FACTEURS PREMIERS. Tout nombre entier plus grand que 1 s’écrit d’une seule façon (à l’ordre près) comme produit de nombres premiers : 84 = 2 × 2 × 3 × 7 = 2² × 3 × 7 et 90 = 2 × 3 × 3 × 5 = 2 × 3² × 5. Coupe le nombre en deux facteurs, puis continue jusqu’à ce que chaque facteur soit premier (un arbre de facteurs tapé en lignes : 84 → 4 × 21 → 2 × 2 × 3 × 7). Ensuite : le PGCD prend chaque nombre premier présent dans LES DEUX nombres, avec la PLUS PETITE puissance : 2 × 3 = 6. Le PPCM prend tous les nombres premiers présents dans L’UN OU L’AUTRE, avec la PLUS GRANDE puissance : 2² × 3² × 5 × 7 = 1 260. Vérification utile pour deux nombres : PGCD × PPCM = produit des deux nombres (6 × 1 260 = 7 560 = 84 × 90).",
+   "PGCD OU PPCM ? Le PGCD répond à « quelle est la PLUS GRANDE taille de groupes ou de morceaux égaux qui convient exactement ? » : 24 crayons et 36 gommes font au plus PGCD(24, 36) = 12 trousses identiques ; un sol de 180 cm sur 240 cm se couvre sans découpe avec des carreaux carrés de côté au plus PGCD(180, 240) = 60 cm. Le PPCM répond à « QUAND deux choses qui se répètent se reproduisent-elles ensemble ? » ou « quelle est la plus petite quantité où les deux entrent ? » : des bus toutes les 12 et toutes les 20 minutes repartent ensemble après PPCM(12, 20) = 60 minutes. Le PGCD n’est jamais plus grand que le plus petit nombre ; le PPCM n’est jamais plus petit que le plus grand nombre.",
+   "PGCD ET PPCM AILLEURS EN MATHS. Pour simplifier une fraction en une seule étape, divise le numérateur et le dénominateur par leur PGCD : 36/48 → PGCD 12 → 3/4. Pour additionner des fractions, le plus petit dénominateur commun est le PPCM des dénominateurs : 5/6 + 3/8 → PPCM(6, 8) = 24 → 20/24 + 9/24 = 29/24. Et le PGCD permet de factoriser une somme avec la distributivité : 30 + 42 = 6 × 5 + 6 × 7 = 6(5 + 7). En algèbre, tu factoriseras 6x + 9 = 3(2x + 3) de la même façon."
+  ],
+  "ht": [
+   "DIVIZÈ AK MILTIP. Yon divizè yon nonm divize l egzakteman: divizè 12 yo se 1, 2, 3, 4, 6 ak 12. Yon miltip yon nonm se nonm sa a fwa yon nonm antye: miltip 12 yo se 12, 24, 36, 48, elatriye, san fen. Yon nonm gen sèlman kèk divizè, men li gen miltip san limit. Yon divizè KOMEN de nonm divize toude; yon miltip KOMEN se yon miltip toude.",
+   "PGKD A AK LIS. Pi gwo divizè komen an (PGKD) se pi gwo nonm ki divize de nonm yo egzakteman. Pou 12 ak 18: divizè 12 yo se 1, 2, 3, 4, 6, 12; divizè 18 yo se 1, 2, 3, 6, 9, 18; sa ki komen yo se 1, 2, 3, 6, kidonk PGKD a se 6. Si sèl divizè komen an se 1 (tankou 15 ak 28), nou di nonm yo premye ant yo. PPKM A AK LIS. Pi piti miltip komen an (PPKM) se pi piti nonm ki se miltip toude. Pou 4 ak 6: miltip 4 yo se 4, 8, 12, 16, 20, 24…; miltip 6 yo se 6, 12, 18, 24…; premye ki nan de lis yo se 12, kidonk PPKM a se 12. Konsèy: ekri miltip pi gwo nonm lan epi kanpe sou premye a ke pi piti nonm lan divize.",
+   "DEKONPOZISYON AN FAKTÈ PREMYE. Chak nonm antye ki pi gwo pase 1 ekri yon sèl fason (san konte lòd) kòm pwodwi nonm premye: 84 = 2 × 2 × 3 × 7 = 2² × 3 × 7 e 90 = 2 × 3 × 3 × 5 = 2 × 3² × 5. Koupe nonm lan an de faktè, epi kontinye jiskaske chak faktè premye (yon pyebwa faktè ou tape an liy: 84 → 4 × 21 → 2 × 2 × 3 × 7). Apre sa: PGKD a pran chak nonm premye ki parèt nan TOU DE nonm yo, ak PI PITI pisans lan: 2 × 3 = 6. PPKM a pran tout nonm premye ki parèt nan YOUN OSWA LÒT, ak PI GWO pisans lan: 2² × 3² × 5 × 7 = 1 260. Yon verifikasyon itil pou de nonm: PGKD × PPKM = pwodwi de nonm yo (6 × 1 260 = 7 560 = 84 × 90).",
+   "PGKD OSWA PPKM? PGKD a reponn « ki PI GWO gwosè gwoup oswa moso egal ki antre egzakteman? »: 24 kreyon ak 36 gòm fè pou pi plis PGKD(24, 36) = 12 twous ki menm; yon atè 180 cm sou 240 cm kouvri san koupe ak kawo kare ki gen kote pou pi plis PGKD(180, 240) = 60 cm. PPKM a reponn « KILÈ de bagay k ap repete rive ansanm ankò? » oswa « ki pi piti kantite toude antre ladan l? »: bis chak 12 minit ak chak 20 minit pati ansanm ankò apre PPKM(12, 20) = 60 minit. PGKD a pa janm pi gwo pase pi piti nonm lan; PPKM a pa janm pi piti pase pi gwo nonm lan.",
+   "PGKD AK PPKM NAN LÒT MATEMATIK. Pou senplifye yon fraksyon an yon sèl etap, divize nimeratè a ak denominatè a pa PGKD yo: 36/48 → PGKD 12 → 3/4. Pou adisyone fraksyon, pi piti denominatè komen an se PPKM denominatè yo: 5/6 + 3/8 → PPKM(6, 8) = 24 → 20/24 + 9/24 = 29/24. Epi PGKD a pèmèt ou faktorize yon sòm ak distribisyon: 30 + 42 = 6 × 5 + 6 × 7 = 6(5 + 7). Nan aljèb, w ap faktorize 6x + 9 = 3(2x + 3) menm jan an."
+  ],
+  "es": [
+   "DIVISORES Y MÚLTIPLOS. Un divisor (o factor) de un número lo divide exactamente: los divisores de 12 son 1, 2, 3, 4, 6 y 12. Un múltiplo de un número es ese número por un número entero: los múltiplos de 12 son 12, 24, 36, 48, y así sin fin. Un número tiene pocos divisores, pero infinitos múltiplos. Un divisor COMÚN de dos números divide a los dos; un múltiplo COMÚN es múltiplo de los dos.",
+   "EL MCD CON LISTAS. El máximo común divisor (MCD) es el mayor número que divide exactamente a los dos números. Para 12 y 18: los divisores de 12 son 1, 2, 3, 4, 6, 12; los de 18 son 1, 2, 3, 6, 9, 18; los comunes son 1, 2, 3, 6, así que el MCD es 6. Si el único divisor común es 1 (como en 15 y 28), los números se llaman primos entre sí (o coprimos). EL MCM CON LISTAS. El mínimo común múltiplo (mcm) es el menor número que es múltiplo de los dos. Para 4 y 6: los múltiplos de 4 son 4, 8, 12, 16, 20, 24…; los de 6 son 6, 12, 18, 24…; el primero que está en las dos listas es 12, así que el mcm es 12. Truco: escribe los múltiplos del número mayor y detente en el primero que el menor divida.",
+   "DESCOMPOSICIÓN EN FACTORES PRIMOS. Todo número entero mayor que 1 se escribe de una sola manera (salvo el orden) como producto de primos: 84 = 2 × 2 × 3 × 7 = 2² × 3 × 7 y 90 = 2 × 3 × 3 × 5 = 2 × 3² × 5. Parte el número en dos factores cualesquiera y sigue partiendo hasta que todos sean primos (un árbol de factores escrito en líneas: 84 → 4 × 21 → 2 × 2 × 3 × 7). Después: el MCD toma cada primo que aparece en LOS DOS números, con la potencia MENOR: 2 × 3 = 6. El mcm toma todos los primos que aparecen en CUALQUIERA de ellos, con la potencia MAYOR: 2² × 3² × 5 × 7 = 1260. Una comprobación útil para dos números: MCD × mcm = producto de los dos números (6 × 1260 = 7560 = 84 × 90).",
+   "¿MCD O MCM? El MCD responde a «¿cuál es el MAYOR tamaño de grupos o trozos iguales que cabe exactamente?»: 24 lápices y 36 gomas forman como máximo MCD(24, 36) = 12 estuches iguales; un piso de 180 cm por 240 cm se cubre sin cortar con baldosas cuadradas de lado como máximo MCD(180, 240) = 60 cm. El mcm responde a «¿CUÁNDO vuelven a coincidir dos cosas que se repiten?» o «¿cuál es la menor cantidad en la que caben las dos?»: autobuses que salen cada 12 y cada 20 minutos vuelven a salir juntos después de mcm(12, 20) = 60 minutos. El MCD nunca es mayor que el número menor; el mcm nunca es menor que el número mayor.",
+   "MCD Y MCM EN OTRAS MATEMÁTICAS. Para simplificar una fracción de una vez, divide el numerador y el denominador entre su MCD: 36/48 → MCD 12 → 3/4. Para sumar fracciones, el mínimo común denominador es el mcm de los denominadores: 5/6 + 3/8 → mcm(6, 8) = 24 → 20/24 + 9/24 = 29/24. Y el MCD permite sacar factor común en una suma con la propiedad distributiva: 30 + 42 = 6 × 5 + 6 × 7 = 6(5 + 7). En álgebra sacarás factor común en 6x + 9 = 3(2x + 3) de la misma manera."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Find the GCF and the LCM of 84 and 90 using prime factorisation.",
+    "fr": "Trouve le PGCD et le PPCM de 84 et 90 avec la décomposition en facteurs premiers.",
+    "ht": "Jwenn PGKD ak PPKM 84 ak 90 ak dekonpozisyon an faktè premye.",
+    "es": "Halla el MCD y el mcm de 84 y 90 con la descomposición en factores primos."
+   },
+   "steps": {
+    "en": [
+     "84 → 4 × 21 → 2 × 2 × 3 × 7, so 84 = 2² × 3 × 7.",
+     "90 → 9 × 10 → 3 × 3 × 2 × 5, so 90 = 2 × 3² × 5.",
+     "GCF: primes in both, smaller power: 2¹ and 3¹ → 2 × 3 = 6.",
+     "LCM: every prime, bigger power: 2² × 3² × 5 × 7 = 4 × 9 × 35 = 1,260.",
+     "Check: 6 × 1,260 = 7,560 and 84 × 90 = 7,560 ✓."
+    ],
+    "fr": [
+     "84 → 4 × 21 → 2 × 2 × 3 × 7, donc 84 = 2² × 3 × 7.",
+     "90 → 9 × 10 → 3 × 3 × 2 × 5, donc 90 = 2 × 3² × 5.",
+     "PGCD : premiers communs, plus petite puissance : 2¹ et 3¹ → 2 × 3 = 6.",
+     "PPCM : tous les premiers, plus grande puissance : 2² × 3² × 5 × 7 = 4 × 9 × 35 = 1 260.",
+     "Vérification : 6 × 1 260 = 7 560 et 84 × 90 = 7 560 ✓."
+    ],
+    "ht": [
+     "84 → 4 × 21 → 2 × 2 × 3 × 7, kidonk 84 = 2² × 3 × 7.",
+     "90 → 9 × 10 → 3 × 3 × 2 × 5, kidonk 90 = 2 × 3² × 5.",
+     "PGKD: nonm premye ki nan toude, pi piti pisans: 2¹ ak 3¹ → 2 × 3 = 6.",
+     "PPKM: tout nonm premye yo, pi gwo pisans: 2² × 3² × 5 × 7 = 4 × 9 × 35 = 1 260.",
+     "Verifikasyon: 6 × 1 260 = 7 560 e 84 × 90 = 7 560 ✓."
+    ],
+    "es": [
+     "84 → 4 × 21 → 2 × 2 × 3 × 7, así que 84 = 2² × 3 × 7.",
+     "90 → 9 × 10 → 3 × 3 × 2 × 5, así que 90 = 2 × 3² × 5.",
+     "MCD: primos comunes, potencia menor: 2¹ y 3¹ → 2 × 3 = 6.",
+     "mcm: todos los primos, potencia mayor: 2² × 3² × 5 × 7 = 4 × 9 × 35 = 1260.",
+     "Comprobación: 6 × 1260 = 7560 y 84 × 90 = 7560 ✓."
+    ]
+   },
+   "answer": {
+    "en": "Answer: GCF = 6, LCM = 1,260",
+    "fr": "Réponse : PGCD = 6, PPCM = 1 260",
+    "ht": "Repons: PGKD = 6, PPKM = 1 260",
+    "es": "Respuesta: MCD = 6, mcm = 1260"
+   }
+  },
+  {
+   "q": {
+    "en": "A youth club has 24 notebooks and 36 pens. It wants to make identical school kits using everything, with nothing left over. What is the greatest number of kits, and what is in each one?",
+    "fr": "Un club de jeunes a 24 cahiers et 36 stylos. Il veut faire des trousses scolaires identiques en utilisant tout, sans reste. Quel est le plus grand nombre de trousses, et que contient chacune ?",
+    "ht": "Yon klib jèn gen 24 kaye ak 36 plim. Li vle fè twous lekòl ki menm, sèvi ak tout bagay, san anyen pa rete. Ki pi gwo kantite twous li ka fè, e kisa ki nan chak?",
+    "es": "Un club juvenil tiene 24 cuadernos y 36 bolígrafos. Quiere hacer estuches escolares iguales usándolo todo, sin que sobre nada. ¿Cuál es el mayor número de estuches y qué lleva cada uno?"
+   },
+   "steps": {
+    "en": [
+     "The number of kits must divide 24 and 36 exactly, and we want the biggest: this is the GCF.",
+     "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+     "Biggest common factor: 12, so 12 kits.",
+     "Each kit: 24 ÷ 12 = 2 notebooks and 36 ÷ 12 = 3 pens."
+    ],
+    "fr": [
+     "Le nombre de trousses doit diviser exactement 24 et 36, et on veut le plus grand : c’est le PGCD.",
+     "Diviseurs de 24 : 1, 2, 3, 4, 6, 8, 12, 24. Diviseurs de 36 : 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+     "Plus grand diviseur commun : 12, donc 12 trousses.",
+     "Chaque trousse : 24 ÷ 12 = 2 cahiers et 36 ÷ 12 = 3 stylos."
+    ],
+    "ht": [
+     "Kantite twous yo dwe divize 24 ak 36 egzakteman, e nou vle pi gwo a: se PGKD a.",
+     "Divizè 24: 1, 2, 3, 4, 6, 8, 12, 24. Divizè 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+     "Pi gwo divizè komen: 12, kidonk 12 twous.",
+     "Chak twous: 24 ÷ 12 = 2 kaye ak 36 ÷ 12 = 3 plim."
+    ],
+    "es": [
+     "El número de estuches debe dividir exactamente a 24 y a 36, y queremos el mayor: es el MCD.",
+     "Divisores de 24: 1, 2, 3, 4, 6, 8, 12, 24. Divisores de 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+     "Mayor divisor común: 12, así que 12 estuches.",
+     "Cada estuche: 24 ÷ 12 = 2 cuadernos y 36 ÷ 12 = 3 bolígrafos."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 12 kits, each with 2 notebooks and 3 pens",
+    "fr": "Réponse : 12 trousses, chacune avec 2 cahiers et 3 stylos",
+    "ht": "Repons: 12 twous, chak ak 2 kaye ak 3 plim",
+    "es": "Respuesta: 12 estuches, cada uno con 2 cuadernos y 3 bolígrafos"
+   }
+  },
+  {
+   "q": {
+    "en": "Two buses leave the same station at 8:00. One returns to leave again every 12 minutes, the other every 20 minutes. At what time do they next leave together?",
+    "fr": "Deux bus partent de la même gare à 8 h 00. L’un repart toutes les 12 minutes, l’autre toutes les 20 minutes. À quelle heure repartent-ils ensemble la prochaine fois ?",
+    "ht": "De bis kite menm estasyon an a 8:00. Youn repati chak 12 minit, lòt la chak 20 minit. A ki lè yo pral pati ansanm ankò?",
+    "es": "Dos autobuses salen de la misma estación a las 8:00. Uno vuelve a salir cada 12 minutos y el otro cada 20 minutos. ¿A qué hora vuelven a salir juntos?"
+   },
+   "steps": {
+    "en": [
+     "Times that repeat and meet again: this is the LCM.",
+     "Multiples of 20: 20, 40, 60… — 20 and 40 are not multiples of 12, but 60 = 12 × 5 is.",
+     "So LCM(12, 20) = 60 minutes.",
+     "Or with primes: 12 = 2² × 3, 20 = 2² × 5 → LCM = 2² × 3 × 5 = 60.",
+     "8:00 + 60 minutes = 9:00."
+    ],
+    "fr": [
+     "Des horaires qui se répètent et se retrouvent : c’est le PPCM.",
+     "Multiples de 20 : 20, 40, 60… — 20 et 40 ne sont pas multiples de 12, mais 60 = 12 × 5 l’est.",
+     "Donc PPCM(12, 20) = 60 minutes.",
+     "Ou avec les premiers : 12 = 2² × 3, 20 = 2² × 5 → PPCM = 2² × 3 × 5 = 60.",
+     "8 h 00 + 60 minutes = 9 h 00."
+    ],
+    "ht": [
+     "Orè k ap repete epi rejwenn: se PPKM a.",
+     "Miltip 20: 20, 40, 60… — 20 ak 40 pa miltip 12, men 60 = 12 × 5 se youn.",
+     "Kidonk PPKM(12, 20) = 60 minit.",
+     "Oswa ak nonm premye: 12 = 2² × 3, 20 = 2² × 5 → PPKM = 2² × 3 × 5 = 60.",
+     "8:00 + 60 minit = 9:00."
+    ],
+    "es": [
+     "Horarios que se repiten y vuelven a coincidir: es el mcm.",
+     "Múltiplos de 20: 20, 40, 60… —20 y 40 no son múltiplos de 12, pero 60 = 12 × 5 sí.",
+     "Así que mcm(12, 20) = 60 minutos.",
+     "O con primos: 12 = 2² × 3, 20 = 2² × 5 → mcm = 2² × 3 × 5 = 60.",
+     "8:00 + 60 minutos = 9:00."
+    ]
+   },
+   "answer": {
+    "en": "Answer: at 9:00, 60 minutes later",
+    "fr": "Réponse : à 9 h 00, 60 minutes plus tard",
+    "ht": "Repons: a 9:00, 60 minit pita",
+    "es": "Respuesta: a las 9:00, 60 minutos después"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Factors, common factors and the GCF by listing; coprime numbers",
+    "fr": "Diviseurs, diviseurs communs et PGCD par des listes ; nombres premiers entre eux",
+    "ht": "Divizè, divizè komen ak PGKD ak lis; nonm ki premye ant yo",
+    "es": "Divisores, divisores comunes y MCD con listas; números primos entre sí"
+   },
+   "world": {
+    "en": "Around 300 BCE the Greek mathematician Euclid, working in Alexandria in Egypt, described in his book the Elements a quick way to find the greatest common divisor of two numbers by repeatedly subtracting the smaller number from the larger. Euclid’s algorithm is one of the oldest step-by-step methods still in use: computers run it today, for example in the programs that keep internet connections secure.",
+    "fr": "Vers 300 avant notre ère, le mathématicien grec Euclide, qui travaillait à Alexandrie en Égypte, a décrit dans son livre les Éléments une méthode rapide pour trouver le plus grand commun diviseur de deux nombres en soustrayant plusieurs fois le plus petit nombre du plus grand. L’algorithme d’Euclide est l’une des plus anciennes méthodes pas à pas encore utilisées : les ordinateurs l’exécutent aujourd’hui, par exemple dans les programmes qui sécurisent les connexions internet.",
+    "ht": "Vè 300 anvan epòk nou an, matematisyen grèk Euclide, ki t ap travay Aleksandri ann Ejip, te dekri nan liv li a, Eleman yo, yon fason rapid pou jwenn pi gwo divizè komen de nonm lè w retire pi piti nonm lan nan pi gwo a plizyè fwa. Algoritm Euclide la se youn nan pi ansyen metòd etap pa etap moun toujou sèvi: òdinatè fè l jodi a, pa egzanp nan pwogram ki pwoteje koneksyon entènèt yo.",
+    "es": "Hacia el año 300 a. C., el matemático griego Euclides, que trabajaba en Alejandría (Egipto), describió en su libro los Elementos una forma rápida de hallar el máximo común divisor de dos números restando varias veces el número menor del mayor. El algoritmo de Euclides es uno de los métodos paso a paso más antiguos que todavía se usan: las computadoras lo ejecutan hoy, por ejemplo en los programas que protegen las conexiones de internet."
+   }
+  },
+  {
+   "focus": {
+    "en": "Multiples, common multiples and the LCM by listing",
+    "fr": "Multiples, multiples communs et PPCM par des listes",
+    "ht": "Miltip, miltip komen ak PPKM ak lis",
+    "es": "Múltiplos, múltiplos comunes y mcm con listas"
+   },
+   "world": {
+    "en": "Periodical cicadas in North America spend 13 or 17 years underground before coming out together by the millions. 13 and 17 are both prime, so a 13-year brood and a 17-year brood meet only every 13 × 17 = 221 years. In 2024 two neighbouring broods, one of each kind, came out in the same spring in the central United States for the first time since 1803 — the next time will be in 2245.",
+    "fr": "Les cigales périodiques d’Amérique du Nord passent 13 ou 17 ans sous terre avant de sortir ensemble par millions. 13 et 17 sont premiers, donc une couvée de 13 ans et une couvée de 17 ans ne se rencontrent que tous les 13 × 17 = 221 ans. En 2024, deux couvées voisines, une de chaque sorte, sont sorties en même temps, au cours de la même saison, dans le centre des États-Unis, pour la première fois depuis 1803 — la prochaine fois sera en 2245.",
+    "ht": "Sigal peryodik Amerik di Nò pase 13 oswa 17 an anba tè anvan yo soti ansanm pa milyon. 13 ak 17 se nonm premye, kidonk yon jenerasyon 13 an ak yon jenerasyon 17 an rankontre sèlman chak 13 × 17 = 221 an. An 2024, de jenerasyon vwazen, youn nan chak kalite, te soti menm sezon prentan an nan mitan Etazini, premye fwa depi 1803 — pwochen fwa a ap an 2245.",
+    "es": "Las cigarras periódicas de América del Norte pasan 13 o 17 años bajo tierra antes de salir juntas por millones. 13 y 17 son primos, así que una generación de 13 años y una de 17 años solo coinciden cada 13 × 17 = 221 años. En 2024, dos generaciones vecinas, una de cada tipo, salieron la misma primavera en el centro de Estados Unidos por primera vez desde 1803; la próxima vez será en 2245."
+   }
+  },
+  {
+   "focus": {
+    "en": "Prime factorisation and the GCF and LCM from the primes",
+    "fr": "Décomposition en facteurs premiers, et PGCD et PPCM à partir des premiers",
+    "ht": "Dekonpozisyon an faktè premye, ak PGKD ak PPKM apati nonm premye yo",
+    "es": "Descomposición en factores primos, y MCD y mcm a partir de los primos"
+   },
+   "world": {
+    "en": "Eratosthenes of Cyrene, a Greek scholar in Alexandria around 240 BCE, found the prime numbers with a “sieve”: write the numbers in order and cross out the multiples of 2, then of 3, then of 5, and so on — what is left is prime. Today prime factorisation protects bank cards and messages: a common way of locking data online uses a number made by multiplying two enormous primes, because finding those two primes again is far too slow even for computers.",
+    "fr": "Ératosthène de Cyrène, savant grec d’Alexandrie vers 240 avant notre ère, trouvait les nombres premiers avec un « crible » : écrire les nombres dans l’ordre et barrer les multiples de 2, puis de 3, puis de 5, et ainsi de suite — ce qui reste est premier. Aujourd’hui la décomposition en facteurs premiers protège les cartes bancaires et les messages : une façon courante de verrouiller des données en ligne utilise un nombre obtenu en multipliant deux nombres premiers énormes, car retrouver ces deux nombres est beaucoup trop long, même pour des ordinateurs.",
+    "ht": "Eratostèn de Sirèn, yon save grèk nan Aleksandri vè 240 anvan epòk nou an, te jwenn nonm premye yo ak yon « paswa »: ekri nonm yo nan lòd epi bare miltip 2 yo, apre miltip 3 yo, apre miltip 5 yo, elatriye — sa ki rete yo se nonm premye. Jodi a dekonpozisyon an faktè premye pwoteje kat bank ak mesaj: yon fason moun souvan sèvi pou fèmen done sou entènèt sèvi ak yon nonm yo jwenn lè yo miltipliye de nonm premye ki gwo anpil, paske jwenn de nonm sa yo ankò twò long, menm pou òdinatè.",
+    "es": "Eratóstenes de Cirene, un sabio griego de Alejandría hacia el año 240 a. C., hallaba los números primos con una «criba»: escribir los números en orden y tachar los múltiplos de 2, luego los de 3, luego los de 5, y así sucesivamente; lo que queda es primo. Hoy la descomposición en factores primos protege las tarjetas bancarias y los mensajes: una forma común de cerrar datos en internet usa un número obtenido al multiplicar dos primos enormes, porque volver a encontrar esos dos primos es demasiado lento incluso para las computadoras."
+   }
+  },
+  {
+   "focus": {
+    "en": "GCF problems: biggest equal groups, square tiles, simplifying fractions and factoring a sum",
+    "fr": "Problèmes de PGCD : plus grands groupes égaux, carreaux carrés, simplifier des fractions et factoriser une somme",
+    "ht": "Pwoblèm PGKD: pi gwo gwoup egal, kawo kare, senplifye fraksyon ak faktorize yon sòm",
+    "es": "Problemas de MCD: los mayores grupos iguales, baldosas cuadradas, simplificar fracciones y sacar factor común"
+   },
+   "world": {
+    "en": "Engineers who design gears often choose tooth numbers with no common factor except 1 (a “hunting tooth” design). With 12 and 18 teeth (GCF 6), the same few teeth keep meeting and wear out first; with 12 and 17 teeth (coprime), every tooth meets every tooth of the other gear before the pattern repeats after 12 × 17 = 204 tooth contacts, so the wear is shared evenly. Machines from bicycles to sugar-cane mills use gears.",
+    "fr": "Les ingénieurs qui conçoivent des engrenages choisissent souvent des nombres de dents sans diviseur commun autre que 1 (en anglais, on parle de « hunting tooth »). Avec 12 et 18 dents (PGCD 6), ce sont toujours les mêmes quelques dents qui se rencontrent et s’usent en premier ; avec 12 et 17 dents (premiers entre eux), chaque dent rencontre chaque dent de l’autre roue avant que le motif se répète, au bout de 12 × 17 = 204 contacts, et l’usure est répartie. Des machines, du vélo au moulin à canne à sucre, utilisent des engrenages.",
+    "ht": "Enjenyè ki fè plan angrenaj souvan chwazi kantite dan ki pa gen okenn divizè komen eksepte 1 (an angle yo rele sa « hunting tooth »). Ak 12 ak 18 dan (PGKD 6), se toujou menm kèk dan yo ki rankontre e ki ize anvan; ak 12 ak 17 dan (premye ant yo), chak dan rankontre chak dan lòt wou a anvan modèl la repete, apre 12 × 17 = 204 kontak, kidonk izi a separe egalego. Machin, depi bisiklèt rive nan moulen kann, sèvi ak angrenaj.",
+    "es": "Los ingenieros que diseñan engranajes suelen elegir números de dientes sin más divisor común que 1 (en inglés se llama «hunting tooth»). Con 12 y 18 dientes (MCD 6), siempre se encuentran los mismos pocos dientes y se desgastan primero; con 12 y 17 dientes (primos entre sí), cada diente se encuentra con cada diente de la otra rueda antes de que el patrón se repita, tras 12 × 17 = 204 contactos, así que el desgaste se reparte. Máquinas desde la bicicleta hasta el trapiche de caña de azúcar usan engranajes."
+   }
+  },
+  {
+   "focus": {
+    "en": "LCM problems and choosing GCF or LCM; common denominators",
+    "fr": "Problèmes de PPCM et choisir entre PGCD et PPCM ; dénominateurs communs",
+    "ht": "Pwoblèm PPKM ak chwazi ant PGKD ak PPKM; denominatè komen",
+    "es": "Problemas de mcm y elegir entre MCD y mcm; denominadores comunes"
+   },
+   "world": {
+    "en": "The Maya of southern Mexico and Central America used two calendars at once: a 260-day ritual calendar (the Tzolk’in) and a 365-day calendar (the Haab’). A date in both calendars comes back only after the LCM of 260 and 365, which is 18,980 days — exactly 52 Haab’ years. This cycle is called the Calendar Round; the Aztecs of Mexico counted a 52-year cycle in the same way.",
+    "fr": "Les Mayas du sud du Mexique et d’Amérique centrale utilisaient deux calendriers à la fois : un calendrier rituel de 260 jours (le Tzolk’in) et un calendrier de 365 jours (le Haab’). Une date dans les deux calendriers ne revient qu’après le PPCM de 260 et 365, soit 18 980 jours — exactement 52 années Haab’. Ce cycle s’appelle le « Compte calendaire » ; les Aztèques du Mexique comptaient un cycle de 52 ans de la même manière.",
+    "ht": "Maya sid Meksik ak Amerik Santral yo te sèvi ak de kalandriye an menm tan: yon kalandriye seremoni 260 jou (Tzolk’in nan) ak yon kalandriye 365 jou (Haab’ la). Yon dat nan toude kalandriye yo tounen sèlman apre PPKM 260 ak 365, ki se 18 980 jou — egzakteman 52 ane Haab’. Yo rele sik sa a « Wonn Kalandriye a »; Aztèk Meksik yo te konte yon sik 52 an menm jan an.",
+    "es": "Los mayas del sur de México y de América Central usaban dos calendarios a la vez: un calendario ritual de 260 días (el Tzolk’in) y un calendario de 365 días (el Haab’). Una fecha en los dos calendarios solo vuelve después del mcm de 260 y 365, que es 18 980 días: exactamente 52 años Haab’. Este ciclo se llama la Rueda Calendárica; los aztecas de México contaban un ciclo de 52 años de la misma manera."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the GCF of 12 and 18?",
+    "fr": "Quel est le PGCD de 12 et 18 ?",
+    "ht": "Ki PGKD 12 ak 18?",
+    "es": "¿Cuál es el MCD de 12 y 18?"
+   },
+   "a": "6",
+   "calc": "2*3",
+   "why": {
+    "en": "Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. The biggest in both lists is 6.",
+    "fr": "Diviseurs de 12 : 1, 2, 3, 4, 6, 12. Diviseurs de 18 : 1, 2, 3, 6, 9, 18. Le plus grand nombre présent dans les deux listes est 6.",
+    "ht": "Divizè 12: 1, 2, 3, 4, 6, 12. Divizè 18: 1, 2, 3, 6, 9, 18. Pi gwo nonm ki nan toude lis yo se 6.",
+    "es": "Divisores de 12: 1, 2, 3, 4, 6, 12. Divisores de 18: 1, 2, 3, 6, 9, 18. El mayor en las dos listas es 6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the GCF of 24 and 36?",
+    "fr": "Quel est le PGCD de 24 et 36 ?",
+    "ht": "Ki PGKD 24 ak 36?",
+    "es": "¿Cuál es el MCD de 24 y 36?"
+   },
+   "a": "12",
+   "calc": "2*2*3",
+   "why": {
+    "en": "24 = 2³ × 3 and 36 = 2² × 3². Common primes with the smaller power: 2² × 3 = 12. (24 ÷ 12 = 2 and 36 ÷ 12 = 3.)",
+    "fr": "24 = 2³ × 3 et 36 = 2² × 3². Premiers communs avec la plus petite puissance : 2² × 3 = 12. (24 ÷ 12 = 2 et 36 ÷ 12 = 3.)",
+    "ht": "24 = 2³ × 3 e 36 = 2² × 3². Nonm premye komen ak pi piti pisans: 2² × 3 = 12. (24 ÷ 12 = 2 e 36 ÷ 12 = 3.)",
+    "es": "24 = 2³ × 3 y 36 = 2² × 3². Primos comunes con la potencia menor: 2² × 3 = 12. (24 ÷ 12 = 2 y 36 ÷ 12 = 3.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the LCM of 4 and 6?",
+    "fr": "Quel est le PPCM de 4 et 6 ?",
+    "ht": "Ki PPKM 4 ak 6?",
+    "es": "¿Cuál es el mcm de 4 y 6?"
+   },
+   "a": "12",
+   "calc": "2*2*3",
+   "why": {
+    "en": "Multiples of 6: 6, 12, … 6 is not a multiple of 4, but 12 is. LCM = 12.",
+    "fr": "Multiples de 6 : 6, 12, … 6 n’est pas multiple de 4, mais 12 l’est. PPCM = 12.",
+    "ht": "Miltip 6: 6, 12, … 6 pa miltip 4, men 12 se youn. PPKM = 12.",
+    "es": "Múltiplos de 6: 6, 12, … 6 no es múltiplo de 4, pero 12 sí. mcm = 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the LCM of 8 and 12?",
+    "fr": "Quel est le PPCM de 8 et 12 ?",
+    "ht": "Ki PPKM 8 ak 12?",
+    "es": "¿Cuál es el mcm de 8 y 12?"
+   },
+   "a": "24",
+   "calc": "2*2*2*3",
+   "why": {
+    "en": "Multiples of 12: 12, 24, … 12 is not a multiple of 8, but 24 = 8 × 3 is. Or 8 = 2³, 12 = 2² × 3 → 2³ × 3 = 24.",
+    "fr": "Multiples de 12 : 12, 24, … 12 n’est pas multiple de 8, mais 24 = 8 × 3 l’est. Ou 8 = 2³, 12 = 2² × 3 → 2³ × 3 = 24.",
+    "ht": "Miltip 12: 12, 24, … 12 pa miltip 8, men 24 = 8 × 3 se youn. Oswa 8 = 2³, 12 = 2² × 3 → 2³ × 3 = 24.",
+    "es": "Múltiplos de 12: 12, 24, … 12 no es múltiplo de 8, pero 24 = 8 × 3 sí. O 8 = 2³, 12 = 2² × 3 → 2³ × 3 = 24."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the GCF of 15 and 28?",
+    "fr": "Quel est le PGCD de 15 et 28 ?",
+    "ht": "Ki PGKD 15 ak 28?",
+    "es": "¿Cuál es el MCD de 15 y 28?"
+   },
+   "a": "1",
+   "calc": "15*28/420",
+   "why": {
+    "en": "15 = 3 × 5 and 28 = 2² × 7 share no prime, so the only common factor is 1: they are coprime (even though neither is prime).",
+    "fr": "15 = 3 × 5 et 28 = 2² × 7 n’ont aucun premier commun, donc le seul diviseur commun est 1 : ils sont premiers entre eux (même si aucun des deux n’est premier).",
+    "ht": "15 = 3 × 5 ak 28 = 2² × 7 pa gen okenn nonm premye komen, kidonk sèl divizè komen an se 1: yo premye ant yo (menm si ni youn ni lòt pa premye).",
+    "es": "15 = 3 × 5 y 28 = 2² × 7 no comparten ningún primo, así que el único divisor común es 1: son primos entre sí (aunque ninguno de los dos es primo)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the LCM of 9 and 15?",
+    "fr": "Quel est le PPCM de 9 et 15 ?",
+    "ht": "Ki PPKM 9 ak 15?",
+    "es": "¿Cuál es el mcm de 9 y 15?"
+   },
+   "a": "45",
+   "calc": "3*3*5",
+   "why": {
+    "en": "9 = 3², 15 = 3 × 5 → LCM = 3² × 5 = 45. (Multiples of 15: 15, 30, 45 — and 45 = 9 × 5.)",
+    "fr": "9 = 3², 15 = 3 × 5 → PPCM = 3² × 5 = 45. (Multiples de 15 : 15, 30, 45 — et 45 = 9 × 5.)",
+    "ht": "9 = 3², 15 = 3 × 5 → PPKM = 3² × 5 = 45. (Miltip 15: 15, 30, 45 — e 45 = 9 × 5.)",
+    "es": "9 = 3², 15 = 3 × 5 → mcm = 3² × 5 = 45. (Múltiplos de 15: 15, 30, 45, y 45 = 9 × 5.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is the prime factorisation of 60?",
+    "fr": "Quelle est la décomposition de 60 en facteurs premiers ?",
+    "ht": "Kilès ki dekonpozisyon 60 an faktè premye?",
+    "es": "¿Cuál es la descomposición de 60 en factores primos?"
+   },
+   "o": {
+    "en": [
+     "2 × 2 × 15",
+     "4 × 15",
+     "2² × 3 × 5",
+     "2 × 3 × 10"
+    ],
+    "fr": [
+     "2 × 2 × 15",
+     "4 × 15",
+     "2² × 3 × 5",
+     "2 × 3 × 10"
+    ],
+    "ht": [
+     "2 × 2 × 15",
+     "4 × 15",
+     "2² × 3 × 5",
+     "2 × 3 × 10"
+    ],
+    "es": [
+     "2 × 2 × 15",
+     "4 × 15",
+     "2² × 3 × 5",
+     "2 × 3 × 10"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "All four products equal 60, but only 2² × 3 × 5 uses primes only: 15, 4 and 10 are not prime.",
+    "fr": "Les quatre produits valent 60, mais seul 2² × 3 × 5 n’utilise que des nombres premiers : 15, 4 et 10 ne sont pas premiers.",
+    "ht": "Kat pwodwi yo vo 60, men se sèlman 2² × 3 × 5 ki sèvi ak nonm premye sèlman: 15, 4 ak 10 pa premye.",
+    "es": "Los cuatro productos valen 60, pero solo 2² × 3 × 5 usa únicamente primos: 15, 4 y 10 no son primos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "84 = 2² × 3 × 7 and 90 = 2 × 3² × 5. What is the GCF of 84 and 90?",
+    "fr": "84 = 2² × 3 × 7 et 90 = 2 × 3² × 5. Quel est le PGCD de 84 et 90 ?",
+    "ht": "84 = 2² × 3 × 7 e 90 = 2 × 3² × 5. Ki PGKD 84 ak 90?",
+    "es": "84 = 2² × 3 × 7 y 90 = 2 × 3² × 5. ¿Cuál es el MCD de 84 y 90?"
+   },
+   "a": "6",
+   "calc": "2*3",
+   "why": {
+    "en": "Primes in both: 2 and 3. Take the smaller power of each: 2¹ × 3¹ = 6. (7 and 5 are each in only one number.)",
+    "fr": "Premiers communs : 2 et 3. On prend la plus petite puissance de chacun : 2¹ × 3¹ = 6. (7 et 5 ne sont chacun que dans un nombre.)",
+    "ht": "Nonm premye ki nan toude: 2 ak 3. Pran pi piti pisans chak: 2¹ × 3¹ = 6. (7 ak 5 chak nan yon sèl nonm.)",
+    "es": "Primos en los dos: 2 y 3. Se toma la potencia menor de cada uno: 2¹ × 3¹ = 6. (7 y 5 solo están en un número cada uno.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A number has the prime factorisation 2 × 3 × 3 × 5. What is the number?",
+    "fr": "Un nombre a pour décomposition 2 × 3 × 3 × 5. Quel est ce nombre ?",
+    "ht": "Yon nonm gen dekonpozisyon 2 × 3 × 3 × 5. Ki nonm li ye?",
+    "es": "Un número tiene la descomposición 2 × 3 × 3 × 5. ¿Qué número es?"
+   },
+   "a": "90",
+   "calc": "2*3*3*5",
+   "why": {
+    "en": "Multiply the primes: 2 × 3 = 6, 6 × 3 = 18, 18 × 5 = 90.",
+    "fr": "On multiplie les premiers : 2 × 3 = 6, 6 × 3 = 18, 18 × 5 = 90.",
+    "ht": "Miltipliye nonm premye yo: 2 × 3 = 6, 6 × 3 = 18, 18 × 5 = 90.",
+    "es": "Se multiplican los primos: 2 × 3 = 6, 6 × 3 = 18, 18 × 5 = 90."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the LCM of 12 and 18?",
+    "fr": "Quel est le PPCM de 12 et 18 ?",
+    "ht": "Ki PPKM 12 ak 18?",
+    "es": "¿Cuál es el mcm de 12 y 18?"
+   },
+   "a": "36",
+   "calc": "2*2*3*3",
+   "why": {
+    "en": "12 = 2² × 3, 18 = 2 × 3² → LCM = 2² × 3² = 36. Check: GCF × LCM = 6 × 36 = 216 = 12 × 18.",
+    "fr": "12 = 2² × 3, 18 = 2 × 3² → PPCM = 2² × 3² = 36. Vérification : PGCD × PPCM = 6 × 36 = 216 = 12 × 18.",
+    "ht": "12 = 2² × 3, 18 = 2 × 3² → PPKM = 2² × 3² = 36. Verifikasyon: PGKD × PPKM = 6 × 36 = 216 = 12 × 18.",
+    "es": "12 = 2² × 3, 18 = 2 × 3² → mcm = 2² × 3² = 36. Comprobación: MCD × mcm = 6 × 36 = 216 = 12 × 18."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "One bus leaves every 12 minutes and another every 20 minutes. Both leave at 8:00. After how many minutes do they next leave together?",
+    "fr": "Un bus part toutes les 12 minutes et un autre toutes les 20 minutes. Les deux partent à 8 h 00. Au bout de combien de minutes repartent-ils ensemble ?",
+    "ht": "Yon bis pati chak 12 minit e yon lòt chak 20 minit. Toude pati a 8:00. Apre konbyen minit yo pral pati ansanm ankò?",
+    "es": "Un autobús sale cada 12 minutos y otro cada 20 minutos. Los dos salen a las 8:00. ¿Después de cuántos minutos vuelven a salir juntos?"
+   },
+   "a": "60",
+   "calc": "2*2*3*5",
+   "why": {
+    "en": "Repeating events meeting again → LCM(12, 20). 12 = 2² × 3, 20 = 2² × 5 → 2² × 3 × 5 = 60 minutes.",
+    "fr": "Des événements qui se répètent et se retrouvent → PPCM(12, 20). 12 = 2² × 3, 20 = 2² × 5 → 2² × 3 × 5 = 60 minutes.",
+    "ht": "Evènman k ap repete epi rejwenn → PPKM(12, 20). 12 = 2² × 3, 20 = 2² × 5 → 2² × 3 × 5 = 60 minit.",
+    "es": "Sucesos que se repiten y vuelven a coincidir → mcm(12, 20). 12 = 2² × 3, 20 = 2² × 5 → 2² × 3 × 5 = 60 minutos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A club has 24 notebooks and 36 pens to pack into identical kits, using everything. What is the greatest number of kits?",
+    "fr": "Un club a 24 cahiers et 36 stylos à répartir dans des trousses identiques, en utilisant tout. Quel est le plus grand nombre de trousses ?",
+    "ht": "Yon klib gen 24 kaye ak 36 plim pou mete nan twous ki menm, sèvi ak tout. Ki pi gwo kantite twous?",
+    "es": "Un club tiene 24 cuadernos y 36 bolígrafos para repartir en estuches iguales, usándolo todo. ¿Cuál es el mayor número de estuches?"
+   },
+   "a": "12",
+   "calc": "24*36/72",
+   "why": {
+    "en": "The number of kits must divide both 24 and 36: the biggest such number is GCF(24, 36) = 12.",
+    "fr": "Le nombre de trousses doit diviser 24 et 36 : le plus grand est PGCD(24, 36) = 12.",
+    "ht": "Kantite twous la dwe divize 24 ak 36: pi gwo a se PGKD(24, 36) = 12.",
+    "es": "El número de estuches debe dividir a 24 y a 36: el mayor es MCD(24, 36) = 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In those 12 identical kits, how many pens are in each kit?",
+    "fr": "Dans ces 12 trousses identiques, combien de stylos y a-t-il dans chaque trousse ?",
+    "ht": "Nan 12 twous ki menm sa yo, konbyen plim ki nan chak twous?",
+    "es": "En esos 12 estuches iguales, ¿cuántos bolígrafos hay en cada estuche?"
+   },
+   "a": "3",
+   "calc": "36/12",
+   "why": {
+    "en": "36 pens ÷ 12 kits = 3 pens in each (and 24 ÷ 12 = 2 notebooks).",
+    "fr": "36 stylos ÷ 12 trousses = 3 stylos dans chacune (et 24 ÷ 12 = 2 cahiers).",
+    "ht": "36 plim ÷ 12 twous = 3 plim nan chak (e 24 ÷ 12 = 2 kaye).",
+    "es": "36 bolígrafos ÷ 12 estuches = 3 en cada uno (y 24 ÷ 12 = 2 cuadernos)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Bread rolls come in bags of 6 and cheese slices in packs of 10. What is the smallest number of rolls you can buy to have exactly the same number of cheese slices?",
+    "fr": "Les petits pains sont vendus par sacs de 6 et les tranches de fromage par paquets de 10. Quel est le plus petit nombre de petits pains à acheter pour avoir exactement le même nombre de tranches de fromage ?",
+    "ht": "Ti pen vann nan sache 6 e tranch fwomaj nan pake 10. Ki pi piti kantite ti pen ou ka achte pou w gen egzakteman menm kantite tranch fwomaj?",
+    "es": "Los panecillos vienen en bolsas de 6 y las rebanadas de queso en paquetes de 10. ¿Cuál es el menor número de panecillos que puedes comprar para tener exactamente el mismo número de rebanadas de queso?"
+   },
+   "a": "30",
+   "calc": "2*3*5",
+   "why": {
+    "en": "The total must be a multiple of 6 and of 10, the smallest possible: LCM(6, 10) = 30 (5 bags of rolls and 3 packs of cheese).",
+    "fr": "Le total doit être multiple de 6 et de 10, le plus petit possible : PPCM(6, 10) = 30 (5 sacs de pains et 3 paquets de fromage).",
+    "ht": "Total la dwe miltip 6 ak 10, pi piti posib: PPKM(6, 10) = 30 (5 sache pen ak 3 pake fwomaj).",
+    "es": "El total debe ser múltiplo de 6 y de 10, el menor posible: mcm(6, 10) = 30 (5 bolsas de panecillos y 3 paquetes de queso)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangular floor is 180 cm by 240 cm. It is covered with identical square tiles, with no cutting. What is the side of the biggest possible tile, in cm?",
+    "fr": "Un sol rectangulaire mesure 180 cm sur 240 cm. On le couvre avec des carreaux carrés identiques, sans découpe. Quel est le côté du plus grand carreau possible, en cm ?",
+    "ht": "Yon atè rektangilè mezire 180 cm sou 240 cm. Yo kouvri l ak kawo kare ki menm, san koupe. Ki kote pi gwo kawo posib la, an cm?",
+    "es": "Un piso rectangular mide 180 cm por 240 cm. Se cubre con baldosas cuadradas iguales, sin cortar. ¿Cuál es el lado de la mayor baldosa posible, en cm?"
+   },
+   "a": "60",
+   "calc": "2*2*3*5",
+   "why": {
+    "en": "The side must divide 180 and 240 exactly: GCF(180, 240). 180 = 2² × 3² × 5, 240 = 2⁴ × 3 × 5 → 2² × 3 × 5 = 60 cm.",
+    "fr": "Le côté doit diviser exactement 180 et 240 : PGCD(180, 240). 180 = 2² × 3² × 5, 240 = 2⁴ × 3 × 5 → 2² × 3 × 5 = 60 cm.",
+    "ht": "Kote a dwe divize 180 ak 240 egzakteman: PGKD(180, 240). 180 = 2² × 3² × 5, 240 = 2⁴ × 3 × 5 → 2² × 3 × 5 = 60 cm.",
+    "es": "El lado debe dividir exactamente a 180 y 240: MCD(180, 240). 180 = 2² × 3² × 5, 240 = 2⁴ × 3 × 5 → 2² × 3 × 5 = 60 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "With 60 cm square tiles on the 180 cm by 240 cm floor, how many tiles are needed?",
+    "fr": "Avec des carreaux carrés de 60 cm sur le sol de 180 cm sur 240 cm, combien faut-il de carreaux ?",
+    "ht": "Ak kawo kare 60 cm sou atè 180 cm sou 240 cm lan, konbyen kawo ki nesesè?",
+    "es": "Con baldosas cuadradas de 60 cm en el piso de 180 cm por 240 cm, ¿cuántas baldosas hacen falta?"
+   },
+   "a": "12",
+   "calc": "(180/60)*(240/60)",
+   "why": {
+    "en": "180 ÷ 60 = 3 tiles one way and 240 ÷ 60 = 4 the other way: 3 × 4 = 12 tiles.",
+    "fr": "180 ÷ 60 = 3 carreaux dans un sens et 240 ÷ 60 = 4 dans l’autre : 3 × 4 = 12 carreaux.",
+    "ht": "180 ÷ 60 = 3 kawo nan yon sans e 240 ÷ 60 = 4 nan lòt la: 3 × 4 = 12 kawo.",
+    "es": "180 ÷ 60 = 3 baldosas en un sentido y 240 ÷ 60 = 4 en el otro: 3 × 4 = 12 baldosas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "To simplify 36/48 in one step, you divide the top and the bottom by their GCF. What is that GCF?",
+    "fr": "Pour simplifier 36/48 en une seule étape, on divise le numérateur et le dénominateur par leur PGCD. Quel est ce PGCD ?",
+    "ht": "Pou senplifye 36/48 an yon sèl etap, ou divize nimeratè a ak denominatè a pa PGKD yo. Ki PGKD sa a?",
+    "es": "Para simplificar 36/48 de una vez, se dividen el numerador y el denominador entre su MCD. ¿Cuál es ese MCD?"
+   },
+   "a": "12",
+   "calc": "36*48/144",
+   "why": {
+    "en": "36 = 2² × 3², 48 = 2⁴ × 3 → GCF = 2² × 3 = 12, and 36/48 = 3/4.",
+    "fr": "36 = 2² × 3², 48 = 2⁴ × 3 → PGCD = 2² × 3 = 12, et 36/48 = 3/4.",
+    "ht": "36 = 2² × 3², 48 = 2⁴ × 3 → PGKD = 2² × 3 = 12, e 36/48 = 3/4.",
+    "es": "36 = 2² × 3², 48 = 2⁴ × 3 → MCD = 2² × 3 = 12, y 36/48 = 3/4."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which shows 30 + 42 factored with the GCF?",
+    "fr": "Laquelle montre 30 + 42 factorisé avec le PGCD ?",
+    "ht": "Kilès ki montre 30 + 42 faktorize ak PGKD a?",
+    "es": "¿Cuál muestra 30 + 42 con el MCD como factor común?"
+   },
+   "o": {
+    "en": [
+     "6(5 + 7)",
+     "2(15 + 21)",
+     "3(10 + 14)",
+     "6(5 + 42)"
+    ],
+    "fr": [
+     "6(5 + 7)",
+     "2(15 + 21)",
+     "3(10 + 14)",
+     "6(5 + 42)"
+    ],
+    "ht": [
+     "6(5 + 7)",
+     "2(15 + 21)",
+     "3(10 + 14)",
+     "6(5 + 42)"
+    ],
+    "es": [
+     "6(5 + 7)",
+     "2(15 + 21)",
+     "3(10 + 14)",
+     "6(5 + 42)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "GCF(30, 42) = 6, and 30 = 6 × 5, 42 = 6 × 7, so 30 + 42 = 6(5 + 7) = 72. 2(15 + 21) and 3(10 + 14) are also equal to 72, but they use a common factor that is not the greatest; 6(5 + 42) is wrong.",
+    "fr": "PGCD(30, 42) = 6, et 30 = 6 × 5, 42 = 6 × 7, donc 30 + 42 = 6(5 + 7) = 72. 2(15 + 21) et 3(10 + 14) valent aussi 72, mais avec un diviseur commun qui n’est pas le plus grand ; 6(5 + 42) est faux.",
+    "ht": "PGKD(30, 42) = 6, e 30 = 6 × 5, 42 = 6 × 7, kidonk 30 + 42 = 6(5 + 7) = 72. 2(15 + 21) ak 3(10 + 14) vo 72 tou, men yo sèvi ak yon divizè komen ki pa pi gwo a; 6(5 + 42) pa bon.",
+    "es": "MCD(30, 42) = 6, y 30 = 6 × 5, 42 = 6 × 7, así que 30 + 42 = 6(5 + 7) = 72. 2(15 + 21) y 3(10 + 14) también valen 72, pero usan un divisor común que no es el mayor; 6(5 + 42) es incorrecto."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The GCF of 8 and 20 is 4. Use GCF × LCM = 8 × 20 to find the LCM of 8 and 20.",
+    "fr": "Le PGCD de 8 et 20 est 4. Utilise PGCD × PPCM = 8 × 20 pour trouver le PPCM de 8 et 20.",
+    "ht": "PGKD 8 ak 20 se 4. Sèvi ak PGKD × PPKM = 8 × 20 pou jwenn PPKM 8 ak 20.",
+    "es": "El MCD de 8 y 20 es 4. Usa MCD × mcm = 8 × 20 para hallar el mcm de 8 y 20."
+   },
+   "a": "40",
+   "calc": "8*20/4",
+   "why": {
+    "en": "LCM = 8 × 20 ÷ 4 = 160 ÷ 4 = 40. Check: 40 = 8 × 5 = 20 × 2.",
+    "fr": "PPCM = 8 × 20 ÷ 4 = 160 ÷ 4 = 40. Vérification : 40 = 8 × 5 = 20 × 2.",
+    "ht": "PPKM = 8 × 20 ÷ 4 = 160 ÷ 4 = 40. Verifikasyon: 40 = 8 × 5 = 20 × 2.",
+    "es": "mcm = 8 × 20 ÷ 4 = 160 ÷ 4 = 40. Comprobación: 40 = 8 × 5 = 20 × 2."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which question needs the LCM, not the GCF?",
+    "fr": "Quelle question demande le PPCM, et non le PGCD ?",
+    "ht": "Ki kesyon ki bezwen PPKM a, pa PGKD a?",
+    "es": "¿Qué pregunta necesita el mcm y no el MCD?"
+   },
+   "o": {
+    "en": [
+     "What is the biggest number of equal groups we can make from 18 boys and 24 girls?",
+     "Two lights flash every 9 and every 12 seconds. When do they next flash together?",
+     "What is the longest length that cuts ropes of 45 m and 60 m into equal pieces with nothing left?",
+     "By what number should we divide the top and bottom of 18/27 to simplify it fully?"
+    ],
+    "fr": [
+     "Quel est le plus grand nombre de groupes égaux qu’on peut faire avec 18 garçons et 24 filles ?",
+     "Deux lampes clignotent toutes les 9 et toutes les 12 secondes. Quand clignotent-elles ensemble la prochaine fois ?",
+     "Quelle est la plus grande longueur qui coupe des cordes de 45 m et 60 m en morceaux égaux, sans reste ?",
+     "Par quel nombre faut-il diviser le numérateur et le dénominateur de 18/27 pour la simplifier complètement ?"
+    ],
+    "ht": [
+     "Ki pi gwo kantite gwoup egal nou ka fè ak 18 gason ak 24 fi?",
+     "De limyè limen chak 9 segonn ak chak 12 segonn. Kilè yo pral limen ansanm ankò?",
+     "Ki pi gwo longè ki koupe kòd 45 m ak 60 m an moso egal, san anyen pa rete?",
+     "Pa ki nonm nou dwe divize nimeratè ak denominatè 18/27 pou senplifye l nèt?"
+    ],
+    "es": [
+     "¿Cuál es el mayor número de grupos iguales que se pueden hacer con 18 niños y 24 niñas?",
+     "Dos luces parpadean cada 9 y cada 12 segundos. ¿Cuándo vuelven a parpadear juntas?",
+     "¿Cuál es la mayor longitud que corta cuerdas de 45 m y 60 m en trozos iguales sin que sobre nada?",
+     "¿Entre qué número hay que dividir el numerador y el denominador de 18/27 para simplificarla del todo?"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Repeating events that meet again need the LCM (here LCM(9, 12) = 36 seconds). The other three ask for the biggest number that divides exactly: the GCF.",
+    "fr": "Des événements qui se répètent et se retrouvent demandent le PPCM (ici PPCM(9, 12) = 36 secondes). Les trois autres demandent le plus grand nombre qui divise exactement : le PGCD.",
+    "ht": "Evènman k ap repete epi rejwenn bezwen PPKM a (isit la PPKM(9, 12) = 36 segonn). Twa lòt yo mande pi gwo nonm ki divize egzakteman: PGKD a.",
+    "es": "Los sucesos que se repiten y vuelven a coincidir necesitan el mcm (aquí mcm(9, 12) = 36 segundos). Las otras tres piden el mayor número que divide exactamente: el MCD."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "To add 5/6 + 3/8, what is the least common denominator?",
+    "fr": "Pour additionner 5/6 + 3/8, quel est le plus petit dénominateur commun ?",
+    "ht": "Pou adisyone 5/6 + 3/8, ki pi piti denominatè komen an?",
+    "es": "Para sumar 5/6 + 3/8, ¿cuál es el mínimo común denominador?"
+   },
+   "a": "24",
+   "calc": "2*2*2*3",
+   "why": {
+    "en": "The least common denominator is LCM(6, 8): 6 = 2 × 3, 8 = 2³ → 2³ × 3 = 24. Then 5/6 + 3/8 = 20/24 + 9/24 = 29/24.",
+    "fr": "Le plus petit dénominateur commun est PPCM(6, 8) : 6 = 2 × 3, 8 = 2³ → 2³ × 3 = 24. Alors 5/6 + 3/8 = 20/24 + 9/24 = 29/24.",
+    "ht": "Pi piti denominatè komen an se PPKM(6, 8): 6 = 2 × 3, 8 = 2³ → 2³ × 3 = 24. Answit 5/6 + 3/8 = 20/24 + 9/24 = 29/24.",
+    "es": "El mínimo común denominador es mcm(6, 8): 6 = 2 × 3, 8 = 2³ → 2³ × 3 = 24. Entonces 5/6 + 3/8 = 20/24 + 9/24 = 29/24."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two lighthouses flash together. One flashes every 9 seconds, the other every 12 seconds. After how many seconds do they next flash together?",
+    "fr": "Deux phares s’allument en même temps. L’un clignote toutes les 9 secondes, l’autre toutes les 12 secondes. Au bout de combien de secondes clignotent-ils de nouveau ensemble ?",
+    "ht": "De fa limen an menm tan. Youn limen chak 9 segonn, lòt la chak 12 segonn. Apre konbyen segonn yo pral limen ansanm ankò?",
+    "es": "Dos faros se encienden a la vez. Uno destella cada 9 segundos y el otro cada 12 segundos. ¿Después de cuántos segundos vuelven a destellar juntos?"
+   },
+   "a": "36",
+   "calc": "3*3*2*2",
+   "why": {
+    "en": "LCM(9, 12): multiples of 12 are 12, 24, 36 — and 36 = 9 × 4. So 36 seconds.",
+    "fr": "PPCM(9, 12) : les multiples de 12 sont 12, 24, 36 — et 36 = 9 × 4. Donc 36 secondes.",
+    "ht": "PPKM(9, 12): miltip 12 yo se 12, 24, 36 — e 36 = 9 × 4. Kidonk 36 segonn.",
+    "es": "mcm(9, 12): los múltiplos de 12 son 12, 24, 36, y 36 = 9 × 4. Así que 36 segundos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M4.OA3 — factors, multiples and prime numbers): How many factors does 36 have?",
+    "fr": "Révision (M4.OA3 — diviseurs, multiples et nombres premiers) : Combien de diviseurs 36 a-t-il ?",
+    "ht": "Revizyon (M4.OA3 — divizè, miltip ak nonm premye): Konbyen divizè 36 genyen?",
+    "es": "Repaso (M4.OA3 — factores, múltiplos y números primos): ¿Cuántos divisores tiene 36?"
+   },
+   "a": "9",
+   "calc": "3*3",
+   "why": {
+    "en": "Pairs: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6. The factors are 1, 2, 3, 4, 6, 9, 12, 18, 36: 9 factors (6 is counted once).",
+    "fr": "Paires : 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6. Les diviseurs sont 1, 2, 3, 4, 6, 9, 12, 18, 36 : 9 diviseurs (6 compte une seule fois).",
+    "ht": "Pè: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6. Divizè yo se 1, 2, 3, 4, 6, 9, 12, 18, 36: 9 divizè (6 konte yon sèl fwa).",
+    "es": "Parejas: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6. Los divisores son 1, 2, 3, 4, 6, 9, 12, 18, 36: 9 divisores (el 6 se cuenta una sola vez)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M5.NF1 — adding fractions with unlike denominators): Calculate 1/4 + 1/6. Type a fraction.",
+    "fr": "Révision (M5.NF1 — additionner des fractions de dénominateurs différents) : Calcule 1/4 + 1/6. Tape une fraction.",
+    "ht": "Revizyon (M5.NF1 — adisyone fraksyon ki gen denominatè diferan): Kalkile 1/4 + 1/6. Tape yon fraksyon.",
+    "es": "Repaso (M5.NF1 — sumar fracciones con distinto denominador): Calcula 1/4 + 1/6. Escribe una fracción."
+   },
+   "a": "5/12",
+   "calc": "1/4+1/6",
+   "why": {
+    "en": "Common denominator 12 (the LCM of 4 and 6): 3/12 + 2/12 = 5/12.",
+    "fr": "Dénominateur commun 12 (le PPCM de 4 et 6) : 3/12 + 2/12 = 5/12.",
+    "ht": "Denominatè komen 12 (PPKM 4 ak 6): 3/12 + 2/12 = 5/12.",
+    "es": "Denominador común 12 (el mcm de 4 y 6): 3/12 + 2/12 = 5/12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.NS1 — dividing fractions by fractions): How many 3/8-litre glasses can be filled from 3/4 of a litre?",
+    "fr": "Révision (M6.NS1 — diviser une fraction par une fraction) : Combien de verres de 3/8 de litre peut-on remplir avec 3/4 de litre ?",
+    "ht": "Revizyon (M6.NS1 — divize fraksyon pa fraksyon): Konbyen vè 3/8 lit ou ka plen ak 3/4 lit?",
+    "es": "Repaso (M6.NS1 — dividir fracciones entre fracciones): ¿Cuántos vasos de 3/8 de litro se pueden llenar con 3/4 de litro?"
+   },
+   "a": "2",
+   "calc": "(3/4)/(3/8)",
+   "why": {
+    "en": "3/4 = 6/8, and 6/8 ÷ 3/8 = 6 ÷ 3 = 2 glasses.",
+    "fr": "3/4 = 6/8, et 6/8 ÷ 3/8 = 6 ÷ 3 = 2 verres.",
+    "ht": "3/4 = 6/8, e 6/8 ÷ 3/8 = 6 ÷ 3 = 2 vè.",
+    "es": "3/4 = 6/8, y 6/8 ÷ 3/8 = 6 ÷ 3 = 2 vasos."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A bakery packs coconut cakes in boxes of 8 and sweet potato pudding slices in boxes of 12. A school orders the same number of each, as few as possible. Type how many of each it orders, how many boxes of each, and whether you used the GCF or the LCM and why.",
+   "fr": "Une boulangerie emballe des gâteaux à la noix de coco par boîtes de 8 et des parts de pain patate par boîtes de 12. Une école commande le même nombre de chaque, le moins possible. Tape combien elle en commande de chaque, combien de boîtes de chaque, et si tu as utilisé le PGCD ou le PPCM et pourquoi.",
+   "ht": "Yon boulanjri mete gato kokoye nan bwat 8 ak tranch pen patat nan bwat 12. Yon lekòl kòmande menm kantite chak, pi piti posib. Tape konbyen li kòmande nan chak, konbyen bwat chak, epi si ou te sèvi ak PGKD a oswa PPKM a e poukisa.",
+   "es": "Una panadería empaca pasteles de coco en cajas de 8 y porciones de pudín de batata en cajas de 12. Una escuela pide el mismo número de cada uno, el menor posible. Escribe cuántos pide de cada uno, cuántas cajas de cada uno y si usaste el MCD o el mcm y por qué."
+  },
+  {
+   "en": "Find two numbers whose GCF is 8 and whose LCM is 96, with neither number equal to 8 or 96. Type your two numbers, their prime factorisations, and check that GCF × LCM equals their product. Is there more than one answer?",
+   "fr": "Trouve deux nombres dont le PGCD est 8 et le PPCM 96, sans que l’un des deux soit 8 ou 96. Tape tes deux nombres, leurs décompositions en facteurs premiers, et vérifie que PGCD × PPCM est égal à leur produit. Y a-t-il plus d’une réponse ?",
+   "ht": "Jwenn de nonm ki gen PGKD 8 ak PPKM 96, san youn nan yo pa 8 oswa 96. Tape de nonm ou yo, dekonpozisyon yo an faktè premye, epi verifye PGKD × PPKM egal ak pwodwi yo. Èske gen plis pase yon repons?",
+   "es": "Encuentra dos números cuyo MCD sea 8 y cuyo mcm sea 96, sin que ninguno sea 8 ni 96. Escribe tus dos números, sus descomposiciones en factores primos y comprueba que MCD × mcm es igual a su producto. ¿Hay más de una respuesta?"
+  },
+  {
+   "en": "Explain in 4–6 typed sentences why the GCF of two numbers can never be bigger than the smaller number, and why their LCM can never be smaller than the bigger number. Then explain when the LCM of two numbers is simply their product, with two examples that work and one that does not.",
+   "fr": "Explique en 4 à 6 phrases tapées pourquoi le PGCD de deux nombres ne peut jamais dépasser le plus petit nombre, et pourquoi leur PPCM ne peut jamais être plus petit que le plus grand. Puis explique quand le PPCM de deux nombres est simplement leur produit, avec deux exemples qui marchent et un qui ne marche pas.",
+   "ht": "Eksplike nan 4 a 6 fraz ou tape poukisa PGKD de nonm pa janm ka pi gwo pase pi piti nonm lan, e poukisa PPKM yo pa janm ka pi piti pase pi gwo nonm lan. Apre sa eksplike kilè PPKM de nonm se tou senpleman pwodwi yo, ak de egzanp ki mache ak youn ki pa mache.",
+   "es": "Explica en 4 a 6 oraciones escritas por qué el MCD de dos números nunca puede ser mayor que el número menor, y por qué su mcm nunca puede ser menor que el número mayor. Luego explica cuándo el mcm de dos números es simplemente su producto, con dos ejemplos que funcionen y uno que no."
+  }
+ ],
+ "task": {
+  "en": "Family timetable and sharing, in the built-in sheet (🛠). (1) With a parent, find two things at home or in your neighbourhood that repeat on a regular schedule (for example: water is delivered every 4 days and the market day is every 6 days; a medicine for a pet every 8 hours and a meal every 6 hours; a radio programme every 3 days and a church or club meeting every 7 days). (2) In the sheet, type the first event in A1 and how often it repeats in B1, the second in A2 and B2. In column C, list the multiples of B1 in C1 to C10 (type =B1*1, =B1*2 …), and type the multiples of B2 below the sheet in your answer; compare the two lists to find the LCM. Type when the two will next happen on the same day or hour. (3) Ask a parent for two amounts at home that could be shared out in equal groups (for example 18 eggs and 24 bananas) and find the biggest number of identical bags with nothing left over (the GCF), and what goes in each bag. (4) Type one sentence for each part saying whether you used the GCF or the LCM and why. No outside websites: only this lesson, your family and the built-in sheet.",
+  "fr": "Horaires et partages en famille, dans le tableur intégré (🛠). (1) Avec un parent, trouve deux choses à la maison ou dans ton quartier qui se répètent régulièrement (par exemple : l’eau est livrée tous les 4 jours et le jour de marché revient tous les 6 jours ; un médicament pour un animal toutes les 8 heures et un repas toutes les 6 heures ; une émission de radio tous les 3 jours et une réunion d’église ou de club tous les 7 jours). (2) Dans le tableur, tape le premier événement en A1 et sa fréquence en B1, le second en A2 et B2. Dans la colonne C, écris les multiples de B1 de C1 à C10 (tape =B1*1, =B1*2 …), et tape les multiples de B2 sous le tableur dans ta réponse ; compare les deux listes pour trouver le PPCM. Tape quand les deux auront lieu de nouveau le même jour ou à la même heure. (3) Demande à un parent deux quantités à la maison qui pourraient être partagées en groupes égaux (par exemple 18 œufs et 24 bananes) et trouve le plus grand nombre de sacs identiques sans reste (le PGCD), et ce que contient chaque sac. (4) Tape une phrase pour chaque partie qui dit si tu as utilisé le PGCD ou le PPCM et pourquoi. Pas de sites extérieurs : seulement cette leçon, ta famille et le tableur intégré.",
+  "ht": "Orè ak pataj an fanmi, nan fèy kalkil ki entegre a (🛠). (1) Avèk yon paran, jwenn de bagay lakay ou oswa nan katye w ki repete regilyèman (pa egzanp: yo livre dlo chak 4 jou e jou mache a tounen chak 6 jou; yon medikaman pou yon bèt chak 8 è e yon repa chak 6 è; yon emisyon radyo chak 3 jou e yon reyinyon legliz oswa klib chak 7 jou). (2) Nan fèy kalkil la, tape premye evènman an nan A1 ak chak konbyen tan li repete nan B1, dezyèm lan nan A2 ak B2. Nan kolòn C, ekri miltip B1 yo depi C1 rive C10 (tape =B1*1, =B1*2 …), epi tape miltip B2 yo anba fèy la nan repons ou; konpare de lis yo pou jwenn PPKM a. Tape kilè de bagay yo pral rive menm jou a oswa menm lè a ankò. (3) Mande yon paran de kantite lakay ou ki ta ka separe an gwoup egal (pa egzanp 18 ze ak 24 fig) epi jwenn pi gwo kantite sache ki menm san anyen pa rete (PGKD a), ak sa ki nan chak sache. (4) Tape yon fraz pou chak pati ki di si ou te sèvi ak PGKD a oswa PPKM a e poukisa. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak fèy kalkil ki entegre a.",
+  "es": "Horarios y repartos en familia, en la hoja de cálculo integrada (🛠). (1) Con un padre o una madre, busca dos cosas en casa o en tu barrio que se repitan con regularidad (por ejemplo: el agua llega cada 4 días y el día de mercado es cada 6 días; un medicamento para una mascota cada 8 horas y una comida cada 6 horas; un programa de radio cada 3 días y una reunión de la iglesia o de un club cada 7 días). (2) En la hoja, escribe el primer suceso en A1 y cada cuánto se repite en B1, el segundo en A2 y B2. En la columna C, escribe los múltiplos de B1 de C1 a C10 (escribe =B1*1, =B1*2 …) y escribe los múltiplos de B2 debajo de la hoja, en tu respuesta; compara las dos listas para hallar el mcm. Escribe cuándo volverán a coincidir el mismo día o a la misma hora. (3) Pide dos cantidades de casa que se puedan repartir en grupos iguales (por ejemplo 18 huevos y 24 bananas) y halla el mayor número de bolsas iguales sin que sobre nada (el MCD) y qué lleva cada bolsa. (4) Escribe una oración para cada parte que diga si usaste el MCD o el mcm y por qué. Sin sitios externos: solo esta lección, tu familia y la hoja de cálculo integrada."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "THREE NUMBERS (grade 7). The method with primes works for any number of numbers. For the GCF, take the primes that appear in ALL of them, each with its smallest power; for the LCM, take every prime that appears in ANY of them, with its biggest power. 84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 210 = 2 × 3 × 5 × 7 → GCF = 2 × 3 × 7 = 42. 4 = 2², 6 = 2 × 3, 10 = 2 × 5 → LCM = 2² × 3 × 5 = 60. (GCF × LCM = product works only for TWO numbers.)",
+    "EUCLID’S ALGORITHM. For big numbers, listing is slow. Euclid’s method: divide the bigger number by the smaller and keep the remainder; then divide the smaller number by that remainder; repeat until the remainder is 0. The last divisor is the GCF. GCF(1071, 462): 1071 = 2 × 462 + 147; 462 = 3 × 147 + 21; 147 = 7 × 21 + 0, so the GCF is 21. It works because any number that divides two numbers also divides their difference, and so their remainder.",
+    "FROM GCF AND LCM BACK TO THE NUMBERS. For two numbers a and b, GCF × LCM = a × b. If the GCF is 6, the LCM is 72 and one number is 18, the other is 6 × 72 ÷ 18 = 24. Both numbers are always multiples of the GCF and factors of the LCM, which limits the possibilities.",
+    "REMAINDER PUZZLES. “The smallest number that leaves remainder 1 when divided by 2, 3, 4, 5 and 6” is one more than a common multiple: LCM(2, 3, 4, 5, 6) + 1 = 60 + 1 = 61. Puzzles like this were already written in China in the Sunzi Suanjing, a mathematics book written between the 3rd and 5th centuries CE."
+   ],
+   "fr": [
+    "TROIS NOMBRES (niveau 5e-4e). La méthode des premiers marche pour autant de nombres qu’on veut. Pour le PGCD, prends les premiers présents dans TOUS les nombres, chacun avec sa plus petite puissance ; pour le PPCM, prends tous les premiers présents dans AU MOINS UN des nombres, avec leur plus grande puissance. 84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 210 = 2 × 3 × 5 × 7 → PGCD = 2 × 3 × 7 = 42. 4 = 2², 6 = 2 × 3, 10 = 2 × 5 → PPCM = 2² × 3 × 5 = 60. (PGCD × PPCM = produit ne marche que pour DEUX nombres.)",
+    "L’ALGORITHME D’EUCLIDE. Pour de grands nombres, les listes sont lentes. Méthode d’Euclide : divise le plus grand nombre par le plus petit et garde le reste ; puis divise le plus petit nombre par ce reste ; recommence jusqu’à un reste égal à 0. Le dernier diviseur est le PGCD. PGCD(1071, 462) : 1071 = 2 × 462 + 147 ; 462 = 3 × 147 + 21 ; 147 = 7 × 21 + 0, donc le PGCD est 21. Cela marche parce que tout nombre qui divise deux nombres divise aussi leur différence, et donc leur reste.",
+    "DU PGCD ET DU PPCM AUX NOMBRES. Pour deux nombres a et b, PGCD × PPCM = a × b. Si le PGCD est 6, le PPCM 72 et l’un des nombres 18, l’autre est 6 × 72 ÷ 18 = 24. Les deux nombres sont toujours des multiples du PGCD et des diviseurs du PPCM, ce qui limite les possibilités.",
+    "ÉNIGMES DE RESTES. « Le plus petit nombre qui a pour reste 1 quand on le divise par 2, 3, 4, 5 et 6 » vaut un de plus qu’un multiple commun : PPCM(2, 3, 4, 5, 6) + 1 = 60 + 1 = 61. Des énigmes de ce genre figuraient déjà en Chine dans le Sunzi Suanjing, un livre de mathématiques écrit entre le IIIe et le Ve siècle."
+   ],
+   "ht": [
+    "TWA NONM (nivo 7yèm ane). Metòd nonm premye a mache pou nenpòt kantite nonm. Pou PGKD a, pran nonm premye ki parèt nan TOUT nonm yo, chak ak pi piti pisans li; pou PPKM a, pran tout nonm premye ki parèt nan OMWEN YOUN nan nonm yo, ak pi gwo pisans li. 84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 210 = 2 × 3 × 5 × 7 → PGKD = 2 × 3 × 7 = 42. 4 = 2², 6 = 2 × 3, 10 = 2 × 5 → PPKM = 2² × 3 × 5 = 60. (PGKD × PPKM = pwodwi mache sèlman pou DE nonm.)",
+    "ALGORITM EUCLIDE. Pou gwo nonm, lis yo pran twòp tan. Metòd Euclide: divize pi gwo nonm lan pa pi piti a epi kenbe rès la; apre sa divize pi piti nonm lan pa rès sa a; rekòmanse jiskaske rès la 0. Dènye divizè a se PGKD a. PGKD(1071, 462): 1071 = 2 × 462 + 147; 462 = 3 × 147 + 21; 147 = 7 × 21 + 0, kidonk PGKD a se 21. Sa mache paske nenpòt nonm ki divize de nonm divize diferans yo tou, kidonk rès yo.",
+    "SOTI NAN PGKD AK PPKM POU TOUNEN NAN NONM YO. Pou de nonm a ak b, PGKD × PPKM = a × b. Si PGKD a se 6, PPKM a 72 e youn nan nonm yo 18, lòt la se 6 × 72 ÷ 18 = 24. De nonm yo toujou miltip PGKD a ak divizè PPKM a, sa ki limite posiblite yo.",
+    "DEVINÈT AK RÈS. « Pi piti nonm ki bay rès 1 lè ou divize l pa 2, 3, 4, 5 ak 6 » se youn plis pase yon miltip komen: PPKM(2, 3, 4, 5, 6) + 1 = 60 + 1 = 61. Devinèt konsa te deja ekri nan peyi Lachin nan Sunzi Suanjing, yon liv matematik yo te ekri ant 3yèm ak 5yèm syèk epòk nou an."
+   ],
+   "es": [
+    "TRES NÚMEROS (nivel de 7.º grado). El método de los primos sirve para cualquier cantidad de números. Para el MCD, toma los primos que aparecen en TODOS, cada uno con su potencia menor; para el mcm, toma todos los primos que aparecen en ALGUNO, con su potencia mayor. 84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 210 = 2 × 3 × 5 × 7 → MCD = 2 × 3 × 7 = 42. 4 = 2², 6 = 2 × 3, 10 = 2 × 5 → mcm = 2² × 3 × 5 = 60. (MCD × mcm = producto solo funciona con DOS números.)",
+    "EL ALGORITMO DE EUCLIDES. Con números grandes, las listas son lentas. Método de Euclides: divide el número mayor entre el menor y quédate con el resto; luego divide el número menor entre ese resto; repite hasta que el resto sea 0. El último divisor es el MCD. MCD(1071, 462): 1071 = 2 × 462 + 147; 462 = 3 × 147 + 21; 147 = 7 × 21 + 0, así que el MCD es 21. Funciona porque cualquier número que divide a dos números también divide su diferencia y, por tanto, su resto.",
+    "DEL MCD Y EL MCM A LOS NÚMEROS. Para dos números a y b, MCD × mcm = a × b. Si el MCD es 6, el mcm 72 y uno de los números 18, el otro es 6 × 72 ÷ 18 = 24. Los dos números siempre son múltiplos del MCD y divisores del mcm, lo que limita las posibilidades.",
+    "ACERTIJOS DE RESTOS. «El menor número que deja resto 1 al dividirlo entre 2, 3, 4, 5 y 6» es uno más que un múltiplo común: mcm(2, 3, 4, 5, 6) + 1 = 60 + 1 = 61. Acertijos así ya aparecían en China en el Sunzi Suanjing, un libro de matemáticas escrito entre los siglos III y V."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the GCF of 84, 126 and 210?",
+     "fr": "Quel est le PGCD de 84, 126 et 210 ?",
+     "ht": "Ki PGKD 84, 126 ak 210?",
+     "es": "¿Cuál es el MCD de 84, 126 y 210?"
+    },
+    "a": "42",
+    "calc": "2*3*7",
+    "why": {
+     "en": "84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 210 = 2 × 3 × 5 × 7. Primes in all three, smallest power: 2 × 3 × 7 = 42.",
+     "fr": "84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 210 = 2 × 3 × 5 × 7. Premiers présents dans les trois, plus petite puissance : 2 × 3 × 7 = 42.",
+     "ht": "84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 210 = 2 × 3 × 5 × 7. Nonm premye ki nan tout twa, pi piti pisans: 2 × 3 × 7 = 42.",
+     "es": "84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 210 = 2 × 3 × 5 × 7. Primos en los tres, potencia menor: 2 × 3 × 7 = 42."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the LCM of 4, 6 and 10?",
+     "fr": "Quel est le PPCM de 4, 6 et 10 ?",
+     "ht": "Ki PPKM 4, 6 ak 10?",
+     "es": "¿Cuál es el mcm de 4, 6 y 10?"
+    },
+    "a": "60",
+    "calc": "2*2*3*5",
+    "why": {
+     "en": "4 = 2², 6 = 2 × 3, 10 = 2 × 5 → every prime with its biggest power: 2² × 3 × 5 = 60.",
+     "fr": "4 = 2², 6 = 2 × 3, 10 = 2 × 5 → tous les premiers avec leur plus grande puissance : 2² × 3 × 5 = 60.",
+     "ht": "4 = 2², 6 = 2 × 3, 10 = 2 × 5 → tout nonm premye yo ak pi gwo pisans yo: 2² × 3 × 5 = 60.",
+     "es": "4 = 2², 6 = 2 × 3, 10 = 2 × 5 → todos los primos con su potencia mayor: 2² × 3 × 5 = 60."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Use Euclid’s algorithm to find the GCF of 1071 and 462.",
+     "fr": "Utilise l’algorithme d’Euclide pour trouver le PGCD de 1071 et 462.",
+     "ht": "Sèvi ak algoritm Euclide a pou jwenn PGKD 1071 ak 462.",
+     "es": "Usa el algoritmo de Euclides para hallar el MCD de 1071 y 462."
+    },
+    "a": "21",
+    "calc": "462-3*147",
+    "why": {
+     "en": "1071 = 2 × 462 + 147; 462 = 3 × 147 + 21; 147 = 7 × 21 + 0. The last non-zero remainder, 21, is the GCF.",
+     "fr": "1071 = 2 × 462 + 147 ; 462 = 3 × 147 + 21 ; 147 = 7 × 21 + 0. Le dernier reste non nul, 21, est le PGCD.",
+     "ht": "1071 = 2 × 462 + 147; 462 = 3 × 147 + 21; 147 = 7 × 21 + 0. Dènye rès ki pa 0 a, 21, se PGKD a.",
+     "es": "1071 = 2 × 462 + 147; 462 = 3 × 147 + 21; 147 = 7 × 21 + 0. El último resto distinto de 0, 21, es el MCD."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two numbers have a GCF of 6 and an LCM of 72. One of them is 18. What is the other?",
+     "fr": "Deux nombres ont pour PGCD 6 et pour PPCM 72. L’un d’eux est 18. Quel est l’autre ?",
+     "ht": "De nonm gen PGKD 6 ak PPKM 72. Youn nan yo se 18. Ki lòt la?",
+     "es": "Dos números tienen MCD 6 y mcm 72. Uno de ellos es 18. ¿Cuál es el otro?"
+    },
+    "a": "24",
+    "calc": "6*72/18",
+    "why": {
+     "en": "GCF × LCM = product: 6 × 72 = 432 = 18 × ?, so the other is 432 ÷ 18 = 24. Check: GCF(18, 24) = 6 and LCM(18, 24) = 72.",
+     "fr": "PGCD × PPCM = produit : 6 × 72 = 432 = 18 × ?, donc l’autre est 432 ÷ 18 = 24. Vérification : PGCD(18, 24) = 6 et PPCM(18, 24) = 72.",
+     "ht": "PGKD × PPKM = pwodwi: 6 × 72 = 432 = 18 × ?, kidonk lòt la se 432 ÷ 18 = 24. Verifikasyon: PGKD(18, 24) = 6 e PPKM(18, 24) = 72.",
+     "es": "MCD × mcm = producto: 6 × 72 = 432 = 18 × ?, así que el otro es 432 ÷ 18 = 24. Comprobación: MCD(18, 24) = 6 y mcm(18, 24) = 72."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The Maya calendars of 260 days and 365 days return to the same pair of dates after LCM(260, 365) days. How many days is that?",
+     "fr": "Les calendriers mayas de 260 jours et de 365 jours reviennent à la même paire de dates après PPCM(260, 365) jours. Combien de jours cela fait-il ?",
+     "ht": "Kalandriye maya 260 jou ak 365 jou yo tounen nan menm pè dat la apre PPKM(260, 365) jou. Konbyen jou sa fè?",
+     "es": "Los calendarios mayas de 260 y 365 días vuelven al mismo par de fechas después de mcm(260, 365) días. ¿Cuántos días son?"
+    },
+    "a": "18980",
+    "calc": "260*365/5",
+    "why": {
+     "en": "260 = 2² × 5 × 13 and 365 = 5 × 73; the GCF is 5, so LCM = 260 × 365 ÷ 5 = 18,980 days.",
+     "fr": "260 = 2² × 5 × 13 et 365 = 5 × 73 ; le PGCD est 5, donc PPCM = 260 × 365 ÷ 5 = 18 980 jours.",
+     "ht": "260 = 2² × 5 × 13 e 365 = 5 × 73; PGKD a se 5, kidonk PPKM = 260 × 365 ÷ 5 = 18 980 jou.",
+     "es": "260 = 2² × 5 × 13 y 365 = 5 × 73; el MCD es 5, así que mcm = 260 × 365 ÷ 5 = 18 980 días."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many 365-day years are 18,980 days?",
+     "fr": "Combien d’années de 365 jours font 18 980 jours ?",
+     "ht": "Konbyen ane 365 jou ki nan 18 980 jou?",
+     "es": "¿Cuántos años de 365 días son 18 980 días?"
+    },
+    "a": "52",
+    "calc": "18980/365",
+    "why": {
+     "en": "18,980 ÷ 365 = 52 (and 18,980 ÷ 260 = 73 ritual years).",
+     "fr": "18 980 ÷ 365 = 52 (et 18 980 ÷ 260 = 73 années rituelles).",
+     "ht": "18 980 ÷ 365 = 52 (e 18 980 ÷ 260 = 73 ane seremoni).",
+     "es": "18 980 ÷ 365 = 52 (y 18 980 ÷ 260 = 73 años rituales)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Three bells ring together at noon. One rings every 6 minutes, one every 8 minutes and one every 15 minutes. After how many minutes do all three next ring together?",
+     "fr": "Trois cloches sonnent ensemble à midi. L’une sonne toutes les 6 minutes, une autre toutes les 8 minutes et la troisième toutes les 15 minutes. Au bout de combien de minutes sonnent-elles de nouveau toutes ensemble ?",
+     "ht": "Twa klòch sonnen ansanm a midi. Youn sonnen chak 6 minit, yon lòt chak 8 minit e twazyèm lan chak 15 minit. Apre konbyen minit tout twa pral sonnen ansanm ankò?",
+     "es": "Tres campanas suenan juntas a mediodía. Una suena cada 6 minutos, otra cada 8 minutos y otra cada 15 minutos. ¿Después de cuántos minutos vuelven a sonar las tres juntas?"
+    },
+    "a": "120",
+    "calc": "2*2*2*3*5",
+    "why": {
+     "en": "6 = 2 × 3, 8 = 2³, 15 = 3 × 5 → LCM = 2³ × 3 × 5 = 120 minutes (2 hours, so at 2 p.m.).",
+     "fr": "6 = 2 × 3, 8 = 2³, 15 = 3 × 5 → PPCM = 2³ × 3 × 5 = 120 minutes (2 heures, donc à 14 h).",
+     "ht": "6 = 2 × 3, 8 = 2³, 15 = 3 × 5 → PPKM = 2³ × 3 × 5 = 120 minit (2 èdtan, kidonk a 2 è apremidi).",
+     "es": "6 = 2 × 3, 8 = 2³, 15 = 3 × 5 → mcm = 2³ × 3 × 5 = 120 minutos (2 horas, o sea, a las 2 de la tarde)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the smallest whole number greater than 1 that leaves a remainder of 1 when divided by 2, by 3, by 4, by 5 and by 6?",
+     "fr": "Quel est le plus petit nombre entier plus grand que 1 qui a pour reste 1 quand on le divise par 2, par 3, par 4, par 5 et par 6 ?",
+     "ht": "Ki pi piti nonm antye ki pi gwo pase 1 ki bay rès 1 lè ou divize l pa 2, pa 3, pa 4, pa 5 ak pa 6?",
+     "es": "¿Cuál es el menor número entero mayor que 1 que deja resto 1 al dividirlo entre 2, entre 3, entre 4, entre 5 y entre 6?"
+    },
+    "a": "61",
+    "calc": "2*2*3*5+1",
+    "why": {
+     "en": "The number minus 1 must be a common multiple of 2, 3, 4, 5, 6; the smallest is LCM = 60. So 60 + 1 = 61. Check: 61 = 4 × 15 + 1 = 6 × 10 + 1.",
+     "fr": "Le nombre moins 1 doit être un multiple commun de 2, 3, 4, 5, 6 ; le plus petit est PPCM = 60. Donc 60 + 1 = 61. Vérification : 61 = 4 × 15 + 1 = 6 × 10 + 1.",
+     "ht": "Nonm lan mwens 1 dwe yon miltip komen 2, 3, 4, 5, 6; pi piti a se PPKM = 60. Kidonk 60 + 1 = 61. Verifikasyon: 61 = 4 × 15 + 1 = 6 × 10 + 1.",
+     "es": "El número menos 1 debe ser múltiplo común de 2, 3, 4, 5, 6; el menor es mcm = 60. Así que 60 + 1 = 61. Comprobación: 61 = 4 × 15 + 1 = 6 × 10 + 1."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Two whole numbers have a GCF of 1. What must be true?",
+     "fr": "Deux nombres entiers ont pour PGCD 1. Qu’est-ce qui est forcément vrai ?",
+     "ht": "De nonm antye gen PGKD 1. Kisa ki dwe vre?",
+     "es": "Dos números enteros tienen MCD 1. ¿Qué tiene que ser cierto?"
+    },
+    "o": {
+     "en": [
+      "Both numbers are prime",
+      "One of them is 1",
+      "Their LCM is 1",
+      "Their LCM is their product"
+     ],
+     "fr": [
+      "Les deux nombres sont premiers",
+      "L’un d’eux est 1",
+      "Leur PPCM est 1",
+      "Leur PPCM est leur produit"
+     ],
+     "ht": [
+      "De nonm yo se nonm premye",
+      "Youn nan yo se 1",
+      "PPKM yo se 1",
+      "PPKM yo se pwodwi yo"
+     ],
+     "es": [
+      "Los dos números son primos",
+      "Uno de ellos es 1",
+      "Su mcm es 1",
+      "Su mcm es su producto"
+     ]
+    },
+    "a": 3,
+    "why": {
+     "en": "GCF × LCM = product, so with GCF 1 the LCM is the product. The numbers need not be prime (8 and 9 have GCF 1) and neither has to be 1.",
+     "fr": "PGCD × PPCM = produit, donc avec un PGCD égal à 1 le PPCM est le produit. Les nombres ne sont pas forcément premiers (8 et 9 ont pour PGCD 1) et aucun n’est forcément 1.",
+     "ht": "PGKD × PPKM = pwodwi, kidonk lè PGKD a se 1, PPKM a se pwodwi a. Nonm yo pa oblije premye (8 ak 9 gen PGKD 1) e ni youn ni lòt pa oblije 1.",
+     "es": "MCD × mcm = producto, así que con MCD 1 el mcm es el producto. Los números no tienen por qué ser primos (8 y 9 tienen MCD 1) y ninguno tiene que ser 1."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the LCM of 2³ × 3 and 2 × 3² × 5? Type the number.",
+     "fr": "Quel est le PPCM de 2³ × 3 et de 2 × 3² × 5 ? Tape le nombre.",
+     "ht": "Ki PPKM 2³ × 3 ak 2 × 3² × 5? Tape nonm lan.",
+     "es": "¿Cuál es el mcm de 2³ × 3 y 2 × 3² × 5? Escribe el número."
+    },
+    "a": "360",
+    "calc": "2^3*3^2*5",
+    "why": {
+     "en": "Every prime with its biggest power: 2³ × 3² × 5 = 8 × 9 × 5 = 360. (The numbers are 24 and 90.)",
+     "fr": "Tous les premiers avec leur plus grande puissance : 2³ × 3² × 5 = 8 × 9 × 5 = 360. (Les nombres sont 24 et 90.)",
+     "ht": "Tout nonm premye yo ak pi gwo pisans yo: 2³ × 3² × 5 = 8 × 9 × 5 = 360. (Nonm yo se 24 ak 90.)",
+     "es": "Todos los primos con su potencia mayor: 2³ × 3² × 5 = 8 × 9 × 5 = 360. (Los números son 24 y 90.)"
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): the gear designer. A machine has two gears whose teeth mesh directly (for example a hand drill or a cane mill). (1) For these pairs of tooth numbers — 12 and 18, 12 and 17, 16 and 24, 15 and 28 — find the GCF and the LCM of each pair, by prime factorisation, and type your working. (2) The LCM tells how many tooth contacts pass before the same two teeth meet again. In the built-in sheet, type the four pairs in A1 to A4 (for example 12 and 18), the GCF in B1 to B4 and the LCM in C1 to C4. (3) Which pairs are coprime? Type, using the idea of the hunting tooth from day 4, which pair you would choose for a long-lasting machine and why. (4) Use Euclid’s algorithm to find the GCF of 1,260 and 1,386 and check it with prime factorisation. (5) Write 4–6 sentences explaining to a younger student how to decide whether a problem needs the GCF or the LCM, with one example of each from your own life. No outside websites.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal) : l’ingénieur des engrenages. Une machine a deux roues dentées qui s’engrènent directement (par exemple une chignole ou un moulin à canne). (1) Pour ces paires de nombres de dents — 12 et 18, 12 et 17, 16 et 24, 15 et 28 — trouve le PGCD et le PPCM de chaque paire par la décomposition en facteurs premiers, et tape tes calculs. (2) Le PPCM indique combien de contacts de dents passent avant que les deux mêmes dents se rencontrent de nouveau. Dans le tableur intégré, tape les quatre paires en A1 à A4 (par exemple 12 et 18), le PGCD en B1 à B4 et le PPCM en C1 à C4. (3) Quelles paires sont formées de nombres premiers entre eux ? Tape, avec l’idée du jour 4, quelle paire tu choisirais pour une machine qui dure longtemps, et pourquoi. (4) Utilise l’algorithme d’Euclide pour trouver le PGCD de 1 260 et 1 386 et vérifie-le avec la décomposition en facteurs premiers. (5) Écris 4 à 6 phrases pour expliquer à un plus jeune comment savoir si un problème demande le PGCD ou le PPCM, avec un exemple de chaque tiré de ta vie. Pas de sites extérieurs.",
+   "ht": "Pwojè pou ale pi lwen (20–30 minit, tape nan jounal ou): enjenyè angrenaj la. Yon machin gen de wou dan ki angrene youn nan lòt dirèkteman (pa egzanp yon dril alamen oswa yon moulen kann). (1) Pou pè kantite dan sa yo — 12 ak 18, 12 ak 17, 16 ak 24, 15 ak 28 — jwenn PGKD ak PPKM chak pè ak dekonpozisyon an faktè premye, epi tape kalkil ou yo. (2) PPKM a di konbyen kontak dan ki pase anvan menm de dan yo rankontre ankò. Nan fèy kalkil ki entegre a, tape kat pè yo nan A1 rive A4 (pa egzanp 12 ak 18), PGKD a nan B1 rive B4 ak PPKM a nan C1 rive C4. (3) Ki pè ki fèt ak nonm ki premye ant yo? Tape, ak lide jou 4 la, ki pè ou ta chwazi pou yon machin ki dire lontan, e poukisa. (4) Sèvi ak algoritm Euclide a pou jwenn PGKD 1 260 ak 1 386 epi verifye l ak dekonpozisyon an faktè premye. (5) Ekri 4 a 6 fraz pou eksplike yon pi piti elèv kijan pou l konnen si yon pwoblèm bezwen PGKD a oswa PPKM a, ak yon egzanp chak nan pwòp lavi ou. Pa gen sit deyò.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito en tu diario): el diseñador de engranajes. Una máquina tiene dos ruedas dentadas que engranan directamente (por ejemplo, un taladro de mano o un trapiche). (1) Para estos pares de números de dientes —12 y 18, 12 y 17, 16 y 24, 15 y 28— halla el MCD y el mcm de cada par con la descomposición en factores primos y escribe tus cálculos. (2) El mcm indica cuántos contactos de dientes pasan antes de que los mismos dos dientes vuelvan a encontrarse. En la hoja de cálculo integrada, escribe los cuatro pares en A1 a A4 (por ejemplo 12 y 18), el MCD en B1 a B4 y el mcm en C1 a C4. (3) ¿Qué pares son primos entre sí? Escribe, con la idea del día 4, qué par elegirías para una máquina que dure mucho y por qué. (4) Usa el algoritmo de Euclides para hallar el MCD de 1260 y 1386 y compruébalo con la descomposición en factores primos. (5) Escribe de 4 a 6 oraciones para explicar a un estudiante más joven cómo saber si un problema pide el MCD o el mcm, con un ejemplo de cada uno de tu propia vida. Sin sitios externos."
+  }
+ }
+}

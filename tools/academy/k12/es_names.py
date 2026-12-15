@@ -1,5 +1,5 @@
 # Spanish names for K–12 skills (added Dec 7, 2026), so a Spanish-speaking student's daily plan is in Spanish.
-# Grades 3–5 first (DA-0004 is around 4th grade); other grades fall back to English until added here.
+# Grades 3–5 first (DA-0004 is around 4th grade), then grade-6 math (Dec 15, 2026); other grades fall back to English until added here.
 # Needs a native Spanish review. The build checks that every id exists.
 ES = {
 # ---------- Math, grade 3 ----------
@@ -101,4 +101,20 @@ ES = {
 'W5.3': 'Movimientos de independencia en América Latina y el Caribe',
 'W5.4': 'Latitud, longitud y escala de un mapa (introducción)',
 'W5.5': 'Derechos, responsabilidades y constituciones',
+# ---------- Math, grade 6 ----------
+'M6.RP1': 'Razones y tasas unitarias',
+'M6.RP2': 'Porcentaje de una cantidad; el porcentaje como tasa por cada 100',
+'M6.NS1': 'Dividir fracciones entre fracciones en contexto',
+'M6.NS2': 'Números negativos: recta numérica, comparar, sumar y restar',
+'M6.NS3': 'Coordenadas en los cuatro cuadrantes',
+'M6.NS4': 'Máximo común divisor y mínimo común múltiplo',
+'M6.EE1': 'Exponentes naturales y números cuadrados',
+'M6.EE2': 'Escribir y evaluar expresiones con variables',
+'M6.EE3': 'Expresiones equivalentes: propiedad distributiva, términos semejantes',
+'M6.EE4': 'Ecuaciones e inecuaciones de un paso',
+'M6.G1': 'Área de triángulos, paralelogramos, trapecios y polígonos',
+'M6.G2': 'Área total con desarrollos planos; volumen con aristas fraccionarias',
+'M6.SP1': 'Media, mediana, moda y rango',
+'M6.SP2': 'Preguntas estadísticas, diagramas de puntos, histogramas y diagramas de caja',
+'M6.PR1': 'Probabilidad simple como fracción',
 }
