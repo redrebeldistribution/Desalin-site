@@ -96,7 +96,7 @@ ES = {
 'W4.3': 'Regiones de las Américas y del Caribe',
 'W4.4': 'Usar fuentes primarias',
 'W4.5': 'Comercio, mercados y cómo empezar un pequeño negocio',
-'W5.1': 'Historia de EE. UU.: de la Constitución a la Guerra Civil y la Reconstrucción',
+'W5.1': 'La abolición de la esclavitud en las Américas (1791–1888)',
 'W5.2': 'Haití después de la independencia: 1804–1915',
 'W5.3': 'Movimientos de independencia en América Latina y el Caribe',
 'W5.4': 'Latitud, longitud y escala de un mapa (introducción)',
