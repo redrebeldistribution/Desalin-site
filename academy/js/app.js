@@ -10,7 +10,7 @@ import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
-import { gate, rushed, minLessonMin, RETAKE_WAIT_MIN } from './engine/effort.js';
+import { gate, rushed } from './engine/effort.js';
 import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundItems, addRound } from './engine/timeontask.js';
 import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
 import { drillItems, checkForm, recordForm, F0_TOTAL } from './engine/verbs.js';
@@ -606,7 +606,7 @@ function todayTimeCard(R) {
   return `<div class="card"><h3>⏱ ${L(['Time on each subject today', 'Temps par matière aujourd\'hui', 'Tan sou chak matyè jodi a', 'Tiempo por materia hoy'])}</h3>
     ${list.length ? `<table class="small"><tr><th>${L(['Subject', 'Matière', 'Matyè', 'Materia'])}</th><th>${L(['Planned', 'Prévu', 'Prevwa', 'Previsto'])}</th><th>${L(['Used (min)', 'Utilisé (min)', 'Itilize (min)', 'Usado (min)'])}</th><th>${L(['Check', 'Vérif.', 'Verif.', 'Comprob.'])}</th><th>${L(['Extra rounds', 'Séries en plus', 'Wonn anplis', 'Rondas extra'])}</th></tr>${list.map(cell).join('')}</table>` : `<p class="small mut">${L(['No lessons today yet.', 'Pas encore de leçon aujourd\'hui.', 'Poko gen leson jodi a.', 'Aún no hay lecciones hoy.'])}</p>`}
     ${wp ? `<p class="small">${L(['Last 7 school days', '7 derniers jours d\'école', '7 dènye jou lekòl', 'Últimos 7 días de clase'])}: <b>${wu}</b> / ${wp} min (${Math.round((wu / wp) * 100)}%)</p>` : ''}
-    <p class="small mut">⚡ = ${L(['a check answered too fast to have been read (not counted, retaken)', 'vérification répondue trop vite pour avoir été lue (non comptée, refaite)', 'verifikasyon reponn twò vit pou l te li (pa konte, refè)', 'comprobación respondida demasiado rápido para haberla leído (no contó, repetida)'])}. ${L(['A subject counts as finished at about 85% of its planned time.', 'Une matière compte comme finie à environ 85 % du temps prévu.', 'Yon matyè konte kòm fini lè l rive apeprè 85% tan ki prevwa a.', 'Una materia cuenta como terminada al 85 % aprox. del tiempo previsto.'])}</p></div>`;
+    <p class="small mut">⚡ = ${L(['a check answered too fast to have been read (not counted, new questions given at once)', 'vérification répondue trop vite pour avoir été lue (non comptée, nouvelles questions aussitôt)', 'verifikasyon reponn twò vit pou l te li (pa konte, nouvo kesyon touswit)', 'comprobación respondida demasiado rápido para haberla leído (no contó, nuevas preguntas al instante)'])}. ${L(['A subject counts as finished at about 85% of its planned time.', 'Une matière compte comme finie à environ 85 % du temps prévu.', 'Yon matyè konte kòm fini lè l rive apeprè 85% tan ki prevwa a.', 'Una materia cuenta como terminada al 85 % aprox. del tiempo previsto.'])}</p></div>`;
 }
 function ttsNote(R) {   // listening questions the phone could not play, shown to the student as text instead
   const ids = Object.keys(R.baseline?.ttsShown || {}); if (!ids.length) return '';
@@ -1102,26 +1102,25 @@ async function block(subject) {
   h += deepHtml;
   app.innerHTML = h;
   bindPractice();
-  // Effort gate (engine/effort.js): the check opens after every practice question is tried and a minimum time on the lesson
+  // Effort gate (engine/effort.js): the check opens once every practice question is tried — no minimum time, no waiting
   const pIds = practice.map((x) => x.id), ansAt = {};
   let ckOpenedAt = Date.now();
   const updateGate = () => {
     if (!$('#cklock')) return;
-    const g = gate(res, pIds, subject === 'movement' ? 0 : b.minutes);
+    const g = gate(res, pIds);
     if (!g.practiceLeft && !res.practiceOk) { res.practiceOk = true; save(); }
-    if (g.open) { if ($('#ckbody').hidden) { $('#ckbody').hidden = false; ckOpenedAt = Date.now(); } $('#cklock').innerHTML = ''; return; }
-    $('#cklock').innerHTML = `<p class="notice">🔒 ${res.retakeAt && new Date(res.retakeAt) > new Date() ? L(['You answered the check too fast to have read the questions, so it did not count. Read the lesson again; the check reopens with other questions in', "Tu as répondu trop vite pour avoir lu les questions : la vérification ne compte pas. Relis la leçon ; elle rouvre avec d'autres questions dans", 'Ou reponn twò vit pou w te li kesyon yo, kidonk verifikasyon an pa konte. Li leson an ankò; li ap relouvri ak lòt kesyon nan', 'Respondiste demasiado rápido para haber leído las preguntas, así que no cuenta. Vuelve a leer la lección; se reabre con otras preguntas en']) + ` ${g.minutesLeft} min.` : L(['The check opens when you have:', 'La vérification s\'ouvre quand tu as :', 'Verifikasyon an ap louvri lè ou fin:', 'La comprobación se abre cuando hayas:'])}</p>
-      ${res.retakeAt && new Date(res.retakeAt) > new Date() ? '' : `<ul class="small">${pIds.length ? `<li>${g.practiceLeft ? '⬜' : '✅'} ${L(['tried every practice question with ✓', 'essayé chaque question d\'entraînement avec ✓', 'eseye chak kesyon pratik ak ✓', 'intentado cada pregunta de práctica con ✓'])} (${pIds.length - g.practiceLeft}/${pIds.length})</li>` : ''}
-      <li>${g.minutesLeft ? '⬜' : '✅'} ${L(['spent at least', 'passé au moins', 'pase omwen', 'dedicado al menos'])} ${minLessonMin(b.minutes)} min ${L(['on the lesson', 'sur la leçon', 'sou leson an', 'a la lección'])}${g.minutesLeft ? ` (${g.minutesLeft} min ${L(['to go', 'restantes', 'ki rete', 'restantes'])})` : ''}</li></ul>`}`;
+    const redo = res.rushedOnce && res.check == null ? `<p class="notice">⚡ ${L(['Your last check was answered too fast to have read the questions, so it did not count. Here are other questions — read each one before answering.', "Ta dernière vérification a été répondue trop vite pour avoir lu les questions : elle ne compte pas. Voici d'autres questions — lis chacune avant de répondre.", 'Dènye verifikasyon ou te reponn twò vit pou w te li kesyon yo, kidonk li pa konte. Men lòt kesyon — li chak kesyon anvan ou reponn.', 'Tu última comprobación se respondió demasiado rápido para haber leído las preguntas, así que no contó. Aquí tienes otras preguntas: lee cada una antes de responder.'])}</p>` : '';
+    if (g.open) { if ($('#ckbody').hidden) { $('#ckbody').hidden = false; ckOpenedAt = Date.now(); } $('#cklock').innerHTML = redo; return; }
+    $('#cklock').innerHTML = `<p class="notice">🔒 ${L(['The check opens when you have tried every practice question above with ✓', "La vérification s'ouvre quand tu as essayé chaque question d'entraînement ci-dessus avec ✓", 'Verifikasyon an ap louvri lè ou fin eseye chak kesyon pratik ki anwo yo ak ✓', 'La comprobación se abre cuando hayas intentado cada pregunta de práctica de arriba con ✓'])} (${pIds.length - g.practiceLeft}/${pIds.length}).</p>`;
   };
   S.onTried = async (id) => { if (!pIds.includes(id) || (res.tried ||= []).includes(id)) return; res.tried.push(id); updateGate(); await save(); };
-  updateGate(); clearInterval(S.gateTimer); if ($('#cklock')) S.gateTimer = setInterval(() => { if (!document.body.contains($('#cklock'))) return clearInterval(S.gateTimer); updateGate(); }, 15000);
+  updateGate();
   if ($('#ckbody')) ['change', 'input'].forEach((ev) => $('#ckbody').addEventListener(ev, (e) => { const id = e.target.closest('[data-item]')?.dataset.item; if (id && !ansAt[id]) ansAt[id] = Date.now(); }));
   if ($('#ckgo')) $('#ckgo').onclick = async () => {
     // rapid guessing: most answers within a few seconds of each other → this check does not count (once)
     if (rushed(ckOpenedAt, Object.values(ansAt)) && !res.rushedOnce) {
-      res.rushedOnce = true; res.rotation = (res.rotation || 0) + 1; res.retakeAt = new Date(Date.now() + RETAKE_WAIT_MIN * 60000).toISOString();
-      S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check answered too fast to have been read (rapid guessing) — not counted; retake with other questions` });
+      res.rushedOnce = true; res.rotation = (res.rotation || 0) + 1;   // other questions at once, no waiting
+      S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check answered too fast to have been read (rapid guessing) — not counted; new questions given` });
       await save(); block(subject); return;
     }
     let right = 0, answered = 0;
