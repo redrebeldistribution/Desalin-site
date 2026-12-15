@@ -2554,3 +2554,21 @@ test('39. the Android app asks for screen sharing at sign-in (owner, Dec 14 2026
   assert.match(app, /async function student\(\) \{[\s\S]{0,300}if \(isAndroidApp\(\) && !\(await captureGate\(\)\)\) return;/);
   assert.match(app, /📱 \$\{L\(\['Android app'/, 'the footer shows the app is in use');
 });
+
+test('40. time on task (owner, Dec 15 2026: "When student is finishing work too early give him more work so he can spend the needed time to practice")', async () => {
+  const T = await import('../js/engine/timeontask.js');
+  const res = { check: 60, startedAt: '2026-12-15T15:00:00Z', endedAt: '2026-12-15T15:08:00Z' };
+  assert.equal(T.minutesUsed(res), 8); assert.ok(T.needsMore(res, 60, 'math'), 'check done in 8 of 60 min: not finished');
+  assert.ok(!T.needsMore(res, 60, 'movement')); assert.ok(!T.needsMore({ ...res, check: null }, 60, 'math'));
+  T.addRound(res, 60, { right: 4, of: 6, now: '2026-12-15T15:20:00Z' });
+  assert.equal(T.minutesUsed(res), 20); assert.equal(T.minutesLeft(res, 60), 31);
+  T.addRound(res, 60, { right: 5, of: 6, now: '2026-12-15T17:00:00Z' });   // phone left open: a round counts at most 20 min
+  assert.equal(T.minutesUsed(res), 40);
+  T.addRound(res, 60, { right: 6, of: 6, now: '2026-12-15T17:12:00Z' });
+  assert.ok(!T.needsMore(res, 60, 'math'), '51 of 60 min (85%) is enough'); assert.equal(res.more.done, true);
+  const harder = [{ id: 'h1' }, { id: 'h2' }], same = [{ id: 's1' }, { id: 'h1' }];
+  assert.deepEqual(T.extraOrder(90, harder, same).map((x) => x.id), ['h1', 'h2', 's1'], 'strong check: harder first');
+  assert.deepEqual(T.extraOrder(50, harder, same).map((x) => x.id), ['s1', 'h1', 'h2'], 'weak check: more of the same first');
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /needsMore\(r, b\.minutes, b\.subject\) \? L\(\['Continue'/, 'the home page says Continue until the time is used');
+});

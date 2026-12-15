@@ -10,6 +10,7 @@ import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
+import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundItems, addRound } from './engine/timeontask.js';
 import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
 import { drillItems, checkForm, recordForm, F0_TOTAL } from './engine/verbs.js';
 import { pickRepairLesson } from './engine/repair.js';
@@ -304,7 +305,8 @@ async function student() {
         ${hookFits(b) ? `<p class="small">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p class="small">🌍 ${esc(b.world)}</p>` : ''}
         ${b.repair?.length ? `<p class="small">🧩 ${L(['Warm-up repair', 'Réparation en échauffement'])}: ${b.repair.map((x) => esc(x.skill)).join(', ')}</p>` : ''}${b.reteach ? `<p class="small">🔁 ${L(['Reteach in a new way', 'Réexpliqué autrement'])}: ${esc(b.format)}</p>` : ''}
         <p class="parts">${(b.parts || []).map((p) => `<span>${esc(t(p.part))} ${p.minutes}′</span>`).join('')}${b.breakAfter ? `<span>☕ ${L(['break after', 'pause après'])} ${b.breakAfter}′</span>` : ''}</p>
-        <a class="btn sm" href="#/block/${b.subject}">${r?.check != null ? L(['Open', 'Ouvrir']) : t('start')}</a></div>`;
+        ${needsMore(r, b.minutes, b.subject) ? `<p class="small warn">⏱ ${L([`${minutesLeft(r, b.minutes)} min of practice left — not finished yet`, `encore ${minutesLeft(r, b.minutes)} min de pratique — pas encore fini`, `rete ${minutesLeft(r, b.minutes)} min pratik — poko fini`, `quedan ${minutesLeft(r, b.minutes)} min de práctica — aún no terminado`])}</p>` : ''}
+        <a class="btn sm${needsMore(r, b.minutes, b.subject) ? ' red' : ''}" href="#/block/${b.subject}">${needsMore(r, b.minutes, b.subject) ? L(['Continue', 'Continuer', 'Kontinye', 'Continuar']) : r?.check != null ? L(['Open', 'Ouvrir', 'Louvri', 'Abrir']) : t('start')}</a></div>`;
     }
     const stretches = await challengeOptions(plan, d);
     if (stretches.length) body += `<div class="card c"><h3>🏔 ${t('challenge')}</h3><div class="opts">${stretches.map((b, i) => `<label class="opt"><input type="radio" name="ch" value="${i}" ${d.challenge?.subject === b.subject ? 'checked' : ''}> <span><b>${esc(subjName(b.subject))}</b>: ${esc(b.stretch)}</span></label>`).join('')}</div>
@@ -1020,11 +1022,14 @@ async function block(subject) {
     if (spaced.length) warm = spaced.concat(warm.filter((w) => !spaced.some((x) => x.id.slice(3) === w.id.slice(2)))).slice(0, Math.max(3, spaced.length + 1));
   }
   lastPool = pool.concat(warm);
-  // Go deeper (owner, Dec 11 2026): a check at 80%+ in under half the planned time opens harder material
-  let deepHtml = '';
+  // Time on task (owner, Dec 11 and Dec 15 2026, engine/timeontask.js): after the check, a subject is not finished
+  // until about its planned minutes are used. Extra work comes in graded rounds — harder material after a strong
+  // check (the lesson's advanced part, then the next or a harder curated lesson), more practice after a weak one.
+  let deepHtml = '', moreItems = [], moreRound = [];
   const usedMin = res.startedAt && res.endedAt ? Math.round((new Date(res.endedAt) - new Date(res.startedAt)) / 60000) : null;
-  if (usedMin != null && finishedTooFast(usedMin, b.minutes, res.check)) {
-    const K = await k12().catch(() => null), extra = [];
+  if (usedMin != null && finishedTooFast(usedMin, b.minutes, res.check) && !res.fast) { res.fast = { usedMin, planned: b.minutes }; await save(); }   // shown to the parent
+  if (res.check != null && (needsMore(res, b.minutes, subject) || res.more)) {
+    const K = await k12().catch(() => null), harder = [];
     let inner = '';
     for (const id of b.skills8 || []) {
       const les = await curated(id), A = les?.advanced; if (!A) continue;
@@ -1033,26 +1038,40 @@ async function block(subject) {
       A.practice.forEach((p0, k) => {
         const aid = `adv:${id}:${k}`, it = curatedItems({ ...les, practice: [p0] })[0];
         if (p0.type === 'mc') { const o = Lx(p0.o), ord = seededOrder(o.length, aid); it.o = ord.map((i) => o[i]); it.a = ord.indexOf(p0.a); }
-        extra.push({ ...it, id: aid });
+        harder.push({ ...it, id: aid });
       });
       if (A.project) inner += `<p class="notice">🛠 ${esc(Lx(A.project))}</p>`;
     }
     const upcoming = (S.C.cur.outline || []).filter((o) => o.week > plan.week).flatMap((o) => o[subject === 'studio' ? 'ai' : subject] || []);
-    const ch = pickChallenge(S.rec, K, S.C.lessons, subject, b.k12?.grade ?? programGrade(S.rec), b.skills8 || [], plan.day, upcoming);
+    const ch = !['french', 'spanish', 'movement'].includes(subject) && pickChallenge(S.rec, K, S.C.lessons, subject, b.k12?.grade ?? programGrade(S.rec), b.skills8 || [], plan.day, upcoming);
     const chLes = ch && await curated(ch.lesson);
     if (chLes) {
-      inner += `<h4>⬆ ${ch.upcoming ? L(['Get ahead: your next lesson in this subject', 'Prends de l\'avance : ta prochaine leçon', 'Pran devan: pwochen leson ou', 'Adelántate: tu próxima lección']) : L(['A harder lesson', 'Une leçon plus difficile', 'Yon leson ki pi difisil', 'Una lección más difícil'])} — ${esc(Lx(chLes.title))}</h4>${Lx(chLes.explain).slice(0, 3).map((x) => `<p>${esc(x)}</p>`).join('')}`;
-      curatedItems(chLes).slice(0, 8).forEach((it) => extra.push({ ...it, id: 'deep-' + it.id }));
-      if (chLes.stretch?.length) inner += `<p>🏔 ${esc(Lx(chLes.stretch[0]))}</p>`;
+      inner += `<h4>⬆ ${ch.upcoming ? L(['Get ahead: your next lesson in this subject', 'Prends de l\'avance : ta prochaine leçon', 'Pran devan: pwochen leson ou', 'Adelántate: tu próxima lección']) : L(['A harder lesson', 'Une leçon plus difficile', 'Yon leson ki pi difisil', 'Una lección más difícil'])} — ${esc(Lx(chLes.title))}</h4>${curatedHtml(chLes, plan.day)}`;
+      curatedItems(chLes).forEach((it) => harder.push({ ...it, id: 'deep-' + it.id }));
     }
-    const prevDeep = (S.rec.work || []).find((w) => w.id === `deep-${today()}-${subject}`)?.text || '';
-    deepHtml = `<div class="card c" id="deep"><h3>🚀 ${L(['Go deeper', 'Va plus loin', 'Ale pi fon', 'Profundiza'])}</h3>
-      <p>${L([`You finished in ${usedMin} min — the planned time for this subject is ${b.minutes} min. Use the rest to learn more with harder material:`, `Tu as fini en ${usedMin} min — le temps prévu pour cette matière est de ${b.minutes} min. Utilise le reste pour apprendre plus avec des exercices plus difficiles :`, `Ou fini nan ${usedMin} minit — tan ki prevwa pou matyè sa a se ${b.minutes} minit. Sèvi ak rès la pou aprann plis ak travay ki pi difisil:`, `Terminaste en ${usedMin} min; el tiempo previsto para esta materia es de ${b.minutes} min. Usa el resto para aprender más con material más difícil:`])}</p>
-      ${inner}${extra.map((it) => itemHtml(it, 'p')).join('')}
-      <p>✍️ ${L(['Explain the hardest question you did today as if you were teaching it to someone, step by step, and make up one harder question of your own with its answer.', 'Explique la question la plus difficile d\'aujourd\'hui comme si tu l\'enseignais, étape par étape, et invente une question plus difficile avec sa réponse.', 'Esplike kesyon ki te pi difisil jodi a tankou w ap anseye l, etap pa etap, epi envante yon kesyon ki pi difisil ak repons li.', 'Explica la pregunta más difícil de hoy como si se la enseñaras a alguien, paso a paso, e inventa una pregunta más difícil con su respuesta.'])}</p>
-      ${txtBox(`<textarea id="deepw">${esc(prevDeep)}</textarea>`)}<button class="btn" id="deepsave">${t('save')}</button></div>`;
-    lastPool = lastPool.concat(extra);
-    if (!res.fast) { res.fast = { usedMin, planned: b.minutes }; await save(); }
+    // more of the same: today's questions not yet used, then the practice and check again, then review
+    const same = pool.filter((x) => !check.includes(x) && !practice.includes(x)).concat(practice, check, rev.filter((x) => !pool.includes(x)));
+    moreItems = extraOrder(res.check, harder, same);
+    const done = (res.more?.rounds || []).filter((r) => !r.written), k = done.length;
+    moreRound = needsMore(res, b.minutes, subject) ? roundItems(moreItems, k).map((it) => ({ ...it, id: `m${k}-${it.id}` })) : [];
+    const used = minutesUsed(res), target = minutesTarget(b.minutes), left = minutesLeft(res, b.minutes);
+    const hist = done.length ? `<p class="small">${done.map((r, i) => `${L(['Round', 'Série', 'Wonn', 'Ronda'])} ${i + 1}: <b>${r.right}/${r.of}</b>`).join(' · ')}</p>` : '';
+    const strong = res.check >= 80;
+    if (!needsMore(res, b.minutes, subject)) {
+      deepHtml = `<div class="card c" id="deep"><h3>✅ ${L(['Practice time done', 'Temps de pratique atteint', 'Tan pratik la fini', 'Tiempo de práctica cumplido'])}</h3><p class="small">${used} / ${b.minutes} min</p>${hist}</div>`;
+    } else if (moreRound.length) {
+      deepHtml = `<div class="card c" id="deep"><h3>${strong ? '🚀 ' + L(['Go deeper', 'Va plus loin', 'Ale pi fon', 'Profundiza']) : '🔁 ' + L(['More practice', 'Plus de pratique', 'Plis pratik', 'Más práctica'])} · ⏱ ${left} min ${L(['left', 'restantes', 'ki rete', 'restantes'])}</h3>
+        <p>${strong ? L([`You finished fast and well. This subject is planned for ${b.minutes} min, so keep going with harder work — round ${k + 1}:`, `Tu as fini vite et bien. Cette matière est prévue pour ${b.minutes} min : continue avec un travail plus difficile — série ${k + 1} :`, `Ou fini vit e byen. Matyè sa a prevwa pou ${b.minutes} min, kidonk kontinye ak travay ki pi difisil — wonn ${k + 1}:`, `Terminaste rápido y bien. Esta materia está prevista para ${b.minutes} min: sigue con trabajo más difícil — ronda ${k + 1}:`])
+          : L([`This subject is planned for ${b.minutes} min and you have used ${used}. Practice more until the time is used — round ${k + 1}:`, `Cette matière est prévue pour ${b.minutes} min et tu en as utilisé ${used}. Pratique encore jusqu'à la fin du temps — série ${k + 1} :`, `Matyè sa a prevwa pou ${b.minutes} min e ou itilize ${used}. Pratike plis jiskaske tan an fini — wonn ${k + 1}:`, `Esta materia está prevista para ${b.minutes} min y has usado ${used}. Practica más hasta completar el tiempo — ronda ${k + 1}:`])}</p>
+        ${hist}${strong && k === 0 ? inner : ''}${moreRound.map((it) => itemHtml(it, 'm')).join('')}
+        <button class="btn red" id="mrgo">${L(['Check this round', 'Corriger cette série', 'Korije wonn sa a', 'Corregir esta ronda'])}</button></div>`;
+    } else {
+      const prevDeep = (S.rec.work || []).find((w) => w.id === `deep-${today()}-${subject}`)?.text || '';
+      deepHtml = `<div class="card c" id="deep"><h3>✍️ ${L(['Last task', 'Dernière tâche', 'Dènye travay', 'Última tarea'])} · ⏱ ${left} min ${L(['left', 'restantes', 'ki rete', 'restantes'])}</h3>${hist}
+        <p>${L(['Explain the hardest question you did today as if you were teaching it to someone, step by step, and make up one harder question of your own with its answer.', 'Explique la question la plus difficile d\'aujourd\'hui comme si tu l\'enseignais, étape par étape, et invente une question plus difficile avec sa réponse.', 'Eksplike kesyon ki te pi difisil jodi a tankou w ap anseye l, etap pa etap, epi envante yon kesyon ki pi difisil ak repons li.', 'Explica la pregunta más difícil de hoy como si la enseñaras, paso a paso, e inventa una pregunta más difícil con su respuesta.'])}</p>
+        ${txtBox(`<textarea id="deepw">${esc(prevDeep)}</textarea>`)}<button class="btn" id="deepsave">${t('save')}</button></div>`;
+    }
+    lastPool = lastPool.concat(moreRound);
   }
   let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
     ${hookFits(b) ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
@@ -1095,6 +1114,15 @@ async function block(subject) {
     fb.textContent = r === 'right' ? ' ✓' : r === 'accent' ? ` ✓ ${L(['— check the accent:', '— attention à l\'accent :', '— gade aksan an:', '— revisa el acento:'])} ${it.answer}` : ` ✗ ${it.pronoun} ${it.answer}`;
     S.rec.verbs ||= {}; recordForm(S.rec.verbs, it.id, r, today()); await save();
   });
+  if ($('#mrgo')) $('#mrgo').onclick = async () => {
+    let right = 0, answered = 0;
+    for (const it of moreRound) { const v = answerOf(it, 'm'); if (!isBlank(v)) { answered++; if (isRight(it, v)) right++; } }
+    if (!answered) return alert(L(['Answer the questions first.', 'Réponds d\'abord aux questions.', 'Reponn kesyon yo anvan.', 'Responde primero las preguntas.']));
+    const r = addRound(res, b.minutes, { right, of: moreRound.length });
+    try { logTime(S.rec, { date: today(), subject, startedAt: new Date(new Date(r.to) - r.min * 60000).toISOString(), endedAt: r.to }); } catch {}
+    await save(); block(subject);
+  };
+  if ($('#deepsave')) $('#deepsave').addEventListener('click', async () => { if (!$('#deepw').value.trim() || !res.more || res.more.done) return; const r = addRound(res, b.minutes, { written: true, left: 0 }); try { logTime(S.rec, { date: today(), subject, startedAt: new Date(new Date(r.to) - r.min * 60000).toISOString(), endedAt: r.to }); } catch {} await save(); setTimeout(() => block(subject), 400); });
   if ($('#deepsave')) $('#deepsave').onclick = async () => { const tx = $('#deepw').value; if (!tx.trim()) return; upsertWork({ id: `deep-${today()}-${subject}`, kind: 'go deeper', category: 'daily', subject: gradeSubject(subject), title: (b.title || subject) + ' — ' + L(['go deeper', 'aller plus loin', 'ale pi fon', 'profundizar']), text: tx, date: today() }); await save(); $('#deepsave').textContent = '✓'; };
   if ($('#subsave')) $('#subsave').onclick = async () => { const tx = $('#subch').value; if (!tx.trim()) return; upsertWork({ id: `sub-${today()}-${subject}`, kind: 'substitute challenge', category: 'daily', subject: gradeSubject(subject), title: b.substitute?.name || b.title || subject, text: tx, date: today() }); await save(); $('#subsave').textContent = '✓'; };
   if ($('#labsave')) $('#labsave').onclick = async () => { upsertWork({ id: `lab-${today()}-${subject}`, kind: 'lab report', category: 'project', subject: gradeSubject(subject), title: b.experiment.title, text: $('#lab').value, date: today() }); await save(); $('#labsave').textContent = '✓'; };
