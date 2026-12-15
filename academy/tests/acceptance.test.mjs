@@ -1927,7 +1927,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1', 'W8.NOW', 'F8.1', 'W4.2', 'M8.N2', 'S8.GEN', 'W8.ECO', 'W4.3', 'M8.A6', 'S8.EVO', 'W8.HS', 'W4.4', 'M8.G2', 'M8.G4', 'M8.G3', 'M8.PS', 'W4.5', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'W3.1', 'M5.NF2', 'M5.MD1', 'M6.NS2', 'W3.2', 'M6.RP1', 'M6.RP2', 'W3.3', 'M4.OA1', 'M4.OA2', 'M4.NF1', 'W3.4', 'M4.OA3', 'M4.G1', 'W3.5', 'M4.NBT1', 'M4.NF2', 'M4.NF3', 'M3.OA1', 'M3.OA2', 'M4.NF4', 'M4.MD1', 'M4.MD2', 'M3.OA3', 'M3.NBT1', 'M4.G2', 'E4.RL1-es', 'M3.NBT2', 'M3.NF1', 'E4.RL2-es', 'E4.RL3-es', 'M3.NF2', 'M3.MD1', 'E4.RI1-es', 'E4.RI2-es', 'M3.MD2', 'M3.MD3', 'E4.W1-es', 'E4.W2-es', 'M3.DA1', 'S3.LS1', 'E4.L1-es', 'E4.V1-es', 'S3.LS2', 'S3.LS3', 'E4.R1-es', 'E4.RL1', 'S3.PS1', 'S3.ES1', 'E4.RL2', 'E4.RL3', 'M5.NBT2', 'M5.OA2', 'E4.RI1', 'E4.RI2', 'M5.MD2', 'M5.G1', 'E4.W1', 'E4.W2', 'M5.G2', 'M5.DA1', 'E4.L1', 'E4.V1', 'S5.PS1', 'S5.PS2', 'E4.R1', 'E3.FS1', 'S5.LS1', 'S5.LS2', 'E3.FS2', 'E3.RL1', 'S5.ES1', 'S5.ES2', 'E3.RI1', 'E3.W1', 'S5.SP1', 'W5.1', 'E3.W2', 'W5.2', 'W5.3', 'W5.4', 'W5.5', 'E5.RL1', 'E5.RL2', 'E5.RI1', 'E5.RI2', 'E5.W1', 'E5.W2', 'E5.L1', 'E5.V1'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1', 'W8.NOW', 'F8.1', 'W4.2', 'M8.N2', 'S8.GEN', 'W8.ECO', 'W4.3', 'M8.A6', 'S8.EVO', 'W8.HS', 'W4.4', 'M8.G2', 'M8.G4', 'M8.G3', 'M8.PS', 'W4.5', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'W3.1', 'M5.NF2', 'M5.MD1', 'M6.NS2', 'W3.2', 'M6.RP1', 'M6.RP2', 'W3.3', 'M4.OA1', 'M4.OA2', 'M4.NF1', 'W3.4', 'M4.OA3', 'M4.G1', 'W3.5', 'M4.NBT1', 'M4.NF2', 'M4.NF3', 'M3.OA1', 'M3.OA2', 'M4.NF4', 'M4.MD1', 'M4.MD2', 'M3.OA3', 'M3.NBT1', 'M4.G2', 'E4.RL1-es', 'M3.NBT2', 'M3.NF1', 'E4.RL2-es', 'E4.RL3-es', 'M3.NF2', 'M3.MD1', 'E4.RI1-es', 'E4.RI2-es', 'M3.MD2', 'M3.MD3', 'E4.W1-es', 'E4.W2-es', 'M3.DA1', 'S3.LS1', 'E4.L1-es', 'E4.V1-es', 'S3.LS2', 'S3.LS3', 'E4.R1-es', 'E4.RL1', 'S3.PS1', 'S3.ES1', 'E4.RL2', 'E4.RL3', 'M5.NBT2', 'M5.OA2', 'E4.RI1', 'E4.RI2', 'M5.MD2', 'M5.G1', 'E4.W1', 'E4.W2', 'M5.G2', 'M5.DA1', 'E4.L1', 'E4.V1', 'S5.PS1', 'S5.PS2', 'E4.R1', 'E3.FS1', 'S5.LS1', 'S5.LS2', 'E3.FS2', 'E3.RL1', 'S5.ES1', 'S5.ES2', 'E3.RI1', 'E3.W1', 'S5.SP1', 'W5.1', 'E3.W2', 'W5.2', 'W5.3', 'W5.4', 'W5.5', 'E5.RL1', 'E5.RL2', 'E5.RI1', 'E5.RI2', 'E5.W1', 'E5.W2', 'E5.L1', 'E5.V1', 'M6.NS1', 'M6.NS4'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
@@ -2572,4 +2572,55 @@ test('40. time on task (owner, Dec 15 2026: "When student is finishing work too 
   assert.deepEqual(T.extraOrder(50, harder, same).map((x) => x.id), ['s1', 'h1', 'h2'], 'weak check: more of the same first');
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   assert.match(app, /needsMore\(r, b\.minutes, b\.subject\) \? L\(\['Continue'/, 'the home page says Continue until the time is used');
+});
+
+test('43. grade-6 math (build plan item 12): the repair lessons already written stay, and the new lessons are written in the K–12 teaching order in English, French, Kreyòl and Spanish, each with 2–3 named review items from earlier math skills, 18+ new items, mostly typed recall with an independent calculation on every typed key, a Go-deeper advanced part (mostly typed) and a world connection every day, and a 6th grader is taught them in order until mastered', async () => {
+  const G = await import('../js/engine/grades.js');
+  const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
+  const teach = G.gradeSkills(K, 'math', 6).map((s) => s.id);
+  const before = [0, 1, 2, 3, 4, 5, 6].flatMap((g) => G.gradeSkills(K, 'math', g).map((s) => s.id));
+  const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 6 && K.skills[id]?.subject === 'math');
+  // repair lessons for Jake's root finder (PR #135–#155) were written before this item; the rest follow the teaching order
+  const OLDER = ['M6.RP1', 'M6.RP2', 'M6.NS2', 'M6.NS3', 'M6.EE1', 'M6.EE2', 'M6.EE3', 'M6.EE4', 'M6.G1', 'M6.SP1', 'M6.PR1'];
+  for (const id of [...OLDER, 'M6.NS1', 'M6.NS4']) assert.ok(written.includes(id), `${id} is written`);
+  const fresh = teach.filter((s) => !OLDER.includes(s));
+  assert.deepEqual(fresh.filter((s) => written.includes(s)), fresh.slice(0, written.length - OLDER.length), 'new grade-6 math lessons written in the teaching order, with no gap');
+  for (const s of teach) assert.ok(K.skills[s].name.es, `${s} has a Spanish name`);
+  for (const id of written) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.equal(les.skill, id); assert.equal(les.subject, 'math');
+    for (const f of ['title', 'explain', 'goals', 'task']) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les[f][l]?.length, `${id} ${f} in ${l}`);
+    assert.ok(les.examples.length >= 2, `${id}: 2+ worked examples`); assert.ok(les.stretch.length >= 3, `${id}: 3+ stretch tasks`);
+    assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
+    assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
+    for (const p of [...les.practice, ...les.advanced.practice]) {
+      for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(p.q[l]?.trim() && p.why[l]?.trim(), `${id}: every item in ${l}`);
+      if (p.type === 'num') assert.equal(canonNum(p.calc), canonNum(p.a), `${id}: typed key checked by its own calculation (${p.q.en})`);
+    }
+    if (OLDER.includes(id)) continue;
+    const rev = les.practice.filter((p) => /^Review \(M[K0-9]\.[A-Z]+\d — [^)]+\): /.test(p.q.en));
+    assert.ok(rev.length >= 2 && rev.length <= 3, `${id}: 2–3 review items from earlier skills`);
+    for (const p of rev) {
+      const src = p.q.en.match(/^Review \((M[K0-9]\.[A-Z]+\d)/)[1];
+      assert.ok(before.indexOf(src) >= 0 && before.indexOf(src) < before.indexOf(id), `${id}: review item from an earlier skill (${src})`);
+      assert.match(p.q.fr, /^Révision \(/); assert.match(p.q.ht, /^Revizyon \(/); assert.match(p.q.es, /^Repaso \(/);
+    }
+    assert.ok(les.practice.length - rev.length >= 18, `${id}: 18+ new practice items`);
+    assert.ok(les.practice.filter((p) => p.type === 'num').length * 2 > les.practice.length, `${id}: practice mostly typed recall`);
+    assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
+    assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
+    assert.match(les.task.en, /No outside websites/);
+    assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
+  }
+  // a 6th grader (English speaker, and a Spanish speaker) gets the written grade-6 math lessons in teaching order, each until mastered
+  const mk = (ans) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() });
+  for (const rec of [mk({ grade: '6', ageRange: '11', country: 'BS', homeLangs: ['en'], uiLang: 'en' }), mk({ grade: '6', ageRange: '11', country: 'MX', homeLangs: ['es'], uiLang: 'es' })]) {
+    let date = new Date('2027-01-11T12:00:00Z');
+    for (const sid of teach.filter((s) => written.includes(s))) for (let k = 0; k < 3; k++) {
+      const day = date.toISOString().slice(0, 10), b = buildPlan(rec, cur, day, { k12: K, lessons }).blocks.find((x) => x.subject === 'math');
+      assert.equal(b.k12.grade, 6); assert.equal(b.k12.skill, sid, `taught in order, day ${k + 1} of the lesson`); assert.ok(b.curated); assert.deepEqual(b.skills8, [sid]);
+      addEvidence(rec, G.evidenceKey('math', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
+      date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+    }
+  }
 });
