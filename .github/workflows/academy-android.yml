@@ -1,7 +1,7 @@
 name: Academy Android app
 
-# Builds the Desalin Academy Android app (academy-android/, a Trusted Web Activity that opens
-# https://desalin.org/academy/ full screen) and publishes it as a GitHub release.
+# Builds the Desalin Academy Android app (academy-android/, a native app that shows https://desalin.org/academy/
+# and adds screen capture, read-aloud, downloads and printing) and publishes it as a GitHub release (main only).
 # Needs the repository secret ACADEMY_KEYSTORE_PASSWORD (the password of academy-android/keystore/academy-release.jks).
 # Stable download link: https://github.com/redrebeldistribution/Desalin-site/releases/latest/download/Desalin-Academy.apk
 
@@ -52,7 +52,15 @@ jobs:
           cp "out/Desalin-Academy-build-$N.apk" out/Desalin-Academy.apk
           sha256sum out/*.apk
 
+      # a run on any other branch (a test build) is kept as a workflow artifact only, never published
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: Desalin-Academy-test-build-${{ github.run_number }}
+          path: out/Desalin-Academy.apk
+
       - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
         with:
           tag_name: academy-build-${{ github.run_number }}
           name: Desalin Academy app – build ${{ github.run_number }}

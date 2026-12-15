@@ -16,7 +16,7 @@ import { pickRepairLesson } from './engine/repair.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
-import { ScreenWatch, captureSupported, pruneCaptures } from './capture.js';
+import { ScreenWatch, captureSupported, pruneCaptures, isAndroidApp } from './capture.js';
 import { graphTool, sheetTool, circuitTool } from './tools.js';
 import { ptableView, ptableSummary } from './ptable.js';
 import { PL_SUBJECTS, PL_LABEL, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade, localItems } from './engine/placement.js';
@@ -117,25 +117,25 @@ function header() {
 // ---------- leaving the learning page: warn the student and log it for the parent ----------
 // The student is told up front. Browsers cannot see what other apps or tabs show, so we record when and how long.
 const Focus = { where: null, leftAt: null };
-function watchFocus(where) { Focus.where = where; }
-function stopWatch() { Focus.where = null; Focus.leftAt = null; SW.stopAway(); }
+function watchFocus(where) { Focus.where = where; SW.setLearning(true); }
+function stopWatch() { Focus.where = null; Focus.leftAt = null; SW.stopAway(); SW.setLearning(false); }
 const SW = new ScreenWatch();
-async function addCapture(img, n) {
+async function addCapture(img, n, at) {
   const list = pruneCaptures(await S.store.loadCaptures(S.session));
-  list.push({ id: 'c-' + Date.now().toString(36) + '-' + n, at: new Date().toISOString(), where: Focus.where, n, img });
+  list.push({ id: 'c-' + Date.now().toString(36) + '-' + n, at: at || new Date().toISOString(), where: Focus.where, n, img });
   await S.store.saveCaptures(S.session, pruneCaptures(list));
 }
 async function onLeave() {
   if (!Focus.where || S.session?.role !== 'student' || Focus.leftAt) return;
   Focus.leftAt = Date.now(); Focus.shots = 0;
-  if (SW.active) SW.startAway(async (img, n) => { Focus.shots++; await addCapture(img, n); });
+  if (SW.active) SW.startAway(async (img, n, at) => { Focus.shots++; await addCapture(img, n, at); });
 }
 async function onReturn() {
   if (!Focus.where || !Focus.leftAt || !S.rec) return;
   SW.stopAway();
   const seconds = Math.round((Date.now() - Focus.leftAt) / 1000); Focus.leftAt = null;
   if (seconds < 2) return;
-  (S.rec.focusLog ||= []).push({ date: today(), at: new Date().toISOString(), seconds, where: Focus.where, captures: Focus.shots || 0 });
+  (S.rec.focusLog ||= []).push({ date: today(), at: new Date().toISOString(), seconds, where: Focus.where, captures: Math.max(Focus.shots || 0, SW.collected || 0) }); SW.collected = 0;
   await save();
   const box = document.createElement('div'); box.className = 'err'; box.setAttribute('role', 'alert');
   box.innerHTML = `⚠️ ${L(['You left the learning page for', 'Tu as quitté la page pendant'])} ${seconds} s. ${L(['This is recorded and your parent can see it. Stay on this page until you finish.', 'C\'est enregistré et ton parent peut le voir. Reste sur cette page jusqu\'à la fin.'])}`;
@@ -451,7 +451,7 @@ async function test(id) {
     return;
   }
   const form = B.form?.[id] || 'A';
-  const meta = (B.sections[id] ||= { startedAt: new Date().toISOString(), form, order: shuffledOrder(sec.items), device: captureSupported() ? 'computer' : 'phone/tablet' }); if (meta.form && meta.form !== form) { meta.pos = 0; meta.form = form; meta.order = shuffledOrder(sec.items); } await save();
+  const meta = (B.sections[id] ||= { startedAt: new Date().toISOString(), form, order: shuffledOrder(sec.items), device: isAndroidApp() ? 'android app' : captureSupported() ? 'computer' : 'phone/tablet' }); if (meta.form && meta.form !== form) { meta.pos = 0; meta.form = form; meta.order = shuffledOrder(sec.items); } await save();
   if (meta.order) { const pos = new Map(meta.order.map((x, k) => [x, k])); sec = { ...sec, items: sec.items.map((it, k) => [it, pos.has(it.id) ? pos.get(it.id) : 1e6 + k]).sort((a, b) => a[1] - b[1]).map((x) => x[0]) }; }
   if (meta.submittedAt) { app.innerHTML = `<div class="card">${tag('ok', '✓')} ${t('testDone')}</div><a class="btn" href="#/student">${t('back')}</a>`; return; }
   const P = S.C.tests.passages, BUD = budgets(sec); meta.spent ||= {}; meta.expired ||= {};
@@ -724,7 +724,7 @@ async function captureGate() {
     const draw = (msg) => {
       app.innerHTML = `<div class="card"><h2>🖥 ${L(['Before you start: share your screen', 'Avant de commencer : partage ton écran', 'Anvan ou kòmanse : pataje ekran ou'])}</h2>
         <p>${L(['While you learn here, this page can see your whole screen. If you leave your learning (another tab or app), pictures of your screen are taken every few seconds until you come back. Only your parent can see them, and they are deleted after 30 days.', 'Pendant que tu apprends ici, cette page voit tout ton écran. Si tu quittes ton travail (autre onglet ou appli), des photos de ton écran sont prises toutes les quelques secondes jusqu\'à ton retour. Seul ton parent peut les voir ; elles sont effacées après 30 jours.', 'Pandan w ap aprann isit la, paj sa a ka wè tout ekran ou. Si ou kite travay ou (yon lòt onglè oswa yon lòt aplikasyon), y ap pran foto ekran ou chak kèk segonn jiskaske ou tounen. Se paran ou sèlman ki ka wè yo, epi y ap efase apre 30 jou.'])}</p>
-        <p class="notice">${L(['Close private messages and anything you don\'t want seen first. In the browser window, choose "Entire screen". Sharing stays on until you log out.', 'Ferme d\'abord tes messages privés. Dans la fenêtre du navigateur, choisis « Écran entier ». Le partage reste actif jusqu\'à la déconnexion.', 'Fèmen mesaj prive ou yo anvan. Nan fenèt navigatè a, chwazi « Tout ekran an ». Pataj la rete aktif jiskaske ou dekonekte.'])}</p>
+        <p class="notice">${isAndroidApp() ? L(['Close private messages and anything you don\'t want seen first. Android will ask to start recording or casting: tap "Start now" (choose "Entire screen" if it asks). While sharing is on you see Android\'s recording icon and a Desalin notification. Sharing stops when you log out or close the app.', 'Ferme d\'abord tes messages privés. Android va demander de commencer l\'enregistrement ou la diffusion : touche « Commencer » (choisis « Écran entier » s\'il le demande). Pendant le partage, tu vois l\'icône d\'enregistrement d\'Android et une notification Desalin. Le partage s\'arrête à la déconnexion ou à la fermeture de l\'appli.', 'Fèmen mesaj prive ou yo anvan. Android ap mande pou kòmanse anrejistreman an: tape « Start now » (chwazi « Tout ekran an » si li mande). Pandan pataj la aktif, w ap wè ikòn anrejistreman Android ak yon notifikasyon Desalin. Pataj la kanpe lè ou dekonekte oswa fèmen aplikasyon an.', 'Cierra primero tus mensajes privados. Android pedirá empezar a grabar o transmitir: toca «Empezar ahora» (elige «Pantalla completa» si lo pide). Mientras se comparte, verás el icono de grabación de Android y una notificación de Desalin. Se detiene al cerrar sesión o cerrar la app.']) : L(['Close private messages and anything you don\'t want seen first. In the browser window, choose "Entire screen". Sharing stays on until you log out.', 'Ferme d\'abord tes messages privés. Dans la fenêtre du navigateur, choisis « Écran entier ». Le partage reste actif jusqu\'à la déconnexion.', 'Fèmen mesaj prive ou yo anvan. Nan fenèt navigatè a, chwazi « Tout ekran an ». Pataj la rete aktif jiskaske ou dekonekte.'])}</p>
         ${msg ? err(msg) : ''}<button class="btn red" id="share">${L(['Share my screen and start', 'Partager mon écran et commencer', 'Pataje ekran mwen epi kòmanse'])}</button> <a class="btn ghost" href="#/student">${t('back')}</a></div>`;
       $('#share').onclick = async () => {
         const r = await SW.start();
@@ -1650,7 +1650,7 @@ async function parent(tab = 'overview') {
     const cfg = aiCfg() || { provider: 'curated' };
     h += levelsCard(R);
     h += `<div class="card"><h2>${L(['New PIN for your child', 'Nouveau PIN'])}</h2><input type="password" id="np" inputmode="numeric" placeholder="6+ digits" style="max-width:200px"> <button class="btn sm" id="nps">${t('save')}</button><div id="msg"></div></div>
-     <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers (phones and tablets cannot share their screen)', 'Obligatoire sur ordinateur (téléphones et tablettes ne peuvent pas partager l\'écran)', 'Obligatwa sou òdinatè (telefòn ak tablèt pa ka pataje ekran)'])}</label></div>
+     <div class="card"><h2>🖥 ${L(['Screen sharing while learning', 'Partage d\'écran pendant l\'apprentissage', 'Pataj ekran pandan aprantisaj'])}</h2><label class="opt" style="max-width:520px"><input type="checkbox" id="capreq" ${R.parent.captureRequired === false ? '' : 'checked'}> ${L(['Required on computers and in the Desalin Academy Android app (a phone or tablet browser cannot share its screen)', 'Obligatoire sur ordinateur et dans l\'appli Android Desalin Academy (le navigateur d\'un téléphone ou d\'une tablette ne peut pas partager l\'écran)', 'Obligatwa sou òdinatè ak nan aplikasyon Android Desalin Academy (navigatè yon telefòn oswa tablèt pa ka pataje ekran)', 'Obligatorio en computadoras y en la app Android Desalin Academy (el navegador de un teléfono o tableta no puede compartir la pantalla)'])}</label><p class="small mut">${L(['In the Android app, Android asks your child to allow screen recording each time sharing starts and shows its recording icon; pictures are taken only while your child is away from the Academy during a lesson or test.', 'Dans l\'appli Android, Android demande à votre enfant d\'autoriser l\'enregistrement de l\'écran à chaque début de partage et affiche son icône ; les photos ne sont prises que si votre enfant quitte l\'Académie pendant une leçon ou un test.', 'Nan aplikasyon Android lan, Android mande pitit ou pou l pèmèt anrejistreman ekran chak fwa pataj la kòmanse epi li montre ikòn anrejistreman an; foto yo pran sèlman lè pitit ou kite Akademi an pandan yon leson oswa yon tès.', 'En la app Android, Android pide a su hijo permitir la grabación de pantalla cada vez que empieza y muestra su icono; las fotos solo se toman si su hijo sale de la Academia durante una lección o prueba.'])}</p></div>
      <div class="card"><h2>${L(['AI lesson provider', 'Fournisseur IA'])}</h2><p class="small mut">${L(['Default: curated lessons only. For lessons, only the skill and interest hook are sent, never names or answers; generated lessons are shown only after they pass the skill-map check. Written-work scoring sends the questions and his written answers (no name) only when you click "Score the new work with Claude".', 'Par défaut : leçons vérifiées seulement. Pour les leçons, seuls la compétence et le centre d\'intérêt sont envoyés. La notation envoie les questions et ses réponses écrites (sans nom) seulement quand vous cliquez « Noter avec Claude ».', 'Pa defo: sèlman leson ki verifye. Pou leson yo, se sèlman konpetans lan ak enterè a ki voye. Pou nòt, kesyon yo ak repons ekri l yo (san non) voye sèlman lè ou klike « Fè Claude bay nòt ».'])}</p>
      <details class="small" ${cfg.provider === 'claude' ? 'open' : ''}><summary>${L(['Connecting Claude', 'Connecter Claude', 'Konekte Claude'])}</summary><ol>
        <li>${L(['Sign in at console.anthropic.com (separate from a Claude chat subscription; billed per use).', 'Connectez-vous sur console.anthropic.com (séparé d\'un abonnement Claude ; facturé à l\'usage).', 'Konekte sou console.anthropic.com (separe ak abònman Claude; ou peye pou sa ou itilize).'])}</li>

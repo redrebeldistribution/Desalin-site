@@ -5,7 +5,16 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
-export function download(name, text, type = 'text/plain') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+// In the Android app a page cannot download a file itself: the app saves it in Downloads/Desalin Academy.
+const app = () => { try { return globalThis.DesalinNative?.isApp?.() ? globalThis.DesalinNative : null; } catch { return null; } };
+export function download(name, text, type = 'text/plain') {
+  if (app()) return app().saveFile(name, type, String(text));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+if (app()) {   // printing and "open voice settings" go through the app
+  globalThis.print = () => app().print();
+  document.addEventListener('click', (e) => { if (e.target.closest?.('[data-voiceset]')) app().openVoiceSettings(); });
+}
 const STATUS = { mastered: ['mastered', 'maîtrisé', 'metrize'], shaky: ['shaky', 'fragile', 'fragil'], gap: ['gap', 'lacune', 'twou'], check: ['needs a check', 'à vérifier', 'pou verifye'], likely: ['looks solid — confirming', 'semble acquis — à confirmer', 'sanble solid — n ap konfime'], incomplete: ['incomplete', 'incomplet', 'pa fini'], pending: ['pending', 'en attente', 'an atant'], proficient: ['proficient', 'compétent', 'konpetan'], learning: ['learning', 'en cours', 'ap aprann'], 'not started': ['not started', 'pas commencé', 'poko kòmanse'], ahead: ['ahead', 'en avance', 'an avans'], behind: ['behind', 'en retard', 'an reta'], 'at level': ['at level', 'au niveau', 'nan nivo a'], active: ['active', 'actif', 'aktif'], new: ['new', 'nouveau', 'nouvo'] };
 export const tag = (status, label) => status ? `<span class="tag ${esc(String(status).split(' ')[0])}">${esc(label || (STATUS[status] ? L(STATUS[status]) : status))}</span>` : '<span class="tag blank">—</span>';
 export const bar = (pct) => `<div class="pb" role="progressbar" aria-valuenow="${pct ?? 0}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0, Math.min(100, pct ?? 0))}%"></i></div>`;
@@ -27,7 +36,13 @@ const voicesReady = () => new Promise((res) => {
   const t = setTimeout(() => res(speechSynthesis.getVoices()), 1500);
   speechSynthesis.addEventListener('voiceschanged', () => { clearTimeout(t); res(speechSynthesis.getVoices()); }, { once: true });
 });
+const ttsWait = {};
+(globalThis.__desalinNative ||= {}).tts = (id, r) => { const f = ttsWait[id]; delete ttsWait[id]; if (f) f(r); };
 export async function speak(lang, text, rate = 0.9) {
+  if (app()) {   // the Android app reads aloud with the phone's own voices (a WebView has no speechSynthesis)
+    const id = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    return new Promise((res) => { ttsWait[id] = res; setTimeout(() => { if (ttsWait[id]) { delete ttsWait[id]; res('fail'); } }, 6000); app().speak(id, lang, text, rate); });
+  }
   if (!('speechSynthesis' in window)) return 'fail';
   const voices = await voicesReady(), want = String(lang).toLowerCase().replace('_', '-'), base = want.split('-')[0];
   const norm = (v) => v.lang.toLowerCase().replace('_', '-');
@@ -46,8 +61,9 @@ export function speakHelp(r, lang) {
   const name = { es: ['Spanish', 'espagnol', 'panyòl', 'español'], fr: ['French', 'français', 'franse', 'francés'], en: ['English', 'anglais', 'angle', 'inglés'], ht: ['Haitian Creole', 'créole haïtien', 'kreyòl', 'criollo haitiano'] }[String(lang).slice(0, 2)] || [lang, lang, lang, lang];
   const vol = L(['🔊 Turn up the MEDIA volume: press the volume-up button while this screen is open (silent mode does not matter, the media volume does).', "🔊 Monte le volume MULTIMÉDIA : appuie sur la touche volume + pendant que cet écran est ouvert (le mode silencieux ne compte pas, c'est le volume multimédia).", '🔊 Monte volim MEDYA a: peze bouton volim + pandan ekran sa a ouvè (mòd silans lan pa konte, se volim medya a ki konte).', '🔊 Sube el volumen MULTIMEDIA: pulsa el botón de subir volumen con esta pantalla abierta (el modo silencio no importa, importa el volumen multimedia).']);
   const install = L([`📥 Your phone needs a ${name[0]} voice: phone Settings → search "Text-to-speech" → Preferred engine: Speech Services by Google → ⚙ → Install voice data → ${name[0]}. Then tap Listen again.`, `📥 Ton téléphone a besoin d'une voix ${name[1]} : Paramètres → cherche « Synthèse vocale » → Moteur préféré : Services de reconnaissance vocale de Google → ⚙ → Installer les données vocales → ${name[1]}. Puis touche Écouter à nouveau.`, `📥 Telefòn ou bezwen yon vwa ${name[2]}: Paramèt telefòn → chèche "Text-to-speech" (Synthèse vocale) → motè: Speech Services by Google → ⚙ → Install voice data → ${name[2]}. Apre sa tape Koute ankò.`, `📥 Tu teléfono necesita una voz en ${name[3]}: Ajustes → busca «Texto a voz» → Motor preferido: Servicios de voz de Google → ⚙ → Instalar datos de voz → ${name[3]}. Luego vuelve a tocar Escuchar.`]);
-  return r === 'novoice' ? `<p class="notice small">${L(['No sound: this phone has no voice for this language yet.', "Pas de son : ce téléphone n'a pas encore de voix pour cette langue.", 'Pa gen son: telefòn sa a poko gen vwa pou lang sa a.', 'Sin sonido: este teléfono aún no tiene voz para este idioma.'])}<br>${install}</p>`
-    : `<p class="notice small">${L(['No sound came out.', "Aucun son n'est sorti.", 'Pa gen son ki soti.', 'No salió ningún sonido.'])}<br>${vol}<br>${install}</p>`;
+  const btn = app() ? `<br><button class="btn ghost sm" data-voiceset>⚙ ${L(['Open voice settings', 'Ouvrir les réglages de voix', 'Louvri paramèt vwa', 'Abrir ajustes de voz'])}</button>` : '';
+  return r === 'novoice' ? `<p class="notice small">${L(['No sound: this phone has no voice for this language yet.', "Pas de son : ce téléphone n'a pas encore de voix pour cette langue.", 'Pa gen son: telefòn sa a poko gen vwa pou lang sa a.', 'Sin sonido: este teléfono aún no tiene voz para este idioma.'])}<br>${install}${btn}</p>`
+    : `<p class="notice small">${L(['No sound came out.', "Aucun son n'est sorti.", 'Pa gen son ki soti.', 'No salió ningún sonido.'])}<br>${vol}<br>${install}${btn}</p>`;
 }
 
 const T = {

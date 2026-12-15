@@ -1,15 +1,29 @@
 # Desalin Academy — Android app
 
-A Trusted Web Activity: the app opens https://desalin.org/academy/ full screen in Chrome (no address bar), so
-everything in the Academy (sync, tests, read-aloud, Claude scoring) works exactly as on the website, and website
-updates reach the app at once. The APK only needs rebuilding when this folder changes (icon, name, colors).
+A native Android app (since build 2, Dec 2026; before that a Trusted Web Activity). It shows
+https://desalin.org/academy/ in Android's WebView, so every website update reaches the app at once, and adds what a
+phone browser cannot do (app/src/main/java/org/desalin/academy/):
+
+- **Screen capture while learning** (`CaptureService`): when a lesson or test needs screen sharing (parent setting
+  "Screen sharing while learning"), Android asks the student to allow recording (whole screen only on Android 14+),
+  shows its recording icon, and the app shows a notification. Pictures are taken only while the student is away from
+  the Academy during a learning page — after 1 s, then every 10 s, at most 6 — kept in memory only, and handed to the
+  page (`takeShots`), which encrypts them with the student's key for the parent (deleted after 30 days). Same rules as
+  on a computer (`academy/js/capture.js`).
+- **Read-aloud** with the phone's TextToSpeech (a WebView has no speechSynthesis); "Open voice settings" button.
+- **Downloads** (exports go to Downloads/Desalin Academy), **printing**, **file chooser**, **microphone** for spoken
+  answers (asked only when needed).
+- Links to other sites open in the phone's browser.
+
+The page talks to the app through `window.DesalinNative` (academy/js/capture.js, academy/js/ui.js); the app answers
+through `window.__desalinNative`.
 
 - Package: `org.desalin.academy`; signing key `keystore/academy-release.jks` (alias `academy`). The password is the
   GitHub secret `ACADEMY_KEYSTORE_PASSWORD` and is kept in the owner's private project notes. Never change the key:
-  installed apps only accept updates signed with the same key.
-- Domain proof: `/.well-known/assetlinks.json` on desalin.org holds the key's SHA-256 fingerprint
-  `30:93:72:C2:AE:75:25:1F:09:0C:63:0A:4F:01:10:F3:7E:8E:81:C3:97:9D:CF:5A:7A:B5:7C:FB:37:3B:5D:EF`. If it is wrong
-  or missing, the app still works but shows a small address bar.
+  installed apps only accept updates signed with the same key (this is what lets the native app install over the
+  old one).
+- The app keeps its own storage (not Chrome's): after updating, sign in again; records come back from the sync.
 - Build: GitHub Actions workflow `.github/workflows/academy-android.yml` (on changes here, or "Run workflow").
+  A run on a branch is a test build (workflow artifact); only main publishes a release.
 - Download: https://github.com/redrebeldistribution/Desalin-site/releases/latest/download/Desalin-Academy.apk
-- Needs Chrome on the device (Android phones and Chromebooks have it).
+- Android 7 or newer; no Chrome needed.
