@@ -37,7 +37,16 @@ const FORMATS = ['worked examples', 'video', 'project', 'game', 'debate', 'build
 // rounds each); science and world studies about 1½–2 rounds; each language a short daily round (frequent short
 // practice suits vocabulary — the spacing effect); AI Studio, money and movement one short round. The length of the day is
 // the international (OECD) average school day for the level — see FLOORS above — not a learning-science figure.
-const SHARE = { math: 0.2, english: 0.2, lengua: 0.2, french: 0.09, science: 0.17, world: 0.17, spanish: 0.07, studio: 0.07, finance: 0.05, movement: 0.07 };
+// Bible, Art, Music, Health and Computers (owner, Dec 15 2026, same day length): Bible every day and short; Art, Music
+// and Health take turns in one daily slot (about one focus round); Computers a short round three days a week
+// (content/curriculum/specials.json names the days and each week's lesson).
+const SHARE = { math: 0.2, english: 0.2, lengua: 0.2, french: 0.09, science: 0.17, world: 0.17, spanish: 0.07, studio: 0.07, finance: 0.05, movement: 0.07, bible: 0.05, art: 0.09, music: 0.09, health: 0.09, computers: 0.05 };
+export const SPECIALS = ['bible', 'art', 'music', 'health', 'computers'];
+// a new subject appears in the day only when this week's lesson is written (never an empty "being written" card)
+function specialReady(cur, ctx, k, week) {
+  const ids = cur.specials?.weeks?.find((w) => w.week === week)?.[k];
+  return !!ids?.length && ids.every((id) => !ctx.lessons || ctx.lessons.skills?.[id]);
+}
 const BLOCK_PARTS = [['warmup', 0.12], ['core', 0.38], ['practice', 0.25], ['stretch', 0.13], ['check', 0.12]];
 
 export function newAdaptState() {
@@ -91,7 +100,8 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
   const W = cur.weeks.find((w) => w.week === week);
   const spanishDay = [1, 3, 5].includes(day) && s.languages.spanish?.track;
   const subjects = Object.keys(SHARE).filter((k) => (k !== 'spanish' || spanishDay) && (k !== 'french' || s.languages.french?.track) && (k !== 'finance' || [2, 4].includes(day))
-    && (k !== 'lengua' || hasLengua(s)) && (!young || (k !== 'studio' && k !== 'finance')));
+    && (k !== 'lengua' || hasLengua(s)) && (!young || (k !== 'studio' && k !== 'finance'))
+    && (!SPECIALS.includes(k) || (!young && (cur.specials?.days?.[k] || []).includes(day) && specialReady(cur, ctx, k, week))));
   const frF0 = s.languages.french?.track && frenchTrack(rec) === 'F0';
   const share = (k) => (k === 'french' && frF0 ? 0.14 : SHARE[k]);   // foundations: about 40 min of French a day instead of 25
   const shareSum = subjects.reduce((a, k) => a + share(k), 0);
@@ -102,8 +112,10 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
     const a = (st[subj] ||= { level: 'core', format: 'worked examples', reteach: null, streak90: 0, hookIdx: 0 });
     const block = { subject: subj, minutes: mins, level: a.level, format: a.format, parts: [] };
     const src = W && (W[subj === 'studio' ? 'ai' : subj] || null);
-    if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || OL?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
-    if (subj === 'french' || subj === 'spanish') {
+    if (SPECIALS.includes(subj)) {   // its curated lesson for this week (content/lessons/<skill>.json); never invented
+      block.skills8 = cur.specials.weeks.find((w) => w.week === week)[subj]; block.curated = true;
+    } else if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || OL?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
+    if (SPECIALS.includes(subj)) { /* lesson set above */ } else if (subj === 'french' || subj === 'spanish') {
       let lvl = subj === 'french' ? frenchTrack(rec) : spanishTrack(rec), unitWeek = week;
       if (subj === 'french' && lvl === 'F0') {
         const f = f0Unit(rec, cur.languages.french?.F0);
@@ -163,7 +175,7 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
 
 export function subjOf(skill) {
   const p = skill.split('.')[0];
-  return { M7: 'math', M8: 'math', E7: 'english', E8: 'english', S7: 'science', S8: 'science', W7: 'world', W8: 'world', FR: 'french', ES: 'spanish', D7: 'studio', F8: 'finance', AI8: 'studio', H8: 'movement' }[p] || 'math';
+  return { M7: 'math', M8: 'math', E7: 'english', E8: 'english', S7: 'science', S8: 'science', W7: 'world', W8: 'world', FR: 'french', ES: 'spanish', D7: 'studio', F8: 'finance', AI8: 'studio', H8: 'movement', BI8: 'bible', AR8: 'art', MU8: 'music', HL8: 'health', CS8: 'computers' }[p] || 'math';
 }
 
 // Spanish: A1 track until the baseline shows A1 or better, then A2 (Spanish A2 units written Dec 8, 2026).

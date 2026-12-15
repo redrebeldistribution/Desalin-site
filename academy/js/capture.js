@@ -67,7 +67,22 @@ export class ScreenWatch {
   }
 }
 
+// The same encrypted list also holds the student's artwork photos (kind 'art', owner Dec 15 2026): those are kept
+// (the last MAX_ART), not deleted after 30 days like screen captures.
+export const MAX_ART = 40;
 export function pruneCaptures(caps, now = Date.now()) {
   const cutoff = now - CAPTURE_DAYS * 86400000;
-  return caps.filter((c) => new Date(c.at).getTime() >= cutoff).slice(-MAX_CAPTURES);
+  const art = caps.filter((c) => c.kind === 'art').slice(-MAX_ART);
+  return art.concat(caps.filter((c) => c.kind !== 'art' && new Date(c.at).getTime() >= cutoff).slice(-MAX_CAPTURES)).sort((a, b) => (a.at < b.at ? -1 : 1));
+}
+/** A photo shrunk for storage: longest side 1000 px, JPEG (about 60–150 KB). */
+export function shrinkPhoto(file, max = 1000) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.72)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('not an image')); };
+    img.src = url;
+  });
 }

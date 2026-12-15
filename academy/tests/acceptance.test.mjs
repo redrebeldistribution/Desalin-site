@@ -2689,3 +2689,28 @@ test('41. effort before the check, no waiting (owner, Dec 15 2026: "Jake is stil
   assert.match(app, /<div id="ckbody" hidden>/); assert.match(app, /todayTimeCard\(R\)/); assert.match(app, /res\.rotation \|\| 0\) \* 5/);
   assert.ok(!/retakeAt|gateTimer/.test(app));
 });
+
+test('42. Bible, Art, Music, Health, Computers (owner, Dec 15 2026: "Add all that we are missing so student can be at highest level possible")', async () => {
+  const { buildPlan, subjOf } = await import('../js/engine/adapt.js');
+  const { parsePlay, freq } = await import('../js/music.js');
+  const { pruneCaptures } = await import('../js/capture.js');
+  const sp = J('../content/curriculum/specials.json'), sm = J('../content/skillmap.json');
+  for (const k of ['bible', 'art', 'music', 'health', 'computers']) for (const w of sp.weeks) for (const id of w[k]) {
+    assert.equal(subjOf(id), k, id); assert.ok(Object.values(sm.grade8).flat().some((x) => x.id === id), `${id} in the skill map`);
+  }
+  assert.deepEqual(sp.days, { bible: [1, 2, 3, 4, 5], art: [1, 4], music: [2, 5], health: [3], computers: [1, 3, 5] });
+  const rec = { settings: settingsFromAnswers({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en', days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: [] }), startDate: '2026-11-30', days: [], baseline: {}, grades: [], flags: [] };
+  const c2 = { ...cur, specials: sp }, idx = J('../content/lessons/index.json');
+  const ready = { skills: { ...idx.skills, 'BI8.1': {}, 'AR8.1': {}, 'MU8.1': {}, 'HL8.1': {}, 'CS8.1': {} } };
+  const mon = buildPlan(rec, c2, '2026-12-14', { lessons: ready }), tue = buildPlan(rec, c2, '2026-12-15', { lessons: ready });
+  const subs = (p) => p.blocks.map((b) => b.subject);
+  assert.ok(subs(mon).includes('bible') && subs(mon).includes('art') && subs(mon).includes('computers') && !subs(mon).includes('music'));
+  assert.ok(subs(tue).includes('music') && !subs(tue).includes('art'));
+  assert.deepEqual(mon.blocks.find((b) => b.subject === 'art').skills8, ['AR8.1']);
+  assert.ok(Math.abs(mon.blocks.reduce((a, b) => a + b.minutes, 0) - mon.minutes) <= 20, 'same day length');
+  const none = buildPlan(rec, c2, '2026-12-14', { lessons: idx });
+  for (const k of ['bible', 'art', 'music', 'health', 'computers']) assert.ok(!subs(none).includes(k) || idx.skills[none.blocks.find((b) => b.subject === k).skills8[0]], `${k} only when its lesson is written`);
+  assert.ok(parsePlay('bpm=80 C4 E4 G4/2 R/1 C4+E4+G4/2')); assert.equal(parsePlay('H4'), null); assert.equal(Math.round(freq('A4')), 440);
+  const old = { id: 'a', kind: 'art', at: '2025-01-01T00:00:00Z' }, cap = { id: 'c', at: '2025-01-01T00:00:00Z' };
+  assert.deepEqual(pruneCaptures([old, cap], Date.parse('2026-12-15')).map((x) => x.id), ['a'], 'artwork is kept; old screen captures are not');
+});
