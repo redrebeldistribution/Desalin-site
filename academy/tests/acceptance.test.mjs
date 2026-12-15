@@ -2675,3 +2675,18 @@ test('44. grade-6 English language arts (build plan item 12): lessons on English
     }
   }
 });
+
+test('41. effort before the check (owner, Dec 15 2026: "Jake is still going through lessons really fast")', async () => {
+  const E = await import('../js/engine/effort.js');
+  const t0 = Date.parse('2026-12-15T15:00:00Z'), res = { startedAt: '2026-12-15T15:00:00Z' };
+  let g = E.gate(res, ['a', 'b'], 65, t0 + 5 * 60000);
+  assert.equal(g.open, false); assert.equal(g.practiceLeft, 2); assert.equal(g.minutesLeft, 10, '15 min minimum for a 65-min subject');
+  res.tried = ['a', 'b']; assert.equal(E.gate(res, ['a', 'b'], 65, t0 + 15 * 60000).open, true);
+  assert.equal(E.minLessonMin(20), 5, 'a short subject needs a quarter of its time');
+  assert.equal(E.rushed(t0, [t0 + 1000, t0 + 2500, t0 + 3500, t0 + 4000, t0 + 5000]), true, '5 answers in 5 seconds');
+  assert.equal(E.rushed(t0, [t0 + 20000, t0 + 45000, t0 + 70000, t0 + 90000, t0 + 120000]), false, 'about 20 s per question');
+  res.retakeAt = new Date(t0 + 18 * 60000).toISOString(); res.practiceOk = true; res.tried = [];
+  g = E.gate(res, ['x', 'y'], 65, t0 + 16 * 60000); assert.equal(g.practiceLeft, 0); assert.equal(g.minutesLeft, 2, 'wait before the retake');
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /<div id="ckbody" hidden>/); assert.match(app, /todayTimeCard\(R\)/); assert.match(app, /res\.rotation \|\| 0\) \* 5/);
+});
