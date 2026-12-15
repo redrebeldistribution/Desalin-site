@@ -4,12 +4,23 @@
 // Phones and most tablets cannot share their screen from a web page; there the test runs without capture.
 export const CAPTURE_DAYS = 30, MAX_CAPTURES = 60, AWAY_EVERY_MS = 10000, AWAY_MAX = 6;
 
-export const captureSupported = () => !!(globalThis.navigator?.mediaDevices?.getDisplayMedia);
+// In the Desalin Academy Android app (academy-android/), the app itself captures the screen (Android asks the student
+// each time and shows its own recording icon); window.DesalinNative is the app's bridge.
+const N = () => globalThis.DesalinNative;
+export const isAndroidApp = () => { try { return !!N()?.isApp?.(); } catch { return false; } };
+const hooks = (globalThis.__desalinNative ||= {});
+export const captureSupported = () => (isAndroidApp() ? !!N().captureAvailable() : !!(globalThis.navigator?.mediaDevices?.getDisplayMedia));
 
 export class ScreenWatch {
   constructor() { this.stream = null; this.track = null; this.video = null; this.timer = null; this.onEnded = null; }
-  get active() { return !!(this.track && this.track.readyState === 'live'); }
+  get active() { return isAndroidApp() ? !!N().captureActive() : !!(this.track && this.track.readyState === 'live'); }
+  // Android app: pictures are taken by the app while the student is away; the page collects them on return.
+  setLearning(on) { if (isAndroidApp()) N().setLearning(!!on); }
   async start() {
+    if (isAndroidApp()) {
+      hooks.ended = () => this.onEnded && this.onEnded();
+      return new Promise((res) => { hooks.capture = (ok, reason) => { hooks.capture = null; res(ok ? { ok: true, surface: 'monitor' } : { ok: false, reason: reason || 'error' }); }; N().startCapture(); });
+    }
     if (!captureSupported()) return { ok: false, reason: 'unsupported' };
     try {
       this.stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'monitor', frameRate: 1 }, audio: false, selfBrowserSurface: 'include', surfaceSwitching: 'exclude', monitorTypeSurfaces: 'include' });
@@ -35,12 +46,25 @@ export class ScreenWatch {
   }
   // while away: one picture after ~1 s, then every 10 s, at most 6
   startAway(onShot) {
+    if (isAndroidApp()) { this.onShot = onShot; return; }
     this.stopAway(); let n = 0;
     const shot = async () => { const img = await this.grab(); if (img) await onShot(img, n); n++; if (n < AWAY_MAX) this.timer = setTimeout(shot, AWAY_EVERY_MS); };
     this.timer = setTimeout(shot, 1000);
   }
-  stopAway() { clearTimeout(this.timer); this.timer = null; }
-  stop() { this.stopAway(); this.stream?.getTracks().forEach((t) => t.stop()); this.stream = this.track = this.video = null; }
+  stopAway() {
+    clearTimeout(this.timer); this.timer = null;
+    if (isAndroidApp()) {   // collect what the app took while the student was away
+      let shots = []; try { shots = JSON.parse(N().takeShots() || '[]'); } catch { shots = []; }
+      const cb = this.onShot; this.onShot = null; this.collected = cb ? shots.length : 0;
+      // one after another: each save reads and rewrites the stored list
+      if (cb) shots.reduce((p, x, k) => p.then(() => cb(x.img, k, x.at)), Promise.resolve()).catch(() => {});
+    }
+  }
+  stop() {
+    this.stopAway();
+    if (isAndroidApp()) { try { N().setLearning(false); if (N().captureActive()) N().stopCapture(); } catch { /* app closing */ } return; }
+    this.stream?.getTracks().forEach((t) => t.stop()); this.stream = this.track = this.video = null;
+  }
 }
 
 export function pruneCaptures(caps, now = Date.now()) {

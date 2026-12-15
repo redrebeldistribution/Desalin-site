@@ -2381,3 +2381,19 @@ test('37. void a question (owner, Dec 14 2026: "Void that question if possible I
   assert.equal((app.match(/voided: B\.voided \}\)/g) || []).length, 3, 'every report computation honours voided questions');
   assert.match(app, /voidCard\(R\)/); assert.match(app, /voidBind\(R\)/);
 });
+
+test('38. native Android app (owner, Dec 14 2026: "Make app native" — screen capture when the student leaves the app)', () => {
+  const R = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const man = R('../../academy-android/app/src/main/AndroidManifest.xml'), gradle = R('../../academy-android/app/build.gradle');
+  const main = R('../../academy-android/app/src/main/java/org/desalin/academy/MainActivity.java'), svc = R('../../academy-android/app/src/main/java/org/desalin/academy/CaptureService.java');
+  assert.match(gradle, /applicationId 'org\.desalin\.academy'/, 'same package, so it installs as an update');
+  assert.match(gradle, /academy-release\.jks/, 'same signing key');
+  assert.match(man, /foregroundServiceType="mediaProjection"/); assert.match(man, /FOREGROUND_SERVICE_MEDIA_PROJECTION/); assert.match(man, /TTS_SERVICE/);
+  assert.match(main, /createConfigForDefaultDisplay/, 'whole screen only on Android 14+');
+  assert.match(main, /isAcademy\(u\)\) return false/, 'other sites open in the browser');
+  assert.match(svc, /AWAY_MAX = 6/); assert.match(svc, /AWAY_EVERY_MS = 10000/); assert.ok(!/FileOutputStream|getFilesDir|getCacheDir/.test(svc), 'pictures never written to the phone');
+  const cap = R('../js/capture.js'), ui = R('../js/ui.js'), wf = R('../../.github/workflows/academy-android.yml');
+  assert.match(cap, /isAndroidApp\(\) \? !!N\(\)\.captureAvailable\(\)/); assert.match(cap, /takeShots/);
+  assert.match(ui, /app\(\)\.speak\(id, lang, text, rate\)/); assert.match(ui, /app\(\)\.saveFile/);
+  assert.match(wf, /if: github\.ref == 'refs\/heads\/main'/, 'only main publishes a release');
+});
