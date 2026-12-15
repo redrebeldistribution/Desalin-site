@@ -1,0 +1,1150 @@
+{
+ "skill": "M6.SP2",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Statistical questions, dot plots, histograms and box plots",
+  "fr": "Questions statistiques, diagrammes en points, histogrammes et boîtes à moustaches",
+  "ht": "Kesyon estatistik, grafik pwen, istogram ak bwat a moustach",
+  "es": "Preguntas estadísticas, diagramas de puntos, histogramas y diagramas de caja"
+ },
+ "goals": {
+  "en": [
+   "Tell a statistical question (one that expects answers that vary) from a question with a single answer",
+   "Read dot plots and histograms: count values, find the mode, the median, the range and the interval that holds the median, and describe the shape (clusters, gaps, outliers, skew)",
+   "Find the five-number summary (minimum, lower quartile Q1, median, upper quartile Q3, maximum) and the interquartile range, read box plots, and compare two groups by their medians and spreads"
+  ],
+  "fr": [
+   "Distinguer une question statistique (qui attend des réponses variées) d’une question à réponse unique",
+   "Lire des diagrammes en points et des histogrammes : compter les valeurs, trouver le mode, la médiane, l’étendue et la classe qui contient la médiane, et décrire la forme (groupes, trous, valeurs aberrantes, asymétrie)",
+   "Trouver le résumé à cinq nombres (minimum, premier quartile Q1, médiane, troisième quartile Q3, maximum) et l’écart interquartile, lire des boîtes à moustaches, et comparer deux groupes par leurs médianes et leurs dispersions"
+  ],
+  "ht": [
+   "Fè diferans ant yon kesyon estatistik (ki atann repons ki varye) ak yon kesyon ki gen yon sèl repons",
+   "Li grafik pwen ak istogram: konte valè yo, jwenn mòd la, medyàn nan, etandi a ak entèval ki gen medyàn nan, epi dekri fòm lan (gwoup, twou, valè ekstrèm, panchman)",
+   "Jwenn rezime senk nonm lan (minimòm, premye kwatil Q1, medyàn, twazyèm kwatil Q3, maksimòm) ak etandi entèkwatil la, li bwat a moustach, epi konpare de gwoup ak medyàn yo ak jan yo gaye"
+  ],
+  "es": [
+   "Distinguir una pregunta estadística (que espera respuestas que varían) de una pregunta con una sola respuesta",
+   "Leer diagramas de puntos e histogramas: contar valores, hallar la moda, la mediana, el rango y el intervalo que contiene la mediana, y describir la forma (grupos, huecos, valores atípicos, sesgo)",
+   "Hallar el resumen de cinco números (mínimo, primer cuartil Q1, mediana, tercer cuartil Q3, máximo) y el rango intercuartílico, leer diagramas de caja y comparar dos grupos por sus medianas y su dispersión"
+  ]
+ },
+ "explain": {
+  "en": [
+   "STATISTICAL QUESTIONS. “How old am I?” has one answer. “How old are the students in our school?” expects MANY different answers: that variability is what makes a question statistical. A statistical question is answered by collecting data and describing them as a whole — their DISTRIBUTION: where the centre is (median, mean), how spread out they are (range, interquartile range) and what shape they have. In this lesson the data plots are typed with symbols: you read them and type numbers, with no pencil work at all.",
+   "DOT PLOTS. A dot plot puts one dot above a number line for each value. Here we type each value followed by its dots, for example: 0 siblings: ••  ·  1: •••••  ·  2: ••••  ·  3: ••  ·  4: •  ·  6: •. Count the dots to get the number of values (15). The tallest pile is the MODE (1). To find the MEDIAN, count dots from the smallest value up to the middle one (the 8th of 15): 2 dots at 0, then 5 at 1 (we have reached 7), so the 8th dot is at 2. The range is 6 − 0 = 6. Look also at the SHAPE: a cluster of values close together, a GAP (no one has 5 siblings) and the single value 6, apart from the rest (a value far from the others may be an OUTLIER; the advanced part gives a rule to decide).",
+   "HISTOGRAMS. When the values are many and spread out, we group them in equal INTERVALS (also called classes or bins) and count how many fall in each: the frequency. A histogram shows one bar per interval, with no gaps between the bars because the number line is continuous. Typed: 10–14 cm: ██ 2  ·  15–19: ██████ 6  ·  20–24: █████████ 9  ·  25–29: █████ 5  ·  30–34: ███ 3 (25 seedlings, heights rounded to the nearest cm). You can read how many values are in an interval, add intervals (8 seedlings are 25 cm or more), and find the interval that holds the median (the 13th value: 2 + 6 = 8, then 8 + 9 = 17 ≥ 13, so 20–24 cm). You cannot read the exact values: a histogram only tells you which interval each value is in. Unlike a bar chart of categories (colours, countries), a histogram’s bars stand for intervals of numbers, in order.",
+   "THE FIVE-NUMBER SUMMARY AND BOX PLOTS. Put the data in order. The MEDIAN cuts them into a lower half and an upper half. The LOWER QUARTILE Q1 is the median of the lower half and the UPPER QUARTILE Q3 the median of the upper half (when the number of values is odd, the median itself is left out of both halves). With the minimum and the maximum, this gives five numbers. Walking times of 11 students, in order: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40. Median = 6th value = 15; lower half 5, 8, 10, 12, 12 → Q1 = 10; upper half 18, 20, 22, 25, 40 → Q3 = 22. The INTERQUARTILE RANGE is IQR = Q3 − Q1 = 12: the spread of the middle half of the data. A box plot shows the five numbers on a number line: a box from Q1 to Q3 with a line at the median, and “whiskers” out to the minimum and the maximum. Typed: 5 ├──[ 10 │ 15 │ 22 ]────────┤ 40. Each of the four parts holds about a quarter (25%) of the data. (There are several rules for quartiles. This lesson uses the halves rule above, as many school textbooks do; a calculator or a spreadsheet may give slightly different quartiles for the same data, so always say which rule you used.)",
+   "COMPARING AND CHOOSING. To compare two groups, compare a centre AND a spread: “Class B’s median is higher (75 against 70), but Class A’s scores are more consistent (IQR 10 against 25).” The median and the IQR are hardly pulled by outliers, so box plots suit skewed data; the mean and the range are pulled by them. SHAPE: symmetric (the two sides look alike, mean ≈ median), skewed right (a long tail towards the big values, which pulls the mean above the median) or skewed left. Choose the display for the job: a dot plot for a small set where you want to see every value, a histogram for many values, a box plot to summarise and to compare groups side by side."
+  ],
+  "fr": [
+   "LES QUESTIONS STATISTIQUES. « Quel âge ai-je ? » a une seule réponse. « Quel âge ont les élèves de notre école ? » attend BEAUCOUP de réponses différentes : c’est cette variabilité qui rend une question statistique. On répond à une question statistique en recueillant des données et en les décrivant comme un tout — leur DISTRIBUTION : où se trouve le centre (médiane, moyenne), à quel point elles sont dispersées (étendue, écart interquartile) et quelle forme elles ont. Dans cette leçon, les graphiques sont tapés avec des symboles, donc il n’y a rien à tracer : tu les lis et tu tapes des nombres.",
+   "LES DIAGRAMMES EN POINTS. Un diagramme en points place un point au-dessus d’une droite graduée pour chaque valeur. Ici, on tape chaque valeur suivie de ses points, par exemple : 0 frère ou sœur : ••  ·  1 : •••••  ·  2 : ••••  ·  3 : ••  ·  4 : •  ·  6 : •. Compte les points pour avoir le nombre de valeurs (15). La pile la plus haute est le MODE (1). Pour trouver la MÉDIANE, compte les points de la plus petite valeur jusqu’à celle du milieu (la 8e sur 15) : 2 points à 0, puis 5 à 1 (on arrive à 7), donc le 8e point est à 2. L’étendue est 6 − 0 = 6. Regarde aussi la FORME : un groupe de valeurs proches, un TROU (personne n’a 5 frères et sœurs) et la valeur 6, isolée des autres (une valeur loin des autres peut être une VALEUR ABERRANTE ; la partie avancée donne une règle pour décider).",
+   "LES HISTOGRAMMES. Quand les valeurs sont nombreuses et dispersées, on les regroupe en INTERVALLES égaux (appelés aussi classes) et on compte combien tombent dans chacun : l’effectif. Un histogramme montre une barre par classe, sans espace entre les barres, car la droite des nombres est continue. Tapé : 10–14 cm : ██ 2  ·  15–19 : ██████ 6  ·  20–24 : █████████ 9  ·  25–29 : █████ 5  ·  30–34 : ███ 3 (25 jeunes plants, hauteurs arrondies au cm près). On peut lire combien de valeurs sont dans une classe, additionner des classes (8 plants mesurent 25 cm ou plus) et trouver la classe qui contient la médiane (la 13e valeur : 2 + 6 = 8, puis 8 + 9 = 17 ≥ 13, donc 20–24 cm). On ne peut pas lire les valeurs exactes : un histogramme dit seulement dans quelle classe se trouve chaque valeur. Contrairement à un diagramme en barres de catégories (couleurs, pays), les barres d’un histogramme représentent des intervalles de nombres, dans l’ordre.",
+   "LE RÉSUMÉ À CINQ NOMBRES ET LES BOÎTES À MOUSTACHES. Range les données dans l’ordre. La MÉDIANE les coupe en une moitié inférieure et une moitié supérieure. Le PREMIER QUARTILE Q1 est la médiane de la moitié inférieure et le TROISIÈME QUARTILE Q3 la médiane de la moitié supérieure (quand le nombre de valeurs est impair, la médiane elle-même est laissée hors des deux moitiés). Avec le minimum et le maximum, cela donne cinq nombres. Temps de marche de 11 élèves, dans l’ordre : 5 ; 8 ; 10 ; 12 ; 12 ; 15 ; 18 ; 20 ; 22 ; 25 ; 40. Médiane = 6e valeur = 15 ; moitié inférieure 5 ; 8 ; 10 ; 12 ; 12 → Q1 = 10 ; moitié supérieure 18 ; 20 ; 22 ; 25 ; 40 → Q3 = 22. L’ÉCART INTERQUARTILE est Q3 − Q1 = 12 : la dispersion de la moitié centrale des données. Une boîte à moustaches montre les cinq nombres sur une droite graduée : une boîte de Q1 à Q3 avec un trait à la médiane, et des « moustaches » jusqu’au minimum et au maximum. Tapée : 5 ├──[ 10 │ 15 │ 22 ]────────┤ 40. Chacune des quatre parties contient environ un quart (25 %) des données. (Il existe plusieurs règles pour les quartiles. Cette leçon utilise la règle des moitiés ci-dessus, comme beaucoup de manuels ; une calculatrice ou un tableur peut donner des quartiles un peu différents pour les mêmes données, donc dis toujours quelle règle tu as utilisée.)",
+   "COMPARER ET CHOISIR. Pour comparer deux groupes, compare un centre ET une dispersion : « La médiane de la classe B est plus haute (75 contre 70), mais les notes de la classe A sont plus régulières (écart interquartile 10 contre 25). » La médiane et l’écart interquartile ne sont presque pas tirés par les valeurs aberrantes, donc les boîtes à moustaches conviennent aux données asymétriques ; la moyenne et l’étendue, elles, sont tirées. LA FORME : symétrique (les deux côtés se ressemblent, moyenne ≈ médiane), étalée vers la droite (une longue queue vers les grandes valeurs, qui tire la moyenne au-dessus de la médiane) ou étalée vers la gauche. Choisis le graphique selon le besoin : un diagramme en points pour une petite série où l’on veut voir chaque valeur, un histogramme pour beaucoup de valeurs, une boîte à moustaches pour résumer et comparer des groupes côte à côte."
+  ],
+  "ht": [
+   "KESYON ESTATISTIK. « Ki laj mwen? » gen yon sèl repons. « Ki laj elèv lekòl nou an genyen? » atann ANPIL repons diferan: se varyasyon sa a ki fè yon kesyon estatistik. Nou reponn yon kesyon estatistik lè nou ranmase done epi nou dekri yo ansanm — DISTRIBISYON yo: ki kote sant lan ye (medyàn, mwayèn), konbyen yo gaye (etandi, etandi entèkwatil) ak ki fòm yo genyen. Nan leson sa a, grafik yo tape ak senbòl, kidonk pa gen anyen pou fè ak men: ou li yo epi ou tape nonm.",
+   "GRAFIK PWEN. Yon grafik pwen mete yon pwen anlè yon liy nimewo pou chak valè. Isit la nou tape chak valè ak pwen li yo dèyè l, pa egzanp: 0 frè ak sè: ••  ·  1: •••••  ·  2: ••••  ·  3: ••  ·  4: •  ·  6: •. Konte pwen yo pou jwenn kantite valè (15). Pil ki pi wo a se MÒD la (1). Pou jwenn MEDYÀN nan, konte pwen yo depi pi piti valè a rive nan sa ki nan mitan an (8yèm nan 15): 2 pwen nan 0, apre 5 nan 1 (nou rive nan 7), kidonk 8yèm pwen an nan 2. Etandi a se 6 − 0 = 6. Gade FÒM lan tou: yon gwoup valè ki pre youn lòt, yon TWOU (pesonn pa gen 5 frè ak sè) ak valè 6 la, ki apa de lòt yo (yon valè ki lwen lòt yo ka yon VALÈ EKSTRÈM; pati avanse a bay yon règ pou deside).",
+   "ISTOGRAM. Lè gen anpil valè ki gaye, nou mete yo an gwoup nan ENTÈVAL egal (yo rele yo klas tou) epi nou konte konbyen ki tonbe nan chak: frekans lan. Yon istogram montre yon ba pou chak entèval, san espas ant ba yo, paske liy nimewo a kontinyèl. Tape: 10–14 cm: ██ 2  ·  15–19: ██████ 6  ·  20–24: █████████ 9  ·  25–29: █████ 5  ·  30–34: ███ 3 (25 ti plant, wotè awondi nan cm ki pi pre a). Ou ka li konbyen valè ki nan yon entèval, adisyone entèval (8 plant gen 25 cm oswa plis) epi jwenn entèval ki gen medyàn nan (13yèm valè a: 2 + 6 = 8, apre 8 + 9 = 17 ≥ 13, kidonk 20–24 cm). Ou pa ka li valè egzak yo: yon istogram di sèlman nan ki entèval chak valè ye. Pa tankou yon grafik ba pou kategori (koulè, peyi), ba yon istogram reprezante entèval nonm, nan lòd.",
+   "REZIME SENK NONM AK BWAT A MOUSTACH. Mete done yo nan lòd. MEDYÀN nan koupe yo an yon mwatye anba ak yon mwatye anwo. PREMYE KWATIL Q1 se medyàn mwatye anba a epi TWAZYÈM KWATIL Q3 se medyàn mwatye anwo a (lè kantite valè a enpè, medyàn nan menm rete deyò de mwatye yo). Ak minimòm ak maksimòm, sa bay senk nonm. Tan mache 11 elèv, nan lòd: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40. Medyàn = 6yèm valè = 15; mwatye anba 5, 8, 10, 12, 12 → Q1 = 10; mwatye anwo 18, 20, 22, 25, 40 → Q3 = 22. ETANDI ENTÈKWATIL la se Q3 − Q1 = 12: jan mwatye nan mitan done yo gaye. Yon bwat a moustach montre senk nonm yo sou yon liy nimewo: yon bwat soti nan Q1 rive nan Q3 ak yon liy nan medyàn nan, ak « moustach » ki rive jis nan minimòm ak maksimòm. Tape: 5 ├──[ 10 │ 15 │ 22 ]────────┤ 40. Chak nan kat pati yo gen anviwon yon ka (25%) nan done yo. (Gen plizyè règ pou kwatil. Leson sa a sèvi ak règ mwatye ki anwo a, tankou anpil liv lekòl; yon kalkilatris oswa yon fèy kalkil ka bay kwatil ki yon ti jan diferan pou menm done yo, kidonk toujou di ki règ ou sèvi.)",
+   "KONPARE AK CHWAZI. Pou konpare de gwoup, konpare yon sant AK yon gayman: « Medyàn klas B a pi wo (75 kont 70), men nòt klas A yo pi regilye (etandi entèkwatil 10 kont 25). » Medyàn ak etandi entèkwatil prèske pa rale pa valè ekstrèm, kidonk bwat a moustach bon pou done ki panche; mwayèn ak etandi a, yo menm, rale. FÒM: simetrik (de bò yo sanble, mwayèn ≈ medyàn), panche adwat (yon long ke bò kote gwo valè yo, ki rale mwayèn nan anlè medyàn nan) oswa panche agoch. Chwazi grafik la dapre travay la: yon grafik pwen pou yon ti seri kote ou vle wè chak valè, yon istogram pou anpil valè, yon bwat a moustach pou rezime epi konpare gwoup youn bò lòt."
+  ],
+  "es": [
+   "PREGUNTAS ESTADÍSTICAS. «¿Cuántos años tengo?» tiene una sola respuesta. «¿Cuántos años tienen los estudiantes de nuestra escuela?» espera MUCHAS respuestas distintas: esa variabilidad es lo que hace estadística a una pregunta. Una pregunta estadística se responde reuniendo datos y describiéndolos en conjunto, su DISTRIBUCIÓN: dónde está el centro (mediana, media), cuánto se dispersan (rango, rango intercuartílico) y qué forma tienen. En esta lección los gráficos se escriben con símbolos, así que no hay que trazar nada: los lees y escribes números.",
+   "DIAGRAMAS DE PUNTOS. Un diagrama de puntos pone un punto encima de una recta numérica por cada valor. Aquí escribimos cada valor seguido de sus puntos, por ejemplo: 0 hermanos: ••  ·  1: •••••  ·  2: ••••  ·  3: ••  ·  4: •  ·  6: •. Cuenta los puntos para saber cuántos valores hay (15). La pila más alta es la MODA (1). Para hallar la MEDIANA, cuenta puntos desde el valor más pequeño hasta el del medio (el 8.º de 15): 2 puntos en 0, luego 5 en 1 (llegamos a 7), así que el 8.º punto está en 2. El rango es 6 − 0 = 6. Mira también la FORMA: un grupo de valores cercanos, un HUECO (nadie tiene 5 hermanos) y el valor 6, aislado de los demás (un valor lejos de los otros puede ser un VALOR ATÍPICO; la parte avanzada da una regla para decidir).",
+   "HISTOGRAMAS. Cuando los valores son muchos y están dispersos, los agrupamos en INTERVALOS iguales (también llamados clases) y contamos cuántos caen en cada uno: la frecuencia. Un histograma muestra una barra por intervalo, sin espacios entre las barras, porque la recta numérica es continua. Escrito: 10–14 cm: ██ 2  ·  15–19: ██████ 6  ·  20–24: █████████ 9  ·  25–29: █████ 5  ·  30–34: ███ 3 (25 plántulas, alturas redondeadas al cm más cercano). Puedes leer cuántos valores hay en un intervalo, sumar intervalos (8 plántulas miden 25 cm o más) y hallar el intervalo que contiene la mediana (el valor 13.º: 2 + 6 = 8, luego 8 + 9 = 17 ≥ 13, así que 20–24 cm). No puedes leer los valores exactos: un histograma solo dice en qué intervalo está cada valor. A diferencia de un gráfico de barras de categorías (colores, países), las barras de un histograma representan intervalos de números, en orden.",
+   "EL RESUMEN DE CINCO NÚMEROS Y LOS DIAGRAMAS DE CAJA. Ordena los datos. La MEDIANA los divide en una mitad inferior y una mitad superior. El PRIMER CUARTIL Q1 es la mediana de la mitad inferior y el TERCER CUARTIL Q3 la mediana de la mitad superior (cuando el número de valores es impar, la mediana misma queda fuera de las dos mitades). Con el mínimo y el máximo, esto da cinco números. Tiempos de caminata de 11 estudiantes, en orden: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40. Mediana = 6.º valor = 15; mitad inferior 5, 8, 10, 12, 12 → Q1 = 10; mitad superior 18, 20, 22, 25, 40 → Q3 = 22. El RANGO INTERCUARTÍLICO es Q3 − Q1 = 12: la dispersión de la mitad central de los datos. Un diagrama de caja muestra los cinco números sobre una recta numérica: una caja de Q1 a Q3 con una línea en la mediana, y «bigotes» hasta el mínimo y el máximo. Escrito: 5 ├──[ 10 │ 15 │ 22 ]────────┤ 40. Cada una de las cuatro partes contiene más o menos una cuarta parte (25 %) de los datos. (Hay varias reglas para los cuartiles. Esta lección usa la regla de las mitades de arriba, como muchos libros escolares; una calculadora o una hoja de cálculo puede dar cuartiles un poco distintos para los mismos datos, así que di siempre qué regla usaste.)",
+   "COMPARAR Y ELEGIR. Para comparar dos grupos, compara un centro Y una dispersión: «La mediana de la clase B es más alta (75 frente a 70), pero las notas de la clase A son más regulares (rango intercuartílico 10 frente a 25).» La mediana y el rango intercuartílico casi no se dejan arrastrar por los valores atípicos, así que los diagramas de caja sirven para datos sesgados; la media y el rango sí se dejan arrastrar. FORMA: simétrica (los dos lados se parecen, media ≈ mediana), sesgada a la derecha (una cola larga hacia los valores grandes, que lleva la media por encima de la mediana) o sesgada a la izquierda. Elige el gráfico según la tarea: un diagrama de puntos para un conjunto pequeño en el que quieres ver cada valor, un histograma para muchos valores, un diagrama de caja para resumir y comparar grupos uno al lado del otro."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Walking times to school, in minutes, of 11 students: 12, 5, 25, 8, 15, 40, 10, 22, 12, 18, 20. Find the five-number summary and the interquartile range.",
+    "fr": "Temps de marche jusqu’à l’école, en minutes, de 11 élèves : 12 ; 5 ; 25 ; 8 ; 15 ; 40 ; 10 ; 22 ; 12 ; 18 ; 20. Trouve le résumé à cinq nombres et l’écart interquartile.",
+    "ht": "Tan 11 elèv mache pou rive lekòl, an minit: 12, 5, 25, 8, 15, 40, 10, 22, 12, 18, 20. Jwenn rezime senk nonm lan ak etandi entèkwatil la.",
+    "es": "Tiempos de caminata a la escuela, en minutos, de 11 estudiantes: 12, 5, 25, 8, 15, 40, 10, 22, 12, 18, 20. Halla el resumen de cinco números y el rango intercuartílico."
+   },
+   "steps": {
+    "en": [
+     "In order: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40 (11 values — count them).",
+     "Median: the 6th value, 15 (5 values below it, 5 above).",
+     "Lower half 5, 8, 10, 12, 12 → Q1 = 10. Upper half 18, 20, 22, 25, 40 → Q3 = 22.",
+     "Minimum 5, maximum 40. Five-number summary: 5, 10, 15, 22, 40.",
+     "IQR = 22 − 10 = 12 minutes. Box plot typed: 5 ├──[ 10 │ 15 │ 22 ]────────┤ 40 — the long right whisker shows the data are skewed right."
+    ],
+    "fr": [
+     "Dans l’ordre : 5 ; 8 ; 10 ; 12 ; 12 ; 15 ; 18 ; 20 ; 22 ; 25 ; 40 (11 valeurs — compte-les).",
+     "Médiane : la 6e valeur, 15 (5 valeurs en dessous, 5 au-dessus).",
+     "Moitié inférieure 5 ; 8 ; 10 ; 12 ; 12 → Q1 = 10. Moitié supérieure 18 ; 20 ; 22 ; 25 ; 40 → Q3 = 22.",
+     "Minimum 5, maximum 40. Résumé à cinq nombres : 5 ; 10 ; 15 ; 22 ; 40.",
+     "Écart interquartile = 22 − 10 = 12 minutes. Boîte tapée : 5 ├──[ 10 │ 15 │ 22 ]────────┤ 40 — la longue moustache de droite montre que les données sont étalées vers la droite."
+    ],
+    "ht": [
+     "Nan lòd: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40 (11 valè — konte yo).",
+     "Medyàn: 6yèm valè a, 15 (5 valè anba l, 5 anlè l).",
+     "Mwatye anba 5, 8, 10, 12, 12 → Q1 = 10. Mwatye anwo 18, 20, 22, 25, 40 → Q3 = 22.",
+     "Minimòm 5, maksimòm 40. Rezime senk nonm: 5, 10, 15, 22, 40.",
+     "Etandi entèkwatil = 22 − 10 = 12 minit. Bwat la tape: 5 ├──[ 10 │ 15 │ 22 ]────────┤ 40 — long moustach adwat la montre done yo panche adwat."
+    ],
+    "es": [
+     "En orden: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40 (11 valores; cuéntalos).",
+     "Mediana: el 6.º valor, 15 (5 valores debajo y 5 encima).",
+     "Mitad inferior 5, 8, 10, 12, 12 → Q1 = 10. Mitad superior 18, 20, 22, 25, 40 → Q3 = 22.",
+     "Mínimo 5, máximo 40. Resumen de cinco números: 5, 10, 15, 22, 40.",
+     "Rango intercuartílico = 22 − 10 = 12 minutos. Diagrama escrito: 5 ├──[ 10 │ 15 │ 22 ]────────┤ 40; el bigote derecho largo muestra que los datos están sesgados a la derecha."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 5, 10, 15, 22, 40; IQR = 12 minutes",
+    "fr": "Réponse : 5 ; 10 ; 15 ; 22 ; 40 ; écart interquartile = 12 minutes",
+    "ht": "Repons: 5, 10, 15, 22, 40; etandi entèkwatil = 12 minit",
+    "es": "Respuesta: 5, 10, 15, 22, 40; rango intercuartílico = 12 minutos"
+   }
+  },
+  {
+   "q": {
+    "en": "A class asked “How many brothers and sisters do you have?”. Dot plot: 0: ••  ·  1: •••••  ·  2: ••••  ·  3: ••  ·  4: •  ·  6: •. Find the number of students, the mode, the median and the range, and describe the shape.",
+    "fr": "Une classe a demandé : « Combien as-tu de frères et sœurs ? ». Diagramme en points : 0 : ••  ·  1 : •••••  ·  2 : ••••  ·  3 : ••  ·  4 : •  ·  6 : •. Trouve le nombre d’élèves, le mode, la médiane et l’étendue, et décris la forme.",
+    "ht": "Yon klas te mande: « Konbyen frè ak sè ou genyen? ». Grafik pwen: 0: ••  ·  1: •••••  ·  2: ••••  ·  3: ••  ·  4: •  ·  6: •. Jwenn kantite elèv yo, mòd la, medyàn nan ak etandi a, epi dekri fòm lan.",
+    "es": "Una clase preguntó: «¿Cuántos hermanos tienes?». Diagrama de puntos: 0: ••  ·  1: •••••  ·  2: ••••  ·  3: ••  ·  4: •  ·  6: •. Halla el número de estudiantes, la moda, la mediana y el rango, y describe la forma."
+   },
+   "steps": {
+    "en": [
+     "Students: 2 + 5 + 4 + 2 + 1 + 1 = 15 dots.",
+     "Mode: the tallest pile, 1 sibling (5 dots).",
+     "Median: the 8th of 15 values. Dots 1–2 are at 0, dots 3–7 at 1, dots 8–11 at 2, so the median is 2.",
+     "Range: 6 − 0 = 6.",
+     "Shape: most values are 0 to 3, there is a gap at 5 and one value apart from the others at 6: the data are skewed right."
+    ],
+    "fr": [
+     "Élèves : 2 + 5 + 4 + 2 + 1 + 1 = 15 points.",
+     "Mode : la pile la plus haute, 1 frère ou sœur (5 points).",
+     "Médiane : la 8e des 15 valeurs. Les points 1 à 2 sont à 0, les points 3 à 7 à 1, les points 8 à 11 à 2, donc la médiane est 2.",
+     "Étendue : 6 − 0 = 6.",
+     "Forme : la plupart des valeurs vont de 0 à 3, il y a un trou à 5 et une valeur isolée à 6 : les données sont étalées vers la droite."
+    ],
+    "ht": [
+     "Elèv: 2 + 5 + 4 + 2 + 1 + 1 = 15 pwen.",
+     "Mòd: pil ki pi wo a, 1 frè oswa sè (5 pwen).",
+     "Medyàn: 8yèm nan 15 valè yo. Pwen 1 a 2 nan 0, pwen 3 a 7 nan 1, pwen 8 a 11 nan 2, kidonk medyàn nan se 2.",
+     "Etandi: 6 − 0 = 6.",
+     "Fòm: pifò valè yo soti 0 rive 3, gen yon twou nan 5 ak yon valè ki apa nan 6: done yo panche adwat."
+    ],
+    "es": [
+     "Estudiantes: 2 + 5 + 4 + 2 + 1 + 1 = 15 puntos.",
+     "Moda: la pila más alta, 1 hermano (5 puntos).",
+     "Mediana: el 8.º de 15 valores. Los puntos 1 y 2 están en 0, del 3 al 7 en 1, del 8 al 11 en 2, así que la mediana es 2.",
+     "Rango: 6 − 0 = 6.",
+     "Forma: la mayoría de los valores van de 0 a 3, hay un hueco en 5 y un valor aislado en 6: los datos están sesgados a la derecha."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 15 students; mode 1; median 2; range 6; skewed right with a gap at 5 and a value apart at 6",
+    "fr": "Réponse : 15 élèves ; mode 1 ; médiane 2 ; étendue 6 ; étalée vers la droite avec un trou à 5 et une valeur isolée à 6",
+    "ht": "Repons: 15 elèv; mòd 1; medyàn 2; etandi 6; panche adwat ak yon twou nan 5 ak yon valè ki apa nan 6",
+    "es": "Respuesta: 15 estudiantes; moda 1; mediana 2; rango 6; sesgada a la derecha con un hueco en 5 y un valor aislado en 6"
+   }
+  },
+  {
+   "q": {
+    "en": "Heights of 25 seedlings, rounded to the nearest cm, histogram: 10–14 cm: ██ 2  ·  15–19: ██████ 6  ·  20–24: █████████ 9  ·  25–29: █████ 5  ·  30–34: ███ 3. How many seedlings are at least 25 cm tall, what percent is that, and which interval holds the median?",
+    "fr": "Hauteurs de 25 jeunes plants, arrondies au cm près, histogramme : 10–14 cm : ██ 2  ·  15–19 : ██████ 6  ·  20–24 : █████████ 9  ·  25–29 : █████ 5  ·  30–34 : ███ 3. Combien de plants mesurent au moins 25 cm, quel pourcentage cela fait-il, et quelle classe contient la médiane ?",
+    "ht": "Wotè 25 ti plant, awondi nan cm ki pi pre a, istogram: 10–14 cm: ██ 2  ·  15–19: ██████ 6  ·  20–24: █████████ 9  ·  25–29: █████ 5  ·  30–34: ███ 3. Konbyen plant ki gen omwen 25 cm wotè, ki pousantaj sa fè, epi ki entèval ki gen medyàn nan?",
+    "es": "Alturas de 25 plántulas, redondeadas al cm más cercano, histograma: 10–14 cm: ██ 2  ·  15–19: ██████ 6  ·  20–24: █████████ 9  ·  25–29: █████ 5  ·  30–34: ███ 3. ¿Cuántas plántulas miden al menos 25 cm, qué porcentaje es y qué intervalo contiene la mediana?"
+   },
+   "steps": {
+    "en": [
+     "At least 25 cm: the intervals 25–29 and 30–34: 5 + 3 = 8 seedlings.",
+     "Percent: 8 ÷ 25 = 0.32 = 32%.",
+     "The median is the 13th of 25 values. Running totals: 2, then 2 + 6 = 8, then 8 + 9 = 17. The 13th value is past 8 but not past 17.",
+     "So the median is in the 20–24 cm interval. We cannot say exactly which height it is."
+    ],
+    "fr": [
+     "Au moins 25 cm : les classes 25–29 et 30–34 : 5 + 3 = 8 plants.",
+     "Pourcentage : 8 ÷ 25 = 0,32 = 32 %.",
+     "La médiane est la 13e des 25 valeurs. Effectifs cumulés : 2, puis 2 + 6 = 8, puis 8 + 9 = 17. La 13e valeur est après 8 mais pas après 17.",
+     "Donc la médiane est dans la classe 20–24 cm. On ne peut pas dire exactement quelle hauteur c’est."
+    ],
+    "ht": [
+     "Omwen 25 cm: entèval 25–29 ak 30–34: 5 + 3 = 8 plant.",
+     "Pousantaj: 8 ÷ 25 = 0.32 = 32%.",
+     "Medyàn nan se 13yèm nan 25 valè yo. Total k ap monte: 2, apre 2 + 6 = 8, apre 8 + 9 = 17. 13yèm valè a pase 8 men li pa pase 17.",
+     "Kidonk medyàn nan nan entèval 20–24 cm. Nou pa ka di egzakteman ki wotè li ye."
+    ],
+    "es": [
+     "Al menos 25 cm: los intervalos 25–29 y 30–34: 5 + 3 = 8 plántulas.",
+     "Porcentaje: 8 ÷ 25 = 0.32 = 32 %.",
+     "La mediana es el valor 13.º de 25. Totales acumulados: 2, luego 2 + 6 = 8, luego 8 + 9 = 17. El valor 13.º pasa de 8 pero no de 17.",
+     "Así que la mediana está en el intervalo 20–24 cm. No se puede decir exactamente qué altura es."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 8 seedlings, 32%; the median is in 20–24 cm",
+    "fr": "Réponse : 8 plants, 32 % ; la médiane est dans la classe 20–24 cm",
+    "ht": "Repons: 8 plant, 32%; medyàn nan nan 20–24 cm",
+    "es": "Respuesta: 8 plántulas, 32 %; la mediana está en 20–24 cm"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Statistical questions and variability; describing a distribution by its centre, spread and shape",
+    "fr": "Questions statistiques et variabilité ; décrire une distribution par son centre, sa dispersion et sa forme",
+    "ht": "Kesyon estatistik ak varyasyon; dekri yon distribisyon ak sant li, jan li gaye ak fòm li",
+    "es": "Preguntas estadísticas y variabilidad; describir una distribución por su centro, su dispersión y su forma"
+   },
+   "world": {
+    "en": "One of the oldest census counts that survives comes from Han China: in the year 2 CE officials recorded about 57.7 million people in about 12.4 million households. Today the United Nations recommends that every country count its whole population at least once every ten years, because a census answers statistical questions — how many people live where, how old they are, how they live — that schools, hospitals and roads are planned from.",
+    "fr": "L’un des plus anciens recensements conservés vient de la Chine des Han : en l’an 2 de notre ère, des fonctionnaires enregistrèrent environ 57,7 millions de personnes dans environ 12,4 millions de foyers. Aujourd’hui, les Nations unies recommandent à chaque pays de recenser toute sa population au moins une fois tous les dix ans, car un recensement répond à des questions statistiques — combien de personnes vivent où, quel âge elles ont, comment elles vivent — à partir desquelles on planifie écoles, hôpitaux et routes.",
+    "ht": "Youn nan pi ansyen resansman ki rete jodi a soti nan Lachin dinasti Han: nan ane 2 epòk nou an, fonksyonè yo te anrejistre anviwon 57.7 milyon moun nan anviwon 12.4 milyon fwaye. Jodi a, Nasyonzini rekòmande chak peyi konte tout popilasyon li omwen yon fwa chak dis an, paske yon resansman reponn kesyon estatistik — konbyen moun ki rete ki kote, ki laj yo, kijan yo viv — yo itilize pou planifye lekòl, lopital ak wout.",
+    "es": "Uno de los censos más antiguos que se conservan viene de la China de los Han: en el año 2 de nuestra era, los funcionarios registraron unos 57.7 millones de personas en unos 12.4 millones de hogares. Hoy las Naciones Unidas recomiendan que cada país cuente a toda su población al menos una vez cada diez años, porque un censo responde preguntas estadísticas —cuántas personas viven dónde, qué edad tienen, cómo viven— con las que se planifican escuelas, hospitales y carreteras."
+   }
+  },
+  {
+   "focus": {
+    "en": "Dot plots: counting, mode, median and range; clusters, gaps and outliers",
+    "fr": "Diagrammes en points : compter, mode, médiane et étendue ; groupes, trous et valeurs aberrantes",
+    "ht": "Grafik pwen: konte, mòd, medyàn ak etandi; gwoup, twou ak valè ekstrèm",
+    "es": "Diagramas de puntos: contar, moda, mediana y rango; grupos, huecos y valores atípicos"
+   },
+   "world": {
+    "en": "In the 100 m final of the World Athletics Championships in Berlin on 16 August 2009, Usain Bolt of Jamaica ran 9.58 seconds, a world record. On a dot plot of the finalists’ times, most dots fall between 9.7 and 10.0 seconds, and Bolt’s dot sits farthest to the left, 0.13 s ahead of the next runner, Tyson Gay (9.71 s). Jamaica, a country of under 3 million people, has produced many of the world’s fastest short-distance runners, such as Shelly-Ann Fraser-Pryce and Elaine Thompson-Herah.",
+    "fr": "Lors de la finale du 100 m des Championnats du monde d’athlétisme à Berlin, le 16 août 2009, le Jamaïcain Usain Bolt courut en 9,58 secondes, un record du monde. Sur un diagramme en points des temps des finalistes, la plupart des points sont entre 9,7 et 10,0 secondes, et le point de Bolt est le plus à gauche, 0,13 s devant le coureur suivant, Tyson Gay (9,71 s). La Jamaïque, un pays de moins de 3 millions d’habitants, a produit beaucoup des coureurs de vitesse les plus rapides du monde, comme Shelly-Ann Fraser-Pryce et Elaine Thompson-Herah.",
+    "ht": "Nan final 100 m Chanpyona mondyal atletis nan Bèlen, 16 out 2009, Jamayiken Usain Bolt te kouri an 9.58 segonn, yon rekò mondyal. Sou yon grafik pwen tan finalis yo, pifò pwen yo ant 9.7 ak 10.0 segonn, epi pwen Bolt la pi lwen sou bò gòch, 0.13 s devan kourè ki vin apre l la, Tyson Gay (9.71 s). Jamayik, yon peyi ki gen mwens pase 3 milyon moun, bay anpil nan kourè vitès ki pi rapid nan lemonn, tankou Shelly-Ann Fraser-Pryce ak Elaine Thompson-Herah.",
+    "es": "En la final de 100 m del Campeonato Mundial de Atletismo en Berlín, el 16 de agosto de 2009, el jamaicano Usain Bolt corrió en 9.58 segundos, récord mundial. En un diagrama de puntos de los tiempos de los finalistas, la mayoría de los puntos caen entre 9.7 y 10.0 segundos, y el punto de Bolt queda el más a la izquierda, 0.13 s por delante del siguiente corredor, Tyson Gay (9.71 s). Jamaica, un país de menos de 3 millones de habitantes, ha dado muchos de los velocistas más rápidos del mundo, como Shelly-Ann Fraser-Pryce y Elaine Thompson-Herah."
+   }
+  },
+  {
+   "focus": {
+    "en": "Histograms: equal intervals, frequencies, the interval that holds the median; histograms are not bar charts",
+    "fr": "Histogrammes : classes égales, effectifs, la classe qui contient la médiane ; un histogramme n’est pas un diagramme en barres",
+    "ht": "Istogram: entèval egal, frekans, entèval ki gen medyàn nan; yon istogram se pa yon grafik ba",
+    "es": "Histogramas: intervalos iguales, frecuencias, el intervalo que contiene la mediana; un histograma no es un gráfico de barras"
+   },
+   "world": {
+    "en": "The English mathematician Karl Pearson, one of the founders of modern statistics, introduced the word “histogram” in the 1890s. Doctors and nurses use the idea every day: the growth standards published by the World Health Organization in 2006, built from measurements of children in Brazil, Ghana, India, Norway, Oman and the United States, show how heights and weights are spread out at each age, so a clinic in Haiti or anywhere else can see whether a child is growing well.",
+    "fr": "Le mathématicien anglais Karl Pearson, l’un des fondateurs de la statistique moderne, introduisit le mot « histogramme » dans les années 1890. Médecins et infirmiers utilisent cette idée chaque jour : les normes de croissance publiées par l’Organisation mondiale de la santé en 2006, construites à partir de mesures d’enfants au Brésil, au Ghana, en Inde, en Norvège, à Oman et aux États-Unis, montrent comment les tailles et les poids se répartissent à chaque âge, pour qu’un dispensaire en Haïti ou ailleurs puisse voir si un enfant grandit bien.",
+    "ht": "Matematisyen angle Karl Pearson, youn nan moun ki fonde estatistik modèn, te mete mo « istogram » nan lane 1890 yo. Doktè ak enfimyè sèvi ak lide sa a chak jou: estanda kwasans Òganizasyon Mondyal Lasante te pibliye an 2006, ki fèt ak mezi timoun nan Brezil, Gana, Lend, Nòvèj, Oman ak Etazini, montre kijan wotè ak pwa gaye nan chak laj, pou yon dispansè ann Ayiti oswa nenpòt lòt kote ka wè si yon timoun ap grandi byen.",
+    "es": "El matemático inglés Karl Pearson, uno de los fundadores de la estadística moderna, introdujo la palabra «histograma» en la década de 1890. Médicos y enfermeras usan la idea a diario: los patrones de crecimiento publicados por la Organización Mundial de la Salud en 2006, elaborados con mediciones de niños de Brasil, Ghana, la India, Noruega, Omán y Estados Unidos, muestran cómo se reparten las estaturas y los pesos a cada edad, para que una clínica de Haití o de cualquier lugar pueda ver si un niño crece bien."
+   }
+  },
+  {
+   "focus": {
+    "en": "Quartiles, the five-number summary, the interquartile range and box plots",
+    "fr": "Quartiles, résumé à cinq nombres, écart interquartile et boîtes à moustaches",
+    "ht": "Kwatil, rezime senk nonm, etandi entèkwatil ak bwat a moustach",
+    "es": "Cuartiles, resumen de cinco números, rango intercuartílico y diagramas de caja"
+   },
+   "world": {
+    "en": "The American statistician John Tukey introduced the box plot around 1970 and made it famous in his 1977 book Exploratory Data Analysis; he wanted a quick summary that anyone could make by hand from the five numbers. Tukey is also credited with inventing the word “bit” (binary digit) for the smallest unit of computer information. Box plots are now used everywhere, from comparing rainfall across years to comparing test results between schools.",
+    "fr": "Le statisticien américain John Tukey introduisit la boîte à moustaches vers 1970 et la rendit célèbre dans son livre Exploratory Data Analysis de 1977 ; il voulait un résumé rapide que chacun puisse faire à la main à partir des cinq nombres. On attribue aussi à Tukey l’invention du mot « bit » (chiffre binaire) pour la plus petite unité d’information d’un ordinateur. Les boîtes à moustaches servent aujourd’hui partout, pour comparer les pluies d’une année à l’autre comme les résultats d’examens entre écoles.",
+    "ht": "Estatistisyen ameriken John Tukey te mete bwat a moustach la anviwon 1970 epi li te fè l popilè nan liv li an 1977, Exploratory Data Analysis; li te vle yon rezime rapid nenpòt moun ta ka fè ak men apati senk nonm yo. Yo di se Tukey tou ki te envante mo « bit » (chif binè) pou pi piti inite enfòmasyon nan òdinatè. Jodi a yo sèvi ak bwat a moustach toupatou, pou konpare lapli ant plizyè ane jouk pou konpare rezilta egzamen ant lekòl.",
+    "es": "El estadístico estadounidense John Tukey introdujo el diagrama de caja hacia 1970 y lo hizo famoso en su libro de 1977 Exploratory Data Analysis; quería un resumen rápido que cualquiera pudiera hacer a mano a partir de los cinco números. A Tukey también se le atribuye haber inventado la palabra «bit» (dígito binario) para la unidad más pequeña de información de una computadora. Hoy los diagramas de caja se usan en todas partes, desde comparar la lluvia de distintos años hasta comparar resultados de exámenes entre escuelas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Shape (symmetric or skewed) and comparing two groups by centre and spread; choosing the right display",
+    "fr": "Forme (symétrique ou étalée) et comparaison de deux groupes par le centre et la dispersion ; choisir le bon graphique",
+    "ht": "Fòm (simetrik oswa panche) ak konpare de gwoup ak sant ak gayman; chwazi bon grafik la",
+    "es": "Forma (simétrica o sesgada) y comparar dos grupos por su centro y su dispersión; elegir el gráfico adecuado"
+   },
+   "world": {
+    "en": "The Swedish doctor and statistician Hans Rosling (1948–2017) worked as a doctor in Mozambique from 1979 to 1981 and later became famous for showing, with moving charts of data, that health and income had improved in most countries of the world far more than people believed. In 2005 he founded the Gapminder Foundation with his son and daughter-in-law to help people see the world through data. His main lesson: compare whole distributions, not single stories.",
+    "fr": "Le médecin et statisticien suédois Hans Rosling (1948–2017) travailla comme médecin au Mozambique de 1979 à 1981, puis devint célèbre en montrant, avec des graphiques animés de données, que la santé et les revenus s’étaient améliorés dans la plupart des pays du monde bien plus qu’on ne le croyait. En 2005, il fonda la fondation Gapminder avec son fils et sa belle-fille pour aider chacun à voir le monde à travers les données. Sa leçon principale : comparer des distributions entières, pas des histoires isolées.",
+    "ht": "Doktè ak estatistisyen syedwa Hans Rosling (1948–2017) te travay kòm doktè nan Mozanbik soti 1979 rive 1981, apre sa li vin popilè lè l te montre, ak grafik done k ap bouje, sante ak revni te amelyore nan pifò peyi sou latè plis pase sa moun te kwè. An 2005 li te fonde fondasyon Gapminder ak pitit gason l ak bèlfi l pou ede moun wè lemonn atravè done. Gwo leson li: konpare tout distribisyon an, pa yon sèl istwa.",
+    "es": "El médico y estadístico sueco Hans Rosling (1948–2017) trabajó como médico en Mozambique de 1979 a 1981 y luego se hizo famoso al mostrar, con gráficos de datos en movimiento, que la salud y los ingresos habían mejorado en la mayoría de los países del mundo mucho más de lo que la gente creía. En 2005 fundó la Fundación Gapminder con su hijo y su nuera para ayudar a ver el mundo a través de los datos. Su lección principal: comparar distribuciones completas, no historias aisladas."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is a statistical question?",
+    "fr": "Laquelle de ces questions est une question statistique ?",
+    "ht": "Kiyès nan kesyon sa yo ki yon kesyon estatistik?",
+    "es": "¿Cuál de estas es una pregunta estadística?"
+   },
+   "o": {
+    "en": [
+     "How many hours of sleep do the students in my class usually get on a school night?",
+     "How many hours did I sleep last night?",
+     "At what time does our school start?",
+     "How tall is Pic la Selle, the highest mountain in Haiti?"
+    ],
+    "fr": [
+     "Combien d’heures dorment habituellement les élèves de ma classe un soir d’école ?",
+     "Combien d’heures ai-je dormi la nuit dernière ?",
+     "À quelle heure commence notre école ?",
+     "Quelle est la hauteur du pic la Selle, la plus haute montagne d’Haïti ?"
+    ],
+    "ht": [
+     "Konbyen èdtan elèv nan klas mwen an konn dòmi yon swa lekòl?",
+     "Konbyen èdtan mwen te dòmi yè swa?",
+     "A ki lè lekòl nou an kòmanse?",
+     "Ki wotè Pik la Sèl, pi wo mòn ann Ayiti a?"
+    ],
+    "es": [
+     "¿Cuántas horas suelen dormir los estudiantes de mi clase una noche de escuela?",
+     "¿Cuántas horas dormí anoche?",
+     "¿A qué hora empieza nuestra escuela?",
+     "¿Qué altura tiene el pico La Selle, la montaña más alta de Haití?"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Different students sleep different amounts, so we expect many answers that vary: we collect data and describe them. The other three each have one single answer.",
+    "fr": "Les élèves dorment des durées différentes : on attend beaucoup de réponses variées, on recueille des données et on les décrit. Les trois autres questions ont chacune une seule réponse.",
+    "ht": "Elèv yo pa dòmi menm kantite tan, kidonk nou atann anpil repons ki varye: nou ranmase done epi nou dekri yo. Twa lòt yo gen yon sèl repons chak.",
+    "es": "Cada estudiante duerme una cantidad distinta, así que esperamos muchas respuestas que varían: reunimos datos y los describimos. Las otras tres tienen una sola respuesta cada una."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is NOT a statistical question?",
+    "fr": "Laquelle de ces questions N’EST PAS une question statistique ?",
+    "ht": "Kiyès nan kesyon sa yo ki PA yon kesyon estatistik?",
+    "es": "¿Cuál de estas NO es una pregunta estadística?"
+   },
+   "o": {
+    "en": [
+     "How many brothers and sisters do the students in our school have?",
+     "How much rain fell in Les Cayes on each day of last month?",
+     "How many pages does this dictionary have?",
+     "How long do the people in my family take to get to work or school?"
+    ],
+    "fr": [
+     "Combien de frères et sœurs ont les élèves de notre école ?",
+     "Quelle quantité de pluie est tombée aux Cayes chaque jour du mois dernier ?",
+     "Combien de pages a ce dictionnaire ?",
+     "Combien de temps mettent les membres de ma famille pour aller au travail ou à l’école ?"
+    ],
+    "ht": [
+     "Konbyen frè ak sè elèv lekòl nou an genyen?",
+     "Konbyen lapli ki tonbe Okay chak jou mwa pase a?",
+     "Konbyen paj diksyonè sa a genyen?",
+     "Konbyen tan moun nan fanmi mwen pran pou rive nan travay oswa lekòl?"
+    ],
+    "es": [
+     "¿Cuántos hermanos tienen los estudiantes de nuestra escuela?",
+     "¿Cuánta lluvia cayó en Les Cayes cada día del mes pasado?",
+     "¿Cuántas páginas tiene este diccionario?",
+     "¿Cuánto tardan las personas de mi familia en llegar al trabajo o a la escuela?"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "One dictionary has one number of pages: a single answer. The other three expect many values that vary (students, days, family members).",
+    "fr": "Un dictionnaire a un seul nombre de pages : une seule réponse. Les trois autres attendent beaucoup de valeurs qui varient (élèves, jours, membres de la famille).",
+    "ht": "Yon diksyonè gen yon sèl kantite paj: yon sèl repons. Twa lòt yo atann anpil valè ki varye (elèv, jou, moun nan fanmi an).",
+    "es": "Un diccionario tiene un solo número de páginas: una sola respuesta. Las otras tres esperan muchos valores que varían (estudiantes, días, familiares)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Goals scored by a football team in 13 matches, dot plot: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. How many matches are shown?",
+    "fr": "Buts marqués par une équipe de football en 13 matchs, diagramme en points : 0 : •••  ·  1 : ••••  ·  2 : •••  ·  3 : •  ·  5 : ••. Combien de matchs sont représentés ?",
+    "ht": "Gòl yon ekip foutbòl make nan 13 match, grafik pwen: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. Konbyen match ki parèt?",
+    "es": "Goles marcados por un equipo de fútbol en 13 partidos, diagrama de puntos: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. ¿Cuántos partidos se muestran?"
+   },
+   "a": "13",
+   "calc": "3+4+3+1+2",
+   "why": {
+    "en": "One dot per match: 3 + 4 + 3 + 1 + 2 = 13.",
+    "fr": "Un point par match : 3 + 4 + 3 + 1 + 2 = 13.",
+    "ht": "Yon pwen pou chak match: 3 + 4 + 3 + 1 + 2 = 13.",
+    "es": "Un punto por partido: 3 + 4 + 3 + 1 + 2 = 13."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Goals scored by a football team in 13 matches, dot plot: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. What is the median number of goals?",
+    "fr": "Buts marqués par une équipe de football en 13 matchs, diagramme en points : 0 : •••  ·  1 : ••••  ·  2 : •••  ·  3 : •  ·  5 : ••. Quelle est la médiane du nombre de buts ?",
+    "ht": "Gòl yon ekip foutbòl make nan 13 match, grafik pwen: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. Ki medyàn kantite gòl yo?",
+    "es": "Goles marcados por un equipo de fútbol en 13 partidos, diagrama de puntos: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. ¿Cuál es la mediana del número de goles?"
+   },
+   "a": "1",
+   "calc": "1",
+   "why": {
+    "en": "13 values: the median is the 7th. Dots 1–3 are at 0 and dots 4–7 at 1, so the 7th value is 1.",
+    "fr": "13 valeurs : la médiane est la 7e. Les points 1 à 3 sont à 0 et les points 4 à 7 à 1, donc la 7e valeur est 1.",
+    "ht": "13 valè: medyàn nan se 7yèm nan. Pwen 1 a 3 nan 0 epi pwen 4 a 7 nan 1, kidonk 7yèm valè a se 1.",
+    "es": "13 valores: la mediana es el 7.º. Los puntos 1 a 3 están en 0 y los puntos 4 a 7 en 1, así que el 7.º valor es 1."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Goals scored by a football team in 13 matches, dot plot: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. In how many matches did the team score 2 goals or more?",
+    "fr": "Buts marqués par une équipe de football en 13 matchs, diagramme en points : 0 : •••  ·  1 : ••••  ·  2 : •••  ·  3 : •  ·  5 : ••. Dans combien de matchs l’équipe a-t-elle marqué 2 buts ou plus ?",
+    "ht": "Gòl yon ekip foutbòl make nan 13 match, grafik pwen: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. Nan konbyen match ekip la make 2 gòl oswa plis?",
+    "es": "Goles marcados por un equipo de fútbol en 13 partidos, diagrama de puntos: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. ¿En cuántos partidos marcó el equipo 2 goles o más?"
+   },
+   "a": "6",
+   "calc": "3+1+2",
+   "why": {
+    "en": "Dots at 2, 3 and 5: 3 + 1 + 2 = 6 matches.",
+    "fr": "Points à 2, 3 et 5 : 3 + 1 + 2 = 6 matchs.",
+    "ht": "Pwen nan 2, 3 ak 5: 3 + 1 + 2 = 6 match.",
+    "es": "Puntos en 2, 3 y 5: 3 + 1 + 2 = 6 partidos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Goals scored by a football team in 13 matches, dot plot: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. What is the range of the number of goals?",
+    "fr": "Buts marqués par une équipe de football en 13 matchs, diagramme en points : 0 : •••  ·  1 : ••••  ·  2 : •••  ·  3 : •  ·  5 : ••. Quelle est l’étendue du nombre de buts ?",
+    "ht": "Gòl yon ekip foutbòl make nan 13 match, grafik pwen: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. Ki etandi kantite gòl yo?",
+    "es": "Goles marcados por un equipo de fútbol en 13 partidos, diagrama de puntos: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. ¿Cuál es el rango del número de goles?"
+   },
+   "a": "5",
+   "calc": "5-0",
+   "why": {
+    "en": "Largest 5 − smallest 0 = 5. (There is a gap at 4: no match had exactly 4 goals.)",
+    "fr": "Plus grande 5 − plus petite 0 = 5. (Il y a un trou à 4 : aucun match n’a eu exactement 4 buts.)",
+    "ht": "Pi gwo 5 − pi piti 0 = 5. (Gen yon twou nan 4: pa gen match ki te gen egzakteman 4 gòl.)",
+    "es": "Mayor 5 − menor 0 = 5. (Hay un hueco en 4: ningún partido tuvo exactamente 4 goles.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Goals scored by a football team in 13 matches, dot plot: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. What is the total number of goals the team scored in the 13 matches?",
+    "fr": "Buts marqués par une équipe de football en 13 matchs, diagramme en points : 0 : •••  ·  1 : ••••  ·  2 : •••  ·  3 : •  ·  5 : ••. Combien de buts l’équipe a-t-elle marqués en tout pendant les 13 matchs ?",
+    "ht": "Gòl yon ekip foutbòl make nan 13 match, grafik pwen: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. Konbyen gòl an total ekip la make nan 13 match yo?",
+    "es": "Goles marcados por un equipo de fútbol en 13 partidos, diagrama de puntos: 0: •••  ·  1: ••••  ·  2: •••  ·  3: •  ·  5: ••. ¿Cuántos goles marcó el equipo en total en los 13 partidos?"
+   },
+   "a": "23",
+   "calc": "0*3+1*4+2*3+3*1+5*2",
+   "why": {
+    "en": "Multiply each value by its number of dots and add: 0 × 3 + 1 × 4 + 2 × 3 + 3 × 1 + 5 × 2 = 0 + 4 + 6 + 3 + 10 = 23.",
+    "fr": "Multiplie chaque valeur par son nombre de points et additionne : 0 × 3 + 1 × 4 + 2 × 3 + 3 × 1 + 5 × 2 = 0 + 4 + 6 + 3 + 10 = 23.",
+    "ht": "Miltipliye chak valè pa kantite pwen li epi adisyone: 0 × 3 + 1 × 4 + 2 × 3 + 3 × 1 + 5 × 2 = 0 + 4 + 6 + 3 + 10 = 23.",
+    "es": "Multiplica cada valor por su número de puntos y suma: 0 × 3 + 1 × 4 + 2 × 3 + 3 × 1 + 5 × 2 = 0 + 4 + 6 + 3 + 10 = 23."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Minutes 25 students read yesterday, histogram: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. How many students read for at least 20 minutes?",
+    "fr": "Minutes de lecture de 25 élèves hier, histogramme : 0–9 : ███ 3  ·  10–19 : ███████ 7  ·  20–29 : █████████ 9  ·  30–39 : ████ 4  ·  40–49 : ██ 2. Combien d’élèves ont lu au moins 20 minutes ?",
+    "ht": "Minit 25 elèv te li yè, istogram: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. Konbyen elèv ki li omwen 20 minit?",
+    "es": "Minutos que leyeron ayer 25 estudiantes, histograma: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. ¿Cuántos estudiantes leyeron al menos 20 minutos?"
+   },
+   "a": "15",
+   "calc": "9+4+2",
+   "why": {
+    "en": "At least 20 minutes: the intervals 20–29, 30–39 and 40–49: 9 + 4 + 2 = 15 students.",
+    "fr": "Au moins 20 minutes : les classes 20–29, 30–39 et 40–49 : 9 + 4 + 2 = 15 élèves.",
+    "ht": "Omwen 20 minit: entèval 20–29, 30–39 ak 40–49: 9 + 4 + 2 = 15 elèv.",
+    "es": "Al menos 20 minutos: los intervalos 20–29, 30–39 y 40–49: 9 + 4 + 2 = 15 estudiantes."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Minutes 25 students read yesterday, histogram: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. Which interval holds the median?",
+    "fr": "Minutes de lecture de 25 élèves hier, histogramme : 0–9 : ███ 3  ·  10–19 : ███████ 7  ·  20–29 : █████████ 9  ·  30–39 : ████ 4  ·  40–49 : ██ 2. Quelle classe contient la médiane ?",
+    "ht": "Minit 25 elèv te li yè, istogram: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. Ki entèval ki gen medyàn nan?",
+    "es": "Minutos que leyeron ayer 25 estudiantes, histograma: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. ¿Qué intervalo contiene la mediana?"
+   },
+   "o": {
+    "en": [
+     "0–9",
+     "10–19",
+     "30–39",
+     "20–29"
+    ],
+    "fr": [
+     "0–9",
+     "10–19",
+     "30–39",
+     "20–29"
+    ],
+    "ht": [
+     "0–9",
+     "10–19",
+     "30–39",
+     "20–29"
+    ],
+    "es": [
+     "0–9",
+     "10–19",
+     "30–39",
+     "20–29"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "The median is the 13th of 25 values. Running totals: 3, then 3 + 7 = 10, then 10 + 9 = 19. The 13th value is past 10 but not past 19, so it is in 20–29.",
+    "fr": "La médiane est la 13e des 25 valeurs. Effectifs cumulés : 3, puis 3 + 7 = 10, puis 10 + 9 = 19. La 13e valeur est après 10 mais pas après 19, donc dans 20–29.",
+    "ht": "Medyàn nan se 13yèm nan 25 valè yo. Total k ap monte: 3, apre 3 + 7 = 10, apre 10 + 9 = 19. 13yèm valè a pase 10 men li pa pase 19, kidonk li nan 20–29.",
+    "es": "La mediana es el valor 13.º de 25. Totales acumulados: 3, luego 3 + 7 = 10, luego 10 + 9 = 19. El valor 13.º pasa de 10 pero no de 19, así que está en 20–29."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Minutes 25 students read yesterday, histogram: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. What percent of the students read for less than 10 minutes?",
+    "fr": "Minutes de lecture de 25 élèves hier, histogramme : 0–9 : ███ 3  ·  10–19 : ███████ 7  ·  20–29 : █████████ 9  ·  30–39 : ████ 4  ·  40–49 : ██ 2. Quel pourcentage des élèves a lu moins de 10 minutes ?",
+    "ht": "Minit 25 elèv te li yè, istogram: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. Ki pousantaj elèv ki li mwens pase 10 minit?",
+    "es": "Minutos que leyeron ayer 25 estudiantes, histograma: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. ¿Qué porcentaje de los estudiantes leyó menos de 10 minutos?"
+   },
+   "a": "12",
+   "calc": "3/25*100",
+   "why": {
+    "en": "3 students out of 25: 3 ÷ 25 = 0.12 = 12%.",
+    "fr": "3 élèves sur 25 : 3 ÷ 25 = 0,12 = 12 %.",
+    "ht": "3 elèv sou 25: 3 ÷ 25 = 0.12 = 12%.",
+    "es": "3 estudiantes de 25: 3 ÷ 25 = 0.12 = 12 %."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Minutes 25 students read yesterday, histogram: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. Can you find from this histogram exactly how long the student who read the most read for?",
+    "fr": "Minutes de lecture de 25 élèves hier, histogramme : 0–9 : ███ 3  ·  10–19 : ███████ 7  ·  20–29 : █████████ 9  ·  30–39 : ████ 4  ·  40–49 : ██ 2. Peut-on trouver avec cet histogramme exactement combien de temps a lu l’élève qui a lu le plus ?",
+    "ht": "Minit 25 elèv te li yè, istogram: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. Èske ou ka jwenn nan istogram sa a egzakteman konbyen tan elèv ki li plis la te li?",
+    "es": "Minutos que leyeron ayer 25 estudiantes, histograma: 0–9: ███ 3  ·  10–19: ███████ 7  ·  20–29: █████████ 9  ·  30–39: ████ 4  ·  40–49: ██ 2. ¿Se puede saber con este histograma exactamente cuánto tiempo leyó el estudiante que más leyó?"
+   },
+   "o": {
+    "en": [
+     "No: a histogram shows only how many values fall in each interval, so we only know it was between 40 and 49 minutes",
+     "Yes: it was 49 minutes, the end of the last interval",
+     "Yes: it was 45 minutes, the middle of the last interval",
+     "Yes: it was 40 minutes, the start of the last interval"
+    ],
+    "fr": [
+     "Non : un histogramme montre seulement combien de valeurs tombent dans chaque classe, donc on sait seulement que c’était entre 40 et 49 minutes",
+     "Oui : c’était 49 minutes, la fin de la dernière classe",
+     "Oui : c’était 45 minutes, le milieu de la dernière classe",
+     "Oui : c’était 40 minutes, le début de la dernière classe"
+    ],
+    "ht": [
+     "Non: yon istogram montre sèlman konbyen valè ki tonbe nan chak entèval, kidonk nou konnen sèlman li te ant 40 ak 49 minit",
+     "Wi: se te 49 minit, bout dènye entèval la",
+     "Wi: se te 45 minit, mitan dènye entèval la",
+     "Wi: se te 40 minit, kòmansman dènye entèval la"
+    ],
+    "es": [
+     "No: un histograma solo muestra cuántos valores caen en cada intervalo, así que solo sabemos que fue entre 40 y 49 minutos",
+     "Sí: fueron 49 minutos, el final del último intervalo",
+     "Sí: fueron 45 minutos, la mitad del último intervalo",
+     "Sí: fueron 40 minutos, el comienzo del último intervalo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The 2 values in 40–49 could be any times from 40 to 49 minutes. Grouping the data into intervals loses the exact values; a dot plot of every value would keep them.",
+    "fr": "Les 2 valeurs de 40–49 peuvent être n’importe quels temps de 40 à 49 minutes. Regrouper les données en classes fait perdre les valeurs exactes ; un diagramme en points de chaque valeur les garderait.",
+    "ht": "2 valè nan 40–49 yo ka nenpòt tan soti 40 rive 49 minit. Lè nou mete done yo an entèval, nou pèdi valè egzak yo; yon grafik pwen ak chak valè ta kenbe yo.",
+    "es": "Los 2 valores de 40–49 podrían ser cualquier tiempo de 40 a 49 minutos. Al agrupar los datos en intervalos se pierden los valores exactos; un diagrama de puntos con cada valor los conservaría."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Daily high temperatures in °C in Cap-Haïtien over 11 days (example data): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. What is the median temperature, in °C?",
+    "fr": "Températures maximales en °C à Cap-Haïtien pendant 11 jours (données d’exemple) : 29 ; 31 ; 30 ; 28 ; 32 ; 31 ; 33 ; 30 ; 29 ; 31 ; 34. Quelle est la température médiane, en °C ?",
+    "ht": "Tanperati maksimòm an °C Okap pandan 11 jou (done egzanp): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. Ki tanperati medyàn nan, an °C?",
+    "es": "Temperaturas máximas en °C en Cabo Haitiano durante 11 días (datos de ejemplo): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. ¿Cuál es la temperatura mediana, en °C?"
+   },
+   "a": "31",
+   "calc": "31",
+   "why": {
+    "en": "In order: 28, 29, 29, 30, 30, 31, 31, 31, 32, 33, 34. With 11 values the median is the 6th: 31 °C.",
+    "fr": "Dans l’ordre : 28 ; 29 ; 29 ; 30 ; 30 ; 31 ; 31 ; 31 ; 32 ; 33 ; 34. Avec 11 valeurs, la médiane est la 6e : 31 °C.",
+    "ht": "Nan lòd: 28, 29, 29, 30, 30, 31, 31, 31, 32, 33, 34. Ak 11 valè, medyàn nan se 6yèm nan: 31 °C.",
+    "es": "En orden: 28, 29, 29, 30, 30, 31, 31, 31, 32, 33, 34. Con 11 valores, la mediana es el 6.º: 31 °C."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Daily high temperatures in °C in Cap-Haïtien over 11 days (example data): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. What is the lower quartile Q1, in °C?",
+    "fr": "Températures maximales en °C à Cap-Haïtien pendant 11 jours (données d’exemple) : 29 ; 31 ; 30 ; 28 ; 32 ; 31 ; 33 ; 30 ; 29 ; 31 ; 34. Quel est le premier quartile Q1, en °C ?",
+    "ht": "Tanperati maksimòm an °C Okap pandan 11 jou (done egzanp): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. Ki premye kwatil Q1 la, an °C?",
+    "es": "Temperaturas máximas en °C en Cabo Haitiano durante 11 días (datos de ejemplo): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. ¿Cuál es el primer cuartil Q1, en °C?"
+   },
+   "a": "29",
+   "calc": "29",
+   "why": {
+    "en": "Lower half (the 5 values below the median): 28, 29, 29, 30, 30. Its middle value is 29, so Q1 = 29 °C.",
+    "fr": "Moitié inférieure (les 5 valeurs sous la médiane) : 28 ; 29 ; 29 ; 30 ; 30. Sa valeur du milieu est 29, donc Q1 = 29 °C.",
+    "ht": "Mwatye anba a (5 valè anba medyàn nan): 28, 29, 29, 30, 30. Valè nan mitan l se 29, kidonk Q1 = 29 °C.",
+    "es": "Mitad inferior (los 5 valores por debajo de la mediana): 28, 29, 29, 30, 30. Su valor del medio es 29, así que Q1 = 29 °C."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Daily high temperatures in °C in Cap-Haïtien over 11 days (example data): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. What is the upper quartile Q3, in °C?",
+    "fr": "Températures maximales en °C à Cap-Haïtien pendant 11 jours (données d’exemple) : 29 ; 31 ; 30 ; 28 ; 32 ; 31 ; 33 ; 30 ; 29 ; 31 ; 34. Quel est le troisième quartile Q3, en °C ?",
+    "ht": "Tanperati maksimòm an °C Okap pandan 11 jou (done egzanp): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. Ki twazyèm kwatil Q3 la, an °C?",
+    "es": "Temperaturas máximas en °C en Cabo Haitiano durante 11 días (datos de ejemplo): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. ¿Cuál es el tercer cuartil Q3, en °C?"
+   },
+   "a": "32",
+   "calc": "32",
+   "why": {
+    "en": "Upper half (the 5 values above the median): 31, 31, 32, 33, 34. Its middle value is 32, so Q3 = 32 °C.",
+    "fr": "Moitié supérieure (les 5 valeurs au-dessus de la médiane) : 31 ; 31 ; 32 ; 33 ; 34. Sa valeur du milieu est 32, donc Q3 = 32 °C.",
+    "ht": "Mwatye anwo a (5 valè anlè medyàn nan): 31, 31, 32, 33, 34. Valè nan mitan l se 32, kidonk Q3 = 32 °C.",
+    "es": "Mitad superior (los 5 valores por encima de la mediana): 31, 31, 32, 33, 34. Su valor del medio es 32, así que Q3 = 32 °C."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Daily high temperatures in °C in Cap-Haïtien over 11 days (example data): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. What is the interquartile range, in °C?",
+    "fr": "Températures maximales en °C à Cap-Haïtien pendant 11 jours (données d’exemple) : 29 ; 31 ; 30 ; 28 ; 32 ; 31 ; 33 ; 30 ; 29 ; 31 ; 34. Quel est l’écart interquartile, en °C ?",
+    "ht": "Tanperati maksimòm an °C Okap pandan 11 jou (done egzanp): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. Ki etandi entèkwatil la, an °C?",
+    "es": "Temperaturas máximas en °C en Cabo Haitiano durante 11 días (datos de ejemplo): 29, 31, 30, 28, 32, 31, 33, 30, 29, 31, 34. ¿Cuál es el rango intercuartílico, en °C?"
+   },
+   "a": "3",
+   "calc": "32-29",
+   "why": {
+    "en": "IQR = Q3 − Q1 = 32 − 29 = 3 °C: the middle half of the days were within 3 degrees of each other. (The range is 34 − 28 = 6 °C.)",
+    "fr": "Écart interquartile = Q3 − Q1 = 32 − 29 = 3 °C : la moitié centrale des jours étaient à moins de 3 degrés les uns des autres. (L’étendue est 34 − 28 = 6 °C.)",
+    "ht": "Etandi entèkwatil = Q3 − Q1 = 32 − 29 = 3 °C: mwatye jou ki nan mitan yo pa t depase 3 degre diferans. (Etandi a se 34 − 28 = 6 °C.)",
+    "es": "Rango intercuartílico = Q3 − Q1 = 32 − 29 = 3 °C: la mitad central de los días estuvieron a menos de 3 grados entre sí. (El rango es 34 − 28 = 6 °C.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box plot of test scores: minimum 12, Q1 = 20, median 26, Q3 = 35, maximum 50. About what percent of the scores are between 20 and 35?",
+    "fr": "Une boîte à moustaches de notes : minimum 12, Q1 = 20, médiane 26, Q3 = 35, maximum 50. Environ quel pourcentage des notes est entre 20 et 35 ?",
+    "ht": "Yon bwat a moustach nòt egzamen: minimòm 12, Q1 = 20, medyàn 26, Q3 = 35, maksimòm 50. Anviwon ki pousantaj nòt ki ant 20 ak 35?",
+    "es": "Un diagrama de caja de notas: mínimo 12, Q1 = 20, mediana 26, Q3 = 35, máximo 50. ¿Aproximadamente qué porcentaje de las notas está entre 20 y 35?"
+   },
+   "a": "50",
+   "calc": "25+25",
+   "why": {
+    "en": "From Q1 to Q3 is the box: two quarters of the data, 25% + 25% = 50%.",
+    "fr": "De Q1 à Q3, c’est la boîte : deux quarts des données, 25 % + 25 % = 50 %.",
+    "ht": "Soti nan Q1 rive nan Q3 se bwat la: de ka nan done yo, 25% + 25% = 50%.",
+    "es": "De Q1 a Q3 está la caja: dos cuartos de los datos, 25 % + 25 % = 50 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box plot of test scores: minimum 12, Q1 = 20, median 26, Q3 = 35, maximum 50. What is the interquartile range?",
+    "fr": "Une boîte à moustaches de notes : minimum 12, Q1 = 20, médiane 26, Q3 = 35, maximum 50. Quel est l’écart interquartile ?",
+    "ht": "Yon bwat a moustach nòt egzamen: minimòm 12, Q1 = 20, medyàn 26, Q3 = 35, maksimòm 50. Ki etandi entèkwatil la?",
+    "es": "Un diagrama de caja de notas: mínimo 12, Q1 = 20, mediana 26, Q3 = 35, máximo 50. ¿Cuál es el rango intercuartílico?"
+   },
+   "a": "15",
+   "calc": "35-20",
+   "why": {
+    "en": "IQR = Q3 − Q1 = 35 − 20 = 15 (the length of the box).",
+    "fr": "Écart interquartile = Q3 − Q1 = 35 − 20 = 15 (la longueur de la boîte).",
+    "ht": "Etandi entèkwatil = Q3 − Q1 = 35 − 20 = 15 (longè bwat la).",
+    "es": "Rango intercuartílico = Q3 − Q1 = 35 − 20 = 15 (el largo de la caja)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box plot of test scores: minimum 12, Q1 = 20, median 26, Q3 = 35, maximum 50. What is the range?",
+    "fr": "Une boîte à moustaches de notes : minimum 12, Q1 = 20, médiane 26, Q3 = 35, maximum 50. Quelle est l’étendue ?",
+    "ht": "Yon bwat a moustach nòt egzamen: minimòm 12, Q1 = 20, medyàn 26, Q3 = 35, maksimòm 50. Ki etandi a?",
+    "es": "Un diagrama de caja de notas: mínimo 12, Q1 = 20, mediana 26, Q3 = 35, máximo 50. ¿Cuál es el rango?"
+   },
+   "a": "38",
+   "calc": "50-12",
+   "why": {
+    "en": "Range = maximum − minimum = 50 − 12 = 38 (from the end of one whisker to the end of the other).",
+    "fr": "Étendue = maximum − minimum = 50 − 12 = 38 (d’un bout de moustache à l’autre).",
+    "ht": "Etandi = maksimòm − minimòm = 50 − 12 = 38 (soti nan bout yon moustach rive nan bout lòt la).",
+    "es": "Rango = máximo − mínimo = 50 − 12 = 38 (de la punta de un bigote a la del otro)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A box plot of test scores: minimum 12, Q1 = 20, median 26, Q3 = 35, maximum 50. 40 students took the test. About how many scored below 20?",
+    "fr": "Une boîte à moustaches de notes : minimum 12, Q1 = 20, médiane 26, Q3 = 35, maximum 50. 40 élèves ont passé l’examen. Environ combien ont eu moins de 20 ?",
+    "ht": "Yon bwat a moustach nòt egzamen: minimòm 12, Q1 = 20, medyàn 26, Q3 = 35, maksimòm 50. 40 elèv te fè egzamen an. Anviwon konbyen ki te gen mwens pase 20?",
+    "es": "Un diagrama de caja de notas: mínimo 12, Q1 = 20, mediana 26, Q3 = 35, máximo 50. 40 estudiantes hicieron el examen. ¿Aproximadamente cuántos sacaron menos de 20?"
+   },
+   "a": "10",
+   "calc": "40/4",
+   "why": {
+    "en": "Below Q1 is about a quarter of the data: 40 ÷ 4 = 10 students.",
+    "fr": "Sous Q1, il y a environ un quart des données : 40 ÷ 4 = 10 élèves.",
+    "ht": "Anba Q1 gen anviwon yon ka nan done yo: 40 ÷ 4 = 10 elèv.",
+    "es": "Por debajo de Q1 está más o menos una cuarta parte de los datos: 40 ÷ 4 = 10 estudiantes."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Class A: median 70, IQR 10. Class B: median 75, IQR 25. Which statement is best supported?",
+    "fr": "Classe A : médiane 70, écart interquartile 10. Classe B : médiane 75, écart interquartile 25. Quelle affirmation est la mieux justifiée ?",
+    "ht": "Klas A: medyàn 70, etandi entèkwatil 10. Klas B: medyàn 75, etandi entèkwatil 25. Ki deklarasyon ki pi byen jistifye?",
+    "es": "Clase A: mediana 70, rango intercuartílico 10. Clase B: mediana 75, rango intercuartílico 25. ¿Qué afirmación está mejor justificada?"
+   },
+   "o": {
+    "en": [
+     "Every student in B scored more than every student in A",
+     "B’s typical score is higher, but A’s scores are more consistent",
+     "A’s scores are more spread out than B’s",
+     "The two classes did exactly the same"
+    ],
+    "fr": [
+     "Chaque élève de B a eu plus que chaque élève de A",
+     "La note typique de B est plus haute, mais les notes de A sont plus régulières",
+     "Les notes de A sont plus dispersées que celles de B",
+     "Les deux classes ont fait exactement pareil"
+    ],
+    "ht": [
+     "Chak elèv nan B te gen plis pase chak elèv nan A",
+     "Nòt tipik B a pi wo, men nòt A yo pi regilye",
+     "Nòt A yo pi gaye pase nòt B yo",
+     "De klas yo te fè egzakteman menm bagay"
+    ],
+    "es": [
+     "Cada estudiante de B sacó más que cada estudiante de A",
+     "La nota típica de B es más alta, pero las notas de A son más regulares",
+     "Las notas de A están más dispersas que las de B",
+     "Las dos clases sacaron exactamente lo mismo"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "A higher median (75 > 70) means a higher typical score; a smaller IQR (10 < 25) means less spread. Medians do not tell us about EVERY student, and A is less spread out, not more.",
+    "fr": "Une médiane plus haute (75 > 70) signifie une note typique plus haute ; un écart interquartile plus petit (10 < 25) signifie moins de dispersion. Les médianes ne disent rien sur CHAQUE élève, et A est moins dispersée, pas plus.",
+    "ht": "Yon medyàn ki pi wo (75 > 70) vle di yon nòt tipik ki pi wo; yon etandi entèkwatil ki pi piti (10 < 25) vle di mwens gayman. Medyàn yo pa di anyen sou CHAK elèv, epi A mwens gaye, pa plis.",
+    "es": "Una mediana más alta (75 > 70) significa una nota típica más alta; un rango intercuartílico más pequeño (10 < 25) significa menos dispersión. Las medianas no dicen nada de CADA estudiante, y A está menos dispersa, no más."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the interquartile range of these 7 values: 4, 9, 2, 7, 5, 11, 6.",
+    "fr": "Trouve l’écart interquartile de ces 7 valeurs : 4 ; 9 ; 2 ; 7 ; 5 ; 11 ; 6.",
+    "ht": "Jwenn etandi entèkwatil 7 valè sa yo: 4, 9, 2, 7, 5, 11, 6.",
+    "es": "Halla el rango intercuartílico de estos 7 valores: 4, 9, 2, 7, 5, 11, 6."
+   },
+   "a": "5",
+   "calc": "9-4",
+   "why": {
+    "en": "In order: 2, 4, 5, 6, 7, 9, 11. Median 6. Lower half 2, 4, 5 → Q1 = 4; upper half 7, 9, 11 → Q3 = 9. IQR = 9 − 4 = 5.",
+    "fr": "Dans l’ordre : 2 ; 4 ; 5 ; 6 ; 7 ; 9 ; 11. Médiane 6. Moitié inférieure 2 ; 4 ; 5 → Q1 = 4 ; moitié supérieure 7 ; 9 ; 11 → Q3 = 9. Écart = 9 − 4 = 5.",
+    "ht": "Nan lòd: 2, 4, 5, 6, 7, 9, 11. Medyàn 6. Mwatye anba 2, 4, 5 → Q1 = 4; mwatye anwo 7, 9, 11 → Q3 = 9. Etandi entèkwatil = 9 − 4 = 5.",
+    "es": "En orden: 2, 4, 5, 6, 7, 9, 11. Mediana 6. Mitad inferior 2, 4, 5 → Q1 = 4; mitad superior 7, 9, 11 → Q3 = 9. Rango intercuartílico = 9 − 4 = 5."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A dot plot of the ages of everyone at a primary school (pupils and teachers) has a tall pile from 6 to 11 and a few dots spread out from 25 to 60. How would you describe its shape?",
+    "fr": "Un diagramme en points des âges de toutes les personnes d’une école primaire (élèves et enseignants) a une grande pile de 6 à 11 et quelques points dispersés de 25 à 60. Comment décrire sa forme ?",
+    "ht": "Yon grafik pwen laj tout moun nan yon lekòl primè (elèv ak pwofesè) gen yon gwo pil soti 6 rive 11 ak kèk pwen gaye soti 25 rive 60. Kijan ou ta dekri fòm li?",
+    "es": "Un diagrama de puntos de las edades de todas las personas de una escuela primaria (alumnos y maestros) tiene una pila alta de 6 a 11 y unos pocos puntos dispersos de 25 a 60. ¿Cómo describirías su forma?"
+   },
+   "o": {
+    "en": [
+     "Symmetric: the mean and the median are about equal",
+     "Skewed left: the mean is pulled below the median",
+     "Skewed right: the few large ages pull the mean above the median",
+     "Uniform: every age appears about equally often"
+    ],
+    "fr": [
+     "Symétrique : la moyenne et la médiane sont à peu près égales",
+     "Étalée vers la gauche : la moyenne est tirée sous la médiane",
+     "Étalée vers la droite : les quelques grands âges tirent la moyenne au-dessus de la médiane",
+     "Uniforme : chaque âge apparaît à peu près aussi souvent"
+    ],
+    "ht": [
+     "Simetrik: mwayèn nan ak medyàn nan prèske egal",
+     "Panche agoch: mwayèn nan rale anba medyàn nan",
+     "Panche adwat: kèk gwo laj yo rale mwayèn nan anlè medyàn nan",
+     "Inifòm: chak laj parèt prèske menm kantite fwa"
+    ],
+    "es": [
+     "Simétrica: la media y la mediana son casi iguales",
+     "Sesgada a la izquierda: la media queda por debajo de la mediana",
+     "Sesgada a la derecha: las pocas edades grandes llevan la media por encima de la mediana",
+     "Uniforme: cada edad aparece más o menos igual de veces"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "The long tail is on the side of the BIG values (the adults), so the data are skewed right. The median stays among the pupils, while the mean is pulled up by the teachers’ ages.",
+    "fr": "La longue queue est du côté des GRANDES valeurs (les adultes), donc les données sont étalées vers la droite. La médiane reste parmi les élèves, tandis que la moyenne est tirée vers le haut par les âges des enseignants.",
+    "ht": "Long ke a bò kote GWO valè yo (granmoun yo), kidonk done yo panche adwat. Medyàn nan rete pami elèv yo, pandan mwayèn nan rale monte akoz laj pwofesè yo.",
+    "es": "La cola larga está del lado de los valores GRANDES (los adultos), así que los datos están sesgados a la derecha. La mediana queda entre los alumnos, mientras que la media sube por las edades de los maestros."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "30 families answered “How many pets do you have?”: 0 pets: 8 families, 1 pet: 12, 2 pets: 6, 3 pets: 3, 4 pets: 1. How many pets are there in total?",
+    "fr": "30 familles ont répondu à « Combien d’animaux avez-vous ? » : 0 animal : 8 familles, 1 animal : 12, 2 animaux : 6, 3 animaux : 3, 4 animaux : 1. Combien d’animaux y a-t-il en tout ?",
+    "ht": "30 fanmi reponn « Konbyen bèt kay nou genyen? »: 0 bèt: 8 fanmi, 1 bèt: 12, 2 bèt: 6, 3 bèt: 3, 4 bèt: 1. Konbyen bèt kay ki genyen an total?",
+    "es": "30 familias respondieron «¿Cuántas mascotas tienen?»: 0 mascotas: 8 familias, 1 mascota: 12, 2 mascotas: 6, 3 mascotas: 3, 4 mascotas: 1. ¿Cuántas mascotas hay en total?"
+   },
+   "a": "37",
+   "calc": "1*12+2*6+3*3+4*1",
+   "why": {
+    "en": "0 × 8 + 1 × 12 + 2 × 6 + 3 × 3 + 4 × 1 = 0 + 12 + 12 + 9 + 4 = 37 pets (not 30: 30 is the number of families).",
+    "fr": "0 × 8 + 1 × 12 + 2 × 6 + 3 × 3 + 4 × 1 = 0 + 12 + 12 + 9 + 4 = 37 animaux (et non 30 : 30 est le nombre de familles).",
+    "ht": "0 × 8 + 1 × 12 + 2 × 6 + 3 × 3 + 4 × 1 = 0 + 12 + 12 + 9 + 4 = 37 bèt (pa 30: 30 se kantite fanmi).",
+    "es": "0 × 8 + 1 × 12 + 2 × 6 + 3 × 3 + 4 × 1 = 0 + 12 + 12 + 9 + 4 = 37 mascotas (no 30: 30 es el número de familias)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same 30 families (0 pets: 8, 1 pet: 12, 2 pets: 6, 3 pets: 3, 4 pets: 1). What is the median number of pets?",
+    "fr": "Mêmes 30 familles (0 animal : 8, 1 animal : 12, 2 : 6, 3 : 3, 4 : 1). Quelle est la médiane du nombre d’animaux ?",
+    "ht": "Menm 30 fanmi yo (0 bèt: 8, 1 bèt: 12, 2: 6, 3: 3, 4: 1). Ki medyàn kantite bèt kay yo?",
+    "es": "Las mismas 30 familias (0 mascotas: 8, 1 mascota: 12, 2: 6, 3: 3, 4: 1). ¿Cuál es la mediana del número de mascotas?"
+   },
+   "a": "1",
+   "calc": "(1+1)/2",
+   "why": {
+    "en": "30 values: the median is halfway between the 15th and the 16th. Families 1–8 have 0 pets and families 9–20 have 1 pet, so both the 15th and 16th are 1: median (1 + 1) ÷ 2 = 1.",
+    "fr": "30 valeurs : la médiane est à mi-chemin entre la 15e et la 16e. Les familles 1 à 8 ont 0 animal et les familles 9 à 20 ont 1 animal, donc la 15e et la 16e valent 1 : médiane (1 + 1) ÷ 2 = 1.",
+    "ht": "30 valè: medyàn nan nan mitan 15yèm ak 16yèm nan. Fanmi 1 a 8 gen 0 bèt epi fanmi 9 a 20 gen 1 bèt, kidonk 15yèm ak 16yèm nan tou de se 1: medyàn (1 + 1) ÷ 2 = 1.",
+    "es": "30 valores: la mediana está a medio camino entre el 15.º y el 16.º. Las familias 1 a 8 tienen 0 mascotas y las 9 a 20 tienen 1, así que el 15.º y el 16.º valen 1: mediana (1 + 1) ÷ 2 = 1."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You make a dot plot of these values: 2, 3, 3, 5, 3, 4, 2, 3. How many dots go above the number 3?",
+    "fr": "Tu fais un diagramme en points de ces valeurs : 2 ; 3 ; 3 ; 5 ; 3 ; 4 ; 2 ; 3. Combien de points vont au-dessus du nombre 3 ?",
+    "ht": "Ou fè yon grafik pwen ak valè sa yo: 2, 3, 3, 5, 3, 4, 2, 3. Konbyen pwen ki ale anlè nonm 3 a?",
+    "es": "Haces un diagrama de puntos con estos valores: 2, 3, 3, 5, 3, 4, 2, 3. ¿Cuántos puntos van encima del número 3?"
+   },
+   "a": "4",
+   "calc": "8-2-1-1",
+   "why": {
+    "en": "One dot for each 3 in the list: 3, 3, 3, 3 → 4 dots (8 values: two 2s, four 3s, one 4, one 5). 3 is the mode.",
+    "fr": "Un point pour chaque 3 de la liste : 3, 3, 3, 3 → 4 points (8 valeurs : deux 2, quatre 3, un 4, un 5). 3 est le mode.",
+    "ht": "Yon pwen pou chak 3 nan lis la: 3, 3, 3, 3 → 4 pwen (8 valè: de 2, kat 3, yon 4, yon 5). 3 se mòd la.",
+    "es": "Un punto por cada 3 de la lista: 3, 3, 3, 3 → 4 puntos (8 valores: dos 2, cuatro 3, un 4, un 5). 3 es la moda."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.SP1 — mean, median, mode and range): Find the mean of 12, 15, 9, 14 and 10.",
+    "fr": "Révision (M6.SP1 — moyenne, médiane, mode et étendue) : Trouve la moyenne de 12 ; 15 ; 9 ; 14 et 10.",
+    "ht": "Revizyon (M6.SP1 — mwayèn, medyàn, mòd ak etandi): Jwenn mwayèn 12, 15, 9, 14 ak 10.",
+    "es": "Repaso (M6.SP1 — media, mediana, moda y rango): Halla la media de 12, 15, 9, 14 y 10."
+   },
+   "a": "12",
+   "calc": "(12+15+9+14+10)/5",
+   "why": {
+    "en": "Add: 12 + 15 + 9 + 14 + 10 = 60. Divide by how many values: 60 ÷ 5 = 12.",
+    "fr": "Additionne : 12 + 15 + 9 + 14 + 10 = 60. Divise par le nombre de valeurs : 60 ÷ 5 = 12.",
+    "ht": "Adisyone: 12 + 15 + 9 + 14 + 10 = 60. Divize pa kantite valè: 60 ÷ 5 = 12.",
+    "es": "Suma: 12 + 15 + 9 + 14 + 10 = 60. Divide entre el número de valores: 60 ÷ 5 = 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.G2 — surface area from nets): A cube has edges of 4 cm. What is its surface area, in cm²?",
+    "fr": "Révision (M6.G2 — aire totale avec des patrons) : Un cube a des arêtes de 4 cm. Quelle est son aire totale, en cm² ?",
+    "ht": "Revizyon (M6.G2 — sifas total ak patwon): Yon kib gen arèt 4 cm. Ki sifas total li, an cm²?",
+    "es": "Repaso (M6.G2 — área total con desarrollos planos): Un cubo tiene aristas de 4 cm. ¿Cuál es su área total, en cm²?"
+   },
+   "a": "96",
+   "calc": "6*4^2",
+   "why": {
+    "en": "Its net has 6 squares of 4 × 4 = 16 cm²: 6 × 16 = 96 cm².",
+    "fr": "Son patron a 6 carrés de 4 × 4 = 16 cm² : 6 × 16 = 96 cm².",
+    "ht": "Patwon li gen 6 kare 4 × 4 = 16 cm²: 6 × 16 = 96 cm².",
+    "es": "Su desarrollo tiene 6 cuadrados de 4 × 4 = 16 cm²: 6 × 16 = 96 cm²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.RP2 — percents): 6 out of 24 students walk to school. What percent is that?",
+    "fr": "Révision (M6.RP2 — pourcentages) : 6 élèves sur 24 vont à l’école à pied. Quel pourcentage cela fait-il ?",
+    "ht": "Revizyon (M6.RP2 — pousantaj): 6 elèv sou 24 mache al lekòl. Ki pousantaj sa fè?",
+    "es": "Repaso (M6.RP2 — porcentajes): 6 de 24 estudiantes van a pie a la escuela. ¿Qué porcentaje es?"
+   },
+   "a": "25",
+   "calc": "6/24*100",
+   "why": {
+    "en": "6/24 = 1/4 = 0.25 = 25%.",
+    "fr": "6/24 = 1/4 = 0,25 = 25 %.",
+    "ht": "6/24 = 1/4 = 0.25 = 25%.",
+    "es": "6/24 = 1/4 = 0.25 = 25 %."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Make up a set of 11 whole numbers whose median is 20, whose lower quartile is 15, whose upper quartile is 30 and whose range is 40. Type your numbers in order, then type the five-number summary and a typed box plot like 5 ├──[ 10 │ 15 │ 22 ]──┤ 40 to show it works. Is there only one possible set?",
+   "fr": "Invente une série de 11 nombres entiers dont la médiane est 20, le premier quartile 15, le troisième quartile 30 et l’étendue 40. Tape tes nombres dans l’ordre, puis le résumé à cinq nombres et une boîte tapée comme 5 ├──[ 10 │ 15 │ 22 ]──┤ 40 pour montrer que cela marche. N’y a-t-il qu’une seule série possible ?",
+   "ht": "Envante yon seri 11 nonm antye ki gen medyàn 20, premye kwatil 15, twazyèm kwatil 30 ak etandi 40. Tape nonm ou yo nan lòd, apre sa tape rezime senk nonm lan ak yon bwat tape tankou 5 ├──[ 10 │ 15 │ 22 ]──┤ 40 pou montre li mache. Èske se yon sèl seri ki posib?",
+   "es": "Inventa un conjunto de 11 números enteros cuya mediana sea 20, su primer cuartil 15, su tercer cuartil 30 y su rango 40. Escribe tus números en orden, luego el resumen de cinco números y un diagrama escrito como 5 ├──[ 10 │ 15 │ 22 ]──┤ 40 para mostrar que funciona. ¿Hay un solo conjunto posible?"
+  },
+  {
+   "en": "Two shops sell mangoes. The weights (in grams) of 7 mangoes from shop A: 250, 260, 255, 270, 265, 258, 262; from shop B: 180, 320, 240, 300, 210, 350, 260. Find the median and the IQR of each shop. Type which shop you would choose if you want mangoes that are all about the same size, and which if you want the chance of a very big one, using the numbers.",
+   "fr": "Deux boutiques vendent des mangues. Les masses (en grammes) de 7 mangues de la boutique A : 250 ; 260 ; 255 ; 270 ; 265 ; 258 ; 262 ; de la boutique B : 180 ; 320 ; 240 ; 300 ; 210 ; 350 ; 260. Trouve la médiane et l’écart interquartile de chaque boutique. Tape quelle boutique tu choisirais pour avoir des mangues toutes à peu près de la même taille, et laquelle pour avoir une chance d’en avoir une très grosse, avec les nombres.",
+   "ht": "De boutik vann mango. Pwa (an gram) 7 mango nan boutik A: 250, 260, 255, 270, 265, 258, 262; nan boutik B: 180, 320, 240, 300, 210, 350, 260. Jwenn medyàn ak etandi entèkwatil chak boutik. Tape ki boutik ou ta chwazi si ou vle mango ki prèske menm gwosè, ak kiyès si ou vle gen chans jwenn yon gwo mango anpil, ak nonm yo.",
+   "es": "Dos tiendas venden mangos. Los pesos (en gramos) de 7 mangos de la tienda A: 250, 260, 255, 270, 265, 258, 262; de la tienda B: 180, 320, 240, 300, 210, 350, 260. Halla la mediana y el rango intercuartílico de cada tienda. Escribe qué tienda elegirías si quieres mangos todos más o menos del mismo tamaño, y cuál si quieres la posibilidad de uno muy grande, usando los números."
+  },
+  {
+   "en": "Write a statistical question about your own family or neighbourhood and a question about the same topic that is NOT statistical. Then type which display (dot plot, histogram or box plot) you would use for the answers to your statistical question if you asked 10 people, and which if you asked 200 people, and explain why in 3–4 sentences.",
+   "fr": "Écris une question statistique sur ta famille ou ton quartier, et une question sur le même sujet qui N’EST PAS statistique. Puis tape quel graphique (diagramme en points, histogramme ou boîte à moustaches) tu utiliserais pour les réponses à ta question statistique si tu interrogeais 10 personnes, et lequel pour 200 personnes, et explique pourquoi en 3 ou 4 phrases.",
+   "ht": "Ekri yon kesyon estatistik sou fanmi w oswa katye w, ak yon kesyon sou menm sijè a ki PA estatistik. Apre sa tape ki grafik (grafik pwen, istogram oswa bwat a moustach) ou ta itilize pou repons kesyon estatistik ou a si ou te mande 10 moun, ak kiyès si ou te mande 200 moun, epi eksplike poukisa nan 3 a 4 fraz.",
+   "es": "Escribe una pregunta estadística sobre tu familia o tu barrio y una pregunta sobre el mismo tema que NO sea estadística. Luego escribe qué gráfico (diagrama de puntos, histograma o diagrama de caja) usarías para las respuestas de tu pregunta estadística si preguntaras a 10 personas, y cuál si preguntaras a 200, y explica por qué en 3 o 4 oraciones."
+  }
+ ],
+ "task": {
+  "en": "A family statistical investigation, in the built-in sheet (🛠). (1) With a parent, choose a statistical question you can answer at home, for example: How many letters do the words on one page of a book we own have? How many minutes does each meal take to cook this week? How many centimetres is the hand span of each person in our family and among our neighbours? (2) Collect exactly 15 values (for words: the first 15 words of a page). Type them in the sheet in A1 to A10 and B1 to B5. In C1 type =SUM(A1:A10)+SUM(B1:B5) and in C2 type =C1/15: that is the mean. (3) Type your values in order, then the five-number summary (minimum, Q1, median, Q3, maximum) and the interquartile range. (4) Type a dot plot of your data, one line per value with a • for each time it appears, and a typed box plot such as 2 ├──[ 4 │ 5 │ 7 ]────┤ 12. (5) Type 3–4 sentences describing the shape (clusters, gaps, outliers, symmetric or skewed), comparing the mean and the median, and answering your question. No outside websites: only this lesson, your family and the built-in sheet.",
+  "fr": "Une enquête statistique en famille, dans le tableur intégré (🛠). (1) Avec un parent, choisis une question statistique à laquelle tu peux répondre à la maison, par exemple : Combien de lettres ont les mots d’une page d’un livre que nous avons ? Combien de minutes prend la cuisson de chaque repas cette semaine ? Combien de centimètres mesure l’empan (main ouverte, du pouce au petit doigt) de chaque personne de notre famille et de nos voisins ? (2) Recueille exactement 15 valeurs (pour les mots : les 15 premiers mots d’une page). Tape-les dans le tableur en A1 à A10 et B1 à B5 (avec un point pour les décimaux, par exemple 18.5). En C1 tape =SUM(A1:A10)+SUM(B1:B5) et en C2 tape =C1/15 : c’est la moyenne. (3) Tape tes valeurs dans l’ordre, puis le résumé à cinq nombres (minimum, Q1, médiane, Q3, maximum) et l’écart interquartile. (4) Tape un diagramme en points de tes données, une ligne par valeur avec un • pour chaque fois qu’elle apparaît, et une boîte à moustaches tapée comme 2 ├──[ 4 │ 5 │ 7 ]────┤ 12. (5) Tape 3 ou 4 phrases qui décrivent la forme (groupes, trous, valeurs aberrantes, symétrique ou étalée), comparent la moyenne et la médiane, et répondent à ta question. Aucun site extérieur : seulement cette leçon, ta famille et le tableur intégré.",
+  "ht": "Yon envestigasyon estatistik an fanmi, nan fèy kalkil entegre a (🛠). (1) Avèk yon paran, chwazi yon kesyon estatistik ou ka reponn lakay, pa egzanp: Konbyen lèt chak mo genyen nan yon paj nan yon liv nou genyen? Konbyen minit chak manje pran pou kwit semèn sa a? Konbyen santimèt pla men (men louvri, depi pous rive nan ti dwèt) chak moun nan fanmi nou ak vwazen nou yo mezire? (2) Ranmase egzakteman 15 valè (pou mo yo: 15 premye mo yon paj). Tape yo nan fèy kalkil la nan A1 rive A10 ak B1 rive B5 (ak yon pwen pou desimal, pa egzanp 18.5). Nan C1 tape =SUM(A1:A10)+SUM(B1:B5) epi nan C2 tape =C1/15: se mwayèn nan. (3) Tape valè ou yo nan lòd, apre sa rezime senk nonm lan (minimòm, Q1, medyàn, Q3, maksimòm) ak etandi entèkwatil la. (4) Tape yon grafik pwen pou done ou yo, yon liy pou chak valè ak yon • pou chak fwa li parèt, ak yon bwat a moustach tape tankou 2 ├──[ 4 │ 5 │ 7 ]────┤ 12. (5) Tape 3 a 4 fraz ki dekri fòm lan (gwoup, twou, valè ekstrèm, simetrik oswa panche), ki konpare mwayèn nan ak medyàn nan, epi ki reponn kesyon ou a. Pa gen sit deyò: sèlman leson sa a, fanmi w ak fèy kalkil entegre a.",
+  "es": "Una investigación estadística en familia, en la hoja de cálculo integrada (🛠). (1) Con un padre o una madre, elige una pregunta estadística que puedas responder en casa, por ejemplo: ¿Cuántas letras tienen las palabras de una página de un libro que tenemos? ¿Cuántos minutos tarda en cocinarse cada comida esta semana? ¿Cuántos centímetros mide el palmo (mano abierta, del pulgar al meñique) de cada persona de nuestra familia y de nuestros vecinos? (2) Reúne exactamente 15 valores (para las palabras: las 15 primeras palabras de una página). Escríbelos en la hoja de A1 a A10 y de B1 a B5 (con punto para los decimales, por ejemplo 18.5). En C1 escribe =SUM(A1:A10)+SUM(B1:B5) y en C2 escribe =C1/15: esa es la media. (3) Escribe tus valores en orden, luego el resumen de cinco números (mínimo, Q1, mediana, Q3, máximo) y el rango intercuartílico. (4) Escribe un diagrama de puntos de tus datos, una línea por valor con un • por cada vez que aparece, y un diagrama de caja escrito como 2 ├──[ 4 │ 5 │ 7 ]────┤ 12. (5) Escribe 3 o 4 oraciones que describan la forma (grupos, huecos, valores atípicos, simétrica o sesgada), comparen la media y la mediana y respondan tu pregunta. Ningún sitio externo: solo esta lección, tu familia y la hoja de cálculo integrada."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "THE MEAN ABSOLUTE DEVIATION (grade 6–7). The MAD measures spread around the MEAN: find the mean, find how far each value is from it (always counted as positive), then take the mean of those distances. For 2, 4, 6, 8, 10 the mean is 6; the distances are 4, 2, 0, 2, 4; their mean is 12 ÷ 5 = 2.4. So on average a value is 2.4 away from the mean. Use the mean with the MAD, and the median with the IQR.",
+    "A RULE FOR OUTLIERS. A common rule calls a value an outlier if it is more than 1.5 × IQR below Q1 or above Q3. These limits are called fences. With Q1 = 20 and Q3 = 32, IQR = 12 and 1.5 × 12 = 18, so the fences are 20 − 18 = 2 and 32 + 18 = 50: a value of 51 would be an outlier, a value of 49 would not. In many box plots an outlier is shown as a separate mark, and the whisker stops at the last value inside the fence.",
+    "ESTIMATING THE MEAN FROM A HISTOGRAM. The exact values are lost, so use the MIDPOINT of each interval as if every value in it were there. Intervals 0 to under 10 (midpoint 5) with 2 values, 10 to under 20 (midpoint 15) with 5 values, 20 to under 30 (midpoint 25) with 3 values: estimated mean = (5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = 160 ÷ 10 = 16. It is only an estimate — say so.",
+    "COMPARING TWO GROUPS FAIRLY. A difference between two medians matters more when the groups have little spread. A useful measure: difference of the medians ÷ the IQR (when both IQRs are about equal). Medians 72 and 78 with IQR 12: 6 ÷ 12 = 0.5 — the groups overlap a lot. Medians 72 and 96 with IQR 12: 24 ÷ 12 = 2 — the groups hardly overlap. Also watch out: a single new extreme value moves the mean a lot but the median only a little. That is why the median is called RESISTANT."
+   ],
+   "fr": [
+    "L’ÉCART MOYEN (niveau 6e–5e). L’écart moyen mesure la dispersion autour de la MOYENNE : trouve la moyenne, trouve à quelle distance chaque valeur s’en trouve (toujours comptée positivement), puis fais la moyenne de ces distances. Pour 2 ; 4 ; 6 ; 8 ; 10 la moyenne est 6 ; les distances sont 4 ; 2 ; 0 ; 2 ; 4 ; leur moyenne est 12 ÷ 5 = 2,4. En moyenne, une valeur est donc à 2,4 de la moyenne. On utilise la moyenne avec l’écart moyen, et la médiane avec l’écart interquartile.",
+    "UNE RÈGLE POUR LES VALEURS ABERRANTES. Une règle courante dit qu’une valeur est aberrante si elle est à plus de 1,5 × l’écart interquartile sous Q1 ou au-dessus de Q3. Ces limites s’appellent des barrières. Avec Q1 = 20 et Q3 = 32, l’écart interquartile vaut 12 et 1,5 × 12 = 18, donc les barrières sont 20 − 18 = 2 et 32 + 18 = 50 : une valeur de 51 serait aberrante, une valeur de 49 ne le serait pas. Dans beaucoup de boîtes à moustaches, une valeur aberrante est montrée par une marque à part, et la moustache s’arrête à la dernière valeur à l’intérieur de la barrière.",
+    "ESTIMER LA MOYENNE À PARTIR D’UN HISTOGRAMME. Les valeurs exactes sont perdues, donc on utilise le CENTRE de chaque classe comme si toutes ses valeurs y étaient. Classes de 0 à moins de 10 (centre 5) avec 2 valeurs, de 10 à moins de 20 (centre 15) avec 5 valeurs, de 20 à moins de 30 (centre 25) avec 3 valeurs : moyenne estimée = (5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = 160 ÷ 10 = 16. Ce n’est qu’une estimation — il faut le dire.",
+    "COMPARER DEUX GROUPES ÉQUITABLEMENT. Une différence entre deux médianes compte davantage quand les groupes sont peu dispersés. Une mesure utile : différence des médianes ÷ écart interquartile (quand les deux écarts sont à peu près égaux). Médianes 72 et 78 avec un écart de 12 : 6 ÷ 12 = 0,5 — les groupes se chevauchent beaucoup. Médianes 72 et 96 avec un écart de 12 : 24 ÷ 12 = 2 — les groupes se chevauchent à peine. Attention aussi : une seule nouvelle valeur extrême déplace beaucoup la moyenne mais très peu la médiane. C’est pourquoi on dit que la médiane est RÉSISTANTE."
+   ],
+   "ht": [
+    "DEVYASYON ABSOLI MWAYÈN (nivo 6yèm–7yèm ane). DAM nan mezire jan done yo gaye ozalantou MWAYÈN nan: jwenn mwayèn nan, jwenn ki distans chak valè ye de li (toujou konte pozitif), apre sa pran mwayèn distans sa yo. Pou 2, 4, 6, 8, 10 mwayèn nan se 6; distans yo se 4, 2, 0, 2, 4; mwayèn yo se 12 ÷ 5 = 2.4. Kidonk an mwayèn yon valè 2.4 lwen mwayèn nan. Sèvi ak mwayèn nan ansanm ak DAM nan, ak medyàn nan ansanm ak etandi entèkwatil la.",
+    "YON RÈG POU VALÈ EKSTRÈM. Yon règ komen di yon valè se yon valè ekstrèm si li plis pase 1.5 × etandi entèkwatil anba Q1 oswa anlè Q3. Limit sa yo rele baryè. Ak Q1 = 20 ak Q3 = 32, etandi entèkwatil la se 12 epi 1.5 × 12 = 18, kidonk baryè yo se 20 − 18 = 2 ak 32 + 18 = 50: yon valè 51 ta yon valè ekstrèm, yon valè 49 pa ta youn. Nan anpil bwat a moustach, yo montre yon valè ekstrèm ak yon mak apa, epi moustach la kanpe nan dènye valè ki anndan baryè a.",
+    "ESTIME MWAYÈN NAN APATI YON ISTOGRAM. Valè egzak yo pèdi, kidonk sèvi ak MITAN chak entèval tankou si tout valè ladan l te la. Entèval 0 rive anba 10 (mitan 5) ak 2 valè, 10 rive anba 20 (mitan 15) ak 5 valè, 20 rive anba 30 (mitan 25) ak 3 valè: mwayèn estime = (5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = 160 ÷ 10 = 16. Se yon estimasyon sèlman — di sa.",
+    "KONPARE DE GWOUP AK JISTIS. Yon diferans ant de medyàn pi enpòtan lè gwoup yo pa twò gaye. Yon mezi itil: diferans medyàn yo ÷ etandi entèkwatil la (lè de etandi yo prèske egal). Medyàn 72 ak 78 ak etandi 12: 6 ÷ 12 = 0.5 — gwoup yo kouvri youn lòt anpil. Medyàn 72 ak 96 ak etandi 12: 24 ÷ 12 = 2 — gwoup yo prèske pa kouvri youn lòt. Fè atansyon tou: yon sèl nouvo valè ekstrèm deplase mwayèn nan anpil men li deplase medyàn nan yon ti kras sèlman. Se poutèt sa yo di medyàn nan REZISTAN."
+   ],
+   "es": [
+    "LA DESVIACIÓN MEDIA ABSOLUTA (nivel de 6.º a 7.º). La DMA mide la dispersión alrededor de la MEDIA: halla la media, halla a qué distancia está cada valor de ella (siempre contada como positiva) y luego saca la media de esas distancias. Para 2, 4, 6, 8, 10 la media es 6; las distancias son 4, 2, 0, 2, 4; su media es 12 ÷ 5 = 2.4. Así que, en promedio, un valor está a 2.4 de la media. Usa la media con la DMA, y la mediana con el rango intercuartílico.",
+    "UNA REGLA PARA LOS VALORES ATÍPICOS. Una regla común dice que un valor es atípico si está más de 1.5 × el rango intercuartílico por debajo de Q1 o por encima de Q3. Esos límites se llaman vallas. Con Q1 = 20 y Q3 = 32, el rango intercuartílico es 12 y 1.5 × 12 = 18, así que las vallas son 20 − 18 = 2 y 32 + 18 = 50: un valor de 51 sería atípico, uno de 49 no. En muchos diagramas de caja el valor atípico se muestra con una marca aparte, y el bigote termina en el último valor dentro de la valla.",
+    "ESTIMAR LA MEDIA A PARTIR DE UN HISTOGRAMA. Los valores exactos se pierden, así que se usa el PUNTO MEDIO de cada intervalo como si todos sus valores estuvieran allí. Intervalos de 0 a menos de 10 (punto medio 5) con 2 valores, de 10 a menos de 20 (punto medio 15) con 5 valores, de 20 a menos de 30 (punto medio 25) con 3 valores: media estimada = (5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = 160 ÷ 10 = 16. Es solo una estimación, y hay que decirlo.",
+    "COMPARAR DOS GRUPOS CON JUSTICIA. Una diferencia entre dos medianas importa más cuando los grupos están poco dispersos. Una medida útil: diferencia de las medianas ÷ rango intercuartílico (cuando los dos rangos son parecidos). Medianas 72 y 78 con rango 12: 6 ÷ 12 = 0.5; los grupos se superponen mucho. Medianas 72 y 96 con rango 12: 24 ÷ 12 = 2; los grupos apenas se superponen. Cuidado también: un solo valor extremo nuevo mueve mucho la media pero muy poco la mediana. Por eso se dice que la mediana es RESISTENTE."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the mean absolute deviation (MAD) of 2, 4, 6, 8, 10.",
+     "fr": "Trouve l’écart moyen de 2 ; 4 ; 6 ; 8 ; 10.",
+     "ht": "Jwenn devyasyon absoli mwayèn (DAM) 2, 4, 6, 8, 10.",
+     "es": "Halla la desviación media absoluta (DMA) de 2, 4, 6, 8, 10."
+    },
+    "a": "2.4",
+    "calc": "(4+2+0+2+4)/5",
+    "why": {
+     "en": "Mean = 30 ÷ 5 = 6. Distances from 6: 4, 2, 0, 2, 4 (sum 12). MAD = 12 ÷ 5 = 2.4.",
+     "fr": "Moyenne = 30 ÷ 5 = 6. Distances à 6 : 4 ; 2 ; 0 ; 2 ; 4 (somme 12). Écart moyen = 12 ÷ 5 = 2,4.",
+     "ht": "Mwayèn = 30 ÷ 5 = 6. Distans ak 6: 4, 2, 0, 2, 4 (sòm 12). DAM = 12 ÷ 5 = 2.4.",
+     "es": "Media = 30 ÷ 5 = 6. Distancias a 6: 4, 2, 0, 2, 4 (suma 12). DMA = 12 ÷ 5 = 2.4."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the mean absolute deviation of 3, 5, 5, 7, 10.",
+     "fr": "Trouve l’écart moyen de 3 ; 5 ; 5 ; 7 ; 10.",
+     "ht": "Jwenn devyasyon absoli mwayèn 3, 5, 5, 7, 10.",
+     "es": "Halla la desviación media absoluta de 3, 5, 5, 7, 10."
+    },
+    "a": "2",
+    "calc": "(3+1+1+1+4)/5",
+    "why": {
+     "en": "Mean = 30 ÷ 5 = 6. Distances: 3, 1, 1, 1, 4 (sum 10). MAD = 10 ÷ 5 = 2.",
+     "fr": "Moyenne = 30 ÷ 5 = 6. Distances : 3 ; 1 ; 1 ; 1 ; 4 (somme 10). Écart moyen = 10 ÷ 5 = 2.",
+     "ht": "Mwayèn = 30 ÷ 5 = 6. Distans: 3, 1, 1, 1, 4 (sòm 10). DAM = 10 ÷ 5 = 2.",
+     "es": "Media = 30 ÷ 5 = 6. Distancias: 3, 1, 1, 1, 4 (suma 10). DMA = 10 ÷ 5 = 2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A data set has Q1 = 20 and Q3 = 32. Using the 1.5 × IQR rule, what is the upper fence (the largest value that is not an outlier)?",
+     "fr": "Une série a Q1 = 20 et Q3 = 32. Avec la règle 1,5 × écart interquartile, quelle est la barrière haute (la plus grande valeur qui n’est pas aberrante) ?",
+     "ht": "Yon seri done gen Q1 = 20 ak Q3 = 32. Ak règ 1.5 × etandi entèkwatil la, ki baryè anwo a (pi gwo valè ki pa yon valè ekstrèm)?",
+     "es": "Un conjunto de datos tiene Q1 = 20 y Q3 = 32. Con la regla de 1.5 × rango intercuartílico, ¿cuál es la valla superior (el mayor valor que no es atípico)?"
+    },
+    "a": "50",
+    "calc": "32+1.5*(32-20)",
+    "why": {
+     "en": "IQR = 32 − 20 = 12; 1.5 × 12 = 18; upper fence = 32 + 18 = 50.",
+     "fr": "Écart = 32 − 20 = 12 ; 1,5 × 12 = 18 ; barrière haute = 32 + 18 = 50.",
+     "ht": "Etandi entèkwatil = 32 − 20 = 12; 1.5 × 12 = 18; baryè anwo = 32 + 18 = 50.",
+     "es": "Rango intercuartílico = 32 − 20 = 12; 1.5 × 12 = 18; valla superior = 32 + 18 = 50."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same data (Q1 = 20, Q3 = 32). What is the lower fence?",
+     "fr": "Même série (Q1 = 20, Q3 = 32). Quelle est la barrière basse ?",
+     "ht": "Menm done (Q1 = 20, Q3 = 32). Ki baryè anba a?",
+     "es": "Mismos datos (Q1 = 20, Q3 = 32). ¿Cuál es la valla inferior?"
+    },
+    "a": "2",
+    "calc": "20-1.5*(32-20)",
+    "why": {
+     "en": "Lower fence = Q1 − 1.5 × IQR = 20 − 18 = 2. A value below 2 would be an outlier.",
+     "fr": "Barrière basse = Q1 − 1,5 × écart = 20 − 18 = 2. Une valeur sous 2 serait aberrante.",
+     "ht": "Baryè anba = Q1 − 1.5 × etandi entèkwatil = 20 − 18 = 2. Yon valè anba 2 ta yon valè ekstrèm.",
+     "es": "Valla inferior = Q1 − 1.5 × rango intercuartílico = 20 − 18 = 2. Un valor por debajo de 2 sería atípico."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "The 7 values 12, 15, 16, 18, 19, 21, 45. Is 45 an outlier by the 1.5 × IQR rule?",
+     "fr": "Les 7 valeurs 12 ; 15 ; 16 ; 18 ; 19 ; 21 ; 45. La valeur 45 est-elle aberrante selon la règle 1,5 × écart interquartile ?",
+     "ht": "7 valè sa yo: 12, 15, 16, 18, 19, 21, 45. Èske 45 se yon valè ekstrèm dapre règ 1.5 × etandi entèkwatil la?",
+     "es": "Los 7 valores 12, 15, 16, 18, 19, 21, 45. ¿Es 45 un valor atípico según la regla de 1.5 × rango intercuartílico?"
+    },
+    "o": {
+     "en": [
+      "No: 45 is below Q3 + 1.5 × IQR",
+      "Yes: 45 is above Q3 + 1.5 × IQR = 30",
+      "No: only negative values can be outliers",
+      "Yes: the maximum is always an outlier"
+     ],
+     "fr": [
+      "Non : 45 est sous Q3 + 1,5 × écart",
+      "Oui : 45 est au-dessus de Q3 + 1,5 × écart = 30",
+      "Non : seules les valeurs négatives peuvent être aberrantes",
+      "Oui : le maximum est toujours aberrant"
+     ],
+     "ht": [
+      "Non: 45 anba Q3 + 1.5 × etandi entèkwatil",
+      "Wi: 45 anlè Q3 + 1.5 × etandi entèkwatil = 30",
+      "Non: se sèlman valè negatif ki ka valè ekstrèm",
+      "Wi: maksimòm nan toujou yon valè ekstrèm"
+     ],
+     "es": [
+      "No: 45 está por debajo de Q3 + 1.5 × rango intercuartílico",
+      "Sí: 45 está por encima de Q3 + 1.5 × rango intercuartílico = 30",
+      "No: solo los valores negativos pueden ser atípicos",
+      "Sí: el máximo siempre es atípico"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "Median 18; lower half 12, 15, 16 → Q1 = 15; upper half 19, 21, 45 → Q3 = 21. IQR = 6, 1.5 × 6 = 9, upper fence 21 + 9 = 30. 45 > 30, so it is an outlier.",
+     "fr": "Médiane 18 ; moitié inférieure 12 ; 15 ; 16 → Q1 = 15 ; moitié supérieure 19 ; 21 ; 45 → Q3 = 21. Écart = 6, 1,5 × 6 = 9, barrière haute 21 + 9 = 30. 45 > 30, donc c’est une valeur aberrante.",
+     "ht": "Medyàn 18; mwatye anba 12, 15, 16 → Q1 = 15; mwatye anwo 19, 21, 45 → Q3 = 21. Etandi = 6, 1.5 × 6 = 9, baryè anwo 21 + 9 = 30. 45 > 30, kidonk se yon valè ekstrèm.",
+     "es": "Mediana 18; mitad inferior 12, 15, 16 → Q1 = 15; mitad superior 19, 21, 45 → Q3 = 21. Rango = 6, 1.5 × 6 = 9, valla superior 21 + 9 = 30. 45 > 30, así que es atípico."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Histogram: 0 to under 10: 2 values; 10 to under 20: 5 values; 20 to under 30: 3 values. Using the midpoints, estimate the mean.",
+     "fr": "Histogramme : de 0 à moins de 10 : 2 valeurs ; de 10 à moins de 20 : 5 valeurs ; de 20 à moins de 30 : 3 valeurs. Avec les centres des classes, estime la moyenne.",
+     "ht": "Istogram: 0 rive anba 10: 2 valè; 10 rive anba 20: 5 valè; 20 rive anba 30: 3 valè. Ak mitan entèval yo, estime mwayèn nan.",
+     "es": "Histograma: de 0 a menos de 10: 2 valores; de 10 a menos de 20: 5 valores; de 20 a menos de 30: 3 valores. Con los puntos medios, estima la media."
+    },
+    "a": "16",
+    "calc": "(5*2+15*5+25*3)/10",
+    "why": {
+     "en": "Midpoints 5, 15, 25. (5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = (10 + 75 + 75) ÷ 10 = 160 ÷ 10 = 16 (an estimate).",
+     "fr": "Centres 5, 15, 25. (5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = (10 + 75 + 75) ÷ 10 = 160 ÷ 10 = 16 (une estimation).",
+     "ht": "Mitan 5, 15, 25. (5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = (10 + 75 + 75) ÷ 10 = 160 ÷ 10 = 16 (yon estimasyon).",
+     "es": "Puntos medios 5, 15, 25. (5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = (10 + 75 + 75) ÷ 10 = 160 ÷ 10 = 16 (una estimación)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two groups have medians 72 and 78, and both have an IQR of 12. What is the difference of the medians divided by the IQR?",
+     "fr": "Deux groupes ont pour médianes 72 et 78, et tous deux un écart interquartile de 12. Combien vaut la différence des médianes divisée par l’écart interquartile ?",
+     "ht": "De gwoup gen medyàn 72 ak 78, epi tou de gen yon etandi entèkwatil 12. Konbyen diferans medyàn yo divize pa etandi entèkwatil la bay?",
+     "es": "Dos grupos tienen medianas 72 y 78, y los dos un rango intercuartílico de 12. ¿Cuánto es la diferencia de las medianas dividida entre el rango intercuartílico?"
+    },
+    "a": "0.5",
+    "calc": "(78-72)/12",
+    "why": {
+     "en": "(78 − 72) ÷ 12 = 6 ÷ 12 = 0.5: the difference is only half a box length, so the two groups overlap a lot.",
+     "fr": "(78 − 72) ÷ 12 = 6 ÷ 12 = 0,5 : la différence ne fait qu’une demi-longueur de boîte, donc les deux groupes se chevauchent beaucoup.",
+     "ht": "(78 − 72) ÷ 12 = 6 ÷ 12 = 0.5: diferans lan se sèlman mwatye longè yon bwat, kidonk de gwoup yo kouvri youn lòt anpil.",
+     "es": "(78 − 72) ÷ 12 = 6 ÷ 12 = 0.5: la diferencia es solo media caja, así que los dos grupos se superponen mucho."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A box plot summarises 200 values, with Q1 = 40. About how many values are below 40?",
+     "fr": "Une boîte à moustaches résume 200 valeurs, avec Q1 = 40. Environ combien de valeurs sont sous 40 ?",
+     "ht": "Yon bwat a moustach rezime 200 valè, ak Q1 = 40. Anviwon konbyen valè ki anba 40?",
+     "es": "Un diagrama de caja resume 200 valores, con Q1 = 40. ¿Aproximadamente cuántos valores están por debajo de 40?"
+    },
+    "a": "50",
+    "calc": "200/4",
+    "why": {
+     "en": "About a quarter of the values are below Q1: 200 ÷ 4 = 50.",
+     "fr": "Environ un quart des valeurs sont sous Q1 : 200 ÷ 4 = 50.",
+     "ht": "Anviwon yon ka nan valè yo anba Q1: 200 ÷ 4 = 50.",
+     "es": "Más o menos una cuarta parte de los valores está por debajo de Q1: 200 ÷ 4 = 50."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The values 3, 5, 7, 9, 11 have median 7. The value 100 is added. What is the new median?",
+     "fr": "Les valeurs 3 ; 5 ; 7 ; 9 ; 11 ont pour médiane 7. On ajoute la valeur 100. Quelle est la nouvelle médiane ?",
+     "ht": "Valè 3, 5, 7, 9, 11 yo gen medyàn 7. Yo ajoute valè 100. Ki nouvo medyàn nan?",
+     "es": "Los valores 3, 5, 7, 9, 11 tienen mediana 7. Se añade el valor 100. ¿Cuál es la nueva mediana?"
+    },
+    "a": "8",
+    "calc": "(7+9)/2",
+    "why": {
+     "en": "6 values now: 3, 5, 7, 9, 11, 100. The median is halfway between the 3rd and 4th: (7 + 9) ÷ 2 = 8. It moved by only 1.",
+     "fr": "6 valeurs maintenant : 3 ; 5 ; 7 ; 9 ; 11 ; 100. La médiane est à mi-chemin entre la 3e et la 4e : (7 + 9) ÷ 2 = 8. Elle n’a bougé que de 1.",
+     "ht": "6 valè kounye a: 3, 5, 7, 9, 11, 100. Medyàn nan nan mitan 3yèm ak 4yèm nan: (7 + 9) ÷ 2 = 8. Li deplase 1 sèlman.",
+     "es": "Ahora hay 6 valores: 3, 5, 7, 9, 11, 100. La mediana está a medio camino entre el 3.º y el 4.º: (7 + 9) ÷ 2 = 8. Solo se movió 1."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same values with 100 added (3, 5, 7, 9, 11, 100). What is the new mean?",
+     "fr": "Mêmes valeurs avec 100 ajouté (3 ; 5 ; 7 ; 9 ; 11 ; 100). Quelle est la nouvelle moyenne ?",
+     "ht": "Menm valè yo ak 100 ajoute (3, 5, 7, 9, 11, 100). Ki nouvo mwayèn nan?",
+     "es": "Los mismos valores con 100 añadido (3, 5, 7, 9, 11, 100). ¿Cuál es la nueva media?"
+    },
+    "a": "22.5",
+    "calc": "(3+5+7+9+11+100)/6",
+    "why": {
+     "en": "Sum 135, 6 values: 135 ÷ 6 = 22.5. The mean jumped from 7 to 22.5, while the median only went from 7 to 8: the median is resistant to outliers.",
+     "fr": "Somme 135, 6 valeurs : 135 ÷ 6 = 22,5. La moyenne a sauté de 7 à 22,5, alors que la médiane n’est passée que de 7 à 8 : la médiane résiste aux valeurs aberrantes.",
+     "ht": "Sòm 135, 6 valè: 135 ÷ 6 = 22.5. Mwayèn nan sote soti 7 rive 22.5, pandan medyàn nan pase sèlman de 7 a 8: medyàn nan reziste kont valè ekstrèm.",
+     "es": "Suma 135, 6 valores: 135 ÷ 6 = 22.5. La media saltó de 7 a 22.5, mientras que la mediana solo pasó de 7 a 8: la mediana resiste a los valores atípicos."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): two books, one question. Question: “Are the words longer in a book for adults than in a book for young children?” (1) With a parent, choose two books or magazines at home: one for young children and one for adults (in any language you read). From each, count the letters of the first 15 words of a page. (2) In the built-in sheet, type the 15 values for the children’s book in A1 to A10 and B1 to B5, and in C1 type =SUM(A1:A10)+SUM(B1:B5) and in C2 =C1/15 for the mean. Write down the results, then replace the values with the 15 values of the adults’ book and do the same. (3) For each book, type the values in order, the five-number summary, the IQR, the mean and the mean absolute deviation. (4) Type the two box plots one under the other, for example 1 ├─[ 3 │ 4 │ 5 ]──┤ 9 and 2 ├──[ 4 │ 6 │ 8 ]────┤ 13, so they can be compared. Use the 1.5 × IQR rule to check each book for outliers. (5) Type 5–6 sentences answering the question: compare the medians and the IQRs, say how much the groups overlap (difference of medians ÷ IQR), and say why 15 words from one page might not be enough to be sure. No outside websites.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : deux livres, une question. Question : « Les mots sont-ils plus longs dans un livre pour adultes que dans un livre pour jeunes enfants ? » (1) Avec un parent, choisis deux livres ou magazines à la maison : un pour jeunes enfants et un pour adultes (dans n’importe quelle langue que tu lis). Dans chacun, compte les lettres des 15 premiers mots d’une page. (2) Dans le tableur intégré, tape les 15 valeurs du livre pour enfants en A1 à A10 et B1 à B5, et en C1 tape =SUM(A1:A10)+SUM(B1:B5) et en C2 =C1/15 pour la moyenne. Note les résultats, puis remplace les valeurs par les 15 valeurs du livre pour adultes et fais de même. (3) Pour chaque livre, tape les valeurs dans l’ordre, le résumé à cinq nombres, l’écart interquartile, la moyenne et l’écart moyen. (4) Tape les deux boîtes à moustaches l’une sous l’autre, par exemple 1 ├─[ 3 │ 4 │ 5 ]──┤ 9 et 2 ├──[ 4 │ 6 │ 8 ]────┤ 13, pour pouvoir les comparer. Utilise la règle 1,5 × écart interquartile pour chercher des valeurs aberrantes dans chaque livre. (5) Tape 5 ou 6 phrases qui répondent à la question : compare les médianes et les écarts interquartiles, dis à quel point les groupes se chevauchent (différence des médianes ÷ écart interquartile), et dis pourquoi 15 mots d’une seule page ne suffisent peut-être pas pour être sûr. Aucun site extérieur.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou): de liv, yon sèl kesyon. Kesyon: « Èske mo yo pi long nan yon liv pou granmoun pase nan yon liv pou ti timoun? » (1) Avèk yon paran, chwazi de liv oswa magazin lakay: youn pou ti timoun ak youn pou granmoun (nan nenpòt lang ou li). Nan chak, konte lèt 15 premye mo yon paj. (2) Nan fèy kalkil entegre a, tape 15 valè liv timoun nan nan A1 rive A10 ak B1 rive B5, epi nan C1 tape =SUM(A1:A10)+SUM(B1:B5) ak nan C2 =C1/15 pou mwayèn nan. Ekri rezilta yo, apre sa ranplase valè yo ak 15 valè liv granmoun nan epi fè menm bagay la. (3) Pou chak liv, tape valè yo nan lòd, rezime senk nonm lan, etandi entèkwatil la, mwayèn nan ak devyasyon absoli mwayèn nan. (4) Tape de bwat a moustach yo youn anba lòt, pa egzanp 1 ├─[ 3 │ 4 │ 5 ]──┤ 9 ak 2 ├──[ 4 │ 6 │ 8 ]────┤ 13, pou ou ka konpare yo. Sèvi ak règ 1.5 × etandi entèkwatil la pou chèche valè ekstrèm nan chak liv. (5) Tape 5 a 6 fraz ki reponn kesyon an: konpare medyàn yo ak etandi entèkwatil yo, di konbyen gwoup yo kouvri youn lòt (diferans medyàn ÷ etandi entèkwatil), epi di poukisa 15 mo nan yon sèl paj ka pa ase pou w sèten. Pa gen sit deyò.",
+   "es": "Proyecto para ir más lejos (20 a 30 minutos, escrito en tu diario): dos libros, una pregunta. Pregunta: «¿Son más largas las palabras en un libro para adultos que en un libro para niños pequeños?» (1) Con un padre o una madre, elige dos libros o revistas de casa: uno para niños pequeños y otro para adultos (en cualquier idioma que leas). En cada uno, cuenta las letras de las 15 primeras palabras de una página. (2) En la hoja de cálculo integrada, escribe los 15 valores del libro infantil de A1 a A10 y de B1 a B5; en C1 escribe =SUM(A1:A10)+SUM(B1:B5) y en C2 =C1/15 para la media. Anota los resultados, luego cambia los valores por los 15 valores del libro para adultos y haz lo mismo. (3) Para cada libro, escribe los valores en orden, el resumen de cinco números, el rango intercuartílico, la media y la desviación media absoluta. (4) Escribe los dos diagramas de caja uno debajo del otro, por ejemplo 1 ├─[ 3 │ 4 │ 5 ]──┤ 9 y 2 ├──[ 4 │ 6 │ 8 ]────┤ 13, para poder compararlos. Usa la regla de 1.5 × rango intercuartílico para buscar valores atípicos en cada libro. (5) Escribe 5 o 6 oraciones que respondan la pregunta: compara las medianas y los rangos intercuartílicos, di cuánto se superponen los grupos (diferencia de medianas ÷ rango intercuartílico) y explica por qué 15 palabras de una sola página quizá no basten para estar seguro. Ningún sitio externo."
+  }
+ }
+}
