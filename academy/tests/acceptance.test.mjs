@@ -999,10 +999,11 @@ test('21. never an empty day (owner, Dec 9 2026): a block with no lesson gets a 
   // every core block of an 8th grader for 20 weeks and of a 4th grader for 10 weeks has a lesson or a substitute lesson or the challenge
   const jake = mk({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en' }), ctx = { k12: K, lessons };
   let subs = 0;
-  // a 5th grader too (grade-5 science and world are written since PR #235, English since PR #236), and a 6th grader, whose English,
-  // science and world lessons are not written yet, so his blocks must reach the substitute (the 4th grader's no longer do since W4.1)
+  // a 5th grader too (grade-5 science and world are written since PR #235, English since PR #236), and a 7th grader, whose English,
+  // science and world lessons are not written yet, so his blocks must reach the substitute (the 4th grader's no longer do since W4.1;
+  // the 6th grader's no longer do since grade-6 world W6.1 was written)
   const ben = mk({ grade: '5', ageRange: '10', country: 'US', homeLangs: ['en'], uiLang: 'en' });
-  const eli = mk({ grade: '6', ageRange: '11', country: 'TT', homeLangs: ['en'], uiLang: 'en' });
+  const eli = mk({ grade: '7', ageRange: '12', country: 'TT', homeLangs: ['en'], uiLang: 'en' });
   for (const [who, weeks] of [[jake, 20], [ana, 10], [ben, 10], [eli, 10]]) for (let w = 2; w <= weeks; w++) {
     const d = new Date(Date.UTC(2026, 10, 30 + (w - 1) * 7 + 1)).toISOString().slice(0, 10), p = buildPlan(who, cur, d, ctx);
     for (const b of p.blocks || []) {
@@ -1927,7 +1928,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1', 'W8.NOW', 'F8.1', 'W4.2', 'M8.N2', 'S8.GEN', 'W8.ECO', 'W4.3', 'M8.A6', 'S8.EVO', 'W8.HS', 'W4.4', 'M8.G2', 'M8.G4', 'M8.G3', 'M8.PS', 'W4.5', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'W3.1', 'M5.NF2', 'M5.MD1', 'M6.NS2', 'W3.2', 'M6.RP1', 'M6.RP2', 'W3.3', 'M4.OA1', 'M4.OA2', 'M4.NF1', 'W3.4', 'M4.OA3', 'M4.G1', 'W3.5', 'M4.NBT1', 'M4.NF2', 'M4.NF3', 'M3.OA1', 'M3.OA2', 'M4.NF4', 'M4.MD1', 'M4.MD2', 'M3.OA3', 'M3.NBT1', 'M4.G2', 'E4.RL1-es', 'M3.NBT2', 'M3.NF1', 'E4.RL2-es', 'E4.RL3-es', 'M3.NF2', 'M3.MD1', 'E4.RI1-es', 'E4.RI2-es', 'M3.MD2', 'M3.MD3', 'E4.W1-es', 'E4.W2-es', 'M3.DA1', 'S3.LS1', 'E4.L1-es', 'E4.V1-es', 'S3.LS2', 'S3.LS3', 'E4.R1-es', 'E4.RL1', 'S3.PS1', 'S3.ES1', 'E4.RL2', 'E4.RL3', 'M5.NBT2', 'M5.OA2', 'E4.RI1', 'E4.RI2', 'M5.MD2', 'M5.G1', 'E4.W1', 'E4.W2', 'M5.G2', 'M5.DA1', 'E4.L1', 'E4.V1', 'S5.PS1', 'S5.PS2', 'E4.R1', 'E3.FS1', 'S5.LS1', 'S5.LS2', 'E3.FS2', 'E3.RL1', 'S5.ES1', 'S5.ES2', 'E3.RI1', 'E3.W1', 'S5.SP1', 'W5.1', 'E3.W2', 'W5.2', 'W5.3', 'W5.4', 'W5.5', 'E5.RL1', 'E5.RL2', 'E5.RI1', 'E5.RI2', 'E5.W1', 'E5.W2', 'E5.L1', 'E5.V1', 'M6.NS1', 'M6.NS4', 'M6.G2', 'M6.SP2', 'E6.RL1', 'E6.RL2', 'E6.RI1', 'E6.RI2', 'E6.W1', 'E6.W2', 'E6.L1', 'E6.V1', 'E6.SL1', 'BI8.1', 'AR8.1', 'MU8.1', 'HL8.1', 'CS8.1', 'BI8.2', 'AR8.2', 'MU8.2', 'CS8.2', 'BI8.3', 'HL8.2', 'BI8.4', 'AR8.3', 'MU8.3', 'CS8.3', 'BI8.5', 'HL8.3', 'AR8.4', 'MU8.4', 'CS8.4', 'BI8.6', 'AR8.5', 'BI8.7', 'MU8.5', 'HL8.4', 'CS8.5', 'BI8.8', 'AR8.6', 'MU8.6', 'CS8.6', 'BI8.9', 'HL8.5', 'S6.LS1', 'S6.PS1', 'BI8.10', 'AR8.7', 'S6.PS2', 'S6.ES1', 'MU8.7', 'CS8.7', 'S6.ES2', 'S6.SPACE', 'BI8.11', 'HL8.6', 'S6.SP1', 'S6.SP2', 'AR8.8', 'MU8.8'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1', 'W8.NOW', 'F8.1', 'W4.2', 'M8.N2', 'S8.GEN', 'W8.ECO', 'W4.3', 'M8.A6', 'S8.EVO', 'W8.HS', 'W4.4', 'M8.G2', 'M8.G4', 'M8.G3', 'M8.PS', 'W4.5', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'W3.1', 'M5.NF2', 'M5.MD1', 'M6.NS2', 'W3.2', 'M6.RP1', 'M6.RP2', 'W3.3', 'M4.OA1', 'M4.OA2', 'M4.NF1', 'W3.4', 'M4.OA3', 'M4.G1', 'W3.5', 'M4.NBT1', 'M4.NF2', 'M4.NF3', 'M3.OA1', 'M3.OA2', 'M4.NF4', 'M4.MD1', 'M4.MD2', 'M3.OA3', 'M3.NBT1', 'M4.G2', 'E4.RL1-es', 'M3.NBT2', 'M3.NF1', 'E4.RL2-es', 'E4.RL3-es', 'M3.NF2', 'M3.MD1', 'E4.RI1-es', 'E4.RI2-es', 'M3.MD2', 'M3.MD3', 'E4.W1-es', 'E4.W2-es', 'M3.DA1', 'S3.LS1', 'E4.L1-es', 'E4.V1-es', 'S3.LS2', 'S3.LS3', 'E4.R1-es', 'E4.RL1', 'S3.PS1', 'S3.ES1', 'E4.RL2', 'E4.RL3', 'M5.NBT2', 'M5.OA2', 'E4.RI1', 'E4.RI2', 'M5.MD2', 'M5.G1', 'E4.W1', 'E4.W2', 'M5.G2', 'M5.DA1', 'E4.L1', 'E4.V1', 'S5.PS1', 'S5.PS2', 'E4.R1', 'E3.FS1', 'S5.LS1', 'S5.LS2', 'E3.FS2', 'E3.RL1', 'S5.ES1', 'S5.ES2', 'E3.RI1', 'E3.W1', 'S5.SP1', 'W5.1', 'E3.W2', 'W5.2', 'W5.3', 'W5.4', 'W5.5', 'E5.RL1', 'E5.RL2', 'E5.RI1', 'E5.RI2', 'E5.W1', 'E5.W2', 'E5.L1', 'E5.V1', 'M6.NS1', 'M6.NS4', 'M6.G2', 'M6.SP2', 'E6.RL1', 'E6.RL2', 'E6.RI1', 'E6.RI2', 'E6.W1', 'E6.W2', 'E6.L1', 'E6.V1', 'E6.SL1', 'BI8.1', 'AR8.1', 'MU8.1', 'HL8.1', 'CS8.1', 'BI8.2', 'AR8.2', 'MU8.2', 'CS8.2', 'BI8.3', 'HL8.2', 'BI8.4', 'AR8.3', 'MU8.3', 'CS8.3', 'BI8.5', 'HL8.3', 'AR8.4', 'MU8.4', 'CS8.4', 'BI8.6', 'AR8.5', 'BI8.7', 'MU8.5', 'HL8.4', 'CS8.5', 'BI8.8', 'AR8.6', 'MU8.6', 'CS8.6', 'BI8.9', 'HL8.5', 'S6.LS1', 'S6.PS1', 'BI8.10', 'AR8.7', 'S6.PS2', 'S6.ES1', 'MU8.7', 'CS8.7', 'S6.ES2', 'S6.SPACE', 'BI8.11', 'HL8.6', 'S6.SP1', 'S6.SP2', 'AR8.8', 'MU8.8', 'W6.1', 'W6.2'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
@@ -2720,6 +2721,52 @@ test('45. grade-6 science (build plan item 12): lessons in English, French, Krey
       const day = date.toISOString().slice(0, 10), b = buildPlan(rec, cur, day, { k12: K, lessons }).blocks.find((x) => x.subject === 'science');
       assert.equal(b.k12.grade, 6); assert.equal(b.k12.skill, sid, `taught in order, day ${k + 1} of the lesson`); assert.ok(b.curated); assert.deepEqual(b.skills8, [sid]);
       addEvidence(rec, G.evidenceKey('science', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
+      date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
+    }
+  }
+});
+
+test('46. grade-6 world studies (build plan item 12): lessons in English, French, Kreyòl and Spanish, written in the K–12 teaching order, international, each with 2–3 named review items from earlier world skills, 15+ new items, typed recall with an independent calculation on every typed key, a Go-deeper advanced part (mostly typed) and a world connection every day, and taught to a 6th grader in order until mastered', async () => {
+  const G = await import('../js/engine/grades.js');
+  const K = J('../content/k12/skills.json'), lessons = J('../content/lessons/index.json');
+  const teach = G.gradeSkills(K, 'world', 6).map((s) => s.id);
+  const before = [0, 1, 2, 3, 4, 5, 6].flatMap((g) => G.gradeSkills(K, 'world', g).map((s) => s.id));
+  const written = Object.keys(lessons.skills).filter((id) => K.skills[id]?.grade === 6 && K.skills[id]?.subject === 'world');
+  for (const id of ['W6.1', 'W6.2']) assert.ok(written.includes(id), `${id} is written`);
+  for (const id of teach) assert.ok(K.skills[id].name.es, `${id} has its Spanish name`);
+  assert.deepEqual(teach.filter((s) => written.includes(s)), teach.slice(0, written.length), 'written in the teaching order, with no gap');
+  for (const id of written) {
+    const les = J(`../content/lessons/${id}.json`);
+    assert.equal(les.skill, id); assert.equal(les.subject, 'world');
+    for (const f of ['title', 'explain', 'goals', 'task']) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(les[f][l]?.length, `${id} ${f} in ${l}`);
+    const rev = les.practice.filter((p) => /^Review \(W[K0-9]\.\d — [^)]+\): /.test(p.q.en));
+    assert.ok(rev.length >= 2 && rev.length <= 3, `${id}: 2–3 review items from earlier skills`);
+    for (const p of rev) {
+      const src = p.q.en.match(/^Review \((W[K0-9]\.\d)/)[1];
+      assert.ok(before.indexOf(src) >= 0 && before.indexOf(src) < before.indexOf(id), `${id}: review item from an earlier skill (${src})`);
+      assert.match(p.q.fr, /^Révision \(/); assert.match(p.q.ht, /^Revizyon \(/); assert.match(p.q.es, /^Repaso \(/);
+    }
+    assert.ok(les.practice.length - rev.length >= 15, `${id}: 15+ new practice items`);
+    for (const p of [...les.practice, ...les.advanced.practice]) {
+      for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(p.q[l]?.trim() && p.why[l]?.trim(), `${id}: every item in ${l}`);
+      if (p.type === 'num') assert.equal(canonNum(p.calc), canonNum(p.a), `${id}: typed key checked by its own calculation (${p.q.en})`);
+    }
+    assert.ok(les.practice.filter((p) => p.type === 'num').length >= 7, `${id}: typed recall items, not only multiple choice`);
+    assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
+    assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
+    assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
+    assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
+    assert.match(les.task.en, /No outside websites/);
+    assert.ok(!/Georgia|Cherokee|Muscogee|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
+  }
+  // a 6th grader (English speaker, and a Spanish speaker) gets the written grade-6 world lessons in order, each until mastered
+  const mk = (ans) => ({ settings: settingsFromAnswers({ days: ['1', '2', '3', '4', '5'], hours: '5', devices: ['phone'], learnLangs: [], ...ans }), startDate: '2027-01-04', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() });
+  for (const rec of [mk({ grade: '6', ageRange: '11', country: 'TT', homeLangs: ['en'], uiLang: 'en' }), mk({ grade: '6', ageRange: '11', country: 'DO', homeLangs: ['es'], uiLang: 'es' })]) {
+    let date = new Date('2027-01-11T12:00:00Z');
+    for (const sid of teach.filter((s) => written.includes(s))) for (let k = 0; k < 3; k++) {
+      const day = date.toISOString().slice(0, 10), b = buildPlan(rec, cur, day, { k12: K, lessons }).blocks.find((x) => x.subject === 'world');
+      assert.equal(b.k12.grade, 6); assert.equal(b.k12.skill, sid, `taught in order, day ${k + 1} of the lesson`); assert.ok(b.curated); assert.deepEqual(b.skills8, [sid]);
+      addEvidence(rec, G.evidenceKey('world', sid), day, 90, 'check', ['a', 'b', 'c', 'd', 'e'].map((x) => x + k));
       date = new Date(date.getTime() + 86400000); if (date.getUTCDay() === 6) date = new Date(date.getTime() + 2 * 86400000);
     }
   }

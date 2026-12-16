@@ -109,6 +109,12 @@ ES = {
 'W5.3': 'Movimientos de independencia en América Latina y el Caribe',
 'W5.4': 'Latitud, longitud y escala de un mapa (introducción)',
 'W5.5': 'Derechos, responsabilidades y constituciones',
+'W6.1': 'La prehistoria y los comienzos de la agricultura y las ciudades',
+'W6.2': 'Regiones y culturas del mundo',
+'W6.3': 'Mercados, oferta y demanda (introducción)',
+'W6.4': 'Formas de gobierno (introducción)',
+'W6.5': 'Cronología, fuentes y causas y consecuencias',
+'W6.6': 'Religiones y sistemas de creencias del mundo',
 # ---------- Language arts, grade 6 ----------
 'E6.RL1': 'Citar el texto para justificar las inferencias',
 'E6.RL2': 'Estructura de la trama y evolución de los personajes',
