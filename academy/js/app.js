@@ -7,7 +7,7 @@ import { langProfile, placementSubjects, englishIsSecond, LANG_NAMES as LANG_FUL
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
 import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
-import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack } from './engine/adapt.js';
+import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack, SPECIALS } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
 import { gate, rushed } from './engine/effort.js';
@@ -916,7 +916,9 @@ function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, 
 async function reviewItems(subject, plan, b) {
   const prev = b.track === 'F0' ? (b.unit || 1) - 1 : plan.week - 1, C = S.C.cur, out = [];
   if (b.k12) return [];
-  if (subject === 'french' || subject === 'spanish') {
+  if (SPECIALS.includes(subject)) {   // Bible, Art, Music, Health, Computers: last week's lesson of the same subject (outline[].health is the movement routine, not a lesson list)
+    for (const id of C.specials?.weeks?.find((w) => w.week === prev)?.[subject] || []) { const les = await curated(id); if (les) out.push(...curatedItems(les)); }
+  } else if (subject === 'french' || subject === 'spanish') {
     const U = C.languages[subject]?.[b.track]?.find((x) => x.week === prev);
     if (U) [...(U.check || []), ...(U.practice || [])].forEach((p, k) => out.push(normItem(p, `${subject}-w${prev}-r${k}`)));
   } else {
