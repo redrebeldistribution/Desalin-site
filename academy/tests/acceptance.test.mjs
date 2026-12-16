@@ -2728,8 +2728,14 @@ test('41. effort before the check, no waiting (owner, Dec 15 2026: "Jake is stil
   assert.equal(E.gate(res, ['a', 'b']).open, false); assert.equal(E.gate(res, ['a', 'b']).practiceLeft, 2);
   res.tried = ['a', 'b']; assert.equal(E.gate(res, ['a', 'b']).open, true, 'practice done: the check opens at once, no minimum time');
   res.practiceOk = true; res.tried = []; assert.equal(E.gate(res, ['x', 'y']).open, true, 'a retake opens at once');
-  assert.equal(E.rushed(t0, [t0 + 1000, t0 + 2500, t0 + 3500, t0 + 4000, t0 + 5000]), true, '5 answers in 5 seconds');
-  assert.equal(E.rushed(t0, [t0 + 20000, t0 + 45000, t0 + 70000, t0 + 90000, t0 + 120000]), false, 'about 20 s per question');
+  const A = (secs, words = 30, seen = false) => secs.map((x) => ({ at: t0 + x * 1000, words, seen }));
+  assert.equal(E.rushed(t0, A([1, 2.5, 3.5, 4, 5])), true, '5 long questions in 5 seconds');
+  assert.equal(E.rushed(t0, A([20, 45, 70, 90, 120])), false, 'about 20 s per question');
+  // owner, Dec 16 2026: repeated questions and short multiple choice are not "too fast"
+  assert.equal(E.rushed(t0, A([1, 2.5, 3.5, 4, 5], 30, true)), false, 'questions seen before are recall');
+  assert.equal(E.rushed(t0, A([2, 4, 6, 8, 10], 10)), false, 'short questions (10 words) at 2 s each');
+  assert.equal(E.rushed(t0, A([1, 2, 30, 60, 90], 30)), false, 'two quick answers out of five');
+  assert.equal(E.minSeconds(12), 2); assert.equal(E.minSeconds(100), 6); assert.equal(E.minSeconds(3), 1.5);
   assert.ok(!('minLessonMin' in E) && !('RETAKE_WAIT_MIN' in E), 'no minimum time and no wait');
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   assert.match(app, /<div id="ckbody" hidden>/); assert.match(app, /todayTimeCard\(R\)/); assert.match(app, /res\.rotation \|\| 0\) \* 5/);
