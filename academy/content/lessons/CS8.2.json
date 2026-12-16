@@ -1,0 +1,1048 @@
+{
+ "skill": "CS8.2",
+ "subject": "computers",
+ "v": 1,
+ "title": {
+  "en": "Binary and data: bits, bytes, how text, images and sound are stored",
+  "fr": "Le binaire et les données : bits, octets, comment on stocke le texte, les images et le son",
+  "ht": "Binè ak done: bit, okte, kijan yo estoke tèks, imaj ak son",
+  "es": "El binario y los datos: bits, bytes, cómo se guardan el texto, las imágenes y el sonido"
+ },
+ "goals": {
+  "en": [
+   "Explain why computers store everything with two states (0 and 1), and work out how many patterns n bits can make (2ⁿ)",
+   "Convert whole numbers from binary to decimal and from decimal to binary (up to 8 bits), using the place values 128, 64, 32, 16, 8, 4, 2, 1",
+   "Explain how text is stored as character codes (ASCII, Unicode, UTF-8), including the letters of Kreyòl, French and Spanish and emoji",
+   "Explain how images (pixels, red–green–blue, resolution) and sound (samples, sample rate, bit depth) are stored, and calculate file sizes and the effect of compression"
+  ],
+  "fr": [
+   "Expliquer pourquoi les ordinateurs enregistrent tout avec deux états (0 et 1), et calculer combien de motifs n bits peuvent former (2ⁿ)",
+   "Convertir des nombres entiers du binaire au décimal et du décimal au binaire (jusqu’à 8 bits), avec les valeurs de position 128, 64, 32, 16, 8, 4, 2, 1",
+   "Expliquer comment le texte est stocké sous forme de codes de caractères (ASCII, Unicode, UTF-8), y compris les lettres du créole, du français, de l’espagnol et les émojis",
+   "Expliquer comment on stocke les images (pixels, rouge–vert–bleu, définition) et le son (échantillons, fréquence d’échantillonnage, profondeur en bits), et calculer des tailles de fichiers et l’effet de la compression"
+  ],
+  "ht": [
+   "Eksplike poukisa òdinatè estoke tout bagay ak de eta (0 ak 1), epi kalkile konbyen modèl n bit ka fè (2ⁿ)",
+   "Konvèti nonb antye soti nan binè pou ale nan desimal ak soti nan desimal pou ale nan binè (jiska 8 bit), ak valè pozisyon 128, 64, 32, 16, 8, 4, 2, 1",
+   "Eksplike kijan yo estoke tèks tankou kòd karaktè (ASCII, Unicode, UTF-8), ansanm ak lèt kreyòl, franse, panyòl ak emoji",
+   "Eksplike kijan yo estoke imaj (piksèl, wouj–vèt–ble, rezolisyon) ak son (echantiyon, frekans echantiyonaj, pwofondè an bit), epi kalkile gwosè fichye ak efè konpresyon"
+  ],
+  "es": [
+   "Explicar por qué las computadoras guardan todo con dos estados (0 y 1) y calcular cuántas combinaciones pueden formar n bits (2ⁿ)",
+   "Convertir números enteros de binario a decimal y de decimal a binario (hasta 8 bits), con los valores posicionales 128, 64, 32, 16, 8, 4, 2, 1",
+   "Explicar cómo se guarda el texto como códigos de caracteres (ASCII, Unicode, UTF-8), incluidas las letras del criollo haitiano, del francés y del español y los emojis",
+   "Explicar cómo se guardan las imágenes (píxeles, rojo–verde–azul, resolución) y el sonido (muestras, frecuencia de muestreo, profundidad de bits), y calcular tamaños de archivo y el efecto de la compresión"
+  ]
+ },
+ "explain": {
+  "en": [
+   "TWO STATES: THE BIT. Inside a phone, every piece of data — a message, a photo, a song — is kept as a long row of tiny switches or stored charges, each in one of two states: on or off, charged or not. We write the two states as 1 and 0. One such 0-or-1 is a bit (binary digit). Two states are used because they are easy to tell apart reliably, even when electricity is noisy. One bit gives 2 patterns (0, 1); two bits give 4 (00, 01, 10, 11); every extra bit doubles the number of patterns, so n bits give 2ⁿ patterns. A byte is 8 bits, so one byte has 2⁸ = 256 patterns — enough to give every letter, digit and punctuation mark of English its own code.",
+   "COUNTING IN BINARY. Our usual numbers are decimal (base 10): the places are worth 1, 10, 100, 1,000 — each 10 times the one to its right. Binary (base 2) uses only the digits 0 and 1, and the places are worth 1, 2, 4, 8, 16, 32, 64, 128 — each 2 times the one to its right. To read a binary number, add the place values that have a 1: 1101 = 8 + 4 + 0 + 1 = 13. To write a decimal number in binary, take away the biggest place value that fits, put a 1 there, and repeat with what is left; every place you skip gets a 0: 13 = 8 + 4 + 1 → 1101. The biggest number in one byte is 11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255, so a byte stores the numbers 0 to 255.",
+   "TEXT IS STORED AS NUMBERS. Each character has an agreed number, its code. ASCII (1963) gave codes to 128 characters: “A” is 65, “B” is 66 and so on to “Z” = 90; lower-case “a” is 97 (32 more than “A”); the space is 32 and the digit “0” is 48. ASCII had no letters for most of the world, not even é or ò. Unicode (first version 1991) now gives a code to more than 150,000 characters: the accented letters of Kreyòl, French and Spanish, Arabic, Chinese, Ethiopian Ge’ez, mathematical symbols and emoji. The most common way to store Unicode, UTF-8, uses 1 byte for the ASCII characters, 2 bytes for letters such as é, ò, ñ and ç, 3 bytes for most Chinese characters and 4 bytes for most emoji. So “Kreyòl” takes 7 bytes: 5 letters of 1 byte and ò of 2.",
+   "IMAGES ARE GRIDS OF PIXELS. A digital picture is a grid of tiny squares called pixels. The resolution is the size of the grid: a phone photo of 4,000 × 3,000 pixels has 12,000,000 pixels (12 megapixels). Each pixel stores its colour as three numbers — how much red, green and blue light the screen should mix — usually 8 bits (1 byte) each, so 3 bytes per pixel and 256 × 256 × 256 = 16,777,216 possible colours. A pure black-and-white image (each pixel only black or white) needs only 1 bit per pixel. Uncompressed size = width × height × bytes per pixel: 4,000 × 3,000 × 3 = 36,000,000 bytes, about 36 MB. Phones save photos compressed instead: JPEG (1992) throws away detail the eye hardly notices (lossy compression) and often makes the file about ten times smaller; PNG keeps every pixel exactly (lossless), which is better for screenshots of text.",
+   "SOUND IS STORED AS SAMPLES. Sound is a vibration of the air. The microphone turns it into an electrical wave, and the phone measures the height of that wave many times every second. Each measurement is a sample, stored as a number. The sample rate is how many samples are taken each second (in hertz): a music CD uses 44,100 per second, a traditional phone call 8,000. The bit depth is how many bits each sample uses: a CD uses 16 bits, so each sample has 2¹⁶ = 65,536 possible levels. More samples and more bits give a more faithful sound — and a bigger file. One second of CD stereo sound is 44,100 × 16 × 2 channels = 1,411,200 bits; one minute is about 10.6 MB. Compressed formats such as MP3 keep about 1 MB a minute by removing sounds we hardly hear.",
+   "DATA, SIZE AND YOU. A video is many images a second (for example 30 frames) plus sound, which is why video fills storage fastest (CS8.1). Every file also carries extra data about itself, called metadata: the date, the size and sometimes the place where a photo was taken — worth checking with a trusted adult before sharing a photo. The same bits can mean a number, a letter or a colour: 01000001 is 65 as a number and “A” as text. What the bits mean depends on the agreed code — which is why a file opened with the wrong app shows nonsense. Everything in this lesson can be practised on your phone with typed answers; there is nothing to install."
+  ],
+  "fr": [
+   "DEUX ÉTATS : LE BIT. Dans un téléphone, chaque donnée — un message, une photo, une chanson — est gardée comme une longue rangée de minuscules interrupteurs ou de charges électriques, chacun dans un de deux états : allumé ou éteint, chargé ou non. On écrit ces deux états 1 et 0. Un tel 0-ou-1 est un bit (chiffre binaire). On utilise deux états parce qu’ils sont faciles à distinguer de façon fiable, même quand le courant est perturbé. Un bit donne 2 motifs (0, 1) ; deux bits en donnent 4 (00, 01, 10, 11) ; chaque bit de plus double le nombre de motifs, donc n bits donnent 2ⁿ motifs. Un octet = 8 bits, donc un octet a 2⁸ = 256 motifs — assez pour donner un code à chaque lettre, chiffre et signe de ponctuation de l’anglais.",
+   "COMPTER EN BINAIRE. Nos nombres habituels sont décimaux (base 10) : les positions valent 1, 10, 100, 1 000 — chacune 10 fois celle de droite. Le binaire (base 2) n’utilise que les chiffres 0 et 1, et les positions valent 1, 2, 4, 8, 16, 32, 64, 128 — chacune 2 fois celle de droite. Pour lire un nombre binaire, additionne les valeurs des positions qui ont un 1 : 1101 = 8 + 4 + 0 + 1 = 13. Pour écrire un nombre décimal en binaire, enlève la plus grande valeur de position qui tient, mets un 1 à cette place, et recommence avec le reste ; chaque place sautée reçoit un 0 : 13 = 8 + 4 + 1 → 1101. Le plus grand nombre d’un octet est 11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255 : un octet stocke les nombres de 0 à 255.",
+   "LE TEXTE EST STOCKÉ COMME DES NOMBRES. Chaque caractère a un numéro convenu, son code. L’ASCII (1963) a donné un code à 128 caractères : « A » vaut 65, « B » 66 et ainsi de suite jusqu’à « Z » = 90 ; le « a » minuscule vaut 97 (32 de plus que « A ») ; l’espace vaut 32 et le chiffre « 0 » vaut 48. L’ASCII n’avait pas les lettres de la plupart du monde, pas même é ou ò. Unicode (première version en 1991) donne aujourd’hui un code à plus de 150 000 caractères : les lettres accentuées du créole, du français et de l’espagnol, l’arabe, le chinois, le guèze éthiopien, les symboles mathématiques et les émojis. La façon la plus courante de stocker Unicode, l’UTF-8, utilise 1 octet pour les caractères ASCII, 2 octets pour des lettres comme é, ò, ñ et ç, 3 octets pour la plupart des caractères chinois et 4 octets pour la plupart des émojis. Ainsi « Kreyòl » prend 7 octets : 5 lettres d’1 octet et ò de 2.",
+   "LES IMAGES SONT DES GRILLES DE PIXELS. Une image numérique est une grille de minuscules carrés appelés pixels. La définition est la taille de la grille : une photo de téléphone de 4 000 × 3 000 pixels a 12 000 000 de pixels (12 mégapixels). Chaque pixel enregistre sa couleur avec trois nombres — combien de lumière rouge, verte et bleue l’écran doit mélanger — en général 8 bits (1 octet) chacun, donc 3 octets par pixel et 256 × 256 × 256 = 16 777 216 couleurs possibles. Une image en pur noir et blanc (chaque pixel seulement noir ou blanc) n’a besoin que d’1 bit par pixel. Taille non compressée = largeur × hauteur × octets par pixel : 4 000 × 3 000 × 3 = 36 000 000 d’octets, environ 36 Mo. Les téléphones enregistrent plutôt les photos compressées : le JPEG (1992) supprime des détails que l’œil remarque à peine (compression avec perte) et rend souvent le fichier environ dix fois plus petit ; le PNG garde chaque pixel exactement (sans perte), ce qui vaut mieux pour une capture d’écran de texte.",
+   "LE SON EST STOCKÉ EN ÉCHANTILLONS. Le son est une vibration de l’air. Le micro la transforme en onde électrique, et le téléphone mesure la hauteur de cette onde de nombreuses fois par seconde. Chaque mesure est un échantillon, enregistré comme un nombre. La fréquence d’échantillonnage est le nombre d’échantillons pris chaque seconde (en hertz) : un CD de musique en utilise 44 100 par seconde, un appel téléphonique classique 8 000. La profondeur en bits est le nombre de bits de chaque échantillon : un CD utilise 16 bits, donc chaque échantillon a 2¹⁶ = 65 536 niveaux possibles. Plus d’échantillons et plus de bits donnent un son plus fidèle — et un fichier plus gros. Une seconde de son stéréo de CD = 44 100 × 16 × 2 canaux = 1 411 200 bits ; une minute fait environ 10,6 Mo. Les formats compressés comme le MP3 gardent environ 1 Mo par minute en supprimant des sons que l’on entend à peine.",
+   "LES DONNÉES, LA TAILLE ET TOI. Une vidéo, c’est beaucoup d’images par seconde (par exemple 30) plus du son ; c’est pourquoi la vidéo remplit le stockage le plus vite (CS8.1). Chaque fichier transporte aussi des données sur lui-même, appelées métadonnées : la date, la taille et parfois le lieu où une photo a été prise — à vérifier avec un adulte de confiance avant de partager une photo. Les mêmes bits peuvent signifier un nombre, une lettre ou une couleur : 01000001 vaut 65 comme nombre et « A » comme texte. Ce que veulent dire les bits dépend du code convenu — c’est pourquoi un fichier ouvert avec la mauvaise application affiche n’importe quoi. Tout ce qui est dans cette leçon se pratique sur ton téléphone avec des réponses tapées ; il n’y a rien à installer."
+  ],
+  "ht": [
+   "DE ETA: BIT LA. Anndan yon telefòn, chak done — yon mesaj, yon foto, yon chante — rete tankou yon long ranje ti entèriptè oswa ti chaj elektrik, chak nan youn nan de eta: limen oswa etenn, chaje oswa pa chaje. Nou ekri de eta sa yo 1 ak 0. Yon sèl 0-oswa-1 konsa se yon bit (chif binè). Yo itilize de eta paske li fasil pou distenge yo san erè, menm lè kouran an pa estab. Yon bit bay 2 modèl (0, 1); de bit bay 4 (00, 01, 10, 11); chak bit anplis double kantite modèl yo, donk n bit bay 2ⁿ modèl. Yon okte se 8 bit, donk yon okte gen 2⁸ = 256 modèl — ase pou bay chak lèt, chif ak siy ponktiyasyon angle a pwòp kòd li.",
+   "KONTE AN BINÈ. Nonb nou abitye yo se desimal (baz 10): pozisyon yo vo 1, 10, 100, 1 000 — chak vo 10 fwa sa ki adwat li a. Binè (baz 2) itilize sèlman chif 0 ak 1, e pozisyon yo vo 1, 2, 4, 8, 16, 32, 64, 128 — chak vo 2 fwa sa ki adwat li a. Pou li yon nonb binè, adisyone valè pozisyon ki gen yon 1: 1101 = 8 + 4 + 0 + 1 = 13. Pou ekri yon nonb desimal an binè, retire pi gwo valè pozisyon ki ka antre, mete yon 1 la, epi rekòmanse ak sa ki rete a; chak pozisyon ou sote resevwa yon 0: 13 = 8 + 4 + 1 → 1101. Pi gwo nonb nan yon okte se 11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255, donk yon okte estoke nonb 0 rive 255.",
+   "TÈKS ESTOKE TANKOU NONB. Chak karaktè gen yon nimewo tout moun dakò sou li, kòd li. ASCII (1963) te bay kòd pou 128 karaktè: « A » se 65, « B » se 66 e konsa jiska « Z » = 90; « a » miniskil se 97 (32 plis pase « A »); espas la se 32 e chif « 0 » se 48. ASCII pa t gen lèt pou pi fò pati nan monn nan, pa menm é oswa ò. Unicode (premye vèsyon an 1991) bay kounye a yon kòd pou plis pase 150 000 karaktè: lèt ak aksan kreyòl, franse ak panyòl, arab, chinwa, Ge’ez etyopyen, senbòl matematik ak emoji. Fason ki pi komen pou estoke Unicode, UTF-8, itilize 1 okte pou karaktè ASCII yo, 2 okte pou lèt tankou é, ò, ñ ak ç, 3 okte pou pi fò karaktè chinwa ak 4 okte pou pi fò emoji. Konsa « Kreyòl » pran 7 okte: 5 lèt 1 okte chak ak ò ki pran 2.",
+   "IMAJ SE GRIY PIKSÈL. Yon imaj nimerik se yon griy ti kare yo rele piksèl. Rezolisyon an se gwosè griy la: yon foto telefòn 4 000 × 3 000 piksèl gen 12 000 000 piksèl (12 megapiksèl). Chak piksèl estoke koulè li ak twa nonb — konbyen limyè wouj, vèt ak ble ekran an dwe melanje — anjeneral 8 bit (1 okte) chak, donk 3 okte pou chak piksèl ak 256 × 256 × 256 = 16 777 216 koulè posib. Yon imaj nwa e blan pi (chak piksèl swa nwa swa blan) bezwen sèlman 1 bit pou chak piksèl. Gwosè san konpresyon = lajè × wotè × okte pou chak piksèl: 4 000 × 3 000 × 3 = 36 000 000 okte, anviwon 36 MB. Telefòn yo pito anrejistre foto yo konprese: JPEG (1992) jete detay je a prèske pa wè (konpresyon ak pèt) e souvan li fè fichye a anviwon dis fwa pi piti; PNG kenbe chak piksèl egzakteman (san pèt), sa ki pi bon pou yon kapti ekran ki gen tèks.",
+   "SON ESTOKE AN ECHANTIYON. Son se yon vibrasyon lè a. Mikwo a chanje l an yon vag elektrik, epi telefòn nan mezire wotè vag sa a anpil fwa chak segonn. Chak mezi se yon echantiyon, ki anrejistre tankou yon nonb. Frekans echantiyonaj la se konbyen echantiyon yo pran chak segonn (an èz): yon CD mizik itilize 44 100 pa segonn, yon apèl telefòn klasik 8 000. Pwofondè an bit la se konbyen bit chak echantiyon itilize: yon CD itilize 16 bit, donk chak echantiyon gen 2¹⁶ = 65 536 nivo posib. Plis echantiyon ak plis bit bay yon son ki pi fidèl — ak yon fichye ki pi gwo. Yon segonn son estereyo CD = 44 100 × 16 × 2 kanal = 1 411 200 bit; yon minit fè anviwon 10,6 MB. Fòma konprese tankou MP3 kenbe anviwon 1 MB pou chak minit lè yo retire son nou prèske pa tande.",
+   "DONE, GWOSÈ AK OU MENM. Yon videyo se anpil imaj chak segonn (pa egzanp 30) plis son, se poutèt sa videyo ranpli estokaj pi vit (CS8.1). Chak fichye pote tou done sou tèt li, yo rele metadone: dat la, gwosè a e pafwa kote yo te pran yon foto — bagay pou tcheke ak yon granmoun ou fè konfyans anvan ou pataje yon foto. Menm bit yo ka vle di yon nonb, yon lèt oswa yon koulè: 01000001 se 65 kòm nonb e « A » kòm tèks. Sa bit yo vle di depann de kòd tout moun dakò sou li a — se poutèt sa yon fichye ou louvri ak move aplikasyon an montre bagay ki pa gen sans. Tout sa ki nan leson sa a ka pratike sou telefòn ou ak repons ou tape; pa gen anyen pou enstale."
+  ],
+  "es": [
+   "DOS ESTADOS: EL BIT. Dentro de un teléfono, cada dato —un mensaje, una foto, una canción— se guarda como una larga fila de diminutos interruptores o cargas eléctricas, cada uno en uno de dos estados: encendido o apagado, con carga o sin carga. Escribimos esos dos estados como 1 y 0. Uno de esos 0-o-1 es un bit (dígito binario). Se usan dos estados porque es fácil distinguirlos sin error, incluso cuando la corriente tiene ruido. Un bit da 2 combinaciones (0, 1); dos bits dan 4 (00, 01, 10, 11); cada bit más duplica el número de combinaciones, así que n bits dan 2ⁿ combinaciones. Un byte son 8 bits, así que un byte tiene 2⁸ = 256 combinaciones: suficientes para dar un código a cada letra, dígito y signo de puntuación del inglés.",
+   "CONTAR EN BINARIO. Nuestros números habituales son decimales (base 10): las posiciones valen 1, 10, 100, 1000, cada una 10 veces la de su derecha. El binario (base 2) usa solo los dígitos 0 y 1, y las posiciones valen 1, 2, 4, 8, 16, 32, 64, 128, cada una 2 veces la de su derecha. Para leer un número binario, suma los valores de las posiciones que tienen un 1: 1101 = 8 + 4 + 0 + 1 = 13. Para escribir un número decimal en binario, quita el mayor valor posicional que quepa, pon un 1 en ese lugar y repite con lo que queda; cada lugar que saltas lleva un 0: 13 = 8 + 4 + 1 → 1101. El mayor número de un byte es 11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255, así que un byte guarda los números del 0 al 255.",
+   "EL TEXTO SE GUARDA COMO NÚMEROS. Cada carácter tiene un número acordado, su código. ASCII (1963) dio código a 128 caracteres: «A» es 65, «B» es 66 y así hasta «Z» = 90; la «a» minúscula es 97 (32 más que «A»); el espacio es 32 y el dígito «0» es 48. ASCII no tenía letras para la mayor parte del mundo, ni siquiera é u ò. Unicode (primera versión en 1991) da hoy código a más de 150 000 caracteres: las letras con acentos del criollo haitiano, del francés y del español, el árabe, el chino, el ge’ez etíope, los símbolos matemáticos y los emojis. La forma más común de guardar Unicode, UTF-8, usa 1 byte para los caracteres ASCII, 2 bytes para letras como é, ò, ñ y ç, 3 bytes para la mayoría de los caracteres chinos y 4 bytes para la mayoría de los emojis. Así, «Kreyòl» ocupa 7 bytes: 5 letras de 1 byte y la ò de 2.",
+   "LAS IMÁGENES SON CUADRÍCULAS DE PÍXELES. Una imagen digital es una cuadrícula de cuadraditos llamados píxeles. La resolución es el tamaño de la cuadrícula: una foto de teléfono de 4000 × 3000 píxeles tiene 12 000 000 de píxeles (12 megapíxeles). Cada píxel guarda su color con tres números —cuánta luz roja, verde y azul debe mezclar la pantalla—, normalmente de 8 bits (1 byte) cada uno, así que 3 bytes por píxel y 256 × 256 × 256 = 16 777 216 colores posibles. Una imagen en blanco y negro puro (cada píxel solo negro o blanco) necesita solo 1 bit por píxel. Tamaño sin comprimir = ancho × alto × bytes por píxel: 4000 × 3000 × 3 = 36 000 000 de bytes, unos 36 MB. Los teléfonos guardan las fotos comprimidas: JPEG (1992) elimina detalles que el ojo casi no nota (compresión con pérdida) y a menudo hace el archivo unas diez veces más pequeño; PNG conserva cada píxel exactamente (sin pérdida), lo que es mejor para una captura de pantalla con texto.",
+   "EL SONIDO SE GUARDA EN MUESTRAS. El sonido es una vibración del aire. El micrófono la convierte en una onda eléctrica, y el teléfono mide la altura de esa onda muchas veces por segundo. Cada medida es una muestra, guardada como un número. La frecuencia de muestreo es cuántas muestras se toman cada segundo (en hercios): un CD de música usa 44 100 por segundo; una llamada telefónica tradicional, 8000. La profundidad de bits es cuántos bits usa cada muestra: un CD usa 16 bits, así que cada muestra tiene 2¹⁶ = 65 536 niveles posibles. Más muestras y más bits dan un sonido más fiel, y un archivo más grande. Un segundo de sonido estéreo de CD = 44 100 × 16 × 2 canales = 1 411 200 bits; un minuto ocupa unos 10,6 MB. Los formatos comprimidos como el MP3 se quedan en aproximadamente 1 MB por minuto quitando sonidos que casi no oímos.",
+   "LOS DATOS, EL TAMAÑO Y TÚ. Un video son muchas imágenes por segundo (por ejemplo 30) más sonido; por eso el video llena el almacenamiento más rápido (CS8.1). Cada archivo lleva también datos sobre sí mismo, llamados metadatos: la fecha, el tamaño y a veces el lugar donde se tomó una foto; conviene revisarlo con un adulto de confianza antes de compartir una foto. Los mismos bits pueden significar un número, una letra o un color: 01000001 es 65 como número y «A» como texto. Lo que significan los bits depende del código acordado; por eso un archivo abierto con la aplicación equivocada muestra cosas sin sentido. Todo lo de esta lección se practica en tu teléfono con respuestas escritas; no hay nada que instalar."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Write 45 in binary, then check your answer by turning it back into decimal.",
+    "fr": "Écris 45 en binaire, puis vérifie ta réponse en la reconvertissant en décimal.",
+    "ht": "Ekri 45 an binè, epi verifye repons ou lè ou konvèti l tounen an desimal.",
+    "es": "Escribe 45 en binario y comprueba tu respuesta convirtiéndola otra vez a decimal."
+   },
+   "steps": {
+    "en": [
+     "Place values that fit under 45: 32, 16, 8, 4, 2, 1 (64 is too big).",
+     "45 − 32 = 13 → a 1 in the 32 place. 16 does not fit into 13 → 0. 13 − 8 = 5 → 1. 5 − 4 = 1 → 1. 2 does not fit → 0. 1 − 1 = 0 → 1.",
+     "Read the digits from the 32 place down: 1 0 1 1 0 1.",
+     "Check: 32 + 8 + 4 + 1 = 45. ✓ (As a full byte with leading zeros: 00101101.)"
+    ],
+    "fr": [
+     "Valeurs de position qui tiennent dans 45 : 32, 16, 8, 4, 2, 1 (64 est trop grand).",
+     "45 − 32 = 13 → un 1 à la place 32. 16 ne tient pas dans 13 → 0. 13 − 8 = 5 → 1. 5 − 4 = 1 → 1. 2 ne tient pas → 0. 1 − 1 = 0 → 1.",
+     "Lis les chiffres depuis la place 32 : 1 0 1 1 0 1.",
+     "Vérification : 32 + 8 + 4 + 1 = 45. ✓ (Sur un octet complet avec des zéros devant : 00101101.)"
+    ],
+    "ht": [
+     "Valè pozisyon ki ka antre nan 45: 32, 16, 8, 4, 2, 1 (64 twò gwo).",
+     "45 − 32 = 13 → yon 1 nan plas 32 la. 16 pa ka antre nan 13 → 0. 13 − 8 = 5 → 1. 5 − 4 = 1 → 1. 2 pa ka antre → 0. 1 − 1 = 0 → 1.",
+     "Li chif yo depi plas 32 la: 1 0 1 1 0 1.",
+     "Verifikasyon: 32 + 8 + 4 + 1 = 45. ✓ (Sou yon okte konplè ak zewo devan: 00101101.)"
+    ],
+    "es": [
+     "Valores posicionales que caben en 45: 32, 16, 8, 4, 2, 1 (64 es demasiado grande).",
+     "45 − 32 = 13 → un 1 en el lugar del 32. 16 no cabe en 13 → 0. 13 − 8 = 5 → 1. 5 − 4 = 1 → 1. 2 no cabe → 0. 1 − 1 = 0 → 1.",
+     "Lee los dígitos desde el lugar del 32: 1 0 1 1 0 1.",
+     "Comprobación: 32 + 8 + 4 + 1 = 45. ✓ (En un byte completo con ceros delante: 00101101.)"
+    ]
+   },
+   "answer": {
+    "en": "45 = 101101 in binary (00101101 as a byte).",
+    "fr": "45 = 101101 en binaire (00101101 sur un octet).",
+    "ht": "45 = 101101 an binè (00101101 sou yon okte).",
+    "es": "45 = 101101 en binario (00101101 en un byte)."
+   }
+  },
+  {
+   "q": {
+    "en": "How does a phone store the word “Hi” in ASCII? Give the codes, the bits and the number of bytes.",
+    "fr": "Comment un téléphone stocke-t-il le mot « Hi » en ASCII ? Donne les codes, les bits et le nombre d’octets.",
+    "ht": "Kijan yon telefòn estoke mo « Hi » an ASCII? Bay kòd yo, bit yo ak kantite okte.",
+    "es": "¿Cómo guarda un teléfono la palabra «Hi» en ASCII? Da los códigos, los bits y el número de bytes."
+   },
+   "steps": {
+    "en": [
+     "Codes: “H” is the 8th letter, so 65 + 7 = 72. Lower-case “i” is the 9th letter: 97 + 8 = 105.",
+     "72 = 64 + 8 → 01001000.",
+     "105 = 64 + 32 + 8 + 1 → 01101001.",
+     "Two characters of 1 byte each: 2 bytes = 16 bits: 01001000 01101001."
+    ],
+    "fr": [
+     "Codes : « H » est la 8ᵉ lettre, donc 65 + 7 = 72. Le « i » minuscule est la 9ᵉ lettre : 97 + 8 = 105.",
+     "72 = 64 + 8 → 01001000.",
+     "105 = 64 + 32 + 8 + 1 → 01101001.",
+     "Deux caractères d’1 octet chacun : 2 octets = 16 bits : 01001000 01101001."
+    ],
+    "ht": [
+     "Kòd yo: « H » se 8yèm lèt la, donk 65 + 7 = 72. « i » miniskil se 9yèm lèt la: 97 + 8 = 105.",
+     "72 = 64 + 8 → 01001000.",
+     "105 = 64 + 32 + 8 + 1 → 01101001.",
+     "De karaktè 1 okte chak: 2 okte = 16 bit: 01001000 01101001."
+    ],
+    "es": [
+     "Códigos: «H» es la 8.ª letra, así que 65 + 7 = 72. La «i» minúscula es la 9.ª letra: 97 + 8 = 105.",
+     "72 = 64 + 8 → 01001000.",
+     "105 = 64 + 32 + 8 + 1 → 01101001.",
+     "Dos caracteres de 1 byte cada uno: 2 bytes = 16 bits: 01001000 01101001."
+    ]
+   },
+   "answer": {
+    "en": "72 and 105 → 01001000 01101001: 2 bytes.",
+    "fr": "72 et 105 → 01001000 01101001 : 2 octets.",
+    "ht": "72 ak 105 → 01001000 01101001: 2 okte.",
+    "es": "72 y 105 → 01001000 01101001: 2 bytes."
+   }
+  },
+  {
+   "q": {
+    "en": "A phone camera takes a 12-megapixel photo (4,000 × 3,000 pixels). How big is it without compression, and why is the saved JPEG much smaller?",
+    "fr": "Un téléphone prend une photo de 12 mégapixels (4 000 × 3 000 pixels). Quelle est sa taille sans compression, et pourquoi le JPEG enregistré est-il bien plus petit ?",
+    "ht": "Kamera yon telefòn pran yon foto 12 megapiksèl (4 000 × 3 000 piksèl). Ki gwosè li genyen san konpresyon, e poukisa JPEG ki anrejistre a pi piti anpil?",
+    "es": "La cámara de un teléfono toma una foto de 12 megapíxeles (4000 × 3000 píxeles). ¿Cuánto ocupa sin compresión y por qué el JPEG guardado es mucho más pequeño?"
+   },
+   "steps": {
+    "en": [
+     "Pixels: 4,000 × 3,000 = 12,000,000.",
+     "Each pixel: red, green and blue, 1 byte each = 3 bytes. 12,000,000 × 3 = 36,000,000 bytes.",
+     "In megabytes (1 MB = 1,000,000 bytes): 36 MB.",
+     "JPEG compression removes fine detail the eye hardly notices and stores large areas of similar colour cleverly, so the saved file is often only a few MB — about ten times smaller."
+    ],
+    "fr": [
+     "Pixels : 4 000 × 3 000 = 12 000 000.",
+     "Chaque pixel : rouge, vert et bleu, 1 octet chacun = 3 octets. 12 000 000 × 3 = 36 000 000 d’octets.",
+     "En mégaoctets (1 Mo = 1 000 000 d’octets) : 36 Mo.",
+     "La compression JPEG supprime les petits détails que l’œil remarque à peine et code astucieusement les grandes zones de couleur semblable ; le fichier enregistré ne fait souvent que quelques Mo — environ dix fois moins."
+    ],
+    "ht": [
+     "Piksèl: 4 000 × 3 000 = 12 000 000.",
+     "Chak piksèl: wouj, vèt ak ble, 1 okte chak = 3 okte. 12 000 000 × 3 = 36 000 000 okte.",
+     "An megaokte (1 MB = 1 000 000 okte): 36 MB.",
+     "Konpresyon JPEG retire ti detay je a prèske pa wè epi li anrejistre gwo zòn ki gen menm koulè yon fason entelijan, konsa fichye a souvan fè sèlman kèk MB — anviwon dis fwa pi piti."
+    ],
+    "es": [
+     "Píxeles: 4000 × 3000 = 12 000 000.",
+     "Cada píxel: rojo, verde y azul, 1 byte cada uno = 3 bytes. 12 000 000 × 3 = 36 000 000 de bytes.",
+     "En megabytes (1 MB = 1 000 000 de bytes): 36 MB.",
+     "La compresión JPEG quita detalles finos que el ojo casi no nota y guarda con astucia las zonas grandes de color parecido, así que el archivo guardado suele ocupar solo unos pocos MB, unas diez veces menos."
+    ]
+   },
+   "answer": {
+    "en": "36 MB uncompressed; a JPEG is often a few MB.",
+    "fr": "36 Mo sans compression ; un JPEG fait souvent quelques Mo.",
+    "ht": "36 MB san konpresyon; yon JPEG souvan fè kèk MB.",
+    "es": "36 MB sin comprimir; un JPEG suele ocupar unos pocos MB."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Two states and the bit: why computers use 0 and 1; n bits make 2ⁿ patterns; the byte",
+    "fr": "Deux états et le bit : pourquoi les ordinateurs utilisent 0 et 1 ; n bits forment 2ⁿ motifs ; l’octet",
+    "ht": "De eta ak bit la: poukisa òdinatè itilize 0 ak 1; n bit fè 2ⁿ modèl; okte a",
+    "es": "Dos estados y el bit: por qué las computadoras usan 0 y 1; n bits forman 2ⁿ combinaciones; el byte"
+   },
+   "world": {
+    "en": "In 1703 the German thinker Gottfried Wilhelm Leibniz published an explanation of binary arithmetic and compared it with the hexagrams of the ancient Chinese I Ching, figures made of broken and unbroken lines. In West Africa, the Yoruba Ifá system of divination, recognised by UNESCO in 2005, works with marks made in ones and pairs that combine into 256 figures called odù — the same 256 as the patterns of one byte.",
+    "fr": "En 1703, le penseur allemand Gottfried Wilhelm Leibniz publia une explication de l’arithmétique binaire et la compara aux hexagrammes de l’ancien Yi King chinois, des figures faites de traits pleins et brisés. En Afrique de l’Ouest, le système divinatoire yoruba Ifá, reconnu par l’UNESCO en 2005, utilise des marques simples ou doubles qui se combinent en 256 figures appelées odù — les mêmes 256 que les motifs d’un octet.",
+    "ht": "An 1703, filozòf alman Gottfried Wilhelm Leibniz te pibliye yon eksplikasyon sou aritmetik binè e li te konpare l ak egzagram ansyen liv chinwa I Ching la, figi ki fèt ak liy plen ak liy koupe. Nan Afrik Lwès, sistèm divinasyon yoruba Ifá a, UNESCO te rekonèt an 2005, travay ak mak sèl oswa doub ki konbine pou fè 256 figi yo rele odù — menm 256 ak modèl yon okte.",
+    "es": "En 1703, el pensador alemán Gottfried Wilhelm Leibniz publicó una explicación de la aritmética binaria y la comparó con los hexagramas del antiguo I Ching chino, figuras hechas de líneas enteras y partidas. En África occidental, el sistema adivinatorio yoruba de Ifá, reconocido por la UNESCO en 2005, trabaja con marcas simples o dobles que se combinan en 256 figuras llamadas odù: las mismas 256 que las combinaciones de un byte."
+   }
+  },
+  {
+   "focus": {
+    "en": "Counting in binary: place values 1, 2, 4 … 128; binary → decimal and decimal → binary; the largest number in a byte",
+    "fr": "Compter en binaire : valeurs de position 1, 2, 4 … 128 ; binaire → décimal et décimal → binaire ; le plus grand nombre d’un octet",
+    "ht": "Konte an binè: valè pozisyon 1, 2, 4 … 128; binè → desimal ak desimal → binè; pi gwo nonb nan yon okte",
+    "es": "Contar en binario: valores posicionales 1, 2, 4 … 128; binario → decimal y decimal → binario; el mayor número de un byte"
+   },
+   "world": {
+    "en": "In 1854 the English mathematician George Boole published The Laws of Thought, an algebra of true and false that today runs inside every chip. In 1948 the American engineer Claude Shannon published “A Mathematical Theory of Communication”, which made the word “bit” famous — he credited it to his colleague John Tukey — and showed how any message can be measured in bits.",
+    "fr": "En 1854, le mathématicien anglais George Boole publia Les Lois de la pensée, une algèbre du vrai et du faux qui fonctionne aujourd’hui dans chaque puce. En 1948, l’ingénieur américain Claude Shannon publia « Une théorie mathématique de la communication », qui rendit célèbre le mot « bit » — il l’attribuait à son collègue John Tukey — et montra que tout message se mesure en bits.",
+    "ht": "An 1854, matematisyen angle George Boole te pibliye Lwa Panse yo, yon aljèb vre ak fo ki fonksyone jodi a anndan chak chip. An 1948, enjenyè ameriken Claude Shannon te pibliye « Yon teyori matematik kominikasyon », ki te fè mo « bit » la popilè — li te di se kolèg li John Tukey ki te envante l — e li te montre nenpòt mesaj ka mezire an bit.",
+    "es": "En 1854, el matemático inglés George Boole publicó Las leyes del pensamiento, un álgebra de verdadero y falso que hoy funciona dentro de cada chip. En 1948, el ingeniero estadounidense Claude Shannon publicó «Una teoría matemática de la comunicación», que hizo famosa la palabra «bit» —la atribuyó a su colega John Tukey— y mostró que cualquier mensaje se puede medir en bits."
+   }
+  },
+  {
+   "focus": {
+    "en": "Text as numbers: ASCII codes, Unicode and UTF-8; why é, ò and emoji need more bytes",
+    "fr": "Le texte en nombres : codes ASCII, Unicode et UTF-8 ; pourquoi é, ò et les émojis demandent plus d’octets",
+    "ht": "Tèks tankou nonb: kòd ASCII, Unicode ak UTF-8; poukisa é, ò ak emoji bezwen plis okte",
+    "es": "El texto como números: códigos ASCII, Unicode y UTF-8; por qué é, ò y los emojis necesitan más bytes"
+   },
+   "world": {
+    "en": "Codes for text are older than computers. Louis Braille, who was blind, published his reading system in Paris in 1829: each cell has 6 dots, raised or flat — 2⁶ = 64 patterns. Samuel Morse and Alfred Vail’s telegraph code of dots and dashes sent its famous long-distance message in 1844. Today Unicode lets you type Kreyòl with è and ò, Amharic in Ge’ez letters, or Arabic from right to left — and since 2010 it includes emoji, first designed for Japanese phones.",
+    "fr": "Les codes pour le texte sont plus anciens que les ordinateurs. Louis Braille, aveugle, publia son système de lecture à Paris en 1829 : chaque cellule a 6 points, en relief ou plats — 2⁶ = 64 motifs. Le code télégraphique de points et de traits de Samuel Morse et Alfred Vail envoya son célèbre message à longue distance en 1844. Aujourd’hui, Unicode permet de taper le créole avec è et ò, l’amharique en lettres guèze ou l’arabe de droite à gauche — et depuis 2010 il contient les émojis, d’abord créés pour des téléphones japonais.",
+    "ht": "Kòd pou tèks pi ansyen pase òdinatè. Louis Braille, ki te avèg, te pibliye sistèm lekti li a Pari an 1829: chak selil gen 6 pwen, leve oswa plat — 2⁶ = 64 modèl. Kòd telegraf Samuel Morse ak Alfred Vail la, ak pwen ak tirè, te voye premye gwo mesaj alongdistans li an 1844. Jodi a, Unicode pèmèt ou tape kreyòl ak è ak ò, amarik ak lèt Ge’ez, oswa arab depi adwat pou ale agoch — e depi 2010 li gen emoji ladan l, yo te premye fè pou telefòn japonè.",
+    "es": "Los códigos para el texto son más antiguos que las computadoras. Louis Braille, que era ciego, publicó su sistema de lectura en París en 1829: cada celda tiene 6 puntos, en relieve o planos: 2⁶ = 64 combinaciones. El código telegráfico de puntos y rayas de Samuel Morse y Alfred Vail envió su famoso mensaje a larga distancia en 1844. Hoy Unicode permite escribir criollo haitiano con è y ò, amhárico con letras ge’ez o árabe de derecha a izquierda, y desde 2010 incluye los emojis, creados primero para teléfonos japoneses."
+   }
+  },
+  {
+   "focus": {
+    "en": "Images: pixels, resolution, red–green–blue in 3 bytes, file size, lossy and lossless compression",
+    "fr": "Les images : pixels, définition, rouge–vert–bleu sur 3 octets, taille de fichier, compression avec et sans perte",
+    "ht": "Imaj: piksèl, rezolisyon, wouj–vèt–ble sou 3 okte, gwosè fichye, konpresyon ak pèt e san pèt",
+    "es": "Las imágenes: píxeles, resolución, rojo–verde–azul en 3 bytes, tamaño de archivo, compresión con y sin pérdida"
+   },
+   "world": {
+    "en": "In 1957 Russell Kirsch, at the US National Bureau of Standards, scanned a photo of his baby son into a computer: the first digital image, only 176 × 176 pixels. The JPEG standard, written by an international committee, was published in 1992 and is still used for most photos. Satellites photograph the whole Earth in pixels every day, which lets scientists measure forests, crops and coastlines — in Haiti as everywhere else.",
+    "fr": "En 1957, Russell Kirsch, au Bureau national des normes des États-Unis, numérisa une photo de son bébé : la première image numérique, de seulement 176 × 176 pixels. La norme JPEG, écrite par un comité international, fut publiée en 1992 et sert encore pour la plupart des photos. Des satellites photographient chaque jour toute la Terre en pixels, ce qui permet aux scientifiques de mesurer les forêts, les cultures et les côtes — en Haïti comme partout.",
+    "ht": "An 1957, Russell Kirsch, nan Biwo Nasyonal Nòm Etazini, te eskane foto ti pitit gason l nan yon òdinatè: premye imaj nimerik la, sèlman 176 × 176 piksèl. Nòm JPEG la, yon komite entènasyonal te ekri, te pibliye an 1992 e yo toujou itilize l pou pi fò foto. Satelit pran foto tout Latè an piksèl chak jou, sa ki pèmèt syantis mezire forè, jaden ak kòt lanmè — an Ayiti tankou toupatou.",
+    "es": "En 1957, Russell Kirsch, en la Oficina Nacional de Normas de Estados Unidos, escaneó en una computadora una foto de su hijo bebé: la primera imagen digital, de solo 176 × 176 píxeles. La norma JPEG, escrita por un comité internacional, se publicó en 1992 y todavía se usa para la mayoría de las fotos. Los satélites fotografían toda la Tierra en píxeles cada día, lo que permite a los científicos medir bosques, cultivos y costas, en Haití como en todas partes."
+   }
+  },
+  {
+   "focus": {
+    "en": "Sound: samples, sample rate and bit depth; the size of a song or a voice message; video as images plus sound",
+    "fr": "Le son : échantillons, fréquence d’échantillonnage et profondeur en bits ; la taille d’une chanson ou d’un message vocal ; la vidéo, des images plus du son",
+    "ht": "Son: echantiyon, frekans echantiyonaj ak pwofondè an bit; gwosè yon chante oswa yon mesaj vokal; videyo, imaj plis son",
+    "es": "El sonido: muestras, frecuencia de muestreo y profundidad de bits; el tamaño de una canción o de un mensaje de voz; el video, imágenes más sonido"
+   },
+   "world": {
+    "en": "The compact disc, developed by Philips (the Netherlands) and Sony (Japan), went on sale in 1982 and stored music as 44,100 samples a second of 16 bits each. In the early 1990s researchers at the Fraunhofer Institute in Germany developed MP3 compression, which made it possible to keep thousands of songs on a small player and, later, to stream music. A konpa song streamed to a phone in Port-au-Prince, Montreal or Miami travels the same way: as numbers.",
+    "fr": "Le disque compact, mis au point par Philips (Pays-Bas) et Sony (Japon), fut mis en vente en 1982 et stockait la musique en 44 100 échantillons par seconde de 16 bits chacun. Au début des années 1990, des chercheurs de l’Institut Fraunhofer en Allemagne mirent au point la compression MP3, qui permit de garder des milliers de chansons dans un petit lecteur et, plus tard, d’écouter la musique en streaming. Une chanson de konpa écoutée sur un téléphone à Port-au-Prince, Montréal ou Miami voyage de la même façon : en nombres.",
+    "ht": "Disk konpak la, Philips (Peyiba) ak Sony (Japon) te mete l sou pye, te kòmanse vann an 1982 e li te estoke mizik an 44 100 echantiyon pa segonn 16 bit chak. Nan kòmansman ane 1990 yo, chèchè nan Enstiti Fraunhofer nan Almay te devlope konpresyon MP3, ki te pèmèt moun kenbe plizyè milye chante nan yon ti aparèy e, pita, koute mizik an striming. Yon chante konpa ou koute sou yon telefòn nan Pòtoprens, Monreyal oswa Miyami vwayaje menm jan an: tankou nonb.",
+    "es": "El disco compacto, creado por Philips (Países Bajos) y Sony (Japón), salió a la venta en 1982 y guardaba la música en 44 100 muestras por segundo de 16 bits cada una. A principios de los años noventa, investigadores del Instituto Fraunhofer de Alemania desarrollaron la compresión MP3, que permitió llevar miles de canciones en un reproductor pequeño y, más tarde, escuchar música en streaming. Una canción de konpa escuchada en un teléfono en Puerto Príncipe, Montreal o Miami viaja igual: como números."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Invent a code for the 26 letters of the alphabet using as few bits per letter as possible. Explain why 4 bits are not enough but 5 bits are, how many patterns you have left over, and one use you would give to the spare patterns. Then write your first name in your code.",
+   "fr": "Invente un code pour les 26 lettres de l’alphabet avec le moins de bits possible par lettre. Explique pourquoi 4 bits ne suffisent pas mais 5 bits suffisent, combien de motifs il te reste, et à quoi tu utiliserais les motifs en trop. Puis écris ton prénom dans ton code.",
+   "ht": "Envante yon kòd pou 26 lèt alfabè a ak mwens bit posib pou chak lèt. Eksplike poukisa 4 bit pa ase men 5 bit ase, konbyen modèl ki rete, epi ki itilizasyon ou ta bay modèl ki rete yo. Apre sa ekri premye non ou nan kòd ou a.",
+   "es": "Inventa un código para las 26 letras del alfabeto con el menor número posible de bits por letra. Explica por qué 4 bits no bastan pero 5 sí, cuántas combinaciones te sobran y qué uso darías a las sobrantes. Luego escribe tu nombre en tu código."
+  },
+  {
+   "en": "A voice message lasts 20 seconds. Phone A records 8,000 samples a second at 8 bits; phone B records 44,100 samples a second at 16 bits (one channel each). Calculate both sizes in bytes, explain which sounds better and why, and say why messaging apps compress voice notes before sending them.",
+   "fr": "Un message vocal dure 20 secondes. Le téléphone A enregistre 8 000 échantillons par seconde sur 8 bits ; le téléphone B 44 100 échantillons par seconde sur 16 bits (un canal chacun). Calcule les deux tailles en octets, explique lequel sonne le mieux et pourquoi, et dis pourquoi les messageries compressent les messages vocaux avant de les envoyer.",
+   "ht": "Yon mesaj vokal dire 20 segonn. Telefòn A anrejistre 8 000 echantiyon pa segonn sou 8 bit; telefòn B anrejistre 44 100 echantiyon pa segonn sou 16 bit (yon kanal chak). Kalkile de gwosè yo an okte, eksplike kilès ki sonnen pi byen e poukisa, epi di poukisa aplikasyon mesaj konprese mesaj vokal anvan yo voye yo.",
+   "es": "Un mensaje de voz dura 20 segundos. El teléfono A graba 8000 muestras por segundo de 8 bits; el teléfono B, 44 100 muestras por segundo de 16 bits (un canal cada uno). Calcula los dos tamaños en bytes, explica cuál suena mejor y por qué, y di por qué las aplicaciones de mensajería comprimen las notas de voz antes de enviarlas."
+  },
+  {
+   "en": "Explain to a younger child, in 6–8 typed sentences, how the same row of bits 01000001 can be the number 65, the letter A, or part of a colour — and why both the sender and the receiver must agree on the code.",
+   "fr": "Explique à un enfant plus jeune, en 6 à 8 phrases tapées, comment la même rangée de bits 01000001 peut être le nombre 65, la lettre A ou une partie d’une couleur — et pourquoi l’expéditeur et le destinataire doivent se mettre d’accord sur le code.",
+   "ht": "Eksplike yon timoun ki pi piti pase w, nan 6 a 8 fraz ou tape, kijan menm ranje bit 01000001 la ka se nonb 65, lèt A, oswa yon pati nan yon koulè — e poukisa moun ki voye a ak moun ki resevwa a dwe dakò sou kòd la.",
+   "es": "Explica a un niño más pequeño, en 6 a 8 oraciones escritas, cómo la misma fila de bits 01000001 puede ser el número 65, la letra A o parte de un color, y por qué quien envía y quien recibe tienen que ponerse de acuerdo en el código."
+  }
+ ],
+ "task": {
+  "en": "Binary journal (typed on your phone, about 15 minutes; no outside websites and nothing to install). (1) Write your age and today’s day of the month in binary, and check each answer by adding the place values. (2) Using A = 65 (and a = 97), give the ASCII codes of the first three letters of your first name, then write each code as 8 bits. (3) With a parent’s permission, open one photo in your gallery and look at its details (“Details” or “Info”): copy its width and height in pixels and its file size — if a value is not shown, write “not shown”, never guess. Calculate its uncompressed size (width × height × 3 bytes) and about how many times smaller the saved file is. Do not change or share the photo. (4) In two sentences, explain why a voice message is smaller than a song of the same length on a CD.",
+  "fr": "Journal binaire (tapé sur ton téléphone, environ 15 minutes ; pas de sites extérieurs et rien à installer). (1) Écris ton âge et le jour du mois d’aujourd’hui en binaire, et vérifie chaque réponse en additionnant les valeurs de position. (2) Avec A = 65 (et a = 97), donne les codes ASCII des trois premières lettres de ton prénom, puis écris chaque code sur 8 bits. (3) Avec la permission d’un parent, ouvre une photo de ta galerie et regarde ses détails (« Détails » ou « Infos ») : recopie sa largeur et sa hauteur en pixels et la taille du fichier — si une valeur n’est pas affichée, écris « non affiché », ne devine jamais. Calcule sa taille non compressée (largeur × hauteur × 3 octets) et combien de fois environ le fichier enregistré est plus petit. Ne modifie pas et ne partage pas la photo. (4) En deux phrases, explique pourquoi un message vocal est plus petit qu’une chanson de même durée sur un CD.",
+  "ht": "Jounal binè (tape sou telefòn ou, anviwon 15 minit; pa gen sit deyò e pa gen anyen pou enstale). (1) Ekri laj ou ak jou nan mwa a jodi a an binè, epi verifye chak repons lè ou adisyone valè pozisyon yo. (2) Ak A = 65 (e a = 97), bay kòd ASCII twa premye lèt nan premye non ou, epi ekri chak kòd sou 8 bit. (3) Avèk pèmisyon yon paran, louvri yon foto nan galri w epi gade detay li (« Detay » oswa « Info »): kopye lajè ak wotè li an piksèl ak gwosè fichye a — si yon valè pa parèt, ekri « pa parèt », pa janm devine. Kalkile gwosè li san konpresyon (lajè × wotè × 3 okte) ak anviwon konbyen fwa fichye ki anrejistre a pi piti. Pa chanje foto a e pa pataje l. (4) Nan de fraz, eksplike poukisa yon mesaj vokal pi piti pase yon chante ki dire menm tan sou yon CD.",
+  "es": "Diario binario (escrito en tu teléfono, unos 15 minutos; sin sitios externos y nada que instalar). (1) Escribe tu edad y el día del mes de hoy en binario, y comprueba cada respuesta sumando los valores posicionales. (2) Con A = 65 (y a = 97), da los códigos ASCII de las tres primeras letras de tu nombre y escribe cada código en 8 bits. (3) Con permiso de un padre o una madre, abre una foto de tu galería y mira sus detalles («Detalles» o «Información»): copia su ancho y su alto en píxeles y el tamaño del archivo; si un valor no aparece, escribe «no aparece», nunca adivines. Calcula su tamaño sin comprimir (ancho × alto × 3 bytes) y aproximadamente cuántas veces más pequeño es el archivo guardado. No cambies ni compartas la foto. (4) En dos oraciones, explica por qué un mensaje de voz ocupa menos que una canción de la misma duración en un CD."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "How many different patterns can one byte (8 bits) make? Type the number.",
+    "fr": "Combien de motifs différents un octet (8 bits) peut-il former ? Tape le nombre.",
+    "ht": "Konbyen modèl diferan yon okte (8 bit) ka fè? Tape chif la.",
+    "es": "¿Cuántas combinaciones distintas puede formar un byte (8 bits)? Escribe el número."
+   },
+   "a": "256",
+   "calc": "2^8",
+   "why": {
+    "en": "Each bit doubles the number of patterns: 2⁸ = 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256.",
+    "fr": "Chaque bit double le nombre de motifs : 2⁸ = 256.",
+    "ht": "Chak bit double kantite modèl yo: 2⁸ = 256.",
+    "es": "Cada bit duplica el número de combinaciones: 2⁸ = 256."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many patterns can 3 bits make? Type the number.",
+    "fr": "Combien de motifs 3 bits peuvent-ils former ? Tape le nombre.",
+    "ht": "Konbyen modèl 3 bit ka fè? Tape chif la.",
+    "es": "¿Cuántas combinaciones pueden formar 3 bits? Escribe el número."
+   },
+   "a": "8",
+   "calc": "2*2*2",
+   "why": {
+    "en": "000, 001, 010, 011, 100, 101, 110, 111 — that is 2³ = 8.",
+    "fr": "000, 001, 010, 011, 100, 101, 110, 111 — soit 2³ = 8.",
+    "ht": "000, 001, 010, 011, 100, 101, 110, 111 — sa fè 2³ = 8.",
+    "es": "000, 001, 010, 011, 100, 101, 110, 111: son 2³ = 8."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Change the binary number 1101 into decimal. Type the number.",
+    "fr": "Convertis le nombre binaire 1101 en décimal. Tape le nombre.",
+    "ht": "Konvèti nonb binè 1101 an desimal. Tape chif la.",
+    "es": "Convierte el número binario 1101 a decimal. Escribe el número."
+   },
+   "a": "13",
+   "calc": "8+4+1",
+   "why": {
+    "en": "Place values 8, 4, 2, 1: 1101 = 8 + 4 + 0 + 1 = 13.",
+    "fr": "Valeurs 8, 4, 2, 1 : 1101 = 8 + 4 + 0 + 1 = 13.",
+    "ht": "Valè 8, 4, 2, 1: 1101 = 8 + 4 + 0 + 1 = 13.",
+    "es": "Valores 8, 4, 2, 1: 1101 = 8 + 4 + 0 + 1 = 13."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Change the binary number 101010 into decimal. Type the number.",
+    "fr": "Convertis le nombre binaire 101010 en décimal. Tape le nombre.",
+    "ht": "Konvèti nonb binè 101010 an desimal. Tape chif la.",
+    "es": "Convierte el número binario 101010 a decimal. Escribe el número."
+   },
+   "a": "42",
+   "calc": "32+8+2",
+   "why": {
+    "en": "Place values 32, 16, 8, 4, 2, 1: the 1s are in the 32, 8 and 2 places, so 32 + 8 + 2 = 42.",
+    "fr": "Valeurs 32, 16, 8, 4, 2, 1 : les 1 sont aux places 32, 8 et 2, donc 32 + 8 + 2 = 42.",
+    "ht": "Valè 32, 16, 8, 4, 2, 1: 1 yo nan plas 32, 8 ak 2, donk 32 + 8 + 2 = 42.",
+    "es": "Valores 32, 16, 8, 4, 2, 1: los 1 están en los lugares 32, 8 y 2, así que 32 + 8 + 2 = 42."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 19 in binary. Type only 0s and 1s.",
+    "fr": "Écris 19 en binaire. Tape seulement des 0 et des 1.",
+    "ht": "Ekri 19 an binè. Tape sèlman 0 ak 1.",
+    "es": "Escribe 19 en binario. Escribe solo ceros y unos."
+   },
+   "a": "10011",
+   "calc": "10011",
+   "why": {
+    "en": "19 = 16 + 2 + 1: 1 in the 16 place, 0 in the 8 and 4 places, 1 in the 2 and 1 places → 10011. Check: 16 + 2 + 1 = 19.",
+    "fr": "19 = 16 + 2 + 1 : 1 à la place 16, 0 aux places 8 et 4, 1 aux places 2 et 1 → 10011. Vérification : 16 + 2 + 1 = 19.",
+    "ht": "19 = 16 + 2 + 1: 1 nan plas 16, 0 nan plas 8 ak 4, 1 nan plas 2 ak 1 → 10011. Verifikasyon: 16 + 2 + 1 = 19.",
+    "es": "19 = 16 + 2 + 1: 1 en el lugar del 16, 0 en los del 8 y el 4, 1 en los del 2 y el 1 → 10011. Comprobación: 16 + 2 + 1 = 19."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the largest number one byte can store? Type the number.",
+    "fr": "Quel est le plus grand nombre qu’un octet peut stocker ? Tape le nombre.",
+    "ht": "Ki pi gwo nonb yon okte ka estoke? Tape chif la.",
+    "es": "¿Cuál es el mayor número que puede guardar un byte? Escribe el número."
+   },
+   "a": "255",
+   "calc": "2^8-1",
+   "why": {
+    "en": "11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. The 256 patterns are the numbers 0 to 255.",
+    "fr": "11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. Les 256 motifs sont les nombres de 0 à 255.",
+    "ht": "11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. 256 modèl yo se nonb 0 rive 255.",
+    "es": "11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. Las 256 combinaciones son los números del 0 al 255."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In ASCII, “A” is 65. What is the code of “D”? Type the number.",
+    "fr": "En ASCII, « A » vaut 65. Quel est le code de « D » ? Tape le nombre.",
+    "ht": "An ASCII, « A » se 65. Ki kòd « D »? Tape chif la.",
+    "es": "En ASCII, «A» es 65. ¿Cuál es el código de «D»? Escribe el número."
+   },
+   "a": "68",
+   "calc": "65+3",
+   "why": {
+    "en": "D is 3 letters after A, so 65 + 3 = 68.",
+    "fr": "D vient 3 lettres après A : 65 + 3 = 68.",
+    "ht": "D vini 3 lèt apre A: 65 + 3 = 68.",
+    "es": "D va 3 letras después de A: 65 + 3 = 68."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In ASCII, “A” is 65 and “a” is 97. How much bigger is the code of a lower-case letter than the code of the same capital letter? Type the number.",
+    "fr": "En ASCII, « A » vaut 65 et « a » 97. De combien le code d’une minuscule dépasse-t-il celui de la même majuscule ? Tape le nombre.",
+    "ht": "An ASCII, « A » se 65 e « a » se 97. Konbyen kòd yon lèt miniskil pi gwo pase kòd menm lèt majiskil la? Tape chif la.",
+    "es": "En ASCII, «A» es 65 y «a» es 97. ¿Cuánto mayor es el código de una minúscula que el de la misma mayúscula? Escribe el número."
+   },
+   "a": "32",
+   "calc": "97-65",
+   "why": {
+    "en": "97 − 65 = 32 for every letter. 32 is a single bit (the 32 place), so a phone can change the case of a letter by switching just one bit.",
+    "fr": "97 − 65 = 32 pour chaque lettre. 32 est un seul bit (la place 32) : un téléphone peut changer la casse d’une lettre en changeant un seul bit.",
+    "ht": "97 − 65 = 32 pou chak lèt. 32 se yon sèl bit (plas 32 la): yon telefòn ka chanje yon lèt majiskil an miniskil lè l chanje yon sèl bit.",
+    "es": "97 − 65 = 32 para cada letra. 32 es un solo bit (el lugar del 32): un teléfono puede cambiar una letra de mayúscula a minúscula cambiando un solo bit."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In UTF-8, how many bytes does the Kreyòl letter ò use?",
+    "fr": "En UTF-8, combien d’octets utilise la lettre créole ò ?",
+    "ht": "An UTF-8, konbyen okte lèt kreyòl ò a itilize?",
+    "es": "En UTF-8, ¿cuántos bytes ocupa la letra criolla ò?"
+   },
+   "o": {
+    "en": [
+     "2",
+     "1",
+     "4",
+     "8"
+    ],
+    "fr": [
+     "2",
+     "1",
+     "4",
+     "8"
+    ],
+    "ht": [
+     "2",
+     "1",
+     "4",
+     "8"
+    ],
+    "es": [
+     "2",
+     "1",
+     "4",
+     "8"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Letters outside the old ASCII set, such as é, ò, ñ and ç, take 2 bytes in UTF-8; plain letters take 1 and an emoji 4.",
+    "fr": "Les lettres hors de l’ancien ASCII, comme é, ò, ñ et ç, prennent 2 octets en UTF-8 ; les lettres simples 1 et un émoji 4.",
+    "ht": "Lèt ki pa nan ansyen ASCII a, tankou é, ò, ñ ak ç, pran 2 okte an UTF-8; lèt senp yo pran 1 e yon emoji pran 4.",
+    "es": "Las letras fuera del antiguo ASCII, como é, ò, ñ y ç, ocupan 2 bytes en UTF-8; las letras simples 1 y un emoji 4."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which standard gives a code to the characters of almost all the world’s writing systems, including emoji?",
+    "fr": "Quelle norme donne un code aux caractères de presque toutes les écritures du monde, émojis compris ?",
+    "ht": "Ki nòm ki bay yon kòd pou karaktè prèske tout sistèm ekriti nan monn nan, ansanm ak emoji?",
+    "es": "¿Qué norma da un código a los caracteres de casi todos los sistemas de escritura del mundo, incluidos los emojis?"
+   },
+   "o": {
+    "en": [
+     "Unicode",
+     "ASCII",
+     "JPEG",
+     "MP3"
+    ],
+    "fr": [
+     "Unicode",
+     "ASCII",
+     "JPEG",
+     "MP3"
+    ],
+    "ht": [
+     "Unicode",
+     "ASCII",
+     "JPEG",
+     "MP3"
+    ],
+    "es": [
+     "Unicode",
+     "ASCII",
+     "JPEG",
+     "MP3"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "ASCII has only 128 characters; Unicode has more than 150,000. JPEG and MP3 are formats for pictures and sound.",
+    "fr": "L’ASCII n’a que 128 caractères ; Unicode en a plus de 150 000. JPEG et MP3 sont des formats d’image et de son.",
+    "ht": "ASCII gen sèlman 128 karaktè; Unicode gen plis pase 150 000. JPEG ak MP3 se fòma pou imaj ak son.",
+    "es": "ASCII tiene solo 128 caracteres; Unicode, más de 150 000. JPEG y MP3 son formatos de imagen y de sonido."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An image is 100 pixels wide and 50 pixels high, with 3 bytes per pixel. How many bytes is it without compression? Type the number.",
+    "fr": "Une image fait 100 pixels de large et 50 de haut, avec 3 octets par pixel. Combien d’octets fait-elle sans compression ? Tape le nombre.",
+    "ht": "Yon imaj gen 100 piksèl lajè ak 50 piksèl wotè, ak 3 okte pou chak piksèl. Konbyen okte li fè san konpresyon? Tape chif la.",
+    "es": "Una imagen mide 100 píxeles de ancho y 50 de alto, con 3 bytes por píxel. ¿Cuántos bytes ocupa sin compresión? Escribe el número."
+   },
+   "a": "15000",
+   "calc": "100*50*3",
+   "why": {
+    "en": "Pixels: 100 × 50 = 5,000. Bytes: 5,000 × 3 = 15,000.",
+    "fr": "Pixels : 100 × 50 = 5 000. Octets : 5 000 × 3 = 15 000.",
+    "ht": "Piksèl: 100 × 50 = 5 000. Okte: 5 000 × 3 = 15 000.",
+    "es": "Píxeles: 100 × 50 = 5000. Bytes: 5000 × 3 = 15 000."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many bits does one pixel use when red, green and blue each use 8 bits? Type the number.",
+    "fr": "Combien de bits utilise un pixel quand le rouge, le vert et le bleu utilisent 8 bits chacun ? Tape le nombre.",
+    "ht": "Konbyen bit yon piksèl itilize lè wouj, vèt ak ble itilize 8 bit chak? Tape chif la.",
+    "es": "¿Cuántos bits usa un píxel cuando el rojo, el verde y el azul usan 8 bits cada uno? Escribe el número."
+   },
+   "a": "24",
+   "calc": "3*8",
+   "why": {
+    "en": "3 colours × 8 bits = 24 bits = 3 bytes per pixel.",
+    "fr": "3 couleurs × 8 bits = 24 bits = 3 octets par pixel.",
+    "ht": "3 koulè × 8 bit = 24 bit = 3 okte pou chak piksèl.",
+    "es": "3 colores × 8 bits = 24 bits = 3 bytes por píxel."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A pure black-and-white image uses 1 bit per pixel and is 80 × 80 pixels. How many bytes is it? Type the number.",
+    "fr": "Une image en pur noir et blanc utilise 1 bit par pixel et fait 80 × 80 pixels. Combien d’octets fait-elle ? Tape le nombre.",
+    "ht": "Yon imaj nwa e blan pi itilize 1 bit pou chak piksèl e li fè 80 × 80 piksèl. Konbyen okte li fè? Tape chif la.",
+    "es": "Una imagen en blanco y negro puro usa 1 bit por píxel y mide 80 × 80 píxeles. ¿Cuántos bytes ocupa? Escribe el número."
+   },
+   "a": "800",
+   "calc": "80*80/8",
+   "why": {
+    "en": "80 × 80 = 6,400 pixels = 6,400 bits; 6,400 ÷ 8 = 800 bytes.",
+    "fr": "80 × 80 = 6 400 pixels = 6 400 bits ; 6 400 ÷ 8 = 800 octets.",
+    "ht": "80 × 80 = 6 400 piksèl = 6 400 bit; 6 400 ÷ 8 = 800 okte.",
+    "es": "80 × 80 = 6400 píxeles = 6400 bits; 6400 ÷ 8 = 800 bytes."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why are phone photos usually saved as JPEG?",
+    "fr": "Pourquoi les photos de téléphone sont-elles en général enregistrées en JPEG ?",
+    "ht": "Poukisa anjeneral yo anrejistre foto telefòn an JPEG?",
+    "es": "¿Por qué las fotos del teléfono suelen guardarse en JPEG?"
+   },
+   "o": {
+    "en": [
+     "Lossy compression makes the file much smaller with little visible change",
+     "JPEG keeps every pixel exactly, so nothing is ever lost",
+     "JPEG adds more colours to the photo",
+     "Phones cannot store the pixels of a photo in any other way"
+    ],
+    "fr": [
+     "La compression avec perte rend le fichier bien plus petit, avec peu de changement visible",
+     "Le JPEG garde chaque pixel exactement, donc rien n’est jamais perdu",
+     "Le JPEG ajoute des couleurs à la photo",
+     "Les téléphones ne savent pas stocker les pixels d’une photo autrement"
+    ],
+    "ht": [
+     "Konpresyon ak pèt fè fichye a pi piti anpil, ak ti chanjman ou prèske pa wè",
+     "JPEG kenbe chak piksèl egzakteman, donk anyen pa janm pèdi",
+     "JPEG ajoute plis koulè nan foto a",
+     "Telefòn pa ka estoke piksèl yon foto okenn lòt fason"
+    ],
+    "es": [
+     "La compresión con pérdida hace el archivo mucho más pequeño con poco cambio visible",
+     "JPEG conserva cada píxel exacto, así que nunca se pierde nada",
+     "JPEG añade más colores a la foto",
+     "Los teléfonos no pueden guardar los píxeles de una foto de otra manera"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "JPEG is lossy: it removes detail the eye hardly notices, often making a photo about ten times smaller. Keeping every pixel exactly is what lossless PNG does.",
+    "fr": "Le JPEG est avec perte : il retire des détails que l’œil remarque à peine et rend souvent une photo environ dix fois plus petite. Garder chaque pixel exactement, c’est le PNG (sans perte).",
+    "ht": "JPEG se ak pèt: li retire detay je a prèske pa wè e souvan li fè yon foto anviwon dis fwa pi piti. Kenbe chak piksèl egzakteman, se sa PNG (san pèt) fè.",
+    "es": "JPEG es con pérdida: quita detalles que el ojo casi no nota y suele hacer una foto unas diez veces más pequeña. Conservar cada píxel exacto es lo que hace PNG (sin pérdida)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A sound is sampled 8,000 times a second for 3 seconds. How many samples are stored? Type the number.",
+    "fr": "Un son est échantillonné 8 000 fois par seconde pendant 3 secondes. Combien d’échantillons sont stockés ? Tape le nombre.",
+    "ht": "Yo pran 8 000 echantiyon pa segonn nan yon son pandan 3 segonn. Konbyen echantiyon ki estoke? Tape chif la.",
+    "es": "Un sonido se muestrea 8000 veces por segundo durante 3 segundos. ¿Cuántas muestras se guardan? Escribe el número."
+   },
+   "a": "24000",
+   "calc": "8000*3",
+   "why": {
+    "en": "8,000 samples each second × 3 seconds = 24,000 samples.",
+    "fr": "8 000 échantillons par seconde × 3 secondes = 24 000 échantillons.",
+    "ht": "8 000 echantiyon chak segonn × 3 segonn = 24 000 echantiyon.",
+    "es": "8000 muestras por segundo × 3 segundos = 24 000 muestras."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What happens when a recording uses a higher sample rate?",
+    "fr": "Que se passe-t-il quand un enregistrement utilise une fréquence d’échantillonnage plus élevée ?",
+    "ht": "Kisa k rive lè yon anrejistreman itilize yon frekans echantiyonaj ki pi wo?",
+    "es": "¿Qué pasa cuando una grabación usa una frecuencia de muestreo más alta?"
+   },
+   "o": {
+    "en": [
+     "The sound is more faithful and the file is bigger",
+     "The sound is louder and the file is smaller",
+     "Nothing changes except the file name",
+     "The recording becomes a picture"
+    ],
+    "fr": [
+     "Le son est plus fidèle et le fichier plus gros",
+     "Le son est plus fort et le fichier plus petit",
+     "Rien ne change sauf le nom du fichier",
+     "L’enregistrement devient une image"
+    ],
+    "ht": [
+     "Son an pi fidèl e fichye a pi gwo",
+     "Son an pi fò e fichye a pi piti",
+     "Anyen pa chanje eksepte non fichye a",
+     "Anrejistreman an tounen yon imaj"
+    ],
+    "es": [
+     "El sonido es más fiel y el archivo más grande",
+     "El sonido es más fuerte y el archivo más pequeño",
+     "No cambia nada salvo el nombre del archivo",
+     "La grabación se convierte en una imagen"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "More measurements each second follow the sound wave more closely, but every extra sample adds bits to the file.",
+    "fr": "Plus de mesures par seconde suivent l’onde de plus près, mais chaque échantillon en plus ajoute des bits au fichier.",
+    "ht": "Plis mezi chak segonn swiv vag son an pi pre, men chak echantiyon anplis ajoute bit nan fichye a.",
+    "es": "Más medidas por segundo siguen la onda más de cerca, pero cada muestra de más añade bits al archivo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A Braille cell has 6 dots, and each dot is raised or flat. How many patterns is that? Type the number.",
+    "fr": "Une cellule braille a 6 points, chacun en relief ou plat. Combien de motifs cela fait-il ? Tape le nombre.",
+    "ht": "Yon selil bray gen 6 pwen, chak pwen leve oswa plat. Konbyen modèl sa fè? Tape chif la.",
+    "es": "Una celda braille tiene 6 puntos, cada uno en relieve o plano. ¿Cuántas combinaciones son? Escribe el número."
+   },
+   "a": "64",
+   "calc": "2^6",
+   "why": {
+    "en": "Two states per dot and 6 dots: 2⁶ = 64 patterns (one of them, all flat, is the blank space). Braille is a binary code.",
+    "fr": "Deux états par point et 6 points : 2⁶ = 64 motifs (l’un, tout plat, est l’espace). Le braille est un code binaire.",
+    "ht": "De eta pou chak pwen e 6 pwen: 2⁶ = 64 modèl (youn ladan yo, tout plat, se espas la). Bray se yon kòd binè.",
+    "es": "Dos estados por punto y 6 puntos: 2⁶ = 64 combinaciones (una, toda plana, es el espacio). El braille es un código binario."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Who published an explanation of binary arithmetic in 1703 and compared it with the Chinese I Ching?",
+    "fr": "Qui publia en 1703 une explication de l’arithmétique binaire et la compara au Yi King chinois ?",
+    "ht": "Kiyès ki te pibliye an 1703 yon eksplikasyon aritmetik binè e ki te konpare l ak I Ching chinwa a?",
+    "es": "¿Quién publicó en 1703 una explicación de la aritmética binaria y la comparó con el I Ching chino?"
+   },
+   "o": {
+    "en": [
+     "Gottfried Wilhelm Leibniz",
+     "Claude Shannon",
+     "Louis Braille",
+     "Russell Kirsch"
+    ],
+    "fr": [
+     "Gottfried Wilhelm Leibniz",
+     "Claude Shannon",
+     "Louis Braille",
+     "Russell Kirsch"
+    ],
+    "ht": [
+     "Gottfried Wilhelm Leibniz",
+     "Claude Shannon",
+     "Louis Braille",
+     "Russell Kirsch"
+    ],
+    "es": [
+     "Gottfried Wilhelm Leibniz",
+     "Claude Shannon",
+     "Louis Braille",
+     "Russell Kirsch"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Leibniz published on binary in 1703. Shannon popularised the word “bit” in 1948, Braille published his dot code in 1829 and Kirsch made the first scanned digital image in 1957.",
+    "fr": "Leibniz publia sur le binaire en 1703. Shannon rendit célèbre le mot « bit » en 1948, Braille publia son code de points en 1829 et Kirsch fit la première image numérisée en 1957.",
+    "ht": "Leibniz te pibliye sou binè an 1703. Shannon te fè mo « bit » la popilè an 1948, Braille te pibliye kòd pwen li an 1829 e Kirsch te fè premye imaj eskane an 1957.",
+    "es": "Leibniz publicó sobre el binario en 1703. Shannon popularizó la palabra «bit» en 1948, Braille publicó su código de puntos en 1829 y Kirsch hizo la primera imagen escaneada en 1957."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.1 — storage units): a phone has 128 GB of storage. How many MB is that in metric units (1 GB = 1,000 MB)? Type the number.",
+    "fr": "Révision (CS8.1 — unités de stockage) : un téléphone a 128 Go de stockage. Combien de Mo cela fait-il en unités métriques (1 Go = 1 000 Mo) ? Tape le nombre.",
+    "ht": "Revizyon (CS8.1 — inite estokaj): yon telefòn gen 128 GB estokaj. Konbyen MB sa fè an inite metrik (1 GB = 1 000 MB)? Tape chif la.",
+    "es": "Repaso (CS8.1 — unidades de almacenamiento): un teléfono tiene 128 GB de almacenamiento. ¿Cuántos MB son en unidades métricas (1 GB = 1000 MB)? Escribe el número."
+   },
+   "a": "128000",
+   "calc": "128*1000",
+   "why": {
+    "en": "128 × 1,000 = 128,000 MB (CS8.1: kilo, mega, giga each step × 1,000).",
+    "fr": "128 × 1 000 = 128 000 Mo (CS8.1 : kilo, méga, giga, chaque pas × 1 000).",
+    "ht": "128 × 1 000 = 128 000 MB (CS8.1: kilo, mega, giga, chak etap × 1 000).",
+    "es": "128 × 1000 = 128 000 MB (CS8.1: kilo, mega, giga, cada paso × 1000)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Review (CS8.1 — input, process, output): when you record a voice message, what kind of part is the microphone?",
+    "fr": "Révision (CS8.1 — entrée, traitement, sortie) : quand tu enregistres un message vocal, quel genre de partie est le micro ?",
+    "ht": "Revizyon (CS8.1 — antre, tretman, sòti): lè ou anrejistre yon mesaj vokal, ki kalite pati mikwo a ye?",
+    "es": "Repaso (CS8.1 — entrada, proceso, salida): cuando grabas un mensaje de voz, ¿qué tipo de parte es el micrófono?"
+   },
+   "o": {
+    "en": [
+     "An input device",
+     "An output device",
+     "Storage",
+     "The operating system"
+    ],
+    "fr": [
+     "Un périphérique d’entrée",
+     "Un périphérique de sortie",
+     "Du stockage",
+     "Le système d’exploitation"
+    ],
+    "ht": [
+     "Yon aparèy antre",
+     "Yon aparèy sòti",
+     "Estokaj",
+     "Sistèm eksplwatasyon an"
+    ],
+    "es": [
+     "Un dispositivo de entrada",
+     "Un dispositivo de salida",
+     "Almacenamiento",
+     "El sistema operativo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The microphone turns sound into data going into the phone — an input. In this lesson you saw that the phone then samples that wave into numbers.",
+    "fr": "Le micro transforme le son en données qui entrent dans le téléphone — une entrée. Dans cette leçon, tu as vu que le téléphone échantillonne ensuite cette onde en nombres.",
+    "ht": "Mikwo a chanje son an done ki antre nan telefòn nan — yon antre. Nan leson sa a ou wè telefòn nan pran echantiyon vag sa a pou fè nonb.",
+    "es": "El micrófono convierte el sonido en datos que entran en el teléfono: una entrada. En esta lección viste que luego el teléfono muestrea esa onda en números."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.1 — bits and bytes): a text message is 4 KB. How many bytes is that in metric units (1 KB = 1,000 bytes)? Type the number.",
+    "fr": "Révision (CS8.1 — bits et octets) : un message texte fait 4 Ko. Combien d’octets cela fait-il en unités métriques (1 Ko = 1 000 octets) ? Tape le nombre.",
+    "ht": "Revizyon (CS8.1 — bit ak okte): yon mesaj tèks fè 4 KB. Konbyen okte sa fè an inite metrik (1 KB = 1 000 okte)? Tape chif la.",
+    "es": "Repaso (CS8.1 — bits y bytes): un mensaje de texto ocupa 4 KB. ¿Cuántos bytes son en unidades métricas (1 KB = 1000 bytes)? Escribe el número."
+   },
+   "a": "4000",
+   "calc": "4*1000",
+   "why": {
+    "en": "4 × 1,000 = 4,000 bytes — room for about 4,000 plain ASCII letters.",
+    "fr": "4 × 1 000 = 4 000 octets — la place d’environ 4 000 lettres ASCII simples.",
+    "ht": "4 × 1 000 = 4 000 okte — plas pou anviwon 4 000 lèt ASCII senp.",
+    "es": "4 × 1000 = 4000 bytes: espacio para unas 4000 letras ASCII simples."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "HEXADECIMAL. Long rows of bits are hard to read, so programmers group them in fours and write each group as one hexadecimal (base-16) digit: 0–9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. The places are worth 1, 16, 256 …, so hex 1F = 1 × 16 + 15 = 31 and FF = 15 × 16 + 15 = 255, the largest byte. Colours on screens are often written as three hex bytes: #FF0000 is full red, no green, no blue; #FFFFFF is white.",
+    "HOW MANY BITS DO YOU NEED? To give different codes to N things, find the smallest n with 2ⁿ ≥ N: 26 letters need 5 bits (2⁴ = 16 is too few, 2⁵ = 32 is enough); 100 values need 7 bits (64 < 100 ≤ 128). Numbers that grow past the space they have overflow: an 8-bit counter at 255 that adds 1 goes back to 0, like a car’s distance counter. Real software has had serious bugs from overflow, which is why programmers choose sizes with care.",
+    "SAMPLING THEORY AND BIT RATE. To capture a sound, you must sample more than twice its highest frequency (the Nyquist–Shannon sampling idea). People hear up to about 20,000 Hz, so CDs use 44,100 samples a second; traditional phone calls use 8,000, so they carry only sounds below 4,000 Hz — that is why voices sound thin on an old phone line. Bit rate = samples per second × bits per sample × channels: CD stereo = 44,100 × 16 × 2 = 1,411,200 bits per second; one minute = 1,411,200 × 60 ÷ 8 = 10,584,000 bytes.",
+    "LOSSLESS COMPRESSION. Compression without loss finds repetition. Run-length encoding stores a run of the same symbol as a count and the symbol: WWWWWBBBWW becomes 5W3B2W (6 characters instead of 10). It works well for images with large blocks of one colour, badly for photos where neighbouring pixels differ. ZIP files and PNG images use cleverer lossless methods; JPEG and MP3 add lossy steps that remove detail for much smaller files."
+   ],
+   "fr": [
+    "L’HEXADÉCIMAL. Les longues rangées de bits sont difficiles à lire ; les programmeurs les groupent par quatre et écrivent chaque groupe avec un chiffre hexadécimal (base 16) : 0–9, puis A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Les positions valent 1, 16, 256 … : 1F en hexadécimal = 1 × 16 + 15 = 31 et FF = 15 × 16 + 15 = 255, le plus grand octet. Les couleurs d’écran s’écrivent souvent avec trois octets hexadécimaux : #FF0000 est un rouge plein, sans vert ni bleu ; #FFFFFF est le blanc.",
+    "COMBIEN DE BITS FAUT-IL ? Pour donner un code différent à N choses, cherche le plus petit n tel que 2ⁿ ≥ N : 26 lettres demandent 5 bits (2⁴ = 16 est trop peu, 2⁵ = 32 suffit) ; 100 valeurs demandent 7 bits (64 < 100 ≤ 128). Un nombre qui dépasse la place dont il dispose déborde : un compteur de 8 bits à 255 auquel on ajoute 1 revient à 0, comme le compteur kilométrique d’une voiture. De vrais logiciels ont eu de graves erreurs de débordement ; c’est pourquoi les programmeurs choisissent les tailles avec soin.",
+    "ÉCHANTILLONNAGE ET DÉBIT. Pour capter un son, il faut l’échantillonner à plus de deux fois sa fréquence la plus haute (l’idée d’échantillonnage de Nyquist–Shannon). On entend jusqu’à environ 20 000 Hz, donc les CD utilisent 44 100 échantillons par seconde ; les appels téléphoniques classiques en utilisent 8 000 et ne transmettent que les sons de moins de 4 000 Hz — d’où les voix « minces » sur une vieille ligne. Débit = échantillons par seconde × bits par échantillon × canaux : CD stéréo = 44 100 × 16 × 2 = 1 411 200 bits par seconde ; une minute = 1 411 200 × 60 ÷ 8 = 10 584 000 octets.",
+    "LA COMPRESSION SANS PERTE. La compression sans perte cherche les répétitions. Le codage par plages stocke une suite du même symbole comme un nombre et le symbole : WWWWWBBBWW devient 5W3B2W (6 caractères au lieu de 10). Il marche bien pour les images à grands aplats d’une couleur, mal pour les photos où les pixels voisins diffèrent. Les fichiers ZIP et les images PNG utilisent des méthodes sans perte plus astucieuses ; le JPEG et le MP3 ajoutent des étapes avec perte qui retirent des détails pour des fichiers bien plus petits."
+   ],
+   "ht": [
+    "EGZADESIMAL. Long ranje bit difisil pou li, donk pwogramè yo grape yo pa kat e yo ekri chak gwoup ak yon chif egzadesimal (baz 16): 0–9, epi A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Pozisyon yo vo 1, 16, 256 …, donk 1F an egzadesimal = 1 × 16 + 15 = 31 e FF = 15 × 16 + 15 = 255, pi gwo okte a. Koulè sou ekran souvan ekri ak twa okte egzadesimal: #FF0000 se wouj nèt, san vèt, san ble; #FFFFFF se blan.",
+    "KONBYEN BIT OU BEZWEN? Pou bay N bagay chak yon kòd diferan, chèche pi piti n kote 2ⁿ ≥ N: 26 lèt bezwen 5 bit (2⁴ = 16 twò piti, 2⁵ = 32 ase); 100 valè bezwen 7 bit (64 < 100 ≤ 128). Yon nonb ki depase plas li genyen an debòde: yon kontè 8 bit ki rive 255 e ki ajoute 1 tounen 0, tankou kontè kilomèt yon machin. Vrè lojisyèl te gen gwo erè akoz debòdman, se poutèt sa pwogramè yo chwazi gwosè yo ak atansyon.",
+    "TEYORI ECHANTIYONAJ AK DEBI. Pou kenbe yon son, ou dwe pran echantiyon plis pase de fwa frekans ki pi wo li a (lide echantiyonaj Nyquist–Shannon). Moun tande jiska anviwon 20 000 Hz, donk CD itilize 44 100 echantiyon pa segonn; apèl telefòn klasik itilize 8 000, donk yo pote sèlman son ki anba 4 000 Hz — se poutèt sa vwa yo sonnen mens sou yon ansyen liy telefòn. Debi = echantiyon pa segonn × bit pou chak echantiyon × kanal: CD estereyo = 44 100 × 16 × 2 = 1 411 200 bit pa segonn; yon minit = 1 411 200 × 60 ÷ 8 = 10 584 000 okte.",
+    "KONPRESYON SAN PÈT. Konpresyon san pèt chèche repetisyon. Kodaj pa seri estoke yon seri menm senbòl tankou yon kantite ak senbòl la: WWWWWBBBWW tounen 5W3B2W (6 karaktè olye de 10). Li mache byen pou imaj ki gen gwo blòk yon sèl koulè, mal pou foto kote piksèl vwazen yo diferan. Fichye ZIP ak imaj PNG itilize metòd san pèt ki pi entelijan; JPEG ak MP3 ajoute etap ak pèt ki retire detay pou fichye ki pi piti anpil."
+   ],
+   "es": [
+    "EL HEXADECIMAL. Las filas largas de bits son difíciles de leer, así que los programadores las agrupan de cuatro en cuatro y escriben cada grupo con un dígito hexadecimal (base 16): 0–9 y luego A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Las posiciones valen 1, 16, 256…, así que 1F en hexadecimal = 1 × 16 + 15 = 31 y FF = 15 × 16 + 15 = 255, el mayor byte. Los colores de pantalla se escriben a menudo con tres bytes hexadecimales: #FF0000 es rojo puro, sin verde ni azul; #FFFFFF es el blanco.",
+    "¿CUÁNTOS BITS HACEN FALTA? Para dar códigos distintos a N cosas, busca el menor n con 2ⁿ ≥ N: 26 letras necesitan 5 bits (2⁴ = 16 es poco, 2⁵ = 32 basta); 100 valores necesitan 7 bits (64 < 100 ≤ 128). Un número que supera el espacio que tiene se desborda: un contador de 8 bits en 255 al que se suma 1 vuelve a 0, como el cuentakilómetros de un carro. Programas reales han tenido errores graves por desbordamiento; por eso los programadores eligen los tamaños con cuidado.",
+    "TEORÍA DEL MUESTREO Y TASA DE BITS. Para captar un sonido hay que muestrearlo a más del doble de su frecuencia más alta (la idea de muestreo de Nyquist–Shannon). Las personas oyen hasta unos 20 000 Hz, así que los CD usan 44 100 muestras por segundo; las llamadas telefónicas tradicionales usan 8000, así que solo llevan sonidos por debajo de 4000 Hz; por eso las voces suenan delgadas en una línea antigua. Tasa de bits = muestras por segundo × bits por muestra × canales: CD estéreo = 44 100 × 16 × 2 = 1 411 200 bits por segundo; un minuto = 1 411 200 × 60 ÷ 8 = 10 584 000 bytes.",
+    "COMPRESIÓN SIN PÉRDIDA. La compresión sin pérdida busca repeticiones. La codificación por longitud de series guarda una serie del mismo símbolo como un número y el símbolo: WWWWWBBBWW se convierte en 5W3B2W (6 caracteres en vez de 10). Funciona bien con imágenes de grandes zonas de un solo color y mal con fotos donde los píxeles vecinos son distintos. Los archivos ZIP y las imágenes PNG usan métodos sin pérdida más ingeniosos; JPEG y MP3 añaden pasos con pérdida que quitan detalle para lograr archivos mucho más pequeños."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Change the hexadecimal number 1F into decimal. Type the number.",
+     "fr": "Convertis le nombre hexadécimal 1F en décimal. Tape le nombre.",
+     "ht": "Konvèti nonb egzadesimal 1F an desimal. Tape chif la.",
+     "es": "Convierte el número hexadecimal 1F a decimal. Escribe el número."
+    },
+    "a": "31",
+    "calc": "1*16+15",
+    "why": {
+     "en": "1 sixteen and F = 15 ones: 16 + 15 = 31 (binary 00011111).",
+     "fr": "1 seize et F = 15 unités : 16 + 15 = 31 (binaire 00011111).",
+     "ht": "1 sèz ak F = 15 inite: 16 + 15 = 31 (binè 00011111).",
+     "es": "1 dieciséis y F = 15 unidades: 16 + 15 = 31 (binario 00011111)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The colour #00FF00 has a red byte of 00, a green byte of FF and a blue byte of 00. What is the green value in decimal? Type the number.",
+     "fr": "La couleur #00FF00 a un octet rouge 00, un octet vert FF et un octet bleu 00. Quelle est la valeur du vert en décimal ? Tape le nombre.",
+     "ht": "Koulè #00FF00 gen yon okte wouj 00, yon okte vèt FF ak yon okte ble 00. Ki valè vèt la an desimal? Tape chif la.",
+     "es": "El color #00FF00 tiene un byte rojo 00, un byte verde FF y un byte azul 00. ¿Cuál es el valor del verde en decimal? Escribe el número."
+    },
+    "a": "255",
+    "calc": "15*16+15",
+    "why": {
+     "en": "FF = 15 × 16 + 15 = 255, the maximum: #00FF00 is pure, full green.",
+     "fr": "FF = 15 × 16 + 15 = 255, le maximum : #00FF00 est un vert pur et plein.",
+     "ht": "FF = 15 × 16 + 15 = 255, maksimòm nan: #00FF00 se yon vèt pi, nèt ale.",
+     "es": "FF = 15 × 16 + 15 = 255, el máximo: #00FF00 es verde puro y pleno."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the smallest number of bits that can give a different code to each of 100 students? Type the number.",
+     "fr": "Quel est le plus petit nombre de bits qui peut donner un code différent à chacun de 100 élèves ? Tape le nombre.",
+     "ht": "Ki pi piti kantite bit ki ka bay chak nan 100 elèv yon kòd diferan? Tape chif la.",
+     "es": "¿Cuál es el menor número de bits que puede dar un código distinto a cada uno de 100 estudiantes? Escribe el número."
+    },
+    "a": "7",
+    "calc": "7",
+    "why": {
+     "en": "2⁶ = 64 is too few; 2⁷ = 128 is enough (128 ≥ 100), so 7 bits.",
+     "fr": "2⁶ = 64 est trop peu ; 2⁷ = 128 suffit (128 ≥ 100) : 7 bits.",
+     "ht": "2⁶ = 64 twò piti; 2⁷ = 128 ase (128 ≥ 100): 7 bit.",
+     "es": "2⁶ = 64 es poco; 2⁷ = 128 basta (128 ≥ 100): 7 bits."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An 8-bit counter shows 250. You add 10. What number does it show after it overflows? Type the number.",
+     "fr": "Un compteur de 8 bits affiche 250. Tu ajoutes 10. Quel nombre affiche-t-il après le débordement ? Tape le nombre.",
+     "ht": "Yon kontè 8 bit montre 250. Ou ajoute 10. Ki nonb li montre apre li fin debòde? Tape chif la.",
+     "es": "Un contador de 8 bits muestra 250. Sumas 10. ¿Qué número muestra después de desbordarse? Escribe el número."
+    },
+    "a": "4",
+    "calc": "250+10-256",
+    "why": {
+     "en": "250 + 10 = 260, but a byte holds only 0–255 (256 values), so it wraps round: 260 − 256 = 4.",
+     "fr": "250 + 10 = 260, mais un octet ne contient que 0–255 (256 valeurs) ; il repart de zéro : 260 − 256 = 4.",
+     "ht": "250 + 10 = 260, men yon okte kenbe sèlman 0–255 (256 valè), donk li tounen kòmanse: 260 − 256 = 4.",
+     "es": "250 + 10 = 260, pero un byte solo guarda 0–255 (256 valores), así que vuelve a empezar: 260 − 256 = 4."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "CD stereo sound uses 44,100 samples a second, 16 bits per sample and 2 channels. How many bits is one second? Type the number.",
+     "fr": "Le son stéréo d’un CD utilise 44 100 échantillons par seconde, 16 bits par échantillon et 2 canaux. Combien de bits fait une seconde ? Tape le nombre.",
+     "ht": "Son estereyo CD itilize 44 100 echantiyon pa segonn, 16 bit pou chak echantiyon ak 2 kanal. Konbyen bit yon segonn fè? Tape chif la.",
+     "es": "El sonido estéreo de un CD usa 44 100 muestras por segundo, 16 bits por muestra y 2 canales. ¿Cuántos bits ocupa un segundo? Escribe el número."
+    },
+    "a": "1411200",
+    "calc": "44100*16*2",
+    "why": {
+     "en": "44,100 × 16 × 2 = 1,411,200 bits per second (about 1.4 million).",
+     "fr": "44 100 × 16 × 2 = 1 411 200 bits par seconde (environ 1,4 million).",
+     "ht": "44 100 × 16 × 2 = 1 411 200 bit pa segonn (anviwon 1,4 milyon).",
+     "es": "44 100 × 16 × 2 = 1 411 200 bits por segundo (unos 1,4 millones)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Using the same CD rate, how many bytes is one minute of uncompressed stereo sound? Type the number.",
+     "fr": "Avec le même débit de CD, combien d’octets fait une minute de son stéréo non compressé ? Tape le nombre.",
+     "ht": "Avèk menm debi CD a, konbyen okte yon minit son estereyo san konpresyon fè? Tape chif la.",
+     "es": "Con la misma tasa de CD, ¿cuántos bytes ocupa un minuto de sonido estéreo sin comprimir? Escribe el número."
+    },
+    "a": "10584000",
+    "calc": "44100*16*2*60/8",
+    "why": {
+     "en": "1,411,200 bits × 60 seconds = 84,672,000 bits; ÷ 8 = 10,584,000 bytes, about 10.6 MB.",
+     "fr": "1 411 200 bits × 60 secondes = 84 672 000 bits ; ÷ 8 = 10 584 000 octets, environ 10,6 Mo.",
+     "ht": "1 411 200 bit × 60 segonn = 84 672 000 bit; ÷ 8 = 10 584 000 okte, anviwon 10,6 MB.",
+     "es": "1 411 200 bits × 60 segundos = 84 672 000 bits; ÷ 8 = 10 584 000 bytes, unos 10,6 MB."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A recording must capture sounds up to 4,000 Hz, and the sample rate must be more than twice the highest frequency. What is twice that frequency, the boundary the rate must pass? Type the number.",
+     "fr": "Un enregistrement doit capter des sons jusqu’à 4 000 Hz, et la fréquence d’échantillonnage doit dépasser deux fois la fréquence la plus haute. Combien vaut ce double, la limite à dépasser ? Tape le nombre.",
+     "ht": "Yon anrejistreman dwe kenbe son jiska 4 000 Hz, e frekans echantiyonaj la dwe depase de fwa frekans ki pi wo a. Konbyen de fwa sa a fè, limit pou l depase a? Tape nonb lan.",
+     "es": "Una grabación debe captar sonidos de hasta 4000 Hz, y la frecuencia de muestreo debe superar el doble de la frecuencia más alta. ¿Cuánto es ese doble, el límite que hay que superar? Escribe el número."
+    },
+    "a": "8000",
+    "calc": "2*4000",
+    "why": {
+     "en": "Twice the highest frequency: 2 × 4,000 = 8,000 — exactly the rate of traditional phone calls, which is why they cut off higher sounds.",
+     "fr": "Deux fois la fréquence la plus haute : 2 × 4 000 = 8 000 — exactement le taux des appels téléphoniques classiques, qui coupent donc les sons plus aigus.",
+     "ht": "De fwa frekans ki pi wo a: 2 × 4 000 = 8 000 — egzakteman to apèl telefòn klasik yo, se poutèt sa yo koupe son ki pi wo yo.",
+     "es": "El doble de la frecuencia más alta: 2 × 4000 = 8000, justo la tasa de las llamadas telefónicas tradicionales, que por eso cortan los sonidos más agudos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Run-length encoding turns WWWWWBBBWW into 5W3B2W. How many characters does it save? Type the number.",
+     "fr": "Le codage par plages transforme WWWWWBBBWW en 5W3B2W. Combien de caractères économise-t-il ? Tape le nombre.",
+     "ht": "Kodaj pa seri chanje WWWWWBBBWW an 5W3B2W. Konbyen karaktè li ekonomize? Tape chif la.",
+     "es": "La codificación por series convierte WWWWWBBBWW en 5W3B2W. ¿Cuántos caracteres ahorra? Escribe el número."
+    },
+    "a": "4",
+    "calc": "10-6",
+    "why": {
+     "en": "The original has 10 characters, the code 6: 10 − 6 = 4 saved, and nothing is lost — 5W3B2W rebuilds the row exactly.",
+     "fr": "L’original a 10 caractères, le code 6 : 10 − 6 = 4 économisés, et rien n’est perdu — 5W3B2W reconstruit la rangée exactement.",
+     "ht": "Orijinal la gen 10 karaktè, kòd la 6: 10 − 6 = 4 ekonomize, e anyen pa pèdi — 5W3B2W refè ranje a egzakteman.",
+     "es": "El original tiene 10 caracteres y el código 6: 10 − 6 = 4 ahorrados, y no se pierde nada: 5W3B2W reconstruye la fila exactamente."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "In UTF-8, plain letters and the space use 1 byte each and an emoji uses 4. How many bytes is the message “Bonjou 😀” (6 letters, a space and one emoji)? Type the number.",
+     "fr": "En UTF-8, les lettres simples et l’espace prennent 1 octet chacun et un émoji 4. Combien d’octets fait le message « Bonjou 😀 » (6 lettres, une espace et un émoji) ? Tape le nombre.",
+     "ht": "An UTF-8, lèt senp ak espas pran 1 okte chak e yon emoji pran 4. Konbyen okte mesaj « Bonjou 😀 » fè (6 lèt, yon espas ak yon emoji)? Tape chif la.",
+     "es": "En UTF-8, las letras simples y el espacio ocupan 1 byte cada uno y un emoji 4. ¿Cuántos bytes ocupa el mensaje «Bonjou 😀» (6 letras, un espacio y un emoji)? Escribe el número."
+    },
+    "a": "11",
+    "calc": "6+1+4",
+    "why": {
+     "en": "6 + 1 + 4 = 11 bytes: the single emoji costs as much as four letters.",
+     "fr": "6 + 1 + 4 = 11 octets : un seul émoji coûte autant que quatre lettres.",
+     "ht": "6 + 1 + 4 = 11 okte: yon sèl emoji koute menm jan ak kat lèt.",
+     "es": "6 + 1 + 4 = 11 bytes: un solo emoji cuesta lo mismo que cuatro letras."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A screen image is 1,920 × 1,080 pixels with 3 bytes per pixel. How many bytes is one uncompressed frame? Type the number.",
+     "fr": "Une image d’écran fait 1 920 × 1 080 pixels avec 3 octets par pixel. Combien d’octets fait une image non compressée ? Tape le nombre.",
+     "ht": "Yon imaj ekran fè 1 920 × 1 080 piksèl ak 3 okte pou chak piksèl. Konbyen okte yon imaj san konpresyon fè? Tape chif la.",
+     "es": "Una imagen de pantalla mide 1920 × 1080 píxeles con 3 bytes por píxel. ¿Cuántos bytes ocupa un fotograma sin comprimir? Escribe el número."
+    },
+    "a": "6220800",
+    "calc": "1920*1080*3",
+    "why": {
+     "en": "1,920 × 1,080 = 2,073,600 pixels; × 3 = 6,220,800 bytes (about 6.2 MB) — and a video shows 30 such frames every second, which is why video must be compressed.",
+     "fr": "1 920 × 1 080 = 2 073 600 pixels ; × 3 = 6 220 800 octets (environ 6,2 Mo) — et une vidéo montre 30 images de ce genre par seconde, d’où la nécessité de compresser.",
+     "ht": "1 920 × 1 080 = 2 073 600 piksèl; × 3 = 6 220 800 okte (anviwon 6,2 MB) — e yon videyo montre 30 imaj konsa chak segonn, se poutèt sa yo oblije konprese videyo.",
+     "es": "1920 × 1080 = 2 073 600 píxeles; × 3 = 6 220 800 bytes (unos 6,2 MB), y un video muestra 30 fotogramas así por segundo: por eso hay que comprimirlo."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which kind of image does run-length encoding compress best?",
+     "fr": "Quel genre d’image le codage par plages compresse-t-il le mieux ?",
+     "ht": "Ki kalite imaj kodaj pa seri konprese pi byen?",
+     "es": "¿Qué tipo de imagen comprime mejor la codificación por series?"
+    },
+    "o": {
+     "en": [
+      "A flag or logo with large areas of one flat colour",
+      "A photo of leaves where neighbouring pixels all differ",
+      "A photo of sand on a beach",
+      "Every image equally well"
+     ],
+     "fr": [
+      "Un drapeau ou un logo avec de grands aplats d’une seule couleur",
+      "Une photo de feuillage où tous les pixels voisins diffèrent",
+      "Une photo de sable sur une plage",
+      "Toutes les images aussi bien"
+     ],
+     "ht": [
+      "Yon drapo oswa yon logo ki gen gwo zòn yon sèl koulè",
+      "Yon foto fèy kote tout piksèl vwazen yo diferan",
+      "Yon foto sab sou yon plaj",
+      "Tout imaj menm jan"
+     ],
+     "es": [
+      "Una bandera o un logotipo con grandes zonas de un solo color",
+      "Una foto de hojas donde todos los píxeles vecinos son distintos",
+      "Una foto de arena en una playa",
+      "Todas las imágenes igual de bien"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "It stores runs of the same value, so long runs of one colour shrink a lot; a busy photo has few runs and may even get bigger.",
+     "fr": "Il stocke des suites de même valeur : les longues plages d’une couleur rétrécissent beaucoup ; une photo chargée a peu de plages et peut même grossir.",
+     "ht": "Li estoke seri menm valè, donk long seri yon sèl koulè retresi anpil; yon foto ki chaje gen ti kras seri e li ka menm vin pi gwo.",
+     "es": "Guarda series del mismo valor, así que las series largas de un color se reducen mucho; una foto recargada tiene pocas series y hasta puede crecer."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal; no outside websites, nothing to install). (1) File-size calculator in the built-in sheet, cells A1–C10: type labels in column A and numbers in column B. B1 = width in pixels, B2 = height, B3 = bytes per pixel (3). In B4 type =B1*B2*B3 for the image size in bytes and in B5 =B4/1000000 for megabytes. Then B6 = samples per second (44100), B7 = bits per sample (16), B8 = channels (2), B9 = seconds (60), and in B10 type =B6*B7*B8*B9/8/1000000 for the sound size in MB. Try a photo from your own phone (width and height from its details, with a parent’s permission) and a 3-minute song, and write what you find. (2) Write the first three letters of your name as ASCII codes, then in binary and then in hexadecimal, and explain each step. (3) In about 150 words, explain to a classmate why a photo is saved as JPEG but a screenshot of a spreadsheet is better as PNG, using the words lossy, lossless, pixel and compression.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal ; pas de sites extérieurs, rien à installer). (1) Calculateur de taille de fichier dans le tableur intégré, cellules A1–C10 : tape des étiquettes en colonne A et les nombres en colonne B. B1 = largeur en pixels, B2 = hauteur, B3 = octets par pixel (3). En B4 tape =B1*B2*B3 pour la taille de l’image en octets et en B5 =B4/1000000 pour les mégaoctets. Puis B6 = échantillons par seconde (44100), B7 = bits par échantillon (16), B8 = canaux (2), B9 = secondes (60), et en B10 tape =B6*B7*B8*B9/8/1000000 pour la taille du son en Mo. Essaie une photo de ton propre téléphone (largeur et hauteur dans ses détails, avec la permission d’un parent) et une chanson de 3 minutes, et écris ce que tu trouves. (2) Écris les trois premières lettres de ton prénom en codes ASCII, puis en binaire, puis en hexadécimal, et explique chaque étape. (3) En environ 150 mots, explique à un camarade pourquoi une photo est enregistrée en JPEG mais une capture d’écran d’un tableur vaut mieux en PNG, avec les mots avec perte, sans perte, pixel et compression.",
+   "ht": "Pwojè pou ale pi fon (20–30 minit, tape nan jounal ou; pa gen sit deyò, pa gen anyen pou enstale). (1) Kalkilatè gwosè fichye nan fèy kalkil entegre a, selil A1–C10: tape etikèt nan kolòn A ak nonb nan kolòn B. B1 = lajè an piksèl, B2 = wotè, B3 = okte pou chak piksèl (3). Nan B4 tape =B1*B2*B3 pou gwosè imaj la an okte e nan B5 =B4/1000000 pou megaokte. Apre sa B6 = echantiyon pa segonn (44100), B7 = bit pou chak echantiyon (16), B8 = kanal (2), B9 = segonn (60), e nan B10 tape =B6*B7*B8*B9/8/1000000 pou gwosè son an an MB. Eseye yon foto ki sou pwòp telefòn ou (lajè ak wotè nan detay li, avèk pèmisyon yon paran) ak yon chante 3 minit, epi ekri sa ou jwenn. (2) Ekri twa premye lèt nan non ou an kòd ASCII, apre sa an binè, apre sa an egzadesimal, epi eksplike chak etap. (3) Nan anviwon 150 mo, eksplike yon kanmarad poukisa yo anrejistre yon foto an JPEG men yon kapti ekran yon fèy kalkil pi bon an PNG, ak mo ak pèt, san pèt, piksèl ak konpresyon.",
+   "es": "Proyecto para ir más lejos (20–30 minutos, escrito en tu diario; sin sitios externos, nada que instalar). (1) Calculadora de tamaño de archivo en la hoja integrada, celdas A1–C10: escribe etiquetas en la columna A y números en la columna B. B1 = ancho en píxeles, B2 = alto, B3 = bytes por píxel (3). En B4 escribe =B1*B2*B3 para el tamaño de la imagen en bytes y en B5 =B4/1000000 para los megabytes. Luego B6 = muestras por segundo (44100), B7 = bits por muestra (16), B8 = canales (2), B9 = segundos (60), y en B10 escribe =B6*B7*B8*B9/8/1000000 para el tamaño del sonido en MB. Prueba con una foto de tu propio teléfono (ancho y alto en sus detalles, con permiso de un padre o una madre) y una canción de 3 minutos, y escribe lo que encuentres. (2) Escribe las tres primeras letras de tu nombre como códigos ASCII, luego en binario y luego en hexadecimal, y explica cada paso. (3) En unas 150 palabras, explica a un compañero por qué una foto se guarda en JPEG pero una captura de pantalla de una hoja de cálculo queda mejor en PNG, usando las palabras con pérdida, sin pérdida, píxel y compresión."
+  }
+ }
+}
