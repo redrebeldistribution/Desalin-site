@@ -1,0 +1,1316 @@
+{
+ "skill": "CS8.4",
+ "subject": "computers",
+ "v": 1,
+ "title": {
+  "en": "How the internet and the web work: networks, IP addresses, URLs, browsers",
+  "fr": "Comment fonctionnent Internet et le Web : réseaux, adresses IP, URL, navigateurs",
+  "ht": "Kijan entènèt la ak wèb la mache: rezo, adrès IP, URL, navigatè",
+  "es": "Cómo funcionan internet y la web: redes, direcciones IP, URL, navegadores"
+ },
+ "goals": {
+  "en": [
+   "Explain what a network is, how devices connect (wi-fi, mobile data, copper and fibre cables, satellites) and why the internet is “a network of networks”",
+   "Read and check an IPv4 address (four numbers from 0 to 255, 32 bits), explain why IPv6 was needed, and describe how data travels in packets from router to router",
+   "Explain what DNS does and read a web address part by part — scheme, domain (with country codes such as .ht), path and query",
+   "Tell the internet from the web, describe what a browser does when it opens a page (request, response, status codes, HTML, CSS, JavaScript, https), and calculate with bandwidth and latency"
+  ],
+  "fr": [
+   "Expliquer ce qu’est un réseau, comment les appareils se connectent (wi-fi, données mobiles, câbles en cuivre et en fibre, satellites) et pourquoi Internet est « un réseau de réseaux »",
+   "Lire et vérifier une adresse IPv4 (quatre nombres de 0 à 255, 32 bits), expliquer pourquoi IPv6 est devenu nécessaire, et décrire comment les données voyagent en paquets de routeur en routeur",
+   "Expliquer à quoi sert le DNS et lire une adresse web morceau par morceau — protocole, domaine (avec des codes de pays comme .ht), chemin et paramètres",
+   "Distinguer Internet du Web, décrire ce que fait un navigateur quand il ouvre une page (requête, réponse, codes d’état, HTML, CSS, JavaScript, https) et calculer avec le débit et la latence"
+  ],
+  "ht": [
+   "Eksplike kisa yon rezo ye, kijan aparèy yo konekte (wifi, done mobil, kab an kwiv ak an fib optik, satelit) ak poukisa entènèt la se « yon rezo ki fèt ak plizyè rezo »",
+   "Li epi verifye yon adrès IPv4 (kat nonb depi 0 rive 255, 32 bit), eksplike poukisa yo te bezwen IPv6, epi dekri kijan done vwayaje an pakè soti nan yon routè al nan yon lòt",
+   "Eksplike kisa DNS fè epi li yon adrès wèb moso pa moso — pwotokòl, domèn (ak kòd peyi tankou .ht), chemen ak paramèt",
+   "Fè diferans ant entènèt la ak wèb la, dekri sa yon navigatè fè lè l ouvri yon paj (demann, repons, kòd eta, HTML, CSS, JavaScript, https), epi kalkile ak debi ak latans"
+  ],
+  "es": [
+   "Explicar qué es una red, cómo se conectan los dispositivos (wifi, datos móviles, cables de cobre y de fibra, satélites) y por qué internet es «una red de redes»",
+   "Leer y comprobar una dirección IPv4 (cuatro números del 0 al 255, 32 bits), explicar por qué hizo falta IPv6 y describir cómo viajan los datos en paquetes de router en router",
+   "Explicar para qué sirve el DNS y leer una dirección web parte por parte: protocolo, dominio (con códigos de país como .ht), ruta y parámetros",
+   "Distinguir internet de la web, describir lo que hace un navegador al abrir una página (petición, respuesta, códigos de estado, HTML, CSS, JavaScript, https) y calcular con el ancho de banda y la latencia"
+  ]
+ },
+ "explain": {
+  "en": [
+   "NETWORKS. A network is two or more devices connected so that they can share data. At home, a wi-fi router links the phones, a television and perhaps a computer in a LOCAL AREA NETWORK (LAN); a school or an office has a bigger one. Each local network connects to an internet service provider, and the providers connect to each other, across countries and oceans: the INTERNET is a NETWORK OF NETWORKS that covers the world. Links can be wired — copper cables, or FIBRE-OPTIC cables that carry pulses of light through thin glass — or wireless: wi-fi radio inside a building, 4G and 5G mobile masts across a country, satellites in space. Most of the data that travels between continents goes through fibre cables laid on the sea floor, not through satellites. Because every device follows the same rules, called PROTOCOLS, a phone in Jacmel and a server in Tokyo can understand each other.",
+   "IP ADDRESSES. Every device on the internet needs an address, its IP ADDRESS (IP = Internet Protocol). The older format, IPv4, is four numbers from 0 to 255 separated by dots, for example 203.0.113.25. Each number is one byte, 8 bits (CS8.2) — and 8 bits can only count from 0 (00000000) to 255 (11111111) — so an IPv4 address is 4 × 8 = 32 bits long, and there are 2³² possible addresses, about 4.3 billion. That is fewer than the phones and computers on Earth, so a newer format, IPv6, uses 128 bits, written as groups of hexadecimal digits separated by colons, such as 2001:db8::1. A home router usually has one PUBLIC address on the internet and gives the devices at home PRIVATE addresses (often starting with 192.168.), sharing its public address between them. The example addresses in this lesson come from ranges reserved for teaching or for private home networks, so they belong to nobody on the public internet.",
+   "PACKETS AND ROUTERS. A big message is never sent in one piece. It is cut into small PACKETS — often up to about 1,500 bytes each — and every packet carries the sender’s address, the receiver’s address and a number that says where it fits. ROUTERS pass the packets on from network to network; each router chooses the next “hop” towards the destination, a little like post offices passing letters along. Packets from the same message may take different routes and arrive out of order: the receiving device puts them back in order and asks again for any that went missing (this is the job of TCP, the Transmission Control Protocol). If a cable is cut or a router fails, the packets simply go another way — the internet was designed to keep working when some of its parts break.",
+   "NAMES: DNS. People remember names; routers need numbers. The DOMAIN NAME SYSTEM (DNS) is the internet’s address book: when you type a name such as academy.example.org, your phone first asks a DNS server for the matching IP address, and only then connects. Domain names are read from RIGHT to LEFT. The TOP-LEVEL DOMAIN comes last: .org, .com, .edu, or a two-letter country code — .ht for Haiti, .fr for France, .do for the Dominican Republic, .sn for Senegal, .jp for Japan. Before it comes the name the organisation registered (example), and on the far left there may be SUBDOMAINS (academy, or the familiar www). Names such as example.org and example.com are kept by the internet’s rule-makers for examples like these, so they never lead to a real shop or school.",
+   "THE WEB, URLS AND BROWSERS. The internet and the web are not the same thing. The INTERNET is the network — the roads. The WORLD WIDE WEB is one service that travels on it: pages joined by links. Email, video calls, online games and many apps use the internet without being the web. The address of a web page is a URL. In academy.example.org/science/lesson.html?lang=fr the DOMAIN is academy.example.org, the PATH /science/lesson.html says which page on that server (like the folder paths of CS8.3), and the QUERY ?lang=fr passes extra information. A complete URL begins with a SCHEME — https, followed by a colon and two slashes. A BROWSER (the app that shows web pages) sends a REQUEST to the server; the server sends back a RESPONSE with a STATUS CODE (200 = OK, 404 = not found, 500 = error on the server) and the page’s files: HTML for the structure and the text, CSS for colours and layout, JavaScript for actions such as buttons. The S in https means the connection is encrypted, shown by a padlock: nobody along the way can read or change what is sent. The padlock does NOT prove that the site itself is honest.",
+   "SPEED: BANDWIDTH AND LATENCY. Two numbers describe a connection. BANDWIDTH is how many bits it can carry each second, usually in megabits per second (Mbps): time = size in bits ÷ bandwidth, and because files are measured in bytes you multiply by 8 first (CS8.3). LATENCY is the delay before data arrives, in milliseconds (ms); a “ping” measures the round trip there and back. Light in fibre travels at about 200,000 km per second, so distance alone adds delay — 2,000 km of fibre adds about 10 ms each way. Big downloads depend mostly on bandwidth; video calls and games depend mostly on low latency. In Haiti, as in much of the world, most internet users connect through mobile networks rather than a cable to the home, so data costs and signal strength matter, and apps that download their lessons once and then work offline — like this Academy — save data. If anything online worries you or asks for personal information, stop and ask a parent or another trusted adult."
+  ],
+  "fr": [
+   "LES RÉSEAUX. Un réseau, ce sont deux appareils ou plus reliés pour pouvoir partager des données. À la maison, un routeur wi-fi relie les téléphones, une télévision et peut-être un ordinateur dans un RÉSEAU LOCAL (LAN) ; une école ou un bureau en a un plus grand. Chaque réseau local se connecte à un fournisseur d’accès, et les fournisseurs se relient entre eux, à travers les pays et les océans : INTERNET est un RÉSEAU DE RÉSEAUX qui couvre le monde. Les liaisons peuvent être filaires — câbles en cuivre, ou câbles en FIBRE OPTIQUE qui transportent des impulsions de lumière dans un verre très fin — ou sans fil : radio wi-fi dans un bâtiment, antennes mobiles 4G et 5G à travers un pays, satellites dans l’espace. La plupart des données qui voyagent entre les continents passent par des câbles en fibre posés au fond des mers, pas par des satellites. Comme tous les appareils suivent les mêmes règles, appelées PROTOCOLES, un téléphone à Jacmel et un serveur à Tokyo peuvent se comprendre.",
+   "LES ADRESSES IP. Chaque appareil sur Internet a besoin d’une adresse, son ADRESSE IP (IP = Internet Protocol). L’ancien format, IPv4, est fait de quatre nombres de 0 à 255 séparés par des points, par exemple 203.0.113.25. Chaque nombre est un octet, 8 bits (CS8.2) — et 8 bits ne peuvent compter que de 0 (00000000) à 255 (11111111) — donc une adresse IPv4 fait 4 × 8 = 32 bits, et il existe 2³² adresses possibles, environ 4,3 milliards. C’est moins que le nombre de téléphones et d’ordinateurs sur Terre, alors un format plus récent, IPv6, utilise 128 bits, écrits en groupes de chiffres hexadécimaux séparés par des deux-points, comme 2001:db8::1. Un routeur domestique a en général une seule adresse PUBLIQUE sur Internet et donne aux appareils de la maison des adresses PRIVÉES (qui commencent souvent par 192.168.), en partageant son adresse publique entre eux. Les adresses d’exemple de cette leçon viennent de plages réservées à l’enseignement ou aux réseaux privés domestiques : elles n’appartiennent à personne sur l’Internet public.",
+   "PAQUETS ET ROUTEURS. Un gros message n’est jamais envoyé d’un seul bloc. Il est découpé en petits PAQUETS — souvent jusqu’à environ 1 500 octets chacun — et chaque paquet porte l’adresse de l’expéditeur, celle du destinataire et un numéro qui dit où il se place. Les ROUTEURS font passer les paquets de réseau en réseau ; chaque routeur choisit le « saut » suivant vers la destination, un peu comme des bureaux de poste qui se passent des lettres. Les paquets d’un même message peuvent prendre des routes différentes et arriver dans le désordre : l’appareil qui les reçoit les remet dans l’ordre et redemande ceux qui manquent (c’est le travail de TCP, le Transmission Control Protocol). Si un câble est coupé ou si un routeur tombe en panne, les paquets passent simplement ailleurs — Internet a été conçu pour continuer à fonctionner quand certaines de ses parties cassent.",
+   "LES NOMS : LE DNS. Les gens retiennent des noms ; les routeurs ont besoin de nombres. Le DNS (Domain Name System, système de noms de domaine) est l’annuaire d’Internet : quand tu tapes un nom comme academy.example.org, ton téléphone demande d’abord à un serveur DNS l’adresse IP correspondante, et seulement ensuite il se connecte. Les noms de domaine se lisent de DROITE à GAUCHE. Le DOMAINE DE PREMIER NIVEAU vient en dernier : .org, .com, .edu, ou un code de pays à deux lettres — .ht pour Haïti, .fr pour la France, .do pour la République dominicaine, .sn pour le Sénégal, .jp pour le Japon. Avant lui vient le nom que l’organisation a enregistré (example), et tout à gauche il peut y avoir des SOUS-DOMAINES (academy, ou le célèbre www). Des noms comme example.org et example.com sont réservés par les organismes qui gèrent Internet pour servir d’exemples comme ceux-ci ; ils ne mènent donc jamais à une vraie boutique ou une vraie école.",
+   "LE WEB, LES URL ET LES NAVIGATEURS. Internet et le Web ne sont pas la même chose. INTERNET, c’est le réseau — les routes. Le WORLD WIDE WEB est un service qui circule dessus : des pages reliées par des liens. Le courriel, les appels vidéo, les jeux en ligne et beaucoup d’applications utilisent Internet sans être le Web. L’adresse d’une page web est une URL. Dans academy.example.org/science/lesson.html?lang=fr, le DOMAINE est academy.example.org, le CHEMIN /science/lesson.html dit quelle page sur ce serveur (comme les chemins de dossiers de CS8.3), et les PARAMÈTRES ?lang=fr transmettent une information en plus. Une URL complète commence par un PROTOCOLE — https, suivi de deux-points et de deux barres obliques. Un NAVIGATEUR (l’application qui affiche les pages web) envoie une REQUÊTE au serveur ; le serveur renvoie une RÉPONSE avec un CODE D’ÉTAT (200 = OK, 404 = introuvable, 500 = erreur du serveur) et les fichiers de la page : HTML pour la structure et le texte, CSS pour les couleurs et la mise en page, JavaScript pour les actions comme les boutons. Le S de https veut dire que la connexion est chiffrée, ce que montre un cadenas : personne sur le trajet ne peut lire ni modifier ce qui est envoyé. Le cadenas ne prouve PAS que le site lui-même est honnête.",
+   "LA VITESSE : DÉBIT ET LATENCE. Deux nombres décrivent une connexion. Le DÉBIT (la bande passante) est le nombre de bits transportés par seconde, en général en mégabits par seconde (Mbit/s, en anglais Mbps) : temps = taille en bits ÷ débit, et comme les fichiers se mesurent en octets, on multiplie d’abord par 8 (CS8.3). La LATENCE est le délai avant que les données arrivent, en millisecondes (ms) ; un « ping » mesure l’aller-retour. La lumière dans la fibre voyage à environ 200 000 km par seconde, donc la distance seule ajoute du délai — 2 000 km de fibre ajoutent environ 10 ms dans chaque sens. Les gros téléchargements dépendent surtout du débit ; les appels vidéo et les jeux dépendent surtout d’une faible latence. En Haïti, comme dans une grande partie du monde, la plupart des internautes se connectent par les réseaux mobiles plutôt que par un câble jusqu’à la maison, alors le coût des données et la force du signal comptent, et les applications qui téléchargent leurs leçons une fois puis fonctionnent hors ligne — comme cette Académie — économisent des données. Si quelque chose en ligne t’inquiète ou te demande des informations personnelles, arrête-toi et parles-en à un parent ou à un autre adulte de confiance."
+  ],
+  "ht": [
+   "REZO. Yon rezo se de aparèy oswa plis ki konekte pou yo ka pataje done. Lakay, yon routè wifi konekte telefòn yo, yon televizyon e petèt yon òdinatè nan yon REZO LOKAL (LAN); yon lekòl oswa yon biwo gen youn ki pi gwo. Chak rezo lokal konekte ak yon founisè entènèt, epi founisè yo konekte youn ak lòt, atravè peyi ak oseyan: ENTÈNÈT la se yon REZO KI FÈT AK PLIZYÈ REZO ki kouvri lemonn. Koneksyon yo ka fèt ak fil — kab an kwiv, oswa kab FIB OPTIK ki pote ti flach limyè nan yon vit trè fen — oswa san fil: radyo wifi andedan yon bilding, antèn mobil 4G ak 5G atravè yon peyi, satelit nan lespas. Pifò done k ap vwayaje ant kontinan yo pase nan kab fib ki kouche anba lanmè, pa nan satelit. Paske tout aparèy swiv menm règ yo, yo rele yo PWOTOKÒL, yon telefòn Jakmèl ak yon sèvè Tokyo ka konprann youn lòt.",
+   "ADRÈS IP. Chak aparèy sou entènèt la bezwen yon adrès, ADRÈS IP li (IP = Internet Protocol). Ansyen fòma a, IPv4, se kat nonb depi 0 rive 255 ak pwen ant yo, pa egzanp 203.0.113.25. Chak nonb se yon okte, 8 bit (CS8.2) — epi 8 bit ka konte sèlman depi 0 (00000000) rive 255 (11111111) — kidonk yon adrès IPv4 gen 4 × 8 = 32 bit, epi gen 2³² adrès posib, apeprè 4,3 milya. Sa pi piti pase kantite telefòn ak òdinatè ki sou latè, kidonk yon fòma ki pi nouvo, IPv6, sèvi ak 128 bit, yo ekri an gwoup chif egzadesimal ak de pwen ant yo, tankou 2001:db8::1. Yon routè lakay anjeneral gen yon sèl adrès PIBLIK sou entènèt la epi li bay aparèy ki lakay yo adrès PRIVE (ki souvan kòmanse ak 192.168.), pandan l ap pataje adrès piblik li a ant yo. Adrès egzanp nan leson sa a soti nan seri yo rezève pou ansèyman oswa pou rezo prive lakay, kidonk yo pa pou pèsonn sou entènèt piblik la.",
+   "PAKÈ AK ROUTÈ. Yo pa janm voye yon gwo mesaj an yon sèl moso. Yo koupe l an ti PAKÈ — souvan rive apeprè 1 500 okte chak — epi chak pakè pote adrès moun ki voye l la, adrès moun k ap resevwa l la ak yon nimewo ki di ki kote li antre. ROUTÈ yo pase pakè yo soti nan yon rezo al nan yon lòt; chak routè chwazi pwochen « so » a nan direksyon kote l prale a, yon ti jan tankou biwo lapòs k ap pase lèt bay youn lòt. Pakè menm mesaj la ka pran wout diferan epi rive an dezòd: aparèy ki resevwa yo a remete yo nan lòd epi mande ankò sa ki pèdi yo (se travay TCP, Transmission Control Protocol). Si yon kab koupe oswa yon routè tonbe an pan, pakè yo tou senpleman pase yon lòt kote — yo te konsevwa entènèt la pou l kontinye mache lè kèk nan pati l yo kase.",
+   "NON: DNS. Moun sonje non; routè bezwen nonb. DNS (Domain Name System, sistèm non domèn) se anyè entènèt la: lè w tape yon non tankou academy.example.org, telefòn ou mande yon sèvè DNS adrès IP ki koresponn lan anvan, epi se apre sa sèlman li konekte. Ou li non domèn depi ADWAT rive AGOCH. DOMÈN PREMYE NIVO a vini an dènye: .org, .com, .edu, oswa yon kòd peyi de lèt — .ht pou Ayiti, .fr pou Lafrans, .do pou Repiblik Dominikèn, .sn pou Senegal, .jp pou Japon. Anvan l gen non òganizasyon an te anrejistre a (example), epi tou agoch ka gen SOU-DOMÈN (academy, oswa www tout moun konnen an). Òganis ki jere entènèt la rezève non tankou example.org ak example.com pou egzanp tankou sa yo, kidonk yo pa janm mennen nan yon vrè magazen oswa yon vrè lekòl.",
+   "WÈB LA, URL AK NAVIGATÈ. Entènèt la ak wèb la se pa menm bagay. ENTÈNÈT la se rezo a — wout yo. WORLD WIDE WEB la (wèb la) se yon sèvis ki vwayaje sou li: paj ki konekte ak lyen. Imèl, apèl videyo, jwèt sou entènèt ak anpil aplikasyon sèvi ak entènèt la san yo pa wèb la. Adrès yon paj wèb se yon URL. Nan academy.example.org/science/lesson.html?lang=fr, DOMÈN nan se academy.example.org, CHEMEN /science/lesson.html la di ki paj sou sèvè sa a (tankou chemen dosye CS8.3 yo), epi PARAMÈT ?lang=fr la bay yon lòt enfòmasyon anplis. Yon URL konplè kòmanse ak yon PWOTOKÒL — https, epi de pwen ak de ba. Yon NAVIGATÈ (aplikasyon ki montre paj wèb yo) voye yon DEMANN bay sèvè a; sèvè a voye yon REPONS tounen ak yon KÒD ETA (200 = OK, 404 = pa jwenn, 500 = erè sou sèvè a) ak fichye paj la: HTML pou estrikti ak tèks la, CSS pou koulè ak jan paj la ranje, JavaScript pou aksyon tankou bouton. S ki nan https la vle di koneksyon an chifre, yon kadna montre sa: pèsonn sou wout la pa ka li ni chanje sa k ap voye a. Kadna a PA pwouve sit la limenm onèt.",
+   "VITÈS: DEBI AK LATANS. De nonb dekri yon koneksyon. DEBI a (bandwidth) se konbyen bit li ka pote chak segonn, anjeneral an megabit pa segonn (Mbps): tan = gwosè an bit ÷ debi, epi paske yo mezire fichye an okte, ou miltipliye pa 8 anvan (CS8.3). LATANS lan se reta anvan done yo rive, an milisegonn (ms); yon « ping » mezire ale-retou a. Limyè nan fib vwayaje apeprè 200 000 km pa segonn, kidonk distans lan sèlman ajoute reta — 2 000 km fib ajoute apeprè 10 ms nan chak sans. Gwo telechajman depann sitou sou debi; apèl videyo ak jwèt depann sitou sou yon latans ki ba. Ann Ayiti, tankou nan yon gwo pati nan lemonn, pifò moun ki sèvi ak entènèt konekte pa rezo mobil olye yon kab ki rive lakay yo, kidonk pri done ak fòs siyal la konte, epi aplikasyon ki telechaje leson yo yon sèl fwa epi ki mache san koneksyon apre — tankou Akademi sa a — ekonomize done. Si yon bagay sou entènèt fè w enkyete oswa mande w enfòmasyon pèsonèl, kanpe epi pale ak yon paran oswa yon lòt granmoun ou fè konfyans."
+  ],
+  "es": [
+   "LAS REDES. Una red son dos o más dispositivos conectados para poder compartir datos. En casa, un router wifi une los teléfonos, un televisor y quizá una computadora en una RED LOCAL (LAN); una escuela o una oficina tiene una más grande. Cada red local se conecta a un proveedor de internet, y los proveedores se conectan entre sí, a través de países y océanos: INTERNET es una RED DE REDES que cubre el mundo. Las conexiones pueden ser por cable —cables de cobre, o cables de FIBRA ÓPTICA que llevan pulsos de luz por un vidrio muy fino— o inalámbricas: radio wifi dentro de un edificio, antenas móviles 4G y 5G por todo un país, satélites en el espacio. La mayor parte de los datos que viajan entre continentes pasa por cables de fibra tendidos en el fondo del mar, no por satélites. Como todos los dispositivos siguen las mismas reglas, llamadas PROTOCOLOS, un teléfono en Jacmel y un servidor en Tokio pueden entenderse.",
+   "LAS DIRECCIONES IP. Cada dispositivo de internet necesita una dirección, su DIRECCIÓN IP (IP = Internet Protocol). El formato antiguo, IPv4, son cuatro números del 0 al 255 separados por puntos, por ejemplo 203.0.113.25. Cada número es un byte, 8 bits (CS8.2) —y con 8 bits solo se puede contar de 0 (00000000) a 255 (11111111)—, así que una dirección IPv4 tiene 4 × 8 = 32 bits y hay 2³² direcciones posibles, unos 4300 millones. Son menos que los teléfonos y computadoras de la Tierra, así que un formato más nuevo, IPv6, usa 128 bits, escritos en grupos de cifras hexadecimales separados por dos puntos, como 2001:db8::1. Un router doméstico suele tener una sola dirección PÚBLICA en internet y da a los dispositivos de la casa direcciones PRIVADAS (que a menudo empiezan por 192.168.), compartiendo entre ellos su dirección pública. Las direcciones de ejemplo de esta lección vienen de rangos reservados para la enseñanza o para redes privadas domésticas, así que no pertenecen a nadie en la internet pública.",
+   "PAQUETES Y ROUTERS. Un mensaje grande nunca se envía de una sola pieza. Se corta en PAQUETES pequeños —a menudo de hasta unos 1500 bytes cada uno— y cada paquete lleva la dirección del remitente, la del destinatario y un número que dice dónde encaja. Los ROUTERS pasan los paquetes de una red a otra; cada router elige el siguiente «salto» hacia el destino, un poco como oficinas de correos que se pasan las cartas. Los paquetes de un mismo mensaje pueden ir por rutas distintas y llegar desordenados: el dispositivo que los recibe los vuelve a ordenar y pide de nuevo los que faltan (esa es la tarea de TCP, el Transmission Control Protocol). Si se corta un cable o falla un router, los paquetes simplemente van por otro camino: internet se diseñó para seguir funcionando cuando algunas de sus partes se rompen.",
+   "LOS NOMBRES: EL DNS. Las personas recuerdan nombres; los routers necesitan números. El DNS (Domain Name System, sistema de nombres de dominio) es la libreta de direcciones de internet: cuando escribes un nombre como academy.example.org, tu teléfono primero pregunta a un servidor DNS la dirección IP que le corresponde, y solo después se conecta. Los nombres de dominio se leen de DERECHA a IZQUIERDA. El DOMINIO DE NIVEL SUPERIOR va al final: .org, .com, .edu, o un código de país de dos letras: .ht para Haití, .fr para Francia, .do para la República Dominicana, .sn para Senegal, .jp para Japón. Antes va el nombre que registró la organización (example), y a la izquierda del todo puede haber SUBDOMINIOS (academy, o el conocido www). Los organismos que gestionan internet reservan nombres como example.org y example.com para ejemplos como estos, así que nunca llevan a una tienda ni a una escuela reales.",
+   "LA WEB, LAS URL Y LOS NAVEGADORES. Internet y la web no son lo mismo. INTERNET es la red: las carreteras. La WORLD WIDE WEB es un servicio que viaja por ella: páginas unidas por enlaces. El correo electrónico, las videollamadas, los juegos en línea y muchas aplicaciones usan internet sin ser la web. La dirección de una página web es una URL. En academy.example.org/science/lesson.html?lang=fr el DOMINIO es academy.example.org, la RUTA /science/lesson.html dice qué página de ese servidor (como las rutas de carpetas de CS8.3) y los PARÁMETROS ?lang=fr envían información adicional. Una URL completa empieza con un PROTOCOLO: https, seguido de dos puntos y dos barras. Un NAVEGADOR (la aplicación que muestra páginas web) envía una PETICIÓN al servidor; el servidor devuelve una RESPUESTA con un CÓDIGO DE ESTADO (200 = OK, 404 = no encontrado, 500 = error en el servidor) y los archivos de la página: HTML para la estructura y el texto, CSS para los colores y el diseño, JavaScript para acciones como los botones. La S de https significa que la conexión está cifrada, y lo indica un candado: nadie en el camino puede leer ni cambiar lo que se envía. El candado NO demuestra que el sitio en sí sea honesto.",
+   "LA VELOCIDAD: ANCHO DE BANDA Y LATENCIA. Dos números describen una conexión. El ANCHO DE BANDA es cuántos bits puede llevar por segundo, normalmente en megabits por segundo (Mbps): tiempo = tamaño en bits ÷ ancho de banda, y como los archivos se miden en bytes, primero se multiplica por 8 (CS8.3). La LATENCIA es el retraso antes de que lleguen los datos, en milisegundos (ms); un «ping» mide la ida y vuelta. La luz en la fibra viaja a unos 200 000 km por segundo, así que la distancia por sí sola añade retraso: 2000 km de fibra añaden unos 10 ms en cada sentido. Las descargas grandes dependen sobre todo del ancho de banda; las videollamadas y los juegos, sobre todo de una latencia baja. En Haití, como en gran parte del mundo, la mayoría de los usuarios de internet se conecta por redes móviles en vez de por un cable hasta la casa, así que el costo de los datos y la fuerza de la señal importan, y las aplicaciones que descargan sus lecciones una vez y luego funcionan sin conexión —como esta Academia— ahorran datos. Si algo en internet te preocupa o te pide información personal, detente y habla con tu madre, tu padre u otro adulto de confianza."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Read the web address academy.example.org/science/lesson.html?lang=fr#part2 part by part. Which part does DNS turn into an IP address?",
+    "fr": "Lis l’adresse web academy.example.org/science/lesson.html?lang=fr#part2 morceau par morceau. Quelle partie le DNS transforme-t-il en adresse IP ?",
+    "ht": "Li adrès wèb academy.example.org/science/lesson.html?lang=fr#part2 la moso pa moso. Ki pati DNS chanje an adrès IP?",
+    "es": "Lee la dirección web academy.example.org/science/lesson.html?lang=fr#part2 parte por parte. ¿Qué parte convierte el DNS en una dirección IP?"
+   },
+   "steps": {
+    "en": [
+     "A complete address would begin with the scheme https (a colon and two slashes follow it): the browser will use the encrypted web protocol.",
+     "Domain academy.example.org, read from right to left: .org is the top-level domain, example is the registered name, academy is a subdomain. This part — and only this part — is what DNS looks up to find the server’s IP address.",
+     "Path /science/lesson.html: on that server, the page lesson.html inside the folder science — like a file path in CS8.3.",
+     "Query ?lang=fr: extra information sent to the server (here, the language). Fragment #part2: a place inside the page; the browser jumps there by itself and does not even send it to the server."
+    ],
+    "fr": [
+     "Une adresse complète commencerait par le protocole https (suivi de deux-points et de deux barres obliques) : le navigateur utilisera le protocole web chiffré.",
+     "Domaine academy.example.org, lu de droite à gauche : .org est le domaine de premier niveau, example le nom enregistré, academy un sous-domaine. C’est cette partie — et seulement elle — que le DNS cherche pour trouver l’adresse IP du serveur.",
+     "Chemin /science/lesson.html : sur ce serveur, la page lesson.html dans le dossier science — comme un chemin de fichier de CS8.3.",
+     "Paramètres ?lang=fr : une information envoyée en plus au serveur (ici, la langue). Fragment #part2 : un endroit dans la page ; le navigateur y saute tout seul et ne l’envoie même pas au serveur."
+    ],
+    "ht": [
+     "Yon adrès konplè ta kòmanse ak pwotokòl https la (de pwen ak de ba vin apre l): navigatè a pral sèvi ak pwotokòl wèb chifre a.",
+     "Domèn academy.example.org, li depi adwat rive agoch: .org se domèn premye nivo a, example se non yo anrejistre a, academy se yon sou-domèn. Se pati sa a — e se li sèlman — DNS chèche pou jwenn adrès IP sèvè a.",
+     "Chemen /science/lesson.html: sou sèvè sa a, paj lesson.html ki andedan dosye science — tankou yon chemen fichye nan CS8.3.",
+     "Paramèt ?lang=fr: yon enfòmasyon anplis yo voye bay sèvè a (isit la, lang lan). Fragman #part2: yon kote andedan paj la; navigatè a sote la poukont li epi li pa menm voye l bay sèvè a."
+    ],
+    "es": [
+     "Una dirección completa empezaría con el protocolo https (seguido de dos puntos y dos barras): el navegador usará el protocolo web cifrado.",
+     "Dominio academy.example.org, leído de derecha a izquierda: .org es el dominio de nivel superior, example el nombre registrado y academy un subdominio. Esta parte —y solo esta— es la que el DNS busca para encontrar la dirección IP del servidor.",
+     "Ruta /science/lesson.html: en ese servidor, la página lesson.html dentro de la carpeta science, como una ruta de archivo de CS8.3.",
+     "Parámetros ?lang=fr: información adicional que se envía al servidor (aquí, el idioma). Fragmento #part2: un lugar dentro de la página; el navegador salta allí por sí solo y ni siquiera lo envía al servidor."
+    ]
+   },
+   "answer": {
+    "en": "DNS looks up only the domain, academy.example.org; the path, query and fragment are used after the connection is made.",
+    "fr": "Le DNS ne cherche que le domaine, academy.example.org ; le chemin, les paramètres et le fragment servent après la connexion.",
+    "ht": "DNS chèche domèn nan sèlman, academy.example.org; chemen an, paramèt yo ak fragman an sèvi apre koneksyon an fèt.",
+    "es": "El DNS solo busca el dominio, academy.example.org; la ruta, los parámetros y el fragmento se usan después de conectarse."
+   }
+  },
+  {
+   "q": {
+    "en": "Is 192.168.1.300 a valid IPv4 address? Explain with bits.",
+    "fr": "192.168.1.300 est-elle une adresse IPv4 valable ? Explique avec les bits.",
+    "ht": "Èske 192.168.1.300 se yon adrès IPv4 ki valab? Eksplike ak bit yo.",
+    "es": "¿Es 192.168.1.300 una dirección IPv4 válida? Explícalo con bits."
+   },
+   "steps": {
+    "en": [
+     "An IPv4 address has exactly four numbers separated by dots: 192, 168, 1 and 300 — four numbers, so far so good.",
+     "Each number is stored in one byte of 8 bits (CS8.2). The largest 8-bit number is 11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+     "300 is bigger than 255, so it cannot fit in 8 bits: the last part is impossible.",
+     "The address is not valid. (The whole address is 4 × 8 = 32 bits; 192.168.1.30 would be a valid private address.)"
+    ],
+    "fr": [
+     "Une adresse IPv4 a exactement quatre nombres séparés par des points : 192, 168, 1 et 300 — quatre nombres, jusqu’ici tout va bien.",
+     "Chaque nombre tient dans un octet de 8 bits (CS8.2). Le plus grand nombre sur 8 bits est 11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+     "300 est plus grand que 255, il ne tient donc pas sur 8 bits : la dernière partie est impossible.",
+     "L’adresse n’est pas valable. (L’adresse entière fait 4 × 8 = 32 bits ; 192.168.1.30 serait une adresse privée valable.)"
+    ],
+    "ht": [
+     "Yon adrès IPv4 gen egzakteman kat nonb ak pwen ant yo: 192, 168, 1 ak 300 — kat nonb, jiskaprezan tout bagay bon.",
+     "Chak nonb estoke nan yon okte 8 bit (CS8.2). Pi gwo nonb 8 bit se 11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+     "300 pi gwo pase 255, kidonk li pa ka antre nan 8 bit: dènye pati a enposib.",
+     "Adrès la pa valab. (Tout adrès la gen 4 × 8 = 32 bit; 192.168.1.30 ta yon adrès prive ki valab.)"
+    ],
+    "es": [
+     "Una dirección IPv4 tiene exactamente cuatro números separados por puntos: 192, 168, 1 y 300; cuatro números, hasta aquí bien.",
+     "Cada número se guarda en un byte de 8 bits (CS8.2). El mayor número de 8 bits es 11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+     "300 es mayor que 255, así que no cabe en 8 bits: la última parte es imposible.",
+     "La dirección no es válida. (La dirección entera tiene 4 × 8 = 32 bits; 192.168.1.30 sería una dirección privada válida.)"
+    ]
+   },
+   "answer": {
+    "en": "No: each part must be 0–255 because it is one byte, and 300 > 255.",
+    "fr": "Non : chaque partie doit être entre 0 et 255 car c’est un octet, et 300 > 255.",
+    "ht": "Non: chak pati dwe ant 0 ak 255 paske se yon okte, epi 300 > 255.",
+    "es": "No: cada parte debe estar entre 0 y 255 porque es un byte, y 300 > 255."
+   }
+  },
+  {
+   "q": {
+    "en": "You send a 3 MB photo over a connection of 6 megabits per second with a latency of 50 ms. About how long does it take to arrive? Which number matters most here?",
+    "fr": "Tu envoies une photo de 3 Mo sur une connexion de 6 mégabits par seconde avec une latence de 50 ms. Combien de temps environ met-elle à arriver ? Quel nombre compte le plus ici ?",
+    "ht": "Ou voye yon foto 3 MB sou yon koneksyon 6 megabit pa segonn ak yon latans 50 ms. Apeprè konbyen tan li pran pou l rive? Ki nonb ki pi konte isit la?",
+    "es": "Envías una foto de 3 MB por una conexión de 6 megabits por segundo con una latencia de 50 ms. ¿Cuánto tarda más o menos en llegar? ¿Qué número importa más aquí?"
+   },
+   "steps": {
+    "en": [
+     "Size in bits: 3 MB × 8 = 24 megabits (bytes × 8 = bits, CS8.3).",
+     "Sending time: 24 ÷ 6 = 4 seconds.",
+     "Latency adds 50 ms = 0.05 s before the data starts to arrive: 4 + 0.05 = about 4.05 seconds.",
+     "For a big file, bandwidth decides almost everything. For thousands of tiny messages — a voice call, an online game — the 50 ms delay on each one matters much more than the bandwidth."
+    ],
+    "fr": [
+     "Taille en bits : 3 Mo × 8 = 24 mégabits (octets × 8 = bits, CS8.3).",
+     "Temps d’envoi : 24 ÷ 6 = 4 secondes.",
+     "La latence ajoute 50 ms = 0,05 s avant que les données commencent à arriver : 4 + 0,05 = environ 4,05 secondes.",
+     "Pour un gros fichier, c’est le débit qui décide presque tout. Pour des milliers de minuscules messages — un appel vocal, un jeu en ligne — le délai de 50 ms sur chacun compte bien plus que le débit."
+    ],
+    "ht": [
+     "Gwosè an bit: 3 MB × 8 = 24 megabit (okte × 8 = bit, CS8.3).",
+     "Tan pou voye l: 24 ÷ 6 = 4 segonn.",
+     "Latans lan ajoute 50 ms = 0,05 s anvan done yo kòmanse rive: 4 + 0,05 = apeprè 4,05 segonn.",
+     "Pou yon gwo fichye, se debi a ki deside prèske tout bagay. Pou plizyè milye ti mesaj — yon apèl vwa, yon jwèt sou entènèt — reta 50 ms sou chak mesaj konte pi plis pase debi a."
+    ],
+    "es": [
+     "Tamaño en bits: 3 MB × 8 = 24 megabits (bytes × 8 = bits, CS8.3).",
+     "Tiempo de envío: 24 ÷ 6 = 4 segundos.",
+     "La latencia añade 50 ms = 0,05 s antes de que empiecen a llegar los datos: 4 + 0,05 = unos 4,05 segundos.",
+     "Para un archivo grande, el ancho de banda lo decide casi todo. Para miles de mensajes diminutos —una llamada de voz, un juego en línea— el retraso de 50 ms en cada uno importa mucho más que el ancho de banda."
+    ]
+   },
+   "answer": {
+    "en": "About 4 seconds; for one big file the bandwidth matters most.",
+    "fr": "Environ 4 secondes ; pour un gros fichier, c’est le débit qui compte le plus.",
+    "ht": "Apeprè 4 segonn; pou yon gwo fichye, se debi a ki pi konte.",
+    "es": "Unos 4 segundos; para un archivo grande, lo que más importa es el ancho de banda."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Networks: a local network at home or school; the internet as a network of networks; wired and wireless links (copper, fibre, wi-fi, mobile masts, satellites); protocols",
+    "fr": "Les réseaux : un réseau local à la maison ou à l’école ; Internet, réseau de réseaux ; liaisons filaires et sans fil (cuivre, fibre, wi-fi, antennes mobiles, satellites) ; les protocoles",
+    "ht": "Rezo: yon rezo lokal lakay oswa lekòl; entènèt la, yon rezo ki fèt ak plizyè rezo; koneksyon ak fil ak san fil (kwiv, fib, wifi, antèn mobil, satelit); pwotokòl yo",
+    "es": "Las redes: una red local en casa o en la escuela; internet, red de redes; conexiones por cable e inalámbricas (cobre, fibra, wifi, antenas móviles, satélites); los protocolos"
+   },
+   "world": {
+    "en": "On 29 October 1969 the first message crossed the ARPANET, the network that grew into the internet, from the University of California, Los Angeles, to the Stanford Research Institute: the word LOGIN was meant to be sent, but the system crashed after “LO”. Long before, in 1858, a telegraph cable was laid across the Atlantic between Ireland and Newfoundland; it worked for only about three weeks, and a lasting cable followed in 1866. Today hundreds of fibre cables on the sea floor link every continent, including several that land in the Caribbean.",
+    "fr": "Le 29 octobre 1969, le premier message a traversé l’ARPANET, le réseau qui est devenu Internet, de l’Université de Californie à Los Angeles jusqu’au Stanford Research Institute : on voulait envoyer le mot LOGIN, mais le système a planté après « LO ». Bien avant, en 1858, un câble télégraphique a été posé sous l’Atlantique entre l’Irlande et Terre-Neuve ; il n’a fonctionné qu’environ trois semaines, et un câble durable a suivi en 1866. Aujourd’hui, des centaines de câbles en fibre posés au fond des mers relient tous les continents, dont plusieurs qui arrivent dans la Caraïbe.",
+    "ht": "Nan dat 29 oktòb 1969, premye mesaj la te travèse ARPANET, rezo ki vin tounen entènèt la, depi Inivèsite Kalifòni nan Los Angeles rive nan Stanford Research Institute: yo te vle voye mo LOGIN, men sistèm nan te bloke apre « LO ». Lontan anvan, an 1858, yo te poze yon kab telegraf anba Atlantik la ant Iland ak Tè-Nèv; li te mache sèlman apeprè twa semèn, epi yon kab ki dire te vin an 1866. Jodi a, plizyè santèn kab fib ki kouche anba lanmè konekte tout kontinan yo, ladan yo gen plizyè ki rive nan Karayib la.",
+    "es": "El 29 de octubre de 1969 el primer mensaje cruzó ARPANET, la red que se convirtió en internet, desde la Universidad de California en Los Ángeles hasta el Stanford Research Institute: se quería enviar la palabra LOGIN, pero el sistema se colgó después de «LO». Mucho antes, en 1858, se tendió un cable de telégrafo bajo el Atlántico entre Irlanda y Terranova; solo funcionó unas tres semanas, y en 1866 llegó un cable duradero. Hoy cientos de cables de fibra en el fondo del mar unen todos los continentes, entre ellos varios que llegan al Caribe."
+   }
+  },
+  {
+   "focus": {
+    "en": "IP addresses: IPv4 as four numbers from 0 to 255 (32 bits); checking an address; why IPv6 (128 bits) was needed; public and private addresses",
+    "fr": "Les adresses IP : IPv4, quatre nombres de 0 à 255 (32 bits) ; vérifier une adresse ; pourquoi IPv6 (128 bits) est devenu nécessaire ; adresses publiques et privées",
+    "ht": "Adrès IP: IPv4, kat nonb depi 0 rive 255 (32 bit); verifye yon adrès; poukisa yo te bezwen IPv6 (128 bit); adrès piblik ak adrès prive",
+    "es": "Las direcciones IP: IPv4, cuatro números del 0 al 255 (32 bits); comprobar una dirección; por qué hizo falta IPv6 (128 bits); direcciones públicas y privadas"
+   },
+   "world": {
+    "en": "In 1974 Vint Cerf and Bob Kahn published the design of TCP/IP, the protocols that let different networks join together, and on 1 January 1983 the ARPANET switched to them. Addresses are shared out by five regional registries: AFRINIC for Africa (based in Mauritius), APNIC for Asia and the Pacific (Australia), ARIN for North America and many Caribbean islands, LACNIC for Latin America and the Caribbean (Uruguay) and RIPE NCC for Europe, the Middle East and Central Asia (the Netherlands). In February 2011 the last large blocks of IPv4 addresses were handed out to them.",
+    "fr": "En 1974, Vint Cerf et Bob Kahn ont publié la conception de TCP/IP, les protocoles qui permettent à des réseaux différents de s’unir, et le 1er janvier 1983 l’ARPANET les a adoptés. Les adresses sont distribuées par cinq registres régionaux : AFRINIC pour l’Afrique (basé à Maurice), APNIC pour l’Asie et le Pacifique (Australie), ARIN pour l’Amérique du Nord et beaucoup d’îles de la Caraïbe, LACNIC pour l’Amérique latine et la Caraïbe (Uruguay) et le RIPE NCC pour l’Europe, le Moyen-Orient et l’Asie centrale (Pays-Bas). En février 2011, les derniers grands blocs d’adresses IPv4 leur ont été distribués.",
+    "ht": "An 1974, Vint Cerf ak Bob Kahn te pibliye plan TCP/IP, pwotokòl ki pèmèt rezo diferan mete ansanm, epi nan dat 1ye janvye 1983 ARPANET te pase sou yo. Senk rejis rejyonal separe adrès yo: AFRINIC pou Afrik (ki baze Moris), APNIC pou Azi ak Pasifik (Ostrali), ARIN pou Amerik di Nò ak anpil zile nan Karayib la, LACNIC pou Amerik Latin ak Karayib la (Irigwe) ak RIPE NCC pou Ewòp, Mwayen Oryan ak Azi santral (Peyiba). An fevriye 2011, yo te ba yo dènye gwo blòk adrès IPv4 yo.",
+    "es": "En 1974 Vint Cerf y Bob Kahn publicaron el diseño de TCP/IP, los protocolos que permiten unir redes distintas, y el 1 de enero de 1983 ARPANET pasó a usarlos. Las direcciones las reparten cinco registros regionales: AFRINIC para África (con sede en Mauricio), APNIC para Asia y el Pacífico (Australia), ARIN para América del Norte y muchas islas del Caribe, LACNIC para América Latina y el Caribe (Uruguay) y el RIPE NCC para Europa, Oriente Medio y Asia central (Países Bajos). En febrero de 2011 se les entregaron los últimos grandes bloques de direcciones IPv4."
+   }
+  },
+  {
+   "focus": {
+    "en": "Packets and routers: cutting a message into packets; hops from router to router; different routes and putting packets back in order (TCP); why the internet keeps working when a part breaks",
+    "fr": "Paquets et routeurs : découper un message en paquets ; sauts de routeur en routeur ; routes différentes et remise en ordre des paquets (TCP) ; pourquoi Internet continue de marcher quand une partie casse",
+    "ht": "Pakè ak routè: koupe yon mesaj an pakè; so soti nan yon routè al nan yon lòt; wout diferan ak remete pakè yo nan lòd (TCP); poukisa entènèt la kontinye mache lè yon pati kase",
+    "es": "Paquetes y routers: cortar un mensaje en paquetes; saltos de router en router; rutas distintas y volver a ordenar los paquetes (TCP); por qué internet sigue funcionando cuando se rompe una parte"
+   },
+   "world": {
+    "en": "Two researchers had the same idea separately in the 1960s: Paul Baran in the United States, who wanted a network that could survive damage, and Donald Davies at the National Physical Laboratory in the United Kingdom, who gave the word “packet” its computing meaning. In France in the 1970s, Louis Pouzin’s CYCLADES network let the computers at the ends of the network take charge of putting packets in order, an idea that strongly influenced TCP/IP.",
+    "fr": "Deux chercheurs ont eu la même idée chacun de leur côté dans les années 1960 : Paul Baran aux États-Unis, qui voulait un réseau capable de survivre à des dégâts, et Donald Davies au National Physical Laboratory au Royaume-Uni, qui a donné au mot « paquet » (packet) son sens informatique. En France, dans les années 1970, le réseau CYCLADES de Louis Pouzin confiait aux ordinateurs aux extrémités du réseau le soin de remettre les paquets en ordre, une idée qui a beaucoup inspiré TCP/IP.",
+    "ht": "De chèchè te gen menm lide a, chak bò kote pa l, nan ane 1960 yo: Paul Baran Ozetazini, ki te vle yon rezo ki ka siviv domaj, ak Donald Davies nan National Physical Laboratory nan Wayòm Ini, ki te bay mo « pakè » (packet) sans li genyen an enfòmatik. An Frans, nan ane 1970 yo, rezo CYCLADES Louis Pouzin an te bay òdinatè ki nan de bout rezo a travay remete pakè yo nan lòd, yon lide ki te enspire TCP/IP anpil.",
+    "es": "Dos investigadores tuvieron la misma idea por separado en los años sesenta: Paul Baran en Estados Unidos, que quería una red capaz de sobrevivir a daños, y Donald Davies en el National Physical Laboratory del Reino Unido, que dio a la palabra «paquete» (packet) su sentido informático. En Francia, en los años setenta, la red CYCLADES de Louis Pouzin encargaba a las computadoras de los extremos de la red volver a ordenar los paquetes, una idea que influyó mucho en TCP/IP."
+   }
+  },
+  {
+   "focus": {
+    "en": "Names and DNS: the internet’s address book; reading a domain name from right to left; top-level domains and country codes (.ht, .fr, .do, .sn, .jp); subdomains",
+    "fr": "Les noms et le DNS : l’annuaire d’Internet ; lire un nom de domaine de droite à gauche ; domaines de premier niveau et codes de pays (.ht, .fr, .do, .sn, .jp) ; sous-domaines",
+    "ht": "Non ak DNS: anyè entènèt la; li yon non domèn depi adwat rive agoch; domèn premye nivo ak kòd peyi (.ht, .fr, .do, .sn, .jp); sou-domèn",
+    "es": "Los nombres y el DNS: la libreta de direcciones de internet; leer un nombre de dominio de derecha a izquierda; dominios de nivel superior y códigos de país (.ht, .fr, .do, .sn, .jp); subdominios"
+   },
+   "world": {
+    "en": "Paul Mockapetris designed the Domain Name System in 1983; before it, every computer on the ARPANET used one shared list of names, a single file kept at one centre and copied to every computer. Country codes come from the two-letter codes of the international standard ISO 3166: HT for Haiti, so .ht. Some small countries earn money from theirs: Tuvalu, in the Pacific, rents out names ending in .tv to television and video companies.",
+    "fr": "Paul Mockapetris a conçu le système de noms de domaine en 1983 ; avant lui, chaque ordinateur de l’ARPANET utilisait une seule liste de noms partagée, un fichier unique tenu dans un centre et recopié sur chaque ordinateur. Les codes de pays viennent des codes à deux lettres de la norme internationale ISO 3166 : HT pour Haïti, d’où .ht. Certains petits pays gagnent de l’argent avec le leur : Tuvalu, dans le Pacifique, loue les noms en .tv à des entreprises de télévision et de vidéo.",
+    "ht": "Paul Mockapetris te konsevwa Sistèm Non Domèn nan an 1983; anvan l, chak òdinatè sou ARPANET te sèvi ak yon sèl lis non yo pataje, yon sèl fichye yo te kenbe nan yon sant epi kopye sou chak òdinatè. Kòd peyi yo soti nan kòd de lèt nòm entènasyonal ISO 3166 la: HT pou Ayiti, se sa ki bay .ht. Gen ti peyi ki fè lajan ak pa yo: Tivalou, nan Pasifik la, lwe non ki fini ak .tv bay konpayi televizyon ak videyo.",
+    "es": "Paul Mockapetris diseñó el sistema de nombres de dominio en 1983; antes, cada computadora de ARPANET usaba una única lista de nombres compartida, un solo archivo que se guardaba en un centro y se copiaba en cada computadora. Los códigos de país vienen de los códigos de dos letras de la norma internacional ISO 3166: HT para Haití, de ahí .ht. Algunos países pequeños ganan dinero con el suyo: Tuvalu, en el Pacífico, alquila los nombres terminados en .tv a empresas de televisión y video."
+   }
+  },
+  {
+   "focus": {
+    "en": "The web, URLs and browsers: the internet versus the web; the parts of a URL; requests, responses and status codes (200, 404, 500); HTML, CSS and JavaScript; https and the padlock; bandwidth and latency",
+    "fr": "Le Web, les URL et les navigateurs : Internet et le Web ; les parties d’une URL ; requêtes, réponses et codes d’état (200, 404, 500) ; HTML, CSS et JavaScript ; https et le cadenas ; débit et latence",
+    "ht": "Wèb la, URL ak navigatè: entènèt la ak wèb la; pati yon URL; demann, repons ak kòd eta (200, 404, 500); HTML, CSS ak JavaScript; https ak kadna a; debi ak latans",
+    "es": "La web, las URL y los navegadores: internet y la web; las partes de una URL; peticiones, respuestas y códigos de estado (200, 404, 500); HTML, CSS y JavaScript; https y el candado; ancho de banda y latencia"
+   },
+   "world": {
+    "en": "In March 1989, at CERN, the physics laboratory near Geneva on the border of Switzerland and France, the British scientist Tim Berners-Lee proposed a system of linked documents; he wrote the first web server and browser in 1990, and on 30 April 1993 CERN put the web software into the public domain so that anyone could use it free. France had already built its own national network in the 1980s, the Minitel, with small screens in millions of homes; it was finally switched off in 2012.",
+    "fr": "En mars 1989, au CERN, le laboratoire de physique près de Genève, à la frontière entre la Suisse et la France, le scientifique britannique Tim Berners-Lee a proposé un système de documents reliés ; il a écrit le premier serveur et le premier navigateur web en 1990, et le 30 avril 1993 le CERN a placé le logiciel du Web dans le domaine public pour que chacun puisse l’utiliser gratuitement. La France avait déjà construit son propre réseau national dans les années 1980, le Minitel, avec de petits écrans dans des millions de foyers ; il a été définitivement arrêté en 2012.",
+    "ht": "An mas 1989, nan CERN, laboratwa fizik ki toupre Jenèv sou fwontyè Swis ak Lafrans, syantis britanik Tim Berners-Lee te pwopoze yon sistèm dokiman ki konekte ak lyen; li te ekri premye sèvè ak premye navigatè wèb la an 1990, epi nan dat 30 avril 1993 CERN te mete lojisyèl wèb la nan domèn piblik pou nenpòt moun ka sèvi avè l gratis. Lafrans te deja bati pwòp rezo nasyonal li nan ane 1980 yo, Minitel, ak ti ekran nan plizyè milyon kay; yo te etenn li nèt an 2012.",
+    "es": "En marzo de 1989, en el CERN, el laboratorio de física cerca de Ginebra, en la frontera entre Suiza y Francia, el científico británico Tim Berners-Lee propuso un sistema de documentos enlazados; escribió el primer servidor y el primer navegador web en 1990, y el 30 de abril de 1993 el CERN puso el software de la web en el dominio público para que cualquiera pudiera usarlo gratis. Francia ya había construido su propia red nacional en los años ochenta, el Minitel, con pequeñas pantallas en millones de hogares; se apagó definitivamente en 2012."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Trace a page: in 8–10 typed, numbered steps, describe everything that happens from the moment you type academy.example.org on your phone until the page appears. Use the words DNS, IP address, request, packet, router, server, status code, HTML, CSS and https, each at least once.",
+   "fr": "Suis une page à la trace : en 8 à 10 étapes tapées et numérotées, décris tout ce qui se passe entre le moment où tu tapes academy.example.org sur ton téléphone et l’apparition de la page. Utilise au moins une fois chacun des mots DNS, adresse IP, requête, paquet, routeur, serveur, code d’état, HTML, CSS et https.",
+   "ht": "Swiv yon paj: nan 8 a 10 etap ou tape ak nimewo, dekri tout sa k pase depi moman ou tape academy.example.org sou telefòn ou jiskaske paj la parèt. Sèvi ak mo DNS, adrès IP, demann, pakè, routè, sèvè, kòd eta, HTML, CSS ak https, chak omwen yon fwa.",
+   "es": "Sigue una página: en 8 a 10 pasos escritos y numerados, describe todo lo que pasa desde que escribes academy.example.org en tu teléfono hasta que aparece la página. Usa al menos una vez cada una de las palabras DNS, dirección IP, petición, paquete, router, servidor, código de estado, HTML, CSS y https."
+  },
+  {
+   "en": "Internet or web? Type a table with two columns, “the internet” and “the web”, and five rows comparing them (what it is, when it began, who designed it, an everyday comparison, an example). Then list four services you or your family use that run on the internet but are not the web, and say for each whether it needs more bandwidth or lower latency.",
+   "fr": "Internet ou Web ? Tape un tableau à deux colonnes, « Internet » et « le Web », et cinq lignes pour les comparer (ce que c’est, quand cela a commencé, qui l’a conçu, une comparaison de tous les jours, un exemple). Fais ensuite la liste de quatre services que toi ou ta famille utilisez qui passent par Internet sans être le Web, et dis pour chacun s’il a besoin de plus de débit ou d’une latence plus faible.",
+   "ht": "Entènèt oswa wèb? Tape yon tablo ak de kolòn, « entènèt la » ak « wèb la », ak senk liy pou konpare yo (kisa li ye, ki lè li te kòmanse, kiyès ki te konsevwa l, yon konparezon lavi chak jou, yon egzanp). Apre sa fè lis kat sèvis ou menm oswa fanmi w itilize ki pase sou entènèt la san yo pa wèb la, epi di pou chak si li bezwen plis debi oswa yon latans ki pi ba.",
+   "es": "¿Internet o web? Escribe una tabla con dos columnas, «internet» y «la web», y cinco filas para compararlas (qué es, cuándo empezó, quién la diseñó, una comparación de la vida diaria, un ejemplo). Después haz una lista de cuatro servicios que tú o tu familia usan que funcionan sobre internet sin ser la web, y di para cada uno si necesita más ancho de banda o menos latencia."
+  },
+  {
+   "en": "Not enough addresses: calculate 2³² (the number of IPv4 addresses) and compare it with a world population of about 8 billion people (United Nations, 2022). Type how many addresses that leaves per person, how many devices your own family uses, and explain in 5–6 sentences the two solutions this lesson describes: sharing one public address at home, and IPv6.",
+   "fr": "Pas assez d’adresses : calcule 2³² (le nombre d’adresses IPv4) et compare-le à une population mondiale d’environ 8 milliards de personnes (Nations unies, 2022). Tape combien d’adresses cela laisse par personne, combien d’appareils utilise ta propre famille, et explique en 5 ou 6 phrases les deux solutions décrites dans cette leçon : partager une seule adresse publique à la maison, et IPv6.",
+   "ht": "Pa gen ase adrès: kalkile 2³² (kantite adrès IPv4) epi konpare l ak yon popilasyon mondyal apeprè 8 milya moun (Nasyonzini, 2022). Tape konbyen adrès sa kite pou chak moun, konbyen aparèy pwòp fanmi w itilize, epi eksplike nan 5 oswa 6 fraz de solisyon leson sa a dekri yo: pataje yon sèl adrès piblik lakay, ak IPv6.",
+   "es": "No hay suficientes direcciones: calcula 2³² (el número de direcciones IPv4) y compáralo con una población mundial de unos 8000 millones de personas (Naciones Unidas, 2022). Escribe cuántas direcciones quedan por persona, cuántos dispositivos usa tu propia familia, y explica en 5 o 6 frases las dos soluciones que describe esta lección: compartir una sola dirección pública en casa, e IPv6."
+  }
+ ],
+ "task": {
+  "en": "Network detective (typed on your phone, about 15 minutes; no outside websites and nothing to install). With a parent’s permission, open the phone’s Settings and look only — do not change, forget or share anything. (1) Is the phone connected right now by wi-fi, by mobile data, or both? Type what the phone shows. (2) In the wi-fi details (often under the network’s name or “Advanced”), find the phone’s IP address if it is shown and copy it; check that it has four numbers from 0 to 255, and say whether it looks like a private address (starting with 192.168., 10., or 172.16. to 172.31.). If it is not shown, write “not shown” — never guess. (3) Ask a parent how your home connects to the internet (mobile network, cable, fibre, satellite) and, only if they are happy to share it, how much data the family plan includes. (4) Type the journey of a voice message you send to a relative in another country in 6 numbered steps, using the words packet, router, IP address, DNS, server and cable.",
+  "fr": "Détective du réseau (tapé sur ton téléphone, environ 15 minutes ; pas de sites extérieurs et rien à installer). Avec la permission d’un parent, ouvre les Paramètres du téléphone et regarde seulement — ne change, n’oublie et ne partage rien. (1) Le téléphone est-il connecté en ce moment par wi-fi, par données mobiles, ou les deux ? Tape ce que le téléphone affiche. (2) Dans les détails du wi-fi (souvent sous le nom du réseau ou « Avancé »), trouve l’adresse IP du téléphone si elle est affichée et recopie-la ; vérifie qu’elle a quatre nombres de 0 à 255, et dis si elle ressemble à une adresse privée (qui commence par 192.168., 10., ou 172.16. à 172.31.). Si elle n’est pas affichée, écris « non affichée » — ne devine jamais. (3) Demande à un parent comment la maison se connecte à Internet (réseau mobile, câble, fibre, satellite) et, seulement s’il veut bien le dire, combien de données le forfait familial comprend. (4) Tape le trajet d’un message vocal que tu envoies à un proche dans un autre pays en 6 étapes numérotées, avec les mots paquet, routeur, adresse IP, DNS, serveur et câble.",
+  "ht": "Detektif rezo (tape sou telefòn ou, apeprè 15 minit; pa gen sit deyò e pa gen anyen pou enstale). Avèk pèmisyon yon paran, ouvri Paramèt telefòn nan epi gade sèlman — pa chanje, pa bliye e pa pataje anyen. (1) Èske telefòn nan konekte kounye a pa wifi, pa done mobil, oswa toude? Tape sa telefòn nan montre. (2) Nan detay wifi a (souvan anba non rezo a oswa « Avanse »), chèche adrès IP telefòn nan si li parèt epi kopye l; verifye li gen kat nonb depi 0 rive 255, epi di si li sanble yon adrès prive (ki kòmanse ak 192.168., 10., oswa 172.16. rive 172.31.). Si li pa parèt, ekri « pa parèt » — pa janm devine. (3) Mande yon paran kijan kay la konekte ak entènèt (rezo mobil, kab, fib, satelit) epi, sèlman si li dakò pou l di l, konbyen done plan fanmi an genyen. (4) Tape wout yon mesaj vokal ou voye bay yon fanmi nan yon lòt peyi an 6 etap ak nimewo, ak mo pakè, routè, adrès IP, DNS, sèvè ak kab.",
+  "es": "Detective de redes (escrito en tu teléfono, unos 15 minutos; sin sitios externos y nada que instalar). Con permiso de tu madre o tu padre, abre los Ajustes del teléfono y solo mira: no cambies, no olvides ni compartas nada. (1) ¿El teléfono está conectado ahora por wifi, por datos móviles o por los dos? Escribe lo que muestra el teléfono. (2) En los detalles del wifi (a menudo bajo el nombre de la red o en «Avanzado»), busca la dirección IP del teléfono si aparece y cópiala; comprueba que tiene cuatro números del 0 al 255 y di si parece una dirección privada (que empieza por 192.168., 10., o de 172.16. a 172.31.). Si no aparece, escribe «no aparece»: nunca adivines. (3) Pregunta a tu madre o tu padre cómo se conecta tu casa a internet (red móvil, cable, fibra, satélite) y, solo si quieren decirlo, cuántos datos incluye el plan de la familia. (4) Escribe el recorrido de un mensaje de voz que envías a un familiar en otro país en 6 pasos numerados, con las palabras paquete, router, dirección IP, DNS, servidor y cable."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "An IPv4 address has four numbers, and each number is one byte (8 bits). How many bits long is a whole IPv4 address? Type the number.",
+    "fr": "Une adresse IPv4 a quatre nombres, et chaque nombre est un octet (8 bits). Combien de bits fait une adresse IPv4 entière ? Tape le nombre.",
+    "ht": "Yon adrès IPv4 gen kat nonb, epi chak nonb se yon okte (8 bit). Konbyen bit yon adrès IPv4 antye genyen? Tape chif la.",
+    "es": "Una dirección IPv4 tiene cuatro números, y cada número es un byte (8 bits). ¿Cuántos bits tiene una dirección IPv4 completa? Escribe el número."
+   },
+   "a": "32",
+   "calc": "4*8",
+   "why": {
+    "en": "4 × 8 = 32 bits, so there are 2³² possible IPv4 addresses — about 4.3 billion.",
+    "fr": "4 × 8 = 32 bits, donc il existe 2³² adresses IPv4 possibles — environ 4,3 milliards.",
+    "ht": "4 × 8 = 32 bit, kidonk gen 2³² adrès IPv4 posib — apeprè 4,3 milya.",
+    "es": "4 × 8 = 32 bits, así que hay 2³² direcciones IPv4 posibles, unos 4300 millones."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the largest number that can appear in one part of an IPv4 address (the largest 8-bit number)? Type the number.",
+    "fr": "Quel est le plus grand nombre qui peut apparaître dans une partie d’une adresse IPv4 (le plus grand nombre sur 8 bits) ? Tape le nombre.",
+    "ht": "Ki pi gwo nonb ki ka parèt nan yon pati adrès IPv4 (pi gwo nonb 8 bit)? Tape chif la.",
+    "es": "¿Cuál es el mayor número que puede aparecer en una parte de una dirección IPv4 (el mayor número de 8 bits)? Escribe el número."
+   },
+   "a": "255",
+   "calc": "2^8-1",
+   "why": {
+    "en": "8 bits give 2⁸ = 256 values, from 0 to 255; 11111111 = 255. So 203.0.113.256 is impossible.",
+    "fr": "8 bits donnent 2⁸ = 256 valeurs, de 0 à 255 ; 11111111 = 255. Donc 203.0.113.256 est impossible.",
+    "ht": "8 bit bay 2⁸ = 256 valè, depi 0 rive 255; 11111111 = 255. Kidonk 203.0.113.256 enposib.",
+    "es": "8 bits dan 2⁸ = 256 valores, del 0 al 255; 11111111 = 255. Por eso 203.0.113.256 es imposible."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An IPv6 address is four times as long as an IPv4 address of 32 bits. How many bits long is an IPv6 address? Type the number.",
+    "fr": "Une adresse IPv6 est quatre fois plus longue qu’une adresse IPv4 de 32 bits. Combien de bits fait une adresse IPv6 ? Tape le nombre.",
+    "ht": "Yon adrès IPv6 kat fwa pi long pase yon adrès IPv4 32 bit. Konbyen bit yon adrès IPv6 genyen? Tape chif la.",
+    "es": "Una dirección IPv6 es cuatro veces más larga que una IPv4 de 32 bits. ¿Cuántos bits tiene una dirección IPv6? Escribe el número."
+   },
+   "a": "128",
+   "calc": "4*32",
+   "why": {
+    "en": "4 × 32 = 128 bits: 2¹²⁸ addresses, a number with 39 digits — enough for every device for a very long time.",
+    "fr": "4 × 32 = 128 bits : 2¹²⁸ adresses, un nombre de 39 chiffres — assez pour tous les appareils pendant très longtemps.",
+    "ht": "4 × 32 = 128 bit: 2¹²⁸ adrès, yon nonb ki gen 39 chif — ase pou tout aparèy pandan anpil tan.",
+    "es": "4 × 32 = 128 bits: 2¹²⁸ direcciones, un número de 39 cifras, suficiente para todos los dispositivos durante muchísimo tiempo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A message of 6,000 bytes is cut into packets that each carry 1,500 bytes of data. How many packets are needed? Type the number.",
+    "fr": "Un message de 6 000 octets est découpé en paquets qui transportent chacun 1 500 octets de données. Combien faut-il de paquets ? Tape le nombre.",
+    "ht": "Yo koupe yon mesaj 6 000 okte an pakè ki chak pote 1 500 okte done. Konbyen pakè ki nesesè? Tape chif la.",
+    "es": "Un mensaje de 6000 bytes se corta en paquetes que llevan 1500 bytes de datos cada uno. ¿Cuántos paquetes hacen falta? Escribe el número."
+   },
+   "a": "4",
+   "calc": "6000/1500",
+   "why": {
+    "en": "6,000 ÷ 1,500 = 4 packets, each numbered so the receiver can put them back in order.",
+    "fr": "6 000 ÷ 1 500 = 4 paquets, chacun numéroté pour que le destinataire puisse les remettre en ordre.",
+    "ht": "6 000 ÷ 1 500 = 4 pakè, chak gen nimewo pou moun k ap resevwa a ka remete yo nan lòd.",
+    "es": "6000 ÷ 1500 = 4 paquetes, cada uno numerado para que el receptor pueda ordenarlos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 3 MB photo is 3,000,000 bytes. If every packet carries 1,500 bytes of data, how many packets does the photo need? Type the number.",
+    "fr": "Une photo de 3 Mo fait 3 000 000 d’octets. Si chaque paquet transporte 1 500 octets de données, combien de paquets faut-il pour la photo ? Tape le nombre.",
+    "ht": "Yon foto 3 MB fè 3 000 000 okte. Si chak pakè pote 1 500 okte done, konbyen pakè foto a bezwen? Tape chif la.",
+    "es": "Una foto de 3 MB son 3 000 000 de bytes. Si cada paquete lleva 1500 bytes de datos, ¿cuántos paquetes necesita la foto? Escribe el número."
+   },
+   "a": "2000",
+   "calc": "3000000/1500",
+   "why": {
+    "en": "3,000,000 ÷ 1,500 = 2,000 packets — and the photo still arrives in a few seconds, because routers pass millions of packets a second.",
+    "fr": "3 000 000 ÷ 1 500 = 2 000 paquets — et la photo arrive quand même en quelques secondes, car les routeurs font passer des millions de paquets par seconde.",
+    "ht": "3 000 000 ÷ 1 500 = 2 000 pakè — epi foto a rive kanmenm nan kèk segonn, paske routè yo pase plizyè milyon pakè pa segonn.",
+    "es": "3 000 000 ÷ 1500 = 2000 paquetes, y aun así la foto llega en pocos segundos, porque los routers pasan millones de paquetes por segundo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A ping shows a round trip (there and back) of 80 ms. If both directions take the same time, how many milliseconds does one way take? Type the number.",
+    "fr": "Un ping indique un aller-retour de 80 ms. Si les deux sens prennent le même temps, combien de millisecondes prend un aller simple ? Tape le nombre.",
+    "ht": "Yon ping montre yon ale-retou 80 ms. Si de sans yo pran menm tan, konbyen milisegonn yon sèl sans pran? Tape chif la.",
+    "es": "Un ping muestra una ida y vuelta de 80 ms. Si los dos sentidos tardan lo mismo, ¿cuántos milisegundos tarda solo la ida? Escribe el número."
+   },
+   "a": "40",
+   "calc": "80/2",
+   "why": {
+    "en": "80 ÷ 2 = 40 ms each way. Ping measures latency (delay), not bandwidth.",
+    "fr": "80 ÷ 2 = 40 ms dans chaque sens. Le ping mesure la latence (le délai), pas le débit.",
+    "ht": "80 ÷ 2 = 40 ms nan chak sans. Ping mezire latans (reta), pa debi.",
+    "es": "80 ÷ 2 = 40 ms en cada sentido. El ping mide la latencia (el retraso), no el ancho de banda."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Light in fibre travels about 200,000 km per second. How many milliseconds does it take to cross a 6,000 km undersea cable, one way? Type the number.",
+    "fr": "La lumière dans la fibre voyage à environ 200 000 km par seconde. Combien de millisecondes lui faut-il pour traverser un câble sous-marin de 6 000 km, dans un sens ? Tape le nombre.",
+    "ht": "Limyè nan fib vwayaje apeprè 200 000 km pa segonn. Konbyen milisegonn li pran pou l travèse yon kab anba lanmè 6 000 km, nan yon sèl sans? Tape chif la.",
+    "es": "La luz en la fibra viaja a unos 200 000 km por segundo. ¿Cuántos milisegundos tarda en cruzar un cable submarino de 6000 km, en un sentido? Escribe el número."
+   },
+   "a": "30",
+   "calc": "6000/200000*1000",
+   "why": {
+    "en": "6,000 ÷ 200,000 = 0.03 s = 30 ms. No upgrade can beat this delay: it is set by distance and the speed of light.",
+    "fr": "6 000 ÷ 200 000 = 0,03 s = 30 ms. Aucune amélioration ne peut battre ce délai : il vient de la distance et de la vitesse de la lumière.",
+    "ht": "6 000 ÷ 200 000 = 0,03 s = 30 ms. Pa gen amelyorasyon ki ka bat reta sa a: se distans lan ak vitès limyè a ki fikse l.",
+    "es": "6000 ÷ 200 000 = 0,03 s = 30 ms. Ninguna mejora puede vencer este retraso: lo fijan la distancia y la velocidad de la luz."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Which status code does a server send back when the page you asked for does not exist (“not found”)? Type the number.",
+    "fr": "Quel code d’état un serveur renvoie-t-il quand la page demandée n’existe pas (« introuvable ») ? Tape le nombre.",
+    "ht": "Ki kòd eta yon sèvè voye tounen lè paj ou mande a pa egziste (« pa jwenn »)? Tape chif la.",
+    "es": "¿Qué código de estado devuelve un servidor cuando la página pedida no existe («no encontrado»)? Escribe el número."
+   },
+   "a": "404",
+   "calc": "404",
+   "why": {
+    "en": "404 = not found: the server answered, but has no page at that path. 200 means OK and 500 an error on the server itself.",
+    "fr": "404 = introuvable : le serveur a répondu, mais n’a pas de page à ce chemin. 200 veut dire OK et 500 une erreur du serveur lui-même.",
+    "ht": "404 = pa jwenn: sèvè a reponn, men li pa gen paj nan chemen sa a. 200 vle di OK epi 500 yon erè sou sèvè a limenm.",
+    "es": "404 = no encontrado: el servidor respondió, pero no tiene ninguna página en esa ruta. 200 significa OK y 500 un error del propio servidor."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You download a 5 MB file at 10 megabits per second. How many seconds does it take (best case)? Type the number.",
+    "fr": "Tu télécharges un fichier de 5 Mo à 10 mégabits par seconde. Combien de secondes cela prend-il (au mieux) ? Tape le nombre.",
+    "ht": "Ou telechaje yon fichye 5 MB a 10 megabit pa segonn. Konbyen segonn sa pran (nan pi bon ka a)? Tape chif la.",
+    "es": "Descargas un archivo de 5 MB a 10 megabits por segundo. ¿Cuántos segundos tarda (en el mejor caso)? Escribe el número."
+   },
+   "a": "4",
+   "calc": "5*8/10",
+   "why": {
+    "en": "5 MB × 8 = 40 megabits; 40 ÷ 10 = 4 seconds. Forgetting the × 8 would give 0.5 s — eight times too fast.",
+    "fr": "5 Mo × 8 = 40 mégabits ; 40 ÷ 10 = 4 secondes. Oublier le × 8 donnerait 0,5 s — huit fois trop rapide.",
+    "ht": "5 MB × 8 = 40 megabit; 40 ÷ 10 = 4 segonn. Si w bliye × 8 la, ou ta jwenn 0,5 s — uit fwa twò vit.",
+    "es": "5 MB × 8 = 40 megabits; 40 ÷ 10 = 4 segundos. Olvidar el × 8 daría 0,5 s, ocho veces demasiado rápido."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In what year did Tim Berners-Lee propose the World Wide Web at CERN? Type the number.",
+    "fr": "En quelle année Tim Berners-Lee a-t-il proposé le World Wide Web au CERN ? Tape le nombre.",
+    "ht": "Nan ki ane Tim Berners-Lee te pwopoze World Wide Web la nan CERN? Tape chif la.",
+    "es": "¿En qué año propuso Tim Berners-Lee la World Wide Web en el CERN? Escribe el número."
+   },
+   "a": "1989",
+   "calc": "1989",
+   "why": {
+    "en": "March 1989. The internet is older: the ARPANET sent its first message in 1969, twenty years earlier.",
+    "fr": "Mars 1989. Internet est plus ancien : l’ARPANET a envoyé son premier message en 1969, vingt ans plus tôt.",
+    "ht": "Mas 1989. Entènèt la pi ansyen: ARPANET te voye premye mesaj li an 1969, ven ane anvan.",
+    "es": "Marzo de 1989. Internet es más antiguo: ARPANET envió su primer mensaje en 1969, veinte años antes."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which statement about the internet and the web is true?",
+    "fr": "Quelle phrase sur Internet et le Web est vraie ?",
+    "ht": "Ki fraz sou entènèt la ak wèb la ki vre?",
+    "es": "¿Qué frase sobre internet y la web es verdadera?"
+   },
+   "o": {
+    "en": [
+     "The web is one service that runs on the internet",
+     "The internet and the web are exactly the same thing",
+     "The web carries the internet inside it",
+     "Email and video calls are part of the web"
+    ],
+    "fr": [
+     "Le Web est un service qui fonctionne sur Internet",
+     "Internet et le Web sont exactement la même chose",
+     "Le Web transporte Internet à l’intérieur de lui",
+     "Le courriel et les appels vidéo font partie du Web"
+    ],
+    "ht": [
+     "Wèb la se yon sèvis ki mache sou entènèt la",
+     "Entènèt la ak wèb la se egzakteman menm bagay",
+     "Wèb la pote entènèt la andedan l",
+     "Imèl ak apèl videyo fè pati wèb la"
+    ],
+    "es": [
+     "La web es un servicio que funciona sobre internet",
+     "Internet y la web son exactamente lo mismo",
+     "La web lleva internet dentro de ella",
+     "El correo y las videollamadas son parte de la web"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The internet is the network (the roads); the web is pages joined by links that travel on it. Email and video calls use the internet without being the web.",
+    "fr": "Internet est le réseau (les routes) ; le Web, ce sont des pages reliées par des liens qui circulent dessus. Le courriel et les appels vidéo utilisent Internet sans être le Web.",
+    "ht": "Entènèt la se rezo a (wout yo); wèb la se paj ki konekte ak lyen k ap vwayaje sou li. Imèl ak apèl videyo sèvi ak entènèt la san yo pa wèb la.",
+    "es": "Internet es la red (las carreteras); la web son páginas unidas por enlaces que viajan por ella. El correo y las videollamadas usan internet sin ser la web."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does DNS do?",
+    "fr": "À quoi sert le DNS ?",
+    "ht": "Kisa DNS fè?",
+    "es": "¿Qué hace el DNS?"
+   },
+   "o": {
+    "en": [
+     "Finds the IP address that matches a domain name",
+     "Encrypts the page so nobody can read it",
+     "Stores the photos you take",
+     "Makes the phone’s battery last longer"
+    ],
+    "fr": [
+     "Il trouve l’adresse IP qui correspond à un nom de domaine",
+     "Il chiffre la page pour que personne ne puisse la lire",
+     "Il stocke les photos que tu prends",
+     "Il fait durer la batterie du téléphone"
+    ],
+    "ht": [
+     "Li jwenn adrès IP ki koresponn ak yon non domèn",
+     "Li chifre paj la pou pèsonn pa ka li l",
+     "Li estoke foto ou pran yo",
+     "Li fè batri telefòn nan dire pi lontan"
+    ],
+    "es": [
+     "Encuentra la dirección IP que corresponde a un nombre de dominio",
+     "Cifra la página para que nadie pueda leerla",
+     "Guarda las fotos que tomas",
+     "Hace que la batería del teléfono dure más"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "DNS is the internet’s address book: name in, number out. Encryption is the job of https, and photos live in storage or in the cloud (CS8.3).",
+    "fr": "Le DNS est l’annuaire d’Internet : un nom entre, un nombre sort. Le chiffrement est le travail de https, et les photos sont dans le stockage ou le nuage (CS8.3).",
+    "ht": "DNS se anyè entènèt la: yon non antre, yon nonb soti. Chifreman se travay https, epi foto yo nan estokaj la oswa nan nwaj la (CS8.3).",
+    "es": "El DNS es la libreta de direcciones de internet: entra un nombre, sale un número. Cifrar es tarea de https, y las fotos están en el almacenamiento o en la nube (CS8.3)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is a valid IPv4 address?",
+    "fr": "Laquelle de ces adresses est une adresse IPv4 valable ?",
+    "ht": "Kilès nan adrès sa yo ki yon adrès IPv4 valab?",
+    "es": "¿Cuál de estas es una dirección IPv4 válida?"
+   },
+   "o": {
+    "en": [
+     "203.0.113.25",
+     "203.0.113.256",
+     "203.0.113",
+     "203,0,113,25"
+    ],
+    "fr": [
+     "203.0.113.25",
+     "203.0.113.256",
+     "203.0.113",
+     "203,0,113,25"
+    ],
+    "ht": [
+     "203.0.113.25",
+     "203.0.113.256",
+     "203.0.113",
+     "203,0,113,25"
+    ],
+    "es": [
+     "203.0.113.25",
+     "203.0.113.256",
+     "203.0.113",
+     "203,0,113,25"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Four numbers from 0 to 255 separated by dots. 256 is too big for one byte, 203.0.113 has only three numbers, and the parts must be separated by dots, not commas.",
+    "fr": "Quatre nombres de 0 à 255 séparés par des points. 256 est trop grand pour un octet, 203.0.113 n’a que trois nombres, et les parties doivent être séparées par des points, pas des virgules.",
+    "ht": "Kat nonb depi 0 rive 255 ak pwen ant yo. 256 twò gwo pou yon okte, 203.0.113 gen twa nonb sèlman, epi pati yo dwe separe ak pwen, pa ak vigil.",
+    "es": "Cuatro números del 0 al 255 separados por puntos. 256 es demasiado grande para un byte, 203.0.113 solo tiene tres números y las partes deben ir separadas por puntos, no por comas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In the address academy.example.org/science/lesson.html?lang=fr, which part is the domain?",
+    "fr": "Dans l’adresse academy.example.org/science/lesson.html?lang=fr, quelle partie est le domaine ?",
+    "ht": "Nan adrès academy.example.org/science/lesson.html?lang=fr, ki pati ki domèn nan?",
+    "es": "En la dirección academy.example.org/science/lesson.html?lang=fr, ¿qué parte es el dominio?"
+   },
+   "o": {
+    "en": [
+     "academy.example.org",
+     "/science/lesson.html",
+     "?lang=fr",
+     "lesson.html"
+    ],
+    "fr": [
+     "academy.example.org",
+     "/science/lesson.html",
+     "?lang=fr",
+     "lesson.html"
+    ],
+    "ht": [
+     "academy.example.org",
+     "/science/lesson.html",
+     "?lang=fr",
+     "lesson.html"
+    ],
+    "es": [
+     "academy.example.org",
+     "/science/lesson.html",
+     "?lang=fr",
+     "lesson.html"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The domain is everything before the first single slash. /science/lesson.html is the path and ?lang=fr the query.",
+    "fr": "Le domaine, c’est tout ce qui vient avant la première barre oblique. /science/lesson.html est le chemin et ?lang=fr les paramètres.",
+    "ht": "Domèn nan se tout sa ki vin anvan premye ba a. /science/lesson.html se chemen an epi ?lang=fr se paramèt yo.",
+    "es": "El dominio es todo lo que va antes de la primera barra. /science/lesson.html es la ruta y ?lang=fr los parámetros."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A site shows a padlock and its address starts with https. What does that prove?",
+    "fr": "Un site affiche un cadenas et son adresse commence par https. Qu’est-ce que cela prouve ?",
+    "ht": "Yon sit montre yon kadna epi adrès li kòmanse ak https. Kisa sa pwouve?",
+    "es": "Un sitio muestra un candado y su dirección empieza por https. ¿Qué demuestra eso?"
+   },
+   "o": {
+    "en": [
+     "The connection is encrypted, so others on the way cannot read or change what is sent",
+     "The site is honest and safe to trust",
+     "The site belongs to a government",
+     "The page contains no advertising"
+    ],
+    "fr": [
+     "La connexion est chiffrée : d’autres sur le trajet ne peuvent ni lire ni modifier ce qui est envoyé",
+     "Le site est honnête et on peut lui faire confiance",
+     "Le site appartient à un gouvernement",
+     "La page ne contient aucune publicité"
+    ],
+    "ht": [
+     "Koneksyon an chifre: lòt moun sou wout la pa ka li ni chanje sa k ap voye a",
+     "Sit la onèt e ou ka fè l konfyans",
+     "Sit la se pou yon gouvènman",
+     "Paj la pa gen okenn piblisite"
+    ],
+    "es": [
+     "La conexión está cifrada: otros en el camino no pueden leer ni cambiar lo que se envía",
+     "El sitio es honesto y se puede confiar en él",
+     "El sitio pertenece a un gobierno",
+     "La página no tiene publicidad"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Https protects the journey, not the content. A fake shop can have a padlock too — if a site asks for personal details, ask a parent first.",
+    "fr": "Https protège le trajet, pas le contenu. Une fausse boutique peut aussi avoir un cadenas — si un site demande des informations personnelles, demande d’abord à un parent.",
+    "ht": "Https pwoteje wout la, pa kontni an. Yon fo magazen ka gen yon kadna tou — si yon sit mande enfòmasyon pèsonèl, mande yon paran anvan.",
+    "es": "Https protege el trayecto, no el contenido. Una tienda falsa también puede tener candado: si un sitio pide datos personales, pregunta antes a tu madre o tu padre."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The country code .ht belongs to which country?",
+    "fr": "Le code de pays .ht appartient à quel pays ?",
+    "ht": "Kòd peyi .ht la se pou ki peyi?",
+    "es": "¿A qué país pertenece el código .ht?"
+   },
+   "o": {
+    "en": [
+     "Haiti",
+     "Honduras",
+     "Hungary",
+     "Croatia"
+    ],
+    "fr": [
+     "Haïti",
+     "Honduras",
+     "Hongrie",
+     "Croatie"
+    ],
+    "ht": [
+     "Ayiti",
+     "Ondiras",
+     "Ongri",
+     "Kwoasi"
+    ],
+    "es": [
+     "Haití",
+     "Honduras",
+     "Hungría",
+     "Croacia"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Country codes follow ISO 3166: HT = Haiti. Honduras is .hn, Hungary .hu and Croatia .hr (Hrvatska, its own name).",
+    "fr": "Les codes de pays suivent la norme ISO 3166 : HT = Haïti. Le Honduras est .hn, la Hongrie .hu et la Croatie .hr (Hrvatska, son nom à elle).",
+    "ht": "Kòd peyi yo swiv nòm ISO 3166: HT = Ayiti. Ondiras se .hn, Ongri .hu epi Kwoasi .hr (Hrvatska, non pa l).",
+    "es": "Los códigos de país siguen la norma ISO 3166: HT = Haití. Honduras es .hn, Hungría .hu y Croacia .hr (Hrvatska, su propio nombre)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does a router do?",
+    "fr": "Que fait un routeur ?",
+    "ht": "Kisa yon routè fè?",
+    "es": "¿Qué hace un router?"
+   },
+   "o": {
+    "en": [
+     "Passes packets on, network by network, towards their destination",
+     "Keeps a copy of every website in the world",
+     "Turns domain names into IP addresses",
+     "Makes the screen brighter"
+    ],
+    "fr": [
+     "Il fait passer les paquets, de réseau en réseau, vers leur destination",
+     "Il garde une copie de tous les sites du monde",
+     "Il transforme les noms de domaine en adresses IP",
+     "Il rend l’écran plus lumineux"
+    ],
+    "ht": [
+     "Li pase pakè yo, soti nan yon rezo al nan yon lòt, nan direksyon kote yo prale",
+     "Li kenbe yon kopi tout sit ki sou latè",
+     "Li chanje non domèn an adrès IP",
+     "Li fè ekran an pi klere"
+    ],
+    "es": [
+     "Pasa los paquetes, de red en red, hacia su destino",
+     "Guarda una copia de todos los sitios del mundo",
+     "Convierte nombres de dominio en direcciones IP",
+     "Hace la pantalla más brillante"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Each router reads the destination address and chooses the next hop. Turning names into addresses is the job of DNS servers.",
+    "fr": "Chaque routeur lit l’adresse de destination et choisit le saut suivant. Transformer des noms en adresses, c’est le travail des serveurs DNS.",
+    "ht": "Chak routè li adrès kote pakè a prale a epi chwazi pwochen so a. Chanje non an adrès se travay sèvè DNS yo.",
+    "es": "Cada router lee la dirección de destino y elige el siguiente salto. Convertir nombres en direcciones es tarea de los servidores DNS."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The packets of one message arrive out of order. What happens?",
+    "fr": "Les paquets d’un message arrivent dans le désordre. Que se passe-t-il ?",
+    "ht": "Pakè yon mesaj rive an dezòd. Kisa k pase?",
+    "es": "Los paquetes de un mensaje llegan desordenados. ¿Qué pasa?"
+   },
+   "o": {
+    "en": [
+     "The receiving device puts them back in order using their numbers and asks again for any missing",
+     "The whole message is lost",
+     "The routers delete them",
+     "The message is shown in the wrong order"
+    ],
+    "fr": [
+     "L’appareil qui les reçoit les remet dans l’ordre grâce à leurs numéros et redemande ceux qui manquent",
+     "Tout le message est perdu",
+     "Les routeurs les effacent",
+     "Le message s’affiche dans le mauvais ordre"
+    ],
+    "ht": [
+     "Aparèy ki resevwa yo a remete yo nan lòd ak nimewo yo epi mande ankò sa ki manke yo",
+     "Tout mesaj la pèdi",
+     "Routè yo efase yo",
+     "Mesaj la parèt nan move lòd"
+    ],
+    "es": [
+     "El dispositivo que los recibe los ordena con sus números y vuelve a pedir los que faltan",
+     "Se pierde todo el mensaje",
+     "Los routers los borran",
+     "El mensaje se muestra en el orden equivocado"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Every packet carries a number; TCP on the receiving device rebuilds the message and requests missing packets again.",
+    "fr": "Chaque paquet porte un numéro ; TCP, sur l’appareil qui reçoit, reconstruit le message et redemande les paquets manquants.",
+    "ht": "Chak pakè gen yon nimewo; TCP, sou aparèy k ap resevwa a, rebati mesaj la epi mande pakè ki manke yo ankò.",
+    "es": "Cada paquete lleva un número; TCP, en el dispositivo que recibe, reconstruye el mensaje y vuelve a pedir los paquetes que faltan."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which kind of file gives a web page its colours and layout?",
+    "fr": "Quel type de fichier donne à une page web ses couleurs et sa mise en page ?",
+    "ht": "Ki kalite fichye ki bay yon paj wèb koulè l ak jan l ranje?",
+    "es": "¿Qué tipo de archivo da a una página web sus colores y su diseño?"
+   },
+   "o": {
+    "en": [
+     "CSS",
+     "HTML",
+     "JavaScript",
+     "JPG"
+    ],
+    "fr": [
+     "CSS",
+     "HTML",
+     "JavaScript",
+     "JPG"
+    ],
+    "ht": [
+     "CSS",
+     "HTML",
+     "JavaScript",
+     "JPG"
+    ],
+    "es": [
+     "CSS",
+     "HTML",
+     "JavaScript",
+     "JPG"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "CSS = style (colours, fonts, layout). HTML gives the structure and text, JavaScript the actions, and JPG is a picture inside the page.",
+    "fr": "CSS = le style (couleurs, polices, mise en page). HTML donne la structure et le texte, JavaScript les actions, et JPG est une image dans la page.",
+    "ht": "CSS = stil (koulè, polis, jan paj la ranje). HTML bay estrikti ak tèks la, JavaScript aksyon yo, epi JPG se yon imaj andedan paj la.",
+    "es": "CSS = el estilo (colores, letras, diseño). HTML da la estructura y el texto, JavaScript las acciones, y JPG es una imagen dentro de la página."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In a video call the picture is sharp, but your cousin’s answers always arrive late. What is most likely too high?",
+    "fr": "Pendant un appel vidéo, l’image est nette, mais les réponses de ton cousin arrivent toujours en retard. Qu’est-ce qui est sans doute trop élevé ?",
+    "ht": "Pandan yon apèl videyo imaj la klè, men repons kouzen w toujou rive an reta. Kisa ki gen plis chans twò wo?",
+    "es": "En una videollamada la imagen se ve nítida, pero las respuestas de tu primo siempre llegan tarde. ¿Qué es probablemente demasiado alto?"
+   },
+   "o": {
+    "en": [
+     "The latency (the delay)",
+     "The bandwidth",
+     "The screen resolution",
+     "The number of contacts on the phone"
+    ],
+    "fr": [
+     "La latence (le délai)",
+     "Le débit",
+     "La résolution de l’écran",
+     "Le nombre de contacts du téléphone"
+    ],
+    "ht": [
+     "Latans lan (reta a)",
+     "Debi a",
+     "Rezolisyon ekran an",
+     "Kantite kontak ki nan telefòn nan"
+    ],
+    "es": [
+     "La latencia (el retraso)",
+     "El ancho de banda",
+     "La resolución de la pantalla",
+     "El número de contactos del teléfono"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A sharp picture shows the bandwidth is enough; a constant delay is latency — distance, a satellite link or a busy network.",
+    "fr": "Une image nette montre que le débit suffit ; un délai constant, c’est la latence — la distance, une liaison par satellite ou un réseau encombré.",
+    "ht": "Yon imaj klè montre debi a ase; yon reta ki la tout tan se latans — distans, yon koneksyon pa satelit oswa yon rezo ki chaje.",
+    "es": "Una imagen nítida muestra que el ancho de banda basta; un retraso constante es latencia: la distancia, un enlace por satélite o una red saturada."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "How does most of the data that travels between continents cross the oceans?",
+    "fr": "Comment la plupart des données qui voyagent entre les continents traversent-elles les océans ?",
+    "ht": "Kijan pifò done k ap vwayaje ant kontinan yo travèse oseyan yo?",
+    "es": "¿Cómo cruza los océanos la mayor parte de los datos que viajan entre continentes?"
+   },
+   "o": {
+    "en": [
+     "Through fibre-optic cables laid on the sea floor",
+     "Only through satellites",
+     "By radio from mobile masts",
+     "Through copper telephone wires hung in the air"
+    ],
+    "fr": [
+     "Par des câbles en fibre optique posés au fond des mers",
+     "Seulement par satellites",
+     "Par radio depuis les antennes mobiles",
+     "Par des fils téléphoniques en cuivre suspendus en l’air"
+    ],
+    "ht": [
+     "Pa kab fib optik ki kouche anba lanmè",
+     "Pa satelit sèlman",
+     "Pa radyo depi antèn mobil yo",
+     "Pa fil telefòn an kwiv ki pann nan lè"
+    ],
+    "es": [
+     "Por cables de fibra óptica tendidos en el fondo del mar",
+     "Solo por satélites",
+     "Por radio desde las antenas móviles",
+     "Por cables telefónicos de cobre colgados en el aire"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Undersea fibre carries far more data, with less delay, than satellites; satellites help most where cables do not reach.",
+    "fr": "La fibre sous-marine transporte beaucoup plus de données, avec moins de délai, que les satellites ; les satellites servent surtout là où les câbles n’arrivent pas.",
+    "ht": "Fib anba lanmè pote plis done anpil, ak mwens reta, pase satelit; satelit itil sitou kote kab pa rive.",
+    "es": "La fibra submarina lleva muchísimos más datos, con menos retraso, que los satélites; los satélites ayudan sobre todo donde no llegan los cables."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In 1969 the first message on the ARPANET was meant to be the word LOGIN. What actually arrived before the system crashed?",
+    "fr": "En 1969, le premier message de l’ARPANET devait être le mot LOGIN. Qu’est-ce qui est vraiment arrivé avant que le système plante ?",
+    "ht": "An 1969, premye mesaj sou ARPANET te dwe mo LOGIN. Kisa ki te rive vre anvan sistèm nan te bloke?",
+    "es": "En 1969 el primer mensaje de ARPANET debía ser la palabra LOGIN. ¿Qué llegó de verdad antes de que el sistema se colgara?"
+   },
+   "o": {
+    "en": [
+     "LO",
+     "LOGIN",
+     "HELLO",
+     "OK"
+    ],
+    "fr": [
+     "LO",
+     "LOGIN",
+     "HELLO",
+     "OK"
+    ],
+    "ht": [
+     "LO",
+     "LOGIN",
+     "HELLO",
+     "OK"
+    ],
+    "es": [
+     "LO",
+     "LOGIN",
+     "HELLO",
+     "OK"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Only “LO” arrived from Los Angeles to the Stanford Research Institute on 29 October 1969; the full login worked about an hour later.",
+    "fr": "Seul « LO » est arrivé de Los Angeles au Stanford Research Institute le 29 octobre 1969 ; la connexion complète a marché environ une heure plus tard.",
+    "ht": "Se « LO » sèlman ki te rive depi Los Angeles nan Stanford Research Institute nan dat 29 oktòb 1969; koneksyon konplè a te mache apeprè inèdtan apre.",
+    "es": "Solo llegó «LO» desde Los Ángeles al Stanford Research Institute el 29 de octubre de 1969; la conexión completa funcionó una hora después, más o menos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.2 — binary): what decimal number is the byte 11000000? (It is the first part of private addresses that start with 192.168.) Type the number.",
+    "fr": "Révision (CS8.2 — le binaire) : quel nombre décimal est l’octet 11000000 ? (C’est la première partie des adresses privées qui commencent par 192.168.) Tape le nombre.",
+    "ht": "Revizyon (CS8.2 — binè): ki nonb desimal okte 11000000 la ye? (Se premye pati adrès prive ki kòmanse ak 192.168. yo.) Tape chif la.",
+    "es": "Repaso (CS8.2 — el binario): ¿qué número decimal es el byte 11000000? (Es la primera parte de las direcciones privadas que empiezan por 192.168.) Escribe el número."
+   },
+   "a": "192",
+   "calc": "128+64",
+   "why": {
+    "en": "The two 1s on the left are worth 128 and 64: 128 + 64 = 192 (CS8.2).",
+    "fr": "Les deux 1 à gauche valent 128 et 64 : 128 + 64 = 192 (CS8.2).",
+    "ht": "De 1 ki agoch yo vo 128 ak 64: 128 + 64 = 192 (CS8.2).",
+    "es": "Los dos 1 de la izquierda valen 128 y 64: 128 + 64 = 192 (CS8.2)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.3 — files and the cloud): you back up a 30 MB folder to the cloud at 4 megabits per second. How many seconds does it take? Type the number.",
+    "fr": "Révision (CS8.3 — fichiers et nuage) : tu sauvegardes un dossier de 30 Mo dans le nuage à 4 mégabits par seconde. Combien de secondes cela prend-il ? Tape le nombre.",
+    "ht": "Revizyon (CS8.3 — fichye ak nwaj la): ou fè kopi sekou yon dosye 30 MB nan nwaj la a 4 megabit pa segonn. Konbyen segonn sa pran? Tape chif la.",
+    "es": "Repaso (CS8.3 — archivos y la nube): haces una copia de seguridad de una carpeta de 30 MB en la nube a 4 megabits por segundo. ¿Cuántos segundos tarda? Escribe el número."
+   },
+   "a": "60",
+   "calc": "30*8/4",
+   "why": {
+    "en": "30 MB × 8 = 240 megabits; 240 ÷ 4 = 60 seconds — one minute (CS8.3: bytes × 8 = bits).",
+    "fr": "30 Mo × 8 = 240 mégabits ; 240 ÷ 4 = 60 secondes — une minute (CS8.3 : octets × 8 = bits).",
+    "ht": "30 MB × 8 = 240 megabit; 240 ÷ 4 = 60 segonn — yon minit (CS8.3: okte × 8 = bit).",
+    "es": "30 MB × 8 = 240 megabits; 240 ÷ 4 = 60 segundos, un minuto (CS8.3: bytes × 8 = bits)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Review (CS8.1 — input, process, output): the browser shows the finished page on the phone’s screen. In this step, the screen is…",
+    "fr": "Révision (CS8.1 — entrée, traitement, sortie) : le navigateur affiche la page terminée sur l’écran du téléphone. À cette étape, l’écran est…",
+    "ht": "Revizyon (CS8.1 — antre, tretman, sòti): navigatè a montre paj la fini sou ekran telefòn nan. Nan etap sa a, ekran an se…",
+    "es": "Repaso (CS8.1 — entrada, proceso, salida): el navegador muestra la página terminada en la pantalla del teléfono. En este paso, la pantalla es…"
+   },
+   "o": {
+    "en": [
+     "An output device",
+     "An input device",
+     "The storage",
+     "The processor"
+    ],
+    "fr": [
+     "Un périphérique de sortie",
+     "Un périphérique d’entrée",
+     "Le stockage",
+     "Le processeur"
+    ],
+    "ht": [
+     "Yon aparèy sòti",
+     "Yon aparèy antre",
+     "Estokaj la",
+     "Pwosesè a"
+    ],
+    "es": [
+     "Un dispositivo de salida",
+     "Un dispositivo de entrada",
+     "El almacenamiento",
+     "El procesador"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Showing the result is output (CS8.1). When you tap the address bar, the touchscreen is working as an input device instead.",
+    "fr": "Montrer le résultat, c’est la sortie (CS8.1). Quand tu touches la barre d’adresse, l’écran tactile sert au contraire de périphérique d’entrée.",
+    "ht": "Montre rezilta a se sòti (CS8.1). Lè w touche ba adrès la, ekran taktil la sèvi okontrè kòm aparèy antre.",
+    "es": "Mostrar el resultado es salida (CS8.1). Cuando tocas la barra de direcciones, la pantalla táctil funciona en cambio como dispositivo de entrada."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "ADDRESSES IN BINARY. Each part of an IPv4 address is one 8-bit byte: 192 = 11000000, 168 = 10101000. A network is described by how many bits at the start of the address all its devices share, written after a slash: 192.168.1.0/24 means that the first 24 bits name the network and the last 32 − 24 = 8 bits number the devices. That gives 2⁸ = 256 addresses, of which 254 can be given to devices: the very first names the network itself and the very last is used to send a message to every device on it at once (a broadcast).",
+    "IPv6 AND HEXADECIMAL. Hexadecimal counts in sixteens with the digits 0–9 and then a–f (a = 10, b = 11 … f = 15). Because 16 = 2⁴, each hexadecimal digit stands for exactly 4 bits, so two of them make a byte: ff = 15 × 16 + 15 = 255 = 11111111. An IPv6 address of 128 bits is 128 ÷ 4 = 32 hexadecimal digits, written in 8 groups of 4 separated by colons; leading zeros in a group may be dropped, and one run of groups that are all zero may be replaced, only once, by “::”. That is how 2001:0db8:0000:0000:0000:0000:0000:0001 becomes 2001:db8::1.",
+    "THE SPEED OF LIGHT IS A LIMIT. Signals in fibre travel at about 200,000 km per second, about two-thirds of the speed of light in empty space (about 300,000 km per second). A geostationary satellite circles about 36,000 km above the equator, so a signal that goes up to it and down again travels about 72,000 km: at least 0.24 s, a quarter of a second, before any other delay — which is why calls through such satellites have a noticeable pause. Newer satellites in low orbit, only a few hundred kilometres up, cut this delay sharply, but need many satellites to cover the Earth.",
+    "HOW HTTPS KEEPS A SECRET. To talk privately with a server it has never met, the browser uses PUBLIC-KEY CRYPTOGRAPHY: the server has a public key that anyone may use to lock a message and a private key, never shared, that unlocks it. The two sides use these keys to agree on a fresh shared secret and then encrypt everything with it. A CERTIFICATE, signed by an organisation that browsers trust, links the public key to the domain name; when a certificate does not match the name, the browser shows a warning — stop there and ask a trusted adult. Encryption protects the journey only: it says nothing about whether the site’s information is true or the shop is honest."
+   ],
+   "fr": [
+    "LES ADRESSES EN BINAIRE. Chaque partie d’une adresse IPv4 est un octet de 8 bits : 192 = 11000000, 168 = 10101000. Un réseau se décrit par le nombre de bits, au début de l’adresse, que tous ses appareils partagent, écrit après une barre oblique : 192.168.1.0/24 veut dire que les 24 premiers bits nomment le réseau et que les 32 − 24 = 8 derniers bits numérotent les appareils. Cela donne 2⁸ = 256 adresses, dont 254 peuvent être données à des appareils : la toute première nomme le réseau lui-même et la toute dernière sert à envoyer un message à tous les appareils à la fois (une diffusion, ou broadcast).",
+    "IPv6 ET L’HEXADÉCIMAL. L’hexadécimal compte par seize avec les chiffres 0 à 9 puis a à f (a = 10, b = 11 … f = 15). Comme 16 = 2⁴, chaque chiffre hexadécimal correspond exactement à 4 bits, et deux d’entre eux font un octet : ff = 15 × 16 + 15 = 255 = 11111111. Une adresse IPv6 de 128 bits fait 128 ÷ 4 = 32 chiffres hexadécimaux, écrits en 8 groupes de 4 séparés par des deux-points ; on peut enlever les zéros en tête d’un groupe, et remplacer une seule fois une suite de groupes tous nuls par « :: ». C’est ainsi que 2001:0db8:0000:0000:0000:0000:0000:0001 devient 2001:db8::1.",
+    "LA VITESSE DE LA LUMIÈRE EST UNE LIMITE. Les signaux dans la fibre voyagent à environ 200 000 km par seconde, environ deux tiers de la vitesse de la lumière dans le vide (environ 300 000 km par seconde). Un satellite géostationnaire tourne à environ 36 000 km au-dessus de l’équateur, donc un signal qui monte jusqu’à lui et redescend parcourt environ 72 000 km : au moins 0,24 s, un quart de seconde, avant tout autre délai — c’est pourquoi les appels par ces satellites ont une pause qu’on remarque. Les satellites plus récents en orbite basse, à seulement quelques centaines de kilomètres, réduisent beaucoup ce délai, mais il en faut un grand nombre pour couvrir la Terre.",
+    "COMMENT HTTPS GARDE UN SECRET. Pour parler en privé avec un serveur qu’il n’a jamais rencontré, le navigateur utilise la CRYPTOGRAPHIE À CLÉ PUBLIQUE : le serveur a une clé publique que tout le monde peut utiliser pour verrouiller un message et une clé privée, jamais partagée, qui le déverrouille. Les deux côtés se servent de ces clés pour se mettre d’accord sur un nouveau secret commun, puis chiffrent tout avec lui. Un CERTIFICAT, signé par un organisme auquel les navigateurs font confiance, relie la clé publique au nom de domaine ; quand un certificat ne correspond pas au nom, le navigateur affiche un avertissement — arrête-toi là et demande à un adulte de confiance. Le chiffrement ne protège que le trajet : il ne dit rien sur la vérité des informations du site ni sur l’honnêteté de la boutique."
+   ],
+   "ht": [
+    "ADRÈS AN BINÈ. Chak pati yon adrès IPv4 se yon okte 8 bit: 192 = 11000000, 168 = 10101000. Yo dekri yon rezo ak kantite bit, nan kòmansman adrès la, tout aparèy li yo pataje, yo ekri l apre yon ba: 192.168.1.0/24 vle di 24 premye bit yo bay non rezo a epi 32 − 24 = 8 dènye bit yo bay aparèy yo nimewo. Sa bay 2⁸ = 256 adrès, ladan yo 254 ka bay aparèy: premye a menm bay non rezo a limenm epi dènye a menm sèvi pou voye yon mesaj bay tout aparèy yo an menm tan (yon difizyon, broadcast).",
+    "IPv6 AK EGZADESIMAL. Egzadesimal konte pa sèz ak chif 0 rive 9 epi a rive f (a = 10, b = 11 … f = 15). Paske 16 = 2⁴, chak chif egzadesimal vo egzakteman 4 bit, epi de nan yo fè yon okte: ff = 15 × 16 + 15 = 255 = 11111111. Yon adrès IPv6 128 bit fè 128 ÷ 4 = 32 chif egzadesimal, yo ekri an 8 gwoup 4 ak de pwen ant yo; ou ka retire zewo ki devan yon gwoup, epi ranplase yon sèl fwa yon seri gwoup ki tout zewo pa « :: ». Se konsa 2001:0db8:0000:0000:0000:0000:0000:0001 tounen 2001:db8::1.",
+    "VITÈS LIMYÈ A SE YON LIMIT. Siyal nan fib vwayaje apeprè 200 000 km pa segonn, apeprè de tyè vitès limyè nan vid la (apeprè 300 000 km pa segonn). Yon satelit jeyostasyonè vire apeprè 36 000 km anwo ekwatè a, kidonk yon siyal ki monte jouk li epi desann ankò fè apeprè 72 000 km: omwen 0,24 s, yon ka segonn, anvan nenpòt lòt reta — se pou sa apèl ki pase pa satelit sa yo gen yon poz ou remake. Satelit ki pi nouvo nan òbit ba, sèlman kèk santèn kilomèt anwo, diminye reta sa a anpil, men yo bezwen anpil satelit pou kouvri latè.",
+    "KIJAN HTTPS KENBE YON SEKRÈ. Pou pale an prive ak yon sèvè li pa janm rankontre, navigatè a sèvi ak KRIPTOGRAFI KLE PIBLIK: sèvè a gen yon kle piblik nenpòt moun ka sèvi pou fèmen yon mesaj ak yon kle prive, li pa janm pataje, ki louvri l. De bò yo sèvi ak kle sa yo pou yo antann yo sou yon nouvo sekrè yo pataje, epi apre sa yo chifre tout bagay avè l. Yon SÈTIFIKA, yon òganis navigatè yo fè konfyans siyen, mare kle piblik la ak non domèn nan; lè yon sètifika pa koresponn ak non an, navigatè a montre yon avètisman — kanpe la epi mande yon granmoun ou fè konfyans. Chifreman pwoteje wout la sèlman: li pa di anyen sou si enfòmasyon sit la vre oswa si magazen an onèt."
+   ],
+   "es": [
+    "LAS DIRECCIONES EN BINARIO. Cada parte de una dirección IPv4 es un byte de 8 bits: 192 = 11000000, 168 = 10101000. Una red se describe por cuántos bits, al principio de la dirección, comparten todos sus dispositivos, escrito después de una barra: 192.168.1.0/24 significa que los primeros 24 bits nombran la red y los últimos 32 − 24 = 8 bits numeran los dispositivos. Eso da 2⁸ = 256 direcciones, de las cuales 254 se pueden dar a dispositivos: la primera de todas nombra la red y la última se usa para enviar un mensaje a todos los dispositivos a la vez (difusión, o broadcast).",
+    "IPv6 Y EL HEXADECIMAL. El hexadecimal cuenta de dieciséis en dieciséis con las cifras 0 a 9 y luego a a f (a = 10, b = 11 … f = 15). Como 16 = 2⁴, cada cifra hexadecimal equivale exactamente a 4 bits, y dos de ellas forman un byte: ff = 15 × 16 + 15 = 255 = 11111111. Una dirección IPv6 de 128 bits tiene 128 ÷ 4 = 32 cifras hexadecimales, escritas en 8 grupos de 4 separados por dos puntos; se pueden quitar los ceros iniciales de un grupo y sustituir una sola vez una serie de grupos todos a cero por «::». Así es como 2001:0db8:0000:0000:0000:0000:0000:0001 se convierte en 2001:db8::1.",
+    "LA VELOCIDAD DE LA LUZ ES UN LÍMITE. Las señales en la fibra viajan a unos 200 000 km por segundo, unos dos tercios de la velocidad de la luz en el vacío (unos 300 000 km por segundo). Un satélite geoestacionario gira a unos 36 000 km por encima del ecuador, así que una señal que sube hasta él y vuelve a bajar recorre unos 72 000 km: al menos 0,24 s, un cuarto de segundo, antes de cualquier otro retraso; por eso las llamadas por esos satélites tienen una pausa que se nota. Los satélites más nuevos en órbita baja, a solo unos cientos de kilómetros, reducen mucho este retraso, pero hacen falta muchos para cubrir la Tierra.",
+    "CÓMO GUARDA UN SECRETO HTTPS. Para hablar en privado con un servidor que nunca ha visto, el navegador usa la CRIPTOGRAFÍA DE CLAVE PÚBLICA: el servidor tiene una clave pública que cualquiera puede usar para cerrar un mensaje y una clave privada, que nunca comparte, que lo abre. Las dos partes usan estas claves para ponerse de acuerdo en un secreto común nuevo y luego lo cifran todo con él. Un CERTIFICADO, firmado por una organización en la que confían los navegadores, une la clave pública con el nombre de dominio; cuando un certificado no coincide con el nombre, el navegador muestra un aviso: detente ahí y pregunta a un adulto de confianza. El cifrado solo protege el trayecto: no dice nada sobre si la información del sitio es verdadera ni sobre si la tienda es honesta."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "What decimal number is the byte 10101000? Type the number.",
+     "fr": "Quel nombre décimal est l’octet 10101000 ? Tape le nombre.",
+     "ht": "Ki nonb desimal okte 10101000 la ye? Tape chif la.",
+     "es": "¿Qué número decimal es el byte 10101000? Escribe el número."
+    },
+    "a": "168",
+    "calc": "128+32+8",
+    "why": {
+     "en": "The 1s are worth 128, 32 and 8: 128 + 32 + 8 = 168 — the second part of 192.168.",
+     "fr": "Les 1 valent 128, 32 et 8 : 128 + 32 + 8 = 168 — la deuxième partie de 192.168.",
+     "ht": "1 yo vo 128, 32 ak 8: 128 + 32 + 8 = 168 — dezyèm pati 192.168. la.",
+     "es": "Los 1 valen 128, 32 y 8: 128 + 32 + 8 = 168, la segunda parte de 192.168."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many addresses in total does a /24 network have (8 bits left for the devices)? Type the number.",
+     "fr": "Combien d’adresses au total a un réseau /24 (8 bits restent pour les appareils) ? Tape le nombre.",
+     "ht": "Konbyen adrès antou yon rezo /24 genyen (8 bit rete pou aparèy yo)? Tape chif la.",
+     "es": "¿Cuántas direcciones en total tiene una red /24 (quedan 8 bits para los dispositivos)? Escribe el número."
+    },
+    "a": "256",
+    "calc": "2^(32-24)",
+    "why": {
+     "en": "32 − 24 = 8 bits for the devices: 2⁸ = 256 addresses.",
+     "fr": "32 − 24 = 8 bits pour les appareils : 2⁸ = 256 adresses.",
+     "ht": "32 − 24 = 8 bit pou aparèy yo: 2⁸ = 256 adrès.",
+     "es": "32 − 24 = 8 bits para los dispositivos: 2⁸ = 256 direcciones."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "In that /24 network, how many addresses can be given to devices, if the first and the last are kept for the network and the broadcast? Type the number.",
+     "fr": "Dans ce réseau /24, combien d’adresses peut-on donner à des appareils, si la première et la dernière sont gardées pour le réseau et la diffusion ? Tape le nombre.",
+     "ht": "Nan rezo /24 sa a, konbyen adrès ou ka bay aparèy, si premye a ak dènye a rezève pou rezo a ak difizyon an? Tape chif la.",
+     "es": "En esa red /24, ¿cuántas direcciones se pueden dar a dispositivos si la primera y la última se reservan para la red y la difusión? Escribe el número."
+    },
+    "a": "254",
+    "calc": "2^8-2",
+    "why": {
+     "en": "256 − 2 = 254 devices.",
+     "fr": "256 − 2 = 254 appareils.",
+     "ht": "256 − 2 = 254 aparèy.",
+     "es": "256 − 2 = 254 dispositivos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A /16 network leaves 16 bits for the devices. How many addresses does it have in total? Type the number.",
+     "fr": "Un réseau /16 laisse 16 bits pour les appareils. Combien d’adresses a-t-il au total ? Tape le nombre.",
+     "ht": "Yon rezo /16 kite 16 bit pou aparèy yo. Konbyen adrès li genyen antou? Tape chif la.",
+     "es": "Una red /16 deja 16 bits para los dispositivos. ¿Cuántas direcciones tiene en total? Escribe el número."
+    },
+    "a": "65536",
+    "calc": "2^16",
+    "why": {
+     "en": "2¹⁶ = 65,536: every bit taken away from the network part doubles the number of addresses.",
+     "fr": "2¹⁶ = 65 536 : chaque bit retiré de la partie réseau double le nombre d’adresses.",
+     "ht": "2¹⁶ = 65 536: chak bit ou retire nan pati rezo a double kantite adrès yo.",
+     "es": "2¹⁶ = 65 536: cada bit que se quita de la parte de red duplica el número de direcciones."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What decimal number is the hexadecimal ff? Type the number.",
+     "fr": "Quel nombre décimal est l’hexadécimal ff ? Tape le nombre.",
+     "ht": "Ki nonb desimal egzadesimal ff la ye? Tape chif la.",
+     "es": "¿Qué número decimal es el hexadecimal ff? Escribe el número."
+    },
+    "a": "255",
+    "calc": "15*16+15",
+    "why": {
+     "en": "f = 15, so ff = 15 × 16 + 15 = 255 — the same as the byte 11111111.",
+     "fr": "f = 15, donc ff = 15 × 16 + 15 = 255 — comme l’octet 11111111.",
+     "ht": "f = 15, kidonk ff = 15 × 16 + 15 = 255 — menm jan ak okte 11111111.",
+     "es": "f = 15, así que ff = 15 × 16 + 15 = 255, igual que el byte 11111111."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many hexadecimal digits does a full 128-bit IPv6 address have (each digit stands for 4 bits)? Type the number.",
+     "fr": "Combien de chiffres hexadécimaux a une adresse IPv6 complète de 128 bits (chaque chiffre vaut 4 bits) ? Tape le nombre.",
+     "ht": "Konbyen chif egzadesimal yon adrès IPv6 konplè 128 bit genyen (chak chif vo 4 bit)? Tape chif la.",
+     "es": "¿Cuántas cifras hexadecimales tiene una dirección IPv6 completa de 128 bits (cada cifra vale 4 bits)? Escribe el número."
+    },
+    "a": "32",
+    "calc": "128/4",
+    "why": {
+     "en": "128 ÷ 4 = 32 digits, written as 8 groups of 4.",
+     "fr": "128 ÷ 4 = 32 chiffres, écrits en 8 groupes de 4.",
+     "ht": "128 ÷ 4 = 32 chif, yo ekri an 8 gwoup 4.",
+     "es": "128 ÷ 4 = 32 cifras, escritas en 8 grupos de 4."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A signal goes up to a geostationary satellite and down again: about 72,000 km at about 300,000 km per second. At least how many milliseconds does that take? Type the number.",
+     "fr": "Un signal monte jusqu’à un satellite géostationnaire et redescend : environ 72 000 km à environ 300 000 km par seconde. Combien de millisecondes cela prend-il au minimum ? Tape le nombre.",
+     "ht": "Yon siyal monte jouk yon satelit jeyostasyonè epi desann ankò: apeprè 72 000 km a apeprè 300 000 km pa segonn. Omwen konbyen milisegonn sa pran? Tape chif la.",
+     "es": "Una señal sube hasta un satélite geoestacionario y vuelve a bajar: unos 72 000 km a unos 300 000 km por segundo. ¿Cuántos milisegundos tarda como mínimo? Escribe el número."
+    },
+    "a": "240",
+    "calc": "72000/300000*1000",
+    "why": {
+     "en": "72,000 ÷ 300,000 = 0.24 s = 240 ms, before any routers or processing — a quarter of a second each way.",
+     "fr": "72 000 ÷ 300 000 = 0,24 s = 240 ms, avant tout routeur ou traitement — un quart de seconde dans chaque sens.",
+     "ht": "72 000 ÷ 300 000 = 0,24 s = 240 ms, anvan nenpòt routè oswa tretman — yon ka segonn nan chak sans.",
+     "es": "72 000 ÷ 300 000 = 0,24 s = 240 ms, antes de cualquier router o procesamiento: un cuarto de segundo en cada sentido."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An undersea fibre cable is 1,200 km long. At 200,000 km per second, how many milliseconds is the round trip (there and back)? Type the number.",
+     "fr": "Un câble sous-marin en fibre mesure 1 200 km. À 200 000 km par seconde, combien de millisecondes dure l’aller-retour ? Tape le nombre.",
+     "ht": "Yon kab fib anba lanmè gen 1 200 km longè. A 200 000 km pa segonn, konbyen milisegonn ale-retou a pran? Tape chif la.",
+     "es": "Un cable submarino de fibra mide 1200 km. A 200 000 km por segundo, ¿cuántos milisegundos dura la ida y vuelta? Escribe el número."
+    },
+    "a": "12",
+    "calc": "2*1200/200000*1000",
+    "why": {
+     "en": "2 × 1,200 = 2,400 km; 2,400 ÷ 200,000 = 0.012 s = 12 ms — twenty times less than one trip through a geostationary satellite.",
+     "fr": "2 × 1 200 = 2 400 km ; 2 400 ÷ 200 000 = 0,012 s = 12 ms — vingt fois moins qu’un seul trajet par satellite géostationnaire.",
+     "ht": "2 × 1 200 = 2 400 km; 2 400 ÷ 200 000 = 0,012 s = 12 ms — ven fwa mwens pase yon sèl vwayaj pa satelit jeyostasyonè.",
+     "es": "2 × 1200 = 2400 km; 2400 ÷ 200 000 = 0,012 s = 12 ms, veinte veces menos que un solo trayecto por satélite geoestacionario."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many IPv4 addresses exist in total (2³²)? Type the number.",
+     "fr": "Combien d’adresses IPv4 existe-t-il au total (2³²) ? Tape le nombre.",
+     "ht": "Konbyen adrès IPv4 ki egziste antou (2³²)? Tape chif la.",
+     "es": "¿Cuántas direcciones IPv4 existen en total (2³²)? Escribe el número."
+    },
+    "a": "4294967296",
+    "calc": "2^32",
+    "why": {
+     "en": "2³² = 4,294,967,296 — about 4.3 billion, fewer than the world’s people, let alone their devices.",
+     "fr": "2³² = 4 294 967 296 — environ 4,3 milliards, moins que le nombre d’habitants de la Terre, sans parler de leurs appareils.",
+     "ht": "2³² = 4 294 967 296 — apeprè 4,3 milya, mwens pase kantite moun sou latè, pa menm pale de aparèy yo.",
+     "es": "2³² = 4 294 967 296, unos 4300 millones: menos que las personas del mundo, y no digamos sus dispositivos."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which of these is a correctly shortened IPv6 address?",
+     "fr": "Laquelle de ces adresses IPv6 est correctement abrégée ?",
+     "ht": "Kilès nan adrès IPv6 sa yo ki abreje kòrèkteman?",
+     "es": "¿Cuál de estas direcciones IPv6 está bien abreviada?"
+    },
+    "o": {
+     "en": [
+      "2001:db8::1",
+      "2001:db8::1::5",
+      "2001:dg8::1",
+      "2001.db8.0.1"
+     ],
+     "fr": [
+      "2001:db8::1",
+      "2001:db8::1::5",
+      "2001:dg8::1",
+      "2001.db8.0.1"
+     ],
+     "ht": [
+      "2001:db8::1",
+      "2001:db8::1::5",
+      "2001:dg8::1",
+      "2001.db8.0.1"
+     ],
+     "es": [
+      "2001:db8::1",
+      "2001:db8::1::5",
+      "2001:dg8::1",
+      "2001.db8.0.1"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "“::” may appear only once (otherwise nobody knows how many zero groups each one hides), g is not a hexadecimal digit, and IPv6 uses colons, not dots.",
+     "fr": "« :: » ne peut apparaître qu’une fois (sinon personne ne sait combien de groupes nuls chacun cache), g n’est pas un chiffre hexadécimal, et IPv6 utilise des deux-points, pas des points.",
+     "ht": "« :: » ka parèt yon sèl fwa (sinon pèsonn pa konnen konbyen gwoup zewo chak kache), g se pa yon chif egzadesimal, epi IPv6 sèvi ak de pwen, pa ak pwen.",
+     "es": "«::» solo puede aparecer una vez (si no, nadie sabe cuántos grupos a cero esconde cada uno), g no es una cifra hexadecimal, e IPv6 usa dos puntos, no puntos."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "The browser warns that a site’s certificate does not match its name. What is the safest thing to do?",
+     "fr": "Le navigateur avertit que le certificat d’un site ne correspond pas à son nom. Que faut-il faire pour être le plus prudent ?",
+     "ht": "Navigatè a avèti sètifika yon sit pa koresponn ak non l. Kisa ki pi an sekirite pou w fè?",
+     "es": "El navegador avisa de que el certificado de un sitio no coincide con su nombre. ¿Qué es lo más seguro?"
+    },
+    "o": {
+     "en": [
+      "Stop, do not type anything there, and ask a trusted adult",
+      "Ignore the warning and type your password quickly",
+      "Refresh the page until the warning goes away",
+      "Turn off the phone’s wi-fi and keep going on mobile data"
+     ],
+     "fr": [
+      "M’arrêter, ne rien taper sur ce site et demander à un adulte de confiance",
+      "Ignorer l’avertissement et taper vite mon mot de passe",
+      "Recharger la page jusqu’à ce que l’avertissement disparaisse",
+      "Couper le wi-fi et continuer avec les données mobiles"
+     ],
+     "ht": [
+      "Kanpe, pa tape anyen sou sit sa a, epi mande yon granmoun mwen fè konfyans",
+      "Inyore avètisman an epi tape modpas mwen vit",
+      "Rechaje paj la jiskaske avètisman an disparèt",
+      "Fèmen wifi a epi kontinye ak done mobil"
+     ],
+     "es": [
+      "Detenerme, no escribir nada allí y preguntar a un adulto de confianza",
+      "Ignorar el aviso y escribir rápido mi contraseña",
+      "Recargar la página hasta que desaparezca el aviso",
+      "Apagar el wifi y seguir con datos móviles"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "A mismatched certificate can mean that someone is pretending to be the site. The warning is there to protect you: stop and get help.",
+     "fr": "Un certificat qui ne correspond pas peut vouloir dire que quelqu’un se fait passer pour le site. L’avertissement est là pour te protéger : arrête-toi et demande de l’aide.",
+     "ht": "Yon sètifika ki pa koresponn ka vle di yon moun ap fè tankou li se sit la. Avètisman an la pou pwoteje w: kanpe epi mande èd.",
+     "es": "Un certificado que no coincide puede significar que alguien se hace pasar por el sitio. El aviso está para protegerte: detente y pide ayuda."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal; no outside websites, nothing to install). (1) Delay calculator in the built-in sheet, cells A1–C10, with labels in column A: B1 = distance in km, B2 = signal speed in km per second (200000 for fibre, 300000 for a satellite link), B3 =B1/B2*1000 for the one-way delay in ms, B4 =B3*2 for the round trip, B5 = file size in MB, B6 = bandwidth in megabits per second, B7 =B5*8/B6 for the sending time in seconds and B8 =B7+B3/1000 for the total. Try a 1,200 km fibre cable and the 72,000 km satellite path with a 50 MB file at 10 megabits per second, and type what you notice. (2) In about 150 words, plan the internet connection for a small school in a mountain village in Haiti: compare mobile data, a geostationary satellite, low-orbit satellites and a fibre cable for cost, delay, bad weather and power cuts, and choose one with reasons. (3) In about 80 words, explain to a younger cousin why a padlock does not mean a site is honest, with an invented example.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal ; pas de sites extérieurs, rien à installer). (1) Calculateur de délai dans le tableur intégré, cellules A1–C10, avec des étiquettes dans la colonne A : B1 = distance en km, B2 = vitesse du signal en km par seconde (200000 pour la fibre, 300000 pour une liaison satellite), B3 =B1/B2*1000 pour le délai aller en ms, B4 =B3*2 pour l’aller-retour, B5 = taille du fichier en Mo, B6 = débit en mégabits par seconde, B7 =B5*8/B6 pour le temps d’envoi en secondes et B8 =B7+B3/1000 pour le total. Essaie un câble en fibre de 1 200 km et le trajet satellite de 72 000 km avec un fichier de 50 Mo à 10 mégabits par seconde, et tape ce que tu remarques. (2) En environ 150 mots, prévois la connexion Internet d’une petite école dans un village de montagne en Haïti : compare les données mobiles, un satellite géostationnaire, des satellites en orbite basse et un câble en fibre pour le coût, le délai, le mauvais temps et les coupures de courant, et choisis-en un en donnant tes raisons. (3) En environ 80 mots, explique à un cousin plus jeune pourquoi un cadenas ne veut pas dire qu’un site est honnête, avec un exemple inventé.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou; pa gen sit deyò, pa gen anyen pou enstale). (1) Kalkilatè reta nan fèy kalkil Akademi an, selil A1–C10, ak etikèt nan kolòn A: B1 = distans an km, B2 = vitès siyal la an km pa segonn (200000 pou fib, 300000 pou yon koneksyon satelit), B3 =B1/B2*1000 pou reta ale a an ms, B4 =B3*2 pou ale-retou a, B5 = gwosè fichye a an MB, B6 = debi an megabit pa segonn, B7 =B5*8/B6 pou tan pou voye l an segonn epi B8 =B7+B3/1000 pou total la. Eseye yon kab fib 1 200 km ak wout satelit 72 000 km lan ak yon fichye 50 MB a 10 megabit pa segonn, epi tape sa w remake. (2) Nan apeprè 150 mo, planifye koneksyon entènèt pou yon ti lekòl nan yon bouk nan mòn ann Ayiti: konpare done mobil, yon satelit jeyostasyonè, satelit nan òbit ba ak yon kab fib pou pri, reta, move tan ak blakawout, epi chwazi youn ak rezon ou. (3) Nan apeprè 80 mo, eksplike yon ti kouzen poukisa yon kadna pa vle di yon sit onèt, ak yon egzanp ou envante.",
+   "es": "Proyecto para profundizar (20 a 30 minutos, escrito en tu diario; sin sitios externos, nada que instalar). (1) Calculadora de retraso en la hoja de cálculo integrada, celdas A1–C10, con etiquetas en la columna A: B1 = distancia en km, B2 = velocidad de la señal en km por segundo (200000 para la fibra, 300000 para un enlace por satélite), B3 =B1/B2*1000 para el retraso de ida en ms, B4 =B3*2 para la ida y vuelta, B5 = tamaño del archivo en MB, B6 = ancho de banda en megabits por segundo, B7 =B5*8/B6 para el tiempo de envío en segundos y B8 =B7+B3/1000 para el total. Prueba un cable de fibra de 1200 km y el trayecto por satélite de 72 000 km con un archivo de 50 MB a 10 megabits por segundo, y escribe lo que observas. (2) En unas 150 palabras, planifica la conexión a internet de una pequeña escuela en un pueblo de montaña de Haití: compara los datos móviles, un satélite geoestacionario, satélites en órbita baja y un cable de fibra en costo, retraso, mal tiempo y cortes de luz, y elige uno con tus razones. (3) En unas 80 palabras, explica a un primo más pequeño por qué un candado no significa que un sitio sea honesto, con un ejemplo inventado."
+  }
+ }
+}
