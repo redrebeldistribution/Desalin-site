@@ -1,0 +1,1186 @@
+{
+ "skill": "CS8.1",
+ "subject": "computers",
+ "v": 1,
+ "title": {
+  "en": "How computers and phones work: hardware, software, input–process–output, memory and storage",
+  "fr": "Comment fonctionnent ordinateurs et téléphones : matériel, logiciel, entrée–traitement–sortie, mémoire et stockage",
+  "ht": "Kijan òdinatè ak telefòn mache: pati materyèl, lojisyèl, antre–tretman–sòti, memwa ak estokaj",
+  "es": "Cómo funcionan las computadoras y los teléfonos: hardware, software, entrada–proceso–salida, memoria y almacenamiento"
+ },
+ "goals": {
+  "en": [
+   "Describe any computer — a phone, a laptop, a computer inside a car — with the input → process → output model plus storage, and sort the parts of a phone into inputs, outputs, processing and storage",
+   "Tell hardware from software, and explain what the operating system does for the apps on a phone",
+   "Explain what the processor (CPU) does: the fetch–decode–execute cycle, clock speed in gigahertz and cores",
+   "Tell memory (RAM, lost when the power goes off) from storage (kept when the power goes off), and calculate with bits, bytes, kilobytes, megabytes, gigabytes and terabytes"
+  ],
+  "fr": [
+   "Décrire n’importe quel ordinateur — un téléphone, un ordinateur portable, l’ordinateur d’une voiture — avec le modèle entrée → traitement → sortie plus le stockage, et classer les parties d’un téléphone en entrées, sorties, traitement et stockage",
+   "Distinguer le matériel du logiciel, et expliquer ce que le système d’exploitation fait pour les applications d’un téléphone",
+   "Expliquer ce que fait le processeur : le cycle chercher–décoder–exécuter, la fréquence en gigahertz et les cœurs",
+   "Distinguer la mémoire vive (RAM, perdue quand le courant se coupe) du stockage (gardé quand le courant se coupe), et calculer avec les bits, octets, kilo-octets, mégaoctets, gigaoctets et téraoctets"
+  ],
+  "ht": [
+   "Dekri nenpòt òdinatè — yon telefòn, yon laptòp, òdinatè ki nan yon machin — ak modèl antre → tretman → sòti plis estokaj, epi klase pati yon telefòn an antre, sòti, tretman ak estokaj",
+   "Fè diferans ant pati materyèl ak lojisyèl, epi eksplike sa sistèm eksplwatasyon an fè pou aplikasyon ki sou yon telefòn",
+   "Eksplike sa pwosesè a (CPU) fè: sik chèche–dekode–egzekite, vitès revèy an gigahèz ak kè yo",
+   "Fè diferans ant memwa (RAM, ki pèdi tout lè kouran an koupe) ak estokaj (ki kenbe tout lè kouran an koupe), epi kalkile ak bit, okte, kilookte, megaokte, gigaokte ak teraokte"
+  ],
+  "es": [
+   "Describir cualquier computadora — un teléfono, una laptop, la computadora de un carro — con el modelo entrada → proceso → salida más el almacenamiento, y clasificar las partes de un teléfono en entradas, salidas, procesamiento y almacenamiento",
+   "Distinguir el hardware del software y explicar lo que hace el sistema operativo por las aplicaciones de un teléfono",
+   "Explicar lo que hace el procesador (CPU): el ciclo buscar–decodificar–ejecutar, la frecuencia en gigahercios y los núcleos",
+   "Distinguir la memoria (RAM, que se pierde al cortarse la corriente) del almacenamiento (que se conserva), y calcular con bits, bytes, kilobytes, megabytes, gigabytes y terabytes"
+  ]
+ },
+ "explain": {
+  "en": [
+   "A COMPUTER IS A MACHINE THAT FOLLOWS INSTRUCTIONS. It takes in data (INPUT), works on it by following a list of instructions called a program (PROCESS), gives a result (OUTPUT) and keeps data for later (STORAGE). Your phone is a computer, and so are a laptop, a games console, a cash machine and the small computers hidden inside cars, microwaves and washing machines (embedded computers). Every one of them fits the same model: input → process → output, with storage alongside.",
+   "HARDWARE AND SOFTWARE. Hardware is every part you could touch: the screen, the battery, the chips, the camera. Software is the programs — instructions stored as data. The most important program is the operating system (OS): Android, iOS, Windows, macOS, ChromeOS or Linux. It starts the machine, shares the processor and memory between apps, talks to the hardware (screen, camera, network), keeps files organised and keeps apps from reading each other’s data. Apps (application software) do one job for you — messages, a calculator, a map — and ask the OS for everything else. Without software, hardware does nothing; without hardware, software has nowhere to run.",
+   "INPUTS AND OUTPUTS ON A PHONE. A phone is packed with input devices: the touchscreen, microphone, cameras, buttons, and sensors such as the accelerometer (which way the phone moves or tilts), the gyroscope (how it turns), the light sensor (how bright the room is), the proximity sensor (your ear is close during a call) and the satellite-positioning receiver (GPS and similar systems: where you are). Its outputs are the screen, the loudspeaker, the headphone sound, the vibration motor and the flash light. The touchscreen is both: it shows the picture (output) and feels your finger (input). The radio parts (mobile network, Wi-Fi, Bluetooth) both send and receive.",
+   "THE PROCESSOR. The central processing unit (CPU) carries out the program’s instructions, one tiny step at a time, in a loop called the fetch–decode–execute cycle: FETCH the next instruction from memory, DECODE it (work out what it asks for), EXECUTE it (for example add two numbers or move data), then fetch the next. A clock keeps the beat: 1 hertz is one tick per second and 1 gigahertz (GHz) is 1,000,000,000 ticks per second, so a 2 GHz processor ticks two billion times every second. Modern processors have several cores — several CPUs on one chip — that can work on different jobs at the same time. In a phone, the CPU, the graphics processor (GPU), the modem and more share one chip called a system on a chip (SoC).",
+   "MEMORY AND STORAGE ARE NOT THE SAME. RAM (random-access memory) is the fast working memory: it holds the apps that are open and the data they are using right now. It is volatile — everything in it disappears when the power goes off. Storage keeps your apps, photos and files when the power is off: phones and most new laptops use flash memory (an SSD in a laptop), older computers use spinning magnetic hard disks. Think of RAM as the table you work on and storage as the cupboard: the table is quick to reach but small and cleared every night; the cupboard is big and keeps things. A phone advertised as “8 GB RAM, 128 GB” has 8 GB of working memory and 128 GB of storage. Too many open apps fill the RAM and slow the phone; a full storage means you cannot save new photos — two different problems.",
+   "COUNTING DATA. The smallest piece of data is a bit: a 0 or a 1. Eight bits make a byte, enough for one letter of text. Phone and memory-card makers count in thousands, as in the metric system: 1 kilobyte (KB) = 1,000 bytes, 1 megabyte (MB) = 1,000 KB, 1 gigabyte (GB) = 1,000 MB, 1 terabyte (TB) = 1,000 GB. (Some computers count in steps of 1,024 instead; you will meet that in the Go-deeper part and in the next lesson on binary.) To find how many files fit, put both sizes in the same unit and divide: 2 GB free = 2,000 MB, and 2,000 ÷ 4 MB per photo = 500 photos. If you ever need help with a device — a strange message, a request for a password or money, or a phone that gets very hot — stop and ask a parent or another trusted adult."
+  ],
+  "fr": [
+   "UN ORDINATEUR EST UNE MACHINE QUI SUIT DES INSTRUCTIONS. Il reçoit des données (ENTRÉE), les traite en suivant une liste d’instructions appelée programme (TRAITEMENT), donne un résultat (SORTIE) et garde des données pour plus tard (STOCKAGE). Ton téléphone est un ordinateur, tout comme un ordinateur portable, une console de jeux, un distributeur de billets et les petits ordinateurs cachés dans les voitures, les micro-ondes et les machines à laver (ordinateurs embarqués). Tous suivent le même modèle : entrée → traitement → sortie, avec le stockage à côté.",
+   "MATÉRIEL ET LOGICIEL. Le matériel, c’est tout ce que l’on pourrait toucher : l’écran, la batterie, les puces, l’appareil photo. Le logiciel, ce sont les programmes — des instructions enregistrées comme des données. Le programme le plus important est le système d’exploitation (SE) : Android, iOS, Windows, macOS, ChromeOS ou Linux. Il démarre la machine, partage le processeur et la mémoire entre les applications, parle au matériel (écran, appareil photo, réseau), range les fichiers et empêche une application de lire les données d’une autre. Les applications (logiciels d’application) font un travail pour toi — messages, calculatrice, carte — et demandent tout le reste au SE. Sans logiciel, le matériel ne fait rien ; sans matériel, le logiciel n’a nulle part où tourner.",
+   "ENTRÉES ET SORTIES D’UN TÉLÉPHONE. Un téléphone est rempli de périphériques d’entrée : l’écran tactile, le micro, les appareils photo, les boutons et des capteurs comme l’accéléromètre (dans quel sens le téléphone bouge ou penche), le gyroscope (comment il tourne), le capteur de lumière (la luminosité de la pièce), le capteur de proximité (ton oreille est proche pendant un appel) et le récepteur de positionnement par satellites (GPS et systèmes semblables : où tu es). Ses sorties sont l’écran, le haut-parleur, le son des écouteurs, le moteur de vibration et le flash. L’écran tactile est les deux : il montre l’image (sortie) et sent ton doigt (entrée). Les parties radio (réseau mobile, Wi-Fi, Bluetooth) envoient et reçoivent.",
+   "LE PROCESSEUR. L’unité centrale de traitement (CPU, le processeur) exécute les instructions du programme, un tout petit pas à la fois, dans une boucle appelée cycle chercher–décoder–exécuter : CHERCHER l’instruction suivante dans la mémoire, la DÉCODER (comprendre ce qu’elle demande), l’EXÉCUTER (par exemple additionner deux nombres ou déplacer des données), puis chercher la suivante. Une horloge donne le rythme : 1 hertz, c’est un battement par seconde, et 1 gigahertz (GHz), 1 000 000 000 battements par seconde ; un processeur à 2 GHz bat donc deux milliards de fois chaque seconde. Les processeurs modernes ont plusieurs cœurs — plusieurs CPU sur une même puce — qui peuvent travailler sur des tâches différentes en même temps. Dans un téléphone, le CPU, le processeur graphique (GPU), le modem et d’autres parties partagent une seule puce appelée système sur puce (SoC).",
+   "MÉMOIRE ET STOCKAGE NE SONT PAS LA MÊME CHOSE. La RAM (mémoire vive) est la mémoire de travail rapide : elle contient les applications ouvertes et les données qu’elles utilisent en ce moment. Elle est volatile — tout ce qu’elle contient disparaît quand le courant se coupe. Le stockage garde tes applications, photos et fichiers quand le courant est coupé : les téléphones et la plupart des ordinateurs portables récents utilisent de la mémoire flash (un SSD dans un ordinateur portable), les ordinateurs plus anciens des disques durs magnétiques qui tournent. Imagine la RAM comme la table où tu travailles et le stockage comme l’armoire : la table est rapide à atteindre mais petite et vidée chaque soir ; l’armoire est grande et garde les choses. Un téléphone vendu « 8 Go de RAM, 128 Go » a 8 Go de mémoire de travail et 128 Go de stockage. Trop d’applications ouvertes remplissent la RAM et ralentissent le téléphone ; un stockage plein t’empêche d’enregistrer de nouvelles photos — deux problèmes différents.",
+   "COMPTER LES DONNÉES. La plus petite donnée est le bit : un 0 ou un 1. Huit bits forment un octet, assez pour une lettre de texte. Les fabricants de téléphones et de cartes mémoire comptent par milliers, comme dans le système métrique : 1 kilo-octet (Ko) = 1 000 octets, 1 mégaoctet (Mo) = 1 000 Ko, 1 gigaoctet (Go) = 1 000 Mo, 1 téraoctet (To) = 1 000 Go. (Certains ordinateurs comptent plutôt par pas de 1 024 ; tu le verras dans la partie « aller plus loin » et dans la prochaine leçon sur le binaire.) Pour savoir combien de fichiers tiennent, mets les deux tailles dans la même unité et divise : 2 Go libres = 2 000 Mo, et 2 000 ÷ 4 Mo par photo = 500 photos. Si tu as besoin d’aide avec un appareil — un message étrange, une demande de mot de passe ou d’argent, ou un téléphone qui devient très chaud — arrête-toi et demande à un parent ou à un autre adulte de confiance."
+  ],
+  "ht": [
+   "YON ÒDINATÈ SE YON MACHIN KI SWIV ENSTRIKSYON. Li resevwa done (ANTRE), li travay sou yo pandan l ap swiv yon lis enstriksyon yo rele yon pwogram (TRETMAN), li bay yon rezilta (SÒTI) epi li kenbe done pou pita (ESTOKAJ). Telefòn ou se yon òdinatè, menm jan ak yon laptòp, yon konsòl jwèt, yon machin bank (ATM) ak ti òdinatè ki kache nan machin, nan mikwo-ond ak nan machin pou lave rad (òdinatè entegre). Yo tout swiv menm modèl la: antre → tretman → sòti, ak estokaj bò kote l.",
+   "PATI MATERYÈL AK LOJISYÈL. Pati materyèl (hardware) se tout sa ou ta ka manyen: ekran an, batri a, chip yo, kamera a. Lojisyèl (software) se pwogram yo — enstriksyon ki anrejistre tankou done. Pwogram ki pi enpòtan an se sistèm eksplwatasyon an (SE): Android, iOS, Windows, macOS, ChromeOS oswa Linux. Li demare machin nan, li pataje pwosesè a ak memwa a ant aplikasyon yo, li pale ak pati materyèl yo (ekran, kamera, rezo), li kenbe fichye yo an lòd epi li anpeche yon aplikasyon li done yon lòt. Aplikasyon yo fè yon travay pou ou — mesaj, kalkilatris, kat — epi yo mande SE a tout lòt bagay. San lojisyèl, pati materyèl yo pa fè anyen; san pati materyèl, lojisyèl pa gen kote pou l mache.",
+   "ANTRE AK SÒTI SOU YON TELEFÒN. Yon telefòn plen aparèy antre: ekran touche a, mikwo a, kamera yo, bouton yo, ak detektè tankou akselewomèt la (nan ki sans telefòn nan ap deplase oswa panche), jiwoskòp la (kijan li vire), detektè limyè a (konbyen limyè ki nan pyès la), detektè pwoksimite a (zòrèy ou toupre pandan yon apèl) ak resepteur pozisyon pa satelit la (GPS ak lòt sistèm konsa: kote ou ye). Sòti li yo se ekran an, opalè a, son nan ekoutè yo, motè vibrasyon an ak limyè flash la. Ekran touche a se tou de: li montre imaj la (sòti) epi li santi dwèt ou (antre). Pati radyo yo (rezo mobil, Wi-Fi, Bluetooth) voye epi resevwa.",
+   "PWOSESÈ A. Inite santral tretman an (CPU, pwosesè a) egzekite enstriksyon pwogram nan, yon ti pa alafwa, nan yon bouk yo rele sik chèche–dekode–egzekite: CHÈCHE pwochen enstriksyon an nan memwa a, DEKODE l (konprann sa l mande), EGZEKITE l (pa egzanp adisyone de nonb oswa deplase done), epi chèche pwochen an. Yon revèy bay rit la: 1 hèz se yon batman pa segonn, e 1 gigahèz (GHz) se 1 000 000 000 batman pa segonn; donk yon pwosesè 2 GHz bat de milya fwa chak segonn. Pwosesè modèn yo gen plizyè kè — plizyè CPU sou menm chip la — ki ka travay sou diferan travay an menm tan. Nan yon telefòn, CPU a, pwosesè grafik la (GPU), modèm nan ak lòt pati pataje yon sèl chip yo rele sistèm sou yon chip (SoC).",
+   "MEMWA AK ESTOKAJ SE PA MENM BAGAY. RAM (memwa vivan) se memwa travay rapid la: li kenbe aplikasyon ki louvri yo ak done y ap itilize kounye a. Li volatil — tout sa ki ladan l disparèt lè kouran an koupe. Estokaj kenbe aplikasyon, foto ak fichye ou yo lè kouran an koupe: telefòn ak pifò laptòp nèf yo sèvi ak memwa flash (yon SSD nan yon laptòp), ansyen òdinatè yo sèvi ak disk di mayetik ki vire. Imajine RAM nan tankou tab kote w ap travay la, e estokaj la tankou amwa a: tab la rapid pou rive ladan l men li piti epi yo debarase l chak swa; amwa a gwo epi li kenbe bagay yo. Yon telefòn yo vann « 8 GB RAM, 128 GB » gen 8 GB memwa travay ak 128 GB estokaj. Twòp aplikasyon ki louvri ranpli RAM nan epi fè telefòn nan ralanti; yon estokaj ki plen anpeche w anrejistre nouvo foto — se de pwoblèm diferan.",
+   "KONTE DONE. Pi piti done a se yon bit: yon 0 oswa yon 1. Uit bit fè yon okte (byte), ase pou yon lèt tèks. Moun ki fè telefòn ak kat memwa konte pa milye, tankou nan sistèm metrik la: 1 kilookte (KB) = 1 000 okte, 1 megaokte (MB) = 1 000 KB, 1 gigaokte (GB) = 1 000 MB, 1 teraokte (TB) = 1 000 GB. (Gen kèk òdinatè ki konte pa etap 1 024 pito; w ap wè sa nan pati « ale pi lwen » an ak nan pwochen leson sou binè a.) Pou konnen konbyen fichye ki ka antre, mete de gwosè yo nan menm inite epi divize: 2 GB lib = 2 000 MB, e 2 000 ÷ 4 MB pou chak foto = 500 foto. Si w bezwen èd ak yon aparèy — yon mesaj ki etranj, yon moun ki mande modpas oswa lajan, oswa yon telefòn ki vin cho anpil — kanpe epi mande yon paran oswa yon lòt granmoun ou fè konfyans."
+  ],
+  "es": [
+   "UNA COMPUTADORA ES UNA MÁQUINA QUE SIGUE INSTRUCCIONES. Recibe datos (ENTRADA), trabaja con ellos siguiendo una lista de instrucciones llamada programa (PROCESO), da un resultado (SALIDA) y guarda datos para después (ALMACENAMIENTO). Tu teléfono es una computadora, igual que una laptop, una consola de videojuegos, un cajero automático y las pequeñas computadoras escondidas en los carros, los microondas y las lavadoras (computadoras integradas). Todas siguen el mismo modelo: entrada → proceso → salida, con el almacenamiento al lado.",
+   "HARDWARE Y SOFTWARE. El hardware es cada parte que podrías tocar: la pantalla, la batería, los chips, la cámara. El software son los programas: instrucciones guardadas como datos. El programa más importante es el sistema operativo (SO): Android, iOS, Windows, macOS, ChromeOS o Linux. Arranca la máquina, reparte el procesador y la memoria entre las aplicaciones, se comunica con el hardware (pantalla, cámara, red), mantiene los archivos ordenados e impide que una aplicación lea los datos de otra. Las aplicaciones (software de aplicación) hacen un trabajo para ti —mensajes, calculadora, mapa— y le piden todo lo demás al SO. Sin software, el hardware no hace nada; sin hardware, el software no tiene dónde funcionar.",
+   "ENTRADAS Y SALIDAS DE UN TELÉFONO. Un teléfono está lleno de dispositivos de entrada: la pantalla táctil, el micrófono, las cámaras, los botones y sensores como el acelerómetro (hacia dónde se mueve o se inclina el teléfono), el giroscopio (cómo gira), el sensor de luz (cuánta luz hay en el cuarto), el sensor de proximidad (tu oreja está cerca durante una llamada) y el receptor de posicionamiento por satélite (GPS y sistemas parecidos: dónde estás). Sus salidas son la pantalla, el altavoz, el sonido de los audífonos, el motor de vibración y el flash. La pantalla táctil es las dos cosas: muestra la imagen (salida) y siente tu dedo (entrada). Las partes de radio (red móvil, wifi, Bluetooth) envían y reciben.",
+   "EL PROCESADOR. La unidad central de procesamiento (CPU, el procesador) ejecuta las instrucciones del programa, un pasito a la vez, en un ciclo llamado buscar–decodificar–ejecutar: BUSCAR la siguiente instrucción en la memoria, DECODIFICARLA (entender lo que pide), EJECUTARLA (por ejemplo sumar dos números o mover datos) y luego buscar la siguiente. Un reloj marca el ritmo: 1 hercio es un pulso por segundo y 1 gigahercio (GHz) son 1 000 000 000 pulsos por segundo, así que un procesador de 2 GHz late dos mil millones de veces cada segundo. Los procesadores modernos tienen varios núcleos —varias CPU en un mismo chip— que pueden trabajar en tareas distintas al mismo tiempo. En un teléfono, la CPU, el procesador gráfico (GPU), el módem y otras partes comparten un solo chip llamado sistema en un chip (SoC).",
+   "LA MEMORIA Y EL ALMACENAMIENTO NO SON LO MISMO. La RAM (memoria de acceso aleatorio) es la memoria de trabajo rápida: guarda las aplicaciones abiertas y los datos que usan en este momento. Es volátil: todo lo que contiene desaparece cuando se corta la corriente. El almacenamiento guarda tus aplicaciones, fotos y archivos cuando no hay corriente: los teléfonos y la mayoría de las laptops nuevas usan memoria flash (un SSD en una laptop), las computadoras más antiguas usan discos duros magnéticos que giran. Imagina la RAM como la mesa donde trabajas y el almacenamiento como el armario: la mesa está a mano pero es pequeña y se despeja cada noche; el armario es grande y guarda las cosas. Un teléfono que se vende como «8 GB de RAM, 128 GB» tiene 8 GB de memoria de trabajo y 128 GB de almacenamiento. Demasiadas aplicaciones abiertas llenan la RAM y hacen lento el teléfono; un almacenamiento lleno no te deja guardar fotos nuevas: son dos problemas distintos.",
+   "CONTAR LOS DATOS. El dato más pequeño es un bit: un 0 o un 1. Ocho bits forman un byte, suficiente para una letra de texto. Los fabricantes de teléfonos y tarjetas de memoria cuentan por miles, como en el sistema métrico: 1 kilobyte (KB) = 1000 bytes, 1 megabyte (MB) = 1000 KB, 1 gigabyte (GB) = 1000 MB, 1 terabyte (TB) = 1000 GB. (Algunas computadoras cuentan de 1024 en 1024; lo verás en la parte «para ir más lejos» y en la próxima lección sobre el sistema binario.) Para saber cuántos archivos caben, pon los dos tamaños en la misma unidad y divide: 2 GB libres = 2000 MB, y 2000 ÷ 4 MB por foto = 500 fotos. Si alguna vez necesitas ayuda con un aparato —un mensaje extraño, alguien que te pide una contraseña o dinero, o un teléfono que se calienta mucho—, detente y pídele ayuda a tu padre, a tu madre o a otro adulto de confianza."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Follow one photo through the computer model: you tap the shutter button in the camera app. Name the input, the processing, the storage and the output.",
+    "fr": "Suis une photo à travers le modèle de l’ordinateur : tu touches le bouton de l’appareil photo dans l’application. Nomme l’entrée, le traitement, le stockage et la sortie.",
+    "ht": "Swiv yon foto nan modèl òdinatè a: ou touche bouton pou pran foto a nan aplikasyon kamera a. Nonmen antre a, tretman an, estokaj la ak sòti a.",
+    "es": "Sigue una foto a través del modelo de la computadora: tocas el botón de disparo en la aplicación de la cámara. Nombra la entrada, el proceso, el almacenamiento y la salida."
+   },
+   "steps": {
+    "en": [
+     "INPUT: the touchscreen feels your tap; the camera sensor turns the light from the scene into numbers.",
+     "PROCESS: the processor (with its image-processing part) runs the camera app’s instructions — it adjusts brightness and colour and compresses the numbers into a photo file (for example a JPEG of a few megabytes).",
+     "STORAGE: the file is written to the phone’s flash storage, so it is still there after you switch the phone off.",
+     "OUTPUT: the screen shows a small copy of the photo; the speaker may play a click sound. The operating system did the work in between: it gave the app the camera, the processor time and a place in storage."
+    ],
+    "fr": [
+     "ENTRÉE : l’écran tactile sent ton geste ; le capteur de l’appareil photo transforme la lumière de la scène en nombres.",
+     "TRAITEMENT : le processeur (avec sa partie de traitement d’image) exécute les instructions de l’application — il règle la luminosité et les couleurs et compresse les nombres en un fichier photo (par exemple un JPEG de quelques mégaoctets).",
+     "STOCKAGE : le fichier est écrit dans le stockage flash du téléphone ; il est donc toujours là après l’extinction.",
+     "SORTIE : l’écran montre une petite copie de la photo ; le haut-parleur peut faire un petit clic. Le système d’exploitation a travaillé entre les deux : il a donné à l’application l’appareil photo, du temps de processeur et une place dans le stockage."
+    ],
+    "ht": [
+     "ANTRE: ekran touche a santi lè ou touche l; detektè kamera a chanje limyè sèn nan an nonb.",
+     "TRETMAN: pwosesè a (ak pati li ki trete imaj) egzekite enstriksyon aplikasyon kamera a — li ajiste limyè ak koulè epi li konprese nonb yo pou fè yon fichye foto (pa egzanp yon JPEG kèk megaokte).",
+     "ESTOKAJ: yo ekri fichye a nan estokaj flash telefòn nan, konsa li toujou la menm apre ou fin etenn telefòn nan.",
+     "SÒTI: ekran an montre yon ti kopi foto a; opalè a ka fè yon ti « klik ». Sistèm eksplwatasyon an te fè travay la nan mitan: li bay aplikasyon an kamera a, tan pwosesè ak yon plas nan estokaj la."
+    ],
+    "es": [
+     "ENTRADA: la pantalla táctil siente tu toque; el sensor de la cámara convierte la luz de la escena en números.",
+     "PROCESO: el procesador (con su parte de procesamiento de imagen) ejecuta las instrucciones de la aplicación: ajusta el brillo y el color y comprime los números en un archivo de foto (por ejemplo un JPEG de unos pocos megabytes).",
+     "ALMACENAMIENTO: el archivo se escribe en el almacenamiento flash del teléfono, así que sigue ahí después de apagarlo.",
+     "SALIDA: la pantalla muestra una copia pequeña de la foto; el altavoz puede sonar con un clic. El sistema operativo hizo el trabajo de en medio: le dio a la aplicación la cámara, tiempo de procesador y un lugar en el almacenamiento."
+    ]
+   },
+   "answer": {
+    "en": "Input: touchscreen and camera sensor. Process: the processor running the camera app. Storage: flash storage. Output: the screen (and the click sound).",
+    "fr": "Entrée : écran tactile et capteur photo. Traitement : le processeur qui exécute l’application. Stockage : le stockage flash. Sortie : l’écran (et le clic).",
+    "ht": "Antre: ekran touche ak detektè kamera. Tretman: pwosesè a k ap egzekite aplikasyon kamera a. Estokaj: estokaj flash. Sòti: ekran an (ak ti klik la).",
+    "es": "Entrada: pantalla táctil y sensor de la cámara. Proceso: el procesador que ejecuta la aplicación. Almacenamiento: el almacenamiento flash. Salida: la pantalla (y el clic)."
+   }
+  },
+  {
+   "q": {
+    "en": "A phone has 64 GB of storage. The operating system and apps use 22 GB. How many photos of 4 MB each fit in the space that is left?",
+    "fr": "Un téléphone a 64 Go de stockage. Le système et les applications utilisent 22 Go. Combien de photos de 4 Mo chacune tiennent dans la place qui reste ?",
+    "ht": "Yon telefòn gen 64 GB estokaj. Sistèm nan ak aplikasyon yo itilize 22 GB. Konbyen foto 4 MB chak ki ka antre nan plas ki rete a?",
+    "es": "Un teléfono tiene 64 GB de almacenamiento. El sistema y las aplicaciones usan 22 GB. ¿Cuántas fotos de 4 MB cada una caben en el espacio que queda?"
+   },
+   "steps": {
+    "en": [
+     "Space left: 64 − 22 = 42 GB.",
+     "Same unit: 42 GB = 42 × 1,000 = 42,000 MB.",
+     "Divide: 42,000 ÷ 4 = 10,500 photos.",
+     "Check: 10,500 × 4 = 42,000 MB = 42 GB. In real life a little space is always kept free, so the true number is a bit smaller."
+    ],
+    "fr": [
+     "Place libre : 64 − 22 = 42 Go.",
+     "Même unité : 42 Go = 42 × 1 000 = 42 000 Mo.",
+     "Divise : 42 000 ÷ 4 = 10 500 photos.",
+     "Vérifie : 10 500 × 4 = 42 000 Mo = 42 Go. En réalité on garde toujours un peu de place libre, donc le vrai nombre est un peu plus petit."
+    ],
+    "ht": [
+     "Plas ki lib: 64 − 22 = 42 GB.",
+     "Menm inite: 42 GB = 42 × 1 000 = 42 000 MB.",
+     "Divize: 42 000 ÷ 4 = 10 500 foto.",
+     "Verifye: 10 500 × 4 = 42 000 MB = 42 GB. Nan lavi reyèl toujou gen yon ti plas ki rete lib, donk vrè kantite a yon ti jan pi piti."
+    ],
+    "es": [
+     "Espacio libre: 64 − 22 = 42 GB.",
+     "Misma unidad: 42 GB = 42 × 1000 = 42 000 MB.",
+     "Divide: 42 000 ÷ 4 = 10 500 fotos.",
+     "Comprueba: 10 500 × 4 = 42 000 MB = 42 GB. En la vida real siempre se deja un poco de espacio libre, así que el número real es algo menor."
+    ]
+   },
+   "answer": {
+    "en": "10,500 photos.",
+    "fr": "10 500 photos.",
+    "ht": "10 500 foto.",
+    "es": "10 500 fotos."
+   }
+  },
+  {
+   "q": {
+    "en": "Two problems: Nadia’s phone becomes slow when ten apps are open; Marc’s phone says “Storage full” when he takes a photo. Which part is full in each case, and what helps?",
+    "fr": "Deux problèmes : le téléphone de Nadia devient lent quand dix applications sont ouvertes ; celui de Marc affiche « Stockage plein » quand il prend une photo. Quelle partie est pleine dans chaque cas, et qu’est-ce qui aide ?",
+    "ht": "De pwoblèm: telefòn Nadia vin lan lè dis aplikasyon louvri; telefòn Marc di « Estokaj plen » lè l pran yon foto. Ki pati ki plen nan chak ka, e kisa ki ka ede?",
+    "es": "Dos problemas: el teléfono de Nadia se pone lento cuando hay diez aplicaciones abiertas; el de Marc dice «Almacenamiento lleno» cuando toma una foto. ¿Qué parte está llena en cada caso y qué ayuda?"
+   },
+   "steps": {
+    "en": [
+     "Nadia: open apps live in RAM. When RAM is full, the system must close apps in the background or move data around, so everything slows down.",
+     "Help for Nadia: close apps she is not using, or restart the phone — restarting empties the RAM (it is volatile), and nothing saved is lost.",
+     "Marc: photos are saved in storage, which is full. Restarting will not help, because storage keeps its contents.",
+     "Help for Marc (with a parent): delete videos and photos he no longer needs or move them to a family computer, and remove apps he never uses."
+    ],
+    "fr": [
+     "Nadia : les applications ouvertes sont dans la RAM. Quand la RAM est pleine, le système doit fermer des applications en arrière-plan ou déplacer des données, et tout ralentit.",
+     "Pour Nadia : fermer les applications inutilisées ou redémarrer — le redémarrage vide la RAM (elle est volatile) et rien d’enregistré n’est perdu.",
+     "Marc : les photos s’enregistrent dans le stockage, qui est plein. Redémarrer n’aidera pas, car le stockage garde son contenu.",
+     "Pour Marc (avec un parent) : supprimer les vidéos et photos dont il n’a plus besoin ou les copier sur un ordinateur de la famille, et enlever les applications qu’il n’utilise jamais."
+    ],
+    "ht": [
+     "Nadia: aplikasyon ki louvri yo rete nan RAM. Lè RAM nan plen, sistèm nan oblije fèmen aplikasyon dèyè oswa deplase done, epi tout bagay vin ralanti.",
+     "Èd pou Nadia: fèmen aplikasyon li pa itilize, oswa redemare telefòn nan — redemare vide RAM nan (li volatil), e anyen ki te anrejistre pa pèdi.",
+     "Marc: foto yo anrejistre nan estokaj la, e li plen. Redemare p ap ede, paske estokaj kenbe sa ki ladan l.",
+     "Èd pou Marc (ak yon paran): efase videyo ak foto li pa bezwen ankò oswa mete yo sou yon òdinatè fanmi an, epi retire aplikasyon li pa janm itilize."
+    ],
+    "es": [
+     "Nadia: las aplicaciones abiertas viven en la RAM. Cuando la RAM se llena, el sistema tiene que cerrar aplicaciones en segundo plano o mover datos, y todo se vuelve lento.",
+     "Ayuda para Nadia: cerrar las aplicaciones que no usa o reiniciar el teléfono; reiniciar vacía la RAM (es volátil) y no se pierde nada de lo guardado.",
+     "Marc: las fotos se guardan en el almacenamiento, que está lleno. Reiniciar no ayudará, porque el almacenamiento conserva su contenido.",
+     "Ayuda para Marc (con su padre o su madre): borrar videos y fotos que ya no necesita o pasarlos a una computadora de la familia, y quitar aplicaciones que nunca usa."
+    ]
+   },
+   "answer": {
+    "en": "Nadia: RAM is full — close apps or restart. Marc: storage is full — delete or move files.",
+    "fr": "Nadia : la RAM est pleine — fermer des applications ou redémarrer. Marc : le stockage est plein — supprimer ou déplacer des fichiers.",
+    "ht": "Nadia: RAM nan plen — fèmen aplikasyon oswa redemare. Marc: estokaj la plen — efase oswa deplase fichye.",
+    "es": "Nadia: la RAM está llena; cerrar aplicaciones o reiniciar. Marc: el almacenamiento está lleno; borrar o mover archivos."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "What a computer is: input → process → output, with storage; computers hidden in everyday machines",
+    "fr": "Ce qu’est un ordinateur : entrée → traitement → sortie, avec le stockage ; les ordinateurs cachés dans les machines de tous les jours",
+    "ht": "Kisa yon òdinatè ye: antre → tretman → sòti, ak estokaj; òdinatè ki kache nan machin chak jou",
+    "es": "Qué es una computadora: entrada → proceso → salida, con almacenamiento; las computadoras escondidas en las máquinas de todos los días"
+   },
+   "world": {
+    "en": "Around 1804 — the year of Haiti’s independence — Joseph Marie Jacquard in Lyon, France, built a loom controlled by punched cards: holes in a card told the machine which threads to lift, so the pattern was stored as data. In Britain, Charles Babbage borrowed the punched-card idea for his Analytical Engine, a mechanical computer he designed in the 1830s but never finished, and in 1843 Ada Lovelace published notes with a step-by-step method for the machine to calculate a series of numbers — often called the first published computer program.",
+    "fr": "Vers 1804 — l’année de l’indépendance d’Haïti — Joseph Marie Jacquard, à Lyon, en France, construisit un métier à tisser commandé par des cartes perforées : les trous d’une carte indiquaient à la machine quels fils lever, le motif était donc enregistré comme des données. En Grande-Bretagne, Charles Babbage reprit l’idée des cartes perforées pour sa machine analytique, un ordinateur mécanique conçu dans les années 1830 mais jamais terminé, et en 1843 Ada Lovelace publia des notes avec une méthode pas à pas pour que la machine calcule une suite de nombres — souvent appelée le premier programme informatique publié.",
+    "ht": "Anviwon 1804 — ane endepandans Ayiti a — Joseph Marie Jacquard, nan vil Lyon, an Frans, te bati yon machin pou tise ki te kontwole ak kat ki gen twou: twou ki nan yon kat te di machin nan ki fil pou l leve, konsa desen an te anrejistre tankou done. Nan Grann Bretay, Charles Babbage te pran lide kat ak twou yo pou Machin Analitik li a, yon òdinatè mekanik li te konsevwa nan ane 1830 yo men li pa t janm fini l, e an 1843 Ada Lovelace te pibliye nòt ak yon metòd etap pa etap pou machin nan kalkile yon seri nonb — yo souvan rele l premye pwogram enfòmatik ki te pibliye.",
+    "es": "Hacia 1804 —el año de la independencia de Haití— Joseph Marie Jacquard, en Lyon (Francia), construyó un telar controlado por tarjetas perforadas: los agujeros de una tarjeta le decían a la máquina qué hilos levantar, así que el diseño del tejido quedaba guardado como datos. En Gran Bretaña, Charles Babbage tomó la idea de las tarjetas perforadas para su máquina analítica, una computadora mecánica que diseñó en la década de 1830 pero nunca terminó, y en 1843 Ada Lovelace publicó unas notas con un método paso a paso para que la máquina calculara una serie de números, a menudo llamado el primer programa informático publicado."
+   }
+  },
+  {
+   "focus": {
+    "en": "Hardware on a phone: inputs (touchscreen, microphone, cameras, sensors), outputs (screen, speaker, vibration) and parts that do both",
+    "fr": "Le matériel d’un téléphone : entrées (écran tactile, micro, appareils photo, capteurs), sorties (écran, haut-parleur, vibration) et parties qui font les deux",
+    "ht": "Pati materyèl yon telefòn: antre (ekran touche, mikwo, kamera, detektè), sòti (ekran, opalè, vibrasyon) ak pati ki fè tou de",
+    "es": "El hardware de un teléfono: entradas (pantalla táctil, micrófono, cámaras, sensores), salidas (pantalla, altavoz, vibración) y partes que hacen las dos cosas"
+   },
+   "world": {
+    "en": "Early electronic computers filled whole rooms. Colossus, built by the engineer Tommy Flowers, worked at Bletchley Park in Britain from 1944 to help break enemy codes in the Second World War. ENIAC, finished in 1945 at the University of Pennsylvania in the United States, used about 18,000 vacuum tubes and weighed about 27 tonnes; its first programmers were six women — Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas and Ruth Lichterman — who set it up by plugging cables and turning switches. Your phone is far more powerful and fits in a pocket.",
+    "fr": "Les premiers ordinateurs électroniques remplissaient des salles entières. Colossus, construit par l’ingénieur Tommy Flowers, fonctionna à Bletchley Park, en Grande-Bretagne, à partir de 1944 pour aider à casser des codes ennemis pendant la Seconde Guerre mondiale. L’ENIAC, terminé en 1945 à l’université de Pennsylvanie, aux États-Unis, utilisait environ 18 000 tubes électroniques et pesait environ 27 tonnes ; ses premières programmeuses étaient six femmes — Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas et Ruth Lichterman — qui le réglaient en branchant des câbles et en tournant des interrupteurs. Ton téléphone est bien plus puissant et tient dans une poche.",
+    "ht": "Premye òdinatè elektwonik yo te ranpli tout yon sal. Colossus, enjenyè Tommy Flowers te bati l, te travay nan Bletchley Park, nan Grann Bretay, apati 1944 pou ede kase kòd lènmi pandan Dezyèm Gè Mondyal la. ENIAC, yo te fini l an 1945 nan Inivèsite Pennsylvania, Ozetazini, te sèvi ak anviwon 18 000 tib vid e li te peze anviwon 27 tòn; premye pwogramè li yo se te sis fanm — Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas ak Ruth Lichterman — ki te regle l pandan yo t ap ploge kab e vire entèwiptè. Telefòn ou pi pwisan anpil epi li antre nan yon pòch.",
+    "es": "Las primeras computadoras electrónicas llenaban salas enteras. Colossus, construida por el ingeniero Tommy Flowers, funcionó en Bletchley Park (Gran Bretaña) desde 1944 para ayudar a descifrar códigos enemigos en la Segunda Guerra Mundial. ENIAC, terminada en 1945 en la Universidad de Pensilvania (Estados Unidos), usaba unos 18 000 tubos de vacío y pesaba unas 27 toneladas; sus primeras programadoras fueron seis mujeres —Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas y Ruth Lichterman— que la preparaban conectando cables y girando interruptores. Tu teléfono es mucho más potente y cabe en un bolsillo."
+   }
+  },
+  {
+   "focus": {
+    "en": "The processor: fetch–decode–execute, clock speed in gigahertz, cores, and the system on a chip in a phone",
+    "fr": "Le processeur : chercher–décoder–exécuter, la fréquence en gigahertz, les cœurs et le système sur puce d’un téléphone",
+    "ht": "Pwosesè a: chèche–dekode–egzekite, vitès revèy an gigahèz, kè yo ak sistèm sou yon chip nan yon telefòn",
+    "es": "El procesador: buscar–decodificar–ejecutar, la frecuencia en gigahercios, los núcleos y el sistema en un chip de un teléfono"
+   },
+   "world": {
+    "en": "The transistor — a tiny electronic switch — was invented in 1947 at Bell Labs in the United States, and in 1971 the Intel 4004 put a whole processor on one chip with about 2,300 transistors. Today a phone chip holds billions of them. Most phone processors follow designs from ARM, a company that grew out of a computer maker in Cambridge, England, whose first ARM chip appeared in 1985; many of the most advanced chips in the world are manufactured in Taiwan. One phone is the work of many countries.",
+    "fr": "Le transistor — un minuscule interrupteur électronique — a été inventé en 1947 aux laboratoires Bell, aux États-Unis, et en 1971 l’Intel 4004 a mis tout un processeur sur une seule puce d’environ 2 300 transistors. Aujourd’hui, une puce de téléphone en contient des milliards. La plupart des processeurs de téléphone suivent des conceptions d’ARM, une entreprise née d’un fabricant d’ordinateurs de Cambridge, en Angleterre, dont la première puce ARM est sortie en 1985 ; beaucoup des puces les plus avancées du monde sont fabriquées à Taïwan. Un seul téléphone est le travail de nombreux pays.",
+    "ht": "Yo te envante tranzistò a — yon ti entèwiptè elektwonik tou piti — an 1947 nan laboratwa Bell, Ozetazini, e an 1971 Intel 4004 la te mete tout yon pwosesè sou yon sèl chip ak anviwon 2 300 tranzistò. Jodi a yon chip telefòn gen plizyè milya ladan l. Pifò pwosesè telefòn swiv plan ARM, yon konpayi ki soti nan yon konpayi ki te fè òdinatè nan vil Cambridge, an Angletè, ki te fè premye chip ARM li an 1985; anpil nan chip ki pi avanse nan monn nan fèt nan Taywan. Yon sèl telefòn se travay anpil peyi.",
+    "es": "El transistor —un diminuto interruptor electrónico— se inventó en 1947 en los Laboratorios Bell (Estados Unidos), y en 1971 el Intel 4004 puso un procesador entero en un solo chip con unos 2300 transistores. Hoy un chip de teléfono tiene miles de millones. La mayoría de los procesadores de teléfono siguen diseños de ARM, una empresa nacida de un fabricante de computadoras de Cambridge (Inglaterra), cuyo primer chip ARM apareció en 1985; muchos de los chips más avanzados del mundo se fabrican en Taiwán. Un solo teléfono es obra de muchos países."
+   }
+  },
+  {
+   "focus": {
+    "en": "Memory and storage: RAM (volatile, fast, small) and flash storage (kept when off); bits, bytes, KB, MB, GB, TB and the storage arithmetic",
+    "fr": "Mémoire et stockage : la RAM (volatile, rapide, petite) et le stockage flash (gardé à l’arrêt) ; bits, octets, Ko, Mo, Go, To et les calculs de stockage",
+    "ht": "Memwa ak estokaj: RAM (volatil, rapid, piti) ak estokaj flash (ki kenbe lè l etenn); bit, okte, KB, MB, GB, TB ak kalkil estokaj",
+    "es": "Memoria y almacenamiento: la RAM (volátil, rápida, pequeña) y el almacenamiento flash (se conserva apagado); bits, bytes, KB, MB, GB, TB y las cuentas de almacenamiento"
+   },
+   "world": {
+    "en": "A phone is also made of minerals from around the world: the cobalt in most phone batteries comes mainly from the Democratic Republic of the Congo, which produces about 70% of the world’s supply, often in hard and dangerous conditions. When phones are thrown away they become e-waste: the Global E-waste Monitor 2024 counted about 62 million tonnes of electronic waste in 2022, and less than a quarter was properly collected and recycled. For the Tokyo 2020 Olympic Games, Japan made the medals from metals recovered from old phones and small electronics given by the public.",
+    "fr": "Un téléphone est aussi fait de minéraux du monde entier : le cobalt de la plupart des batteries de téléphone vient surtout de la République démocratique du Congo, qui produit environ 70 % de l’offre mondiale, souvent dans des conditions dures et dangereuses. Quand on jette les téléphones, ils deviennent des déchets électroniques : le Global E-waste Monitor 2024 a compté environ 62 millions de tonnes de déchets électroniques en 2022, dont moins d’un quart a été correctement collecté et recyclé. Pour les Jeux olympiques de Tokyo 2020, le Japon a fabriqué les médailles avec des métaux récupérés dans de vieux téléphones et petits appareils donnés par le public.",
+    "ht": "Yon telefòn fèt tou ak mineral ki soti toupatou sou latè: kobalt ki nan pifò batri telefòn soti sitou nan Repiblik Demokratik Kongo, ki pwodui anviwon 70% kobalt nan monn nan, souvan nan kondisyon ki di e danjere. Lè moun jete telefòn, yo tounen fatra elektwonik: Global E-waste Monitor 2024 la te konte anviwon 62 milyon tòn fatra elektwonik an 2022, e mwens pase yon ka te ranmase e resikle kòmsadwa. Pou Jwèt Olenpik Tokyo 2020 yo, Japon te fè meday yo ak metal yo te rekipere nan vye telefòn ak ti aparèy piblik la te bay.",
+    "es": "Un teléfono también está hecho de minerales de todo el mundo: el cobalto de la mayoría de las baterías de teléfono viene sobre todo de la República Democrática del Congo, que produce cerca del 70 % del total mundial, a menudo en condiciones duras y peligrosas. Cuando se tiran los teléfonos se convierten en basura electrónica: el Global E-waste Monitor 2024 contó unos 62 millones de toneladas de residuos electrónicos en 2022, y menos de una cuarta parte se recogió y recicló correctamente. Para los Juegos Olímpicos de Tokio 2020, Japón hizo las medallas con metales recuperados de teléfonos viejos y pequeños aparatos donados por el público."
+   }
+  },
+  {
+   "focus": {
+    "en": "Software: the operating system, apps and how everything works together when you send a message",
+    "fr": "Le logiciel : le système d’exploitation, les applications et comment tout fonctionne ensemble quand tu envoies un message",
+    "ht": "Lojisyèl: sistèm eksplwatasyon an, aplikasyon yo ak kijan tout bagay travay ansanm lè w voye yon mesaj",
+    "es": "El software: el sistema operativo, las aplicaciones y cómo funciona todo junto cuando envías un mensaje"
+   },
+   "world": {
+    "en": "Software changes how people live. In Kenya, M-Pesa, launched in 2007, let people send and receive money by text message on simple phones, without a bank account; mobile money then spread across Africa and beyond. In Haiti, services such as MonCash let people pay and send money from a phone. Most phones in the world run one of two operating systems, Android or iOS, both built on decades of earlier software, and the same app can reach people in Port-au-Prince, Lagos, Manila and Lima.",
+    "fr": "Le logiciel change la vie des gens. Au Kenya, M-Pesa, lancé en 2007, a permis d’envoyer et de recevoir de l’argent par SMS sur des téléphones simples, sans compte bancaire ; l’argent mobile s’est ensuite répandu en Afrique et ailleurs. En Haïti, des services comme MonCash permettent de payer et d’envoyer de l’argent depuis un téléphone. La plupart des téléphones du monde utilisent l’un de deux systèmes d’exploitation, Android ou iOS, tous deux construits sur des décennies de logiciels plus anciens, et la même application peut toucher des gens à Port-au-Prince, Lagos, Manille et Lima.",
+    "ht": "Lojisyèl chanje lavi moun. Nan Kenya, M-Pesa, ki te lanse an 2007, te pèmèt moun voye ak resevwa lajan pa mesaj tèks sou telefòn senp, san kont labank; lajan mobil te gaye apre sa nan Afrik ak lòt kote. Ann Ayiti, sèvis tankou MonCash pèmèt moun peye ak voye lajan sou telefòn. Pifò telefòn nan monn nan mache ak youn nan de sistèm eksplwatasyon, Android oswa iOS, toude bati sou plizyè dizèn ane lojisyèl ki te la anvan, e menm aplikasyon an ka rive jwenn moun nan Pòtoprens, Lagos, Manila ak Lima.",
+    "es": "El software cambia la vida de la gente. En Kenia, M-Pesa, lanzado en 2007, permitió enviar y recibir dinero por mensaje de texto en teléfonos sencillos, sin cuenta bancaria; el dinero móvil se extendió después por África y más allá. En Haití, servicios como MonCash permiten pagar y enviar dinero desde un teléfono. La mayoría de los teléfonos del mundo usan uno de dos sistemas operativos, Android o iOS, ambos construidos sobre décadas de software anterior, y la misma aplicación puede llegar a personas en Puerto Príncipe, Lagos, Manila y Lima."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Type the journey of a voice message, from your mouth to your friend’s ear: name every input, process, storage and output step, on your phone and on your friend’s phone, and say what the operating system does at two of the steps.",
+   "fr": "Tape le trajet d’un message vocal, de ta bouche à l’oreille de ton ami : nomme chaque étape d’entrée, de traitement, de stockage et de sortie, sur ton téléphone et sur celui de ton ami, et dis ce que fait le système d’exploitation à deux de ces étapes.",
+   "ht": "Tape wout yon mesaj vokal, depi nan bouch ou rive nan zòrèy zanmi w: nonmen chak etap antre, tretman, estokaj ak sòti, sou telefòn pa w ak sou telefòn zanmi w, epi di sa sistèm eksplwatasyon an fè nan de nan etap sa yo.",
+   "es": "Escribe el recorrido de un mensaje de voz, desde tu boca hasta el oído de tu amigo: nombra cada paso de entrada, proceso, almacenamiento y salida, en tu teléfono y en el de tu amigo, y di qué hace el sistema operativo en dos de los pasos."
+  },
+  {
+   "en": "Choose a machine at home that hides a computer (a microwave, a washing machine, a television remote, a car). Type its inputs, what it processes, its outputs and whether it needs storage, and explain why its computer is much simpler than a phone’s.",
+   "fr": "Choisis une machine de la maison qui cache un ordinateur (un micro-ondes, une machine à laver, une télécommande, une voiture). Tape ses entrées, ce qu’elle traite, ses sorties et si elle a besoin de stockage, et explique pourquoi son ordinateur est bien plus simple que celui d’un téléphone.",
+   "ht": "Chwazi yon machin lakay ou ki kache yon òdinatè (yon mikwo-ond, yon machin pou lave rad, yon telekòmand televizyon, yon machin). Tape antre li yo, sa l trete, sòti li yo ak si li bezwen estokaj, epi eksplike poukisa òdinatè li a pi senp anpil pase pa yon telefòn.",
+   "es": "Elige una máquina de tu casa que esconda una computadora (un microondas, una lavadora, un control remoto, un carro). Escribe sus entradas, lo que procesa, sus salidas y si necesita almacenamiento, y explica por qué su computadora es mucho más sencilla que la de un teléfono."
+  },
+  {
+   "en": "A cousin wants to buy a phone and must choose between “4 GB RAM, 256 GB” and “8 GB RAM, 64 GB” for the same price. Ask what they do most (many photos and videos? many apps open at once?) and type advice of 6–8 sentences that uses the words RAM, storage, volatile and gigabyte correctly.",
+   "fr": "Un cousin veut acheter un téléphone et doit choisir entre « 4 Go de RAM, 256 Go » et « 8 Go de RAM, 64 Go » au même prix. Demande-lui ce qu’il fait le plus (beaucoup de photos et vidéos ? beaucoup d’applications ouvertes en même temps ?) et tape un conseil de 6 à 8 phrases qui utilise correctement les mots RAM, stockage, volatile et gigaoctet.",
+   "ht": "Yon kouzen vle achte yon telefòn e li dwe chwazi ant « 4 GB RAM, 256 GB » ak « 8 GB RAM, 64 GB » pou menm pri a. Mande l sa l fè plis (anpil foto ak videyo? anpil aplikasyon louvri an menm tan?) epi tape yon konsèy 6 a 8 fraz ki sèvi kòrèkteman ak mo RAM, estokaj, volatil ak gigaokte.",
+   "es": "Un primo quiere comprar un teléfono y debe elegir entre «4 GB de RAM, 256 GB» y «8 GB de RAM, 64 GB» por el mismo precio. Pregúntale qué hace más (¿muchas fotos y videos?, ¿muchas aplicaciones abiertas a la vez?) y escribe un consejo de 6 a 8 oraciones que use bien las palabras RAM, almacenamiento, volátil y gigabyte."
+  }
+ ],
+ "task": {
+  "en": "Computer journal (typed on your phone, about 15 minutes; no outside websites and nothing to install). With a parent’s permission, open your phone’s Settings and look for “About phone” (or “General → About”) and “Storage”. Type: (1) five inputs and three outputs of your phone, and one part that is both; (2) the name and version of its operating system, its RAM (if shown) and its total, used and free storage — if a value is not shown, write “not shown”, never guess; (3) how many 4 MB photos would fit in the free space, with your working; (4) two apps you use and one thing the operating system does for each of them. Do not change any setting.",
+  "fr": "Journal d’informatique (tapé sur ton téléphone, environ 15 minutes ; pas de sites extérieurs et rien à installer). Avec la permission d’un parent, ouvre les Réglages de ton téléphone et cherche « À propos du téléphone » (ou « Général → Informations ») et « Stockage ». Tape : (1) cinq entrées et trois sorties de ton téléphone, et une partie qui est les deux ; (2) le nom et la version de son système d’exploitation, sa RAM (si elle est indiquée) et son stockage total, utilisé et libre — si une valeur n’est pas indiquée, écris « non indiqué », ne devine jamais ; (3) combien de photos de 4 Mo tiendraient dans la place libre, avec ton calcul ; (4) deux applications que tu utilises et une chose que le système d’exploitation fait pour chacune. Ne change aucun réglage.",
+  "ht": "Jounal enfòmatik (tape sou telefòn ou, anviwon 15 minit; pa gen sit deyò e pa gen anyen pou enstale). Avèk pèmisyon yon paran, louvri Paramèt (Settings) telefòn ou epi chèche « Konsènan telefòn nan » (oswa « General → About ») ak « Estokaj ». Tape: (1) senk antre ak twa sòti telefòn ou, ak yon pati ki tou de; (2) non ak vèsyon sistèm eksplwatasyon li, RAM li (si yo montre l) ak estokaj total, sa ki itilize ak sa ki lib — si yon valè pa parèt, ekri « pa parèt », pa janm devine; (3) konbyen foto 4 MB ki ta ka antre nan plas ki lib la, ak kalkil ou; (4) de aplikasyon ou itilize ak yon bagay sistèm eksplwatasyon an fè pou chak. Pa chanje okenn paramèt.",
+  "es": "Diario de computación (escrito en tu teléfono, unos 15 minutos; sin sitios externos y sin instalar nada). Con permiso de tu padre o tu madre, abre los Ajustes de tu teléfono y busca «Acerca del teléfono» (o «General → Información») y «Almacenamiento». Escribe: (1) cinco entradas y tres salidas de tu teléfono, y una parte que sea las dos cosas; (2) el nombre y la versión de su sistema operativo, su RAM (si aparece) y su almacenamiento total, usado y libre; si un dato no aparece, escribe «no aparece», nunca adivines; (3) cuántas fotos de 4 MB cabrían en el espacio libre, con tu cuenta; (4) dos aplicaciones que usas y una cosa que el sistema operativo hace por cada una. No cambies ningún ajuste."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "How many bits make one byte? Type the number.",
+    "fr": "Combien de bits forment un octet ? Tape le nombre.",
+    "ht": "Konbyen bit ki fè yon okte? Tape chif la.",
+    "es": "¿Cuántos bits forman un byte? Escribe el número."
+   },
+   "a": "8",
+   "calc": "8",
+   "why": {
+    "en": "A byte is 8 bits — enough for 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256 different patterns, enough for one letter or symbol.",
+    "fr": "Un octet = 8 bits — assez pour 256 motifs différents, donc pour une lettre ou un symbole.",
+    "ht": "Yon okte = 8 bit — ase pou 256 modèl diferan, donk pou yon lèt oswa yon senbòl.",
+    "es": "Un byte son 8 bits, suficientes para 256 combinaciones distintas, es decir, para una letra o un símbolo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Which kind of part is the microphone of a phone? Type 1 for input, 2 for output, 3 for storage, 4 for processing.",
+    "fr": "Quel genre de partie est le micro d’un téléphone ? Tape 1 pour entrée, 2 pour sortie, 3 pour stockage, 4 pour traitement.",
+    "ht": "Ki kalite pati mikwo yon telefòn ye? Tape 1 pou antre, 2 pou sòti, 3 pou estokaj, 4 pou tretman.",
+    "es": "¿Qué tipo de parte es el micrófono de un teléfono? Escribe 1 para entrada, 2 para salida, 3 para almacenamiento, 4 para proceso."
+   },
+   "a": "1",
+   "calc": "1",
+   "why": {
+    "en": "The microphone turns your voice into data that goes INTO the computer, so it is an input.",
+    "fr": "Le micro transforme ta voix en données qui ENTRENT dans l’ordinateur : c’est une entrée.",
+    "ht": "Mikwo a chanje vwa w an done ki ANTRE nan òdinatè a: se yon antre.",
+    "es": "El micrófono convierte tu voz en datos que ENTRAN en la computadora: es una entrada."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Which kind of part is the loudspeaker? Type 1 for input, 2 for output, 3 for storage, 4 for processing.",
+    "fr": "Quel genre de partie est le haut-parleur ? Tape 1 pour entrée, 2 pour sortie, 3 pour stockage, 4 pour traitement.",
+    "ht": "Ki kalite pati opalè a ye? Tape 1 pou antre, 2 pou sòti, 3 pou estokaj, 4 pou tretman.",
+    "es": "¿Qué tipo de parte es el altavoz? Escribe 1 para entrada, 2 para salida, 3 para almacenamiento, 4 para proceso."
+   },
+   "a": "2",
+   "calc": "2",
+   "why": {
+    "en": "The loudspeaker gives a result to you — sound — so it is an output.",
+    "fr": "Le haut-parleur te donne un résultat — du son — : c’est une sortie.",
+    "ht": "Opalè a ba ou yon rezilta — son — donk se yon sòti.",
+    "es": "El altavoz te da un resultado —sonido—: es una salida."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Which kind of part is the flash memory where your photos stay after the phone is switched off? Type 1 for input, 2 for output, 3 for storage, 4 for processing.",
+    "fr": "Quel genre de partie est la mémoire flash où tes photos restent après l’extinction du téléphone ? Tape 1 pour entrée, 2 pour sortie, 3 pour stockage, 4 pour traitement.",
+    "ht": "Ki kalite pati memwa flash kote foto w yo rete apre ou etenn telefòn nan ye? Tape 1 pou antre, 2 pou sòti, 3 pou estokaj, 4 pou tretman.",
+    "es": "¿Qué tipo de parte es la memoria flash donde tus fotos se quedan después de apagar el teléfono? Escribe 1 para entrada, 2 para salida, 3 para almacenamiento, 4 para proceso."
+   },
+   "a": "3",
+   "calc": "3",
+   "why": {
+    "en": "It keeps data when the power is off, so it is storage (non-volatile).",
+    "fr": "Elle garde les données à l’arrêt : c’est du stockage (non volatile).",
+    "ht": "Li kenbe done lè kouran an koupe: se estokaj (pa volatil).",
+    "es": "Conserva los datos sin corriente: es almacenamiento (no volátil)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Which kind of part is the CPU? Type 1 for input, 2 for output, 3 for storage, 4 for processing.",
+    "fr": "Quel genre de partie est le CPU (processeur) ? Tape 1 pour entrée, 2 pour sortie, 3 pour stockage, 4 pour traitement.",
+    "ht": "Ki kalite pati CPU a (pwosesè a) ye? Tape 1 pou antre, 2 pou sòti, 3 pou estokaj, 4 pou tretman.",
+    "es": "¿Qué tipo de parte es la CPU (el procesador)? Escribe 1 para entrada, 2 para salida, 3 para almacenamiento, 4 para proceso."
+   },
+   "a": "4",
+   "calc": "4",
+   "why": {
+    "en": "The CPU carries out the instructions — it does the processing.",
+    "fr": "Le CPU exécute les instructions — il fait le traitement.",
+    "ht": "CPU a egzekite enstriksyon yo — se li ki fè tretman an.",
+    "es": "La CPU ejecuta las instrucciones: hace el procesamiento."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many megabytes (MB) are in 3 GB? (1 GB = 1,000 MB.) Type the number.",
+    "fr": "Combien de mégaoctets (Mo) y a-t-il dans 3 Go ? (1 Go = 1 000 Mo.) Tape le nombre.",
+    "ht": "Konbyen megaokte (MB) ki genyen nan 3 GB? (1 GB = 1 000 MB.) Tape chif la.",
+    "es": "¿Cuántos megabytes (MB) hay en 3 GB? (1 GB = 1000 MB.) Escribe el número."
+   },
+   "a": "3000",
+   "calc": "3*1000",
+   "why": {
+    "en": "3 × 1,000 = 3,000 MB. Going to a smaller unit, the number gets bigger.",
+    "fr": "3 × 1 000 = 3 000 Mo. En passant à une unité plus petite, le nombre grandit.",
+    "ht": "3 × 1 000 = 3 000 MB. Lè w pase nan yon inite ki pi piti, chif la vin pi gwo.",
+    "es": "3 × 1000 = 3000 MB. Al pasar a una unidad más pequeña, el número crece."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Your phone has 2 GB of free storage. Each photo is 4 MB. How many photos fit? Type the number.",
+    "fr": "Ton téléphone a 2 Go de stockage libre. Chaque photo fait 4 Mo. Combien de photos tiennent ? Tape le nombre.",
+    "ht": "Telefòn ou gen 2 GB estokaj lib. Chak foto se 4 MB. Konbyen foto ki ka antre? Tape chif la.",
+    "es": "Tu teléfono tiene 2 GB de almacenamiento libre. Cada foto ocupa 4 MB. ¿Cuántas fotos caben? Escribe el número."
+   },
+   "a": "500",
+   "calc": "2*1000/4",
+   "why": {
+    "en": "Same unit first: 2 GB = 2,000 MB. Then 2,000 ÷ 4 = 500 photos.",
+    "fr": "D’abord la même unité : 2 Go = 2 000 Mo. Puis 2 000 ÷ 4 = 500 photos.",
+    "ht": "Anvan, menm inite: 2 GB = 2 000 MB. Apre sa 2 000 ÷ 4 = 500 foto.",
+    "es": "Primero la misma unidad: 2 GB = 2000 MB. Luego 2000 ÷ 4 = 500 fotos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A phone is sold as “8 GB RAM, 128 GB storage”. How many times bigger is its storage than its RAM? Type the number.",
+    "fr": "Un téléphone est vendu « 8 Go de RAM, 128 Go de stockage ». Combien de fois son stockage est-il plus grand que sa RAM ? Tape le nombre.",
+    "ht": "Yo vann yon telefòn « 8 GB RAM, 128 GB estokaj ». Konbyen fwa estokaj li pi gwo pase RAM li? Tape chif la.",
+    "es": "Un teléfono se vende como «8 GB de RAM, 128 GB de almacenamiento». ¿Cuántas veces es mayor su almacenamiento que su RAM? Escribe el número."
+   },
+   "a": "16",
+   "calc": "128/8",
+   "why": {
+    "en": "128 ÷ 8 = 16. Storage is usually much bigger than RAM, but RAM is much faster.",
+    "fr": "128 ÷ 8 = 16. Le stockage est en général bien plus grand que la RAM, mais la RAM est bien plus rapide.",
+    "ht": "128 ÷ 8 = 16. Estokaj la souvan pi gwo anpil pase RAM nan, men RAM nan pi rapid anpil.",
+    "es": "128 ÷ 8 = 16. El almacenamiento suele ser mucho mayor que la RAM, pero la RAM es mucho más rápida."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 64 GB phone: the operating system uses 14 GB and the apps 20 GB. How many GB are left? Type the number.",
+    "fr": "Un téléphone de 64 Go : le système utilise 14 Go et les applications 20 Go. Combien de Go restent ? Tape le nombre.",
+    "ht": "Yon telefòn 64 GB: sistèm nan itilize 14 GB e aplikasyon yo 20 GB. Konbyen GB ki rete? Tape chif la.",
+    "es": "Un teléfono de 64 GB: el sistema usa 14 GB y las aplicaciones 20 GB. ¿Cuántos GB quedan? Escribe el número."
+   },
+   "a": "30",
+   "calc": "64-(14+20)",
+   "why": {
+    "en": "Used: 14 + 20 = 34 GB. Left: 64 − 34 = 30 GB. The operating system itself takes space too.",
+    "fr": "Utilisé : 14 + 20 = 34 Go. Reste : 64 − 34 = 30 Go. Le système lui-même prend aussi de la place.",
+    "ht": "Itilize: 14 + 20 = 34 GB. Rete: 64 − 34 = 30 GB. Sistèm nan li menm pran plas tou.",
+    "es": "Usado: 14 + 20 = 34 GB. Quedan: 64 − 34 = 30 GB. El propio sistema también ocupa espacio."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A processor runs at 3 GHz. How many billion clock ticks does it make in 2 seconds? Type the number.",
+    "fr": "Un processeur tourne à 3 GHz. Combien de milliards de battements d’horloge fait-il en 2 secondes ? Tape le nombre.",
+    "ht": "Yon pwosesè mache a 3 GHz. Konbyen milya batman revèy li fè nan 2 segonn? Tape chif la.",
+    "es": "Un procesador funciona a 3 GHz. ¿Cuántos miles de millones de pulsos de reloj da en 2 segundos? Escribe el número."
+   },
+   "a": "6",
+   "calc": "3*2",
+   "why": {
+    "en": "3 GHz = 3 billion ticks every second; in 2 seconds, 3 × 2 = 6 billion.",
+    "fr": "3 GHz = 3 milliards de battements par seconde ; en 2 secondes, 3 × 2 = 6 milliards.",
+    "ht": "3 GHz = 3 milya batman chak segonn; nan 2 segonn, 3 × 2 = 6 milya.",
+    "es": "3 GHz = 3 mil millones de pulsos por segundo; en 2 segundos, 3 × 2 = 6 mil millones."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A song file is 5 MB. How many such songs fit in 1 GB? Type the number.",
+    "fr": "Un fichier de chanson fait 5 Mo. Combien de chansons comme celle-là tiennent dans 1 Go ? Tape le nombre.",
+    "ht": "Yon fichye chante se 5 MB. Konbyen chante konsa ki ka antre nan 1 GB? Tape chif la.",
+    "es": "Un archivo de canción ocupa 5 MB. ¿Cuántas canciones así caben en 1 GB? Escribe el número."
+   },
+   "a": "200",
+   "calc": "1000/5",
+   "why": {
+    "en": "1 GB = 1,000 MB, and 1,000 ÷ 5 = 200 songs.",
+    "fr": "1 Go = 1 000 Mo, et 1 000 ÷ 5 = 200 chansons.",
+    "ht": "1 GB = 1 000 MB, e 1 000 ÷ 5 = 200 chante.",
+    "es": "1 GB = 1000 MB, y 1000 ÷ 5 = 200 canciones."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is hardware?",
+    "fr": "Lequel de ces éléments est du matériel ?",
+    "ht": "Kilès nan bagay sa yo ki se pati materyèl?",
+    "es": "¿Cuál de estos es hardware?"
+   },
+   "o": {
+    "en": [
+     "The battery",
+     "A calculator app",
+     "The operating system",
+     "A game you downloaded"
+    ],
+    "fr": [
+     "La batterie",
+     "Une application calculatrice",
+     "Le système d’exploitation",
+     "Un jeu téléchargé"
+    ],
+    "ht": [
+     "Batri a",
+     "Yon aplikasyon kalkilatris",
+     "Sistèm eksplwatasyon an",
+     "Yon jwèt ou telechaje"
+    ],
+    "es": [
+     "La batería",
+     "Una aplicación de calculadora",
+     "El sistema operativo",
+     "Un juego que descargaste"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "You can touch the battery: it is hardware. Apps, games and the operating system are software — instructions stored as data.",
+    "fr": "On peut toucher la batterie : c’est du matériel. Applications, jeux et système d’exploitation sont des logiciels — des instructions enregistrées comme données.",
+    "ht": "Ou ka manyen batri a: se pati materyèl. Aplikasyon, jwèt ak sistèm eksplwatasyon se lojisyèl — enstriksyon ki anrejistre tankou done.",
+    "es": "La batería se puede tocar: es hardware. Las aplicaciones, los juegos y el sistema operativo son software: instrucciones guardadas como datos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The phone switches off suddenly because the battery is empty. What is lost?",
+    "fr": "Le téléphone s’éteint d’un coup parce que la batterie est vide. Qu’est-ce qui est perdu ?",
+    "ht": "Telefòn nan etenn sanzatann paske batri a fini. Kisa ki pèdi?",
+    "es": "El teléfono se apaga de golpe porque se acabó la batería. ¿Qué se pierde?"
+   },
+   "o": {
+    "en": [
+     "What was only in RAM, such as a message you had typed but not sent or saved",
+     "All the photos in storage",
+     "The apps you installed",
+     "The operating system"
+    ],
+    "fr": [
+     "Ce qui était seulement dans la RAM, comme un message tapé mais ni envoyé ni enregistré",
+     "Toutes les photos du stockage",
+     "Les applications installées",
+     "Le système d’exploitation"
+    ],
+    "ht": [
+     "Sa ki te sèlman nan RAM, tankou yon mesaj ou te tape men ou pa t voye ni anrejistre",
+     "Tout foto ki nan estokaj la",
+     "Aplikasyon ou te enstale yo",
+     "Sistèm eksplwatasyon an"
+    ],
+    "es": [
+     "Lo que solo estaba en la RAM, como un mensaje escrito pero no enviado ni guardado",
+     "Todas las fotos del almacenamiento",
+     "Las aplicaciones instaladas",
+     "El sistema operativo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "RAM is volatile: it is emptied when the power goes. Storage keeps photos, apps and the operating system. (Many apps save drafts to storage often, which is why some work survives.)",
+    "fr": "La RAM est volatile : elle se vide quand le courant se coupe. Le stockage garde photos, applications et système. (Beaucoup d’applications enregistrent souvent les brouillons dans le stockage, c’est pourquoi une partie du travail survit.)",
+    "ht": "RAM volatil: li vide lè kouran an koupe. Estokaj kenbe foto, aplikasyon ak sistèm nan. (Anpil aplikasyon souvan anrejistre bouyon nan estokaj, se pou sa yon pati travay la ka sove.)",
+    "es": "La RAM es volátil: se vacía cuando se corta la corriente. El almacenamiento conserva fotos, aplicaciones y sistema. (Muchas aplicaciones guardan a menudo los borradores en el almacenamiento; por eso parte del trabajo se salva.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does the operating system do?",
+    "fr": "Que fait le système d’exploitation ?",
+    "ht": "Kisa sistèm eksplwatasyon an fè?",
+    "es": "¿Qué hace el sistema operativo?"
+   },
+   "o": {
+    "en": [
+     "It manages the hardware and shares the processor, memory and storage between the apps",
+     "It is the glass on the screen",
+     "It only plays music",
+     "It is a kind of battery"
+    ],
+    "fr": [
+     "Il gère le matériel et partage le processeur, la mémoire et le stockage entre les applications",
+     "C’est la vitre de l’écran",
+     "Il ne fait que jouer de la musique",
+     "C’est une sorte de batterie"
+    ],
+    "ht": [
+     "Li jere pati materyèl yo epi li pataje pwosesè a, memwa a ak estokaj la ant aplikasyon yo",
+     "Se vit ekran an",
+     "Li sèlman jwe mizik",
+     "Se yon kalite batri"
+    ],
+    "es": [
+     "Administra el hardware y reparte el procesador, la memoria y el almacenamiento entre las aplicaciones",
+     "Es el vidrio de la pantalla",
+     "Solo reproduce música",
+     "Es un tipo de batería"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Android, iOS, Windows and the others sit between the hardware and the apps: they start the machine, share resources, talk to the devices and keep files organised.",
+    "fr": "Android, iOS, Windows et les autres se placent entre le matériel et les applications : ils démarrent la machine, partagent les ressources, parlent aux périphériques et rangent les fichiers.",
+    "ht": "Android, iOS, Windows ak lòt yo chita ant pati materyèl yo ak aplikasyon yo: yo demare machin nan, pataje resous yo, pale ak aparèy yo epi kenbe fichye yo an lòd.",
+    "es": "Android, iOS, Windows y los demás están entre el hardware y las aplicaciones: arrancan la máquina, reparten los recursos, hablan con los dispositivos y ordenan los archivos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In what order does the processor handle each instruction?",
+    "fr": "Dans quel ordre le processeur traite-t-il chaque instruction ?",
+    "ht": "Nan ki lòd pwosesè a trete chak enstriksyon?",
+    "es": "¿En qué orden trata el procesador cada instrucción?"
+   },
+   "o": {
+    "en": [
+     "Fetch, decode, execute",
+     "Execute, fetch, decode",
+     "Decode, execute, fetch",
+     "Fetch, execute, decode"
+    ],
+    "fr": [
+     "Chercher, décoder, exécuter",
+     "Exécuter, chercher, décoder",
+     "Décoder, exécuter, chercher",
+     "Chercher, exécuter, décoder"
+    ],
+    "ht": [
+     "Chèche, dekode, egzekite",
+     "Egzekite, chèche, dekode",
+     "Dekode, egzekite, chèche",
+     "Chèche, egzekite, dekode"
+    ],
+    "es": [
+     "Buscar, decodificar, ejecutar",
+     "Ejecutar, buscar, decodificar",
+     "Decodificar, ejecutar, buscar",
+     "Buscar, ejecutar, decodificar"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "It must first get (fetch) the instruction from memory, then work out what it means (decode), and only then do it (execute).",
+    "fr": "Il doit d’abord aller chercher l’instruction dans la mémoire, puis comprendre ce qu’elle veut dire (décoder), et seulement ensuite la faire (exécuter).",
+    "ht": "Li dwe premye al chèche enstriksyon an nan memwa a, apre sa konprann sa l vle di (dekode), epi se sèlman apre sa li fè l (egzekite).",
+    "es": "Primero tiene que traer (buscar) la instrucción de la memoria, luego entender qué significa (decodificar) y solo después hacerla (ejecutar)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why is the touchscreen both an input and an output?",
+    "fr": "Pourquoi l’écran tactile est-il à la fois une entrée et une sortie ?",
+    "ht": "Poukisa ekran touche a se ni yon antre ni yon sòti?",
+    "es": "¿Por qué la pantalla táctil es a la vez entrada y salida?"
+   },
+   "o": {
+    "en": [
+     "It feels your finger (input) and shows the picture (output)",
+     "It stores the photos and runs the apps",
+     "It charges the battery and cools the phone",
+     "It is not: it is only an output"
+    ],
+    "fr": [
+     "Il sent ton doigt (entrée) et montre l’image (sortie)",
+     "Il stocke les photos et fait tourner les applications",
+     "Il charge la batterie et refroidit le téléphone",
+     "Il ne l’est pas : c’est seulement une sortie"
+    ],
+    "ht": [
+     "Li santi dwèt ou (antre) epi li montre imaj la (sòti)",
+     "Li estoke foto yo epi li fè aplikasyon yo mache",
+     "Li chaje batri a epi li refwadi telefòn nan",
+     "Li pa sa: se sèlman yon sòti"
+    ],
+    "es": [
+     "Siente tu dedo (entrada) y muestra la imagen (salida)",
+     "Guarda las fotos y hace funcionar las aplicaciones",
+     "Carga la batería y enfría el teléfono",
+     "No lo es: solo es una salida"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A touch layer senses where your finger is; under it, the display shows the image. One part, two jobs.",
+    "fr": "Une couche tactile sent où est ton doigt ; en dessous, l’afficheur montre l’image. Une partie, deux rôles.",
+    "ht": "Yon kouch touche santi kote dwèt ou ye; anba l, ekran an montre imaj la. Yon sèl pati, de travay.",
+    "es": "Una capa táctil detecta dónde está tu dedo; debajo, la pantalla muestra la imagen. Una sola parte, dos trabajos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Your phone turns the screen sideways when you turn the phone. Which input tells it you turned it?",
+    "fr": "Ton téléphone fait pivoter l’écran quand tu le tournes. Quelle entrée lui dit que tu l’as tourné ?",
+    "ht": "Telefòn ou vire ekran an sou kote lè ou vire telefòn nan. Ki antre ki di l ou vire l?",
+    "es": "Tu teléfono gira la pantalla cuando giras el teléfono. ¿Qué entrada le dice que lo giraste?"
+   },
+   "o": {
+    "en": [
+     "The accelerometer (motion sensor)",
+     "The loudspeaker",
+     "The flash light",
+     "The battery"
+    ],
+    "fr": [
+     "L’accéléromètre (capteur de mouvement)",
+     "Le haut-parleur",
+     "Le flash",
+     "La batterie"
+    ],
+    "ht": [
+     "Akselewomèt la (detektè mouvman)",
+     "Opalè a",
+     "Limyè flash la",
+     "Batri a"
+    ],
+    "es": [
+     "El acelerómetro (sensor de movimiento)",
+     "El altavoz",
+     "El flash",
+     "La batería"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The accelerometer measures movement and the pull of gravity, so the phone knows which way is down; the speaker and flash are outputs and the battery is the power supply.",
+    "fr": "L’accéléromètre mesure le mouvement et l’attraction de la pesanteur : le téléphone sait où est le bas ; le haut-parleur et le flash sont des sorties et la batterie est l’alimentation.",
+    "ht": "Akselewomèt la mezire mouvman ak fòs gravite a, konsa telefòn nan konnen ki bò ki anba; opalè ak flash se sòti, e batri a se sous kouran an.",
+    "es": "El acelerómetro mide el movimiento y la atracción de la gravedad, así que el teléfono sabe dónde está abajo; el altavoz y el flash son salidas y la batería es la alimentación."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In the calculator app you tap 7, +, 5, =. Which step is the PROCESS?",
+    "fr": "Dans l’application calculatrice, tu touches 7, +, 5, =. Quelle étape est le TRAITEMENT ?",
+    "ht": "Nan aplikasyon kalkilatris la ou touche 7, +, 5, =. Ki etap ki se TRETMAN an?",
+    "es": "En la aplicación de calculadora tocas 7, +, 5, =. ¿Qué paso es el PROCESO?"
+   },
+   "o": {
+    "en": [
+     "The processor adds 7 and 5",
+     "Your taps on the screen",
+     "12 appears on the screen",
+     "The app icon stored on the phone"
+    ],
+    "fr": [
+     "Le processeur additionne 7 et 5",
+     "Tes gestes sur l’écran",
+     "12 apparaît à l’écran",
+     "L’icône de l’application enregistrée sur le téléphone"
+    ],
+    "ht": [
+     "Pwosesè a adisyone 7 ak 5",
+     "Lè ou touche ekran an",
+     "12 parèt sou ekran an",
+     "Ikòn aplikasyon an ki anrejistre sou telefòn nan"
+    ],
+    "es": [
+     "El procesador suma 7 y 5",
+     "Tus toques en la pantalla",
+     "El 12 aparece en la pantalla",
+     "El icono de la aplicación guardado en el teléfono"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Taps = input, adding = process, 12 on the screen = output.",
+    "fr": "Gestes = entrée, addition = traitement, 12 à l’écran = sortie.",
+    "ht": "Touche = antre, adisyon = tretman, 12 sou ekran an = sòti.",
+    "es": "Toques = entrada, suma = proceso, 12 en pantalla = salida."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Who published, in 1843, notes with a step-by-step method for Charles Babbage’s Analytical Engine — often called the first published computer program?",
+    "fr": "Qui a publié en 1843 des notes avec une méthode pas à pas pour la machine analytique de Charles Babbage — souvent appelée le premier programme informatique publié ?",
+    "ht": "Kiyès ki te pibliye an 1843 nòt ak yon metòd etap pa etap pou Machin Analitik Charles Babbage la — yo souvan rele l premye pwogram enfòmatik ki te pibliye?",
+    "es": "¿Quién publicó en 1843 unas notas con un método paso a paso para la máquina analítica de Charles Babbage, a menudo llamado el primer programa informático publicado?"
+   },
+   "o": {
+    "en": [
+     "Ada Lovelace",
+     "Joseph Marie Jacquard",
+     "Tommy Flowers",
+     "Kathleen McNulty"
+    ],
+    "fr": [
+     "Ada Lovelace",
+     "Joseph Marie Jacquard",
+     "Tommy Flowers",
+     "Kathleen McNulty"
+    ],
+    "ht": [
+     "Ada Lovelace",
+     "Joseph Marie Jacquard",
+     "Tommy Flowers",
+     "Kathleen McNulty"
+    ],
+    "es": [
+     "Ada Lovelace",
+     "Joseph Marie Jacquard",
+     "Tommy Flowers",
+     "Kathleen McNulty"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Ada Lovelace (1843). Jacquard built the punched-card loom (around 1804), Tommy Flowers built Colossus (1944) and Kathleen McNulty was one of ENIAC’s first programmers (1945–46).",
+    "fr": "Ada Lovelace (1843). Jacquard a construit le métier à cartes perforées (vers 1804), Tommy Flowers a construit Colossus (1944) et Kathleen McNulty fut l’une des premières programmeuses de l’ENIAC (1945–1946).",
+    "ht": "Ada Lovelace (1843). Jacquard te bati machin pou tise ak kat ki gen twou yo (anviwon 1804), Tommy Flowers te bati Colossus (1944) e Kathleen McNulty te youn nan premye pwogramè ENIAC yo (1945–1946).",
+    "es": "Ada Lovelace (1843). Jacquard construyó el telar de tarjetas perforadas (hacia 1804), Tommy Flowers construyó Colossus (1944) y Kathleen McNulty fue una de las primeras programadoras de ENIAC (1945–1946)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In what year was the ENIAC computer finished? Type the year.",
+    "fr": "En quelle année l’ordinateur ENIAC a-t-il été terminé ? Tape l’année.",
+    "ht": "Nan ki ane yo te fini òdinatè ENIAC la? Tape ane a.",
+    "es": "¿En qué año se terminó la computadora ENIAC? Escribe el año."
+   },
+   "a": "1945",
+   "calc": "1945",
+   "why": {
+    "en": "ENIAC was finished in 1945 at the University of Pennsylvania and shown to the public in February 1946.",
+    "fr": "L’ENIAC a été terminé en 1945 à l’université de Pennsylvanie et présenté au public en février 1946.",
+    "ht": "Yo te fini ENIAC an 1945 nan Inivèsite Pennsylvania e yo te montre l bay piblik la an fevriye 1946.",
+    "es": "ENIAC se terminó en 1945 en la Universidad de Pensilvania y se presentó al público en febrero de 1946."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 1-minute video takes about 100 MB. You have 4 GB free. How many whole minutes of video can you record? Type the number.",
+    "fr": "Une minute de vidéo prend environ 100 Mo. Tu as 4 Go libres. Combien de minutes entières de vidéo peux-tu filmer ? Tape le nombre.",
+    "ht": "Yon minit videyo pran anviwon 100 MB. Ou gen 4 GB lib. Konbyen minit videyo antye ou ka filme? Tape chif la.",
+    "es": "Un minuto de video ocupa unos 100 MB. Tienes 4 GB libres. ¿Cuántos minutos enteros de video puedes grabar? Escribe el número."
+   },
+   "a": "40",
+   "calc": "4*1000/100",
+   "why": {
+    "en": "4 GB = 4,000 MB; 4,000 ÷ 100 = 40 minutes. Video fills storage much faster than photos.",
+    "fr": "4 Go = 4 000 Mo ; 4 000 ÷ 100 = 40 minutes. La vidéo remplit le stockage bien plus vite que les photos.",
+    "ht": "4 GB = 4 000 MB; 4 000 ÷ 100 = 40 minit. Videyo ranpli estokaj pi vit anpil pase foto.",
+    "es": "4 GB = 4000 MB; 4000 ÷ 100 = 40 minutos. El video llena el almacenamiento mucho más rápido que las fotos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why can a phone with many apps open become slow, even when its storage is almost empty?",
+    "fr": "Pourquoi un téléphone avec beaucoup d’applications ouvertes peut-il devenir lent, même si son stockage est presque vide ?",
+    "ht": "Poukisa yon telefòn ki gen anpil aplikasyon louvri ka vin lan, menm lè estokaj li prèske vid?",
+    "es": "¿Por qué un teléfono con muchas aplicaciones abiertas puede volverse lento aunque su almacenamiento esté casi vacío?"
+   },
+   "o": {
+    "en": [
+     "Open apps fill the RAM, the fast working memory",
+     "The storage gets heavier",
+     "The screen gets tired",
+     "The apps are deleted one by one"
+    ],
+    "fr": [
+     "Les applications ouvertes remplissent la RAM, la mémoire de travail rapide",
+     "Le stockage devient plus lourd",
+     "L’écran se fatigue",
+     "Les applications sont supprimées une à une"
+    ],
+    "ht": [
+     "Aplikasyon ki louvri yo ranpli RAM nan, memwa travay rapid la",
+     "Estokaj la vin pi lou",
+     "Ekran an fatige",
+     "Yo efase aplikasyon yo youn apre lòt"
+    ],
+    "es": [
+     "Las aplicaciones abiertas llenan la RAM, la memoria de trabajo rápida",
+     "El almacenamiento se vuelve más pesado",
+     "La pantalla se cansa",
+     "Las aplicaciones se borran una por una"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Speed problems with many open apps come from RAM, not storage. Closing apps or restarting frees the RAM.",
+    "fr": "La lenteur avec beaucoup d’applications ouvertes vient de la RAM, pas du stockage. Fermer des applications ou redémarrer libère la RAM.",
+    "ht": "Lè telefòn nan lan ak anpil aplikasyon louvri, se RAM nan ki koz sa, pa estokaj la. Fèmen aplikasyon oswa redemare libere RAM nan.",
+    "es": "La lentitud con muchas aplicaciones abiertas viene de la RAM, no del almacenamiento. Cerrar aplicaciones o reiniciar libera la RAM."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "THE MEMORY HIERARCHY. A computer keeps data in several layers. Registers inside the CPU hold the few numbers it is working on this instant. Cache — a small, very fast memory on the processor chip — keeps copies of data used a moment ago, because programs tend to use the same data again soon. Then comes RAM, then storage. Going down the list, each layer is bigger and cheaper per gigabyte but slower: registers → cache → RAM → flash storage (→ a spinning hard disk, slower still). When the processor needs something, it looks in the fastest layer first.",
+    "THE STORED-PROGRAM IDEA. ENIAC was programmed by plugging cables. In 1945 a report by John von Neumann described a different design: keep the program in the same memory as the data, so that a new program is loaded like any data. Almost every computer since follows this stored-program idea — that is why installing an app is just copying data into storage. Speed comes from the clock rate (cycles per second), how much work each cycle does, and the number of cores; but four cores finish a job four times faster only when the job can be split into four equal parts that do not wait for each other.",
+    "TWO WAYS TO COUNT BYTES. Makers of phones and memory cards use the metric prefixes (1 GB = 1,000,000,000 bytes). Inside, computers work with powers of 2, so some systems count 1 kibibyte (KiB) = 2¹⁰ = 1,024 bytes, 1 mebibyte (MiB) = 1,024 KiB and 1 gibibyte (GiB) = 1,024 MiB = 1,073,741,824 bytes — and some even write “GB” when they mean GiB. That is one reason a “128 GB” phone shows only about 119 GB: 128,000,000,000 ÷ 1,073,741,824 ≈ 119.2. Network speed is measured in bits per second, not bytes: a file of 300 MB is 300 × 8 = 2,400 megabits, so at 20 megabits per second it needs about 2,400 ÷ 20 = 120 seconds."
+   ],
+   "fr": [
+    "LA HIÉRARCHIE DE LA MÉMOIRE. Un ordinateur garde les données en plusieurs couches. Les registres, dans le CPU, contiennent les quelques nombres sur lesquels il travaille à cet instant. Le cache — une petite mémoire très rapide sur la puce du processeur — garde des copies des données utilisées il y a un instant, parce que les programmes réutilisent souvent les mêmes données. Puis vient la RAM, puis le stockage. En descendant la liste, chaque couche est plus grande et moins chère par gigaoctet, mais plus lente : registres → cache → RAM → stockage flash (→ un disque dur qui tourne, encore plus lent). Quand le processeur a besoin de quelque chose, il regarde d’abord dans la couche la plus rapide.",
+    "L’IDÉE DU PROGRAMME ENREGISTRÉ. L’ENIAC se programmait en branchant des câbles. En 1945, un rapport de John von Neumann décrivit une autre conception : garder le programme dans la même mémoire que les données, pour qu’un nouveau programme se charge comme n’importe quelle donnée. Presque tous les ordinateurs depuis suivent cette idée du programme enregistré — c’est pourquoi installer une application, c’est simplement copier des données dans le stockage. La vitesse dépend de la fréquence d’horloge (cycles par seconde), du travail fait à chaque cycle et du nombre de cœurs ; mais quatre cœurs ne finissent un travail quatre fois plus vite que si ce travail peut être coupé en quatre parts égales qui ne s’attendent pas.",
+    "DEUX FAÇONS DE COMPTER LES OCTETS. Les fabricants de téléphones et de cartes mémoire utilisent les préfixes métriques (1 Go = 1 000 000 000 octets). À l’intérieur, les ordinateurs travaillent avec des puissances de 2 ; certains systèmes comptent donc 1 kibioctet (Kio) = 2¹⁰ = 1 024 octets, 1 mébioctet (Mio) = 1 024 Kio et 1 gibioctet (Gio) = 1 024 Mio = 1 073 741 824 octets — et certains écrivent même « Go » pour dire Gio. C’est une raison pour laquelle un téléphone « 128 Go » n’affiche qu’environ 119 Go : 128 000 000 000 ÷ 1 073 741 824 ≈ 119,2. La vitesse d’un réseau se mesure en bits par seconde, pas en octets : un fichier de 300 Mo fait 300 × 8 = 2 400 mégabits, donc à 20 mégabits par seconde il faut environ 2 400 ÷ 20 = 120 secondes."
+   ],
+   "ht": [
+    "ECHÈL MEMWA A. Yon òdinatè kenbe done nan plizyè kouch. Rejis yo, anndan CPU a, kenbe kèk nonb l ap travay sou yo nan moman an. Kach la — yon ti memwa trè rapid sou chip pwosesè a — kenbe kopi done li te itilize yon ti moman anvan, paske pwogram yo souvan itilize menm done yo ankò byen vit. Apre sa gen RAM nan, apre sa estokaj la. Plis ou desann lis la, chak kouch pi gwo e pi bon mache pou chak gigaokte, men li pi lan: rejis → kach → RAM → estokaj flash (→ yon disk di k ap vire, ki pi lan toujou). Lè pwosesè a bezwen yon bagay, li gade anvan nan kouch ki pi rapid la.",
+    "LIDE PWOGRAM KI ANREJISTRE A. Yo te konn pwograme ENIAC pandan yo t ap ploge kab. An 1945, yon rapò John von Neumann te dekri yon lòt plan: kenbe pwogram nan nan menm memwa ak done yo, konsa yon nouvo pwogram chaje tankou nenpòt done. Prèske tout òdinatè depi lè sa a swiv lide pwogram ki anrejistre a — se pou sa enstale yon aplikasyon se senpleman kopye done nan estokaj la. Vitès la depann de frekans revèy la (sik pa segonn), konbyen travay chak sik fè ak kantite kè yo; men kat kè fini yon travay kat fwa pi vit sèlman si travay la ka koupe an kat pati egal ki pa tann youn lòt.",
+    "DE FASON POU KONTE OKTE. Moun ki fè telefòn ak kat memwa sèvi ak prefiks metrik yo (1 GB = 1 000 000 000 okte). Anndan, òdinatè travay ak pisans 2, donk gen kèk sistèm ki konte 1 kibiokte (KiB) = 2¹⁰ = 1 024 okte, 1 mebiokte (MiB) = 1 024 KiB ak 1 gibiokte (GiB) = 1 024 MiB = 1 073 741 824 okte — e gen kèk ki menm ekri « GB » lè yo vle di GiB. Se youn nan rezon ki fè yon telefòn « 128 GB » montre sèlman anviwon 119 GB: 128 000 000 000 ÷ 1 073 741 824 ≈ 119,2. Vitès yon rezo mezire an bit pa segonn, pa an okte: yon fichye 300 MB se 300 × 8 = 2 400 megabit, donk a 20 megabit pa segonn li bezwen anviwon 2 400 ÷ 20 = 120 segonn."
+   ],
+   "es": [
+    "LA JERARQUÍA DE MEMORIA. Una computadora guarda los datos en varias capas. Los registros, dentro de la CPU, guardan los pocos números con los que trabaja en este instante. La caché —una memoria pequeña y muy rápida en el chip del procesador— guarda copias de los datos usados hace un momento, porque los programas suelen volver a usar los mismos datos pronto. Luego viene la RAM y luego el almacenamiento. Al bajar por la lista, cada capa es más grande y más barata por gigabyte, pero más lenta: registros → caché → RAM → almacenamiento flash (→ un disco duro que gira, aún más lento). Cuando el procesador necesita algo, busca primero en la capa más rápida.",
+    "LA IDEA DEL PROGRAMA ALMACENADO. ENIAC se programaba conectando cables. En 1945, un informe de John von Neumann describió otro diseño: guardar el programa en la misma memoria que los datos, para que un programa nuevo se cargue como cualquier dato. Casi todas las computadoras desde entonces siguen esta idea del programa almacenado; por eso instalar una aplicación es simplemente copiar datos en el almacenamiento. La velocidad depende de la frecuencia del reloj (ciclos por segundo), del trabajo que se hace en cada ciclo y del número de núcleos; pero cuatro núcleos terminan un trabajo cuatro veces más rápido solo si el trabajo se puede dividir en cuatro partes iguales que no se esperan entre sí.",
+    "DOS MANERAS DE CONTAR LOS BYTES. Los fabricantes de teléfonos y tarjetas de memoria usan los prefijos métricos (1 GB = 1 000 000 000 bytes). Por dentro, las computadoras trabajan con potencias de 2, así que algunos sistemas cuentan 1 kibibyte (KiB) = 2¹⁰ = 1024 bytes, 1 mebibyte (MiB) = 1024 KiB y 1 gibibyte (GiB) = 1024 MiB = 1 073 741 824 bytes, y algunos incluso escriben «GB» cuando quieren decir GiB. Es una de las razones por las que un teléfono de «128 GB» muestra solo unos 119 GB: 128 000 000 000 ÷ 1 073 741 824 ≈ 119,2. La velocidad de una red se mide en bits por segundo, no en bytes: un archivo de 300 MB son 300 × 8 = 2400 megabits, así que a 20 megabits por segundo necesita unos 2400 ÷ 20 = 120 segundos."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "How many bytes are in 1 KiB (kibibyte)? Type the number.",
+     "fr": "Combien d’octets y a-t-il dans 1 Kio (kibioctet) ? Tape le nombre.",
+     "ht": "Konbyen okte ki genyen nan 1 KiB (kibiokte)? Tape chif la.",
+     "es": "¿Cuántos bytes hay en 1 KiB (kibibyte)? Escribe el número."
+    },
+    "a": "1024",
+    "calc": "2^10",
+    "why": {
+     "en": "1 KiB = 2¹⁰ = 1,024 bytes — a power of 2, slightly more than the metric 1,000.",
+     "fr": "1 Kio = 2¹⁰ = 1 024 octets — une puissance de 2, un peu plus que les 1 000 du système métrique.",
+     "ht": "1 KiB = 2¹⁰ = 1 024 okte — yon pisans 2, yon ti kras plis pase 1 000 metrik la.",
+     "es": "1 KiB = 2¹⁰ = 1024 bytes: una potencia de 2, un poco más que los 1000 del sistema métrico."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A file is 3,221,225,472 bytes. How many GiB is it? (1 GiB = 1,073,741,824 bytes.) Type the number.",
+     "fr": "Un fichier fait 3 221 225 472 octets. Combien de Gio cela fait-il ? (1 Gio = 1 073 741 824 octets.) Tape le nombre.",
+     "ht": "Yon fichye fè 3 221 225 472 okte. Konbyen GiB sa fè? (1 GiB = 1 073 741 824 okte.) Tape chif la.",
+     "es": "Un archivo ocupa 3 221 225 472 bytes. ¿Cuántos GiB son? (1 GiB = 1 073 741 824 bytes.) Escribe el número."
+    },
+    "a": "3",
+    "calc": "3221225472/2^30",
+    "why": {
+     "en": "3,221,225,472 ÷ 1,073,741,824 = 3 GiB exactly (and about 3.2 GB in metric units).",
+     "fr": "3 221 225 472 ÷ 1 073 741 824 = 3 Gio exactement (et environ 3,2 Go en unités métriques).",
+     "ht": "3 221 225 472 ÷ 1 073 741 824 = 3 GiB egzakteman (e anviwon 3,2 GB an inite metrik).",
+     "es": "3 221 225 472 ÷ 1 073 741 824 = exactamente 3 GiB (y unos 3,2 GB en unidades métricas)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many MiB are in 1 GiB? Type the number.",
+     "fr": "Combien de Mio y a-t-il dans 1 Gio ? Tape le nombre.",
+     "ht": "Konbyen MiB ki genyen nan 1 GiB? Tape chif la.",
+     "es": "¿Cuántos MiB hay en 1 GiB? Escribe el número."
+    },
+    "a": "1024",
+    "calc": "2^30/2^20",
+    "why": {
+     "en": "1 GiB = 2³⁰ bytes and 1 MiB = 2²⁰ bytes, so 1 GiB = 2¹⁰ = 1,024 MiB.",
+     "fr": "1 Gio = 2³⁰ octets et 1 Mio = 2²⁰ octets, donc 1 Gio = 2¹⁰ = 1 024 Mio.",
+     "ht": "1 GiB = 2³⁰ okte e 1 MiB = 2²⁰ okte, donk 1 GiB = 2¹⁰ = 1 024 MiB.",
+     "es": "1 GiB = 2³⁰ bytes y 1 MiB = 2²⁰ bytes, así que 1 GiB = 2¹⁰ = 1024 MiB."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "You download a 300 MB file on a connection of 20 megabits per second. About how many seconds does it take? (1 byte = 8 bits.) Type the number.",
+     "fr": "Tu télécharges un fichier de 300 Mo avec une connexion de 20 mégabits par seconde. Combien de secondes cela prend-il environ ? (1 octet = 8 bits.) Tape le nombre.",
+     "ht": "Ou telechaje yon fichye 300 MB sou yon koneksyon 20 megabit pa segonn. Anviwon konbyen segonn sa pran? (1 okte = 8 bit.) Tape chif la.",
+     "es": "Descargas un archivo de 300 MB con una conexión de 20 megabits por segundo. ¿Unos cuántos segundos tarda? (1 byte = 8 bits.) Escribe el número."
+    },
+    "a": "120",
+    "calc": "300*8/20",
+    "why": {
+     "en": "Bytes to bits: 300 × 8 = 2,400 megabits. Then 2,400 ÷ 20 = 120 seconds, that is 2 minutes (real downloads are a little slower).",
+     "fr": "Octets en bits : 300 × 8 = 2 400 mégabits. Puis 2 400 ÷ 20 = 120 secondes, soit 2 minutes (les vrais téléchargements sont un peu plus lents).",
+     "ht": "Okte an bit: 300 × 8 = 2 400 megabit. Apre sa 2 400 ÷ 20 = 120 segonn, sa vle di 2 minit (vrè telechajman yo yon ti jan pi lan).",
+     "es": "De bytes a bits: 300 × 8 = 2400 megabits. Luego 2400 ÷ 20 = 120 segundos, es decir, 2 minutos (las descargas reales son algo más lentas)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A job takes 8 seconds on one core and can be split into 4 equal parts that do not wait for each other. In the best case, how many seconds does it take on 4 cores? Type the number.",
+     "fr": "Un travail prend 8 secondes sur un cœur et peut être coupé en 4 parts égales qui ne s’attendent pas. Dans le meilleur cas, combien de secondes prend-il sur 4 cœurs ? Tape le nombre.",
+     "ht": "Yon travay pran 8 segonn sou yon kè e li ka koupe an 4 pati egal ki pa tann youn lòt. Nan pi bon ka a, konbyen segonn li pran sou 4 kè? Tape chif la.",
+     "es": "Un trabajo tarda 8 segundos en un núcleo y se puede dividir en 4 partes iguales que no se esperan. En el mejor caso, ¿cuántos segundos tarda en 4 núcleos? Escribe el número."
+    },
+    "a": "2",
+    "calc": "8/4",
+    "why": {
+     "en": "Each core does one quarter: 8 ÷ 4 = 2 seconds. If the parts had to wait for each other, it would take longer.",
+     "fr": "Chaque cœur fait un quart : 8 ÷ 4 = 2 secondes. Si les parts devaient s’attendre, ce serait plus long.",
+     "ht": "Chak kè fè yon ka: 8 ÷ 4 = 2 segonn. Si pati yo te oblije tann youn lòt, sa t ap pran plis tan.",
+     "es": "Cada núcleo hace una cuarta parte: 8 ÷ 4 = 2 segundos. Si las partes tuvieran que esperarse, tardaría más."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Put these in order from FASTEST to SLOWEST: 1 = RAM, 2 = registers, 3 = flash storage, 4 = cache. Type the four digits in order (for example 1234).",
+     "fr": "Range-les de la plus RAPIDE à la plus LENTE : 1 = RAM, 2 = registres, 3 = stockage flash, 4 = cache. Tape les quatre chiffres dans l’ordre (par exemple 1234).",
+     "ht": "Mete yo an lòd soti nan pi RAPID rive nan pi LAN: 1 = RAM, 2 = rejis, 3 = estokaj flash, 4 = kach. Tape kat chif yo nan lòd la (pa egzanp 1234).",
+     "es": "Ordénalos de la más RÁPIDA a la más LENTA: 1 = RAM, 2 = registros, 3 = almacenamiento flash, 4 = caché. Escribe las cuatro cifras en orden (por ejemplo 1234)."
+    },
+    "a": "2413",
+    "calc": "2413",
+    "why": {
+     "en": "Registers (2) → cache (4) → RAM (1) → flash storage (3): each step down is bigger and cheaper but slower.",
+     "fr": "Registres (2) → cache (4) → RAM (1) → stockage flash (3) : à chaque marche, plus grand et moins cher, mais plus lent.",
+     "ht": "Rejis (2) → kach (4) → RAM (1) → estokaj flash (3): chak etap desann pi gwo e pi bon mache, men pi lan.",
+     "es": "Registros (2) → caché (4) → RAM (1) → almacenamiento flash (3): cada escalón es más grande y barato, pero más lento."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A model: a chip has 2,300 transistors and the number doubles exactly every 2 years. How many transistors after 20 years? Type the number.",
+     "fr": "Un modèle : une puce a 2 300 transistors et ce nombre double exactement tous les 2 ans. Combien de transistors après 20 ans ? Tape le nombre.",
+     "ht": "Yon modèl: yon chip gen 2 300 tranzistò e kantite a double egzakteman chak 2 an. Konbyen tranzistò apre 20 an? Tape chif la.",
+     "es": "Un modelo: un chip tiene 2300 transistores y el número se duplica exactamente cada 2 años. ¿Cuántos transistores hay después de 20 años? Escribe el número."
+    },
+    "a": "2355200",
+    "calc": "2300*2^10",
+    "why": {
+     "en": "20 years ÷ 2 = 10 doublings, and 2¹⁰ = 1,024, so 2,300 × 1,024 = 2,355,200. This doubling pattern is called Moore’s law (Gordon Moore, 1965 and 1975); it is a trend, not a law of nature, and it has slowed.",
+     "fr": "20 ans ÷ 2 = 10 doublements, et 2¹⁰ = 1 024, donc 2 300 × 1 024 = 2 355 200. Ce doublement s’appelle la loi de Moore (Gordon Moore, 1965 et 1975) ; c’est une tendance, pas une loi de la nature, et elle a ralenti.",
+     "ht": "20 an ÷ 2 = 10 fwa li double, e 2¹⁰ = 1 024, donk 2 300 × 1 024 = 2 355 200. Yo rele modèl double sa a lwa Moore (Gordon Moore, 1965 ak 1975); se yon tandans, se pa yon lwa lanati, e li ralanti.",
+     "es": "20 años ÷ 2 = 10 duplicaciones, y 2¹⁰ = 1024, así que 2300 × 1024 = 2 355 200. Esta duplicación se llama ley de Moore (Gordon Moore, 1965 y 1975); es una tendencia, no una ley de la naturaleza, y se ha frenado."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A processor runs at 2.5 GHz and finishes one simple instruction per cycle. How many MILLION instructions does it finish in 0.002 seconds? Type the number.",
+     "fr": "Un processeur tourne à 2,5 GHz et termine une instruction simple par cycle. Combien de MILLIONS d’instructions termine-t-il en 0,002 seconde ? Tape le nombre.",
+     "ht": "Yon pwosesè mache a 2,5 GHz e li fini yon enstriksyon senp pou chak sik. Konbyen MILYON enstriksyon li fini nan 0,002 segonn? Tape chif la.",
+     "es": "Un procesador funciona a 2,5 GHz y termina una instrucción sencilla por ciclo. ¿Cuántos MILLONES de instrucciones termina en 0,002 segundos? Escribe el número."
+    },
+    "a": "5",
+    "calc": "2.5*10^9*0.002/10^6",
+    "why": {
+     "en": "2.5 GHz = 2,500,000,000 cycles per second; × 0.002 s = 5,000,000 instructions = 5 million.",
+     "fr": "2,5 GHz = 2 500 000 000 cycles par seconde ; × 0,002 s = 5 000 000 d’instructions = 5 millions.",
+     "ht": "2,5 GHz = 2 500 000 000 sik pa segonn; × 0,002 s = 5 000 000 enstriksyon = 5 milyon.",
+     "es": "2,5 GHz = 2 500 000 000 ciclos por segundo; × 0,002 s = 5 000 000 de instrucciones = 5 millones."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Why does a processor have a cache?",
+     "fr": "Pourquoi un processeur a-t-il un cache ?",
+     "ht": "Poukisa yon pwosesè gen yon kach?",
+     "es": "¿Por qué un procesador tiene una caché?"
+    },
+    "o": {
+     "en": [
+      "To keep copies of recently used data very close, because RAM is much slower than the processor",
+      "To keep photos when the phone is off",
+      "To cool the processor",
+      "To replace the operating system"
+     ],
+     "fr": [
+      "Pour garder tout près des copies des données récemment utilisées, car la RAM est bien plus lente que le processeur",
+      "Pour garder les photos quand le téléphone est éteint",
+      "Pour refroidir le processeur",
+      "Pour remplacer le système d’exploitation"
+     ],
+     "ht": [
+      "Pou kenbe tou pre kopi done li fèk itilize, paske RAM nan pi lan anpil pase pwosesè a",
+      "Pou kenbe foto lè telefòn nan etenn",
+      "Pou refwadi pwosesè a",
+      "Pou ranplase sistèm eksplwatasyon an"
+     ],
+     "es": [
+      "Para tener muy cerca copias de los datos usados hace poco, porque la RAM es mucho más lenta que el procesador",
+      "Para guardar las fotos cuando el teléfono está apagado",
+      "Para enfriar el procesador",
+      "Para reemplazar el sistema operativo"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Programs reuse the same data again and again; a small fast cache saves the processor from waiting for RAM each time. The cache is volatile, so it does not keep photos.",
+     "fr": "Les programmes réutilisent souvent les mêmes données ; un petit cache rapide évite au processeur d’attendre la RAM à chaque fois. Le cache est volatile : il ne garde pas les photos.",
+     "ht": "Pwogram yo itilize menm done yo plizyè fwa; yon ti kach rapid anpeche pwosesè a tann RAM nan chak fwa. Kach la volatil, donk li pa kenbe foto.",
+     "es": "Los programas reutilizan los mismos datos una y otra vez; una caché pequeña y rápida evita que el procesador espere a la RAM cada vez. La caché es volátil: no guarda fotos."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "What is the “stored-program” idea described by John von Neumann in 1945?",
+     "fr": "Qu’est-ce que l’idée du « programme enregistré » décrite par John von Neumann en 1945 ?",
+     "ht": "Kisa lide « pwogram ki anrejistre » John von Neumann te dekri an 1945 la ye?",
+     "es": "¿Qué es la idea del «programa almacenado» que describió John von Neumann en 1945?"
+    },
+    "o": {
+     "en": [
+      "The program is kept in memory like data, so a new program can be loaded without rewiring the machine",
+      "Programs are written on paper and kept in a library",
+      "Every program needs its own computer",
+      "Programs are stored only in the cache"
+     ],
+     "fr": [
+      "Le programme est gardé en mémoire comme les données, donc on peut charger un nouveau programme sans recâbler la machine",
+      "Les programmes sont écrits sur papier et rangés dans une bibliothèque",
+      "Chaque programme a besoin de son propre ordinateur",
+      "Les programmes sont enregistrés seulement dans le cache"
+     ],
+     "ht": [
+      "Yo kenbe pwogram nan nan memwa tankou done, konsa yo ka chaje yon nouvo pwogram san yo pa rekable machin nan",
+      "Yo ekri pwogram yo sou papye epi yo mete yo nan yon bibliyotèk",
+      "Chak pwogram bezwen pwòp òdinatè pa l",
+      "Yo anrejistre pwogram yo sèlman nan kach la"
+     ],
+     "es": [
+      "El programa se guarda en la memoria como los datos, así que se puede cargar un programa nuevo sin volver a cablear la máquina",
+      "Los programas se escriben en papel y se guardan en una biblioteca",
+      "Cada programa necesita su propia computadora",
+      "Los programas se guardan solo en la caché"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "ENIAC was set up by plugging cables; with a stored program, changing the job means loading different data — which is why installing an app is just copying it into storage.",
+     "fr": "L’ENIAC se réglait en branchant des câbles ; avec un programme enregistré, changer de travail veut dire charger d’autres données — c’est pourquoi installer une application, c’est juste la copier dans le stockage.",
+     "ht": "Yo te regle ENIAC pandan yo t ap ploge kab; ak yon pwogram ki anrejistre, chanje travay vle di chaje lòt done — se pou sa enstale yon aplikasyon se jis kopye l nan estokaj la.",
+     "es": "ENIAC se preparaba conectando cables; con un programa almacenado, cambiar de trabajo es cargar otros datos; por eso instalar una aplicación es solo copiarla en el almacenamiento."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A phone sold as “128 GB” shows about 119 GB in a menu that counts in powers of 2. Why?",
+     "fr": "Un téléphone vendu « 128 Go » affiche environ 119 Go dans un menu qui compte en puissances de 2. Pourquoi ?",
+     "ht": "Yon telefòn yo vann « 128 GB » montre anviwon 119 GB nan yon meni ki konte an pisans 2. Poukisa?",
+     "es": "Un teléfono vendido como «128 GB» muestra unos 119 GB en un menú que cuenta en potencias de 2. ¿Por qué?"
+    },
+    "o": {
+     "en": [
+      "128,000,000,000 bytes ÷ 1,073,741,824 bytes per GiB ≈ 119.2",
+      "The shop stole 9 GB",
+      "Photos shrink the storage",
+      "The battery uses 9 GB"
+     ],
+     "fr": [
+      "128 000 000 000 octets ÷ 1 073 741 824 octets par Gio ≈ 119,2",
+      "Le magasin a volé 9 Go",
+      "Les photos rétrécissent le stockage",
+      "La batterie utilise 9 Go"
+     ],
+     "ht": [
+      "128 000 000 000 okte ÷ 1 073 741 824 okte pou chak GiB ≈ 119,2",
+      "Magazen an vòlè 9 GB",
+      "Foto yo fè estokaj la vin pi piti",
+      "Batri a itilize 9 GB"
+     ],
+     "es": [
+      "128 000 000 000 bytes ÷ 1 073 741 824 bytes por GiB ≈ 119,2",
+      "La tienda robó 9 GB",
+      "Las fotos encogen el almacenamiento",
+      "La batería usa 9 GB"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Same number of bytes, two ways of counting: metric GB (10⁹ bytes) on the box, binary GiB (2³⁰ bytes) in the menu. The operating system also takes some of the space.",
+     "fr": "Même nombre d’octets, deux façons de compter : Go métriques (10⁹ octets) sur la boîte, Gio binaires (2³⁰ octets) dans le menu. Le système prend aussi une partie de la place.",
+     "ht": "Menm kantite okte, de fason pou konte: GB metrik (10⁹ okte) sou bwat la, GiB binè (2³⁰ okte) nan meni an. Sistèm nan pran yon pati nan plas la tou.",
+     "es": "El mismo número de bytes, dos maneras de contar: GB métricos (10⁹ bytes) en la caja, GiB binarios (2³⁰ bytes) en el menú. El sistema también ocupa parte del espacio."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal; no outside websites, nothing to install). (1) Phone detective, with a parent: in Settings, read your phone’s total storage and used storage, and the RAM if it is shown. In the built-in sheet, cells A1–C10, type the labels in column A, the numbers in column B (B1 = total GB, B2 = used GB), and in B3 type =B1-B2 for the free space, in B4 =B2/B1*100 for the percent used and in B5 =B3*1000/4 for the number of 4 MB photos that fit. (2) Type a paragraph of about 150 words that follows one voice message through the memory hierarchy: where the recording is first held, what the processor does with it, where it is saved, and what happens to each layer when the phone is switched off. (3) Explain in 4–5 sentences why a phone with four cores is not always four times faster than one with a single core.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal ; pas de sites extérieurs, rien à installer). (1) Détective du téléphone, avec un parent : dans les Réglages, lis le stockage total et le stockage utilisé de ton téléphone, et la RAM si elle est indiquée. Dans le tableur intégré, cellules A1–C10, tape les étiquettes en colonne A, les nombres en colonne B (B1 = Go au total, B2 = Go utilisés), et en B3 tape =B1-B2 pour la place libre, en B4 =B2/B1*100 pour le pourcentage utilisé et en B5 =B3*1000/4 pour le nombre de photos de 4 Mo qui tiennent. (2) Tape un paragraphe d’environ 150 mots qui suit un message vocal à travers la hiérarchie de la mémoire : où l’enregistrement est d’abord gardé, ce que le processeur en fait, où il est enregistré, et ce qui arrive à chaque couche quand on éteint le téléphone. (3) Explique en 4–5 phrases pourquoi un téléphone à quatre cœurs n’est pas toujours quatre fois plus rapide qu’un téléphone à un seul cœur.",
+   "ht": "Pwojè pou ale pi lwen (20–30 minit, tape nan jounal ou; pa gen sit deyò, pa gen anyen pou enstale). (1) Detektif telefòn, ak yon paran: nan Paramèt yo, li estokaj total ak estokaj ki itilize sou telefòn ou, ak RAM nan si li parèt. Nan fèy kalkil ki entegre a, selil A1–C10, tape etikèt yo nan kolòn A, chif yo nan kolòn B (B1 = GB total, B2 = GB ki itilize), epi nan B3 tape =B1-B2 pou plas ki lib la, nan B4 =B2/B1*100 pou pousantaj ki itilize a ak nan B5 =B3*1000/4 pou kantite foto 4 MB ki ka antre. (2) Tape yon paragraf anviwon 150 mo ki swiv yon mesaj vokal nan echèl memwa a: ki kote anrejistreman an kenbe an premye, kisa pwosesè a fè avè l, ki kote li anrejistre, ak sa k rive chak kouch lè ou etenn telefòn nan. (3) Eksplike nan 4–5 fraz poukisa yon telefòn ki gen kat kè pa toujou kat fwa pi rapid pase yon telefòn ki gen yon sèl kè.",
+   "es": "Proyecto para ir más lejos (20–30 minutos, escrito en tu diario; sin sitios externos ni nada que instalar). (1) Detective del teléfono, con tu padre o tu madre: en Ajustes, lee el almacenamiento total y el usado de tu teléfono, y la RAM si aparece. En la hoja de cálculo integrada, celdas A1–C10, escribe las etiquetas en la columna A, los números en la columna B (B1 = GB en total, B2 = GB usados), y en B3 escribe =B1-B2 para el espacio libre, en B4 =B2/B1*100 para el porcentaje usado y en B5 =B3*1000/4 para el número de fotos de 4 MB que caben. (2) Escribe un párrafo de unas 150 palabras que siga un mensaje de voz por la jerarquía de memoria: dónde se guarda primero la grabación, qué hace con ella el procesador, dónde se guarda y qué le pasa a cada capa cuando apagas el teléfono. (3) Explica en 4 o 5 oraciones por qué un teléfono de cuatro núcleos no siempre es cuatro veces más rápido que uno de un solo núcleo."
+  }
+ }
+}
