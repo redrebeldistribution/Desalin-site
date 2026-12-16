@@ -1,0 +1,1253 @@
+{
+ "skill": "CS8.3",
+ "subject": "computers",
+ "v": 1,
+ "title": {
+  "en": "Files, folders, apps and the cloud: organising and backing up your work",
+  "fr": "Fichiers, dossiers, applications et nuage : organiser et sauvegarder son travail",
+  "ht": "Fichye, dosye, aplikasyon ak nwaj la (cloud): òganize travay ou e fè kopi sekou",
+  "es": "Archivos, carpetas, aplicaciones y la nube: organizar tu trabajo y hacer copias de seguridad"
+ },
+ "goals": {
+  "en": [
+   "Explain what a file is, read a file name and its extension (.jpg, .mp3, .mp4, .pdf, .docx, .txt) and say which kind of app opens it",
+   "Organise work in folders, read a path such as Documents/School/Science/report.docx, and name files so they sort well (dates written year-month-day)",
+   "Explain what “the cloud” is — files kept on servers in data centres and synced over the internet — with its advantages and its risks, and why sync is not the same as a backup",
+   "Plan backups with the 3-2-1 rule and calculate free space, how many files fit and how long an upload takes (megabytes × 8 = megabits)"
+  ],
+  "fr": [
+   "Expliquer ce qu’est un fichier, lire un nom de fichier et son extension (.jpg, .mp3, .mp4, .pdf, .docx, .txt) et dire quel genre d’application l’ouvre",
+   "Ranger son travail dans des dossiers, lire un chemin comme Documents/École/Sciences/rapport.docx, et nommer les fichiers pour qu’ils se trient bien (dates écrites année-mois-jour)",
+   "Expliquer ce qu’est « le nuage » (le cloud) — des fichiers gardés sur des serveurs dans des centres de données et synchronisés par internet — avec ses avantages et ses risques, et pourquoi synchroniser n’est pas sauvegarder",
+   "Planifier des sauvegardes avec la règle 3-2-1 et calculer l’espace libre, le nombre de fichiers qui tiennent et la durée d’un envoi (mégaoctets × 8 = mégabits)"
+  ],
+  "ht": [
+   "Eksplike kisa yon fichye ye, li non yon fichye ak ekstansyon li (.jpg, .mp3, .mp4, .pdf, .docx, .txt) epi di ki kalite aplikasyon ki louvri l",
+   "Ranje travay nan dosye, li yon chemen tankou Documents/Lekòl/Syans/rapò.docx, epi bay fichye non ki klase byen (dat ekri ane-mwa-jou)",
+   "Eksplike kisa « nwaj la » (cloud) ye — fichye ki rete sou sèvè nan sant done e ki senkronize pa entènèt — ak avantaj li ak risk li, epi poukisa senkronize pa menm bagay ak fè kopi sekou",
+   "Planifye kopi sekou ak règ 3-2-1 la epi kalkile espas ki lib, konbyen fichye ki ka antre ak konbyen tan yon voye (upload) pran (megaokte × 8 = megabit)"
+  ],
+  "es": [
+   "Explicar qué es un archivo, leer el nombre de un archivo y su extensión (.jpg, .mp3, .mp4, .pdf, .docx, .txt) y decir qué tipo de aplicación lo abre",
+   "Organizar el trabajo en carpetas, leer una ruta como Documentos/Escuela/Ciencias/informe.docx y nombrar los archivos para que se ordenen bien (fechas escritas año-mes-día)",
+   "Explicar qué es «la nube»: archivos guardados en servidores de centros de datos y sincronizados por internet, con sus ventajas y sus riesgos, y por qué sincronizar no es lo mismo que hacer una copia de seguridad",
+   "Planificar copias de seguridad con la regla 3-2-1 y calcular el espacio libre, cuántos archivos caben y cuánto tarda una subida (megabytes × 8 = megabits)"
+  ]
+ },
+ "explain": {
+  "en": [
+   "WHAT A FILE IS. A file is a named package of data kept in storage (CS8.1): a photo, a song, a homework document, a voice message. Every file has a name, a size in bytes and the date it was last changed. Most file names end with a dot and an extension that tells the phone what kind of data is inside and which app should open it: trip.jpg or trip.png (pictures), song.mp3 or song.m4a (sound), clip.mp4 (video), essay.docx (a word-processing document), budget.xlsx (a spreadsheet), notes.txt (plain text) and form.pdf (a fixed page that looks the same on every device). Renaming photo.jpg to photo.mp3 does not turn a picture into a song: the bits inside stay exactly the same (CS8.2), and the music app simply cannot read them.",
+   "APPS AND FILES. An app is a program — software (CS8.1). A file is data that an app makes or opens. One app opens many files, and one file can often be opened by several apps: a .pdf opens in a reader, a browser or a notes app. Phones often hide files inside apps: your photos seem to live “in the gallery” and your chats “in the messaging app”, but underneath they are still files in folders of the phone’s storage, and a Files (or My Files) app can show many of them. Removing (uninstalling) an app usually deletes the data that only that app kept, so before you remove an app, check what is inside it.",
+   "FOLDERS AND PATHS. A folder (also called a directory) holds files and other folders, so storage forms a tree: a top folder, folders inside it, folders inside those. A path is the route to a file, with the folders separated by slashes: Documents/School/Science/2027-02-01_lab_report.docx means the file 2027-02-01_lab_report.docx in the folder Science, inside School, inside Documents. Good organisation means one clear place for each kind of work, folders by subject or project, and not too many levels — three or four are usually enough. A folder called “New folder (3)” or a file called “IMG_4821” tells you nothing; “2027-02-01_science_lab_plants” tells you the date, the subject and the content.",
+   "NAMES THAT SORT. A simple sort compares names character by character, from left to right, so “notes_10” comes before “notes_2” (after “notes_”, the character 1 comes before 2). Some apps sort numbers more cleverly, but not all — leading zeros (01, 02 … 10) work everywhere. Write dates year-month-day, 2027-02-01: this is the international standard ISO 8601, and names that start with it sort in time order. Avoid characters some systems refuse, such as / \\ : * ? \" < > |, and use - or _ instead of spaces. Keep versions clear — essay_v1, essay_v2 — never “final_final_REAL”.",
+   "THE CLOUD. “The cloud” means storage and programs on other computers — servers in large buildings called data centres — that you reach over the internet. When a phone syncs, it keeps the same files on the phone and on the server: change one, and the other is updated. Advantages: your files survive if the phone is lost or broken, you can open them on another device, and sharing is easy. Limits: you need an internet connection (and mobile data costs money), the free space is limited, and a company holds your files — so protect the account with a strong password and two-step sign-in (CS8.6) and share with care. Uploading is often much slower than downloading. Speeds are given in megabits per second (Mbps) and file sizes in megabytes (MB): 1 byte = 8 bits, so multiply megabytes by 8 before you divide by the speed.",
+   "BACKUPS: THE 3-2-1 RULE. A backup is an extra copy kept somewhere else, so that one accident cannot destroy everything: phones break, get lost or stolen, and files are deleted by mistake. Sync alone is not a backup — if you delete a photo on the phone, the deletion is copied to the cloud too. The 3-2-1 rule, made popular by the photographer Peter Krogh: keep 3 copies of important files, on 2 different kinds of storage, with 1 copy in another place (for example: the phone, a family computer or memory card, and a copy in the cloud). A backup only counts if it is recent and you know how to get the files back. Deleted files often go first to a bin or a “Recently deleted” folder for a limited time (often about 30 days). On a family phone, always ask a parent before you delete, move, back up or share anything."
+  ],
+  "fr": [
+   "CE QU’EST UN FICHIER. Un fichier est un paquet de données qui porte un nom et qui est gardé dans le stockage (CS8.1) : une photo, une chanson, un devoir, un message vocal. Chaque fichier a un nom, une taille en octets et la date de sa dernière modification. La plupart des noms de fichiers finissent par un point et une extension qui dit au téléphone quel genre de données il contient et quelle application doit l’ouvrir : sortie.jpg ou sortie.png (images), chanson.mp3 ou chanson.m4a (son), clip.mp4 (vidéo), essai.docx (document de traitement de texte), budget.xlsx (tableur), notes.txt (texte simple) et formulaire.pdf (une page fixe qui a le même aspect sur tous les appareils). Renommer photo.jpg en photo.mp3 ne change pas une image en chanson : les bits à l’intérieur restent exactement les mêmes (CS8.2), et l’application de musique ne sait tout simplement pas les lire.",
+   "APPLICATIONS ET FICHIERS. Une application est un programme — un logiciel (CS8.1). Un fichier, ce sont des données qu’une application crée ou ouvre. Une application ouvre beaucoup de fichiers, et un fichier peut souvent être ouvert par plusieurs applications : un .pdf s’ouvre dans un lecteur, un navigateur ou une application de notes. Les téléphones cachent souvent les fichiers dans les applications : tes photos semblent vivre « dans la galerie » et tes discussions « dans la messagerie », mais en dessous ce sont toujours des fichiers dans des dossiers du stockage, et une application Fichiers (ou Mes fichiers) peut en montrer beaucoup. Supprimer (désinstaller) une application efface en général les données que seule cette application gardait : avant de supprimer une application, vérifie ce qu’elle contient.",
+   "DOSSIERS ET CHEMINS. Un dossier (aussi appelé répertoire) contient des fichiers et d’autres dossiers ; le stockage forme donc un arbre : un dossier principal, des dossiers dedans, des dossiers dans ceux-ci. Un chemin est la route jusqu’à un fichier, avec les dossiers séparés par des barres obliques : Documents/École/Sciences/2027-02-01_rapport_labo.docx désigne le fichier 2027-02-01_rapport_labo.docx dans le dossier Sciences, dans École, dans Documents. Bien ranger, c’est avoir une place claire pour chaque genre de travail, des dossiers par matière ou par projet, et pas trop de niveaux — trois ou quatre suffisent en général. Un dossier « Nouveau dossier (3) » ou un fichier « IMG_4821 » ne dit rien ; « 2027-02-01_sciences_labo_plantes » dit la date, la matière et le contenu.",
+   "DES NOMS QUI SE TRIENT. Un tri simple compare les noms caractère par caractère, de gauche à droite : « notes_10 » vient donc avant « notes_2 » (après « notes_ », le caractère 1 vient avant 2). Certaines applications trient les nombres plus intelligemment, mais pas toutes — les zéros devant (01, 02 … 10) marchent partout. Écris les dates année-mois-jour, 2027-02-01 : c’est la norme internationale ISO 8601, et les noms qui commencent ainsi se trient dans l’ordre du temps. Évite les caractères que certains systèmes refusent, comme / \\ : * ? \" < > |, et mets - ou _ à la place des espaces. Garde des versions claires — essai_v1, essai_v2 — jamais « final_final_VRAI ».",
+   "LE NUAGE. « Le nuage » (le cloud) désigne du stockage et des programmes sur d’autres ordinateurs — des serveurs dans de grands bâtiments appelés centres de données — que l’on atteint par internet. Quand un téléphone se synchronise, il garde les mêmes fichiers sur le téléphone et sur le serveur : si tu changes l’un, l’autre est mis à jour. Avantages : tes fichiers survivent si le téléphone est perdu ou cassé, tu peux les ouvrir sur un autre appareil, et le partage est facile. Limites : il faut une connexion internet (et les données mobiles coûtent de l’argent), l’espace gratuit est limité, et une entreprise garde tes fichiers — protège donc le compte avec un mot de passe solide et la connexion en deux étapes (CS8.6) et partage avec prudence. Envoyer (téléverser) est souvent bien plus lent que télécharger. Les vitesses se donnent en mégabits par seconde (Mbit/s) et les tailles en mégaoctets (Mo) : 1 octet = 8 bits, donc multiplie les mégaoctets par 8 avant de diviser par la vitesse.",
+   "SAUVEGARDES : LA RÈGLE 3-2-1. Une sauvegarde est une copie en plus, gardée ailleurs, pour qu’un seul accident ne puisse pas tout détruire : les téléphones se cassent, se perdent ou se font voler, et on efface des fichiers par erreur. La synchronisation seule n’est pas une sauvegarde — si tu effaces une photo sur le téléphone, l’effacement est copié dans le nuage aussi. La règle 3-2-1, rendue célèbre par le photographe Peter Krogh : garde 3 copies des fichiers importants, sur 2 sortes de stockage différentes, dont 1 copie dans un autre lieu (par exemple : le téléphone, un ordinateur de la famille ou une carte mémoire, et une copie dans le nuage). Une sauvegarde ne compte que si elle est récente et que tu sais récupérer les fichiers. Les fichiers effacés vont souvent d’abord dans une corbeille ou un dossier « Supprimés récemment » pendant un temps limité (souvent environ 30 jours). Sur un téléphone de la famille, demande toujours à un parent avant d’effacer, de déplacer, de sauvegarder ou de partager quoi que ce soit."
+  ],
+  "ht": [
+   "KISA YON FICHYE YE. Yon fichye se yon pake done ki gen yon non e ki rete nan estokaj la (CS8.1): yon foto, yon chante, yon devwa, yon mesaj vokal. Chak fichye gen yon non, yon gwosè an okte ak dat dènye fwa yo te chanje l. Pifò non fichye fini ak yon pwen ak yon ekstansyon ki di telefòn nan ki kalite done ki anndan l ak ki aplikasyon ki dwe louvri l: vwayaj.jpg oswa vwayaj.png (imaj), chante.mp3 oswa chante.m4a (son), klip.mp4 (videyo), redaksyon.docx (dokiman pou ekri tèks), bidjè.xlsx (fèy kalkil), not.txt (tèks senp) ak fòmilè.pdf (yon paj fiks ki parèt menm jan sou tout aparèy). Si ou chanje non foto.jpg pou foto.mp3, sa pa fè yon imaj tounen yon chante: bit ki anndan yo rete egzakteman menm jan (CS8.2), e aplikasyon mizik la tou senpleman pa ka li yo.",
+   "APLIKASYON AK FICHYE. Yon aplikasyon se yon pwogram — yon lojisyèl (CS8.1). Yon fichye se done yon aplikasyon fè oswa louvri. Yon aplikasyon louvri anpil fichye, e souvan plizyè aplikasyon ka louvri menm fichye a: yon .pdf louvri nan yon lektè, yon navigatè oswa yon aplikasyon nòt. Telefòn yo souvan kache fichye anndan aplikasyon yo: foto ou yo sanble rete « nan galri a » e konvèsasyon ou yo « nan aplikasyon mesaj la », men anba a se toujou fichye nan dosye nan estokaj telefòn nan, e yon aplikasyon Fichye (oswa My Files) ka montre anpil ladan yo. Lè ou retire (dezenstale) yon aplikasyon, anjeneral sa efase done sèl aplikasyon sa a te kenbe; kidonk anvan ou retire yon aplikasyon, gade sa ki anndan l.",
+   "DOSYE AK CHEMEN. Yon dosye (yo rele l repètwa tou) kenbe fichye ak lòt dosye, kidonk estokaj la fòme yon pyebwa: yon dosye anlè, dosye anndan l, dosye anndan sa yo. Yon chemen se wout pou rive nan yon fichye, ak dosye yo separe pa ba (/): Documents/Lekòl/Syans/2027-02-01_rapo_labo.docx vle di fichye 2027-02-01_rapo_labo.docx nan dosye Syans, anndan Lekòl, anndan Documents. Yon bon òganizasyon se yon plas klè pou chak kalite travay, dosye pa matyè oswa pa pwojè, e pa twòp nivo — twa oswa kat ase anjeneral. Yon dosye ki rele « Nouvo dosye (3) » oswa yon fichye ki rele « IMG_4821 » pa di w anyen; « 2027-02-01_syans_labo_plant » di w dat la, matyè a ak sa ki ladan l.",
+   "NON KI KLASE BYEN. Yon klasman senp konpare non yo karaktè pa karaktè, soti agoch ale adwat, kidonk « not_10 » vin anvan « not_2 » (apre « not_ », karaktè 1 an vin anvan 2). Gen aplikasyon ki klase nonb pi entèlijan, men se pa tout — zewo devan (01, 02 … 10) mache toupatou. Ekri dat yo ane-mwa-jou, 2027-02-01: se nòm entènasyonal ISO 8601, e non ki kòmanse konsa klase nan lòd tan an. Evite karaktè kèk sistèm refize, tankou / \\ : * ? \" < > |, e sèvi ak - oswa _ olye espas. Kenbe vèsyon yo klè — redaksyon_v1, redaksyon_v2 — pa janm « final_final_VRE ».",
+   "NWAJ LA. « Nwaj la » (cloud) vle di estokaj ak pwogram sou lòt òdinatè — sèvè nan gwo bilding yo rele sant done — ou rive jwenn pa entènèt. Lè yon telefòn senkronize, li kenbe menm fichye yo sou telefòn nan ak sou sèvè a: si ou chanje youn, lòt la mete ajou. Avantaj: fichye ou yo pa pèdi si telefòn nan pèdi oswa kase, ou ka louvri yo sou yon lòt aparèy, e li fasil pou pataje. Limit: ou bezwen koneksyon entènèt (e done mobil koute lajan), espas gratis la limite, e se yon konpayi ki kenbe fichye ou yo — kidonk pwoteje kont lan ak yon modpas solid ak koneksyon an de etap (CS8.6) e pataje ak prekosyon. Voye (upload) souvan pi dousman anpil pase telechaje. Yo bay vitès an megabit pa segonn (Mbps) e gwosè fichye an megaokte (MB): 1 okte = 8 bit, kidonk miltipliye megaokte yo pa 8 anvan ou divize pa vitès la.",
+   "KOPI SEKOU: RÈG 3-2-1 LA. Yon kopi sekou (backup) se yon kopi anplis ou kenbe yon lòt kote, pou yon sèl aksidan pa ka detwi tout bagay: telefòn kase, pèdi oswa yo vòlò l, e moun efase fichye pa erè. Senkronizasyon pou kont li pa yon kopi sekou — si ou efase yon foto sou telefòn nan, efasman an kopye nan nwaj la tou. Règ 3-2-1 la, fotograf Peter Krogh te fè l popilè: kenbe 3 kopi fichye enpòtan yo, sou 2 kalite estokaj diferan, ak 1 kopi nan yon lòt kote (pa egzanp: telefòn nan, yon òdinatè fanmi an oswa yon kat memwa, ak yon kopi nan nwaj la). Yon kopi sekou konte sèlman si li resan e si ou konnen kijan pou rekipere fichye yo. Fichye ou efase souvan ale anvan nan yon kòbèy oswa yon dosye « Recently deleted » pou yon tan limite (souvan anviwon 30 jou). Sou yon telefòn fanmi an, toujou mande yon paran anvan ou efase, deplase, fè kopi oswa pataje anyen."
+  ],
+  "es": [
+   "QUÉ ES UN ARCHIVO. Un archivo es un paquete de datos con nombre que se guarda en el almacenamiento (CS8.1): una foto, una canción, una tarea, un mensaje de voz. Cada archivo tiene un nombre, un tamaño en bytes y la fecha de su último cambio. La mayoría de los nombres de archivo terminan en un punto y una extensión que le dice al teléfono qué tipo de datos contiene y qué aplicación debe abrirlo: viaje.jpg o viaje.png (imágenes), cancion.mp3 o cancion.m4a (sonido), clip.mp4 (video), ensayo.docx (documento de texto), presupuesto.xlsx (hoja de cálculo), notas.txt (texto simple) y formulario.pdf (una página fija que se ve igual en todos los dispositivos). Cambiar el nombre de foto.jpg a foto.mp3 no convierte una imagen en una canción: los bits de dentro siguen exactamente iguales (CS8.2) y la aplicación de música sencillamente no puede leerlos.",
+   "APLICACIONES Y ARCHIVOS. Una aplicación es un programa, es decir, software (CS8.1). Un archivo son datos que una aplicación crea o abre. Una aplicación abre muchos archivos, y a menudo varias aplicaciones pueden abrir el mismo archivo: un .pdf se abre en un lector, un navegador o una aplicación de notas. Los teléfonos suelen esconder los archivos dentro de las aplicaciones: tus fotos parecen vivir «en la galería» y tus chats «en la aplicación de mensajes», pero por debajo siguen siendo archivos en carpetas del almacenamiento, y una aplicación Archivos (o Mis archivos) puede mostrar muchos de ellos. Quitar (desinstalar) una aplicación suele borrar los datos que solo esa aplicación guardaba; antes de quitar una aplicación, revisa qué tiene dentro.",
+   "CARPETAS Y RUTAS. Una carpeta (también llamada directorio) contiene archivos y otras carpetas, así que el almacenamiento forma un árbol: una carpeta principal, carpetas dentro de ella y carpetas dentro de esas. Una ruta es el camino hasta un archivo, con las carpetas separadas por barras: Documentos/Escuela/Ciencias/2027-02-01_informe_lab.docx es el archivo 2027-02-01_informe_lab.docx en la carpeta Ciencias, dentro de Escuela, dentro de Documentos. Organizar bien es tener un lugar claro para cada tipo de trabajo, carpetas por materia o por proyecto y no demasiados niveles: tres o cuatro suelen bastar. Una carpeta llamada «Nueva carpeta (3)» o un archivo llamado «IMG_4821» no dicen nada; «2027-02-01_ciencias_lab_plantas» dice la fecha, la materia y el contenido.",
+   "NOMBRES QUE SE ORDENAN. Un orden simple compara los nombres carácter por carácter, de izquierda a derecha, así que «notas_10» va antes que «notas_2» (después de «notas_», el carácter 1 va antes que el 2). Algunas aplicaciones ordenan los números de forma más inteligente, pero no todas: los ceros delante (01, 02 … 10) funcionan en todas partes. Escribe las fechas año-mes-día, 2027-02-01: es la norma internacional ISO 8601, y los nombres que empiezan así se ordenan en orden de tiempo. Evita los caracteres que algunos sistemas rechazan, como / \\ : * ? \" < > |, y usa - o _ en lugar de espacios. Mantén versiones claras —ensayo_v1, ensayo_v2—, nunca «final_final_DEVERDAD».",
+   "LA NUBE. «La nube» significa almacenamiento y programas en otras computadoras —servidores en grandes edificios llamados centros de datos— a los que se llega por internet. Cuando un teléfono sincroniza, mantiene los mismos archivos en el teléfono y en el servidor: si cambias uno, el otro se actualiza. Ventajas: tus archivos sobreviven si el teléfono se pierde o se rompe, puedes abrirlos en otro dispositivo y es fácil compartir. Límites: necesitas conexión a internet (y los datos móviles cuestan dinero), el espacio gratis es limitado y una empresa guarda tus archivos; por eso protege la cuenta con una contraseña fuerte y el inicio de sesión en dos pasos (CS8.6) y comparte con cuidado. Subir suele ser mucho más lento que descargar. Las velocidades se dan en megabits por segundo (Mbps) y los tamaños en megabytes (MB): 1 byte = 8 bits, así que multiplica los megabytes por 8 antes de dividir entre la velocidad.",
+   "COPIAS DE SEGURIDAD: LA REGLA 3-2-1. Una copia de seguridad es una copia más, guardada en otro sitio, para que un solo accidente no pueda destruirlo todo: los teléfonos se rompen, se pierden o los roban, y se borran archivos por error. La sincronización sola no es una copia de seguridad: si borras una foto en el teléfono, el borrado se copia también en la nube. La regla 3-2-1, popularizada por el fotógrafo Peter Krogh: guarda 3 copias de los archivos importantes, en 2 tipos de almacenamiento distintos, con 1 copia en otro lugar (por ejemplo: el teléfono, una computadora de la familia o una tarjeta de memoria, y una copia en la nube). Una copia de seguridad solo cuenta si es reciente y sabes cómo recuperar los archivos. Los archivos borrados suelen ir primero a una papelera o a una carpeta «Eliminados recientemente» durante un tiempo limitado (a menudo unos 30 días). En un teléfono de la familia, pide siempre permiso a un padre o una madre antes de borrar, mover, copiar o compartir algo."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A folder holds notes_1.txt, notes_2.txt and notes_10.txt. In what order does a simple letter-by-letter sort put them, and how do you rename them so that every app sorts them correctly?",
+    "fr": "Un dossier contient notes_1.txt, notes_2.txt et notes_10.txt. Dans quel ordre un tri simple, caractère par caractère, les met-il, et comment les renommer pour que toutes les applications les trient correctement ?",
+    "ht": "Yon dosye gen not_1.txt, not_2.txt ak not_10.txt. Nan ki lòd yon klasman senp, karaktè pa karaktè, mete yo, e kijan pou chanje non yo pou tout aplikasyon klase yo kòrèkteman?",
+    "es": "Una carpeta tiene notas_1.txt, notas_2.txt y notas_10.txt. ¿En qué orden los pone un orden simple, carácter por carácter, y cómo les cambias el nombre para que todas las aplicaciones los ordenen bien?"
+   },
+   "steps": {
+    "en": [
+     "All three names start with “notes_”, so the sort looks at the next character: 1, 2 and 1.",
+     "“notes_1.txt” and “notes_10.txt” both have 1 there, so they come before “notes_2.txt”. Between those two, the next characters are “.” and “0”; in the character codes (CS8.2) the dot (46) comes before the digit 0 (48).",
+     "Letter-by-letter order: notes_1.txt, notes_10.txt, notes_2.txt — the 10th note sits between the 1st and the 2nd.",
+     "Fix: give every number the same number of digits with leading zeros: notes_01.txt, notes_02.txt, notes_10.txt. Now the order is right in every app, even one that sorts only character by character."
+    ],
+    "fr": [
+     "Les trois noms commencent par « notes_ », donc le tri regarde le caractère suivant : 1, 2 et 1.",
+     "« notes_1.txt » et « notes_10.txt » ont tous deux 1 à cette place, donc ils passent avant « notes_2.txt ». Entre ces deux-là, les caractères suivants sont « . » et « 0 » ; dans les codes de caractères (CS8.2), le point (46) vient avant le chiffre 0 (48).",
+     "Ordre caractère par caractère : notes_1.txt, notes_10.txt, notes_2.txt — la 10e note se glisse entre la 1re et la 2e.",
+     "Solution : donner à chaque nombre le même nombre de chiffres avec des zéros devant : notes_01.txt, notes_02.txt, notes_10.txt. L’ordre est alors juste dans toutes les applications, même celles qui trient seulement caractère par caractère."
+    ],
+    "ht": [
+     "Twa non yo kòmanse ak « not_ », kidonk klasman an gade karaktè ki vin apre a: 1, 2 ak 1.",
+     "« not_1.txt » ak « not_10.txt » tou de gen 1 nan plas sa a, kidonk yo pase anvan « not_2.txt ». Ant de sa yo, karaktè ki vin apre yo se « . » ak « 0 »; nan kòd karaktè yo (CS8.2), pwen an (46) vin anvan chif 0 (48).",
+     "Lòd karaktè pa karaktè: not_1.txt, not_10.txt, not_2.txt — 10yèm nòt la antre ant 1ye a ak 2yèm nan.",
+     "Solisyon: bay chak nonb menm kantite chif ak zewo devan: not_01.txt, not_02.txt, not_10.txt. Kounye a lòd la bon nan tout aplikasyon, menm sa ki klase sèlman karaktè pa karaktè."
+    ],
+    "es": [
+     "Los tres nombres empiezan con «notas_», así que el orden mira el carácter siguiente: 1, 2 y 1.",
+     "«notas_1.txt» y «notas_10.txt» tienen ambos un 1 en ese lugar, así que van antes que «notas_2.txt». Entre esos dos, los caracteres siguientes son «.» y «0»; en los códigos de caracteres (CS8.2), el punto (46) va antes que el dígito 0 (48).",
+     "Orden carácter por carácter: notas_1.txt, notas_10.txt, notas_2.txt: la 10.ª nota queda entre la 1.ª y la 2.ª.",
+     "Solución: dar a cada número la misma cantidad de dígitos con ceros delante: notas_01.txt, notas_02.txt, notas_10.txt. Ahora el orden es correcto en todas las aplicaciones, incluso en las que solo ordenan carácter por carácter."
+    ]
+   },
+   "answer": {
+    "en": "notes_1, notes_10, notes_2 → rename to notes_01, notes_02, notes_10.",
+    "fr": "notes_1, notes_10, notes_2 → renommer en notes_01, notes_02, notes_10.",
+    "ht": "not_1, not_10, not_2 → chanje non yo pou not_01, not_02, not_10.",
+    "es": "notas_1, notas_10, notas_2 → renombrar como notas_01, notas_02, notas_10."
+   }
+  },
+  {
+   "q": {
+    "en": "Your phone has 6 GB free. You want to keep space for 20 minutes of video at about 120 MB a minute. Photos are about 3 MB each. How many photos can you still take?",
+    "fr": "Ton téléphone a 6 Go libres. Tu veux garder de la place pour 20 minutes de vidéo à environ 120 Mo par minute. Les photos font environ 3 Mo chacune. Combien de photos peux-tu encore prendre ?",
+    "ht": "Telefòn ou gen 6 GB lib. Ou vle kenbe plas pou 20 minit videyo a anviwon 120 MB pa minit. Chak foto fè anviwon 3 MB. Konbyen foto ou ka pran ankò?",
+    "es": "Tu teléfono tiene 6 GB libres. Quieres guardar espacio para 20 minutos de video a unos 120 MB por minuto. Las fotos ocupan unos 3 MB cada una. ¿Cuántas fotos puedes tomar todavía?"
+   },
+   "steps": {
+    "en": [
+     "Same unit first: 6 GB = 6 × 1,000 = 6,000 MB (CS8.1: each step is × 1,000).",
+     "Space for the video: 20 × 120 = 2,400 MB.",
+     "Space left for photos: 6,000 − 2,400 = 3,600 MB.",
+     "Photos: 3,600 ÷ 3 = 1,200 photos. (In real life, leave some extra free space: phones slow down when storage is almost full, and apps need room to update.)"
+    ],
+    "fr": [
+     "D’abord la même unité : 6 Go = 6 × 1 000 = 6 000 Mo (CS8.1 : chaque pas fait × 1 000).",
+     "Place pour la vidéo : 20 × 120 = 2 400 Mo.",
+     "Place qui reste pour les photos : 6 000 − 2 400 = 3 600 Mo.",
+     "Photos : 3 600 ÷ 3 = 1 200 photos. (Dans la vraie vie, garde un peu d’espace libre en plus : un téléphone ralentit quand le stockage est presque plein, et les applications ont besoin de place pour se mettre à jour.)"
+    ],
+    "ht": [
+     "Anvan tout, menm inite: 6 GB = 6 × 1 000 = 6 000 MB (CS8.1: chak etap se × 1 000).",
+     "Plas pou videyo a: 20 × 120 = 2 400 MB.",
+     "Plas ki rete pou foto: 6 000 − 2 400 = 3 600 MB.",
+     "Foto: 3 600 ÷ 3 = 1 200 foto. (Nan lavi reyèl, kite yon ti espas lib anplis: yon telefòn vin lan lè estokaj la prèske plen, e aplikasyon yo bezwen plas pou yo mete ajou.)"
+    ],
+    "es": [
+     "Primero la misma unidad: 6 GB = 6 × 1000 = 6000 MB (CS8.1: cada paso es × 1000).",
+     "Espacio para el video: 20 × 120 = 2400 MB.",
+     "Espacio que queda para fotos: 6000 − 2400 = 3600 MB.",
+     "Fotos: 3600 ÷ 3 = 1200 fotos. (En la vida real, deja algo de espacio libre extra: el teléfono se vuelve lento cuando el almacenamiento está casi lleno y las aplicaciones necesitan sitio para actualizarse.)"
+    ]
+   },
+   "answer": {
+    "en": "1,200 photos.",
+    "fr": "1 200 photos.",
+    "ht": "1 200 foto.",
+    "es": "1200 fotos."
+   }
+  },
+  {
+   "q": {
+    "en": "You back up 900 MB of photos to the cloud over a connection that uploads at 4 megabits per second (4 Mbps). About how long does it take?",
+    "fr": "Tu sauvegardes 900 Mo de photos dans le nuage avec une connexion qui envoie à 4 mégabits par seconde (4 Mbit/s). Combien de temps cela prend-il environ ?",
+    "ht": "Ou fè kopi sekou 900 MB foto nan nwaj la ak yon koneksyon ki voye a 4 megabit pa segonn (4 Mbps). Anviwon konbyen tan sa pran?",
+    "es": "Haces una copia de seguridad de 900 MB de fotos en la nube con una conexión que sube a 4 megabits por segundo (4 Mbps). ¿Cuánto tarda aproximadamente?"
+   },
+   "steps": {
+    "en": [
+     "Watch the units: the size is in megaBYTES, the speed in megaBITS per second.",
+     "Turn bytes into bits: 900 MB × 8 = 7,200 megabits.",
+     "Time = bits ÷ speed: 7,200 ÷ 4 = 1,800 seconds.",
+     "In minutes: 1,800 ÷ 60 = 30 minutes — so do it on wi-fi, with the phone charging, rather than on paid mobile data."
+    ],
+    "fr": [
+     "Attention aux unités : la taille est en méga-OCTETS, la vitesse en méga-BITS par seconde.",
+     "Change les octets en bits : 900 Mo × 8 = 7 200 mégabits.",
+     "Durée = bits ÷ vitesse : 7 200 ÷ 4 = 1 800 secondes.",
+     "En minutes : 1 800 ÷ 60 = 30 minutes — fais-le donc en wifi, téléphone en charge, plutôt qu’avec des données mobiles payantes."
+    ],
+    "ht": [
+     "Atansyon ak inite yo: gwosè a an mega-OKTE, vitès la an mega-BIT pa segonn.",
+     "Chanje okte yo an bit: 900 MB × 8 = 7 200 megabit.",
+     "Tan = bit ÷ vitès: 7 200 ÷ 4 = 1 800 segonn.",
+     "An minit: 1 800 ÷ 60 = 30 minit — kidonk fè l sou wifi, ak telefòn nan k ap chaje, pito pase ak done mobil ou peye."
+    ],
+    "es": [
+     "Cuidado con las unidades: el tamaño está en mega-BYTES y la velocidad en mega-BITS por segundo.",
+     "Pasa los bytes a bits: 900 MB × 8 = 7200 megabits.",
+     "Tiempo = bits ÷ velocidad: 7200 ÷ 4 = 1800 segundos.",
+     "En minutos: 1800 ÷ 60 = 30 minutos; mejor hazlo con wifi y el teléfono cargando que con datos móviles de pago."
+    ]
+   },
+   "answer": {
+    "en": "7,200 megabits ÷ 4 Mbps = 1,800 s = 30 minutes.",
+    "fr": "7 200 mégabits ÷ 4 Mbit/s = 1 800 s = 30 minutes.",
+    "ht": "7 200 megabit ÷ 4 Mbps = 1 800 s = 30 minit.",
+    "es": "7200 megabits ÷ 4 Mbps = 1800 s = 30 minutos."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Files, names and extensions: what a file is, which app opens which file (.jpg, .mp3, .mp4, .pdf, .docx, .txt), apps versus files",
+    "fr": "Fichiers, noms et extensions : ce qu’est un fichier, quelle application ouvre quel fichier (.jpg, .mp3, .mp4, .pdf, .docx, .txt), applications et fichiers",
+    "ht": "Fichye, non ak ekstansyon: kisa yon fichye ye, ki aplikasyon ki louvri ki fichye (.jpg, .mp3, .mp4, .pdf, .docx, .txt), aplikasyon kont fichye",
+    "es": "Archivos, nombres y extensiones: qué es un archivo, qué aplicación abre cada archivo (.jpg, .mp3, .mp4, .pdf, .docx, .txt), aplicaciones y archivos"
+   },
+   "world": {
+    "en": "Organising information is much older than computers. In the great Library of Alexandria in Egypt, the scholar Callimachus (3rd century BCE) made the Pinakes, lists of authors and their works arranged by subject — often called the first library catalogue. A scroll that no one could find was almost as good as lost, just like a file called “IMG_4821”.",
+    "fr": "Organiser l’information est bien plus ancien que les ordinateurs. Dans la grande bibliothèque d’Alexandrie, en Égypte, le savant Callimaque (IIIe siècle av. J.-C.) dressa les Pinakes, des listes d’auteurs et de leurs œuvres classées par sujet — souvent appelées le premier catalogue de bibliothèque. Un rouleau que personne ne retrouvait était presque perdu, exactement comme un fichier nommé « IMG_4821 ».",
+    "ht": "Òganize enfòmasyon pi ansyen anpil pase òdinatè. Nan gwo bibliyotèk Aleksandri, nan peyi Lejip, save Kalimak (3yèm syèk anvan epòk nou an) te fè Pinakes yo, lis otè ak zèv yo ranje pa sijè — yo souvan rele l premye katalòg bibliyotèk. Yon woulo pèsonn pa t ka jwenn te prèske pèdi, egzakteman tankou yon fichye ki rele « IMG_4821 ».",
+    "es": "Organizar la información es mucho más antiguo que las computadoras. En la gran Biblioteca de Alejandría, en Egipto, el sabio Calímaco (siglo III a. C.) hizo los Pinakes, listas de autores y sus obras ordenadas por tema, a menudo llamadas el primer catálogo de biblioteca. Un rollo que nadie podía encontrar estaba casi perdido, igual que un archivo llamado «IMG_4821»."
+   }
+  },
+  {
+   "focus": {
+    "en": "Folders and paths: the tree of folders, reading a path, a tidy structure for schoolwork; deleting and the bin",
+    "fr": "Dossiers et chemins : l’arbre des dossiers, lire un chemin, une structure claire pour le travail scolaire ; effacer et la corbeille",
+    "ht": "Dosye ak chemen: pyebwa dosye yo, li yon chemen, yon estrikti pwòp pou travay lekòl; efase ak kòbèy la",
+    "es": "Carpetas y rutas: el árbol de carpetas, leer una ruta, una estructura ordenada para el trabajo escolar; borrar y la papelera"
+   },
+   "world": {
+    "en": "In 1876 the American librarian Melvil Dewey published a system that sorts library books into ten main classes numbered from 000 to 999, each divided again into ten — a tree of “folders” still used in school and public libraries in many countries. Large research libraries often use other trees, such as the Library of Congress system. Any good system answers the same question as your folders: where does this go, and where will I find it again?",
+    "fr": "En 1876, le bibliothécaire américain Melvil Dewey publia un système qui range les livres en dix grandes classes numérotées de 000 à 999, chacune divisée à nouveau en dix — un arbre de « dossiers » encore utilisé dans des bibliothèques scolaires et publiques de nombreux pays. Les grandes bibliothèques de recherche utilisent souvent d’autres arbres, comme le système de la Bibliothèque du Congrès. Tout bon système répond à la même question que tes dossiers : où ranger ceci, et où le retrouver ?",
+    "ht": "An 1876, bibliyotekè ameriken Melvil Dewey te pibliye yon sistèm ki ranje liv bibliyotèk nan dis gwo klas nimewote soti 000 rive 999, chak divize ankò an dis — yon pyebwa « dosye » yo toujou itilize nan bibliyotèk lekòl ak bibliyotèk piblik nan anpil peyi. Gwo bibliyotèk rechèch souvan itilize lòt pyebwa, tankou sistèm Bibliyotèk Kongrè a. Tout bon sistèm reponn menm kesyon ak dosye ou yo: ki kote pou m mete sa, e ki kote m ap jwenn li ankò?",
+    "es": "En 1876, el bibliotecario estadounidense Melvil Dewey publicó un sistema que ordena los libros en diez grandes clases numeradas del 000 al 999, cada una dividida otra vez en diez: un árbol de «carpetas» que todavía se usa en bibliotecas escolares y públicas de muchos países. Las grandes bibliotecas de investigación usan a menudo otros árboles, como el sistema de la Biblioteca del Congreso. Todo buen sistema responde a la misma pregunta que tus carpetas: ¿dónde va esto y dónde lo volveré a encontrar?"
+   }
+  },
+  {
+   "focus": {
+    "en": "Names that sort: leading zeros, dates written year-month-day (ISO 8601), characters to avoid, clear version numbers",
+    "fr": "Des noms qui se trient : zéros devant, dates écrites année-mois-jour (ISO 8601), caractères à éviter, numéros de version clairs",
+    "ht": "Non ki klase byen: zewo devan, dat ekri ane-mwa-jou (ISO 8601), karaktè pou evite, nimewo vèsyon klè",
+    "es": "Nombres que se ordenan: ceros delante, fechas escritas año-mes-día (ISO 8601), caracteres que hay que evitar, números de versión claros"
+   },
+   "world": {
+    "en": "The standard ISO 8601, first published in 1988 by the International Organization for Standardization (based in Geneva), writes dates year-month-day: 2027-02-01. Haiti, France and most of Latin America write 01/02/2027 for 1 February, while the United States writes 02/01/2027 — the same digits can mean two different days. China, Japan and Korea already put the year first, and a year-first date also sorts correctly as text.",
+    "fr": "La norme ISO 8601, publiée pour la première fois en 1988 par l’Organisation internationale de normalisation (basée à Genève), écrit les dates année-mois-jour : 2027-02-01. Haïti, la France et la plupart de l’Amérique latine écrivent 01/02/2027 pour le 1er février, alors que les États-Unis écrivent 02/01/2027 — les mêmes chiffres peuvent désigner deux jours différents. La Chine, le Japon et la Corée mettent déjà l’année en premier, et une date qui commence par l’année se trie aussi correctement comme texte.",
+    "ht": "Nòm ISO 8601, Òganizasyon entènasyonal pou nòmalizasyon (ki baze Jenèv) te pibliye premye fwa an 1988, ekri dat yo ane-mwa-jou: 2027-02-01. Ayiti, Lafrans ak pifò peyi Amerik Latin ekri 01/02/2027 pou 1ye fevriye, men Etazini ekri 02/01/2027 — menm chif yo ka vle di de jou diferan. Lachin, Japon ak Kore te deja mete ane a an premye, e yon dat ki kòmanse ak ane a klase kòrèkteman kòm tèks tou.",
+    "es": "La norma ISO 8601, publicada por primera vez en 1988 por la Organización Internacional de Normalización (con sede en Ginebra), escribe las fechas año-mes-día: 2027-02-01. Haití, Francia y casi toda América Latina escriben 01/02/2027 para el 1 de febrero, mientras que Estados Unidos escribe 02/01/2027: los mismos dígitos pueden ser dos días distintos. China, Japón y Corea ya ponen el año primero, y una fecha que empieza por el año también se ordena bien como texto."
+   }
+  },
+  {
+   "focus": {
+    "en": "The cloud: servers and data centres, sync, sharing safely, upload time (megabytes × 8 = megabits)",
+    "fr": "Le nuage : serveurs et centres de données, synchronisation, partager sans danger, durée d’envoi (mégaoctets × 8 = mégabits)",
+    "ht": "Nwaj la: sèvè ak sant done, senkronizasyon, pataje san danje, tan pou voye (megaokte × 8 = megabit)",
+    "es": "La nube: servidores y centros de datos, sincronización, compartir con seguridad, tiempo de subida (megabytes × 8 = megabits)"
+   },
+   "world": {
+    "en": "The name “cloud” comes from network diagrams, which for decades showed the internet as a cloud shape. Behind it are real buildings full of servers. They use a lot of electricity, much of it for cooling, so some data centres are built in cold countries such as Finland, Sweden and Iceland, where cold outside air or sea water helps cool the machines. Your “cloud” photo is always on someone’s computer, somewhere on Earth.",
+    "fr": "Le nom « nuage » vient des schémas de réseau qui, depuis des décennies, montrent internet sous la forme d’un nuage. Derrière, il y a de vrais bâtiments remplis de serveurs. Ils consomment beaucoup d’électricité, en grande partie pour le refroidissement ; certains centres de données sont donc construits dans des pays froids comme la Finlande, la Suède et l’Islande, où l’air froid du dehors ou l’eau de mer aide à refroidir les machines. Ta photo « dans le nuage » est toujours sur l’ordinateur de quelqu’un, quelque part sur Terre.",
+    "ht": "Non « nwaj » la soti nan dyagram rezo ki, depi plizyè deseni, montre entènèt la an fòm yon nwaj. Dèyè l, gen vrè bilding plen sèvè. Yo konsome anpil elektrisite, yon gwo pati pou refwadi machin yo; se poutèt sa yo bati kèk sant done nan peyi frèt tankou Fenlann, Lasyèd ak Islann, kote lè frèt deyò a oswa dlo lanmè ede refwadi machin yo. Foto ou « nan nwaj la » toujou sou òdinatè yon moun, yon kote sou Latè.",
+    "es": "El nombre «nube» viene de los diagramas de red que desde hace décadas muestran internet con forma de nube. Detrás hay edificios reales llenos de servidores. Gastan mucha electricidad, gran parte para enfriarse, por eso algunos centros de datos se construyen en países fríos como Finlandia, Suecia e Islandia, donde el aire frío de fuera o el agua de mar ayuda a enfriar las máquinas. Tu foto «en la nube» siempre está en la computadora de alguien, en algún lugar de la Tierra."
+   }
+  },
+  {
+   "focus": {
+    "en": "Backups and the 3-2-1 rule: why sync is not a backup, the bin and “recently deleted”, planning a family backup with a parent",
+    "fr": "Les sauvegardes et la règle 3-2-1 : pourquoi synchroniser n’est pas sauvegarder, la corbeille et « supprimés récemment », planifier une sauvegarde familiale avec un parent",
+    "ht": "Kopi sekou ak règ 3-2-1 la: poukisa senkronize pa fè kopi sekou, kòbèy la ak « recently deleted », planifye kopi sekou fanmi an ak yon paran",
+    "es": "Copias de seguridad y la regla 3-2-1: por qué sincronizar no es hacer copia, la papelera y «eliminados recientemente», planificar la copia de la familia con un adulto"
+   },
+   "world": {
+    "en": "Copies in other places are how knowledge survives. When armed groups occupied Timbuktu in Mali in 2012, librarians and families secretly carried hundreds of thousands of old manuscripts to Bamako in metal trunks to save them. In 2018 a fire at Brazil’s National Museum in Rio de Janeiro destroyed most of its roughly 20 million items, and much that had never been photographed or copied was lost for ever. In Haiti, the 2010 earthquake destroyed many buildings that held paper records.",
+    "fr": "Les copies gardées ailleurs, c’est ainsi que le savoir survit. Quand des groupes armés occupèrent Tombouctou, au Mali, en 2012, des bibliothécaires et des familles emportèrent en secret des centaines de milliers de manuscrits anciens jusqu’à Bamako dans des malles en métal pour les sauver. En 2018, un incendie au Musée national du Brésil, à Rio de Janeiro, détruisit la plupart de ses quelque 20 millions d’objets, et beaucoup de ce qui n’avait jamais été photographié ou copié fut perdu pour toujours. En Haïti, le séisme de 2010 détruisit de nombreux bâtiments qui gardaient des archives sur papier.",
+    "ht": "Se kopi ki rete lòt kote ki fè konesans siviv. Lè gwoup ame te okipe Tonbouktou, nan peyi Mali, an 2012, bibliyotekè ak fanmi te pote an kachèt plizyè santèn milye ansyen maniskri rive Bamako nan malèt an metal pou sove yo. An 2018, yon dife nan Mize nasyonal Brezil la, nan Rio de Janeiro, te detwi pifò nan anviwon 20 milyon objè li yo, e anpil bagay yo pa t janm fotografye ni kopye te pèdi pou toujou. Ann Ayiti, tranblemanntè 2010 la te detwi anpil bilding ki te kenbe achiv sou papye.",
+    "es": "Las copias en otros lugares son la forma en que sobrevive el saber. Cuando grupos armados ocuparon Tombuctú, en Malí, en 2012, bibliotecarios y familias llevaron en secreto cientos de miles de manuscritos antiguos hasta Bamako en baúles de metal para salvarlos. En 2018 un incendio en el Museo Nacional de Brasil, en Río de Janeiro, destruyó la mayor parte de sus cerca de 20 millones de objetos, y mucho de lo que nunca se había fotografiado o copiado se perdió para siempre. En Haití, el terremoto de 2010 destruyó muchos edificios que guardaban archivos en papel."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Plan the folders for your whole 8th-grade year: type the tree with indents (at least 3 levels — for example School → Science → Term 1), including every subject you study, then write three example file names that follow the rules of this lesson (date first, subject, content, version, no spaces) and explain in 4–5 sentences why your structure will still work in June.",
+   "fr": "Planifie les dossiers de toute ton année scolaire : tape l’arbre avec des retraits (au moins 3 niveaux — par exemple École → Sciences → Trimestre 1), avec toutes les matières que tu étudies, puis écris trois exemples de noms de fichiers qui suivent les règles de cette leçon (date d’abord, matière, contenu, version, sans espaces) et explique en 4 ou 5 phrases pourquoi ta structure marchera encore en juin.",
+   "ht": "Planifye dosye pou tout ane 8yèm ane ou: tape pyebwa a ak ti espas devan (omwen 3 nivo — pa egzanp Lekòl → Syans → Trimès 1), ak tout matyè ou etidye, apre sa ekri twa egzanp non fichye ki swiv règ leson sa a (dat an premye, matyè, sa ki ladan l, vèsyon, san espas) e eksplike nan 4 oswa 5 fraz poukisa estrikti ou ap toujou mache nan mwa jen.",
+   "es": "Planifica las carpetas de todo tu año de 8.º grado: escribe el árbol con sangrías (al menos 3 niveles, por ejemplo Escuela → Ciencias → Trimestre 1), con todas las materias que estudias; luego escribe tres ejemplos de nombres de archivo que sigan las reglas de esta lección (fecha primero, materia, contenido, versión, sin espacios) y explica en 4 o 5 oraciones por qué tu estructura seguirá funcionando en junio."
+  },
+  {
+   "en": "A family keeps 40 GB of photos and videos on one phone. Compare three plans in a typed table: (A) cloud only, (B) a family computer or memory card only, (C) both. For each, say which dangers it protects against — loss, theft, breakage, a fire or flood at home, deleting by mistake, forgetting a password, a company closing an account — and which plan follows the 3-2-1 rule. Do not invent prices: write “price to check with a parent” where a cost matters.",
+   "fr": "Une famille garde 40 Go de photos et de vidéos sur un seul téléphone. Compare trois plans dans un tableau tapé : (A) le nuage seulement, (B) un ordinateur de la famille ou une carte mémoire seulement, (C) les deux. Pour chacun, dis contre quels dangers il protège — perte, vol, casse, incendie ou inondation à la maison, effacement par erreur, mot de passe oublié, une entreprise qui ferme un compte — et quel plan suit la règle 3-2-1. N’invente pas de prix : écris « prix à vérifier avec un parent » quand un coût compte.",
+   "ht": "Yon fanmi kenbe 40 GB foto ak videyo sou yon sèl telefòn. Konpare twa plan nan yon tablo ou tape: (A) nwaj la sèlman, (B) yon òdinatè fanmi an oswa yon kat memwa sèlman, (C) tou de. Pou chak, di kont ki danje li pwoteje — pèdi, vòl, kase, dife oswa inondasyon lakay, efase pa erè, bliye modpas, yon konpayi ki fèmen yon kont — e ki plan ki swiv règ 3-2-1 la. Pa envante pri: ekri « pri pou verifye ak yon paran » kote yon pri konte.",
+   "es": "Una familia guarda 40 GB de fotos y videos en un solo teléfono. Compara tres planes en una tabla escrita: (A) solo la nube, (B) solo una computadora de la familia o una tarjeta de memoria, (C) ambos. Para cada uno, di contra qué peligros protege —pérdida, robo, rotura, incendio o inundación en casa, borrado por error, contraseña olvidada, una empresa que cierra una cuenta— y qué plan sigue la regla 3-2-1. No inventes precios: escribe «precio que hay que consultar con un adulto» cuando importe un costo."
+  },
+  {
+   "en": "Explain, in 6–8 typed sentences with a real example, the difference between sync and backup: describe a day when sync spreads a mistake to every device, and how a backup made the week before would save the work.",
+   "fr": "Explique, en 6 à 8 phrases tapées avec un exemple concret, la différence entre synchronisation et sauvegarde : décris un jour où la synchronisation répand une erreur sur tous les appareils, et comment une sauvegarde faite la semaine d’avant sauverait le travail.",
+   "ht": "Eksplike, nan 6 a 8 fraz ou tape ak yon egzanp reyèl, diferans ant senkronizasyon ak kopi sekou: dekri yon jou kote senkronizasyon gaye yon erè sou tout aparèy, e kijan yon kopi sekou yo te fè semèn anvan an ta sove travay la.",
+   "es": "Explica, en 6 a 8 oraciones escritas con un ejemplo real, la diferencia entre sincronizar y hacer una copia de seguridad: describe un día en que la sincronización extiende un error a todos los dispositivos y cómo una copia hecha la semana anterior salvaría el trabajo."
+  }
+ ],
+ "task": {
+  "en": "File tidy-up plan (typed on your phone, about 15 minutes; no outside websites and nothing to install). With a parent’s permission, open the Files (or My Files) app and the Storage page of the settings — look only: do not delete, move or share anything. (1) Copy how much storage the phone has, how much is used, and the two biggest categories (for example photos, apps); if a value is not shown, write “not shown” — never guess. (2) Find three files and type their full names; for each, give the extension and which kind of app opens it. (3) Type a folder plan for your schoolwork (at least 4 folders on 2 levels) and three example file names that follow this lesson’s rules. (4) Ask a parent how the family keeps copies of its photos, then write the family’s backup as 3-2-1: how many copies, on which kinds of storage, and is one in another place? Write one improvement you could suggest.",
+  "fr": "Plan de rangement (tapé sur ton téléphone, environ 15 minutes ; pas de sites extérieurs et rien à installer). Avec la permission d’un parent, ouvre l’application Fichiers (ou Mes fichiers) et la page Stockage des réglages — regarde seulement : n’efface, ne déplace et ne partage rien. (1) Recopie la capacité de stockage du téléphone, combien est utilisé, et les deux plus grandes catégories (par exemple photos, applications) ; si une valeur n’est pas affichée, écris « non affiché » — ne devine jamais. (2) Trouve trois fichiers et tape leur nom complet ; pour chacun, donne l’extension et quel genre d’application l’ouvre. (3) Tape un plan de dossiers pour ton travail scolaire (au moins 4 dossiers sur 2 niveaux) et trois exemples de noms de fichiers qui suivent les règles de cette leçon. (4) Demande à un parent comment la famille garde des copies de ses photos, puis écris la sauvegarde de la famille selon 3-2-1 : combien de copies, sur quelles sortes de stockage, et l’une est-elle dans un autre lieu ? Écris une amélioration que tu pourrais proposer.",
+  "ht": "Plan pou ranje fichye (tape sou telefòn ou, anviwon 15 minit; pa gen sit deyò e pa gen anyen pou enstale). Ak pèmisyon yon paran, louvri aplikasyon Fichye a (oswa My Files) ak paj Estokaj nan paramèt yo — gade sèlman: pa efase, pa deplase, pa pataje anyen. (1) Kopye konbyen estokaj telefòn nan genyen, konbyen ki itilize, ak de pi gwo kategori yo (pa egzanp foto, aplikasyon); si yon valè pa parèt, ekri « pa parèt » — pa janm devine. (2) Chèche twa fichye e tape non konplè yo; pou chak, bay ekstansyon an ak ki kalite aplikasyon ki louvri l. (3) Tape yon plan dosye pou travay lekòl ou (omwen 4 dosye sou 2 nivo) ak twa egzanp non fichye ki swiv règ leson sa a. (4) Mande yon paran kijan fanmi an kenbe kopi foto li yo, apre sa ekri kopi sekou fanmi an selon 3-2-1: konbyen kopi, sou ki kalite estokaj, e èske youn nan yon lòt kote? Ekri yon amelyorasyon ou ta ka pwopoze.",
+  "es": "Plan para ordenar archivos (escrito en tu teléfono, unos 15 minutos; sin sitios externos y nada que instalar). Con permiso de un adulto de la familia, abre la aplicación Archivos (o Mis archivos) y la página Almacenamiento de los ajustes; solo mira: no borres, muevas ni compartas nada. (1) Copia cuánto almacenamiento tiene el teléfono, cuánto está usado y las dos categorías más grandes (por ejemplo fotos, aplicaciones); si un valor no aparece, escribe «no aparece»: nunca adivines. (2) Busca tres archivos y escribe su nombre completo; para cada uno, da la extensión y qué tipo de aplicación lo abre. (3) Escribe un plan de carpetas para tu trabajo escolar (al menos 4 carpetas en 2 niveles) y tres ejemplos de nombres de archivo que sigan las reglas de esta lección. (4) Pregunta a un adulto de la familia cómo guardan copias de sus fotos y escribe la copia de seguridad de la familia según 3-2-1: cuántas copias, en qué tipos de almacenamiento y si una está en otro lugar. Escribe una mejora que podrías proponer."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "How many folders are in the path Documents/School/Science/lab_report.docx? Count only the folders, not the file. Type the number.",
+    "fr": "Combien de dossiers y a-t-il dans le chemin Documents/École/Sciences/rapport_labo.docx ? Compte seulement les dossiers, pas le fichier. Tape le nombre.",
+    "ht": "Konbyen dosye ki genyen nan chemen Documents/Lekòl/Syans/rapo_labo.docx? Konte sèlman dosye yo, pa fichye a. Tape chif la.",
+    "es": "¿Cuántas carpetas hay en la ruta Documentos/Escuela/Ciencias/informe_lab.docx? Cuenta solo las carpetas, no el archivo. Escribe el número."
+   },
+   "a": "3",
+   "calc": "3",
+   "why": {
+    "en": "Documents, School and Science are folders; the last part, after the final slash, is the file itself.",
+    "fr": "Documents, École et Sciences sont des dossiers ; la dernière partie, après la dernière barre oblique, est le fichier lui-même.",
+    "ht": "Documents, Lekòl ak Syans se dosye; dènye pati a, apre dènye ba a, se fichye a menm.",
+    "es": "Documentos, Escuela y Ciencias son carpetas; la última parte, después de la última barra, es el archivo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these files is most likely a photo?",
+    "fr": "Lequel de ces fichiers est le plus probablement une photo ?",
+    "ht": "Kilès nan fichye sa yo ki gen plis chans se yon foto?",
+    "es": "¿Cuál de estos archivos es con más probabilidad una foto?"
+   },
+   "o": {
+    "en": [
+     "carnival.jpg",
+     "carnival.mp3",
+     "carnival.docx",
+     "carnival.txt"
+    ],
+    "fr": [
+     "carnaval.jpg",
+     "carnaval.mp3",
+     "carnaval.docx",
+     "carnaval.txt"
+    ],
+    "ht": [
+     "kanaval.jpg",
+     "kanaval.mp3",
+     "kanaval.docx",
+     "kanaval.txt"
+    ],
+    "es": [
+     "carnaval.jpg",
+     "carnaval.mp3",
+     "carnaval.docx",
+     "carnaval.txt"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": ".jpg (also .png) is a picture format. .mp3 is sound, .docx a word-processing document and .txt plain text.",
+    "fr": ".jpg (et aussi .png) est un format d’image. .mp3 est du son, .docx un document de traitement de texte et .txt du texte simple.",
+    "ht": ".jpg (ak .png tou) se yon fòma imaj. .mp3 se son, .docx yon dokiman tèks e .txt tèks senp.",
+    "es": ".jpg (y también .png) es un formato de imagen. .mp3 es sonido, .docx un documento de texto y .txt texto simple."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You must send a filled-in school form that must look exactly the same on every phone and computer. Which format is best?",
+    "fr": "Tu dois envoyer un formulaire scolaire rempli qui doit avoir exactement le même aspect sur tous les téléphones et ordinateurs. Quel format est le meilleur ?",
+    "ht": "Ou dwe voye yon fòmilè lekòl ou ranpli ki dwe parèt egzakteman menm jan sou tout telefòn ak òdinatè. Ki fòma ki pi bon?",
+    "es": "Tienes que enviar un formulario escolar rellenado que debe verse exactamente igual en todos los teléfonos y computadoras. ¿Qué formato es el mejor?"
+   },
+   "o": {
+    "en": [
+     ".pdf",
+     ".mp4",
+     ".mp3",
+     ".xlsx"
+    ],
+    "fr": [
+     ".pdf",
+     ".mp4",
+     ".mp3",
+     ".xlsx"
+    ],
+    "ht": [
+     ".pdf",
+     ".mp4",
+     ".mp3",
+     ".xlsx"
+    ],
+    "es": [
+     ".pdf",
+     ".mp4",
+     ".mp3",
+     ".xlsx"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A PDF keeps a fixed page layout on every device. .mp4 is video, .mp3 is sound and .xlsx is a spreadsheet that can look different in different apps.",
+    "fr": "Un PDF garde une mise en page fixe sur tous les appareils. .mp4 est de la vidéo, .mp3 du son et .xlsx un tableur dont l’aspect peut changer selon l’application.",
+    "ht": "Yon PDF kenbe yon paj fiks sou tout aparèy. .mp4 se videyo, .mp3 se son e .xlsx se yon fèy kalkil ki ka parèt diferan selon aplikasyon an.",
+    "es": "Un PDF mantiene una página fija en todos los dispositivos. .mp4 es video, .mp3 es sonido y .xlsx es una hoja de cálculo que puede verse distinta según la aplicación."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You rename song.mp3 to song.jpg. What happens?",
+    "fr": "Tu renommes chanson.mp3 en chanson.jpg. Que se passe-t-il ?",
+    "ht": "Ou chanje non chante.mp3 pou chante.jpg. Kisa k rive?",
+    "es": "Cambias el nombre de cancion.mp3 a cancion.jpg. ¿Qué pasa?"
+   },
+   "o": {
+    "en": [
+     "The sound data stays the same, but the phone now sends the file to picture apps, which cannot show it",
+     "The song turns into a photo of the singer",
+     "The file becomes smaller",
+     "The song plays faster"
+    ],
+    "fr": [
+     "Les données de son restent les mêmes, mais le téléphone envoie maintenant le fichier aux applications d’images, qui ne peuvent pas l’afficher",
+     "La chanson devient une photo du chanteur",
+     "Le fichier devient plus petit",
+     "La chanson joue plus vite"
+    ],
+    "ht": [
+     "Done son yo rete menm jan, men kounye a telefòn nan voye fichye a bay aplikasyon imaj, ki pa ka montre l",
+     "Chante a tounen yon foto chantè a",
+     "Fichye a vin pi piti",
+     "Chante a jwe pi vit"
+    ],
+    "es": [
+     "Los datos de sonido siguen iguales, pero ahora el teléfono manda el archivo a las aplicaciones de imágenes, que no pueden mostrarlo",
+     "La canción se convierte en una foto del cantante",
+     "El archivo se hace más pequeño",
+     "La canción suena más rápido"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The extension is only a label: the bits inside do not change (CS8.2). Rename it back to .mp3 and it plays again.",
+    "fr": "L’extension n’est qu’une étiquette : les bits à l’intérieur ne changent pas (CS8.2). Renomme-le en .mp3 et il rejoue.",
+    "ht": "Ekstansyon an se sèlman yon etikèt: bit ki anndan yo pa chanje (CS8.2). Remete .mp3 e li jwe ankò.",
+    "es": "La extensión es solo una etiqueta: los bits de dentro no cambian (CS8.2). Vuelve a llamarlo .mp3 y suena otra vez."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Your phone has 5 GB free. Each photo is about 4 MB. How many photos fit? (1 GB = 1,000 MB.) Type the number.",
+    "fr": "Ton téléphone a 5 Go libres. Chaque photo fait environ 4 Mo. Combien de photos tiennent ? (1 Go = 1 000 Mo.) Tape le nombre.",
+    "ht": "Telefòn ou gen 5 GB lib. Chak foto fè anviwon 4 MB. Konbyen foto ki ka antre? (1 GB = 1 000 MB.) Tape chif la.",
+    "es": "Tu teléfono tiene 5 GB libres. Cada foto ocupa unos 4 MB. ¿Cuántas fotos caben? (1 GB = 1000 MB.) Escribe el número."
+   },
+   "a": "1250",
+   "calc": "5*1000/4",
+   "why": {
+    "en": "5 GB = 5,000 MB; 5,000 ÷ 4 = 1,250 photos.",
+    "fr": "5 Go = 5 000 Mo ; 5 000 ÷ 4 = 1 250 photos.",
+    "ht": "5 GB = 5 000 MB; 5 000 ÷ 4 = 1 250 foto.",
+    "es": "5 GB = 5000 MB; 5000 ÷ 4 = 1250 fotos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A phone has 6 GB free. You record 20 minutes of video at 150 MB a minute. How many MB are still free? Type the number.",
+    "fr": "Un téléphone a 6 Go libres. Tu filmes 20 minutes de vidéo à 150 Mo par minute. Combien de Mo restent libres ? Tape le nombre.",
+    "ht": "Yon telefòn gen 6 GB lib. Ou anrejistre 20 minit videyo a 150 MB pa minit. Konbyen MB ki rete lib? Tape chif la.",
+    "es": "Un teléfono tiene 6 GB libres. Grabas 20 minutos de video a 150 MB por minuto. ¿Cuántos MB quedan libres? Escribe el número."
+   },
+   "a": "3000",
+   "calc": "6*1000-20*150",
+   "why": {
+    "en": "6,000 − 20 × 150 = 6,000 − 3,000 = 3,000 MB.",
+    "fr": "6 000 − 20 × 150 = 6 000 − 3 000 = 3 000 Mo.",
+    "ht": "6 000 − 20 × 150 = 6 000 − 3 000 = 3 000 MB.",
+    "es": "6000 − 20 × 150 = 6000 − 3000 = 3000 MB."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You upload a 600 MB video at 8 megabits per second. How many minutes does it take? (1 byte = 8 bits.) Type the number.",
+    "fr": "Tu envoies une vidéo de 600 Mo à 8 mégabits par seconde. Combien de minutes cela prend-il ? (1 octet = 8 bits.) Tape le nombre.",
+    "ht": "Ou voye yon videyo 600 MB a 8 megabit pa segonn. Konbyen minit sa pran? (1 okte = 8 bit.) Tape chif la.",
+    "es": "Subes un video de 600 MB a 8 megabits por segundo. ¿Cuántos minutos tarda? (1 byte = 8 bits.) Escribe el número."
+   },
+   "a": "10",
+   "calc": "600*8/8/60",
+   "why": {
+    "en": "600 MB × 8 = 4,800 megabits; 4,800 ÷ 8 = 600 seconds; 600 ÷ 60 = 10 minutes.",
+    "fr": "600 Mo × 8 = 4 800 mégabits ; 4 800 ÷ 8 = 600 secondes ; 600 ÷ 60 = 10 minutes.",
+    "ht": "600 MB × 8 = 4 800 megabit; 4 800 ÷ 8 = 600 segonn; 600 ÷ 60 = 10 minit.",
+    "es": "600 MB × 8 = 4800 megabits; 4800 ÷ 8 = 600 segundos; 600 ÷ 60 = 10 minutos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A voice message is 8 MB. Your connection uploads at 2 megabits per second. How many seconds does sending it take? Type the number.",
+    "fr": "Un message vocal fait 8 Mo. Ta connexion envoie à 2 mégabits par seconde. Combien de secondes faut-il pour l’envoyer ? Tape le nombre.",
+    "ht": "Yon mesaj vokal fè 8 MB. Koneksyon ou voye a 2 megabit pa segonn. Konbyen segonn li pran pou voye l? Tape chif la.",
+    "es": "Un mensaje de voz ocupa 8 MB. Tu conexión sube a 2 megabits por segundo. ¿Cuántos segundos tarda en enviarse? Escribe el número."
+   },
+   "a": "32",
+   "calc": "8*8/2",
+   "why": {
+    "en": "8 MB × 8 = 64 megabits; 64 ÷ 2 = 32 seconds. Forgetting the × 8 gives 4 seconds — eight times too fast.",
+    "fr": "8 Mo × 8 = 64 mégabits ; 64 ÷ 2 = 32 secondes. Oublier le × 8 donne 4 secondes — huit fois trop rapide.",
+    "ht": "8 MB × 8 = 64 megabit; 64 ÷ 2 = 32 segonn. Si ou bliye × 8 la, ou jwenn 4 segonn — uit fwa twò vit.",
+    "es": "8 MB × 8 = 64 megabits; 64 ÷ 2 = 32 segundos. Si olvidas el × 8 obtienes 4 segundos: ocho veces demasiado rápido."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In the 3-2-1 backup rule, how many copies of an important file should you keep in total? Type the number.",
+    "fr": "Dans la règle de sauvegarde 3-2-1, combien de copies d’un fichier important faut-il garder en tout ? Tape le nombre.",
+    "ht": "Nan règ kopi sekou 3-2-1 la, konbyen kopi yon fichye enpòtan ou dwe kenbe antou? Tape chif la.",
+    "es": "En la regla de copias 3-2-1, ¿cuántas copias de un archivo importante debes guardar en total? Escribe el número."
+   },
+   "a": "3",
+   "calc": "3",
+   "why": {
+    "en": "3 copies, on 2 different kinds of storage, with 1 of them in another place.",
+    "fr": "3 copies, sur 2 sortes de stockage différentes, dont 1 dans un autre lieu.",
+    "ht": "3 kopi, sou 2 kalite estokaj diferan, youn ladan yo nan yon lòt kote.",
+    "es": "3 copias, en 2 tipos de almacenamiento distintos, 1 de ellas en otro lugar."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In the 3-2-1 rule, on at least how many different kinds of storage should the copies be? Type the number.",
+    "fr": "Dans la règle 3-2-1, sur combien de sortes de stockage différentes au moins les copies doivent-elles être ? Tape le nombre.",
+    "ht": "Nan règ 3-2-1 la, sou omwen konbyen kalite estokaj diferan kopi yo dwe ye? Tape chif la.",
+    "es": "En la regla 3-2-1, ¿en cuántos tipos distintos de almacenamiento, como mínimo, deben estar las copias? Escribe el número."
+   },
+   "a": "2",
+   "calc": "2",
+   "why": {
+    "en": "2 kinds — for example the phone’s flash memory and a cloud server — so that one kind of failure cannot destroy every copy.",
+    "fr": "2 sortes — par exemple la mémoire flash du téléphone et un serveur dans le nuage — pour qu’une seule sorte de panne ne puisse pas détruire toutes les copies.",
+    "ht": "2 kalite — pa egzanp memwa flach telefòn nan ak yon sèvè nan nwaj la — pou yon sèl kalite pann pa ka detwi tout kopi yo.",
+    "es": "2 tipos —por ejemplo la memoria flash del teléfono y un servidor en la nube— para que un solo tipo de fallo no pueda destruir todas las copias."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which date format makes file names sort in time order?",
+    "fr": "Quel format de date fait que les noms de fichiers se trient dans l’ordre du temps ?",
+    "ht": "Ki fòma dat ki fè non fichye yo klase nan lòd tan an?",
+    "es": "¿Qué formato de fecha hace que los nombres de archivo se ordenen en orden de tiempo?"
+   },
+   "o": {
+    "en": [
+     "2027-02-01 (year-month-day)",
+     "01-02-2027 (day-month-year)",
+     "02-01-2027 (month-day-year)",
+     "February 1 2027"
+    ],
+    "fr": [
+     "2027-02-01 (année-mois-jour)",
+     "01-02-2027 (jour-mois-année)",
+     "02-01-2027 (mois-jour-année)",
+     "1er février 2027"
+    ],
+    "ht": [
+     "2027-02-01 (ane-mwa-jou)",
+     "01-02-2027 (jou-mwa-ane)",
+     "02-01-2027 (mwa-jou-ane)",
+     "1ye fevriye 2027"
+    ],
+    "es": [
+     "2027-02-01 (año-mes-día)",
+     "01-02-2027 (día-mes-año)",
+     "02-01-2027 (mes-día-año)",
+     "1 de febrero de 2027"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Year first, then month, then day (ISO 8601), all with leading zeros: the largest unit comes first, so sorting the text sorts the dates.",
+    "fr": "L’année d’abord, puis le mois, puis le jour (ISO 8601), avec des zéros devant : la plus grande unité vient en premier, donc trier le texte trie les dates.",
+    "ht": "Ane a an premye, apre mwa a, apre jou a (ISO 8601), ak zewo devan: pi gwo inite a vin an premye, kidonk klase tèks la klase dat yo.",
+    "es": "Primero el año, luego el mes, luego el día (ISO 8601), con ceros delante: la unidad más grande va primero, así que ordenar el texto ordena las fechas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A simple letter-by-letter sort puts notes_1.txt, notes_2.txt and notes_10.txt in order. Which file comes SECOND?",
+    "fr": "Un tri simple, caractère par caractère, range notes_1.txt, notes_2.txt et notes_10.txt. Quel fichier vient en DEUXIÈME ?",
+    "ht": "Yon klasman senp, karaktè pa karaktè, ranje not_1.txt, not_2.txt ak not_10.txt. Ki fichye ki vin DEZYÈM?",
+    "es": "Un orden simple, carácter por carácter, ordena notas_1.txt, notas_2.txt y notas_10.txt. ¿Qué archivo va SEGUNDO?"
+   },
+   "o": {
+    "en": [
+     "notes_10.txt",
+     "notes_2.txt",
+     "notes_1.txt"
+    ],
+    "fr": [
+     "notes_10.txt",
+     "notes_2.txt",
+     "notes_1.txt"
+    ],
+    "ht": [
+     "not_10.txt",
+     "not_2.txt",
+     "not_1.txt"
+    ],
+    "es": [
+     "notas_10.txt",
+     "notas_2.txt",
+     "notas_1.txt"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Character by character, “1…” comes before “2…”, so notes_10 slips in before notes_2. Leading zeros (01, 02, 10) fix it.",
+    "fr": "Caractère par caractère, « 1… » vient avant « 2… », donc notes_10 se glisse avant notes_2. Les zéros devant (01, 02, 10) règlent le problème.",
+    "ht": "Karaktè pa karaktè, « 1… » vin anvan « 2… », kidonk not_10 antre anvan not_2. Zewo devan (01, 02, 10) ranje pwoblèm nan.",
+    "es": "Carácter por carácter, «1…» va antes que «2…», así que notas_10 se cuela antes que notas_2. Los ceros delante (01, 02, 10) lo arreglan."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is “the cloud”?",
+    "fr": "Qu’est-ce que « le nuage » (le cloud) ?",
+    "ht": "Kisa « nwaj la » (cloud) ye?",
+    "es": "¿Qué es «la nube»?"
+   },
+   "o": {
+    "en": [
+     "Storage and programs on servers in data centres, reached over the internet",
+     "Data kept inside the phone’s RAM",
+     "A special part of the sky that stores radio waves",
+     "Another name for the phone’s memory card"
+    ],
+    "fr": [
+     "Du stockage et des programmes sur des serveurs de centres de données, atteints par internet",
+     "Des données gardées dans la RAM du téléphone",
+     "Une partie spéciale du ciel qui garde les ondes radio",
+     "Un autre nom de la carte mémoire du téléphone"
+    ],
+    "ht": [
+     "Estokaj ak pwogram sou sèvè nan sant done, ou rive jwenn pa entènèt",
+     "Done ki rete nan RAM telefòn nan",
+     "Yon pati espesyal nan syèl la ki kenbe ond radyo",
+     "Yon lòt non pou kat memwa telefòn nan"
+    ],
+    "es": [
+     "Almacenamiento y programas en servidores de centros de datos, a los que se llega por internet",
+     "Datos guardados en la RAM del teléfono",
+     "Una parte especial del cielo que guarda ondas de radio",
+     "Otro nombre de la tarjeta de memoria del teléfono"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "“The cloud” is other people’s computers — servers in data centres. Your files are stored there and reached over the internet.",
+    "fr": "« Le nuage », ce sont les ordinateurs des autres — des serveurs dans des centres de données. Tes fichiers y sont gardés et atteints par internet.",
+    "ht": "« Nwaj la » se òdinatè lòt moun — sèvè nan sant done. Fichye ou yo estoke la e ou jwenn yo pa entènèt.",
+    "es": "«La nube» son computadoras de otros: servidores en centros de datos. Tus archivos se guardan allí y se alcanzan por internet."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Your phone falls into the sea. Its photos were synced to a cloud account. What can you do?",
+    "fr": "Ton téléphone tombe à la mer. Ses photos étaient synchronisées avec un compte dans le nuage. Que peux-tu faire ?",
+    "ht": "Telefòn ou tonbe nan lanmè. Foto li yo te senkronize ak yon kont nan nwaj la. Kisa ou ka fè?",
+    "es": "Tu teléfono se cae al mar. Sus fotos estaban sincronizadas con una cuenta en la nube. ¿Qué puedes hacer?"
+   },
+   "o": {
+    "en": [
+     "Sign in to the same account on another device and get the photos back",
+     "Nothing: the photos were only on the phone",
+     "Dry the phone’s RAM to recover the photos",
+     "Rename the files to .jpg again"
+    ],
+    "fr": [
+     "Se connecter au même compte sur un autre appareil et récupérer les photos",
+     "Rien : les photos étaient seulement sur le téléphone",
+     "Faire sécher la RAM du téléphone pour récupérer les photos",
+     "Renommer encore les fichiers en .jpg"
+    ],
+    "ht": [
+     "Konekte nan menm kont lan sou yon lòt aparèy epi rekipere foto yo",
+     "Anyen: foto yo te sèlman sou telefòn nan",
+     "Seche RAM telefòn nan pou rekipere foto yo",
+     "Chanje non fichye yo an .jpg ankò"
+    ],
+    "es": [
+     "Iniciar sesión en la misma cuenta en otro dispositivo y recuperar las fotos",
+     "Nada: las fotos solo estaban en el teléfono",
+     "Secar la RAM del teléfono para recuperar las fotos",
+     "Volver a llamar .jpg a los archivos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Synced files also live on the server, so they survive the loss of the phone — as long as you can still sign in (keep your password and recovery details safe).",
+    "fr": "Les fichiers synchronisés vivent aussi sur le serveur ; ils survivent donc à la perte du téléphone — à condition de pouvoir encore te connecter (garde ton mot de passe et tes moyens de récupération en sûreté).",
+    "ht": "Fichye ki senkronize yo rete sou sèvè a tou, kidonk yo pa pèdi lè telefòn nan pèdi — depi ou ka toujou konekte (kenbe modpas ou ak enfòmasyon rekiperasyon ou an sekirite).",
+    "es": "Los archivos sincronizados también viven en el servidor, así que sobreviven a la pérdida del teléfono, siempre que puedas iniciar sesión (guarda bien tu contraseña y tus datos de recuperación)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Your photos sync to the cloud. You delete one on the phone by mistake. Why is sync alone not a full backup?",
+    "fr": "Tes photos se synchronisent avec le nuage. Tu en effaces une sur le téléphone par erreur. Pourquoi la synchronisation seule n’est-elle pas une vraie sauvegarde ?",
+    "ht": "Foto ou yo senkronize ak nwaj la. Ou efase youn sou telefòn nan pa erè. Poukisa senkronizasyon pou kont li pa yon vrè kopi sekou?",
+    "es": "Tus fotos se sincronizan con la nube. Borras una en el teléfono por error. ¿Por qué la sincronización sola no es una copia de seguridad completa?"
+   },
+   "o": {
+    "en": [
+     "The deletion is copied to the cloud too; the photo may stay in the bin only for a limited time",
+     "Sync makes the photo bigger",
+     "Sync only works for music",
+     "The cloud never deletes anything, so nothing can go wrong"
+    ],
+    "fr": [
+     "L’effacement est copié dans le nuage aussi ; la photo ne reste parfois dans la corbeille que pour un temps limité",
+     "La synchronisation rend la photo plus grosse",
+     "La synchronisation ne marche que pour la musique",
+     "Le nuage n’efface jamais rien, donc rien ne peut mal tourner"
+    ],
+    "ht": [
+     "Efasman an kopye nan nwaj la tou; foto a ka rete nan kòbèy la sèlman pou yon tan limite",
+     "Senkronizasyon fè foto a pi gwo",
+     "Senkronizasyon mache sèlman pou mizik",
+     "Nwaj la pa janm efase anyen, kidonk anyen pa ka mal pase"
+    ],
+    "es": [
+     "El borrado se copia también en la nube; la foto quizá quede en la papelera solo por un tiempo limitado",
+     "La sincronización agranda la foto",
+     "La sincronización solo sirve para música",
+     "La nube nunca borra nada, así que nada puede salir mal"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Sync copies every change — mistakes included. A real backup is a separate copy that a deletion on the phone does not touch.",
+    "fr": "La synchronisation copie chaque changement — erreurs comprises. Une vraie sauvegarde est une copie séparée qu’un effacement sur le téléphone ne touche pas.",
+    "ht": "Senkronizasyon kopye chak chanjman — ansanm ak erè yo. Yon vrè kopi sekou se yon kopi apa yon efasman sou telefòn nan pa touche.",
+    "es": "La sincronización copia cada cambio, errores incluidos. Una copia de seguridad de verdad es una copia aparte que un borrado en el teléfono no toca."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Before you remove (uninstall) an app from the phone, what should you check — with a parent’s permission?",
+    "fr": "Avant de supprimer (désinstaller) une application du téléphone, que dois-tu vérifier — avec la permission d’un parent ?",
+    "ht": "Anvan ou retire (dezenstale) yon aplikasyon sou telefòn nan, kisa ou dwe verifye — ak pèmisyon yon paran?",
+    "es": "Antes de quitar (desinstalar) una aplicación del teléfono, ¿qué debes revisar, con permiso de un adulto de la familia?"
+   },
+   "o": {
+    "en": [
+     "Whether it holds files or data you need that are kept only inside that app",
+     "Whether its icon is blue",
+     "How many letters its name has",
+     "Nothing — removing an app never deletes data"
+    ],
+    "fr": [
+     "Si elle contient des fichiers ou des données dont tu as besoin et qui sont gardés seulement dans cette application",
+     "Si son icône est bleue",
+     "Combien de lettres a son nom",
+     "Rien — supprimer une application n’efface jamais de données"
+    ],
+    "ht": [
+     "Si li gen fichye oswa done ou bezwen ki rete sèlman anndan aplikasyon sa a",
+     "Si ikòn li ble",
+     "Konbyen lèt non li genyen",
+     "Anyen — retire yon aplikasyon pa janm efase done"
+    ],
+    "es": [
+     "Si guarda archivos o datos que necesitas y que solo están dentro de esa aplicación",
+     "Si su icono es azul",
+     "Cuántas letras tiene su nombre",
+     "Nada: quitar una aplicación nunca borra datos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Removing an app usually deletes the data only it kept (game progress, notes, recordings). Export or back up what you need first.",
+    "fr": "Supprimer une application efface en général les données qu’elle seule gardait (progression d’un jeu, notes, enregistrements). Exporte ou sauvegarde d’abord ce dont tu as besoin.",
+    "ht": "Retire yon aplikasyon anjeneral efase done sèl li te kenbe (pwogrè nan yon jwèt, nòt, anrejistreman). Ekspòte oswa fè kopi sa ou bezwen anvan.",
+    "es": "Quitar una aplicación suele borrar los datos que solo ella guardaba (avance de un juego, notas, grabaciones). Exporta o copia primero lo que necesites."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A top folder “School” holds 5 subject folders, and each subject folder holds 2 term folders. How many folders are there in all, counting “School” itself? Type the number.",
+    "fr": "Un dossier principal « École » contient 5 dossiers de matières, et chaque dossier de matière contient 2 dossiers de trimestre. Combien de dossiers y a-t-il en tout, en comptant « École » lui-même ? Tape le nombre.",
+    "ht": "Yon dosye anlè « Lekòl » gen 5 dosye matyè, e chak dosye matyè gen 2 dosye trimès. Konbyen dosye ki genyen antou, si ou konte « Lekòl » li menm? Tape chif la.",
+    "es": "Una carpeta principal «Escuela» contiene 5 carpetas de materias, y cada carpeta de materia contiene 2 carpetas de trimestre. ¿Cuántas carpetas hay en total, contando «Escuela»? Escribe el número."
+   },
+   "a": "16",
+   "calc": "1+5+5*2",
+   "why": {
+    "en": "1 (School) + 5 (subjects) + 5 × 2 = 10 (terms) = 16 folders.",
+    "fr": "1 (École) + 5 (matières) + 5 × 2 = 10 (trimestres) = 16 dossiers.",
+    "ht": "1 (Lekòl) + 5 (matyè) + 5 × 2 = 10 (trimès) = 16 dosye.",
+    "es": "1 (Escuela) + 5 (materias) + 5 × 2 = 10 (trimestres) = 16 carpetas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Who made the Pinakes, lists of authors and works arranged by subject at the Library of Alexandria — often called the first library catalogue?",
+    "fr": "Qui dressa les Pinakes, des listes d’auteurs et d’œuvres classées par sujet à la bibliothèque d’Alexandrie — souvent appelées le premier catalogue de bibliothèque ?",
+    "ht": "Kiyès ki te fè Pinakes yo, lis otè ak zèv ranje pa sijè nan bibliyotèk Aleksandri — yo souvan rele l premye katalòg bibliyotèk?",
+    "es": "¿Quién hizo los Pinakes, listas de autores y obras ordenadas por tema en la Biblioteca de Alejandría, a menudo llamadas el primer catálogo de biblioteca?"
+   },
+   "o": {
+    "en": [
+     "Callimachus",
+     "Melvil Dewey",
+     "Peter Krogh",
+     "Leibniz"
+    ],
+    "fr": [
+     "Callimaque",
+     "Melvil Dewey",
+     "Peter Krogh",
+     "Leibniz"
+    ],
+    "ht": [
+     "Kalimak",
+     "Melvil Dewey",
+     "Peter Krogh",
+     "Leibniz"
+    ],
+    "es": [
+     "Calímaco",
+     "Melvil Dewey",
+     "Peter Krogh",
+     "Leibniz"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Callimachus, 3rd century BCE. Dewey published his library classification in 1876, Krogh made the 3-2-1 rule popular, and Leibniz wrote on binary (CS8.2).",
+    "fr": "Callimaque, IIIe siècle av. J.-C. Dewey publia sa classification en 1876, Krogh rendit célèbre la règle 3-2-1, et Leibniz écrivit sur le binaire (CS8.2).",
+    "ht": "Kalimak, 3yèm syèk anvan epòk nou an. Dewey te pibliye klasifikasyon li an 1876, Krogh te fè règ 3-2-1 la popilè, e Leibniz te ekri sou binè (CS8.2).",
+    "es": "Calímaco, siglo III a. C. Dewey publicó su clasificación en 1876, Krogh popularizó la regla 3-2-1 y Leibniz escribió sobre el binario (CS8.2)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In what year did Melvil Dewey publish his system that sorts library books into ten main classes? Type the number.",
+    "fr": "En quelle année Melvil Dewey publia-t-il son système qui range les livres en dix grandes classes ? Tape le nombre.",
+    "ht": "Nan ki ane Melvil Dewey te pibliye sistèm li ki ranje liv bibliyotèk nan dis gwo klas? Tape chif la.",
+    "es": "¿En qué año publicó Melvil Dewey su sistema que ordena los libros en diez grandes clases? Escribe el número."
+   },
+   "a": "1876",
+   "calc": "1876",
+   "why": {
+    "en": "1876: classes numbered 000 to 999, each divided again by ten — a tree, like folders inside folders.",
+    "fr": "1876 : des classes numérotées de 000 à 999, chacune redivisée par dix — un arbre, comme des dossiers dans des dossiers.",
+    "ht": "1876: klas nimewote 000 rive 999, chak divize ankò pa dis — yon pyebwa, tankou dosye anndan dosye.",
+    "es": "1876: clases numeradas del 000 al 999, cada una dividida otra vez en diez: un árbol, como carpetas dentro de carpetas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which file name follows the rules of this lesson best?",
+    "fr": "Quel nom de fichier suit le mieux les règles de cette leçon ?",
+    "ht": "Ki non fichye ki swiv règ leson sa a pi byen?",
+    "es": "¿Qué nombre de archivo sigue mejor las reglas de esta lección?"
+   },
+   "o": {
+    "en": [
+     "2027-02-01_science_lab_plants_v2.docx",
+     "final FINAL lab (new).docx",
+     "lab?report:plants.docx",
+     "Document1.docx"
+    ],
+    "fr": [
+     "2027-02-01_sciences_labo_plantes_v2.docx",
+     "final FINAL labo (nouveau).docx",
+     "labo?rapport:plantes.docx",
+     "Document1.docx"
+    ],
+    "ht": [
+     "2027-02-01_syans_labo_plant_v2.docx",
+     "final FINAL labo (nouvo).docx",
+     "labo?rapò:plant.docx",
+     "Dokiman1.docx"
+    ],
+    "es": [
+     "2027-02-01_ciencias_lab_plantas_v2.docx",
+     "final FINAL lab (nuevo).docx",
+     "lab?informe:plantas.docx",
+     "Documento1.docx"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "It starts with a year-first date, says the subject and the content, uses _ instead of spaces and has a clear version. ? and : are refused by some systems.",
+    "fr": "Il commence par une date année d’abord, dit la matière et le contenu, utilise _ au lieu des espaces et a une version claire. ? et : sont refusés par certains systèmes.",
+    "ht": "Li kòmanse ak yon dat ane an premye, li di matyè a ak sa ki ladan l, li sèvi ak _ olye espas e li gen yon vèsyon klè. Kèk sistèm refize ? ak :.",
+    "es": "Empieza con una fecha con el año primero, dice la materia y el contenido, usa _ en vez de espacios y tiene una versión clara. Algunos sistemas rechazan ? y :."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Review (CS8.1 — memory and storage): you switch the phone off. Where do your saved files stay?",
+    "fr": "Révision (CS8.1 — mémoire et stockage) : tu éteins le téléphone. Où restent tes fichiers enregistrés ?",
+    "ht": "Revizyon (CS8.1 — memwa ak estokaj): ou etenn telefòn nan. Ki kote fichye ou anrejistre yo rete?",
+    "es": "Repaso (CS8.1 — memoria y almacenamiento): apagas el teléfono. ¿Dónde se quedan tus archivos guardados?"
+   },
+   "o": {
+    "en": [
+     "In storage (the flash memory), which keeps data without power",
+     "In the RAM, which keeps everything when the power is off",
+     "In the processor",
+     "In the screen"
+    ],
+    "fr": [
+     "Dans le stockage (la mémoire flash), qui garde les données sans courant",
+     "Dans la RAM, qui garde tout quand le courant est coupé",
+     "Dans le processeur",
+     "Dans l’écran"
+    ],
+    "ht": [
+     "Nan estokaj la (memwa flach la), ki kenbe done san kouran",
+     "Nan RAM nan, ki kenbe tout bagay lè kouran an koupe",
+     "Nan pwosesè a",
+     "Nan ekran an"
+    ],
+    "es": [
+     "En el almacenamiento (la memoria flash), que guarda los datos sin corriente",
+     "En la RAM, que lo guarda todo cuando se corta la corriente",
+     "En el procesador",
+     "En la pantalla"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "CS8.1: RAM is volatile and empties when the power goes; files live in storage. That is why “saving” matters.",
+    "fr": "CS8.1 : la RAM est volatile et se vide quand le courant s’arrête ; les fichiers vivent dans le stockage. C’est pourquoi « enregistrer » compte.",
+    "ht": "CS8.1: RAM volatil e li vide lè kouran an kanpe; fichye yo rete nan estokaj la. Se poutèt sa « anrejistre » enpòtan.",
+    "es": "CS8.1: la RAM es volátil y se vacía cuando se va la corriente; los archivos viven en el almacenamiento. Por eso «guardar» importa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.2 — how images are stored): an uncompressed picture is 1,000 × 1,000 pixels with 3 bytes per pixel. How many MB is it? (1 MB = 1,000,000 bytes.) Type the number.",
+    "fr": "Révision (CS8.2 — comment on stocke les images) : une image non compressée fait 1 000 × 1 000 pixels avec 3 octets par pixel. Combien de Mo fait-elle ? (1 Mo = 1 000 000 d’octets.) Tape le nombre.",
+    "ht": "Revizyon (CS8.2 — kijan yo estoke imaj): yon imaj san konpresyon fè 1 000 × 1 000 piksèl ak 3 okte pa piksèl. Konbyen MB li fè? (1 MB = 1 000 000 okte.) Tape chif la.",
+    "es": "Repaso (CS8.2 — cómo se guardan las imágenes): una imagen sin comprimir mide 1000 × 1000 píxeles con 3 bytes por píxel. ¿Cuántos MB ocupa? (1 MB = 1 000 000 de bytes.) Escribe el número."
+   },
+   "a": "3",
+   "calc": "1000*1000*3/1000000",
+   "why": {
+    "en": "1,000 × 1,000 × 3 = 3,000,000 bytes = 3 MB (CS8.2). Saved as JPEG it would be much smaller.",
+    "fr": "1 000 × 1 000 × 3 = 3 000 000 d’octets = 3 Mo (CS8.2). En JPEG, elle serait bien plus petite.",
+    "ht": "1 000 × 1 000 × 3 = 3 000 000 okte = 3 MB (CS8.2). An JPEG, li ta pi piti anpil.",
+    "es": "1000 × 1000 × 3 = 3 000 000 de bytes = 3 MB (CS8.2). En JPEG ocuparía mucho menos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.2 — text as numbers): in ASCII each character uses 1 byte. How many bytes does the file name notes.txt use (count the dot too)? Type the number.",
+    "fr": "Révision (CS8.2 — le texte en nombres) : en ASCII, chaque caractère utilise 1 octet. Combien d’octets utilise le nom de fichier notes.txt (compte aussi le point) ? Tape le nombre.",
+    "ht": "Revizyon (CS8.2 — tèks tankou nonb): an ASCII chak karaktè itilize 1 okte. Konbyen okte non fichye notes.txt la itilize (konte pwen an tou)? Tape chif la.",
+    "es": "Repaso (CS8.2 — el texto como números): en ASCII cada carácter usa 1 byte. ¿Cuántos bytes usa el nombre de archivo notes.txt (cuenta también el punto)? Escribe el número."
+   },
+   "a": "9",
+   "calc": "5+1+3",
+   "why": {
+    "en": "n-o-t-e-s (5) + the dot (1) + t-x-t (3) = 9 characters = 9 bytes (CS8.2). Even a name is stored as numbers.",
+    "fr": "n-o-t-e-s (5) + le point (1) + t-x-t (3) = 9 caractères = 9 octets (CS8.2). Même un nom est stocké en nombres.",
+    "ht": "n-o-t-e-s (5) + pwen an (1) + t-x-t (3) = 9 karaktè = 9 okte (CS8.2). Menm yon non estoke tankou nonb.",
+    "es": "n-o-t-e-s (5) + el punto (1) + t-x-t (3) = 9 caracteres = 9 bytes (CS8.2). Hasta un nombre se guarda como números."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "TWO WAYS TO COUNT A GIGABYTE. Storage makers count in metric units: 1 GB = 1,000,000,000 bytes (10⁹). Some operating systems count in powers of 2: 1 GiB (gibibyte) = 2³⁰ = 1,073,741,824 bytes, and 1 MiB = 2²⁰ = 1,048,576 bytes. The names KiB, MiB and GiB were set by the International Electrotechnical Commission in 1998 so the two meanings would not be confused. A phone sold as “128 GB” holds 128,000,000,000 bytes, which is only about 119.2 GiB — and the system and the preinstalled apps use part of it before you save anything.",
+    "BITS, BYTES AND TIME. Speeds are in bits per second; sizes in bytes. Time = size in bits ÷ speed, so megabytes × 8 ÷ megabits per second = seconds. Real transfers are slower than the advertised speed (other devices share the network, signals are weak), so use the calculation as a best case. Many home and mobile connections upload far more slowly than they download, which is why backing up a whole phone can take hours.",
+    "HOW DELETING REALLY WORKS. Emptying the bin usually does not wipe the bits at once: the file system marks the space as free and removes the entry from the folder, and the old bits stay until new data is written over them. That is why specialists can sometimes recover deleted files. Modern phones encrypt their storage: the data is scrambled with a secret key, and a factory reset throws the key away, so the old bits become unreadable. Before a phone is given away or sold, an adult should back it up, sign out of the accounts and do a factory reset.",
+    "SYNC CONFLICTS, VERSIONS AND COMPRESSION. If the same file is changed on two devices while they are offline, sync cannot know which change is right: many services keep both copies and mark one as a conflict, and many keep a version history so you can return to an earlier version. A .zip file packs many files into one and compresses them without losing anything (lossless, like PNG in CS8.2); the compression ratio = original size ÷ compressed size. Text compresses well; photos and videos that are already JPEG or MP4 hardly shrink at all."
+   ],
+   "fr": [
+    "DEUX FAÇONS DE COMPTER UN GIGAOCTET. Les fabricants de stockage comptent en unités métriques : 1 Go = 1 000 000 000 d’octets (10⁹). Certains systèmes d’exploitation comptent en puissances de 2 : 1 Gio (gibioctet) = 2³⁰ = 1 073 741 824 octets, et 1 Mio = 2²⁰ = 1 048 576 octets. Les noms Kio, Mio et Gio ont été fixés par la Commission électrotechnique internationale en 1998 pour ne plus confondre les deux sens. Un téléphone vendu « 128 Go » contient 128 000 000 000 d’octets, soit seulement environ 119,2 Gio — et le système et les applications préinstallées en utilisent une partie avant que tu n’enregistres quoi que ce soit.",
+    "BITS, OCTETS ET DURÉE. Les vitesses sont en bits par seconde ; les tailles en octets. Durée = taille en bits ÷ vitesse, donc mégaoctets × 8 ÷ mégabits par seconde = secondes. Les vrais transferts sont plus lents que la vitesse annoncée (d’autres appareils partagent le réseau, le signal est faible) : le calcul donne le meilleur cas. Beaucoup de connexions envoient bien plus lentement qu’elles ne téléchargent, c’est pourquoi sauvegarder tout un téléphone peut prendre des heures.",
+    "CE QUE FAIT VRAIMENT L’EFFACEMENT. Vider la corbeille n’efface en général pas les bits tout de suite : le système de fichiers marque la place comme libre et retire l’entrée du dossier, et les anciens bits restent jusqu’à ce que de nouvelles données soient écrites dessus. C’est pourquoi des spécialistes peuvent parfois récupérer des fichiers effacés. Les téléphones modernes chiffrent leur stockage : les données sont brouillées avec une clé secrète, et une réinitialisation d’usine jette la clé, donc les anciens bits deviennent illisibles. Avant de donner ou de vendre un téléphone, un adulte doit le sauvegarder, se déconnecter des comptes et faire une réinitialisation d’usine.",
+    "CONFLITS DE SYNCHRONISATION, VERSIONS ET COMPRESSION. Si le même fichier est modifié sur deux appareils hors connexion, la synchronisation ne peut pas savoir quel changement est le bon : beaucoup de services gardent les deux copies et marquent l’une comme conflit, et beaucoup gardent un historique des versions pour revenir à une version antérieure. Un fichier .zip réunit beaucoup de fichiers en un seul et les compresse sans rien perdre (sans perte, comme le PNG en CS8.2) ; le taux de compression = taille d’origine ÷ taille compressée. Le texte se compresse bien ; les photos et vidéos déjà en JPEG ou en MP4 ne rétrécissent presque pas."
+   ],
+   "ht": [
+    "DE FASON POU KONTE YON GIGAOKTE. Moun ki fè estokaj konte an inite metrik: 1 GB = 1 000 000 000 okte (10⁹). Kèk sistèm eksplwatasyon konte an pisans 2: 1 GiB (jibiokte) = 2³⁰ = 1 073 741 824 okte, e 1 MiB = 2²⁰ = 1 048 576 okte. Komisyon entènasyonal elektwoteknik la te fikse non KiB, MiB ak GiB an 1998 pou moun pa konfonn de sans yo. Yon telefòn yo vann « 128 GB » kenbe 128 000 000 000 okte, sa ki fè sèlman anviwon 119,2 GiB — e sistèm nan ak aplikasyon ki te deja enstale yo itilize yon pati anvan ou anrejistre anyen.",
+    "BIT, OKTE AK TAN. Vitès yo an bit pa segonn; gwosè yo an okte. Tan = gwosè an bit ÷ vitès, kidonk megaokte × 8 ÷ megabit pa segonn = segonn. Vrè transfè yo pi lan pase vitès yo anonse a (lòt aparèy pataje rezo a, siyal la fèb): kalkil la bay pi bon ka a. Anpil koneksyon voye pi dousman anpil pase yo telechaje, se poutèt sa fè kopi sekou yon telefòn antye ka pran plizyè èdtan.",
+    "SA EFASE VRÈMAN FÈ. Lè ou vide kòbèy la, anjeneral bit yo pa efase touswit: sistèm fichye a make plas la kòm lib e li retire antre a nan dosye a, e ansyen bit yo rete jiskaske nouvo done ekri sou yo. Se poutèt sa espesyalis ka pafwa rekipere fichye yo te efase. Telefòn modèn chifre estokaj yo: done yo melanje ak yon kle sekrè, e yon reyinisyalizasyon faktori jete kle a, kidonk ansyen bit yo pa ka li ankò. Anvan yo bay oswa vann yon telefòn, yon granmoun dwe fè kopi sekou, dekonekte kont yo e fè yon reyinisyalizasyon faktori.",
+    "KONFLI SENKRONIZASYON, VÈSYON AK KONPRESYON. Si yo chanje menm fichye a sou de aparèy pandan yo pa konekte, senkronizasyon pa ka konnen ki chanjman ki bon: anpil sèvis kenbe tou de kopi yo e make youn kòm konfli, e anpil kenbe yon istorik vèsyon pou ou ka retounen nan yon vèsyon anvan. Yon fichye .zip mete anpil fichye nan yon sèl e li konprese yo san pèdi anyen (san pèt, tankou PNG nan CS8.2); to konpresyon = gwosè orijinal ÷ gwosè konprese. Tèks konprese byen; foto ak videyo ki deja an JPEG oswa MP4 prèske pa diminye."
+   ],
+   "es": [
+    "DOS FORMAS DE CONTAR UN GIGABYTE. Los fabricantes de almacenamiento cuentan en unidades métricas: 1 GB = 1 000 000 000 de bytes (10⁹). Algunos sistemas operativos cuentan en potencias de 2: 1 GiB (gibibyte) = 2³⁰ = 1 073 741 824 bytes, y 1 MiB = 2²⁰ = 1 048 576 bytes. Los nombres KiB, MiB y GiB los fijó la Comisión Electrotécnica Internacional en 1998 para no confundir los dos sentidos. Un teléfono vendido como «128 GB» tiene 128 000 000 000 de bytes, que son solo unos 119,2 GiB, y el sistema y las aplicaciones preinstaladas usan una parte antes de que guardes nada.",
+    "BITS, BYTES Y TIEMPO. Las velocidades se dan en bits por segundo y los tamaños en bytes. Tiempo = tamaño en bits ÷ velocidad, así que megabytes × 8 ÷ megabits por segundo = segundos. Las transferencias reales son más lentas que la velocidad anunciada (otros dispositivos comparten la red, la señal es débil), así que el cálculo da el mejor caso. Muchas conexiones suben mucho más despacio de lo que descargan; por eso copiar un teléfono entero puede tardar horas.",
+    "QUÉ HACE DE VERDAD BORRAR. Vaciar la papelera no suele borrar los bits enseguida: el sistema de archivos marca el espacio como libre y quita la entrada de la carpeta, y los bits viejos siguen allí hasta que se escriben datos nuevos encima. Por eso los especialistas a veces pueden recuperar archivos borrados. Los teléfonos modernos cifran su almacenamiento: los datos se mezclan con una clave secreta, y un restablecimiento de fábrica tira la clave, así que los bits viejos se vuelven ilegibles. Antes de regalar o vender un teléfono, un adulto debe hacer una copia de seguridad, cerrar la sesión de las cuentas y hacer un restablecimiento de fábrica.",
+    "CONFLICTOS DE SINCRONIZACIÓN, VERSIONES Y COMPRESIÓN. Si el mismo archivo se cambia en dos dispositivos sin conexión, la sincronización no puede saber qué cambio es el correcto: muchos servicios guardan las dos copias y marcan una como conflicto, y muchos guardan un historial de versiones para volver a una versión anterior. Un archivo .zip reúne muchos archivos en uno y los comprime sin perder nada (sin pérdida, como PNG en CS8.2); la tasa de compresión = tamaño original ÷ tamaño comprimido. El texto se comprime bien; las fotos y los videos que ya están en JPEG o MP4 casi no se reducen."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "How many bytes are in 64 GB (metric, 1 GB = 1,000,000,000 bytes)? Type the number.",
+     "fr": "Combien d’octets y a-t-il dans 64 Go (métrique, 1 Go = 1 000 000 000 d’octets) ? Tape le nombre.",
+     "ht": "Konbyen okte ki genyen nan 64 GB (metrik, 1 GB = 1 000 000 000 okte)? Tape chif la.",
+     "es": "¿Cuántos bytes hay en 64 GB (métrico, 1 GB = 1 000 000 000 de bytes)? Escribe el número."
+    },
+    "a": "64000000000",
+    "calc": "64*10^9",
+    "why": {
+     "en": "64 × 10⁹ = 64,000,000,000 bytes.",
+     "fr": "64 × 10⁹ = 64 000 000 000 d’octets.",
+     "ht": "64 × 10⁹ = 64 000 000 000 okte.",
+     "es": "64 × 10⁹ = 64 000 000 000 de bytes."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many bytes are in 1 GiB (2³⁰)? Type the number.",
+     "fr": "Combien d’octets y a-t-il dans 1 Gio (2³⁰) ? Tape le nombre.",
+     "ht": "Konbyen okte ki genyen nan 1 GiB (2³⁰)? Tape chif la.",
+     "es": "¿Cuántos bytes hay en 1 GiB (2³⁰)? Escribe el número."
+    },
+    "a": "1073741824",
+    "calc": "2^30",
+    "why": {
+     "en": "2³⁰ = 1,024 × 1,024 × 1,024 = 1,073,741,824 bytes.",
+     "fr": "2³⁰ = 1 024 × 1 024 × 1 024 = 1 073 741 824 octets.",
+     "ht": "2³⁰ = 1 024 × 1 024 × 1 024 = 1 073 741 824 okte.",
+     "es": "2³⁰ = 1024 × 1024 × 1024 = 1 073 741 824 bytes."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many bytes MORE does 1 GiB have than 1 GB? Type the number.",
+     "fr": "Combien d’octets DE PLUS 1 Gio a-t-il que 1 Go ? Tape le nombre.",
+     "ht": "Konbyen okte ANPLIS 1 GiB genyen pase 1 GB? Tape chif la.",
+     "es": "¿Cuántos bytes MÁS tiene 1 GiB que 1 GB? Escribe el número."
+    },
+    "a": "73741824",
+    "calc": "2^30-10^9",
+    "why": {
+     "en": "1,073,741,824 − 1,000,000,000 = 73,741,824 bytes: about 7.4% more, which is why a “128 GB” phone shows about 119 GiB.",
+     "fr": "1 073 741 824 − 1 000 000 000 = 73 741 824 octets : environ 7,4 % de plus, d’où les environ 119 Gio d’un téléphone « 128 Go ».",
+     "ht": "1 073 741 824 − 1 000 000 000 = 73 741 824 okte: anviwon 7,4 % anplis, se poutèt sa yon telefòn « 128 GB » montre anviwon 119 GiB.",
+     "es": "1 073 741 824 − 1 000 000 000 = 73 741 824 bytes: un 7,4 % más, por eso un teléfono de «128 GB» muestra unos 119 GiB."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 1.5 GB video is uploaded at 10 megabits per second. How many minutes does it take (best case)? Type the number.",
+     "fr": "Une vidéo de 1,5 Go est envoyée à 10 mégabits par seconde. Combien de minutes faut-il (au mieux) ? Tape le nombre.",
+     "ht": "Yo voye yon videyo 1,5 GB a 10 megabit pa segonn. Konbyen minit sa pran (pi bon ka)? Tape chif la.",
+     "es": "Se sube un video de 1,5 GB a 10 megabits por segundo. ¿Cuántos minutos tarda (en el mejor caso)? Escribe el número."
+    },
+    "a": "20",
+    "calc": "1.5*1000*8/10/60",
+    "why": {
+     "en": "1.5 GB = 1,500 MB; × 8 = 12,000 megabits; ÷ 10 = 1,200 s; ÷ 60 = 20 minutes.",
+     "fr": "1,5 Go = 1 500 Mo ; × 8 = 12 000 mégabits ; ÷ 10 = 1 200 s ; ÷ 60 = 20 minutes.",
+     "ht": "1,5 GB = 1 500 MB; × 8 = 12 000 megabit; ÷ 10 = 1 200 s; ÷ 60 = 20 minit.",
+     "es": "1,5 GB = 1500 MB; × 8 = 12 000 megabits; ÷ 10 = 1200 s; ÷ 60 = 20 minutos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "You download 2 GB at 40 megabits per second. How many seconds does it take (best case)? Type the number.",
+     "fr": "Tu télécharges 2 Go à 40 mégabits par seconde. Combien de secondes faut-il (au mieux) ? Tape le nombre.",
+     "ht": "Ou telechaje 2 GB a 40 megabit pa segonn. Konbyen segonn sa pran (pi bon ka)? Tape chif la.",
+     "es": "Descargas 2 GB a 40 megabits por segundo. ¿Cuántos segundos tarda (en el mejor caso)? Escribe el número."
+    },
+    "a": "400",
+    "calc": "2*1000*8/40",
+    "why": {
+     "en": "2,000 MB × 8 = 16,000 megabits; 16,000 ÷ 40 = 400 seconds (6 min 40 s).",
+     "fr": "2 000 Mo × 8 = 16 000 mégabits ; 16 000 ÷ 40 = 400 secondes (6 min 40 s).",
+     "ht": "2 000 MB × 8 = 16 000 megabit; 16 000 ÷ 40 = 400 segonn (6 min 40 s).",
+     "es": "2000 MB × 8 = 16 000 megabits; 16 000 ÷ 40 = 400 segundos (6 min 40 s)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A folder of text files is 50 MB; zipped, it is 20 MB. What is the compression ratio (original ÷ compressed)? Type the number.",
+     "fr": "Un dossier de fichiers texte fait 50 Mo ; compressé en zip, il fait 20 Mo. Quel est le taux de compression (origine ÷ compressé) ? Tape le nombre.",
+     "ht": "Yon dosye fichye tèks fè 50 MB; an zip, li fè 20 MB. Ki to konpresyon an (orijinal ÷ konprese)? Tape chif la.",
+     "es": "Una carpeta de archivos de texto ocupa 50 MB; comprimida en zip, 20 MB. ¿Cuál es la tasa de compresión (original ÷ comprimido)? Escribe el número."
+    },
+    "a": "2.5",
+    "calc": "50/20",
+    "why": {
+     "en": "50 ÷ 20 = 2.5: the zip is 2.5 times smaller, and unzipping gives back every byte (lossless).",
+     "fr": "50 ÷ 20 = 2,5 : le zip est 2,5 fois plus petit, et le décompresser rend chaque octet (sans perte).",
+     "ht": "50 ÷ 20 = 2,5: zip la 2,5 fwa pi piti, e lè ou dekonprese l ou jwenn chak okte (san pèt).",
+     "es": "50 ÷ 20 = 2,5: el zip es 2,5 veces más pequeño y al descomprimirlo vuelve cada byte (sin pérdida)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "You follow the 3-2-1 rule for 12 GB of family photos. How many GB of storage do all the copies use together? Type the number.",
+     "fr": "Tu suis la règle 3-2-1 pour 12 Go de photos de famille. Combien de Go de stockage toutes les copies utilisent-elles ensemble ? Tape le nombre.",
+     "ht": "Ou swiv règ 3-2-1 la pou 12 GB foto fanmi. Konbyen GB estokaj tout kopi yo itilize ansanm? Tape chif la.",
+     "es": "Sigues la regla 3-2-1 para 12 GB de fotos de la familia. ¿Cuántos GB de almacenamiento usan todas las copias juntas? Escribe el número."
+    },
+    "a": "36",
+    "calc": "12*3",
+    "why": {
+     "en": "3 copies × 12 GB = 36 GB, spread over at least 2 kinds of storage.",
+     "fr": "3 copies × 12 Go = 36 Go, répartis sur au moins 2 sortes de stockage.",
+     "ht": "3 kopi × 12 GB = 36 GB, separe sou omwen 2 kalite estokaj.",
+     "es": "3 copias × 12 GB = 36 GB, repartidos en al menos 2 tipos de almacenamiento."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A phone has 30 GB free and you add about 2.5 GB of photos and videos a month. After how many months will it be full? Type the number.",
+     "fr": "Un téléphone a 30 Go libres et tu ajoutes environ 2,5 Go de photos et vidéos par mois. Au bout de combien de mois sera-t-il plein ? Tape le nombre.",
+     "ht": "Yon telefòn gen 30 GB lib e ou ajoute anviwon 2,5 GB foto ak videyo chak mwa. Apre konbyen mwa li ap plen? Tape chif la.",
+     "es": "Un teléfono tiene 30 GB libres y añades unos 2,5 GB de fotos y videos al mes. ¿Después de cuántos meses estará lleno? Escribe el número."
+    },
+    "a": "12",
+    "calc": "30/2.5",
+    "why": {
+     "en": "30 ÷ 2.5 = 12 months — plan the next backup and clean-up well before then.",
+     "fr": "30 ÷ 2,5 = 12 mois — prévois la prochaine sauvegarde et le tri bien avant.",
+     "ht": "30 ÷ 2,5 = 12 mwa — planifye pwochen kopi sekou ak netwayaj la byen anvan sa.",
+     "es": "30 ÷ 2,5 = 12 meses: planifica la próxima copia y la limpieza mucho antes."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A 128 GB phone: the system and preinstalled apps use 18 GB, your apps 25 GB, and 40 GB are free. How many GB do your photos and videos use (assume nothing else is stored)? Type the number.",
+     "fr": "Un téléphone de 128 Go : le système et les applications préinstallées utilisent 18 Go, tes applications 25 Go, et 40 Go sont libres. Combien de Go tes photos et vidéos utilisent-elles (s’il n’y a rien d’autre) ? Tape le nombre.",
+     "ht": "Yon telefòn 128 GB: sistèm nan ak aplikasyon ki te deja enstale yo itilize 18 GB, aplikasyon ou yo 25 GB, e 40 GB lib. Konbyen GB foto ak videyo ou yo itilize (si pa gen lòt bagay)? Tape chif la.",
+     "es": "Un teléfono de 128 GB: el sistema y las aplicaciones preinstaladas usan 18 GB, tus aplicaciones 25 GB y hay 40 GB libres. ¿Cuántos GB usan tus fotos y videos (si no hay nada más)? Escribe el número."
+    },
+    "a": "45",
+    "calc": "128-18-25-40",
+    "why": {
+     "en": "128 − 18 − 25 − 40 = 45 GB.",
+     "fr": "128 − 18 − 25 − 40 = 45 Go.",
+     "ht": "128 − 18 − 25 − 40 = 45 GB.",
+     "es": "128 − 18 − 25 − 40 = 45 GB."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "You edit the same essay on the phone and on a computer while both are offline. When they reconnect, what do many sync services do?",
+     "fr": "Tu modifies le même essai sur le téléphone et sur un ordinateur, les deux hors connexion. Quand ils se reconnectent, que font beaucoup de services de synchronisation ?",
+     "ht": "Ou chanje menm redaksyon an sou telefòn nan ak sou yon òdinatè pandan tou de pa konekte. Lè yo konekte ankò, kisa anpil sèvis senkronizasyon fè?",
+     "es": "Editas el mismo ensayo en el teléfono y en una computadora, los dos sin conexión. Cuando se reconectan, ¿qué hacen muchos servicios de sincronización?"
+    },
+    "o": {
+     "en": [
+      "Keep both copies and mark one as a conflict, so you choose",
+      "Delete both copies",
+      "Always keep the shorter version",
+      "Join the two essays word by word without telling you"
+     ],
+     "fr": [
+      "Garder les deux copies et marquer l’une comme conflit, pour que tu choisisses",
+      "Effacer les deux copies",
+      "Toujours garder la version la plus courte",
+      "Fusionner les deux essais mot à mot sans te le dire"
+     ],
+     "ht": [
+      "Kenbe tou de kopi yo e make youn kòm konfli, pou se ou ki chwazi",
+      "Efase tou de kopi yo",
+      "Toujou kenbe vèsyon ki pi kout la",
+      "Mete de redaksyon yo ansanm mo pa mo san di w anyen"
+     ],
+     "es": [
+      "Guardar las dos copias y marcar una como conflicto para que elijas tú",
+      "Borrar las dos copias",
+      "Guardar siempre la versión más corta",
+      "Unir los dos ensayos palabra por palabra sin avisarte"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Sync cannot know which change you meant, so a safe service keeps both (a “conflicted copy”) and lets a person decide.",
+     "fr": "La synchronisation ne peut pas savoir quel changement tu voulais ; un service prudent garde donc les deux (une « copie en conflit ») et laisse une personne décider.",
+     "ht": "Senkronizasyon pa ka konnen ki chanjman ou te vle; kidonk yon sèvis ki pridan kenbe tou de (yon « kopi an konfli ») e kite yon moun deside.",
+     "es": "La sincronización no puede saber qué cambio querías, así que un servicio prudente guarda las dos (una «copia en conflicto») y deja que una persona decida."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Why can a deleted file sometimes be recovered even after the bin is emptied?",
+     "fr": "Pourquoi un fichier effacé peut-il parfois être récupéré même après avoir vidé la corbeille ?",
+     "ht": "Poukisa yo ka pafwa rekipere yon fichye yo efase menm apre yo fin vide kòbèy la?",
+     "es": "¿Por qué a veces se puede recuperar un archivo borrado incluso después de vaciar la papelera?"
+    },
+    "o": {
+     "en": [
+      "Its space is only marked as free; the old bits stay until new data is written over them",
+      "The phone sends every deleted file to the manufacturer",
+      "Files cannot really be deleted from flash memory",
+      "The extension keeps a hidden copy"
+     ],
+     "fr": [
+      "Sa place est seulement marquée comme libre ; les anciens bits restent jusqu’à ce que de nouvelles données soient écrites dessus",
+      "Le téléphone envoie chaque fichier effacé au fabricant",
+      "On ne peut pas vraiment effacer un fichier de la mémoire flash",
+      "L’extension garde une copie cachée"
+     ],
+     "ht": [
+      "Plas li make sèlman kòm lib; ansyen bit yo rete jiskaske nouvo done ekri sou yo",
+      "Telefòn nan voye chak fichye yo efase bay faktori a",
+      "Ou pa ka vrèman efase yon fichye nan memwa flach",
+      "Ekstansyon an kenbe yon kopi kache"
+     ],
+     "es": [
+      "Su espacio solo se marca como libre; los bits viejos siguen hasta que se escriben datos nuevos encima",
+      "El teléfono envía cada archivo borrado al fabricante",
+      "Los archivos no se pueden borrar de verdad de la memoria flash",
+      "La extensión guarda una copia escondida"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Deleting removes the folder entry and frees the space; the bits remain until overwritten. Encryption plus a factory reset makes them unreadable.",
+     "fr": "Effacer retire l’entrée du dossier et libère la place ; les bits restent jusqu’à être remplacés. Le chiffrement plus une réinitialisation d’usine les rend illisibles.",
+     "ht": "Efase retire antre a nan dosye a e libere plas la; bit yo rete jiskaske yo ekri lòt sou yo. Chifreman plis yon reyinisyalizasyon faktori fè yo pa ka li.",
+     "es": "Borrar quita la entrada de la carpeta y libera el espacio; los bits siguen hasta que se sobrescriben. El cifrado más un restablecimiento de fábrica los vuelve ilegibles."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal; no outside websites, nothing to install). (1) Backup calculator in the built-in sheet, cells A1–C10: type labels in column A and numbers in column B. B1 = GB of photos and videos to back up, B2 = upload speed in megabits per second, B3 = GB added each month. In B4 type =B1*1000*8/B2/3600 for the hours a full upload takes (best case). B5 = free cloud space in GB, and in B6 type =(B5-B1)/B3 for the months until that space is full (a negative number means it is already too small). B7 = 3 (copies in the 3-2-1 rule) and in B8 type =B1*B7 for the GB all the copies use together. Try the example 40 GB, 5 megabits per second, 2 GB a month and 15 GB free, then — with a parent’s permission — your family’s real numbers, and write what the results mean. (2) In about 150 words, write a backup plan for a small shop in Port-au-Prince that keeps all its invoices on one laptop: what could go wrong (theft, flood, power cuts, a broken drive, a folder deleted by mistake) and how the 3-2-1 rule would protect it. (3) In about 80 words, explain why a phone sold as “128 GB” may show about 119 GB, using the words GB, GiB and powers of 2.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal ; pas de sites extérieurs, rien à installer). (1) Calculateur de sauvegarde dans le tableur intégré, cellules A1–C10 : tape des étiquettes en colonne A et des nombres en colonne B. B1 = Go de photos et vidéos à sauvegarder, B2 = vitesse d’envoi en mégabits par seconde, B3 = Go ajoutés chaque mois. En B4 tape =B1*1000*8/B2/3600 pour les heures que prend un envoi complet (au mieux). B5 = espace libre dans le nuage en Go, et en B6 tape =(B5-B1)/B3 pour les mois avant que cet espace soit plein (un nombre négatif veut dire qu’il est déjà trop petit). B7 = 3 (copies de la règle 3-2-1) et en B8 tape =B1*B7 pour les Go qu’utilisent toutes les copies ensemble. Essaie l’exemple 40 Go, 5 mégabits par seconde, 2 Go par mois et 15 Go libres, puis — avec la permission d’un parent — les vrais nombres de ta famille, et écris ce que les résultats veulent dire. (2) En environ 150 mots, écris un plan de sauvegarde pour une petite boutique de Port-au-Prince qui garde toutes ses factures sur un seul ordinateur portable : ce qui pourrait mal tourner (vol, inondation, coupures de courant, disque en panne, dossier effacé par erreur) et comment la règle 3-2-1 la protégerait. (3) En environ 80 mots, explique pourquoi un téléphone vendu « 128 Go » peut afficher environ 119 Go, avec les mots Go, Gio et puissances de 2.",
+   "ht": "Pwojè pou ale pi fon (20–30 minit, tape nan jounal ou; pa gen sit deyò, pa gen anyen pou enstale). (1) Kalkilatè kopi sekou nan fèy kalkil entegre a, selil A1–C10: tape etikèt nan kolòn A ak nonb nan kolòn B. B1 = GB foto ak videyo pou fè kopi, B2 = vitès voye an megabit pa segonn, B3 = GB ou ajoute chak mwa. Nan B4 tape =B1*1000*8/B2/3600 pou kantite èdtan yon voye konplè pran (pi bon ka). B5 = espas lib nan nwaj la an GB, e nan B6 tape =(B5-B1)/B3 pou kantite mwa anvan espas sa a plen (yon nonb negatif vle di li deja twò piti). B7 = 3 (kopi nan règ 3-2-1 la) e nan B8 tape =B1*B7 pou kantite GB tout kopi yo itilize ansanm. Eseye egzanp 40 GB, 5 megabit pa segonn, 2 GB pa mwa ak 15 GB lib, apre sa — ak pèmisyon yon paran — vrè nonb fanmi ou, e ekri sa rezilta yo vle di. (2) Nan anviwon 150 mo, ekri yon plan kopi sekou pou yon ti boutik Pòtoprens ki kenbe tout fakti li sou yon sèl laptòp: sa ki ka mal pase (vòl, inondasyon, kouran ki koupe, yon disk ki pran pan, yon dosye yo efase pa erè) e kijan règ 3-2-1 la ta pwoteje l. (3) Nan anviwon 80 mo, eksplike poukisa yon telefòn yo vann « 128 GB » ka montre anviwon 119 GB, ak mo GB, GiB ak pisans 2.",
+   "es": "Proyecto para ir más lejos (20–30 minutos, escrito en tu diario; sin sitios externos, nada que instalar). (1) Calculadora de copias en la hoja integrada, celdas A1–C10: escribe etiquetas en la columna A y números en la columna B. B1 = GB de fotos y videos que copiar, B2 = velocidad de subida en megabits por segundo, B3 = GB añadidos cada mes. En B4 escribe =B1*1000*8/B2/3600 para las horas que tarda una subida completa (en el mejor caso). B5 = espacio libre en la nube en GB, y en B6 escribe =(B5-B1)/B3 para los meses hasta que ese espacio se llene (un número negativo significa que ya es demasiado pequeño). B7 = 3 (copias de la regla 3-2-1) y en B8 escribe =B1*B7 para los GB que usan todas las copias juntas. Prueba el ejemplo 40 GB, 5 megabits por segundo, 2 GB al mes y 15 GB libres; luego, con permiso de un adulto de la familia, los números reales de tu familia, y escribe qué significan los resultados. (2) En unas 150 palabras, escribe un plan de copias para una pequeña tienda de Puerto Príncipe que guarda todas sus facturas en una sola laptop: qué podría salir mal (robo, inundación, cortes de luz, un disco averiado, una carpeta borrada por error) y cómo la protegería la regla 3-2-1. (3) En unas 80 palabras, explica por qué un teléfono vendido como «128 GB» puede mostrar unos 119 GB, con las palabras GB, GiB y potencias de 2."
+  }
+ }
+}
