@@ -1069,7 +1069,20 @@ async function block(subject) {
     }
     // more of the same: today's questions not yet used, then the practice and check again, then review
     const same = pool.filter((x) => !check.includes(x) && !practice.includes(x)).concat(practice, check, rev.filter((x) => !pool.includes(x)));
-    moreItems = extraOrder(res.check, harder, same);
+    // so the material never runs out before the planned time (owner, Dec 16 2026: "Student is still going through
+    // material faster than expected"): then his earlier lessons in this subject (spaced review, advanced parts too),
+    // then the lessons ahead — curated, answer-checked items only
+    const typedFirst = (xs) => xs.filter((x) => x.type !== 'mc').concat(xs.filter((x) => x.type === 'mc'));
+    const earlierSkills = [...new Set((S.rec.days || []).filter((d) => d.date < today()).reverse()
+      .flatMap((d) => (d.plan?.blocks || []).filter((x) => x.subject === subject).flatMap((x) => x.skills8 || [])))].filter((id) => !(b.skills8 || []).includes(id)).slice(0, 6);
+    const aheadSkills = [...new Set((SPECIALS.includes(subject) ? (S.C.cur.specials?.weeks || []).filter((w) => w.week > plan.week).flatMap((w) => w[subject] || []) : upcoming))].filter((id) => !(b.skills8 || []).includes(id) && id !== ch?.lesson).slice(0, 2);
+    const fromLessons = async (ids, tag) => { const out = [];
+      for (const id of ids) { const les = await curated(id); if (!les) continue;
+        curatedItems(les).forEach((it) => out.push({ ...it, id: `${tag}-${it.id}` }));
+        (les.advanced?.practice || []).forEach((p0, k) => { const it = curatedItems({ ...les, practice: [p0] })[0]; if (it) out.push({ ...it, id: `${tag}-adv:${id}:${k}` }); }); }
+      return typedFirst(out); };
+    const review = await fromLessons(earlierSkills, 'rv'), ahead = await fromLessons(aheadSkills, 'ah');
+    moreItems = extraOrder(res.check, typedFirst(harder), typedFirst(same)).concat(review, ahead).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).slice(0, 240);
     const done = (res.more?.rounds || []).filter((r) => !r.written), k = done.length;
     moreRound = needsMore(res, b.minutes, subject) ? roundItems(moreItems, k).map((it) => ({ ...it, id: `m${k}-${it.id}` })) : [];
     const used = minutesUsed(res), target = minutesTarget(b.minutes), left = minutesLeft(res, b.minutes);
