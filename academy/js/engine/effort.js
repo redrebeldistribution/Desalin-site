@@ -18,11 +18,21 @@ export function gate(res, practiceIds) {
   return { practiceLeft, open: practiceLeft === 0 };
 }
 
-/** Seconds between answers (the first from when the check opened); rushed when most are under RAPID_SEC. */
-export function rushed(openedAt, answerTimes) {
-  const t = [...answerTimes].filter(Number.isFinite).sort((a, b) => a - b);
-  if (t.length < 3) return false;
-  let prev = openedAt, fast = 0;
-  for (const x of t) { if ((x - prev) / 1000 < RAPID_SEC) fast++; prev = x; }
-  return fast / t.length >= RAPID_SHARE;
+// Fairness (owner, Dec 16 2026: "Sometimes the app tells student he answered too fast when it's questions being repeated
+// or multiple choice answers"): a question the student has seen before is recall, not guessing, so it is never counted;
+// and the time allowed depends on how much there is to read (question + options at a fast 6 words a second, between
+// 1.5 and 6 seconds), so a short multiple-choice question answered quickly is not "too fast".
+export const minSeconds = (words) => Math.min(RAPID_SEC, Math.max(1.5, (words || 0) / 6));
+export const wordCount = (...texts) => texts.flat().join(' ').split(/\s+/).filter(Boolean).length;
+
+/** answers: [{ at: ms, words, seen }]. Rushed when at least 3 new (unseen) questions were answered and most of them
+ *  came faster than they could be read. */
+export function rushed(openedAt, answers) {
+  const t = answers.filter((a) => Number.isFinite(a?.at)).sort((a, b) => a.at - b.at);
+  let prev = openedAt, fresh = 0, fast = 0;
+  for (const a of t) {
+    if (!a.seen) { fresh++; if ((a.at - prev) / 1000 < minSeconds(a.words)) fast++; }
+    prev = a.at;
+  }
+  return fresh >= 3 && fast / fresh >= RAPID_SHARE;
 }

@@ -10,7 +10,7 @@ import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
 import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack, SPECIALS } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
-import { gate, rushed } from './engine/effort.js';
+import { gate, rushed, wordCount } from './engine/effort.js';
 import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundItems, addRound } from './engine/timeontask.js';
 import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
 import { drillItems, checkForm, recordForm, F0_TOTAL } from './engine/verbs.js';
@@ -1128,6 +1128,10 @@ async function block(subject) {
   bindPractice();
   // Effort gate (engine/effort.js): the check opens once every practice question is tried — no minimum time, no waiting
   const pIds = practice.map((x) => x.id), ansAt = {};
+  // questions already met (earlier checks, practice tried, today's warm-up and practice) are recall, never "too fast"
+  const seen = new Set([...pIds, ...rev.map((x) => x.id)]);
+  for (const day of S.rec.days || []) for (const r of Object.values(day.results || {})) [...(r.items || []), ...(r.tried || [])].forEach((id) => seen.add(id));
+  const ansList = () => check.filter((it) => ansAt[it.id]).map((it) => ({ at: ansAt[it.id], words: wordCount(it.q || '', it.o || []), seen: seen.has(it.id) }));
   let ckOpenedAt = Date.now();
   const updateGate = () => {
     if (!$('#cklock')) return;
@@ -1142,7 +1146,7 @@ async function block(subject) {
   if ($('#ckbody')) ['change', 'input'].forEach((ev) => $('#ckbody').addEventListener(ev, (e) => { const id = e.target.closest('[data-item]')?.dataset.item; if (id && !ansAt[id]) ansAt[id] = Date.now(); }));
   if ($('#ckgo')) $('#ckgo').onclick = async () => {
     // rapid guessing: most answers within a few seconds of each other → this check does not count (once)
-    if (rushed(ckOpenedAt, Object.values(ansAt)) && !res.rushedOnce) {
+    if (rushed(ckOpenedAt, ansList()) && !res.rushedOnce) {
       res.rushedOnce = true; res.rotation = (res.rotation || 0) + 1;   // other questions at once, no waiting
       S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check answered too fast to have been read (rapid guessing) — not counted; new questions given` });
       await save(); block(subject); return;
@@ -1151,7 +1155,7 @@ async function block(subject) {
     for (const it of check) { const v = answerOf(it, 'c'); if (!isBlank(v)) { answered++; if (isRight(it, v)) right++; } }
     if (answered < check.length && !confirm(L([`${check.length - answered} blank — submit anyway? Blanks count as not correct for today's check.`, `${check.length - answered} vide(s) — envoyer quand même ?`]))) return;
     res.check = Math.round((right / check.length) * 100); res.items = check.map((x) => x.id); res.endedAt = new Date().toISOString();
-    if (rushed(ckOpenedAt, Object.values(ansAt))) { res.rushedCheck = true; S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check retaken and again answered very fast (${res.check}%)` }); }
+    if (rushed(ckOpenedAt, ansList())) { res.rushedCheck = true; S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check retaken and again answered very fast (${res.check}%)` }); }
     try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {}
     addGrade(S.rec, { date: today(), subject: gradeSubject(subject), category: plan.day === 5 ? 'test' : 'daily', title: `${plan.day === 5 ? 'Friday review' : 'Mastery check'} W${plan.week}D${plan.day}: ${res.topic}`, score: right, max: check.length, source: { kind: 'check', ref: { date: today(), subject } } });
     for (const sk of b.substitute ? [b.substitute.skill] : b.k12?.skill ? [evidenceKey(subject, b.k12.skill)] : b.skills8 || []) addEvidence(S.rec, sk, today(), res.check, `check ${today()}`, check.map((x) => x.id));
