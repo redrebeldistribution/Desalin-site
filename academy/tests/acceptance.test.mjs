@@ -2572,6 +2572,8 @@ test('40. time on task (owner, Dec 15 2026: "When student is finishing work too 
   assert.deepEqual(T.extraOrder(50, harder, same).map((x) => x.id), ['s1', 'h1', 'h2'], 'weak check: more of the same first');
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   assert.match(app, /needsMore\(r, b\.minutes, b\.subject\) \? L\(\['Continue'/, 'the home page says Continue until the time is used');
+  // owner, Dec 16 2026: "Student is still going through material faster than expected" — the rounds never run dry
+  assert.match(app, /concat\(review, ahead\)/, 'earlier lessons and the lessons ahead feed the rounds'); assert.match(app, /const typedFirst =/, 'typed (recall) questions first');
 });
 
 test('43. grade-6 math (build plan item 12): the repair lessons already written stay, and the new lessons are written in the K–12 teaching order in English, French, Kreyòl and Spanish, each with 2–3 named review items from earlier math skills, 18+ new items, mostly typed recall with an independent calculation on every typed key, a Go-deeper advanced part (mostly typed) and a world connection every day, and a 6th grader is taught them in order until mastered', async () => {
