@@ -1,0 +1,1489 @@
+{
+ "skill": "M7.G7",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Transformations: reflect, rotate, translate, enlarge",
+  "fr": "Transformations : symétrie, rotation, translation, agrandissement",
+  "ht": "Transfòmasyon: refleksyon, wotasyon, translasyon, agrandisman",
+  "es": "Transformaciones: simetría, rotación, traslación, homotecia (ampliación)"
+ },
+ "goals": {
+  "en": [
+   "Name the object and the image (A → A′), tell congruent from similar, and translate shapes by a vector such as (4, −3) — 4 right and 3 down — by adding to the coordinates, and find the vector from a point and its image",
+   "Reflect points and shapes in the x-axis, the y-axis, the lines x = k and y = k, y = x and y = −x, and rotate them through 90° clockwise, 90° anticlockwise and 180° about the origin, using the coordinate rules and finding invariant points",
+   "Enlarge shapes from a centre with a scale factor k (lengths × k, area × k², angles unchanged, 0 < k < 1 makes it smaller), find k from lengths or areas, describe one transformation fully, replace two transformations by one, and find lines of symmetry and the order of rotational symmetry"
+  ],
+  "fr": [
+   "Nommer l’objet et l’image (A → A′), distinguer figures superposables (isométriques) et semblables, et appliquer une translation de vecteur (4 ; −3) — 4 vers la droite et 3 vers le bas — en ajoutant aux coordonnées, puis retrouver le vecteur à partir d’un point et de son image",
+   "Construire mentalement l’image de points et de figures par symétrie d’axe l’axe des abscisses, l’axe des ordonnées, les droites x = k et y = k, y = x et y = −x, et par rotation de 90° dans le sens des aiguilles d’une montre, de 90° dans le sens inverse et de 180° autour de l’origine, avec les règles sur les coordonnées, et trouver les points invariants",
+   "Agrandir une figure à partir d’un centre avec un facteur d’échelle k (longueurs × k, aire × k², angles conservés, 0 < k < 1 la rend plus petite), trouver k à partir de longueurs ou d’aires, décrire complètement une transformation, remplacer deux transformations par une seule, et trouver les axes de symétrie et l’ordre de symétrie de rotation"
+  ],
+  "ht": [
+   "Nonmen objè a ak imaj la (A → A′), fè diferans ant fòm kongriyan ak fòm sanblab, epi fè yon translasyon ak yon vektè tankou (4, −3) — 4 adwat ak 3 anba — lè ou ajoute sou kowòdone yo, epi jwenn vektè a apati yon pwen ak imaj li",
+   "Fè refleksyon pwen ak fòm nan aks x la, aks y la, liy x = k ak y = k, y = x ak y = −x, epi fè yo vire 90° nan sans zegwi mont, 90° nan sans kontrè zegwi mont ak 180° alantou orijin lan, avèk règ kowòdone yo, epi jwenn pwen envaryan yo",
+   "Agrandi fòm apati yon sant ak yon faktè echèl k (longè × k, sifas × k², ang pa chanje, 0 < k < 1 fè l vin pi piti), jwenn k apati longè oswa sifas, dekri yon transfòmasyon nèt, ranplase de transfòmasyon pa yon sèl, epi jwenn aks simetri ak lòd simetri wotasyon"
+  ],
+  "es": [
+   "Nombrar el objeto y la imagen (A → A′), distinguir figuras congruentes de semejantes, y trasladar figuras con un vector como (4, −3) —4 a la derecha y 3 hacia abajo— sumando a las coordenadas, y hallar el vector a partir de un punto y su imagen",
+   "Reflejar puntos y figuras respecto del eje x, del eje y, de las rectas x = k e y = k, y = x e y = −x, y girarlos 90° en sentido horario, 90° en sentido antihorario y 180° alrededor del origen, con las reglas de coordenadas, y hallar los puntos invariantes",
+   "Ampliar figuras desde un centro con un factor de escala k (longitudes × k, área × k², ángulos iguales, 0 < k < 1 la hace más pequeña), hallar k a partir de longitudes o áreas, describir completamente una transformación, sustituir dos transformaciones por una sola y hallar los ejes de simetría y el orden de simetría rotacional"
+  ]
+ },
+ "explain": {
+  "en": [
+   "TWO FOCUS ROUNDS. Round 1 (about 25 minutes): read paragraphs 1–4 and the first worked example, then do the practice on translations and reflections. Round 2 (about 25 minutes): read paragraphs 5–8 and the other two examples, then do the practice on rotations, enlargements, combined transformations and symmetry. Take a short break in between.",
+   "OBJECT, IMAGE AND NOTATION. A transformation moves or changes a shape by a rule. The shape you start with is the OBJECT; the shape you get is the IMAGE. If a point is called A, its image is called A′ (say “A prime”), and A → A′ means “A goes to A′”. Translations, reflections and rotations keep everything the same size: the image has exactly the same lengths, angles and area as the object, so the two shapes are CONGRUENT (same shape and same size; one would fit exactly on top of the other). An enlargement changes the size but keeps the shape: the angles stay the same and every length is multiplied by the same number, so the object and the image are SIMILAR. All coordinates here use the usual grid: x across (positive to the right), y up and down (positive upwards), and the ORIGIN (0, 0) where the two axes cross. You will not need paper for the practice: work with the coordinate rules, and sketch the grid in your head when it helps.",
+   "TRANSLATION: SLIDING. A translation slides every point of a shape the same distance in the same direction, with no turning and no flipping. You describe it with a VECTOR: “a units right and b units up”. Books often write it as a column with a on top and b underneath; in this lesson we write the move as (a, b). A negative a means left and a negative b means down. The rule is: ADD the vector to the coordinates, (x, y) → (x + a, y + b). Example: the translation (4, −3) means 4 right and 3 down, so A(2, 5) → A′(6, 2) and B(−1, 0) → B′(3, −3). To find the vector from a point and its image, SUBTRACT image − object: from P(4, −1) to P′(−2, 3) the move is (−2 − 4, 3 − (−1)) = (−6, 4), that is 6 left and 4 up. The image faces the same way as the object.",
+   "REFLECTION IN THE AXES AND IN THE LINES x = k AND y = k. A reflection flips a shape over a MIRROR LINE. Each image point is on the other side of the mirror line at the SAME distance from it, and the segment joining a point to its image crosses the mirror line at a right angle. Reflection in the x-axis: (x, y) → (x, −y) (only the sign of y changes). Reflection in the y-axis: (x, y) → (−x, y). The line x = k is the vertical line through all the points whose x-coordinate is k; the line y = k is horizontal. To reflect C(1, 4) in x = 3: C is 2 units to the left of the line, so C′ is 2 units to the right, C′(5, 4), and y does not change. A quick rule: in x = k the new x is 2k − x; in y = k the new y is 2k − y. So D(−2, 7) reflected in y = 1 has new y = 2 × 1 − 7 = −5: D′(−2, −5). A reflection turns the shape over: if A, B, C go round clockwise on the object, A′, B′, C′ go round anticlockwise on the image.",
+   "REFLECTION IN THE DIAGONAL LINES, AND INVARIANT POINTS. The line y = x passes through (0, 0), (1, 1), (2, 2)…; reflecting in it SWAPS the coordinates: (x, y) → (y, x), so (2, −5) → (−5, 2). The line y = −x passes through (1, −1), (−2, 2)…; reflecting in it swaps the coordinates AND changes both signs: (x, y) → (−y, −x), so (4, 1) → (−1, −4). Check with a point on the line: (3, 3) stays at (3, 3) in y = x. A point that does not move under a transformation is an INVARIANT point. For a reflection, the invariant points are exactly the points ON the mirror line: in the y-axis, (0, 4) stays where it is. A translation (other than “no move at all”) has no invariant points; a rotation has exactly one, its centre.",
+   "ROTATION: TURNING. A rotation turns a shape about a fixed point, the CENTRE OF ROTATION, through an ANGLE, in a DIRECTION: clockwise (the way the hands of a clock turn) or anticlockwise (the other way, also called counterclockwise). To describe a rotation fully you must give all three: centre, angle and direction (only a half-turn of 180° is the same both ways). About the origin there are simple rules. 90° CLOCKWISE: (x, y) → (y, −x); for example (3, 1) → (1, −3): a point in the top-right quarter moves to the bottom-right quarter, a clockwise quarter-turn. 90° ANTICLOCKWISE: (x, y) → (−y, x), so (3, 1) → (−1, 3). 180°: (x, y) → (−x, −y), so (−4, 6) → (4, −6). A turn of 90° anticlockwise is the same as 270° clockwise. Every point stays at the same distance from the centre, so lengths, angles and area are kept. Test any rule with the easy point (1, 0): a quarter-turn clockwise must send it straight down to (0, −1).",
+   "ENLARGEMENT: SAME SHAPE, NEW SIZE. An enlargement has a CENTRE and a SCALE FACTOR k. Each image point lies on the straight line from the centre through the object point, k times as far from the centre. With the centre at the origin the rule is (x, y) → (kx, ky): with k = 3, (2, 1) → (6, 3). Every length is multiplied by k (so is the perimeter), but the AREA is multiplied by k² = k × k, because both the length and the width are multiplied by k: a triangle of 3 cm² enlarged with k = 3 has an area of 3 × 9 = 27 cm². The ANGLES do NOT change, which is why the image is similar to the object. If k is between 0 and 1 the image is SMALLER (it is still called an enlargement): k = 1/2 halves every length and gives a quarter of the area. To find the scale factor, divide: k = image length ÷ object length (a side of 6 cm that becomes 15 cm gives k = 15 ÷ 6 = 2.5). From areas, take the square root: an area that goes from 3 cm² to 75 cm² is multiplied by 25, so k = 5.",
+   "DESCRIBING ONE TRANSFORMATION FULLY, AND COMBINING TWO. To describe a single transformation, give its name AND all its details: translation → the vector (how far right or left, up or down); reflection → the equation of the mirror line; rotation → centre, angle and direction; enlargement → centre and scale factor. “It turned” or “it flipped” is not enough. Two transformations one after the other can often be replaced by ONE. Reflect (2, 3) in the x-axis to (2, −3), then in the y-axis to (−2, −3): the result is the same as a rotation of 180° about the origin. Two reflections in parallel lines give a translation (twice the distance between the lines); two reflections in lines that cross give a rotation about the crossing point; two translations give one translation (add the vectors). Order can matter: reflect-then-translate is not always the same as translate-then-reflect, so do the steps in the order given.",
+   "SYMMETRY AND COMMON MISTAKES. A shape has LINE SYMMETRY if a reflection in some line maps it onto itself; that line is a line (axis) of symmetry. It has ROTATIONAL SYMMETRY if a rotation of less than 360° about its centre maps it onto itself; the ORDER of rotational symmetry is the number of positions in one full turn in which it looks exactly the same (order 1 means no rotational symmetry). A square has 4 lines of symmetry and order 4; a rectangle that is not a square has 2 lines and order 2; a regular hexagon has 6 lines and order 6; a parallelogram that is not a rectangle has no line of symmetry but order 2. The smallest turn that works is 360° ÷ order (72° for a regular pentagon). MISTAKES to avoid: (1) mixing up clockwise and anticlockwise — test with (1, 0); (2) changing the wrong sign in a reflection; (3) leaving out the centre or the direction of a rotation; (4) multiplying the area by k instead of k²; (5) moving the wrong way along an axis. Always check one point at the end."
+  ],
+  "fr": [
+   "DEUX TEMPS DE CONCENTRATION. Temps 1 (environ 25 minutes) : lis les paragraphes 1 à 4 et le premier exemple, puis fais les exercices sur les translations et les symétries axiales. Temps 2 (environ 25 minutes) : lis les paragraphes 5 à 8 et les deux autres exemples, puis fais les exercices sur les rotations, les agrandissements, les transformations composées et les symétries des figures. Fais une courte pause entre les deux.",
+   "OBJET, IMAGE ET NOTATION. Une transformation déplace ou modifie une figure selon une règle. La figure de départ est l’OBJET ; la figure obtenue est l’IMAGE. Si un point s’appelle A, son image s’appelle A′ (on dit « A prime »), et A → A′ signifie « A va en A′ ». Les translations, les symétries axiales et les rotations conservent tout : l’image a exactement les mêmes longueurs, les mêmes angles et la même aire que l’objet, donc les deux figures sont SUPERPOSABLES (on dit aussi isométriques ou congruentes : même forme et même taille). Un agrandissement change la taille mais garde la forme : les angles restent les mêmes et toutes les longueurs sont multipliées par le même nombre, donc l’objet et l’image sont SEMBLABLES. Toutes les coordonnées utilisent le repère habituel : x à l’horizontale (positif vers la droite), y à la verticale (positif vers le haut), et l’ORIGINE (0 ; 0) là où les axes se croisent. Tu n’as pas besoin de papier pour les exercices : utilise les règles sur les coordonnées et imagine le quadrillage quand cela t’aide.",
+   "LA TRANSLATION : GLISSER. Une translation fait glisser chaque point d’une figure de la même distance dans la même direction, sans tourner ni retourner. On la décrit par un VECTEUR : « a unités vers la droite et b unités vers le haut ». Les livres l’écrivent souvent en colonne, a en haut et b en bas ; dans cette leçon on écrit le déplacement (a ; b). Un a négatif veut dire vers la gauche et un b négatif vers le bas. La règle : on AJOUTE le vecteur aux coordonnées, (x ; y) → (x + a ; y + b). Exemple : la translation (4 ; −3) veut dire 4 vers la droite et 3 vers le bas, donc A(2 ; 5) → A′(6 ; 2) et B(−1 ; 0) → B′(3 ; −3). Pour trouver le vecteur à partir d’un point et de son image, on SOUSTRAIT image − objet : de P(4 ; −1) à P′(−2 ; 3), le déplacement est (−2 − 4 ; 3 − (−1)) = (−6 ; 4), soit 6 vers la gauche et 4 vers le haut. L’image est tournée dans le même sens que l’objet.",
+   "SYMÉTRIE PAR RAPPORT AUX AXES ET AUX DROITES x = k ET y = k. Une symétrie axiale (ou réflexion) retourne une figure par-dessus un AXE, comme dans un miroir. Chaque point image est de l’autre côté de l’axe, à la MÊME distance, et le segment qui joint un point à son image coupe l’axe à angle droit. Symétrie par rapport à l’axe des abscisses : (x ; y) → (x ; −y) (seul le signe de y change). Par rapport à l’axe des ordonnées : (x ; y) → (−x ; y). La droite x = k est la droite verticale formée de tous les points d’abscisse k ; la droite y = k est horizontale. Pour C(1 ; 4) par rapport à x = 3 : C est à 2 unités à gauche de la droite, donc C′ est à 2 unités à droite, C′(5 ; 4), et y ne change pas. Règle rapide : par rapport à x = k, le nouveau x vaut 2k − x ; par rapport à y = k, le nouveau y vaut 2k − y. Ainsi D(−2 ; 7) par rapport à y = 1 a pour nouveau y 2 × 1 − 7 = −5 : D′(−2 ; −5). Une symétrie retourne la figure : si A, B, C tournent dans le sens des aiguilles d’une montre sur l’objet, A′, B′, C′ tournent dans l’autre sens sur l’image.",
+   "SYMÉTRIE PAR RAPPORT AUX DIAGONALES, ET POINTS INVARIANTS. La droite y = x passe par (0 ; 0), (1 ; 1), (2 ; 2)… ; la symétrie par rapport à elle ÉCHANGE les coordonnées : (x ; y) → (y ; x), donc (2 ; −5) → (−5 ; 2). La droite y = −x passe par (1 ; −1), (−2 ; 2)… ; la symétrie par rapport à elle échange les coordonnées ET change les deux signes : (x ; y) → (−y ; −x), donc (4 ; 1) → (−1 ; −4). Vérifie avec un point de la droite : (3 ; 3) reste en (3 ; 3) par rapport à y = x. Un point qui ne bouge pas par une transformation est un point INVARIANT. Pour une symétrie axiale, les points invariants sont exactement les points SUR l’axe : par rapport à l’axe des ordonnées, (0 ; 4) reste à sa place. Une translation (autre que « ne pas bouger ») n’a aucun point invariant ; une rotation en a exactement un, son centre.",
+   "LA ROTATION : TOURNER. Une rotation fait tourner une figure autour d’un point fixe, le CENTRE DE ROTATION, d’un certain ANGLE, dans un SENS : le sens des aiguilles d’une montre (sens horaire) ou le sens inverse (sens antihoraire, ou sens direct). Pour décrire complètement une rotation, il faut donner les trois : centre, angle et sens (seul le demi-tour de 180° est le même dans les deux sens). Autour de l’origine, il y a des règles simples. 90° SENS HORAIRE : (x ; y) → (y ; −x) ; par exemple (3 ; 1) → (1 ; −3) : un point du quart en haut à droite passe dans le quart en bas à droite, c’est un quart de tour dans le sens des aiguilles d’une montre. 90° SENS ANTIHORAIRE : (x ; y) → (−y ; x), donc (3 ; 1) → (−1 ; 3). 180° : (x ; y) → (−x ; −y), donc (−4 ; 6) → (4 ; −6). Un quart de tour antihoraire revient à 270° dans le sens horaire. Chaque point reste à la même distance du centre, donc les longueurs, les angles et l’aire sont conservés. Teste toute règle avec le point facile (1 ; 0) : un quart de tour horaire doit l’envoyer tout droit vers le bas, en (0 ; −1).",
+   "L’AGRANDISSEMENT : MÊME FORME, NOUVELLE TAILLE. Un agrandissement (une homothétie) a un CENTRE et un FACTEUR D’ÉCHELLE k (le rapport). Chaque point image est sur la demi-droite qui part du centre et passe par le point objet, k fois plus loin du centre. Avec le centre à l’origine, la règle est (x ; y) → (kx ; ky) : avec k = 3, (2 ; 1) → (6 ; 3). Chaque longueur est multipliée par k (le périmètre aussi), mais l’AIRE est multipliée par k² = k × k, car la longueur et la largeur sont toutes deux multipliées par k : un triangle de 3 cm² agrandi avec k = 3 a une aire de 3 × 9 = 27 cm². Les ANGLES ne changent PAS : c’est pourquoi l’image est semblable à l’objet. Si k est entre 0 et 1, l’image est PLUS PETITE (c’est une réduction, mais on parle encore d’agrandissement de facteur k) : k = 1/2 divise chaque longueur par 2 et donne le quart de l’aire. Pour trouver le facteur, on divise : k = longueur image ÷ longueur objet (un côté de 6 cm qui devient 15 cm donne k = 15 ÷ 6 = 2,5). À partir des aires, on prend la racine carrée : une aire qui passe de 3 cm² à 75 cm² est multipliée par 25, donc k = 5.",
+   "DÉCRIRE COMPLÈTEMENT UNE TRANSFORMATION, ET EN ENCHAÎNER DEUX. Pour décrire une seule transformation, donne son nom ET tous ses éléments : translation → le vecteur (combien vers la droite ou la gauche, vers le haut ou le bas) ; symétrie axiale → l’équation de l’axe ; rotation → centre, angle et sens ; agrandissement → centre et facteur d’échelle. « Ça a tourné » ou « ça s’est retourné » ne suffit pas. Deux transformations l’une après l’autre peuvent souvent être remplacées par UNE seule. Le symétrique de (2 ; 3) par rapport à l’axe des abscisses est (2 ; −3), puis par rapport à l’axe des ordonnées (−2 ; −3) : le résultat est le même qu’une rotation de 180° autour de l’origine. Deux symétries d’axes parallèles donnent une translation (de deux fois la distance entre les axes) ; deux symétries d’axes sécants donnent une rotation autour du point d’intersection ; deux translations donnent une translation (on ajoute les vecteurs). L’ordre peut compter : symétrie puis translation n’est pas toujours pareil que translation puis symétrie, donc fais les étapes dans l’ordre donné.",
+   "SYMÉTRIES D’UNE FIGURE ET ERREURS FRÉQUENTES. Une figure a un AXE DE SYMÉTRIE si la symétrie par rapport à cette droite la ramène sur elle-même. Elle a une SYMÉTRIE DE ROTATION si une rotation de moins de 360° autour de son centre la ramène sur elle-même ; l’ORDRE de symétrie de rotation est le nombre de positions, sur un tour complet, où elle a exactement le même aspect (l’ordre 1 veut dire aucune symétrie de rotation). Un carré a 4 axes de symétrie et l’ordre 4 ; un rectangle qui n’est pas un carré a 2 axes et l’ordre 2 ; un hexagone régulier a 6 axes et l’ordre 6 ; un parallélogramme qui n’est pas un rectangle n’a aucun axe mais l’ordre 2. Le plus petit angle qui marche est 360° ÷ ordre (72° pour un pentagone régulier). ERREURS à éviter : (1) confondre sens horaire et antihoraire — teste avec (1 ; 0) ; (2) changer le mauvais signe dans une symétrie ; (3) oublier le centre ou le sens d’une rotation ; (4) multiplier l’aire par k au lieu de k² ; (5) aller du mauvais côté sur un axe. Vérifie toujours un point à la fin."
+  ],
+  "ht": [
+   "DE WONN KONSANTRASYON. Wonn 1 (anviwon 25 minit): li paragraf 1 rive 4 ak premye egzanp lan, epi fè egzèsis sou translasyon ak refleksyon. Wonn 2 (anviwon 25 minit): li paragraf 5 rive 8 ak de lòt egzanp yo, epi fè egzèsis sou wotasyon, agrandisman, transfòmasyon youn apre lòt ak simetri. Pran yon ti poz ant de wonn yo.",
+   "OBJÈ, IMAJ AK NOTASYON. Yon transfòmasyon deplase oswa chanje yon fòm dapre yon règ. Fòm ou kòmanse avè l la se OBJÈ a; fòm ou jwenn nan se IMAJ la. Si yon pwen rele A, imaj li rele A′ (di « A prim »), e A → A′ vle di « A ale nan A′ ». Translasyon, refleksyon ak wotasyon kenbe tout bagay menm gwosè: imaj la gen egzakteman menm longè, menm ang ak menm sifas ak objè a, kidonk de fòm yo KONGRIYAN (menm fòm ak menm gwosè; youn ta kouvri lòt egzakteman). Yon agrandisman chanje gwosè a men li kenbe fòm lan: ang yo rete menm jan e tout longè yo miltipliye pa menm nonb lan, kidonk objè a ak imaj la SANBLAB. Tout kowòdone isit la sèvi ak kadriyaj abityèl la: x sou longè (pozitif adwat), y anlè-anba (pozitif anlè), e ORIJIN lan (0, 0) kote de aks yo kwaze. Ou pa bezwen papye pou egzèsis yo: sèvi ak règ kowòdone yo, e imajine kadriyaj la nan tèt ou lè sa ede ou.",
+   "TRANSLASYON: GLISE. Yon translasyon fè chak pwen yon fòm glise menm distans nan menm direksyon, san l pa vire e san l pa ranvèse. Ou dekri l ak yon VEKTÈ: « a inite adwat ak b inite anlè ». Liv yo souvan ekri l an kolòn, a anlè ak b anba; nan leson sa a nou ekri deplasman an (a, b). Yon a negatif vle di agòch e yon b negatif vle di anba. Règ la: AJOUTE vektè a sou kowòdone yo, (x, y) → (x + a, y + b). Egzanp: translasyon (4, −3) vle di 4 adwat ak 3 anba, kidonk A(2, 5) → A′(6, 2) e B(−1, 0) → B′(3, −3). Pou jwenn vektè a apati yon pwen ak imaj li, FÈ SOUSTRAKSYON imaj − objè: soti P(4, −1) rive P′(−2, 3), deplasman an se (−2 − 4, 3 − (−1)) = (−6, 4), sa vle di 6 agòch ak 4 anlè. Imaj la gade menm bò ak objè a.",
+   "REFLEKSYON NAN AKS YO AK NAN LIY x = k AK y = k. Yon refleksyon ranvèse yon fòm lòt bò yon LIY MIWA, tankou nan yon glas. Chak pwen imaj lòt bò liy miwa a, a MENM distans ak li, e segman ki mare yon pwen ak imaj li kwaze liy miwa a an angdwa. Refleksyon nan aks x la: (x, y) → (x, −y) (se siy y sèlman ki chanje). Refleksyon nan aks y la: (x, y) → (−x, y). Liy x = k se liy vètikal ki pase nan tout pwen ki gen k kòm kowòdone x; liy y = k orizontal. Pou fè refleksyon C(1, 4) nan x = 3: C a 2 inite agòch liy lan, kidonk C′ a 2 inite adwat, C′(5, 4), e y pa chanje. Yon règ rapid: nan x = k, nouvo x la se 2k − x; nan y = k, nouvo y a se 2k − y. Kidonk D(−2, 7) nan y = 1 gen nouvo y = 2 × 1 − 7 = −5: D′(−2, −5). Yon refleksyon ranvèse fòm lan: si A, B, C fè wonn nan sans zegwi mont sou objè a, A′, B′, C′ fè wonn nan sans kontrè a sou imaj la.",
+   "REFLEKSYON NAN LIY DYAGONAL YO, AK PWEN ENVARYAN. Liy y = x pase nan (0, 0), (1, 1), (2, 2)…; refleksyon nan li CHANJE PLAS kowòdone yo: (x, y) → (y, x), kidonk (2, −5) → (−5, 2). Liy y = −x pase nan (1, −1), (−2, 2)…; refleksyon nan li chanje plas kowòdone yo E li chanje de siy yo: (x, y) → (−y, −x), kidonk (4, 1) → (−1, −4). Verifye ak yon pwen ki sou liy lan: (3, 3) rete (3, 3) nan y = x. Yon pwen ki pa deplase ak yon transfòmasyon se yon pwen ENVARYAN. Pou yon refleksyon, pwen envaryan yo se egzakteman pwen ki SOU liy miwa a: nan aks y la, (0, 4) rete kote l ye a. Yon translasyon (ki pa « pa bouje ditou ») pa gen okenn pwen envaryan; yon wotasyon gen youn sèlman, sant li.",
+   "WOTASYON: VIRE. Yon wotasyon fè yon fòm vire alantou yon pwen fiks, SANT WOTASYON an, yon sèten ANG, nan yon SANS: nan sans zegwi mont (jan zegwi yon mont vire) oswa nan sans kontrè zegwi mont. Pou dekri yon wotasyon nèt, ou dwe bay twa bagay yo: sant, ang ak sans (se sèlman demi-tou 180° ki menm jan nan de sans yo). Alantou orijin lan gen règ ki senp. 90° NAN SANS ZEGWI MONT: (x, y) → (y, −x); pa egzanp (3, 1) → (1, −3): yon pwen nan ka anlè adwat la pase nan ka anba adwat la, se yon ka tou nan sans zegwi mont. 90° NAN SANS KONTRÈ ZEGWI MONT: (x, y) → (−y, x), kidonk (3, 1) → (−1, 3). 180°: (x, y) → (−x, −y), kidonk (−4, 6) → (4, −6). Yon ka tou nan sans kontrè zegwi mont menm bagay ak 270° nan sans zegwi mont. Chak pwen rete menm distans ak sant lan, kidonk longè, ang ak sifas pa chanje. Teste nenpòt règ ak pwen fasil (1, 0) a: yon ka tou nan sans zegwi mont dwe voye l tou dwat anba, nan (0, −1).",
+   "AGRANDISMAN: MENM FÒM, NOUVO GWOSÈ. Yon agrandisman gen yon SANT ak yon FAKTÈ ECHÈL k. Chak pwen imaj sou liy dwat ki soti nan sant lan pase nan pwen objè a, k fwa pi lwen sant lan. Lè sant lan se orijin lan, règ la se (x, y) → (kx, ky): ak k = 3, (2, 1) → (6, 3). Chak longè miltipliye pa k (perimèt la tou), men SIFAS la miltipliye pa k² = k × k, paske longè a ak lajè a tou de miltipliye pa k: yon triyang 3 cm² ki agrandi ak k = 3 gen yon sifas 3 × 9 = 27 cm². ANG yo PA chanje, se pou sa imaj la sanblab ak objè a. Si k ant 0 ak 1, imaj la PI PITI (nou toujou rele l agrandisman): k = 1/2 koupe chak longè an de e li bay yon ka sifas la. Pou jwenn faktè echèl la, divize: k = longè imaj ÷ longè objè (yon kote 6 cm ki vin 15 cm bay k = 15 ÷ 6 = 2.5). Apati sifas yo, pran rasin kare a: yon sifas ki pase de 3 cm² a 75 cm² miltipliye pa 25, kidonk k = 5.",
+   "DEKRI YON TRANSFÒMASYON NÈT, AK METE DE YOUN DÈYÈ LÒT. Pou dekri yon sèl transfòmasyon, bay non li AK tout detay li: translasyon → vektè a (konbyen adwat oswa agòch, anlè oswa anba); refleksyon → ekwasyon liy miwa a; wotasyon → sant, ang ak sans; agrandisman → sant ak faktè echèl. « Li vire » oswa « li ranvèse » pa ase. De transfòmasyon youn apre lòt souvan ka ranplase pa YON sèl. Refleksyon (2, 3) nan aks x la bay (2, −3), apre sa nan aks y la bay (−2, −3): rezilta a menm ak yon wotasyon 180° alantou orijin lan. De refleksyon nan liy paralèl bay yon translasyon (de fwa distans ant liy yo); de refleksyon nan liy ki kwaze bay yon wotasyon alantou pwen kote yo kwaze a; de translasyon bay yon translasyon (adisyone vektè yo). Lòd la ka konte: refleksyon apre translasyon pa toujou menm ak translasyon apre refleksyon, kidonk fè etap yo nan lòd yo ba ou a.",
+   "SIMETRI AK ERÈ MOUN FÈ SOUVAN. Yon fòm gen SIMETRI LIY si yon refleksyon nan yon liy mete l egzakteman sou tèt li; liy sa a se yon aks simetri. Li gen SIMETRI WOTASYON si yon wotasyon ki mwens pase 360° alantou sant li mete l sou tèt li; LÒD simetri wotasyon an se kantite pozisyon, nan yon tou konplè, kote li parèt egzakteman menm jan (lòd 1 vle di pa gen simetri wotasyon). Yon kare gen 4 aks simetri ak lòd 4; yon rektang ki pa kare gen 2 aks ak lòd 2; yon egzagòn regilye gen 6 aks ak lòd 6; yon paralelogram ki pa rektang pa gen okenn aks men li gen lòd 2. Pi piti ang ki mache a se 360° ÷ lòd (72° pou yon pantagòn regilye). ERÈ pou evite: (1) melanje sans zegwi mont ak sans kontrè a — teste ak (1, 0); (2) chanje move siy lan nan yon refleksyon; (3) bliye sant lan oswa sans yon wotasyon; (4) miltipliye sifas la pa k olye k²; (5) ale nan move direksyon sou yon aks. Toujou verifye yon pwen alafen."
+  ],
+  "es": [
+   "DOS RONDAS DE CONCENTRACIÓN. Ronda 1 (unos 25 minutos): lee los párrafos 1 a 4 y el primer ejemplo, y luego haz la práctica sobre traslaciones y reflexiones. Ronda 2 (unos 25 minutos): lee los párrafos 5 a 8 y los otros dos ejemplos, y luego haz la práctica sobre rotaciones, ampliaciones, transformaciones combinadas y simetría. Descansa un poco entre las dos.",
+   "OBJETO, IMAGEN Y NOTACIÓN. Una transformación mueve o cambia una figura según una regla. La figura con la que empiezas es el OBJETO; la figura que obtienes es la IMAGEN. Si un punto se llama A, su imagen se llama A′ (se lee «A prima»), y A → A′ significa «A va a A′». Las traslaciones, las reflexiones y las rotaciones lo conservan todo: la imagen tiene exactamente las mismas longitudes, ángulos y área que el objeto, así que las dos figuras son CONGRUENTES (misma forma y mismo tamaño; una encajaría exactamente sobre la otra). Una ampliación cambia el tamaño pero conserva la forma: los ángulos no cambian y todas las longitudes se multiplican por el mismo número, así que el objeto y la imagen son SEMEJANTES. Todas las coordenadas usan la cuadrícula habitual: x en horizontal (positivo hacia la derecha), y en vertical (positivo hacia arriba), y el ORIGEN (0, 0) donde se cruzan los ejes. No necesitas papel para la práctica: usa las reglas de coordenadas e imagina la cuadrícula cuando te ayude.",
+   "TRASLACIÓN: DESLIZAR. Una traslación desliza cada punto de una figura la misma distancia en la misma dirección, sin girarla ni darle la vuelta. Se describe con un VECTOR: «a unidades a la derecha y b unidades hacia arriba». Los libros suelen escribirlo en columna, a arriba y b abajo; en esta lección escribimos el movimiento como (a, b). Un a negativo significa a la izquierda y un b negativo, hacia abajo. La regla: SUMA el vector a las coordenadas, (x, y) → (x + a, y + b). Ejemplo: la traslación (4, −3) significa 4 a la derecha y 3 hacia abajo, así que A(2, 5) → A′(6, 2) y B(−1, 0) → B′(3, −3). Para hallar el vector a partir de un punto y su imagen, RESTA imagen − objeto: de P(4, −1) a P′(−2, 3) el movimiento es (−2 − 4, 3 − (−1)) = (−6, 4), es decir, 6 a la izquierda y 4 hacia arriba. La imagen mira hacia el mismo lado que el objeto.",
+   "REFLEXIÓN RESPECTO DE LOS EJES Y DE LAS RECTAS x = k E y = k. Una reflexión (simetría axial) le da la vuelta a una figura sobre una RECTA ESPEJO (eje de simetría). Cada punto imagen está al otro lado del espejo, a la MISMA distancia, y el segmento que une un punto con su imagen corta el espejo en ángulo recto. Reflexión respecto del eje x: (x, y) → (x, −y) (solo cambia el signo de y). Respecto del eje y: (x, y) → (−x, y). La recta x = k es la recta vertical formada por todos los puntos cuya coordenada x es k; la recta y = k es horizontal. Para reflejar C(1, 4) en x = 3: C está 2 unidades a la izquierda de la recta, así que C′ está 2 unidades a la derecha, C′(5, 4), y la y no cambia. Regla rápida: en x = k la nueva x es 2k − x; en y = k la nueva y es 2k − y. Así, D(−2, 7) reflejado en y = 1 tiene nueva y = 2 × 1 − 7 = −5: D′(−2, −5). Una reflexión le da la vuelta a la figura: si A, B, C van en sentido horario en el objeto, A′, B′, C′ van en sentido antihorario en la imagen.",
+   "REFLEXIÓN EN LAS RECTAS DIAGONALES Y PUNTOS INVARIANTES. La recta y = x pasa por (0, 0), (1, 1), (2, 2)…; reflejar en ella INTERCAMBIA las coordenadas: (x, y) → (y, x), así que (2, −5) → (−5, 2). La recta y = −x pasa por (1, −1), (−2, 2)…; reflejar en ella intercambia las coordenadas Y cambia los dos signos: (x, y) → (−y, −x), así que (4, 1) → (−1, −4). Comprueba con un punto de la recta: (3, 3) se queda en (3, 3) en y = x. Un punto que no se mueve con una transformación es un punto INVARIANTE. En una reflexión, los puntos invariantes son exactamente los puntos SOBRE el espejo: respecto del eje y, (0, 4) se queda donde está. Una traslación (que no sea «no moverse») no tiene puntos invariantes; una rotación tiene exactamente uno, su centro.",
+   "ROTACIÓN: GIRAR. Una rotación (o giro) hace girar una figura alrededor de un punto fijo, el CENTRO DE ROTACIÓN, un ÁNGULO, en un SENTIDO: horario (como las agujas del reloj) o antihorario (el contrario). Para describir una rotación completamente hay que dar los tres: centro, ángulo y sentido (solo el medio giro de 180° es igual en los dos sentidos). Alrededor del origen hay reglas sencillas. 90° EN SENTIDO HORARIO: (x, y) → (y, −x); por ejemplo (3, 1) → (1, −3): un punto del cuarto de arriba a la derecha pasa al cuarto de abajo a la derecha, un cuarto de vuelta en sentido horario. 90° EN SENTIDO ANTIHORARIO: (x, y) → (−y, x), así que (3, 1) → (−1, 3). 180°: (x, y) → (−x, −y), así que (−4, 6) → (4, −6). Un giro de 90° antihorario es lo mismo que 270° horario. Cada punto se queda a la misma distancia del centro, así que se conservan las longitudes, los ángulos y el área. Prueba cualquier regla con el punto fácil (1, 0): un cuarto de vuelta horario debe llevarlo justo hacia abajo, a (0, −1).",
+   "AMPLIACIÓN (HOMOTECIA): MISMA FORMA, NUEVO TAMAÑO. Una ampliación tiene un CENTRO y un FACTOR DE ESCALA k. Cada punto imagen está en la semirrecta que sale del centro y pasa por el punto objeto, k veces más lejos del centro. Con el centro en el origen la regla es (x, y) → (kx, ky): con k = 3, (2, 1) → (6, 3). Cada longitud se multiplica por k (también el perímetro), pero el ÁREA se multiplica por k² = k × k, porque el largo y el ancho se multiplican los dos por k: un triángulo de 3 cm² ampliado con k = 3 tiene un área de 3 × 9 = 27 cm². Los ÁNGULOS NO cambian; por eso la imagen es semejante al objeto. Si k está entre 0 y 1, la imagen es MÁS PEQUEÑA (es una reducción, pero se sigue llamando ampliación de factor k): k = 1/2 divide cada longitud entre 2 y da la cuarta parte del área. Para hallar el factor de escala, divide: k = longitud imagen ÷ longitud objeto (un lado de 6 cm que pasa a 15 cm da k = 15 ÷ 6 = 2,5). A partir de áreas, saca la raíz cuadrada: un área que pasa de 3 cm² a 75 cm² se multiplica por 25, así que k = 5.",
+   "DESCRIBIR COMPLETAMENTE UNA TRANSFORMACIÓN Y COMBINAR DOS. Para describir una sola transformación, da su nombre Y todos sus datos: traslación → el vector (cuánto a la derecha o a la izquierda, hacia arriba o hacia abajo); reflexión → la ecuación de la recta espejo; rotación → centro, ángulo y sentido; ampliación → centro y factor de escala. «Giró» o «se dio la vuelta» no basta. Dos transformaciones seguidas a menudo se pueden sustituir por UNA sola. Refleja (2, 3) en el eje x y obtienes (2, −3); luego en el eje y, (−2, −3): el resultado es el mismo que una rotación de 180° alrededor del origen. Dos reflexiones en rectas paralelas dan una traslación (del doble de la distancia entre las rectas); dos reflexiones en rectas que se cortan dan una rotación alrededor del punto de corte; dos traslaciones dan una traslación (se suman los vectores). El orden puede importar: reflejar y luego trasladar no siempre es lo mismo que trasladar y luego reflejar, así que haz los pasos en el orden dado.",
+   "SIMETRÍA Y ERRORES COMUNES. Una figura tiene SIMETRÍA AXIAL (de reflexión) si al reflejarla en una recta queda exactamente sobre sí misma; esa recta es un eje de simetría. Tiene SIMETRÍA ROTACIONAL si una rotación de menos de 360° alrededor de su centro la deja sobre sí misma; el ORDEN de simetría rotacional es el número de posiciones, en una vuelta completa, en las que se ve exactamente igual (orden 1 significa que no tiene simetría rotacional). Un cuadrado tiene 4 ejes de simetría y orden 4; un rectángulo que no es cuadrado tiene 2 ejes y orden 2; un hexágono regular tiene 6 ejes y orden 6; un paralelogramo que no es rectángulo no tiene ejes de simetría pero tiene orden 2. El giro más pequeño que funciona es 360° ÷ orden (72° en un pentágono regular). ERRORES que hay que evitar: (1) confundir horario y antihorario —prueba con (1, 0)—; (2) cambiar el signo equivocado en una reflexión; (3) olvidar el centro o el sentido de una rotación; (4) multiplicar el área por k en vez de k²; (5) moverse hacia el lado equivocado sobre un eje. Comprueba siempre un punto al final."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Triangle PQR has vertices P(2, 1), Q(5, 1) and R(2, 3). (a) Translate it 3 units left and 4 units up, that is by (−3, 4). (b) Reflect the ORIGINAL triangle in the line y = −1. Give the coordinates of the images.",
+    "fr": "Le triangle PQR a pour sommets P(2 ; 1), Q(5 ; 1) et R(2 ; 3). (a) Applique-lui la translation de 3 unités vers la gauche et 4 vers le haut, c’est-à-dire de vecteur (−3 ; 4). (b) Construis le symétrique du triangle DE DÉPART par rapport à la droite y = −1. Donne les coordonnées des images.",
+    "ht": "Triyang PQR gen somè P(2, 1), Q(5, 1) ak R(2, 3). (a) Fè l glise 3 inite agòch ak 4 inite anlè, sa vle di translasyon (−3, 4). (b) Fè refleksyon triyang ORIJINAL la nan liy y = −1. Bay kowòdone imaj yo.",
+    "es": "El triángulo PQR tiene vértices P(2, 1), Q(5, 1) y R(2, 3). (a) Trasládalo 3 unidades a la izquierda y 4 hacia arriba, es decir, con el vector (−3, 4). (b) Refleja el triángulo ORIGINAL en la recta y = −1. Da las coordenadas de las imágenes."
+   },
+   "steps": {
+    "en": [
+     "(a) Translation: add −3 to every x and 4 to every y.",
+     "P(2, 1) → P′(−1, 5); Q(5, 1) → Q′(2, 5); R(2, 3) → R′(−1, 7). Check: PQ = 3 and P′Q′ = 2 − (−1) = 3, same length.",
+     "(b) Reflection in y = −1 (a horizontal line): x does not change, and the new y is 2 × (−1) − y = −2 − y.",
+     "P(2, 1): 1 is 2 above the line, so the image is 2 below it: y = −3, P″(2, −3). Q″(5, −3). R(2, 3) is 4 above, so R″ is 4 below: R″(2, −5).",
+     "Check: R is above P on the object, but R″ is below P″ on the image — the triangle has been flipped over."
+    ],
+    "fr": [
+     "(a) Translation : on ajoute −3 à chaque x et 4 à chaque y.",
+     "P(2 ; 1) → P′(−1 ; 5) ; Q(5 ; 1) → Q′(2 ; 5) ; R(2 ; 3) → R′(−1 ; 7). Vérification : PQ = 3 et P′Q′ = 2 − (−1) = 3, même longueur.",
+     "(b) Symétrie par rapport à y = −1 (une droite horizontale) : x ne change pas, et le nouveau y vaut 2 × (−1) − y = −2 − y.",
+     "P(2 ; 1) : 1 est à 2 au-dessus de la droite, donc l’image est à 2 en dessous : y = −3, P″(2 ; −3). Q″(5 ; −3). R(2 ; 3) est à 4 au-dessus, donc R″ est à 4 en dessous : R″(2 ; −5).",
+     "Vérification : R est au-dessus de P sur l’objet, mais R″ est en dessous de P″ sur l’image — le triangle a été retourné."
+    ],
+    "ht": [
+     "(a) Translasyon: ajoute −3 sou chak x ak 4 sou chak y.",
+     "P(2, 1) → P′(−1, 5); Q(5, 1) → Q′(2, 5); R(2, 3) → R′(−1, 7). Verifikasyon: PQ = 3 e P′Q′ = 2 − (−1) = 3, menm longè.",
+     "(b) Refleksyon nan y = −1 (yon liy orizontal): x pa chanje, e nouvo y a se 2 × (−1) − y = −2 − y.",
+     "P(2, 1): 1 a 2 anlè liy lan, kidonk imaj la a 2 anba l: y = −3, P″(2, −3). Q″(5, −3). R(2, 3) a 4 anlè, kidonk R″ a 4 anba: R″(2, −5).",
+     "Verifikasyon: R anlè P sou objè a, men R″ anba P″ sou imaj la — triyang lan ranvèse."
+    ],
+    "es": [
+     "(a) Traslación: suma −3 a cada x y 4 a cada y.",
+     "P(2, 1) → P′(−1, 5); Q(5, 1) → Q′(2, 5); R(2, 3) → R′(−1, 7). Comprobación: PQ = 3 y P′Q′ = 2 − (−1) = 3, la misma longitud.",
+     "(b) Reflexión en y = −1 (una recta horizontal): x no cambia, y la nueva y es 2 × (−1) − y = −2 − y.",
+     "P(2, 1): 1 está 2 por encima de la recta, así que la imagen está 2 por debajo: y = −3, P″(2, −3). Q″(5, −3). R(2, 3) está 4 por encima, así que R″ está 4 por debajo: R″(2, −5).",
+     "Comprobación: R está encima de P en el objeto, pero R″ está debajo de P″ en la imagen: el triángulo se ha dado la vuelta."
+    ]
+   },
+   "answer": {
+    "en": "(a) P′(−1, 5), Q′(2, 5), R′(−1, 7); (b) P″(2, −3), Q″(5, −3), R″(2, −5)",
+    "fr": "(a) P′(−1 ; 5), Q′(2 ; 5), R′(−1 ; 7) ; (b) P″(2 ; −3), Q″(5 ; −3), R″(2 ; −5)",
+    "ht": "(a) P′(−1, 5), Q′(2, 5), R′(−1, 7); (b) P″(2, −3), Q″(5, −3), R″(2, −5)",
+    "es": "(a) P′(−1, 5), Q′(2, 5), R′(−1, 7); (b) P″(2, −3), Q″(5, −3), R″(2, −5)"
+   }
+  },
+  {
+   "q": {
+    "en": "Triangle ABC has A(3, 1), B(5, 1) and C(5, 4). Rotate it 90° anticlockwise about the origin. Then describe fully the single transformation that takes the image A′B′C′ back to ABC.",
+    "fr": "Le triangle ABC a pour sommets A(3 ; 1), B(5 ; 1) et C(5 ; 4). Applique-lui la rotation de 90° dans le sens inverse des aiguilles d’une montre autour de l’origine. Puis décris complètement la transformation unique qui ramène l’image A′B′C′ sur ABC.",
+    "ht": "Triyang ABC gen A(3, 1), B(5, 1) ak C(5, 4). Fè l vire 90° nan sans kontrè zegwi mont alantou orijin lan. Apre sa, dekri nèt sèl transfòmasyon ki mennen imaj A′B′C′ la tounen sou ABC.",
+    "es": "El triángulo ABC tiene A(3, 1), B(5, 1) y C(5, 4). Gíralo 90° en sentido antihorario alrededor del origen. Luego describe completamente la única transformación que lleva la imagen A′B′C′ de vuelta a ABC."
+   },
+   "steps": {
+    "en": [
+     "Rule for 90° anticlockwise about the origin: (x, y) → (−y, x). Test with (1, 0) → (0, 1): straight up, anticlockwise — correct.",
+     "A(3, 1) → A′(−1, 3); B(5, 1) → B′(−1, 5); C(5, 4) → C′(−4, 5).",
+     "Check a length: AB = 5 − 3 = 2 (horizontal); A′B′ = 5 − 3 = 2 (now vertical). Same length, turned a quarter.",
+     "To undo a quarter-turn anticlockwise, turn a quarter back the other way: (x, y) → (y, −x). A′(−1, 3) → (3, 1) = A. It works."
+    ],
+    "fr": [
+     "Règle pour 90° dans le sens antihoraire autour de l’origine : (x ; y) → (−y ; x). Test avec (1 ; 0) → (0 ; 1) : tout droit vers le haut, sens antihoraire — correct.",
+     "A(3 ; 1) → A′(−1 ; 3) ; B(5 ; 1) → B′(−1 ; 5) ; C(5 ; 4) → C′(−4 ; 5).",
+     "Vérifie une longueur : AB = 5 − 3 = 2 (horizontal) ; A′B′ = 5 − 3 = 2 (maintenant vertical). Même longueur, tournée d’un quart de tour.",
+     "Pour annuler un quart de tour antihoraire, on tourne d’un quart de tour dans l’autre sens : (x ; y) → (y ; −x). A′(−1 ; 3) → (3 ; 1) = A. Ça marche."
+    ],
+    "ht": [
+     "Règ pou 90° nan sans kontrè zegwi mont alantou orijin lan: (x, y) → (−y, x). Teste ak (1, 0) → (0, 1): tou dwat anlè, sans kontrè zegwi mont — bon.",
+     "A(3, 1) → A′(−1, 3); B(5, 1) → B′(−1, 5); C(5, 4) → C′(−4, 5).",
+     "Verifye yon longè: AB = 5 − 3 = 2 (orizontal); A′B′ = 5 − 3 = 2 (kounye a vètikal). Menm longè, li vire yon ka tou.",
+     "Pou defèt yon ka tou nan sans kontrè zegwi mont, vire yon ka tou nan lòt sans lan: (x, y) → (y, −x). A′(−1, 3) → (3, 1) = A. Li mache."
+    ],
+    "es": [
+     "Regla para 90° en sentido antihorario alrededor del origen: (x, y) → (−y, x). Prueba con (1, 0) → (0, 1): justo hacia arriba, sentido antihorario: correcto.",
+     "A(3, 1) → A′(−1, 3); B(5, 1) → B′(−1, 5); C(5, 4) → C′(−4, 5).",
+     "Comprueba una longitud: AB = 5 − 3 = 2 (horizontal); A′B′ = 5 − 3 = 2 (ahora vertical). La misma longitud, girada un cuarto de vuelta.",
+     "Para deshacer un cuarto de vuelta antihorario, se gira un cuarto de vuelta en el otro sentido: (x, y) → (y, −x). A′(−1, 3) → (3, 1) = A. Funciona."
+    ]
+   },
+   "answer": {
+    "en": "A′(−1, 3), B′(−1, 5), C′(−4, 5); back again: a rotation of 90° clockwise about the origin (0, 0)",
+    "fr": "A′(−1 ; 3), B′(−1 ; 5), C′(−4 ; 5) ; retour : une rotation de 90° dans le sens des aiguilles d’une montre autour de l’origine (0 ; 0)",
+    "ht": "A′(−1, 3), B′(−1, 5), C′(−4, 5); pou tounen: yon wotasyon 90° nan sans zegwi mont alantou orijin lan (0, 0)",
+    "es": "A′(−1, 3), B′(−1, 5), C′(−4, 5); de vuelta: una rotación de 90° en sentido horario alrededor del origen (0, 0)"
+   }
+  },
+  {
+   "q": {
+    "en": "Triangle T has vertices (2, 1), (4, 1) and (2, 4). Enlarge it with centre the origin and scale factor 3. Find the vertices of the image, compare the lengths and the areas, and say what happens to the right angle.",
+    "fr": "Le triangle T a pour sommets (2 ; 1), (4 ; 1) et (2 ; 4). Agrandis-le avec pour centre l’origine et un facteur d’échelle 3. Trouve les sommets de l’image, compare les longueurs et les aires, et dis ce que devient l’angle droit.",
+    "ht": "Triyang T gen somè (2, 1), (4, 1) ak (2, 4). Agrandi l ak orijin lan kòm sant ak yon faktè echèl 3. Jwenn somè imaj la, konpare longè yo ak sifas yo, epi di sa ki rive angdwa a.",
+    "es": "El triángulo T tiene vértices (2, 1), (4, 1) y (2, 4). Amplíalo con centro en el origen y factor de escala 3. Halla los vértices de la imagen, compara las longitudes y las áreas, y di qué le pasa al ángulo recto."
+   },
+   "steps": {
+    "en": [
+     "Centre the origin, k = 3: (x, y) → (3x, 3y). (2, 1) → (6, 3); (4, 1) → (12, 3); (2, 4) → (6, 12).",
+     "Object: base 4 − 2 = 2, height 4 − 1 = 3, area 2 × 3 ÷ 2 = 3 square units.",
+     "Image: base 12 − 6 = 6, height 12 − 3 = 9 — each length × 3. Area 6 × 9 ÷ 2 = 27 square units.",
+     "27 ÷ 3 = 9 = 3²: the area is multiplied by k², not by k.",
+     "The right angle at (2, 1) becomes the right angle at (6, 3): angles do not change, so the triangles are similar."
+    ],
+    "fr": [
+     "Centre l’origine, k = 3 : (x ; y) → (3x ; 3y). (2 ; 1) → (6 ; 3) ; (4 ; 1) → (12 ; 3) ; (2 ; 4) → (6 ; 12).",
+     "Objet : base 4 − 2 = 2, hauteur 4 − 1 = 3, aire 2 × 3 ÷ 2 = 3 unités d’aire.",
+     "Image : base 12 − 6 = 6, hauteur 12 − 3 = 9 — chaque longueur × 3. Aire 6 × 9 ÷ 2 = 27 unités d’aire.",
+     "27 ÷ 3 = 9 = 3² : l’aire est multipliée par k², pas par k.",
+     "L’angle droit en (2 ; 1) devient l’angle droit en (6 ; 3) : les angles ne changent pas, donc les triangles sont semblables."
+    ],
+    "ht": [
+     "Sant se orijin lan, k = 3: (x, y) → (3x, 3y). (2, 1) → (6, 3); (4, 1) → (12, 3); (2, 4) → (6, 12).",
+     "Objè: baz 4 − 2 = 2, wotè 4 − 1 = 3, sifas 2 × 3 ÷ 2 = 3 inite kare.",
+     "Imaj: baz 12 − 6 = 6, wotè 12 − 3 = 9 — chak longè × 3. Sifas 6 × 9 ÷ 2 = 27 inite kare.",
+     "27 ÷ 3 = 9 = 3²: sifas la miltipliye pa k², pa pa k.",
+     "Angdwa nan (2, 1) vin angdwa nan (6, 3): ang yo pa chanje, kidonk triyang yo sanblab."
+    ],
+    "es": [
+     "Centro en el origen, k = 3: (x, y) → (3x, 3y). (2, 1) → (6, 3); (4, 1) → (12, 3); (2, 4) → (6, 12).",
+     "Objeto: base 4 − 2 = 2, altura 4 − 1 = 3, área 2 × 3 ÷ 2 = 3 unidades cuadradas.",
+     "Imagen: base 12 − 6 = 6, altura 12 − 3 = 9: cada longitud × 3. Área 6 × 9 ÷ 2 = 27 unidades cuadradas.",
+     "27 ÷ 3 = 9 = 3²: el área se multiplica por k², no por k.",
+     "El ángulo recto en (2, 1) pasa a ser el ángulo recto en (6, 3): los ángulos no cambian, así que los triángulos son semejantes."
+    ]
+   },
+   "answer": {
+    "en": "(6, 3), (12, 3), (6, 12); lengths × 3, area 3 → 27 (× 9); the right angle stays 90°",
+    "fr": "(6 ; 3), (12 ; 3), (6 ; 12) ; longueurs × 3, aire 3 → 27 (× 9) ; l’angle droit reste de 90°",
+    "ht": "(6, 3), (12, 3), (6, 12); longè × 3, sifas 3 → 27 (× 9); angdwa a rete 90°",
+    "es": "(6, 3), (12, 3), (6, 12); longitudes × 3, área 3 → 27 (× 9); el ángulo recto sigue midiendo 90°"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Translation: object and image, A → A′, vectors such as (4, −3), adding to the coordinates and finding the vector by subtracting",
+    "fr": "La translation : objet et image, A → A′, vecteurs comme (4 ; −3), ajouter aux coordonnées et retrouver le vecteur par soustraction",
+    "ht": "Translasyon: objè ak imaj, A → A′, vektè tankou (4, −3), ajoute sou kowòdone yo epi jwenn vektè a ak soustraksyon",
+    "es": "Traslación: objeto e imagen, A → A′, vectores como (4, −3), sumar a las coordenadas y hallar el vector restando"
+   },
+   "world": {
+    "en": "Many woven and decorative patterns are made by sliding one motif again and again: kente cloth from Ghana is often woven in strips with blocks of pattern repeated along them, and many walls in Haiti and across the Caribbean use rows of identical openwork concrete blocks. Each copy is a translation of the one before.",
+    "fr": "Beaucoup de motifs tissés ou décoratifs sont obtenus en faisant glisser un même motif encore et encore : le kente du Ghana est souvent tissé en bandes où des blocs de motifs se répètent, et beaucoup de murs en Haïti et dans la Caraïbe utilisent des rangées de blocs de béton ajourés identiques. Chaque copie est l’image de la précédente par une translation.",
+    "ht": "Anpil desen nan twal ak dekorasyon fèt lè yo fè menm motif la glise plizyè fwa: twal kente ki soti Gana souvan tise an bann ak blòk motif ki repete sou longè yo, e anpil mi ann Ayiti ak nan Karayib la gen ranje blòk ajoure ki menm jan. Chak kopi se yon translasyon kopi anvan an.",
+    "es": "Muchos diseños tejidos y decorativos se hacen deslizando un mismo motivo una y otra vez: la tela kente de Ghana suele tejerse en franjas donde se repiten bloques de diseño, y muchas paredes de Haití y del Caribe usan filas de bloques calados de hormigón idénticos. Cada copia es una traslación de la anterior."
+   }
+  },
+  {
+   "focus": {
+    "en": "Reflection: in the x-axis and the y-axis, in x = k and y = k (same distance from the mirror line), in y = x and y = −x, and invariant points",
+    "fr": "La symétrie axiale : par rapport aux axes, aux droites x = k et y = k (même distance à l’axe), à y = x et y = −x, et les points invariants",
+    "ht": "Refleksyon: nan aks x ak aks y, nan x = k ak y = k (menm distans ak liy miwa a), nan y = x ak y = −x, ak pwen envaryan",
+    "es": "Reflexión: respecto de los ejes x e y, de x = k e y = k (misma distancia al espejo), de y = x e y = −x, y puntos invariantes"
+   },
+   "world": {
+    "en": "The metal art of Croix-des-Bouquets, near Port-au-Prince, is often cut from flattened oil drums, and many of its pieces — trees of life, birds, mermaids — show a clear line of symmetry. Haitian Vodou flags, sewn with sequins and beads, often carry vèvè designs that are symmetric too. In many countries the word AMBULANCE is written back to front on the front of the vehicle so that drivers read it the right way in their mirror.",
+    "fr": "L’art du fer découpé de Croix-des-Bouquets, près de Port-au-Prince, est souvent fait à partir de fûts de pétrole aplatis, et beaucoup de ses pièces — arbres de vie, oiseaux, sirènes — ont un axe de symétrie bien visible. Les drapeaux vodou haïtiens, cousus de paillettes et de perles, portent souvent des vèvè eux aussi symétriques. Dans beaucoup de pays, le mot AMBULANCE est écrit à l’envers à l’avant du véhicule, pour que les conducteurs le lisent à l’endroit dans leur rétroviseur.",
+    "ht": "Atizana fè koupe Kwadebouke, toupre Pòtoprens, souvan fèt ak dwoum lwil yo aplati, e anpil nan pyès yo — pyebwa lavi, zwazo, sirèn — gen yon aks simetri ki klè. Drapo vodou ayisyen, ki koud ak pay ak grenn, souvan gen vèvè ki simetrik tou. Nan anpil peyi, mo AMBULANCE ekri lanvè devan machin nan pou chofè yo li l nan bon sans nan retwovizè yo.",
+    "es": "El arte en metal recortado de Croix-des-Bouquets, cerca de Puerto Príncipe, suele hacerse con bidones de petróleo aplanados, y muchas de sus piezas —árboles de la vida, pájaros, sirenas— tienen un eje de simetría muy visible. Las banderas vudú haitianas, cosidas con lentejuelas y cuentas, a menudo llevan vèvè también simétricos. En muchos países la palabra AMBULANCIA va escrita al revés en el frente del vehículo para que los conductores la lean bien en el retrovisor."
+   }
+  },
+  {
+   "focus": {
+    "en": "Rotation: centre, angle and direction; 90° clockwise (x, y) → (y, −x), 90° anticlockwise (x, y) → (−y, x), 180° (x, y) → (−x, −y)",
+    "fr": "La rotation : centre, angle et sens ; 90° sens horaire (x ; y) → (y ; −x), 90° sens antihoraire (x ; y) → (−y ; x), 180° (x ; y) → (−x ; −y)",
+    "ht": "Wotasyon: sant, ang ak sans; 90° nan sans zegwi mont (x, y) → (y, −x), 90° nan sans kontrè (x, y) → (−y, x), 180° (x, y) → (−x, −y)",
+    "es": "Rotación: centro, ángulo y sentido; 90° horario (x, y) → (y, −x), 90° antihorario (x, y) → (−y, x), 180° (x, y) → (−x, −y)"
+   },
+   "world": {
+    "en": "Ceiling fans, wind turbines and windmills turn about a centre: a fan with 3 equal blades, like most large wind turbines, looks the same after a turn of 120°. A Ferris wheel turns about its axle — but each seat usually hangs straight down the whole time, so the seat itself only slides: it moves by translation while the wheel rotates.",
+    "fr": "Les ventilateurs de plafond, les éoliennes et les moulins à vent tournent autour d’un centre : un ventilateur à 3 pales égales, comme la plupart des grandes éoliennes, a le même aspect après un tour de 120°. Une grande roue tourne autour de son axe — mais chaque nacelle reste en général pendue bien droite tout le temps, donc la nacelle elle-même ne fait que glisser : elle se déplace par translation pendant que la roue tourne.",
+    "ht": "Vantilatè plafon, eyolyèn ak moulen van vire alantou yon sant: yon vantilatè ak 3 pal egal, tankou pifò gwo eyolyèn, parèt menm jan apre yon tou 120°. Yon gwo wou (wou ferris) vire alantou aks li — men chak chèz anjeneral rete pandye tou dwat tout tan, kidonk chèz la li menm fè sèlman glise: li deplase pa translasyon pandan wou a ap vire.",
+    "es": "Los ventiladores de techo, los aerogeneradores y los molinos de viento giran alrededor de un centro: un ventilador de 3 aspas iguales, como la mayoría de los grandes aerogeneradores, se ve igual tras un giro de 120°. Una noria (rueda de la fortuna) gira alrededor de su eje, pero cada cabina suele colgar recta todo el tiempo, así que la cabina solo se desliza: se mueve por traslación mientras la rueda gira."
+   }
+  },
+  {
+   "focus": {
+    "en": "Enlargement: centre and scale factor k, (x, y) → (kx, ky) from the origin, lengths × k, area × k², angles unchanged, 0 < k < 1, and finding k",
+    "fr": "L’agrandissement : centre et facteur d’échelle k, (x ; y) → (kx ; ky) depuis l’origine, longueurs × k, aire × k², angles conservés, 0 < k < 1, et trouver k",
+    "ht": "Agrandisman: sant ak faktè echèl k, (x, y) → (kx, ky) apati orijin lan, longè × k, sifas × k², ang pa chanje, 0 < k < 1, ak jwenn k",
+    "es": "Ampliación: centro y factor de escala k, (x, y) → (kx, ky) desde el origen, longitudes × k, área × k², ángulos iguales, 0 < k < 1, y hallar k"
+   },
+   "world": {
+    "en": "When you zoom in on a phone photo or a projector shows a picture on a wall, the picture is enlarged: every length grows by the same factor and the shapes keep their angles. A map of Haiti is the opposite, a reduction with a scale factor much smaller than 1. Many copy machines can enlarge a page to 200 %, which doubles every length but makes the area 4 times as big.",
+    "fr": "Quand tu zoomes sur une photo de téléphone ou qu’un projecteur montre une image sur un mur, l’image est agrandie : toutes les longueurs grandissent du même facteur et les formes gardent leurs angles. Une carte d’Haïti, c’est le contraire : une réduction avec un facteur d’échelle bien plus petit que 1. Beaucoup de photocopieuses peuvent agrandir une page à 200 %, ce qui double chaque longueur mais rend l’aire 4 fois plus grande.",
+    "ht": "Lè ou zoume sou yon foto nan telefòn oswa yon pwojektè montre yon imaj sou yon mi, imaj la agrandi: tout longè grandi menm faktè a e fòm yo kenbe ang yo. Yon kat Ayiti se lekontrè: yon rediksyon ak yon faktè echèl ki pi piti pase 1 anpil. Anpil machin fotokopi ka agrandi yon paj a 200 %, sa ki double chak longè men ki fè sifas la 4 fwa pi gwo.",
+    "es": "Cuando haces zoom en una foto del teléfono o un proyector muestra una imagen en una pared, la imagen se amplía: todas las longitudes crecen con el mismo factor y las figuras conservan sus ángulos. Un mapa de Haití es lo contrario: una reducción con un factor de escala mucho menor que 1. Muchas fotocopiadoras pueden ampliar una página al 200 %, lo que duplica cada longitud pero hace el área 4 veces mayor."
+   }
+  },
+  {
+   "focus": {
+    "en": "Describing one transformation fully, replacing two transformations by one, and line symmetry and the order of rotational symmetry",
+    "fr": "Décrire complètement une transformation, remplacer deux transformations par une seule, axes de symétrie et ordre de symétrie de rotation",
+    "ht": "Dekri yon transfòmasyon nèt, ranplase de transfòmasyon pa yon sèl, aks simetri ak lòd simetri wotasyon",
+    "es": "Describir completamente una transformación, sustituir dos transformaciones por una, ejes de simetría y orden de simetría rotacional"
+   },
+   "world": {
+    "en": "A football pitch is usually marked so that it has 2 lines of symmetry (the halfway line and the line from goal to goal) and rotational symmetry of order 2. Islamic geometric tile patterns, for example in the Alhambra in Spain, combine reflections and rotations, often around 6- or 8-pointed stars. Some Taíno rock carvings in the Caribbean show faces and spirals that are close to symmetric — a good reminder that real objects are often only roughly symmetric.",
+    "fr": "Un terrain de football est en général tracé pour avoir 2 axes de symétrie (la ligne médiane et la ligne qui va d’un but à l’autre) et une symétrie de rotation d’ordre 2. Les motifs géométriques des carreaux islamiques, par exemple à l’Alhambra en Espagne, combinent symétries et rotations, souvent autour d’étoiles à 6 ou 8 branches. Certaines gravures rupestres taïnos de la Caraïbe montrent des visages et des spirales presque symétriques — un bon rappel que les objets réels ne sont souvent symétriques qu’à peu près.",
+    "ht": "Yon teren foutbòl anjeneral make pou l gen 2 aks simetri (liy mitan an ak liy ki soti nan yon kan rive nan lòt kan an) ak yon simetri wotasyon lòd 2. Desen jeyometrik sou kawo izlamik yo, pa egzanp nan Alanbra an Espay, melanje refleksyon ak wotasyon, souvan alantou zetwal 6 oswa 8 branch. Gen kèk gravi Tayino sou wòch nan Karayib la ki montre figi ak espiral ki prèske simetrik — sa fè n sonje objè reyèl yo souvan simetrik apeprè sèlman.",
+    "es": "Una cancha de fútbol suele estar marcada de modo que tiene 2 ejes de simetría (la línea media y la línea que va de una portería a la otra) y simetría rotacional de orden 2. Los diseños geométricos de los azulejos islámicos, por ejemplo en la Alhambra de España, combinan reflexiones y rotaciones, a menudo alrededor de estrellas de 6 u 8 puntas. Algunos petroglifos taínos del Caribe muestran caras y espirales casi simétricas: un buen recordatorio de que los objetos reales a menudo solo son simétricos de forma aproximada."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Triangle ABC has A(1, 1), B(4, 1) and C(1, 3). Reflect it in the x-axis, then rotate that image 90° anticlockwise about the origin. Type the coordinates after each step. Then compare the final points with A, B and C and describe fully the ONE transformation that does both steps at once. Type each step of your working.",
+   "fr": "Le triangle ABC a pour sommets A(1 ; 1), B(4 ; 1) et C(1 ; 3). Construis son symétrique par rapport à l’axe des abscisses, puis applique à cette image la rotation de 90° dans le sens antihoraire autour de l’origine. Tape les coordonnées après chaque étape. Compare ensuite les points finaux avec A, B et C et décris complètement la transformation UNIQUE qui fait les deux étapes d’un coup. Tape chaque étape de ton travail.",
+   "ht": "Triyang ABC gen A(1, 1), B(4, 1) ak C(1, 3). Fè refleksyon li nan aks x la, apre sa fè imaj sa a vire 90° nan sans kontrè zegwi mont alantou orijin lan. Tape kowòdone yo apre chak etap. Apre sa, konpare dènye pwen yo ak A, B ak C epi dekri nèt SÈL transfòmasyon ki fè de etap yo yon sèl kou. Tape chak etap travay ou.",
+   "es": "El triángulo ABC tiene A(1, 1), B(4, 1) y C(1, 3). Refléjalo en el eje x y luego gira esa imagen 90° en sentido antihorario alrededor del origen. Escribe las coordenadas después de cada paso. Después compara los puntos finales con A, B y C y describe completamente la ÚNICA transformación que hace los dos pasos a la vez. Escribe cada paso de tu trabajo."
+  },
+  {
+   "en": "A rectangle has vertices (1, 1), (3, 1), (3, 2) and (1, 2). Enlarge it with centre the origin and scale factor 3. Type the four image vertices, the perimeter and area of the object and of the image, and the two ratios (image ÷ object). Explain in two sentences why one ratio is 3 and the other is 9.",
+   "fr": "Un rectangle a pour sommets (1 ; 1), (3 ; 1), (3 ; 2) et (1 ; 2). Agrandis-le avec pour centre l’origine et un facteur d’échelle 3. Tape les quatre sommets de l’image, le périmètre et l’aire de l’objet et de l’image, et les deux rapports (image ÷ objet). Explique en deux phrases pourquoi un rapport vaut 3 et l’autre 9.",
+   "ht": "Yon rektang gen somè (1, 1), (3, 1), (3, 2) ak (1, 2). Agrandi l ak orijin lan kòm sant ak yon faktè echèl 3. Tape kat somè imaj la, perimèt ak sifas objè a ak imaj la, ak de rapò yo (imaj ÷ objè). Eksplike nan de fraz poukisa yon rapò se 3 e lòt la se 9.",
+   "es": "Un rectángulo tiene vértices (1, 1), (3, 1), (3, 2) y (1, 2). Amplíalo con centro en el origen y factor de escala 3. Escribe los cuatro vértices de la imagen, el perímetro y el área del objeto y de la imagen, y las dos razones (imagen ÷ objeto). Explica en dos frases por qué una razón es 3 y la otra es 9."
+  },
+  {
+   "en": "Take the point (0, 2). Reflect it in the line x = 1, then reflect the image in the line x = 4. Do the same with (5, −1) and with (−3, 6). Type all the results, then explain why two reflections in these parallel lines always give the same translation, and type that translation as “… units right”.",
+   "fr": "Prends le point (0 ; 2). Construis son symétrique par rapport à la droite x = 1, puis le symétrique de cette image par rapport à la droite x = 4. Fais pareil avec (5 ; −1) et avec (−3 ; 6). Tape tous les résultats, puis explique pourquoi deux symétries par rapport à ces droites parallèles donnent toujours la même translation, et tape cette translation sous la forme « … unités vers la droite ».",
+   "ht": "Pran pwen (0, 2). Fè refleksyon li nan liy x = 1, apre sa fè refleksyon imaj la nan liy x = 4. Fè menm bagay la ak (5, −1) ak (−3, 6). Tape tout rezilta yo, epi eksplike poukisa de refleksyon nan liy paralèl sa yo toujou bay menm translasyon an, e tape translasyon sa a konsa « … inite adwat ».",
+   "es": "Toma el punto (0, 2). Refléjalo en la recta x = 1 y luego refleja la imagen en la recta x = 4. Haz lo mismo con (5, −1) y con (−3, 6). Escribe todos los resultados, luego explica por qué dos reflexiones en estas rectas paralelas siempre dan la misma traslación, y escribe esa traslación como «… unidades a la derecha»."
+  },
+  {
+   "en": "A made-up metal-art design from a workshop has 8 identical petals around a centre, and each petal is symmetric. Type its order of rotational symmetry, the smallest angle that turns it onto itself, and how many lines of symmetry it can have. Then do the same for a regular hexagon and an equilateral triangle, and type one rule that links the number of equal parts to the smallest angle.",
+   "fr": "Un motif inventé en fer découpé a 8 pétales identiques autour d’un centre, et chaque pétale est symétrique. Tape son ordre de symétrie de rotation, le plus petit angle qui le ramène sur lui-même et combien d’axes de symétrie il peut avoir. Fais ensuite pareil pour un hexagone régulier et un triangle équilatéral, et tape une règle qui relie le nombre de parties égales au plus petit angle.",
+   "ht": "Yon desen fè koupe envante gen 8 petal ki menm jan alantou yon sant, e chak petal simetrik. Tape lòd simetri wotasyon li, pi piti ang ki vire l mete l sou tèt li, ak konbyen aks simetri li ka genyen. Apre sa fè menm bagay la pou yon egzagòn regilye ak yon triyang ekilateral, epi tape yon règ ki mare kantite pati egal yo ak pi piti ang lan.",
+   "es": "Un diseño inventado de arte en metal tiene 8 pétalos idénticos alrededor de un centro, y cada pétalo es simétrico. Escribe su orden de simetría rotacional, el ángulo más pequeño que lo deja sobre sí mismo y cuántos ejes de simetría puede tener. Luego haz lo mismo con un hexágono regular y un triángulo equilátero, y escribe una regla que relacione el número de partes iguales con el ángulo más pequeño."
+  }
+ ],
+ "task": {
+  "en": "Transformations in the built-in sheet (🛠). Use the triangle P(2, 1), Q(5, 1), R(2, 3) from the first example. (1) In A1 to A3 type the x-coordinates 2, 5, 2 and in B1 to B3 the y-coordinates 1, 1, 3. (2) Reflection in the x-axis: in A4 type =A1 and in B4 type =-B1, then copy both down to row 6. (3) Rotation of 90° clockwise about the origin: in A7 type =B1 and in B7 type =-A1, then copy both down to row 9. (4) Enlargement: in C10 type the scale factor 3. In C1 type =A1*C10, in C2 type =A2*C10 and in C3 type =A3*C10 (the new x-coordinates). (5) In C4 type =(A2-A1)*(B3-B1)/2 (the area of PQR), in C5 type =C4*C10*C10 (the area of the enlarged triangle), in C6 type =(C2-C1)/(A2-A1) (the scale factor found again from a length) and in C7 type =(B7-B8)*(A9-A7)/2 (the area of the rotated triangle). (6) Change C10 to 0.5, then to 2, and watch C5. (7) In your journal, type the coordinates of the reflected and rotated triangles, check one point of each by hand with the rules from the lesson, and explain why C7 equals C4 but C5 does not. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Les transformations dans le tableur intégré (🛠). Utilise le triangle P(2 ; 1), Q(5 ; 1), R(2 ; 3) du premier exemple. (1) Dans A1 à A3, tape les abscisses 2, 5, 2 et dans B1 à B3 les ordonnées 1, 1, 3. (2) Symétrie par rapport à l’axe des abscisses : dans A4 tape =A1 et dans B4 tape =-B1, puis recopie les deux jusqu’à la ligne 6. (3) Rotation de 90° dans le sens des aiguilles d’une montre autour de l’origine : dans A7 tape =B1 et dans B7 tape =-A1, puis recopie les deux jusqu’à la ligne 9. (4) Agrandissement : dans C10, tape le facteur d’échelle 3. Dans C1 tape =A1*C10, dans C2 tape =A2*C10 et dans C3 tape =A3*C10 (les nouvelles abscisses). (5) Dans C4 tape =(A2-A1)*(B3-B1)/2 (l’aire de PQR), dans C5 tape =C4*C10*C10 (l’aire du triangle agrandi), dans C6 tape =(C2-C1)/(A2-A1) (le facteur retrouvé à partir d’une longueur) et dans C7 tape =(B7-B8)*(A9-A7)/2 (l’aire du triangle tourné). (6) Remplace C10 par 0.5, puis par 2, et observe C5. (7) Dans ton journal, tape les coordonnées des triangles symétrique et tourné, vérifie un point de chacun à la main avec les règles de la leçon, et explique pourquoi C7 est égal à C4 mais pas C5. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Transfòmasyon nan fèy kalkil entegre a (🛠). Sèvi ak triyang P(2, 1), Q(5, 1), R(2, 3) ki nan premye egzanp lan. (1) Nan A1 rive A3 tape kowòdone x yo 2, 5, 2 e nan B1 rive B3 kowòdone y yo 1, 1, 3. (2) Refleksyon nan aks x la: nan A4 tape =A1 e nan B4 tape =-B1, epi kopye de selil yo desann rive nan ranje 6. (3) Wotasyon 90° nan sans zegwi mont alantou orijin lan: nan A7 tape =B1 e nan B7 tape =-A1, epi kopye de selil yo desann rive nan ranje 9. (4) Agrandisman: nan C10 tape faktè echèl 3 la. Nan C1 tape =A1*C10, nan C2 tape =A2*C10 e nan C3 tape =A3*C10 (nouvo kowòdone x yo). (5) Nan C4 tape =(A2-A1)*(B3-B1)/2 (sifas PQR), nan C5 tape =C4*C10*C10 (sifas triyang ki agrandi a), nan C6 tape =(C2-C1)/(A2-A1) (faktè echèl la ankò apati yon longè) e nan C7 tape =(B7-B8)*(A9-A7)/2 (sifas triyang ki vire a). (6) Chanje C10 pou 0.5, apre sa pou 2, epi gade C5. (7) Nan jounal ou, tape kowòdone triyang refleksyon an ak triyang ki vire a, verifye yon pwen nan chak alamen ak règ leson an, epi eksplike poukisa C7 egal C4 men C5 pa egal. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Transformaciones en la hoja de cálculo integrada (🛠). Usa el triángulo P(2, 1), Q(5, 1), R(2, 3) del primer ejemplo. (1) En A1 a A3 escribe las coordenadas x 2, 5, 2 y en B1 a B3 las coordenadas y 1, 1, 3. (2) Reflexión en el eje x: en A4 escribe =A1 y en B4 escribe =-B1, y copia las dos hacia abajo hasta la fila 6. (3) Rotación de 90° en sentido horario alrededor del origen: en A7 escribe =B1 y en B7 escribe =-A1, y copia las dos hacia abajo hasta la fila 9. (4) Ampliación: en C10 escribe el factor de escala 3. En C1 escribe =A1*C10, en C2 escribe =A2*C10 y en C3 escribe =A3*C10 (las nuevas coordenadas x). (5) En C4 escribe =(A2-A1)*(B3-B1)/2 (el área de PQR), en C5 escribe =C4*C10*C10 (el área del triángulo ampliado), en C6 escribe =(C2-C1)/(A2-A1) (el factor de escala hallado otra vez a partir de una longitud) y en C7 escribe =(B7-B8)*(A9-A7)/2 (el área del triángulo girado). (6) Cambia C10 por 0.5 y luego por 2, y observa C5. (7) En tu diario, escribe las coordenadas de los triángulos reflejado y girado, comprueba a mano un punto de cada uno con las reglas de la lección y explica por qué C7 es igual a C4 pero C5 no. Sin sitios externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.NS3 — Coordinates in all four quadrants): The points P(−4, 3) and Q(5, 3) are on the same horizontal grid line. How many units apart are they?",
+    "fr": "Révision (M6.NS3 — Coordonnées dans les quatre quadrants) : Les points P(−4 ; 3) et Q(5 ; 3) sont sur la même ligne horizontale du quadrillage. À combien d’unités l’un de l’autre sont-ils ?",
+    "ht": "Revizyon (M6.NS3 — Kowòdone nan kat kadran yo): Pwen P(−4, 3) ak Q(5, 3) sou menm liy orizontal nan kadriyaj la. Konbyen inite ki genyen ant yo?",
+    "es": "Repaso (M6.NS3 — Coordenadas en los cuatro cuadrantes): Los puntos P(−4, 3) y Q(5, 3) están en la misma línea horizontal de la cuadrícula. ¿A cuántas unidades están uno del otro?"
+   },
+   "a": "9",
+   "calc": "5-(-4)",
+   "why": {
+    "en": "Same y-coordinate, so subtract the x-coordinates: 5 − (−4) = 5 + 4 = 9 units (4 to reach the y-axis, then 5 more). Translations, reflections and rotations keep such distances.",
+    "fr": "Même ordonnée, donc on soustrait les abscisses : 5 − (−4) = 5 + 4 = 9 unités (4 pour atteindre l’axe des ordonnées, puis 5 de plus). Translations, symétries et rotations conservent ces distances.",
+    "ht": "Menm kowòdone y, kidonk fè soustraksyon kowòdone x yo: 5 − (−4) = 5 + 4 = 9 inite (4 pou rive nan aks y la, apre sa 5 ankò). Translasyon, refleksyon ak wotasyon kenbe distans sa yo.",
+    "es": "Misma coordenada y, así que resta las coordenadas x: 5 − (−4) = 5 + 4 = 9 unidades (4 hasta el eje y y luego 5 más). Las traslaciones, reflexiones y rotaciones conservan estas distancias."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.NS1 — Add and subtract integers and rational numbers): Work out −7 + 3. (This is the new x-coordinate when the point (−7, 2) moves 3 units right.)",
+    "fr": "Révision (M7.NS1 — Additionner et soustraire des relatifs et des rationnels) : Calcule −7 + 3. (C’est la nouvelle abscisse quand le point (−7 ; 2) se déplace de 3 unités vers la droite.)",
+    "ht": "Revizyon (M7.NS1 — Adisyone ak soustrè nonm relatif ak rasyonèl): Kalkile −7 + 3. (Se nouvo kowòdone x la lè pwen (−7, 2) deplase 3 inite adwat.)",
+    "es": "Repaso (M7.NS1 — Sumar y restar enteros y números racionales): Calcula −7 + 3. (Es la nueva coordenada x cuando el punto (−7, 2) se mueve 3 unidades a la derecha.)"
+   },
+   "a": "-4",
+   "calc": "3-7",
+   "why": {
+    "en": "Start at −7 and move 3 to the right: −6, −5, −4. So −7 + 3 = −4. A translation adds its vector to the coordinates, so integer addition is exactly what you need today.",
+    "fr": "Pars de −7 et avance de 3 vers la droite : −6, −5, −4. Donc −7 + 3 = −4. Une translation ajoute son vecteur aux coordonnées : l’addition des relatifs est exactement ce qu’il faut aujourd’hui.",
+    "ht": "Kòmanse nan −7 epi avanse 3 adwat: −6, −5, −4. Kidonk −7 + 3 = −4. Yon translasyon ajoute vektè li sou kowòdone yo, kidonk adisyon nonm relatif se egzakteman sa ou bezwen jodi a.",
+    "es": "Empieza en −7 y avanza 3 a la derecha: −6, −5, −4. Así que −7 + 3 = −4. Una traslación suma su vector a las coordenadas, así que la suma de enteros es justo lo que necesitas hoy."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.G2 — Angle facts, parallel lines, triangle and polygon angle sums): Two angles of a triangle are 48° and 67°. What is the third angle, in degrees?",
+    "fr": "Révision (M7.G2 — Angles, droites parallèles, somme des angles du triangle et des polygones) : Deux angles d’un triangle mesurent 48° et 67°. Combien mesure le troisième angle, en degrés ?",
+    "ht": "Revizyon (M7.G2 — Ang, liy paralèl, sòm ang triyang ak poligòn): De ang nan yon triyang mezire 48° ak 67°. Konbyen twazyèm ang lan mezire, an degre?",
+    "es": "Repaso (M7.G2 — Propiedades de los ángulos, rectas paralelas, suma de ángulos de triángulos y polígonos): Dos ángulos de un triángulo miden 48° y 67°. ¿Cuánto mide el tercer ángulo, en grados?"
+   },
+   "a": "65",
+   "calc": "180-(48+67)",
+   "why": {
+    "en": "The angles of a triangle add up to 180°: 180 − 48 − 67 = 65°. After any reflection, rotation, translation or enlargement, the image triangle still has angles 48°, 67° and 65°.",
+    "fr": "Les angles d’un triangle font 180° en tout : 180 − 48 − 67 = 65°. Après une symétrie, une rotation, une translation ou un agrandissement, le triangle image a toujours des angles de 48°, 67° et 65°.",
+    "ht": "Ang yon triyang fè 180° antou: 180 − 48 − 67 = 65°. Apre nenpòt refleksyon, wotasyon, translasyon oswa agrandisman, triyang imaj la toujou gen ang 48°, 67° ak 65°.",
+    "es": "Los ángulos de un triángulo suman 180°: 180 − 48 − 67 = 65°. Después de cualquier reflexión, rotación, traslación o ampliación, el triángulo imagen sigue teniendo ángulos de 48°, 67° y 65°."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point A(2, 5) is translated 4 units right and 3 units down. Type the x-coordinate of A′.",
+    "fr": "Le point A(2 ; 5) subit une translation de 4 unités vers la droite et 3 vers le bas. Tape l’abscisse (la coordonnée x) de A′.",
+    "ht": "Pwen A(2, 5) fè yon translasyon 4 inite adwat ak 3 inite anba. Tape kowòdone x A′.",
+    "es": "El punto A(2, 5) se traslada 4 unidades a la derecha y 3 hacia abajo. Escribe la coordenada x de A′."
+   },
+   "a": "6",
+   "calc": "2+4",
+   "why": {
+    "en": "Right means add to x: 2 + 4 = 6. (Down 3 changes y: 5 − 3 = 2, so A′ is (6, 2).)",
+    "fr": "Vers la droite, on ajoute à x : 2 + 4 = 6. (Vers le bas de 3 change y : 5 − 3 = 2, donc A′(6 ; 2).)",
+    "ht": "Adwat vle di ajoute sou x: 2 + 4 = 6. (3 anba chanje y: 5 − 3 = 2, kidonk A′ se (6, 2).)",
+    "es": "A la derecha significa sumar a x: 2 + 4 = 6. (3 hacia abajo cambia y: 5 − 3 = 2, así que A′ es (6, 2).)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point B(−3, 1) is translated by the vector (5, −4). Type the y-coordinate of B′.",
+    "fr": "Le point B(−3 ; 1) subit la translation de vecteur (5 ; −4). Tape l’ordonnée (la coordonnée y) de B′.",
+    "ht": "Pwen B(−3, 1) fè translasyon ak vektè (5, −4). Tape kowòdone y B′.",
+    "es": "El punto B(−3, 1) se traslada con el vector (5, −4). Escribe la coordenada y de B′."
+   },
+   "a": "-3",
+   "calc": "1+(-4)",
+   "why": {
+    "en": "Add the second number of the vector to y: 1 + (−4) = −3. The whole image is B′(2, −3).",
+    "fr": "On ajoute le deuxième nombre du vecteur à y : 1 + (−4) = −3. L’image complète est B′(2 ; −3).",
+    "ht": "Ajoute dezyèm nonb vektè a sou y: 1 + (−4) = −3. Tout imaj la se B′(2, −3).",
+    "es": "Suma el segundo número del vector a y: 1 + (−4) = −3. La imagen completa es B′(2, −3)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A translation takes P(4, −1) to P′(−2, 3). How many units LEFT does it move the point?",
+    "fr": "Une translation envoie P(4 ; −1) en P′(−2 ; 3). De combien d’unités vers la GAUCHE déplace-t-elle le point ?",
+    "ht": "Yon translasyon mennen P(4, −1) nan P′(−2, 3). Konbyen inite AGÒCH li deplase pwen an?",
+    "es": "Una traslación lleva P(4, −1) a P′(−2, 3). ¿Cuántas unidades a la IZQUIERDA mueve el punto?"
+   },
+   "a": "6",
+   "calc": "4-(-2)",
+   "why": {
+    "en": "Image − object for x: −2 − 4 = −6, a move of 6 to the left. For y: 3 − (−1) = 4 up. The vector is (−6, 4).",
+    "fr": "Image − objet pour x : −2 − 4 = −6, donc 6 vers la gauche. Pour y : 3 − (−1) = 4 vers le haut. Le vecteur est (−6 ; 4).",
+    "ht": "Imaj − objè pou x: −2 − 4 = −6, sa se 6 agòch. Pou y: 3 − (−1) = 4 anlè. Vektè a se (−6, 4).",
+    "es": "Imagen − objeto para x: −2 − 4 = −6, un movimiento de 6 a la izquierda. Para y: 3 − (−1) = 4 hacia arriba. El vector es (−6, 4)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which translation takes the point (1, 2) to (−3, 7)?",
+    "fr": "Quelle translation envoie le point (1 ; 2) en (−3 ; 7) ?",
+    "ht": "Ki translasyon ki mennen pwen (1, 2) nan (−3, 7)?",
+    "es": "¿Qué traslación lleva el punto (1, 2) a (−3, 7)?"
+   },
+   "o": {
+    "en": [
+     "4 left and 5 up",
+     "4 right and 5 up",
+     "4 left and 5 down",
+     "5 left and 4 up"
+    ],
+    "fr": [
+     "4 vers la gauche et 5 vers le haut",
+     "4 vers la droite et 5 vers le haut",
+     "4 vers la gauche et 5 vers le bas",
+     "5 vers la gauche et 4 vers le haut"
+    ],
+    "ht": [
+     "4 agòch ak 5 anlè",
+     "4 adwat ak 5 anlè",
+     "4 agòch ak 5 anba",
+     "5 agòch ak 4 anlè"
+    ],
+    "es": [
+     "4 a la izquierda y 5 hacia arriba",
+     "4 a la derecha y 5 hacia arriba",
+     "4 a la izquierda y 5 hacia abajo",
+     "5 a la izquierda y 4 hacia arriba"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Subtract image − object: x changes by −3 − 1 = −4 (4 left) and y by 7 − 2 = 5 (5 up). Swapping the two numbers or the signs gives a different point.",
+    "fr": "Image − objet : x change de −3 − 1 = −4 (4 vers la gauche) et y de 7 − 2 = 5 (5 vers le haut). Échanger les deux nombres ou les signes donne un autre point.",
+    "ht": "Imaj − objè: x chanje −3 − 1 = −4 (4 agòch) e y chanje 7 − 2 = 5 (5 anlè). Si ou chanje plas de nonb yo oswa siy yo, ou jwenn yon lòt pwen.",
+    "es": "Resta imagen − objeto: x cambia −3 − 1 = −4 (4 a la izquierda) e y cambia 7 − 2 = 5 (5 hacia arriba). Intercambiar los dos números o los signos da otro punto."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point A(3, −5) is reflected in the x-axis. Type the y-coordinate of A′.",
+    "fr": "Le point A(3 ; −5) a pour symétrique A′ par rapport à l’axe des abscisses. Tape l’ordonnée de A′.",
+    "ht": "Yo fè refleksyon pwen A(3, −5) nan aks x la. Tape kowòdone y A′.",
+    "es": "El punto A(3, −5) se refleja en el eje x. Escribe la coordenada y de A′."
+   },
+   "a": "5",
+   "calc": "-1*(-5)",
+   "why": {
+    "en": "Reflection in the x-axis: (x, y) → (x, −y). The y-coordinate changes sign: −5 becomes 5, so A′(3, 5). A was 5 below the axis; A′ is 5 above it.",
+    "fr": "Symétrie par rapport à l’axe des abscisses : (x ; y) → (x ; −y). L’ordonnée change de signe : −5 devient 5, donc A′(3 ; 5). A était à 5 sous l’axe ; A′ est à 5 au-dessus.",
+    "ht": "Refleksyon nan aks x: (x, y) → (x, −y). Kowòdone y chanje siy: −5 vin 5, kidonk A′(3, 5). A te 5 anba aks la; A′ 5 anlè l.",
+    "es": "Reflexión en el eje x: (x, y) → (x, −y). La coordenada y cambia de signo: −5 pasa a 5, así que A′(3, 5). A estaba 5 por debajo del eje; A′ está 5 por encima."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point B(−6, 2) is reflected in the y-axis. Type the x-coordinate of B′.",
+    "fr": "Le point B(−6 ; 2) a pour symétrique B′ par rapport à l’axe des ordonnées. Tape l’abscisse de B′.",
+    "ht": "Yo fè refleksyon pwen B(−6, 2) nan aks y la. Tape kowòdone x B′.",
+    "es": "El punto B(−6, 2) se refleja en el eje y. Escribe la coordenada x de B′."
+   },
+   "a": "6",
+   "calc": "0-(-6)",
+   "why": {
+    "en": "Reflection in the y-axis: (x, y) → (−x, y). −6 becomes 6, so B′(6, 2): 6 to the left of the axis becomes 6 to the right.",
+    "fr": "Symétrie par rapport à l’axe des ordonnées : (x ; y) → (−x ; y). −6 devient 6, donc B′(6 ; 2) : 6 à gauche de l’axe devient 6 à droite.",
+    "ht": "Refleksyon nan aks y: (x, y) → (−x, y). −6 vin 6, kidonk B′(6, 2): 6 agòch aks la vin 6 adwat.",
+    "es": "Reflexión en el eje y: (x, y) → (−x, y). −6 pasa a 6, así que B′(6, 2): 6 a la izquierda del eje pasa a 6 a la derecha."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point C(1, 4) is reflected in the line x = 3. Type the x-coordinate of C′.",
+    "fr": "Le point C(1 ; 4) a pour symétrique C′ par rapport à la droite x = 3. Tape l’abscisse de C′.",
+    "ht": "Yo fè refleksyon pwen C(1, 4) nan liy x = 3. Tape kowòdone x C′.",
+    "es": "El punto C(1, 4) se refleja en la recta x = 3. Escribe la coordenada x de C′."
+   },
+   "a": "5",
+   "calc": "2*3-1",
+   "why": {
+    "en": "C is 3 − 1 = 2 units left of the line x = 3, so C′ is 2 units right of it: x = 5 (rule 2k − x = 6 − 1 = 5). y stays 4: C′(5, 4).",
+    "fr": "C est à 3 − 1 = 2 unités à gauche de la droite x = 3, donc C′ est à 2 unités à droite : x = 5 (règle 2k − x = 6 − 1 = 5). y reste 4 : C′(5 ; 4).",
+    "ht": "C a 3 − 1 = 2 inite agòch liy x = 3, kidonk C′ a 2 inite adwat li: x = 5 (règ 2k − x = 6 − 1 = 5). y rete 4: C′(5, 4).",
+    "es": "C está 3 − 1 = 2 unidades a la izquierda de la recta x = 3, así que C′ está 2 unidades a la derecha: x = 5 (regla 2k − x = 6 − 1 = 5). y sigue siendo 4: C′(5, 4)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point D(−2, 7) is reflected in the line y = 1. Type the y-coordinate of D′.",
+    "fr": "Le point D(−2 ; 7) a pour symétrique D′ par rapport à la droite y = 1. Tape l’ordonnée de D′.",
+    "ht": "Yo fè refleksyon pwen D(−2, 7) nan liy y = 1. Tape kowòdone y D′.",
+    "es": "El punto D(−2, 7) se refleja en la recta y = 1. Escribe la coordenada y de D′."
+   },
+   "a": "-5",
+   "calc": "1-(7-1)",
+   "why": {
+    "en": "D is 7 − 1 = 6 above the line y = 1, so D′ is 6 below it: 1 − 6 = −5 (or 2 × 1 − 7 = −5). x stays −2: D′(−2, −5).",
+    "fr": "D est à 7 − 1 = 6 au-dessus de la droite y = 1, donc D′ est à 6 en dessous : 1 − 6 = −5 (ou 2 × 1 − 7 = −5). x reste −2 : D′(−2 ; −5).",
+    "ht": "D a 7 − 1 = 6 anlè liy y = 1, kidonk D′ a 6 anba l: 1 − 6 = −5 (oswa 2 × 1 − 7 = −5). x rete −2: D′(−2, −5).",
+    "es": "D está 7 − 1 = 6 por encima de la recta y = 1, así que D′ está 6 por debajo: 1 − 6 = −5 (o 2 × 1 − 7 = −5). x sigue siendo −2: D′(−2, −5)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point A(1, 6) is reflected in a vertical line x = k and its image is A′(7, 6). Type the value of k.",
+    "fr": "Le point A(1 ; 6) a pour symétrique A′(7 ; 6) par rapport à une droite verticale x = k. Tape la valeur de k.",
+    "ht": "Yo fè refleksyon pwen A(1, 6) nan yon liy vètikal x = k e imaj li se A′(7, 6). Tape valè k.",
+    "es": "El punto A(1, 6) se refleja en una recta vertical x = k y su imagen es A′(7, 6). Escribe el valor de k."
+   },
+   "a": "4",
+   "calc": "(1+7)/2",
+   "why": {
+    "en": "The mirror line is exactly halfway between a point and its image: (1 + 7) ÷ 2 = 4. Check: 1 is 3 left of 4 and 7 is 3 right of 4.",
+    "fr": "L’axe est exactement à mi-chemin entre un point et son image : (1 + 7) ÷ 2 = 4. Vérification : 1 est à 3 à gauche de 4 et 7 est à 3 à droite de 4.",
+    "ht": "Liy miwa a egzakteman nan mitan ant yon pwen ak imaj li: (1 + 7) ÷ 2 = 4. Verifikasyon: 1 a 3 agòch 4 e 7 a 3 adwat 4.",
+    "es": "La recta espejo está exactamente a mitad de camino entre un punto y su imagen: (1 + 7) ÷ 2 = 4. Comprobación: 1 está 3 a la izquierda de 4 y 7 está 3 a la derecha de 4."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is the image of the point (2, −5) after a reflection in the line y = x?",
+    "fr": "Quelle est l’image du point (2 ; −5) par la symétrie d’axe la droite y = x ?",
+    "ht": "Ki imaj pwen (2, −5) apre yon refleksyon nan liy y = x?",
+    "es": "¿Cuál es la imagen del punto (2, −5) tras una reflexión en la recta y = x?"
+   },
+   "o": {
+    "en": [
+     "(5, −2)",
+     "(−2, 5)",
+     "(−5, 2)",
+     "(2, 5)"
+    ],
+    "fr": [
+     "(5 ; −2)",
+     "(−2 ; 5)",
+     "(−5 ; 2)",
+     "(2 ; 5)"
+    ],
+    "ht": [
+     "(5, −2)",
+     "(−2, 5)",
+     "(−5, 2)",
+     "(2, 5)"
+    ],
+    "es": [
+     "(5, −2)",
+     "(−2, 5)",
+     "(−5, 2)",
+     "(2, 5)"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "In y = x the coordinates simply swap, signs and all: (x, y) → (y, x), so (2, −5) → (−5, 2). (5, −2) would be the reflection in y = −x; (2, 5) is the reflection in the x-axis.",
+    "fr": "Par rapport à y = x, les coordonnées s’échangent simplement, avec leurs signes : (x ; y) → (y ; x), donc (2 ; −5) → (−5 ; 2). (5 ; −2) serait le symétrique par rapport à y = −x ; (2 ; 5) est le symétrique par rapport à l’axe des abscisses.",
+    "ht": "Nan y = x, kowòdone yo senpleman chanje plas, ak siy yo: (x, y) → (y, x), kidonk (2, −5) → (−5, 2). (5, −2) ta refleksyon nan y = −x; (2, 5) se refleksyon nan aks x la.",
+    "es": "En y = x las coordenadas simplemente se intercambian, con sus signos: (x, y) → (y, x), así que (2, −5) → (−5, 2). (5, −2) sería la reflexión en y = −x; (2, 5) es la reflexión en el eje x."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point E(4, 1) is reflected in the line y = −x. Type the x-coordinate of E′.",
+    "fr": "Le point E(4 ; 1) a pour symétrique E′ par rapport à la droite y = −x. Tape l’abscisse de E′.",
+    "ht": "Yo fè refleksyon pwen E(4, 1) nan liy y = −x. Tape kowòdone x E′.",
+    "es": "El punto E(4, 1) se refleja en la recta y = −x. Escribe la coordenada x de E′."
+   },
+   "a": "-1",
+   "calc": "0-1",
+   "why": {
+    "en": "In y = −x: (x, y) → (−y, −x). Swap and change both signs: (4, 1) → (−1, −4). The x-coordinate of E′ is −1.",
+    "fr": "Par rapport à y = −x : (x ; y) → (−y ; −x). On échange et on change les deux signes : (4 ; 1) → (−1 ; −4). L’abscisse de E′ est −1.",
+    "ht": "Nan y = −x: (x, y) → (−y, −x). Chanje plas yo epi chanje de siy yo: (4, 1) → (−1, −4). Kowòdone x E′ se −1.",
+    "es": "En y = −x: (x, y) → (−y, −x). Intercambia y cambia los dos signos: (4, 1) → (−1, −4). La coordenada x de E′ es −1."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which point is INVARIANT (does not move) under a reflection in the y-axis?",
+    "fr": "Quel point est INVARIANT (ne bouge pas) par la symétrie d’axe l’axe des ordonnées ?",
+    "ht": "Ki pwen ki ENVARYAN (ki pa deplase) ak yon refleksyon nan aks y la?",
+    "es": "¿Qué punto es INVARIANTE (no se mueve) con una reflexión en el eje y?"
+   },
+   "o": {
+    "en": [
+     "(4, 0)",
+     "(0, 4)",
+     "(4, 4)",
+     "(−4, 1)"
+    ],
+    "fr": [
+     "(4 ; 0)",
+     "(0 ; 4)",
+     "(4 ; 4)",
+     "(−4 ; 1)"
+    ],
+    "ht": [
+     "(4, 0)",
+     "(0, 4)",
+     "(4, 4)",
+     "(−4, 1)"
+    ],
+    "es": [
+     "(4, 0)",
+     "(0, 4)",
+     "(4, 4)",
+     "(−4, 1)"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The invariant points of a reflection are the points ON the mirror line. The y-axis is where x = 0, so (0, 4) stays put. (4, 0) is on the x-axis and goes to (−4, 0).",
+    "fr": "Les points invariants d’une symétrie axiale sont les points SUR l’axe. L’axe des ordonnées, c’est là où x = 0, donc (0 ; 4) ne bouge pas. (4 ; 0) est sur l’axe des abscisses et va en (−4 ; 0).",
+    "ht": "Pwen envaryan yon refleksyon se pwen ki SOU liy miwa a. Aks y la se kote x = 0, kidonk (0, 4) rete kote l ye. (4, 0) sou aks x la e li ale nan (−4, 0).",
+    "es": "Los puntos invariantes de una reflexión son los puntos SOBRE la recta espejo. El eje y es donde x = 0, así que (0, 4) no se mueve. (4, 0) está en el eje x y va a (−4, 0)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point A(3, 1) is rotated 90° clockwise about the origin. Type the y-coordinate of A′.",
+    "fr": "Le point A(3 ; 1) tourne de 90° dans le sens des aiguilles d’une montre autour de l’origine. Tape l’ordonnée de A′.",
+    "ht": "Pwen A(3, 1) vire 90° nan sans zegwi mont alantou orijin lan. Tape kowòdone y A′.",
+    "es": "El punto A(3, 1) gira 90° en sentido horario alrededor del origen. Escribe la coordenada y de A′."
+   },
+   "a": "-3",
+   "calc": "0-3",
+   "why": {
+    "en": "90° clockwise: (x, y) → (y, −x), so (3, 1) → (1, −3). The point moves from the top-right quarter to the bottom-right quarter: a clockwise quarter-turn.",
+    "fr": "90° sens horaire : (x ; y) → (y ; −x), donc (3 ; 1) → (1 ; −3). Le point passe du quart en haut à droite au quart en bas à droite : un quart de tour dans le sens des aiguilles d’une montre.",
+    "ht": "90° nan sans zegwi mont: (x, y) → (y, −x), kidonk (3, 1) → (1, −3). Pwen an pase nan ka anlè adwat la rive nan ka anba adwat la: yon ka tou nan sans zegwi mont.",
+    "es": "90° horario: (x, y) → (y, −x), así que (3, 1) → (1, −3). El punto pasa del cuarto de arriba a la derecha al de abajo a la derecha: un cuarto de vuelta en sentido horario."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point B(2, 5) is rotated 90° anticlockwise about the origin. Type the x-coordinate of B′.",
+    "fr": "Le point B(2 ; 5) tourne de 90° dans le sens inverse des aiguilles d’une montre autour de l’origine. Tape l’abscisse de B′.",
+    "ht": "Pwen B(2, 5) vire 90° nan sans kontrè zegwi mont alantou orijin lan. Tape kowòdone x B′.",
+    "es": "El punto B(2, 5) gira 90° en sentido antihorario alrededor del origen. Escribe la coordenada x de B′."
+   },
+   "a": "-5",
+   "calc": "-1*5",
+   "why": {
+    "en": "90° anticlockwise: (x, y) → (−y, x), so (2, 5) → (−5, 2). The x-coordinate is −5: the point moved from the top-right quarter to the top-left one.",
+    "fr": "90° sens antihoraire : (x ; y) → (−y ; x), donc (2 ; 5) → (−5 ; 2). L’abscisse est −5 : le point est passé du quart en haut à droite au quart en haut à gauche.",
+    "ht": "90° nan sans kontrè zegwi mont: (x, y) → (−y, x), kidonk (2, 5) → (−5, 2). Kowòdone x la se −5: pwen an pase nan ka anlè adwat la rive nan ka anlè agòch la.",
+    "es": "90° antihorario: (x, y) → (−y, x), así que (2, 5) → (−5, 2). La coordenada x es −5: el punto pasó del cuarto de arriba a la derecha al de arriba a la izquierda."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point C(−4, 6) is rotated 180° about the origin. Type the y-coordinate of C′.",
+    "fr": "Le point C(−4 ; 6) tourne de 180° autour de l’origine. Tape l’ordonnée de C′.",
+    "ht": "Pwen C(−4, 6) vire 180° alantou orijin lan. Tape kowòdone y C′.",
+    "es": "El punto C(−4, 6) gira 180° alrededor del origen. Escribe la coordenada y de C′."
+   },
+   "a": "-6",
+   "calc": "-1*6",
+   "why": {
+    "en": "180° about the origin: (x, y) → (−x, −y). Both signs change: C′(4, −6). The direction does not matter for a half-turn.",
+    "fr": "180° autour de l’origine : (x ; y) → (−x ; −y). Les deux signes changent : C′(4 ; −6). Pour un demi-tour, le sens ne compte pas.",
+    "ht": "180° alantou orijin lan: (x, y) → (−x, −y). De siy yo chanje: C′(4, −6). Pou yon demi-tou, sans lan pa konte.",
+    "es": "180° alrededor del origen: (x, y) → (−x, −y). Cambian los dos signos: C′(4, −6). En un medio giro el sentido no importa."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The point (−2, −3) is rotated 90° clockwise about the origin. Where does it go?",
+    "fr": "Le point (−2 ; −3) tourne de 90° dans le sens des aiguilles d’une montre autour de l’origine. Où arrive-t-il ?",
+    "ht": "Pwen (−2, −3) vire 90° nan sans zegwi mont alantou orijin lan. Ki kote li rive?",
+    "es": "El punto (−2, −3) gira 90° en sentido horario alrededor del origen. ¿Adónde va?"
+   },
+   "o": {
+    "en": [
+     "(3, −2)",
+     "(2, −3)",
+     "(−2, 3)",
+     "(−3, 2)"
+    ],
+    "fr": [
+     "(3 ; −2)",
+     "(2 ; −3)",
+     "(−2 ; 3)",
+     "(−3 ; 2)"
+    ],
+    "ht": [
+     "(3, −2)",
+     "(2, −3)",
+     "(−2, 3)",
+     "(−3, 2)"
+    ],
+    "es": [
+     "(3, −2)",
+     "(2, −3)",
+     "(−2, 3)",
+     "(−3, 2)"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "90° clockwise: (x, y) → (y, −x) = (−3, −(−2)) = (−3, 2). The point moves from the bottom-left quarter up to the top-left quarter, which is clockwise. (3, −2) is the anticlockwise answer.",
+    "fr": "90° sens horaire : (x ; y) → (y ; −x) = (−3 ; −(−2)) = (−3 ; 2). Le point passe du quart en bas à gauche au quart en haut à gauche, c’est bien le sens horaire. (3 ; −2) est la réponse pour le sens antihoraire.",
+    "ht": "90° nan sans zegwi mont: (x, y) → (y, −x) = (−3, −(−2)) = (−3, 2). Pwen an monte soti nan ka anba agòch la rive nan ka anlè agòch la, se sans zegwi mont. (3, −2) se repons pou sans kontrè a.",
+    "es": "90° horario: (x, y) → (y, −x) = (−3, −(−2)) = (−3, 2). El punto sube del cuarto de abajo a la izquierda al de arriba a la izquierda, que es sentido horario. (3, −2) es la respuesta del sentido antihorario."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rotation of 90° anticlockwise gives the same result as a CLOCKWISE rotation (same centre) of how many degrees?",
+    "fr": "Une rotation de 90° dans le sens antihoraire donne le même résultat qu’une rotation dans le sens HORAIRE (même centre) de combien de degrés ?",
+    "ht": "Yon wotasyon 90° nan sans kontrè zegwi mont bay menm rezilta ak yon wotasyon nan sans ZEGWI MONT (menm sant) ki gen konbyen degre?",
+    "es": "¿Una rotación de 90° en sentido antihorario da el mismo resultado que una rotación en sentido HORARIO (mismo centro) de cuántos grados?"
+   },
+   "a": "270",
+   "calc": "360-90",
+   "why": {
+    "en": "A full turn is 360°. Going 90° one way ends in the same place as going 360 − 90 = 270° the other way.",
+    "fr": "Un tour complet fait 360°. Tourner de 90° dans un sens mène au même endroit que tourner de 360 − 90 = 270° dans l’autre sens.",
+    "ht": "Yon tou konplè se 360°. Vire 90° nan yon sans rive menm kote ak vire 360 − 90 = 270° nan lòt sans lan.",
+    "es": "Una vuelta completa son 360°. Girar 90° en un sentido acaba en el mismo lugar que girar 360 − 90 = 270° en el otro."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Triangle T has vertices (1, 0), (3, 0) and (1, 2). Its image has vertices (0, −1), (0, −3) and (2, −1). Which description is complete and correct?",
+    "fr": "Le triangle T a pour sommets (1 ; 0), (3 ; 0) et (1 ; 2). Son image a pour sommets (0 ; −1), (0 ; −3) et (2 ; −1). Quelle description est complète et juste ?",
+    "ht": "Triyang T gen somè (1, 0), (3, 0) ak (1, 2). Imaj li gen somè (0, −1), (0, −3) ak (2, −1). Ki deskripsyon ki konplè e ki bon?",
+    "es": "El triángulo T tiene vértices (1, 0), (3, 0) y (1, 2). Su imagen tiene vértices (0, −1), (0, −3) y (2, −1). ¿Qué descripción es completa y correcta?"
+   },
+   "o": {
+    "en": [
+     "A rotation of 90° clockwise about the origin (0, 0)",
+     "A rotation of 90° anticlockwise about the origin (0, 0)",
+     "A reflection in the x-axis",
+     "A rotation of 90° (no centre or direction needed)"
+    ],
+    "fr": [
+     "Une rotation de 90° dans le sens horaire autour de l’origine (0 ; 0)",
+     "Une rotation de 90° dans le sens antihoraire autour de l’origine (0 ; 0)",
+     "Une symétrie par rapport à l’axe des abscisses",
+     "Une rotation de 90° (pas besoin de centre ni de sens)"
+    ],
+    "ht": [
+     "Yon wotasyon 90° nan sans zegwi mont alantou orijin lan (0, 0)",
+     "Yon wotasyon 90° nan sans kontrè zegwi mont alantou orijin lan (0, 0)",
+     "Yon refleksyon nan aks x la",
+     "Yon wotasyon 90° (pa bezwen sant ni sans)"
+    ],
+    "es": [
+     "Una rotación de 90° en sentido horario alrededor del origen (0, 0)",
+     "Una rotación de 90° en sentido antihorario alrededor del origen (0, 0)",
+     "Una reflexión en el eje x",
+     "Una rotación de 90° (no hace falta centro ni sentido)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Test the rule (x, y) → (y, −x): (1, 0) → (0, −1), (3, 0) → (0, −3), (1, 2) → (2, −1). All three match, so it is 90° clockwise about (0, 0). A reflection in the x-axis would send (1, 2) to (1, −2), and a description without centre and direction is not complete.",
+    "fr": "Teste la règle (x ; y) → (y ; −x) : (1 ; 0) → (0 ; −1), (3 ; 0) → (0 ; −3), (1 ; 2) → (2 ; −1). Les trois correspondent : c’est 90° dans le sens horaire autour de (0 ; 0). Une symétrie par rapport à l’axe des abscisses enverrait (1 ; 2) en (1 ; −2), et une description sans centre ni sens n’est pas complète.",
+    "ht": "Teste règ (x, y) → (y, −x): (1, 0) → (0, −1), (3, 0) → (0, −3), (1, 2) → (2, −1). Tou twa mache, kidonk se 90° nan sans zegwi mont alantou (0, 0). Yon refleksyon nan aks x ta voye (1, 2) nan (1, −2), e yon deskripsyon san sant ak sans pa konplè.",
+    "es": "Prueba la regla (x, y) → (y, −x): (1, 0) → (0, −1), (3, 0) → (0, −3), (1, 2) → (2, −1). Las tres coinciden: es 90° en sentido horario alrededor de (0, 0). Una reflexión en el eje x llevaría (1, 2) a (1, −2), y una descripción sin centro ni sentido no está completa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point P(3, −2) is enlarged with centre the origin and scale factor 4. Type the x-coordinate of P′.",
+    "fr": "Le point P(3 ; −2) est agrandi avec pour centre l’origine et un facteur d’échelle 4. Tape l’abscisse de P′.",
+    "ht": "Yo agrandi pwen P(3, −2) ak orijin lan kòm sant ak yon faktè echèl 4. Tape kowòdone x P′.",
+    "es": "El punto P(3, −2) se amplía con centro en el origen y factor de escala 4. Escribe la coordenada x de P′."
+   },
+   "a": "12",
+   "calc": "3+3+3+3",
+   "why": {
+    "en": "From the origin, multiply both coordinates by k: (3, −2) → (4 × 3, 4 × (−2)) = (12, −8).",
+    "fr": "Depuis l’origine, on multiplie les deux coordonnées par k : (3 ; −2) → (4 × 3 ; 4 × (−2)) = (12 ; −8).",
+    "ht": "Apati orijin lan, miltipliye de kowòdone yo pa k: (3, −2) → (4 × 3, 4 × (−2)) = (12, −8).",
+    "es": "Desde el origen, multiplica las dos coordenadas por k: (3, −2) → (4 × 3, 4 × (−2)) = (12, −8)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point Q(8, −6) is enlarged with centre the origin and scale factor 1/2. Type the y-coordinate of Q′.",
+    "fr": "Le point Q(8 ; −6) est agrandi avec pour centre l’origine et un facteur d’échelle 1/2. Tape l’ordonnée de Q′.",
+    "ht": "Yo agrandi pwen Q(8, −6) ak orijin lan kòm sant ak yon faktè echèl 1/2. Tape kowòdone y Q′.",
+    "es": "El punto Q(8, −6) se amplía con centro en el origen y factor de escala 1/2. Escribe la coordenada y de Q′."
+   },
+   "a": "-3",
+   "calc": "-6/2",
+   "why": {
+    "en": "k = 1/2 halves both coordinates: (8, −6) → (4, −3). The image is closer to the centre and smaller — a scale factor between 0 and 1.",
+    "fr": "k = 1/2 divise les deux coordonnées par 2 : (8 ; −6) → (4 ; −3). L’image est plus près du centre et plus petite — un facteur entre 0 et 1.",
+    "ht": "k = 1/2 koupe de kowòdone yo an de: (8, −6) → (4, −3). Imaj la pi pre sant lan e li pi piti — yon faktè echèl ant 0 ak 1.",
+    "es": "k = 1/2 divide entre 2 las dos coordenadas: (8, −6) → (4, −3). La imagen está más cerca del centro y es más pequeña: un factor entre 0 y 1."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A side of a shape is 6 cm long. In an enlargement the matching side of the image is 15 cm. Type the scale factor.",
+    "fr": "Un côté d’une figure mesure 6 cm. Dans un agrandissement, le côté correspondant de l’image mesure 15 cm. Tape le facteur d’échelle.",
+    "ht": "Yon kote yon fòm mezire 6 cm. Nan yon agrandisman, kote ki koresponn nan imaj la mezire 15 cm. Tape faktè echèl la.",
+    "es": "Un lado de una figura mide 6 cm. En una ampliación, el lado correspondiente de la imagen mide 15 cm. Escribe el factor de escala."
+   },
+   "a": "2.5",
+   "calc": "15/6",
+   "why": {
+    "en": "k = image length ÷ object length = 15 ÷ 6 = 2.5. Check: 6 × 2.5 = 15.",
+    "fr": "k = longueur image ÷ longueur objet = 15 ÷ 6 = 2,5. Vérification : 6 × 2,5 = 15.",
+    "ht": "k = longè imaj ÷ longè objè = 15 ÷ 6 = 2.5. Verifikasyon: 6 × 2.5 = 15.",
+    "es": "k = longitud imagen ÷ longitud objeto = 15 ÷ 6 = 2,5. Comprobación: 6 × 2,5 = 15."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A triangle has an area of 8 cm². It is enlarged with scale factor 3. What is the area of the image, in cm²?",
+    "fr": "Un triangle a une aire de 8 cm². On l’agrandit avec un facteur d’échelle 3. Quelle est l’aire de l’image, en cm² ?",
+    "ht": "Yon triyang gen yon sifas 8 cm². Yo agrandi l ak yon faktè echèl 3. Ki sifas imaj la, an cm²?",
+    "es": "Un triángulo tiene un área de 8 cm². Se amplía con factor de escala 3. ¿Cuál es el área de la imagen, en cm²?"
+   },
+   "a": "72",
+   "calc": "8*3^2",
+   "why": {
+    "en": "Area is multiplied by k² = 3 × 3 = 9: 8 × 9 = 72 cm². Multiplying by 3 only (24 cm²) is the classic mistake — both the base and the height are tripled.",
+    "fr": "L’aire est multipliée par k² = 3 × 3 = 9 : 8 × 9 = 72 cm². Multiplier seulement par 3 (24 cm²) est l’erreur classique — la base et la hauteur sont toutes les deux triplées.",
+    "ht": "Sifas la miltipliye pa k² = 3 × 3 = 9: 8 × 9 = 72 cm². Miltipliye pa 3 sèlman (24 cm²) se erè klasik la — baz la ak wotè a tou de miltipliye pa 3.",
+    "es": "El área se multiplica por k² = 3 × 3 = 9: 8 × 9 = 72 cm². Multiplicar solo por 3 (24 cm²) es el error clásico: la base y la altura se multiplican las dos por 3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangle 4 cm by 3 cm is enlarged with scale factor 2.5. What is the perimeter of the image, in cm?",
+    "fr": "Un rectangle de 4 cm sur 3 cm est agrandi avec un facteur d’échelle 2,5. Quel est le périmètre de l’image, en cm ?",
+    "ht": "Yo agrandi yon rektang 4 cm sou 3 cm ak yon faktè echèl 2.5. Ki perimèt imaj la, an cm?",
+    "es": "Un rectángulo de 4 cm por 3 cm se amplía con factor de escala 2,5. ¿Cuál es el perímetro de la imagen, en cm?"
+   },
+   "a": "35",
+   "calc": "2*(4*2.5+3*2.5)",
+   "why": {
+    "en": "Image sides: 4 × 2.5 = 10 cm and 3 × 2.5 = 7.5 cm. Perimeter 2 × (10 + 7.5) = 35 cm. Or: the object perimeter 14 cm × 2.5 = 35 cm — a perimeter is a length, so it is multiplied by k.",
+    "fr": "Côtés de l’image : 4 × 2,5 = 10 cm et 3 × 2,5 = 7,5 cm. Périmètre 2 × (10 + 7,5) = 35 cm. Ou bien : périmètre de l’objet 14 cm × 2,5 = 35 cm — un périmètre est une longueur, il est donc multiplié par k.",
+    "ht": "Kote imaj la: 4 × 2.5 = 10 cm ak 3 × 2.5 = 7.5 cm. Perimèt 2 × (10 + 7.5) = 35 cm. Oswa: perimèt objè a 14 cm × 2.5 = 35 cm — yon perimèt se yon longè, kidonk li miltipliye pa k.",
+    "es": "Lados de la imagen: 4 × 2,5 = 10 cm y 3 × 2,5 = 7,5 cm. Perímetro 2 × (10 + 7,5) = 35 cm. O bien: perímetro del objeto 14 cm × 2,5 = 35 cm; un perímetro es una longitud, así que se multiplica por k."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A shape of area 3 cm² is enlarged and the image has an area of 75 cm². Type the scale factor.",
+    "fr": "Une figure d’aire 3 cm² est agrandie et l’image a une aire de 75 cm². Tape le facteur d’échelle.",
+    "ht": "Yo agrandi yon fòm ki gen sifas 3 cm² e imaj la gen yon sifas 75 cm². Tape faktè echèl la.",
+    "es": "Una figura de área 3 cm² se amplía y la imagen tiene un área de 75 cm². Escribe el factor de escala."
+   },
+   "a": "5",
+   "calc": "sqrt(75/3)",
+   "why": {
+    "en": "The area is multiplied by 75 ÷ 3 = 25 = k², so k = √25 = 5 (because 5 × 5 = 25).",
+    "fr": "L’aire est multipliée par 75 ÷ 3 = 25 = k², donc k = √25 = 5 (car 5 × 5 = 25).",
+    "ht": "Sifas la miltipliye pa 75 ÷ 3 = 25 = k², kidonk k = √25 = 5 (paske 5 × 5 = 25).",
+    "es": "El área se multiplica por 75 ÷ 3 = 25 = k², así que k = √25 = 5 (porque 5 × 5 = 25)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A triangle has an angle of 40°. It is enlarged with scale factor 3. What is the matching angle in the image?",
+    "fr": "Un triangle a un angle de 40°. On l’agrandit avec un facteur d’échelle 3. Combien mesure l’angle correspondant de l’image ?",
+    "ht": "Yon triyang gen yon ang 40°. Yo agrandi l ak yon faktè echèl 3. Konbyen ang ki koresponn nan imaj la mezire?",
+    "es": "Un triángulo tiene un ángulo de 40°. Se amplía con factor de escala 3. ¿Cuánto mide el ángulo correspondiente de la imagen?"
+   },
+   "o": {
+    "en": [
+     "120°",
+     "13.3°",
+     "40°",
+     "360°"
+    ],
+    "fr": [
+     "120°",
+     "13,3°",
+     "40°",
+     "360°"
+    ],
+    "ht": [
+     "120°",
+     "13.3°",
+     "40°",
+     "360°"
+    ],
+    "es": [
+     "120°",
+     "13,3°",
+     "40°",
+     "360°"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "An enlargement multiplies lengths, not angles: the shape stays the same, so the angle is still 40°. That is why the object and the image are similar.",
+    "fr": "Un agrandissement multiplie les longueurs, pas les angles : la forme reste la même, donc l’angle mesure toujours 40°. C’est pour cela que l’objet et l’image sont semblables.",
+    "ht": "Yon agrandisman miltipliye longè yo, pa ang yo: fòm lan rete menm jan, kidonk ang lan toujou 40°. Se pou sa objè a ak imaj la sanblab.",
+    "es": "Una ampliación multiplica las longitudes, no los ángulos: la forma no cambia, así que el ángulo sigue midiendo 40°. Por eso el objeto y la imagen son semejantes."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which transformation gives an image that is similar to the object but NOT congruent to it?",
+    "fr": "Quelle transformation donne une image semblable à l’objet mais PAS superposable à lui ?",
+    "ht": "Ki transfòmasyon ki bay yon imaj ki sanblab ak objè a men ki PA kongriyan avè l?",
+    "es": "¿Qué transformación da una imagen semejante al objeto pero NO congruente con él?"
+   },
+   "o": {
+    "en": [
+     "A rotation of 90° about the origin",
+     "A reflection in the x-axis",
+     "A translation 5 right and 2 down",
+     "An enlargement with scale factor 3"
+    ],
+    "fr": [
+     "Une rotation de 90° autour de l’origine",
+     "Une symétrie par rapport à l’axe des abscisses",
+     "Une translation de 5 vers la droite et 2 vers le bas",
+     "Un agrandissement de facteur d’échelle 3"
+    ],
+    "ht": [
+     "Yon wotasyon 90° alantou orijin lan",
+     "Yon refleksyon nan aks x la",
+     "Yon translasyon 5 adwat ak 2 anba",
+     "Yon agrandisman ak faktè echèl 3"
+    ],
+    "es": [
+     "Una rotación de 90° alrededor del origen",
+     "Una reflexión en el eje x",
+     "Una traslación de 5 a la derecha y 2 hacia abajo",
+     "Una ampliación con factor de escala 3"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "Rotations, reflections and translations keep every length, so their images are congruent. An enlargement with k = 3 keeps the angles (similar) but triples the lengths, so the image is not the same size.",
+    "fr": "Les rotations, les symétries et les translations conservent toutes les longueurs : leurs images sont superposables. Un agrandissement de facteur 3 garde les angles (semblables) mais triple les longueurs, donc l’image n’a pas la même taille.",
+    "ht": "Wotasyon, refleksyon ak translasyon kenbe tout longè yo, kidonk imaj yo kongriyan. Yon agrandisman ak k = 3 kenbe ang yo (sanblab) men li miltipliye longè yo pa 3, kidonk imaj la pa menm gwosè.",
+    "es": "Las rotaciones, reflexiones y traslaciones conservan todas las longitudes, así que sus imágenes son congruentes. Una ampliación con k = 3 conserva los ángulos (semejantes) pero triplica las longitudes, así que la imagen no tiene el mismo tamaño."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A shape is reflected in the x-axis and then the image is reflected in the y-axis. Which single transformation gives the same result?",
+    "fr": "Une figure subit la symétrie par rapport à l’axe des abscisses, puis son image la symétrie par rapport à l’axe des ordonnées. Quelle transformation unique donne le même résultat ?",
+    "ht": "Yo fè refleksyon yon fòm nan aks x la, apre sa yo fè refleksyon imaj la nan aks y la. Ki sèl transfòmasyon ki bay menm rezilta a?",
+    "es": "Una figura se refleja en el eje x y luego la imagen se refleja en el eje y. ¿Qué transformación única da el mismo resultado?"
+   },
+   "o": {
+    "en": [
+     "A reflection in the line y = x",
+     "A rotation of 180° about the origin",
+     "A rotation of 90° clockwise about the origin",
+     "A translation"
+    ],
+    "fr": [
+     "Une symétrie par rapport à la droite y = x",
+     "Une rotation de 180° autour de l’origine",
+     "Une rotation de 90° dans le sens horaire autour de l’origine",
+     "Une translation"
+    ],
+    "ht": [
+     "Yon refleksyon nan liy y = x",
+     "Yon wotasyon 180° alantou orijin lan",
+     "Yon wotasyon 90° nan sans zegwi mont alantou orijin lan",
+     "Yon translasyon"
+    ],
+    "es": [
+     "Una reflexión en la recta y = x",
+     "Una rotación de 180° alrededor del origen",
+     "Una rotación de 90° en sentido horario alrededor del origen",
+     "Una traslación"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "(x, y) → (x, −y) → (−x, −y). Changing both signs is the rule for a half-turn about the origin. Example: (2, 3) → (2, −3) → (−2, −3).",
+    "fr": "(x ; y) → (x ; −y) → (−x ; −y). Changer les deux signes, c’est la règle du demi-tour autour de l’origine. Exemple : (2 ; 3) → (2 ; −3) → (−2 ; −3).",
+    "ht": "(x, y) → (x, −y) → (−x, −y). Chanje de siy yo se règ demi-tou alantou orijin lan. Egzanp: (2, 3) → (2, −3) → (−2, −3).",
+    "es": "(x, y) → (x, −y) → (−x, −y). Cambiar los dos signos es la regla del medio giro alrededor del origen. Ejemplo: (2, 3) → (2, −3) → (−2, −3)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point A(5, 2) is reflected in the y-axis, and then the image is translated 3 units right and 1 unit up. Type the x-coordinate of the final point.",
+    "fr": "Le point A(5 ; 2) subit la symétrie par rapport à l’axe des ordonnées, puis son image la translation de 3 vers la droite et 1 vers le haut. Tape l’abscisse du point final.",
+    "ht": "Yo fè refleksyon pwen A(5, 2) nan aks y la, apre sa imaj la fè yon translasyon 3 inite adwat ak 1 inite anlè. Tape kowòdone x dènye pwen an.",
+    "es": "El punto A(5, 2) se refleja en el eje y y luego la imagen se traslada 3 unidades a la derecha y 1 hacia arriba. Escribe la coordenada x del punto final."
+   },
+   "a": "-2",
+   "calc": "-5+3",
+   "why": {
+    "en": "Step 1: (5, 2) → (−5, 2). Step 2: add 3 to x and 1 to y: (−5 + 3, 2 + 1) = (−2, 3). In the other order: (5, 2) → (8, 3) → (−8, 3), a different point — order matters.",
+    "fr": "Étape 1 : (5 ; 2) → (−5 ; 2). Étape 2 : on ajoute 3 à x et 1 à y : (−5 + 3 ; 2 + 1) = (−2 ; 3). Dans l’autre ordre, on obtiendrait (−8 ; 3), un autre point — l’ordre compte.",
+    "ht": "Etap 1: (5, 2) → (−5, 2). Etap 2: ajoute 3 sou x ak 1 sou y: (−5 + 3, 2 + 1) = (−2, 3). Nan lòt lòd la ou ta jwenn (−8, 3), yon lòt pwen — lòd la konte.",
+    "es": "Paso 1: (5, 2) → (−5, 2). Paso 2: suma 3 a x y 1 a y: (−5 + 3, 2 + 1) = (−2, 3). En el otro orden obtendrías (−8, 3), otro punto: el orden importa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point (4, 1) is translated by (2, 3) and then by (−5, 1). The two moves together are ONE translation. How many units UP is it?",
+    "fr": "Le point (4 ; 1) subit la translation de vecteur (2 ; 3), puis celle de vecteur (−5 ; 1). Les deux ensemble forment UNE seule translation. De combien d’unités vers le HAUT est-elle ?",
+    "ht": "Pwen (4, 1) fè translasyon (2, 3), apre sa translasyon (−5, 1). De deplasman yo ansanm se YON sèl translasyon. Konbyen inite ANLÈ li ye?",
+    "es": "El punto (4, 1) se traslada con (2, 3) y luego con (−5, 1). Los dos movimientos juntos son UNA sola traslación. ¿Cuántas unidades hacia ARRIBA es?"
+   },
+   "a": "4",
+   "calc": "3+1",
+   "why": {
+    "en": "Add the vectors: (2 + (−5), 3 + 1) = (−3, 4), that is 3 left and 4 up. Check: (4, 1) → (6, 4) → (1, 5), and (4 − 3, 1 + 4) = (1, 5).",
+    "fr": "On ajoute les vecteurs : (2 + (−5) ; 3 + 1) = (−3 ; 4), soit 3 vers la gauche et 4 vers le haut. Vérification : (4 ; 1) → (6 ; 4) → (1 ; 5), et (4 − 3 ; 1 + 4) = (1 ; 5).",
+    "ht": "Adisyone vektè yo: (2 + (−5), 3 + 1) = (−3, 4), sa vle di 3 agòch ak 4 anlè. Verifikasyon: (4, 1) → (6, 4) → (1, 5), e (4 − 3, 1 + 4) = (1, 5).",
+    "es": "Suma los vectores: (2 + (−5), 3 + 1) = (−3, 4), es decir, 3 a la izquierda y 4 hacia arriba. Comprobación: (4, 1) → (6, 4) → (1, 5), y (4 − 3, 1 + 4) = (1, 5)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the order of rotational symmetry of a square?",
+    "fr": "Quel est l’ordre de symétrie de rotation d’un carré ?",
+    "ht": "Ki lòd simetri wotasyon yon kare?",
+    "es": "¿Cuál es el orden de simetría rotacional de un cuadrado?"
+   },
+   "a": "4",
+   "calc": "360/90",
+   "why": {
+    "en": "A square looks the same after turns of 90°, 180°, 270° and 360°: 4 positions in one full turn, so order 4 (360 ÷ 90 = 4).",
+    "fr": "Un carré a le même aspect après des tours de 90°, 180°, 270° et 360° : 4 positions sur un tour complet, donc l’ordre 4 (360 ÷ 90 = 4).",
+    "ht": "Yon kare parèt menm jan apre li vire 90°, 180°, 270° ak 360°: 4 pozisyon nan yon tou konplè, kidonk lòd 4 (360 ÷ 90 = 4).",
+    "es": "Un cuadrado se ve igual tras giros de 90°, 180°, 270° y 360°: 4 posiciones en una vuelta completa, así que orden 4 (360 ÷ 90 = 4)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many lines of symmetry does a regular hexagon have?",
+    "fr": "Combien d’axes de symétrie un hexagone régulier a-t-il ?",
+    "ht": "Konbyen aks simetri yon egzagòn regilye genyen?",
+    "es": "¿Cuántos ejes de simetría tiene un hexágono regular?"
+   },
+   "a": "6",
+   "calc": "3+3",
+   "why": {
+    "en": "3 lines join opposite corners and 3 lines join the midpoints of opposite sides: 6 in all. A regular polygon with n sides has n lines of symmetry.",
+    "fr": "3 axes joignent des sommets opposés et 3 axes joignent les milieux de côtés opposés : 6 en tout. Un polygone régulier à n côtés a n axes de symétrie.",
+    "ht": "3 liy mare kwen ki fè fas youn ak lòt e 3 liy mare mitan kote ki fè fas youn ak lòt: 6 antou. Yon poligòn regilye ki gen n kote gen n aks simetri.",
+    "es": "3 ejes unen vértices opuestos y 3 ejes unen los puntos medios de lados opuestos: 6 en total. Un polígono regular de n lados tiene n ejes de simetría."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A regular pentagon is turned about its centre. What is the smallest angle, in degrees, that turns it exactly onto itself?",
+    "fr": "On fait tourner un pentagone régulier autour de son centre. Quel est le plus petit angle, en degrés, qui le ramène exactement sur lui-même ?",
+    "ht": "Yo fè yon pantagòn regilye vire alantou sant li. Ki pi piti ang, an degre, ki mete l egzakteman sou tèt li?",
+    "es": "Un pentágono regular gira alrededor de su centro. ¿Cuál es el ángulo más pequeño, en grados, que lo deja exactamente sobre sí mismo?"
+   },
+   "a": "72",
+   "calc": "360/5",
+   "why": {
+    "en": "A regular pentagon has order of rotational symmetry 5, so the smallest turn is 360° ÷ 5 = 72°.",
+    "fr": "Un pentagone régulier a un ordre de symétrie de rotation 5, donc le plus petit tour est 360° ÷ 5 = 72°.",
+    "ht": "Yon pantagòn regilye gen lòd simetri wotasyon 5, kidonk pi piti vire a se 360° ÷ 5 = 72°.",
+    "es": "Un pentágono regular tiene orden de simetría rotacional 5, así que el giro más pequeño es 360° ÷ 5 = 72°."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up ceiling fan has identical blades and looks exactly the same after a turn of 120°. What is its order of rotational symmetry?",
+    "fr": "Un ventilateur de plafond inventé a des pales identiques et a exactement le même aspect après un tour de 120°. Quel est son ordre de symétrie de rotation ?",
+    "ht": "Yon vantilatè plafon envante gen pal ki menm jan e li parèt egzakteman menm jan apre li vire 120°. Ki lòd simetri wotasyon li?",
+    "es": "Un ventilador de techo inventado tiene aspas idénticas y se ve exactamente igual tras un giro de 120°. ¿Cuál es su orden de simetría rotacional?"
+   },
+   "a": "3",
+   "calc": "360/120",
+   "why": {
+    "en": "Order = 360° ÷ smallest turn = 360 ÷ 120 = 3: it looks the same at 120°, 240° and 360°, so it has 3 blades.",
+    "fr": "Ordre = 360° ÷ plus petit tour = 360 ÷ 120 = 3 : il a le même aspect à 120°, 240° et 360°, il a donc 3 pales.",
+    "ht": "Lòd = 360° ÷ pi piti vire = 360 ÷ 120 = 3: li parèt menm jan a 120°, 240° ak 360°, kidonk li gen 3 pal.",
+    "es": "Orden = 360° ÷ giro más pequeño = 360 ÷ 120 = 3: se ve igual a 120°, 240° y 360°, así que tiene 3 aspas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which shape has rotational symmetry of order 2 but NO line of symmetry?",
+    "fr": "Quelle figure a une symétrie de rotation d’ordre 2 mais AUCUN axe de symétrie ?",
+    "ht": "Ki fòm ki gen simetri wotasyon lòd 2 men ki PA gen okenn aks simetri?",
+    "es": "¿Qué figura tiene simetría rotacional de orden 2 pero NINGÚN eje de simetría?"
+   },
+   "o": {
+    "en": [
+     "A rectangle that is not a square",
+     "An isosceles triangle",
+     "A parallelogram that is not a rectangle and not a rhombus",
+     "A kite"
+    ],
+    "fr": [
+     "Un rectangle qui n’est pas un carré",
+     "Un triangle isocèle",
+     "Un parallélogramme qui n’est ni un rectangle ni un losange",
+     "Un cerf-volant"
+    ],
+    "ht": [
+     "Yon rektang ki pa kare",
+     "Yon triyang izosèl",
+     "Yon paralelogram ki pa rektang e ki pa lozanj",
+     "Yon fòm kap (sèvolan)"
+    ],
+    "es": [
+     "Un rectángulo que no es cuadrado",
+     "Un triángulo isósceles",
+     "Un paralelogramo que no es rectángulo ni rombo",
+     "Un deltoide (cometa)"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Turned 180° about its centre, such a parallelogram lands on itself (order 2), but no fold line makes its two halves match. A rectangle has order 2 AND 2 lines; an isosceles triangle and a kite have 1 line and order 1.",
+    "fr": "Tourné de 180° autour de son centre, un tel parallélogramme retombe sur lui-même (ordre 2), mais aucun pliage ne fait coïncider ses deux moitiés. Un rectangle a l’ordre 2 ET 2 axes ; un triangle isocèle et un cerf-volant ont 1 axe et l’ordre 1.",
+    "ht": "Lè li vire 180° alantou sant li, yon paralelogram konsa tonbe sou tèt li (lòd 2), men pa gen okenn liy pliye ki fè de mwatye li yo kole. Yon rektang gen lòd 2 E 2 aks; yon triyang izosèl ak yon fòm kap gen 1 aks ak lòd 1.",
+    "es": "Girado 180° alrededor de su centro, ese paralelogramo cae sobre sí mismo (orden 2), pero ningún doblez hace coincidir sus dos mitades. Un rectángulo tiene orden 2 Y 2 ejes; un triángulo isósceles y un deltoide tienen 1 eje y orden 1."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The point (0, 4) is rotated 90° clockwise about the origin, and then the image is rotated 90° clockwise again. Type the y-coordinate of the final point.",
+    "fr": "Le point (0 ; 4) tourne de 90° dans le sens horaire autour de l’origine, puis son image tourne encore de 90° dans le sens horaire. Tape l’ordonnée du point final.",
+    "ht": "Pwen (0, 4) vire 90° nan sans zegwi mont alantou orijin lan, apre sa imaj la vire 90° nan sans zegwi mont ankò. Tape kowòdone y dènye pwen an.",
+    "es": "El punto (0, 4) gira 90° en sentido horario alrededor del origen y luego la imagen vuelve a girar 90° en sentido horario. Escribe la coordenada y del punto final."
+   },
+   "a": "-4",
+   "calc": "0-4",
+   "why": {
+    "en": "(0, 4) → (4, 0) → (0, −4). Two quarter-turns make a half-turn of 180°, which changes both signs: (0, 4) → (0, −4).",
+    "fr": "(0 ; 4) → (4 ; 0) → (0 ; −4). Deux quarts de tour font un demi-tour de 180°, qui change les deux signes : (0 ; 4) → (0 ; −4).",
+    "ht": "(0, 4) → (4, 0) → (0, −4). De ka tou fè yon demi-tou 180°, ki chanje de siy yo: (0, 4) → (0, −4).",
+    "es": "(0, 4) → (4, 0) → (0, −4). Dos cuartos de vuelta forman un medio giro de 180°, que cambia los dos signos: (0, 4) → (0, −4)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Triangle PQR has P(1, 2), Q(4, 2) and R(1, 6). It is reflected in the line y = x. Type the area of the image triangle, in square units.",
+    "fr": "Le triangle PQR a pour sommets P(1 ; 2), Q(4 ; 2) et R(1 ; 6). On construit son symétrique par rapport à la droite y = x. Tape l’aire du triangle image, en unités d’aire.",
+    "ht": "Triyang PQR gen P(1, 2), Q(4, 2) ak R(1, 6). Yo fè refleksyon li nan liy y = x. Tape sifas triyang imaj la, an inite kare.",
+    "es": "El triángulo PQR tiene P(1, 2), Q(4, 2) y R(1, 6). Se refleja en la recta y = x. Escribe el área del triángulo imagen, en unidades cuadradas."
+   },
+   "a": "6",
+   "calc": "(4-1)*(6-2)/2",
+   "why": {
+    "en": "A reflection keeps the area. The object is a right triangle with legs 4 − 1 = 3 and 6 − 2 = 4, so its area is 3 × 4 ÷ 2 = 6, and the image P′(2, 1), Q′(2, 4), R′(6, 1) also has area 6.",
+    "fr": "Une symétrie conserve l’aire. L’objet est un triangle rectangle de côtés de l’angle droit 4 − 1 = 3 et 6 − 2 = 4, donc son aire vaut 3 × 4 ÷ 2 = 6, et l’image P′(2 ; 1), Q′(2 ; 4), R′(6 ; 1) a aussi une aire de 6.",
+    "ht": "Yon refleksyon kenbe sifas la. Objè a se yon triyang rektang ak de kote angdwa 4 − 1 = 3 ak 6 − 2 = 4, kidonk sifas li se 3 × 4 ÷ 2 = 6, e imaj la P′(2, 1), Q′(2, 4), R′(6, 1) gen sifas 6 tou.",
+    "es": "Una reflexión conserva el área. El objeto es un triángulo rectángulo de catetos 4 − 1 = 3 y 6 − 2 = 4, así que su área es 3 × 4 ÷ 2 = 6, y la imagen P′(2, 1), Q′(2, 4), R′(6, 1) también tiene área 6."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "ROTATION ABOUT A CENTRE THAT IS NOT THE ORIGIN (about grade 8). The rules (y, −x), (−y, x) and (−x, −y) only work about (0, 0). For another centre C(a, b), use three steps: (1) MOVE the centre to the origin by subtracting it, (x − a, y − b); (2) ROTATE with the usual rule; (3) MOVE BACK by adding (a, b). Example: rotate A(5, 2) through 90° anticlockwise about (1, 1). Step 1: (5 − 1, 2 − 1) = (4, 1). Step 2: (4, 1) → (−1, 4). Step 3: (−1 + 1, 4 + 1) = (0, 5). Check: A was 4 right and 1 up from the centre; A′ is 1 left and 4 up — the same distance, a quarter-turn round. For a half-turn about (a, b) there is a shortcut: (x, y) → (2a − x, 2b − y), because the centre is exactly halfway between a point and its image.",
+    "ENLARGEMENT FROM ANY CENTRE, AND NEGATIVE SCALE FACTORS. With centre C(a, b) and scale factor k, take the step from C to the point, multiply it by k, and add it to C: image = (a + k(x − a), b + k(y − b)). Example: P(5, 3), centre (1, 1), k = 2: the step is (4, 2), doubled (8, 4), so P′(9, 5). A NEGATIVE scale factor puts the image on the OTHER side of the centre, upside down: with k = −2 the image is twice as far away in the opposite direction, and with k = −1 the result is exactly a rotation of 180° about the centre. From the origin, k = −1/2 sends (6, 4) to (−3, −2). Lengths are multiplied by the size of k without its sign (2 for k = −2), and areas by k², which is always positive.",
+    "FINDING THE CENTRE, AND AREAS AND VOLUMES OF SIMILAR SHAPES. If you know an object and its image, find the centre of enlargement with the RAY METHOD: join each object point to its image point with a straight line and extend the lines; they all meet at the centre. With coordinates, first find k = image length ÷ object length, then use A′ = C + k(A − C), which gives C = (kA − A′) ÷ (k − 1) for each coordinate. Example: A(3, 2) → A′(7, 4) and B(4, 2) → B′(10, 4): AB = 1 and A′B′ = 3, so k = 3, and the centre has x = (9 − 7) ÷ 2 = 1 and y = (6 − 4) ÷ 2 = 1, so C(1, 1). For SOLIDS, if every length is multiplied by k, every area is multiplied by k² and the volume by k³: a box of 40 cm³ enlarged with k = 3 holds 40 × 27 = 1080 cm³, and a model at a scale of 1 : 50 has 2500 times less paint and 125 000 times less volume than the real building."
+   ],
+   "fr": [
+    "ROTATION AUTOUR D’UN CENTRE QUI N’EST PAS L’ORIGINE (niveau 4e-3e). Les règles (y ; −x), (−y ; x) et (−x ; −y) ne marchent qu’autour de (0 ; 0). Pour un autre centre C(a ; b), on fait trois étapes : (1) on AMÈNE le centre à l’origine en le soustrayant, (x − a ; y − b) ; (2) on fait TOURNER avec la règle habituelle ; (3) on REVIENT en ajoutant (a ; b). Exemple : rotation de A(5 ; 2) de 90° dans le sens antihoraire autour de (1 ; 1). Étape 1 : (5 − 1 ; 2 − 1) = (4 ; 1). Étape 2 : (4 ; 1) → (−1 ; 4). Étape 3 : (−1 + 1 ; 4 + 1) = (0 ; 5). Vérification : A était à 4 à droite et 1 au-dessus du centre ; A′ est à 1 à gauche et 4 au-dessus — même distance, un quart de tour plus loin. Pour un demi-tour autour de (a ; b), il y a un raccourci : (x ; y) → (2a − x ; 2b − y), car le centre est exactement au milieu d’un point et de son image (c’est la symétrie centrale).",
+    "AGRANDISSEMENT DEPUIS N’IMPORTE QUEL CENTRE, ET FACTEURS NÉGATIFS. Avec le centre C(a ; b) et le facteur k, prends le déplacement de C jusqu’au point, multiplie-le par k et ajoute-le à C : image = (a + k(x − a) ; b + k(y − b)). Exemple : P(5 ; 3), centre (1 ; 1), k = 2 : le déplacement est (4 ; 2), doublé (8 ; 4), donc P′(9 ; 5). Un facteur NÉGATIF place l’image de l’AUTRE côté du centre, la tête en bas : avec k = −2 l’image est deux fois plus loin dans la direction opposée, et avec k = −1 on obtient exactement une rotation de 180° autour du centre. Depuis l’origine, k = −1/2 envoie (6 ; 4) en (−3 ; −2). Les longueurs sont multipliées par la valeur de k sans son signe (2 pour k = −2), et les aires par k², qui est toujours positif.",
+    "TROUVER LE CENTRE, ET AIRES ET VOLUMES DE FIGURES SEMBLABLES. Si tu connais un objet et son image, trouve le centre d’agrandissement par la MÉTHODE DES DROITES : relie chaque point objet à son point image par une droite et prolonge ces droites ; elles se coupent toutes au centre. Avec des coordonnées, trouve d’abord k = longueur image ÷ longueur objet, puis utilise A′ = C + k(A − C), ce qui donne C = (kA − A′) ÷ (k − 1) pour chaque coordonnée. Exemple : A(3 ; 2) → A′(7 ; 4) et B(4 ; 2) → B′(10 ; 4) : AB = 1 et A′B′ = 3, donc k = 3, et le centre a pour abscisse (9 − 7) ÷ 2 = 1 et pour ordonnée (6 − 4) ÷ 2 = 1, donc C(1 ; 1). Pour les SOLIDES, si toutes les longueurs sont multipliées par k, toutes les aires sont multipliées par k² et le volume par k³ : un pavé de 40 cm³ agrandi avec k = 3 contient 40 × 27 = 1 080 cm³, et une maquette à l’échelle 1 : 50 a besoin de 2 500 fois moins de peinture et a un volume 125 000 fois plus petit que le vrai bâtiment."
+   ],
+   "ht": [
+    "WOTASYON ALANTOU YON SANT KI PA ORIJIN LAN (anviwon 8yèm ane). Règ (y, −x), (−y, x) ak (−x, −y) yo mache sèlman alantou (0, 0). Pou yon lòt sant C(a, b), fè twa etap: (1) MENNEN sant lan nan orijin lan lè ou retire l, (x − a, y − b); (2) FÈ L VIRE ak règ abityèl la; (3) TOUNEN lè ou ajoute (a, b). Egzanp: fè A(5, 2) vire 90° nan sans kontrè zegwi mont alantou (1, 1). Etap 1: (5 − 1, 2 − 1) = (4, 1). Etap 2: (4, 1) → (−1, 4). Etap 3: (−1 + 1, 4 + 1) = (0, 5). Verifikasyon: A te 4 adwat ak 1 anlè sant lan; A′ 1 agòch ak 4 anlè — menm distans, yon ka tou pi lwen. Pou yon demi-tou alantou (a, b) gen yon chemen kout: (x, y) → (2a − x, 2b − y), paske sant lan egzakteman nan mitan yon pwen ak imaj li.",
+    "AGRANDISMAN APATI NENPÒT SANT, AK FAKTÈ NEGATIF. Ak sant C(a, b) ak faktè k, pran deplasman ki soti nan C rive nan pwen an, miltipliye l pa k, epi ajoute l sou C: imaj = (a + k(x − a), b + k(y − b)). Egzanp: P(5, 3), sant (1, 1), k = 2: deplasman an se (4, 2), double (8, 4), kidonk P′(9, 5). Yon faktè NEGATIF mete imaj la LÒT BÒ sant lan, tèt anba: ak k = −2 imaj la de fwa pi lwen nan direksyon opoze a, e ak k = −1 ou jwenn egzakteman yon wotasyon 180° alantou sant lan. Apati orijin lan, k = −1/2 voye (6, 4) nan (−3, −2). Longè yo miltipliye pa valè k san siy li (2 pou k = −2), e sifas yo pa k², ki toujou pozitif.",
+    "JWENN SANT LAN, AK SIFAS AK VOLIM FÒM SANBLAB. Si ou konnen yon objè ak imaj li, jwenn sant agrandisman an ak METÒD LIY YO: mare chak pwen objè ak pwen imaj li ak yon liy dwat epi lonje liy yo; yo tout kwaze nan sant lan. Ak kowòdone, jwenn k = longè imaj ÷ longè objè avan, epi sèvi ak A′ = C + k(A − C), sa ki bay C = (kA − A′) ÷ (k − 1) pou chak kowòdone. Egzanp: A(3, 2) → A′(7, 4) ak B(4, 2) → B′(10, 4): AB = 1 e A′B′ = 3, kidonk k = 3, e sant lan gen x = (9 − 7) ÷ 2 = 1 ak y = (6 − 4) ÷ 2 = 1, kidonk C(1, 1). Pou SOLID yo, si tout longè miltipliye pa k, tout sifas miltipliye pa k² e volim lan pa k³: yon bwat 40 cm³ ki agrandi ak k = 3 kenbe 40 × 27 = 1080 cm³, e yon maket a echèl 1 : 50 bezwen 2500 fwa mwens penti e li gen yon volim 125 000 fwa pi piti pase vrè bilding lan."
+   ],
+   "es": [
+    "ROTACIÓN ALREDEDOR DE UN CENTRO QUE NO ES EL ORIGEN (nivel de 8.º grado). Las reglas (y, −x), (−y, x) y (−x, −y) solo funcionan alrededor de (0, 0). Para otro centro C(a, b), usa tres pasos: (1) LLEVA el centro al origen restándolo, (x − a, y − b); (2) GIRA con la regla habitual; (3) VUELVE sumando (a, b). Ejemplo: gira A(5, 2) 90° en sentido antihorario alrededor de (1, 1). Paso 1: (5 − 1, 2 − 1) = (4, 1). Paso 2: (4, 1) → (−1, 4). Paso 3: (−1 + 1, 4 + 1) = (0, 5). Comprobación: A estaba 4 a la derecha y 1 arriba del centro; A′ está 1 a la izquierda y 4 arriba: la misma distancia, un cuarto de vuelta más allá. Para un medio giro alrededor de (a, b) hay un atajo: (x, y) → (2a − x, 2b − y), porque el centro está justo a mitad de camino entre un punto y su imagen.",
+    "AMPLIACIÓN DESDE CUALQUIER CENTRO Y FACTORES NEGATIVOS. Con centro C(a, b) y factor k, toma el desplazamiento de C hasta el punto, multiplícalo por k y súmalo a C: imagen = (a + k(x − a), b + k(y − b)). Ejemplo: P(5, 3), centro (1, 1), k = 2: el desplazamiento es (4, 2), duplicado (8, 4), así que P′(9, 5). Un factor NEGATIVO pone la imagen al OTRO lado del centro, cabeza abajo: con k = −2 la imagen está el doble de lejos en la dirección opuesta, y con k = −1 se obtiene exactamente una rotación de 180° alrededor del centro. Desde el origen, k = −1/2 lleva (6, 4) a (−3, −2). Las longitudes se multiplican por el valor de k sin su signo (2 para k = −2), y las áreas por k², que siempre es positivo.",
+    "HALLAR EL CENTRO, Y ÁREAS Y VOLÚMENES DE FIGURAS SEMEJANTES. Si conoces un objeto y su imagen, halla el centro de la ampliación con el MÉTODO DE LAS RECTAS: une cada punto objeto con su punto imagen mediante una recta y prolonga las rectas; todas se cortan en el centro. Con coordenadas, halla primero k = longitud imagen ÷ longitud objeto y luego usa A′ = C + k(A − C), que da C = (kA − A′) ÷ (k − 1) para cada coordenada. Ejemplo: A(3, 2) → A′(7, 4) y B(4, 2) → B′(10, 4): AB = 1 y A′B′ = 3, así que k = 3, y el centro tiene x = (9 − 7) ÷ 2 = 1 e y = (6 − 4) ÷ 2 = 1, es decir, C(1, 1). En los SÓLIDOS, si todas las longitudes se multiplican por k, todas las áreas se multiplican por k² y el volumen por k³: una caja de 40 cm³ ampliada con k = 3 contiene 40 × 27 = 1080 cm³, y una maqueta a escala 1 : 50 necesita 2500 veces menos pintura y tiene un volumen 125 000 veces menor que el edificio real."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "The point B(6, 2) is rotated 90° anticlockwise about the centre (2, 1). Type the y-coordinate of B′.",
+     "fr": "Le point B(6 ; 2) tourne de 90° dans le sens antihoraire autour du centre (2 ; 1). Tape l’ordonnée de B′.",
+     "ht": "Pwen B(6, 2) vire 90° nan sans kontrè zegwi mont alantou sant (2, 1). Tape kowòdone y B′.",
+     "es": "El punto B(6, 2) gira 90° en sentido antihorario alrededor del centro (2, 1). Escribe la coordenada y de B′."
+    },
+    "a": "5",
+    "calc": "1+(6-2)",
+    "why": {
+     "en": "Move the centre to the origin: (6 − 2, 2 − 1) = (4, 1). Rotate 90° anticlockwise: (4, 1) → (−1, 4). Move back: (−1 + 2, 4 + 1) = (1, 5). The y-coordinate is 5.",
+     "fr": "On amène le centre à l’origine : (6 − 2 ; 2 − 1) = (4 ; 1). Rotation antihoraire de 90° : (4 ; 1) → (−1 ; 4). On revient : (−1 + 2 ; 4 + 1) = (1 ; 5). L’ordonnée est 5.",
+     "ht": "Mennen sant lan nan orijin lan: (6 − 2, 2 − 1) = (4, 1). Vire 90° nan sans kontrè: (4, 1) → (−1, 4). Tounen: (−1 + 2, 4 + 1) = (1, 5). Kowòdone y la se 5.",
+     "es": "Lleva el centro al origen: (6 − 2, 2 − 1) = (4, 1). Gira 90° antihorario: (4, 1) → (−1, 4). Vuelve: (−1 + 2, 4 + 1) = (1, 5). La coordenada y es 5."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The point (4, 3) is rotated 180° about the centre (2, 1). Type the y-coordinate of the image.",
+     "fr": "Le point (4 ; 3) tourne de 180° autour du centre (2 ; 1). Tape l’ordonnée de l’image.",
+     "ht": "Pwen (4, 3) vire 180° alantou sant (2, 1). Tape kowòdone y imaj la.",
+     "es": "El punto (4, 3) gira 180° alrededor del centro (2, 1). Escribe la coordenada y de la imagen."
+    },
+    "a": "-1",
+    "calc": "2*1-3",
+    "why": {
+     "en": "Half-turn about (a, b): (2a − x, 2b − y) = (4 − 4, 2 − 3) = (0, −1). The centre (2, 1) is halfway between (4, 3) and (0, −1).",
+     "fr": "Demi-tour autour de (a ; b) : (2a − x ; 2b − y) = (4 − 4 ; 2 − 3) = (0 ; −1). Le centre (2 ; 1) est au milieu de (4 ; 3) et (0 ; −1).",
+     "ht": "Demi-tou alantou (a, b): (2a − x, 2b − y) = (4 − 4, 2 − 3) = (0, −1). Sant (2, 1) a nan mitan (4, 3) ak (0, −1).",
+     "es": "Medio giro alrededor de (a, b): (2a − x, 2b − y) = (4 − 4, 2 − 3) = (0, −1). El centro (2, 1) está a mitad de camino entre (4, 3) y (0, −1)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The point C(3, 5) is rotated 90° clockwise about the centre (1, 2). Type the x-coordinate of C′.",
+     "fr": "Le point C(3 ; 5) tourne de 90° dans le sens horaire autour du centre (1 ; 2). Tape l’abscisse de C′.",
+     "ht": "Pwen C(3, 5) vire 90° nan sans zegwi mont alantou sant (1, 2). Tape kowòdone x C′.",
+     "es": "El punto C(3, 5) gira 90° en sentido horario alrededor del centro (1, 2). Escribe la coordenada x de C′."
+    },
+    "a": "4",
+    "calc": "1+(5-2)",
+    "why": {
+     "en": "Step from the centre: (3 − 1, 5 − 2) = (2, 3). 90° clockwise: (2, 3) → (3, −2). Add the centre back: (3 + 1, −2 + 2) = (4, 0).",
+     "fr": "Déplacement depuis le centre : (3 − 1 ; 5 − 2) = (2 ; 3). 90° sens horaire : (2 ; 3) → (3 ; −2). On rajoute le centre : (3 + 1 ; −2 + 2) = (4 ; 0).",
+     "ht": "Deplasman apati sant lan: (3 − 1, 5 − 2) = (2, 3). 90° nan sans zegwi mont: (2, 3) → (3, −2). Ajoute sant lan ankò: (3 + 1, −2 + 2) = (4, 0).",
+     "es": "Desplazamiento desde el centro: (3 − 1, 5 − 2) = (2, 3). 90° horario: (2, 3) → (3, −2). Vuelve a sumar el centro: (3 + 1, −2 + 2) = (4, 0)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The point P(4, 3) is enlarged with centre (1, 2) and scale factor 3. Type the x-coordinate of P′.",
+     "fr": "Le point P(4 ; 3) est agrandi avec pour centre (1 ; 2) et un facteur d’échelle 3. Tape l’abscisse de P′.",
+     "ht": "Yo agrandi pwen P(4, 3) ak sant (1, 2) ak yon faktè echèl 3. Tape kowòdone x P′.",
+     "es": "El punto P(4, 3) se amplía con centro (1, 2) y factor de escala 3. Escribe la coordenada x de P′."
+    },
+    "a": "10",
+    "calc": "1+3*(4-1)",
+    "why": {
+     "en": "Step from the centre: (4 − 1, 3 − 2) = (3, 1). Times 3: (9, 3). Add to the centre: (1 + 9, 2 + 3) = (10, 5).",
+     "fr": "Déplacement depuis le centre : (4 − 1 ; 3 − 2) = (3 ; 1). Fois 3 : (9 ; 3). On ajoute au centre : (1 + 9 ; 2 + 3) = (10 ; 5).",
+     "ht": "Deplasman apati sant lan: (4 − 1, 3 − 2) = (3, 1). Fwa 3: (9, 3). Ajoute sou sant lan: (1 + 9, 2 + 3) = (10, 5).",
+     "es": "Desplazamiento desde el centro: (4 − 1, 3 − 2) = (3, 1). Por 3: (9, 3). Súmalo al centro: (1 + 9, 2 + 3) = (10, 5)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The point Q(4, −2) is enlarged with centre (2, 0) and scale factor 3. Type the y-coordinate of Q′.",
+     "fr": "Le point Q(4 ; −2) est agrandi avec pour centre (2 ; 0) et un facteur d’échelle 3. Tape l’ordonnée de Q′.",
+     "ht": "Yo agrandi pwen Q(4, −2) ak sant (2, 0) ak yon faktè echèl 3. Tape kowòdone y Q′.",
+     "es": "El punto Q(4, −2) se amplía con centro (2, 0) y factor de escala 3. Escribe la coordenada y de Q′."
+    },
+    "a": "-6",
+    "calc": "0+3*(-2-0)",
+    "why": {
+     "en": "Step from the centre: (4 − 2, −2 − 0) = (2, −2). Times 3: (6, −6). Add the centre: (8, −6).",
+     "fr": "Déplacement depuis le centre : (4 − 2 ; −2 − 0) = (2 ; −2). Fois 3 : (6 ; −6). On ajoute le centre : (8 ; −6).",
+     "ht": "Deplasman apati sant lan: (4 − 2, −2 − 0) = (2, −2). Fwa 3: (6, −6). Ajoute sant lan: (8, −6).",
+     "es": "Desplazamiento desde el centro: (4 − 2, −2 − 0) = (2, −2). Por 3: (6, −6). Suma el centro: (8, −6)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The point R(6, 4) is enlarged with centre the origin and scale factor −1/2. Type the x-coordinate of R′.",
+     "fr": "Le point R(6 ; 4) est agrandi avec pour centre l’origine et un facteur d’échelle −1/2. Tape l’abscisse de R′.",
+     "ht": "Yo agrandi pwen R(6, 4) ak orijin lan kòm sant ak yon faktè echèl −1/2. Tape kowòdone x R′.",
+     "es": "El punto R(6, 4) se amplía con centro en el origen y factor de escala −1/2. Escribe la coordenada x de R′."
+    },
+    "a": "-3",
+    "calc": "-6/2",
+    "why": {
+     "en": "Multiply both coordinates by −1/2: (6, 4) → (−3, −2). The image is half as far from the origin, on the opposite side.",
+     "fr": "On multiplie les deux coordonnées par −1/2 : (6 ; 4) → (−3 ; −2). L’image est deux fois plus près de l’origine, de l’autre côté.",
+     "ht": "Miltipliye de kowòdone yo pa −1/2: (6, 4) → (−3, −2). Imaj la mwatye distans lan ak orijin lan, sou lòt bò a.",
+     "es": "Multiplica las dos coordenadas por −1/2: (6, 4) → (−3, −2). La imagen está a la mitad de distancia del origen, al otro lado."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The point S(3, 2) is enlarged with centre (1, 1) and scale factor −2. Type the y-coordinate of S′.",
+     "fr": "Le point S(3 ; 2) est agrandi avec pour centre (1 ; 1) et un facteur d’échelle −2. Tape l’ordonnée de S′.",
+     "ht": "Yo agrandi pwen S(3, 2) ak sant (1, 1) ak yon faktè echèl −2. Tape kowòdone y S′.",
+     "es": "El punto S(3, 2) se amplía con centro (1, 1) y factor de escala −2. Escribe la coordenada y de S′."
+    },
+    "a": "-1",
+    "calc": "1+(-2)*(2-1)",
+    "why": {
+     "en": "Step from the centre: (2, 1). Times −2: (−4, −2). Add to the centre: (1 − 4, 1 − 2) = (−3, −1). S′ is on the other side of (1, 1), twice as far.",
+     "fr": "Déplacement depuis le centre : (2 ; 1). Fois −2 : (−4 ; −2). On ajoute au centre : (1 − 4 ; 1 − 2) = (−3 ; −1). S′ est de l’autre côté de (1 ; 1), deux fois plus loin.",
+     "ht": "Deplasman apati sant lan: (2, 1). Fwa −2: (−4, −2). Ajoute sou sant lan: (1 − 4, 1 − 2) = (−3, −1). S′ lòt bò (1, 1), de fwa pi lwen.",
+     "es": "Desplazamiento desde el centro: (2, 1). Por −2: (−4, −2). Súmalo al centro: (1 − 4, 1 − 2) = (−3, −1). S′ está al otro lado de (1, 1), el doble de lejos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An enlargement takes A(3, 2) to A′(7, 4) and B(4, 2) to B′(10, 4). Type the x-coordinate of the centre of enlargement.",
+     "fr": "Un agrandissement envoie A(3 ; 2) en A′(7 ; 4) et B(4 ; 2) en B′(10 ; 4). Tape l’abscisse du centre de l’agrandissement.",
+     "ht": "Yon agrandisman mennen A(3, 2) nan A′(7, 4) ak B(4, 2) nan B′(10, 4). Tape kowòdone x sant agrandisman an.",
+     "es": "Una ampliación lleva A(3, 2) a A′(7, 4) y B(4, 2) a B′(10, 4). Escribe la coordenada x del centro de la ampliación."
+    },
+    "a": "1",
+    "calc": "(3*3-7)/(3-1)",
+    "why": {
+     "en": "AB = 1 and A′B′ = 3, so k = 3. From A′ = C + 3(A − C): x of C = (3 × 3 − 7) ÷ (3 − 1) = 2 ÷ 2 = 1 (and y = (6 − 4) ÷ 2 = 1). Check: (1, 1) + 3 × (2, 1) = (7, 4).",
+     "fr": "AB = 1 et A′B′ = 3, donc k = 3. D’après A′ = C + 3(A − C) : abscisse de C = (3 × 3 − 7) ÷ (3 − 1) = 2 ÷ 2 = 1 (et ordonnée (6 − 4) ÷ 2 = 1). Vérification : (1 ; 1) + 3 × (2 ; 1) = (7 ; 4).",
+     "ht": "AB = 1 e A′B′ = 3, kidonk k = 3. Apati A′ = C + 3(A − C): x C = (3 × 3 − 7) ÷ (3 − 1) = 2 ÷ 2 = 1 (e y = (6 − 4) ÷ 2 = 1). Verifikasyon: (1, 1) + 3 × (2, 1) = (7, 4).",
+     "es": "AB = 1 y A′B′ = 3, así que k = 3. De A′ = C + 3(A − C): x de C = (3 × 3 − 7) ÷ (3 − 1) = 2 ÷ 2 = 1 (e y = (6 − 4) ÷ 2 = 1). Comprobación: (1, 1) + 3 × (2, 1) = (7, 4)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A box has a volume of 40 cm³. Every length is enlarged with scale factor 3. What is the volume of the new box, in cm³?",
+     "fr": "Un pavé a un volume de 40 cm³. Toutes ses longueurs sont agrandies avec un facteur d’échelle 3. Quel est le volume du nouveau pavé, en cm³ ?",
+     "ht": "Yon bwat gen yon volim 40 cm³. Yo agrandi tout longè li ak yon faktè echèl 3. Ki volim nouvo bwat la, an cm³?",
+     "es": "Una caja tiene un volumen de 40 cm³. Todas sus longitudes se amplían con factor de escala 3. ¿Cuál es el volumen de la nueva caja, en cm³?"
+    },
+    "a": "1080",
+    "calc": "40*3*3*3",
+    "why": {
+     "en": "Volume is multiplied by k³ = 3 × 3 × 3 = 27: 40 × 27 = 1080 cm³ (length, width and height are each tripled).",
+     "fr": "Le volume est multiplié par k³ = 3 × 3 × 3 = 27 : 40 × 27 = 1 080 cm³ (longueur, largeur et hauteur sont chacune triplées).",
+     "ht": "Volim lan miltipliye pa k³ = 3 × 3 × 3 = 27: 40 × 27 = 1080 cm³ (longè, lajè ak wotè chak miltipliye pa 3).",
+     "es": "El volumen se multiplica por k³ = 3 × 3 × 3 = 27: 40 × 27 = 1080 cm³ (largo, ancho y alto se triplican cada uno)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two made-up water tanks are similar: every length of the big one is twice the matching length of the small one. The small tank holds 150 L. How many litres does the big one hold?",
+     "fr": "Deux réservoirs d’eau inventés sont semblables : chaque longueur du grand est le double de la longueur correspondante du petit. Le petit contient 150 L. Combien de litres contient le grand ?",
+     "ht": "De tank dlo envante sanblab: chak longè gwo a se de fwa longè ki koresponn nan ti a. Ti tank lan kenbe 150 L. Konbyen lit gwo a kenbe?",
+     "es": "Dos tanques de agua inventados son semejantes: cada longitud del grande es el doble de la longitud correspondiente del pequeño. El pequeño contiene 150 L. ¿Cuántos litros contiene el grande?"
+    },
+    "a": "1200",
+    "calc": "150*2^3",
+    "why": {
+     "en": "k = 2, so the volume is multiplied by 2³ = 8: 150 × 8 = 1200 L. Doubling the lengths does not just double the water.",
+     "fr": "k = 2, donc le volume est multiplié par 2³ = 8 : 150 × 8 = 1 200 L. Doubler les longueurs ne fait pas que doubler l’eau.",
+     "ht": "k = 2, kidonk volim lan miltipliye pa 2³ = 8: 150 × 8 = 1200 L. Lè ou double longè yo, se pa dlo a sèlman ki double.",
+     "es": "k = 2, así que el volumen se multiplica por 2³ = 8: 150 × 8 = 1200 L. Duplicar las longitudes no solo duplica el agua."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "An enlargement has centre (2, 3) and scale factor −1. Which single transformation does exactly the same thing?",
+     "fr": "Un agrandissement a pour centre (2 ; 3) et pour facteur d’échelle −1. Quelle transformation unique fait exactement la même chose ?",
+     "ht": "Yon agrandisman gen sant (2, 3) ak faktè echèl −1. Ki sèl transfòmasyon ki fè egzakteman menm bagay la?",
+     "es": "Una ampliación tiene centro (2, 3) y factor de escala −1. ¿Qué transformación única hace exactamente lo mismo?"
+    },
+    "o": {
+     "en": [
+      "A reflection in the line x = 2",
+      "A translation by (2, 3)",
+      "A rotation of 180° about (2, 3)",
+      "A rotation of 90° clockwise about (2, 3)"
+     ],
+     "fr": [
+      "Une symétrie par rapport à la droite x = 2",
+      "Une translation de vecteur (2 ; 3)",
+      "Une rotation de 180° autour de (2 ; 3)",
+      "Une rotation de 90° dans le sens horaire autour de (2 ; 3)"
+     ],
+     "ht": [
+      "Yon refleksyon nan liy x = 2",
+      "Yon translasyon (2, 3)",
+      "Yon wotasyon 180° alantou (2, 3)",
+      "Yon wotasyon 90° nan sans zegwi mont alantou (2, 3)"
+     ],
+     "es": [
+      "Una reflexión en la recta x = 2",
+      "Una traslación con el vector (2, 3)",
+      "Una rotación de 180° alrededor de (2, 3)",
+      "Una rotación de 90° en sentido horario alrededor de (2, 3)"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "k = −1 sends each point to the same distance on the opposite side of the centre: (x, y) → (4 − x, 6 − y). That is the half-turn rule (2a − x, 2b − y) about (2, 3).",
+     "fr": "k = −1 envoie chaque point à la même distance de l’autre côté du centre : (x ; y) → (4 − x ; 6 − y). C’est la règle du demi-tour (2a − x ; 2b − y) autour de (2 ; 3).",
+     "ht": "k = −1 voye chak pwen menm distans lòt bò sant lan: (x, y) → (4 − x, 6 − y). Se règ demi-tou (2a − x, 2b − y) alantou (2, 3).",
+     "es": "k = −1 lleva cada punto a la misma distancia al otro lado del centro: (x, y) → (4 − x, 6 − y). Es la regla del medio giro (2a − x, 2b − y) alrededor de (2, 3)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A model of a building is made at a scale of 1 : 50. How many times more paint does the real building need than the model (same thickness of paint)?",
+     "fr": "Une maquette de bâtiment est faite à l’échelle 1 : 50. Combien de fois plus de peinture le vrai bâtiment demande-t-il que la maquette (même épaisseur de peinture) ?",
+     "ht": "Yo fè yon maket yon bilding a echèl 1 : 50. Konbyen fwa plis penti vrè bilding lan bezwen pase maket la (menm epesè penti)?",
+     "es": "Se hace una maqueta de un edificio a escala 1 : 50. ¿Cuántas veces más pintura necesita el edificio real que la maqueta (con el mismo grosor de pintura)?"
+    },
+    "o": {
+     "en": [
+      "50",
+      "2500",
+      "125 000",
+      "100"
+     ],
+     "fr": [
+      "50",
+      "2 500",
+      "125 000",
+      "100"
+     ],
+     "ht": [
+      "50",
+      "2500",
+      "125 000",
+      "100"
+     ],
+     "es": [
+      "50",
+      "2500",
+      "125 000",
+      "100"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "Paint covers an AREA, and areas are multiplied by k² = 50 × 50 = 2500. 50 is for lengths and 125 000 = 50³ is for volumes.",
+     "fr": "La peinture couvre une AIRE, et les aires sont multipliées par k² = 50 × 50 = 2 500. 50 concerne les longueurs et 125 000 = 50³ les volumes.",
+     "ht": "Penti kouvri yon SIFAS, e sifas yo miltipliye pa k² = 50 × 50 = 2500. 50 se pou longè e 125 000 = 50³ se pou volim.",
+     "es": "La pintura cubre un ÁREA, y las áreas se multiplican por k² = 50 × 50 = 2500. 50 es para longitudes y 125 000 = 50³ para volúmenes."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): one point, many scale factors. You will enlarge the point P(4, 2) from the centre C(1, 1) with eight different scale factors. (1) In A1 to A8 of the built-in sheet type the scale factors −2, −1, −0.5, 0.5, 1, 1.5, 2 and 3. (2) In B1 type =1+A1*(4-1) and in C1 type =1+A1*(2-1), then copy both down to row 8: columns B and C are the x and y of each image P′. (3) Check row 7 (k = 2) by hand: the step from C to P is (3, 1), doubled (6, 2), so P′(7, 3). (4) In A10 type =(C1-1)/(B1-1), in B10 type =(C8-1)/(B8-1) and in C10 type =(C3-1)/(B3-1). All three show the same number: explain why that proves that every image lies on ONE straight line through the centre (the ray method). (5) In A9 type 5 (the area of a made-up shape, in cm²), in B9 type =A9*A7*A7 and in C9 type =A9*A1*A1. Explain why k = 2 and k = −2 give the same area. (6) In your journal, type which scale factors put P′ on the other side of the centre, which make the shape smaller, which leave P where it is, and which one is the same as a rotation of 180° about C. (7) Finish by rotating P through 90° anticlockwise about C by hand (move, rotate, move back) and type the result.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : un point, plusieurs facteurs d’échelle. Tu vas agrandir le point P(4 ; 2) depuis le centre C(1 ; 1) avec huit facteurs différents. (1) Dans A1 à A8 du tableur intégré, tape les facteurs −2, −1, −0.5, 0.5, 1, 1.5, 2 et 3. (2) Dans B1 tape =1+A1*(4-1) et dans C1 tape =1+A1*(2-1), puis recopie les deux jusqu’à la ligne 8 : les colonnes B et C donnent l’abscisse et l’ordonnée de chaque image P′. (3) Vérifie la ligne 7 (k = 2) à la main : le déplacement de C à P est (3 ; 1), doublé (6 ; 2), donc P′(7 ; 3). (4) Dans A10 tape =(C1-1)/(B1-1), dans B10 tape =(C8-1)/(B8-1) et dans C10 tape =(C3-1)/(B3-1). Les trois montrent le même nombre : explique pourquoi cela prouve que toutes les images sont sur UNE même droite passant par le centre (la méthode des droites). (5) Dans A9 tape 5 (l’aire d’une figure inventée, en cm²), dans B9 tape =A9*A7*A7 et dans C9 tape =A9*A1*A1. Explique pourquoi k = 2 et k = −2 donnent la même aire. (6) Dans ton journal, tape quels facteurs placent P′ de l’autre côté du centre, lesquels rendent la figure plus petite, lequel laisse P à sa place, et lequel revient à une rotation de 180° autour de C. (7) Termine en faisant tourner P de 90° dans le sens antihoraire autour de C à la main (amener, tourner, revenir) et tape le résultat.",
+   "ht": "Pwojè pou ale pi fon (20–30 minit, tape nan jounal ou): yon pwen, anpil faktè echèl. W ap agrandi pwen P(4, 2) apati sant C(1, 1) ak uit faktè echèl diferan. (1) Nan A1 rive A8 nan fèy kalkil entegre a, tape faktè echèl −2, −1, −0.5, 0.5, 1, 1.5, 2 ak 3. (2) Nan B1 tape =1+A1*(4-1) e nan C1 tape =1+A1*(2-1), epi kopye de selil yo desann rive nan ranje 8: kolòn B ak C bay x ak y chak imaj P′. (3) Verifye ranje 7 (k = 2) alamen: deplasman soti C rive P se (3, 1), double (6, 2), kidonk P′(7, 3). (4) Nan A10 tape =(C1-1)/(B1-1), nan B10 tape =(C8-1)/(B8-1) e nan C10 tape =(C3-1)/(B3-1). Yo twa montre menm nonb lan: eksplike poukisa sa pwouve tout imaj yo sou YON sèl liy dwat ki pase nan sant lan (metòd liy yo). (5) Nan A9 tape 5 (sifas yon fòm envante, an cm²), nan B9 tape =A9*A7*A7 e nan C9 tape =A9*A1*A1. Eksplike poukisa k = 2 ak k = −2 bay menm sifas. (6) Nan jounal ou, tape ki faktè ki mete P′ lòt bò sant lan, kiyès ki fè fòm lan vin pi piti, kiyès ki kite P kote l ye a, e kiyès ki menm ak yon wotasyon 180° alantou C. (7) Fini lè ou fè P vire 90° nan sans kontrè zegwi mont alantou C alamen (mennen, vire, tounen) epi tape rezilta a.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito en tu diario): un punto, muchos factores de escala. Vas a ampliar el punto P(4, 2) desde el centro C(1, 1) con ocho factores distintos. (1) En A1 a A8 de la hoja de cálculo integrada escribe los factores −2, −1, −0.5, 0.5, 1, 1.5, 2 y 3. (2) En B1 escribe =1+A1*(4-1) y en C1 escribe =1+A1*(2-1), y copia las dos hacia abajo hasta la fila 8: las columnas B y C dan la x y la y de cada imagen P′. (3) Comprueba a mano la fila 7 (k = 2): el desplazamiento de C a P es (3, 1), duplicado (6, 2), así que P′(7, 3). (4) En A10 escribe =(C1-1)/(B1-1), en B10 escribe =(C8-1)/(B8-1) y en C10 escribe =(C3-1)/(B3-1). Las tres muestran el mismo número: explica por qué eso prueba que todas las imágenes están en UNA misma recta que pasa por el centro (el método de las rectas). (5) En A9 escribe 5 (el área de una figura inventada, en cm²), en B9 escribe =A9*A7*A7 y en C9 escribe =A9*A1*A1. Explica por qué k = 2 y k = −2 dan la misma área. (6) En tu diario, escribe qué factores ponen P′ al otro lado del centro, cuáles hacen la figura más pequeña, cuál deja P en su sitio y cuál equivale a una rotación de 180° alrededor de C. (7) Termina girando P 90° en sentido antihorario alrededor de C a mano (llevar, girar, volver) y escribe el resultado."
+  }
+ }
+}

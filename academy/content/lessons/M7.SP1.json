@@ -1,0 +1,1702 @@
+{
+ "skill": "M7.SP1",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Sampling and inference from samples",
+  "fr": "Échantillonnage et inférence",
+  "ht": "Echantiyonaj ak konklizyon apati echantiyon",
+  "es": "Muestreo e inferencias a partir de muestras"
+ },
+ "goals": {
+  "en": [
+   "Tell a population from a sample and a census from a sample survey, explain why we sample (cost, time, tests that destroy what they test) and what makes a sample representative",
+   "Choose and carry out a sampling method — simple random, systematic (every k-th, k = population ÷ sample size), stratified in proportion (stratum share × sample size), cluster — and spot bias: convenience, voluntary response, leading questions, non-response, missing people in the list, samples that are too small",
+   "Estimate a population total, percent or mean from a random sample, use several samples and their variability (bigger samples vary less), compare two populations by the difference of their medians against their spread, and explain a margin of error in words"
+  ],
+  "fr": [
+   "Distinguer une population d’un échantillon et un recensement d’une enquête par sondage, expliquer pourquoi on prend des échantillons (coût, temps, tests qui détruisent ce qu’ils testent) et ce qui rend un échantillon représentatif",
+   "Choisir et appliquer une méthode d’échantillonnage — aléatoire simple, systématique (un sur k, k = taille de la population ÷ taille de l’échantillon), stratifiée proportionnelle (part de la strate × taille de l’échantillon), par grappes — et repérer les biais : échantillon de commodité, réponses volontaires, questions orientées, non-réponse, personnes absentes de la liste, échantillons trop petits",
+   "Estimer un total, un pourcentage ou une moyenne d’une population à partir d’un échantillon aléatoire, utiliser plusieurs échantillons et leur variabilité (les grands échantillons varient moins), comparer deux populations par l’écart entre leurs médianes rapporté à leur dispersion, et expliquer avec des mots une marge d’erreur"
+  ],
+  "ht": [
+   "Fè diferans ant yon popilasyon ak yon echantiyon, ant yon resansman ak yon sondaj sou yon echantiyon, eksplike poukisa nou pran echantiyon (sa koute, tan, tès ki detwi sa yo teste) ak sa ki fè yon echantiyon reprezantatif",
+   "Chwazi epi aplike yon metòd echantiyonaj — o aza senp, sistematik (youn chak k, k = popilasyon ÷ gwosè echantiyon), pa strat an pwopòsyon (pati strat la × gwosè echantiyon), pa grap — epi rekonèt patipri: echantiyon ki fasil pou jwenn, repons volontè, kesyon ki pouse repons, moun ki pa reponn, moun ki pa sou lis la, echantiyon ki twò piti",
+   "Estime yon total, yon pousantaj oswa yon mwayèn pou yon popilasyon apati yon echantiyon o aza, sèvi ak plizyè echantiyon ak jan yo varye (gwo echantiyon varye mwens), konpare de popilasyon ak diferans medyàn yo konpare ak jan yo gaye, epi eksplike yon marj erè ak pawòl"
+  ],
+  "es": [
+   "Distinguir una población de una muestra y un censo de una encuesta por muestreo, explicar por qué se toman muestras (costo, tiempo, pruebas que destruyen lo que prueban) y qué hace que una muestra sea representativa",
+   "Elegir y aplicar un método de muestreo — aleatorio simple, sistemático (uno de cada k, k = tamaño de la población ÷ tamaño de la muestra), estratificado proporcional (proporción del estrato × tamaño de la muestra), por conglomerados — y detectar sesgos: muestra por conveniencia, respuesta voluntaria, preguntas tendenciosas, falta de respuesta, personas que faltan en la lista, muestras demasiado pequeñas",
+   "Estimar un total, un porcentaje o una media de una población a partir de una muestra aleatoria, usar varias muestras y su variabilidad (las muestras grandes varían menos), comparar dos poblaciones por la diferencia de sus medianas frente a su dispersión y explicar con palabras un margen de error"
+  ]
+ },
+ "explain": {
+  "en": [
+   "TWO FOCUS ROUNDS. Round 1 (about 25 minutes): read paragraphs 1–5 and the first worked example, then do the practice on populations, samples, censuses, the sampling methods (simple random, systematic, stratified, cluster) and bias. Round 2 (about 25 minutes): read paragraphs 6–9 and the other two examples, then do the practice on estimating totals, percents and means, on how samples vary, on comparing two groups and on the margin of error. Take a short break in between.",
+   "POPULATION, SAMPLE AND CENSUS. The POPULATION is the whole group you want to know about: all 900 pupils of a school, all the mangoes in a crate, all the adults of a country, all the fish in a lake. It can be people, animals or things. A CENSUS collects information from EVERY member of the population. A SAMPLE is the part of the population that you actually study, and the SAMPLE SIZE n is how many members it has. Example: to learn the favourite fruit of the 900 pupils of a school, you ask 60 of them. The population is the 900 pupils, the sample is the 60 you asked, and n = 60. The number you find in the sample (for example 25 of the 60 prefer mango) is used to say something about the whole population: that is INFERENCE.",
+   "WHY TAKE A SAMPLE? (1) COST: asking or testing every member costs money. (2) TIME: a census of a whole country can take months to organise and years to analyse, while a sample can give an answer in days. (3) DESTRUCTIVE TESTING: some tests destroy what they test. To check that matches light, you must strike them; to check how long a battery lasts, you use it up; to check the salt in a pot of soup, you taste it — you cannot eat the whole pot! (4) IMPOSSIBLE TO REACH EVERYONE: nobody can catch every fish in a lake or every mosquito in a town. A census is the better choice when the population is small and every member matters, for example taking the attendance of the 28 pupils in a class.",
+   "REPRESENTATIVE SAMPLES AND SIMPLE RANDOM SAMPLING. A sample is REPRESENTATIVE when it looks like the population in the ways that matter for the question. Before tasting the soup you stir the pot, so that one spoonful is like the whole pot. With people, the best way to \"stir\" is to choose AT RANDOM: every member has the same chance of being chosen, and nobody chooses who is in. In a SIMPLE RANDOM SAMPLE, every group of n members has the same chance of being the sample. Two ways to make one: write every name on the same kind of slip of paper, fold the slips, mix them well in a hat and pick n without looking; or number the members from 1 to N and let a random-number generator (a calculator, a computer or a table of random digits) choose n numbers, skipping any number that comes up twice.",
+   "OTHER METHODS. SYSTEMATIC sampling: put the population in a list, work out k = population size ÷ sample size, choose a random starting point between 1 and k, then take every k-th member. With 600 customers on a list and a sample of 30, k = 600 ÷ 30 = 20; if the random start is 7, you take numbers 7, 27, 47, 67 and so on. It is quick, but it can go wrong if the list has a pattern that repeats every k members. STRATIFIED sampling: split the population into groups called STRATA (age groups, school levels, towns and countryside, women and men), then take a random sample from EACH stratum, in proportion to its size: stratum sample = (stratum size ÷ population size) × sample size. A school of 900 pupils has 360 in primary, 300 in lower secondary and 240 in upper secondary; for a sample of 60: 360 ÷ 900 × 60 = 24, 300 ÷ 900 × 60 = 20 and 240 ÷ 900 × 60 = 16 (check: 24 + 20 + 16 = 60). Every group is then fairly represented. CLUSTER sampling: when the population is already in groups (villages, classes, streets), choose a few whole groups at random and study EVERYONE in them. It is cheaper, but risky if the groups are very different from each other. A CONVENIENCE sample takes whoever is easiest to reach (your friends, the people near you): it is fast, but usually biased.",
+   "BIAS. A sampling method is BIASED when it tends to favour some answers over others, again and again. The main sources: (1) CONVENIENCE: asking about the bus service only to people waiting at a bus stop leaves out everyone who gave up on the bus. (2) VOLUNTARY RESPONSE: when people choose themselves (a radio call-in poll, a box for comments), mostly people with strong opinions answer. (3) LEADING QUESTIONS: \"Don't you agree that the market is too dirty?\" pushes people towards \"yes\"; a fair question is \"How clean do you find the market?\". (4) NON-RESPONSE: if many of the chosen people do not answer, those who answer may be different from those who do not (busy people rarely answer long surveys). (5) PEOPLE MISSING FROM THE LIST (the sampling frame): a telephone survey misses everyone without a phone; a list of homes with an electricity meter misses homes without one. (6) A SAMPLE THAT IS TOO SMALL: asking 5 people is not biased in itself, but the result can be far from the truth just by chance. Careful: a HUGE sample that is biased is still biased — 20 000 self-chosen answers can be worse than 1 000 answers chosen at random.",
+   "ESTIMATING FROM A SAMPLE. If the sample is random and representative, we expect the population to be like the sample. PROPORTION or PERCENT: 18 of 50 pupils chosen at random walk to school, so 18 ÷ 50 = 0.36 = 36%. The school has 800 pupils, so about 0.36 × 800 = 288 pupils walk. You can also write it as a proportion: 18/50 = ?/800, so ? = 18 × 800 ÷ 50 = 288. MEAN: 40 households chosen at random use a mean of 3.5 buckets of water a day; the neighbourhood has 250 households, so it uses about 3.5 × 250 = 875 buckets a day. Always say \"about\" or \"approximately\": an estimate is a good guess, not an exact count. Working backwards also works: if about 30% of 1 200 pupils play football, a random sample of 50 should hold about 0.30 × 50 = 15 football players.",
+   "SAMPLES VARY. Two random samples from the same population almost never give exactly the same result: this is SAMPLING VARIABILITY. Five random samples of 50 pupils from the same school might find 16, 18, 21, 17 and 19 walkers, that is 32%, 36%, 42%, 34% and 38%. None of them is \"wrong\"; they spread around the true value. The MEAN of the estimates is usually a better estimate than any single one: (16 + 18 + 21 + 17 + 19) ÷ 5 = 18.2 walkers out of 50, or 36.4%. The RANGE of the estimates (42% − 32% = 10 percentage points) shows how much they vary. BIGGER SAMPLES VARY LESS: estimates from random samples of 200 pupils sit much closer together than estimates from samples of 20. So trust a large random sample, or the average of several random samples, more than one small sample.",
+   "COMPARING TWO POPULATIONS FROM SAMPLES. To compare two groups, take a random sample from each and compare their CENTRES (median or mean) and their SPREADS (interquartile range IQR, or range). Then ask: is the difference between the centres big compared with the spread? A useful rule of thumb: divide the difference between the medians by the IQR. If the difference is about 2 IQRs or more, the two populations very likely really differ; if it is much less than 1 IQR, the gap may just come from sampling variability. Made-up example: bean plants grown with compost have a median height of 48 cm and an IQR of 6 cm; plants grown without compost have a median of 36 cm and an IQR of 6 cm. Difference 48 − 36 = 12 cm = 2 IQRs: strong evidence that compost helps. If instead the medians were 38 and 36 cm with the same IQR, the 2 cm gap would be only a third of an IQR, too small to be sure.",
+   "THE MARGIN OF ERROR AND COMMON MISTAKES. News about opinion polls often says something like \"52% of voters support the plan, with a margin of error of 3 percentage points\". This means the pollsters are fairly confident that the true percent in the whole population is between 52 − 3 = 49% and 52 + 3 = 55%. A bigger random sample gives a smaller margin of error; a biased sample has errors that no margin of error can measure. Common mistakes: (1) giving the sample percent when the question asks for a number of people in the population (multiply by the population size); (2) in stratified sampling, taking the same number from every stratum instead of a number in proportion to its size; (3) thinking that a big sample cannot be biased; (4) treating an estimate as an exact count; (5) deciding that two groups differ when the gap is small compared with the spread. Check: the estimate for the population should be the same fraction of the population as the result is of the sample."
+  ],
+  "fr": [
+   "DEUX SÉANCES DE CONCENTRATION. Séance 1 (environ 25 minutes) : lis les paragraphes 1 à 5 et le premier exemple résolu, puis fais les exercices sur les populations, les échantillons, les recensements, les méthodes d’échantillonnage (aléatoire simple, systématique, stratifiée, par grappes) et les biais. Séance 2 (environ 25 minutes) : lis les paragraphes 6 à 9 et les deux autres exemples, puis fais les exercices sur l’estimation de totaux, de pourcentages et de moyennes, sur la variabilité des échantillons, sur la comparaison de deux groupes et sur la marge d’erreur. Fais une courte pause entre les deux.",
+   "POPULATION, ÉCHANTILLON ET RECENSEMENT. La POPULATION est le groupe entier que l’on veut connaître : les 900 élèves d’une école, toutes les mangues d’une caisse, tous les adultes d’un pays, tous les poissons d’un lac. Ce peut être des personnes, des animaux ou des objets. Un RECENSEMENT recueille des informations sur CHAQUE membre de la population. Un ÉCHANTILLON est la partie de la population que l’on étudie vraiment, et la TAILLE DE L’ÉCHANTILLON n est le nombre de ses membres. Exemple : pour connaître le fruit préféré des 900 élèves d’une école, on en interroge 60. La population, ce sont les 900 élèves ; l’échantillon, les 60 interrogés ; et n = 60. Le résultat trouvé dans l’échantillon (par exemple 25 des 60 préfèrent la mangue) sert à dire quelque chose de toute la population : c’est l’INFÉRENCE.",
+   "POURQUOI PRENDRE UN ÉCHANTILLON ? (1) LE COÛT : interroger ou tester chaque membre coûte cher. (2) LE TEMPS : le recensement de tout un pays peut demander des mois de préparation et des années d’analyse, alors qu’un échantillon peut donner une réponse en quelques jours. (3) LES TESTS DESTRUCTIFS : certains tests détruisent ce qu’ils testent. Pour vérifier que des allumettes s’allument, il faut les frotter ; pour savoir combien de temps dure une pile, on l’use jusqu’au bout ; pour vérifier le sel d’une marmite de soupe, on la goûte — on ne peut pas manger toute la marmite ! (4) IMPOSSIBLE D’ATTEINDRE TOUT LE MONDE : personne ne peut attraper tous les poissons d’un lac ou tous les moustiques d’une ville. Un recensement est le meilleur choix quand la population est petite et que chaque membre compte, par exemple pour faire l’appel des 28 élèves d’une classe.",
+   "ÉCHANTILLONS REPRÉSENTATIFS ET ÉCHANTILLONNAGE ALÉATOIRE SIMPLE. Un échantillon est REPRÉSENTATIF quand il ressemble à la population sur les points qui comptent pour la question. Avant de goûter la soupe, on remue la marmite, pour qu’une cuillerée ressemble à toute la marmite. Avec des personnes, la meilleure façon de « remuer » est de choisir AU HASARD : chaque membre a la même chance d’être choisi, et personne ne décide qui en fait partie. Dans un ÉCHANTILLON ALÉATOIRE SIMPLE, chaque groupe de n membres a la même chance d’être l’échantillon. Deux façons d’en faire un : écrire chaque nom sur un papier identique, plier les papiers, bien les mélanger dans un chapeau et en tirer n sans regarder ; ou numéroter les membres de 1 à N et laisser un générateur de nombres aléatoires (calculatrice, ordinateur ou table de chiffres au hasard) choisir n numéros, en sautant tout numéro qui sort deux fois.",
+   "AUTRES MÉTHODES. Échantillonnage SYSTÉMATIQUE : on met la population dans une liste, on calcule k = taille de la population ÷ taille de l’échantillon, on choisit au hasard un point de départ entre 1 et k, puis on prend un membre sur k. Avec 600 clients sur une liste et un échantillon de 30, k = 600 ÷ 30 = 20 ; si le départ tiré au hasard est 7, on prend les numéros 7, 27, 47, 67, et ainsi de suite. C’est rapide, mais cela peut mal tourner si la liste a un motif qui se répète tous les k membres. Échantillonnage STRATIFIÉ : on partage la population en groupes appelés STRATES (tranches d’âge, niveaux scolaires, ville et campagne, femmes et hommes), puis on prend un échantillon aléatoire dans CHAQUE strate, proportionnel à sa taille : échantillon de la strate = (taille de la strate ÷ taille de la population) × taille de l’échantillon. Une école de 900 élèves en a 360 au primaire, 300 au premier cycle du secondaire et 240 au second cycle ; pour un échantillon de 60 : 360 ÷ 900 × 60 = 24, 300 ÷ 900 × 60 = 20 et 240 ÷ 900 × 60 = 16 (vérification : 24 + 20 + 16 = 60). Chaque groupe est alors justement représenté. Échantillonnage PAR GRAPPES : quand la population est déjà en groupes (villages, classes, rues), on choisit au hasard quelques groupes entiers et on étudie TOUT LE MONDE dans ces groupes. C’est moins cher, mais risqué si les groupes sont très différents les uns des autres. Un échantillon DE COMMODITÉ prend les personnes les plus faciles à atteindre (ses amis, les gens autour de soi) : c’est rapide, mais en général biaisé.",
+   "LES BIAIS. Une méthode d’échantillonnage est BIAISÉE quand elle a tendance à favoriser certaines réponses, encore et encore. Les principales sources : (1) LA COMMODITÉ : interroger sur le service de bus seulement les gens qui attendent à l’arrêt laisse de côté tous ceux qui ont renoncé au bus. (2) LA RÉPONSE VOLONTAIRE : quand les gens se choisissent eux-mêmes (sondage par appels à une radio, boîte à suggestions), ce sont surtout les gens aux opinions fortes qui répondent. (3) LES QUESTIONS ORIENTÉES : « N’es-tu pas d’accord que le marché est trop sale ? » pousse vers « oui » ; une question juste est « Comment trouves-tu la propreté du marché ? ». (4) LA NON-RÉPONSE : si beaucoup de personnes choisies ne répondent pas, celles qui répondent peuvent être différentes des autres (les gens très occupés répondent rarement aux longs questionnaires). (5) DES PERSONNES ABSENTES DE LA LISTE (la base de sondage) : une enquête par téléphone oublie tous ceux qui n’ont pas de téléphone ; une liste des maisons qui ont un compteur électrique oublie celles qui n’en ont pas. (6) UN ÉCHANTILLON TROP PETIT : interroger 5 personnes n’est pas biaisé en soi, mais le résultat peut être loin de la vérité par simple hasard. Attention : un échantillon ÉNORME mais biaisé reste biaisé — 20 000 réponses de volontaires peuvent valoir moins que 1 000 réponses choisies au hasard.",
+   "ESTIMER À PARTIR D’UN ÉCHANTILLON. Si l’échantillon est aléatoire et représentatif, on s’attend à ce que la population ressemble à l’échantillon. PROPORTION ou POURCENTAGE : 18 élèves sur 50 choisis au hasard vont à l’école en marchant, donc 18 ÷ 50 = 0,36 = 36 %. L’école a 800 élèves, donc environ 0,36 × 800 = 288 élèves y vont en marchant. On peut aussi l’écrire comme une proportion : 18/50 = ?/800, donc ? = 18 × 800 ÷ 50 = 288. MOYENNE : 40 foyers choisis au hasard utilisent en moyenne 3,5 seaux d’eau par jour ; le quartier compte 250 foyers, donc il utilise environ 3,5 × 250 = 875 seaux par jour. Dis toujours « environ » : une estimation est une bonne prévision, pas un comptage exact. On peut aussi travailler à l’envers : si environ 30 % des 1 200 élèves jouent au football, un échantillon aléatoire de 50 devrait contenir environ 0,30 × 50 = 15 footballeurs.",
+   "LES ÉCHANTILLONS VARIENT. Deux échantillons aléatoires d’une même population ne donnent presque jamais exactement le même résultat : c’est la FLUCTUATION D’ÉCHANTILLONNAGE. Cinq échantillons aléatoires de 50 élèves d’une même école pourraient trouver 16, 18, 21, 17 et 19 marcheurs, soit 32 %, 36 %, 42 %, 34 % et 38 %. Aucun n’est « faux » : ils se répartissent autour de la vraie valeur. La MOYENNE des estimations est en général meilleure que chacune d’elles : (16 + 18 + 21 + 17 + 19) ÷ 5 = 18,2 marcheurs sur 50, soit 36,4 %. L’ÉTENDUE des estimations (42 % − 32 % = 10 points de pourcentage) montre combien elles varient. LES GRANDS ÉCHANTILLONS VARIENT MOINS : les estimations tirées d’échantillons aléatoires de 200 élèves sont beaucoup plus proches les unes des autres que celles d’échantillons de 20. Fais donc davantage confiance à un grand échantillon aléatoire, ou à la moyenne de plusieurs échantillons aléatoires, qu’à un seul petit échantillon.",
+   "COMPARER DEUX POPULATIONS À PARTIR D’ÉCHANTILLONS. Pour comparer deux groupes, on prend un échantillon aléatoire dans chacun et on compare leurs CENTRES (médiane ou moyenne) et leurs DISPERSIONS (écart interquartile EI, ou étendue). Puis on se demande : l’écart entre les centres est-il grand par rapport à la dispersion ? Une règle pratique : divise l’écart entre les médianes par l’écart interquartile. Si l’écart vaut environ 2 écarts interquartiles ou plus, les deux populations sont très probablement différentes ; s’il vaut beaucoup moins d’un écart interquartile, la différence peut venir seulement de la fluctuation d’échantillonnage. Exemple inventé : des plants de haricots cultivés avec du compost ont une hauteur médiane de 48 cm et un écart interquartile de 6 cm ; sans compost, la médiane est de 36 cm et l’écart interquartile de 6 cm. Écart 48 − 36 = 12 cm = 2 écarts interquartiles : de solides indices que le compost aide. Si au contraire les médianes étaient 38 et 36 cm avec le même écart interquartile, la différence de 2 cm ne ferait qu’un tiers d’écart interquartile, trop peu pour être sûr.",
+   "LA MARGE D’ERREUR ET LES ERREURS FRÉQUENTES. Les informations sur les sondages disent souvent par exemple : « 52 % des électeurs soutiennent le projet, avec une marge d’erreur de 3 points de pourcentage ». Cela veut dire que les sondeurs sont assez sûrs que le vrai pourcentage dans toute la population se situe entre 52 − 3 = 49 % et 52 + 3 = 55 %. Un échantillon aléatoire plus grand donne une marge d’erreur plus petite ; un échantillon biaisé a des erreurs qu’aucune marge d’erreur ne mesure. Erreurs fréquentes : (1) donner le pourcentage de l’échantillon quand la question demande un nombre de personnes de la population (multiplie par la taille de la population) ; (2) en échantillonnage stratifié, prendre le même nombre dans chaque strate au lieu d’un nombre proportionnel à sa taille ; (3) croire qu’un grand échantillon ne peut pas être biaisé ; (4) traiter une estimation comme un comptage exact ; (5) conclure que deux groupes sont différents alors que l’écart est petit par rapport à la dispersion. Vérification : l’estimation pour la population doit être la même fraction de la population que le résultat l’est de l’échantillon."
+  ],
+  "ht": [
+   "DE RON KONSANTRASYON. Ron 1 (anviwon 25 minit): li paragraf 1 rive 5 ak premye egzanp rezoud la, epi fè egzèsis sou popilasyon, echantiyon, resansman, metòd echantiyonaj yo (o aza senp, sistematik, pa strat, pa grap) ak patipri. Ron 2 (anviwon 25 minit): li paragraf 6 rive 9 ak de lòt egzanp yo, epi fè egzèsis sou jan pou estime total, pousantaj ak mwayèn, sou jan echantiyon yo varye, sou konpare de gwoup ak sou marj erè. Pran yon ti poz ant de ron yo.",
+   "POPILASYON, ECHANTIYON AK RESANSMAN. POPILASYON an se tout gwoup ou vle konnen an: 900 elèv yon lekòl, tout mango ki nan yon kès, tout granmoun yon peyi, tout pwason ki nan yon lak. Li ka moun, bèt oswa bagay. Yon RESANSMAN ranmase enfòmasyon sou CHAK manm popilasyon an. Yon ECHANTIYON se pati nan popilasyon an ou etidye toutbon, e GWOSÈ ECHANTIYON an n se konbyen manm li genyen. Egzanp: pou konnen fwi 900 elèv yon lekòl pi renmen, ou poze 60 nan yo kesyon. Popilasyon an se 900 elèv yo, echantiyon an se 60 ou kesyone yo, e n = 60. Rezilta ou jwenn nan echantiyon an (pa egzanp 25 sou 60 pi renmen mango) sèvi pou di yon bagay sou tout popilasyon an: se sa yo rele KONKLIZYON (enferans).",
+   "POUKISA POU PRAN YON ECHANTIYON? (1) SA KOUTE: kesyone oswa teste chak manm koute lajan. (2) TAN: yon resansman tout yon peyi ka mande plizyè mwa preparasyon ak plizyè ane analiz, alòske yon echantiyon ka bay yon repons nan kèk jou. (3) TÈS KI DETWI: gen tès ki detwi sa yo teste. Pou konnen si alimèt yo limen, fòk ou fwote yo; pou konnen konbyen tan yon pil dire, ou sèvi ak li jouk li fini; pou tcheke sèl nan yon chodyè soup, ou goute l — ou pa ka manje tout chodyè a! (4) LI ENPOSIB POU RIVE JWENN TOUT MOUN: pèsonn pa ka kenbe tout pwason ki nan yon lak oswa tout moustik ki nan yon vil. Yon resansman pi bon lè popilasyon an piti e chak manm konte, pa egzanp pou fè apèl 28 elèv yon klas.",
+   "ECHANTIYON REPREZANTATIF AK ECHANTIYON O AZA SENP. Yon echantiyon REPREZANTATIF lè li sanble ak popilasyon an nan sa ki enpòtan pou kesyon an. Anvan ou goute soup la, ou brase chodyè a, pou yon kiyè sanble ak tout chodyè a. Ak moun, pi bon fason pou \"brase\" se chwazi O AZA: chak manm gen menm chans pou yo chwazi l, e pèsonn pa deside kiyès ki ladan l. Nan yon ECHANTIYON O AZA SENP, chak gwoup n manm gen menm chans pou se li ki echantiyon an. De fason pou fè youn: ekri chak non sou menm kalite ti moso papye, pliye papye yo, melanje yo byen nan yon chapo epi pran n ladan yo san gade; oswa bay manm yo nimewo soti 1 rive N epi kite yon jeneratè nonb o aza (kalkilatris, òdinatè oswa tablo chif o aza) chwazi n nimewo, epi sote yon nimewo ki parèt de fwa.",
+   "LÒT METÒD. Echantiyonaj SISTEMATIK: mete popilasyon an sou yon lis, kalkile k = gwosè popilasyon ÷ gwosè echantiyon, chwazi o aza yon pwen depa ant 1 ak k, epi pran youn chak k manm. Ak 600 kliyan sou yon lis ak yon echantiyon 30, k = 600 ÷ 30 = 20; si depa o aza a se 7, ou pran nimewo 7, 27, 47, 67 elatriye. Li rapid, men li ka mal tounen si lis la gen yon modèl ki repete chak k manm. Echantiyonaj PA STRAT: separe popilasyon an an gwoup yo rele STRAT (laj, nivo lekòl, lavil ak andeyò, fanm ak gason), epi pran yon echantiyon o aza nan CHAK strat, an pwopòsyon ak gwosè li: echantiyon strat la = (gwosè strat la ÷ gwosè popilasyon an) × gwosè echantiyon an. Yon lekòl 900 elèv gen 360 nan primè, 300 nan premye sik segondè ak 240 nan dezyèm sik la; pou yon echantiyon 60: 360 ÷ 900 × 60 = 24, 300 ÷ 900 × 60 = 20 ak 240 ÷ 900 × 60 = 16 (verifikasyon: 24 + 20 + 16 = 60). Konsa chak gwoup reprezante jan sa dwa. Echantiyonaj PA GRAP: lè popilasyon an deja an gwoup (bouk, klas, ri), chwazi kèk gwoup antye o aza epi etidye TOUT MOUN ki ladan yo. Li koute mwens, men li riske si gwoup yo diferan anpil youn ak lòt. Yon echantiyon KI FASIL POU JWENN (konvenyans) pran moun ki pi fasil pou rive jwenn (zanmi ou, moun ki toupre ou): li rapid, men li gen patipri pifò tan.",
+   "PATIPRI. Yon metòd echantiyonaj gen PATIPRI lè li gen tandans favorize kèk repons plis pase lòt, ankò e ankò. Prensipal sous yo: (1) KONVENYANS: kesyone sèlman moun k ap tann bis la sou sèvis bis la kite deyò tout moun ki sispann pran bis. (2) REPONS VOLONTÈ: lè moun chwazi tèt yo (sondaj kote moun rele nan yon radyo, bwat pou kòmantè), se sitou moun ki gen opinyon fò ki reponn. (3) KESYON KI POUSE REPONS: \"Èske ou pa dakò mache a twò sal?\" pouse moun di \"wi\"; yon kesyon jis se \"Ki jan ou jwenn pwòpte mache a?\". (4) MOUN KI PA REPONN: si anpil nan moun yo chwazi yo pa reponn, sa ki reponn yo ka diferan de sa ki pa reponn yo (moun ki okipe anpil raman reponn long kesyonè). (5) MOUN KI PA SOU LIS LA (baz sondaj la): yon sondaj pa telefòn rate tout moun ki pa gen telefòn; yon lis kay ki gen kontè elektrik rate kay ki pa genyen. (6) YON ECHANTIYON TWÒ PITI: kesyone 5 moun pa bay patipri pou kont li, men rezilta a ka lwen verite a annik pa aza. Atansyon: yon echantiyon GWO ANPIL ki gen patipri toujou gen patipri — 20 000 repons moun ki chwazi tèt yo ka pi mal pase 1 000 repons yo chwazi o aza.",
+   "ESTIME APATI YON ECHANTIYON. Si echantiyon an o aza e li reprezantatif, nou atann popilasyon an sanble ak echantiyon an. PWOPÒSYON oswa POUSANTAJ: 18 elèv sou 50 yo chwazi o aza mache al lekòl, kidonk 18 ÷ 50 = 0.36 = 36%. Lekòl la gen 800 elèv, kidonk anviwon 0.36 × 800 = 288 elèv mache al lekòl. Ou ka ekri l tou kòm yon pwopòsyon: 18/50 = ?/800, kidonk ? = 18 × 800 ÷ 50 = 288. MWAYÈN: 40 kay yo chwazi o aza sèvi ak yon mwayèn 3.5 bokit dlo pa jou; katye a gen 250 kay, kidonk li sèvi ak anviwon 3.5 × 250 = 875 bokit pa jou. Toujou di \"anviwon\": yon estimasyon se yon bon prediksyon, se pa yon kont egzak. Ou ka travay a lanvè tou: si anviwon 30% nan 1 200 elèv jwe foutbòl, yon echantiyon o aza 50 elèv ta dwe gen anviwon 0.30 × 50 = 15 jwè foutbòl.",
+   "ECHANTIYON YO VARYE. De echantiyon o aza ki soti nan menm popilasyon an prèske pa janm bay egzakteman menm rezilta a: se VARYASYON ANT ECHANTIYON. Senk echantiyon o aza 50 elèv nan menm lekòl la ta ka jwenn 16, 18, 21, 17 ak 19 elèv ki mache, sa vle di 32%, 36%, 42%, 34% ak 38%. Okenn pa \"fo\"; yo gaye bò kote vrè valè a. MWAYÈN estimasyon yo souvan pi bon pase nenpòt youn nan yo: (16 + 18 + 21 + 17 + 19) ÷ 5 = 18.2 elèv ki mache sou 50, oswa 36.4%. ETANDI estimasyon yo (42% − 32% = 10 pwen pousantaj) montre konbyen yo varye. GWO ECHANTIYON VARYE MWENS: estimasyon ki soti nan echantiyon o aza 200 elèv pi pre youn ak lòt anpil pase estimasyon ki soti nan echantiyon 20 elèv. Kidonk fè yon gwo echantiyon o aza, oswa mwayèn plizyè echantiyon o aza, plis konfyans pase yon sèl ti echantiyon.",
+   "KONPARE DE POPILASYON APATI ECHANTIYON. Pou konpare de gwoup, pran yon echantiyon o aza nan chak epi konpare SANT yo (medyàn oswa mwayèn) ak jan yo GAYE (etandi entèkwatil EEK, oswa etandi). Apre sa mande: èske diferans ant sant yo gwo konpare ak jan done yo gaye? Yon bon règ pratik: divize diferans ant medyàn yo pa etandi entèkwatil la. Si diferans lan se anviwon 2 etandi entèkwatil oswa plis, de popilasyon yo prèske sèten diferan; si li pi piti anpil pase 1 etandi entèkwatil, diferans lan ka soti annik nan varyasyon ant echantiyon. Egzanp envante: pye pwa yo plante ak konpòs gen yon wotè medyàn 48 cm ak yon etandi entèkwatil 6 cm; san konpòs, medyàn lan se 36 cm ak yon etandi entèkwatil 6 cm. Diferans 48 − 36 = 12 cm = 2 etandi entèkwatil: bon prèv konpòs la ede. Si medyàn yo te 38 ak 36 cm pito, ak menm etandi entèkwatil la, diferans 2 cm lan ta sèlman yon tyè etandi entèkwatil, twò piti pou nou sèten.",
+   "MARJ ERÈ AK ERÈ MOUN FÈ SOUVAN. Nouvèl sou sondaj opinyon souvan di yon bagay tankou \"52% votan yo dakò ak plan an, ak yon marj erè 3 pwen pousantaj\". Sa vle di moun ki fè sondaj la byen kwè vrè pousantaj nan tout popilasyon an ant 52 − 3 = 49% ak 52 + 3 = 55%. Yon echantiyon o aza ki pi gwo bay yon marj erè ki pi piti; yon echantiyon ki gen patipri gen erè okenn marj erè pa ka mezire. Erè moun fè souvan: (1) bay pousantaj echantiyon an lè kesyon an mande yon kantite moun nan popilasyon an (miltipliye pa gwosè popilasyon an); (2) nan echantiyonaj pa strat, pran menm kantite nan chak strat olye yon kantite ki an pwopòsyon ak gwosè li; (3) kwè yon gwo echantiyon pa ka gen patipri; (4) pran yon estimasyon pou yon kont egzak; (5) deside de gwoup diferan pandan diferans lan piti konpare ak jan done yo gaye. Verifikasyon: estimasyon pou popilasyon an dwe menm fraksyon popilasyon an ke rezilta a ye pou echantiyon an."
+  ],
+  "es": [
+   "DOS RONDAS DE CONCENTRACIÓN. Ronda 1 (unos 25 minutos): lee los párrafos 1 a 5 y el primer ejemplo resuelto, y luego haz la práctica sobre poblaciones, muestras, censos, los métodos de muestreo (aleatorio simple, sistemático, estratificado, por conglomerados) y los sesgos. Ronda 2 (unos 25 minutos): lee los párrafos 6 a 9 y los otros dos ejemplos, y luego haz la práctica sobre cómo estimar totales, porcentajes y medias, cómo varían las muestras, cómo comparar dos grupos y el margen de error. Toma un breve descanso entre las dos.",
+   "POBLACIÓN, MUESTRA Y CENSO. La POBLACIÓN es todo el grupo que quieres conocer: los 900 estudiantes de una escuela, todos los mangos de una caja, todos los adultos de un país, todos los peces de un lago. Pueden ser personas, animales u objetos. Un CENSO recoge información de CADA miembro de la población. Una MUESTRA es la parte de la población que realmente estudias, y el TAMAÑO DE LA MUESTRA n es cuántos miembros tiene. Ejemplo: para saber la fruta favorita de los 900 estudiantes de una escuela, preguntas a 60 de ellos. La población son los 900 estudiantes, la muestra son los 60 a quienes preguntaste, y n = 60. El resultado de la muestra (por ejemplo, 25 de los 60 prefieren el mango) se usa para decir algo sobre toda la población: eso es la INFERENCIA.",
+   "¿POR QUÉ TOMAR UNA MUESTRA? (1) COSTO: preguntar o probar a cada miembro cuesta dinero. (2) TIEMPO: el censo de todo un país puede tardar meses en organizarse y años en analizarse, mientras que una muestra puede dar una respuesta en días. (3) PRUEBAS DESTRUCTIVAS: algunas pruebas destruyen lo que prueban. Para comprobar que unos fósforos encienden, hay que frotarlos; para saber cuánto dura una pila, hay que gastarla; para comprobar la sal de una olla de sopa, la pruebas — ¡no puedes comerte toda la olla! (4) ES IMPOSIBLE LLEGAR A TODOS: nadie puede atrapar todos los peces de un lago ni todos los mosquitos de una ciudad. Un censo es mejor cuando la población es pequeña y cada miembro importa, por ejemplo al pasar lista a los 28 estudiantes de una clase.",
+   "MUESTRAS REPRESENTATIVAS Y MUESTREO ALEATORIO SIMPLE. Una muestra es REPRESENTATIVA cuando se parece a la población en lo que importa para la pregunta. Antes de probar la sopa, revuelves la olla para que una cucharada sea como toda la olla. Con personas, la mejor manera de «revolver» es elegir AL AZAR: cada miembro tiene la misma probabilidad de ser elegido y nadie decide quién entra. En una MUESTRA ALEATORIA SIMPLE, cada grupo de n miembros tiene la misma probabilidad de ser la muestra. Dos maneras de hacerla: escribir cada nombre en un papelito igual, doblar los papelitos, mezclarlos bien en un sombrero y sacar n sin mirar; o numerar a los miembros del 1 al N y dejar que un generador de números aleatorios (calculadora, computadora o tabla de dígitos al azar) elija n números, saltando cualquier número que salga dos veces.",
+   "OTROS MÉTODOS. Muestreo SISTEMÁTICO: pon la población en una lista, calcula k = tamaño de la población ÷ tamaño de la muestra, elige al azar un punto de partida entre 1 y k y luego toma uno de cada k miembros. Con 600 clientes en una lista y una muestra de 30, k = 600 ÷ 30 = 20; si el inicio al azar es 7, tomas los números 7, 27, 47, 67, etc. Es rápido, pero puede salir mal si la lista tiene un patrón que se repite cada k miembros. Muestreo ESTRATIFICADO: divide la población en grupos llamados ESTRATOS (grupos de edad, niveles escolares, ciudad y campo, mujeres y hombres) y toma una muestra aleatoria de CADA estrato, proporcional a su tamaño: muestra del estrato = (tamaño del estrato ÷ tamaño de la población) × tamaño de la muestra. Una escuela de 900 estudiantes tiene 360 en primaria, 300 en secundaria básica y 240 en secundaria superior; para una muestra de 60: 360 ÷ 900 × 60 = 24, 300 ÷ 900 × 60 = 20 y 240 ÷ 900 × 60 = 16 (comprobación: 24 + 20 + 16 = 60). Así cada grupo queda representado con justicia. Muestreo POR CONGLOMERADOS: cuando la población ya está en grupos (pueblos, clases, calles), elige al azar unos cuantos grupos completos y estudia a TODOS los que están en ellos. Es más barato, pero arriesgado si los grupos son muy distintos entre sí. Una muestra POR CONVENIENCIA toma a quienes es más fácil llegar (tus amigos, la gente cercana): es rápida, pero suele tener sesgo.",
+   "SESGO. Un método de muestreo tiene SESGO cuando tiende a favorecer algunas respuestas sobre otras, una y otra vez. Las fuentes principales: (1) CONVENIENCIA: preguntar por el servicio de autobús solo a quienes esperan en la parada deja fuera a todos los que dejaron de usar el autobús. (2) RESPUESTA VOLUNTARIA: cuando las personas se eligen solas (una encuesta por llamadas a la radio, un buzón de comentarios), responden sobre todo quienes tienen opiniones fuertes. (3) PREGUNTAS TENDENCIOSAS: «¿No estás de acuerdo en que el mercado está demasiado sucio?» empuja hacia el «sí»; una pregunta justa es «¿Qué tan limpio te parece el mercado?». (4) FALTA DE RESPUESTA: si muchas de las personas elegidas no responden, las que responden pueden ser distintas de las que no (la gente muy ocupada rara vez contesta encuestas largas). (5) PERSONAS QUE FALTAN EN LA LISTA (el marco muestral): una encuesta por teléfono deja fuera a todos los que no tienen teléfono; una lista de casas con medidor de electricidad deja fuera a las que no lo tienen. (6) UNA MUESTRA DEMASIADO PEQUEÑA: preguntar a 5 personas no es un sesgo en sí, pero el resultado puede quedar lejos de la verdad solo por azar. Cuidado: una muestra ENORME con sesgo sigue teniendo sesgo — 20 000 respuestas de voluntarios pueden ser peores que 1000 respuestas elegidas al azar.",
+   "ESTIMAR A PARTIR DE UNA MUESTRA. Si la muestra es aleatoria y representativa, esperamos que la población se parezca a la muestra. PROPORCIÓN o PORCENTAJE: 18 de 50 estudiantes elegidos al azar van caminando a la escuela, así que 18 ÷ 50 = 0,36 = 36 %. La escuela tiene 800 estudiantes, así que unos 0,36 × 800 = 288 van caminando. También puedes escribirlo como proporción: 18/50 = ?/800, así que ? = 18 × 800 ÷ 50 = 288. MEDIA: 40 hogares elegidos al azar usan una media de 3,5 cubetas de agua al día; el barrio tiene 250 hogares, así que usa unas 3,5 × 250 = 875 cubetas al día. Di siempre «aproximadamente» o «unos»: una estimación es una buena predicción, no un conteo exacto. También se puede trabajar al revés: si cerca del 30 % de 1200 estudiantes juega fútbol, una muestra aleatoria de 50 debería tener unos 0,30 × 50 = 15 futbolistas.",
+   "LAS MUESTRAS VARÍAN. Dos muestras aleatorias de la misma población casi nunca dan exactamente el mismo resultado: es la VARIABILIDAD MUESTRAL. Cinco muestras aleatorias de 50 estudiantes de la misma escuela podrían encontrar 16, 18, 21, 17 y 19 que caminan, es decir 32 %, 36 %, 42 %, 34 % y 38 %. Ninguna está «mal»; se reparten alrededor del valor verdadero. La MEDIA de las estimaciones suele ser mejor que cualquiera de ellas: (16 + 18 + 21 + 17 + 19) ÷ 5 = 18,2 de cada 50, o sea 36,4 %. El RANGO de las estimaciones (42 % − 32 % = 10 puntos porcentuales) muestra cuánto varían. LAS MUESTRAS GRANDES VARÍAN MENOS: las estimaciones de muestras aleatorias de 200 estudiantes quedan mucho más cerca unas de otras que las de muestras de 20. Por eso confía más en una muestra aleatoria grande, o en la media de varias muestras aleatorias, que en una sola muestra pequeña.",
+   "COMPARAR DOS POBLACIONES CON MUESTRAS. Para comparar dos grupos, toma una muestra aleatoria de cada uno y compara sus CENTROS (mediana o media) y sus DISPERSIONES (rango intercuartílico RIC, o rango). Luego pregúntate: ¿la diferencia entre los centros es grande comparada con la dispersión? Una regla práctica: divide la diferencia entre las medianas entre el RIC. Si la diferencia es de unos 2 RIC o más, es muy probable que las dos poblaciones sean de verdad distintas; si es mucho menor que 1 RIC, la diferencia puede deberse solo a la variabilidad muestral. Ejemplo inventado: unas plantas de frijol cultivadas con compost tienen una altura mediana de 48 cm y un RIC de 6 cm; sin compost, la mediana es de 36 cm y el RIC de 6 cm. Diferencia 48 − 36 = 12 cm = 2 RIC: buena evidencia de que el compost ayuda. Si en cambio las medianas fueran 38 y 36 cm con el mismo RIC, la diferencia de 2 cm sería solo un tercio de RIC, demasiado poco para estar seguros.",
+   "EL MARGEN DE ERROR Y LOS ERRORES FRECUENTES. Las noticias sobre encuestas suelen decir algo como «el 52 % de los votantes apoya el plan, con un margen de error de 3 puntos porcentuales». Significa que los encuestadores están bastante seguros de que el porcentaje verdadero en toda la población está entre 52 − 3 = 49 % y 52 + 3 = 55 %. Una muestra aleatoria más grande da un margen de error menor; una muestra con sesgo tiene errores que ningún margen de error mide. Errores frecuentes: (1) dar el porcentaje de la muestra cuando la pregunta pide un número de personas de la población (multiplica por el tamaño de la población); (2) en el muestreo estratificado, tomar el mismo número de cada estrato en lugar de un número proporcional a su tamaño; (3) creer que una muestra grande no puede tener sesgo; (4) tratar una estimación como un conteo exacto; (5) decidir que dos grupos son distintos cuando la diferencia es pequeña comparada con la dispersión. Comprobación: la estimación para la población debe ser la misma fracción de la población que el resultado es de la muestra."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A made-up school has 1 200 pupils: 480 in grades 1–4, 420 in grades 5–8 and 300 in grades 9–12. The director wants a sample of 80 pupils to ask about school lunches. (a) How many should come from each group in a stratified sample? (b) If she used a systematic sample from the full school list instead, what would k be?",
+    "fr": "Une école inventée compte 1 200 élèves : 480 de la 1re à la 4e année, 420 de la 5e à la 8e et 300 de la 9e à la 12e. La directrice veut un échantillon de 80 élèves pour les interroger sur la cantine. (a) Combien faut-il en prendre dans chaque groupe pour un échantillon stratifié ? (b) Si elle prenait plutôt un échantillon systématique dans la liste complète de l’école, que vaudrait k ?",
+    "ht": "Yon lekòl envante gen 1 200 elèv: 480 nan 1ye rive 4yèm ane, 420 nan 5yèm rive 8yèm ane ak 300 nan 9yèm rive 12yèm ane. Direktris la vle yon echantiyon 80 elèv pou poze yo kesyon sou manje kantin lan. (a) Konbyen elèv ki dwe soti nan chak gwoup nan yon echantiyon pa strat? (b) Si li te pran yon echantiyon sistematik nan lis tout lekòl la pito, konbyen k t ap ye?",
+    "es": "Una escuela inventada tiene 1200 estudiantes: 480 de 1.º a 4.º grado, 420 de 5.º a 8.º y 300 de 9.º a 12.º. La directora quiere una muestra de 80 estudiantes para preguntarles por el comedor escolar. (a) ¿Cuántos deben salir de cada grupo en una muestra estratificada? (b) Si usara en cambio una muestra sistemática de la lista completa de la escuela, ¿cuánto valdría k?"
+   },
+   "steps": {
+    "en": [
+     "Each group's share of the school: 480 ÷ 1 200 = 0.4, 420 ÷ 1 200 = 0.35, 300 ÷ 1 200 = 0.25.",
+     "Multiply each share by the sample size 80: 0.4 × 80 = 32, 0.35 × 80 = 28, 0.25 × 80 = 20.",
+     "Check: 32 + 28 + 20 = 80. Inside each group the pupils are then chosen at random (names in a hat or a random-number generator).",
+     "Systematic: k = population ÷ sample size = 1 200 ÷ 80 = 15. Pick a random start from 1 to 15, then take every 15th pupil on the list."
+    ],
+    "fr": [
+     "Part de chaque groupe dans l’école : 480 ÷ 1 200 = 0,4 ; 420 ÷ 1 200 = 0,35 ; 300 ÷ 1 200 = 0,25.",
+     "Multiplie chaque part par la taille de l’échantillon, 80 : 0,4 × 80 = 32 ; 0,35 × 80 = 28 ; 0,25 × 80 = 20.",
+     "Vérification : 32 + 28 + 20 = 80. Dans chaque groupe, les élèves sont ensuite choisis au hasard (noms dans un chapeau ou générateur de nombres aléatoires).",
+     "Systématique : k = population ÷ taille de l’échantillon = 1 200 ÷ 80 = 15. On choisit au hasard un départ de 1 à 15, puis on prend un élève sur 15 dans la liste."
+    ],
+    "ht": [
+     "Pati chak gwoup nan lekòl la: 480 ÷ 1 200 = 0.4, 420 ÷ 1 200 = 0.35, 300 ÷ 1 200 = 0.25.",
+     "Miltipliye chak pati pa gwosè echantiyon an, 80: 0.4 × 80 = 32, 0.35 × 80 = 28, 0.25 × 80 = 20.",
+     "Verifikasyon: 32 + 28 + 20 = 80. Anndan chak gwoup, yo chwazi elèv yo o aza (non nan yon chapo oswa yon jeneratè nonb o aza).",
+     "Sistematik: k = popilasyon ÷ gwosè echantiyon = 1 200 ÷ 80 = 15. Chwazi o aza yon depa ant 1 ak 15, epi pran youn chak 15 elèv sou lis la."
+    ],
+    "es": [
+     "Proporción de cada grupo en la escuela: 480 ÷ 1200 = 0,4; 420 ÷ 1200 = 0,35; 300 ÷ 1200 = 0,25.",
+     "Multiplica cada proporción por el tamaño de la muestra, 80: 0,4 × 80 = 32; 0,35 × 80 = 28; 0,25 × 80 = 20.",
+     "Comprobación: 32 + 28 + 20 = 80. Dentro de cada grupo, los estudiantes se eligen luego al azar (nombres en un sombrero o un generador de números aleatorios).",
+     "Sistemático: k = población ÷ tamaño de la muestra = 1200 ÷ 80 = 15. Se elige al azar un inicio del 1 al 15 y luego se toma uno de cada 15 estudiantes de la lista."
+    ]
+   },
+   "answer": {
+    "en": "(a) 32, 28 and 20 pupils; (b) k = 15",
+    "fr": "(a) 32, 28 et 20 élèves ; (b) k = 15",
+    "ht": "(a) 32, 28 ak 20 elèv; (b) k = 15",
+    "es": "(a) 32, 28 y 20 estudiantes; (b) k = 15"
+   }
+  },
+  {
+   "q": {
+    "en": "A made-up coffee co-operative takes a random sample of 250 beans from a batch of about 90 000 beans and finds 15 damaged beans. (a) What percent of the sample is damaged? (b) About how many damaged beans are in the whole batch? (c) The co-operative's own made-up rule rejects a batch with more than 5% damaged beans. What should it decide, and how sure can it be?",
+    "fr": "Une coopérative de café inventée prend un échantillon aléatoire de 250 grains dans un lot d’environ 90 000 grains et trouve 15 grains abîmés. (a) Quel pourcentage de l’échantillon est abîmé ? (b) Environ combien de grains abîmés y a-t-il dans tout le lot ? (c) La règle inventée de la coopérative refuse un lot qui a plus de 5 % de grains abîmés. Que doit-elle décider, et à quel point peut-elle en être sûre ?",
+    "ht": "Yon koperativ kafe envante pran yon echantiyon o aza 250 grenn nan yon lo anviwon 90 000 grenn epi li jwenn 15 grenn ki gate. (a) Ki pousantaj echantiyon an ki gate? (b) Anviwon konbyen grenn gate ki genyen nan tout lo a? (c) Règ envante koperativ la refize yon lo ki gen plis pase 5% grenn gate. Kisa li dwe deside, e ki jan li ka sèten?",
+    "es": "Una cooperativa de café inventada toma una muestra aleatoria de 250 granos de un lote de unos 90 000 granos y encuentra 15 granos dañados. (a) ¿Qué porcentaje de la muestra está dañado? (b) ¿Aproximadamente cuántos granos dañados hay en todo el lote? (c) La regla inventada de la cooperativa rechaza un lote con más del 5 % de granos dañados. ¿Qué debe decidir y qué tan segura puede estar?"
+   },
+   "steps": {
+    "en": [
+     "Sample percent: 15 ÷ 250 = 0.06 = 6%.",
+     "Estimate for the batch: 6% of 90 000 = 0.06 × 90 000 = 5 400 damaged beans (about).",
+     "6% is more than 5%, so by the rule the batch is rejected.",
+     "But 6% is close to 5%, and another random sample of 250 could give, say, 4% or 8%. Before rejecting a whole batch, it is wise to test a second random sample and use the average of the two."
+    ],
+    "fr": [
+     "Pourcentage de l’échantillon : 15 ÷ 250 = 0,06 = 6 %.",
+     "Estimation pour le lot : 6 % de 90 000 = 0,06 × 90 000 = 5 400 grains abîmés (environ).",
+     "6 % est plus que 5 %, donc d’après la règle le lot est refusé.",
+     "Mais 6 % est proche de 5 %, et un autre échantillon aléatoire de 250 pourrait donner par exemple 4 % ou 8 %. Avant de refuser tout un lot, il est sage de tester un deuxième échantillon aléatoire et de prendre la moyenne des deux."
+    ],
+    "ht": [
+     "Pousantaj echantiyon an: 15 ÷ 250 = 0.06 = 6%.",
+     "Estimasyon pou lo a: 6% nan 90 000 = 0.06 × 90 000 = 5 400 grenn gate (anviwon).",
+     "6% plis pase 5%, kidonk dapre règ la yo refize lo a.",
+     "Men 6% pre 5%, e yon lòt echantiyon o aza 250 grenn ta ka bay, pa egzanp, 4% oswa 8%. Anvan yo refize yon lo antye, li saj pou teste yon dezyèm echantiyon o aza epi pran mwayèn de yo."
+    ],
+    "es": [
+     "Porcentaje de la muestra: 15 ÷ 250 = 0,06 = 6 %.",
+     "Estimación para el lote: 6 % de 90 000 = 0,06 × 90 000 = 5400 granos dañados (aproximadamente).",
+     "6 % es más que 5 %, así que según la regla el lote se rechaza.",
+     "Pero 6 % está cerca de 5 %, y otra muestra aleatoria de 250 podría dar, por ejemplo, 4 % u 8 %. Antes de rechazar todo un lote, conviene probar una segunda muestra aleatoria y usar el promedio de las dos."
+    ]
+   },
+   "answer": {
+    "en": "(a) 6%; (b) about 5 400 beans; (c) reject by the rule, but it is close — test a second sample",
+    "fr": "(a) 6 % ; (b) environ 5 400 grains ; (c) refuser d’après la règle, mais c’est juste — tester un deuxième échantillon",
+    "ht": "(a) 6%; (b) anviwon 5 400 grenn; (c) refize dapre règ la, men li sere — teste yon dezyèm echantiyon",
+    "es": "(a) 6 %; (b) unos 5400 granos; (c) rechazar según la regla, pero está muy cerca — probar una segunda muestra"
+   }
+  },
+  {
+   "q": {
+    "en": "In a made-up neighbourhood of 1 500 homes, four pupils each take a random sample of 40 homes and count the homes that collect rainwater in a tank. They find 12, 9, 14 and 11. (a) Give each pupil's estimate as a percent. (b) Use all four samples to estimate how many of the 1 500 homes collect rainwater. (c) How much do the four estimates vary?",
+    "fr": "Dans un quartier inventé de 1 500 maisons, quatre élèves prennent chacun un échantillon aléatoire de 40 maisons et comptent les maisons qui récupèrent l’eau de pluie dans une citerne. Ils trouvent 12, 9, 14 et 11. (a) Donne l’estimation de chaque élève en pourcentage. (b) Utilise les quatre échantillons pour estimer combien des 1 500 maisons récupèrent l’eau de pluie. (c) De combien les quatre estimations varient-elles ?",
+    "ht": "Nan yon katye envante ki gen 1 500 kay, kat elèv pran chak yon echantiyon o aza 40 kay epi yo konte kay ki ranmase dlo lapli nan yon sitèn. Yo jwenn 12, 9, 14 ak 11. (a) Bay estimasyon chak elèv an pousantaj. (b) Sèvi ak kat echantiyon yo pou estime konbyen nan 1 500 kay yo ki ranmase dlo lapli. (c) Konbyen kat estimasyon yo varye?",
+    "es": "En un barrio inventado de 1500 casas, cuatro estudiantes toman cada uno una muestra aleatoria de 40 casas y cuentan las casas que recogen agua de lluvia en un tanque. Encuentran 12, 9, 14 y 11. (a) Da la estimación de cada estudiante en porcentaje. (b) Usa las cuatro muestras para estimar cuántas de las 1500 casas recogen agua de lluvia. (c) ¿Cuánto varían las cuatro estimaciones?"
+   },
+   "steps": {
+    "en": [
+     "Percents: 12 ÷ 40 = 30%, 9 ÷ 40 = 22.5%, 14 ÷ 40 = 35%, 11 ÷ 40 = 27.5%.",
+     "Mean of the four counts: (12 + 9 + 14 + 11) ÷ 4 = 46 ÷ 4 = 11.5 homes out of 40, that is 11.5 ÷ 40 = 28.75%. (It is the same as using all 160 homes together: 46 ÷ 160 = 28.75%.)",
+     "Estimate: 0.2875 × 1 500 = 431.25, so about 430 homes.",
+     "Variability: the estimates go from 22.5% to 35%, a range of 12.5 percentage points. Samples of 40 vary quite a lot; the combined estimate, based on 160 homes, is more trustworthy than any single one."
+    ],
+    "fr": [
+     "Pourcentages : 12 ÷ 40 = 30 % ; 9 ÷ 40 = 22,5 % ; 14 ÷ 40 = 35 % ; 11 ÷ 40 = 27,5 %.",
+     "Moyenne des quatre comptages : (12 + 9 + 14 + 11) ÷ 4 = 46 ÷ 4 = 11,5 maisons sur 40, soit 11,5 ÷ 40 = 28,75 %. (C’est la même chose qu’utiliser les 160 maisons ensemble : 46 ÷ 160 = 28,75 %.)",
+     "Estimation : 0,2875 × 1 500 = 431,25, donc environ 430 maisons.",
+     "Variabilité : les estimations vont de 22,5 % à 35 %, une étendue de 12,5 points de pourcentage. Des échantillons de 40 varient beaucoup ; l’estimation combinée, fondée sur 160 maisons, est plus fiable que chacune d’elles."
+    ],
+    "ht": [
+     "Pousantaj: 12 ÷ 40 = 30%, 9 ÷ 40 = 22.5%, 14 ÷ 40 = 35%, 11 ÷ 40 = 27.5%.",
+     "Mwayèn kat kont yo: (12 + 9 + 14 + 11) ÷ 4 = 46 ÷ 4 = 11.5 kay sou 40, sa vle di 11.5 ÷ 40 = 28.75%. (Se menm bagay ak sèvi ak tout 160 kay yo ansanm: 46 ÷ 160 = 28.75%.)",
+     "Estimasyon: 0.2875 × 1 500 = 431.25, kidonk anviwon 430 kay.",
+     "Varyasyon: estimasyon yo soti 22.5% rive 35%, yon etandi 12.5 pwen pousantaj. Echantiyon 40 kay varye anpil; estimasyon ki mete yo ansanm nan, ki baze sou 160 kay, pi serye pase nenpòt youn nan yo."
+    ],
+    "es": [
+     "Porcentajes: 12 ÷ 40 = 30 %; 9 ÷ 40 = 22,5 %; 14 ÷ 40 = 35 %; 11 ÷ 40 = 27,5 %.",
+     "Media de los cuatro conteos: (12 + 9 + 14 + 11) ÷ 4 = 46 ÷ 4 = 11,5 casas de 40, es decir 11,5 ÷ 40 = 28,75 %. (Es lo mismo que usar las 160 casas juntas: 46 ÷ 160 = 28,75 %.)",
+     "Estimación: 0,2875 × 1500 = 431,25, o sea unas 430 casas.",
+     "Variabilidad: las estimaciones van de 22,5 % a 35 %, un rango de 12,5 puntos porcentuales. Las muestras de 40 varían bastante; la estimación combinada, basada en 160 casas, es más confiable que cualquiera por separado."
+    ]
+   },
+   "answer": {
+    "en": "(a) 30%, 22.5%, 35%, 27.5%; (b) about 430 homes (28.75%); (c) a range of 12.5 percentage points",
+    "fr": "(a) 30 %, 22,5 %, 35 %, 27,5 % ; (b) environ 430 maisons (28,75 %) ; (c) une étendue de 12,5 points de pourcentage",
+    "ht": "(a) 30%, 22.5%, 35%, 27.5%; (b) anviwon 430 kay (28.75%); (c) yon etandi 12.5 pwen pousantaj",
+    "es": "(a) 30 %, 22,5 %, 35 %, 27,5 %; (b) unas 430 casas (28,75 %); (c) un rango de 12,5 puntos porcentuales"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Population, sample and census: why we sample (cost, time, tests that destroy) and what makes a sample representative",
+    "fr": "Population, échantillon et recensement : pourquoi on échantillonne (coût, temps, tests destructifs) et ce qui rend un échantillon représentatif",
+    "ht": "Popilasyon, echantiyon ak resansman: poukisa nou pran echantiyon (sa koute, tan, tès ki detwi) ak sa ki fè yon echantiyon reprezantatif",
+    "es": "Población, muestra y censo: por qué se muestrea (costo, tiempo, pruebas destructivas) y qué hace que una muestra sea representativa"
+   },
+   "world": {
+    "en": "Many countries count their whole population in a national census, often about once every ten years, because it is so costly and slow; between censuses they usually rely on smaller sample surveys. In Haiti, the national statistics institute (IHSI) is in charge of censuses and of many household surveys. In every kitchen the same idea is at work: a cook stirs the pot and tastes one spoonful to judge the whole pot of soup.",
+    "fr": "Beaucoup de pays comptent toute leur population lors d’un recensement national, souvent environ une fois tous les dix ans, car c’est très coûteux et très long ; entre deux recensements, ils s’appuient en général sur des enquêtes par sondage plus petites. En Haïti, l’institut national de la statistique (IHSI) est chargé des recensements et de nombreuses enquêtes auprès des ménages. Dans chaque cuisine, la même idée est à l’œuvre : on remue la marmite et on goûte une cuillerée pour juger toute la soupe.",
+    "ht": "Anpil peyi konte tout popilasyon yo nan yon resansman nasyonal, souvan anviwon yon fwa chak dis ane, paske sa koute chè anpil e li pran anpil tan; ant de resansman, yo konn sèvi ak sondaj sou echantiyon ki pi piti. Ann Ayiti, enstiti estatistik nasyonal la (IHSI) responsab resansman yo ak anpil ankèt sou fanmi yo. Nan chak kizin menm lide a ap travay: moun k ap kwit la brase chodyè a epi goute yon kiyè pou konnen jan tout soup la ye.",
+    "es": "Muchos países cuentan a toda su población en un censo nacional, a menudo más o menos una vez cada diez años, porque es muy costoso y lento; entre censos suelen usar encuestas por muestreo más pequeñas. En Haití, el instituto nacional de estadística (IHSI) se encarga de los censos y de muchas encuestas de hogares. En cada cocina funciona la misma idea: quien cocina revuelve la olla y prueba una cucharada para juzgar toda la sopa."
+   }
+  },
+  {
+   "focus": {
+    "en": "Sampling methods: simple random, systematic (every k-th, k = population ÷ sample size), stratified in proportion, cluster and convenience",
+    "fr": "Méthodes d’échantillonnage : aléatoire simple, systématique (un sur k, k = population ÷ taille de l’échantillon), stratifiée proportionnelle, par grappes et de commodité",
+    "ht": "Metòd echantiyonaj: o aza senp, sistematik (youn chak k, k = popilasyon ÷ gwosè echantiyon), pa strat an pwopòsyon, pa grap ak konvenyans",
+    "es": "Métodos de muestreo: aleatorio simple, sistemático (uno de cada k, k = población ÷ tamaño de la muestra), estratificado proporcional, por conglomerados y por conveniencia"
+   },
+   "world": {
+    "en": "Factories that fill bottles often check one bottle at regular intervals from the line, a kind of systematic sample. Coffee and cocoa co-operatives usually test a small sample of beans from each batch before selling it. A careful market vendor checks a few mangoes from the top, the middle and the bottom of a crate, not only the pretty ones on top — the same idea as a stratified sample.",
+    "fr": "Les usines qui remplissent des bouteilles contrôlent souvent une bouteille à intervalles réguliers sur la chaîne, une sorte d’échantillon systématique. Les coopératives de café et de cacao testent en général un petit échantillon de grains de chaque lot avant de le vendre. Une marchande attentive vérifie quelques mangues du haut, du milieu et du fond d’une caisse, pas seulement les belles du dessus — la même idée qu’un échantillon stratifié.",
+    "ht": "Faktori ki ranpli boutèy souvan tcheke yon boutèy chak tan regilye sou liy lan, yon kalite echantiyon sistematik. Koperativ kafe ak kakawo konn teste yon ti echantiyon grenn nan chak lo anvan yo vann li. Yon machann ki fè atansyon tcheke kèk mango anlè, nan mitan ak anba yon kès, pa sèlman bèl yo ki anlè a — se menm lide ak yon echantiyon pa strat.",
+    "es": "Las fábricas que llenan botellas suelen revisar una botella a intervalos regulares de la línea, una especie de muestra sistemática. Las cooperativas de café y de cacao suelen probar una pequeña muestra de granos de cada lote antes de venderlo. Una vendedora cuidadosa revisa algunos mangos de arriba, del medio y del fondo de una caja, no solo los bonitos de arriba: la misma idea que una muestra estratificada."
+   }
+  },
+  {
+   "focus": {
+    "en": "Bias: convenience, voluntary response, leading questions, non-response, people missing from the list, samples that are too small",
+    "fr": "Les biais : commodité, réponse volontaire, questions orientées, non-réponse, personnes absentes de la liste, échantillons trop petits",
+    "ht": "Patipri: konvenyans, repons volontè, kesyon ki pouse repons, moun ki pa reponn, moun ki pa sou lis la, echantiyon ki twò piti",
+    "es": "El sesgo: conveniencia, respuesta voluntaria, preguntas tendenciosas, falta de respuesta, personas que faltan en la lista, muestras demasiado pequeñas"
+   },
+   "world": {
+    "en": "Before elections, opinion polls are published in many countries, and they are sometimes wrong when their samples miss some groups of voters. A famous example often taught in statistics classes: in 1936 a United States magazine collected a huge number of mailed answers, partly from lists of telephone and car owners (richer people at the time), and wrongly predicted the presidential election, while smaller but better-chosen samples did better. Size did not cure the bias.",
+    "fr": "Avant les élections, des sondages sont publiés dans beaucoup de pays, et ils se trompent parfois quand leurs échantillons oublient certains groupes d’électeurs. Un exemple célèbre souvent étudié en statistique : en 1936, un magazine des États-Unis a recueilli un nombre énorme de réponses par courrier, en partie à partir de listes de propriétaires de téléphones et de voitures (des gens plus riches à l’époque), et s’est trompé sur l’élection présidentielle, alors que des échantillons plus petits mais mieux choisis ont fait mieux. La taille n’a pas guéri le biais.",
+    "ht": "Anvan eleksyon, yo pibliye sondaj opinyon nan anpil peyi, e pafwa yo twonpe yo lè echantiyon yo rate kèk gwoup votan. Yon egzanp ki popilè yo konn etidye nan klas estatistik: an 1936 yon magazin Ozetazini te ranmase yon kantite repons pa lapòs ki te gwo anpil, an pati apati lis moun ki te gen telefòn ak machin (moun ki te pi rich lè sa a), epi li te twonpe l sou eleksyon prezidansyèl la, alòske kèk echantiyon pi piti men yo te chwazi pi byen te fè pi bon travay. Gwosè a pa t geri patipri a.",
+    "es": "Antes de las elecciones se publican encuestas en muchos países, y a veces fallan cuando sus muestras dejan fuera a algunos grupos de votantes. Un ejemplo famoso que suele estudiarse en estadística: en 1936 una revista de Estados Unidos reunió una cantidad enorme de respuestas por correo, en parte a partir de listas de dueños de teléfonos y de autos (gente más rica en esa época), y se equivocó en la elección presidencial, mientras que muestras más pequeñas pero mejor elegidas acertaron más. El tamaño no curó el sesgo."
+   }
+  },
+  {
+   "focus": {
+    "en": "Estimating from a sample: a percent, a population total (proportion × population) and a population mean",
+    "fr": "Estimer à partir d’un échantillon : un pourcentage, un total de population (proportion × population) et une moyenne",
+    "ht": "Estime apati yon echantiyon: yon pousantaj, yon total pou popilasyon an (pwopòsyon × popilasyon) ak yon mwayèn",
+    "es": "Estimar a partir de una muestra: un porcentaje, un total de la población (proporción × población) y una media"
+   },
+   "world": {
+    "en": "Scientists rarely count every fish in a lake or every bird on an island: they usually count carefully in sample areas or sample nets and scale up. Health workers fighting malaria and dengue often check a sample of houses and water containers for mosquito larvae, and use the percent of containers with larvae to decide where to act. Farmers estimate a harvest by weighing the crop from a few sample plots.",
+    "fr": "Les scientifiques comptent rarement tous les poissons d’un lac ou tous les oiseaux d’une île : en général, ils comptent avec soin dans des zones ou des filets choisis comme échantillons, puis ils agrandissent le résultat. Les agents de santé qui luttent contre le paludisme et la dengue contrôlent souvent un échantillon de maisons et de récipients d’eau à la recherche de larves de moustiques, et utilisent le pourcentage de récipients avec des larves pour décider où agir. Les agriculteurs estiment une récolte en pesant ce que donnent quelques parcelles échantillons.",
+    "ht": "Syantifik yo raman konte tout pwason ki nan yon lak oswa tout zwazo ki sou yon zile: pifò tan yo konte ak swen nan kèk zòn oswa kèk filè ki sèvi echantiyon, epi yo agrandi rezilta a. Ajan sante k ap goumen kont malarya ak deng souvan tcheke yon echantiyon kay ak veso dlo pou chèche lav moustik, epi yo sèvi ak pousantaj veso ki gen lav pou deside ki kote pou yo aji. Kiltivatè estime yon rekòt lè yo peze sa kèk ti moso tè echantiyon bay.",
+    "es": "Los científicos rara vez cuentan todos los peces de un lago o todas las aves de una isla: normalmente cuentan con cuidado en zonas o redes de muestra y luego amplían el resultado. Los trabajadores de salud que combaten la malaria y el dengue suelen revisar una muestra de casas y recipientes de agua en busca de larvas de mosquito, y usan el porcentaje de recipientes con larvas para decidir dónde actuar. Los agricultores estiman una cosecha pesando lo que dan unas pocas parcelas de muestra."
+   }
+  },
+  {
+   "focus": {
+    "en": "Samples vary: several samples, the mean of their estimates, bigger samples vary less; comparing two populations (difference of medians against the IQR) and the margin of error in words",
+    "fr": "Les échantillons varient : plusieurs échantillons, la moyenne de leurs estimations, les grands échantillons varient moins ; comparer deux populations (écart des médianes par rapport à l’écart interquartile) et la marge d’erreur avec des mots",
+    "ht": "Echantiyon yo varye: plizyè echantiyon, mwayèn estimasyon yo, gwo echantiyon varye mwens; konpare de popilasyon (diferans medyàn yo konpare ak etandi entèkwatil la) ak marj erè ak pawòl",
+    "es": "Las muestras varían: varias muestras, la media de sus estimaciones, las muestras grandes varían menos; comparar dos poblaciones (diferencia de medianas frente al RIC) y el margen de error con palabras"
+   },
+   "world": {
+    "en": "Serious polls usually publish their sample size and a margin of error next to their percents, so readers know how far the true value might be. Agricultural research stations in many countries compare a new seed with an old one by planting both in several sample plots and comparing the typical harvest with how much the plots vary; medical studies compare a group that receives a treatment with a group that does not in a similar way.",
+    "fr": "Les sondages sérieux publient en général la taille de leur échantillon et une marge d’erreur à côté de leurs pourcentages, pour que les lecteurs sachent à quelle distance la vraie valeur peut se trouver. Dans beaucoup de pays, des stations de recherche agricole comparent une nouvelle semence à une ancienne en semant les deux dans plusieurs parcelles échantillons et en comparant la récolte typique à la variation entre parcelles ; les études médicales comparent de façon semblable un groupe qui reçoit un traitement et un groupe qui ne le reçoit pas.",
+    "ht": "Sondaj serye yo konn pibliye gwosè echantiyon yo ak yon marj erè bò kote pousantaj yo, pou moun k ap li yo konnen ki distans vrè valè a ka ye. Nan anpil peyi, estasyon rechèch agrikòl konpare yon nouvo semans ak yon ansyen lè yo plante toude nan plizyè ti moso tè echantiyon epi yo konpare rekòt nòmal la ak jan moso tè yo varye; etid medikal konpare menm jan an yon gwoup ki resevwa yon tretman ak yon gwoup ki pa resevwa l.",
+    "es": "Las encuestas serias suelen publicar el tamaño de su muestra y un margen de error junto a sus porcentajes, para que los lectores sepan qué tan lejos podría estar el valor verdadero. En muchos países, las estaciones de investigación agrícola comparan una semilla nueva con una antigua sembrando ambas en varias parcelas de muestra y comparando la cosecha típica con cuánto varían las parcelas; los estudios médicos comparan de forma parecida un grupo que recibe un tratamiento con otro que no lo recibe."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A made-up town has 24 000 adults. A random sample of 600 adults finds that 330 want a new covered market. (a) What percent of the sample is that, and about how many adults in the town want the market? (b) A second random sample of 600 adults finds 306 who want it. Give its percent, then combine the two samples into one better estimate for the town. (c) Explain in two sentences why the two samples did not agree, and which estimate you trust most. Type each step of your working.",
+   "fr": "Une ville inventée compte 24 000 adultes. Un échantillon aléatoire de 600 adultes montre que 330 veulent un nouveau marché couvert. (a) Quel pourcentage de l’échantillon cela fait-il, et environ combien d’adultes de la ville veulent ce marché ? (b) Un deuxième échantillon aléatoire de 600 adultes en trouve 306 qui le veulent. Donne son pourcentage, puis combine les deux échantillons en une meilleure estimation pour la ville. (c) Explique en deux phrases pourquoi les deux échantillons ne sont pas d’accord, et à quelle estimation tu fais le plus confiance. Tape chaque étape de ton calcul.",
+   "ht": "Yon vil envante gen 24 000 granmoun. Yon echantiyon o aza 600 granmoun montre 330 vle yon nouvo mache kouvri. (a) Ki pousantaj echantiyon an sa fè, e anviwon konbyen granmoun nan vil la ki vle mache a? (b) Yon dezyèm echantiyon o aza 600 granmoun jwenn 306 ki vle l. Bay pousantaj li, epi mete de echantiyon yo ansanm pou fè yon pi bon estimasyon pou vil la. (c) Eksplike nan de fraz poukisa de echantiyon yo pa t dakò, ak ki estimasyon ou fè plis konfyans. Tape chak etap kalkil ou.",
+   "es": "Una ciudad inventada tiene 24 000 adultos. Una muestra aleatoria de 600 adultos encuentra que 330 quieren un nuevo mercado techado. (a) ¿Qué porcentaje de la muestra es eso y aproximadamente cuántos adultos de la ciudad quieren el mercado? (b) Una segunda muestra aleatoria de 600 adultos encuentra 306 que lo quieren. Da su porcentaje y luego combina las dos muestras en una mejor estimación para la ciudad. (c) Explica en dos oraciones por qué las dos muestras no coinciden y en qué estimación confías más. Escribe cada paso de tu cálculo."
+  },
+  {
+   "en": "A made-up island has three communes with 45 000, 30 000 and 15 000 inhabitants. A health team can interview 450 people in total. (a) Plan a stratified sample: how many people should come from each commune? (b) A team member says \"Just take 150 from each commune — it is fairer.\" Explain why that would give a biased picture of the whole island. (c) In the first commune the team uses a systematic sample from a list of all 45 000 inhabitants. What is k, and if the random start is 83, what are the numbers of the first three people chosen? Type your working.",
+   "fr": "Une île inventée a trois communes de 45 000, 30 000 et 15 000 habitants. Une équipe de santé peut interroger 450 personnes en tout. (a) Prévois un échantillon stratifié : combien de personnes faut-il prendre dans chaque commune ? (b) Un membre de l’équipe dit : « Prenons simplement 150 personnes par commune, c’est plus juste. » Explique pourquoi cela donnerait une image biaisée de toute l’île. (c) Dans la première commune, l’équipe utilise un échantillon systématique à partir de la liste des 45 000 habitants. Que vaut k, et si le départ tiré au hasard est 83, quels sont les numéros des trois premières personnes choisies ? Tape ton calcul.",
+   "ht": "Yon zile envante gen twa komin ki gen 45 000, 30 000 ak 15 000 abitan. Yon ekip sante ka kesyone 450 moun an tout. (a) Planifye yon echantiyon pa strat: konbyen moun ki dwe soti nan chak komin? (b) Yon manm ekip la di: \"Annou senpman pran 150 moun nan chak komin — se pi jis.\" Eksplike poukisa sa ta bay yon imaj ki gen patipri pou tout zile a. (c) Nan premye komin lan, ekip la sèvi ak yon echantiyon sistematik apati lis tout 45 000 abitan yo. Konbyen k ye, e si depa o aza a se 83, ki nimewo twa premye moun yo chwazi yo? Tape kalkil ou.",
+   "es": "Una isla inventada tiene tres municipios de 45 000, 30 000 y 15 000 habitantes. Un equipo de salud puede entrevistar a 450 personas en total. (a) Planifica una muestra estratificada: ¿cuántas personas deben salir de cada municipio? (b) Un miembro del equipo dice: «Tomemos simplemente 150 de cada municipio, es más justo». Explica por qué eso daría una imagen sesgada de toda la isla. (c) En el primer municipio, el equipo usa una muestra sistemática de la lista de los 45 000 habitantes. ¿Cuánto vale k y, si el inicio al azar es 83, cuáles son los números de las tres primeras personas elegidas? Escribe tu cálculo."
+  },
+  {
+   "en": "A made-up radio station asks listeners: \"Don't you agree that the new road is a waste of money? Call us now!\" 800 people call and 85% say yes. The station announces: \"85% of the country is against the road.\" (a) Name at least three different problems with this survey (who answers, how the question is asked, who can be reached). (b) Calculate how many callers said yes, and explain why this number tells us little about the country. (c) Design a better survey of 1 000 adults: say how you would choose them, write a fair question, and say what you would do about people who do not answer. Type your answer.",
+   "fr": "Une radio inventée demande à ses auditeurs : « N’êtes-vous pas d’accord que la nouvelle route est un gaspillage d’argent ? Appelez-nous maintenant ! » 800 personnes appellent et 85 % disent oui. La radio annonce : « 85 % du pays est contre la route. » (a) Cite au moins trois problèmes différents de cette enquête (qui répond, comment la question est posée, qui peut être joint). (b) Calcule combien d’auditeurs ont dit oui, et explique pourquoi ce nombre nous apprend peu de chose sur le pays. (c) Conçois une meilleure enquête auprès de 1 000 adultes : dis comment tu les choisirais, écris une question juste et dis ce que tu ferais pour les personnes qui ne répondent pas. Tape ta réponse.",
+   "ht": "Yon radyo envante mande moun k ap koute l: \"Èske nou pa dakò nouvo wout la se lajan gaspiye? Rele nou kounye a!\" 800 moun rele e 85% di wi. Radyo a anonse: \"85% nan peyi a kont wout la.\" (a) Bay omwen twa pwoblèm diferan nan sondaj sa a (kiyès ki reponn, ki jan yo poze kesyon an, kiyès yo ka jwenn). (b) Kalkile konbyen moun ki rele ki di wi, epi eksplike poukisa kantite sa a pa di nou anpil bagay sou peyi a. (c) Fè plan yon pi bon sondaj sou 1 000 granmoun: di ki jan ou ta chwazi yo, ekri yon kesyon jis, epi di kisa ou ta fè pou moun ki pa reponn. Tape repons ou.",
+   "es": "Una radio inventada pregunta a sus oyentes: «¿No están de acuerdo en que la nueva carretera es un desperdicio de dinero? ¡Llámennos ahora!». Llaman 800 personas y el 85 % dice que sí. La radio anuncia: «El 85 % del país está en contra de la carretera». (a) Nombra al menos tres problemas distintos de esta encuesta (quién responde, cómo se hace la pregunta, a quién se puede llegar). (b) Calcula cuántas personas dijeron que sí y explica por qué ese número nos dice poco sobre el país. (c) Diseña una encuesta mejor de 1000 adultos: di cómo los elegirías, escribe una pregunta justa y di qué harías con las personas que no responden. Escribe tu respuesta."
+  },
+  {
+   "en": "Made-up data: the time, in minutes, to fetch water for random samples of 11 homes in two neighbourhoods. Neighbourhood A: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40. Neighbourhood B: 25, 28, 32, 35, 36, 39, 40, 42, 45, 50, 65. (a) Find the median, the quartiles and the IQR of each sample. (b) Divide the difference between the medians by the IQR. (c) Is it likely that homes in B really take longer to fetch water than homes in A, or could the difference come only from sampling variability? Explain, and say what larger samples would change. Type your working.",
+   "fr": "Données inventées : le temps, en minutes, pour aller chercher de l’eau, pour des échantillons aléatoires de 11 maisons dans deux quartiers. Quartier A : 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40. Quartier B : 25, 28, 32, 35, 36, 39, 40, 42, 45, 50, 65. (a) Trouve la médiane, les quartiles et l’écart interquartile de chaque échantillon. (b) Divise l’écart entre les médianes par l’écart interquartile. (c) Est-il probable que les maisons de B mettent vraiment plus de temps à chercher l’eau que celles de A, ou la différence pourrait-elle venir seulement de la fluctuation d’échantillonnage ? Explique, et dis ce que de plus grands échantillons changeraient. Tape ton calcul.",
+   "ht": "Done envante: tan, an minit, pou al chèche dlo, pou echantiyon o aza 11 kay nan de katye. Katye A: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40. Katye B: 25, 28, 32, 35, 36, 39, 40, 42, 45, 50, 65. (a) Jwenn medyàn, kwatil yo ak etandi entèkwatil chak echantiyon. (b) Divize diferans ant medyàn yo pa etandi entèkwatil la. (c) Èske li pwobab kay nan B yo pran plis tan toutbon pou al chèche dlo pase kay nan A yo, oswa diferans lan ta ka soti sèlman nan varyasyon ant echantiyon? Eksplike, epi di kisa echantiyon ki pi gwo ta chanje. Tape kalkil ou.",
+   "es": "Datos inventados: el tiempo, en minutos, para ir a buscar agua en muestras aleatorias de 11 casas de dos barrios. Barrio A: 5, 8, 10, 12, 12, 15, 18, 20, 22, 25, 40. Barrio B: 25, 28, 32, 35, 36, 39, 40, 42, 45, 50, 65. (a) Halla la mediana, los cuartiles y el RIC de cada muestra. (b) Divide la diferencia entre las medianas entre el RIC. (c) ¿Es probable que las casas de B tarden de verdad más en buscar agua que las de A, o la diferencia podría deberse solo a la variabilidad muestral? Explica y di qué cambiarían muestras más grandes. Escribe tu cálculo."
+  }
+ ],
+ "task": {
+  "en": "A fair-sample experiment with beans in the built-in sheet (🛠). With a parent's permission, mix two kinds of dry beans (or beans and dry maize) of about the same size in a jar or a bowl — for example about 300 dark beans and 200 light ones; you do not need to know the exact numbers. Stir well. (1) Without looking, take a small cupful (a sample). Count the dark beans and type the number in A1; count all the beans in the cup and type that number in B1. Put the beans back and stir again. (2) Repeat five more times, in rows 2 to 6. (3) In C1 type =A1/B1*100 and copy it down to C6: the percent of dark beans in each sample. (4) In A8 type =SUM(A1:A6), in B8 type =SUM(B1:B6) and in C8 type =A8/B8*100: the estimate from all six samples together. (5) Now count ALL the beans: type the number of dark beans in A10 and the total in B10, and in C10 type =A10/B10*100: the true percent. (6) In your journal, type: how much the six sample percents varied (the largest minus the smallest), how close C8 came to C10, why stirring matters, and what would happen if the dark beans were much bigger than the light ones. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Une expérience d’échantillon juste avec des haricots dans le tableur intégré (🛠). Avec la permission d’un parent, mélange deux sortes de haricots secs (ou des haricots et du maïs sec) d’à peu près la même taille dans un bocal ou un bol — par exemple environ 300 haricots foncés et 200 clairs ; tu n’as pas besoin de connaître les nombres exacts. Remue bien. (1) Sans regarder, prends une petite tasse pleine (un échantillon). Compte les haricots foncés et tape le nombre dans A1 ; compte tous les grains de la tasse et tape ce nombre dans B1. Remets les grains et remue encore. (2) Recommence cinq fois, dans les lignes 2 à 6. (3) Dans C1, tape =A1/B1*100 et recopie jusqu’à C6 : le pourcentage de haricots foncés dans chaque échantillon. (4) Dans A8, tape =SUM(A1:A6), dans B8 tape =SUM(B1:B6) et dans C8 tape =A8/B8*100 : l’estimation à partir des six échantillons ensemble. (5) Compte maintenant TOUS les grains : tape le nombre de haricots foncés dans A10 et le total dans B10, et dans C10 tape =A10/B10*100 : le vrai pourcentage. (6) Dans ton journal, tape de combien les six pourcentages ont varié (le plus grand moins le plus petit), à quel point C8 est proche de C10, pourquoi il faut remuer, et ce qui se passerait si les haricots foncés étaient beaucoup plus gros que les clairs. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Yon eksperyans echantiyon jis ak pwa nan fèy kalkil entegre a (🛠). Avèk pèmisyon yon paran, melanje de kalite pwa sèk (oswa pwa ak mayi sèk) ki gen apeprè menm gwosè nan yon bokal oswa yon bòl — pa egzanp anviwon 300 pwa nwa ak 200 pwa klè; ou pa bezwen konnen kantite egzak yo. Brase byen. (1) San gade, pran yon ti tas plen (yon echantiyon). Konte pwa nwa yo epi tape kantite a nan A1; konte tout grenn ki nan tas la epi tape kantite sa a nan B1. Remete grenn yo epi brase ankò. (2) Rekòmanse senk lòt fwa, nan ranje 2 rive 6. (3) Nan C1 tape =A1/B1*100 epi kopye l desann rive C6: pousantaj pwa nwa nan chak echantiyon. (4) Nan A8 tape =SUM(A1:A6), nan B8 tape =SUM(B1:B6) e nan C8 tape =A8/B8*100: estimasyon ak tout sis echantiyon yo ansanm. (5) Kounye a konte TOUT grenn yo: tape kantite pwa nwa nan A10 ak total la nan B10, e nan C10 tape =A10/B10*100: vrè pousantaj la. (6) Nan jounal ou, tape: konbyen sis pousantaj echantiyon yo te varye (pi gwo a mwens pi piti a), ki jan C8 te pre C10, poukisa li enpòtan pou brase, ak sa k ta rive si pwa nwa yo te pi gwo anpil pase pwa klè yo. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Un experimento de muestra justa con frijoles en la hoja de cálculo integrada (🛠). Con permiso de un adulto de la familia, mezcla dos clases de frijoles secos (o frijoles y maíz seco) de más o menos el mismo tamaño en un frasco o un tazón — por ejemplo unos 300 frijoles oscuros y 200 claros; no necesitas saber los números exactos. Revuelve bien. (1) Sin mirar, saca una tacita llena (una muestra). Cuenta los frijoles oscuros y escribe el número en A1; cuenta todos los granos de la taza y escribe ese número en B1. Devuelve los granos y revuelve otra vez. (2) Repite cinco veces más, en las filas 2 a 6. (3) En C1 escribe =A1/B1*100 y cópialo hasta C6: el porcentaje de frijoles oscuros en cada muestra. (4) En A8 escribe =SUM(A1:A6), en B8 escribe =SUM(B1:B6) y en C8 escribe =A8/B8*100: la estimación con las seis muestras juntas. (5) Ahora cuenta TODOS los granos: escribe el número de frijoles oscuros en A10 y el total en B10, y en C10 escribe =A10/B10*100: el porcentaje verdadero. (6) En tu diario, escribe cuánto variaron los seis porcentajes (el mayor menos el menor), qué tan cerca quedó C8 de C10, por qué importa revolver y qué pasaría si los frijoles oscuros fueran mucho más grandes que los claros. Sin sitios externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.RP2 — Percent of a quantity; percent as a rate per 100): What is 35% of 240?",
+    "fr": "Révision (M6.RP2 — Pourcentage d’une quantité ; pourcentage comme taux sur 100) : Combien font 35 % de 240 ?",
+    "ht": "Revizyon (M6.RP2 — Pousantaj yon kantite; pousantaj kòm to sou 100): Konbyen 35% nan 240 fè?",
+    "es": "Repaso (M6.RP2 — Porcentaje de una cantidad; el porcentaje como tasa por cada 100): ¿Cuánto es el 35 % de 240?"
+   },
+   "a": "84",
+   "calc": "240*35/100",
+   "why": {
+    "en": "35% = 0.35, and 0.35 × 240 = 84. Today you use exactly this step to turn a sample percent into an estimate for a whole population: 35% of a population of 240 is about 84 members.",
+    "fr": "35 % = 0,35, et 0,35 × 240 = 84. Aujourd’hui tu utilises exactement ce calcul pour passer d’un pourcentage d’échantillon à une estimation pour toute une population : 35 % d’une population de 240, c’est environ 84 membres.",
+    "ht": "35% = 0.35, e 0.35 × 240 = 84. Jodi a ou sèvi ak egzakteman etap sa a pou chanje yon pousantaj echantiyon an yon estimasyon pou tout yon popilasyon: 35% nan yon popilasyon 240 se anviwon 84 manm.",
+    "es": "35 % = 0,35, y 0,35 × 240 = 84. Hoy usas exactamente este paso para convertir un porcentaje de la muestra en una estimación para toda una población: el 35 % de una población de 240 son unos 84 miembros."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.SP2 — Statistical questions, dot plots, histograms and box plots): A box plot of made-up test scores shows: minimum 20, lower quartile Q1 = 28, median 33, upper quartile Q3 = 41, maximum 55. What is the interquartile range?",
+    "fr": "Révision (M6.SP2 — Questions statistiques, diagrammes à points, histogrammes et boîtes à moustaches) : Une boîte à moustaches de notes inventées montre : minimum 20, premier quartile Q1 = 28, médiane 33, troisième quartile Q3 = 41, maximum 55. Quel est l’écart interquartile ?",
+    "ht": "Revizyon (M6.SP2 — Kesyon estatistik, grafik pwen, istogram ak bwat a moustach): Yon bwat a moustach nòt envante montre: minimòm 20, premye kwatil Q1 = 28, medyàn 33, twazyèm kwatil Q3 = 41, maksimòm 55. Ki etandi entèkwatil la?",
+    "es": "Repaso (M6.SP2 — Preguntas estadísticas, diagramas de puntos, histogramas y diagramas de caja): Un diagrama de caja de notas inventadas muestra: mínimo 20, primer cuartil Q1 = 28, mediana 33, tercer cuartil Q3 = 41, máximo 55. ¿Cuál es el rango intercuartílico?"
+   },
+   "a": "13",
+   "calc": "41-28",
+   "why": {
+    "en": "IQR = Q3 − Q1 = 41 − 28 = 13. The IQR measures the spread of the middle half of the data; today you use it to judge whether the gap between two samples' medians is big or small.",
+    "fr": "Écart interquartile = Q3 − Q1 = 41 − 28 = 13. Il mesure la dispersion de la moitié centrale des données ; aujourd’hui tu t’en sers pour juger si l’écart entre les médianes de deux échantillons est grand ou petit.",
+    "ht": "Etandi entèkwatil = Q3 − Q1 = 41 − 28 = 13. Li mezire jan mwatye nan mitan done yo gaye; jodi a ou sèvi ak li pou jije si diferans ant medyàn de echantiyon gwo oswa piti.",
+    "es": "RIC = Q3 − Q1 = 41 − 28 = 13. Mide la dispersión de la mitad central de los datos; hoy lo usas para juzgar si la diferencia entre las medianas de dos muestras es grande o pequeña."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.SP1 — Mean, median, mode and range): Five homes chosen at random have 4, 7, 9, 12 and 8 people living in them. What is the mean number of people per home?",
+    "fr": "Révision (M6.SP1 — Moyenne, médiane, mode et étendue) : Cinq maisons choisies au hasard ont 4, 7, 9, 12 et 8 habitants. Quel est le nombre moyen de personnes par maison ?",
+    "ht": "Revizyon (M6.SP1 — Mwayèn, medyàn, mòd ak etandi): Senk kay yo chwazi o aza gen 4, 7, 9, 12 ak 8 moun k ap viv ladan yo. Ki mwayèn kantite moun pa kay?",
+    "es": "Repaso (M6.SP1 — Media, mediana, moda y rango): Cinco casas elegidas al azar tienen 4, 7, 9, 12 y 8 habitantes. ¿Cuál es el número medio de personas por casa?"
+   },
+   "a": "8",
+   "calc": "(4+7+9+12+8)/5",
+   "why": {
+    "en": "Total 4 + 7 + 9 + 12 + 8 = 40 people, divided by 5 homes: mean 8. A sample mean like this can estimate a population: 300 similar homes would hold about 8 × 300 = 2 400 people.",
+    "fr": "Total 4 + 7 + 9 + 12 + 8 = 40 personnes, divisé par 5 maisons : moyenne 8. Une moyenne d’échantillon comme celle-ci peut servir à estimer une population : 300 maisons semblables abriteraient environ 8 × 300 = 2 400 personnes.",
+    "ht": "Total 4 + 7 + 9 + 12 + 8 = 40 moun, divize pa 5 kay: mwayèn 8. Yon mwayèn echantiyon konsa ka sèvi pou estime yon popilasyon: 300 kay ki sanble ta gen anviwon 8 × 300 = 2 400 moun.",
+    "es": "Total 4 + 7 + 9 + 12 + 8 = 40 personas, entre 5 casas: media 8. Una media de muestra como esta sirve para estimar una población: 300 casas parecidas tendrían unas 8 × 300 = 2400 personas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A health worker wants to know the typical birth mass of the 1 200 babies born last year in a made-up hospital. She looks up the records of 100 of these babies. What is the POPULATION?",
+    "fr": "Une agente de santé veut connaître la masse habituelle à la naissance des 1 200 bébés nés l’an dernier dans un hôpital inventé. Elle consulte le dossier de 100 de ces bébés. Quelle est la POPULATION ?",
+    "ht": "Yon ajan sante vle konnen pwa nòmal 1 200 tibebe ki fèt ane pase nan yon lopital envante lè yo fèt. Li gade dosye 100 nan tibebe sa yo. Ki POPILASYON an?",
+    "es": "Una trabajadora de salud quiere conocer la masa habitual al nacer de los 1200 bebés nacidos el año pasado en un hospital inventado. Consulta los registros de 100 de esos bebés. ¿Cuál es la POBLACIÓN?"
+   },
+   "o": {
+    "en": [
+     "All 1 200 babies born in the hospital last year",
+     "The 100 babies whose records she looked up",
+     "The health worker and her team",
+     "The typical birth mass"
+    ],
+    "fr": [
+     "Les 1 200 bébés nés à l’hôpital l’an dernier",
+     "Les 100 bébés dont elle a consulté le dossier",
+     "L’agente de santé et son équipe",
+     "La masse habituelle à la naissance"
+    ],
+    "ht": [
+     "Tout 1 200 tibebe ki fèt nan lopital la ane pase",
+     "100 tibebe li gade dosye yo",
+     "Ajan sante a ak ekip li",
+     "Pwa nòmal yo lè yo fèt"
+    ],
+    "es": [
+     "Los 1200 bebés nacidos en el hospital el año pasado",
+     "Los 100 bebés cuyos registros consultó",
+     "La trabajadora de salud y su equipo",
+     "La masa habitual al nacer"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The population is the whole group the question is about: all 1 200 babies. The 100 babies she looked at are the sample, and the typical mass is what she wants to find out.",
+    "fr": "La population est tout le groupe sur lequel porte la question : les 1 200 bébés. Les 100 bébés consultés forment l’échantillon, et la masse habituelle est ce qu’elle cherche à savoir.",
+    "ht": "Popilasyon an se tout gwoup kesyon an konsène a: 1 200 tibebe yo. 100 tibebe li gade yo se echantiyon an, e pwa nòmal la se sa li vle konnen.",
+    "es": "La población es todo el grupo al que se refiere la pregunta: los 1200 bebés. Los 100 bebés consultados son la muestra, y la masa habitual es lo que quiere averiguar."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In the same study (1 200 babies, records of 100 looked up), what is the SAMPLE?",
+    "fr": "Dans la même étude (1 200 bébés, 100 dossiers consultés), quel est l’ÉCHANTILLON ?",
+    "ht": "Nan menm etid la (1 200 tibebe, yo gade 100 dosye), ki ECHANTIYON an?",
+    "es": "En el mismo estudio (1200 bebés, 100 registros consultados), ¿cuál es la MUESTRA?"
+   },
+   "o": {
+    "en": [
+     "All 1 200 babies born in the hospital last year",
+     "The 100 babies whose records she looked up",
+     "All the babies born in the country",
+     "The 1 100 babies she did not look up"
+    ],
+    "fr": [
+     "Les 1 200 bébés nés à l’hôpital l’an dernier",
+     "Les 100 bébés dont elle a consulté le dossier",
+     "Tous les bébés nés dans le pays",
+     "Les 1 100 bébés qu’elle n’a pas consultés"
+    ],
+    "ht": [
+     "Tout 1 200 tibebe ki fèt nan lopital la ane pase",
+     "100 tibebe li gade dosye yo",
+     "Tout tibebe ki fèt nan peyi a",
+     "1 100 tibebe li pa gade yo"
+    ],
+    "es": [
+     "Los 1200 bebés nacidos en el hospital el año pasado",
+     "Los 100 bebés cuyos registros consultó",
+     "Todos los bebés nacidos en el país",
+     "Los 1100 bebés que no consultó"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The sample is the part of the population that is actually studied: the 100 babies whose records she looked up. Here n = 100.",
+    "fr": "L’échantillon est la partie de la population vraiment étudiée : les 100 bébés dont elle a consulté le dossier. Ici n = 100.",
+    "ht": "Echantiyon an se pati nan popilasyon an yo etidye toutbon: 100 tibebe li gade dosye yo. Isit n = 100.",
+    "es": "La muestra es la parte de la población que realmente se estudia: los 100 bebés cuyos registros consultó. Aquí n = 100."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In which situation is a CENSUS (every member) a better choice than a sample?",
+    "fr": "Dans quelle situation un RECENSEMENT (chaque membre) est-il un meilleur choix qu’un échantillon ?",
+    "ht": "Nan ki sitiyasyon yon RESANSMAN (chak manm) pi bon pase yon echantiyon?",
+    "es": "¿En qué situación es mejor un CENSO (cada miembro) que una muestra?"
+   },
+   "o": {
+    "en": [
+     "Checking the salt in a big pot of soup",
+     "Testing how long a factory's batteries last",
+     "Estimating the number of fish in a large lake",
+     "Taking the attendance of the 28 pupils of a class each morning"
+    ],
+    "fr": [
+     "Vérifier le sel d’une grande marmite de soupe",
+     "Tester combien de temps durent les piles d’une usine",
+     "Estimer le nombre de poissons d’un grand lac",
+     "Faire l’appel des 28 élèves d’une classe chaque matin"
+    ],
+    "ht": [
+     "Tcheke sèl nan yon gwo chodyè soup",
+     "Teste konbyen tan pil yon faktori dire",
+     "Estime kantite pwason ki nan yon gwo lak",
+     "Fè apèl 28 elèv yon klas chak maten"
+    ],
+    "es": [
+     "Comprobar la sal de una olla grande de sopa",
+     "Probar cuánto duran las pilas de una fábrica",
+     "Estimar el número de peces de un lago grande",
+     "Pasar lista a los 28 estudiantes de una clase cada mañana"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "The class is small and every pupil matters (the teacher must know exactly who is absent), so a census is easy and needed. Tasting all the soup or using up every battery would destroy them, and nobody can catch every fish in a large lake.",
+    "fr": "La classe est petite et chaque élève compte (l’enseignant doit savoir exactement qui est absent) : un recensement est facile et nécessaire. Goûter toute la soupe ou user toutes les piles les détruirait, et personne ne peut attraper tous les poissons d’un grand lac.",
+    "ht": "Klas la piti e chak elèv konte (pwofesè a dwe konnen egzakteman kiyès ki absan), kidonk yon resansman fasil e li nesesè. Goute tout soup la oswa itilize tout pil yo ta detwi yo, e pèsonn pa ka kenbe tout pwason ki nan yon gwo lak.",
+    "es": "La clase es pequeña y cada estudiante importa (el docente debe saber exactamente quién falta), así que un censo es fácil y necesario. Probar toda la sopa o gastar todas las pilas las destruiría, y nadie puede atrapar todos los peces de un lago grande."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why does a match factory test only a sample of its matches instead of all of them?",
+    "fr": "Pourquoi une usine d’allumettes ne teste-t-elle qu’un échantillon de ses allumettes au lieu de toutes ?",
+    "ht": "Poukisa yon faktori alimèt teste sèlman yon echantiyon alimèt li yo olye li teste yo tout?",
+    "es": "¿Por qué una fábrica de fósforos prueba solo una muestra de sus fósforos en lugar de todos?"
+   },
+   "o": {
+    "en": [
+     "Because a sample always gives the exact answer",
+     "Because matches are all the same, so one is enough",
+     "Because testing a match burns it, so testing all of them would destroy the whole batch",
+     "Because the law forbids testing more than 10 matches"
+    ],
+    "fr": [
+     "Parce qu’un échantillon donne toujours la réponse exacte",
+     "Parce que les allumettes sont toutes pareilles, donc une seule suffit",
+     "Parce que tester une allumette la brûle : les tester toutes détruirait tout le lot",
+     "Parce que la loi interdit de tester plus de 10 allumettes"
+    ],
+    "ht": [
+     "Paske yon echantiyon toujou bay repons egzak la",
+     "Paske tout alimèt yo menm bagay, kidonk youn ase",
+     "Paske teste yon alimèt boule l, kidonk teste yo tout ta detwi tout lo a",
+     "Paske lalwa entèdi teste plis pase 10 alimèt"
+    ],
+    "es": [
+     "Porque una muestra siempre da la respuesta exacta",
+     "Porque todos los fósforos son iguales, así que basta con uno",
+     "Porque probar un fósforo lo quema, así que probarlos todos destruiría todo el lote",
+     "Porque la ley prohíbe probar más de 10 fósforos"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "This is destructive testing: the test uses up what it tests. A sample is not always exact, and one single match is far too small a sample, but testing every match would leave nothing to sell.",
+    "fr": "C’est un test destructif : le test détruit ce qu’il teste. Un échantillon n’est pas toujours exact, et une seule allumette serait un échantillon bien trop petit, mais tester toutes les allumettes ne laisserait rien à vendre.",
+    "ht": "Se yon tès ki detwi: tès la itilize sa li teste a. Yon echantiyon pa toujou egzak, e yon sèl alimèt twò piti pou fè yon echantiyon, men si yo teste chak alimèt pa t ap rete anyen pou vann.",
+    "es": "Es una prueba destructiva: la prueba gasta lo que prueba. Una muestra no siempre es exacta, y un solo fósforo sería una muestra demasiado pequeña, pero probar todos los fósforos no dejaría nada para vender."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up list has 720 people. You want a systematic sample of 40 people. What is k (you take every k-th person)?",
+    "fr": "Une liste inventée compte 720 personnes. Tu veux un échantillon systématique de 40 personnes. Que vaut k (tu prends une personne sur k) ?",
+    "ht": "Yon lis envante gen 720 moun. Ou vle yon echantiyon sistematik 40 moun. Konbyen k ye (ou pran youn chak k moun)?",
+    "es": "Una lista inventada tiene 720 personas. Quieres una muestra sistemática de 40 personas. ¿Cuánto vale k (tomas una de cada k personas)?"
+   },
+   "a": "18",
+   "calc": "720/40",
+   "why": {
+    "en": "k = population ÷ sample size = 720 ÷ 40 = 18. Choose a random start from 1 to 18, then take every 18th person: 40 people in all.",
+    "fr": "k = population ÷ taille de l’échantillon = 720 ÷ 40 = 18. On choisit au hasard un départ de 1 à 18, puis une personne sur 18 : 40 personnes en tout.",
+    "ht": "k = popilasyon ÷ gwosè echantiyon = 720 ÷ 40 = 18. Chwazi o aza yon depa ant 1 ak 18, epi pran youn chak 18 moun: 40 moun an tout.",
+    "es": "k = población ÷ tamaño de la muestra = 720 ÷ 40 = 18. Se elige al azar un inicio del 1 al 18 y luego una persona de cada 18: 40 personas en total."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up bottling plant fills 1 500 bottles a day. The inspector wants to check 60 bottles a day, spread evenly over the day. She checks every k-th bottle. What is k?",
+    "fr": "Une usine d’embouteillage inventée remplit 1 500 bouteilles par jour. L’inspectrice veut contrôler 60 bouteilles par jour, réparties sur toute la journée. Elle contrôle une bouteille sur k. Que vaut k ?",
+    "ht": "Yon faktori boutèy envante ranpli 1 500 boutèy pa jou. Enspektris la vle tcheke 60 boutèy pa jou, separe egalman sou tout jounen an. Li tcheke youn chak k boutèy. Konbyen k ye?",
+    "es": "Una planta embotelladora inventada llena 1500 botellas al día. La inspectora quiere revisar 60 botellas al día, repartidas a lo largo del día. Revisa una de cada k botellas. ¿Cuánto vale k?"
+   },
+   "a": "25",
+   "calc": "1500/60",
+   "why": {
+    "en": "k = 1 500 ÷ 60 = 25: she checks one bottle out of every 25, starting at a random bottle among the first 25.",
+    "fr": "k = 1 500 ÷ 60 = 25 : elle contrôle une bouteille sur 25, en partant d’une bouteille tirée au hasard parmi les 25 premières.",
+    "ht": "k = 1 500 ÷ 60 = 25: li tcheke yon boutèy chak 25, e li kòmanse ak yon boutèy li chwazi o aza pami 25 premye yo.",
+    "es": "k = 1500 ÷ 60 = 25: revisa una botella de cada 25, empezando por una botella elegida al azar entre las 25 primeras."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a systematic sample with k = 12, the random start is person number 5. What is the number of the 4th person chosen?",
+    "fr": "Dans un échantillon systématique avec k = 12, le départ tiré au hasard est la personne numéro 5. Quel est le numéro de la 4e personne choisie ?",
+    "ht": "Nan yon echantiyon sistematik ak k = 12, depa o aza a se moun nimewo 5. Ki nimewo 4yèm moun yo chwazi a?",
+    "es": "En una muestra sistemática con k = 12, el inicio al azar es la persona número 5. ¿Cuál es el número de la 4.ª persona elegida?"
+   },
+   "a": "41",
+   "calc": "5+12+12+12",
+   "why": {
+    "en": "Add k each time: 5, 17, 29, 41. The 4th person is number 5 + 3 × 12 = 41.",
+    "fr": "On ajoute k à chaque fois : 5, 17, 29, 41. La 4e personne est le numéro 5 + 3 × 12 = 41.",
+    "ht": "Ajoute k chak fwa: 5, 17, 29, 41. 4yèm moun lan se nimewo 5 + 3 × 12 = 41.",
+    "es": "Se suma k cada vez: 5, 17, 29, 41. La 4.ª persona es la número 5 + 3 × 12 = 41."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A systematic sample is taken from a made-up list of 2 000 households, taking every 25th household. How many households are in the sample?",
+    "fr": "On prend un échantillon systématique dans une liste inventée de 2 000 ménages, en prenant un ménage sur 25. Combien de ménages y a-t-il dans l’échantillon ?",
+    "ht": "Yo pran yon echantiyon sistematik nan yon lis envante 2 000 fanmi, yo pran youn chak 25 fanmi. Konbyen fanmi ki nan echantiyon an?",
+    "es": "Se toma una muestra sistemática de una lista inventada de 2000 hogares, tomando uno de cada 25. ¿Cuántos hogares hay en la muestra?"
+   },
+   "a": "80",
+   "calc": "2000/25",
+   "why": {
+    "en": "Sample size = population ÷ k = 2 000 ÷ 25 = 80 households (check: 80 × 25 = 2 000).",
+    "fr": "Taille de l’échantillon = population ÷ k = 2 000 ÷ 25 = 80 ménages (vérification : 80 × 25 = 2 000).",
+    "ht": "Gwosè echantiyon = popilasyon ÷ k = 2 000 ÷ 25 = 80 fanmi (verifikasyon: 80 × 25 = 2 000).",
+    "es": "Tamaño de la muestra = población ÷ k = 2000 ÷ 25 = 80 hogares (comprobación: 80 × 25 = 2000)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up school has 840 pupils: 420 in primary, 252 in lower secondary and 168 in upper secondary. For a stratified sample of 50 pupils in proportion, how many should come from LOWER SECONDARY?",
+    "fr": "Une école inventée compte 840 élèves : 420 au primaire, 252 au premier cycle du secondaire et 168 au second cycle. Pour un échantillon stratifié proportionnel de 50 élèves, combien faut-il en prendre au PREMIER CYCLE DU SECONDAIRE ?",
+    "ht": "Yon lekòl envante gen 840 elèv: 420 nan primè, 252 nan premye sik segondè ak 168 nan dezyèm sik la. Pou yon echantiyon pa strat an pwopòsyon 50 elèv, konbyen ki dwe soti nan PREMYE SIK SEGONDÈ a?",
+    "es": "Una escuela inventada tiene 840 estudiantes: 420 en primaria, 252 en secundaria básica y 168 en secundaria superior. Para una muestra estratificada proporcional de 50 estudiantes, ¿cuántos deben salir de SECUNDARIA BÁSICA?"
+   },
+   "a": "15",
+   "calc": "252*50/840",
+   "why": {
+    "en": "Share of lower secondary: 252 ÷ 840 = 0.3. Then 0.3 × 50 = 15 pupils. (Primary gives 25 and upper secondary 10; 25 + 15 + 10 = 50.)",
+    "fr": "Part du premier cycle : 252 ÷ 840 = 0,3. Puis 0,3 × 50 = 15 élèves. (Le primaire donne 25 et le second cycle 10 ; 25 + 15 + 10 = 50.)",
+    "ht": "Pati premye sik segondè a: 252 ÷ 840 = 0.3. Apre sa 0.3 × 50 = 15 elèv. (Primè bay 25 e dezyèm sik la 10; 25 + 15 + 10 = 50.)",
+    "es": "Proporción de secundaria básica: 252 ÷ 840 = 0,3. Luego 0,3 × 50 = 15 estudiantes. (Primaria da 25 y secundaria superior 10; 25 + 15 + 10 = 50.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up commune has 18 000 people in its town and 30 000 people in the countryside around it. A survey of 400 people is stratified in proportion. How many should be from the TOWN?",
+    "fr": "Une commune inventée a 18 000 habitants en ville et 30 000 à la campagne autour. Une enquête de 400 personnes est stratifiée proportionnellement. Combien de personnes faut-il prendre en VILLE ?",
+    "ht": "Yon komin envante gen 18 000 moun nan bouk la ak 30 000 moun andeyò alantou l. Yon sondaj 400 moun fèt pa strat an pwopòsyon. Konbyen moun ki dwe soti nan BOUK la?",
+    "es": "Un municipio inventado tiene 18 000 personas en el pueblo y 30 000 en el campo de alrededor. Una encuesta de 400 personas se estratifica en proporción. ¿Cuántas personas deben ser del PUEBLO?"
+   },
+   "a": "150",
+   "calc": "18000/(18000+30000)*400",
+   "why": {
+    "en": "Total population 18 000 + 30 000 = 48 000. Town share 18 000 ÷ 48 000 = 0.375, and 0.375 × 400 = 150 people (the countryside gets the other 250).",
+    "fr": "Population totale 18 000 + 30 000 = 48 000. Part de la ville 18 000 ÷ 48 000 = 0,375, et 0,375 × 400 = 150 personnes (la campagne reçoit les 250 autres).",
+    "ht": "Popilasyon total 18 000 + 30 000 = 48 000. Pati bouk la 18 000 ÷ 48 000 = 0.375, e 0.375 × 400 = 150 moun (andeyò a jwenn 250 lòt yo).",
+    "es": "Población total 18 000 + 30 000 = 48 000. Proporción del pueblo 18 000 ÷ 48 000 = 0,375, y 0,375 × 400 = 150 personas (el campo recibe las otras 250)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A teacher writes each pupil's name on a slip of paper of the same size, mixes the slips in a hat and picks 10 without looking. Which sampling method is this?",
+    "fr": "Une enseignante écrit le nom de chaque élève sur un papier de même taille, mélange les papiers dans un chapeau et en tire 10 sans regarder. Quelle méthode d’échantillonnage est-ce ?",
+    "ht": "Yon pwofesè ekri non chak elèv sou yon moso papye menm gwosè, li melanje papye yo nan yon chapo epi li pran 10 san gade. Ki metòd echantiyonaj sa a ye?",
+    "es": "Una maestra escribe el nombre de cada estudiante en un papelito del mismo tamaño, los mezcla en un sombrero y saca 10 sin mirar. ¿Qué método de muestreo es?"
+   },
+   "o": {
+    "en": [
+     "Systematic",
+     "Stratified",
+     "Simple random",
+     "Convenience"
+    ],
+    "fr": [
+     "Systématique",
+     "Stratifié",
+     "Aléatoire simple",
+     "De commodité"
+    ],
+    "ht": [
+     "Sistematik",
+     "Pa strat",
+     "O aza senp",
+     "Konvenyans"
+    ],
+    "es": [
+     "Sistemático",
+     "Estratificado",
+     "Aleatorio simple",
+     "Por conveniencia"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Every pupil has the same chance and so does every group of 10: that is a simple random sample. There is no list order (systematic), no split into groups (stratified), and the teacher does not pick whoever is handy (convenience).",
+    "fr": "Chaque élève a la même chance, et chaque groupe de 10 aussi : c’est un échantillon aléatoire simple. Il n’y a pas d’ordre de liste (systématique), pas de partage en groupes (stratifié), et l’enseignante ne prend pas les élèves les plus faciles à atteindre (commodité).",
+    "ht": "Chak elèv gen menm chans, e chak gwoup 10 tou: se yon echantiyon o aza senp. Pa gen lòd lis (sistematik), pa gen separasyon an gwoup (pa strat), e pwofesè a pa pran moun ki pi fasil pou jwenn (konvenyans).",
+    "es": "Cada estudiante tiene la misma probabilidad, y también cada grupo de 10: es una muestra aleatoria simple. No hay orden de lista (sistemático), ni división en grupos (estratificado), y la maestra no toma a quien tiene más a mano (conveniencia)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A national survey splits the country into its regions and takes a random sample from each region, in proportion to the number of people who live there. Which method is this?",
+    "fr": "Une enquête nationale partage le pays en régions et prend un échantillon aléatoire dans chaque région, proportionnel au nombre de personnes qui y vivent. Quelle méthode est-ce ?",
+    "ht": "Yon sondaj nasyonal separe peyi a an rejyon epi li pran yon echantiyon o aza nan chak rejyon, an pwopòsyon ak kantite moun ki rete ladan l. Ki metòd sa a ye?",
+    "es": "Una encuesta nacional divide el país en regiones y toma una muestra aleatoria de cada región, en proporción al número de personas que viven allí. ¿Qué método es?"
+   },
+   "o": {
+    "en": [
+     "Cluster",
+     "Stratified",
+     "Systematic",
+     "Voluntary response"
+    ],
+    "fr": [
+     "Par grappes",
+     "Stratifié",
+     "Systématique",
+     "Réponse volontaire"
+    ],
+    "ht": [
+     "Pa grap",
+     "Pa strat",
+     "Sistematik",
+     "Repons volontè"
+    ],
+    "es": [
+     "Por conglomerados",
+     "Estratificado",
+     "Sistemático",
+     "Respuesta voluntaria"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The regions are strata: EVERY region is sampled, in proportion to its size. In cluster sampling only a few whole groups would be chosen and everyone in them studied.",
+    "fr": "Les régions sont des strates : CHAQUE région est échantillonnée, proportionnellement à sa taille. Dans un échantillonnage par grappes, on ne choisirait que quelques groupes entiers et on étudierait tout le monde dedans.",
+    "ht": "Rejyon yo se strat: yo pran echantiyon nan CHAK rejyon, an pwopòsyon ak gwosè li. Nan echantiyonaj pa grap, yo ta chwazi sèlman kèk gwoup antye epi etidye tout moun ladan yo.",
+    "es": "Las regiones son estratos: se toma muestra de CADA región, en proporción a su tamaño. En el muestreo por conglomerados solo se elegirían unos pocos grupos completos y se estudiaría a todos en ellos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "An inspector numbers the 60 villages of a made-up district, chooses 5 villages at random and interviews EVERY family in those 5 villages. Which method is this?",
+    "fr": "Un inspecteur numérote les 60 villages d’un district inventé, choisit 5 villages au hasard et interroge TOUTES les familles de ces 5 villages. Quelle méthode est-ce ?",
+    "ht": "Yon enspektè bay 60 bouk yon distri envante nimewo, li chwazi 5 bouk o aza epi li kesyone TOUT fanmi ki nan 5 bouk sa yo. Ki metòd sa a ye?",
+    "es": "Un inspector numera los 60 pueblos de un distrito inventado, elige 5 pueblos al azar y entrevista a TODAS las familias de esos 5 pueblos. ¿Qué método es?"
+   },
+   "o": {
+    "en": [
+     "Stratified",
+     "Simple random",
+     "Convenience",
+     "Cluster"
+    ],
+    "fr": [
+     "Stratifié",
+     "Aléatoire simple",
+     "De commodité",
+     "Par grappes"
+    ],
+    "ht": [
+     "Pa strat",
+     "O aza senp",
+     "Konvenyans",
+     "Pa grap"
+    ],
+    "es": [
+     "Estratificado",
+     "Aleatorio simple",
+     "Por conveniencia",
+     "Por conglomerados"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "Whole groups (villages) are chosen at random and everyone in them is studied: cluster sampling. It saves travel, but if the 5 villages differ from the other 55, the result can be off.",
+    "fr": "On choisit au hasard des groupes entiers (les villages) et on étudie tout le monde dedans : c’est l’échantillonnage par grappes. Il économise des déplacements, mais si les 5 villages diffèrent des 55 autres, le résultat peut être faussé.",
+    "ht": "Yo chwazi gwoup antye (bouk yo) o aza epi yo etidye tout moun ladan yo: se echantiyonaj pa grap. Li ekonomize vwayaj, men si 5 bouk yo diferan de 55 lòt yo, rezilta a ka pa bon.",
+    "es": "Se eligen al azar grupos completos (los pueblos) y se estudia a todos en ellos: muestreo por conglomerados. Ahorra viajes, pero si los 5 pueblos difieren de los otros 55, el resultado puede fallar."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "To find out how pupils travel to school, Rose asks the first 30 pupils who get off the school bus one morning. What is the main problem?",
+    "fr": "Pour savoir comment les élèves viennent à l’école, Rose interroge les 30 premiers élèves qui descendent du bus scolaire un matin. Quel est le principal problème ?",
+    "ht": "Pou konnen ki jan elèv yo vin lekòl, Rose kesyone 30 premye elèv ki desann bis lekòl la yon maten. Ki pi gwo pwoblèm lan?",
+    "es": "Para saber cómo llegan los estudiantes a la escuela, Rose pregunta a los 30 primeros estudiantes que bajan del autobús escolar una mañana. ¿Cuál es el problema principal?"
+   },
+   "o": {
+    "en": [
+     "Her sample only has bus riders, so travel by bus will be counted far too often",
+     "30 is always far too many pupils to ask",
+     "She should have asked a leading question",
+     "A census of the bus would be biased"
+    ],
+    "fr": [
+     "Son échantillon ne contient que des élèves du bus, donc le bus sera beaucoup trop compté",
+     "30, c’est toujours beaucoup trop d’élèves à interroger",
+     "Elle aurait dû poser une question orientée",
+     "Un recensement du bus serait biaisé"
+    ],
+    "ht": [
+     "Echantiyon li gen sèlman elèv ki pran bis, kidonk bis la ap konte twòp",
+     "30 toujou twòp elèv pou kesyone",
+     "Li te dwe poze yon kesyon ki pouse repons",
+     "Yon resansman nan bis la ta gen patipri"
+    ],
+    "es": [
+     "Su muestra solo tiene usuarios del autobús, así que el autobús se contará demasiado",
+     "30 siempre son demasiados estudiantes para preguntar",
+     "Debió hacer una pregunta tendenciosa",
+     "Un censo del autobús tendría sesgo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "This is a convenience sample, and it is biased: pupils who walk, ride a moto or come by car are left out. A random sample from the whole school list would be fair.",
+    "fr": "C’est un échantillon de commodité, et il est biaisé : les élèves qui marchent, qui viennent à moto ou en voiture sont laissés de côté. Un échantillon aléatoire dans la liste de toute l’école serait juste.",
+    "ht": "Se yon echantiyon konvenyans, e li gen patipri: elèv ki mache, ki vini sou moto oswa an machin rete deyò. Yon echantiyon o aza nan lis tout lekòl la ta jis.",
+    "es": "Es una muestra por conveniencia y tiene sesgo: los estudiantes que caminan, llegan en moto o en auto quedan fuera. Una muestra aleatoria de la lista de toda la escuela sería justa."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A survey asks: \"Don't you agree that the market should be cleaned more often?\" What kind of bias does this cause?",
+    "fr": "Une enquête demande : « N’es-tu pas d’accord que le marché devrait être nettoyé plus souvent ? » Quel genre de biais cela crée-t-il ?",
+    "ht": "Yon sondaj mande: \"Èske ou pa dakò yo ta dwe netwaye mache a pi souvan?\" Ki kalite patipri sa a lakoz?",
+    "es": "Una encuesta pregunta: «¿No estás de acuerdo en que el mercado debería limpiarse más a menudo?». ¿Qué tipo de sesgo causa esto?"
+   },
+   "o": {
+    "en": [
+     "Non-response",
+     "A sample that is too small",
+     "People missing from the list",
+     "A leading question"
+    ],
+    "fr": [
+     "La non-réponse",
+     "Un échantillon trop petit",
+     "Des personnes absentes de la liste",
+     "Une question orientée"
+    ],
+    "ht": [
+     "Moun ki pa reponn",
+     "Yon echantiyon ki twò piti",
+     "Moun ki pa sou lis la",
+     "Yon kesyon ki pouse repons"
+    ],
+    "es": [
+     "Falta de respuesta",
+     "Una muestra demasiado pequeña",
+     "Personas que faltan en la lista",
+     "Una pregunta tendenciosa"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "The wording pushes people towards \"yes\". A neutral question would be: \"How often do you think the market should be cleaned?\"",
+    "fr": "La formulation pousse les gens à dire « oui ». Une question neutre serait : « À ton avis, à quelle fréquence faudrait-il nettoyer le marché ? »",
+    "ht": "Fason yo poze kesyon an pouse moun di \"wi\". Yon kesyon net ta: \"Dapre ou, chak konbyen tan yo ta dwe netwaye mache a?\"",
+    "es": "La redacción empuja a la gente hacia el «sí». Una pregunta neutral sería: «¿Cada cuánto crees que debería limpiarse el mercado?»."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A radio station asks listeners to call in and say whether they like a new law. 600 people call. What is the main problem with this sample?",
+    "fr": "Une radio demande à ses auditeurs d’appeler pour dire s’ils aiment une nouvelle loi. 600 personnes appellent. Quel est le principal problème de cet échantillon ?",
+    "ht": "Yon radyo mande moun k ap koute l pou yo rele di si yo renmen yon nouvo lwa. 600 moun rele. Ki pi gwo pwoblèm echantiyon sa a?",
+    "es": "Una radio pide a sus oyentes que llamen para decir si les gusta una nueva ley. Llaman 600 personas. ¿Cuál es el problema principal de esta muestra?"
+   },
+   "o": {
+    "en": [
+     "It is too large to be useful",
+     "Voluntary response: mostly people with strong opinions choose to call",
+     "It is a stratified sample",
+     "Every adult in the country had the same chance to be in it"
+    ],
+    "fr": [
+     "Il est trop grand pour être utile",
+     "Réponse volontaire : ce sont surtout les gens aux opinions fortes qui choisissent d’appeler",
+     "C’est un échantillon stratifié",
+     "Chaque adulte du pays avait la même chance d’en faire partie"
+    ],
+    "ht": [
+     "Li twò gwo pou l itil",
+     "Repons volontè: se sitou moun ki gen opinyon fò ki chwazi rele",
+     "Se yon echantiyon pa strat",
+     "Chak granmoun nan peyi a te gen menm chans pou l ladan l"
+    ],
+    "es": [
+     "Es demasiado grande para ser útil",
+     "Respuesta voluntaria: llaman sobre todo quienes tienen opiniones fuertes",
+     "Es una muestra estratificada",
+     "Cada adulto del país tenía la misma probabilidad de estar en ella"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The callers chose themselves, so the sample over-represents people who feel strongly (and people who listen to that station). It is not random, so 600 calls do not show what the whole country thinks.",
+    "fr": "Les auditeurs se sont choisis eux-mêmes : l’échantillon surreprésente les gens qui ont des avis tranchés (et ceux qui écoutent cette radio). Il n’est pas aléatoire, donc 600 appels ne montrent pas ce que pense tout le pays.",
+    "ht": "Moun ki rele yo chwazi tèt yo, kidonk echantiyon an gen twòp moun ki gen opinyon fò (ak moun ki koute radyo sa a). Li pa o aza, kidonk 600 apèl pa montre sa tout peyi a panse.",
+    "es": "Quienes llamaron se eligieron solos, así que la muestra tiene de más a personas con opiniones fuertes (y a oyentes de esa radio). No es aleatoria, así que 600 llamadas no muestran lo que piensa todo el país."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A company chooses people at random from a list of mobile phone numbers to ask about the price of public transport. Who is most likely to be missed?",
+    "fr": "Une entreprise choisit des personnes au hasard dans une liste de numéros de téléphone portable pour les interroger sur le prix des transports en commun. Qui risque le plus d’être oublié ?",
+    "ht": "Yon konpayi chwazi moun o aza nan yon lis nimewo telefòn pòtab pou poze yo kesyon sou pri transpò piblik. Kiyès ki gen plis chans pou yo rate?",
+    "es": "Una empresa elige personas al azar de una lista de números de teléfono celular para preguntarles por el precio del transporte público. ¿A quién es más probable que deje fuera?"
+   },
+   "o": {
+    "en": [
+     "People who use public transport every day",
+     "People who own two phones",
+     "People who have no mobile phone, who may also be among the poorest",
+     "People who live in the capital"
+    ],
+    "fr": [
+     "Les gens qui prennent les transports en commun tous les jours",
+     "Les gens qui ont deux téléphones",
+     "Les gens sans téléphone portable, qui sont peut-être aussi parmi les plus pauvres",
+     "Les gens qui habitent la capitale"
+    ],
+    "ht": [
+     "Moun ki pran transpò piblik chak jou",
+     "Moun ki gen de telefòn",
+     "Moun ki pa gen telefòn pòtab, ki ka pami moun ki pi pòv yo tou",
+     "Moun ki rete nan kapital la"
+    ],
+    "es": [
+     "Las personas que usan el transporte público todos los días",
+     "Las personas que tienen dos teléfonos",
+     "Las personas sin teléfono celular, que pueden estar entre las más pobres",
+     "Las personas que viven en la capital"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "The list (the sampling frame) only contains people with a phone. Anyone without one can never be chosen, even though the choice from the list is random — and they may care most about transport prices.",
+    "fr": "La liste (la base de sondage) ne contient que des gens qui ont un téléphone. Une personne sans téléphone ne peut jamais être choisie, même si le tirage dans la liste est aléatoire — et c’est peut-être elle que le prix des transports touche le plus.",
+    "ht": "Lis la (baz sondaj la) gen sèlman moun ki gen telefòn. Yon moun ki pa genyen pa ka janm chwazi, menm si yo chwazi o aza nan lis la — e se petèt moun sa yo pri transpò a touche plis.",
+    "es": "La lista (el marco muestral) solo tiene personas con teléfono. Quien no tiene uno nunca puede ser elegido, aunque la elección en la lista sea al azar, y quizá sea a quien más le importa el precio del transporte."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A made-up town council posts a long questionnaire to 500 randomly chosen homes. Only 90 are sent back, mostly by retired people. What is the main problem?",
+    "fr": "Une mairie inventée envoie par la poste un long questionnaire à 500 foyers choisis au hasard. Seuls 90 sont renvoyés, surtout par des retraités. Quel est le principal problème ?",
+    "ht": "Yon meri envante voye yon long kesyonè pa lapòs bay 500 kay yo chwazi o aza. Se sèlman 90 ki tounen, sitou nan men moun ki pran retrèt. Ki pi gwo pwoblèm lan?",
+    "es": "Un ayuntamiento inventado envía por correo un cuestionario largo a 500 hogares elegidos al azar. Solo devuelven 90, sobre todo personas jubiladas. ¿Cuál es el problema principal?"
+   },
+   "o": {
+    "en": [
+     "Non-response: the people who answered may be different from those who did not",
+     "The homes were not chosen at random",
+     "The question was leading",
+     "500 homes is too many for a sample"
+    ],
+    "fr": [
+     "La non-réponse : ceux qui ont répondu peuvent être différents de ceux qui n’ont pas répondu",
+     "Les foyers n’ont pas été choisis au hasard",
+     "La question était orientée",
+     "500 foyers, c’est trop pour un échantillon"
+    ],
+    "ht": [
+     "Moun ki pa reponn: moun ki reponn yo ka diferan de moun ki pa reponn yo",
+     "Yo pa t chwazi kay yo o aza",
+     "Kesyon an te pouse repons",
+     "500 kay twòp pou yon echantiyon"
+    ],
+    "es": [
+     "Falta de respuesta: quienes respondieron pueden ser distintos de quienes no",
+     "Los hogares no se eligieron al azar",
+     "La pregunta era tendenciosa",
+     "500 hogares son demasiados para una muestra"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The choice was random, but 410 of 500 homes did not answer, and the 90 who did are mostly retired people with free time. Their answers may not match those of busy working families: non-response bias.",
+    "fr": "Le tirage était aléatoire, mais 410 foyers sur 500 n’ont pas répondu, et les 90 qui ont répondu sont surtout des retraités qui ont du temps. Leurs réponses peuvent être différentes de celles des familles qui travaillent beaucoup : c’est le biais de non-réponse.",
+    "ht": "Yo te chwazi o aza, men 410 kay sou 500 pa t reponn, e 90 ki reponn yo se sitou moun ki pran retrèt ki gen tan. Repons yo ka diferan de repons fanmi k ap travay anpil yo: se patipri moun ki pa reponn.",
+    "es": "La elección fue al azar, pero 410 de los 500 hogares no respondieron, y los 90 que sí lo hicieron son sobre todo jubilados con tiempo libre. Sus respuestas pueden no coincidir con las de las familias ocupadas: sesgo por falta de respuesta."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A made-up school of 1 000 pupils wants to know how many hours pupils sleep on school nights. Which sample is most likely to be representative?",
+    "fr": "Une école inventée de 1 000 élèves veut savoir combien d’heures les élèves dorment les soirs d’école. Quel échantillon a le plus de chances d’être représentatif ?",
+    "ht": "Yon lekòl envante 1 000 elèv vle konnen konbyen èdtan elèv yo dòmi lannwit avan lekòl. Ki echantiyon ki gen plis chans pou l reprezantatif?",
+    "es": "Una escuela inventada de 1000 estudiantes quiere saber cuántas horas duermen los estudiantes las noches de escuela. ¿Qué muestra tiene más probabilidad de ser representativa?"
+   },
+   "o": {
+    "en": [
+     "The 100 pupils of the football club",
+     "100 pupils chosen by a random-number generator from the full school list",
+     "The first 100 pupils who answer a notice on the wall",
+     "10 pupils chosen at random"
+    ],
+    "fr": [
+     "Les 100 élèves du club de football",
+     "100 élèves choisis par un générateur de nombres aléatoires dans la liste complète de l’école",
+     "Les 100 premiers élèves qui répondent à une affiche au mur",
+     "10 élèves choisis au hasard"
+    ],
+    "ht": [
+     "100 elèv klib foutbòl la",
+     "100 elèv yon jeneratè nonb o aza chwazi nan lis tout lekòl la",
+     "100 premye elèv ki reponn yon avi ki sou mi an",
+     "10 elèv yo chwazi o aza"
+    ],
+    "es": [
+     "Los 100 estudiantes del club de fútbol",
+     "100 estudiantes elegidos con un generador de números aleatorios de la lista completa de la escuela",
+     "Los 100 primeros estudiantes que responden a un aviso en la pared",
+     "10 estudiantes elegidos al azar"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "A random choice from the full list gives every pupil the same chance, and 100 is a reasonable size. The football club is one special group, the notice gives volunteers, and 10 pupils is a fair method but far too small a sample.",
+    "fr": "Un tirage au hasard dans la liste complète donne la même chance à chaque élève, et 100 est une taille raisonnable. Le club de football est un groupe particulier, l’affiche donne des volontaires, et 10 élèves est une méthode juste mais un échantillon bien trop petit.",
+    "ht": "Chwazi o aza nan lis konplè a bay chak elèv menm chans, e 100 se yon gwosè rezonab. Klib foutbòl la se yon gwoup espesyal, avi a bay moun ki volontè, e 10 elèv se yon metòd jis men yon echantiyon ki twò piti.",
+    "es": "Elegir al azar de la lista completa da a cada estudiante la misma probabilidad, y 100 es un tamaño razonable. El club de fútbol es un grupo especial, el aviso da voluntarios, y 10 estudiantes es un método justo pero una muestra demasiado pequeña."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a random sample of 60 households in a made-up village, 27 have a solar lamp. What percent of the sample is that?",
+    "fr": "Dans un échantillon aléatoire de 60 foyers d’un village inventé, 27 ont une lampe solaire. Quel pourcentage de l’échantillon est-ce ?",
+    "ht": "Nan yon echantiyon o aza 60 kay nan yon bouk envante, 27 gen yon lanp solè. Ki pousantaj echantiyon an sa ye?",
+    "es": "En una muestra aleatoria de 60 hogares de un pueblo inventado, 27 tienen una lámpara solar. ¿Qué porcentaje de la muestra es?"
+   },
+   "a": "45",
+   "calc": "27*100/60",
+   "why": {
+    "en": "27 ÷ 60 = 0.45 = 45%.",
+    "fr": "27 ÷ 60 = 0,45 = 45 %.",
+    "ht": "27 ÷ 60 = 0.45 = 45%.",
+    "es": "27 ÷ 60 = 0,45 = 45 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same sample (27 of 60 households have a solar lamp). The village has 2 400 households. About how many households in the village have a solar lamp?",
+    "fr": "Même échantillon (27 foyers sur 60 ont une lampe solaire). Le village compte 2 400 foyers. Environ combien de foyers du village ont une lampe solaire ?",
+    "ht": "Menm echantiyon an (27 kay sou 60 gen yon lanp solè). Bouk la gen 2 400 kay. Anviwon konbyen kay nan bouk la ki gen yon lanp solè?",
+    "es": "La misma muestra (27 de 60 hogares tienen lámpara solar). El pueblo tiene 2400 hogares. ¿Aproximadamente cuántos hogares del pueblo tienen lámpara solar?"
+   },
+   "a": "1080",
+   "calc": "2400*27/60",
+   "why": {
+    "en": "Use the sample proportion: 45% of 2 400 = 0.45 × 2 400 = 1 080 households (about). Or 27/60 = ?/2 400, so ? = 27 × 2 400 ÷ 60 = 1 080.",
+    "fr": "On utilise la proportion de l’échantillon : 45 % de 2 400 = 0,45 × 2 400 = 1 080 foyers (environ). Ou bien 27/60 = ?/2 400, donc ? = 27 × 2 400 ÷ 60 = 1 080.",
+    "ht": "Sèvi ak pwopòsyon echantiyon an: 45% nan 2 400 = 0.45 × 2 400 = 1 080 kay (anviwon). Oswa 27/60 = ?/2 400, kidonk ? = 27 × 2 400 ÷ 60 = 1 080.",
+    "es": "Usa la proporción de la muestra: 45 % de 2400 = 0,45 × 2400 = 1080 hogares (aproximadamente). O bien 27/60 = ?/2400, así que ? = 27 × 2400 ÷ 60 = 1080."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a random sample of 80 pupils from a made-up school of 1 100 pupils, 24 walk to school. Estimate how many pupils in the whole school walk to school.",
+    "fr": "Dans un échantillon aléatoire de 80 élèves d’une école inventée de 1 100 élèves, 24 vont à l’école en marchant. Estime combien d’élèves de toute l’école vont à l’école en marchant.",
+    "ht": "Nan yon echantiyon o aza 80 elèv nan yon lekòl envante 1 100 elèv, 24 mache al lekòl. Estime konbyen elèv nan tout lekòl la ki mache al lekòl.",
+    "es": "En una muestra aleatoria de 80 estudiantes de una escuela inventada de 1100 estudiantes, 24 van caminando a la escuela. Estima cuántos estudiantes de toda la escuela van caminando."
+   },
+   "a": "330",
+   "calc": "1100*24/80",
+   "why": {
+    "en": "Sample proportion 24 ÷ 80 = 0.3 = 30%. Estimate: 0.3 × 1 100 = 330 pupils (about).",
+    "fr": "Proportion de l’échantillon 24 ÷ 80 = 0,3 = 30 %. Estimation : 0,3 × 1 100 = 330 élèves (environ).",
+    "ht": "Pwopòsyon echantiyon an 24 ÷ 80 = 0.3 = 30%. Estimasyon: 0.3 × 1 100 = 330 elèv (anviwon).",
+    "es": "Proporción de la muestra 24 ÷ 80 = 0,3 = 30 %. Estimación: 0,3 × 1100 = 330 estudiantes (aproximadamente)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A mango vendor picks 40 mangoes at random from a made-up load of 600 mangoes and finds 6 bruised ones. About how many mangoes in the whole load are bruised?",
+    "fr": "Une marchande prend 40 mangues au hasard dans un chargement inventé de 600 mangues et en trouve 6 abîmées. Environ combien de mangues de tout le chargement sont abîmées ?",
+    "ht": "Yon machann mango pran 40 mango o aza nan yon chay envante 600 mango epi li jwenn 6 ki frape. Anviwon konbyen mango nan tout chay la ki frape?",
+    "es": "Una vendedora toma 40 mangos al azar de una carga inventada de 600 mangos y encuentra 6 golpeados. ¿Aproximadamente cuántos mangos de toda la carga están golpeados?"
+   },
+   "a": "90",
+   "calc": "600*6/40",
+   "why": {
+    "en": "6 ÷ 40 = 0.15 = 15% of the sample. 15% of 600 = 0.15 × 600 = 90 mangoes (about).",
+    "fr": "6 ÷ 40 = 0,15 = 15 % de l’échantillon. 15 % de 600 = 0,15 × 600 = 90 mangues (environ).",
+    "ht": "6 ÷ 40 = 0.15 = 15% echantiyon an. 15% nan 600 = 0.15 × 600 = 90 mango (anviwon).",
+    "es": "6 ÷ 40 = 0,15 = 15 % de la muestra. El 15 % de 600 = 0,15 × 600 = 90 mangos (aproximadamente)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a random sample of 30 families from a made-up village of 420 families, the mean water use is 4.5 buckets per family per day. Estimate the total number of buckets the whole village uses per day.",
+    "fr": "Dans un échantillon aléatoire de 30 familles d’un village inventé de 420 familles, la consommation moyenne d’eau est de 4,5 seaux par famille et par jour. Estime le nombre total de seaux utilisés par tout le village chaque jour.",
+    "ht": "Nan yon echantiyon o aza 30 fanmi nan yon bouk envante 420 fanmi, mwayèn dlo yo sèvi se 4.5 bokit pa fanmi pa jou. Estime kantite total bokit tout bouk la sèvi pa jou.",
+    "es": "En una muestra aleatoria de 30 familias de un pueblo inventado de 420 familias, el consumo medio de agua es de 4,5 cubetas por familia al día. Estima el número total de cubetas que usa todo el pueblo al día."
+   },
+   "a": "1890",
+   "calc": "420*9/2",
+   "why": {
+    "en": "Total ≈ sample mean × number of families = 4.5 × 420 = 1 890 buckets a day. The sample size 30 is not used in this step: it tells us how much to trust the mean.",
+    "fr": "Total ≈ moyenne de l’échantillon × nombre de familles = 4,5 × 420 = 1 890 seaux par jour. La taille 30 de l’échantillon ne sert pas dans ce calcul : elle indique à quel point on peut faire confiance à la moyenne.",
+    "ht": "Total ≈ mwayèn echantiyon an × kantite fanmi = 4.5 × 420 = 1 890 bokit pa jou. Gwosè echantiyon an, 30, pa sèvi nan etap sa a: li di nou ki konfyans nou ka fè mwayèn lan.",
+    "es": "Total ≈ media de la muestra × número de familias = 4,5 × 420 = 1890 cubetas al día. El tamaño 30 de la muestra no se usa en este paso: indica cuánto confiar en la media."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A random sample of 8 fish from a made-up pond has lengths 22, 25, 19, 30, 24, 28, 21 and 23 cm. What is the best estimate of the mean length of all the fish in the pond, in cm?",
+    "fr": "Un échantillon aléatoire de 8 poissons d’un étang inventé a pour longueurs 22, 25, 19, 30, 24, 28, 21 et 23 cm. Quelle est la meilleure estimation de la longueur moyenne de tous les poissons de l’étang, en cm ?",
+    "ht": "Yon echantiyon o aza 8 pwason nan yon basen envante gen longè 22, 25, 19, 30, 24, 28, 21 ak 23 cm. Ki pi bon estimasyon longè mwayèn tout pwason ki nan basen an, an cm?",
+    "es": "Una muestra aleatoria de 8 peces de un estanque inventado tiene longitudes de 22, 25, 19, 30, 24, 28, 21 y 23 cm. ¿Cuál es la mejor estimación de la longitud media de todos los peces del estanque, en cm?"
+   },
+   "a": "24",
+   "calc": "(22+25+19+30+24+28+21+23)/8",
+   "why": {
+    "en": "Sample mean: 192 ÷ 8 = 24 cm. With only 8 fish, a different random sample could easily give 22 or 26 cm, so this is a rough estimate.",
+    "fr": "Moyenne de l’échantillon : 192 ÷ 8 = 24 cm. Avec seulement 8 poissons, un autre échantillon aléatoire pourrait facilement donner 22 ou 26 cm : c’est une estimation grossière.",
+    "ht": "Mwayèn echantiyon an: 192 ÷ 8 = 24 cm. Ak sèlman 8 pwason, yon lòt echantiyon o aza te ka fasilman bay 22 oswa 26 cm, kidonk se yon estimasyon apeprè.",
+    "es": "Media de la muestra: 192 ÷ 8 = 24 cm. Con solo 8 peces, otra muestra aleatoria podría dar fácilmente 22 o 26 cm, así que es una estimación aproximada."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "About 30% of the 1 200 pupils of a made-up school play football. In a random sample of 50 of these pupils, about how many football players would you expect?",
+    "fr": "Environ 30 % des 1 200 élèves d’une école inventée jouent au football. Dans un échantillon aléatoire de 50 de ces élèves, environ combien de footballeurs t’attends-tu à trouver ?",
+    "ht": "Anviwon 30% nan 1 200 elèv yon lekòl envante jwe foutbòl. Nan yon echantiyon o aza 50 nan elèv sa yo, anviwon konbyen jwè foutbòl ou ta atann?",
+    "es": "Cerca del 30 % de los 1200 estudiantes de una escuela inventada juega fútbol. En una muestra aleatoria de 50 de esos estudiantes, ¿aproximadamente cuántos futbolistas esperarías?"
+   },
+   "a": "15",
+   "calc": "50*30/100",
+   "why": {
+    "en": "Expected in the sample = 30% of 50 = 0.3 × 50 = 15. The school size 1 200 does not change the expected share; a real sample might give 12 or 18 because samples vary.",
+    "fr": "Attendu dans l’échantillon = 30 % de 50 = 0,3 × 50 = 15. La taille de l’école, 1 200, ne change pas la part attendue ; un vrai échantillon pourrait donner 12 ou 18, car les échantillons varient.",
+    "ht": "Sa nou atann nan echantiyon an = 30% nan 50 = 0.3 × 50 = 15. Gwosè lekòl la, 1 200, pa chanje pati nou atann lan; yon vrè echantiyon ta ka bay 12 oswa 18 paske echantiyon yo varye.",
+    "es": "Lo esperado en la muestra = 30 % de 50 = 0,3 × 50 = 15. El tamaño de la escuela, 1200, no cambia la proporción esperada; una muestra real podría dar 12 o 18 porque las muestras varían."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Four pupils each take a random sample of 50 people from the same made-up town and count people who drink coffee every day: 12, 15, 10 and 13. Using all four samples, what is the best estimate of the percent of the town who drink coffee every day?",
+    "fr": "Quatre élèves prennent chacun un échantillon aléatoire de 50 personnes dans la même ville inventée et comptent les personnes qui boivent du café tous les jours : 12, 15, 10 et 13. En utilisant les quatre échantillons, quelle est la meilleure estimation du pourcentage d’habitants qui boivent du café tous les jours ?",
+    "ht": "Kat elèv pran chak yon echantiyon o aza 50 moun nan menm vil envante a epi yo konte moun ki bwè kafe chak jou: 12, 15, 10 ak 13. Avèk tout kat echantiyon yo, ki pi bon estimasyon pousantaj moun nan vil la ki bwè kafe chak jou?",
+    "es": "Cuatro estudiantes toman cada uno una muestra aleatoria de 50 personas de la misma ciudad inventada y cuentan a las personas que toman café todos los días: 12, 15, 10 y 13. Usando las cuatro muestras, ¿cuál es la mejor estimación del porcentaje de la ciudad que toma café todos los días?"
+   },
+   "a": "25",
+   "calc": "(12+15+10+13)/(4*50)*100",
+   "why": {
+    "en": "Together: 12 + 15 + 10 + 13 = 50 coffee drinkers out of 4 × 50 = 200 people, and 50 ÷ 200 = 25%. (Same as the mean of 24%, 30%, 20% and 26%.)",
+    "fr": "Ensemble : 12 + 15 + 10 + 13 = 50 buveurs de café sur 4 × 50 = 200 personnes, et 50 ÷ 200 = 25 %. (C’est la moyenne de 24 %, 30 %, 20 % et 26 %.)",
+    "ht": "Ansanm: 12 + 15 + 10 + 13 = 50 moun ki bwè kafe sou 4 × 50 = 200 moun, e 50 ÷ 200 = 25%. (Se menm ak mwayèn 24%, 30%, 20% ak 26%.)",
+    "es": "Juntas: 12 + 15 + 10 + 13 = 50 personas que toman café de 4 × 50 = 200 personas, y 50 ÷ 200 = 25 %. (Es la media de 24 %, 30 %, 20 % y 26 %.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same four samples (12, 15, 10 and 13 coffee drinkers out of 50 each). The town has 3 000 adults. Estimate how many of them drink coffee every day.",
+    "fr": "Mêmes quatre échantillons (12, 15, 10 et 13 buveurs de café sur 50 chacun). La ville compte 3 000 adultes. Estime combien d’entre eux boivent du café tous les jours.",
+    "ht": "Menm kat echantiyon yo (12, 15, 10 ak 13 moun ki bwè kafe sou 50 chak). Vil la gen 3 000 granmoun. Estime konbyen nan yo ki bwè kafe chak jou.",
+    "es": "Las mismas cuatro muestras (12, 15, 10 y 13 personas que toman café de 50 cada una). La ciudad tiene 3000 adultos. Estima cuántos de ellos toman café todos los días."
+   },
+   "a": "750",
+   "calc": "3000*(12+15+10+13)/200",
+   "why": {
+    "en": "Best estimate 25% (from all 200 people). 25% of 3 000 = 0.25 × 3 000 = 750 adults (about).",
+    "fr": "Meilleure estimation 25 % (à partir des 200 personnes). 25 % de 3 000 = 0,25 × 3 000 = 750 adultes (environ).",
+    "ht": "Pi bon estimasyon 25% (apati tout 200 moun yo). 25% nan 3 000 = 0.25 × 3 000 = 750 granmoun (anviwon).",
+    "es": "Mejor estimación 25 % (con las 200 personas). El 25 % de 3000 = 0,25 × 3000 = 750 adultos (aproximadamente)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same four samples of 50 (12, 15, 10 and 13 coffee drinkers). The sample percents are 24%, 30%, 20% and 26%. What is the range of these four estimates, in percentage points?",
+    "fr": "Mêmes quatre échantillons de 50 (12, 15, 10 et 13 buveurs de café). Les pourcentages des échantillons sont 24 %, 30 %, 20 % et 26 %. Quelle est l’étendue de ces quatre estimations, en points de pourcentage ?",
+    "ht": "Menm kat echantiyon 50 moun yo (12, 15, 10 ak 13 moun ki bwè kafe). Pousantaj echantiyon yo se 24%, 30%, 20% ak 26%. Ki etandi kat estimasyon sa yo, an pwen pousantaj?",
+    "es": "Las mismas cuatro muestras de 50 (12, 15, 10 y 13 personas que toman café). Los porcentajes de las muestras son 24 %, 30 %, 20 % y 26 %. ¿Cuál es el rango de estas cuatro estimaciones, en puntos porcentuales?"
+   },
+   "a": "10",
+   "calc": "(15-10)/50*100",
+   "why": {
+    "en": "Largest 30% minus smallest 20% = 10 percentage points. Samples of 50 vary this much; samples of 500 would usually vary much less.",
+    "fr": "La plus grande, 30 %, moins la plus petite, 20 % = 10 points de pourcentage. Des échantillons de 50 varient autant ; des échantillons de 500 varieraient en général beaucoup moins.",
+    "ht": "Pi gwo a 30% mwens pi piti a 20% = 10 pwen pousantaj. Echantiyon 50 moun varye konsa; echantiyon 500 moun ta varye pi piti anpil pifò tan.",
+    "es": "La mayor, 30 %, menos la menor, 20 % = 10 puntos porcentuales. Las muestras de 50 varían así; las de 500 variarían por lo general mucho menos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Ten pupils each take a random sample of 20 people from a town, and ten other pupils each take a random sample of 200 people from the same town. They all estimate the percent of people who own a bicycle. What is most likely?",
+    "fr": "Dix élèves prennent chacun un échantillon aléatoire de 20 personnes dans une ville, et dix autres élèves prennent chacun un échantillon aléatoire de 200 personnes dans la même ville. Tous estiment le pourcentage de personnes qui ont un vélo. Qu’est-ce qui est le plus probable ?",
+    "ht": "Dis elèv pran chak yon echantiyon o aza 20 moun nan yon vil, e dis lòt elèv pran chak yon echantiyon o aza 200 moun nan menm vil la. Yo tout estime pousantaj moun ki gen yon bisiklèt. Kisa ki gen plis chans rive?",
+    "es": "Diez estudiantes toman cada uno una muestra aleatoria de 20 personas de una ciudad, y otros diez toman cada uno una muestra aleatoria de 200 personas de la misma ciudad. Todos estiman el porcentaje de personas que tienen bicicleta. ¿Qué es lo más probable?"
+   },
+   "o": {
+    "en": [
+     "The estimates from samples of 20 will be closer to each other",
+     "All twenty estimates will be exactly the same",
+     "The estimates from samples of 200 will be closer to each other",
+     "The samples of 200 will be biased because they are big"
+    ],
+    "fr": [
+     "Les estimations des échantillons de 20 seront plus proches les unes des autres",
+     "Les vingt estimations seront exactement les mêmes",
+     "Les estimations des échantillons de 200 seront plus proches les unes des autres",
+     "Les échantillons de 200 seront biaisés parce qu’ils sont grands"
+    ],
+    "ht": [
+     "Estimasyon echantiyon 20 moun yo ap pi pre youn ak lòt",
+     "Tout ven estimasyon yo ap egzakteman menm",
+     "Estimasyon echantiyon 200 moun yo ap pi pre youn ak lòt",
+     "Echantiyon 200 moun yo ap gen patipri paske yo gwo"
+    ],
+    "es": [
+     "Las estimaciones de las muestras de 20 estarán más cerca unas de otras",
+     "Las veinte estimaciones serán exactamente iguales",
+     "Las estimaciones de las muestras de 200 estarán más cerca unas de otras",
+     "Las muestras de 200 tendrán sesgo porque son grandes"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Bigger random samples vary less: one or two unusual people change a sample of 20 a lot but hardly move a sample of 200. Random samples never all agree exactly, and size alone does not create bias.",
+    "fr": "Les grands échantillons aléatoires varient moins : une ou deux personnes inhabituelles changent beaucoup un échantillon de 20 mais presque pas un échantillon de 200. Des échantillons aléatoires ne sont jamais tous exactement d’accord, et la taille seule ne crée pas de biais.",
+    "ht": "Gwo echantiyon o aza varye mwens: youn oswa de moun ki pa tankou lòt yo chanje yon echantiyon 20 moun anpil, men yo prèske pa chanje yon echantiyon 200 moun. Echantiyon o aza pa janm tout egzakteman dakò, e gwosè a pou kont li pa kreye patipri.",
+    "es": "Las muestras aleatorias grandes varían menos: una o dos personas poco comunes cambian mucho una muestra de 20, pero casi no mueven una de 200. Las muestras aleatorias nunca coinciden todas exactamente, y el tamaño por sí solo no crea sesgo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "An online poll gets 20 000 answers from people who chose to click on it. A second poll asks 1 000 adults chosen at random. Which result is more trustworthy for the whole country, and why?",
+    "fr": "Un sondage en ligne reçoit 20 000 réponses de personnes qui ont choisi de cliquer. Un deuxième sondage interroge 1 000 adultes choisis au hasard. Quel résultat est le plus fiable pour tout le pays, et pourquoi ?",
+    "ht": "Yon sondaj sou entènèt resevwa 20 000 repons nan men moun ki chwazi klike sou li. Yon dezyèm sondaj kesyone 1 000 granmoun yo chwazi o aza. Ki rezilta ki pi serye pou tout peyi a, e poukisa?",
+    "es": "Una encuesta en línea recibe 20 000 respuestas de personas que eligieron hacer clic. Una segunda encuesta pregunta a 1000 adultos elegidos al azar. ¿Qué resultado es más confiable para todo el país y por qué?"
+   },
+   "o": {
+    "en": [
+     "The online poll, because 20 000 is more than 1 000",
+     "Both are equally good, because both are large",
+     "Neither, because only a census can say anything",
+     "The random sample of 1 000, because a huge sample of volunteers is still biased"
+    ],
+    "fr": [
+     "Le sondage en ligne, parce que 20 000, c’est plus que 1 000",
+     "Les deux se valent, car ils sont tous les deux grands",
+     "Aucun, car seul un recensement peut dire quelque chose",
+     "L’échantillon aléatoire de 1 000, car un énorme échantillon de volontaires reste biaisé"
+    ],
+    "ht": [
+     "Sondaj sou entènèt la, paske 20 000 plis pase 1 000",
+     "Toude bon menm jan, paske toude gwo",
+     "Okenn, paske se sèlman yon resansman ki ka di kichòy",
+     "Echantiyon o aza 1 000 moun nan, paske yon gwo echantiyon volontè toujou gen patipri"
+    ],
+    "es": [
+     "La encuesta en línea, porque 20 000 es más que 1000",
+     "Las dos son igual de buenas, porque ambas son grandes",
+     "Ninguna, porque solo un censo puede decir algo",
+     "La muestra aleatoria de 1000, porque una muestra enorme de voluntarios sigue teniendo sesgo"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "The online poll has voluntary response bias (and misses people who are not online); adding more volunteers does not remove that bias. A well-chosen random sample of 1 000 can estimate a whole country's opinion within a few percentage points.",
+    "fr": "Le sondage en ligne a un biais de réponse volontaire (et oublie les gens qui ne sont pas sur internet) ; ajouter des volontaires n’enlève pas ce biais. Un échantillon aléatoire bien choisi de 1 000 personnes peut estimer l’opinion de tout un pays à quelques points de pourcentage près.",
+    "ht": "Sondaj sou entènèt la gen patipri repons volontè (e li rate moun ki pa sou entènèt); ajoute plis volontè pa retire patipri sa a. Yon echantiyon o aza 1 000 moun yo chwazi byen ka estime opinyon tout yon peyi a kèk pwen pousantaj pre.",
+    "es": "La encuesta en línea tiene sesgo de respuesta voluntaria (y deja fuera a quienes no usan internet); sumar más voluntarios no quita ese sesgo. Una muestra aleatoria bien elegida de 1000 personas puede estimar la opinión de todo un país con unos pocos puntos porcentuales de diferencia."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Made-up data: bean plants grown with compost have a median height of 48 cm; plants grown without compost have a median height of 36 cm. Both samples have an IQR of 6 cm. How many IQRs is the difference between the medians?",
+    "fr": "Données inventées : des plants de haricots cultivés avec du compost ont une hauteur médiane de 48 cm ; sans compost, la hauteur médiane est de 36 cm. Les deux échantillons ont un écart interquartile de 6 cm. Combien d’écarts interquartiles l’écart entre les médianes représente-t-il ?",
+    "ht": "Done envante: pye pwa yo plante ak konpòs gen yon wotè medyàn 48 cm; san konpòs, wotè medyàn lan se 36 cm. De echantiyon yo gen yon etandi entèkwatil 6 cm. Konbyen etandi entèkwatil diferans ant medyàn yo fè?",
+    "es": "Datos inventados: plantas de frijol cultivadas con compost tienen una altura mediana de 48 cm; sin compost, la altura mediana es de 36 cm. Las dos muestras tienen un RIC de 6 cm. ¿Cuántos RIC es la diferencia entre las medianas?"
+   },
+   "a": "2",
+   "calc": "(48-36)/6",
+   "why": {
+    "en": "Difference 48 − 36 = 12 cm, and 12 ÷ 6 = 2 IQRs. A gap of about 2 IQRs or more is strong evidence that the two populations really differ: here, that compost helps.",
+    "fr": "Écart 48 − 36 = 12 cm, et 12 ÷ 6 = 2 écarts interquartiles. Un écart d’environ 2 écarts interquartiles ou plus indique fortement que les deux populations sont vraiment différentes : ici, que le compost aide.",
+    "ht": "Diferans 48 − 36 = 12 cm, e 12 ÷ 6 = 2 etandi entèkwatil. Yon diferans anviwon 2 etandi entèkwatil oswa plis se bon prèv de popilasyon yo diferan toutbon: isit, konpòs la ede.",
+    "es": "Diferencia 48 − 36 = 12 cm, y 12 ÷ 6 = 2 RIC. Una diferencia de unos 2 RIC o más es buena evidencia de que las dos poblaciones son de verdad distintas: aquí, que el compost ayuda."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Random samples of travel times to work in two made-up towns: Town P has a median of 25 minutes and an IQR of 15 minutes; Town Q has a median of 27 minutes and an IQR of 14 minutes. Which conclusion is best?",
+    "fr": "Échantillons aléatoires de temps de trajet jusqu’au travail dans deux villes inventées : la ville P a une médiane de 25 minutes et un écart interquartile de 15 minutes ; la ville Q a une médiane de 27 minutes et un écart interquartile de 14 minutes. Quelle conclusion est la meilleure ?",
+    "ht": "Echantiyon o aza tan pou rive nan travay nan de vil envante: vil P gen yon medyàn 25 minit ak yon etandi entèkwatil 15 minit; vil Q gen yon medyàn 27 minit ak yon etandi entèkwatil 14 minit. Ki konklizyon ki pi bon?",
+    "es": "Muestras aleatorias de tiempos de viaje al trabajo en dos ciudades inventadas: la ciudad P tiene una mediana de 25 minutos y un RIC de 15 minutos; la ciudad Q tiene una mediana de 27 minutos y un RIC de 14 minutos. ¿Cuál es la mejor conclusión?"
+   },
+   "o": {
+    "en": [
+     "People in Q certainly take longer to get to work",
+     "The 2-minute gap is small compared with the spread, so it may just come from sampling variability",
+     "People in P certainly take longer to get to work",
+     "The two towns have exactly the same travel times"
+    ],
+    "fr": [
+     "Les gens de Q mettent certainement plus de temps pour aller travailler",
+     "L’écart de 2 minutes est petit par rapport à la dispersion : il peut venir seulement de la fluctuation d’échantillonnage",
+     "Les gens de P mettent certainement plus de temps pour aller travailler",
+     "Les deux villes ont exactement les mêmes temps de trajet"
+    ],
+    "ht": [
+     "Moun nan Q yo pran plis tan san okenn dout pou rive nan travay",
+     "Diferans 2 minit lan piti konpare ak jan done yo gaye, kidonk li ka soti annik nan varyasyon ant echantiyon",
+     "Moun nan P yo pran plis tan san okenn dout pou rive nan travay",
+     "De vil yo gen egzakteman menm tan vwayaj"
+    ],
+    "es": [
+     "La gente de Q tarda sin duda más en llegar al trabajo",
+     "La diferencia de 2 minutos es pequeña comparada con la dispersión, así que puede deberse solo a la variabilidad muestral",
+     "La gente de P tarda sin duda más en llegar al trabajo",
+     "Las dos ciudades tienen exactamente los mismos tiempos de viaje"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The medians differ by 27 − 25 = 2 minutes, only about 2 ÷ 15 ≈ 0.13 of an IQR. Such a small gap can easily appear between two samples even if the towns are alike, so we cannot say one town is slower. We also cannot claim they are exactly equal.",
+    "fr": "Les médianes diffèrent de 27 − 25 = 2 minutes, environ 2 ÷ 15 ≈ 0,13 écart interquartile seulement. Un écart aussi petit peut facilement apparaître entre deux échantillons même si les villes se ressemblent : on ne peut pas dire qu’une ville est plus lente. On ne peut pas non plus affirmer qu’elles sont exactement pareilles.",
+    "ht": "Medyàn yo diferan pa 27 − 25 = 2 minit, sèlman anviwon 2 ÷ 15 ≈ 0.13 etandi entèkwatil. Yon ti diferans konsa ka fasilman parèt ant de echantiyon menm si vil yo sanble, kidonk nou pa ka di yon vil pi lant. Nou pa ka di tou yo egzakteman menm.",
+    "es": "Las medianas difieren en 27 − 25 = 2 minutos, solo unos 2 ÷ 15 ≈ 0,13 RIC. Una diferencia tan pequeña aparece fácilmente entre dos muestras aunque las ciudades sean parecidas, así que no podemos decir que una ciudad es más lenta. Tampoco podemos afirmar que sean exactamente iguales."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A poll reports that 46% of voters support a plan, with a margin of error of 4 percentage points. What is the HIGHEST percent the true support is likely to be?",
+    "fr": "Un sondage annonce que 46 % des électeurs soutiennent un projet, avec une marge d’erreur de 4 points de pourcentage. Quel est le pourcentage LE PLUS ÉLEVÉ que le vrai soutien a des chances d’atteindre ?",
+    "ht": "Yon sondaj di 46% votan dakò ak yon plan, ak yon marj erè 4 pwen pousantaj. Ki pousantaj ki PI WO vrè sipò a gen chans pou l ye?",
+    "es": "Una encuesta informa que el 46 % de los votantes apoya un plan, con un margen de error de 4 puntos porcentuales. ¿Cuál es el porcentaje MÁS ALTO que probablemente tenga el apoyo verdadero?"
+   },
+   "a": "50",
+   "calc": "46+4",
+   "why": {
+    "en": "The likely range is 46 − 4 = 42% to 46 + 4 = 50%. So the true support could be as high as about 50%: the poll cannot tell us for sure whether the plan has a majority.",
+    "fr": "L’intervalle probable va de 46 − 4 = 42 % à 46 + 4 = 50 %. Le vrai soutien pourrait donc atteindre environ 50 % : le sondage ne peut pas dire avec certitude si le projet a une majorité.",
+    "ht": "Entèval ki pwobab la soti 46 − 4 = 42% rive 46 + 4 = 50%. Kidonk vrè sipò a ta ka rive anviwon 50%: sondaj la pa ka di avèk sètitid si plan an gen majorite.",
+    "es": "El intervalo probable va de 46 − 4 = 42 % a 46 + 4 = 50 %. Así que el apoyo verdadero podría llegar a cerca del 50 %: la encuesta no puede decir con seguridad si el plan tiene mayoría."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up country has 52 000 nurses. A survey asks a random sample of 260 of them. What percent of all the nurses are in the sample?",
+    "fr": "Un pays inventé compte 52 000 infirmiers et infirmières. Une enquête en interroge un échantillon aléatoire de 260. Quel pourcentage de tout le personnel infirmier est dans l’échantillon ?",
+    "ht": "Yon peyi envante gen 52 000 enfimyè. Yon sondaj kesyone yon echantiyon o aza 260 nan yo. Ki pousantaj tout enfimyè yo ki nan echantiyon an?",
+    "es": "Un país inventado tiene 52 000 enfermeros y enfermeras. Una encuesta pregunta a una muestra aleatoria de 260. ¿Qué porcentaje de todo el personal de enfermería está en la muestra?"
+   },
+   "a": "0.5",
+   "calc": "260*100/52000",
+   "why": {
+    "en": "260 ÷ 52 000 = 0.005 = 0.5%. Only half of one percent is asked, yet a random sample of 260 can still give a useful estimate: what matters most is how the sample is chosen and its size, not the share of the population.",
+    "fr": "260 ÷ 52 000 = 0,005 = 0,5 %. On n’interroge qu’un demi pour cent, et pourtant un échantillon aléatoire de 260 peut donner une estimation utile : ce qui compte le plus, c’est la façon de choisir l’échantillon et sa taille, pas la part de la population.",
+    "ht": "260 ÷ 52 000 = 0.005 = 0.5%. Se sèlman mwatye yon pousan yo kesyone, men yon echantiyon o aza 260 moun ka toujou bay yon estimasyon itil: sa ki pi enpòtan se ki jan yo chwazi echantiyon an ak gwosè li, se pa pati popilasyon an li ye.",
+    "es": "260 ÷ 52 000 = 0,005 = 0,5 %. Solo se pregunta a medio por ciento, y aun así una muestra aleatoria de 260 puede dar una estimación útil: lo que más importa es cómo se elige la muestra y su tamaño, no la parte de la población que representa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Health workers check a random sample of 120 water containers in a made-up town and find mosquito larvae in 18 of them. The town has about 4 800 water containers. Estimate how many containers in the town have larvae.",
+    "fr": "Des agents de santé contrôlent un échantillon aléatoire de 120 récipients d’eau dans une ville inventée et trouvent des larves de moustiques dans 18 d’entre eux. La ville compte environ 4 800 récipients d’eau. Estime combien de récipients de la ville contiennent des larves.",
+    "ht": "Ajan sante tcheke yon echantiyon o aza 120 veso dlo nan yon vil envante epi yo jwenn lav moustik nan 18 ladan yo. Vil la gen anviwon 4 800 veso dlo. Estime konbyen veso nan vil la ki gen lav.",
+    "es": "Unos trabajadores de salud revisan una muestra aleatoria de 120 recipientes de agua en una ciudad inventada y encuentran larvas de mosquito en 18. La ciudad tiene unos 4800 recipientes de agua. Estima cuántos recipientes de la ciudad tienen larvas."
+   },
+   "a": "720",
+   "calc": "4800*18/120",
+   "why": {
+    "en": "Sample proportion 18 ÷ 120 = 0.15 = 15%. Estimate: 0.15 × 4 800 = 720 containers (about). Emptying or covering containers is then planned for the whole town.",
+    "fr": "Proportion de l’échantillon 18 ÷ 120 = 0,15 = 15 %. Estimation : 0,15 × 4 800 = 720 récipients (environ). On peut alors prévoir de vider ou de couvrir les récipients dans toute la ville.",
+    "ht": "Pwopòsyon echantiyon an 18 ÷ 120 = 0.15 = 15%. Estimasyon: 0.15 × 4 800 = 720 veso (anviwon). Apre sa yo ka planifye pou vide oswa kouvri veso yo nan tout vil la.",
+    "es": "Proporción de la muestra 18 ÷ 120 = 0,15 = 15 %. Estimación: 0,15 × 4800 = 720 recipientes (aproximadamente). Así se puede planear vaciar o tapar recipientes en toda la ciudad."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "CAPTURE–RECAPTURE (about grade 8). How can scientists estimate the number of fish in a lake without catching them all? They catch M fish, mark each one harmlessly (a small tag or a dot of paint) and release them. Some days later, after the marked fish have mixed with the others, they catch a second sample of C fish and count R marked ones among them. The idea: the fraction marked in the second sample should be about the fraction marked in the whole lake, R ÷ C ≈ M ÷ N. Solving for N gives the LINCOLN–PETERSEN estimate N ≈ M × C ÷ R. Example: 60 fish marked, 80 caught later, 12 of them marked: N ≈ 60 × 80 ÷ 12 = 400 fish. The estimate is only good if its ASSUMPTIONS hold: (1) the population is closed — no births, deaths, arrivals or departures between the two catches; (2) marks do not fall off and do not harm the animals or change their behaviour; (3) the marked animals mix well with the others; (4) every animal has the same chance of being caught the second time. If many marks fall off, R is too small and N is over-estimated; if marked animals are easier to catch again, R is too big and N is under-estimated.",
+    "SAMPLE SIZE AND A ROUGH MARGIN OF ERROR. For a percent estimated from a simple random sample of size n, a common rough approximation of the margin of error is 1 ÷ √n, or 100 ÷ √n percentage points: n = 100 gives about 10 points, n = 400 about 5, n = 2 500 about 2, and n = 1 000 about 3 — which is why many national polls ask about 1 000 people. Because of the square root, to HALVE the margin of error you need FOUR times as many people. This rule is an approximation (it corresponds to being about 95% confident, and it is largest when the true percent is near 50%). Above all, it only measures random sampling variability: it says nothing about bias from a poor sampling frame, leading questions or non-response.",
+    "UNEQUAL STRATA AND WEIGHTING. Sometimes a survey takes the SAME number of people from strata of very different sizes on purpose, so that a small group has enough people to study. The overall result must then be WEIGHTED by each stratum's share of the population, not taken straight from the pooled sample. Made-up example: a region has 20 000 town adults and 60 000 countryside adults; 200 are sampled in each. In the town 60% support a plan, in the countryside 30%. The pooled sample gives (120 + 60) ÷ 400 = 45%, but that counts the town too heavily. Weighted: 0.25 × 60% + 0.75 × 30% = 15% + 22.5% = 37.5%. Another way to see it: each town person in the sample stands for 20 000 ÷ 200 = 100 adults, each countryside person for 60 000 ÷ 200 = 300 adults. Large surveys, including many household surveys, use such weights."
+   ],
+   "fr": [
+    "CAPTURE–RECAPTURE (niveau 4e environ). Comment des scientifiques peuvent-ils estimer le nombre de poissons d’un lac sans tous les attraper ? Ils attrapent M poissons, marquent chacun sans lui faire de mal (une petite étiquette ou un point de peinture) et les relâchent. Quelques jours plus tard, quand les poissons marqués se sont mélangés aux autres, ils attrapent un deuxième échantillon de C poissons et y comptent R poissons marqués. L’idée : la fraction marquée dans le deuxième échantillon doit être à peu près la fraction marquée dans tout le lac, R ÷ C ≈ M ÷ N. En résolvant pour N, on obtient l’estimation de LINCOLN–PETERSEN N ≈ M × C ÷ R. Exemple : 60 poissons marqués, 80 attrapés plus tard, dont 12 marqués : N ≈ 60 × 80 ÷ 12 = 400 poissons. L’estimation n’est bonne que si ses HYPOTHÈSES sont vraies : (1) la population est fermée — pas de naissances, de morts, d’arrivées ni de départs entre les deux captures ; (2) les marques ne tombent pas et ne gênent ni la santé ni le comportement des animaux ; (3) les animaux marqués se mélangent bien aux autres ; (4) chaque animal a la même chance d’être attrapé la deuxième fois. Si beaucoup de marques tombent, R est trop petit et N est surestimé ; si les animaux marqués se laissent plus facilement reprendre, R est trop grand et N est sous-estimé.",
+    "TAILLE DE L’ÉCHANTILLON ET MARGE D’ERREUR APPROCHÉE. Pour un pourcentage estimé à partir d’un échantillon aléatoire simple de taille n, une approximation courante de la marge d’erreur est 1 ÷ √n, soit 100 ÷ √n points de pourcentage : n = 100 donne environ 10 points, n = 400 environ 5, n = 2 500 environ 2, et n = 1 000 environ 3 — c’est pourquoi beaucoup de sondages nationaux interrogent environ 1 000 personnes. À cause de la racine carrée, pour DIVISER PAR DEUX la marge d’erreur, il faut QUATRE fois plus de personnes. Cette règle est une approximation (elle correspond à une confiance d’environ 95 %, et elle est la plus grande quand le vrai pourcentage est proche de 50 %). Surtout, elle ne mesure que la fluctuation due au hasard : elle ne dit rien des biais dus à une mauvaise base de sondage, à des questions orientées ou à la non-réponse.",
+    "STRATES INÉGALES ET PONDÉRATION. Parfois, une enquête prend exprès le MÊME nombre de personnes dans des strates de tailles très différentes, pour qu’un petit groupe ait assez de personnes à étudier. Le résultat global doit alors être PONDÉRÉ par la part de chaque strate dans la population, et non pris directement dans l’échantillon total. Exemple inventé : une région compte 20 000 adultes en ville et 60 000 à la campagne ; on en interroge 200 de chaque côté. En ville, 60 % soutiennent un projet, à la campagne 30 %. L’échantillon total donne (120 + 60) ÷ 400 = 45 %, mais cela donne trop de poids à la ville. Pondéré : 0,25 × 60 % + 0,75 × 30 % = 15 % + 22,5 % = 37,5 %. Autre façon de voir : chaque citadin de l’échantillon représente 20 000 ÷ 200 = 100 adultes, chaque habitant de la campagne 60 000 ÷ 200 = 300 adultes. Les grandes enquêtes, dont beaucoup d’enquêtes auprès des ménages, utilisent de telles pondérations."
+   ],
+   "ht": [
+    "KAPTI–REKAPTI (anviwon nivo 8yèm ane). Ki jan syantifik ka estime kantite pwason ki nan yon lak san yo pa kenbe yo tout? Yo kenbe M pwason, yo make chak san fè l mal (yon ti etikèt oswa yon ti pwen penti) epi yo lage yo. Kèk jou apre, lè pwason ki make yo fin melanje ak lòt yo, yo kenbe yon dezyèm echantiyon C pwason epi yo konte R pwason ki make ladan yo. Lide a: fraksyon ki make nan dezyèm echantiyon an ta dwe anviwon fraksyon ki make nan tout lak la, R ÷ C ≈ M ÷ N. Lè ou rezoud pou N, ou jwenn estimasyon LINCOLN–PETERSEN N ≈ M × C ÷ R. Egzanp: 60 pwason make, 80 kenbe apre, 12 ladan yo make: N ≈ 60 × 80 ÷ 12 = 400 pwason. Estimasyon an bon sèlman si SIPOZISYON li yo vre: (1) popilasyon an fèmen — pa gen nesans, lanmò, moun ki vini oswa ki ale ant de kapti yo; (2) mak yo pa tonbe e yo pa fè bèt yo mal ni chanje jan yo konpòte yo; (3) bèt ki make yo melanje byen ak lòt yo; (4) chak bèt gen menm chans pou yo kenbe l dezyèm fwa a. Si anpil mak tonbe, R twò piti e N twò gwo; si bèt ki make yo pi fasil pou kenbe ankò, R twò gwo e N twò piti.",
+    "GWOSÈ ECHANTIYON AK YON MARJ ERÈ APEPRÈ. Pou yon pousantaj yo estime apati yon echantiyon o aza senp gwosè n, yon apwoksimasyon moun sèvi souvan pou marj erè a se 1 ÷ √n, oswa 100 ÷ √n pwen pousantaj: n = 100 bay anviwon 10 pwen, n = 400 anviwon 5, n = 2 500 anviwon 2, e n = 1 000 anviwon 3 — se poutèt sa anpil sondaj nasyonal kesyone anviwon 1 000 moun. Akoz rasin kare a, pou DIVIZE marj erè a PA DE, ou bezwen KAT fwa plis moun. Règ sa a se yon apwoksimasyon (li koresponn ak yon konfyans anviwon 95%, e li pi gwo lè vrè pousantaj la pre 50%). Sitou, li mezire sèlman varyasyon ki soti nan aza: li pa di anyen sou patipri ki soti nan yon move baz sondaj, kesyon ki pouse repons oswa moun ki pa reponn.",
+    "STRAT ENEGAL AK PONDERASYON. Pafwa yon sondaj pran MENM kantite moun nan strat ki gen gwosè ki diferan anpil, espre, pou yon ti gwoup gen ase moun pou yo etidye. Lè sa a, fòk yo PONDERE rezilta total la ak pati chak strat nan popilasyon an, olye yo pran l dirèkteman nan tout echantiyon an ansanm. Egzanp envante: yon rejyon gen 20 000 granmoun lavil ak 60 000 granmoun andeyò; yo kesyone 200 nan chak. Lavil 60% dakò ak yon plan, andeyò 30%. Tout echantiyon an ansanm bay (120 + 60) ÷ 400 = 45%, men sa bay lavil la twòp pwa. Ak ponderasyon: 0.25 × 60% + 0.75 × 30% = 15% + 22.5% = 37.5%. Yon lòt fason pou wè l: chak moun lavil nan echantiyon an reprezante 20 000 ÷ 200 = 100 granmoun, chak moun andeyò reprezante 60 000 ÷ 200 = 300 granmoun. Gwo sondaj, tankou anpil ankèt sou fanmi, sèvi ak pwa konsa."
+   ],
+   "es": [
+    "CAPTURA–RECAPTURA (nivel de 8.º grado aproximadamente). ¿Cómo pueden los científicos estimar el número de peces de un lago sin atraparlos todos? Atrapan M peces, marcan cada uno sin hacerle daño (una pequeña etiqueta o un punto de pintura) y los sueltan. Unos días después, cuando los peces marcados se han mezclado con los demás, atrapan una segunda muestra de C peces y cuentan R marcados entre ellos. La idea: la fracción marcada en la segunda muestra debería ser parecida a la fracción marcada en todo el lago, R ÷ C ≈ M ÷ N. Despejando N se obtiene la estimación de LINCOLN–PETERSEN N ≈ M × C ÷ R. Ejemplo: 60 peces marcados, 80 atrapados después, 12 de ellos marcados: N ≈ 60 × 80 ÷ 12 = 400 peces. La estimación solo es buena si se cumplen sus SUPUESTOS: (1) la población es cerrada — no hay nacimientos, muertes, llegadas ni salidas entre las dos capturas; (2) las marcas no se caen ni dañan a los animales ni cambian su comportamiento; (3) los animales marcados se mezclan bien con los demás; (4) cada animal tiene la misma probabilidad de ser atrapado la segunda vez. Si se caen muchas marcas, R es demasiado pequeño y N queda sobrestimado; si los animales marcados se dejan atrapar más fácilmente, R es demasiado grande y N queda subestimado.",
+    "TAMAÑO DE LA MUESTRA Y UN MARGEN DE ERROR APROXIMADO. Para un porcentaje estimado con una muestra aleatoria simple de tamaño n, una aproximación común del margen de error es 1 ÷ √n, o 100 ÷ √n puntos porcentuales: n = 100 da unos 10 puntos, n = 400 unos 5, n = 2500 unos 2, y n = 1000 unos 3 — por eso muchas encuestas nacionales preguntan a unas 1000 personas. Por la raíz cuadrada, para REDUCIR A LA MITAD el margen de error se necesitan CUATRO veces más personas. Esta regla es una aproximación (corresponde a una confianza de alrededor del 95 % y es máxima cuando el porcentaje verdadero está cerca del 50 %). Sobre todo, solo mide la variabilidad debida al azar: no dice nada del sesgo causado por un mal marco muestral, preguntas tendenciosas o falta de respuesta.",
+    "ESTRATOS DESIGUALES Y PONDERACIÓN. A veces una encuesta toma a propósito el MISMO número de personas de estratos de tamaños muy distintos, para que un grupo pequeño tenga suficientes personas que estudiar. Entonces el resultado global debe PONDERARSE según la proporción de cada estrato en la población, y no tomarse directamente de la muestra total. Ejemplo inventado: una región tiene 20 000 adultos en la ciudad y 60 000 en el campo; se pregunta a 200 de cada lado. En la ciudad el 60 % apoya un plan; en el campo, el 30 %. La muestra total da (120 + 60) ÷ 400 = 45 %, pero eso le da demasiado peso a la ciudad. Ponderado: 0,25 × 60 % + 0,75 × 30 % = 15 % + 22,5 % = 37,5 %. Otra forma de verlo: cada persona de la ciudad en la muestra representa a 20 000 ÷ 200 = 100 adultos, y cada persona del campo a 60 000 ÷ 200 = 300 adultos. Las grandes encuestas, entre ellas muchas encuestas de hogares, usan este tipo de ponderaciones."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Scientists catch 60 fish in a made-up lake, mark them and release them. A week later they catch 80 fish, and 12 of these are marked. Use the Lincoln–Petersen method to estimate the number of fish in the lake.",
+     "fr": "Des scientifiques attrapent 60 poissons dans un lac inventé, les marquent et les relâchent. Une semaine plus tard, ils attrapent 80 poissons, dont 12 sont marqués. Utilise la méthode de Lincoln–Petersen pour estimer le nombre de poissons du lac.",
+     "ht": "Syantifik kenbe 60 pwason nan yon lak envante, yo make yo epi yo lage yo. Yon semèn apre, yo kenbe 80 pwason, e 12 ladan yo make. Sèvi ak metòd Lincoln–Petersen pou estime kantite pwason ki nan lak la.",
+     "es": "Unos científicos atrapan 60 peces en un lago inventado, los marcan y los sueltan. Una semana después atrapan 80 peces, de los cuales 12 están marcados. Usa el método de Lincoln–Petersen para estimar el número de peces del lago."
+    },
+    "a": "400",
+    "calc": "60/(12/80)",
+    "why": {
+     "en": "12 of 80 = 15% of the second catch are marked, so the 60 marked fish are about 15% of the lake: N ≈ 60 ÷ 0.15 = 400. Same as M × C ÷ R = 60 × 80 ÷ 12 = 400.",
+     "fr": "12 sur 80 = 15 % de la deuxième capture sont marqués, donc les 60 poissons marqués font environ 15 % du lac : N ≈ 60 ÷ 0,15 = 400. C’est M × C ÷ R = 60 × 80 ÷ 12 = 400.",
+     "ht": "12 sou 80 = 15% nan dezyèm kapti a make, kidonk 60 pwason make yo se anviwon 15% lak la: N ≈ 60 ÷ 0.15 = 400. Se menm ak M × C ÷ R = 60 × 80 ÷ 12 = 400.",
+     "es": "12 de 80 = 15 % de la segunda captura están marcados, así que los 60 peces marcados son cerca del 15 % del lago: N ≈ 60 ÷ 0,15 = 400. Es lo mismo que M × C ÷ R = 60 × 80 ÷ 12 = 400."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "On a made-up island, 45 birds are caught and given a small leg ring, then released. Later, 50 birds are caught and 9 of them have a ring. Estimate the number of birds on the island.",
+     "fr": "Sur une île inventée, 45 oiseaux sont capturés, reçoivent une petite bague à la patte et sont relâchés. Plus tard, 50 oiseaux sont capturés, dont 9 ont une bague. Estime le nombre d’oiseaux de l’île.",
+     "ht": "Sou yon zile envante, yo kenbe 45 zwazo, yo mete yon ti bag nan pat yo epi yo lage yo. Pita, yo kenbe 50 zwazo e 9 ladan yo gen yon bag. Estime kantite zwazo ki sou zile a.",
+     "es": "En una isla inventada se atrapan 45 aves, se les pone un pequeño anillo en la pata y se sueltan. Más tarde se atrapan 50 aves y 9 tienen anillo. Estima el número de aves de la isla."
+    },
+    "a": "250",
+    "calc": "45*(50/9)",
+    "why": {
+     "en": "N ≈ M × C ÷ R = 45 × 50 ÷ 9 = 2 250 ÷ 9 = 250 birds. Check: 9 ÷ 50 = 18% ringed in the sample, and 45 is 18% of 250.",
+     "fr": "N ≈ M × C ÷ R = 45 × 50 ÷ 9 = 2 250 ÷ 9 = 250 oiseaux. Vérification : 9 ÷ 50 = 18 % bagués dans l’échantillon, et 45 est 18 % de 250.",
+     "ht": "N ≈ M × C ÷ R = 45 × 50 ÷ 9 = 2 250 ÷ 9 = 250 zwazo. Verifikasyon: 9 ÷ 50 = 18% gen bag nan echantiyon an, e 45 se 18% nan 250.",
+     "es": "N ≈ M × C ÷ R = 45 × 50 ÷ 9 = 2250 ÷ 9 = 250 aves. Comprobación: 9 ÷ 50 = 18 % anilladas en la muestra, y 45 es el 18 % de 250."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which situation breaks an assumption of the capture–recapture method and makes the estimate too BIG?",
+     "fr": "Quelle situation viole une hypothèse de la méthode de capture–recapture et rend l’estimation trop GRANDE ?",
+     "ht": "Ki sitiyasyon ki kraze yon sipozisyon metòd kapti–rekapti a epi ki fè estimasyon an twò GWO?",
+     "es": "¿Qué situación rompe un supuesto del método de captura–recaptura y hace que la estimación sea demasiado GRANDE?"
+    },
+    "o": {
+     "en": [
+      "The second catch is made a few days later, after the marked fish have mixed with the others",
+      "The marks do not harm the fish",
+      "The pond has no stream flowing in or out",
+      "Many marks fall off before the second catch"
+     ],
+     "fr": [
+      "La deuxième capture a lieu quelques jours plus tard, après que les poissons marqués se sont mélangés aux autres",
+      "Les marques ne font pas de mal aux poissons",
+      "L’étang n’a aucun ruisseau qui entre ou qui sort",
+      "Beaucoup de marques tombent avant la deuxième capture"
+     ],
+     "ht": [
+      "Dezyèm kapti a fèt kèk jou apre, lè pwason ki make yo fin melanje ak lòt yo",
+      "Mak yo pa fè pwason yo mal",
+      "Basen an pa gen okenn ti rivyè k ap antre oswa k ap soti",
+      "Anpil mak tonbe anvan dezyèm kapti a"
+     ],
+     "es": [
+      "La segunda captura se hace unos días después, cuando los peces marcados ya se mezclaron con los demás",
+      "Las marcas no dañan a los peces",
+      "El estanque no tiene ningún arroyo que entre o salga",
+      "Muchas marcas se caen antes de la segunda captura"
+     ]
+    },
+    "a": 3,
+    "why": {
+     "en": "If marks fall off, some marked fish are counted as unmarked, so R is too small, and N ≈ M × C ÷ R becomes too big. The other three situations are exactly what the method needs.",
+     "fr": "Si des marques tombent, certains poissons marqués sont comptés comme non marqués : R est trop petit, et N ≈ M × C ÷ R devient trop grand. Les trois autres situations sont justement ce dont la méthode a besoin.",
+     "ht": "Si mak yo tonbe, kèk pwason ki te make konte kòm pwason ki pa make, kidonk R twò piti, e N ≈ M × C ÷ R vin twò gwo. Twa lòt sitiyasyon yo se egzakteman sa metòd la bezwen.",
+     "es": "Si se caen marcas, algunos peces marcados se cuentan como no marcados: R es demasiado pequeño y N ≈ M × C ÷ R resulta demasiado grande. Las otras tres situaciones son justo lo que el método necesita."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up pond is thought to hold about 600 frogs. Researchers mark 50 frogs and release them. In a second catch of 72 frogs, about how many marked frogs should they expect?",
+     "fr": "On pense qu’un étang inventé abrite environ 600 grenouilles. Des chercheurs marquent 50 grenouilles et les relâchent. Dans une deuxième capture de 72 grenouilles, environ combien de grenouilles marquées doivent-ils s’attendre à trouver ?",
+     "ht": "Yo panse yon basen envante gen anviwon 600 krapo. Chèchè yo make 50 krapo epi yo lage yo. Nan yon dezyèm kapti 72 krapo, anviwon konbyen krapo ki make yo ta dwe atann?",
+     "es": "Se cree que un estanque inventado tiene unas 600 ranas. Unos investigadores marcan 50 ranas y las sueltan. En una segunda captura de 72 ranas, ¿aproximadamente cuántas ranas marcadas deberían esperar?"
+    },
+    "a": "6",
+    "calc": "72*50/600",
+    "why": {
+     "en": "Marked share in the pond: 50 ÷ 600 = 1/12. Expected in the catch: 72 × 1/12 = 6 marked frogs (from R = M × C ÷ N).",
+     "fr": "Part marquée dans l’étang : 50 ÷ 600 = 1/12. Attendu dans la capture : 72 × 1/12 = 6 grenouilles marquées (car R = M × C ÷ N).",
+     "ht": "Pati ki make nan basen an: 50 ÷ 600 = 1/12. Sa nou atann nan kapti a: 72 × 1/12 = 6 krapo make (paske R = M × C ÷ N).",
+     "es": "Proporción marcada en el estanque: 50 ÷ 600 = 1/12. Lo esperado en la captura: 72 × 1/12 = 6 ranas marcadas (porque R = M × C ÷ N)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Using the rough rule margin of error ≈ 100 ÷ √n percentage points, what is the margin of error for a random sample of 400 people?",
+     "fr": "Avec la règle approchée marge d’erreur ≈ 100 ÷ √n points de pourcentage, quelle est la marge d’erreur pour un échantillon aléatoire de 400 personnes ?",
+     "ht": "Avèk règ apeprè a marj erè ≈ 100 ÷ √n pwen pousantaj, ki marj erè pou yon echantiyon o aza 400 moun?",
+     "es": "Con la regla aproximada margen de error ≈ 100 ÷ √n puntos porcentuales, ¿cuál es el margen de error para una muestra aleatoria de 400 personas?"
+    },
+    "a": "5",
+    "calc": "100/400^0.5",
+    "why": {
+     "en": "√400 = 20, and 100 ÷ 20 = 5 percentage points. A result of 40% would mean \"probably between 35% and 45%\".",
+     "fr": "√400 = 20, et 100 ÷ 20 = 5 points de pourcentage. Un résultat de 40 % voudrait dire « probablement entre 35 % et 45 % ».",
+     "ht": "√400 = 20, e 100 ÷ 20 = 5 pwen pousantaj. Yon rezilta 40% ta vle di \"pwobableman ant 35% ak 45%\".",
+     "es": "√400 = 20, y 100 ÷ 20 = 5 puntos porcentuales. Un resultado del 40 % significaría «probablemente entre 35 % y 45 %»."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "With the same rough rule (margin ≈ 100 ÷ √n), how many people must a random sample have for a margin of error of 2 percentage points?",
+     "fr": "Avec la même règle approchée (marge ≈ 100 ÷ √n), combien de personnes faut-il dans un échantillon aléatoire pour une marge d’erreur de 2 points de pourcentage ?",
+     "ht": "Avèk menm règ apeprè a (marj ≈ 100 ÷ √n), konbyen moun yon echantiyon o aza bezwen pou yon marj erè 2 pwen pousantaj?",
+     "es": "Con la misma regla aproximada (margen ≈ 100 ÷ √n), ¿cuántas personas debe tener una muestra aleatoria para un margen de error de 2 puntos porcentuales?"
+    },
+    "a": "2500",
+    "calc": "(100/2)^2",
+    "why": {
+     "en": "100 ÷ √n = 2 means √n = 50, so n = 50² = 2 500 people.",
+     "fr": "100 ÷ √n = 2 signifie √n = 50, donc n = 50² = 2 500 personnes.",
+     "ht": "100 ÷ √n = 2 vle di √n = 50, kidonk n = 50² = 2 500 moun.",
+     "es": "100 ÷ √n = 2 significa √n = 50, así que n = 50² = 2500 personas."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A random sample of 100 people gives a margin of error of about 10 percentage points. By how many times must the sample size be multiplied to get a margin of about 5 points?",
+     "fr": "Un échantillon aléatoire de 100 personnes donne une marge d’erreur d’environ 10 points de pourcentage. Par combien faut-il multiplier la taille de l’échantillon pour obtenir une marge d’environ 5 points ?",
+     "ht": "Yon echantiyon o aza 100 moun bay yon marj erè anviwon 10 pwen pousantaj. Pa konbyen fwa yo dwe miltipliye gwosè echantiyon an pou jwenn yon marj anviwon 5 pwen?",
+     "es": "Una muestra aleatoria de 100 personas da un margen de error de unos 10 puntos porcentuales. ¿Por cuántas veces hay que multiplicar el tamaño de la muestra para obtener un margen de unos 5 puntos?"
+    },
+    "a": "4",
+    "calc": "(100/5)^2/(100/10)^2",
+    "why": {
+     "en": "For 5 points, √n = 100 ÷ 5 = 20, so n = 400; for 10 points n = 100. 400 ÷ 100 = 4: halving the margin needs four times the sample.",
+     "fr": "Pour 5 points, √n = 100 ÷ 5 = 20, donc n = 400 ; pour 10 points, n = 100. 400 ÷ 100 = 4 : diviser la marge par deux demande un échantillon quatre fois plus grand.",
+     "ht": "Pou 5 pwen, √n = 100 ÷ 5 = 20, kidonk n = 400; pou 10 pwen n = 100. 400 ÷ 100 = 4: pou divize marj la pa de, fòk echantiyon an kat fwa pi gwo.",
+     "es": "Para 5 puntos, √n = 100 ÷ 5 = 20, así que n = 400; para 10 puntos, n = 100. 400 ÷ 100 = 4: reducir el margen a la mitad exige una muestra cuatro veces mayor."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A random poll of 625 voters finds 56% support for a plan. Using margin ≈ 100 ÷ √n, what is the LOWEST percent the true support is likely to be?",
+     "fr": "Un sondage aléatoire auprès de 625 électeurs trouve 56 % de soutien à un projet. Avec la marge ≈ 100 ÷ √n, quel est le pourcentage LE PLUS BAS que le vrai soutien a des chances d’avoir ?",
+     "ht": "Yon sondaj o aza sou 625 votan jwenn 56% sipò pou yon plan. Avèk marj ≈ 100 ÷ √n, ki pousantaj ki PI BA vrè sipò a gen chans pou l ye?",
+     "es": "Una encuesta aleatoria a 625 votantes encuentra un 56 % de apoyo a un plan. Con margen ≈ 100 ÷ √n, ¿cuál es el porcentaje MÁS BAJO que probablemente tenga el apoyo verdadero?"
+    },
+    "a": "52",
+    "calc": "56-100/625^0.5",
+    "why": {
+     "en": "√625 = 25, margin ≈ 100 ÷ 25 = 4 points. Likely range 52% to 60%. Even the lowest value is above 50%, so the plan very likely has majority support.",
+     "fr": "√625 = 25, marge ≈ 100 ÷ 25 = 4 points. Intervalle probable : de 52 % à 60 %. Même la valeur la plus basse dépasse 50 % : le projet a très probablement une majorité.",
+     "ht": "√625 = 25, marj ≈ 100 ÷ 25 = 4 pwen. Entèval pwobab: 52% rive 60%. Menm pi ba valè a plis pase 50%, kidonk plan an gen majorite prèske sèten.",
+     "es": "√625 = 25, margen ≈ 100 ÷ 25 = 4 puntos. Intervalo probable: de 52 % a 60 %. Incluso el valor más bajo supera el 50 %, así que es muy probable que el plan tenga mayoría."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Made-up region: 20 000 adults in town and 60 000 in the countryside. A survey asks 200 adults in each. 60% of the town sample and 30% of the countryside sample support a plan. What is the correctly WEIGHTED estimate of support in the whole region, in percent?",
+     "fr": "Région inventée : 20 000 adultes en ville et 60 000 à la campagne. Une enquête interroge 200 adultes de chaque côté. 60 % de l’échantillon de la ville et 30 % de celui de la campagne soutiennent un projet. Quelle est l’estimation correctement PONDÉRÉE du soutien dans toute la région, en pourcentage ?",
+     "ht": "Rejyon envante: 20 000 granmoun lavil ak 60 000 andeyò. Yon sondaj kesyone 200 granmoun nan chak. 60% echantiyon lavil la ak 30% echantiyon andeyò a dakò ak yon plan. Ki estimasyon ki PONDERE kòrèkteman pou sipò nan tout rejyon an, an pousantaj?",
+     "es": "Región inventada: 20 000 adultos en la ciudad y 60 000 en el campo. Una encuesta pregunta a 200 adultos de cada lado. El 60 % de la muestra de la ciudad y el 30 % de la del campo apoyan un plan. ¿Cuál es la estimación correctamente PONDERADA del apoyo en toda la región, en porcentaje?"
+    },
+    "a": "37.5",
+    "calc": "(0.6*20000+0.3*60000)/(20000+60000)*100",
+    "why": {
+     "en": "Weights are the shares of the population: town 20 000 ÷ 80 000 = 0.25, countryside 0.75. Estimate 0.25 × 60 + 0.75 × 30 = 15 + 22.5 = 37.5%. (Or: 12 000 + 18 000 = 30 000 supporters out of 80 000.)",
+     "fr": "Les poids sont les parts de la population : ville 20 000 ÷ 80 000 = 0,25, campagne 0,75. Estimation 0,25 × 60 + 0,75 × 30 = 15 + 22,5 = 37,5 %. (Ou : 12 000 + 18 000 = 30 000 partisans sur 80 000.)",
+     "ht": "Pwa yo se pati popilasyon an: lavil 20 000 ÷ 80 000 = 0.25, andeyò 0.75. Estimasyon 0.25 × 60 + 0.75 × 30 = 15 + 22.5 = 37.5%. (Oswa: 12 000 + 18 000 = 30 000 moun ki dakò sou 80 000.)",
+     "es": "Los pesos son las proporciones de la población: ciudad 20 000 ÷ 80 000 = 0,25, campo 0,75. Estimación 0,25 × 60 + 0,75 × 30 = 15 + 22,5 = 37,5 %. (O bien: 12 000 + 18 000 = 30 000 partidarios de 80 000.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same survey (200 town adults, 60% support; 200 countryside adults, 30% support). If you simply pooled all 400 answers WITHOUT weighting, what percent would you get?",
+     "fr": "Même enquête (200 adultes en ville, 60 % de soutien ; 200 à la campagne, 30 % de soutien). Si tu regroupais simplement les 400 réponses SANS pondérer, quel pourcentage obtiendrais-tu ?",
+     "ht": "Menm sondaj la (200 granmoun lavil, 60% dakò; 200 granmoun andeyò, 30% dakò). Si ou te senpman mete tout 400 repons yo ansanm SAN ponderasyon, ki pousantaj ou ta jwenn?",
+     "es": "La misma encuesta (200 adultos de la ciudad, 60 % de apoyo; 200 del campo, 30 % de apoyo). Si juntaras simplemente las 400 respuestas SIN ponderar, ¿qué porcentaje obtendrías?"
+    },
+    "a": "45",
+    "calc": "(0.6*200+0.3*200)/400*100",
+    "why": {
+     "en": "120 + 60 = 180 supporters out of 400 = 45%. This is 7.5 points too high, because the town makes up half of the sample but only a quarter of the region.",
+     "fr": "120 + 60 = 180 partisans sur 400 = 45 %. C’est 7,5 points de trop, car la ville fait la moitié de l’échantillon mais seulement un quart de la région.",
+     "ht": "120 + 60 = 180 moun ki dakò sou 400 = 45%. Sa twò wo pa 7.5 pwen, paske lavil la fè mwatye echantiyon an men sèlman yon ka rejyon an.",
+     "es": "120 + 60 = 180 partidarios de 400 = 45 %. Son 7,5 puntos de más, porque la ciudad es la mitad de la muestra pero solo una cuarta parte de la región."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "In the same survey, each countryside adult in the sample \"stands for\" how many countryside adults of the region (60 000 adults, 200 sampled)?",
+     "fr": "Dans la même enquête, chaque adulte de la campagne de l’échantillon « représente » combien d’adultes de la campagne de la région (60 000 adultes, 200 interrogés) ?",
+     "ht": "Nan menm sondaj la, chak granmoun andeyò ki nan echantiyon an \"reprezante\" konbyen granmoun andeyò nan rejyon an (60 000 granmoun, yo kesyone 200)?",
+     "es": "En la misma encuesta, cada adulto del campo en la muestra «representa» a cuántos adultos del campo de la región (60 000 adultos, 200 entrevistados)?"
+    },
+    "a": "300",
+    "calc": "60000/200",
+    "why": {
+     "en": "Weight = stratum size ÷ stratum sample = 60 000 ÷ 200 = 300 adults. A town adult stands for only 20 000 ÷ 200 = 100, so each countryside answer must count 3 times as much.",
+     "fr": "Poids = taille de la strate ÷ échantillon de la strate = 60 000 ÷ 200 = 300 adultes. Un adulte de la ville n’en représente que 20 000 ÷ 200 = 100 : chaque réponse de la campagne doit compter 3 fois plus.",
+     "ht": "Pwa = gwosè strat la ÷ echantiyon strat la = 60 000 ÷ 200 = 300 granmoun. Yon granmoun lavil reprezante sèlman 20 000 ÷ 200 = 100, kidonk chak repons andeyò dwe konte 3 fwa plis.",
+     "es": "Peso = tamaño del estrato ÷ muestra del estrato = 60 000 ÷ 200 = 300 adultos. Un adulto de la ciudad representa solo a 20 000 ÷ 200 = 100, así que cada respuesta del campo debe contar 3 veces más."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Why must the results of that survey be weighted before giving one percent for the whole region?",
+     "fr": "Pourquoi faut-il pondérer les résultats de cette enquête avant de donner un pourcentage pour toute la région ?",
+     "ht": "Poukisa fòk yo pondere rezilta sondaj sa a anvan yo bay yon sèl pousantaj pou tout rejyon an?",
+     "es": "¿Por qué hay que ponderar los resultados de esa encuesta antes de dar un solo porcentaje para toda la región?"
+    },
+    "o": {
+     "en": [
+      "Because the town is over-represented: it is half of the sample but only a quarter of the population",
+      "Because the countryside sample was not random",
+      "Because 400 people is too few for any estimate",
+      "Because weighting always makes the result bigger"
+     ],
+     "fr": [
+      "Parce que la ville est surreprésentée : elle fait la moitié de l’échantillon mais seulement un quart de la population",
+      "Parce que l’échantillon de la campagne n’était pas aléatoire",
+      "Parce que 400 personnes, c’est trop peu pour toute estimation",
+      "Parce que la pondération rend toujours le résultat plus grand"
+     ],
+     "ht": [
+      "Paske lavil la gen twòp plas: li fè mwatye echantiyon an men sèlman yon ka popilasyon an",
+      "Paske echantiyon andeyò a pa t o aza",
+      "Paske 400 moun twò piti pou nenpòt estimasyon",
+      "Paske ponderasyon toujou fè rezilta a pi gwo"
+     ],
+     "es": [
+      "Porque la ciudad está sobrerrepresentada: es la mitad de la muestra pero solo una cuarta parte de la población",
+      "Porque la muestra del campo no era aleatoria",
+      "Porque 400 personas son muy pocas para cualquier estimación",
+      "Porque ponderar siempre hace el resultado más grande"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Equal samples from unequal strata give the small stratum too much weight. Weighting by population shares fixes this; here it makes the result smaller (37.5% instead of 45%), not bigger.",
+     "fr": "Des échantillons égaux dans des strates inégales donnent trop de poids à la petite strate. Pondérer par les parts de la population corrige cela ; ici, le résultat devient plus petit (37,5 % au lieu de 45 %), pas plus grand.",
+     "ht": "Echantiyon egal nan strat ki pa egal bay ti strat la twòp pwa. Ponderasyon ak pati popilasyon an korije sa; isit li fè rezilta a pi piti (37.5% olye 45%), pa pi gwo.",
+     "es": "Muestras iguales de estratos desiguales dan demasiado peso al estrato pequeño. Ponderar por las proporciones de la población lo corrige; aquí el resultado baja (37,5 % en lugar de 45 %), no sube."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A polling company multiplies its sample size by 4 (from 500 to 2 000 people, still chosen at random). What happens to its margin of error, roughly?",
+     "fr": "Un institut de sondage multiplie la taille de son échantillon par 4 (de 500 à 2 000 personnes, toujours choisies au hasard). Que devient à peu près sa marge d’erreur ?",
+     "ht": "Yon konpayi sondaj miltipliye gwosè echantiyon li pa 4 (soti 500 rive 2 000 moun, toujou chwazi o aza). Kisa ki rive marj erè li, apeprè?",
+     "es": "Una empresa de encuestas multiplica el tamaño de su muestra por 4 (de 500 a 2000 personas, siempre elegidas al azar). ¿Qué pasa aproximadamente con su margen de error?"
+    },
+    "o": {
+     "en": [
+      "It becomes 4 times smaller",
+      "It stays the same",
+      "It becomes about half as big",
+      "It becomes 4 times bigger"
+     ],
+     "fr": [
+      "Elle devient 4 fois plus petite",
+      "Elle reste la même",
+      "Elle devient environ deux fois plus petite",
+      "Elle devient 4 fois plus grande"
+     ],
+     "ht": [
+      "Li vin 4 fwa pi piti",
+      "Li rete menm jan an",
+      "Li vin anviwon de fwa pi piti",
+      "Li vin 4 fwa pi gwo"
+     ],
+     "es": [
+      "Se vuelve 4 veces más pequeño",
+      "Sigue igual",
+      "Se vuelve más o menos la mitad",
+      "Se vuelve 4 veces más grande"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "The margin is about 100 ÷ √n, and √4 = 2: multiplying n by 4 divides the margin by 2. For 500 people it is about 4.5 points; for 2 000 about 2.2 points.",
+     "fr": "La marge vaut environ 100 ÷ √n, et √4 = 2 : multiplier n par 4 divise la marge par 2. Pour 500 personnes elle vaut environ 4,5 points ; pour 2 000, environ 2,2 points.",
+     "ht": "Marj la se anviwon 100 ÷ √n, e √4 = 2: miltipliye n pa 4 divize marj la pa 2. Pou 500 moun li anviwon 4.5 pwen; pou 2 000 anviwon 2.2 pwen.",
+     "es": "El margen es de unos 100 ÷ √n, y √4 = 2: multiplicar n por 4 divide el margen entre 2. Para 500 personas es de unos 4,5 puntos; para 2000, de unos 2,2 puntos."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): estimate the number of beans in a jar by capture–recapture, then check. With a parent's permission, fill a jar or a bowl with plenty of light-coloured dry beans (do not count them). (1) Take out one cupful, count it and type that number in A1 (this is M, the \"marked\" animals). Put those light beans aside and put the SAME number of dark beans into the jar instead — the dark beans are now the marked ones. Stir very well. (2) Without looking, take a cupful (the second catch). Type the number of beans in the cup in A2 and the number of dark ones among them in B2. Put them back and stir. (3) Repeat four more times, in rows 3 to 6. (4) In C2 type =A1*A2/B2 (the Lincoln–Petersen estimate N ≈ M × C ÷ R); in C3 type =A1*A3/B3, and so on down to C6 (keep A1 in every formula). (5) In A8 type =SUM(A2:A6), in B8 type =SUM(B2:B6) and in C8 type =A1*A8/B8: an estimate that uses all five catches together. (6) Now count every bean in the jar (light and dark) and type the total in A10; in C10 type =C8/A10*100 (your estimate as a percent of the truth). (7) Finish with five sentences: how much the five single estimates in column C varied, whether the combined estimate C8 was closer to the truth, which of the four assumptions of capture–recapture your experiment kept or broke, what would happen if you did not stir, and what the rough margin of error 100 ÷ √n says about a catch the size of yours.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : estimer le nombre de haricots d’un bocal par capture–recapture, puis vérifier. Avec la permission d’un parent, remplis un bocal ou un bol avec beaucoup de haricots secs clairs (ne les compte pas). (1) Sors une tasse pleine, compte-la et tape ce nombre dans A1 (c’est M, les animaux « marqués »). Mets ces haricots clairs de côté et verse à la place le MÊME nombre de haricots foncés dans le bocal — les haricots foncés sont maintenant les marqués. Remue très bien. (2) Sans regarder, prends une tasse pleine (la deuxième capture). Tape le nombre de grains de la tasse dans A2 et le nombre de haricots foncés parmi eux dans B2. Remets-les et remue. (3) Recommence quatre fois, dans les lignes 3 à 6. (4) Dans C2, tape =A1*A2/B2 (l’estimation de Lincoln–Petersen N ≈ M × C ÷ R) ; dans C3, tape =A1*A3/B3, et ainsi de suite jusqu’à C6 (garde A1 dans chaque formule). (5) Dans A8, tape =SUM(A2:A6), dans B8 tape =SUM(B2:B6) et dans C8 tape =A1*A8/B8 : une estimation qui utilise les cinq captures ensemble. (6) Compte maintenant tous les grains du bocal (clairs et foncés) et tape le total dans A10 ; dans C10 tape =C8/A10*100 (ton estimation en pourcentage de la vraie valeur). (7) Termine par cinq phrases : de combien les cinq estimations de la colonne C ont varié, si l’estimation combinée C8 était plus proche de la vérité, lesquelles des quatre hypothèses de la capture–recapture ton expérience a respectées ou non, ce qui se passerait si tu ne remuais pas, et ce que la marge d’erreur approchée 100 ÷ √n dit d’une capture de la taille de la tienne.",
+   "ht": "Pwojè pou ale pi fon (20 a 30 minit, tape nan jounal ou): estime kantite pwa ki nan yon bokal ak kapti–rekapti, epi verifye. Avèk pèmisyon yon paran, plen yon bokal oswa yon bòl ak anpil pwa sèk klè (pa konte yo). (1) Retire yon tas plen, konte l epi tape kantite sa a nan A1 (se M, bèt ki \"make\" yo). Mete pwa klè sa yo sou kote epi mete MENM kantite pwa nwa nan bokal la nan plas yo — kounye a se pwa nwa yo ki make. Brase byen byen. (2) San gade, pran yon tas plen (dezyèm kapti a). Tape kantite grenn ki nan tas la nan A2 ak kantite pwa nwa ladan yo nan B2. Remete yo epi brase. (3) Rekòmanse kat lòt fwa, nan ranje 3 rive 6. (4) Nan C2 tape =A1*A2/B2 (estimasyon Lincoln–Petersen N ≈ M × C ÷ R); nan C3 tape =A1*A3/B3, e konsa desann rive C6 (kenbe A1 nan chak fòmil). (5) Nan A8 tape =SUM(A2:A6), nan B8 tape =SUM(B2:B6) e nan C8 tape =A1*A8/B8: yon estimasyon ki sèvi ak senk kapti yo ansanm. (6) Kounye a konte chak grenn ki nan bokal la (klè ak nwa) epi tape total la nan A10; nan C10 tape =C8/A10*100 (estimasyon ou an pousantaj vrè valè a). (7) Fini ak senk fraz: konbyen senk estimasyon nan kolòn C yo te varye, si estimasyon konbine C8 la te pi pre verite a, kiyès nan kat sipozisyon kapti–rekapti yo eksperyans ou te respekte oswa kraze, sa k ta rive si ou pa t brase, ak sa marj erè apeprè 100 ÷ √n di sou yon kapti ki gen gwosè pa ou a.",
+   "es": "Proyecto para profundizar (20 a 30 minutos, escrito en tu diario): estima el número de frijoles de un frasco por captura–recaptura y luego comprueba. Con permiso de un adulto de la familia, llena un frasco o un tazón con muchos frijoles secos claros (no los cuentes). (1) Saca una taza llena, cuéntala y escribe ese número en A1 (es M, los animales «marcados»). Aparta esos frijoles claros y pon en su lugar el MISMO número de frijoles oscuros en el frasco: ahora los oscuros son los marcados. Revuelve muy bien. (2) Sin mirar, saca una taza llena (la segunda captura). Escribe el número de granos de la taza en A2 y el número de frijoles oscuros entre ellos en B2. Devuélvelos y revuelve. (3) Repite cuatro veces más, en las filas 3 a 6. (4) En C2 escribe =A1*A2/B2 (la estimación de Lincoln–Petersen N ≈ M × C ÷ R); en C3 escribe =A1*A3/B3, y así hasta C6 (mantén A1 en cada fórmula). (5) En A8 escribe =SUM(A2:A6), en B8 escribe =SUM(B2:B6) y en C8 escribe =A1*A8/B8: una estimación que usa las cinco capturas juntas. (6) Ahora cuenta todos los granos del frasco (claros y oscuros) y escribe el total en A10; en C10 escribe =C8/A10*100 (tu estimación como porcentaje del valor real). (7) Termina con cinco oraciones: cuánto variaron las cinco estimaciones de la columna C, si la estimación combinada C8 quedó más cerca de la verdad, cuáles de los cuatro supuestos de la captura–recaptura respetó o rompió tu experimento, qué pasaría si no revolvieras y qué dice el margen de error aproximado 100 ÷ √n sobre una captura del tamaño de la tuya."
+  }
+ }
+}
