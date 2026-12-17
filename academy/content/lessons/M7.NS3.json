@@ -1,0 +1,1272 @@
+{
+ "skill": "M7.NS3",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Primes, HCF/LCM by prime factorisation, squares/cubes and roots, index notation",
+  "fr": "Nombres premiers, PGCD/PPCM par décomposition, carrés, cubes et racines",
+  "ht": "Nonm premye, PGKD/PPKM ak dekonpozisyon, kare, kib ak rasin",
+  "es": "Números primos, MCD y mcm por factorización, cuadrados, cubos y raíces, notación de potencias"
+ },
+ "goals": {
+  "en": [
+   "Tell primes from composite numbers, use divisibility tests, and write any whole number as a product of primes in index notation (360 = 2³ × 3² × 5)",
+   "Find the highest common factor (HCF, also called GCF) and the lowest common multiple (LCM) by prime factorisation, and choose the right one in problems about tiles, bags and timetables",
+   "Know squares and cubes, find square roots and cube roots (exact or estimated between two whole numbers), and use the first laws of indices"
+  ],
+  "fr": [
+   "Distinguer les nombres premiers des nombres composés, utiliser les critères de divisibilité et écrire tout entier comme produit de facteurs premiers en notation puissance (360 = 2³ × 3² × 5)",
+   "Trouver le PGCD (plus grand commun diviseur) et le PPCM (plus petit commun multiple) par décomposition en facteurs premiers, et choisir le bon dans des problèmes de carreaux, de sachets et d’horaires",
+   "Connaître les carrés et les cubes, trouver des racines carrées et cubiques (exactes ou encadrées entre deux entiers) et utiliser les premières règles des puissances"
+  ],
+  "ht": [
+   "Fè diferans ant nonm premye ak nonm konpoze, sèvi ak tès divizibilite, epi ekri nenpòt nonm antye kòm pwodwi faktè premye ak notasyon ekspozan (360 = 2³ × 3² × 5)",
+   "Jwenn PGKD (pi gwo divizè komen) ak PPKM (pi piti miltip komen) ak dekonpozisyon an faktè premye, epi chwazi bon an nan pwoblèm sou mozayik, sachè ak orè",
+   "Konnen kare ak kib, jwenn rasin kare ak rasin kib (egzat oswa ant de nonm antye), epi sèvi ak premye règ ekspozan yo"
+  ],
+  "es": [
+   "Distinguir los primos de los compuestos, usar los criterios de divisibilidad y escribir cualquier número natural como producto de primos en notación de potencias (360 = 2³ × 3² × 5)",
+   "Hallar el máximo común divisor (MCD) y el mínimo común múltiplo (mcm) por factorización prima, y elegir el adecuado en problemas de baldosas, bolsas y horarios",
+   "Conocer los cuadrados y los cubos, hallar raíces cuadradas y cúbicas (exactas o entre dos números enteros) y usar las primeras leyes de los exponentes"
+  ]
+ },
+ "explain": {
+  "en": [
+   "PRIMES AND COMPOSITES. A prime number has exactly two different factors: 1 and itself (2, 3, 5, 7, 11, 13, 17, 19, 23, 29 …). A composite number has more than two factors (12 has 1, 2, 3, 4, 6, 12). The number 1 is neither prime nor composite: it has only one factor. 2 is the only even prime, because every other even number can be divided by 2.",
+   "DIVISIBILITY TESTS. By 2: the last digit is even. By 3: the sum of the digits is divisible by 3 (5172: 5 + 1 + 7 + 2 = 15, so yes). By 4: the last two digits make a multiple of 4. By 5: it ends in 0 or 5. By 6: it passes the tests for 2 and 3. By 9: the digit sum is divisible by 9. By 10: it ends in 0. To check whether n is prime, you only need to try the primes up to √n: 97 is not divisible by 2, 3, 5 or 7, and 11² = 121 > 97, so 97 is prime.",
+   "PRIME FACTORISATION AND INDEX NOTATION. Type a factor tree: split the number into two factors, then split again until every branch is prime. 360 → 36 × 10 → (6 × 6) × (2 × 5) → 2 × 3 × 2 × 3 × 2 × 5. Collect equal primes with an index (power): 360 = 2³ × 3² × 5. In 2³ the 2 is the base and the 3 is the index (exponent). Every whole number greater than 1 has exactly one prime factorisation, whatever tree you start with — mathematicians call this the fundamental theorem of arithmetic.",
+   "HCF AND LCM BY PRIME FACTORISATION. Write both numbers as products of primes. HCF: take only the primes they share, each with the SMALLER index. LCM: take every prime that appears, each with the BIGGER index. 72 = 2³ × 3² and 60 = 2² × 3 × 5, so HCF = 2² × 3 = 12 and LCM = 2³ × 3² × 5 = 360. You can also think of two overlapping circles (a Venn diagram in words): the shared primes 2, 2, 3 go in the middle (their product is the HCF); all the primes in both circles together, 2, 2, 2, 3, 3, 5, multiply to the LCM. Check: for two numbers, HCF × LCM = the product of the numbers (12 × 360 = 4320 = 72 × 60).",
+   "WHICH ONE DO I NEED? Use the HCF when you cut or share things into the LARGEST equal pieces with nothing left over: the biggest square tiles for a floor, the most identical gift bags. Use the LCM when things repeat and you want the next time they MEET again: two buses leaving every 12 and 18 minutes leave together again after 36 minutes; lights that flash every 4 s and 6 s flash together every 12 s.",
+   "SQUARES, CUBES AND ROOTS. Squares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225. Cubes: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000. The square root √ undoes squaring (√196 = 14 because 14² = 196); the cube root ∛ undoes cubing (∛343 = 7 because 7³ = 343). A whole number is a perfect square when every index in its prime factorisation is even (36 = 2² × 3²), and a perfect cube when every index is a multiple of 3. √(a × b) = √a × √b: √(16 × 25) = 4 × 5 = 20. A root that is not whole can be placed between two whole numbers: 49 < 50 < 64, so √50 is between 7 and 8, close to 7.",
+   "LAWS OF INDICES (a first look). With the SAME base: multiplying adds the indices, aᵐ × aⁿ = aᵐ⁺ⁿ (2⁵ × 2³ = 2⁸ = 256); dividing subtracts them, aᵐ ÷ aⁿ = aᵐ⁻ⁿ (7⁹ ÷ 7⁶ = 7³ = 343); a power of a power multiplies them, (aᵐ)ⁿ = aᵐⁿ ((3²)³ = 3⁶ = 729). These rules do not work for different bases: 2³ × 3² is not 6⁵. On a phone, type a power with ^ : 2^5 means 2⁵."
+  ],
+  "fr": [
+   "NOMBRES PREMIERS ET COMPOSÉS. Un nombre premier a exactement deux diviseurs différents : 1 et lui-même (2, 3, 5, 7, 11, 13, 17, 19, 23, 29 …). Un nombre composé a plus de deux diviseurs (12 a 1, 2, 3, 4, 6, 12). Le nombre 1 n’est ni premier ni composé : il n’a qu’un seul diviseur. 2 est le seul nombre premier pair, car tous les autres nombres pairs sont divisibles par 2.",
+   "CRITÈRES DE DIVISIBILITÉ. Par 2 : le dernier chiffre est pair. Par 3 : la somme des chiffres est divisible par 3 (5172 : 5 + 1 + 7 + 2 = 15, donc oui). Par 4 : le nombre formé par les deux derniers chiffres est un multiple de 4. Par 5 : il se termine par 0 ou 5. Par 6 : il passe les critères de 2 et de 3. Par 9 : la somme des chiffres est divisible par 9. Par 10 : il se termine par 0. Pour savoir si n est premier, il suffit d’essayer les nombres premiers jusqu’à √n : 97 n’est divisible ni par 2, ni par 3, ni par 5, ni par 7, et 11² = 121 > 97, donc 97 est premier.",
+   "DÉCOMPOSITION EN FACTEURS PREMIERS ET NOTATION PUISSANCE. Tape un arbre de facteurs : écris le nombre comme produit de deux facteurs, puis recommence jusqu’à ce que chaque branche soit un nombre premier. 360 → 36 × 10 → (6 × 6) × (2 × 5) → 2 × 3 × 2 × 3 × 2 × 5. On regroupe les facteurs égaux avec un exposant : 360 = 2³ × 3² × 5. Dans 2³, 2 est la base et 3 est l’exposant. Tout entier supérieur à 1 a une seule décomposition en facteurs premiers, quel que soit l’arbre de départ — c’est le théorème fondamental de l’arithmétique.",
+   "PGCD ET PPCM PAR DÉCOMPOSITION. Décompose les deux nombres. PGCD : on prend seulement les facteurs premiers communs, chacun avec le PLUS PETIT exposant. PPCM : on prend tous les facteurs premiers qui apparaissent, chacun avec le PLUS GRAND exposant. 72 = 2³ × 3² et 60 = 2² × 3 × 5, donc PGCD = 2² × 3 = 12 et PPCM = 2³ × 3² × 5 = 360. On peut aussi imaginer deux cercles qui se chevauchent (un diagramme de Venn décrit en mots) : les facteurs communs 2, 2, 3 vont au milieu (leur produit est le PGCD) ; tous les facteurs des deux cercles ensemble, 2, 2, 2, 3, 3, 5, donnent le PPCM. Vérification : pour deux nombres, PGCD × PPCM = produit des nombres (12 × 360 = 4320 = 72 × 60).",
+   "LEQUEL CHOISIR ? On utilise le PGCD quand on coupe ou partage en morceaux égaux LES PLUS GRANDS possible, sans reste : les plus grands carreaux carrés pour un sol, le plus grand nombre de sachets identiques. On utilise le PPCM quand des choses se répètent et qu’on cherche la prochaine fois où elles se RETROUVENT : deux bus qui partent toutes les 12 et 18 minutes repartent ensemble après 36 minutes ; des lampes qui clignotent toutes les 4 s et 6 s clignotent ensemble toutes les 12 s.",
+   "CARRÉS, CUBES ET RACINES. Carrés : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225. Cubes : 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000. La racine carrée √ défait le carré (√196 = 14 car 14² = 196) ; la racine cubique ∛ défait le cube (∛343 = 7 car 7³ = 343). Un entier est un carré parfait quand tous les exposants de sa décomposition sont pairs (36 = 2² × 3²), et un cube parfait quand tous les exposants sont des multiples de 3. √(a × b) = √a × √b : √(16 × 25) = 4 × 5 = 20. Une racine qui n’est pas entière s’encadre entre deux entiers : 49 < 50 < 64, donc √50 est entre 7 et 8, près de 7.",
+   "RÈGLES DES PUISSANCES (premier contact). Avec la MÊME base : multiplier additionne les exposants, aᵐ × aⁿ = aᵐ⁺ⁿ (2⁵ × 2³ = 2⁸ = 256) ; diviser les soustrait, aᵐ ÷ aⁿ = aᵐ⁻ⁿ (7⁹ ÷ 7⁶ = 7³ = 343) ; une puissance de puissance les multiplie, (aᵐ)ⁿ = aᵐⁿ ((3²)³ = 3⁶ = 729). Ces règles ne marchent pas avec des bases différentes : 2³ × 3² n’est pas 6⁵. Sur un téléphone, tape une puissance avec ^ : 2^5 veut dire 2⁵."
+  ],
+  "ht": [
+   "NONM PREMYE AK NONM KONPOZE. Yon nonm premye gen egzakteman de divizè diferan: 1 ak li menm (2, 3, 5, 7, 11, 13, 17, 19, 23, 29 …). Yon nonm konpoze gen plis pase de divizè (12 gen 1, 2, 3, 4, 6, 12). Nonm 1 pa ni premye ni konpoze: li gen yon sèl divizè. 2 se sèl nonm premye ki pè, paske tout lòt nonm pè ka divize pa 2.",
+   "TÈS DIVIZIBILITE. Pa 2: dènye chif la pè. Pa 3: sòm chif yo divizib pa 3 (5172: 5 + 1 + 7 + 2 = 15, kidonk wi). Pa 4: nonm de dènye chif yo fè a se yon miltip 4. Pa 5: li fini ak 0 oswa 5. Pa 6: li pase tès 2 ak tès 3. Pa 9: sòm chif yo divizib pa 9. Pa 10: li fini ak 0. Pou konnen si n premye, ou sèlman bezwen eseye nonm premye yo jiska √n: 97 pa divizib ni pa 2, ni pa 3, ni pa 5, ni pa 7, epi 11² = 121 > 97, kidonk 97 premye.",
+   "DEKONPOZISYON AN FAKTÈ PREMYE AK NOTASYON EKSPOZAN. Tape yon pye bwa faktè: ekri nonm lan kòm pwodwi de faktè, epi kontinye separe jiskaske chak branch se yon nonm premye. 360 → 36 × 10 → (6 × 6) × (2 × 5) → 2 × 3 × 2 × 3 × 2 × 5. Rasanble faktè ki menm yo ak yon ekspozan: 360 = 2³ × 3² × 5. Nan 2³, 2 se baz la epi 3 se ekspozan an. Chak nonm antye ki pi gran pase 1 gen yon sèl dekonpozisyon an faktè premye, kèlkeswa pye bwa ou kòmanse a — matematisyen rele sa teyorèm fondamantal aritmetik la.",
+   "PGKD AK PPKM AK DEKONPOZISYON. Dekonpoze de nonm yo. PGKD: pran sèlman faktè premye yo genyen ansanm, chak ak ekspozan ki PI PITI a. PPKM: pran tout faktè premye ki parèt, chak ak ekspozan ki PI GWO a. 72 = 2³ × 3² ak 60 = 2² × 3 × 5, kidonk PGKD = 2² × 3 = 12 epi PPKM = 2³ × 3² × 5 = 360. Ou ka imajine tou de sèk ki kwaze (yon dyagram Venn ki dekri ak mo): faktè komen 2, 2, 3 yo ale nan mitan (pwodwi yo se PGKD a); tout faktè nan de sèk yo ansanm, 2, 2, 2, 3, 3, 5, bay PPKM a. Verifikasyon: pou de nonm, PGKD × PPKM = pwodwi de nonm yo (12 × 360 = 4320 = 72 × 60).",
+   "KILÈS POU M CHWAZI? Sèvi ak PGKD lè w ap koupe oswa pataje an moso egal ki PI GWO posib, san anyen pa rete: pi gwo mozayik kare pou yon atè, plis sachè ki menm. Sèvi ak PPKM lè bagay yo repete epi w ap chèche pwochen fwa yo ap RANKONTRE ankò: de bis ki pati chak 12 ak chak 18 minit pati ansanm ankò apre 36 minit; limyè ki limen chak 4 s ak chak 6 s limen ansanm chak 12 s.",
+   "KARE, KIB AK RASIN. Kare: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225. Kib: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000. Rasin kare √ defèt kare a (√196 = 14 paske 14² = 196); rasin kib ∛ defèt kib la (∛343 = 7 paske 7³ = 343). Yon nonm antye se yon kare pafè lè tout ekspozan nan dekonpozisyon li pè (36 = 2² × 3²), epi yon kib pafè lè tout ekspozan se miltip 3. √(a × b) = √a × √b: √(16 × 25) = 4 × 5 = 20. Yon rasin ki pa antye ka mete ant de nonm antye: 49 < 50 < 64, kidonk √50 ant 7 ak 8, pre 7.",
+   "RÈG EKSPOZAN YO (premye kout je). Ak MENM baz: lè w miltipliye, ou adisyone ekspozan yo, aᵐ × aⁿ = aᵐ⁺ⁿ (2⁵ × 2³ = 2⁸ = 256); lè w divize, ou soustrè yo, aᵐ ÷ aⁿ = aᵐ⁻ⁿ (7⁹ ÷ 7⁶ = 7³ = 343); yon ekspozan sou yon ekspozan, ou miltipliye yo, (aᵐ)ⁿ = aᵐⁿ ((3²)³ = 3⁶ = 729). Règ sa yo pa mache ak baz diferan: 2³ × 3² pa 6⁵. Sou telefòn, tape yon ekspozan ak ^ : 2^5 vle di 2⁵."
+  ],
+  "es": [
+   "PRIMOS Y COMPUESTOS. Un número primo tiene exactamente dos divisores distintos: 1 y él mismo (2, 3, 5, 7, 11, 13, 17, 19, 23, 29 …). Un número compuesto tiene más de dos divisores (12 tiene 1, 2, 3, 4, 6, 12). El 1 no es primo ni compuesto: tiene un solo divisor. El 2 es el único primo par, porque todos los demás números pares se pueden dividir entre 2.",
+   "CRITERIOS DE DIVISIBILIDAD. Entre 2: la última cifra es par. Entre 3: la suma de las cifras es divisible entre 3 (5172: 5 + 1 + 7 + 2 = 15, así que sí). Entre 4: el número formado por las dos últimas cifras es múltiplo de 4. Entre 5: termina en 0 o en 5. Entre 6: cumple los criterios del 2 y del 3. Entre 9: la suma de las cifras es divisible entre 9. Entre 10: termina en 0. Para saber si n es primo basta probar los primos hasta √n: 97 no es divisible entre 2, 3, 5 ni 7, y 11² = 121 > 97, así que 97 es primo.",
+   "FACTORIZACIÓN PRIMA Y NOTACIÓN DE POTENCIAS. Escribe un árbol de factores: separa el número en dos factores y sigue separando hasta que cada rama sea un primo. 360 → 36 × 10 → (6 × 6) × (2 × 5) → 2 × 3 × 2 × 3 × 2 × 5. Agrupa los primos iguales con un exponente: 360 = 2³ × 3² × 5. En 2³, el 2 es la base y el 3 es el exponente. Todo número natural mayor que 1 tiene una sola factorización prima, empieces el árbol como empieces: es el teorema fundamental de la aritmética.",
+   "MCD Y mcm POR FACTORIZACIÓN. Factoriza los dos números. MCD: toma solo los primos comunes, cada uno con el exponente MENOR. mcm: toma todos los primos que aparecen, cada uno con el exponente MAYOR. 72 = 2³ × 3² y 60 = 2² × 3 × 5, así que MCD = 2² × 3 = 12 y mcm = 2³ × 3² × 5 = 360. También puedes pensar en dos círculos que se cruzan (un diagrama de Venn descrito con palabras): los primos comunes 2, 2, 3 van en el centro (su producto es el MCD); todos los primos de los dos círculos juntos, 2, 2, 2, 3, 3, 5, dan el mcm. Comprobación: para dos números, MCD × mcm = producto de los números (12 × 360 = 4320 = 72 × 60).",
+   "¿CUÁL NECESITO? Usa el MCD cuando cortas o repartes en trozos iguales LO MÁS GRANDES posible, sin que sobre nada: las baldosas cuadradas más grandes para un piso, el mayor número de bolsas iguales. Usa el mcm cuando algo se repite y buscas la próxima vez que COINCIDEN: dos autobuses que salen cada 12 y cada 18 minutos vuelven a salir juntos a los 36 minutos; luces que parpadean cada 4 s y cada 6 s coinciden cada 12 s.",
+   "CUADRADOS, CUBOS Y RAÍCES. Cuadrados: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225. Cubos: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000. La raíz cuadrada √ deshace el cuadrado (√196 = 14 porque 14² = 196); la raíz cúbica ∛ deshace el cubo (∛343 = 7 porque 7³ = 343). Un número natural es un cuadrado perfecto cuando todos los exponentes de su factorización son pares (36 = 2² × 3²), y un cubo perfecto cuando todos son múltiplos de 3. √(a × b) = √a × √b: √(16 × 25) = 4 × 5 = 20. Una raíz que no es entera se sitúa entre dos enteros: 49 < 50 < 64, así que √50 está entre 7 y 8, cerca de 7.",
+   "LEYES DE LOS EXPONENTES (primer contacto). Con la MISMA base: al multiplicar se suman los exponentes, aᵐ × aⁿ = aᵐ⁺ⁿ (2⁵ × 2³ = 2⁸ = 256); al dividir se restan, aᵐ ÷ aⁿ = aᵐ⁻ⁿ (7⁹ ÷ 7⁶ = 7³ = 343); una potencia de una potencia los multiplica, (aᵐ)ⁿ = aᵐⁿ ((3²)³ = 3⁶ = 729). Estas leyes no sirven con bases distintas: 2³ × 3² no es 6⁵. En el teléfono, escribe una potencia con ^ : 2^5 significa 2⁵."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Find the HCF and the LCM of 126 and 180 by prime factorisation.",
+    "fr": "Trouve le PGCD et le PPCM de 126 et 180 par décomposition en facteurs premiers.",
+    "ht": "Jwenn PGKD ak PPKM 126 ak 180 ak dekonpozisyon an faktè premye.",
+    "es": "Halla el MCD y el mcm de 126 y 180 por factorización prima."
+   },
+   "steps": {
+    "en": [
+     "126 = 2 × 63 = 2 × 9 × 7 = 2 × 3² × 7.",
+     "180 = 18 × 10 = 2 × 3² × 2 × 5 = 2² × 3² × 5.",
+     "HCF: shared primes with the smaller index: 2¹ and 3², so HCF = 2 × 9 = 18.",
+     "LCM: every prime with the bigger index: 2² × 3² × 5 × 7 = 4 × 9 × 35 = 1260.",
+     "Check: 18 × 1260 = 22 680 and 126 × 180 = 22 680 ✓."
+    ],
+    "fr": [
+     "126 = 2 × 63 = 2 × 9 × 7 = 2 × 3² × 7.",
+     "180 = 18 × 10 = 2 × 3² × 2 × 5 = 2² × 3² × 5.",
+     "PGCD : facteurs communs avec le plus petit exposant : 2¹ et 3², donc PGCD = 2 × 9 = 18.",
+     "PPCM : tous les facteurs avec le plus grand exposant : 2² × 3² × 5 × 7 = 4 × 9 × 35 = 1260.",
+     "Vérification : 18 × 1260 = 22 680 et 126 × 180 = 22 680 ✓."
+    ],
+    "ht": [
+     "126 = 2 × 63 = 2 × 9 × 7 = 2 × 3² × 7.",
+     "180 = 18 × 10 = 2 × 3² × 2 × 5 = 2² × 3² × 5.",
+     "PGKD: faktè komen ak ekspozan ki pi piti a: 2¹ ak 3², kidonk PGKD = 2 × 9 = 18.",
+     "PPKM: tout faktè ak ekspozan ki pi gwo a: 2² × 3² × 5 × 7 = 4 × 9 × 35 = 1260.",
+     "Verifikasyon: 18 × 1260 = 22 680 ak 126 × 180 = 22 680 ✓."
+    ],
+    "es": [
+     "126 = 2 × 63 = 2 × 9 × 7 = 2 × 3² × 7.",
+     "180 = 18 × 10 = 2 × 3² × 2 × 5 = 2² × 3² × 5.",
+     "MCD: primos comunes con el exponente menor: 2¹ y 3², así que MCD = 2 × 9 = 18.",
+     "mcm: todos los primos con el exponente mayor: 2² × 3² × 5 × 7 = 4 × 9 × 35 = 1260.",
+     "Comprobación: 18 × 1260 = 22 680 y 126 × 180 = 22 680 ✓."
+    ]
+   },
+   "answer": {
+    "en": "HCF = 18, LCM = 1260",
+    "fr": "PGCD = 18, PPCM = 1260",
+    "ht": "PGKD = 18, PPKM = 1260",
+    "es": "MCD = 18, mcm = 1260"
+   }
+  },
+  {
+   "q": {
+    "en": "Write 1400 as a product of primes in index notation.",
+    "fr": "Écris 1400 comme produit de facteurs premiers en notation puissance.",
+    "ht": "Ekri 1400 kòm pwodwi faktè premye ak notasyon ekspozan.",
+    "es": "Escribe 1400 como producto de primos en notación de potencias."
+   },
+   "steps": {
+    "en": [
+     "Type a factor tree: 1400 → 10 × 140.",
+     "10 → 2 × 5, and 140 → 10 × 14 → (2 × 5) × (2 × 7).",
+     "All the primes: 2, 5, 2, 5, 2, 7.",
+     "Collect: three 2s, two 5s, one 7 → 2³ × 5² × 7.",
+     "Check: 8 × 25 × 7 = 200 × 7 = 1400 ✓."
+    ],
+    "fr": [
+     "Tape un arbre de facteurs : 1400 → 10 × 140.",
+     "10 → 2 × 5, et 140 → 10 × 14 → (2 × 5) × (2 × 7).",
+     "Tous les facteurs premiers : 2, 5, 2, 5, 2, 7.",
+     "On regroupe : trois 2, deux 5, un 7 → 2³ × 5² × 7.",
+     "Vérification : 8 × 25 × 7 = 200 × 7 = 1400 ✓."
+    ],
+    "ht": [
+     "Tape yon pye bwa faktè: 1400 → 10 × 140.",
+     "10 → 2 × 5, epi 140 → 10 × 14 → (2 × 5) × (2 × 7).",
+     "Tout faktè premye yo: 2, 5, 2, 5, 2, 7.",
+     "Rasanble: twa 2, de 5, yon 7 → 2³ × 5² × 7.",
+     "Verifikasyon: 8 × 25 × 7 = 200 × 7 = 1400 ✓."
+    ],
+    "es": [
+     "Escribe un árbol de factores: 1400 → 10 × 140.",
+     "10 → 2 × 5, y 140 → 10 × 14 → (2 × 5) × (2 × 7).",
+     "Todos los primos: 2, 5, 2, 5, 2, 7.",
+     "Agrupa: tres 2, dos 5, un 7 → 2³ × 5² × 7.",
+     "Comprobación: 8 × 25 × 7 = 200 × 7 = 1400 ✓."
+    ]
+   },
+   "answer": {
+    "en": "1400 = 2³ × 5² × 7",
+    "fr": "1400 = 2³ × 5² × 7",
+    "ht": "1400 = 2³ × 5² × 7",
+    "es": "1400 = 2³ × 5² × 7"
+   }
+  },
+  {
+   "q": {
+    "en": "Between which two whole numbers is √70? Estimate it to one decimal place.",
+    "fr": "Entre quels entiers se trouve √70 ? Donne une valeur approchée au dixième.",
+    "ht": "Ant ki de nonm antye √70 ye? Bay yon estimasyon ak yon chif apre vigil la.",
+    "es": "¿Entre qué dos números enteros está √70? Estímala con una cifra decimal."
+   },
+   "steps": {
+    "en": [
+     "Find the squares on each side: 8² = 64 and 9² = 81, and 64 < 70 < 81.",
+     "So 8 < √70 < 9, nearer to 8 because 70 is closer to 64.",
+     "Try 8.3² = 68.89 and 8.4² = 70.56.",
+     "70 − 68.89 = 1.11 and 70.56 − 70 = 0.56, so 8.4 is closer."
+    ],
+    "fr": [
+     "On cherche les carrés de part et d’autre : 8² = 64 et 9² = 81, et 64 < 70 < 81.",
+     "Donc 8 < √70 < 9, plus près de 8 car 70 est plus près de 64.",
+     "On essaie 8,3² = 68,89 et 8,4² = 70,56.",
+     "70 − 68,89 = 1,11 et 70,56 − 70 = 0,56, donc 8,4 est plus proche."
+    ],
+    "ht": [
+     "Chèche kare ki sou chak bò: 8² = 64 ak 9² = 81, epi 64 < 70 < 81.",
+     "Kidonk 8 < √70 < 9, pi pre 8 paske 70 pi pre 64.",
+     "Eseye 8,3² = 68,89 ak 8,4² = 70,56.",
+     "70 − 68,89 = 1,11 ak 70,56 − 70 = 0,56, kidonk 8,4 pi pre."
+    ],
+    "es": [
+     "Busca los cuadrados a cada lado: 8² = 64 y 9² = 81, y 64 < 70 < 81.",
+     "Así que 8 < √70 < 9, más cerca de 8 porque 70 está más cerca de 64.",
+     "Prueba 8,3² = 68,89 y 8,4² = 70,56.",
+     "70 − 68,89 = 1,11 y 70,56 − 70 = 0,56, así que 8,4 está más cerca."
+    ]
+   },
+   "answer": {
+    "en": "Between 8 and 9; √70 ≈ 8.4",
+    "fr": "Entre 8 et 9 ; √70 ≈ 8,4",
+    "ht": "Ant 8 ak 9; √70 ≈ 8,4",
+    "es": "Entre 8 y 9; √70 ≈ 8,4"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Primes, composites and divisibility tests",
+    "fr": "Nombres premiers, nombres composés et critères de divisibilité",
+    "ht": "Nonm premye, nonm konpoze ak tès divizibilite",
+    "es": "Primos, compuestos y criterios de divisibilidad"
+   },
+   "world": {
+    "en": "More than 2,000 years ago the Greek scholar Eratosthenes, who worked in Alexandria in Egypt, is credited with a simple way to list primes, now called the sieve of Eratosthenes: write the numbers in order and cross out the multiples of 2, 3, 5, 7 … — what stays is prime. Today computers search for record primes with millions of digits.",
+    "fr": "Il y a plus de 2 000 ans, on attribue au savant grec Ératosthène, qui travaillait à Alexandrie en Égypte, une méthode simple pour lister les nombres premiers, le crible d’Ératosthène : on écrit les nombres dans l’ordre et on barre les multiples de 2, 3, 5, 7… — ce qui reste est premier. Aujourd’hui, des ordinateurs cherchent des nombres premiers records de plusieurs millions de chiffres.",
+    "ht": "Gen plis pase 2 000 an, yo bay save grèk Eratostèn, ki t ap travay Aleksandri nan peyi Lejip, yon metòd senp pou fè lis nonm premye, yo rele l jodi a kribl Eratostèn: ekri nonm yo nan lòd epi bare miltip 2, 3, 5, 7… — sa ki rete yo premye. Jodi a, òdinatè ap chèche nonm premye rekò ki gen plizyè milyon chif.",
+    "es": "Hace más de 2000 años, al sabio griego Eratóstenes, que trabajaba en Alejandría (Egipto), se le atribuye un método sencillo para hacer la lista de los primos, la criba de Eratóstenes: se escriben los números en orden y se tachan los múltiplos de 2, 3, 5, 7… — lo que queda es primo. Hoy, los ordenadores buscan primos récord de millones de cifras."
+   }
+  },
+  {
+   "focus": {
+    "en": "Prime factorisation, factor trees and index notation",
+    "fr": "Décomposition en facteurs premiers, arbres de facteurs et notation puissance",
+    "ht": "Dekonpozisyon an faktè premye, pye bwa faktè ak notasyon ekspozan",
+    "es": "Factorización prima, árboles de factores y notación de potencias"
+   },
+   "world": {
+    "en": "When a phone sends a bank payment or a private message, much of the security used on the internet rests on prime numbers: multiplying two very large primes is quick for a computer, but finding them again from the product is so slow that it protects the message. The same ‘one way is easy, the other is hard’ idea is behind many codes.",
+    "fr": "Quand un téléphone envoie un paiement bancaire ou un message privé, une grande partie de la sécurité d’internet repose sur les nombres premiers : multiplier deux très grands nombres premiers est rapide pour un ordinateur, mais les retrouver à partir du produit est si lent que cela protège le message. La même idée « facile dans un sens, difficile dans l’autre » est derrière beaucoup de codes.",
+    "ht": "Lè yon telefòn voye yon peman labank oswa yon mesaj prive, yon gwo pati nan sekirite entènèt la chita sou nonm premye: miltipliye de trè gwo nonm premye fè vit pou yon òdinatè, men jwenn yo ankò apati pwodwi a tèlman long sa pwoteje mesaj la. Menm lide « fasil nan yon sans, difisil nan lòt la » dèyè anpil kòd.",
+    "es": "Cuando un teléfono envía un pago bancario o un mensaje privado, buena parte de la seguridad de internet se basa en los números primos: multiplicar dos primos muy grandes es rápido para un ordenador, pero recuperarlos a partir del producto es tan lento que protege el mensaje. La misma idea de «fácil en un sentido, difícil en el otro» está detrás de muchos códigos."
+   }
+  },
+  {
+   "focus": {
+    "en": "HCF and LCM by prime factorisation; tiles, bags and timetables",
+    "fr": "PGCD et PPCM par décomposition ; carreaux, sachets et horaires",
+    "ht": "PGKD ak PPKM ak dekonpozisyon; mozayik, sachè ak orè",
+    "es": "MCD y mcm por factorización; baldosas, bolsas y horarios"
+   },
+   "world": {
+    "en": "Tilers from Port-au-Prince to Lisbon choose square tiles that fit a floor exactly — that is an HCF. Nature has an LCM story too: some periodical cicadas in North America come out of the ground only every 13 or 17 years, both primes; one explanation scientists discuss is that a prime cycle rarely lines up with the cycles of predators.",
+    "fr": "Des carreleurs, de Port-au-Prince à Lisbonne, choisissent des carreaux carrés qui couvrent un sol exactement — c’est un PGCD. La nature a aussi une histoire de PPCM : certaines cigales périodiques d’Amérique du Nord ne sortent de terre que tous les 13 ou 17 ans, deux nombres premiers ; une explication discutée par les scientifiques est qu’un cycle premier coïncide rarement avec les cycles des prédateurs.",
+    "ht": "Mason mozayik, depi Pòtoprens rive Lisbòn, chwazi mozayik kare ki kouvri yon atè egzakteman — se yon PGKD. Lanati gen yon istwa PPKM tou: kèk sigal peryodik nan Amerik di Nò sòti anba tè sèlman chak 13 oswa 17 an, de nonm premye; yon esplikasyon syantis yo diskite se ke yon sik premye raman tonbe menm lè ak sik predatè yo.",
+    "es": "Los soladores, de Puerto Príncipe a Lisboa, eligen baldosas cuadradas que cubren un piso exactamente: eso es un MCD. La naturaleza también tiene una historia de mcm: algunas cigarras periódicas de América del Norte salen de la tierra solo cada 13 o 17 años, dos primos; una explicación que discuten los científicos es que un ciclo primo rara vez coincide con los ciclos de los depredadores."
+   }
+  },
+  {
+   "focus": {
+    "en": "Squares, cubes, square roots and cube roots; estimating roots",
+    "fr": "Carrés, cubes, racines carrées et cubiques ; encadrer une racine",
+    "ht": "Kare, kib, rasin kare ak rasin kib; estime yon rasin",
+    "es": "Cuadrados, cubos, raíces cuadradas y cúbicas; estimar raíces"
+   },
+   "world": {
+    "en": "A clay tablet from ancient Babylon (in today’s Iraq), about 3,700 years old and known as YBC 7289, shows a value of √2 correct to about six decimal places. Cubes are everyday too: a cube 10 cm on each side holds 10³ = 1000 cm³, exactly one litre — the size used for a litre of water or milk everywhere the metric system is used, Haiti included.",
+    "fr": "Une tablette d’argile de l’ancienne Babylone (dans l’Irak actuel), vieille d’environ 3 700 ans et connue sous le nom de YBC 7289, donne une valeur de √2 juste à environ six décimales. Les cubes sont aussi du quotidien : un cube de 10 cm de côté contient 10³ = 1000 cm³, exactement un litre — la mesure d’un litre d’eau ou de lait partout où l’on utilise le système métrique, Haïti compris.",
+    "ht": "Yon tablèt ajil nan ansyen Babilòn (nan Irak jodi a), anviwon 3 700 an, yo rele YBC 7289, bay yon valè √2 ki bon jiska anviwon sis chif apre vigil la. Kib nan lavi chak jou tou: yon kib 10 cm chak bò kenbe 10³ = 1000 cm³, egzakteman yon lit — mezi yon lit dlo oswa lèt tout kote yo sèvi ak sistèm metrik la, Ayiti ladan l.",
+    "es": "Una tablilla de arcilla de la antigua Babilonia (en el actual Irak), de unos 3700 años y conocida como YBC 7289, da un valor de √2 correcto hasta unas seis cifras decimales. Los cubos también son cotidianos: un cubo de 10 cm de lado contiene 10³ = 1000 cm³, exactamente un litro, la medida de un litro de agua o de leche en todos los países que usan el sistema métrico, Haití incluido."
+   }
+  },
+  {
+   "focus": {
+    "en": "First laws of indices and mixed problems",
+    "fr": "Premières règles des puissances et problèmes variés",
+    "ht": "Premye règ ekspozan ak pwoblèm melanje",
+    "es": "Primeras leyes de los exponentes y problemas variados"
+   },
+   "world": {
+    "en": "Phones and computers count in powers of 2, because their memory is built from switches that are on or off: 2¹⁰ = 1024, which is why memory sizes such as 64, 128 or 256 GB are powers of 2. Scientists in every country write huge numbers with powers of 10 — the Earth is about 1.5 × 10⁸ km from the Sun.",
+    "fr": "Les téléphones et les ordinateurs comptent en puissances de 2, car leur mémoire est faite d’interrupteurs allumés ou éteints : 2¹⁰ = 1024, et c’est pourquoi des tailles de mémoire comme 64, 128 ou 256 Go sont des puissances de 2. Les scientifiques de tous les pays écrivent les très grands nombres avec des puissances de 10 — la Terre est à environ 1,5 × 10⁸ km du Soleil.",
+    "ht": "Telefòn ak òdinatè konte an pwisans 2, paske memwa yo fèt ak entèriptè ki limen oswa etenn: 2¹⁰ = 1024, se poutèt sa gwosè memwa tankou 64, 128 oswa 256 GB se pwisans 2. Syantis nan tout peyi ekri gwo nonm ak pwisans 10 — Latè a anviwon 1,5 × 10⁸ km de Solèy la.",
+    "es": "Los teléfonos y los ordenadores cuentan en potencias de 2, porque su memoria está hecha de interruptores encendidos o apagados: 2¹⁰ = 1024, y por eso tamaños de memoria como 64, 128 o 256 GB son potencias de 2. Los científicos de todos los países escriben los números enormes con potencias de 10: la Tierra está a unos 1,5 × 10⁸ km del Sol."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.NS4 — Greatest common factor and least common multiple): What is the least common multiple of 4 and 10?",
+    "fr": "Révision (M6.NS4 — PGCD et PPCM) : Quel est le plus petit commun multiple de 4 et 10 ?",
+    "ht": "Revizyon (M6.NS4 — PGKD ak PPKM (pi gwo divizè komen, pi piti miltip komen)): Ki pi piti miltip komen 4 ak 10?",
+    "es": "Repaso (M6.NS4 — Máximo común divisor y mínimo común múltiplo): ¿Cuál es el mínimo común múltiplo de 4 y 10?"
+   },
+   "a": "20",
+   "calc": "4*10/2",
+   "why": {
+    "en": "Multiples of 10: 10, 20 … and 20 is also a multiple of 4. Today you will find it with primes: 4 = 2², 10 = 2 × 5, so LCM = 2² × 5 = 20.",
+    "fr": "Multiples de 10 : 10, 20… et 20 est aussi un multiple de 4. Aujourd’hui on le trouve avec les facteurs premiers : 4 = 2², 10 = 2 × 5, donc PPCM = 2² × 5 = 20.",
+    "ht": "Miltip 10: 10, 20… epi 20 se yon miltip 4 tou. Jodi a w ap jwenn li ak faktè premye: 4 = 2², 10 = 2 × 5, kidonk PPKM = 2² × 5 = 20.",
+    "es": "Múltiplos de 10: 10, 20… y 20 también es múltiplo de 4. Hoy lo hallarás con primos: 4 = 2², 10 = 2 × 5, así que mcm = 2² × 5 = 20."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.EE1 — Whole-number exponents and square numbers): What is 3⁴?",
+    "fr": "Révision (M6.EE1 — Puissances entières et carrés) : Combien vaut 3⁴ ?",
+    "ht": "Revizyon (M6.EE1 — Ekspozan nonm antye ak nonm kare): Konbyen 3⁴ fè?",
+    "es": "Repaso (M6.EE1 — Exponentes naturales y números cuadrados): ¿Cuánto es 3⁴?"
+   },
+   "a": "81",
+   "calc": "3*3*3*3",
+   "why": {
+    "en": "3⁴ means four 3s multiplied: 3 × 3 × 3 × 3 = 9 × 9 = 81 (not 3 × 4 = 12).",
+    "fr": "3⁴ veut dire quatre 3 multipliés : 3 × 3 × 3 × 3 = 9 × 9 = 81 (et non 3 × 4 = 12).",
+    "ht": "3⁴ vle di kat 3 miltipliye: 3 × 3 × 3 × 3 = 9 × 9 = 81 (pa 3 × 4 = 12).",
+    "es": "3⁴ significa cuatro 3 multiplicados: 3 × 3 × 3 × 3 = 9 × 9 = 81 (no 3 × 4 = 12)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.NS1 — Add and subtract integers and rational numbers): Calculate −7 + 15 − (−4).",
+    "fr": "Révision (M7.NS1 — Additionner et soustraire des relatifs et des rationnels) : Calcule −7 + 15 − (−4).",
+    "ht": "Revizyon (M7.NS1 — Adisyone ak soustrè nonm relatif ak rasyonèl): Kalkile −7 + 15 − (−4).",
+    "es": "Repaso (M7.NS1 — Sumar y restar enteros y números racionales): Calcula −7 + 15 − (−4)."
+   },
+   "a": "12",
+   "calc": "-7+15+4",
+   "why": {
+    "en": "Subtracting −4 is adding 4: −7 + 15 + 4. −7 + 15 = 8, then 8 + 4 = 12.",
+    "fr": "Soustraire −4, c’est ajouter 4 : −7 + 15 + 4. −7 + 15 = 8, puis 8 + 4 = 12.",
+    "ht": "Retire −4 se ajoute 4: −7 + 15 + 4. −7 + 15 = 8, apre 8 + 4 = 12.",
+    "es": "Restar −4 es sumar 4: −7 + 15 + 4. −7 + 15 = 8 y luego 8 + 4 = 12."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is prime?",
+    "fr": "Quel nombre est premier ?",
+    "ht": "Ki nonm ki premye?",
+    "es": "¿Qué número es primo?"
+   },
+   "o": {
+    "en": [
+     "91",
+     "87",
+     "97",
+     "57"
+    ],
+    "fr": [
+     "91",
+     "87",
+     "97",
+     "57"
+    ],
+    "ht": [
+     "91",
+     "87",
+     "97",
+     "57"
+    ],
+    "es": [
+     "91",
+     "87",
+     "97",
+     "57"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "91 = 7 × 13, 87 = 3 × 29 and 57 = 3 × 19 are composite. 97 is not divisible by 2, 3, 5 or 7, and 11² = 121 > 97, so 97 is prime.",
+    "fr": "91 = 7 × 13, 87 = 3 × 29 et 57 = 3 × 19 sont composés. 97 n’est divisible ni par 2, 3, 5 ni 7, et 11² = 121 > 97, donc 97 est premier.",
+    "ht": "91 = 7 × 13, 87 = 3 × 29 ak 57 = 3 × 19 se nonm konpoze. 97 pa divizib ni pa 2, 3, 5 ni 7, epi 11² = 121 > 97, kidonk 97 premye.",
+    "es": "91 = 7 × 13, 87 = 3 × 29 y 57 = 3 × 19 son compuestos. 97 no es divisible entre 2, 3, 5 ni 7, y 11² = 121 > 97, así que 97 es primo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many prime numbers are there between 20 and 40?",
+    "fr": "Combien y a-t-il de nombres premiers entre 20 et 40 ?",
+    "ht": "Konbyen nonm premye ki genyen ant 20 ak 40?",
+    "es": "¿Cuántos números primos hay entre 20 y 40?"
+   },
+   "a": "4",
+   "calc": "4",
+   "why": {
+    "en": "They are 23, 29, 31 and 37. The others are composite: for example 21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11, 39 = 3 × 13, and even numbers and 25, 35 have other factors.",
+    "fr": "Ce sont 23, 29, 31 et 37. Les autres sont composés : par exemple 21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11, 39 = 3 × 13, et les nombres pairs, 25 et 35 ont d’autres diviseurs.",
+    "ht": "Se 23, 29, 31 ak 37. Lòt yo konpoze: pa egzanp 21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11, 39 = 3 × 13, epi nonm pè yo, 25 ak 35 gen lòt divizè.",
+    "es": "Son 23, 29, 31 y 37. Los demás son compuestos: por ejemplo 21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11, 39 = 3 × 13, y los pares, el 25 y el 35 tienen otros divisores."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is divisible by 3?",
+    "fr": "Quel nombre est divisible par 3 ?",
+    "ht": "Ki nonm ki divizib pa 3?",
+    "es": "¿Qué número es divisible entre 3?"
+   },
+   "o": {
+    "en": [
+     "5172",
+     "4381",
+     "2015",
+     "7004"
+    ],
+    "fr": [
+     "5172",
+     "4381",
+     "2015",
+     "7004"
+    ],
+    "ht": [
+     "5172",
+     "4381",
+     "2015",
+     "7004"
+    ],
+    "es": [
+     "5172",
+     "4381",
+     "2015",
+     "7004"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Add the digits: 5 + 1 + 7 + 2 = 15, a multiple of 3. The others give 16, 8 and 11, which are not multiples of 3.",
+    "fr": "On additionne les chiffres : 5 + 1 + 7 + 2 = 15, un multiple de 3. Les autres donnent 16, 8 et 11, qui ne sont pas des multiples de 3.",
+    "ht": "Adisyone chif yo: 5 + 1 + 7 + 2 = 15, yon miltip 3. Lòt yo bay 16, 8 ak 11, ki pa miltip 3.",
+    "es": "Suma las cifras: 5 + 1 + 7 + 2 = 15, múltiplo de 3. Las otras dan 16, 8 y 11, que no son múltiplos de 3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The 3-digit number 4_2 is divisible by 9. What is the missing digit?",
+    "fr": "Le nombre à 3 chiffres 4_2 est divisible par 9. Quel est le chiffre manquant ?",
+    "ht": "Nonm 3 chif 4_2 la divizib pa 9. Ki chif ki manke a?",
+    "es": "El número de 3 cifras 4_2 es divisible entre 9. ¿Cuál es la cifra que falta?"
+   },
+   "a": "3",
+   "calc": "9-6",
+   "why": {
+    "en": "The digit sum 4 + ? + 2 = 6 + ? must be a multiple of 9. With one digit, 6 + 3 = 9 is the only choice, so the number is 432 = 9 × 48.",
+    "fr": "La somme des chiffres 4 + ? + 2 = 6 + ? doit être un multiple de 9. Avec un seul chiffre, seul 6 + 3 = 9 convient : le nombre est 432 = 9 × 48.",
+    "ht": "Sòm chif yo 4 + ? + 2 = 6 + ? dwe yon miltip 9. Ak yon sèl chif, se sèlman 6 + 3 = 9 ki mache: nonm lan se 432 = 9 × 48.",
+    "es": "La suma 4 + ? + 2 = 6 + ? debe ser múltiplo de 9. Con una sola cifra, solo sirve 6 + 3 = 9: el número es 432 = 9 × 48."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which statement about 7140 is true?",
+    "fr": "Quelle affirmation sur 7140 est vraie ?",
+    "ht": "Ki fraz sou 7140 ki vre?",
+    "es": "¿Qué afirmación sobre 7140 es verdadera?"
+   },
+   "o": {
+    "en": [
+     "It is divisible by 9",
+     "It is not divisible by 4",
+     "It is divisible by 3, 4 and 5",
+     "It is a prime number"
+    ],
+    "fr": [
+     "Il est divisible par 9",
+     "Il n’est pas divisible par 4",
+     "Il est divisible par 3, 4 et 5",
+     "C’est un nombre premier"
+    ],
+    "ht": [
+     "Li divizib pa 9",
+     "Li pa divizib pa 4",
+     "Li divizib pa 3, 4 ak 5",
+     "Se yon nonm premye"
+    ],
+    "es": [
+     "Es divisible entre 9",
+     "No es divisible entre 4",
+     "Es divisible entre 3, 4 y 5",
+     "Es un número primo"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Digit sum 7 + 1 + 4 + 0 = 12: divisible by 3 but not by 9. The last two digits, 40, are a multiple of 4. It ends in 0, so it is divisible by 5 (and 10). So it is composite.",
+    "fr": "Somme des chiffres 7 + 1 + 4 + 0 = 12 : divisible par 3 mais pas par 9. Les deux derniers chiffres, 40, forment un multiple de 4. Il se termine par 0, donc divisible par 5 (et 10). Il est donc composé.",
+    "ht": "Sòm chif yo 7 + 1 + 4 + 0 = 12: divizib pa 3 men pa pa 9. De dènye chif yo, 40, se yon miltip 4. Li fini ak 0, kidonk li divizib pa 5 (ak 10). Donk li konpoze.",
+    "es": "Suma de cifras 7 + 1 + 4 + 0 = 12: divisible entre 3 pero no entre 9. Las dos últimas cifras, 40, forman un múltiplo de 4. Termina en 0, así que es divisible entre 5 (y 10). Por tanto es compuesto."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is the prime factorisation of 252?",
+    "fr": "Quelle est la décomposition en facteurs premiers de 252 ?",
+    "ht": "Ki dekonpozisyon an faktè premye 252?",
+    "es": "¿Cuál es la factorización prima de 252?"
+   },
+   "o": {
+    "en": [
+     "2² × 3 × 21",
+     "2² × 3² × 7",
+     "2³ × 3² × 7",
+     "2 × 126"
+    ],
+    "fr": [
+     "2² × 3 × 21",
+     "2² × 3² × 7",
+     "2³ × 3² × 7",
+     "2 × 126"
+    ],
+    "ht": [
+     "2² × 3 × 21",
+     "2² × 3² × 7",
+     "2³ × 3² × 7",
+     "2 × 126"
+    ],
+    "es": [
+     "2² × 3 × 21",
+     "2² × 3² × 7",
+     "2³ × 3² × 7",
+     "2 × 126"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "252 = 4 × 63 = 2² × 9 × 7 = 2² × 3² × 7. ‘2² × 3 × 21’ and ‘2 × 126’ equal 252 but 21 and 126 are not prime; 2³ × 3² × 7 = 504.",
+    "fr": "252 = 4 × 63 = 2² × 9 × 7 = 2² × 3² × 7. « 2² × 3 × 21 » et « 2 × 126 » valent 252 mais 21 et 126 ne sont pas premiers ; 2³ × 3² × 7 = 504.",
+    "ht": "252 = 4 × 63 = 2² × 9 × 7 = 2² × 3² × 7. « 2² × 3 × 21 » ak « 2 × 126 » fè 252 men 21 ak 126 pa premye; 2³ × 3² × 7 = 504.",
+    "es": "252 = 4 × 63 = 2² × 9 × 7 = 2² × 3² × 7. «2² × 3 × 21» y «2 × 126» valen 252 pero 21 y 126 no son primos; 2³ × 3² × 7 = 504."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What number is 2³ × 3² × 5?",
+    "fr": "Quel nombre est égal à 2³ × 3² × 5 ?",
+    "ht": "Ki nonm 2³ × 3² × 5 ye?",
+    "es": "¿Qué número es 2³ × 3² × 5?"
+   },
+   "a": "360",
+   "calc": "8*9*5",
+   "why": {
+    "en": "2³ = 8 and 3² = 9, so 8 × 9 × 5 = 72 × 5 = 360.",
+    "fr": "2³ = 8 et 3² = 9, donc 8 × 9 × 5 = 72 × 5 = 360.",
+    "ht": "2³ = 8 ak 3² = 9, kidonk 8 × 9 × 5 = 72 × 5 = 360.",
+    "es": "2³ = 8 y 3² = 9, así que 8 × 9 × 5 = 72 × 5 = 360."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "600 = 2ᵃ × 3 × 5². What is the index a?",
+    "fr": "600 = 2ᵃ × 3 × 5². Quel est l’exposant a ?",
+    "ht": "600 = 2ᵃ × 3 × 5². Ki ekspozan a?",
+    "es": "600 = 2ᵃ × 3 × 5². ¿Cuál es el exponente a?"
+   },
+   "a": "3",
+   "calc": "600/(3*25)/8*3",
+   "why": {
+    "en": "3 × 5² = 75 and 600 ÷ 75 = 8 = 2 × 2 × 2 = 2³, so a = 3.",
+    "fr": "3 × 5² = 75 et 600 ÷ 75 = 8 = 2 × 2 × 2 = 2³, donc a = 3.",
+    "ht": "3 × 5² = 75 epi 600 ÷ 75 = 8 = 2 × 2 × 2 = 2³, kidonk a = 3.",
+    "es": "3 × 5² = 75 y 600 ÷ 75 = 8 = 2 × 2 × 2 = 2³, así que a = 3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the HCF of 90 and 168 by prime factorisation.",
+    "fr": "Trouve le PGCD de 90 et 168 par décomposition en facteurs premiers.",
+    "ht": "Jwenn PGKD 90 ak 168 ak dekonpozisyon an faktè premye.",
+    "es": "Halla el MCD de 90 y 168 por factorización prima."
+   },
+   "a": "6",
+   "calc": "2*3",
+   "why": {
+    "en": "90 = 2 × 3² × 5 and 168 = 2³ × 3 × 7. Shared primes with the smaller index: 2¹ × 3¹ = 6.",
+    "fr": "90 = 2 × 3² × 5 et 168 = 2³ × 3 × 7. Facteurs communs avec le plus petit exposant : 2¹ × 3¹ = 6.",
+    "ht": "90 = 2 × 3² × 5 ak 168 = 2³ × 3 × 7. Faktè komen ak ekspozan ki pi piti a: 2¹ × 3¹ = 6.",
+    "es": "90 = 2 × 3² × 5 y 168 = 2³ × 3 × 7. Primos comunes con el exponente menor: 2¹ × 3¹ = 6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the LCM of 90 and 168.",
+    "fr": "Trouve le PPCM de 90 et 168.",
+    "ht": "Jwenn PPKM 90 ak 168.",
+    "es": "Halla el mcm de 90 y 168."
+   },
+   "a": "2520",
+   "calc": "8*9*5*7",
+   "why": {
+    "en": "Every prime with the bigger index: 2³ × 3² × 5 × 7 = 8 × 9 × 35 = 2520. Check: HCF × LCM = 6 × 2520 = 15 120 = 90 × 168 ✓.",
+    "fr": "Tous les facteurs avec le plus grand exposant : 2³ × 3² × 5 × 7 = 8 × 9 × 35 = 2520. Vérification : 6 × 2520 = 15 120 = 90 × 168 ✓.",
+    "ht": "Tout faktè ak ekspozan ki pi gwo a: 2³ × 3² × 5 × 7 = 8 × 9 × 35 = 2520. Verifikasyon: 6 × 2520 = 15 120 = 90 × 168 ✓.",
+    "es": "Todos los primos con el exponente mayor: 2³ × 3² × 5 × 7 = 8 × 9 × 35 = 2520. Comprobación: 6 × 2520 = 15 120 = 90 × 168 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A = 2³ × 3² × 5 and B = 2² × 3⁴ × 7. What is the HCF of A and B (as an ordinary number)?",
+    "fr": "A = 2³ × 3² × 5 et B = 2² × 3⁴ × 7. Quel est le PGCD de A et B (en nombre ordinaire) ?",
+    "ht": "A = 2³ × 3² × 5 ak B = 2² × 3⁴ × 7. Ki PGKD A ak B (kòm nonm òdinè)?",
+    "es": "A = 2³ × 3² × 5 y B = 2² × 3⁴ × 7. ¿Cuál es el MCD de A y B (como número normal)?"
+   },
+   "a": "36",
+   "calc": "2^2*3^2",
+   "why": {
+    "en": "Shared primes are 2 and 3 (5 and 7 are not shared). Smaller indices: 2² and 3², so HCF = 4 × 9 = 36.",
+    "fr": "Les facteurs communs sont 2 et 3 (5 et 7 ne sont pas communs). Plus petits exposants : 2² et 3², donc PGCD = 4 × 9 = 36.",
+    "ht": "Faktè komen yo se 2 ak 3 (5 ak 7 pa komen). Ekspozan ki pi piti: 2² ak 3², kidonk PGKD = 4 × 9 = 36.",
+    "es": "Los primos comunes son 2 y 3 (5 y 7 no son comunes). Exponentes menores: 2² y 3², así que MCD = 4 × 9 = 36."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same A = 2³ × 3² × 5 and B = 2² × 3⁴ × 7. What is their LCM?",
+    "fr": "Mêmes A = 2³ × 3² × 5 et B = 2² × 3⁴ × 7. Quel est leur PPCM ?",
+    "ht": "Menm A = 2³ × 3² × 5 ak B = 2² × 3⁴ × 7. Ki PPKM yo?",
+    "es": "Los mismos A = 2³ × 3² × 5 y B = 2² × 3⁴ × 7. ¿Cuál es su mcm?"
+   },
+   "a": "22680",
+   "calc": "2^3*3^4*5*7",
+   "why": {
+    "en": "Every prime with the bigger index: 2³ × 3⁴ × 5 × 7 = 8 × 81 × 35 = 648 × 35 = 22 680.",
+    "fr": "Tous les facteurs avec le plus grand exposant : 2³ × 3⁴ × 5 × 7 = 8 × 81 × 35 = 648 × 35 = 22 680.",
+    "ht": "Tout faktè ak ekspozan ki pi gwo a: 2³ × 3⁴ × 5 × 7 = 8 × 81 × 35 = 648 × 35 = 22 680.",
+    "es": "Todos los primos con el exponente mayor: 2³ × 3⁴ × 5 × 7 = 8 × 81 × 35 = 648 × 35 = 22 680."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A floor is 360 cm by 270 cm. It is covered with equal square tiles, as large as possible, with no cutting. What is the side of one tile, in cm?",
+    "fr": "Un sol mesure 360 cm sur 270 cm. On le couvre de carreaux carrés identiques, les plus grands possible, sans en couper. Quel est le côté d’un carreau, en cm ?",
+    "ht": "Yon atè mezire 360 cm sou 270 cm. Yo kouvri l ak mozayik kare ki menm, pi gwo posib, san koupe youn. Ki bò yon mozayik, an cm?",
+    "es": "Un piso mide 360 cm por 270 cm. Se cubre con baldosas cuadradas iguales, lo más grandes posible, sin cortar ninguna. ¿Cuánto mide el lado de una baldosa, en cm?"
+   },
+   "a": "90",
+   "calc": "90",
+   "why": {
+    "en": "The side must divide both 360 and 270, and be as large as possible: the HCF. 360 = 2³ × 3² × 5, 270 = 2 × 3³ × 5, HCF = 2 × 3² × 5 = 90 cm.",
+    "fr": "Le côté doit diviser 360 et 270 et être le plus grand possible : c’est le PGCD. 360 = 2³ × 3² × 5, 270 = 2 × 3³ × 5, PGCD = 2 × 3² × 5 = 90 cm.",
+    "ht": "Bò a dwe divize 360 ak 270 epi li dwe pi gwo posib: se PGKD a. 360 = 2³ × 3² × 5, 270 = 2 × 3³ × 5, PGKD = 2 × 3² × 5 = 90 cm.",
+    "es": "El lado debe dividir a 360 y a 270 y ser lo más grande posible: el MCD. 360 = 2³ × 3² × 5, 270 = 2 × 3³ × 5, MCD = 2 × 3² × 5 = 90 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many of those 90 cm tiles cover the 360 cm by 270 cm floor?",
+    "fr": "Combien de ces carreaux de 90 cm couvrent le sol de 360 cm sur 270 cm ?",
+    "ht": "Konbyen mozayik 90 cm sa yo kouvri atè 360 cm sou 270 cm nan?",
+    "es": "¿Cuántas de esas baldosas de 90 cm cubren el piso de 360 cm por 270 cm?"
+   },
+   "a": "12",
+   "calc": "(360/90)*(270/90)",
+   "why": {
+    "en": "360 ÷ 90 = 4 tiles along one side and 270 ÷ 90 = 3 along the other: 4 × 3 = 12 tiles.",
+    "fr": "360 ÷ 90 = 4 carreaux dans un sens et 270 ÷ 90 = 3 dans l’autre : 4 × 3 = 12 carreaux.",
+    "ht": "360 ÷ 90 = 4 mozayik nan yon sans ak 270 ÷ 90 = 3 nan lòt la: 4 × 3 = 12 mozayik.",
+    "es": "360 ÷ 90 = 4 baldosas en un sentido y 270 ÷ 90 = 3 en el otro: 4 × 3 = 12 baldosas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a made-up timetable, two buses both leave the station at 7:00. One leaves every 12 minutes, the other every 18 minutes. After how many minutes do they next leave together?",
+    "fr": "Dans un horaire inventé, deux bus partent de la gare à 7 h. L’un part toutes les 12 minutes, l’autre toutes les 18 minutes. Après combien de minutes repartent-ils ensemble ?",
+    "ht": "Nan yon orè envante, de bis pati estasyon an a 7è. Youn pati chak 12 minit, lòt la chak 18 minit. Apre konbyen minit yo pati ansanm ankò?",
+    "es": "En un horario inventado, dos autobuses salen de la estación a las 7:00. Uno sale cada 12 minutos y el otro cada 18 minutos. ¿Después de cuántos minutos vuelven a salir juntos?"
+   },
+   "a": "36",
+   "calc": "36",
+   "why": {
+    "en": "They meet again at a common multiple of 12 and 18; the first one is the LCM. 12 = 2² × 3, 18 = 2 × 3², LCM = 2² × 3² = 36 minutes (at 7:36).",
+    "fr": "Ils se retrouvent à un multiple commun de 12 et 18 ; le premier est le PPCM. 12 = 2² × 3, 18 = 2 × 3², PPCM = 2² × 3² = 36 minutes (à 7 h 36).",
+    "ht": "Yo rankontre ankò nan yon miltip komen 12 ak 18; premye a se PPKM a. 12 = 2² × 3, 18 = 2 × 3², PPKM = 2² × 3² = 36 minit (a 7è36).",
+    "es": "Coinciden en un múltiplo común de 12 y 18; el primero es el mcm. 12 = 2² × 3, 18 = 2 × 3², mcm = 2² × 3² = 36 minutos (a las 7:36)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "48 mangoes and 72 oranges are packed into identical bags, with nothing left over. What is the largest number of bags possible?",
+    "fr": "On met 48 mangues et 72 oranges dans des sachets identiques, sans reste. Quel est le plus grand nombre de sachets possible ?",
+    "ht": "Yo mete 48 mango ak 72 zoranj nan sachè ki menm, san anyen pa rete. Ki pi gwo kantite sachè posib?",
+    "es": "Se empacan 48 mangos y 72 naranjas en bolsas iguales, sin que sobre nada. ¿Cuál es el mayor número de bolsas posible?"
+   },
+   "a": "24",
+   "calc": "2^3*3",
+   "why": {
+    "en": "The number of bags must divide 48 and 72: the HCF. 48 = 2⁴ × 3, 72 = 2³ × 3², HCF = 2³ × 3 = 24 bags, each with 2 mangoes and 3 oranges.",
+    "fr": "Le nombre de sachets doit diviser 48 et 72 : c’est le PGCD. 48 = 2⁴ × 3, 72 = 2³ × 3², PGCD = 2³ × 3 = 24 sachets, chacun avec 2 mangues et 3 oranges.",
+    "ht": "Kantite sachè a dwe divize 48 ak 72: se PGKD a. 48 = 2⁴ × 3, 72 = 2³ × 3², PGKD = 2³ × 3 = 24 sachè, chak ak 2 mango ak 3 zoranj.",
+    "es": "El número de bolsas debe dividir a 48 y a 72: el MCD. 48 = 2⁴ × 3, 72 = 2³ × 3², MCD = 2³ × 3 = 24 bolsas, cada una con 2 mangos y 3 naranjas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is √196?",
+    "fr": "Combien vaut √196 ?",
+    "ht": "Konbyen √196 fè?",
+    "es": "¿Cuánto es √196?"
+   },
+   "a": "14",
+   "calc": "196/14",
+   "why": {
+    "en": "14 × 14 = 196, so √196 = 14. (13² = 169 and 15² = 225, so it must be between 13 and 15.)",
+    "fr": "14 × 14 = 196, donc √196 = 14. (13² = 169 et 15² = 225 : la racine est forcément entre 13 et 15.)",
+    "ht": "14 × 14 = 196, kidonk √196 = 14. (13² = 169 ak 15² = 225: rasin lan dwe ant 13 ak 15.)",
+    "es": "14 × 14 = 196, así que √196 = 14. (13² = 169 y 15² = 225: la raíz tiene que estar entre 13 y 15.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Which whole number, cubed, gives 343? (This is the cube root of 343.)",
+    "fr": "Quel entier, élevé au cube, donne 343 ? (C’est la racine cubique de 343.)",
+    "ht": "Ki nonm antye, lè w mete l o kib, bay 343? (Se rasin kib 343.)",
+    "es": "¿Qué número entero, elevado al cubo, da 343? (Es la raíz cúbica de 343.)"
+   },
+   "a": "7",
+   "calc": "343/49",
+   "why": {
+    "en": "7 × 7 × 7 = 49 × 7 = 343, so the cube root of 343 is 7.",
+    "fr": "7 × 7 × 7 = 49 × 7 = 343, donc la racine cubique de 343 est 7.",
+    "ht": "7 × 7 × 7 = 49 × 7 = 343, kidonk rasin kib 343 se 7.",
+    "es": "7 × 7 × 7 = 49 × 7 = 343, así que la raíz cúbica de 343 es 7."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Calculate 5³ − 4².",
+    "fr": "Calcule 5³ − 4².",
+    "ht": "Kalkile 5³ − 4².",
+    "es": "Calcula 5³ − 4²."
+   },
+   "a": "109",
+   "calc": "5^3-4^2",
+   "why": {
+    "en": "5³ = 125 and 4² = 16, so 125 − 16 = 109.",
+    "fr": "5³ = 125 et 4² = 16, donc 125 − 16 = 109.",
+    "ht": "5³ = 125 ak 4² = 16, kidonk 125 − 16 = 109.",
+    "es": "5³ = 125 y 4² = 16, así que 125 − 16 = 109."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Between which two whole numbers is √50?",
+    "fr": "Entre quels entiers se trouve √50 ?",
+    "ht": "Ant ki de nonm antye √50 ye?",
+    "es": "¿Entre qué dos números enteros está √50?"
+   },
+   "o": {
+    "en": [
+     "6 and 7",
+     "7 and 8",
+     "25 and 26",
+     "49 and 50"
+    ],
+    "fr": [
+     "6 et 7",
+     "7 et 8",
+     "25 et 26",
+     "49 et 50"
+    ],
+    "ht": [
+     "6 ak 7",
+     "7 ak 8",
+     "25 ak 26",
+     "49 ak 50"
+    ],
+    "es": [
+     "6 y 7",
+     "7 y 8",
+     "25 y 26",
+     "49 y 50"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "7² = 49 and 8² = 64, and 49 < 50 < 64, so 7 < √50 < 8 (very close to 7). Halving 50 to get 25 is a common mistake.",
+    "fr": "7² = 49 et 8² = 64, et 49 < 50 < 64, donc 7 < √50 < 8 (très près de 7). Diviser 50 par 2 pour obtenir 25 est une erreur fréquente.",
+    "ht": "7² = 49 ak 8² = 64, epi 49 < 50 < 64, kidonk 7 < √50 < 8 (trè pre 7). Divize 50 pa 2 pou jwenn 25 se yon erè moun fè souvan.",
+    "es": "7² = 49 y 8² = 64, y 49 < 50 < 64, así que 7 < √50 < 8 (muy cerca de 7). Dividir 50 entre 2 para obtener 25 es un error frecuente."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Calculate √(16 × 25).",
+    "fr": "Calcule √(16 × 25).",
+    "ht": "Kalkile √(16 × 25).",
+    "es": "Calcula √(16 × 25)."
+   },
+   "a": "20",
+   "calc": "4*5",
+   "why": {
+    "en": "√(a × b) = √a × √b: √16 × √25 = 4 × 5 = 20. Check: 16 × 25 = 400 and 20² = 400 ✓.",
+    "fr": "√(a × b) = √a × √b : √16 × √25 = 4 × 5 = 20. Vérification : 16 × 25 = 400 et 20² = 400 ✓.",
+    "ht": "√(a × b) = √a × √b: √16 × √25 = 4 × 5 = 20. Verifikasyon: 16 × 25 = 400 ak 20² = 400 ✓.",
+    "es": "√(a × b) = √a × √b: √16 × √25 = 4 × 5 = 20. Comprobación: 16 × 25 = 400 y 20² = 400 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the smallest whole number you must multiply 18 by to get a perfect square?",
+    "fr": "Par quel plus petit entier faut-il multiplier 18 pour obtenir un carré parfait ?",
+    "ht": "Ki pi piti nonm antye ou dwe miltipliye 18 pa li pou jwenn yon kare pafè?",
+    "es": "¿Por qué número entero más pequeño hay que multiplicar 18 para obtener un cuadrado perfecto?"
+   },
+   "a": "2",
+   "calc": "36/18",
+   "why": {
+    "en": "18 = 2 × 3². In a perfect square every index is even; only the 2 has an odd index, so multiply by 2: 36 = 2² × 3² = 6².",
+    "fr": "18 = 2 × 3². Dans un carré parfait, tous les exposants sont pairs ; seul le 2 a un exposant impair, donc on multiplie par 2 : 36 = 2² × 3² = 6².",
+    "ht": "18 = 2 × 3². Nan yon kare pafè, tout ekspozan pè; se sèlman 2 ki gen yon ekspozan enpè, kidonk miltipliye pa 2: 36 = 2² × 3² = 6².",
+    "es": "18 = 2 × 3². En un cuadrado perfecto todos los exponentes son pares; solo el 2 tiene exponente impar, así que se multiplica por 2: 36 = 2² × 3² = 6²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "2⁵ × 2³ = 2ⁿ. What is n?",
+    "fr": "2⁵ × 2³ = 2ⁿ. Combien vaut n ?",
+    "ht": "2⁵ × 2³ = 2ⁿ. Konbyen n fè?",
+    "es": "2⁵ × 2³ = 2ⁿ. ¿Cuánto vale n?"
+   },
+   "a": "8",
+   "calc": "5+3",
+   "why": {
+    "en": "Same base, multiplying: add the indices, 5 + 3 = 8 (five 2s times three 2s is eight 2s). 2⁸ = 256.",
+    "fr": "Même base, multiplication : on additionne les exposants, 5 + 3 = 8 (cinq 2 fois trois 2 font huit 2). 2⁸ = 256.",
+    "ht": "Menm baz, miltiplikasyon: adisyone ekspozan yo, 5 + 3 = 8 (senk 2 fwa twa 2 bay uit 2). 2⁸ = 256.",
+    "es": "Misma base, multiplicación: se suman los exponentes, 5 + 3 = 8 (cinco 2 por tres 2 son ocho 2). 2⁸ = 256."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "7⁹ ÷ 7⁶ = 7ⁿ. What is n?",
+    "fr": "7⁹ ÷ 7⁶ = 7ⁿ. Combien vaut n ?",
+    "ht": "7⁹ ÷ 7⁶ = 7ⁿ. Konbyen n fè?",
+    "es": "7⁹ ÷ 7⁶ = 7ⁿ. ¿Cuánto vale n?"
+   },
+   "a": "3",
+   "calc": "9-6",
+   "why": {
+    "en": "Same base, dividing: subtract the indices, 9 − 6 = 3. Six of the nine 7s cancel.",
+    "fr": "Même base, division : on soustrait les exposants, 9 − 6 = 3. Six des neuf 7 se simplifient.",
+    "ht": "Menm baz, divizyon: soustrè ekspozan yo, 9 − 6 = 3. Sis nan nèf 7 yo anile.",
+    "es": "Misma base, división: se restan los exponentes, 9 − 6 = 3. Seis de los nueve 7 se simplifican."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "(3²)³ = 3ⁿ. What is n?",
+    "fr": "(3²)³ = 3ⁿ. Combien vaut n ?",
+    "ht": "(3²)³ = 3ⁿ. Konbyen n fè?",
+    "es": "(3²)³ = 3ⁿ. ¿Cuánto vale n?"
+   },
+   "a": "6",
+   "calc": "2*3",
+   "why": {
+    "en": "A power of a power: multiply the indices, 2 × 3 = 6. (3²)³ = 3² × 3² × 3² = 3⁶ = 729.",
+    "fr": "Puissance d’une puissance : on multiplie les exposants, 2 × 3 = 6. (3²)³ = 3² × 3² × 3² = 3⁶ = 729.",
+    "ht": "Ekspozan sou ekspozan: miltipliye ekspozan yo, 2 × 3 = 6. (3²)³ = 3² × 3² × 3² = 3⁶ = 729.",
+    "es": "Potencia de una potencia: se multiplican los exponentes, 2 × 3 = 6. (3²)³ = 3² × 3² × 3² = 3⁶ = 729."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Kenji says that 1 is a prime number. Who is right?",
+    "fr": "Kenji dit que 1 est un nombre premier. Qui a raison ?",
+    "ht": "Kenji di 1 se yon nonm premye. Kiyès ki gen rezon?",
+    "es": "Kenji dice que 1 es un número primo. ¿Quién tiene razón?"
+   },
+   "o": {
+    "en": [
+     "Kenji: 1 can only be divided by itself",
+     "Kenji: 1 is odd",
+     "Not Kenji: a prime has exactly two different factors, and 1 has only one",
+     "Not Kenji: 1 is even"
+    ],
+    "fr": [
+     "Kenji : 1 n’est divisible que par lui-même",
+     "Kenji : 1 est impair",
+     "Pas Kenji : un nombre premier a exactement deux diviseurs différents, et 1 n’en a qu’un",
+     "Pas Kenji : 1 est pair"
+    ],
+    "ht": [
+     "Kenji: 1 divizib sèlman pa li menm",
+     "Kenji: 1 enpè",
+     "Se pa Kenji: yon nonm premye gen egzakteman de divizè diferan, epi 1 gen yon sèl",
+     "Se pa Kenji: 1 pè"
+    ],
+    "es": [
+     "Kenji: el 1 solo es divisible entre sí mismo",
+     "Kenji: el 1 es impar",
+     "Kenji no: un primo tiene exactamente dos divisores distintos, y el 1 tiene solo uno",
+     "Kenji no: el 1 es par"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "A prime needs exactly two different factors (1 and itself). 1 has only one factor, so it is not prime. Being odd does not make a number prime (9 is odd and composite), and 1 is not even.",
+    "fr": "Un nombre premier a exactement deux diviseurs différents (1 et lui-même). 1 n’a qu’un diviseur, il n’est donc pas premier. Être impair ne rend pas premier (9 est impair et composé), et 1 n’est pas pair.",
+    "ht": "Yon nonm premye bezwen egzakteman de divizè diferan (1 ak li menm). 1 gen yon sèl divizè, kidonk li pa premye. Lefèt yon nonm enpè pa fè l premye (9 enpè e li konpoze), epi 1 pa pè.",
+    "es": "Un primo necesita exactamente dos divisores distintos (1 y él mismo). El 1 tiene un solo divisor, así que no es primo. Ser impar no hace primo a un número (9 es impar y compuesto), y el 1 no es par."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is a cube number?",
+    "fr": "Quel nombre est un cube ?",
+    "ht": "Ki nonm ki yon nonm kib?",
+    "es": "¿Qué número es un cubo?"
+   },
+   "o": {
+    "en": [
+     "16",
+     "81",
+     "125",
+     "200"
+    ],
+    "fr": [
+     "16",
+     "81",
+     "125",
+     "200"
+    ],
+    "ht": [
+     "16",
+     "81",
+     "125",
+     "200"
+    ],
+    "es": [
+     "16",
+     "81",
+     "125",
+     "200"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "125 = 5 × 5 × 5 = 5³. 16 = 2⁴ and 81 = 3⁴ (indices not multiples of 3), and 200 = 2³ × 5² is not a cube because of the 5².",
+    "fr": "125 = 5 × 5 × 5 = 5³. 16 = 2⁴ et 81 = 3⁴ (exposants qui ne sont pas des multiples de 3), et 200 = 2³ × 5² n’est pas un cube à cause du 5².",
+    "ht": "125 = 5 × 5 × 5 = 5³. 16 = 2⁴ ak 81 = 3⁴ (ekspozan ki pa miltip 3), epi 200 = 2³ × 5² pa yon kib akoz 5² la.",
+    "es": "125 = 5 × 5 × 5 = 5³. 16 = 2⁴ y 81 = 3⁴ (exponentes que no son múltiplos de 3), y 200 = 2³ × 5² no es un cubo por el 5²."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Find every whole number from 1 to 100 that has exactly three factors. Type them, type their prime factorisations, and explain in two sentences why they all have the same form.",
+   "fr": "Trouve tous les entiers de 1 à 100 qui ont exactement trois diviseurs. Tape-les avec leur décomposition en facteurs premiers et explique en deux phrases pourquoi ils ont tous la même forme.",
+   "ht": "Jwenn tout nonm antye soti 1 rive 100 ki gen egzakteman twa divizè. Tape yo ak dekonpozisyon yo an faktè premye, epi esplike nan de fraz poukisa yo tout gen menm fòm.",
+   "es": "Halla todos los números del 1 al 100 que tienen exactamente tres divisores. Escríbelos con su factorización prima y explica en dos frases por qué todos tienen la misma forma."
+  },
+  {
+   "en": "The HCF of two numbers is 12 and their LCM is 180. One of the numbers is 36. Find the other number and type your reasoning. Then find a different pair of numbers with the same HCF and LCM.",
+   "fr": "Le PGCD de deux nombres est 12 et leur PPCM est 180. L’un des nombres est 36. Trouve l’autre et tape ton raisonnement. Puis trouve une autre paire de nombres avec le même PGCD et le même PPCM.",
+   "ht": "PGKD de nonm se 12 epi PPKM yo se 180. Youn nan nonm yo se 36. Jwenn lòt la epi tape rezònman ou. Apre sa, jwenn yon lòt pè nonm ki gen menm PGKD ak menm PPKM.",
+   "es": "El MCD de dos números es 12 y su mcm es 180. Uno de los números es 36. Halla el otro y escribe tu razonamiento. Después halla otro par de números con el mismo MCD y el mismo mcm."
+  },
+  {
+   "en": "Explain with your own example why √n is not a whole number when the prime factorisation of n has an odd index. Then find the smallest number you must multiply 300 by to make a perfect square, and type that square root.",
+   "fr": "Explique avec ton propre exemple pourquoi √n n’est pas un entier quand la décomposition de n contient un exposant impair. Puis trouve par quel plus petit entier multiplier 300 pour obtenir un carré parfait, et tape sa racine carrée.",
+   "ht": "Esplike ak pwòp egzanp ou poukisa √n pa yon nonm antye lè dekonpozisyon n gen yon ekspozan enpè. Apre sa, jwenn ki pi piti nonm ou dwe miltipliye 300 pa li pou fè yon kare pafè, epi tape rasin kare a.",
+   "es": "Explica con tu propio ejemplo por qué √n no es entero cuando la factorización de n tiene un exponente impar. Después halla por qué número más pequeño hay que multiplicar 300 para obtener un cuadrado perfecto y escribe su raíz cuadrada."
+  }
+ ],
+ "task": {
+  "en": "Squares and cubes table, in the built-in sheet (🛠). (1) Type the numbers 1 to 10 in A1 to A10. (2) In B1 type =A1*A1 and in C1 type =A1*A1*A1; do the same in each row down to row 10, so column B holds the squares and column C the cubes. (3) In your journal, type the two numbers that appear both as a square and as a cube in your table, and write each one in index notation both ways. (4) Use column B to place √50, √90 and √30 between two whole numbers, then estimate each to one decimal place and check by multiplying. (5) Find two cubes in column C whose sum is a square in column B. (6) Write the prime factorisation of three numbers from column B and show that every index is even. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Tableau des carrés et des cubes, dans le tableur intégré (🛠). (1) Tape les nombres de 1 à 10 en A1 à A10. (2) En B1 tape =A1*A1 et en C1 tape =A1*A1*A1 ; fais de même à chaque ligne jusqu’à la ligne 10 : la colonne B contient les carrés et la colonne C les cubes. (3) Dans ton journal, tape les deux nombres qui sont à la fois un carré et un cube dans ton tableau, et écris chacun en notation puissance des deux façons. (4) Utilise la colonne B pour encadrer √50, √90 et √30 entre deux entiers, puis donne une valeur approchée au dixième et vérifie en multipliant. (5) Trouve deux cubes de la colonne C dont la somme est un carré de la colonne B. (6) Écris la décomposition en facteurs premiers de trois nombres de la colonne B et montre que tous les exposants sont pairs. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Tablo kare ak kib, nan fèy kalkil entegre a (🛠). (1) Tape nonm 1 rive 10 nan A1 rive A10. (2) Nan B1 tape =A1*A1 epi nan C1 tape =A1*A1*A1; fè menm bagay la nan chak liy jiska liy 10, konsa kolòn B gen kare yo epi kolòn C gen kib yo. (3) Nan jounal ou, tape de nonm ki parèt kòm kare e kòm kib nan tablo a, epi ekri chak ak notasyon ekspozan de fason. (4) Sèvi ak kolòn B pou mete √50, √90 ak √30 ant de nonm antye, apre estime chak ak yon chif apre vigil la epi verifye lè w miltipliye. (5) Jwenn de kib nan kolòn C ki fè yon kare nan kolòn B lè w adisyone yo. (6) Ekri dekonpozisyon an faktè premye twa nonm nan kolòn B epi montre tout ekspozan yo pè. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Tabla de cuadrados y cubos, en la hoja de cálculo integrada (🛠). (1) Escribe los números del 1 al 10 en A1 hasta A10. (2) En B1 escribe =A1*A1 y en C1 escribe =A1*A1*A1; haz lo mismo en cada fila hasta la fila 10, así la columna B tiene los cuadrados y la columna C los cubos. (3) En tu cuaderno, escribe los dos números que aparecen a la vez como cuadrado y como cubo en tu tabla, y escribe cada uno en notación de potencias de las dos maneras. (4) Usa la columna B para situar √50, √90 y √30 entre dos enteros; luego estima cada una con una cifra decimal y comprueba multiplicando. (5) Busca dos cubos de la columna C cuya suma sea un cuadrado de la columna B. (6) Escribe la factorización prima de tres números de la columna B y muestra que todos los exponentes son pares. Sin sitios externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "ZERO AND NEGATIVE INDICES (grade 8). The division law explains them. aⁿ ÷ aⁿ = 1, but it is also aⁿ⁻ⁿ = a⁰, so a⁰ = 1 for any a that is not 0 (5⁰ = 1). a³ ÷ a⁵ = a⁻², and also (a × a × a) ÷ (a × a × a × a × a) = 1/a², so a⁻ⁿ = 1/aⁿ: 2⁻³ = 1/8 = 0.125 and 10⁻³ = 0.001. The laws still hold: 2⁴ × 2⁻⁶ = 2⁻² = 1/4.",
+    "HCF AND LCM OF THREE NUMBERS. Factorise all three. HCF: the primes found in ALL three, each with its smallest index. LCM: every prime found in ANY of them, with its largest index. 60 = 2² × 3 × 5, 84 = 2² × 3 × 7, 126 = 2 × 3² × 7: HCF = 2 × 3 = 6 and LCM = 2² × 3² × 5 × 7 = 1260. Careful: HCF × LCM = product only works for TWO numbers (6 × 1260 is far smaller than 60 × 84 × 126).",
+    "ROOTS BY PRIME FACTORISATION. To take a square root, halve every index: √(2⁶ × 3⁴) = 2³ × 3² = 72. For a cube root, divide every index by 3: ∛(2⁶ × 3³) = 2² × 3 = 12. So 3136 = 2⁶ × 7² gives √3136 = 2³ × 7 = 56. To turn a number into a perfect square, multiply by the primes whose index is odd: 540 = 2² × 3³ × 5 needs × 3 × 5 = × 15, giving 8100 = 90². For a perfect cube, raise every index to the next multiple of 3."
+   ],
+   "fr": [
+    "EXPOSANTS NUL ET NÉGATIFS (niveau 4e/8e). La règle de la division les explique. aⁿ ÷ aⁿ = 1, mais c’est aussi aⁿ⁻ⁿ = a⁰, donc a⁰ = 1 pour tout a non nul (5⁰ = 1). a³ ÷ a⁵ = a⁻², et aussi (a × a × a) ÷ (a × a × a × a × a) = 1/a², donc a⁻ⁿ = 1/aⁿ : 2⁻³ = 1/8 = 0,125 et 10⁻³ = 0,001. Les règles restent vraies : 2⁴ × 2⁻⁶ = 2⁻² = 1/4.",
+    "PGCD ET PPCM DE TROIS NOMBRES. Décompose les trois. PGCD : les facteurs présents dans LES TROIS, chacun avec son plus petit exposant. PPCM : tous les facteurs présents dans AU MOINS UN, avec le plus grand exposant. 60 = 2² × 3 × 5, 84 = 2² × 3 × 7, 126 = 2 × 3² × 7 : PGCD = 2 × 3 = 6 et PPCM = 2² × 3² × 5 × 7 = 1260. Attention : PGCD × PPCM = produit ne marche que pour DEUX nombres (6 × 1260 est bien plus petit que 60 × 84 × 126).",
+    "RACINES PAR DÉCOMPOSITION. Pour une racine carrée, on divise chaque exposant par 2 : √(2⁶ × 3⁴) = 2³ × 3² = 72. Pour une racine cubique, on divise chaque exposant par 3 : ∛(2⁶ × 3³) = 2² × 3 = 12. Ainsi 3136 = 2⁶ × 7² donne √3136 = 2³ × 7 = 56. Pour obtenir un carré parfait, on multiplie par les facteurs dont l’exposant est impair : 540 = 2² × 3³ × 5 demande × 3 × 5 = × 15, ce qui donne 8100 = 90². Pour un cube parfait, on monte chaque exposant au multiple de 3 suivant."
+   ],
+   "ht": [
+    "EKSPOZAN ZEWO AK EKSPOZAN NEGATIF (nivo 8yèm ane). Règ divizyon an esplike yo. aⁿ ÷ aⁿ = 1, men se aⁿ⁻ⁿ = a⁰ tou, kidonk a⁰ = 1 pou nenpòt a ki pa 0 (5⁰ = 1). a³ ÷ a⁵ = a⁻², epi tou (a × a × a) ÷ (a × a × a × a × a) = 1/a², kidonk a⁻ⁿ = 1/aⁿ: 2⁻³ = 1/8 = 0,125 ak 10⁻³ = 0,001. Règ yo toujou vre: 2⁴ × 2⁻⁶ = 2⁻² = 1/4.",
+    "PGKD AK PPKM TWA NONM. Dekonpoze tou twa. PGKD: faktè ki nan TOU TWA, chak ak pi piti ekspozan li. PPKM: tout faktè ki nan NENPÒT youn, ak pi gwo ekspozan an. 60 = 2² × 3 × 5, 84 = 2² × 3 × 7, 126 = 2 × 3² × 7: PGKD = 2 × 3 = 6 epi PPKM = 2² × 3² × 5 × 7 = 1260. Atansyon: PGKD × PPKM = pwodwi mache sèlman pou DE nonm (6 × 1260 pi piti anpil pase 60 × 84 × 126).",
+    "RASIN AK DEKONPOZISYON. Pou yon rasin kare, divize chak ekspozan pa 2: √(2⁶ × 3⁴) = 2³ × 3² = 72. Pou yon rasin kib, divize chak ekspozan pa 3: ∛(2⁶ × 3³) = 2² × 3 = 12. Konsa 3136 = 2⁶ × 7² bay √3136 = 2³ × 7 = 56. Pou fè yon nonm tounen yon kare pafè, miltipliye l pa faktè ki gen ekspozan enpè yo: 540 = 2² × 3³ × 5 bezwen × 3 × 5 = × 15, sa bay 8100 = 90². Pou yon kib pafè, monte chak ekspozan nan pwochen miltip 3."
+   ],
+   "es": [
+    "EXPONENTE CERO Y EXPONENTES NEGATIVOS (nivel de 8.º). La ley de la división los explica. aⁿ ÷ aⁿ = 1, pero también es aⁿ⁻ⁿ = a⁰, así que a⁰ = 1 para cualquier a distinto de 0 (5⁰ = 1). a³ ÷ a⁵ = a⁻², y también (a × a × a) ÷ (a × a × a × a × a) = 1/a², así que a⁻ⁿ = 1/aⁿ: 2⁻³ = 1/8 = 0,125 y 10⁻³ = 0,001. Las leyes siguen valiendo: 2⁴ × 2⁻⁶ = 2⁻² = 1/4.",
+    "MCD Y mcm DE TRES NÚMEROS. Factoriza los tres. MCD: los primos que están en LOS TRES, cada uno con su menor exponente. mcm: todos los primos que están en ALGUNO, con el mayor exponente. 60 = 2² × 3 × 5, 84 = 2² × 3 × 7, 126 = 2 × 3² × 7: MCD = 2 × 3 = 6 y mcm = 2² × 3² × 5 × 7 = 1260. Cuidado: MCD × mcm = producto solo vale para DOS números (6 × 1260 es mucho menor que 60 × 84 × 126).",
+    "RAÍCES POR FACTORIZACIÓN. Para una raíz cuadrada, divide cada exponente entre 2: √(2⁶ × 3⁴) = 2³ × 3² = 72. Para una raíz cúbica, divide cada exponente entre 3: ∛(2⁶ × 3³) = 2² × 3 = 12. Así, 3136 = 2⁶ × 7² da √3136 = 2³ × 7 = 56. Para convertir un número en cuadrado perfecto, multiplícalo por los primos de exponente impar: 540 = 2² × 3³ × 5 necesita × 3 × 5 = × 15, y da 8100 = 90². Para un cubo perfecto, sube cada exponente al siguiente múltiplo de 3."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the HCF of 72, 108 and 180.",
+     "fr": "Trouve le PGCD de 72, 108 et 180.",
+     "ht": "Jwenn PGKD 72, 108 ak 180.",
+     "es": "Halla el MCD de 72, 108 y 180."
+    },
+    "a": "36",
+    "calc": "2^2*3^2",
+    "why": {
+     "en": "72 = 2³ × 3², 108 = 2² × 3³, 180 = 2² × 3² × 5. Primes in all three with the smallest index: 2² × 3² = 36.",
+     "fr": "72 = 2³ × 3², 108 = 2² × 3³, 180 = 2² × 3² × 5. Facteurs présents dans les trois, plus petit exposant : 2² × 3² = 36.",
+     "ht": "72 = 2³ × 3², 108 = 2² × 3³, 180 = 2² × 3² × 5. Faktè ki nan tou twa ak pi piti ekspozan: 2² × 3² = 36.",
+     "es": "72 = 2³ × 3², 108 = 2² × 3³, 180 = 2² × 3² × 5. Primos que están en los tres, con el menor exponente: 2² × 3² = 36."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the LCM of 72, 108 and 180.",
+     "fr": "Trouve le PPCM de 72, 108 et 180.",
+     "ht": "Jwenn PPKM 72, 108 ak 180.",
+     "es": "Halla el mcm de 72, 108 y 180."
+    },
+    "a": "1080",
+    "calc": "8*27*5",
+    "why": {
+     "en": "Every prime with its largest index: 2³ (from 72) × 3³ (from 108) × 5 (from 180) = 8 × 27 × 5 = 1080.",
+     "fr": "Tous les facteurs avec le plus grand exposant : 2³ (de 72) × 3³ (de 108) × 5 (de 180) = 8 × 27 × 5 = 1080.",
+     "ht": "Tout faktè ak pi gwo ekspozan yo: 2³ (nan 72) × 3³ (nan 108) × 5 (nan 180) = 8 × 27 × 5 = 1080.",
+     "es": "Todos los primos con su mayor exponente: 2³ (de 72) × 3³ (de 108) × 5 (de 180) = 8 × 27 × 5 = 1080."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Calculate 7⁰ + 4⁻¹. Give a decimal.",
+     "fr": "Calcule 7⁰ + 4⁻¹. Donne un nombre décimal.",
+     "ht": "Kalkile 7⁰ + 4⁻¹. Bay yon desimal.",
+     "es": "Calcula 7⁰ + 4⁻¹. Da un decimal."
+    },
+    "a": "1.25",
+    "calc": "1+1/4",
+    "why": {
+     "en": "Any non-zero number to the power 0 is 1, and 4⁻¹ = 1/4 = 0.25. So 1 + 0.25 = 1.25.",
+     "fr": "Tout nombre non nul à la puissance 0 vaut 1, et 4⁻¹ = 1/4 = 0,25. Donc 1 + 0,25 = 1,25.",
+     "ht": "Nenpòt nonm ki pa zewo ak ekspozan 0 fè 1, epi 4⁻¹ = 1/4 = 0,25. Kidonk 1 + 0,25 = 1,25.",
+     "es": "Todo número distinto de cero elevado a 0 vale 1, y 4⁻¹ = 1/4 = 0,25. Así que 1 + 0,25 = 1,25."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Write 10⁻² as a decimal.",
+     "fr": "Écris 10⁻² sous forme décimale.",
+     "ht": "Ekri 10⁻² an desimal.",
+     "es": "Escribe 10⁻² como decimal."
+    },
+    "a": "0.01",
+    "calc": "1/100",
+    "why": {
+     "en": "10⁻² = 1/10² = 1/100 = 0.01.",
+     "fr": "10⁻² = 1/10² = 1/100 = 0,01.",
+     "ht": "10⁻² = 1/10² = 1/100 = 0,01.",
+     "es": "10⁻² = 1/10² = 1/100 = 0,01."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "1764 = 2² × 3² × 7². Use this to find √1764.",
+     "fr": "1764 = 2² × 3² × 7². Utilise-le pour trouver √1764.",
+     "ht": "1764 = 2² × 3² × 7². Sèvi ak sa pou jwenn √1764.",
+     "es": "1764 = 2² × 3² × 7². Úsalo para hallar √1764."
+    },
+    "a": "42",
+    "calc": "2*3*7",
+    "why": {
+     "en": "Halve every index: 2¹ × 3¹ × 7¹ = 42. Check: 42 × 42 = 1764 ✓.",
+     "fr": "On divise chaque exposant par 2 : 2¹ × 3¹ × 7¹ = 42. Vérification : 42 × 42 = 1764 ✓.",
+     "ht": "Divize chak ekspozan pa 2: 2¹ × 3¹ × 7¹ = 42. Verifikasyon: 42 × 42 = 1764 ✓.",
+     "es": "Divide cada exponente entre 2: 2¹ × 3¹ × 7¹ = 42. Comprobación: 42 × 42 = 1764 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Calculate (2⁴ × 2⁷) ÷ 2⁹ as an ordinary number.",
+     "fr": "Calcule (2⁴ × 2⁷) ÷ 2⁹ en nombre ordinaire.",
+     "ht": "Kalkile (2⁴ × 2⁷) ÷ 2⁹ kòm nonm òdinè.",
+     "es": "Calcula (2⁴ × 2⁷) ÷ 2⁹ como número normal."
+    },
+    "a": "4",
+    "calc": "2*2",
+    "why": {
+     "en": "2⁴ × 2⁷ = 2¹¹ (add), then 2¹¹ ÷ 2⁹ = 2² (subtract) = 4.",
+     "fr": "2⁴ × 2⁷ = 2¹¹ (on additionne), puis 2¹¹ ÷ 2⁹ = 2² (on soustrait) = 4.",
+     "ht": "2⁴ × 2⁷ = 2¹¹ (adisyone), apre 2¹¹ ÷ 2⁹ = 2² (soustrè) = 4.",
+     "es": "2⁴ × 2⁷ = 2¹¹ (se suman), luego 2¹¹ ÷ 2⁹ = 2² (se restan) = 4."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the smallest whole number you must multiply 720 by to get a perfect square?",
+     "fr": "Par quel plus petit entier faut-il multiplier 720 pour obtenir un carré parfait ?",
+     "ht": "Ki pi piti nonm antye ou dwe miltipliye 720 pa li pou jwenn yon kare pafè?",
+     "es": "¿Por qué número entero más pequeño hay que multiplicar 720 para obtener un cuadrado perfecto?"
+    },
+    "a": "5",
+    "calc": "3600/720",
+    "why": {
+     "en": "720 = 2⁴ × 3² × 5. Only 5 has an odd index, so multiply by 5: 3600 = 2⁴ × 3² × 5² = 60².",
+     "fr": "720 = 2⁴ × 3² × 5. Seul 5 a un exposant impair, donc on multiplie par 5 : 3600 = 2⁴ × 3² × 5² = 60².",
+     "ht": "720 = 2⁴ × 3² × 5. Se sèlman 5 ki gen ekspozan enpè, kidonk miltipliye pa 5: 3600 = 2⁴ × 3² × 5² = 60².",
+     "es": "720 = 2⁴ × 3² × 5. Solo el 5 tiene exponente impar, así que se multiplica por 5: 3600 = 2⁴ × 3² × 5² = 60²."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the smallest whole number you must multiply 72 by to get a perfect cube?",
+     "fr": "Par quel plus petit entier faut-il multiplier 72 pour obtenir un cube parfait ?",
+     "ht": "Ki pi piti nonm antye ou dwe miltipliye 72 pa li pou jwenn yon kib pafè?",
+     "es": "¿Por qué número entero más pequeño hay que multiplicar 72 para obtener un cubo perfecto?"
+    },
+    "a": "3",
+    "calc": "216/72",
+    "why": {
+     "en": "72 = 2³ × 3². The 2³ is fine; 3² needs one more 3 to reach 3³. So multiply by 3: 216 = 2³ × 3³ = 6³.",
+     "fr": "72 = 2³ × 3². 2³ convient ; 3² a besoin d’un 3 de plus pour devenir 3³. On multiplie donc par 3 : 216 = 2³ × 3³ = 6³.",
+     "ht": "72 = 2³ × 3². 2³ bon; 3² bezwen yon lòt 3 pou rive 3³. Kidonk miltipliye pa 3: 216 = 2³ × 3³ = 6³.",
+     "es": "72 = 2³ × 3². El 2³ ya está bien; 3² necesita otro 3 para llegar a 3³. Así que se multiplica por 3: 216 = 2³ × 3³ = 6³."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Three lighthouses flash every 12 s, 20 s and 45 s. They flash together at midnight. After how many seconds do all three flash together again?",
+     "fr": "Trois phares clignotent toutes les 12 s, 20 s et 45 s. Ils clignotent ensemble à minuit. Après combien de secondes clignotent-ils de nouveau tous les trois ensemble ?",
+     "ht": "Twa fa limen chak 12 s, 20 s ak 45 s. Yo limen ansanm a minwi. Apre konbyen segonn tou twa limen ansanm ankò?",
+     "es": "Tres faros parpadean cada 12 s, 20 s y 45 s. Parpadean juntos a medianoche. ¿Después de cuántos segundos vuelven a parpadear los tres juntos?"
+    },
+    "a": "180",
+    "calc": "4*9*5",
+    "why": {
+     "en": "LCM of three numbers: 12 = 2² × 3, 20 = 2² × 5, 45 = 3² × 5. Largest indices: 2² × 3² × 5 = 180 s (3 minutes).",
+     "fr": "PPCM de trois nombres : 12 = 2² × 3, 20 = 2² × 5, 45 = 3² × 5. Plus grands exposants : 2² × 3² × 5 = 180 s (3 minutes).",
+     "ht": "PPKM twa nonm: 12 = 2² × 3, 20 = 2² × 5, 45 = 3² × 5. Pi gwo ekspozan: 2² × 3² × 5 = 180 s (3 minit).",
+     "es": "mcm de tres números: 12 = 2² × 3, 20 = 2² × 5, 45 = 3² × 5. Mayores exponentes: 2² × 3² × 5 = 180 s (3 minutos)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Calculate 3⁻² × 3⁵ as an ordinary number.",
+     "fr": "Calcule 3⁻² × 3⁵ en nombre ordinaire.",
+     "ht": "Kalkile 3⁻² × 3⁵ kòm nonm òdinè.",
+     "es": "Calcula 3⁻² × 3⁵ como número normal."
+    },
+    "a": "27",
+    "calc": "3^3",
+    "why": {
+     "en": "Same base: add the indices, −2 + 5 = 3, so 3³ = 27. (Check: 1/9 × 243 = 27.)",
+     "fr": "Même base : on additionne les exposants, −2 + 5 = 3, donc 3³ = 27. (Vérification : 1/9 × 243 = 27.)",
+     "ht": "Menm baz: adisyone ekspozan yo, −2 + 5 = 3, kidonk 3³ = 27. (Verifikasyon: 1/9 × 243 = 27.)",
+     "es": "Misma base: se suman los exponentes, −2 + 5 = 3, así que 3³ = 27. (Comprobación: 1/9 × 243 = 27.)"
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which number is a perfect square?",
+     "fr": "Quel nombre est un carré parfait ?",
+     "ht": "Ki nonm ki yon kare pafè?",
+     "es": "¿Qué número es un cuadrado perfecto?"
+    },
+    "o": {
+     "en": [
+      "2⁴ × 3³",
+      "2⁶ × 5² × 7",
+      "2² × 3⁴ × 11²",
+      "3⁵"
+     ],
+     "fr": [
+      "2⁴ × 3³",
+      "2⁶ × 5² × 7",
+      "2² × 3⁴ × 11²",
+      "3⁵"
+     ],
+     "ht": [
+      "2⁴ × 3³",
+      "2⁶ × 5² × 7",
+      "2² × 3⁴ × 11²",
+      "3⁵"
+     ],
+     "es": [
+      "2⁴ × 3³",
+      "2⁶ × 5² × 7",
+      "2² × 3⁴ × 11²",
+      "3⁵"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "A perfect square has every index even. Only 2² × 3⁴ × 11² does (its root is 2 × 3² × 11 = 198). The others have 3³, 7¹ or 3⁵.",
+     "fr": "Un carré parfait a tous ses exposants pairs. Seul 2² × 3⁴ × 11² convient (sa racine est 2 × 3² × 11 = 198). Les autres ont 3³, 7¹ ou 3⁵.",
+     "ht": "Yon kare pafè gen tout ekspozan pè. Se sèlman 2² × 3⁴ × 11² (rasin li se 2 × 3² × 11 = 198). Lòt yo gen 3³, 7¹ oswa 3⁵.",
+     "es": "Un cuadrado perfecto tiene todos los exponentes pares. Solo 2² × 3⁴ × 11² (su raíz es 2 × 3² × 11 = 198). Los otros tienen 3³, 7¹ o 3⁵."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Simplify (a³)⁴ × a².",
+     "fr": "Simplifie (a³)⁴ × a².",
+     "ht": "Senplifye (a³)⁴ × a².",
+     "es": "Simplifica (a³)⁴ × a²."
+    },
+    "o": {
+     "en": [
+      "a⁹",
+      "a¹⁴",
+      "a²⁴",
+      "a¹²"
+     ],
+     "fr": [
+      "a⁹",
+      "a¹⁴",
+      "a²⁴",
+      "a¹²"
+     ],
+     "ht": [
+      "a⁹",
+      "a¹⁴",
+      "a²⁴",
+      "a¹²"
+     ],
+     "es": [
+      "a⁹",
+      "a¹⁴",
+      "a²⁴",
+      "a¹²"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "(a³)⁴ = a³ˣ⁴ = a¹², then a¹² × a² = a¹⁴. a⁹ adds 3 + 4 + 2 by mistake; a²⁴ multiplies all three.",
+     "fr": "(a³)⁴ = a¹², puis a¹² × a² = a¹⁴. a⁹ additionne 3 + 4 + 2 par erreur ; a²⁴ multiplie les trois.",
+     "ht": "(a³)⁴ = a¹², apre a¹² × a² = a¹⁴. a⁹ adisyone 3 + 4 + 2 pa erè; a²⁴ miltipliye tou twa.",
+     "es": "(a³)⁴ = a¹², luego a¹² × a² = a¹⁴. a⁹ suma 3 + 4 + 2 por error; a²⁴ multiplica los tres."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): prime hunt and the HCF × LCM rule. (1) Use the sieve of Eratosthenes on the numbers 1 to 100: type which multiples you cross out at each step (of 2, 3, 5, 7) and explain why you can stop after 7. Count the primes left; there should be 25. (2) Choose ten numbers between 100 and 200 and type the prime factorisation of each in index notation. (3) For each number, find by hand its HCF with 360 (360 = 2³ × 3² × 5). (4) In the built-in sheet, type your ten numbers in A1 to A10 and your ten HCFs in B1 to B10. In C1 type =A1*360/B1 and do the same in each row down to C10: column C gives the LCM with 360, because HCF × LCM = the product of the two numbers. (5) Check two rows of column C by prime factorisation. (6) Type two sentences: which of your numbers is coprime with 360 (HCF = 1), and what that means for its LCM.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : chasse aux nombres premiers et la règle PGCD × PPCM. (1) Applique le crible d’Ératosthène aux nombres de 1 à 100 : tape quels multiples tu barres à chaque étape (de 2, 3, 5, 7) et explique pourquoi on peut s’arrêter après 7. Compte les nombres premiers restants ; il doit y en avoir 25. (2) Choisis dix nombres entre 100 et 200 et tape la décomposition de chacun en notation puissance. (3) Pour chaque nombre, trouve à la main son PGCD avec 360 (360 = 2³ × 3² × 5). (4) Dans le tableur intégré, tape tes dix nombres en A1 à A10 et tes dix PGCD en B1 à B10. En C1 tape =A1*360/B1 et fais de même à chaque ligne jusqu’à C10 : la colonne C donne le PPCM avec 360, car PGCD × PPCM = produit des deux nombres. (5) Vérifie deux lignes de la colonne C par décomposition. (6) Tape deux phrases : lequel de tes nombres est premier avec 360 (PGCD = 1), et ce que cela signifie pour son PPCM.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou): lachas nonm premye ak règ PGKD × PPKM. (1) Sèvi ak kribl Eratostèn sou nonm 1 rive 100: tape ki miltip ou bare nan chak etap (2, 3, 5, 7) epi esplike poukisa ou ka kanpe apre 7. Konte nonm premye ki rete yo; dwe gen 25. (2) Chwazi dis nonm ant 100 ak 200 epi tape dekonpozisyon chak an notasyon ekspozan. (3) Pou chak nonm, jwenn alamen PGKD li ak 360 (360 = 2³ × 3² × 5). (4) Nan fèy kalkil entegre a, tape dis nonm ou yo nan A1 rive A10 ak dis PGKD yo nan B1 rive B10. Nan C1 tape =A1*360/B1 epi fè menm bagay la nan chak liy jiska C10: kolòn C bay PPKM ak 360, paske PGKD × PPKM = pwodwi de nonm yo. (5) Verifye de liy nan kolòn C ak dekonpozisyon. (6) Tape de fraz: kiyès nan nonm ou yo ki premye ant li ak 360 (PGKD = 1), epi sa sa vle di pou PPKM li.",
+   "es": "Proyecto para ir más lejos (20 a 30 minutos, escrito en tu cuaderno): caza de primos y la regla MCD × mcm. (1) Aplica la criba de Eratóstenes a los números del 1 al 100: escribe qué múltiplos tachas en cada paso (de 2, 3, 5, 7) y explica por qué puedes parar después del 7. Cuenta los primos que quedan; deben ser 25. (2) Elige diez números entre 100 y 200 y escribe la factorización de cada uno en notación de potencias. (3) Para cada número, halla a mano su MCD con 360 (360 = 2³ × 3² × 5). (4) En la hoja de cálculo integrada, escribe tus diez números en A1 hasta A10 y tus diez MCD en B1 hasta B10. En C1 escribe =A1*360/B1 y haz lo mismo en cada fila hasta C10: la columna C da el mcm con 360, porque MCD × mcm = producto de los dos números. (5) Comprueba dos filas de la columna C por factorización. (6) Escribe dos frases: cuál de tus números es coprimo con 360 (MCD = 1) y qué significa eso para su mcm."
+  }
+ }
+}
