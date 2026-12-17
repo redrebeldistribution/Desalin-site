@@ -1,0 +1,1201 @@
+{
+ "skill": "M7.EE4",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Sequences and the nth term",
+  "fr": "Suites et terme de rang n",
+  "ht": "Sekans ak tèm nyèm nan",
+  "es": "Sucesiones y el término n-ésimo"
+ },
+ "goals": {
+  "en": [
+   "Continue a sequence with a term-to-term rule (add, subtract, multiply or divide by the same number) and find the common difference of an arithmetic sequence, including negative and decimal differences",
+   "Find the nth term an + b of an arithmetic sequence (a = the common difference, b = the first term − a) and use it to find any term, such as the 50th or the 100th",
+   "Decide whether a number belongs to a sequence and which term it is by solving an + b = N, and recognise pattern, square, triangular, Fibonacci-type and geometric sequences"
+  ],
+  "fr": [
+   "Prolonger une suite avec une règle de terme à terme (ajouter, soustraire, multiplier ou diviser par le même nombre) et trouver la raison d’une suite arithmétique, même négative ou décimale",
+   "Trouver le terme de rang n, an + b, d’une suite arithmétique (a = la raison, b = le premier terme − a) et s’en servir pour calculer n’importe quel terme, comme le 50e ou le 100e",
+   "Décider si un nombre appartient à une suite et quel terme il est en résolvant an + b = N, et reconnaître les suites de motifs, des carrés, des nombres triangulaires, de type Fibonacci et géométriques"
+  ],
+  "ht": [
+   "Kontinye yon sekans ak yon règ tèm-a-tèm (ajoute, retire, miltipliye oswa divize pa menm nonm nan) epi jwenn diferans komen yon sekans aritmetik, menm lè diferans lan negatif oswa desimal",
+   "Jwenn tèm nyèm nan, an + b, yon sekans aritmetik (a = diferans komen an, b = premye tèm nan − a) epi sèvi avè l pou jwenn nenpòt tèm, tankou 50yèm oswa 100yèm tèm nan",
+   "Deside si yon nonm fè pati yon sekans ak ki tèm li ye lè ou rezoud an + b = N, epi rekonèt sekans desen, kare, nonm triyangilè, sekans tip Fibonacci ak sekans jeyometrik"
+  ],
+  "es": [
+   "Continuar una sucesión con una regla de término a término (sumar, restar, multiplicar o dividir por el mismo número) y hallar la diferencia común de una sucesión aritmética, también negativa o decimal",
+   "Hallar el término n-ésimo an + b de una sucesión aritmética (a = la diferencia común, b = el primer término − a) y usarlo para hallar cualquier término, como el 50.º o el 100.º",
+   "Decidir si un número pertenece a una sucesión y qué término es resolviendo an + b = N, y reconocer sucesiones de figuras, de cuadrados, de números triangulares, de tipo Fibonacci y geométricas"
+  ]
+ },
+ "explain": {
+  "en": [
+   "SEQUENCES AND TERMS. A sequence is a list of numbers in a fixed order: 5, 9, 13, 17, … Each number is a term; its place in the list is its position n (the 1st term, the 2nd term, …). A TERM-TO-TERM rule says how to get each term from the one before: here, add 4. Rules can subtract (40, 34, 28, 22: subtract 6), use decimals (2.5, 3.2, 3.9: add 0.7) or multiply (3, 6, 12, 24: multiply by 2).",
+   "ARITHMETIC (LINEAR) SEQUENCES. When the same number is added each time, the sequence is arithmetic and that number is the COMMON DIFFERENCE. Find it by subtracting a term from the NEXT one: 34 − 40 = −6, so 40, 34, 28, … has difference −6 (it goes down). Always check the difference between several pairs of neighbours, not just the first pair: 1, 3, 6, 10 is NOT arithmetic (the differences 2, 3, 4 change).",
+   "THE NTH TERM (POSITION-TO-TERM RULE). A term-to-term rule is slow for the 100th term. The nth term gives any term straight from its position. For an arithmetic sequence it is an + b: a is the common difference and b = first term − a. For 5, 9, 13, 17: a = 4, b = 5 − 4 = 1, so the nth term is 4n + 1. Check with n = 3: 4 × 3 + 1 = 13 ✓. Then the 100th term is 4 × 100 + 1 = 401. Why it works: the nth term is the first term plus (n − 1) differences, 5 + 4(n − 1) = 4n + 1.",
+   "GOING DOWN AND DECIMALS. For 20, 17, 14, 11: a = −3, b = 20 − (−3) = 23, so the nth term is −3n + 23, usually written 23 − 3n. Check n = 2: 23 − 6 = 17 ✓. For 1.2, 0.9, 0.6: a = −0.3, b = 1.2 + 0.3 = 1.5, nth term 1.5 − 0.3n. A common mistake is to write the first term as b (20 − 3n gives 17, 14, 11 — one step too far).",
+   "IS A NUMBER IN THE SEQUENCE? Set the nth term equal to the number and solve (M7.EE2). Is 87 in 4n − 1? 4n − 1 = 87, 4n = 88, n = 22: yes, it is the 22nd term. Is 100 in 3n + 2? 3n = 98, n = 32.67: not a whole number, so 100 is NOT in the sequence (positions are always 1, 2, 3, …). The same equation answers ‘which term is equal to …?’ and ‘in which week …?’ in word problems.",
+   "PATTERNS AND SPECIAL SEQUENCES. Shapes make sequences: a row of squares made of matchsticks needs 4, 7, 10, 13, … sticks (the first square needs 4, each new square shares a side and needs 3 more), nth term 3n + 1. Learn to recognise: square numbers 1, 4, 9, 16, … (n²); triangular numbers 1, 3, 6, 10, 15, … (add 2, then 3, then 4, …); Fibonacci-type sequences 1, 1, 2, 3, 5, 8, … (each term is the sum of the two before); GEOMETRIC sequences 3, 6, 12, 24 or 800, 400, 200 (multiply by the same number each time, here 2 or ½). Only arithmetic sequences have an nth term of the form an + b."
+  ],
+  "fr": [
+   "SUITES ET TERMES. Une suite est une liste de nombres dans un ordre fixé : 5, 9, 13, 17, … Chaque nombre est un terme ; sa place dans la liste est son rang n (le 1er terme, le 2e terme, …). Une règle de TERME À TERME dit comment obtenir chaque terme à partir du précédent : ici, ajouter 4. Une règle peut soustraire (40, 34, 28, 22 : soustraire 6), utiliser des décimaux (2,5 ; 3,2 ; 3,9 : ajouter 0,7) ou multiplier (3, 6, 12, 24 : multiplier par 2).",
+   "SUITES ARITHMÉTIQUES (LINÉAIRES). Quand on ajoute le même nombre à chaque fois, la suite est arithmétique et ce nombre est la RAISON (la différence commune). On la trouve en soustrayant un terme du SUIVANT : 34 − 40 = −6, donc 40, 34, 28, … a pour raison −6 (elle descend). Vérifie toujours la différence entre plusieurs paires de voisins, pas seulement la première : 1, 3, 6, 10 n’est PAS arithmétique (les différences 2, 3, 4 changent).",
+   "LE TERME DE RANG N (RÈGLE RANG → TERME). Une règle de terme à terme est lente pour le 100e terme. Le terme de rang n donne n’importe quel terme directement à partir de son rang. Pour une suite arithmétique, il s’écrit an + b : a est la raison et b = premier terme − a. Pour 5, 9, 13, 17 : a = 4, b = 5 − 4 = 1, donc le terme de rang n est 4n + 1. Vérification avec n = 3 : 4 × 3 + 1 = 13 ✓. Le 100e terme est alors 4 × 100 + 1 = 401. Pourquoi cela marche : le terme de rang n est le premier terme plus (n − 1) raisons, 5 + 4(n − 1) = 4n + 1.",
+   "SUITES QUI DESCENDENT ET DÉCIMAUX. Pour 20, 17, 14, 11 : a = −3, b = 20 − (−3) = 23, donc le terme de rang n est −3n + 23, qu’on écrit souvent 23 − 3n. Vérification n = 2 : 23 − 6 = 17 ✓. Pour 1,2 ; 0,9 ; 0,6 : a = −0,3, b = 1,2 + 0,3 = 1,5, terme de rang n 1,5 − 0,3n. Une erreur fréquente est de prendre le premier terme comme b (20 − 3n donne 17, 14, 11 — un pas trop loin).",
+   "UN NOMBRE EST-IL DANS LA SUITE ? On écrit que le terme de rang n est égal au nombre et on résout (M7.EE2). 87 est-il dans 4n − 1 ? 4n − 1 = 87, 4n = 88, n = 22 : oui, c’est le 22e terme. 100 est-il dans 3n + 2 ? 3n = 98, n = 32,67 : ce n’est pas un nombre entier, donc 100 N’est PAS dans la suite (les rangs sont toujours 1, 2, 3, …). La même équation répond à « quel terme est égal à … ? » et « quelle semaine … ? » dans les problèmes.",
+   "MOTIFS ET SUITES PARTICULIÈRES. Les figures font des suites : une rangée de carrés en allumettes demande 4, 7, 10, 13, … allumettes (le premier carré en demande 4, chaque nouveau carré partage un côté et en demande 3 de plus), terme de rang n 3n + 1. Apprends à reconnaître : les carrés 1, 4, 9, 16, … (n²) ; les nombres triangulaires 1, 3, 6, 10, 15, … (ajouter 2, puis 3, puis 4, …) ; les suites de type Fibonacci 1, 1, 2, 3, 5, 8, … (chaque terme est la somme des deux précédents) ; les suites GÉOMÉTRIQUES 3, 6, 12, 24 ou 800, 400, 200 (on multiplie chaque fois par le même nombre, ici 2 ou ½). Seules les suites arithmétiques ont un terme de rang n de la forme an + b."
+  ],
+  "ht": [
+   "SEKANS AK TÈM. Yon sekans se yon lis nonm nan yon lòd fiks: 5, 9, 13, 17, … Chak nonm se yon tèm; plas li nan lis la se pozisyon li n (1ye tèm nan, 2yèm tèm nan, …). Yon règ TÈM-A-TÈM di kijan pou jwenn chak tèm apati tèm ki anvan l lan: isit la, ajoute 4. Yon règ ka retire (40, 34, 28, 22: retire 6), sèvi ak desimal (2,5; 3,2; 3,9: ajoute 0,7) oswa miltipliye (3, 6, 12, 24: miltipliye pa 2).",
+   "SEKANS ARITMETIK (LINEYÈ). Lè ou ajoute menm nonm nan chak fwa, sekans lan aritmetik e nonm sa a se DIFERANS KOMEN an. Ou jwenn li lè ou retire yon tèm nan tèm ki VINI APRE l la: 34 − 40 = −6, kidonk 40, 34, 28, … gen diferans −6 (li desann). Toujou verifye diferans ant plizyè pè vwazen, pa sèlman premye pè a: 1, 3, 6, 10 PA aritmetik (diferans 2, 3, 4 yo chanje).",
+   "TÈM NYÈM NAN (RÈG POZISYON-A-TÈM). Yon règ tèm-a-tèm twò lan pou 100yèm tèm nan. Tèm nyèm nan bay nenpòt tèm dirèkteman apati pozisyon li. Pou yon sekans aritmetik li se an + b: a se diferans komen an epi b = premye tèm − a. Pou 5, 9, 13, 17: a = 4, b = 5 − 4 = 1, kidonk tèm nyèm nan se 4n + 1. Verifye ak n = 3: 4 × 3 + 1 = 13 ✓. Lè sa a 100yèm tèm nan se 4 × 100 + 1 = 401. Poukisa sa mache: tèm nyèm nan se premye tèm nan plis (n − 1) diferans, 5 + 4(n − 1) = 4n + 1.",
+   "SEKANS KI DESANN AK DESIMAL. Pou 20, 17, 14, 11: a = −3, b = 20 − (−3) = 23, kidonk tèm nyèm nan se −3n + 23, nou souvan ekri l 23 − 3n. Verifye n = 2: 23 − 6 = 17 ✓. Pou 1,2; 0,9; 0,6: a = −0,3, b = 1,2 + 0,3 = 1,5, tèm nyèm 1,5 − 0,3n. Yon erè moun fè souvan se pran premye tèm nan kòm b (20 − 3n bay 17, 14, 11 — yon etap twò lwen).",
+   "ÈSKE YON NONM NAN SEKANS LAN? Mete tèm nyèm nan egal ak nonm nan epi rezoud (M7.EE2). Èske 87 nan 4n − 1? 4n − 1 = 87, 4n = 88, n = 22: wi, se 22yèm tèm nan. Èske 100 nan 3n + 2? 3n = 98, n = 32,67: se pa yon nonm antye, kidonk 100 PA nan sekans lan (pozisyon yo toujou 1, 2, 3, …). Menm ekwasyon an reponn “ki tèm ki egal …?” ak “nan ki semèn …?” nan pwoblèm an mo.",
+   "DESEN AK SEKANS ESPESYAL. Fòm yo fè sekans: yon ranje kare ki fèt ak alimèt bezwen 4, 7, 10, 13, … alimèt (premye kare a bezwen 4, chak nouvo kare pataje yon kote epi bezwen 3 anplis), tèm nyèm 3n + 1. Aprann rekonèt: nonm kare 1, 4, 9, 16, … (n²); nonm triyangilè 1, 3, 6, 10, 15, … (ajoute 2, apre 3, apre 4, …); sekans tip Fibonacci 1, 1, 2, 3, 5, 8, … (chak tèm se sòm de tèm ki anvan l yo); sekans JEYOMETRIK 3, 6, 12, 24 oswa 800, 400, 200 (miltipliye pa menm nonm nan chak fwa, isit la 2 oswa ½). Se sèlman sekans aritmetik ki gen yon tèm nyèm ki gen fòm an + b."
+  ],
+  "es": [
+   "SUCESIONES Y TÉRMINOS. Una sucesión es una lista de números en un orden fijo: 5, 9, 13, 17, … Cada número es un término; su lugar en la lista es su posición n (el 1.er término, el 2.º término, …). Una regla de TÉRMINO A TÉRMINO dice cómo obtener cada término a partir del anterior: aquí, sumar 4. Una regla puede restar (40, 34, 28, 22: restar 6), usar decimales (2,5; 3,2; 3,9: sumar 0,7) o multiplicar (3, 6, 12, 24: multiplicar por 2).",
+   "SUCESIONES ARITMÉTICAS (LINEALES). Cuando se suma el mismo número cada vez, la sucesión es aritmética y ese número es la DIFERENCIA COMÚN. Se halla restando un término del SIGUIENTE: 34 − 40 = −6, así que 40, 34, 28, … tiene diferencia −6 (baja). Comprueba siempre la diferencia entre varios pares de vecinos, no solo el primero: 1, 3, 6, 10 NO es aritmética (las diferencias 2, 3, 4 cambian).",
+   "EL TÉRMINO N-ÉSIMO (REGLA POSICIÓN → TÉRMINO). Una regla de término a término es lenta para el término 100. El término n-ésimo da cualquier término directamente a partir de su posición. Para una sucesión aritmética es an + b: a es la diferencia común y b = primer término − a. Para 5, 9, 13, 17: a = 4, b = 5 − 4 = 1, así que el término n-ésimo es 4n + 1. Comprobación con n = 3: 4 × 3 + 1 = 13 ✓. Entonces el término 100 es 4 × 100 + 1 = 401. Por qué funciona: el término n-ésimo es el primer término más (n − 1) diferencias, 5 + 4(n − 1) = 4n + 1.",
+   "SUCESIONES QUE BAJAN Y DECIMALES. Para 20, 17, 14, 11: a = −3, b = 20 − (−3) = 23, así que el término n-ésimo es −3n + 23, que suele escribirse 23 − 3n. Comprobación n = 2: 23 − 6 = 17 ✓. Para 1,2; 0,9; 0,6: a = −0,3, b = 1,2 + 0,3 = 1,5, término n-ésimo 1,5 − 0,3n. Un error frecuente es tomar el primer término como b (20 − 3n da 17, 14, 11: un paso de más).",
+   "¿ESTÁ UN NÚMERO EN LA SUCESIÓN? Se iguala el término n-ésimo al número y se resuelve (M7.EE2). ¿Está 87 en 4n − 1? 4n − 1 = 87, 4n = 88, n = 22: sí, es el término 22. ¿Está 100 en 3n + 2? 3n = 98, n = 32,67: no es un número entero, así que 100 NO está en la sucesión (las posiciones siempre son 1, 2, 3, …). La misma ecuación responde a «¿qué término es igual a …?» y «¿en qué semana …?» en los problemas.",
+   "FIGURAS Y SUCESIONES ESPECIALES. Las figuras forman sucesiones: una fila de cuadrados hecha con cerillas necesita 4, 7, 10, 13, … cerillas (el primer cuadrado necesita 4 y cada cuadrado nuevo comparte un lado y necesita 3 más), término n-ésimo 3n + 1. Aprende a reconocer: los cuadrados 1, 4, 9, 16, … (n²); los números triangulares 1, 3, 6, 10, 15, … (sumar 2, luego 3, luego 4, …); las sucesiones de tipo Fibonacci 1, 1, 2, 3, 5, 8, … (cada término es la suma de los dos anteriores); las sucesiones GEOMÉTRICAS 3, 6, 12, 24 u 800, 400, 200 (se multiplica cada vez por el mismo número, aquí 2 o ½). Solo las sucesiones aritméticas tienen un término n-ésimo de la forma an + b."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Find the nth term of 5, 8, 11, 14, … and use it to find the 40th term.",
+    "fr": "Trouve le terme de rang n de 5, 8, 11, 14, … et utilise-le pour trouver le 40e terme.",
+    "ht": "Jwenn tèm nyèm nan pou 5, 8, 11, 14, … epi sèvi avè l pou jwenn 40yèm tèm nan.",
+    "es": "Halla el término n-ésimo de 5, 8, 11, 14, … y úsalo para hallar el término 40."
+   },
+   "steps": {
+    "en": [
+     "The differences are 8 − 5 = 3, 11 − 8 = 3, 14 − 11 = 3: the sequence is arithmetic with a = 3.",
+     "b = first term − a = 5 − 3 = 2, so the nth term is 3n + 2.",
+     "Check with n = 4: 3 × 4 + 2 = 14 ✓.",
+     "40th term: 3 × 40 + 2 = 122."
+    ],
+    "fr": [
+     "Les différences sont 8 − 5 = 3, 11 − 8 = 3, 14 − 11 = 3 : la suite est arithmétique avec a = 3.",
+     "b = premier terme − a = 5 − 3 = 2, donc le terme de rang n est 3n + 2.",
+     "Vérification avec n = 4 : 3 × 4 + 2 = 14 ✓.",
+     "40e terme : 3 × 40 + 2 = 122."
+    ],
+    "ht": [
+     "Diferans yo se 8 − 5 = 3, 11 − 8 = 3, 14 − 11 = 3: sekans lan aritmetik ak a = 3.",
+     "b = premye tèm − a = 5 − 3 = 2, kidonk tèm nyèm nan se 3n + 2.",
+     "Verifye ak n = 4: 3 × 4 + 2 = 14 ✓.",
+     "40yèm tèm: 3 × 40 + 2 = 122."
+    ],
+    "es": [
+     "Las diferencias son 8 − 5 = 3, 11 − 8 = 3, 14 − 11 = 3: la sucesión es aritmética con a = 3.",
+     "b = primer término − a = 5 − 3 = 2, así que el término n-ésimo es 3n + 2.",
+     "Comprobación con n = 4: 3 × 4 + 2 = 14 ✓.",
+     "Término 40: 3 × 40 + 2 = 122."
+    ]
+   },
+   "answer": {
+    "en": "3n + 2; the 40th term is 122",
+    "fr": "3n + 2 ; le 40e terme est 122",
+    "ht": "3n + 2; 40yèm tèm nan se 122",
+    "es": "3n + 2; el término 40 es 122"
+   }
+  },
+  {
+   "q": {
+    "en": "Is 75 a term of the sequence 4n − 3? Is 77?",
+    "fr": "75 est-il un terme de la suite 4n − 3 ? Et 77 ?",
+    "ht": "Èske 75 se yon tèm nan sekans 4n − 3? E 77?",
+    "es": "¿Es 75 un término de la sucesión 4n − 3? ¿Y 77?"
+   },
+   "steps": {
+    "en": [
+     "Set 4n − 3 = 75: 4n = 78, n = 19.5.",
+     "19.5 is not a whole number, so 75 is NOT a term (there is no 19.5th term).",
+     "Set 4n − 3 = 77: 4n = 80, n = 20.",
+     "Check: 4 × 20 − 3 = 77 ✓, so 77 is the 20th term."
+    ],
+    "fr": [
+     "On pose 4n − 3 = 75 : 4n = 78, n = 19,5.",
+     "19,5 n’est pas un nombre entier, donc 75 N’est PAS un terme (il n’y a pas de 19,5e terme).",
+     "On pose 4n − 3 = 77 : 4n = 80, n = 20.",
+     "Vérification : 4 × 20 − 3 = 77 ✓, donc 77 est le 20e terme."
+    ],
+    "ht": [
+     "Mete 4n − 3 = 75: 4n = 78, n = 19,5.",
+     "19,5 se pa yon nonm antye, kidonk 75 PA yon tèm (pa gen 19,5yèm tèm).",
+     "Mete 4n − 3 = 77: 4n = 80, n = 20.",
+     "Verifye: 4 × 20 − 3 = 77 ✓, kidonk 77 se 20yèm tèm nan."
+    ],
+    "es": [
+     "Se plantea 4n − 3 = 75: 4n = 78, n = 19,5.",
+     "19,5 no es un número entero, así que 75 NO es un término (no existe el término 19,5).",
+     "Se plantea 4n − 3 = 77: 4n = 80, n = 20.",
+     "Comprobación: 4 × 20 − 3 = 77 ✓, así que 77 es el término 20."
+    ]
+   },
+   "answer": {
+    "en": "75: no; 77: yes, the 20th term",
+    "fr": "75 : non ; 77 : oui, le 20e terme",
+    "ht": "75: non; 77: wi, 20yèm tèm nan",
+    "es": "75: no; 77: sí, el término 20"
+   }
+  },
+  {
+   "q": {
+    "en": "A row of squares is made of matchsticks: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks for 50 squares? How many squares can you make with 121 sticks?",
+    "fr": "Une rangée de carrés est faite d’allumettes : 1 carré utilise 4 allumettes, 2 carrés en utilisent 7, 3 carrés 10. Combien d’allumettes pour 50 carrés ? Combien de carrés peut-on faire avec 121 allumettes ?",
+    "ht": "Yon ranje kare fèt ak alimèt: 1 kare sèvi ak 4 alimèt, 2 kare sèvi ak 7, 3 kare sèvi ak 10. Konbyen alimèt pou 50 kare? Konbyen kare ou ka fè ak 121 alimèt?",
+    "es": "Una fila de cuadrados está hecha con cerillas: 1 cuadrado usa 4 cerillas, 2 cuadrados usan 7, 3 cuadrados 10. ¿Cuántas cerillas para 50 cuadrados? ¿Cuántos cuadrados se pueden hacer con 121 cerillas?"
+   },
+   "steps": {
+    "en": [
+     "Each new square shares one side with the last one, so it adds 3 sticks: a = 3.",
+     "b = 4 − 3 = 1: sticks = 3n + 1. Check n = 3: 10 ✓.",
+     "50 squares: 3 × 50 + 1 = 151 sticks.",
+     "121 sticks: 3n + 1 = 121, 3n = 120, n = 40 squares. Check: 3 × 40 + 1 = 121 ✓."
+    ],
+    "fr": [
+     "Chaque nouveau carré partage un côté avec le précédent, il ajoute donc 3 allumettes : a = 3.",
+     "b = 4 − 3 = 1 : allumettes = 3n + 1. Vérification n = 3 : 10 ✓.",
+     "50 carrés : 3 × 50 + 1 = 151 allumettes.",
+     "121 allumettes : 3n + 1 = 121, 3n = 120, n = 40 carrés. Vérification : 3 × 40 + 1 = 121 ✓."
+    ],
+    "ht": [
+     "Chak nouvo kare pataje yon kote ak sa ki anvan l lan, kidonk li ajoute 3 alimèt: a = 3.",
+     "b = 4 − 3 = 1: alimèt = 3n + 1. Verifye n = 3: 10 ✓.",
+     "50 kare: 3 × 50 + 1 = 151 alimèt.",
+     "121 alimèt: 3n + 1 = 121, 3n = 120, n = 40 kare. Verifye: 3 × 40 + 1 = 121 ✓."
+    ],
+    "es": [
+     "Cada cuadrado nuevo comparte un lado con el anterior, así que añade 3 cerillas: a = 3.",
+     "b = 4 − 3 = 1: cerillas = 3n + 1. Comprobación n = 3: 10 ✓.",
+     "50 cuadrados: 3 × 50 + 1 = 151 cerillas.",
+     "121 cerillas: 3n + 1 = 121, 3n = 120, n = 40 cuadrados. Comprobación: 3 × 40 + 1 = 121 ✓."
+    ]
+   },
+   "answer": {
+    "en": "151 sticks; 40 squares",
+    "fr": "151 allumettes ; 40 carrés",
+    "ht": "151 alimèt; 40 kare",
+    "es": "151 cerillas; 40 cuadrados"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Sequences, terms and term-to-term rules; the common difference (also negative and decimal)",
+    "fr": "Suites, termes et règles de terme à terme ; la raison (même négative ou décimale)",
+    "ht": "Sekans, tèm ak règ tèm-a-tèm; diferans komen an (menm negatif oswa desimal)",
+    "es": "Sucesiones, términos y reglas de término a término; la diferencia común (también negativa o decimal)"
+   },
+   "world": {
+    "en": "The Summer Olympic Games are held every 4 years: Paris hosted them in 2024 and Los Angeles is scheduled for 2028, so the years 2024, 2028, 2032, … form an arithmetic sequence with difference 4. Many events run on such a calendar — the football World Cup is also held every 4 years.",
+    "fr": "Les Jeux olympiques d’été ont lieu tous les 4 ans : Paris les a accueillis en 2024 et Los Angeles est prévue pour 2028, donc les années 2024, 2028, 2032, … forment une suite arithmétique de raison 4. Beaucoup d’événements suivent un tel calendrier — la Coupe du monde de football a lieu, elle aussi, tous les 4 ans.",
+    "ht": "Jwèt olenpik ete yo fèt chak 4 an: Pari te resevwa yo an 2024 e Los Angeles prevwa pou 2028, kidonk ane 2024, 2028, 2032, … fè yon sekans aritmetik ak diferans 4. Anpil evènman swiv yon kalandriye konsa — Koup di Mond foutbòl la fèt chak 4 an tou.",
+    "es": "Los Juegos Olímpicos de verano se celebran cada 4 años: París los acogió en 2024 y Los Ángeles está prevista para 2028, así que los años 2024, 2028, 2032, … forman una sucesión aritmética de diferencia 4. Muchos eventos siguen un calendario así: el Mundial de fútbol también se celebra cada 4 años."
+   }
+  },
+  {
+   "focus": {
+    "en": "The nth term an + b: from the difference and the first term to any term",
+    "fr": "Le terme de rang n, an + b : de la raison et du premier terme à n’importe quel terme",
+    "ht": "Tèm nyèm nan an + b: soti nan diferans lan ak premye tèm nan rive nan nenpòt tèm",
+    "es": "El término n-ésimo an + b: de la diferencia y el primer término a cualquier término"
+   },
+   "world": {
+    "en": "Builders of stadiums, theatres and churches often add the same number of seats to each row as the rows move back and widen. In a made-up example from a hall in Port-au-Prince or Nairobi, row 1 has 24 seats and each row has 2 more: the nth row has 2n + 22 seats, so the planner knows row 30 without counting rows 2 to 29.",
+    "fr": "Ceux qui construisent stades, théâtres et églises ajoutent souvent le même nombre de places à chaque rangée, car les rangées s’élargissent vers le fond. Dans un exemple inventé, dans une salle de Port-au-Prince ou de Nairobi, la rangée 1 a 24 places et chaque rangée en a 2 de plus : la rangée n a 2n + 22 places, et l’architecte connaît la rangée 30 sans compter les rangées 2 à 29.",
+    "ht": "Moun k ap bati estad, teyat ak legliz souvan ajoute menm kantite plas nan chak ranje paske ranje yo vin pi laj pi lwen. Nan yon egzanp envante, nan yon sal Pòtoprens oswa Nairobi, ranje 1 gen 24 plas e chak ranje gen 2 plis: ranje n gen 2n + 22 plas, kidonk moun k ap planifye a konnen ranje 30 san li pa konte ranje 2 rive 29.",
+    "es": "Quienes construyen estadios, teatros e iglesias suelen añadir el mismo número de asientos a cada fila, porque las filas se ensanchan hacia el fondo. En un ejemplo inventado, en una sala de Puerto Príncipe o de Nairobi, la fila 1 tiene 24 asientos y cada fila tiene 2 más: la fila n tiene 2n + 22 asientos, y quien planifica conoce la fila 30 sin contar las filas 2 a 29."
+   }
+  },
+  {
+   "focus": {
+    "en": "Using the nth term: the 100th term, which term equals a number, is a number in the sequence?",
+    "fr": "Utiliser le terme de rang n : le 100e terme, quel terme vaut un nombre, un nombre est-il dans la suite ?",
+    "ht": "Sèvi ak tèm nyèm nan: 100yèm tèm nan, ki tèm ki egal yon nonm, èske yon nonm nan sekans lan?",
+    "es": "Usar el término n-ésimo: el término 100, qué término vale un número, ¿está un número en la sucesión?"
+   },
+   "world": {
+    "en": "Leap years follow a sequence with a rule attached. In the Gregorian calendar, used in most of the world since it was introduced in 1582, a year divisible by 4 is a leap year — except century years, which are leap years only if they are divisible by 400. So 1900 was not a leap year but 2000 was. Testing whether a year is in the sequence 4n is the same question as ‘is 2027 a term of 4n?’ (2027 ÷ 4 is not whole, so no).",
+    "fr": "Les années bissextiles suivent une suite avec une règle en plus. Dans le calendrier grégorien, utilisé dans la plus grande partie du monde depuis son introduction en 1582, une année divisible par 4 est bissextile — sauf les années séculaires, qui ne le sont que si elles sont divisibles par 400. Ainsi 1900 n’était pas bissextile, mais 2000 l’était. Se demander si une année est dans la suite 4n, c’est la question « 2027 est-il un terme de 4n ? » (2027 ÷ 4 n’est pas entier, donc non).",
+    "ht": "Ane bisextil yo swiv yon sekans ak yon règ anplis. Nan kalandriye gregoryen an, yo itilize nan pi fò peyi depi yo te kreye l an 1582, yon ane ki divizib pa 4 se yon ane bisextil — eksepte ane ki fini yon syèk, yo bisextil sèlman si yo divizib pa 400. Konsa 1900 pa t bisextil men 2000 te bisextil. Mande si yon ane nan sekans 4n se menm kesyon ak “èske 2027 se yon tèm nan 4n?” (2027 ÷ 4 pa yon nonm antye, kidonk non).",
+    "es": "Los años bisiestos siguen una sucesión con una regla adicional. En el calendario gregoriano, usado en la mayor parte del mundo desde su introducción en 1582, un año divisible entre 4 es bisiesto, salvo los años de fin de siglo, que solo lo son si son divisibles entre 400. Así, 1900 no fue bisiesto, pero 2000 sí. Preguntar si un año está en la sucesión 4n es la pregunta «¿es 2027 un término de 4n?» (2027 ÷ 4 no es entero, así que no)."
+   }
+  },
+  {
+   "focus": {
+    "en": "Patterns in shapes; square, triangular and Fibonacci-type sequences",
+    "fr": "Motifs de figures ; suites des carrés, des nombres triangulaires et de type Fibonacci",
+    "ht": "Desen nan fòm yo; sekans kare, nonm triyangilè ak tip Fibonacci",
+    "es": "Figuras que forman patrones; sucesiones de cuadrados, de números triangulares y de tipo Fibonacci"
+   },
+   "world": {
+    "en": "In his book Liber Abaci (1202), Leonardo of Pisa, later called Fibonacci, posed a puzzle about pairs of rabbits whose answer is 1, 1, 2, 3, 5, 8, 13, … Indian scholars studying the rhythms of poetry had described the same numbers centuries earlier. The seed spirals of sunflowers and pine cones often show counts that are Fibonacci numbers, such as 34 and 55.",
+    "fr": "Dans son livre Liber Abaci (1202), Léonard de Pise, plus tard appelé Fibonacci, posa une énigme sur des couples de lapins dont la réponse est 1, 1, 2, 3, 5, 8, 13, … Des savants indiens qui étudiaient les rythmes de la poésie avaient décrit les mêmes nombres des siècles plus tôt. Les spirales de graines des tournesols et des pommes de pin montrent souvent des nombres de Fibonacci, comme 34 et 55.",
+    "ht": "Nan liv li Liber Abaci (1202), Leonardo de Piz, yo te rele Fibonacci pita, te poze yon devinèt sou koup lapen ki gen repons 1, 1, 2, 3, 5, 8, 13, … Savan peyi Lend ki t ap etidye ritm powèm yo te dekri menm nonm sa yo plizyè syèk anvan. Espiral grenn flè solèy ak pòm pen souvan montre kantite ki se nonm Fibonacci, tankou 34 ak 55.",
+    "es": "En su libro Liber Abaci (1202), Leonardo de Pisa, más tarde llamado Fibonacci, planteó un acertijo sobre parejas de conejos cuya respuesta es 1, 1, 2, 3, 5, 8, 13, … Sabios de la India que estudiaban los ritmos de la poesía habían descrito los mismos números siglos antes. Las espirales de semillas de los girasoles y de las piñas muestran a menudo números de Fibonacci, como 34 y 55."
+   }
+  },
+  {
+   "focus": {
+    "en": "Geometric sequences (multiply each time) and mixed word problems",
+    "fr": "Suites géométriques (multiplier chaque fois) et problèmes variés",
+    "ht": "Sekans jeyometrik (miltipliye chak fwa) ak pwoblèm melanje",
+    "es": "Sucesiones geométricas (multiplicar cada vez) y problemas variados"
+   },
+   "world": {
+    "en": "A legend told in many versions, often set in India or Persia, says the inventor of chess asked for 1 grain of rice on the first square, 2 on the second, 4 on the third, doubling every square. The 64th square alone would need 2⁶³ grains — far more rice than the whole world harvests in a year. Doubling sequences grow far faster than arithmetic ones.",
+    "fr": "Une légende racontée dans bien des versions, souvent située en Inde ou en Perse, dit que l’inventeur des échecs demanda 1 grain de riz sur la première case, 2 sur la deuxième, 4 sur la troisième, en doublant à chaque case. La 64e case à elle seule demanderait 2⁶³ grains — bien plus de riz que le monde entier n’en récolte en un an. Les suites qui doublent croissent bien plus vite que les suites arithmétiques.",
+    "ht": "Yon lejann yo rakonte nan anpil vèsyon, souvan nan peyi Lend oswa Pès, di moun ki te envante jwèt echèk la te mande 1 grenn diri sou premye kare a, 2 sou dezyèm nan, 4 sou twazyèm nan, epi double sou chak kare. 64yèm kare a sèl ta bezwen 2⁶³ grenn — pi plis diri pase tout sa mond lan rekòlte nan yon ane. Sekans ki double grandi pi vit anpil pase sekans aritmetik.",
+    "es": "Una leyenda contada en muchas versiones, a menudo situada en la India o en Persia, dice que el inventor del ajedrez pidió 1 grano de arroz en la primera casilla, 2 en la segunda, 4 en la tercera, duplicando en cada casilla. Solo la casilla 64 necesitaría 2⁶³ granos: mucho más arroz del que el mundo entero cosecha en un año. Las sucesiones que se duplican crecen mucho más rápido que las aritméticas."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M5.OA2 — Number patterns and rules): A pattern starts at 7 and the rule is ‘add 6’. What is the 5th term?",
+    "fr": "Révision (M5.OA2 — Suites de nombres et règles) : Une suite commence à 7 et la règle est « ajouter 6 ». Quel est le 5e terme ?",
+    "ht": "Revizyon (M5.OA2 — Modèl nonm ak règ): Yon modèl kòmanse nan 7 e règ la se “ajoute 6”. Ki 5yèm tèm nan?",
+    "es": "Repaso (M5.OA2 — Patrones numéricos y reglas): Un patrón empieza en 7 y la regla es «sumar 6». ¿Cuál es el 5.º término?"
+   },
+   "a": "31",
+   "calc": "7+4*6",
+   "why": {
+    "en": "7, 13, 19, 25, 31: from the 1st to the 5th term the rule is used 4 times, so 7 + 4 × 6 = 31. Check by counting on: 25 + 6 = 31 ✓. This ‘first term + (n − 1) steps’ idea is exactly where the nth term comes from.",
+    "fr": "7, 13, 19, 25, 31 : du 1er au 5e terme, on applique la règle 4 fois, donc 7 + 4 × 6 = 31. Vérification en comptant : 25 + 6 = 31 ✓. Cette idée « premier terme + (n − 1) pas » est exactement l’origine du terme de rang n.",
+    "ht": "7, 13, 19, 25, 31: soti nan 1ye rive nan 5yèm tèm nan, ou sèvi ak règ la 4 fwa, kidonk 7 + 4 × 6 = 31. Verifye lè ou konte: 25 + 6 = 31 ✓. Lide “premye tèm + (n − 1) etap” sa a se egzakteman kote tèm nyèm nan soti.",
+    "es": "7, 13, 19, 25, 31: del 1.er al 5.º término se aplica la regla 4 veces, así que 7 + 4 × 6 = 31. Comprobación contando: 25 + 6 = 31 ✓. Esta idea de «primer término + (n − 1) pasos» es justo el origen del término n-ésimo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.EE2 — Write and evaluate expressions with variables): Find the value of 5n − 3 when n = 12.",
+    "fr": "Révision (M6.EE2 — Écrire et calculer des expressions avec des lettres) : Calcule 5n − 3 pour n = 12.",
+    "ht": "Revizyon (M6.EE2 — Ekri ak kalkile ekspresyon ak lèt): Kalkile valè 5n − 3 lè n = 12.",
+    "es": "Repaso (M6.EE2 — Escribir y evaluar expresiones con variables): Halla el valor de 5n − 3 cuando n = 12."
+   },
+   "a": "57",
+   "calc": "5*12-3",
+   "why": {
+    "en": "5 × 12 = 60, and 60 − 3 = 57. Multiply before subtracting. Substituting a position into an nth term is exactly this: 57 is the 12th term of the sequence 5n − 3 (2, 7, 12, …).",
+    "fr": "5 × 12 = 60, et 60 − 3 = 57. On multiplie avant de soustraire. Remplacer n par un rang dans un terme de rang n, c’est exactement cela : 57 est le 12e terme de la suite 5n − 3 (2, 7, 12, …).",
+    "ht": "5 × 12 = 60, epi 60 − 3 = 57. Miltipliye anvan ou retire. Ranplase yon pozisyon nan yon tèm nyèm se egzakteman sa: 57 se 12yèm tèm sekans 5n − 3 (2, 7, 12, …).",
+    "es": "5 × 12 = 60, y 60 − 3 = 57. Se multiplica antes de restar. Sustituir una posición en un término n-ésimo es justo esto: 57 es el término 12 de la sucesión 5n − 3 (2, 7, 12, …)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.EE2 — Linear equations, including brackets and fractions): Solve 4n + 7 = 95.  n = ?",
+    "fr": "Révision (M7.EE2 — Équations du premier degré, avec parenthèses et fractions) : Résous 4n + 7 = 95.  n = ?",
+    "ht": "Revizyon (M7.EE2 — Ekwasyon lineyè, ak parantèz ak fraksyon): Rezoud 4n + 7 = 95.  n = ?",
+    "es": "Repaso (M7.EE2 — Ecuaciones lineales, también con paréntesis y fracciones): Resuelve 4n + 7 = 95.  n = ?"
+   },
+   "a": "22",
+   "calc": "(95-7)/4",
+   "why": {
+    "en": "Subtract 7: 4n = 88. Divide by 4: n = 22. Check: 4 × 22 + 7 = 95 ✓. This is how you find which term of the sequence 4n + 7 is equal to 95: it is the 22nd.",
+    "fr": "On soustrait 7 : 4n = 88. On divise par 4 : n = 22. Vérification : 4 × 22 + 7 = 95 ✓. C’est ainsi qu’on trouve quel terme de la suite 4n + 7 vaut 95 : c’est le 22e.",
+    "ht": "Retire 7: 4n = 88. Divize pa 4: n = 22. Verifye: 4 × 22 + 7 = 95 ✓. Se konsa ou jwenn ki tèm nan sekans 4n + 7 ki egal 95: se 22yèm nan.",
+    "es": "Se resta 7: 4n = 88. Se divide entre 4: n = 22. Comprobación: 4 × 22 + 7 = 95 ✓. Así se halla qué término de la sucesión 4n + 7 vale 95: es el 22."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the next term of 5, 9, 13, 17, …?",
+    "fr": "Quel est le terme suivant de 5, 9, 13, 17, … ?",
+    "ht": "Ki tèm ki vini apre nan 5, 9, 13, 17, …?",
+    "es": "¿Cuál es el término siguiente de 5, 9, 13, 17, …?"
+   },
+   "a": "21",
+   "calc": "17+4",
+   "why": {
+    "en": "Each term is 4 more than the one before (9 − 5 = 4, 13 − 9 = 4, 17 − 13 = 4), so the next term is 17 + 4 = 21. Check the rule on every pair, not just one.",
+    "fr": "Chaque terme vaut 4 de plus que le précédent (9 − 5 = 4, 13 − 9 = 4, 17 − 13 = 4), donc le terme suivant est 17 + 4 = 21. Vérifie la règle sur chaque paire, pas sur une seule.",
+    "ht": "Chak tèm se 4 plis pase sa ki anvan l (9 − 5 = 4, 13 − 9 = 4, 17 − 13 = 4), kidonk tèm ki vini apre a se 17 + 4 = 21. Verifye règ la sou chak pè, pa sou yon sèl.",
+    "es": "Cada término es 4 más que el anterior (9 − 5 = 4, 13 − 9 = 4, 17 − 13 = 4), así que el siguiente es 17 + 4 = 21. Comprueba la regla en cada par, no solo en uno."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the common difference of 40, 34, 28, 22, …?",
+    "fr": "Quelle est la raison de la suite 40, 34, 28, 22, … ?",
+    "ht": "Ki diferans komen sekans 40, 34, 28, 22, …?",
+    "es": "¿Cuál es la diferencia común de 40, 34, 28, 22, …?"
+   },
+   "a": "-6",
+   "calc": "34-40",
+   "why": {
+    "en": "Subtract each term from the NEXT one: 34 − 40 = −6 (and 28 − 34 = −6). The difference is negative because the sequence goes down. Check: 22 + (−6) = 16 would be the next term.",
+    "fr": "On soustrait chaque terme du SUIVANT : 34 − 40 = −6 (et 28 − 34 = −6). La raison est négative parce que la suite descend. Vérification : 22 + (−6) = 16 serait le terme suivant.",
+    "ht": "Retire chak tèm nan tèm ki VINI APRE l la: 34 − 40 = −6 (epi 28 − 34 = −6). Diferans lan negatif paske sekans lan ap desann. Verifye: 22 + (−6) = 16 ta tèm ki vini apre a.",
+    "es": "Se resta cada término del SIGUIENTE: 34 − 40 = −6 (y 28 − 34 = −6). La diferencia es negativa porque la sucesión baja. Comprobación: 22 + (−6) = 16 sería el siguiente término."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What is the next term of 2.5, 3.2, 3.9, 4.6, …?",
+    "fr": "Quel est le terme suivant de 2,5 ; 3,2 ; 3,9 ; 4,6 ; … ?",
+    "ht": "Ki tèm ki vini apre nan 2,5; 3,2; 3,9; 4,6; …?",
+    "es": "¿Cuál es el término siguiente de 2,5; 3,2; 3,9; 4,6; …?"
+   },
+   "a": "5.3",
+   "calc": "4.6+0.7",
+   "why": {
+    "en": "The difference is 3.2 − 2.5 = 0.7 each time, so the next term is 4.6 + 0.7 = 5.3. Check: 5.3 − 4.6 = 0.7 ✓. Decimal differences work just like whole ones.",
+    "fr": "La raison est 3,2 − 2,5 = 0,7 à chaque fois, donc le terme suivant est 4,6 + 0,7 = 5,3. Vérification : 5,3 − 4,6 = 0,7 ✓. Une raison décimale se traite comme une raison entière.",
+    "ht": "Diferans lan se 3,2 − 2,5 = 0,7 chak fwa, kidonk tèm ki vini apre a se 4,6 + 0,7 = 5,3. Verifye: 5,3 − 4,6 = 0,7 ✓. Diferans desimal mache menm jan ak diferans antye.",
+    "es": "La diferencia es 3,2 − 2,5 = 0,7 cada vez, así que el siguiente término es 4,6 + 0,7 = 5,3. Comprobación: 5,3 − 4,6 = 0,7 ✓. Las diferencias decimales funcionan igual que las enteras."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the 10th term of 3, 7, 11, 15, …",
+    "fr": "Trouve le 10e terme de 3, 7, 11, 15, …",
+    "ht": "Jwenn 10yèm tèm 3, 7, 11, 15, …",
+    "es": "Halla el término 10 de 3, 7, 11, 15, …"
+   },
+   "a": "39",
+   "calc": "3+9*4",
+   "why": {
+    "en": "From the 1st to the 10th term there are 9 steps of 4: 3 + 9 × 4 = 39. With the nth term 4n − 1: 4 × 10 − 1 = 39 ✓. A common slip is 3 + 10 × 4 = 43 (one step too many).",
+    "fr": "Du 1er au 10e terme, il y a 9 pas de 4 : 3 + 9 × 4 = 39. Avec le terme de rang n 4n − 1 : 4 × 10 − 1 = 39 ✓. Une erreur fréquente est 3 + 10 × 4 = 43 (un pas de trop).",
+    "ht": "Soti nan 1ye rive nan 10yèm tèm nan gen 9 etap 4: 3 + 9 × 4 = 39. Ak tèm nyèm 4n − 1: 4 × 10 − 1 = 39 ✓. Yon erè souvan se 3 + 10 × 4 = 43 (yon etap twòp).",
+    "es": "Del 1.er al 10.º término hay 9 pasos de 4: 3 + 9 × 4 = 39. Con el término n-ésimo 4n − 1: 4 × 10 − 1 = 39 ✓. Un error frecuente es 3 + 10 × 4 = 43 (un paso de más)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is the nth term of 3, 7, 11, 15, …?",
+    "fr": "Quel est le terme de rang n de 3, 7, 11, 15, … ?",
+    "ht": "Ki tèm nyèm sekans 3, 7, 11, 15, …?",
+    "es": "¿Cuál es el término n-ésimo de 3, 7, 11, 15, …?"
+   },
+   "o": {
+    "en": [
+     "4n + 3",
+     "n + 4",
+     "4n − 1",
+     "3n + 4"
+    ],
+    "fr": [
+     "4n + 3",
+     "n + 4",
+     "4n − 1",
+     "3n + 4"
+    ],
+    "ht": [
+     "4n + 3",
+     "n + 4",
+     "4n − 1",
+     "3n + 4"
+    ],
+    "es": [
+     "4n + 3",
+     "n + 4",
+     "4n − 1",
+     "3n + 4"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "The difference is 4, so a = 4; b = 3 − 4 = −1: the nth term is 4n − 1. Check n = 2: 8 − 1 = 7 ✓. 4n + 3 uses the first term as b and gives 7, 11, 15 — one step too far.",
+    "fr": "La raison est 4, donc a = 4 ; b = 3 − 4 = −1 : le terme de rang n est 4n − 1. Vérification n = 2 : 8 − 1 = 7 ✓. 4n + 3 prend le premier terme comme b et donne 7, 11, 15 — un pas trop loin.",
+    "ht": "Diferans lan se 4, kidonk a = 4; b = 3 − 4 = −1: tèm nyèm nan se 4n − 1. Verifye n = 2: 8 − 1 = 7 ✓. 4n + 3 pran premye tèm nan kòm b epi li bay 7, 11, 15 — yon etap twò lwen.",
+    "es": "La diferencia es 4, así que a = 4; b = 3 − 4 = −1: el término n-ésimo es 4n − 1. Comprobación n = 2: 8 − 1 = 7 ✓. 4n + 3 toma el primer término como b y da 7, 11, 15: un paso de más."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The nth term of 6, 11, 16, 21, … is 5n + b. What is b?",
+    "fr": "Le terme de rang n de 6, 11, 16, 21, … est 5n + b. Que vaut b ?",
+    "ht": "Tèm nyèm 6, 11, 16, 21, … se 5n + b. Konbyen b vo?",
+    "es": "El término n-ésimo de 6, 11, 16, 21, … es 5n + b. ¿Cuánto vale b?"
+   },
+   "a": "1",
+   "calc": "6-5",
+   "why": {
+    "en": "b = first term − difference = 6 − 5 = 1, so the nth term is 5n + 1. Check n = 4: 5 × 4 + 1 = 21 ✓. b is the ‘0th term’: the term before the first (6 − 5 = 1).",
+    "fr": "b = premier terme − raison = 6 − 5 = 1, donc le terme de rang n est 5n + 1. Vérification n = 4 : 5 × 4 + 1 = 21 ✓. b est le « terme de rang 0 » : celui qui viendrait avant le premier (6 − 5 = 1).",
+    "ht": "b = premye tèm − diferans = 6 − 5 = 1, kidonk tèm nyèm nan se 5n + 1. Verifye n = 4: 5 × 4 + 1 = 21 ✓. b se “tèm 0” a: tèm ki ta vini anvan premye a (6 − 5 = 1).",
+    "es": "b = primer término − diferencia = 6 − 5 = 1, así que el término n-ésimo es 5n + 1. Comprobación n = 4: 5 × 4 + 1 = 21 ✓. b es el «término 0»: el que iría antes del primero (6 − 5 = 1)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The nth term of a sequence is 7n − 4. What is the 50th term?",
+    "fr": "Le terme de rang n d’une suite est 7n − 4. Quel est le 50e terme ?",
+    "ht": "Tèm nyèm yon sekans se 7n − 4. Ki 50yèm tèm nan?",
+    "es": "El término n-ésimo de una sucesión es 7n − 4. ¿Cuál es el término 50?"
+   },
+   "a": "346",
+   "calc": "7*50-4",
+   "why": {
+    "en": "Put n = 50: 7 × 50 − 4 = 350 − 4 = 346. Check the start of the sequence: n = 1 gives 3, n = 2 gives 10 — the difference 7 is the number in front of n ✓.",
+    "fr": "On remplace n par 50 : 7 × 50 − 4 = 350 − 4 = 346. Vérification du début : n = 1 donne 3, n = 2 donne 10 — la raison 7 est le nombre devant n ✓.",
+    "ht": "Mete n = 50: 7 × 50 − 4 = 350 − 4 = 346. Verifye kòmansman an: n = 1 bay 3, n = 2 bay 10 — diferans 7 la se nonm ki devan n nan ✓.",
+    "es": "Se pone n = 50: 7 × 50 − 4 = 350 − 4 = 346. Comprobación del principio: n = 1 da 3, n = 2 da 10; la diferencia 7 es el número delante de n ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The nth term of a sequence is 3n + 8. What is the 100th term?",
+    "fr": "Le terme de rang n d’une suite est 3n + 8. Quel est le 100e terme ?",
+    "ht": "Tèm nyèm yon sekans se 3n + 8. Ki 100yèm tèm nan?",
+    "es": "El término n-ésimo de una sucesión es 3n + 8. ¿Cuál es el término 100?"
+   },
+   "a": "308",
+   "calc": "3*100+8",
+   "why": {
+    "en": "3 × 100 + 8 = 308. Check with the term-to-term idea: the 1st term is 11 and there are 99 steps of 3: 11 + 297 = 308 ✓.",
+    "fr": "3 × 100 + 8 = 308. Vérification avec l’idée de terme à terme : le 1er terme est 11 et il y a 99 pas de 3 : 11 + 297 = 308 ✓.",
+    "ht": "3 × 100 + 8 = 308. Verifye ak lide tèm-a-tèm nan: 1ye tèm nan se 11 e gen 99 etap 3: 11 + 297 = 308 ✓.",
+    "es": "3 × 100 + 8 = 308. Comprobación con la idea de término a término: el 1.er término es 11 y hay 99 pasos de 3: 11 + 297 = 308 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is the nth term of 20, 17, 14, 11, …?",
+    "fr": "Quel est le terme de rang n de 20, 17, 14, 11, … ?",
+    "ht": "Ki tèm nyèm sekans 20, 17, 14, 11, …?",
+    "es": "¿Cuál es el término n-ésimo de 20, 17, 14, 11, …?"
+   },
+   "o": {
+    "en": [
+     "20 − 3n",
+     "23 − 3n",
+     "3n + 17",
+     "20 − n"
+    ],
+    "fr": [
+     "20 − 3n",
+     "23 − 3n",
+     "3n + 17",
+     "20 − n"
+    ],
+    "ht": [
+     "20 − 3n",
+     "23 − 3n",
+     "3n + 17",
+     "20 − n"
+    ],
+    "es": [
+     "20 − 3n",
+     "23 − 3n",
+     "3n + 17",
+     "20 − n"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "a = −3 and b = 20 − (−3) = 23: the nth term is 23 − 3n. Check n = 1: 20 ✓; n = 4: 23 − 12 = 11 ✓. 20 − 3n gives 17 for n = 1 — one step too far.",
+    "fr": "a = −3 et b = 20 − (−3) = 23 : le terme de rang n est 23 − 3n. Vérification n = 1 : 20 ✓ ; n = 4 : 23 − 12 = 11 ✓. 20 − 3n donne 17 pour n = 1 — un pas trop loin.",
+    "ht": "a = −3 epi b = 20 − (−3) = 23: tèm nyèm nan se 23 − 3n. Verifye n = 1: 20 ✓; n = 4: 23 − 12 = 11 ✓. 20 − 3n bay 17 pou n = 1 — yon etap twò lwen.",
+    "es": "a = −3 y b = 20 − (−3) = 23: el término n-ésimo es 23 − 3n. Comprobación n = 1: 20 ✓; n = 4: 23 − 12 = 11 ✓. 20 − 3n da 17 para n = 1: un paso de más."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In the sequence 4n − 1, which term is equal to 87?  n = ?",
+    "fr": "Dans la suite 4n − 1, quel terme est égal à 87 ?  n = ?",
+    "ht": "Nan sekans 4n − 1, ki tèm ki egal 87?  n = ?",
+    "es": "En la sucesión 4n − 1, ¿qué término es igual a 87?  n = ?"
+   },
+   "a": "22",
+   "calc": "(87+1)/4",
+   "why": {
+    "en": "4n − 1 = 87, so 4n = 88 and n = 22. Check: 4 × 22 − 1 = 87 ✓. 87 is the 22nd term.",
+    "fr": "4n − 1 = 87, donc 4n = 88 et n = 22. Vérification : 4 × 22 − 1 = 87 ✓. 87 est le 22e terme.",
+    "ht": "4n − 1 = 87, kidonk 4n = 88 epi n = 22. Verifye: 4 × 22 − 1 = 87 ✓. 87 se 22yèm tèm nan.",
+    "es": "4n − 1 = 87, así que 4n = 88 y n = 22. Comprobación: 4 × 22 − 1 = 87 ✓. 87 es el término 22."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Is 100 a term of the sequence 3n + 2?",
+    "fr": "100 est-il un terme de la suite 3n + 2 ?",
+    "ht": "Èske 100 se yon tèm nan sekans 3n + 2?",
+    "es": "¿Es 100 un término de la sucesión 3n + 2?"
+   },
+   "o": {
+    "en": [
+     "No: 3n + 2 = 100 gives n = 98/3 ≈ 32.67, not a whole number",
+     "Yes, it is the 33rd term",
+     "Yes, it is the 32nd term",
+     "No, because 100 is even"
+    ],
+    "fr": [
+     "Non : 3n + 2 = 100 donne n = 98/3 ≈ 32,67, qui n’est pas entier",
+     "Oui, c’est le 33e terme",
+     "Oui, c’est le 32e terme",
+     "Non, parce que 100 est pair"
+    ],
+    "ht": [
+     "Non: 3n + 2 = 100 bay n = 98/3 ≈ 32,67, se pa yon nonm antye",
+     "Wi, se 33yèm tèm nan",
+     "Wi, se 32yèm tèm nan",
+     "Non, paske 100 se yon nonm pè"
+    ],
+    "es": [
+     "No: 3n + 2 = 100 da n = 98/3 ≈ 32,67, que no es entero",
+     "Sí, es el término 33",
+     "Sí, es el término 32",
+     "No, porque 100 es par"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "3n = 98 and 98 ÷ 3 ≈ 32.67: no whole position works. Check the neighbours: the 32nd term is 98 and the 33rd is 101, so the sequence jumps over 100. Being even has nothing to do with it (the sequence contains 8, 14, 20, …).",
+    "fr": "3n = 98 et 98 ÷ 3 ≈ 32,67 : aucun rang entier ne convient. Vérification avec les voisins : le 32e terme est 98 et le 33e est 101, la suite saute donc 100. La parité n’y est pour rien (la suite contient 8, 14, 20, …).",
+    "ht": "3n = 98 epi 98 ÷ 3 ≈ 32,67: pa gen okenn pozisyon antye ki mache. Verifye vwazen yo: 32yèm tèm nan se 98 e 33yèm nan se 101, kidonk sekans lan sote 100. Nonm pè pa gen anyen pou wè (sekans lan gen 8, 14, 20, …).",
+    "es": "3n = 98 y 98 ÷ 3 ≈ 32,67: ninguna posición entera sirve. Comprobación con los vecinos: el término 32 es 98 y el 33 es 101, así que la sucesión salta el 100. Ser par no tiene nada que ver (la sucesión contiene 8, 14, 20, …)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A row of squares made of matchsticks: 1 square uses 4 sticks, 2 squares 7, 3 squares 10. How many sticks for 20 squares?",
+    "fr": "Une rangée de carrés en allumettes : 1 carré utilise 4 allumettes, 2 carrés 7, 3 carrés 10. Combien d’allumettes pour 20 carrés ?",
+    "ht": "Yon ranje kare ak alimèt: 1 kare sèvi ak 4 alimèt, 2 kare 7, 3 kare 10. Konbyen alimèt pou 20 kare?",
+    "es": "Una fila de cuadrados con cerillas: 1 cuadrado usa 4 cerillas, 2 cuadrados 7, 3 cuadrados 10. ¿Cuántas cerillas para 20 cuadrados?"
+   },
+   "a": "61",
+   "calc": "4+19*3",
+   "why": {
+    "en": "Sticks = 3n + 1 (each new square adds 3). 3 × 20 + 1 = 61. Check another way: 4 sticks for the first square and 19 more squares of 3: 4 + 57 = 61 ✓. 20 × 4 = 80 counts every shared side twice.",
+    "fr": "Allumettes = 3n + 1 (chaque nouveau carré en ajoute 3). 3 × 20 + 1 = 61. Vérification autrement : 4 allumettes pour le premier carré et 19 carrés de plus à 3 : 4 + 57 = 61 ✓. 20 × 4 = 80 compte deux fois chaque côté partagé.",
+    "ht": "Alimèt = 3n + 1 (chak nouvo kare ajoute 3). 3 × 20 + 1 = 61. Verifye yon lòt jan: 4 alimèt pou premye kare a ak 19 lòt kare ki pran 3: 4 + 57 = 61 ✓. 20 × 4 = 80 konte chak kote yo pataje de fwa.",
+    "es": "Cerillas = 3n + 1 (cada cuadrado nuevo añade 3). 3 × 20 + 1 = 61. Comprobación de otra forma: 4 cerillas para el primer cuadrado y 19 cuadrados más de 3: 4 + 57 = 61 ✓. 20 × 4 = 80 cuenta dos veces cada lado compartido."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same matchstick pattern (sticks = 3n + 1). How many squares can be made with exactly 151 sticks?",
+    "fr": "Même motif d’allumettes (allumettes = 3n + 1). Combien de carrés peut-on faire avec exactement 151 allumettes ?",
+    "ht": "Menm desen alimèt la (alimèt = 3n + 1). Konbyen kare ou ka fè ak egzakteman 151 alimèt?",
+    "es": "Mismo patrón de cerillas (cerillas = 3n + 1). ¿Cuántos cuadrados se pueden hacer con exactamente 151 cerillas?"
+   },
+   "a": "50",
+   "calc": "(151-1)/3",
+   "why": {
+    "en": "3n + 1 = 151, so 3n = 150 and n = 50 squares. Check: 3 × 50 + 1 = 151 ✓.",
+    "fr": "3n + 1 = 151, donc 3n = 150 et n = 50 carrés. Vérification : 3 × 50 + 1 = 151 ✓.",
+    "ht": "3n + 1 = 151, kidonk 3n = 150 epi n = 50 kare. Verifye: 3 × 50 + 1 = 151 ✓.",
+    "es": "3n + 1 = 151, así que 3n = 150 y n = 50 cuadrados. Comprobación: 3 × 50 + 1 = 151 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The sequence 3, 6, 12, 24, … doubles each time. What is the 7th term?",
+    "fr": "La suite 3, 6, 12, 24, … double à chaque fois. Quel est le 7e terme ?",
+    "ht": "Sekans 3, 6, 12, 24, … double chak fwa. Ki 7yèm tèm nan?",
+    "es": "La sucesión 3, 6, 12, 24, … se duplica cada vez. ¿Cuál es el 7.º término?"
+   },
+   "a": "192",
+   "calc": "3*2^6",
+   "why": {
+    "en": "Keep doubling: 3, 6, 12, 24, 48, 96, 192. From the 1st to the 7th term there are 6 doublings: 3 × 2⁶ = 3 × 64 = 192 ✓. This is a geometric sequence, not an arithmetic one: the differences 3, 6, 12, … change.",
+    "fr": "On continue de doubler : 3, 6, 12, 24, 48, 96, 192. Du 1er au 7e terme, il y a 6 doublements : 3 × 2⁶ = 3 × 64 = 192 ✓. C’est une suite géométrique, pas arithmétique : les différences 3, 6, 12, … changent.",
+    "ht": "Kontinye double: 3, 6, 12, 24, 48, 96, 192. Soti nan 1ye rive nan 7yèm tèm nan gen 6 fwa ou double: 3 × 2⁶ = 3 × 64 = 192 ✓. Sa se yon sekans jeyometrik, pa aritmetik: diferans 3, 6, 12, … yo chanje.",
+    "es": "Se sigue duplicando: 3, 6, 12, 24, 48, 96, 192. Del 1.er al 7.º término hay 6 duplicaciones: 3 × 2⁶ = 3 × 64 = 192 ✓. Es una sucesión geométrica, no aritmética: las diferencias 3, 6, 12, … cambian."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The sequence 800, 400, 200, … halves each time. What is the 6th term?",
+    "fr": "La suite 800, 400, 200, … est divisée par 2 à chaque fois. Quel est le 6e terme ?",
+    "ht": "Sekans 800, 400, 200, … divize pa 2 chak fwa. Ki 6yèm tèm nan?",
+    "es": "La sucesión 800, 400, 200, … se divide entre 2 cada vez. ¿Cuál es el 6.º término?"
+   },
+   "a": "25",
+   "calc": "800/2^5",
+   "why": {
+    "en": "800, 400, 200, 100, 50, 25: five halvings, 800 ÷ 2⁵ = 800 ÷ 32 = 25 ✓. Multiplying by ½ each time is a geometric sequence that gets smaller but never reaches 0.",
+    "fr": "800, 400, 200, 100, 50, 25 : cinq divisions par 2, 800 ÷ 2⁵ = 800 ÷ 32 = 25 ✓. Multiplier par ½ à chaque fois donne une suite géométrique qui diminue sans jamais atteindre 0.",
+    "ht": "800, 400, 200, 100, 50, 25: senk fwa ou divize pa 2, 800 ÷ 2⁵ = 800 ÷ 32 = 25 ✓. Miltipliye pa ½ chak fwa bay yon sekans jeyometrik ki ap diminye men ki pa janm rive nan 0.",
+    "es": "800, 400, 200, 100, 50, 25: cinco divisiones entre 2, 800 ÷ 2⁵ = 800 ÷ 32 = 25 ✓. Multiplicar por ½ cada vez da una sucesión geométrica que disminuye sin llegar nunca a 0."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these sequences is geometric?",
+    "fr": "Laquelle de ces suites est géométrique ?",
+    "ht": "Kilès nan sekans sa yo ki jeyometrik?",
+    "es": "¿Cuál de estas sucesiones es geométrica?"
+   },
+   "o": {
+    "en": [
+     "2, 5, 8, 11",
+     "1, 4, 9, 16",
+     "1, 1, 2, 3, 5",
+     "5, 15, 45, 135"
+    ],
+    "fr": [
+     "2, 5, 8, 11",
+     "1, 4, 9, 16",
+     "1, 1, 2, 3, 5",
+     "5, 15, 45, 135"
+    ],
+    "ht": [
+     "2, 5, 8, 11",
+     "1, 4, 9, 16",
+     "1, 1, 2, 3, 5",
+     "5, 15, 45, 135"
+    ],
+    "es": [
+     "2, 5, 8, 11",
+     "1, 4, 9, 16",
+     "1, 1, 2, 3, 5",
+     "5, 15, 45, 135"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "5, 15, 45, 135 multiplies by 3 every time (15 ÷ 5 = 45 ÷ 15 = 135 ÷ 45 = 3): geometric. 2, 5, 8, 11 adds 3 (arithmetic), 1, 4, 9, 16 are square numbers, and 1, 1, 2, 3, 5 is Fibonacci (add the two before).",
+    "fr": "5, 15, 45, 135 est multipliée par 3 à chaque fois (15 ÷ 5 = 45 ÷ 15 = 135 ÷ 45 = 3) : géométrique. 2, 5, 8, 11 ajoute 3 (arithmétique), 1, 4, 9, 16 sont les carrés, et 1, 1, 2, 3, 5 est la suite de Fibonacci (somme des deux précédents).",
+    "ht": "5, 15, 45, 135 miltipliye pa 3 chak fwa (15 ÷ 5 = 45 ÷ 15 = 135 ÷ 45 = 3): jeyometrik. 2, 5, 8, 11 ajoute 3 (aritmetik), 1, 4, 9, 16 se nonm kare, e 1, 1, 2, 3, 5 se Fibonacci (ajoute de tèm ki anvan yo).",
+    "es": "5, 15, 45, 135 se multiplica por 3 cada vez (15 ÷ 5 = 45 ÷ 15 = 135 ÷ 45 = 3): geométrica. 2, 5, 8, 11 suma 3 (aritmética), 1, 4, 9, 16 son los cuadrados y 1, 1, 2, 3, 5 es Fibonacci (suma de los dos anteriores)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "1, 4, 9, 16, … are the square numbers. What is the 12th term?",
+    "fr": "1, 4, 9, 16, … sont les carrés. Quel est le 12e terme ?",
+    "ht": "1, 4, 9, 16, … se nonm kare yo. Ki 12yèm tèm nan?",
+    "es": "1, 4, 9, 16, … son los números cuadrados. ¿Cuál es el término 12?"
+   },
+   "a": "144",
+   "calc": "12^2",
+   "why": {
+    "en": "The nth square number is n², so the 12th is 12 × 12 = 144. Check the pattern: the differences 3, 5, 7, … are the odd numbers, and 121 + 23 = 144 ✓.",
+    "fr": "Le carré de rang n est n², donc le 12e est 12 × 12 = 144. Vérification : les différences 3, 5, 7, … sont les nombres impairs, et 121 + 23 = 144 ✓.",
+    "ht": "Nyèm nonm kare a se n², kidonk 12yèm nan se 12 × 12 = 144. Verifye: diferans 3, 5, 7, … yo se nonm enpè yo, e 121 + 23 = 144 ✓.",
+    "es": "El cuadrado n-ésimo es n², así que el 12.º es 12 × 12 = 144. Comprobación: las diferencias 3, 5, 7, … son los impares, y 121 + 23 = 144 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The triangular numbers are 1, 3, 6, 10, 15, … (add 2, then 3, then 4, …). What is the 8th triangular number?",
+    "fr": "Les nombres triangulaires sont 1, 3, 6, 10, 15, … (ajouter 2, puis 3, puis 4, …). Quel est le 8e nombre triangulaire ?",
+    "ht": "Nonm triyangilè yo se 1, 3, 6, 10, 15, … (ajoute 2, apre 3, apre 4, …). Ki 8yèm nonm triyangilè a?",
+    "es": "Los números triangulares son 1, 3, 6, 10, 15, … (sumar 2, luego 3, luego 4, …). ¿Cuál es el 8.º número triangular?"
+   },
+   "a": "36",
+   "calc": "8*9/2",
+   "why": {
+    "en": "Continue: 15 + 6 = 21, 21 + 7 = 28, 28 + 8 = 36. Check with the formula n(n + 1)/2: 8 × 9 ÷ 2 = 36 ✓. It is also 1 + 2 + 3 + … + 8.",
+    "fr": "On continue : 15 + 6 = 21, 21 + 7 = 28, 28 + 8 = 36. Vérification avec la formule n(n + 1)/2 : 8 × 9 ÷ 2 = 36 ✓. C’est aussi 1 + 2 + 3 + … + 8.",
+    "ht": "Kontinye: 15 + 6 = 21, 21 + 7 = 28, 28 + 8 = 36. Verifye ak fòmil n(n + 1)/2: 8 × 9 ÷ 2 = 36 ✓. Se tou 1 + 2 + 3 + … + 8.",
+    "es": "Se continúa: 15 + 6 = 21, 21 + 7 = 28, 28 + 8 = 36. Comprobación con la fórmula n(n + 1)/2: 8 × 9 ÷ 2 = 36 ✓. También es 1 + 2 + 3 + … + 8."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In the Fibonacci sequence 1, 1, 2, 3, 5, 8, … each term is the sum of the two before. What is the 10th term?",
+    "fr": "Dans la suite de Fibonacci 1, 1, 2, 3, 5, 8, … chaque terme est la somme des deux précédents. Quel est le 10e terme ?",
+    "ht": "Nan sekans Fibonacci 1, 1, 2, 3, 5, 8, … chak tèm se sòm de tèm ki anvan l yo. Ki 10yèm tèm nan?",
+    "es": "En la sucesión de Fibonacci 1, 1, 2, 3, 5, 8, … cada término es la suma de los dos anteriores. ¿Cuál es el término 10?"
+   },
+   "a": "55",
+   "calc": "21+34",
+   "why": {
+    "en": "Continue: 5 + 8 = 13 (7th), 8 + 13 = 21 (8th), 13 + 21 = 34 (9th), 21 + 34 = 55 (10th). Count the positions carefully: the two 1s are the 1st and 2nd terms.",
+    "fr": "On continue : 5 + 8 = 13 (7e), 8 + 13 = 21 (8e), 13 + 21 = 34 (9e), 21 + 34 = 55 (10e). Compte bien les rangs : les deux 1 sont le 1er et le 2e terme.",
+    "ht": "Kontinye: 5 + 8 = 13 (7yèm), 8 + 13 = 21 (8yèm), 13 + 21 = 34 (9yèm), 21 + 34 = 55 (10yèm). Konte pozisyon yo byen: de 1 yo se 1ye ak 2yèm tèm nan.",
+    "es": "Se continúa: 5 + 8 = 13 (7.º), 8 + 13 = 21 (8.º), 13 + 21 = 34 (9.º), 21 + 34 = 55 (10.º). Cuenta bien las posiciones: los dos 1 son el 1.er y el 2.º término."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Made-up savings: Mika has 250 gourdes and saves 75 gourdes every week, so she has 325 after week 1, 400 after week 2, … How many gourdes after week 12?",
+    "fr": "Épargne inventée : Mika a 250 gourdes et met 75 gourdes de côté chaque semaine ; elle a donc 325 après la semaine 1, 400 après la semaine 2, … Combien de gourdes après la semaine 12 ?",
+    "ht": "Ekonomi envante: Mika gen 250 goud epi li sere 75 goud chak semèn, kidonk li gen 325 apre semèn 1, 400 apre semèn 2, … Konbyen goud li genyen apre semèn 12?",
+    "es": "Ahorro inventado: Mika tiene 250 gourdes y ahorra 75 gourdes cada semana, así que tiene 325 después de la semana 1, 400 después de la semana 2, … ¿Cuántas gourdes tiene después de la semana 12?"
+   },
+   "a": "1150",
+   "calc": "250+75*12",
+   "why": {
+    "en": "After week n she has 75n + 250 (a = 75, b = 325 − 75 = 250). Week 12: 75 × 12 + 250 = 900 + 250 = 1150 gourdes. Check week 2: 150 + 250 = 400 ✓.",
+    "fr": "Après la semaine n, elle a 75n + 250 (a = 75, b = 325 − 75 = 250). Semaine 12 : 75 × 12 + 250 = 900 + 250 = 1150 gourdes. Vérification semaine 2 : 150 + 250 = 400 ✓.",
+    "ht": "Apre semèn n li gen 75n + 250 (a = 75, b = 325 − 75 = 250). Semèn 12: 75 × 12 + 250 = 900 + 250 = 1150 goud. Verifye semèn 2: 150 + 250 = 400 ✓.",
+    "es": "Después de la semana n tiene 75n + 250 (a = 75, b = 325 − 75 = 250). Semana 12: 75 × 12 + 250 = 900 + 250 = 1150 gourdes. Comprobación semana 2: 150 + 250 = 400 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same made-up savings (75n + 250 gourdes after week n). After which week will Mika have exactly 1900 gourdes?",
+    "fr": "Même épargne inventée (75n + 250 gourdes après la semaine n). Après quelle semaine Mika aura-t-elle exactement 1900 gourdes ?",
+    "ht": "Menm ekonomi envante a (75n + 250 goud apre semèn n). Apre ki semèn Mika ap gen egzakteman 1900 goud?",
+    "es": "Mismo ahorro inventado (75n + 250 gourdes después de la semana n). ¿Después de qué semana tendrá Mika exactamente 1900 gourdes?"
+   },
+   "a": "22",
+   "calc": "(1900-250)/75",
+   "why": {
+    "en": "75n + 250 = 1900, so 75n = 1650 and n = 22. Check: 75 × 22 + 250 = 1650 + 250 = 1900 ✓.",
+    "fr": "75n + 250 = 1900, donc 75n = 1650 et n = 22. Vérification : 75 × 22 + 250 = 1650 + 250 = 1900 ✓.",
+    "ht": "75n + 250 = 1900, kidonk 75n = 1650 epi n = 22. Verifye: 75 × 22 + 250 = 1650 + 250 = 1900 ✓.",
+    "es": "75n + 250 = 1900, así que 75n = 1650 y n = 22. Comprobación: 75 × 22 + 250 = 1650 + 250 = 1900 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Made-up hall: row 1 has 24 seats and each row has 2 more seats than the row in front. How many seats are in row 30?",
+    "fr": "Salle inventée : la rangée 1 a 24 places et chaque rangée a 2 places de plus que celle de devant. Combien de places dans la rangée 30 ?",
+    "ht": "Sal envante: ranje 1 gen 24 plas e chak ranje gen 2 plas plis pase sa ki devan l lan. Konbyen plas ki nan ranje 30?",
+    "es": "Sala inventada: la fila 1 tiene 24 asientos y cada fila tiene 2 asientos más que la de delante. ¿Cuántos asientos hay en la fila 30?"
+   },
+   "a": "82",
+   "calc": "24+29*2",
+   "why": {
+    "en": "Row n has 2n + 22 seats (a = 2, b = 24 − 2 = 22). Row 30: 60 + 22 = 82. Check another way: 24 plus 29 steps of 2 = 24 + 58 = 82 ✓.",
+    "fr": "La rangée n a 2n + 22 places (a = 2, b = 24 − 2 = 22). Rangée 30 : 60 + 22 = 82. Vérification autrement : 24 plus 29 pas de 2 = 24 + 58 = 82 ✓.",
+    "ht": "Ranje n gen 2n + 22 plas (a = 2, b = 24 − 2 = 22). Ranje 30: 60 + 22 = 82. Verifye yon lòt jan: 24 plis 29 etap 2 = 24 + 58 = 82 ✓.",
+    "es": "La fila n tiene 2n + 22 asientos (a = 2, b = 24 − 2 = 22). Fila 30: 60 + 22 = 82. Comprobación de otra forma: 24 más 29 pasos de 2 = 24 + 58 = 82 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is the term-to-term rule of 1, 3, 6, 10, 15, …?",
+    "fr": "Quelle est la règle de terme à terme de 1, 3, 6, 10, 15, … ?",
+    "ht": "Ki règ tèm-a-tèm sekans 1, 3, 6, 10, 15, …?",
+    "es": "¿Cuál es la regla de término a término de 1, 3, 6, 10, 15, …?"
+   },
+   "o": {
+    "en": [
+     "Add 2 each time",
+     "Add one more than the last time (add 2, then 3, then 4, …)",
+     "Multiply by 2",
+     "Add 3 each time"
+    ],
+    "fr": [
+     "Ajouter 2 à chaque fois",
+     "Ajouter un de plus que la fois précédente (ajouter 2, puis 3, puis 4, …)",
+     "Multiplier par 2",
+     "Ajouter 3 à chaque fois"
+    ],
+    "ht": [
+     "Ajoute 2 chak fwa",
+     "Ajoute youn plis pase dènye fwa a (ajoute 2, apre 3, apre 4, …)",
+     "Miltipliye pa 2",
+     "Ajoute 3 chak fwa"
+    ],
+    "es": [
+     "Sumar 2 cada vez",
+     "Sumar uno más que la vez anterior (sumar 2, luego 3, luego 4, …)",
+     "Multiplicar por 2",
+     "Sumar 3 cada vez"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The differences are 2, 3, 4, 5: each time you add one more than before. These are the triangular numbers. Check: the next term is 15 + 6 = 21. ‘Add 2’ fails at 3 → 6, and ‘multiply by 2’ fails at 3 → 6 → 10.",
+    "fr": "Les différences sont 2, 3, 4, 5 : on ajoute chaque fois un de plus. Ce sont les nombres triangulaires. Vérification : le terme suivant est 15 + 6 = 21. « Ajouter 2 » échoue de 3 à 6, et « multiplier par 2 » échoue de 6 à 10.",
+    "ht": "Diferans yo se 2, 3, 4, 5: chak fwa ou ajoute youn plis pase anvan. Se nonm triyangilè yo. Verifye: tèm ki vini apre a se 15 + 6 = 21. “Ajoute 2” pa mache soti 3 rive 6, e “miltipliye pa 2” pa mache soti 6 rive 10.",
+    "es": "Las diferencias son 2, 3, 4, 5: cada vez se suma uno más que antes. Son los números triangulares. Comprobación: el siguiente término es 15 + 6 = 21. «Sumar 2» falla de 3 a 6, y «multiplicar por 2» falla de 6 a 10."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The nth term of a sequence is 50 − 4n. Which term is equal to 2?  n = ?",
+    "fr": "Le terme de rang n d’une suite est 50 − 4n. Quel terme est égal à 2 ?  n = ?",
+    "ht": "Tèm nyèm yon sekans se 50 − 4n. Ki tèm ki egal 2?  n = ?",
+    "es": "El término n-ésimo de una sucesión es 50 − 4n. ¿Qué término es igual a 2?  n = ?"
+   },
+   "a": "12",
+   "calc": "(50-2)/4",
+   "why": {
+    "en": "50 − 4n = 2, so 4n = 48 and n = 12. Check: 50 − 4 × 12 = 50 − 48 = 2 ✓. The sequence goes 46, 42, 38, … down by 4.",
+    "fr": "50 − 4n = 2, donc 4n = 48 et n = 12. Vérification : 50 − 4 × 12 = 50 − 48 = 2 ✓. La suite est 46, 42, 38, … elle descend de 4.",
+    "ht": "50 − 4n = 2, kidonk 4n = 48 epi n = 12. Verifye: 50 − 4 × 12 = 50 − 48 = 2 ✓. Sekans lan se 46, 42, 38, … li desann 4 pa 4.",
+    "es": "50 − 4n = 2, así que 4n = 48 y n = 12. Comprobación: 50 − 4 × 12 = 50 − 48 = 2 ✓. La sucesión es 46, 42, 38, …: baja de 4 en 4."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which is the nth term of 1.2, 0.9, 0.6, 0.3, …?",
+    "fr": "Quel est le terme de rang n de 1,2 ; 0,9 ; 0,6 ; 0,3 ; … ?",
+    "ht": "Ki tèm nyèm sekans 1,2; 0,9; 0,6; 0,3; …?",
+    "es": "¿Cuál es el término n-ésimo de 1,2; 0,9; 0,6; 0,3; …?"
+   },
+   "o": {
+    "en": [
+     "1.2 − 0.3n",
+     "0.3n + 0.9",
+     "1.5n − 0.3",
+     "1.5 − 0.3n"
+    ],
+    "fr": [
+     "1,2 − 0,3n",
+     "0,3n + 0,9",
+     "1,5n − 0,3",
+     "1,5 − 0,3n"
+    ],
+    "ht": [
+     "1,2 − 0,3n",
+     "0,3n + 0,9",
+     "1,5n − 0,3",
+     "1,5 − 0,3n"
+    ],
+    "es": [
+     "1,2 − 0,3n",
+     "0,3n + 0,9",
+     "1,5n − 0,3",
+     "1,5 − 0,3n"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "a = −0.3 and b = 1.2 − (−0.3) = 1.5: the nth term is 1.5 − 0.3n. Check n = 1: 1.5 − 0.3 = 1.2 ✓; n = 3: 1.5 − 0.9 = 0.6 ✓. 1.2 − 0.3n starts at 0.9, one step too far.",
+    "fr": "a = −0,3 et b = 1,2 − (−0,3) = 1,5 : le terme de rang n est 1,5 − 0,3n. Vérification n = 1 : 1,5 − 0,3 = 1,2 ✓ ; n = 3 : 1,5 − 0,9 = 0,6 ✓. 1,2 − 0,3n commence à 0,9, un pas trop loin.",
+    "ht": "a = −0,3 epi b = 1,2 − (−0,3) = 1,5: tèm nyèm nan se 1,5 − 0,3n. Verifye n = 1: 1,5 − 0,3 = 1,2 ✓; n = 3: 1,5 − 0,9 = 0,6 ✓. 1,2 − 0,3n kòmanse nan 0,9, yon etap twò lwen.",
+    "es": "a = −0,3 y b = 1,2 − (−0,3) = 1,5: el término n-ésimo es 1,5 − 0,3n. Comprobación n = 1: 1,5 − 0,3 = 1,2 ✓; n = 3: 1,5 − 0,9 = 0,6 ✓. 1,2 − 0,3n empieza en 0,9: un paso de más."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The 1st term of an arithmetic sequence is 9 and the 5th term is 29. What is the common difference?",
+    "fr": "Le 1er terme d’une suite arithmétique est 9 et le 5e terme est 29. Quelle est la raison ?",
+    "ht": "1ye tèm yon sekans aritmetik se 9 e 5yèm tèm nan se 29. Ki diferans komen an?",
+    "es": "El 1.er término de una sucesión aritmética es 9 y el 5.º término es 29. ¿Cuál es la diferencia común?"
+   },
+   "a": "5",
+   "calc": "(29-9)/4",
+   "why": {
+    "en": "From the 1st to the 5th term there are 4 steps: 29 − 9 = 20, and 20 ÷ 4 = 5. Check: 9, 14, 19, 24, 29 ✓. Dividing by 5 (the position) instead of 4 (the steps) is the usual mistake.",
+    "fr": "Du 1er au 5e terme, il y a 4 pas : 29 − 9 = 20, et 20 ÷ 4 = 5. Vérification : 9, 14, 19, 24, 29 ✓. Diviser par 5 (le rang) au lieu de 4 (les pas) est l’erreur habituelle.",
+    "ht": "Soti nan 1ye rive nan 5yèm tèm nan gen 4 etap: 29 − 9 = 20, epi 20 ÷ 4 = 5. Verifye: 9, 14, 19, 24, 29 ✓. Divize pa 5 (pozisyon an) olye de 4 (etap yo) se erè moun fè souvan.",
+    "es": "Del 1.er al 5.º término hay 4 pasos: 29 − 9 = 20, y 20 ÷ 4 = 5. Comprobación: 9, 14, 19, 24, 29 ✓. Dividir entre 5 (la posición) en lugar de 4 (los pasos) es el error habitual."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Make up an arithmetic sequence whose 10th term is 50 and whose common difference is 4. Type its first five terms and its nth term, and check the 10th term with your nth term.",
+   "fr": "Invente une suite arithmétique dont le 10e terme est 50 et dont la raison est 4. Tape ses cinq premiers termes et son terme de rang n, et vérifie le 10e terme avec ton terme de rang n.",
+   "ht": "Envante yon sekans aritmetik ki gen 50 kòm 10yèm tèm e 4 kòm diferans komen. Tape senk premye tèm li yo ak tèm nyèm li, epi verifye 10yèm tèm nan ak tèm nyèm ou an.",
+   "es": "Inventa una sucesión aritmética cuyo término 10 sea 50 y cuya diferencia común sea 4. Escribe sus cinco primeros términos y su término n-ésimo, y comprueba el término 10 con tu término n-ésimo."
+  },
+  {
+   "en": "A Fibonacci-type sequence starts 2, 5 and each term is the sum of the two before. Type the first 10 terms. Then explain in two sentences why this sequence has no nth term of the form an + b.",
+   "fr": "Une suite de type Fibonacci commence par 2, 5 et chaque terme est la somme des deux précédents. Tape les 10 premiers termes. Puis explique en deux phrases pourquoi cette suite n’a pas de terme de rang n de la forme an + b.",
+   "ht": "Yon sekans tip Fibonacci kòmanse ak 2, 5 e chak tèm se sòm de tèm ki anvan l yo. Tape 10 premye tèm yo. Apre sa eksplike nan de fraz poukisa sekans sa a pa gen yon tèm nyèm ki gen fòm an + b.",
+   "es": "Una sucesión de tipo Fibonacci empieza por 2, 5 y cada término es la suma de los dos anteriores. Escribe los 10 primeros términos. Luego explica en dos frases por qué esta sucesión no tiene un término n-ésimo de la forma an + b."
+  },
+  {
+   "en": "Is 2027 a term of 4n + 3? Is 2026? Type your working for both, and say which term it is when the answer is yes.",
+   "fr": "2027 est-il un terme de 4n + 3 ? Et 2026 ? Tape ta démarche pour les deux, et dis quel terme c’est quand la réponse est oui.",
+   "ht": "Èske 2027 se yon tèm nan 4n + 3? E 2026? Tape travay ou pou toude, epi di ki tèm li ye lè repons lan se wi.",
+   "es": "¿Es 2027 un término de 4n + 3? ¿Y 2026? Escribe tu procedimiento para los dos y di qué término es cuando la respuesta sea sí."
+  }
+ ],
+ "task": {
+  "en": "Matchstick table, in the built-in sheet (🛠). Pattern: a row of squares made of matchsticks (1 square = 4 sticks, 2 squares = 7, 3 squares = 10). (1) In A1 to A10 type the number of squares 1 to 10. (2) In B1 type =3*A1+1 and copy it down to B10: the position-to-term rule. (3) In C1 type 4, in C2 type =C1+3 and copy it down to C10: the term-to-term rule. (4) Check that columns B and C agree in every row. (5) In your journal, type the number of sticks for 100 squares and the number of squares you can make with 301 sticks, with your working, and two sentences: which rule is faster for the 100th term, and why a row with a TRIANGLE pattern (3 sticks, then 5, then 7) would have the nth term 2n + 1. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Tableau des allumettes, dans le tableur intégré (🛠). Motif : une rangée de carrés en allumettes (1 carré = 4 allumettes, 2 carrés = 7, 3 carrés = 10). (1) De A1 à A10, tape le nombre de carrés de 1 à 10. (2) En B1, tape =3*A1+1 et recopie jusqu’à B10 : la règle rang → terme. (3) En C1, tape 4, en C2 tape =C1+3 et recopie jusqu’à C10 : la règle de terme à terme. (4) Vérifie que les colonnes B et C sont d’accord à chaque ligne. (5) Dans ton journal, tape le nombre d’allumettes pour 100 carrés et le nombre de carrés qu’on peut faire avec 301 allumettes, avec ta démarche, et deux phrases : quelle règle est la plus rapide pour le 100e terme, et pourquoi une rangée de TRIANGLES (3 allumettes, puis 5, puis 7) aurait pour terme de rang n 2n + 1. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Tablo alimèt yo, nan tablè entegre a (🛠). Desen: yon ranje kare ak alimèt (1 kare = 4 alimèt, 2 kare = 7, 3 kare = 10). (1) Soti A1 rive A10, tape kantite kare yo soti 1 rive 10. (2) Nan B1 tape =3*A1+1 epi kopye l desann jiska B10: règ pozisyon-a-tèm nan. (3) Nan C1 tape 4, nan C2 tape =C1+3 epi kopye l desann jiska C10: règ tèm-a-tèm nan. (4) Verifye kolòn B ak C dakò nan chak liy. (5) Nan jounal ou, tape kantite alimèt pou 100 kare ak kantite kare ou ka fè ak 301 alimèt, ak travay ou, epi de fraz: ki règ ki pi rapid pou 100yèm tèm nan, epi poukisa yon ranje TRIYANG (3 alimèt, apre 5, apre 7) ta gen tèm nyèm 2n + 1. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Tabla de las cerillas, en la hoja de cálculo integrada (🛠). Patrón: una fila de cuadrados hecha con cerillas (1 cuadrado = 4 cerillas, 2 cuadrados = 7, 3 cuadrados = 10). (1) De A1 a A10, escribe el número de cuadrados del 1 al 10. (2) En B1 escribe =3*A1+1 y cópialo hacia abajo hasta B10: la regla posición → término. (3) En C1 escribe 4, en C2 escribe =C1+3 y cópialo hacia abajo hasta C10: la regla de término a término. (4) Comprueba que las columnas B y C coinciden en cada fila. (5) En tu diario, escribe el número de cerillas para 100 cuadrados y el número de cuadrados que se pueden hacer con 301 cerillas, con tu procedimiento, y dos frases: qué regla es más rápida para el término 100, y por qué una fila de TRIÁNGULOS (3 cerillas, luego 5, luego 7) tendría el término n-ésimo 2n + 1. Sin sitios externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "ADDING UP AN ARITHMETIC SEQUENCE (grade 8). A story often told about the young Carl Friedrich Gauss says he added 1 + 2 + … + 100 in moments by pairing terms: 1 + 100, 2 + 99, 3 + 98, … each make 101, and there are 50 pairs, so the sum is 5050. The same pairing works for any arithmetic sequence: the sum of n terms is n/2 × (first term + last term). For 3, 7, 11, … to the 20th term (79): 20/2 × (3 + 79) = 820.",
+    "GEOMETRIC SEQUENCES. When each term is the one before multiplied by the same number r (the common RATIO), the nth term is a × r^(n − 1), where a is the first term: 2, 6, 18, … has a = 2 and r = 3, so the 8th term is 2 × 3⁷ = 4374. Find r by dividing a term by the one before (6 ÷ 2 = 3). A ratio can be a fraction or a decimal: 4, 6, 9, 13.5 has r = 1.5.",
+    "QUADRATIC SEQUENCES. In 3, 6, 11, 18, 27 the first differences 3, 5, 7, 9 change, but the SECOND differences (the differences of the differences) are all 2. A constant second difference d means the nth term contains (d/2)n². Subtract (d/2)n² from each term and what is left is an arithmetic sequence: 3 − 1, 6 − 4, 11 − 9, … = 2, 2, 2, so the nth term is n² + 2. For 2, 9, 20, 35, 54 the second difference is 4, so start with 2n²; the leftovers 0, 1, 2, 3, 4 are n − 1, giving 2n² + n − 1."
+   ],
+   "fr": [
+    "ADDITIONNER UNE SUITE ARITHMÉTIQUE (niveau 4e). On raconte souvent que le jeune Carl Friedrich Gauss calcula 1 + 2 + … + 100 en un instant en groupant les termes : 1 + 100, 2 + 99, 3 + 98, … font chacun 101, et il y a 50 paires, donc la somme est 5050. Ce groupement marche pour toute suite arithmétique : la somme de n termes est n/2 × (premier terme + dernier terme). Pour 3, 7, 11, … jusqu’au 20e terme (79) : 20/2 × (3 + 79) = 820.",
+    "SUITES GÉOMÉTRIQUES. Quand chaque terme est le précédent multiplié par le même nombre r (la RAISON de la suite géométrique), le terme de rang n est a × r^(n − 1), où a est le premier terme : 2, 6, 18, … a a = 2 et r = 3, donc le 8e terme est 2 × 3⁷ = 4374. On trouve r en divisant un terme par le précédent (6 ÷ 2 = 3). La raison peut être une fraction ou un décimal : 4 ; 6 ; 9 ; 13,5 a r = 1,5.",
+    "SUITES DU SECOND DEGRÉ. Dans 3, 6, 11, 18, 27, les premières différences 3, 5, 7, 9 changent, mais les SECONDES différences (les différences des différences) valent toutes 2. Une seconde différence constante d signifie que le terme de rang n contient (d/2)n². On retire (d/2)n² de chaque terme et il reste une suite arithmétique : 3 − 1, 6 − 4, 11 − 9, … = 2, 2, 2, donc le terme de rang n est n² + 2. Pour 2, 9, 20, 35, 54, la seconde différence est 4 : on part de 2n² ; les restes 0, 1, 2, 3, 4 valent n − 1, ce qui donne 2n² + n − 1."
+   ],
+   "ht": [
+    "ADISYONE YON SEKANS ARITMETIK (nivo 8yèm ane). Yon istwa yo souvan rakonte sou jèn Carl Friedrich Gauss di li te adisyone 1 + 2 + … + 100 nan yon ti moman lè li mete tèm yo an pè: 1 + 100, 2 + 99, 3 + 98, … chak bay 101, e gen 50 pè, kidonk sòm nan se 5050. Menm teknik pè sa a mache pou nenpòt sekans aritmetik: sòm n tèm se n/2 × (premye tèm + dènye tèm). Pou 3, 7, 11, … jiska 20yèm tèm nan (79): 20/2 × (3 + 79) = 820.",
+    "SEKANS JEYOMETRIK. Lè chak tèm se tèm ki anvan l lan miltipliye pa menm nonm r (RAPÒ komen an), tèm nyèm nan se a × r^(n − 1), kote a se premye tèm nan: 2, 6, 18, … gen a = 2 ak r = 3, kidonk 8yèm tèm nan se 2 × 3⁷ = 4374. Ou jwenn r lè ou divize yon tèm pa sa ki anvan l (6 ÷ 2 = 3). Rapò a ka yon fraksyon oswa yon desimal: 4; 6; 9; 13,5 gen r = 1,5.",
+    "SEKANS KWADRATIK. Nan 3, 6, 11, 18, 27, premye diferans yo 3, 5, 7, 9 chanje, men DEZYÈM diferans yo (diferans diferans yo) tout se 2. Yon dezyèm diferans konstan d vle di tèm nyèm nan gen (d/2)n² ladan l. Retire (d/2)n² nan chak tèm epi sa ki rete se yon sekans aritmetik: 3 − 1, 6 − 4, 11 − 9, … = 2, 2, 2, kidonk tèm nyèm nan se n² + 2. Pou 2, 9, 20, 35, 54 dezyèm diferans lan se 4, kidonk kòmanse ak 2n²; rès yo 0, 1, 2, 3, 4 se n − 1, sa bay 2n² + n − 1."
+   ],
+   "es": [
+    "SUMAR UNA SUCESIÓN ARITMÉTICA (nivel de 8.º). Se suele contar que el joven Carl Friedrich Gauss sumó 1 + 2 + … + 100 en un momento emparejando términos: 1 + 100, 2 + 99, 3 + 98, … suman 101 cada uno, y hay 50 parejas, así que la suma es 5050. El mismo emparejamiento sirve para cualquier sucesión aritmética: la suma de n términos es n/2 × (primer término + último término). Para 3, 7, 11, … hasta el término 20 (79): 20/2 × (3 + 79) = 820.",
+    "SUCESIONES GEOMÉTRICAS. Cuando cada término es el anterior multiplicado por el mismo número r (la RAZÓN común), el término n-ésimo es a × r^(n − 1), donde a es el primer término: 2, 6, 18, … tiene a = 2 y r = 3, así que el 8.º término es 2 × 3⁷ = 4374. Se halla r dividiendo un término entre el anterior (6 ÷ 2 = 3). La razón puede ser una fracción o un decimal: 4; 6; 9; 13,5 tiene r = 1,5.",
+    "SUCESIONES CUADRÁTICAS. En 3, 6, 11, 18, 27 las primeras diferencias 3, 5, 7, 9 cambian, pero las SEGUNDAS diferencias (las diferencias de las diferencias) valen todas 2. Una segunda diferencia constante d significa que el término n-ésimo contiene (d/2)n². Se resta (d/2)n² de cada término y lo que queda es una sucesión aritmética: 3 − 1, 6 − 4, 11 − 9, … = 2, 2, 2, así que el término n-ésimo es n² + 2. Para 2, 9, 20, 35, 54 la segunda diferencia es 4, así que se empieza con 2n²; los restos 0, 1, 2, 3, 4 son n − 1, lo que da 2n² + n − 1."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the sum 1 + 2 + 3 + … + 100.",
+     "fr": "Calcule la somme 1 + 2 + 3 + … + 100.",
+     "ht": "Kalkile sòm 1 + 2 + 3 + … + 100.",
+     "es": "Calcula la suma 1 + 2 + 3 + … + 100."
+    },
+    "a": "5050",
+    "calc": "100/2*(1+100)",
+    "why": {
+     "en": "Pair the terms: 1 + 100 = 2 + 99 = … = 101, and 100 terms make 50 pairs: 50 × 101 = 5050. The formula n/2 × (first + last) gives 100/2 × 101 = 5050 ✓.",
+     "fr": "On groupe les termes : 1 + 100 = 2 + 99 = … = 101, et 100 termes font 50 paires : 50 × 101 = 5050. La formule n/2 × (premier + dernier) donne 100/2 × 101 = 5050 ✓.",
+     "ht": "Mete tèm yo an pè: 1 + 100 = 2 + 99 = … = 101, e 100 tèm fè 50 pè: 50 × 101 = 5050. Fòmil n/2 × (premye + dènye) bay 100/2 × 101 = 5050 ✓.",
+     "es": "Se emparejan los términos: 1 + 100 = 2 + 99 = … = 101, y 100 términos forman 50 parejas: 50 × 101 = 5050. La fórmula n/2 × (primero + último) da 100/2 × 101 = 5050 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Find the sum of the first 20 terms of 3, 7, 11, 15, …",
+     "fr": "Calcule la somme des 20 premiers termes de 3, 7, 11, 15, …",
+     "ht": "Kalkile sòm 20 premye tèm 3, 7, 11, 15, …",
+     "es": "Calcula la suma de los 20 primeros términos de 3, 7, 11, 15, …"
+    },
+    "a": "820",
+    "calc": "20/2*(3+79)",
+    "why": {
+     "en": "The 20th term is 4 × 20 − 1 = 79. Sum = 20/2 × (3 + 79) = 10 × 82 = 820. Check with a smaller case: the first 4 terms 3 + 7 + 11 + 15 = 36 and 4/2 × (3 + 15) = 36 ✓.",
+     "fr": "Le 20e terme est 4 × 20 − 1 = 79. Somme = 20/2 × (3 + 79) = 10 × 82 = 820. Vérification sur un petit cas : les 4 premiers termes 3 + 7 + 11 + 15 = 36 et 4/2 × (3 + 15) = 36 ✓.",
+     "ht": "20yèm tèm nan se 4 × 20 − 1 = 79. Sòm = 20/2 × (3 + 79) = 10 × 82 = 820. Verifye ak yon ti ka: 4 premye tèm yo 3 + 7 + 11 + 15 = 36 e 4/2 × (3 + 15) = 36 ✓.",
+     "es": "El término 20 es 4 × 20 − 1 = 79. Suma = 20/2 × (3 + 79) = 10 × 82 = 820. Comprobación con un caso pequeño: los 4 primeros términos 3 + 7 + 11 + 15 = 36 y 4/2 × (3 + 15) = 36 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same made-up hall: row 1 has 24 seats, each row 2 more, and there are 30 rows. How many seats are there in total?",
+     "fr": "Même salle inventée : la rangée 1 a 24 places, chaque rangée 2 de plus, et il y a 30 rangées. Combien de places en tout ?",
+     "ht": "Menm sal envante a: ranje 1 gen 24 plas, chak ranje 2 plis, e gen 30 ranje. Konbyen plas antou?",
+     "es": "Misma sala inventada: la fila 1 tiene 24 asientos, cada fila 2 más, y hay 30 filas. ¿Cuántos asientos hay en total?"
+    },
+    "a": "1590",
+    "calc": "30/2*(24+82)",
+    "why": {
+     "en": "Row 30 has 2 × 30 + 22 = 82 seats. Total = 30/2 × (24 + 82) = 15 × 106 = 1590. Check the size: 30 rows of about 53 seats on average (halfway between 24 and 82) is 1590 ✓.",
+     "fr": "La rangée 30 a 2 × 30 + 22 = 82 places. Total = 30/2 × (24 + 82) = 15 × 106 = 1590. Vérification de l’ordre de grandeur : 30 rangées d’environ 53 places en moyenne (à mi-chemin entre 24 et 82) font 1590 ✓.",
+     "ht": "Ranje 30 gen 2 × 30 + 22 = 82 plas. Total = 30/2 × (24 + 82) = 15 × 106 = 1590. Verifye gwosè a: 30 ranje ki gen anviwon 53 plas an mwayèn (mitan ant 24 ak 82) bay 1590 ✓.",
+     "es": "La fila 30 tiene 2 × 30 + 22 = 82 asientos. Total = 30/2 × (24 + 82) = 15 × 106 = 1590. Comprobación del tamaño: 30 filas de unos 53 asientos de media (a medio camino entre 24 y 82) son 1590 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The geometric sequence 2, 6, 18, … multiplies by 3 each time. What is the 8th term?",
+     "fr": "La suite géométrique 2, 6, 18, … est multipliée par 3 à chaque fois. Quel est le 8e terme ?",
+     "ht": "Sekans jeyometrik 2, 6, 18, … miltipliye pa 3 chak fwa. Ki 8yèm tèm nan?",
+     "es": "La sucesión geométrica 2, 6, 18, … se multiplica por 3 cada vez. ¿Cuál es el 8.º término?"
+    },
+    "a": "4374",
+    "calc": "2*3^7",
+    "why": {
+     "en": "nth term = 2 × 3^(n − 1); for n = 8: 2 × 3⁷ = 2 × 2187 = 4374. Check by listing: 2, 6, 18, 54, 162, 486, 1458, 4374 ✓. Using 3⁸ would be one multiplication too many.",
+     "fr": "Terme de rang n = 2 × 3^(n − 1) ; pour n = 8 : 2 × 3⁷ = 2 × 2187 = 4374. Vérification en listant : 2, 6, 18, 54, 162, 486, 1458, 4374 ✓. Utiliser 3⁸ ferait une multiplication de trop.",
+     "ht": "Tèm nyèm = 2 × 3^(n − 1); pou n = 8: 2 × 3⁷ = 2 × 2187 = 4374. Verifye lè ou fè lis la: 2, 6, 18, 54, 162, 486, 1458, 4374 ✓. Sèvi ak 3⁸ ta fè yon miltiplikasyon twòp.",
+     "es": "Término n-ésimo = 2 × 3^(n − 1); para n = 8: 2 × 3⁷ = 2 × 2187 = 4374. Comprobación con la lista: 2, 6, 18, 54, 162, 486, 1458, 4374 ✓. Usar 3⁸ sería una multiplicación de más."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "4, 6, 9, 13.5, … is geometric. What is the next term?",
+     "fr": "4 ; 6 ; 9 ; 13,5 ; … est géométrique. Quel est le terme suivant ?",
+     "ht": "4; 6; 9; 13,5; … se yon sekans jeyometrik. Ki tèm ki vini apre a?",
+     "es": "4; 6; 9; 13,5; … es geométrica. ¿Cuál es el término siguiente?"
+    },
+    "a": "20.25",
+    "calc": "13.5*1.5",
+    "why": {
+     "en": "The ratio is 6 ÷ 4 = 1.5 (and 9 ÷ 6 = 1.5). Next term: 13.5 × 1.5 = 20.25. Check: 20.25 ÷ 13.5 = 1.5 ✓. Adding 4.5 (the last difference) gives 18, which treats it wrongly as arithmetic.",
+     "fr": "La raison est 6 ÷ 4 = 1,5 (et 9 ÷ 6 = 1,5). Terme suivant : 13,5 × 1,5 = 20,25. Vérification : 20,25 ÷ 13,5 = 1,5 ✓. Ajouter 4,5 (la dernière différence) donne 18 : c’est traiter la suite à tort comme arithmétique.",
+     "ht": "Rapò a se 6 ÷ 4 = 1,5 (e 9 ÷ 6 = 1,5). Tèm ki vini apre a: 13,5 × 1,5 = 20,25. Verifye: 20,25 ÷ 13,5 = 1,5 ✓. Ajoute 4,5 (dènye diferans lan) bay 18, sa se trete l pa erè tankou yon sekans aritmetik.",
+     "es": "La razón es 6 ÷ 4 = 1,5 (y 9 ÷ 6 = 1,5). Siguiente término: 13,5 × 1,5 = 20,25. Comprobación: 20,25 ÷ 13,5 = 1,5 ✓. Sumar 4,5 (la última diferencia) da 18: es tratarla por error como aritmética."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "What is the second difference of 3, 6, 11, 18, 27, …?",
+     "fr": "Quelle est la seconde différence de 3, 6, 11, 18, 27, … ?",
+     "ht": "Ki dezyèm diferans sekans 3, 6, 11, 18, 27, …?",
+     "es": "¿Cuál es la segunda diferencia de 3, 6, 11, 18, 27, …?"
+    },
+    "a": "2",
+    "calc": "(11-6)-(6-3)",
+    "why": {
+     "en": "First differences: 3, 5, 7, 9. Second differences: 5 − 3 = 2, 7 − 5 = 2, 9 − 7 = 2. A constant second difference means the sequence is quadratic (here n² + 2: check n = 3, 9 + 2 = 11 ✓).",
+     "fr": "Premières différences : 3, 5, 7, 9. Secondes différences : 5 − 3 = 2, 7 − 5 = 2, 9 − 7 = 2. Une seconde différence constante signifie que la suite est du second degré (ici n² + 2 : vérification n = 3, 9 + 2 = 11 ✓).",
+     "ht": "Premye diferans yo: 3, 5, 7, 9. Dezyèm diferans yo: 5 − 3 = 2, 7 − 5 = 2, 9 − 7 = 2. Yon dezyèm diferans konstan vle di sekans lan kwadratik (isit la n² + 2: verifye n = 3, 9 + 2 = 11 ✓).",
+     "es": "Primeras diferencias: 3, 5, 7, 9. Segundas diferencias: 5 − 3 = 2, 7 − 5 = 2, 9 − 7 = 2. Una segunda diferencia constante significa que la sucesión es cuadrática (aquí n² + 2: comprobación n = 3, 9 + 2 = 11 ✓)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The nth term of 3, 6, 11, 18, 27, … is n² + 2. What is the 20th term?",
+     "fr": "Le terme de rang n de 3, 6, 11, 18, 27, … est n² + 2. Quel est le 20e terme ?",
+     "ht": "Tèm nyèm 3, 6, 11, 18, 27, … se n² + 2. Ki 20yèm tèm nan?",
+     "es": "El término n-ésimo de 3, 6, 11, 18, 27, … es n² + 2. ¿Cuál es el término 20?"
+    },
+    "a": "402",
+    "calc": "20^2+2",
+    "why": {
+     "en": "20² + 2 = 400 + 2 = 402. Check the rule first on a known term: n = 5 gives 25 + 2 = 27 ✓. Squaring comes before adding.",
+     "fr": "20² + 2 = 400 + 2 = 402. Vérifie d’abord la règle sur un terme connu : n = 5 donne 25 + 2 = 27 ✓. On élève au carré avant d’ajouter.",
+     "ht": "20² + 2 = 400 + 2 = 402. Verifye règ la anvan sou yon tèm ou konnen: n = 5 bay 25 + 2 = 27 ✓. Ou fè kare a anvan ou ajoute.",
+     "es": "20² + 2 = 400 + 2 = 402. Comprueba primero la regla con un término conocido: n = 5 da 25 + 2 = 27 ✓. Se eleva al cuadrado antes de sumar."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The sequence 2, 9, 20, 35, 54, … has the nth term 2n² + n − 1. What is the 10th term?",
+     "fr": "La suite 2, 9, 20, 35, 54, … a pour terme de rang n 2n² + n − 1. Quel est le 10e terme ?",
+     "ht": "Sekans 2, 9, 20, 35, 54, … gen tèm nyèm 2n² + n − 1. Ki 10yèm tèm nan?",
+     "es": "La sucesión 2, 9, 20, 35, 54, … tiene término n-ésimo 2n² + n − 1. ¿Cuál es el término 10?"
+    },
+    "a": "209",
+    "calc": "2*10^2+10-1",
+    "why": {
+     "en": "2 × 100 + 10 − 1 = 209. Check the rule: n = 3 gives 18 + 3 − 1 = 20 ✓; the second differences are 11 − 7 = 4 and 4/2 = 2 is the number in front of n² ✓.",
+     "fr": "2 × 100 + 10 − 1 = 209. Vérification de la règle : n = 3 donne 18 + 3 − 1 = 20 ✓ ; les secondes différences valent 11 − 7 = 4 et 4/2 = 2 est le nombre devant n² ✓.",
+     "ht": "2 × 100 + 10 − 1 = 209. Verifye règ la: n = 3 bay 18 + 3 − 1 = 20 ✓; dezyèm diferans yo se 11 − 7 = 4 e 4/2 = 2 se nonm ki devan n² ✓.",
+     "es": "2 × 100 + 10 − 1 = 209. Comprobación de la regla: n = 3 da 18 + 3 − 1 = 20 ✓; las segundas diferencias son 11 − 7 = 4 y 4/2 = 2 es el número delante de n² ✓."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which is the nth term of 0, 3, 8, 15, 24, …?",
+     "fr": "Quel est le terme de rang n de 0, 3, 8, 15, 24, … ?",
+     "ht": "Ki tèm nyèm sekans 0, 3, 8, 15, 24, …?",
+     "es": "¿Cuál es el término n-ésimo de 0, 3, 8, 15, 24, …?"
+    },
+    "o": {
+     "en": [
+      "n² − 1",
+      "n² + 1",
+      "3n − 3",
+      "n² − n"
+     ],
+     "fr": [
+      "n² − 1",
+      "n² + 1",
+      "3n − 3",
+      "n² − n"
+     ],
+     "ht": [
+      "n² − 1",
+      "n² + 1",
+      "3n − 3",
+      "n² − n"
+     ],
+     "es": [
+      "n² − 1",
+      "n² + 1",
+      "3n − 3",
+      "n² − n"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "The second difference is 2 (differences 3, 5, 7, 9), so start with n²: 1, 4, 9, 16, 25. Each term is 1 less, so the nth term is n² − 1. Check n = 4: 16 − 1 = 15 ✓. 3n − 3 fits only the first two terms.",
+     "fr": "La seconde différence est 2 (différences 3, 5, 7, 9), on part donc de n² : 1, 4, 9, 16, 25. Chaque terme vaut 1 de moins, donc le terme de rang n est n² − 1. Vérification n = 4 : 16 − 1 = 15 ✓. 3n − 3 ne convient qu’aux deux premiers termes.",
+     "ht": "Dezyèm diferans lan se 2 (diferans 3, 5, 7, 9), kidonk kòmanse ak n²: 1, 4, 9, 16, 25. Chak tèm se 1 mwens, kidonk tèm nyèm nan se n² − 1. Verifye n = 4: 16 − 1 = 15 ✓. 3n − 3 mache sèlman pou de premye tèm yo.",
+     "es": "La segunda diferencia es 2 (diferencias 3, 5, 7, 9), así que se empieza con n²: 1, 4, 9, 16, 25. Cada término es 1 menos, así que el término n-ésimo es n² − 1. Comprobación n = 4: 16 − 1 = 15 ✓. 3n − 3 solo sirve para los dos primeros términos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The sequences 4n + 1 (5, 9, 13, …) and 6n − 1 (5, 11, 17, …) share some numbers: 5 is the first. What is the third number that is in both sequences?",
+     "fr": "Les suites 4n + 1 (5, 9, 13, …) et 6n − 1 (5, 11, 17, …) ont des nombres en commun : 5 est le premier. Quel est le troisième nombre qui est dans les deux suites ?",
+     "ht": "Sekans 4n + 1 (5, 9, 13, …) ak 6n − 1 (5, 11, 17, …) gen kèk nonm an komen: 5 se premye a. Ki twazyèm nonm ki nan toude sekans yo?",
+     "es": "Las sucesiones 4n + 1 (5, 9, 13, …) y 6n − 1 (5, 11, 17, …) comparten algunos números: 5 es el primero. ¿Cuál es el tercer número que está en las dos sucesiones?"
+    },
+    "a": "29",
+    "calc": "5+2*12",
+    "why": {
+     "en": "Shared numbers repeat every LCM(4, 6) = 12: 5, 17, 29, 41, … The third is 5 + 2 × 12 = 29. Check: 4 × 7 + 1 = 29 ✓ and 6 × 5 − 1 = 29 ✓.",
+     "fr": "Les nombres communs reviennent tous les PPCM(4, 6) = 12 : 5, 17, 29, 41, … Le troisième est 5 + 2 × 12 = 29. Vérification : 4 × 7 + 1 = 29 ✓ et 6 × 5 − 1 = 29 ✓.",
+     "ht": "Nonm yo pataje yo repete chak PPCM(4, 6) = 12: 5, 17, 29, 41, … Twazyèm nan se 5 + 2 × 12 = 29. Verifye: 4 × 7 + 1 = 29 ✓ ak 6 × 5 − 1 = 29 ✓.",
+     "es": "Los números comunes se repiten cada mcm(4, 6) = 12: 5, 17, 29, 41, … El tercero es 5 + 2 × 12 = 29. Comprobación: 4 × 7 + 1 = 29 ✓ y 6 × 5 − 1 = 29 ✓."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "An arithmetic sequence has 5th term 23 and 12th term 58. Which is its nth term?",
+     "fr": "Une suite arithmétique a pour 5e terme 23 et pour 12e terme 58. Quel est son terme de rang n ?",
+     "ht": "Yon sekans aritmetik gen 23 kòm 5yèm tèm e 58 kòm 12yèm tèm. Ki tèm nyèm li?",
+     "es": "Una sucesión aritmética tiene 5.º término 23 y 12.º término 58. ¿Cuál es su término n-ésimo?"
+    },
+    "o": {
+     "en": [
+      "7n − 12",
+      "35n − 152",
+      "5n − 2",
+      "5n + 3"
+     ],
+     "fr": [
+      "7n − 12",
+      "35n − 152",
+      "5n − 2",
+      "5n + 3"
+     ],
+     "ht": [
+      "7n − 12",
+      "35n − 152",
+      "5n − 2",
+      "5n + 3"
+     ],
+     "es": [
+      "7n − 12",
+      "35n − 152",
+      "5n − 2",
+      "5n + 3"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "From the 5th to the 12th term there are 7 steps: (58 − 23) ÷ 7 = 5, so a = 5. 5 × 5 + b = 23 gives b = −2: the nth term is 5n − 2. Check n = 12: 60 − 2 = 58 ✓.",
+     "fr": "Du 5e au 12e terme, il y a 7 pas : (58 − 23) ÷ 7 = 5, donc a = 5. 5 × 5 + b = 23 donne b = −2 : le terme de rang n est 5n − 2. Vérification n = 12 : 60 − 2 = 58 ✓.",
+     "ht": "Soti nan 5yèm rive nan 12yèm tèm nan gen 7 etap: (58 − 23) ÷ 7 = 5, kidonk a = 5. 5 × 5 + b = 23 bay b = −2: tèm nyèm nan se 5n − 2. Verifye n = 12: 60 − 2 = 58 ✓.",
+     "es": "Del 5.º al 12.º término hay 7 pasos: (58 − 23) ÷ 7 = 5, así que a = 5. 5 × 5 + b = 23 da b = −2: el término n-ésimo es 5n − 2. Comprobación n = 12: 60 − 2 = 58 ✓."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): sums and growth in the built-in sheet. (1) In A1 to A10 type the positions 1 to 10. (2) In B1 type =3*A1+2 and copy it down to B10: the arithmetic sequence 5, 8, 11, … (3) In C1 type =B1, in C2 type =C1+B2 and copy it down to C10: a running total. (4) Check C10 with the formula n/2 × (first + last) and type both results. (5) Now change B1 to =2^A1 and copy it down again: the doubling sequence 2, 4, 8, … Compare the new C10 with the old one. (6) Make up your own sequence: a made-up savings plan in gourdes in which you save a little more each week (for example 50, then 60, then 70, …). Put its nth term in column B and its running total in column C, and find in which week the total first passes 1000 gourdes. (7) Write three sentences: why the doubling sequence soon overtakes any arithmetic one, why the running total of an arithmetic sequence grows like a square, and which savings plan you would choose and why.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : sommes et croissance dans le tableur intégré. (1) De A1 à A10, tape les rangs de 1 à 10. (2) En B1, tape =3*A1+2 et recopie jusqu’à B10 : la suite arithmétique 5, 8, 11, … (3) En C1, tape =B1, en C2 tape =C1+B2 et recopie jusqu’à C10 : un total cumulé. (4) Vérifie C10 avec la formule n/2 × (premier + dernier) et tape les deux résultats. (5) Change maintenant B1 en =2^A1 et recopie de nouveau : la suite qui double 2, 4, 8, … Compare le nouveau C10 avec l’ancien. (6) Invente ta propre suite : un plan d’épargne inventé en gourdes où tu épargnes un peu plus chaque semaine (par exemple 50, puis 60, puis 70, …). Mets son terme de rang n dans la colonne B et son total cumulé dans la colonne C, et trouve la semaine où le total dépasse 1000 gourdes pour la première fois. (7) Écris trois phrases : pourquoi la suite qui double dépasse vite toute suite arithmétique, pourquoi le total cumulé d’une suite arithmétique grandit comme un carré, et quel plan d’épargne tu choisirais et pourquoi.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape nan jounal ou): sòm ak kwasans nan tablè entegre a. (1) Soti A1 rive A10, tape pozisyon yo soti 1 rive 10. (2) Nan B1 tape =3*A1+2 epi kopye l desann jiska B10: sekans aritmetik 5, 8, 11, … (3) Nan C1 tape =B1, nan C2 tape =C1+B2 epi kopye l desann jiska C10: yon total k ap grandi. (4) Verifye C10 ak fòmil n/2 × (premye + dènye) epi tape de rezilta yo. (5) Kounye a chanje B1 an =2^A1 epi kopye l desann ankò: sekans ki double 2, 4, 8, … Konpare nouvo C10 a ak ansyen an. (6) Envante pwòp sekans ou: yon plan ekonomi envante an goud kote ou sere yon ti kras plis chak semèn (pa egzanp 50, apre 60, apre 70, …). Mete tèm nyèm li nan kolòn B ak total li nan kolòn C, epi jwenn nan ki semèn total la depase 1000 goud pou premye fwa. (7) Ekri twa fraz: poukisa sekans ki double a depase nenpòt sekans aritmetik byen vit, poukisa total yon sekans aritmetik grandi tankou yon kare, ak ki plan ekonomi ou ta chwazi epi poukisa.",
+   "es": "Proyecto para ir más lejos (20 a 30 minutos, escrito en tu diario): sumas y crecimiento en la hoja de cálculo integrada. (1) De A1 a A10, escribe las posiciones del 1 al 10. (2) En B1 escribe =3*A1+2 y cópialo hacia abajo hasta B10: la sucesión aritmética 5, 8, 11, … (3) En C1 escribe =B1, en C2 escribe =C1+B2 y cópialo hacia abajo hasta C10: un total acumulado. (4) Comprueba C10 con la fórmula n/2 × (primero + último) y escribe los dos resultados. (5) Ahora cambia B1 a =2^A1 y cópialo de nuevo: la sucesión que se duplica 2, 4, 8, … Compara el nuevo C10 con el anterior. (6) Inventa tu propia sucesión: un plan de ahorro inventado en gourdes en el que ahorras un poco más cada semana (por ejemplo 50, luego 60, luego 70, …). Pon su término n-ésimo en la columna B y su total acumulado en la columna C, y halla en qué semana el total supera por primera vez las 1000 gourdes. (7) Escribe tres frases: por qué la sucesión que se duplica supera pronto a cualquier sucesión aritmética, por qué el total acumulado de una sucesión aritmética crece como un cuadrado, y qué plan de ahorro elegirías y por qué."
+  }
+ }
+}
