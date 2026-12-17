@@ -1,0 +1,1302 @@
+{
+ "skill": "M7.G3",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Triangle conditions: the triangle inequality and when a triangle is fixed",
+  "fr": "Conditions sur les triangles : inégalité triangulaire et triangle unique",
+  "ht": "Kondisyon pou yon triyang: inegalite triyangilè ak lè yon triyang fiks",
+  "es": "Condiciones de los triángulos: la desigualdad triangular y cuándo un triángulo queda determinado"
+ },
+ "goals": {
+  "en": [
+   "Decide whether three lengths make a triangle with the triangle inequality (the longest side must be shorter than the sum of the other two) and find the range |a − b| < c < a + b for a third side",
+   "Find the largest and smallest whole-number third side, count the possible whole-number sides and the possible perimeters, and use the angle conditions (sum 180°, at most one right or obtuse angle, the largest angle faces the longest side)",
+   "Know which information fixes one unique triangle (SSS, SAS, ASA/AAS, RHS), why three angles fix only the shape and why SSA can give two triangles, put the steps of a construction in the right order, and explain why triangles make rigid frames"
+  ],
+  "fr": [
+   "Décider si trois longueurs forment un triangle grâce à l’inégalité triangulaire (le plus grand côté doit être plus court que la somme des deux autres) et trouver l’encadrement |a − b| < c < a + b pour un troisième côté",
+   "Trouver le plus grand et le plus petit troisième côté entier, compter les longueurs entières et les périmètres possibles, et utiliser les conditions sur les angles (somme 180°, au plus un angle droit ou obtus, le plus grand angle est en face du plus grand côté)",
+   "Savoir quelles données fixent un triangle unique (CCC, CAC, ACA/AAC, hypoténuse-côté), pourquoi trois angles ne fixent que la forme et pourquoi CCA peut donner deux triangles, remettre dans l’ordre les étapes d’une construction et expliquer pourquoi les triangles rendent une structure rigide"
+  ],
+  "ht": [
+   "Deside si twa longè fè yon triyang ak inegalite triyangilè a (pi gwo kote a dwe pi kout pase sòm de lòt yo) epi jwenn entèval |a − b| < c < a + b pou yon twazyèm kote",
+   "Jwenn pi gwo ak pi piti twazyèm kote ki yon nonb antye, konte longè antye ak perimèt ki posib, epi sèvi ak kondisyon sou ang yo (sòm 180°, pa plis pase yon ang dwat oswa obti, pi gwo ang lan anfas pi gwo kote a)",
+   "Konnen ki enfòmasyon ki fiks yon sèl triyang (KKK, KAK, AKA/AAK, ipotenuz-kote), poukisa twa ang fiks fòm nan sèlman e poukisa KKA ka bay de triyang, mete etap yon konstriksyon nan bon lòd, epi esplike poukisa triyang fè yon estrikti rijid"
+  ],
+  "es": [
+   "Decidir si tres longitudes forman un triángulo con la desigualdad triangular (el lado más largo debe ser menor que la suma de los otros dos) y hallar el intervalo |a − b| < c < a + b para un tercer lado",
+   "Hallar el mayor y el menor tercer lado entero, contar las longitudes enteras y los perímetros posibles, y usar las condiciones de los ángulos (suma 180°, como mucho un ángulo recto u obtuso, el ángulo mayor está frente al lado mayor)",
+   "Saber qué datos determinan un único triángulo (LLL, LAL, ALA/AAL, hipotenusa-cateto), por qué tres ángulos solo fijan la forma y por qué LLA puede dar dos triángulos, ordenar los pasos de una construcción y explicar por qué los triángulos hacen estructuras rígidas"
+  ]
+ },
+ "explain": {
+  "en": [
+   "WHEN DO THREE LENGTHS MAKE A TRIANGLE? Take three sticks. Put the longest one down and try to join the other two above it. If the two shorter sticks together are longer than the longest one, their ends meet above it and you have a triangle. If together they are exactly as long, they lie flat along it: no triangle (a 'flat triangle'). If they are shorter, their ends cannot even reach each other. This is the TRIANGLE INEQUALITY: each side is shorter than the sum of the other two. Quick test: only check that the longest side < the sum of the two shorter ones. 4 cm, 5 cm, 10 cm: 4 + 5 = 9 < 10, no triangle. 6 cm, 8 cm, 13 cm: 6 + 8 = 14 > 13, a triangle.",
+   "THE RANGE FOR A THIRD SIDE. If two sides are a and b (a ≤ b), the third side c must be bigger than b − a and smaller than a + b: b − a < c < a + b. With sides 7 cm and 12 cm: 12 − 7 = 5 and 7 + 12 = 19, so 5 < c < 19. Both ends are NOT allowed (5 or 19 would give a flat triangle). For whole numbers of cm, the smallest is 6, the largest is 18, and there are 18 − 6 + 1 = 13 possible lengths. Perimeters follow: with c from 6 to 18 the perimeter goes from 25 to 37 cm.",
+   "ANGLE CONDITIONS. The three angles of every triangle add up to 180° (lesson M7.G2). So a triangle has at most one right angle or one obtuse angle: two angles of 90° or more already make 180° or more. The largest angle is always opposite the longest side, and the smallest angle opposite the shortest side. Equal sides face equal angles: in an isosceles triangle the two base angles are equal, and an equilateral triangle has three angles of 60°. Three angles like 90°, 60° and 40° (sum 190°) cannot belong to any triangle.",
+   "WHEN IS A TRIANGLE FIXED? Some information fixes exactly one triangle (any copy you make has the same size and shape): SSS — three sides; SAS — two sides and the angle BETWEEN them (the included angle); ASA or AAS — two angles and one side (the third angle is then known too); RHS — in a right-angled triangle, the hypotenuse and one other side. Other information is not enough: AAA — three angles fix the SHAPE but not the size (a small and a big copy both work); SSA — two sides and an angle that is NOT between them can give two different triangles (the 'ambiguous case').",
+   "CONSTRUCTING IN WORDS. With a ruler and a pair of compasses, the SSS construction of a triangle with sides 6 cm, 5 cm and 4 cm goes: (1) mark a base line segment of 6 cm with ends A and B; (2) open the compasses to 5 cm and make an arc from A; (3) open them to 4 cm and make an arc from B; (4) where the two arcs cross is the third corner C; join C to A and to B. If the two shorter lengths add up to less than the base, the arcs never cross — the triangle inequality again. For SAS you measure the angle at one end of the base with a protractor, mark the second side along it, then join the ends. In this lesson you only put such steps in order; you never need to make the figure.",
+   "WHY TRIANGLES ARE STRONG. Because three sides fix a triangle (SSS), a frame of three bars joined at the corners cannot change shape unless a bar bends or breaks: it is RIGID. A frame of four bars can be pushed over into a different shape (a square becomes a leaning rhombus), because four sides do not fix the angles. A single diagonal brace splits it into two triangles and makes it rigid. This is why roof frames, bridge trusses, towers, gates and many kite frames are built from triangles."
+  ],
+  "fr": [
+   "QUAND TROIS LONGUEURS FORMENT-ELLES UN TRIANGLE ? Prends trois bâtons. Pose le plus long et essaie de joindre les deux autres au-dessus. Si les deux plus courts ensemble sont plus longs que le plus long, leurs bouts se rejoignent au-dessus : tu as un triangle. S’ils ont exactement la même longueur ensemble, ils restent à plat le long du grand bâton : pas de triangle (un « triangle aplati »). S’ils sont plus courts, leurs bouts ne peuvent même pas se toucher. C’est l’INÉGALITÉ TRIANGULAIRE : chaque côté est plus court que la somme des deux autres. Test rapide : vérifie seulement que le plus grand côté < la somme des deux plus petits. 4 cm, 5 cm, 10 cm : 4 + 5 = 9 < 10, pas de triangle. 6 cm, 8 cm, 13 cm : 6 + 8 = 14 > 13, c’est un triangle.",
+   "L’ENCADREMENT DU TROISIÈME CÔTÉ. Si deux côtés mesurent a et b (a ≤ b), le troisième côté c doit être plus grand que b − a et plus petit que a + b : b − a < c < a + b. Avec 7 cm et 12 cm : 12 − 7 = 5 et 7 + 12 = 19, donc 5 < c < 19. Les deux bornes ne sont PAS permises (5 ou 19 donneraient un triangle aplati). En nombres entiers de cm, le plus petit est 6, le plus grand 18, et il y a 18 − 6 + 1 = 13 longueurs possibles. Les périmètres suivent : avec c de 6 à 18, le périmètre va de 25 à 37 cm.",
+   "CONDITIONS SUR LES ANGLES. Les trois angles de tout triangle font 180° (leçon M7.G2). Un triangle a donc au plus un angle droit ou un angle obtus : deux angles de 90° ou plus font déjà 180° ou plus. Le plus grand angle est toujours en face du plus grand côté, et le plus petit angle en face du plus petit côté. Des côtés égaux sont en face d’angles égaux : dans un triangle isocèle, les deux angles à la base sont égaux, et un triangle équilatéral a trois angles de 60°. Trois angles comme 90°, 60° et 40° (somme 190°) ne peuvent appartenir à aucun triangle.",
+   "QUAND UN TRIANGLE EST-IL FIXÉ ? Certaines données fixent exactement un triangle (toute copie a la même taille et la même forme) : CCC — trois côtés ; CAC — deux côtés et l’angle ENTRE eux (l’angle compris) ; ACA ou AAC — deux angles et un côté (le troisième angle est alors connu aussi) ; hypoténuse-côté — dans un triangle rectangle, l’hypoténuse et un autre côté. D’autres données ne suffisent pas : AAA — trois angles fixent la FORME mais pas la taille (une petite et une grande copie conviennent) ; CCA — deux côtés et un angle qui n’est PAS entre eux peuvent donner deux triangles différents (le « cas ambigu »).",
+   "CONSTRUIRE AVEC DES MOTS. Avec une règle et un compas, la construction CCC d’un triangle de côtés 6 cm, 5 cm et 4 cm se fait ainsi : (1) marquer un segment de base de 6 cm d’extrémités A et B ; (2) ouvrir le compas à 5 cm et tracer un arc depuis A ; (3) l’ouvrir à 4 cm et tracer un arc depuis B ; (4) le point où les deux arcs se coupent est le troisième sommet C ; relier C à A et à B. Si les deux plus petites longueurs ensemble sont plus courtes que la base, les arcs ne se coupent jamais : c’est encore l’inégalité triangulaire. Pour CAC, on mesure l’angle à un bout de la base avec un rapporteur, on reporte le deuxième côté le long de cette direction, puis on relie les extrémités. Dans cette leçon, tu remets seulement ces étapes dans l’ordre ; tu n’as jamais besoin de faire la figure.",
+   "POURQUOI LES TRIANGLES SONT SOLIDES. Comme trois côtés fixent un triangle (CCC), un cadre de trois barres reliées aux coins ne peut pas changer de forme sans qu’une barre plie ou casse : il est RIGIDE. Un cadre de quatre barres peut être poussé et changer de forme (un carré devient un losange penché), car quatre côtés ne fixent pas les angles. Une seule barre en diagonale le partage en deux triangles et le rend rigide. C’est pourquoi les charpentes de toit, les ponts en treillis, les tours, les barrières et beaucoup d’armatures de cerfs-volants sont faits de triangles."
+  ],
+  "ht": [
+   "KILÈ TWA LONGÈ FÈ YON TRIYANG? Pran twa bwa. Mete pi long lan atè epi eseye jwenn de lòt yo anlè l. Si de pi kout yo ansanm pi long pase pi long lan, pwent yo kontre anlè a: ou gen yon triyang. Si ansanm yo gen egzakteman menm longè a, yo rete plat sou pi long lan: pa gen triyang (yon “triyang plat”). Si yo pi kout, pwent yo pa ka menm touche. Se INEGALITE TRIYANGILÈ a: chak kote pi kout pase sòm de lòt yo. Tès rapid: verifye sèlman pi gwo kote a < sòm de pi piti yo. 4 cm, 5 cm, 10 cm: 4 + 5 = 9 < 10, pa gen triyang. 6 cm, 8 cm, 13 cm: 6 + 8 = 14 > 13, se yon triyang.",
+   "ENTÈVAL TWAZYÈM KOTE A. Si de kote mezire a ak b (a ≤ b), twazyèm kote c a dwe pi gwo pase b − a e pi piti pase a + b: b − a < c < a + b. Ak 7 cm ak 12 cm: 12 − 7 = 5 e 7 + 12 = 19, kidonk 5 < c < 19. De bout yo PA pèmèt (5 oswa 19 ta bay yon triyang plat). An nonb antye cm, pi piti a se 6, pi gwo a se 18, e gen 18 − 6 + 1 = 13 longè posib. Perimèt yo swiv: ak c soti 6 rive 18, perimèt la soti 25 rive 37 cm.",
+   "KONDISYON SOU ANG YO. Twa ang nenpòt triyang fè 180° (leson M7.G2). Kidonk yon triyang gen pou pi plis yon ang dwat oswa yon ang obti: de ang 90° oswa plis deja fè 180° oswa plis. Pi gwo ang lan toujou anfas pi gwo kote a, e pi piti ang lan anfas pi piti kote a. Kote ki egal anfas ang ki egal: nan yon triyang izosèl, de ang baz yo egal, e yon triyang ekilateral gen twa ang 60°. Twa ang tankou 90°, 60° ak 40° (sòm 190°) pa ka fè pati okenn triyang.",
+   "KILÈ YON TRIYANG FIKS? Gen enfòmasyon ki fiks egzakteman yon sèl triyang (nenpòt kopi gen menm gwosè ak menm fòm): KKK — twa kote; KAK — de kote ak ang ki ANT yo a; AKA oswa AAK — de ang ak yon kote (twazyèm ang lan konnen tou lè sa a); ipotenuz-kote — nan yon triyang rektang, ipotenuz la ak yon lòt kote. Gen lòt enfòmasyon ki pa ase: AAA — twa ang fiks FÒM nan men pa gwosè a (yon ti kopi ak yon gwo kopi tou de mache); KKA — de kote ak yon ang ki PA ant yo ka bay de triyang diferan (“ka anbigi a”).",
+   "KONSTRIKSYON AK MO. Ak yon règ ak yon konpa, konstriksyon KKK yon triyang ki gen kote 6 cm, 5 cm ak 4 cm fèt konsa: (1) make yon segman baz 6 cm ak pwent A ak B; (2) louvri konpa a 5 cm epi fè yon ak sèk soti nan A; (3) louvri l 4 cm epi fè yon ak sèk soti nan B; (4) kote de ak yo kwaze a se twazyèm kwen C a; jwenn C ak A e ak B. Si de pi piti longè yo ansanm pi kout pase baz la, ak yo pa janm kwaze — se inegalite triyangilè a ankò. Pou KAK, ou mezire ang lan nan yon bout baz la ak yon rapòtè, ou make dezyèm kote a sou direksyon sa a, epi ou jwenn pwent yo. Nan leson sa a, ou sèlman mete etap sa yo nan lòd; ou pa janm bezwen fè figi a.",
+   "POUKISA TRIYANG SOLID. Paske twa kote fiks yon triyang (KKK), yon kad twa ba ki makonnen nan kwen yo pa ka chanje fòm san yon ba pa pliye oswa kase: li RIJID. Yon kad kat ba ka pouse epi chanje fòm (yon kare tounen yon lozanj ki panche), paske kat kote pa fiks ang yo. Yon sèl ba an dyagonal separe l an de triyang epi fè l rijid. Se poutèt sa chapant twati, pon an trelis, gwo pilòn, baryè ak anpil kad sèvolan fèt ak triyang."
+  ],
+  "es": [
+   "¿CUÁNDO FORMAN UN TRIÁNGULO TRES LONGITUDES? Toma tres palitos. Pon el más largo en el suelo e intenta unir los otros dos por encima. Si los dos más cortos juntos son más largos que el más largo, sus puntas se juntan arriba: tienes un triángulo. Si juntos miden exactamente lo mismo, quedan planos sobre el largo: no hay triángulo (un «triángulo aplastado»). Si son más cortos, sus puntas ni siquiera se tocan. Es la DESIGUALDAD TRIANGULAR: cada lado es menor que la suma de los otros dos. Prueba rápida: basta comprobar que el lado mayor < la suma de los dos menores. 4 cm, 5 cm, 10 cm: 4 + 5 = 9 < 10, no hay triángulo. 6 cm, 8 cm, 13 cm: 6 + 8 = 14 > 13, sí es un triángulo.",
+   "EL INTERVALO DEL TERCER LADO. Si dos lados miden a y b (a ≤ b), el tercer lado c debe ser mayor que b − a y menor que a + b: b − a < c < a + b. Con 7 cm y 12 cm: 12 − 7 = 5 y 7 + 12 = 19, así que 5 < c < 19. Los dos extremos NO están permitidos (5 o 19 darían un triángulo aplastado). En números enteros de cm, el menor es 6, el mayor 18, y hay 18 − 6 + 1 = 13 longitudes posibles. Los perímetros siguen: con c de 6 a 18, el perímetro va de 25 a 37 cm.",
+   "CONDICIONES DE LOS ÁNGULOS. Los tres ángulos de todo triángulo suman 180° (lección M7.G2). Por eso un triángulo tiene como mucho un ángulo recto o un ángulo obtuso: dos ángulos de 90° o más ya suman 180° o más. El ángulo mayor siempre está frente al lado mayor, y el ángulo menor frente al lado menor. Lados iguales están frente a ángulos iguales: en un triángulo isósceles los dos ángulos de la base son iguales, y un triángulo equilátero tiene tres ángulos de 60°. Tres ángulos como 90°, 60° y 40° (suma 190°) no pueden ser de ningún triángulo.",
+   "¿CUÁNDO QUEDA DETERMINADO UN TRIÁNGULO? Algunos datos determinan exactamente un triángulo (toda copia tiene el mismo tamaño y la misma forma): LLL — tres lados; LAL — dos lados y el ángulo ENTRE ellos (el ángulo comprendido); ALA o AAL — dos ángulos y un lado (entonces también se conoce el tercer ángulo); hipotenusa-cateto — en un triángulo rectángulo, la hipotenusa y otro lado. Otros datos no bastan: AAA — tres ángulos fijan la FORMA pero no el tamaño (sirven una copia pequeña y una grande); LLA — dos lados y un ángulo que NO está entre ellos pueden dar dos triángulos distintos (el «caso ambiguo»).",
+   "CONSTRUIR CON PALABRAS. Con regla y compás, la construcción LLL de un triángulo de lados 6 cm, 5 cm y 4 cm es así: (1) marcar un segmento base de 6 cm con extremos A y B; (2) abrir el compás 5 cm y hacer un arco desde A; (3) abrirlo 4 cm y hacer un arco desde B; (4) donde se cruzan los dos arcos está el tercer vértice C; unir C con A y con B. Si las dos longitudes menores juntas son más cortas que la base, los arcos nunca se cruzan: otra vez la desigualdad triangular. Para LAL se mide el ángulo en un extremo de la base con un transportador, se marca el segundo lado en esa dirección y se unen los extremos. En esta lección solo ordenas esos pasos; nunca tienes que hacer la figura.",
+   "POR QUÉ LOS TRIÁNGULOS SON FUERTES. Como tres lados determinan un triángulo (LLL), un marco de tres barras unidas en las esquinas no puede cambiar de forma sin que una barra se doble o se rompa: es RÍGIDO. Un marco de cuatro barras se puede empujar y cambia de forma (un cuadrado se vuelve un rombo inclinado), porque cuatro lados no fijan los ángulos. Una sola barra en diagonal lo divide en dos triángulos y lo vuelve rígido. Por eso las armaduras de techo, los puentes de celosía, las torres, los portones y muchos armazones de cometas se hacen con triángulos."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Can sticks of 9 cm, 4 cm and 6 cm make a triangle?",
+    "fr": "Des bâtons de 9 cm, 4 cm et 6 cm peuvent-ils former un triangle ?",
+    "ht": "Èske bwa 9 cm, 4 cm ak 6 cm ka fè yon triyang?",
+    "es": "¿Pueden unos palitos de 9 cm, 4 cm y 6 cm formar un triángulo?"
+   },
+   "steps": {
+    "en": [
+     "Find the longest side: 9 cm.",
+     "Add the two shorter ones: 4 + 6 = 10 cm.",
+     "Compare: 10 > 9, so the two short sticks reach past each other above the long one."
+    ],
+    "fr": [
+     "Trouver le plus grand côté : 9 cm.",
+     "Additionner les deux plus petits : 4 + 6 = 10 cm.",
+     "Comparer : 10 > 9, donc les deux petits bâtons se rejoignent au-dessus du grand."
+    ],
+    "ht": [
+     "Jwenn pi gwo kote a: 9 cm.",
+     "Adisyone de pi piti yo: 4 + 6 = 10 cm.",
+     "Konpare: 10 > 9, kidonk de ti bwa yo kontre anlè gwo a."
+    ],
+    "es": [
+     "Busca el lado mayor: 9 cm.",
+     "Suma los dos menores: 4 + 6 = 10 cm.",
+     "Compara: 10 > 9, así que los dos palitos cortos se juntan por encima del largo."
+    ]
+   },
+   "answer": {
+    "en": "Yes, a triangle",
+    "fr": "Oui, un triangle",
+    "ht": "Wi, yon triyang",
+    "es": "Sí, un triángulo"
+   }
+  },
+  {
+   "q": {
+    "en": "Two sides of a triangle are 8 cm and 15 cm. The third side is a whole number of cm. Find the smallest and largest possible third side and how many lengths are possible.",
+    "fr": "Deux côtés d’un triangle mesurent 8 cm et 15 cm. Le troisième côté est un nombre entier de cm. Trouve le plus petit et le plus grand troisième côté possible, et combien de longueurs sont possibles.",
+    "ht": "De kote yon triyang mezire 8 cm ak 15 cm. Twazyèm kote a se yon nonb antye cm. Jwenn pi piti ak pi gwo twazyèm kote ki posib, ak konbyen longè ki posib.",
+    "es": "Dos lados de un triángulo miden 8 cm y 15 cm. El tercer lado es un número entero de cm. Halla el menor y el mayor tercer lado posible y cuántas longitudes son posibles."
+   },
+   "steps": {
+    "en": [
+     "Range: 15 − 8 < c < 15 + 8, so 7 < c < 23.",
+     "The ends are not allowed: smallest whole number 8, largest 22.",
+     "Count: 22 − 8 + 1 = 15 lengths."
+    ],
+    "fr": [
+     "Encadrement : 15 − 8 < c < 15 + 8, donc 7 < c < 23.",
+     "Les bornes ne sont pas permises : le plus petit entier est 8, le plus grand 22.",
+     "Compter : 22 − 8 + 1 = 15 longueurs."
+    ],
+    "ht": [
+     "Entèval: 15 − 8 < c < 15 + 8, kidonk 7 < c < 23.",
+     "Bout yo pa pèmèt: pi piti nonb antye a se 8, pi gwo a se 22.",
+     "Konte: 22 − 8 + 1 = 15 longè."
+    ],
+    "es": [
+     "Intervalo: 15 − 8 < c < 15 + 8, así que 7 < c < 23.",
+     "Los extremos no valen: el menor entero es 8 y el mayor 22.",
+     "Cuenta: 22 − 8 + 1 = 15 longitudes."
+    ]
+   },
+   "answer": {
+    "en": "8 cm to 22 cm: 15 lengths",
+    "fr": "de 8 cm à 22 cm : 15 longueurs",
+    "ht": "8 cm rive 22 cm: 15 longè",
+    "es": "de 8 cm a 22 cm: 15 longitudes"
+   }
+  },
+  {
+   "q": {
+    "en": "Ana knows two sides of a triangle, 7 cm and 5 cm, and the angle of 40° that is between them. Ben knows the three angles 40°, 60° and 80°. Who can be sure of making exactly the same triangle as the original?",
+    "fr": "Ana connaît deux côtés d’un triangle, 7 cm et 5 cm, et l’angle de 40° compris entre eux. Ben connaît les trois angles 40°, 60° et 80°. Qui est sûr de refaire exactement le même triangle que l’original ?",
+    "ht": "Ana konnen de kote yon triyang, 7 cm ak 5 cm, ak ang 40° ki ant yo a. Ben konnen twa ang yo 40°, 60° ak 80°. Kilès ki sèten li ka refè egzakteman menm triyang ak orijinal la?",
+    "es": "Ana conoce dos lados de un triángulo, 7 cm y 5 cm, y el ángulo de 40° que está entre ellos. Ben conoce los tres ángulos 40°, 60° y 80°. ¿Quién puede estar seguro de hacer exactamente el mismo triángulo que el original?"
+   },
+   "steps": {
+    "en": [
+     "Ana has SAS (the angle is between the two sides): that fixes one triangle.",
+     "Ben has AAA: the angles fix the shape, but a bigger or smaller copy has the same angles.",
+     "So only Ana is sure; Ben gets the right shape but maybe the wrong size."
+    ],
+    "fr": [
+     "Ana a CAC (l’angle est entre les deux côtés) : cela fixe un seul triangle.",
+     "Ben a AAA : les angles fixent la forme, mais une copie plus grande ou plus petite a les mêmes angles.",
+     "Donc seule Ana est sûre ; Ben obtient la bonne forme mais peut-être pas la bonne taille."
+    ],
+    "ht": [
+     "Ana gen KAK (ang lan ant de kote yo): sa fiks yon sèl triyang.",
+     "Ben gen AAA: ang yo fiks fòm nan, men yon kopi pi gwo oswa pi piti gen menm ang yo.",
+     "Kidonk se Ana sèlman ki sèten; Ben jwenn bon fòm nan men petèt pa bon gwosè a."
+    ],
+    "es": [
+     "Ana tiene LAL (el ángulo está entre los dos lados): eso determina un solo triángulo.",
+     "Ben tiene AAA: los ángulos fijan la forma, pero una copia más grande o más pequeña tiene los mismos ángulos.",
+     "Así que solo Ana está segura; Ben obtiene la forma correcta pero quizá no el tamaño."
+    ]
+   },
+   "answer": {
+    "en": "Ana (SAS)",
+    "fr": "Ana (CAC)",
+    "ht": "Ana (KAK)",
+    "es": "Ana (LAL)"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "The triangle inequality: the longest side must be shorter than the other two together; flat triangles",
+    "fr": "L’inégalité triangulaire : le plus grand côté doit être plus court que les deux autres ensemble ; triangles aplatis",
+    "ht": "Inegalite triyangilè: pi gwo kote a dwe pi kout pase de lòt yo ansanm; triyang plat",
+    "es": "La desigualdad triangular: el lado mayor debe ser más corto que los otros dos juntos; triángulos aplastados"
+   },
+   "world": {
+    "en": "The straight path is the shortest. Walking from one village to another through a market town in between is never shorter than going straight, and only as short when the market town lies exactly on the straight line — in Haiti, in Ghana or in Peru, the triangle inequality is why people cut across a field instead of following two sides of it.",
+    "fr": "Le chemin droit est le plus court. Aller d’un village à un autre en passant par un bourg avec un marché n’est jamais plus court que d’aller tout droit, et aussi court seulement si le bourg est exactement sur la ligne droite — en Haïti, au Ghana ou au Pérou, l’inégalité triangulaire explique pourquoi on coupe à travers un champ au lieu d’en suivre deux côtés.",
+    "ht": "Chemen dwat la pi kout. Mache soti nan yon bouk pou rive nan yon lòt pa yon bouk ki gen mache nan mitan pa janm pi kout pase ale dwat, e li menm longè sèlman si bouk mache a egzakteman sou liy dwat la — an Ayiti, nan Gana oswa nan Pewou, se inegalite triyangilè a ki fè moun travèse yon jaden olye yo swiv de kote l.",
+    "es": "El camino recto es el más corto. Ir de un pueblo a otro pasando por un pueblo con mercado entre ellos nunca es más corto que ir en línea recta, y solo es igual de corto si el mercado está justo en la recta — en Haití, en Ghana o en Perú, la desigualdad triangular explica por qué la gente cruza un campo en vez de recorrer dos de sus lados."
+   }
+  },
+  {
+   "focus": {
+    "en": "The range b − a < c < a + b; smallest and largest whole-number third side; counting lengths and perimeters",
+    "fr": "L’encadrement b − a < c < a + b ; plus petit et plus grand troisième côté entier ; compter les longueurs et les périmètres",
+    "ht": "Entèval b − a < c < a + b; pi piti ak pi gwo twazyèm kote antye; konte longè ak perimèt",
+    "es": "El intervalo b − a < c < a + b; menor y mayor tercer lado entero; contar longitudes y perímetros"
+   },
+   "world": {
+    "en": "Surveyors map land with triangles: measure carefully, then work out distances that are hard to reach. Large national surveys in the 1800s, such as the survey of India, were built from long chains of triangles. Knowing two distances already tells a surveyor the range of the third, a quick check for mistakes.",
+    "fr": "Les géomètres cartographient le terrain avec des triangles : on mesure soigneusement, puis on calcule les distances difficiles à atteindre. De grands relevés nationaux du XIXᵉ siècle, comme celui de l’Inde, étaient faits de longues chaînes de triangles. Connaître deux distances donne déjà au géomètre l’encadrement de la troisième, un contrôle rapide des erreurs.",
+    "ht": "Apantè yo fè kat tè a ak triyang: yo mezire byen, epi yo kalkile distans ki difisil pou rive. Gwo apantaj nasyonal nan ane 1800 yo, tankou apantaj peyi Lend, te fèt ak long chenn triyang. Lè apantè a konnen de distans, li deja konnen entèval twazyèm lan, yon tès rapid pou erè.",
+    "es": "Los topógrafos cartografían el terreno con triángulos: miden con cuidado y luego calculan las distancias difíciles de alcanzar. Grandes levantamientos nacionales del siglo XIX, como el de la India, se hicieron con largas cadenas de triángulos. Saber dos distancias ya le da al topógrafo el intervalo de la tercera, una comprobación rápida de errores."
+   }
+  },
+  {
+   "focus": {
+    "en": "Angle conditions: 180°, at most one right or obtuse angle, the largest angle faces the longest side, isosceles and equilateral",
+    "fr": "Conditions sur les angles : 180°, au plus un angle droit ou obtus, le plus grand angle face au plus grand côté, isocèle et équilatéral",
+    "ht": "Kondisyon sou ang: 180°, pa plis pase yon ang dwat oswa obti, pi gwo ang anfas pi gwo kote, izosèl ak ekilateral",
+    "es": "Condiciones de los ángulos: 180°, como mucho un ángulo recto u obtuso, el ángulo mayor frente al lado mayor, isósceles y equilátero"
+   },
+   "world": {
+    "en": "A pitched roof seen from the end is often an isosceles triangle: two equal rafters and a tie beam. In the Caribbean, many houses have fairly steep roofs that let heavy rain run off quickly; the steeper the roof, the smaller the angle at the top and the larger the two equal base angles.",
+    "fr": "Un toit à deux pentes vu de côté est souvent un triangle isocèle : deux chevrons égaux et un entrait. Dans la Caraïbe, beaucoup de maisons ont des toits assez pentus qui laissent vite couler les fortes pluies ; plus le toit est pentu, plus l’angle du sommet est petit et plus les deux angles à la base sont grands.",
+    "ht": "Yon twati de pant, lè w gade l sou kote, souvan se yon triyang izosèl: de chevwon egal ak yon travès. Nan Karayib la, anpil kay gen twati ki byen apik pou gwo lapli koule vit; plis twati a apik, plis ang anlè a piti e plis de ang baz yo gwo.",
+    "es": "Un tejado a dos aguas visto de lado suele ser un triángulo isósceles: dos vigas iguales y un tirante. En el Caribe, muchas casas tienen techos bastante inclinados para que la lluvia fuerte corra rápido; cuanto más inclinado el techo, más pequeño el ángulo de arriba y más grandes los dos ángulos iguales de la base."
+   }
+  },
+  {
+   "focus": {
+    "en": "What fixes one triangle: SSS, SAS, ASA/AAS, RHS; AAA fixes only the shape; SSA can give two triangles",
+    "fr": "Ce qui fixe un triangle : CCC, CAC, ACA/AAC, hypoténuse-côté ; AAA ne fixe que la forme ; CCA peut donner deux triangles",
+    "ht": "Sa ki fiks yon triyang: KKK, KAK, AKA/AAK, ipotenuz-kote; AAA fiks fòm nan sèlman; KKA ka bay de triyang",
+    "es": "Lo que determina un triángulo: LLL, LAL, ALA/AAL, hipotenusa-cateto; AAA solo fija la forma; LLA puede dar dos triángulos"
+   },
+   "world": {
+    "en": "Rigid triangles hold up bridges and towers. Many steel bridges use trusses — rows of triangles — and the Eiffel Tower in Paris, finished in 1889, is a lattice of iron bars full of triangles. A camera or surveying tripod stands steady on three legs for a related reason: three points always sit firmly on the ground.",
+    "fr": "Les triangles rigides tiennent les ponts et les tours. Beaucoup de ponts en acier utilisent des treillis — des rangées de triangles — et la tour Eiffel à Paris, achevée en 1889, est un treillis de barres de fer plein de triangles. Un trépied d’appareil photo ou de géomètre tient bien sur trois pieds pour une raison voisine : trois points reposent toujours fermement sur le sol.",
+    "ht": "Triyang rijid yo kenbe pon ak gwo pilòn. Anpil pon an asye sèvi ak trelis — ranje triyang — e Tou Eiffel nan Pari, ki te fini an 1889, se yon trelis ba fè ki plen triyang. Yon twapye kamera oswa apantè kanpe byen sou twa pye pou yon rezon ki sanble: twa pwen toujou chita byen fèm atè.",
+    "es": "Los triángulos rígidos sostienen puentes y torres. Muchos puentes de acero usan celosías — filas de triángulos — y la Torre Eiffel de París, terminada en 1889, es un entramado de barras de hierro lleno de triángulos. Un trípode de cámara o de topógrafo se mantiene firme con tres patas por una razón parecida: tres puntos siempre se apoyan bien en el suelo."
+   }
+  },
+  {
+   "focus": {
+    "en": "Construction steps in words; rigid frames and braces; the 3-4-5 check for a square corner",
+    "fr": "Les étapes d’une construction en mots ; cadres rigides et contreventements ; le contrôle 3-4-5 d’un angle droit",
+    "ht": "Etap yon konstriksyon ak mo; kad rijid ak ba ki kenbe; tès 3-4-5 pou yon kwen kare",
+    "es": "Los pasos de una construcción en palabras; marcos rígidos y refuerzos; la comprobación 3-4-5 de una esquina recta"
+   },
+   "world": {
+    "en": "Builders in many countries check a square corner with the numbers 3, 4 and 5: measure 3 m along one wall and 4 m along the other; if the corner is square, the diagonal between the marks is 5 m. In Haiti kites are often flown around Easter, and kite makers tie light sticks into crossed and triangular frames so the kite keeps its shape in the wind.",
+    "fr": "Dans beaucoup de pays, les maçons vérifient un angle droit avec les nombres 3, 4 et 5 : on mesure 3 m le long d’un mur et 4 m le long de l’autre ; si l’angle est droit, la diagonale entre les deux marques fait 5 m. En Haïti, on fait souvent voler des cerfs-volants autour de Pâques, et ceux qui les fabriquent attachent des baguettes légères en armatures croisées et triangulaires pour que le cerf-volant garde sa forme dans le vent.",
+    "ht": "Nan anpil peyi, mason yo verifye yon kwen kare ak nonb 3, 4 ak 5: yo mezire 3 m sou yon mi ak 4 m sou lòt la; si kwen an kare, dyagonal ant de mak yo se 5 m. An Ayiti, moun souvan monte kap nan sezon Pak, e moun ki fè kap yo mare ti bwa lejè an kad kwaze ak an triyang pou kap la kenbe fòm li nan van an.",
+    "es": "En muchos países, los albañiles comprueban una esquina recta con los números 3, 4 y 5: se miden 3 m a lo largo de una pared y 4 m a lo largo de la otra; si la esquina es recta, la diagonal entre las marcas mide 5 m. En Haití se suelen volar cometas en Semana Santa, y quienes las fabrican atan varillas ligeras en armazones cruzados y triangulares para que la cometa mantenga su forma con el viento."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "mc",
+   "q": {
+    "en": "Review (M5.G2 — Classify triangles and quadrilaterals by properties): A triangle has exactly two sides of the same length. What kind of triangle is it?",
+    "fr": "Révision (M5.G2 — Classer triangles et quadrilatères selon leurs propriétés) : Un triangle a exactement deux côtés de même longueur. Quel genre de triangle est-ce ?",
+    "ht": "Revizyon (M5.G2 — Klase triyang ak katkote dapre pwopriyete yo): Yon triyang gen egzakteman de kote ki gen menm longè. Ki kalite triyang li ye?",
+    "es": "Repaso (M5.G2 — Clasificar triángulos y cuadriláteros por sus propiedades): Un triángulo tiene exactamente dos lados de la misma longitud. ¿Qué tipo de triángulo es?"
+   },
+   "o": {
+    "en": [
+     "scalene",
+     "isosceles",
+     "equilateral",
+     "a quadrilateral"
+    ],
+    "fr": [
+     "scalène",
+     "isocèle",
+     "équilatéral",
+     "un quadrilatère"
+    ],
+    "ht": [
+     "eskalèn",
+     "izosèl",
+     "ekilateral",
+     "yon katkote"
+    ],
+    "es": [
+     "escaleno",
+     "isósceles",
+     "equilátero",
+     "un cuadrilátero"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Two equal sides make a triangle isosceles. Scalene means no equal sides; equilateral means all three equal; a quadrilateral has four sides.",
+    "fr": "Deux côtés égaux : le triangle est isocèle. Scalène veut dire aucun côté égal ; équilatéral, les trois égaux ; un quadrilatère a quatre côtés.",
+    "ht": "De kote egal fè triyang lan izosèl. Eskalèn vle di pa gen kote egal; ekilateral, tou le twa egal; yon katkote gen kat kote.",
+    "es": "Dos lados iguales hacen que el triángulo sea isósceles. Escaleno significa ningún lado igual; equilátero, los tres iguales; un cuadrilátero tiene cuatro lados."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.EE3 — Linear inequalities: solve and graph): Solve 3x − 4 < 11. What is the largest whole number x that works?",
+    "fr": "Révision (M7.EE3 — Inéquations du premier degré : résoudre et représenter) : Résous 3x − 4 < 11. Quel est le plus grand nombre entier x qui convient ?",
+    "ht": "Revizyon (M7.EE3 — Inekwasyon lineyè: rezoud ak reprezante): Rezoud 3x − 4 < 11. Ki pi gwo nonb antye x ki mache?",
+    "es": "Repaso (M7.EE3 — Inecuaciones lineales: resolver y representar): Resuelve 3x − 4 < 11. ¿Cuál es el mayor número entero x que cumple?"
+   },
+   "a": "4",
+   "calc": "(11+4)/3-1",
+   "why": {
+    "en": "Add 4: 3x < 15. Divide by 3: x < 5. The boundary 5 is not allowed (strict <), so the largest whole number is 4. Check: 3 × 4 − 4 = 8 < 11 ✓. Triangle sides work the same way: strict inequalities.",
+    "fr": "On ajoute 4 : 3x < 15. On divise par 3 : x < 5. La borne 5 n’est pas permise (< strict), donc le plus grand entier est 4. Vérification : 3 × 4 − 4 = 8 < 11 ✓. Les côtés d’un triangle marchent pareil : inégalités strictes.",
+    "ht": "Ajoute 4: 3x < 15. Divize pa 3: x < 5. Bout 5 la pa pèmèt (< estrik), kidonk pi gwo nonb antye a se 4. Verifye: 3 × 4 − 4 = 8 < 11 ✓. Kote yon triyang mache menm jan: inegalite estrik.",
+    "es": "Suma 4: 3x < 15. Divide entre 3: x < 5. El extremo 5 no vale (< estricto), así que el mayor entero es 4. Comprobación: 3 × 4 − 4 = 8 < 11 ✓. Los lados de un triángulo funcionan igual: desigualdades estrictas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.G2 — Angle facts, parallel lines, triangle and polygon angle sums): Two angles of a triangle are 52° and 71°. What is the third angle, in degrees?",
+    "fr": "Révision (M7.G2 — Angles, droites parallèles, somme des angles du triangle et des polygones) : Deux angles d’un triangle mesurent 52° et 71°. Combien mesure le troisième angle, en degrés ?",
+    "ht": "Revizyon (M7.G2 — Ang, liy paralèl, sòm ang triyang ak poligòn): De ang yon triyang mezire 52° ak 71°. Konbyen twazyèm ang lan mezire, an degre?",
+    "es": "Repaso (M7.G2 — Propiedades de los ángulos, rectas paralelas, suma de ángulos de triángulos y polígonos): Dos ángulos de un triángulo miden 52° y 71°. ¿Cuánto mide el tercer ángulo, en grados?"
+   },
+   "a": "57",
+   "calc": "180-(52+71)",
+   "why": {
+    "en": "The angles of a triangle add up to 180°: 52 + 71 = 123, and 180 − 123 = 57°. Check: 52 + 71 + 57 = 180 ✓.",
+    "fr": "Les angles d’un triangle font 180° : 52 + 71 = 123, et 180 − 123 = 57°. Vérification : 52 + 71 + 57 = 180 ✓.",
+    "ht": "Ang yon triyang fè 180°: 52 + 71 = 123, e 180 − 123 = 57°. Verifye: 52 + 71 + 57 = 180 ✓.",
+    "es": "Los ángulos de un triángulo suman 180°: 52 + 71 = 123, y 180 − 123 = 57°. Comprobación: 52 + 71 + 57 = 180 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Can sticks of 4 cm, 5 cm and 10 cm make a triangle?",
+    "fr": "Des bâtons de 4 cm, 5 cm et 10 cm peuvent-ils former un triangle ?",
+    "ht": "Èske bwa 4 cm, 5 cm ak 10 cm ka fè yon triyang?",
+    "es": "¿Pueden unos palitos de 4 cm, 5 cm y 10 cm formar un triángulo?"
+   },
+   "o": {
+    "en": [
+     "Yes: all three lengths are positive",
+     "Yes: 10 is less than 4 + 5 + 10",
+     "No: 4 + 5 = 9, which is less than 10",
+     "No: a triangle can never have a side of 10 cm"
+    ],
+    "fr": [
+     "Oui : les trois longueurs sont positives",
+     "Oui : 10 est plus petit que 4 + 5 + 10",
+     "Non : 4 + 5 = 9, ce qui est moins que 10",
+     "Non : un triangle ne peut jamais avoir un côté de 10 cm"
+    ],
+    "ht": [
+     "Wi: tou le twa longè yo pozitif",
+     "Wi: 10 pi piti pase 4 + 5 + 10",
+     "Non: 4 + 5 = 9, sa ki mwens pase 10",
+     "Non: yon triyang pa janm ka gen yon kote 10 cm"
+    ],
+    "es": [
+     "Sí: las tres longitudes son positivas",
+     "Sí: 10 es menor que 4 + 5 + 10",
+     "No: 4 + 5 = 9, que es menos que 10",
+     "No: un triángulo nunca puede tener un lado de 10 cm"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Test the longest side against the sum of the other two: 4 + 5 = 9 < 10. The two short sticks cannot even reach each other over the 10 cm stick, so there is no triangle.",
+    "fr": "On compare le plus grand côté à la somme des deux autres : 4 + 5 = 9 < 10. Les deux petits bâtons ne peuvent même pas se toucher au-dessus du bâton de 10 cm : pas de triangle.",
+    "ht": "Konpare pi gwo kote a ak sòm de lòt yo: 4 + 5 = 9 < 10. De ti bwa yo pa ka menm touche anlè bwa 10 cm lan, kidonk pa gen triyang.",
+    "es": "Compara el lado mayor con la suma de los otros dos: 4 + 5 = 9 < 10. Los dos palitos cortos ni se tocan por encima del de 10 cm, así que no hay triángulo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two sides of a triangle are 7 cm and 12 cm. The third side must be MORE than how many cm?",
+    "fr": "Deux côtés d’un triangle mesurent 7 cm et 12 cm. Le troisième côté doit être PLUS grand que combien de cm ?",
+    "ht": "De kote yon triyang mezire 7 cm ak 12 cm. Twazyèm kote a dwe PI GWO pase konbyen cm?",
+    "es": "Dos lados de un triángulo miden 7 cm y 12 cm. ¿El tercer lado debe ser MAYOR que cuántos cm?"
+   },
+   "a": "5",
+   "calc": "12-7",
+   "why": {
+    "en": "The third side must be more than the difference: 12 − 7 = 5 cm. With exactly 5 cm, 5 + 7 = 12 and the triangle would be flat.",
+    "fr": "Le troisième côté doit dépasser la différence : 12 − 7 = 5 cm. Avec exactement 5 cm, 5 + 7 = 12 et le triangle serait aplati.",
+    "ht": "Twazyèm kote a dwe depase diferans lan: 12 − 7 = 5 cm. Ak egzakteman 5 cm, 5 + 7 = 12 e triyang lan ta plat.",
+    "es": "El tercer lado debe superar la diferencia: 12 − 7 = 5 cm. Con exactamente 5 cm, 5 + 7 = 12 y el triángulo quedaría aplastado."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two sides of a triangle are 7 cm and 12 cm. The third side must be LESS than how many cm?",
+    "fr": "Deux côtés d’un triangle mesurent 7 cm et 12 cm. Le troisième côté doit être PLUS petit que combien de cm ?",
+    "ht": "De kote yon triyang mezire 7 cm ak 12 cm. Twazyèm kote a dwe PI PITI pase konbyen cm?",
+    "es": "Dos lados de un triángulo miden 7 cm y 12 cm. ¿El tercer lado debe ser MENOR que cuántos cm?"
+   },
+   "a": "19",
+   "calc": "12+7",
+   "why": {
+    "en": "The third side must be less than the sum of the other two: 7 + 12 = 19 cm. At 19 cm the 7 cm and 12 cm sides would lie flat along it.",
+    "fr": "Le troisième côté doit être plus petit que la somme des deux autres : 7 + 12 = 19 cm. À 19 cm, les côtés de 7 cm et 12 cm resteraient à plat le long de lui.",
+    "ht": "Twazyèm kote a dwe pi piti pase sòm de lòt yo: 7 + 12 = 19 cm. A 19 cm, kote 7 cm ak 12 cm yo ta rete plat sou li.",
+    "es": "El tercer lado debe ser menor que la suma de los otros dos: 7 + 12 = 19 cm. Con 19 cm, los lados de 7 cm y 12 cm quedarían planos sobre él."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two sides of a triangle are 7 cm and 12 cm. The third side is a whole number of cm. What is the LARGEST it can be, in cm?",
+    "fr": "Deux côtés d’un triangle mesurent 7 cm et 12 cm. Le troisième côté est un nombre entier de cm. Quelle est sa PLUS GRANDE valeur possible, en cm ?",
+    "ht": "De kote yon triyang mezire 7 cm ak 12 cm. Twazyèm kote a se yon nonb antye cm. Ki PI GWO li ka ye, an cm?",
+    "es": "Dos lados de un triángulo miden 7 cm y 12 cm. El tercer lado es un número entero de cm. ¿Cuál es el MAYOR valor posible, en cm?"
+   },
+   "a": "18",
+   "calc": "(7+12)-1",
+   "why": {
+    "en": "It must be less than 7 + 12 = 19, and 19 itself is not allowed, so the largest whole number is 18. Check: 7 + 12 = 19 > 18 ✓.",
+    "fr": "Il doit être plus petit que 7 + 12 = 19, et 19 n’est pas permis, donc le plus grand entier est 18. Vérification : 7 + 12 = 19 > 18 ✓.",
+    "ht": "Li dwe pi piti pase 7 + 12 = 19, e 19 li menm pa pèmèt, kidonk pi gwo nonb antye a se 18. Verifye: 7 + 12 = 19 > 18 ✓.",
+    "es": "Debe ser menor que 7 + 12 = 19, y 19 no vale, así que el mayor entero es 18. Comprobación: 7 + 12 = 19 > 18 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two sides of a triangle are 7 cm and 12 cm. The third side is a whole number of cm. What is the SMALLEST it can be, in cm?",
+    "fr": "Deux côtés d’un triangle mesurent 7 cm et 12 cm. Le troisième côté est un nombre entier de cm. Quelle est sa PLUS PETITE valeur possible, en cm ?",
+    "ht": "De kote yon triyang mezire 7 cm ak 12 cm. Twazyèm kote a se yon nonb antye cm. Ki PI PITI li ka ye, an cm?",
+    "es": "Dos lados de un triángulo miden 7 cm y 12 cm. El tercer lado es un número entero de cm. ¿Cuál es el MENOR valor posible, en cm?"
+   },
+   "a": "6",
+   "calc": "(12-7)+1",
+   "why": {
+    "en": "It must be more than 12 − 7 = 5, and 5 is not allowed, so the smallest whole number is 6. Check: 6 + 7 = 13 > 12 ✓.",
+    "fr": "Il doit dépasser 12 − 7 = 5, et 5 n’est pas permis, donc le plus petit entier est 6. Vérification : 6 + 7 = 13 > 12 ✓.",
+    "ht": "Li dwe depase 12 − 7 = 5, e 5 pa pèmèt, kidonk pi piti nonb antye a se 6. Verifye: 6 + 7 = 13 > 12 ✓.",
+    "es": "Debe superar 12 − 7 = 5, y 5 no vale, así que el menor entero es 6. Comprobación: 6 + 7 = 13 > 12 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two sides of a triangle are 7 cm and 12 cm. How many different whole-number lengths are possible for the third side?",
+    "fr": "Deux côtés d’un triangle mesurent 7 cm et 12 cm. Combien de longueurs entières différentes sont possibles pour le troisième côté ?",
+    "ht": "De kote yon triyang mezire 7 cm ak 12 cm. Konbyen longè antye diferan ki posib pou twazyèm kote a?",
+    "es": "Dos lados de un triángulo miden 7 cm y 12 cm. ¿Cuántas longitudes enteras distintas son posibles para el tercer lado?"
+   },
+   "a": "13",
+   "calc": "18-6+1",
+   "why": {
+    "en": "The whole numbers from 6 to 18: 18 − 6 + 1 = 13. Remember the + 1: from 6 to 18 you count both ends.",
+    "fr": "Les entiers de 6 à 18 : 18 − 6 + 1 = 13. N’oublie pas le + 1 : de 6 à 18 on compte les deux bouts.",
+    "ht": "Nonb antye soti 6 rive 18: 18 − 6 + 1 = 13. Pa bliye + 1 lan: soti 6 rive 18 ou konte de bout yo.",
+    "es": "Los enteros de 6 a 18: 18 − 6 + 1 = 13. No olvides el + 1: de 6 a 18 cuentas los dos extremos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which three lengths can make a triangle?",
+    "fr": "Quelles trois longueurs peuvent former un triangle ?",
+    "ht": "Ki twa longè ki ka fè yon triyang?",
+    "es": "¿Qué tres longitudes pueden formar un triángulo?"
+   },
+   "o": {
+    "en": [
+     "3 cm, 4 cm, 8 cm",
+     "5 cm, 5 cm, 10 cm",
+     "6 cm, 8 cm, 13 cm",
+     "2 cm, 9 cm, 6 cm"
+    ],
+    "fr": [
+     "3 cm, 4 cm, 8 cm",
+     "5 cm, 5 cm, 10 cm",
+     "6 cm, 8 cm, 13 cm",
+     "2 cm, 9 cm, 6 cm"
+    ],
+    "ht": [
+     "3 cm, 4 cm, 8 cm",
+     "5 cm, 5 cm, 10 cm",
+     "6 cm, 8 cm, 13 cm",
+     "2 cm, 9 cm, 6 cm"
+    ],
+    "es": [
+     "3 cm, 4 cm, 8 cm",
+     "5 cm, 5 cm, 10 cm",
+     "6 cm, 8 cm, 13 cm",
+     "2 cm, 9 cm, 6 cm"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Test longest < sum of the other two. 6 + 8 = 14 > 13 ✓. The others fail: 3 + 4 = 7 < 8; 5 + 5 = 10 is equal (flat); 2 + 6 = 8 < 9.",
+    "fr": "Teste plus grand < somme des deux autres. 6 + 8 = 14 > 13 ✓. Les autres échouent : 3 + 4 = 7 < 8 ; 5 + 5 = 10 est égal (aplati) ; 2 + 6 = 8 < 9.",
+    "ht": "Teste pi gwo < sòm de lòt yo. 6 + 8 = 14 > 13 ✓. Lòt yo pa mache: 3 + 4 = 7 < 8; 5 + 5 = 10 egal (plat); 2 + 6 = 8 < 9.",
+    "es": "Prueba mayor < suma de los otros dos. 6 + 8 = 14 > 13 ✓. Los demás fallan: 3 + 4 = 7 < 8; 5 + 5 = 10 es igual (aplastado); 2 + 6 = 8 < 9."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Sticks of 5 cm, 5 cm and 10 cm are joined end to end. What do you get?",
+    "fr": "On joint bout à bout des bâtons de 5 cm, 5 cm et 10 cm. Qu’obtient-on ?",
+    "ht": "Yo mete bwa 5 cm, 5 cm ak 10 cm bout an bout. Kisa ou jwenn?",
+    "es": "Se unen por los extremos palitos de 5 cm, 5 cm y 10 cm. ¿Qué se obtiene?"
+   },
+   "o": {
+    "en": [
+     "An equilateral triangle",
+     "A flat shape along a straight line: no triangle",
+     "An isosceles triangle with a right angle",
+     "An obtuse isosceles triangle"
+    ],
+    "fr": [
+     "Un triangle équilatéral",
+     "Une forme aplatie le long d’une droite : pas de triangle",
+     "Un triangle isocèle avec un angle droit",
+     "Un triangle isocèle obtus"
+    ],
+    "ht": [
+     "Yon triyang ekilateral",
+     "Yon fòm plat sou yon liy dwat: pa gen triyang",
+     "Yon triyang izosèl ki gen yon ang dwat",
+     "Yon triyang izosèl obti"
+    ],
+    "es": [
+     "Un triángulo equilátero",
+     "Una figura aplastada sobre una recta: no hay triángulo",
+     "Un triángulo isósceles con un ángulo recto",
+     "Un triángulo isósceles obtuso"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "5 + 5 = 10 exactly, so the two short sticks lie flat along the long one: a 'flat triangle', which is not a triangle. The longest side must be strictly less than the sum.",
+    "fr": "5 + 5 = 10 exactement : les deux petits bâtons restent à plat le long du grand. C’est un « triangle aplati », qui n’est pas un triangle. Le plus grand côté doit être strictement plus petit que la somme.",
+    "ht": "5 + 5 = 10 egzakteman, kidonk de ti bwa yo rete plat sou gwo a: yon “triyang plat”, ki pa yon triyang. Pi gwo kote a dwe estrikteman pi piti pase sòm nan.",
+    "es": "5 + 5 = 10 exactamente, así que los dos palitos cortos quedan planos sobre el largo: un «triángulo aplastado», que no es un triángulo. El lado mayor debe ser estrictamente menor que la suma."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An isosceles triangle has two equal sides of 9 cm. The base is a whole number of cm. What is the longest possible base, in cm?",
+    "fr": "Un triangle isocèle a deux côtés égaux de 9 cm. La base est un nombre entier de cm. Quelle est la plus longue base possible, en cm ?",
+    "ht": "Yon triyang izosèl gen de kote egal 9 cm. Baz la se yon nonb antye cm. Ki pi long baz ki posib, an cm?",
+    "es": "Un triángulo isósceles tiene dos lados iguales de 9 cm. La base es un número entero de cm. ¿Cuál es la base más larga posible, en cm?"
+   },
+   "a": "17",
+   "calc": "9+9-1",
+   "why": {
+    "en": "The base must be less than 9 + 9 = 18, so the longest whole-number base is 17 cm. Check: 9 + 9 = 18 > 17 ✓.",
+    "fr": "La base doit être plus petite que 9 + 9 = 18, donc la plus longue base entière est 17 cm. Vérification : 9 + 9 = 18 > 17 ✓.",
+    "ht": "Baz la dwe pi piti pase 9 + 9 = 18, kidonk pi long baz antye a se 17 cm. Verifye: 9 + 9 = 18 > 17 ✓.",
+    "es": "La base debe ser menor que 9 + 9 = 18, así que la base entera más larga es 17 cm. Comprobación: 9 + 9 = 18 > 17 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An isosceles triangle has a base of 10 cm. Its two equal sides are each a whole number of cm. What is the shortest each equal side can be, in cm?",
+    "fr": "Un triangle isocèle a une base de 10 cm. Ses deux côtés égaux mesurent chacun un nombre entier de cm. Quelle est la plus petite longueur possible de chaque côté égal, en cm ?",
+    "ht": "Yon triyang izosèl gen yon baz 10 cm. De kote egal li yo chak mezire yon nonb antye cm. Ki pi piti chak kote egal ka ye, an cm?",
+    "es": "Un triángulo isósceles tiene una base de 10 cm. Sus dos lados iguales miden cada uno un número entero de cm. ¿Cuál es la menor longitud posible de cada lado igual, en cm?"
+   },
+   "a": "6",
+   "calc": "10/2+1",
+   "why": {
+    "en": "The two equal sides together must be more than the base: 2s > 10, so s > 5. The smallest whole number is 6. Check: 6 + 6 = 12 > 10 ✓.",
+    "fr": "Les deux côtés égaux ensemble doivent dépasser la base : 2s > 10, donc s > 5. Le plus petit entier est 6. Vérification : 6 + 6 = 12 > 10 ✓.",
+    "ht": "De kote egal yo ansanm dwe depase baz la: 2s > 10, kidonk s > 5. Pi piti nonb antye a se 6. Verifye: 6 + 6 = 12 > 10 ✓.",
+    "es": "Los dos lados iguales juntos deben superar la base: 2s > 10, así que s > 5. El menor entero es 6. Comprobación: 6 + 6 = 12 > 10 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two sides of a triangle are 6 cm and 10 cm, and the third side is a whole number of cm. What is the LARGEST possible perimeter, in cm?",
+    "fr": "Deux côtés d’un triangle mesurent 6 cm et 10 cm, et le troisième côté est un nombre entier de cm. Quel est le PLUS GRAND périmètre possible, en cm ?",
+    "ht": "De kote yon triyang mezire 6 cm ak 10 cm, e twazyèm kote a se yon nonb antye cm. Ki PI GWO perimèt ki posib, an cm?",
+    "es": "Dos lados de un triángulo miden 6 cm y 10 cm, y el tercer lado es un número entero de cm. ¿Cuál es el MAYOR perímetro posible, en cm?"
+   },
+   "a": "31",
+   "calc": "6+10+(6+10-1)",
+   "why": {
+    "en": "The third side is less than 6 + 10 = 16, so at most 15 cm. Perimeter: 6 + 10 + 15 = 31 cm.",
+    "fr": "Le troisième côté est plus petit que 6 + 10 = 16, donc au plus 15 cm. Périmètre : 6 + 10 + 15 = 31 cm.",
+    "ht": "Twazyèm kote a pi piti pase 6 + 10 = 16, kidonk pou pi plis 15 cm. Perimèt: 6 + 10 + 15 = 31 cm.",
+    "es": "El tercer lado es menor que 6 + 10 = 16, así que como mucho 15 cm. Perímetro: 6 + 10 + 15 = 31 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two sides of a triangle are 6 cm and 10 cm, and the third side is a whole number of cm. What is the SMALLEST possible perimeter, in cm?",
+    "fr": "Deux côtés d’un triangle mesurent 6 cm et 10 cm, et le troisième côté est un nombre entier de cm. Quel est le PLUS PETIT périmètre possible, en cm ?",
+    "ht": "De kote yon triyang mezire 6 cm ak 10 cm, e twazyèm kote a se yon nonb antye cm. Ki PI PITI perimèt ki posib, an cm?",
+    "es": "Dos lados de un triángulo miden 6 cm y 10 cm, y el tercer lado es un número entero de cm. ¿Cuál es el MENOR perímetro posible, en cm?"
+   },
+   "a": "21",
+   "calc": "6+10+(10-6+1)",
+   "why": {
+    "en": "The third side is more than 10 − 6 = 4, so at least 5 cm. Perimeter: 6 + 10 + 5 = 21 cm. Check: 5 + 6 = 11 > 10 ✓.",
+    "fr": "Le troisième côté dépasse 10 − 6 = 4, donc au moins 5 cm. Périmètre : 6 + 10 + 5 = 21 cm. Vérification : 5 + 6 = 11 > 10 ✓.",
+    "ht": "Twazyèm kote a depase 10 − 6 = 4, kidonk omwen 5 cm. Perimèt: 6 + 10 + 5 = 21 cm. Verifye: 5 + 6 = 11 > 10 ✓.",
+    "es": "El tercer lado supera 10 − 6 = 4, así que al menos 5 cm. Perímetro: 6 + 10 + 5 = 21 cm. Comprobación: 5 + 6 = 11 > 10 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A right-angled triangle has another angle of 35°. What is its third angle, in degrees?",
+    "fr": "Un triangle rectangle a un autre angle de 35°. Combien mesure son troisième angle, en degrés ?",
+    "ht": "Yon triyang rektang gen yon lòt ang 35°. Konbyen twazyèm ang li mezire, an degre?",
+    "es": "Un triángulo rectángulo tiene otro ángulo de 35°. ¿Cuánto mide su tercer ángulo, en grados?"
+   },
+   "a": "55",
+   "calc": "180-90-35",
+   "why": {
+    "en": "Right angle = 90°. 180 − 90 − 35 = 55°. In a right-angled triangle the two other angles always add up to 90°: 35 + 55 = 90 ✓.",
+    "fr": "Angle droit = 90°. 180 − 90 − 35 = 55°. Dans un triangle rectangle, les deux autres angles font toujours 90° ensemble : 35 + 55 = 90 ✓.",
+    "ht": "Ang dwat = 90°. 180 − 90 − 35 = 55°. Nan yon triyang rektang, de lòt ang yo toujou fè 90° ansanm: 35 + 55 = 90 ✓.",
+    "es": "Ángulo recto = 90°. 180 − 90 − 35 = 55°. En un triángulo rectángulo los otros dos ángulos siempre suman 90°: 35 + 55 = 90 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Can a triangle have two obtuse angles?",
+    "fr": "Un triangle peut-il avoir deux angles obtus ?",
+    "ht": "Èske yon triyang ka gen de ang obti?",
+    "es": "¿Puede un triángulo tener dos ángulos obtusos?"
+   },
+   "o": {
+    "en": [
+     "Yes, if its sides are long enough",
+     "Yes, if it is isosceles",
+     "No: two angles over 90° already add up to more than 180°",
+     "Only if the third angle is exactly 0°"
+    ],
+    "fr": [
+     "Oui, si ses côtés sont assez longs",
+     "Oui, s’il est isocèle",
+     "Non : deux angles de plus de 90° font déjà plus de 180°",
+     "Seulement si le troisième angle fait exactement 0°"
+    ],
+    "ht": [
+     "Wi, si kote li yo long ase",
+     "Wi, si li izosèl",
+     "Non: de ang ki plis pase 90° deja fè plis pase 180°",
+     "Sèlman si twazyèm ang lan egzakteman 0°"
+    ],
+    "es": [
+     "Sí, si sus lados son bastante largos",
+     "Sí, si es isósceles",
+     "No: dos ángulos de más de 90° ya suman más de 180°",
+     "Solo si el tercer ángulo mide exactamente 0°"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Obtuse means more than 90°. Two such angles add to more than 180°, but all three angles must add to exactly 180°. Side lengths do not change that, and an angle of 0° is not a corner.",
+    "fr": "Obtus veut dire plus de 90°. Deux tels angles font plus de 180°, alors que les trois angles doivent faire exactement 180°. La longueur des côtés n’y change rien, et un angle de 0° n’est pas un coin.",
+    "ht": "Obti vle di plis pase 90°. De ang konsa fè plis pase 180°, men twa ang yo dwe fè egzakteman 180°. Longè kote yo pa chanje sa, e yon ang 0° se pa yon kwen.",
+    "es": "Obtuso significa más de 90°. Dos ángulos así suman más de 180°, pero los tres ángulos deben sumar exactamente 180°. La longitud de los lados no cambia eso, y un ángulo de 0° no es una esquina."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An isosceles triangle has an angle of 40° at the top, between its two equal sides. How big is each base angle, in degrees?",
+    "fr": "Un triangle isocèle a un angle de 40° au sommet, entre ses deux côtés égaux. Combien mesure chaque angle à la base, en degrés ?",
+    "ht": "Yon triyang izosèl gen yon ang 40° anlè, ant de kote egal li yo. Konbyen chak ang baz mezire, an degre?",
+    "es": "Un triángulo isósceles tiene un ángulo de 40° arriba, entre sus dos lados iguales. ¿Cuánto mide cada ángulo de la base, en grados?"
+   },
+   "a": "70",
+   "calc": "(180-40)/2",
+   "why": {
+    "en": "The two base angles are equal and share 180 − 40 = 140°, so each is 140 ÷ 2 = 70°. Check: 40 + 70 + 70 = 180 ✓.",
+    "fr": "Les deux angles à la base sont égaux et se partagent 180 − 40 = 140°, donc chacun fait 140 ÷ 2 = 70°. Vérification : 40 + 70 + 70 = 180 ✓.",
+    "ht": "De ang baz yo egal e yo pataje 180 − 40 = 140°, kidonk chak fè 140 ÷ 2 = 70°. Verifye: 40 + 70 + 70 = 180 ✓.",
+    "es": "Los dos ángulos de la base son iguales y se reparten 180 − 40 = 140°, así que cada uno mide 140 ÷ 2 = 70°. Comprobación: 40 + 70 + 70 = 180 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A triangle has sides of 5 cm, 7 cm and 9 cm. Where is its largest angle?",
+    "fr": "Un triangle a des côtés de 5 cm, 7 cm et 9 cm. Où est son plus grand angle ?",
+    "ht": "Yon triyang gen kote 5 cm, 7 cm ak 9 cm. Ki kote pi gwo ang li ye?",
+    "es": "Un triángulo tiene lados de 5 cm, 7 cm y 9 cm. ¿Dónde está su ángulo mayor?"
+   },
+   "o": {
+    "en": [
+     "Opposite the 5 cm side",
+     "Opposite the 7 cm side",
+     "Opposite the 9 cm side",
+     "All three angles are equal"
+    ],
+    "fr": [
+     "En face du côté de 5 cm",
+     "En face du côté de 7 cm",
+     "En face du côté de 9 cm",
+     "Les trois angles sont égaux"
+    ],
+    "ht": [
+     "Anfas kote 5 cm lan",
+     "Anfas kote 7 cm lan",
+     "Anfas kote 9 cm lan",
+     "Tou le twa ang yo egal"
+    ],
+    "es": [
+     "Frente al lado de 5 cm",
+     "Frente al lado de 7 cm",
+     "Frente al lado de 9 cm",
+     "Los tres ángulos son iguales"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "The largest angle always faces the longest side, here 9 cm. The sides are all different, so the angles are all different too.",
+    "fr": "Le plus grand angle est toujours en face du plus grand côté, ici 9 cm. Les côtés sont tous différents, donc les angles aussi.",
+    "ht": "Pi gwo ang lan toujou anfas pi gwo kote a, isit la 9 cm. Kote yo tout diferan, kidonk ang yo tout diferan tou.",
+    "es": "El ángulo mayor siempre está frente al lado mayor, aquí 9 cm. Los lados son todos distintos, así que los ángulos también."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which information fixes exactly ONE triangle?",
+    "fr": "Quelles données fixent exactement UN triangle ?",
+    "ht": "Ki enfòmasyon ki fiks egzakteman YON sèl triyang?",
+    "es": "¿Qué datos determinan exactamente UN triángulo?"
+   },
+   "o": {
+    "en": [
+     "The three angles: 50°, 60° and 70°",
+     "Two sides, 6 cm and 8 cm, and the 45° angle between them",
+     "Two sides and an angle that is not between them",
+     "One side of 7 cm"
+    ],
+    "fr": [
+     "Les trois angles : 50°, 60° et 70°",
+     "Deux côtés, 6 cm et 8 cm, et l’angle de 45° entre eux",
+     "Deux côtés et un angle qui n’est pas entre eux",
+     "Un côté de 7 cm"
+    ],
+    "ht": [
+     "Twa ang yo: 50°, 60° ak 70°",
+     "De kote, 6 cm ak 8 cm, ak ang 45° ki ant yo a",
+     "De kote ak yon ang ki pa ant yo",
+     "Yon kote 7 cm"
+    ],
+    "es": [
+     "Los tres ángulos: 50°, 60° y 70°",
+     "Dos lados, 6 cm y 8 cm, y el ángulo de 45° entre ellos",
+     "Dos lados y un ángulo que no está entre ellos",
+     "Un lado de 7 cm"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Two sides and the included angle (SAS) fix one triangle. Three angles fix only the shape (any size); SSA can give two triangles; one side fixes almost nothing.",
+    "fr": "Deux côtés et l’angle compris (CAC) fixent un triangle. Trois angles ne fixent que la forme (n’importe quelle taille) ; CCA peut donner deux triangles ; un seul côté ne fixe presque rien.",
+    "ht": "De kote ak ang ki ant yo a (KAK) fiks yon triyang. Twa ang fiks fòm nan sèlman (nenpòt gwosè); KKA ka bay de triyang; yon sèl kote pa fiks prèske anyen.",
+    "es": "Dos lados y el ángulo comprendido (LAL) determinan un triángulo. Tres ángulos solo fijan la forma (cualquier tamaño); LLA puede dar dos triángulos; un solo lado casi no fija nada."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "How many different triangles have the angles 50°, 60° and 70°?",
+    "fr": "Combien de triangles différents ont les angles 50°, 60° et 70° ?",
+    "ht": "Konbyen triyang diferan ki gen ang 50°, 60° ak 70°?",
+    "es": "¿Cuántos triángulos distintos tienen los ángulos 50°, 60° y 70°?"
+   },
+   "o": {
+    "en": [
+     "None",
+     "Exactly one",
+     "Exactly two",
+     "Infinitely many: the same shape in different sizes"
+    ],
+    "fr": [
+     "Aucun",
+     "Exactement un",
+     "Exactement deux",
+     "Une infinité : la même forme en différentes tailles"
+    ],
+    "ht": [
+     "Okenn",
+     "Egzakteman youn",
+     "Egzakteman de",
+     "Yon kantite san fen: menm fòm nan nan diferan gwosè"
+    ],
+    "es": [
+     "Ninguno",
+     "Exactamente uno",
+     "Exactamente dos",
+     "Infinitos: la misma forma en distintos tamaños"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "50 + 60 + 70 = 180, so such triangles exist. Angles fix the shape, not the size: a small copy and an enlarged copy have the same angles, so there are infinitely many.",
+    "fr": "50 + 60 + 70 = 180, donc de tels triangles existent. Les angles fixent la forme, pas la taille : une petite copie et un agrandissement ont les mêmes angles, il y en a donc une infinité.",
+    "ht": "50 + 60 + 70 = 180, kidonk triyang konsa egziste. Ang yo fiks fòm nan, pa gwosè a: yon ti kopi ak yon kopi agrandi gen menm ang yo, kidonk gen yon kantite san fen.",
+    "es": "50 + 60 + 70 = 180, así que esos triángulos existen. Los ángulos fijan la forma, no el tamaño: una copia pequeña y una ampliada tienen los mismos ángulos, así que hay infinitos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Rui will construct a triangle with sides 6 cm, 5 cm and 4 cm using a ruler and compasses. Which order of steps is right?",
+    "fr": "Rui va construire un triangle de côtés 6 cm, 5 cm et 4 cm avec une règle et un compas. Quel ordre des étapes est le bon ?",
+    "ht": "Rui pral konstwi yon triyang ki gen kote 6 cm, 5 cm ak 4 cm ak yon règ ak yon konpa. Ki lòd etap ki bon?",
+    "es": "Rui va a construir un triángulo de lados 6 cm, 5 cm y 4 cm con regla y compás. ¿Qué orden de pasos es el correcto?"
+   },
+   "o": {
+    "en": [
+     "Mark the 6 cm base AB → arc of 5 cm from A → arc of 4 cm from B → join A and B to the crossing point C",
+     "Arc of 5 cm from A → join C to B → mark the base AB → arc of 4 cm from B",
+     "Join A to C → mark the base AB → arc of 4 cm from A → arc of 5 cm from C",
+     "Measure a 60° angle at A → mark the base AB → join the ends → arc of 4 cm from B"
+    ],
+    "fr": [
+     "Marquer la base AB de 6 cm → arc de 5 cm depuis A → arc de 4 cm depuis B → relier A et B au point de croisement C",
+     "Arc de 5 cm depuis A → relier C à B → marquer la base AB → arc de 4 cm depuis B",
+     "Relier A à C → marquer la base AB → arc de 4 cm depuis A → arc de 5 cm depuis C",
+     "Mesurer un angle de 60° en A → marquer la base AB → relier les bouts → arc de 4 cm depuis B"
+    ],
+    "ht": [
+     "Make baz AB 6 cm lan → ak 5 cm soti nan A → ak 4 cm soti nan B → jwenn A ak B ak pwen kwazman C a",
+     "Ak 5 cm soti nan A → jwenn C ak B → make baz AB → ak 4 cm soti nan B",
+     "Jwenn A ak C → make baz AB → ak 4 cm soti nan A → ak 5 cm soti nan C",
+     "Mezire yon ang 60° nan A → make baz AB → jwenn bout yo → ak 4 cm soti nan B"
+    ],
+    "es": [
+     "Marcar la base AB de 6 cm → arco de 5 cm desde A → arco de 4 cm desde B → unir A y B con el punto de corte C",
+     "Arco de 5 cm desde A → unir C con B → marcar la base AB → arco de 4 cm desde B",
+     "Unir A con C → marcar la base AB → arco de 4 cm desde A → arco de 5 cm desde C",
+     "Medir un ángulo de 60° en A → marcar la base AB → unir los extremos → arco de 4 cm desde B"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "SSS: first the base, then one arc from each end with the other two lengths; the third corner C is where the arcs cross, and only then can you join it. You cannot join C before you have found it, and SSS needs no angle.",
+    "fr": "CCC : d’abord la base, puis un arc depuis chaque bout avec les deux autres longueurs ; le troisième sommet C est là où les arcs se coupent, et c’est seulement alors qu’on peut le relier. On ne peut pas relier C avant de l’avoir trouvé, et CCC n’a besoin d’aucun angle.",
+    "ht": "KKK: anvan baz la, apre yon ak soti nan chak bout ak de lòt longè yo; twazyèm kwen C a kote ak yo kwaze, e se sèlman lè sa a ou ka jwenn li. Ou pa ka jwenn C anvan ou jwenn kote li ye, e KKK pa bezwen okenn ang.",
+    "es": "LLL: primero la base, luego un arco desde cada extremo con las otras dos longitudes; el tercer vértice C está donde se cruzan los arcos, y solo entonces se puede unir. No puedes unir C antes de encontrarlo, y LLL no necesita ningún ángulo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why are roof frames and bridge trusses built from triangles rather than squares?",
+    "fr": "Pourquoi les charpentes de toit et les ponts en treillis sont-ils faits de triangles plutôt que de carrés ?",
+    "ht": "Poukisa chapant twati ak pon an trelis fèt ak triyang olye kare?",
+    "es": "¿Por qué las armaduras de techo y los puentes de celosía se hacen con triángulos y no con cuadrados?"
+   },
+   "o": {
+    "en": [
+     "Triangles use more metal, so they are heavier",
+     "Three fixed sides fix the angles, so a triangle cannot change shape; a four-bar frame can be pushed over",
+     "Squares cannot be made from wood or steel",
+     "Triangles always have a right angle"
+    ],
+    "fr": [
+     "Les triangles utilisent plus de métal, donc ils sont plus lourds",
+     "Trois côtés fixes fixent les angles, donc un triangle ne peut pas changer de forme ; un cadre de quatre barres peut être poussé et déformé",
+     "On ne peut pas faire de carrés en bois ou en acier",
+     "Les triangles ont toujours un angle droit"
+    ],
+    "ht": [
+     "Triyang sèvi ak plis metal, kidonk yo pi lou",
+     "Twa kote fiks fiks ang yo, kidonk yon triyang pa ka chanje fòm; yon kad kat ba ka pouse e defòme",
+     "Yo pa ka fè kare ak bwa oswa asye",
+     "Triyang toujou gen yon ang dwat"
+    ],
+    "es": [
+     "Los triángulos usan más metal, así que pesan más",
+     "Tres lados fijos fijan los ángulos, así que un triángulo no puede cambiar de forma; un marco de cuatro barras se puede empujar y deformar",
+     "No se pueden hacer cuadrados de madera o acero",
+     "Los triángulos siempre tienen un ángulo recto"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "SSS: once the three bars are fixed, the angles are fixed — the triangle is rigid. Four bars do not fix the angles, so a square can lean into a rhombus unless a diagonal brace turns it into two triangles.",
+    "fr": "CCC : une fois les trois barres fixées, les angles sont fixés — le triangle est rigide. Quatre barres ne fixent pas les angles : un carré peut pencher en losange, sauf si une barre diagonale le transforme en deux triangles.",
+    "ht": "KKK: depi twa ba yo fiks, ang yo fiks — triyang lan rijid. Kat ba pa fiks ang yo: yon kare ka panche tounen yon lozanj, sòf si yon ba dyagonal fè l tounen de triyang.",
+    "es": "LLL: una vez fijadas las tres barras, los ángulos quedan fijos — el triángulo es rígido. Cuatro barras no fijan los ángulos: un cuadrado puede inclinarse y volverse rombo, salvo que una barra diagonal lo convierta en dos triángulos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An equilateral triangle has a perimeter of 27 cm. How long is each side, in cm?",
+    "fr": "Un triangle équilatéral a un périmètre de 27 cm. Combien mesure chaque côté, en cm ?",
+    "ht": "Yon triyang ekilateral gen yon perimèt 27 cm. Konbyen chak kote mezire, an cm?",
+    "es": "Un triángulo equilátero tiene un perímetro de 27 cm. ¿Cuánto mide cada lado, en cm?"
+   },
+   "a": "9",
+   "calc": "27/3",
+   "why": {
+    "en": "Equilateral: three equal sides, so 27 ÷ 3 = 9 cm. It passes the triangle inequality: 9 + 9 = 18 > 9 ✓ (every equilateral triangle does).",
+    "fr": "Équilatéral : trois côtés égaux, donc 27 ÷ 3 = 9 cm. Il respecte l’inégalité triangulaire : 9 + 9 = 18 > 9 ✓ (c’est vrai pour tout triangle équilatéral).",
+    "ht": "Ekilateral: twa kote egal, kidonk 27 ÷ 3 = 9 cm. Li respekte inegalite triyangilè a: 9 + 9 = 18 > 9 ✓ (tout triyang ekilateral respekte l).",
+    "es": "Equilátero: tres lados iguales, así que 27 ÷ 3 = 9 cm. Cumple la desigualdad triangular: 9 + 9 = 18 > 9 ✓ (todo triángulo equilátero la cumple)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A triangle has sides of 3 cm, 8 cm and x cm, where x is a whole number. How many values of x are possible?",
+    "fr": "Un triangle a des côtés de 3 cm, 8 cm et x cm, où x est un nombre entier. Combien de valeurs de x sont possibles ?",
+    "ht": "Yon triyang gen kote 3 cm, 8 cm ak x cm, kote x se yon nonb antye. Konbyen valè x ki posib?",
+    "es": "Un triángulo tiene lados de 3 cm, 8 cm y x cm, con x entero. ¿Cuántos valores de x son posibles?"
+   },
+   "a": "5",
+   "calc": "10-6+1",
+   "why": {
+    "en": "8 − 3 < x < 8 + 3, so 5 < x < 11. Whole numbers 6, 7, 8, 9, 10: that is 10 − 6 + 1 = 5 values.",
+    "fr": "8 − 3 < x < 8 + 3, donc 5 < x < 11. Les entiers 6, 7, 8, 9, 10 : cela fait 10 − 6 + 1 = 5 valeurs.",
+    "ht": "8 − 3 < x < 8 + 3, kidonk 5 < x < 11. Nonb antye 6, 7, 8, 9, 10: sa fè 10 − 6 + 1 = 5 valè.",
+    "es": "8 − 3 < x < 8 + 3, así que 5 < x < 11. Los enteros 6, 7, 8, 9, 10: son 10 − 6 + 1 = 5 valores."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A triangle has sides of 4 cm, 9 cm and (2x + 1) cm, where x is a whole number. What is the LARGEST possible value of x?",
+    "fr": "Un triangle a des côtés de 4 cm, 9 cm et (2x + 1) cm, où x est un nombre entier. Quelle est la PLUS GRANDE valeur possible de x ?",
+    "ht": "Yon triyang gen kote 4 cm, 9 cm ak (2x + 1) cm, kote x se yon nonb antye. Ki PI GWO valè x ki posib?",
+    "es": "Un triángulo tiene lados de 4 cm, 9 cm y (2x + 1) cm, con x entero. ¿Cuál es el MAYOR valor posible de x?"
+   },
+   "a": "5",
+   "calc": "(13-1)/2-1",
+   "why": {
+    "en": "The third side must be less than 4 + 9 = 13: 2x + 1 < 13, so 2x < 12 and x < 6. Largest whole x = 5 (side 11 cm). Check the other end: 11 > 9 − 4 = 5 ✓.",
+    "fr": "Le troisième côté doit être plus petit que 4 + 9 = 13 : 2x + 1 < 13, donc 2x < 12 et x < 6. Le plus grand entier est x = 5 (côté de 11 cm). Vérifie l’autre borne : 11 > 9 − 4 = 5 ✓.",
+    "ht": "Twazyèm kote a dwe pi piti pase 4 + 9 = 13: 2x + 1 < 13, kidonk 2x < 12 e x < 6. Pi gwo nonb antye x = 5 (kote 11 cm). Verifye lòt bout la: 11 > 9 − 4 = 5 ✓.",
+    "es": "El tercer lado debe ser menor que 4 + 9 = 13: 2x + 1 < 13, así que 2x < 12 y x < 6. El mayor entero es x = 5 (lado de 11 cm). Comprueba el otro extremo: 11 > 9 − 4 = 5 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two straight paths meet at a well: one is 15 m long and the other 22 m. A third straight path joins their far ends to make a triangle, and its length is a whole number of metres. How many lengths are possible?",
+    "fr": "Deux chemins droits se rejoignent à un puits : l’un mesure 15 m, l’autre 22 m. Un troisième chemin droit relie leurs autres bouts pour former un triangle, et sa longueur est un nombre entier de mètres. Combien de longueurs sont possibles ?",
+    "ht": "De chemen dwat kontre bò yon pi: youn mezire 15 m, lòt la 22 m. Yon twazyèm chemen dwat jwenn lòt bout yo pou fè yon triyang, e longè li se yon nonb antye mèt. Konbyen longè ki posib?",
+    "es": "Dos caminos rectos se juntan en un pozo: uno mide 15 m y el otro 22 m. Un tercer camino recto une sus otros extremos formando un triángulo, y su longitud es un número entero de metros. ¿Cuántas longitudes son posibles?"
+   },
+   "a": "29",
+   "calc": "36-8+1",
+   "why": {
+    "en": "22 − 15 = 7 and 22 + 15 = 37, so 7 < c < 37: whole numbers 8 to 36, that is 36 − 8 + 1 = 29 lengths.",
+    "fr": "22 − 15 = 7 et 22 + 15 = 37, donc 7 < c < 37 : les entiers de 8 à 36, soit 36 − 8 + 1 = 29 longueurs.",
+    "ht": "22 − 15 = 7 e 22 + 15 = 37, kidonk 7 < c < 37: nonb antye soti 8 rive 36, sa vle di 36 − 8 + 1 = 29 longè.",
+    "es": "22 − 15 = 7 y 22 + 15 = 37, así que 7 < c < 37: los enteros de 8 a 36, es decir, 36 − 8 + 1 = 29 longitudes."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The angles of a triangle are in the ratio 1 : 2 : 3. How big is the largest angle, in degrees?",
+    "fr": "Les angles d’un triangle sont dans le rapport 1 : 2 : 3. Combien mesure le plus grand angle, en degrés ?",
+    "ht": "Ang yon triyang yo nan rapò 1 : 2 : 3. Konbyen pi gwo ang lan mezire, an degre?",
+    "es": "Los ángulos de un triángulo están en la razón 1 : 2 : 3. ¿Cuánto mide el ángulo mayor, en grados?"
+   },
+   "a": "90",
+   "calc": "180*3/6",
+   "why": {
+    "en": "1 + 2 + 3 = 6 parts share 180°, so one part is 30°. The angles are 30°, 60° and 90°: the largest is 90°, a right angle.",
+    "fr": "1 + 2 + 3 = 6 parts se partagent 180°, donc une part vaut 30°. Les angles font 30°, 60° et 90° : le plus grand est 90°, un angle droit.",
+    "ht": "1 + 2 + 3 = 6 pòsyon pataje 180°, kidonk yon pòsyon se 30°. Ang yo se 30°, 60° ak 90°: pi gwo a se 90°, yon ang dwat.",
+    "es": "1 + 2 + 3 = 6 partes se reparten 180°, así que una parte vale 30°. Los ángulos son 30°, 60° y 90°: el mayor es 90°, un ángulo recto."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The angles of a triangle are x, x + 20° and x + 40°. How big is the largest angle, in degrees?",
+    "fr": "Les angles d’un triangle mesurent x, x + 20° et x + 40°. Combien mesure le plus grand angle, en degrés ?",
+    "ht": "Ang yon triyang mezire x, x + 20° ak x + 40°. Konbyen pi gwo ang lan mezire, an degre?",
+    "es": "Los ángulos de un triángulo miden x, x + 20° y x + 40°. ¿Cuánto mide el ángulo mayor, en grados?"
+   },
+   "a": "80",
+   "calc": "(180-60)/3+40",
+   "why": {
+    "en": "3x + 60 = 180, so 3x = 120 and x = 40. The angles are 40°, 60° and 80°; the largest is 80°. Check: 40 + 60 + 80 = 180 ✓.",
+    "fr": "3x + 60 = 180, donc 3x = 120 et x = 40. Les angles font 40°, 60° et 80° ; le plus grand est 80°. Vérification : 40 + 60 + 80 = 180 ✓.",
+    "ht": "3x + 60 = 180, kidonk 3x = 120 e x = 40. Ang yo se 40°, 60° ak 80°; pi gwo a se 80°. Verifye: 40 + 60 + 80 = 180 ✓.",
+    "es": "3x + 60 = 180, así que 3x = 120 y x = 40. Los ángulos miden 40°, 60° y 80°; el mayor es 80°. Comprobación: 40 + 60 + 80 = 180 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A builder checks a square corner with the 3-4-5 rule, using doubled numbers: 6 m along one wall and 8 m along the other. If the corner is square, how long is the diagonal between the two marks, in metres?",
+    "fr": "Un maçon vérifie un angle droit avec la règle 3-4-5, en doublant les nombres : 6 m le long d’un mur et 8 m le long de l’autre. Si l’angle est droit, combien mesure la diagonale entre les deux marques, en mètres ?",
+    "ht": "Yon mason verifye yon kwen kare ak règ 3-4-5 la, li double nonb yo: 6 m sou yon mi ak 8 m sou lòt la. Si kwen an kare, konbyen dyagonal ant de mak yo mezire, an mèt?",
+    "es": "Un albañil comprueba una esquina recta con la regla 3-4-5 duplicando los números: 6 m a lo largo de una pared y 8 m a lo largo de la otra. Si la esquina es recta, ¿cuánto mide la diagonal entre las dos marcas, en metros?"
+   },
+   "a": "10",
+   "calc": "(6^2+8^2)^0.5",
+   "why": {
+    "en": "6 and 8 are 3 and 4 doubled, so the diagonal is 5 doubled = 10 m. The triangle is just an enlargement of the 3-4-5 triangle (same angles, sides × 2). A diagonal longer than 10 m means the corner is wider than square; shorter means narrower.",
+    "fr": "6 et 8 sont 3 et 4 doublés, donc la diagonale est 5 doublé = 10 m. Le triangle est un agrandissement du triangle 3-4-5 (mêmes angles, côtés × 2). Une diagonale plus longue que 10 m veut dire que l’angle est trop ouvert ; plus courte, trop fermé.",
+    "ht": "6 ak 8 se 3 ak 4 double, kidonk dyagonal la se 5 double = 10 m. Triyang lan se yon agrandisman triyang 3-4-5 la (menm ang, kote × 2). Yon dyagonal ki pi long pase 10 m vle di kwen an twò louvri; pi kout, twò fèmen.",
+    "es": "6 y 8 son 3 y 4 duplicados, así que la diagonal es 5 duplicado = 10 m. El triángulo es una ampliación del triángulo 3-4-5 (mismos ángulos, lados × 2). Una diagonal de más de 10 m significa que la esquina está demasiado abierta; más corta, demasiado cerrada."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Two sides of a triangle are 9 cm and 14 cm and the third is a whole number of cm. Type the smallest and largest possible third side, how many lengths are possible, and the smallest and largest possible perimeter, with your working.",
+   "fr": "Deux côtés d’un triangle mesurent 9 cm et 14 cm et le troisième est un nombre entier de cm. Tape le plus petit et le plus grand troisième côté possibles, combien de longueurs sont possibles, et le plus petit et le plus grand périmètre possibles, avec tes calculs.",
+   "ht": "De kote yon triyang mezire 9 cm ak 14 cm e twazyèm lan se yon nonb antye cm. Tape pi piti ak pi gwo twazyèm kote ki posib, konbyen longè ki posib, ak pi piti ak pi gwo perimèt ki posib, ak kalkil ou.",
+   "es": "Dos lados de un triángulo miden 9 cm y 14 cm y el tercero es un número entero de cm. Escribe el menor y el mayor tercer lado posibles, cuántas longitudes son posibles y el menor y el mayor perímetro posibles, con tus cálculos."
+  },
+  {
+   "en": "You have five sticks of 2 cm, 3 cm, 4 cm, 5 cm and 6 cm. There are 10 ways to choose three of them. Type every choice, test each with the triangle inequality, and type how many choices make a triangle.",
+   "fr": "Tu as cinq bâtons de 2 cm, 3 cm, 4 cm, 5 cm et 6 cm. Il y a 10 façons d’en choisir trois. Tape chaque choix, teste-le avec l’inégalité triangulaire, et tape combien de choix forment un triangle.",
+   "ht": "Ou gen senk bwa 2 cm, 3 cm, 4 cm, 5 cm ak 6 cm. Gen 10 fason pou chwazi twa ladan yo. Tape chak chwa, teste l ak inegalite triyangilè a, epi tape konbyen chwa ki fè yon triyang.",
+   "es": "Tienes cinco palitos de 2 cm, 3 cm, 4 cm, 5 cm y 6 cm. Hay 10 maneras de elegir tres. Escribe cada elección, compruébala con la desigualdad triangular y escribe cuántas forman un triángulo."
+  },
+  {
+   "en": "Explain in your own words why a square gate made of four bars can sag into a leaning shape, and why one diagonal bar fixes it. Which triangle fact (SSS, SAS, ASA or RHS) are you using? Then explain why a stool with three legs never wobbles on a flat floor but a four-legged one can.",
+   "fr": "Explique avec tes mots pourquoi une barrière carrée de quatre barres peut s’affaisser en une forme penchée, et pourquoi une barre en diagonale la tient. Quel résultat sur les triangles (CCC, CAC, ACA ou hypoténuse-côté) utilises-tu ? Explique ensuite pourquoi un tabouret à trois pieds ne boite jamais sur un sol plat alors qu’un tabouret à quatre pieds peut boiter.",
+   "ht": "Esplike ak pwòp mo ou poukisa yon baryè kare ki fèt ak kat ba ka afese tounen yon fòm ki panche, e poukisa yon ba an dyagonal kenbe l. Ki rezilta sou triyang (KKK, KAK, AKA oswa ipotenuz-kote) w ap sèvi? Apre sa, esplike poukisa yon tabourè twa pye pa janm bwete sou yon atè plat men yon tabourè kat pye ka bwete.",
+   "es": "Explica con tus palabras por qué un portón cuadrado de cuatro barras puede ceder y quedar inclinado, y por qué una barra en diagonal lo sujeta. ¿Qué resultado de triángulos (LLL, LAL, ALA o hipotenusa-cateto) usas? Luego explica por qué un taburete de tres patas nunca cojea en un suelo plano y uno de cuatro sí puede."
+  }
+ ],
+ "task": {
+  "en": "Triangle tester in the built-in sheet (🛠). (1) In rows 1 to 5 type five sets of three lengths in cm, always with the LONGEST in column C: row 1: 4, 5, 10; row 2: 6, 8, 13; row 3: 5, 5, 10; row 4: 7, 12, 20; row 5: 3, 4, 5. (2) In A6 type =A1+B1-C1, in A7 type =A2+B2-C2, and so on down to A10 =A5+B5-C5. (3) In B6 type =A1+B1+C1 and copy it down to B10: the perimeters. (4) Read column A: a positive number means a triangle, 0 means a flat triangle, a negative number means no triangle. (5) In your journal, type the result for each set, then change row 4 to the largest whole-number side that still works and check that A9 stays positive. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Testeur de triangles dans le tableur intégré (🛠). (1) Dans les lignes 1 à 5, tape cinq groupes de trois longueurs en cm, toujours avec la PLUS GRANDE dans la colonne C : ligne 1 : 4, 5, 10 ; ligne 2 : 6, 8, 13 ; ligne 3 : 5, 5, 10 ; ligne 4 : 7, 12, 20 ; ligne 5 : 3, 4, 5. (2) Dans A6, tape =A1+B1-C1, dans A7 tape =A2+B2-C2, et ainsi de suite jusqu’à A10 =A5+B5-C5. (3) Dans B6, tape =A1+B1+C1 et recopie jusqu’à B10 : les périmètres. (4) Lis la colonne A : un nombre positif veut dire un triangle, 0 un triangle aplati, un nombre négatif pas de triangle. (5) Dans ton journal, tape le résultat de chaque groupe, puis change la ligne 4 pour le plus grand côté entier qui marche encore et vérifie que A9 reste positif. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Teste triyang nan fèy kalkil entegre a (🛠). (1) Nan ranje 1 rive 5, tape senk gwoup twa longè an cm, toujou ak PI GWO a nan kolòn C: ranje 1: 4, 5, 10; ranje 2: 6, 8, 13; ranje 3: 5, 5, 10; ranje 4: 7, 12, 20; ranje 5: 3, 4, 5. (2) Nan A6 tape =A1+B1-C1, nan A7 tape =A2+B2-C2, e konsa rive nan A10 =A5+B5-C5. (3) Nan B6 tape =A1+B1+C1 epi kopye l desann rive B10: perimèt yo. (4) Li kolòn A: yon nonb pozitif vle di yon triyang, 0 vle di yon triyang plat, yon nonb negatif vle di pa gen triyang. (5) Nan jounal ou, tape rezilta chak gwoup, epi chanje ranje 4 pou pi gwo kote antye ki toujou mache e verifye A9 rete pozitif. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Probador de triángulos en la hoja de cálculo integrada (🛠). (1) En las filas 1 a 5 escribe cinco grupos de tres longitudes en cm, siempre con la MAYOR en la columna C: fila 1: 4, 5, 10; fila 2: 6, 8, 13; fila 3: 5, 5, 10; fila 4: 7, 12, 20; fila 5: 3, 4, 5. (2) En A6 escribe =A1+B1-C1, en A7 escribe =A2+B2-C2, y así hasta A10 =A5+B5-C5. (3) En B6 escribe =A1+B1+C1 y cópialo hasta B10: los perímetros. (4) Lee la columna A: un número positivo significa triángulo, 0 un triángulo aplastado, un número negativo que no hay triángulo. (5) En tu diario, escribe el resultado de cada grupo; luego cambia la fila 4 al mayor lado entero que todavía sirve y comprueba que A9 sigue positivo. Sin sitios externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "WHY THE INEQUALITY HOLDS, AND RIGHT, ACUTE OR OBTUSE (grade 8). The straight segment is the shortest path between two points, so going from A to C through B (AB + BC) is longer than going straight (AC) unless B lies on the segment. That is the triangle inequality. Once a triangle exists, compare the square of the longest side c with the sum of the squares of the other two: if c² = a² + b² the angle opposite c is a right angle (3, 4, 5: 25 = 9 + 16); if c² < a² + b² every angle is acute; if c² > a² + b² the triangle is obtuse. This is a preview of Pythagoras' theorem and its converse.",
+    "THE AMBIGUOUS CASE (SSA). Take an angle of 30° at A, a side AB = 10 cm along one arm, and a side BC = a swinging from B to the other arm. The shortest distance from B to that arm is the height h; in a 30° right-angled triangle the side opposite the 30° angle is half the hypotenuse, so h = 5 cm. If a < 5 the side cannot reach: no triangle. If a = 5 it just touches: one right-angled triangle. If 5 < a < 10 it can reach the arm at two points: TWO triangles. If a ≥ 10 only one point is on the arm beyond A: one triangle. That is why SSA does not fix a triangle in general, while RHS (right angle, hypotenuse, side) does."
+   ],
+   "fr": [
+    "POURQUOI L’INÉGALITÉ EST VRAIE, ET TRIANGLE RECTANGLE, ACUTANGLE OU OBTUSANGLE (niveau 4ᵉ-3ᵉ). Le segment droit est le plus court chemin entre deux points, donc aller de A à C en passant par B (AB + BC) est plus long qu’aller tout droit (AC), sauf si B est sur le segment. C’est l’inégalité triangulaire. Une fois le triangle construit, compare le carré du plus grand côté c à la somme des carrés des deux autres : si c² = a² + b², l’angle en face de c est droit (3, 4, 5 : 25 = 9 + 16) ; si c² < a² + b², tous les angles sont aigus ; si c² > a² + b², le triangle est obtusangle. C’est un avant-goût du théorème de Pythagore et de sa réciproque.",
+    "LE CAS AMBIGU (CCA). Prends un angle de 30° en A, un côté AB = 10 cm sur une demi-droite, et un côté BC = a qui pivote de B vers l’autre demi-droite. La plus courte distance de B à cette demi-droite est la hauteur h ; dans un triangle rectangle avec un angle de 30°, le côté en face de l’angle de 30° vaut la moitié de l’hypoténuse, donc h = 5 cm. Si a < 5, le côté n’atteint pas : pas de triangle. Si a = 5, il touche juste : un triangle rectangle. Si 5 < a < 10, il atteint la demi-droite en deux points : DEUX triangles. Si a ≥ 10, un seul point est sur la demi-droite au-delà de A : un triangle. Voilà pourquoi CCA ne fixe pas un triangle en général, alors que hypoténuse-côté (angle droit, hypoténuse, côté) le fait."
+   ],
+   "ht": [
+    "POUKISA INEGALITE A VRE, AK TRIYANG REKTANG, EGI OSWA OBTI (nivo 8yèm ane). Segman dwat la se chemen ki pi kout ant de pwen, kidonk ale soti A rive C pa B (AB + BC) pi long pase ale dwat (AC), sòf si B sou segman an. Se inegalite triyangilè a. Lè triyang lan egziste, konpare kare pi gwo kote c a ak sòm kare de lòt yo: si c² = a² + b², ang anfas c a se yon ang dwat (3, 4, 5: 25 = 9 + 16); si c² < a² + b², tout ang yo egi; si c² > a² + b², triyang lan obti. Se yon premye gade sou teyorèm Pitagò ak resipwòk li.",
+    "KA ANBIGI A (KKA). Pran yon ang 30° nan A, yon kote AB = 10 cm sou yon bra, ak yon kote BC = a k ap vire soti nan B pou rive sou lòt bra a. Pi kout distans soti nan B rive nan bra sa a se wotè h; nan yon triyang rektang ki gen yon ang 30°, kote anfas ang 30° la se mwatye ipotenuz la, kidonk h = 5 cm. Si a < 5, kote a pa ka rive: pa gen triyang. Si a = 5, li jis touche: yon triyang rektang. Si 5 < a < 10, li ka rive sou bra a nan de pwen: DE triyang. Si a ≥ 10, yon sèl pwen sou bra a pi lwen pase A: yon triyang. Se poutèt sa KKA pa fiks yon triyang an jeneral, alòske ipotenuz-kote (ang dwat, ipotenuz, kote) fiks li."
+   ],
+   "es": [
+    "POR QUÉ SE CUMPLE LA DESIGUALDAD, Y TRIÁNGULO RECTÁNGULO, ACUTÁNGULO U OBTUSÁNGULO (nivel de 8.º grado). El segmento recto es el camino más corto entre dos puntos, así que ir de A a C pasando por B (AB + BC) es más largo que ir derecho (AC), salvo que B esté en el segmento. Esa es la desigualdad triangular. Una vez que existe el triángulo, compara el cuadrado del lado mayor c con la suma de los cuadrados de los otros dos: si c² = a² + b², el ángulo opuesto a c es recto (3, 4, 5: 25 = 9 + 16); si c² < a² + b², todos los ángulos son agudos; si c² > a² + b², el triángulo es obtusángulo. Es un adelanto del teorema de Pitágoras y su recíproco.",
+    "EL CASO AMBIGUO (LLA). Toma un ángulo de 30° en A, un lado AB = 10 cm sobre una semirrecta y un lado BC = a que gira desde B hacia la otra semirrecta. La distancia más corta de B a esa semirrecta es la altura h; en un triángulo rectángulo con un ángulo de 30°, el lado opuesto al ángulo de 30° es la mitad de la hipotenusa, así que h = 5 cm. Si a < 5, el lado no alcanza: no hay triángulo. Si a = 5, apenas toca: un triángulo rectángulo. Si 5 < a < 10, alcanza la semirrecta en dos puntos: DOS triángulos. Si a ≥ 10, solo hay un punto en la semirrecta más allá de A: un triángulo. Por eso LLA no determina un triángulo en general, mientras que hipotenusa-cateto (ángulo recto, hipotenusa, cateto) sí."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "A triangle has sides 7 cm, 24 cm and 25 cm. Work out 25² − (7² + 24²). (A result of 0 means the triangle is right-angled.)",
+     "fr": "Un triangle a des côtés de 7 cm, 24 cm et 25 cm. Calcule 25² − (7² + 24²). (Un résultat de 0 veut dire que le triangle est rectangle.)",
+     "ht": "Yon triyang gen kote 7 cm, 24 cm ak 25 cm. Kalkile 25² − (7² + 24²). (Yon rezilta 0 vle di triyang lan rektang.)",
+     "es": "Un triángulo tiene lados de 7 cm, 24 cm y 25 cm. Calcula 25² − (7² + 24²). (Un resultado de 0 significa que el triángulo es rectángulo.)"
+    },
+    "a": "0",
+    "calc": "25*25-7*7-24*24",
+    "why": {
+     "en": "25² = 625, 7² = 49, 24² = 576, and 49 + 576 = 625. 625 − 625 = 0, so c² = a² + b²: the angle opposite the 25 cm side is a right angle.",
+     "fr": "25² = 625, 7² = 49, 24² = 576, et 49 + 576 = 625. 625 − 625 = 0, donc c² = a² + b² : l’angle en face du côté de 25 cm est droit.",
+     "ht": "25² = 625, 7² = 49, 24² = 576, e 49 + 576 = 625. 625 − 625 = 0, kidonk c² = a² + b²: ang anfas kote 25 cm lan se yon ang dwat.",
+     "es": "25² = 625, 7² = 49, 24² = 576, y 49 + 576 = 625. 625 − 625 = 0, así que c² = a² + b²: el ángulo opuesto al lado de 25 cm es recto."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A triangle has sides 6 cm, 7 cm and 10 cm. Work out 10² − (6² + 7²). Type the result (its sign tells you the kind of triangle).",
+     "fr": "Un triangle a des côtés de 6 cm, 7 cm et 10 cm. Calcule 10² − (6² + 7²). Tape le résultat (son signe indique le type de triangle).",
+     "ht": "Yon triyang gen kote 6 cm, 7 cm ak 10 cm. Kalkile 10² − (6² + 7²). Tape rezilta a (siy li di ki kalite triyang li ye).",
+     "es": "Un triángulo tiene lados de 6 cm, 7 cm y 10 cm. Calcula 10² − (6² + 7²). Escribe el resultado (su signo indica el tipo de triángulo)."
+    },
+    "a": "15",
+    "calc": "10^2-6^2-7^2",
+    "why": {
+     "en": "100 − (36 + 49) = 100 − 85 = 15. Positive means c² > a² + b², so the angle opposite the 10 cm side is obtuse (it is still a triangle: 6 + 7 = 13 > 10).",
+     "fr": "100 − (36 + 49) = 100 − 85 = 15. Positif veut dire c² > a² + b², donc l’angle en face du côté de 10 cm est obtus (c’est bien un triangle : 6 + 7 = 13 > 10).",
+     "ht": "100 − (36 + 49) = 100 − 85 = 15. Pozitif vle di c² > a² + b², kidonk ang anfas kote 10 cm lan obti (se yon triyang toujou: 6 + 7 = 13 > 10).",
+     "es": "100 − (36 + 49) = 100 − 85 = 15. Positivo significa c² > a² + b², así que el ángulo opuesto al lado de 10 cm es obtuso (sigue siendo triángulo: 6 + 7 = 13 > 10)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A triangle has sides 5 cm, 6 cm and 7 cm. What kind of triangle is it?",
+     "fr": "Un triangle a des côtés de 5 cm, 6 cm et 7 cm. Quel genre de triangle est-ce ?",
+     "ht": "Yon triyang gen kote 5 cm, 6 cm ak 7 cm. Ki kalite triyang li ye?",
+     "es": "Un triángulo tiene lados de 5 cm, 6 cm y 7 cm. ¿Qué tipo de triángulo es?"
+    },
+    "o": {
+     "en": [
+      "Right-angled",
+      "Obtuse",
+      "Acute: every angle less than 90°",
+      "Not a triangle"
+     ],
+     "fr": [
+      "Rectangle",
+      "Obtusangle",
+      "Acutangle : tous les angles font moins de 90°",
+      "Pas un triangle"
+     ],
+     "ht": [
+      "Rektang",
+      "Obti",
+      "Egi: tout ang yo mwens pase 90°",
+      "Se pa yon triyang"
+     ],
+     "es": [
+      "Rectángulo",
+      "Obtusángulo",
+      "Acutángulo: todos los ángulos miden menos de 90°",
+      "No es un triángulo"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "7² = 49 and 5² + 6² = 25 + 36 = 61. Since 49 < 61, the largest angle is less than 90°, so all three angles are acute. It is a triangle because 5 + 6 = 11 > 7.",
+     "fr": "7² = 49 et 5² + 6² = 25 + 36 = 61. Comme 49 < 61, le plus grand angle fait moins de 90°, donc les trois angles sont aigus. C’est un triangle car 5 + 6 = 11 > 7.",
+     "ht": "7² = 49 e 5² + 6² = 25 + 36 = 61. Kòm 49 < 61, pi gwo ang lan mwens pase 90°, kidonk tou le twa ang yo egi. Se yon triyang paske 5 + 6 = 11 > 7.",
+     "es": "7² = 49 y 5² + 6² = 25 + 36 = 61. Como 49 < 61, el ángulo mayor mide menos de 90°, así que los tres ángulos son agudos. Es triángulo porque 5 + 6 = 11 > 7."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A right-angled triangle has the two shorter sides 5 cm and 12 cm. How long is the longest side (the hypotenuse), in cm?",
+     "fr": "Un triangle rectangle a ses deux plus petits côtés de 5 cm et 12 cm. Combien mesure le plus grand côté (l’hypoténuse), en cm ?",
+     "ht": "Yon triyang rektang gen de pi piti kote li yo 5 cm ak 12 cm. Konbyen pi gwo kote a (ipotenuz la) mezire, an cm?",
+     "es": "Un triángulo rectángulo tiene sus dos lados menores de 5 cm y 12 cm. ¿Cuánto mide el lado mayor (la hipotenusa), en cm?"
+    },
+    "a": "13",
+    "calc": "(25+144)^0.5",
+    "why": {
+     "en": "c² = 5² + 12² = 25 + 144 = 169, and 13 × 13 = 169, so c = 13 cm. Check the inequality: 5 + 12 = 17 > 13 ✓.",
+     "fr": "c² = 5² + 12² = 25 + 144 = 169, et 13 × 13 = 169, donc c = 13 cm. Vérifie l’inégalité : 5 + 12 = 17 > 13 ✓.",
+     "ht": "c² = 5² + 12² = 25 + 144 = 169, e 13 × 13 = 169, kidonk c = 13 cm. Verifye inegalite a: 5 + 12 = 17 > 13 ✓.",
+     "es": "c² = 5² + 12² = 25 + 144 = 169, y 13 × 13 = 169, así que c = 13 cm. Comprueba la desigualdad: 5 + 12 = 17 > 13 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two sides of a triangle are 5 cm and 12 cm, and the third side c is a whole number of cm. For how many values of c is the triangle OBTUSE?",
+     "fr": "Deux côtés d’un triangle mesurent 5 cm et 12 cm, et le troisième côté c est un nombre entier de cm. Pour combien de valeurs de c le triangle est-il OBTUSANGLE ?",
+     "ht": "De kote yon triyang mezire 5 cm ak 12 cm, e twazyèm kote c a se yon nonb antye cm. Pou konbyen valè c triyang lan OBTI?",
+     "es": "Dos lados de un triángulo miden 5 cm y 12 cm, y el tercer lado c es un número entero de cm. ¿Para cuántos valores de c el triángulo es OBTUSÁNGULO?"
+    },
+    "a": "6",
+    "calc": "(16-14+1)+(10-8+1)",
+    "why": {
+     "en": "c runs from 8 to 16. If c is the longest (c > 12): obtuse when c² > 169, so c = 14, 15, 16 (c = 13 is right-angled). If 12 is the longest: obtuse when 144 > 25 + c², so c² < 119: c = 8, 9, 10 (c = 11 gives 146 > 144, acute). Total 3 + 3 = 6.",
+     "fr": "c va de 8 à 16. Si c est le plus grand (c > 12) : obtus quand c² > 169, donc c = 14, 15, 16 (c = 13 donne un triangle rectangle). Si 12 est le plus grand : obtus quand 144 > 25 + c², donc c² < 119 : c = 8, 9, 10 (c = 11 donne 146 > 144, acutangle). Total 3 + 3 = 6.",
+     "ht": "c soti 8 rive 16. Si c se pi gwo a (c > 12): obti lè c² > 169, kidonk c = 14, 15, 16 (c = 13 bay yon triyang rektang). Si 12 se pi gwo a: obti lè 144 > 25 + c², kidonk c² < 119: c = 8, 9, 10 (c = 11 bay 146 > 144, egi). Total 3 + 3 = 6.",
+     "es": "c va de 8 a 16. Si c es el mayor (c > 12): obtuso cuando c² > 169, así que c = 14, 15, 16 (c = 13 da un rectángulo). Si 12 es el mayor: obtuso cuando 144 > 25 + c², así que c² < 119: c = 8, 9, 10 (c = 11 da 146 > 144, acutángulo). Total 3 + 3 = 6."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A goat walks from post A to post B (5 m) and then from B to post C (7 m). The three posts are not in a straight line, and AC is a whole number of metres. What is the LONGEST that AC can be, in metres?",
+     "fr": "Une chèvre marche du piquet A au piquet B (5 m) puis de B au piquet C (7 m). Les trois piquets ne sont pas alignés, et AC est un nombre entier de mètres. Quelle est la PLUS GRANDE longueur possible de AC, en mètres ?",
+     "ht": "Yon kabrit mache soti nan pikèt A rive nan pikèt B (5 m) epi soti B rive nan pikèt C (7 m). Twa pikèt yo pa aliyen, e AC se yon nonb antye mèt. Ki PI LONG AC ka ye, an mèt?",
+     "es": "Una cabra camina del poste A al poste B (5 m) y luego de B al poste C (7 m). Los tres postes no están en línea recta, y AC es un número entero de metros. ¿Cuál es la MAYOR longitud posible de AC, en metros?"
+    },
+    "a": "11",
+    "calc": "5+7-1",
+    "why": {
+     "en": "The straight path is shorter than the path through B: AC < 5 + 7 = 12. Equal to 12 only if the posts are in a line, which they are not. So the longest whole number is 11 m.",
+     "fr": "Le chemin direct est plus court que le chemin par B : AC < 5 + 7 = 12. Égal à 12 seulement si les piquets sont alignés, ce qui n’est pas le cas. Donc le plus grand entier est 11 m.",
+     "ht": "Chemen dwat la pi kout pase chemen ki pase pa B: AC < 5 + 7 = 12. Egal 12 sèlman si pikèt yo aliyen, sa ki pa vre. Kidonk pi gwo nonb antye a se 11 m.",
+     "es": "El camino directo es más corto que el camino por B: AC < 5 + 7 = 12. Solo sería igual a 12 si los postes estuvieran alineados, y no lo están. Así que el mayor entero es 11 m."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An isosceles triangle has a perimeter of 24 cm and all its sides are whole numbers of cm. How many different such triangles are there (count the equilateral one too)?",
+     "fr": "Un triangle isocèle a un périmètre de 24 cm et tous ses côtés sont des nombres entiers de cm. Combien y a-t-il de tels triangles différents (compte aussi l’équilatéral) ?",
+     "ht": "Yon triyang izosèl gen yon perimèt 24 cm e tout kote li yo se nonb antye cm. Konbyen triyang diferan konsa ki genyen (konte ekilateral la tou)?",
+     "es": "Un triángulo isósceles tiene un perímetro de 24 cm y todos sus lados son números enteros de cm. ¿Cuántos triángulos distintos así hay (cuenta también el equilátero)?"
+    },
+    "a": "5",
+    "calc": "11-7+1",
+    "why": {
+     "en": "Equal sides s, base 24 − 2s. The base must be positive: s < 12. The base must be less than 2s: 24 − 2s < 2s, so s > 6. s = 7, 8, 9, 10, 11 (s = 8 gives 8, 8, 8, equilateral): 5 triangles.",
+     "fr": "Côtés égaux s, base 24 − 2s. La base doit être positive : s < 12. La base doit être plus petite que 2s : 24 − 2s < 2s, donc s > 6. s = 7, 8, 9, 10, 11 (s = 8 donne 8, 8, 8, équilatéral) : 5 triangles.",
+     "ht": "Kote egal s, baz 24 − 2s. Baz la dwe pozitif: s < 12. Baz la dwe pi piti pase 2s: 24 − 2s < 2s, kidonk s > 6. s = 7, 8, 9, 10, 11 (s = 8 bay 8, 8, 8, ekilateral): 5 triyang.",
+     "es": "Lados iguales s, base 24 − 2s. La base debe ser positiva: s < 12. La base debe ser menor que 2s: 24 − 2s < 2s, así que s > 6. s = 7, 8, 9, 10, 11 (s = 8 da 8, 8, 8, equilátero): 5 triángulos."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The ambiguous case: angle A = 30°, AB = 10 cm, and BC = a cm with a a whole number. For how many values of a are there exactly TWO different triangles?",
+     "fr": "Le cas ambigu : angle A = 30°, AB = 10 cm, et BC = a cm avec a entier. Pour combien de valeurs de a y a-t-il exactement DEUX triangles différents ?",
+     "ht": "Ka anbigi a: ang A = 30°, AB = 10 cm, e BC = a cm ak a yon nonb antye. Pou konbyen valè a gen egzakteman DE triyang diferan?",
+     "es": "El caso ambiguo: ángulo A = 30°, AB = 10 cm y BC = a cm con a entero. ¿Para cuántos valores de a hay exactamente DOS triángulos distintos?"
+    },
+    "a": "4",
+    "calc": "9-6+1",
+    "why": {
+     "en": "The height from B is h = 10 ÷ 2 = 5 cm. Two triangles when 5 < a < 10: a = 6, 7, 8, 9, that is 4 values. At a = 5 there is one right-angled triangle and from a = 10 only one triangle.",
+     "fr": "La hauteur issue de B est h = 10 ÷ 2 = 5 cm. Deux triangles quand 5 < a < 10 : a = 6, 7, 8, 9, soit 4 valeurs. Pour a = 5, un seul triangle rectangle, et à partir de a = 10, un seul triangle.",
+     "ht": "Wotè ki soti nan B se h = 10 ÷ 2 = 5 cm. De triyang lè 5 < a < 10: a = 6, 7, 8, 9, sa fè 4 valè. Pou a = 5 gen yon sèl triyang rektang, e apati a = 10 yon sèl triyang.",
+     "es": "La altura desde B es h = 10 ÷ 2 = 5 cm. Dos triángulos cuando 5 < a < 10: a = 6, 7, 8, 9, es decir, 4 valores. Con a = 5 hay un solo triángulo rectángulo y desde a = 10, un solo triángulo."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Triangulation: town A is 30 km from town B, and B is 45 km from town C, measured in straight lines. A, B and C are not in a line, and AC is a whole number of km. How many values are possible for AC?",
+     "fr": "Triangulation : la ville A est à 30 km de la ville B, et B est à 45 km de la ville C, à vol d’oiseau. A, B et C ne sont pas alignées, et AC est un nombre entier de km. Combien de valeurs sont possibles pour AC ?",
+     "ht": "Triyangilasyon: vil A a 30 km de vil B, e B a 45 km de vil C, an liy dwat. A, B ak C pa aliyen, e AC se yon nonb antye km. Konbyen valè ki posib pou AC?",
+     "es": "Triangulación: la ciudad A está a 30 km de la ciudad B, y B está a 45 km de la ciudad C, en línea recta. A, B y C no están alineadas, y AC es un número entero de km. ¿Cuántos valores son posibles para AC?"
+    },
+    "a": "59",
+    "calc": "74-16+1",
+    "why": {
+     "en": "45 − 30 = 15 < AC < 75 = 45 + 30. Whole numbers 16 to 74: 74 − 16 + 1 = 59 values.",
+     "fr": "45 − 30 = 15 < AC < 75 = 45 + 30. Les entiers de 16 à 74 : 74 − 16 + 1 = 59 valeurs.",
+     "ht": "45 − 30 = 15 < AC < 75 = 45 + 30. Nonb antye soti 16 rive 74: 74 − 16 + 1 = 59 valè.",
+     "es": "45 − 30 = 15 < AC < 75 = 45 + 30. Los enteros de 16 a 74: 74 − 16 + 1 = 59 valores."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which information is NOT always enough to fix one triangle?",
+     "fr": "Quelles données ne suffisent PAS toujours à fixer un seul triangle ?",
+     "ht": "Ki enfòmasyon ki PA toujou ase pou fiks yon sèl triyang?",
+     "es": "¿Qué datos NO bastan siempre para determinar un solo triángulo?"
+    },
+    "o": {
+     "en": [
+      "Two angles and a side (AAS)",
+      "The hypotenuse and one side of a right-angled triangle (RHS)",
+      "Two sides and an acute angle that is not between them (SSA)",
+      "Three sides (SSS)"
+     ],
+     "fr": [
+      "Deux angles et un côté (AAC)",
+      "L’hypoténuse et un côté d’un triangle rectangle",
+      "Deux côtés et un angle aigu qui n’est pas entre eux (CCA)",
+      "Trois côtés (CCC)"
+     ],
+     "ht": [
+      "De ang ak yon kote (AAK)",
+      "Ipotenuz la ak yon kote yon triyang rektang",
+      "De kote ak yon ang egi ki pa ant yo (KKA)",
+      "Twa kote (KKK)"
+     ],
+     "es": [
+      "Dos ángulos y un lado (AAL)",
+      "La hipotenusa y un cateto de un triángulo rectángulo",
+      "Dos lados y un ángulo agudo que no está entre ellos (LLA)",
+      "Tres lados (LLL)"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "SSA with an acute angle can give two triangles (the swinging side reaches the arm at two points). AAS, RHS and SSS always fix one triangle.",
+     "fr": "CCA avec un angle aigu peut donner deux triangles (le côté qui pivote atteint la demi-droite en deux points). AAC, hypoténuse-côté et CCC fixent toujours un triangle.",
+     "ht": "KKA ak yon ang egi ka bay de triyang (kote k ap vire a rive sou bra a nan de pwen). AAK, ipotenuz-kote ak KKK toujou fiks yon triyang.",
+     "es": "LLA con un ángulo agudo puede dar dos triángulos (el lado que gira alcanza la semirrecta en dos puntos). AAL, hipotenusa-cateto y LLL siempre determinan un triángulo."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A triangle has sides n, n + 3 and 2n cm, where n is a whole number. What is the SMALLEST possible n?",
+     "fr": "Un triangle a des côtés de n, n + 3 et 2n cm, où n est un nombre entier. Quelle est la PLUS PETITE valeur possible de n ?",
+     "ht": "Yon triyang gen kote n, n + 3 ak 2n cm, kote n se yon nonb antye. Ki PI PITI valè n ki posib?",
+     "es": "Un triángulo tiene lados de n, n + 3 y 2n cm, con n entero. ¿Cuál es el MENOR valor posible de n?"
+    },
+    "a": "2",
+    "calc": "3/2+0.5",
+    "why": {
+     "en": "Test all three: n + (n + 3) > 2n gives 3 > 0, always true; n + 2n > n + 3 gives 2n > 3, so n > 1.5; (n + 3) + 2n > n is always true. Smallest whole n = 2: sides 2, 5, 4, and 2 + 4 = 6 > 5 ✓. n = 1 gives 1, 4, 2 and 1 + 2 < 4 ✗.",
+     "fr": "Teste les trois : n + (n + 3) > 2n donne 3 > 0, toujours vrai ; n + 2n > n + 3 donne 2n > 3, donc n > 1,5 ; (n + 3) + 2n > n est toujours vrai. Le plus petit entier est n = 2 : côtés 2, 5, 4, et 2 + 4 = 6 > 5 ✓. n = 1 donne 1, 4, 2 et 1 + 2 < 4 ✗.",
+     "ht": "Teste tou le twa: n + (n + 3) > 2n bay 3 > 0, toujou vre; n + 2n > n + 3 bay 2n > 3, kidonk n > 1.5; (n + 3) + 2n > n toujou vre. Pi piti nonb antye a se n = 2: kote 2, 5, 4, e 2 + 4 = 6 > 5 ✓. n = 1 bay 1, 4, 2 e 1 + 2 < 4 ✗.",
+     "es": "Prueba las tres: n + (n + 3) > 2n da 3 > 0, siempre cierto; n + 2n > n + 3 da 2n > 3, así que n > 1.5; (n + 3) + 2n > n siempre es cierto. El menor entero es n = 2: lados 2, 5, 4, y 2 + 4 = 6 > 5 ✓. n = 1 da 1, 4, 2 y 1 + 2 < 4 ✗."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): right, acute or obtuse? Two sides of a triangle are 5 cm and 12 cm. (1) In A1 to A9 of the built-in sheet type the whole-number third sides 8, 9, 10, 11, 12, 13, 14, 15, 16. (2) In B1 type =A1*A1-25-144 and copy it down to B9: when the third side is the longest, a positive number means obtuse, 0 means right-angled and a negative number means acute. (3) In C1 type =144-25-A1*A1 and copy it down to C9: when 12 cm is the longest side, a positive number means obtuse. (4) For each row decide which column applies (which side is the longest) and type in your journal whether the triangle is acute, right-angled or obtuse. (5) Explain why 7 and 17 are not in the list, why exactly one row gives a right-angled triangle, and how the number 13 connects to the 3-4-5 rule a builder uses. (6) Finish with two sentences on the ambiguous case: with an angle of 30°, a side of 10 cm next to it and a swinging side of 7 cm, why can two different triangles be made?",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal) : rectangle, acutangle ou obtusangle ? Deux côtés d’un triangle mesurent 5 cm et 12 cm. (1) Dans A1 à A9 du tableur intégré, tape les troisièmes côtés entiers 8, 9, 10, 11, 12, 13, 14, 15, 16. (2) Dans B1, tape =A1*A1-25-144 et recopie jusqu’à B9 : quand le troisième côté est le plus grand, un nombre positif veut dire obtus, 0 rectangle et un nombre négatif acutangle. (3) Dans C1, tape =144-25-A1*A1 et recopie jusqu’à C9 : quand le côté de 12 cm est le plus grand, un nombre positif veut dire obtus. (4) Pour chaque ligne, décide quelle colonne s’applique (quel côté est le plus grand) et tape dans ton journal si le triangle est acutangle, rectangle ou obtusangle. (5) Explique pourquoi 7 et 17 ne sont pas dans la liste, pourquoi exactement une ligne donne un triangle rectangle, et le lien entre le nombre 13 et la règle 3-4-5 des maçons. (6) Termine par deux phrases sur le cas ambigu : avec un angle de 30°, un côté de 10 cm à côté et un côté pivotant de 7 cm, pourquoi peut-on faire deux triangles différents ?",
+   "ht": "Pwojè pou ale pi fon (20–30 minit, tape nan jounal ou): rektang, egi oswa obti? De kote yon triyang mezire 5 cm ak 12 cm. (1) Nan A1 rive A9 fèy kalkil entegre a, tape twazyèm kote antye yo 8, 9, 10, 11, 12, 13, 14, 15, 16. (2) Nan B1 tape =A1*A1-25-144 epi kopye l desann rive B9: lè twazyèm kote a se pi gwo a, yon nonb pozitif vle di obti, 0 vle di rektang e yon nonb negatif vle di egi. (3) Nan C1 tape =144-25-A1*A1 epi kopye l desann rive C9: lè kote 12 cm lan se pi gwo a, yon nonb pozitif vle di obti. (4) Pou chak ranje, deside ki kolòn ki aplike (ki kote ki pi gwo) epi tape nan jounal ou si triyang lan egi, rektang oswa obti. (5) Esplike poukisa 7 ak 17 pa nan lis la, poukisa egzakteman yon ranje bay yon triyang rektang, ak ki lyen nonb 13 genyen ak règ 3-4-5 mason yo. (6) Fini ak de fraz sou ka anbigi a: ak yon ang 30°, yon kote 10 cm bò kote l ak yon kote 7 cm k ap vire, poukisa ou ka fè de triyang diferan?",
+   "es": "Proyecto para ir más lejos (20–30 minutos, escrito en tu diario): ¿rectángulo, acutángulo u obtusángulo? Dos lados de un triángulo miden 5 cm y 12 cm. (1) En A1 a A9 de la hoja de cálculo integrada escribe los terceros lados enteros 8, 9, 10, 11, 12, 13, 14, 15, 16. (2) En B1 escribe =A1*A1-25-144 y cópialo hasta B9: cuando el tercer lado es el mayor, un número positivo significa obtuso, 0 rectángulo y un número negativo acutángulo. (3) En C1 escribe =144-25-A1*A1 y cópialo hasta C9: cuando el lado de 12 cm es el mayor, un número positivo significa obtuso. (4) En cada fila decide qué columna corresponde (qué lado es el mayor) y escribe en tu diario si el triángulo es acutángulo, rectángulo u obtusángulo. (5) Explica por qué 7 y 17 no están en la lista, por qué exactamente una fila da un triángulo rectángulo y qué relación tiene el número 13 con la regla 3-4-5 de los albañiles. (6) Termina con dos frases sobre el caso ambiguo: con un ángulo de 30°, un lado de 10 cm junto a él y un lado de 7 cm que gira, ¿por qué se pueden hacer dos triángulos distintos?"
+  }
+ }
+}
