@@ -1,0 +1,1197 @@
+{
+ "skill": "M7.NS4",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Rounding, significant figures, estimation, standard form",
+  "fr": "Arrondis, chiffres significatifs, estimation, écriture scientifique",
+  "ht": "Awondi, chif enpòtan, estimasyon, fòm estanda",
+  "es": "Redondeo, cifras significativas, estimación y notación científica"
+ },
+ "goals": {
+  "en": [
+   "Round numbers to a given number of decimal places, to the nearest 10, 100 or 1000, and to a given number of significant figures",
+   "Estimate calculations by rounding every number to 1 significant figure, use estimates to check answers, and find the upper and lower bounds of a rounded value",
+   "Write very large and very small numbers in standard form a × 10ⁿ (1 ≤ a < 10), convert both ways, compare them, and multiply and divide in standard form"
+  ],
+  "fr": [
+   "Arrondir un nombre à un nombre donné de décimales, à la dizaine, à la centaine ou au millier près, et à un nombre donné de chiffres significatifs",
+   "Estimer un calcul en arrondissant chaque nombre à 1 chiffre significatif, vérifier une réponse par une estimation et trouver les bornes inférieure et supérieure d’une valeur arrondie",
+   "Écrire de très grands et de très petits nombres en écriture scientifique a × 10ⁿ (1 ≤ a < 10), passer d’une écriture à l’autre, les comparer, les multiplier et les diviser"
+  ],
+  "ht": [
+   "Awondi yon nonm a yon kantite plas desimal, a dizèn, santèn oswa milye ki pi pre a, ak a yon kantite chif enpòtan",
+   "Estime yon kalkil lè w awondi chak nonm a 1 chif enpòtan, sèvi ak estimasyon pou verifye yon repons, epi jwenn limit enferyè ak limit siperyè yon valè ki awondi",
+   "Ekri nonm ki trè gwo ak nonm ki trè piti an fòm estanda a × 10ⁿ (1 ≤ a < 10), konvèti nan de direksyon yo, konpare yo, miltipliye yo ak divize yo"
+  ],
+  "es": [
+   "Redondear números a un número dado de decimales, a la decena, centena o millar más cercano y a un número dado de cifras significativas",
+   "Estimar cálculos redondeando cada número a 1 cifra significativa, usar estimaciones para comprobar respuestas y hallar las cotas inferior y superior de un valor redondeado",
+   "Escribir números muy grandes y muy pequeños en notación científica a × 10ⁿ (1 ≤ a < 10), pasar de una forma a otra, compararlos y multiplicarlos y dividirlos en notación científica"
+  ]
+ },
+ "explain": {
+  "en": [
+   "ROUNDING TO DECIMAL PLACES. Find the last digit you keep, then look only at the next digit. If it is 5 or more, the kept digit goes up by 1; if it is 4 or less, the kept digit stays. 4.6372 to 2 decimal places: keep 4.63, the next digit is 7, so 4.64. Do not round in steps (4.6372 → 4.637 → 4.64 happens to work here, but 2.4449 → 2.445 → 2.45 is wrong: 2.4449 to 2 d.p. is 2.44). A carry can spread: 9.996 to 2 d.p. is 10.00 — write the zeros, they show the accuracy.",
+   "ROUNDING TO THE NEAREST 10, 100 OR 1000. The same rule, but the digits after the kept place become zeros so the size stays right: 7849 to the nearest hundred is 7800 (the tens digit is 4), and 15 501 to the nearest thousand is 16 000 (the hundreds digit is 5).",
+   "SIGNIFICANT FIGURES (s.f.). Count from the first digit that is not zero. Leading zeros are never significant: 0.00450 has 3 s.f. (4, 5 and the final 0). Zeros between other digits always count: 3007 has 4 s.f. Final zeros after a decimal point count (12.0 cm says the ruler read to tenths); final zeros in a whole number such as 52 000 are ambiguous unless we are told. To round to n s.f., keep n significant digits and fill with zeros up to the decimal point: 52 780 to 2 s.f. is 53 000; 0.08362 to 2 s.f. is 0.084.",
+   "ESTIMATING. Round every number to 1 significant figure, then calculate in your head: 48.7 × 21.3 ≈ 50 × 20 = 1000. For a quotient, dividing by a small number makes things bigger: 6.12 × 39.8 ÷ 0.198 ≈ 6 × 40 ÷ 0.2 = 240 ÷ 0.2 = 1200. Always estimate before trusting a calculator: if you get 999.6 for 19.6 × 5.1, the estimate 20 × 5 = 100 shows the decimal point slipped.",
+   "BOUNDS. A rounded value hides a range. If a length is 7.4 cm to 1 decimal place, the real length is at least 7.35 cm (the lower bound) and less than 7.45 cm (the upper bound): 7.35 ≤ x < 7.45. Half of the rounding unit goes each way: 2400 to the nearest hundred lies between 2350 and 2450.",
+   "STANDARD FORM (scientific notation). A number is written a × 10ⁿ with 1 ≤ a < 10 and n a whole number. Large numbers have a positive power: 340 000 = 3.4 × 10⁵ (the point moves 5 places). Small numbers have a negative power: 0.00072 = 7.2 × 10⁻⁴ (the point moves 4 places to reach 7.2). 42 × 10⁴ is NOT standard form because 42 is not between 1 and 10. In the answer box type the power with ^, for example 7.2×10^-4.",
+   "CALCULATING AND COMPARING. To multiply, multiply the a parts and add the powers: (3 × 10⁴) × (2.5 × 10³) = 7.5 × 10⁷. To divide, divide the a parts and subtract the powers: (8.4 × 10⁹) ÷ (2.1 × 10³) = 4 × 10⁶. If the a part leaves 1 to 10, adjust: 24 × 10⁴ = 2.4 × 10⁵. To compare, look at the powers first (a bigger power means a bigger positive number), then at a: 3.1 × 10⁻⁴ > 9 × 10⁻⁵ because −4 > −5."
+  ],
+  "fr": [
+   "ARRONDIR À UN NOMBRE DE DÉCIMALES. Repère le dernier chiffre que tu gardes, puis regarde seulement le chiffre suivant. S’il vaut 5 ou plus, le chiffre gardé augmente de 1 ; s’il vaut 4 ou moins, il ne change pas. 4,6372 au centième (2 décimales) : on garde 4,63, le chiffre suivant est 7, donc 4,64. N’arrondis pas par étapes (2,4449 → 2,445 → 2,45 est faux : 2,4449 au centième vaut 2,44). Une retenue peut se propager : 9,996 au centième vaut 10,00 — écris les zéros, ils montrent la précision.",
+   "ARRONDIR À LA DIZAINE, À LA CENTAINE OU AU MILLIER. Même règle, mais les chiffres après le rang gardé deviennent des zéros pour garder la bonne taille : 7849 à la centaine près vaut 7800 (le chiffre des dizaines est 4), et 15 501 au millier près vaut 16 000 (le chiffre des centaines est 5).",
+   "CHIFFRES SIGNIFICATIFS (c.s.). On compte à partir du premier chiffre qui n’est pas zéro. Les zéros du début ne sont jamais significatifs : 0,00450 a 3 c.s. (4, 5 et le 0 final). Les zéros entre deux autres chiffres comptent toujours : 3007 a 4 c.s. Les zéros finaux après la virgule comptent (12,0 cm dit que la règle lisait les dixièmes) ; les zéros finaux d’un entier comme 52 000 sont ambigus si on ne le précise pas. Pour arrondir à n c.s., garde n chiffres significatifs et complète par des zéros jusqu’à la virgule : 52 780 à 2 c.s. vaut 53 000 ; 0,08362 à 2 c.s. vaut 0,084.",
+   "ESTIMER. Arrondis chaque nombre à 1 chiffre significatif, puis calcule de tête : 48,7 × 21,3 ≈ 50 × 20 = 1000. Diviser par un petit nombre rend plus grand : 6,12 × 39,8 ÷ 0,198 ≈ 6 × 40 ÷ 0,2 = 240 ÷ 0,2 = 1200. Estime toujours avant de faire confiance à la calculatrice : si tu obtiens 999,6 pour 19,6 × 5,1, l’estimation 20 × 5 = 100 montre que la virgule a glissé.",
+   "ENCADREMENT ET BORNES. Une valeur arrondie cache un intervalle. Si une longueur vaut 7,4 cm au dixième près, la vraie longueur est au moins 7,35 cm (borne inférieure) et strictement moins de 7,45 cm (borne supérieure) : 7,35 ≤ x < 7,45. La moitié de l’unité d’arrondi va de chaque côté : 2400 à la centaine près est entre 2350 et 2450.",
+   "ÉCRITURE SCIENTIFIQUE. Un nombre s’écrit a × 10ⁿ avec 1 ≤ a < 10 et n entier. Les grands nombres ont une puissance positive : 340 000 = 3,4 × 10⁵ (la virgule se déplace de 5 rangs). Les petits nombres ont une puissance négative : 0,00072 = 7,2 × 10⁻⁴ (la virgule se déplace de 4 rangs pour arriver à 7,2). 42 × 10⁴ n’est PAS une écriture scientifique, car 42 n’est pas entre 1 et 10. Dans la case réponse, tape la puissance avec ^, par exemple 7.2×10^-4.",
+   "CALCULER ET COMPARER. Pour multiplier, on multiplie les parties a et on additionne les puissances : (3 × 10⁴) × (2,5 × 10³) = 7,5 × 10⁷. Pour diviser, on divise les parties a et on soustrait les puissances : (8,4 × 10⁹) ÷ (2,1 × 10³) = 4 × 10⁶. Si la partie a sort de 1 à 10, on ajuste : 24 × 10⁴ = 2,4 × 10⁵. Pour comparer, regarde d’abord les puissances (une puissance plus grande donne un nombre positif plus grand), puis a : 3,1 × 10⁻⁴ > 9 × 10⁻⁵ car −4 > −5."
+  ],
+  "ht": [
+   "AWONDI A YON KANTITE PLAS DESIMAL. Jwenn dènye chif ou kenbe a, epi gade sèlman chif ki vini apre l la. Si li 5 oswa plis, chif ou kenbe a monte 1; si li 4 oswa mwens, li pa chanje. 4,6372 a 2 plas desimal: kenbe 4,63, chif apre a se 7, kidonk 4,64. Pa awondi pa etap (2,4449 → 2,445 → 2,45 pa bon: 2,4449 a 2 plas desimal se 2,44). Yon retni ka pwopaje: 9,996 a 2 plas desimal se 10,00 — ekri zewo yo, yo montre presizyon an.",
+   "AWONDI A DIZÈN, SANTÈN OSWA MILYE KI PI PRE A. Menm règ la, men chif ki apre plas ou kenbe a tounen zewo pou nonm nan kenbe bon gwosè a: 7849 a santèn ki pi pre a se 7800 (chif dizèn yo se 4), epi 15 501 a milye ki pi pre a se 16 000 (chif santèn yo se 5).",
+   "CHIF ENPÒTAN (c.e.). Konte apati premye chif ki pa zewo a. Zewo ki devan yo pa janm enpòtan: 0,00450 gen 3 c.e. (4, 5 ak dènye 0 a). Zewo ki ant lòt chif toujou konte: 3007 gen 4 c.e. Zewo ki nan bout apre vigil la konte (12,0 cm vle di règ la te li dizyèm yo); zewo nan bout yon nonm antye tankou 52 000 pa klè si yo pa di nou. Pou awondi a n c.e., kenbe n chif enpòtan epi mete zewo jiska vigil la: 52 780 a 2 c.e. se 53 000; 0,08362 a 2 c.e. se 0,084.",
+   "ESTIME. Awondi chak nonm a 1 chif enpòtan, apre kalkile nan tèt ou: 48,7 × 21,3 ≈ 50 × 20 = 1000. Divize pa yon ti nonm fè rezilta a pi gwo: 6,12 × 39,8 ÷ 0,198 ≈ 6 × 40 ÷ 0,2 = 240 ÷ 0,2 = 1200. Toujou estime anvan ou fè kalkilatris la konfyans: si ou jwenn 999,6 pou 19,6 × 5,1, estimasyon 20 × 5 = 100 montre vigil la glise.",
+   "LIMIT YO. Yon valè ki awondi kache yon entèval. Si yon longè se 7,4 cm a 1 plas desimal, vrè longè a omwen 7,35 cm (limit enferyè) epi mwens pase 7,45 cm (limit siperyè): 7,35 ≤ x < 7,45. Mwatye inite awondi a ale chak bò: 2400 a santèn ki pi pre a ant 2350 ak 2450.",
+   "FÒM ESTANDA (notasyon syantifik). Yon nonm ekri a × 10ⁿ ak 1 ≤ a < 10 epi n yon nonm antye. Gwo nonm gen yon pisans pozitif: 340 000 = 3,4 × 10⁵ (vigil la deplase 5 plas). Ti nonm gen yon pisans negatif: 0,00072 = 7,2 × 10⁻⁴ (vigil la deplase 4 plas pou rive nan 7,2). 42 × 10⁴ PA fòm estanda paske 42 pa ant 1 ak 10. Nan bwat repons lan, tape pisans lan ak ^, pa egzanp 7.2×10^-4.",
+   "KALKILE AK KONPARE. Pou miltipliye, miltipliye pati a yo epi adisyone pisans yo: (3 × 10⁴) × (2,5 × 10³) = 7,5 × 10⁷. Pou divize, divize pati a yo epi soustrè pisans yo: (8,4 × 10⁹) ÷ (2,1 × 10³) = 4 × 10⁶. Si pati a soti deyò 1 a 10, ajiste: 24 × 10⁴ = 2,4 × 10⁵. Pou konpare, gade pisans yo anvan (yon pisans ki pi gwo bay yon nonm pozitif ki pi gwo), apre gade a: 3,1 × 10⁻⁴ > 9 × 10⁻⁵ paske −4 > −5."
+  ],
+  "es": [
+   "REDONDEAR A UN NÚMERO DE DECIMALES. Busca la última cifra que conservas y mira solo la cifra siguiente. Si es 5 o más, la cifra conservada sube 1; si es 4 o menos, se queda igual. 4,6372 a 2 decimales: se conserva 4,63, la cifra siguiente es 7, así que 4,64. No redondees por pasos (2,4449 → 2,445 → 2,45 es incorrecto: 2,4449 a 2 decimales es 2,44). Un acarreo puede propagarse: 9,996 a 2 decimales es 10,00 — escribe los ceros, muestran la precisión.",
+   "REDONDEAR A LA DECENA, CENTENA O MILLAR MÁS CERCANO. La misma regla, pero las cifras después de la posición conservada se vuelven ceros para mantener el tamaño: 7849 a la centena más cercana es 7800 (la cifra de las decenas es 4), y 15 501 al millar más cercano es 16 000 (la cifra de las centenas es 5).",
+   "CIFRAS SIGNIFICATIVAS (c.s.). Se cuenta desde la primera cifra que no es cero. Los ceros iniciales nunca son significativos: 0,00450 tiene 3 c.s. (4, 5 y el 0 final). Los ceros entre otras cifras siempre cuentan: 3007 tiene 4 c.s. Los ceros finales después de la coma cuentan (12,0 cm dice que la regla leía décimas); los ceros finales de un entero como 52 000 son ambiguos si no se indica. Para redondear a n c.s., conserva n cifras significativas y rellena con ceros hasta la coma: 52 780 a 2 c.s. es 53 000; 0,08362 a 2 c.s. es 0,084.",
+   "ESTIMAR. Redondea cada número a 1 cifra significativa y calcula mentalmente: 48,7 × 21,3 ≈ 50 × 20 = 1000. Dividir entre un número pequeño hace el resultado más grande: 6,12 × 39,8 ÷ 0,198 ≈ 6 × 40 ÷ 0,2 = 240 ÷ 0,2 = 1200. Estima siempre antes de fiarte de la calculadora: si obtienes 999,6 para 19,6 × 5,1, la estimación 20 × 5 = 100 muestra que la coma se movió.",
+   "COTAS. Un valor redondeado esconde un intervalo. Si una longitud es 7,4 cm a 1 decimal, la longitud real es al menos 7,35 cm (cota inferior) y menos de 7,45 cm (cota superior): 7,35 ≤ x < 7,45. La mitad de la unidad de redondeo va a cada lado: 2400 a la centena más cercana está entre 2350 y 2450.",
+   "NOTACIÓN CIENTÍFICA. Un número se escribe a × 10ⁿ con 1 ≤ a < 10 y n entero. Los números grandes tienen potencia positiva: 340 000 = 3,4 × 10⁵ (la coma se mueve 5 lugares). Los números pequeños tienen potencia negativa: 0,00072 = 7,2 × 10⁻⁴ (la coma se mueve 4 lugares hasta llegar a 7,2). 42 × 10⁴ NO está en notación científica porque 42 no está entre 1 y 10. En la casilla de respuesta escribe la potencia con ^, por ejemplo 7.2×10^-4.",
+   "CALCULAR Y COMPARAR. Para multiplicar, se multiplican las partes a y se suman las potencias: (3 × 10⁴) × (2,5 × 10³) = 7,5 × 10⁷. Para dividir, se dividen las partes a y se restan las potencias: (8,4 × 10⁹) ÷ (2,1 × 10³) = 4 × 10⁶. Si la parte a sale de 1 a 10, se ajusta: 24 × 10⁴ = 2,4 × 10⁵. Para comparar, mira primero las potencias (una potencia mayor da un número positivo mayor) y luego a: 3,1 × 10⁻⁴ > 9 × 10⁻⁵ porque −4 > −5."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Round 0.040762 to 3 significant figures.",
+    "fr": "Arrondis 0,040762 à 3 chiffres significatifs.",
+    "ht": "Awondi 0,040762 a 3 chif enpòtan.",
+    "es": "Redondea 0,040762 a 3 cifras significativas."
+   },
+   "steps": {
+    "en": [
+     "The leading zeros 0.0 are not significant. The first significant figure is 4.",
+     "The three significant figures are 4, 0, 7 (the zero between 4 and 7 counts).",
+     "The next digit is 6, which is 5 or more, so 7 goes up to 8.",
+     "Answer 0.0408 — keep the leading zeros so the size stays right."
+    ],
+    "fr": [
+     "Les zéros du début 0,0 ne sont pas significatifs. Le premier chiffre significatif est 4.",
+     "Les trois chiffres significatifs sont 4, 0, 7 (le zéro entre 4 et 7 compte).",
+     "Le chiffre suivant est 6, donc 5 ou plus : 7 devient 8.",
+     "Réponse 0,0408 — on garde les zéros du début pour garder la bonne taille."
+    ],
+    "ht": [
+     "Zewo ki devan yo 0,0 pa enpòtan. Premye chif enpòtan an se 4.",
+     "Twa chif enpòtan yo se 4, 0, 7 (zewo ki ant 4 ak 7 la konte).",
+     "Chif ki vini apre a se 6, li 5 oswa plis, kidonk 7 tounen 8.",
+     "Repons 0,0408 — kenbe zewo ki devan yo pou nonm nan kenbe bon gwosè a."
+    ],
+    "es": [
+     "Los ceros iniciales 0,0 no son significativos. La primera cifra significativa es 4.",
+     "Las tres cifras significativas son 4, 0, 7 (el cero entre 4 y 7 cuenta).",
+     "La cifra siguiente es 6, que es 5 o más, así que 7 sube a 8.",
+     "Respuesta 0,0408 — se conservan los ceros iniciales para mantener el tamaño."
+    ]
+   },
+   "answer": {
+    "en": "0.0408",
+    "fr": "0,0408",
+    "ht": "0,0408",
+    "es": "0,0408"
+   }
+  },
+  {
+   "q": {
+    "en": "Estimate 412 × 0.0487 ÷ 19.6, then check with the exact value.",
+    "fr": "Estime 412 × 0,0487 ÷ 19,6, puis vérifie avec la valeur exacte.",
+    "ht": "Estime 412 × 0,0487 ÷ 19,6, apre verifye ak valè egzak la.",
+    "es": "Estima 412 × 0,0487 ÷ 19,6 y luego comprueba con el valor exacto."
+   },
+   "steps": {
+    "en": [
+     "Round each number to 1 s.f.: 412 ≈ 400, 0.0487 ≈ 0.05, 19.6 ≈ 20.",
+     "400 × 0.05 = 20 (5% of 400).",
+     "20 ÷ 20 = 1, so the answer should be about 1.",
+     "Exact (calculator): 412 × 0.0487 = 20.0644 and 20.0644 ÷ 19.6 ≈ 1.024 — close to 1 ✓."
+    ],
+    "fr": [
+     "On arrondit chaque nombre à 1 c.s. : 412 ≈ 400, 0,0487 ≈ 0,05, 19,6 ≈ 20.",
+     "400 × 0,05 = 20 (5 % de 400).",
+     "20 ÷ 20 = 1, donc la réponse doit être environ 1.",
+     "Valeur exacte (calculatrice) : 412 × 0,0487 = 20,0644 et 20,0644 ÷ 19,6 ≈ 1,024 — proche de 1 ✓."
+    ],
+    "ht": [
+     "Awondi chak nonm a 1 c.e.: 412 ≈ 400, 0,0487 ≈ 0,05, 19,6 ≈ 20.",
+     "400 × 0,05 = 20 (5 % 400).",
+     "20 ÷ 20 = 1, kidonk repons lan dwe anviwon 1.",
+     "Valè egzak (kalkilatris): 412 × 0,0487 = 20,0644 epi 20,0644 ÷ 19,6 ≈ 1,024 — pre 1 ✓."
+    ],
+    "es": [
+     "Se redondea cada número a 1 c.s.: 412 ≈ 400, 0,0487 ≈ 0,05, 19,6 ≈ 20.",
+     "400 × 0,05 = 20 (el 5 % de 400).",
+     "20 ÷ 20 = 1, así que la respuesta debe ser aproximadamente 1.",
+     "Valor exacto (calculadora): 412 × 0,0487 = 20,0644 y 20,0644 ÷ 19,6 ≈ 1,024 — cerca de 1 ✓."
+    ]
+   },
+   "answer": {
+    "en": "about 1 (exact ≈ 1.024)",
+    "fr": "environ 1 (valeur exacte ≈ 1,024)",
+    "ht": "anviwon 1 (egzak ≈ 1,024)",
+    "es": "aproximadamente 1 (exacto ≈ 1,024)"
+   }
+  },
+  {
+   "q": {
+    "en": "Calculate (4.8 × 10⁶) × (5 × 10⁻²) and give the answer in standard form.",
+    "fr": "Calcule (4,8 × 10⁶) × (5 × 10⁻²) et donne la réponse en écriture scientifique.",
+    "ht": "Kalkile (4,8 × 10⁶) × (5 × 10⁻²) epi bay repons lan an fòm estanda.",
+    "es": "Calcula (4,8 × 10⁶) × (5 × 10⁻²) y da la respuesta en notación científica."
+   },
+   "steps": {
+    "en": [
+     "Multiply the a parts: 4.8 × 5 = 24.",
+     "Add the powers: 6 + (−2) = 4, so 24 × 10⁴.",
+     "24 is not between 1 and 10: 24 = 2.4 × 10¹.",
+     "So 2.4 × 10¹ × 10⁴ = 2.4 × 10⁵ (= 240 000)."
+    ],
+    "fr": [
+     "On multiplie les parties a : 4,8 × 5 = 24.",
+     "On additionne les puissances : 6 + (−2) = 4, donc 24 × 10⁴.",
+     "24 n’est pas entre 1 et 10 : 24 = 2,4 × 10¹.",
+     "Donc 2,4 × 10¹ × 10⁴ = 2,4 × 10⁵ (= 240 000)."
+    ],
+    "ht": [
+     "Miltipliye pati a yo: 4,8 × 5 = 24.",
+     "Adisyone pisans yo: 6 + (−2) = 4, kidonk 24 × 10⁴.",
+     "24 pa ant 1 ak 10: 24 = 2,4 × 10¹.",
+     "Kidonk 2,4 × 10¹ × 10⁴ = 2,4 × 10⁵ (= 240 000)."
+    ],
+    "es": [
+     "Se multiplican las partes a: 4,8 × 5 = 24.",
+     "Se suman las potencias: 6 + (−2) = 4, así que 24 × 10⁴.",
+     "24 no está entre 1 y 10: 24 = 2,4 × 10¹.",
+     "Así, 2,4 × 10¹ × 10⁴ = 2,4 × 10⁵ (= 240 000)."
+    ]
+   },
+   "answer": {
+    "en": "2.4 × 10⁵",
+    "fr": "2,4 × 10⁵",
+    "ht": "2,4 × 10⁵",
+    "es": "2,4 × 10⁵"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Rounding to decimal places and to the nearest 10, 100 or 1000",
+    "fr": "Arrondir à un nombre de décimales et à la dizaine, la centaine ou le millier",
+    "ht": "Awondi a plas desimal ak a dizèn, santèn oswa milye",
+    "es": "Redondear a decimales y a la decena, centena o millar"
+   },
+   "world": {
+    "en": "Athletics results are given to hundredths of a second: the men’s 100 m world record, 9.58 s, was set by Usain Bolt of Jamaica in Berlin in 2009. Heights on maps are rounded too — Haiti’s highest peak, Pic la Selle, is usually given as about 2,680 m.",
+    "fr": "En athlétisme, les temps sont donnés au centième de seconde : le record du monde masculin du 100 m, 9,58 s, a été établi par le Jamaïcain Usain Bolt à Berlin en 2009. Les altitudes des cartes sont arrondies aussi — le plus haut sommet d’Haïti, le pic la Selle, est en général donné à environ 2 680 m.",
+    "ht": "Nan atletis, yo bay tan yo a santyèm segonn: rekò mondyal 100 m gason an, 9,58 s, se Jamayiken Usain Bolt ki fè l Bèlen an 2009. Wotè sou kat yo awondi tou — pi wo pik Ayiti, Pik la Sèl, yo souvan bay li anviwon 2 680 m.",
+    "es": "En atletismo los tiempos se dan en centésimas de segundo: el récord mundial masculino de 100 m, 9,58 s, lo logró el jamaicano Usain Bolt en Berlín en 2009. Las alturas de los mapas también se redondean: el pico más alto de Haití, el Pic la Selle, suele darse como de unos 2680 m."
+   }
+  },
+  {
+   "focus": {
+    "en": "Significant figures",
+    "fr": "Les chiffres significatifs",
+    "ht": "Chif enpòtan",
+    "es": "Cifras significativas"
+   },
+   "world": {
+    "en": "The International System of Units (SI) is looked after by the International Bureau of Weights and Measures (BIPM) at Sèvres, near Paris. Laboratories everywhere — in Port-au-Prince, Nairobi or Seoul — record a measurement with only as many significant figures as their instrument can really read.",
+    "fr": "Le Système international d’unités (SI) est géré par le Bureau international des poids et mesures (BIPM) à Sèvres, près de Paris. Partout — à Port-au-Prince, Nairobi ou Séoul — les laboratoires notent une mesure avec seulement autant de chiffres significatifs que leur instrument peut vraiment lire.",
+    "ht": "Se Biwo entènasyonal pwa ak mezi (BIPM), nan Sèvres toupre Pari, ki okipe Sistèm entènasyonal inite yo (SI). Tout kote — Pòtoprens, Nairobi oswa Seoul — laboratwa yo note yon mezi ak sèlman kantite chif enpòtan enstriman yo ka li toutbon.",
+    "es": "El Sistema Internacional de Unidades (SI) está a cargo de la Oficina Internacional de Pesas y Medidas (BIPM), en Sèvres, cerca de París. En todas partes — Puerto Príncipe, Nairobi o Seúl — los laboratorios anotan una medida solo con las cifras significativas que su instrumento puede leer de verdad."
+   }
+  },
+  {
+   "focus": {
+    "en": "Estimating and checking answers; upper and lower bounds",
+    "fr": "Estimer et vérifier ; bornes inférieure et supérieure",
+    "ht": "Estime ak verifye repons; limit enferyè ak siperyè",
+    "es": "Estimar y comprobar respuestas; cotas inferior y superior"
+   },
+   "world": {
+    "en": "Market sellers from Port-au-Prince to Dakar and Lima add prices in their heads by rounding, then give the exact change. Engineers do the same before a bridge or a water tank is built: a quick 1-significant-figure estimate catches a slipped decimal point before it becomes an expensive mistake.",
+    "fr": "Des vendeurs de marché, de Port-au-Prince à Dakar et à Lima, additionnent les prix de tête en arrondissant, puis rendent la monnaie exacte. Les ingénieurs font de même avant de construire un pont ou un réservoir : une estimation rapide à 1 chiffre significatif repère une virgule mal placée avant qu’elle coûte cher.",
+    "ht": "Machann nan mache, soti Pòtoprens rive Dakar ak Lima, adisyone pri nan tèt yo lè yo awondi, apre yo bay monnen egzak la. Enjenyè fè menm bagay anvan yo bati yon pon oswa yon rezèvwa dlo: yon estimasyon rapid a 1 chif enpòtan jwenn yon vigil ki mal plase anvan li tounen yon erè ki koute chè.",
+    "es": "Los vendedores de mercado, de Puerto Príncipe a Dakar y Lima, suman precios mentalmente redondeando y luego dan el cambio exacto. Los ingenieros hacen lo mismo antes de construir un puente o un depósito de agua: una estimación rápida a 1 cifra significativa detecta una coma mal puesta antes de que sea un error caro."
+   }
+  },
+  {
+   "focus": {
+    "en": "Standard form for very large numbers",
+    "fr": "L’écriture scientifique des très grands nombres",
+    "ht": "Fòm estanda pou nonm ki trè gwo",
+    "es": "Notación científica para números muy grandes"
+   },
+   "world": {
+    "en": "The Earth is about 150 million km from the Sun (about 1.5 × 10⁸ km), and light travels at about 300,000 km/s (3 × 10⁵ km/s), so sunlight takes about 500 seconds — a little over 8 minutes — to reach us. Astronomers in Chile’s Atacama Desert, the Canary Islands and South Africa work with numbers like these every night.",
+    "fr": "La Terre est à environ 150 millions de km du Soleil (environ 1,5 × 10⁸ km) et la lumière va à environ 300 000 km/s (3 × 10⁵ km/s) : la lumière du Soleil met donc environ 500 secondes — un peu plus de 8 minutes — pour nous parvenir. Les astronomes du désert d’Atacama au Chili, des îles Canaries et d’Afrique du Sud manient ces nombres chaque nuit.",
+    "ht": "Latè a anviwon 150 milyon km de Solèy la (anviwon 1,5 × 10⁸ km), epi limyè vwayaje anviwon 300 000 km/s (3 × 10⁵ km/s), kidonk limyè solèy la pran anviwon 500 segonn — yon ti kras plis pase 8 minit — pou rive jwenn nou. Astwonòm nan dezè Atakama nan Chili, nan Zile Kanari ak nan Afrik di Sid travay ak nonm konsa chak swa.",
+    "es": "La Tierra está a unos 150 millones de km del Sol (unos 1,5 × 10⁸ km) y la luz viaja a unos 300 000 km/s (3 × 10⁵ km/s), así que la luz del Sol tarda unos 500 segundos — algo más de 8 minutos — en llegar. Los astrónomos del desierto de Atacama en Chile, de las islas Canarias y de Sudáfrica usan números así cada noche."
+   }
+  },
+  {
+   "focus": {
+    "en": "Very small numbers; comparing and calculating in standard form",
+    "fr": "Les très petits nombres ; comparer et calculer en écriture scientifique",
+    "ht": "Nonm ki trè piti; konpare ak kalkile an fòm estanda",
+    "es": "Números muy pequeños; comparar y calcular en notación científica"
+   },
+   "world": {
+    "en": "A human red blood cell is about 0.008 mm across (8 × 10⁻³ mm) and a hair is roughly 0.1 mm thick. At the other end, the United Nations estimates the world’s population at about 8 billion people (8 × 10⁹); Haiti has roughly 11 to 12 million. Doctors, biologists and statisticians move between these scales with standard form.",
+    "fr": "Un globule rouge humain mesure environ 0,008 mm de diamètre (8 × 10⁻³ mm) et un cheveu à peu près 0,1 mm d’épaisseur. À l’autre bout, les Nations unies estiment la population mondiale à environ 8 milliards de personnes (8 × 10⁹) ; Haïti compte à peu près 11 à 12 millions d’habitants. Médecins, biologistes et statisticiens passent d’une échelle à l’autre grâce à l’écriture scientifique.",
+    "ht": "Yon globil wouj moun mezire anviwon 0,008 mm lajè (8 × 10⁻³ mm) epi yon cheve gen apeprè 0,1 mm epesè. Nan lòt bout la, Nasyonzini estime popilasyon mondyal la anviwon 8 milya moun (8 × 10⁹); Ayiti gen apeprè 11 a 12 milyon moun. Doktè, byolojis ak estatistisyen pase de yon echèl a yon lòt ak fòm estanda.",
+    "es": "Un glóbulo rojo humano mide unos 0,008 mm de diámetro (8 × 10⁻³ mm) y un cabello tiene aproximadamente 0,1 mm de grosor. En el otro extremo, las Naciones Unidas estiman la población mundial en unos 8 000 millones de personas (8 × 10⁹); Haití tiene aproximadamente entre 11 y 12 millones. Médicos, biólogos y estadísticos pasan de una escala a otra con la notación científica."
+   }
+  }
+ ],
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M5.NBT1 — Decimals to thousandths: place value and all four operations): Calculate 12.6 − 4.75.",
+    "fr": "Révision (M5.NBT1 — Décimaux jusqu’aux millièmes : valeur de position et quatre opérations) : Calcule 12,6 − 4,75.",
+    "ht": "Revizyon (M5.NBT1 — Desimal jiska milyèm: valè pozisyon ak kat operasyon): Kalkile 12,6 − 4,75.",
+    "es": "Repaso (M5.NBT1 — Decimales hasta los milésimos: valor posicional y las cuatro operaciones): Calcula 12,6 − 4,75."
+   },
+   "a": "7.85",
+   "calc": "12.6-4.75",
+   "why": {
+    "en": "Line up the decimal points and write 12.60 − 4.75 = 7.85. Lining up place values is also the key to rounding: you must know which digit is the tenths and which is the hundredths.",
+    "fr": "On aligne les virgules : 12,60 − 4,75 = 7,85. Aligner les rangs est aussi la clé pour arrondir : il faut savoir quel chiffre est celui des dixièmes et lequel celui des centièmes.",
+    "ht": "Aliyen vigil yo: 12,60 − 4,75 = 7,85. Aliyen plas yo se kle pou awondi tou: fòk ou konnen ki chif ki dizyèm ak ki chif ki santyèm.",
+    "es": "Se alinean las comas: 12,60 − 4,75 = 7,85. Alinear las posiciones también es la clave para redondear: hay que saber qué cifra son las décimas y cuál las centésimas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.EE1 — Whole-number exponents and square numbers): What is the value of 10⁵?",
+    "fr": "Révision (M6.EE1 — Puissances entières et carrés) : Quelle est la valeur de 10⁵ ?",
+    "ht": "Revizyon (M6.EE1 — Ekspozan nonm antye ak nonm kare): Ki valè 10⁵?",
+    "es": "Repaso (M6.EE1 — Exponentes naturales y números cuadrados): ¿Cuál es el valor de 10⁵?"
+   },
+   "a": "100000",
+   "calc": "10*10*10*10*10",
+   "why": {
+    "en": "10⁵ = 10 × 10 × 10 × 10 × 10 = 100 000: a 1 followed by 5 zeros. That is why 3.4 × 10⁵ = 340 000 in standard form.",
+    "fr": "10⁵ = 10 × 10 × 10 × 10 × 10 = 100 000 : un 1 suivi de 5 zéros. C’est pourquoi 3,4 × 10⁵ = 340 000 en écriture scientifique.",
+    "ht": "10⁵ = 10 × 10 × 10 × 10 × 10 = 100 000: yon 1 ak 5 zewo dèyè l. Se poutèt sa 3,4 × 10⁵ = 340 000 an fòm estanda.",
+    "es": "10⁵ = 10 × 10 × 10 × 10 × 10 = 100 000: un 1 seguido de 5 ceros. Por eso 3,4 × 10⁵ = 340 000 en notación científica."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.NS2 — Multiply and divide rational numbers; terminating/repeating decimals): Write 5/8 as a decimal.",
+    "fr": "Révision (M7.NS2 — Multiplier et diviser des rationnels ; décimaux finis et périodiques) : Écris 5/8 sous forme décimale.",
+    "ht": "Revizyon (M7.NS2 — Miltipliye ak divize nonm rasyonèl; desimal fini ak desimal ki repete): Ekri 5/8 an desimal.",
+    "es": "Repaso (M7.NS2 — Multiplicar y dividir números racionales; decimales exactos y periódicos): Escribe 5/8 como decimal."
+   },
+   "a": "0.625",
+   "calc": "5/8",
+   "why": {
+    "en": "5 ÷ 8 = 0.625, a terminating decimal (8 = 2³ has only the prime factor 2). Rounded to 2 decimal places it would be 0.63.",
+    "fr": "5 ÷ 8 = 0,625, un décimal fini (8 = 2³ n’a que le facteur premier 2). Arrondi au centième, ce serait 0,63.",
+    "ht": "5 ÷ 8 = 0,625, yon desimal fini (8 = 2³ gen sèlman faktè premye 2). Awondi a 2 plas desimal, li ta 0,63.",
+    "es": "5 ÷ 8 = 0,625, un decimal exacto (8 = 2³ solo tiene el factor primo 2). Redondeado a 2 decimales sería 0,63."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 4.6372 to 2 decimal places.",
+    "fr": "Arrondis 4,6372 au centième (2 décimales).",
+    "ht": "Awondi 4,6372 a 2 plas desimal.",
+    "es": "Redondea 4,6372 a 2 decimales."
+   },
+   "a": "4.64",
+   "calc": "4.6372+0.0028",
+   "why": {
+    "en": "Keep 4.63; the next digit is 7 (5 or more), so the 3 goes up: 4.64.",
+    "fr": "On garde 4,63 ; le chiffre suivant est 7 (5 ou plus), donc le 3 devient 4 : 4,64.",
+    "ht": "Kenbe 4,63; chif apre a se 7 (5 oswa plis), kidonk 3 a monte: 4,64.",
+    "es": "Se conserva 4,63; la cifra siguiente es 7 (5 o más), así que el 3 sube: 4,64."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 2.4449 to 2 decimal places.",
+    "fr": "Arrondis 2,4449 au centième.",
+    "ht": "Awondi 2,4449 a 2 plas desimal.",
+    "es": "Redondea 2,4449 a 2 decimales."
+   },
+   "a": "2.44",
+   "calc": "2.4449-0.0049",
+   "why": {
+    "en": "Look only at the third decimal: 2.44|49. It is 4, so 2.44 stays. Rounding in steps (2.445 then 2.45) is a common mistake.",
+    "fr": "On regarde seulement la troisième décimale : 2,44|49. C’est 4, donc 2,44 reste. Arrondir par étapes (2,445 puis 2,45) est une erreur fréquente.",
+    "ht": "Gade sèlman twazyèm desimal la: 2,44|49. Se 4, kidonk 2,44 rete. Awondi pa etap (2,445 apre 2,45) se yon erè moun fè souvan.",
+    "es": "Mira solo la tercera cifra decimal: 2,44|49. Es 4, así que queda 2,44. Redondear por pasos (2,445 y luego 2,45) es un error frecuente."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 7849 to the nearest hundred.",
+    "fr": "Arrondis 7849 à la centaine près.",
+    "ht": "Awondi 7849 a santèn ki pi pre a.",
+    "es": "Redondea 7849 a la centena más cercana."
+   },
+   "a": "7800",
+   "calc": "78*100",
+   "why": {
+    "en": "The hundreds digit is 8 and the next digit (tens) is 4, so it stays: 7800. The tens and units become zeros.",
+    "fr": "Le chiffre des centaines est 8 et le suivant (dizaines) est 4, donc il ne change pas : 7800. Dizaines et unités deviennent des zéros.",
+    "ht": "Chif santèn yo se 8 epi chif apre a (dizèn) se 4, kidonk li pa chanje: 7800. Dizèn ak inite tounen zewo.",
+    "es": "La cifra de las centenas es 8 y la siguiente (decenas) es 4, así que no cambia: 7800. Decenas y unidades pasan a ser ceros."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 15501 to the nearest thousand.",
+    "fr": "Arrondis 15501 au millier près.",
+    "ht": "Awondi 15501 a milye ki pi pre a.",
+    "es": "Redondea 15501 al millar más cercano."
+   },
+   "a": "16000",
+   "calc": "16*1000",
+   "why": {
+    "en": "The thousands digit is 5 and the hundreds digit is 5 (5 or more), so 15 goes up to 16: 16 000.",
+    "fr": "Le chiffre des milliers est 5 et celui des centaines est 5 (5 ou plus), donc 15 devient 16 : 16 000.",
+    "ht": "Chif milye yo se 5 epi chif santèn yo se 5 (5 oswa plis), kidonk 15 tounen 16: 16 000.",
+    "es": "La cifra de los millares es 5 y la de las centenas es 5 (5 o más), así que 15 sube a 16: 16 000."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 9.996 to 2 decimal places. (Type the value.)",
+    "fr": "Arrondis 9,996 au centième. (Tape la valeur.)",
+    "ht": "Awondi 9,996 a 2 plas desimal. (Tape valè a.)",
+    "es": "Redondea 9,996 a 2 decimales. (Escribe el valor.)"
+   },
+   "a": "10",
+   "calc": "9.996+0.004",
+   "why": {
+    "en": "Keep 9.99; the next digit is 6, so 9.99 goes up by 0.01 to 10.00. Written to 2 d.p. it is 10.00 — the value is 10.",
+    "fr": "On garde 9,99 ; le chiffre suivant est 6, donc 9,99 augmente de 0,01 et devient 10,00. Au centième on écrit 10,00 — la valeur est 10.",
+    "ht": "Kenbe 9,99; chif apre a se 6, kidonk 9,99 monte 0,01 e li tounen 10,00. A 2 plas desimal ou ekri 10,00 — valè a se 10.",
+    "es": "Se conserva 9,99; la cifra siguiente es 6, así que 9,99 sube 0,01 hasta 10,00. Con 2 decimales se escribe 10,00 — el valor es 10."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many significant figures does 0.00450 have?",
+    "fr": "Combien de chiffres significatifs a 0,00450 ?",
+    "ht": "Konbyen chif enpòtan 0,00450 genyen?",
+    "es": "¿Cuántas cifras significativas tiene 0,00450?"
+   },
+   "a": "3",
+   "calc": "1+1+1",
+   "why": {
+    "en": "The leading zeros 0.00 only place the point. Then 4, 5 and the final 0 (after the decimal point, it shows accuracy): 3 significant figures.",
+    "fr": "Les zéros du début 0,00 placent seulement la virgule. Puis 4, 5 et le 0 final (après la virgule, il montre la précision) : 3 chiffres significatifs.",
+    "ht": "Zewo ki devan yo 0,00 se sèlman pou plase vigil la. Apre gen 4, 5 ak dènye 0 a (apre vigil la, li montre presizyon): 3 chif enpòtan.",
+    "es": "Los ceros iniciales 0,00 solo colocan la coma. Después 4, 5 y el 0 final (tras la coma indica precisión): 3 cifras significativas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 52780 to 2 significant figures.",
+    "fr": "Arrondis 52780 à 2 chiffres significatifs.",
+    "ht": "Awondi 52780 a 2 chif enpòtan.",
+    "es": "Redondea 52780 a 2 cifras significativas."
+   },
+   "a": "53000",
+   "calc": "53*1000",
+   "why": {
+    "en": "The first two significant figures are 5 and 2; the next digit is 7, so 52 becomes 53. Fill with zeros to keep the size: 53 000.",
+    "fr": "Les deux premiers chiffres significatifs sont 5 et 2 ; le suivant est 7, donc 52 devient 53. On complète par des zéros : 53 000.",
+    "ht": "De premye chif enpòtan yo se 5 ak 2; chif apre a se 7, kidonk 52 tounen 53. Mete zewo pou kenbe gwosè a: 53 000.",
+    "es": "Las dos primeras cifras significativas son 5 y 2; la siguiente es 7, así que 52 pasa a 53. Se rellena con ceros: 53 000."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Round 0.08362 to 2 significant figures.",
+    "fr": "Arrondis 0,08362 à 2 chiffres significatifs.",
+    "ht": "Awondi 0,08362 a 2 chif enpòtan.",
+    "es": "Redondea 0,08362 a 2 cifras significativas."
+   },
+   "a": "0.084",
+   "calc": "84/1000",
+   "why": {
+    "en": "Skip the leading zeros: the significant figures start at 8. Keep 8 and 3; the next digit is 6, so 0.083 becomes 0.084.",
+    "fr": "On saute les zéros du début : les chiffres significatifs commencent à 8. On garde 8 et 3 ; le suivant est 6, donc 0,083 devient 0,084.",
+    "ht": "Sote zewo ki devan yo: chif enpòtan yo kòmanse nan 8. Kenbe 8 ak 3; chif apre a se 6, kidonk 0,083 tounen 0,084.",
+    "es": "Se saltan los ceros iniciales: las cifras significativas empiezan en 8. Se conservan 8 y 3; la siguiente es 6, así que 0,083 pasa a 0,084."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A city has 2846000 inhabitants (a made-up figure). Round this to 2 significant figures.",
+    "fr": "Une ville compte 2846000 habitants (chiffre inventé). Arrondis à 2 chiffres significatifs.",
+    "ht": "Yon vil gen 2846000 moun (chif envante). Awondi a 2 chif enpòtan.",
+    "es": "Una ciudad tiene 2846000 habitantes (cifra inventada). Redondea a 2 cifras significativas."
+   },
+   "a": "2800000",
+   "calc": "28*100000",
+   "why": {
+    "en": "Keep 2 and 8; the next digit is 4, so it stays 28. Fill with zeros: 2 800 000 (about 2.8 million).",
+    "fr": "On garde 2 et 8 ; le suivant est 4, donc 28 ne change pas. On complète : 2 800 000 (environ 2,8 millions).",
+    "ht": "Kenbe 2 ak 8; chif apre a se 4, kidonk 28 rete. Mete zewo: 2 800 000 (anviwon 2,8 milyon).",
+    "es": "Se conservan 2 y 8; la siguiente es 4, así que queda 28. Se rellena: 2 800 000 (unos 2,8 millones)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Estimate 48.7 × 21.3 by rounding each number to 1 significant figure.",
+    "fr": "Estime 48,7 × 21,3 en arrondissant chaque nombre à 1 chiffre significatif.",
+    "ht": "Estime 48,7 × 21,3 lè w awondi chak nonm a 1 chif enpòtan.",
+    "es": "Estima 48,7 × 21,3 redondeando cada número a 1 cifra significativa."
+   },
+   "a": "1000",
+   "calc": "50*20",
+   "why": {
+    "en": "48.7 ≈ 50 and 21.3 ≈ 20, so 50 × 20 = 1000. (The exact product is 1037.31, close to the estimate.)",
+    "fr": "48,7 ≈ 50 et 21,3 ≈ 20, donc 50 × 20 = 1000. (Le produit exact, 1037,31, est proche.)",
+    "ht": "48,7 ≈ 50 ak 21,3 ≈ 20, kidonk 50 × 20 = 1000. (Pwodwi egzak la, 1037,31, pre estimasyon an.)",
+    "es": "48,7 ≈ 50 y 21,3 ≈ 20, así que 50 × 20 = 1000. (El producto exacto, 1037,31, está cerca.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Estimate 6.12 × 39.8 ÷ 0.198 by rounding each number to 1 significant figure.",
+    "fr": "Estime 6,12 × 39,8 ÷ 0,198 en arrondissant chaque nombre à 1 chiffre significatif.",
+    "ht": "Estime 6,12 × 39,8 ÷ 0,198 lè w awondi chak nonm a 1 chif enpòtan.",
+    "es": "Estima 6,12 × 39,8 ÷ 0,198 redondeando cada número a 1 cifra significativa."
+   },
+   "a": "1200",
+   "calc": "6*40/0.2",
+   "why": {
+    "en": "6 × 40 = 240, and 240 ÷ 0.2 = 2400 ÷ 2 = 1200. Dividing by a number smaller than 1 makes the answer bigger.",
+    "fr": "6 × 40 = 240, et 240 ÷ 0,2 = 2400 ÷ 2 = 1200. Diviser par un nombre plus petit que 1 rend la réponse plus grande.",
+    "ht": "6 × 40 = 240, epi 240 ÷ 0,2 = 2400 ÷ 2 = 1200. Divize pa yon nonm ki pi piti pase 1 fè repons lan pi gwo.",
+    "es": "6 × 40 = 240, y 240 ÷ 0,2 = 2400 ÷ 2 = 1200. Dividir entre un número menor que 1 hace mayor la respuesta."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 340000 in standard form (type it like 3.4×10^5).",
+    "fr": "Écris 340000 en écriture scientifique (tape par exemple 3.4×10^5).",
+    "ht": "Ekri 340000 an fòm estanda (tape l konsa: 3.4×10^5).",
+    "es": "Escribe 340000 en notación científica (escríbelo como 3.4×10^5)."
+   },
+   "a": "3.4×10^5",
+   "calc": "340000",
+   "why": {
+    "en": "Move the point 5 places left to get 3.4, a number between 1 and 10: 340 000 = 3.4 × 10⁵.",
+    "fr": "On déplace la virgule de 5 rangs vers la gauche pour obtenir 3,4, entre 1 et 10 : 340 000 = 3,4 × 10⁵.",
+    "ht": "Deplase vigil la 5 plas sou bò goch pou jwenn 3,4, ki ant 1 ak 10: 340 000 = 3,4 × 10⁵.",
+    "es": "Se mueve la coma 5 lugares a la izquierda para obtener 3,4, entre 1 y 10: 340 000 = 3,4 × 10⁵."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 0.00072 in standard form (type it like 7.2×10^-4).",
+    "fr": "Écris 0,00072 en écriture scientifique (tape par exemple 7.2×10^-4).",
+    "ht": "Ekri 0,00072 an fòm estanda (tape l konsa: 7.2×10^-4).",
+    "es": "Escribe 0,00072 en notación científica (escríbelo como 7.2×10^-4)."
+   },
+   "a": "7.2×10^-4",
+   "calc": "72/100000",
+   "why": {
+    "en": "Move the point 4 places right to reach 7.2; a small number has a negative power: 0.00072 = 7.2 × 10⁻⁴.",
+    "fr": "On déplace la virgule de 4 rangs vers la droite pour arriver à 7,2 ; un petit nombre a une puissance négative : 0,00072 = 7,2 × 10⁻⁴.",
+    "ht": "Deplase vigil la 4 plas sou bò dwat pou rive nan 7,2; yon ti nonm gen yon pisans negatif: 0,00072 = 7,2 × 10⁻⁴.",
+    "es": "Se mueve la coma 4 lugares a la derecha hasta 7,2; un número pequeño tiene potencia negativa: 0,00072 = 7,2 × 10⁻⁴."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 6.05 × 10³ as an ordinary number.",
+    "fr": "Écris 6,05 × 10³ en écriture décimale ordinaire.",
+    "ht": "Ekri 6,05 × 10³ kòm yon nonm òdinè.",
+    "es": "Escribe 6,05 × 10³ como un número ordinario."
+   },
+   "a": "6050",
+   "calc": "6.05*1000",
+   "why": {
+    "en": "× 10³ moves the point 3 places right: 6.05 → 6050.",
+    "fr": "× 10³ déplace la virgule de 3 rangs vers la droite : 6,05 → 6050.",
+    "ht": "× 10³ deplase vigil la 3 plas sou bò dwat: 6,05 → 6050.",
+    "es": "× 10³ mueve la coma 3 lugares a la derecha: 6,05 → 6050."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Write 2.9 × 10⁻² as an ordinary number.",
+    "fr": "Écris 2,9 × 10⁻² en écriture décimale ordinaire.",
+    "ht": "Ekri 2,9 × 10⁻² kòm yon nonm òdinè.",
+    "es": "Escribe 2,9 × 10⁻² como un número ordinario."
+   },
+   "a": "0.029",
+   "calc": "2.9/100",
+   "why": {
+    "en": "× 10⁻² means ÷ 100: move the point 2 places left, 2.9 → 0.029.",
+    "fr": "× 10⁻² veut dire ÷ 100 : la virgule se déplace de 2 rangs vers la gauche, 2,9 → 0,029.",
+    "ht": "× 10⁻² vle di ÷ 100: vigil la deplase 2 plas sou bò goch, 2,9 → 0,029.",
+    "es": "× 10⁻² significa ÷ 100: la coma se mueve 2 lugares a la izquierda, 2,9 → 0,029."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Calculate (3 × 10⁴) × (2.5 × 10³). Give the answer in standard form or as an ordinary number.",
+    "fr": "Calcule (3 × 10⁴) × (2,5 × 10³). Donne la réponse en écriture scientifique ou en écriture ordinaire.",
+    "ht": "Kalkile (3 × 10⁴) × (2,5 × 10³). Bay repons lan an fòm estanda oswa kòm nonm òdinè.",
+    "es": "Calcula (3 × 10⁴) × (2,5 × 10³). Da la respuesta en notación científica o como número ordinario."
+   },
+   "a": "7.5×10^7",
+   "calc": "3*2.5*10^7",
+   "why": {
+    "en": "Multiply the a parts: 3 × 2.5 = 7.5. Add the powers: 4 + 3 = 7. So 7.5 × 10⁷ (= 75 000 000).",
+    "fr": "On multiplie les parties a : 3 × 2,5 = 7,5. On additionne les puissances : 4 + 3 = 7. Donc 7,5 × 10⁷ (= 75 000 000).",
+    "ht": "Miltipliye pati a yo: 3 × 2,5 = 7,5. Adisyone pisans yo: 4 + 3 = 7. Kidonk 7,5 × 10⁷ (= 75 000 000).",
+    "es": "Se multiplican las partes a: 3 × 2,5 = 7,5. Se suman las potencias: 4 + 3 = 7. Así, 7,5 × 10⁷ (= 75 000 000)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Calculate (8.4 × 10⁹) ÷ (2.1 × 10³). Give the answer in standard form or as an ordinary number.",
+    "fr": "Calcule (8,4 × 10⁹) ÷ (2,1 × 10³). Donne la réponse en écriture scientifique ou en écriture ordinaire.",
+    "ht": "Kalkile (8,4 × 10⁹) ÷ (2,1 × 10³). Bay repons lan an fòm estanda oswa kòm nonm òdinè.",
+    "es": "Calcula (8,4 × 10⁹) ÷ (2,1 × 10³). Da la respuesta en notación científica o como número ordinario."
+   },
+   "a": "4×10^6",
+   "calc": "84/21*10^6",
+   "why": {
+    "en": "Divide the a parts: 8.4 ÷ 2.1 = 4. Subtract the powers: 9 − 3 = 6. So 4 × 10⁶ (= 4 000 000).",
+    "fr": "On divise les parties a : 8,4 ÷ 2,1 = 4. On soustrait les puissances : 9 − 3 = 6. Donc 4 × 10⁶ (= 4 000 000).",
+    "ht": "Divize pati a yo: 8,4 ÷ 2,1 = 4. Soustrè pisans yo: 9 − 3 = 6. Kidonk 4 × 10⁶ (= 4 000 000).",
+    "es": "Se dividen las partes a: 8,4 ÷ 2,1 = 4. Se restan las potencias: 9 − 3 = 6. Así, 4 × 10⁶ (= 4 000 000)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The Earth is about 150 million km from the Sun. Written as 1.5 × 10ⁿ km, what is the power n?",
+    "fr": "La Terre est à environ 150 millions de km du Soleil. Écrit 1,5 × 10ⁿ km, quelle est la puissance n ?",
+    "ht": "Latè a anviwon 150 milyon km de Solèy la. Si nou ekri l 1,5 × 10ⁿ km, ki pisans n?",
+    "es": "La Tierra está a unos 150 millones de km del Sol. Escrito como 1,5 × 10ⁿ km, ¿cuál es la potencia n?"
+   },
+   "a": "8",
+   "calc": "2+6",
+   "why": {
+    "en": "150 million = 150 000 000. Moving the point 8 places left gives 1.5, so 1.5 × 10⁸ km (150 = 1.5 × 10² and a million = 10⁶; 2 + 6 = 8).",
+    "fr": "150 millions = 150 000 000. En déplaçant la virgule de 8 rangs on obtient 1,5, donc 1,5 × 10⁸ km (150 = 1,5 × 10² et un million = 10⁶ ; 2 + 6 = 8).",
+    "ht": "150 milyon = 150 000 000. Lè w deplase vigil la 8 plas ou jwenn 1,5, kidonk 1,5 × 10⁸ km (150 = 1,5 × 10² epi yon milyon = 10⁶; 2 + 6 = 8).",
+    "es": "150 millones = 150 000 000. Al mover la coma 8 lugares se obtiene 1,5, así que 1,5 × 10⁸ km (150 = 1,5 × 10² y un millón = 10⁶; 2 + 6 = 8)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Light travels about 3 × 10⁵ km per second. Using 1.5 × 10⁸ km for the Earth–Sun distance, about how many seconds does sunlight take to reach the Earth?",
+    "fr": "La lumière parcourt environ 3 × 10⁵ km par seconde. Avec 1,5 × 10⁸ km pour la distance Terre–Soleil, combien de secondes environ la lumière du Soleil met-elle pour arriver sur Terre ?",
+    "ht": "Limyè vwayaje anviwon 3 × 10⁵ km chak segonn. Si distans Latè–Solèy se 1,5 × 10⁸ km, anviwon konbyen segonn limyè solèy la pran pou rive sou Latè?",
+    "es": "La luz recorre unos 3 × 10⁵ km por segundo. Con 1,5 × 10⁸ km para la distancia Tierra–Sol, ¿cuántos segundos aproximadamente tarda la luz del Sol en llegar a la Tierra?"
+   },
+   "a": "500",
+   "calc": "150000000/300000",
+   "why": {
+    "en": "time = distance ÷ speed = (1.5 × 10⁸) ÷ (3 × 10⁵) = 0.5 × 10³ = 500 s, a little over 8 minutes.",
+    "fr": "temps = distance ÷ vitesse = (1,5 × 10⁸) ÷ (3 × 10⁵) = 0,5 × 10³ = 500 s, un peu plus de 8 minutes.",
+    "ht": "tan = distans ÷ vitès = (1,5 × 10⁸) ÷ (3 × 10⁵) = 0,5 × 10³ = 500 s, yon ti kras plis pase 8 minit.",
+    "es": "tiempo = distancia ÷ velocidad = (1,5 × 10⁸) ÷ (3 × 10⁵) = 0,5 × 10³ = 500 s, algo más de 8 minutos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A red blood cell is about 0.008 mm across. Written as 8 × 10ⁿ mm, what is the power n?",
+    "fr": "Un globule rouge mesure environ 0,008 mm de diamètre. Écrit 8 × 10ⁿ mm, quelle est la puissance n ?",
+    "ht": "Yon globil wouj mezire anviwon 0,008 mm lajè. Si nou ekri l 8 × 10ⁿ mm, ki pisans n?",
+    "es": "Un glóbulo rojo mide unos 0,008 mm de diámetro. Escrito como 8 × 10ⁿ mm, ¿cuál es la potencia n?"
+   },
+   "a": "-3",
+   "calc": "0-3",
+   "why": {
+    "en": "0.008 = 8 ÷ 1000 = 8 × 10⁻³: the point moves 3 places right to reach 8, so the power is −3.",
+    "fr": "0,008 = 8 ÷ 1000 = 8 × 10⁻³ : la virgule se déplace de 3 rangs vers la droite pour arriver à 8, donc la puissance est −3.",
+    "ht": "0,008 = 8 ÷ 1000 = 8 × 10⁻³: vigil la deplase 3 plas sou bò dwat pou rive nan 8, kidonk pisans lan se −3.",
+    "es": "0,008 = 8 ÷ 1000 = 8 × 10⁻³: la coma se mueve 3 lugares a la derecha hasta 8, así que la potencia es −3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A length is 7.4 cm, rounded to 1 decimal place. What is its lower bound, in cm?",
+    "fr": "Une longueur vaut 7,4 cm, arrondie au dixième. Quelle est sa borne inférieure, en cm ?",
+    "ht": "Yon longè se 7,4 cm, awondi a 1 plas desimal. Ki limit enferyè li, an cm?",
+    "es": "Una longitud es 7,4 cm, redondeada a 1 decimal. ¿Cuál es su cota inferior, en cm?"
+   },
+   "a": "7.35",
+   "calc": "7.4-0.05",
+   "why": {
+    "en": "Rounding to tenths means the unit is 0.1; half of it, 0.05, goes each way. Lower bound 7.4 − 0.05 = 7.35 cm (the upper bound is 7.45 cm).",
+    "fr": "Arrondir au dixième : l’unité est 0,1 ; sa moitié, 0,05, va de chaque côté. Borne inférieure 7,4 − 0,05 = 7,35 cm (la borne supérieure est 7,45 cm).",
+    "ht": "Awondi a dizyèm: inite a se 0,1; mwatye li, 0,05, ale chak bò. Limit enferyè 7,4 − 0,05 = 7,35 cm (limit siperyè a se 7,45 cm).",
+    "es": "Redondear a décimas: la unidad es 0,1; su mitad, 0,05, va a cada lado. Cota inferior 7,4 − 0,05 = 7,35 cm (la cota superior es 7,45 cm)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A crowd is reported as 2400 people, to the nearest hundred. What is the upper bound?",
+    "fr": "Une foule est annoncée à 2400 personnes, à la centaine près. Quelle est la borne supérieure ?",
+    "ht": "Yo di gen 2400 moun nan yon foul, a santèn ki pi pre a. Ki limit siperyè a?",
+    "es": "Se informa de una multitud de 2400 personas, a la centena más cercana. ¿Cuál es la cota superior?"
+   },
+   "a": "2450",
+   "calc": "2400+50",
+   "why": {
+    "en": "Half of 100 is 50, so the real number lies from 2350 up to (but not including) 2450. The upper bound is 2450.",
+    "fr": "La moitié de 100 est 50 : le vrai nombre va de 2350 jusqu’à 2450 (non compris). La borne supérieure est 2450.",
+    "ht": "Mwatye 100 se 50, kidonk vrè kantite a soti 2350 rive (san li pa rive) 2450. Limit siperyè a se 2450.",
+    "es": "La mitad de 100 es 50, así que el número real va de 2350 hasta 2450 (sin incluirlo). La cota superior es 2450."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is written in standard form?",
+    "fr": "Quel nombre est écrit en écriture scientifique ?",
+    "ht": "Ki nonm ki ekri an fòm estanda?",
+    "es": "¿Qué número está escrito en notación científica?"
+   },
+   "o": {
+    "en": [
+     "42 × 10⁴",
+     "0.42 × 10⁶",
+     "4.2 × 10⁵",
+     "4.2 + 10⁵"
+    ],
+    "fr": [
+     "42 × 10⁴",
+     "0,42 × 10⁶",
+     "4,2 × 10⁵",
+     "4,2 + 10⁵"
+    ],
+    "ht": [
+     "42 × 10⁴",
+     "0,42 × 10⁶",
+     "4,2 × 10⁵",
+     "4,2 + 10⁵"
+    ],
+    "es": [
+     "42 × 10⁴",
+     "0,42 × 10⁶",
+     "4,2 × 10⁵",
+     "4,2 + 10⁵"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Standard form needs a × 10ⁿ with 1 ≤ a < 10. 4.2 fits. 42 is too big, 0.42 too small, and 4.2 + 10⁵ is an addition. (All of the first three equal 420 000.)",
+    "fr": "L’écriture scientifique demande a × 10ⁿ avec 1 ≤ a < 10. 4,2 convient. 42 est trop grand, 0,42 trop petit, et 4,2 + 10⁵ est une addition. (Les trois premiers valent tous 420 000.)",
+    "ht": "Fòm estanda mande a × 10ⁿ ak 1 ≤ a < 10. 4,2 bon. 42 twò gwo, 0,42 twò piti, epi 4,2 + 10⁵ se yon adisyon. (Twa premye yo tout vo 420 000.)",
+    "es": "La notación científica pide a × 10ⁿ con 1 ≤ a < 10. 4,2 cumple. 42 es demasiado grande, 0,42 demasiado pequeño y 4,2 + 10⁵ es una suma. (Los tres primeros valen 420 000.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number is the largest?",
+    "fr": "Quel nombre est le plus grand ?",
+    "ht": "Ki nonm ki pi gwo a?",
+    "es": "¿Qué número es el mayor?"
+   },
+   "o": {
+    "en": [
+     "9 × 10⁻⁵",
+     "3.1 × 10⁻⁴",
+     "8.8 × 10⁻⁵",
+     "1 × 10⁻⁶"
+    ],
+    "fr": [
+     "9 × 10⁻⁵",
+     "3,1 × 10⁻⁴",
+     "8,8 × 10⁻⁵",
+     "1 × 10⁻⁶"
+    ],
+    "ht": [
+     "9 × 10⁻⁵",
+     "3,1 × 10⁻⁴",
+     "8,8 × 10⁻⁵",
+     "1 × 10⁻⁶"
+    ],
+    "es": [
+     "9 × 10⁻⁵",
+     "3,1 × 10⁻⁴",
+     "8,8 × 10⁻⁵",
+     "1 × 10⁻⁶"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Compare the powers first: −4 is greater than −5 and −6. 3.1 × 10⁻⁴ = 0.00031, while 9 × 10⁻⁵ = 0.00009.",
+    "fr": "On compare d’abord les puissances : −4 est plus grand que −5 et −6. 3,1 × 10⁻⁴ = 0,00031, alors que 9 × 10⁻⁵ = 0,00009.",
+    "ht": "Konpare pisans yo anvan: −4 pi gwo pase −5 ak −6. 3,1 × 10⁻⁴ = 0,00031, men 9 × 10⁻⁵ = 0,00009.",
+    "es": "Compara primero las potencias: −4 es mayor que −5 y −6. 3,1 × 10⁻⁴ = 0,00031, mientras que 9 × 10⁻⁵ = 0,00009."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Leo rounds 0.0306 to 2 significant figures and writes 0.03. What is the correct answer and his mistake?",
+    "fr": "Léo arrondit 0,0306 à 2 chiffres significatifs et écrit 0,03. Quelle est la bonne réponse et son erreur ?",
+    "ht": "Leo awondi 0,0306 a 2 chif enpòtan epi li ekri 0,03. Ki bon repons lan ak ki erè li fè?",
+    "es": "Leo redondea 0,0306 a 2 cifras significativas y escribe 0,03. ¿Cuál es la respuesta correcta y su error?"
+   },
+   "o": {
+    "en": [
+     "0.030: he only needed to add a zero",
+     "0.03: he is right",
+     "0.031: the zero after the 3 is the second significant figure, and the next digit 6 rounds it up",
+     "0.0306: it already has 2 significant figures"
+    ],
+    "fr": [
+     "0,030 : il fallait seulement ajouter un zéro",
+     "0,03 : il a raison",
+     "0,031 : le zéro après le 3 est le deuxième chiffre significatif, et le 6 qui suit le fait monter",
+     "0,0306 : il a déjà 2 chiffres significatifs"
+    ],
+    "ht": [
+     "0,030: li te sèlman bezwen ajoute yon zewo",
+     "0,03: li gen rezon",
+     "0,031: zewo apre 3 a se dezyèm chif enpòtan an, epi 6 ki vini apre a fè l monte",
+     "0,0306: li gen 2 chif enpòtan deja"
+    ],
+    "es": [
+     "0,030: solo tenía que añadir un cero",
+     "0,03: tiene razón",
+     "0,031: el cero después del 3 es la segunda cifra significativa, y el 6 que sigue la hace subir",
+     "0,0306: ya tiene 2 cifras significativas"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Significant figures start at 3: they are 3, 0, 6. Keep 3 and 0; the next digit is 6, so 0.030 becomes 0.031. 0.03 has only 1 significant figure.",
+    "fr": "Les chiffres significatifs commencent à 3 : 3, 0, 6. On garde 3 et 0 ; le suivant est 6, donc 0,030 devient 0,031. 0,03 n’a qu’un chiffre significatif.",
+    "ht": "Chif enpòtan yo kòmanse nan 3: 3, 0, 6. Kenbe 3 ak 0; chif apre a se 6, kidonk 0,030 tounen 0,031. 0,03 gen yon sèl chif enpòtan.",
+    "es": "Las cifras significativas empiezan en 3: 3, 0, 6. Se conservan 3 y 0; la siguiente es 6, así que 0,030 pasa a 0,031. 0,03 solo tiene 1 cifra significativa."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Mia’s calculator shows 19.6 × 5.1 = 999.6. What does an estimate tell her?",
+    "fr": "La calculatrice de Mia affiche 19,6 × 5,1 = 999,6. Que lui dit une estimation ?",
+    "ht": "Kalkilatris Mia a montre 19,6 × 5,1 = 999,6. Kisa yon estimasyon di l?",
+    "es": "La calculadora de Mia muestra 19,6 × 5,1 = 999,6. ¿Qué le dice una estimación?"
+   },
+   "o": {
+    "en": [
+     "20 × 5 = 100, so 999.6 is about ten times too big — she slipped a decimal point",
+     "20 × 5 = 1000, so 999.6 is right",
+     "Estimates cannot check multiplication",
+     "20 × 5 = 25, so 999.6 is far too big"
+    ],
+    "fr": [
+     "20 × 5 = 100, donc 999,6 est environ dix fois trop grand — la virgule a glissé",
+     "20 × 5 = 1000, donc 999,6 est juste",
+     "Une estimation ne peut pas vérifier une multiplication",
+     "20 × 5 = 25, donc 999,6 est bien trop grand"
+    ],
+    "ht": [
+     "20 × 5 = 100, kidonk 999,6 anviwon dis fwa twò gwo — vigil la glise",
+     "20 × 5 = 1000, kidonk 999,6 bon",
+     "Yon estimasyon pa ka verifye yon miltiplikasyon",
+     "20 × 5 = 25, kidonk 999,6 twò gwo anpil"
+    ],
+    "es": [
+     "20 × 5 = 100, así que 999,6 es unas diez veces demasiado grande — se le movió la coma",
+     "20 × 5 = 1000, así que 999,6 es correcto",
+     "Una estimación no puede comprobar una multiplicación",
+     "20 × 5 = 25, así que 999,6 es demasiado grande"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "19.6 ≈ 20 and 5.1 ≈ 5, so the answer is about 100. The exact value is 99.96; she probably typed 196 instead of 19.6.",
+    "fr": "19,6 ≈ 20 et 5,1 ≈ 5, donc la réponse est environ 100. La valeur exacte est 99,96 ; elle a sans doute tapé 196 au lieu de 19,6.",
+    "ht": "19,6 ≈ 20 ak 5,1 ≈ 5, kidonk repons lan anviwon 100. Valè egzak la se 99,96; li te pwobableman tape 196 olye 19,6.",
+    "es": "19,6 ≈ 20 y 5,1 ≈ 5, así que la respuesta es unos 100. El valor exacto es 99,96; seguramente escribió 196 en vez de 19,6."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which number rounds to 3.5 to 1 decimal place?",
+    "fr": "Quel nombre s’arrondit à 3,5 au dixième ?",
+    "ht": "Ki nonm ki awondi a 3,5 a 1 plas desimal?",
+    "es": "¿Qué número se redondea a 3,5 con 1 decimal?"
+   },
+   "o": {
+    "en": [
+     "3.55",
+     "3.449",
+     "3.551",
+     "3.46"
+    ],
+    "fr": [
+     "3,55",
+     "3,449",
+     "3,551",
+     "3,46"
+    ],
+    "ht": [
+     "3,55",
+     "3,449",
+     "3,551",
+     "3,46"
+    ],
+    "es": [
+     "3,55",
+     "3,449",
+     "3,551",
+     "3,46"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "3.46: the hundredths digit 6 rounds 3.4 up to 3.5. The range for 3.5 is 3.45 ≤ x < 3.55, so 3.55 and 3.551 round to 3.6 and 3.449 rounds to 3.4.",
+    "fr": "3,46 : le chiffre des centièmes 6 fait passer 3,4 à 3,5. L’intervalle pour 3,5 est 3,45 ≤ x < 3,55, donc 3,55 et 3,551 donnent 3,6 et 3,449 donne 3,4.",
+    "ht": "3,46: chif santyèm 6 fè 3,4 tounen 3,5. Entèval pou 3,5 se 3,45 ≤ x < 3,55, kidonk 3,55 ak 3,551 bay 3,6 epi 3,449 bay 3,4.",
+    "es": "3,46: la cifra de las centésimas, 6, sube 3,4 a 3,5. El intervalo para 3,5 es 3,45 ≤ x < 3,55, así que 3,55 y 3,551 dan 3,6 y 3,449 da 3,4."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Find three different numbers with 2 decimal places that round to 3.5 to 1 decimal place but to 3 to the nearest whole number. Type them, and explain in one sentence why 3.5 itself does not work.",
+   "fr": "Trouve trois nombres différents à 2 décimales qui s’arrondissent à 3,5 au dixième mais à 3 à l’unité. Tape-les et explique en une phrase pourquoi 3,5 lui-même ne convient pas.",
+   "ht": "Jwenn twa nonm diferan ak 2 plas desimal ki awondi a 3,5 a 1 plas desimal men a 3 a inite ki pi pre a. Tape yo, epi eksplike nan yon fraz poukisa 3,5 limenm pa mache.",
+   "es": "Encuentra tres números distintos con 2 decimales que se redondeen a 3,5 con 1 decimal pero a 3 a la unidad. Escríbelos y explica en una frase por qué 3,5 no sirve."
+  },
+  {
+   "en": "A light-year is the distance light travels in a year. Use about 3 × 10⁵ km/s and about 3.15 × 10⁷ seconds in a year. Type your working and the answer in standard form, rounded to 2 significant figures.",
+   "fr": "Une année-lumière est la distance parcourue par la lumière en un an. Utilise environ 3 × 10⁵ km/s et environ 3,15 × 10⁷ secondes dans une année. Tape ton calcul et la réponse en écriture scientifique, arrondie à 2 chiffres significatifs.",
+   "ht": "Yon ane limyè se distans limyè fè nan yon ane. Sèvi ak anviwon 3 × 10⁵ km/s ak anviwon 3,15 × 10⁷ segonn nan yon ane. Tape kalkil ou ak repons lan an fòm estanda, awondi a 2 chif enpòtan.",
+   "es": "Un año luz es la distancia que recorre la luz en un año. Usa unos 3 × 10⁵ km/s y unos 3,15 × 10⁷ segundos en un año. Escribe tus cálculos y la respuesta en notación científica, redondeada a 2 cifras significativas."
+  },
+  {
+   "en": "Estimate how many times a heart beats in 80 years if it beats about 70 times a minute. Round every number to 1 significant figure, type each step, and give the answer in standard form. Then say whether your estimate is too high or too low, and why.",
+   "fr": "Estime combien de fois un cœur bat en 80 ans s’il bat environ 70 fois par minute. Arrondis chaque nombre à 1 chiffre significatif, tape chaque étape et donne la réponse en écriture scientifique. Dis ensuite si ton estimation est trop haute ou trop basse, et pourquoi.",
+   "ht": "Estime konbyen fwa yon kè bat nan 80 an si li bat anviwon 70 fwa chak minit. Awondi chak nonm a 1 chif enpòtan, tape chak etap, epi bay repons lan an fòm estanda. Apre di si estimasyon ou twò wo oswa twò ba, epi poukisa.",
+   "es": "Estima cuántas veces late un corazón en 80 años si late unas 70 veces por minuto. Redondea cada número a 1 cifra significativa, escribe cada paso y da la respuesta en notación científica. Luego di si tu estimación es demasiado alta o baja, y por qué."
+  }
+ ],
+ "task": {
+  "en": "Shopping estimate, in the built-in sheet (🛠). (1) With a parent, make up five market prices in gourdes, each with a decimal part (for example 137.50), and say they are made-up. (2) Type the exact prices in A1 to A5. (3) In B1 to B5 type each price rounded by you to the nearest 10 gourdes. (4) In A6 type =SUM(A1:A5) and in B6 type =SUM(B1:B5). In C6 type =B6-A6 for the difference, and in C7 type =C6/A6*100 for the error as a percent of the exact total. (5) Type in your journal: your estimated total, the exact total rounded to 2 significant figures, and whether rounding to the nearest 10 was close enough for paying at the market. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Estimation de courses, dans le tableur intégré (🛠). (1) Avec un parent, invente cinq prix de marché en gourdes, chacun avec une partie décimale (par exemple 137.50), et dis qu’ils sont inventés. (2) Tape les prix exacts de A1 à A5. (3) De B1 à B5, tape chaque prix que tu as arrondi à la dizaine de gourdes près. (4) En A6, tape =SUM(A1:A5) et en B6 =SUM(B1:B5). En C6, tape =B6-A6 pour l’écart, et en C7 =C6/A6*100 pour l’erreur en pourcentage du total exact. (5) Tape dans ton journal : ton total estimé, le total exact arrondi à 2 chiffres significatifs, et si l’arrondi à la dizaine suffisait pour payer au marché. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Estimasyon pou fè makèt, nan tablo entegre a (🛠). (1) Avèk yon paran, envante senk pri nan mache an goud, chak ak yon pati desimal (pa egzanp 137.50), epi di yo envante. (2) Tape pri egzak yo soti A1 rive A5. (3) Soti B1 rive B5, tape chak pri ou awondi a dizèn goud ki pi pre a. (4) Nan A6 tape =SUM(A1:A5) epi nan B6 tape =SUM(B1:B5). Nan C6 tape =B6-A6 pou diferans lan, epi nan C7 tape =C6/A6*100 pou erè a an pousantaj total egzak la. (5) Tape nan jounal ou: total ou estime a, total egzak la awondi a 2 chif enpòtan, epi si awondi a dizèn te ase pou peye nan mache. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Estimación de la compra, en la hoja integrada (🛠). (1) Con un familiar, inventa cinco precios de mercado en gourdes, cada uno con parte decimal (por ejemplo 137.50), y di que son inventados. (2) Escribe los precios exactos de A1 a A5. (3) De B1 a B5 escribe cada precio redondeado por ti a la decena de gourdes más cercana. (4) En A6 escribe =SUM(A1:A5) y en B6 =SUM(B1:B5). En C6 escribe =B6-A6 para la diferencia, y en C7 =C6/A6*100 para el error en porcentaje del total exacto. (5) Escribe en tu diario: tu total estimado, el total exacto redondeado a 2 cifras significativas y si redondear a la decena bastaba para pagar en el mercado. Sin sitios externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "advanced": {
+  "explain": {
+   "en": [
+    "ERROR INTERVALS (grade 8). A value rounded to a unit u lies in the interval [value − u/2, value + u/2): 6.3 to 1 d.p. means 6.25 ≤ x < 6.35. When rounded values are combined, the bounds combine too: for the smallest possible area of a rectangle multiply the two lower bounds; for the largest, multiply the two upper bounds. For a difference a − b, the largest result is upper(a) − lower(b).",
+    "STANDARD FORM WITH ADJUSTMENT. After multiplying or dividing, the a part may leave the range 1 to 10, so move the point and change the power to compensate: 25 × 10³ = 2.5 × 10⁴, 0.3 × 10³ = 3 × 10², 24 × 10¹³ = 2.4 × 10¹⁴. To add or subtract, first write both numbers with the same power: 5 × 10⁴ + 3 × 10³ = 5 × 10⁴ + 0.3 × 10⁴ = 5.3 × 10⁴.",
+    "SIGNIFICANT FIGURES IN MEASURED DATA. A measurement carries its accuracy in its digits: 12.0 cm (3 s.f.) was read to the nearest millimetre, 12 cm (2 s.f.) only to the nearest centimetre. A result calculated from measurements should not be quoted more accurately than the least accurate measurement: 100.0 m in 9.6 s gives 10.4166… m/s on a calculator, but 9.6 s has only 2 s.f., so quote about 10 m/s."
+   ],
+   "fr": [
+    "INTERVALLES D’ERREUR (niveau 4e/3e). Une valeur arrondie à une unité u est dans l’intervalle [valeur − u/2 ; valeur + u/2[ : 6,3 au dixième signifie 6,25 ≤ x < 6,35. Quand on combine des valeurs arrondies, les bornes se combinent aussi : pour la plus petite aire possible d’un rectangle, on multiplie les deux bornes inférieures ; pour la plus grande, les deux bornes supérieures. Pour une différence a − b, le plus grand résultat est borne sup(a) − borne inf(b).",
+    "ÉCRITURE SCIENTIFIQUE AVEC AJUSTEMENT. Après une multiplication ou une division, la partie a peut sortir de 1 à 10 : on déplace la virgule et on change la puissance pour compenser : 25 × 10³ = 2,5 × 10⁴, 0,3 × 10³ = 3 × 10², 24 × 10¹³ = 2,4 × 10¹⁴. Pour additionner ou soustraire, on écrit d’abord les deux nombres avec la même puissance : 5 × 10⁴ + 3 × 10³ = 5 × 10⁴ + 0,3 × 10⁴ = 5,3 × 10⁴.",
+    "CHIFFRES SIGNIFICATIFS DES MESURES. Une mesure porte sa précision dans ses chiffres : 12,0 cm (3 c.s.) a été lu au millimètre, 12 cm (2 c.s.) seulement au centimètre. Un résultat calculé à partir de mesures ne doit pas être donné plus précisément que la mesure la moins précise : 100,0 m en 9,6 s donne 10,4166… m/s à la calculatrice, mais 9,6 s n’a que 2 c.s. : on donne environ 10 m/s."
+   ],
+   "ht": [
+    "ENTÈVAL ERÈ (8yèm ane). Yon valè ki awondi a yon inite u nan entèval [valè − u/2, valè + u/2): 6,3 a 1 plas desimal vle di 6,25 ≤ x < 6,35. Lè ou konbine valè ki awondi, limit yo konbine tou: pou pi piti sifas posib yon rektang, miltipliye de limit enferyè yo; pou pi gwo a, miltipliye de limit siperyè yo. Pou yon diferans a − b, pi gwo rezilta a se limit siperyè(a) − limit enferyè(b).",
+    "FÒM ESTANDA AK AJISTMAN. Apre yon miltiplikasyon oswa yon divizyon, pati a ka soti deyò 1 a 10, kidonk deplase vigil la epi chanje pisans lan pou konpanse: 25 × 10³ = 2,5 × 10⁴, 0,3 × 10³ = 3 × 10², 24 × 10¹³ = 2,4 × 10¹⁴. Pou adisyone oswa soustrè, anvan ekri de nonm yo ak menm pisans: 5 × 10⁴ + 3 × 10³ = 5 × 10⁴ + 0,3 × 10⁴ = 5,3 × 10⁴.",
+    "CHIF ENPÒTAN NAN MEZI. Yon mezi pote presizyon li nan chif li yo: 12,0 cm (3 c.e.) te li a milimèt ki pi pre a, 12 cm (2 c.e.) sèlman a santimèt ki pi pre a. Yon rezilta ki kalkile ak mezi pa dwe bay ak plis presizyon pase mezi ki mwens presi a: 100,0 m nan 9,6 s bay 10,4166… m/s sou kalkilatris, men 9,6 s gen sèlman 2 c.e., kidonk bay anviwon 10 m/s."
+   ],
+   "es": [
+    "INTERVALOS DE ERROR (nivel de 8.º). Un valor redondeado a una unidad u está en el intervalo [valor − u/2, valor + u/2): 6,3 a 1 decimal significa 6,25 ≤ x < 6,35. Al combinar valores redondeados, las cotas también se combinan: para el área mínima posible de un rectángulo se multiplican las dos cotas inferiores; para la máxima, las dos superiores. Para una diferencia a − b, el mayor resultado es cota superior(a) − cota inferior(b).",
+    "NOTACIÓN CIENTÍFICA CON AJUSTE. Tras multiplicar o dividir, la parte a puede salir de 1 a 10, así que se mueve la coma y se cambia la potencia para compensar: 25 × 10³ = 2,5 × 10⁴, 0,3 × 10³ = 3 × 10², 24 × 10¹³ = 2,4 × 10¹⁴. Para sumar o restar, primero se escriben los dos números con la misma potencia: 5 × 10⁴ + 3 × 10³ = 5 × 10⁴ + 0,3 × 10⁴ = 5,3 × 10⁴.",
+    "CIFRAS SIGNIFICATIVAS EN DATOS MEDIDOS. Una medida lleva su precisión en sus cifras: 12,0 cm (3 c.s.) se leyó al milímetro, 12 cm (2 c.s.) solo al centímetro. Un resultado calculado con medidas no debe darse con más precisión que la medida menos precisa: 100,0 m en 9,6 s da 10,4166… m/s en la calculadora, pero 9,6 s solo tiene 2 c.s., así que se da unos 10 m/s."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "x = 6.3, rounded to 1 decimal place. What is the upper bound of x?",
+     "fr": "x = 6,3, arrondi au dixième. Quelle est la borne supérieure de x ?",
+     "ht": "x = 6,3, awondi a 1 plas desimal. Ki limit siperyè x?",
+     "es": "x = 6,3, redondeado a 1 decimal. ¿Cuál es la cota superior de x?"
+    },
+    "a": "6.35",
+    "calc": "6.3+0.1/2",
+    "why": {
+     "en": "Half the unit 0.1 is 0.05: 6.25 ≤ x < 6.35, so the upper bound is 6.35.",
+     "fr": "La moitié de l’unité 0,1 est 0,05 : 6,25 ≤ x < 6,35, donc la borne supérieure est 6,35.",
+     "ht": "Mwatye inite 0,1 se 0,05: 6,25 ≤ x < 6,35, kidonk limit siperyè a se 6,35.",
+     "es": "La mitad de la unidad 0,1 es 0,05: 6,25 ≤ x < 6,35, así que la cota superior es 6,35."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A rectangle measures 8.2 cm by 4.5 cm, each to 1 decimal place. What is the smallest possible area, in cm²?",
+     "fr": "Un rectangle mesure 8,2 cm sur 4,5 cm, chaque mesure au dixième. Quelle est la plus petite aire possible, en cm² ?",
+     "ht": "Yon rektang mezire 8,2 cm sou 4,5 cm, chak a 1 plas desimal. Ki pi piti sifas posib, an cm²?",
+     "es": "Un rectángulo mide 8,2 cm por 4,5 cm, cada medida a 1 decimal. ¿Cuál es el área mínima posible, en cm²?"
+    },
+    "a": "36.2675",
+    "calc": "(8.2-0.05)*(4.5-0.05)",
+    "why": {
+     "en": "Use both lower bounds: 8.15 × 4.45 = 36.2675 cm².",
+     "fr": "On prend les deux bornes inférieures : 8,15 × 4,45 = 36,2675 cm².",
+     "ht": "Pran de limit enferyè yo: 8,15 × 4,45 = 36,2675 cm².",
+     "es": "Se usan las dos cotas inferiores: 8,15 × 4,45 = 36,2675 cm²."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same rectangle (8.2 cm by 4.5 cm, each to 1 d.p.). What is the upper bound of its area, in cm²?",
+     "fr": "Même rectangle (8,2 cm sur 4,5 cm, au dixième). Quelle est la borne supérieure de son aire, en cm² ?",
+     "ht": "Menm rektang lan (8,2 cm sou 4,5 cm, a 1 plas desimal). Ki limit siperyè sifas li, an cm²?",
+     "es": "El mismo rectángulo (8,2 cm por 4,5 cm, a 1 decimal). ¿Cuál es la cota superior de su área, en cm²?"
+    },
+    "a": "37.5375",
+    "calc": "(8.2+0.05)*(4.5+0.05)",
+    "why": {
+     "en": "Use both upper bounds: 8.25 × 4.55 = 37.5375 cm². So the area lies between 36.2675 and 37.5375 cm² — quoting 36.9 cm² claims more accuracy than we have.",
+     "fr": "On prend les deux bornes supérieures : 8,25 × 4,55 = 37,5375 cm². L’aire est donc entre 36,2675 et 37,5375 cm² — annoncer 36,9 cm² prétend plus de précision qu’on n’en a.",
+     "ht": "Pran de limit siperyè yo: 8,25 × 4,55 = 37,5375 cm². Kidonk sifas la ant 36,2675 ak 37,5375 cm² — di 36,9 cm² pretann plis presizyon pase sa nou genyen.",
+     "es": "Se usan las dos cotas superiores: 8,25 × 4,55 = 37,5375 cm². El área está entre 36,2675 y 37,5375 cm² — dar 36,9 cm² aparenta más precisión de la que hay."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Write 25 × 10³ in standard form as 2.5 × 10ⁿ. What is n?",
+     "fr": "Écris 25 × 10³ en écriture scientifique sous la forme 2,5 × 10ⁿ. Que vaut n ?",
+     "ht": "Ekri 25 × 10³ an fòm estanda konsa 2,5 × 10ⁿ. Ki valè n?",
+     "es": "Escribe 25 × 10³ en notación científica como 2,5 × 10ⁿ. ¿Cuánto vale n?"
+    },
+    "a": "4",
+    "calc": "3+1",
+    "why": {
+     "en": "25 = 2.5 × 10¹, so 25 × 10³ = 2.5 × 10¹⁺³ = 2.5 × 10⁴. Making a 10 times smaller means making the power 1 bigger.",
+     "fr": "25 = 2,5 × 10¹, donc 25 × 10³ = 2,5 × 10¹⁺³ = 2,5 × 10⁴. Rendre a dix fois plus petit oblige à augmenter la puissance de 1.",
+     "ht": "25 = 2,5 × 10¹, kidonk 25 × 10³ = 2,5 × 10¹⁺³ = 2,5 × 10⁴. Lè w fè a dis fwa pi piti, fòk pisans lan monte 1.",
+     "es": "25 = 2,5 × 10¹, así que 25 × 10³ = 2,5 × 10¹⁺³ = 2,5 × 10⁴. Hacer a diez veces menor obliga a subir la potencia en 1."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "(6 × 10⁵) × (4 × 10⁸) written in standard form is 2.4 × 10ⁿ. What is n?",
+     "fr": "(6 × 10⁵) × (4 × 10⁸) en écriture scientifique vaut 2,4 × 10ⁿ. Que vaut n ?",
+     "ht": "(6 × 10⁵) × (4 × 10⁸) an fòm estanda se 2,4 × 10ⁿ. Ki valè n?",
+     "es": "(6 × 10⁵) × (4 × 10⁸) en notación científica es 2,4 × 10ⁿ. ¿Cuánto vale n?"
+    },
+    "a": "14",
+    "calc": "5+8+1",
+    "why": {
+     "en": "6 × 4 = 24 and 5 + 8 = 13, so 24 × 10¹³ = 2.4 × 10¹⁴: the adjustment adds 1 to the power.",
+     "fr": "6 × 4 = 24 et 5 + 8 = 13, donc 24 × 10¹³ = 2,4 × 10¹⁴ : l’ajustement ajoute 1 à la puissance.",
+     "ht": "6 × 4 = 24 epi 5 + 8 = 13, kidonk 24 × 10¹³ = 2,4 × 10¹⁴: ajistman an ajoute 1 sou pisans lan.",
+     "es": "6 × 4 = 24 y 5 + 8 = 13, así que 24 × 10¹³ = 2,4 × 10¹⁴: el ajuste suma 1 a la potencia."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Calculate (1.2 × 10⁻³) ÷ (4 × 10⁻⁶) as an ordinary number.",
+     "fr": "Calcule (1,2 × 10⁻³) ÷ (4 × 10⁻⁶) en écriture ordinaire.",
+     "ht": "Kalkile (1,2 × 10⁻³) ÷ (4 × 10⁻⁶) kòm nonm òdinè.",
+     "es": "Calcula (1,2 × 10⁻³) ÷ (4 × 10⁻⁶) como número ordinario."
+    },
+    "a": "300",
+    "calc": "1.2/4*1000",
+    "why": {
+     "en": "1.2 ÷ 4 = 0.3 and −3 − (−6) = 3, so 0.3 × 10³ = 300 (= 3 × 10²).",
+     "fr": "1,2 ÷ 4 = 0,3 et −3 − (−6) = 3, donc 0,3 × 10³ = 300 (= 3 × 10²).",
+     "ht": "1,2 ÷ 4 = 0,3 epi −3 − (−6) = 3, kidonk 0,3 × 10³ = 300 (= 3 × 10²).",
+     "es": "1,2 ÷ 4 = 0,3 y −3 − (−6) = 3, así que 0,3 × 10³ = 300 (= 3 × 10²)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Calculate 5 × 10⁴ + 3 × 10³. Give the answer in standard form (type it like 5.3×10^4) or as an ordinary number.",
+     "fr": "Calcule 5 × 10⁴ + 3 × 10³. Donne la réponse en écriture scientifique (tape par exemple 5.3×10^4) ou en écriture ordinaire.",
+     "ht": "Kalkile 5 × 10⁴ + 3 × 10³. Bay repons lan an fòm estanda (tape l konsa: 5.3×10^4) oswa kòm nonm òdinè.",
+     "es": "Calcula 5 × 10⁴ + 3 × 10³. Da la respuesta en notación científica (escríbela como 5.3×10^4) o como número ordinario."
+    },
+    "a": "5.3×10^4",
+    "calc": "50000+3000",
+    "why": {
+     "en": "Same power first: 3 × 10³ = 0.3 × 10⁴. Then 5 + 0.3 = 5.3, so 5.3 × 10⁴ (= 53 000). Adding the powers would be wrong here — that rule is for multiplying.",
+     "fr": "Même puissance d’abord : 3 × 10³ = 0,3 × 10⁴. Puis 5 + 0,3 = 5,3, donc 5,3 × 10⁴ (= 53 000). Additionner les puissances serait faux ici — cette règle sert pour multiplier.",
+     "ht": "Menm pisans anvan: 3 × 10³ = 0,3 × 10⁴. Apre 5 + 0,3 = 5,3, kidonk 5,3 × 10⁴ (= 53 000). Adisyone pisans yo ta fo isit — règ sa a se pou miltipliye.",
+     "es": "Primero la misma potencia: 3 × 10³ = 0,3 × 10⁴. Luego 5 + 0,3 = 5,3, así que 5,3 × 10⁴ (= 53 000). Sumar las potencias sería incorrecto aquí — esa regla es para multiplicar."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Using rounded values, the Earth’s mass is about 6 × 10²⁴ kg and the Moon’s about 7.3 × 10²² kg. Using these values, how many times heavier is the Earth, to the nearest whole number?",
+     "fr": "Avec des valeurs arrondies, la masse de la Terre est d’environ 6 × 10²⁴ kg et celle de la Lune d’environ 7,3 × 10²² kg. Avec ces valeurs, combien de fois la Terre est-elle plus lourde, à l’unité près ?",
+     "ht": "Avèk valè ki awondi, mas Latè a anviwon 6 × 10²⁴ kg epi mas Lalin nan anviwon 7,3 × 10²² kg. Avèk valè sa yo, konbyen fwa Latè pi lou, a inite ki pi pre a?",
+     "es": "Con valores redondeados, la masa de la Tierra es de unos 6 × 10²⁴ kg y la de la Luna de unos 7,3 × 10²² kg. Con estos valores, ¿cuántas veces más pesada es la Tierra, a la unidad?"
+    },
+    "a": "82",
+    "calc": "82",
+    "why": {
+     "en": "(6 × 10²⁴) ÷ (7.3 × 10²²) = (6 ÷ 7.3) × 10² ≈ 0.8219 × 100 ≈ 82.19, so about 82 times. (With more precise masses the ratio is close to 81 — rounded data give a rounded answer.)",
+     "fr": "(6 × 10²⁴) ÷ (7,3 × 10²²) = (6 ÷ 7,3) × 10² ≈ 0,8219 × 100 ≈ 82,19, donc environ 82 fois. (Avec des masses plus précises, le rapport est proche de 81 — des données arrondies donnent une réponse arrondie.)",
+     "ht": "(6 × 10²⁴) ÷ (7,3 × 10²²) = (6 ÷ 7,3) × 10² ≈ 0,8219 × 100 ≈ 82,19, kidonk anviwon 82 fwa. (Avèk mas ki pi presi, rapò a pre 81 — done ki awondi bay yon repons ki awondi.)",
+     "es": "(6 × 10²⁴) ÷ (7,3 × 10²²) = (6 ÷ 7,3) × 10² ≈ 0,8219 × 100 ≈ 82,19, así que unas 82 veces. (Con masas más precisas la razón se acerca a 81 — datos redondeados dan una respuesta redondeada.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A ruler reading is recorded as 12.0 cm. How many significant figures does it have?",
+     "fr": "Une lecture de règle est notée 12,0 cm. Combien de chiffres significatifs a-t-elle ?",
+     "ht": "Yo note yon mezi règ kòm 12,0 cm. Konbyen chif enpòtan li genyen?",
+     "es": "Una lectura de regla se anota como 12,0 cm. ¿Cuántas cifras significativas tiene?"
+    },
+    "a": "3",
+    "calc": "1+1+1",
+    "why": {
+     "en": "1, 2 and the final 0 after the decimal point: 3 s.f. The 0 says the length was measured to the nearest millimetre (between 11.95 and 12.05 cm).",
+     "fr": "1, 2 et le 0 final après la virgule : 3 c.s. Le 0 dit que la longueur a été mesurée au millimètre (entre 11,95 et 12,05 cm).",
+     "ht": "1, 2 ak dènye 0 apre vigil la: 3 c.e. 0 a di longè a te mezire a milimèt ki pi pre a (ant 11,95 ak 12,05 cm).",
+     "es": "1, 2 y el 0 final tras la coma: 3 c.s. El 0 indica que la longitud se midió al milímetro (entre 11,95 y 12,05 cm)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A runner covers 100.0 m in 9.6 s (both measured). A calculator gives 10.41666… m/s. What is the best way to quote the speed?",
+     "fr": "Un coureur parcourt 100,0 m en 9,6 s (deux mesures). La calculatrice donne 10,41666… m/s. Quelle est la meilleure façon de donner la vitesse ?",
+     "ht": "Yon kourè fè 100,0 m nan 9,6 s (de mezi). Kalkilatris la bay 10,41666… m/s. Ki pi bon fason pou bay vitès la?",
+     "es": "Un corredor recorre 100,0 m en 9,6 s (ambas medidas). La calculadora da 10,41666… m/s. ¿Cuál es la mejor forma de dar la velocidad?"
+    },
+    "o": {
+     "en": [
+      "10.41666 m/s, because more digits are more accurate",
+      "about 10 m/s (2 s.f.), because 9.6 s has only 2 significant figures",
+      "10.4167 m/s, because 100.0 m has 4 significant figures",
+      "1 × 10¹ m/s is impossible to quote"
+     ],
+     "fr": [
+      "10,41666 m/s, car plus de chiffres, c’est plus précis",
+      "environ 10 m/s (2 c.s.), car 9,6 s n’a que 2 chiffres significatifs",
+      "10,4167 m/s, car 100,0 m a 4 chiffres significatifs",
+      "1 × 10¹ m/s ne peut pas être donné"
+     ],
+     "ht": [
+      "10,41666 m/s, paske plis chif vle di plis presizyon",
+      "anviwon 10 m/s (2 c.e.), paske 9,6 s gen sèlman 2 chif enpòtan",
+      "10,4167 m/s, paske 100,0 m gen 4 chif enpòtan",
+      "1 × 10¹ m/s pa ka bay"
+     ],
+     "es": [
+      "10,41666 m/s, porque más cifras es más preciso",
+      "unos 10 m/s (2 c.s.), porque 9,6 s solo tiene 2 cifras significativas",
+      "10,4167 m/s, porque 100,0 m tiene 4 cifras significativas",
+      "1 × 10¹ m/s no se puede dar"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "A calculated result is only as accurate as its least accurate measurement. 9.6 s has 2 s.f., so the speed is quoted to 2 s.f.: about 10 m/s.",
+     "fr": "Un résultat calculé n’est pas plus précis que la mesure la moins précise. 9,6 s a 2 c.s., donc on donne la vitesse à 2 c.s. : environ 10 m/s.",
+     "ht": "Yon rezilta ki kalkile pa pi presi pase mezi ki mwens presi a. 9,6 s gen 2 c.e., kidonk bay vitès la a 2 c.e.: anviwon 10 m/s.",
+     "es": "Un resultado calculado no es más preciso que la medida menos precisa. 9,6 s tiene 2 c.s., así que la velocidad se da a 2 c.s.: unos 10 m/s."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which rounded value has the error interval 4.5 ≤ x < 5.5?",
+     "fr": "Quelle valeur arrondie a l’intervalle d’erreur 4,5 ≤ x < 5,5 ?",
+     "ht": "Ki valè awondi ki gen entèval erè 4,5 ≤ x < 5,5?",
+     "es": "¿Qué valor redondeado tiene el intervalo de error 4,5 ≤ x < 5,5?"
+    },
+    "o": {
+     "en": [
+      "5.0, rounded to 1 decimal place",
+      "5, rounded to the nearest 10",
+      "5, rounded to the nearest whole number",
+      "5.00, rounded to 2 decimal places"
+     ],
+     "fr": [
+      "5,0, arrondi au dixième",
+      "5, arrondi à la dizaine",
+      "5, arrondi à l’unité",
+      "5,00, arrondi au centième"
+     ],
+     "ht": [
+      "5,0, awondi a 1 plas desimal",
+      "5, awondi a dizèn ki pi pre a",
+      "5, awondi a inite ki pi pre a",
+      "5,00, awondi a 2 plas desimal"
+     ],
+     "es": [
+      "5,0, redondeado a 1 decimal",
+      "5, redondeado a la decena",
+      "5, redondeado a la unidad",
+      "5,00, redondeado a 2 decimales"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "The interval is 0.5 each side of 5, which is half of 1: rounding to the nearest whole number. 5.0 to 1 d.p. would give 4.95 ≤ x < 5.05.",
+     "fr": "L’intervalle va de 0,5 de chaque côté de 5, la moitié de 1 : arrondi à l’unité. 5,0 au dixième donnerait 4,95 ≤ x < 5,05.",
+     "ht": "Entèval la ale 0,5 chak bò 5, mwatye 1: awondi a inite. 5,0 a 1 plas desimal ta bay 4,95 ≤ x < 5,05.",
+     "es": "El intervalo va 0,5 a cada lado de 5, la mitad de 1: redondeo a la unidad. 5,0 a 1 decimal daría 4,95 ≤ x < 5,05."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): a solar-system table in standard form. Distances from the Sun, rounded and given as general knowledge: Mercury about 58 million km, Earth about 150 million km, Mars about 228 million km, Jupiter about 778 million km. (1) In the built-in sheet, type the four distances in millions of km in A1 to A4. (2) In B1 type =A1/150 and copy down to B4: how many Earth–Sun distances each planet is from the Sun. (3) In C1 type =A1*10/3 and copy down to C4: the time in seconds light takes to reach each planet (1 million km at 300 000 km/s takes 10/3 seconds). (4) Type each distance in km in standard form, and each light time rounded to 2 significant figures. (5) The distances are rounded to the nearest million km: give the lower and upper bounds for Mars in km, and the shortest and longest possible light time for Mars. (6) Write three sentences explaining why astronomers prefer standard form and why your light times should not be given to 6 significant figures.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal) : un tableau du système solaire en écriture scientifique. Distances au Soleil, arrondies et données comme culture générale : Mercure environ 58 millions de km, la Terre environ 150 millions de km, Mars environ 228 millions de km, Jupiter environ 778 millions de km. (1) Dans le tableur intégré, tape les quatre distances en millions de km de A1 à A4. (2) En B1 tape =A1/150 et recopie jusqu’à B4 : combien de distances Terre–Soleil sépare chaque planète du Soleil. (3) En C1 tape =A1*10/3 et recopie jusqu’à C4 : le temps en secondes que met la lumière pour atteindre chaque planète (1 million de km à 300 000 km/s prend 10/3 secondes). (4) Écris chaque distance en km en écriture scientifique, et chaque temps arrondi à 2 chiffres significatifs. (5) Les distances sont arrondies au million de km près : donne les bornes inférieure et supérieure pour Mars en km, et le temps de lumière le plus court et le plus long possible pour Mars. (6) Écris trois phrases pour expliquer pourquoi les astronomes préfèrent l’écriture scientifique et pourquoi tes temps ne doivent pas être donnés avec 6 chiffres significatifs.",
+   "ht": "Pwojè pou ale pi lwen (20–30 minit, tape nan jounal ou): yon tablo sistèm solè an fòm estanda. Distans de Solèy la, awondi epi bay kòm konesans jeneral: Mèki anviwon 58 milyon km, Latè anviwon 150 milyon km, Mas anviwon 228 milyon km, Jipitè anviwon 778 milyon km. (1) Nan tablo entegre a, tape kat distans yo an milyon km soti A1 rive A4. (2) Nan B1 tape =A1/150 epi kopye l desann rive B4: konbyen distans Latè–Solèy chak planèt ye de Solèy la. (3) Nan C1 tape =A1*10/3 epi kopye l desann rive C4: tan an segonn limyè pran pou rive nan chak planèt (1 milyon km a 300 000 km/s pran 10/3 segonn). (4) Ekri chak distans an km an fòm estanda, ak chak tan limyè awondi a 2 chif enpòtan. (5) Distans yo awondi a milyon km ki pi pre a: bay limit enferyè ak siperyè pou Mas an km, ak tan limyè ki pi kout ak ki pi long posib pou Mas. (6) Ekri twa fraz pou eksplike poukisa astwonòm pito fòm estanda ak poukisa ou pa dwe bay tan ou yo ak 6 chif enpòtan.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito en tu diario): una tabla del sistema solar en notación científica. Distancias al Sol, redondeadas y dadas como cultura general: Mercurio unos 58 millones de km, la Tierra unos 150 millones de km, Marte unos 228 millones de km, Júpiter unos 778 millones de km. (1) En la hoja integrada, escribe las cuatro distancias en millones de km de A1 a A4. (2) En B1 escribe =A1/150 y cópialo hasta B4: cuántas distancias Tierra–Sol está cada planeta del Sol. (3) En C1 escribe =A1*10/3 y cópialo hasta C4: el tiempo en segundos que tarda la luz en llegar a cada planeta (1 millón de km a 300 000 km/s tarda 10/3 segundos). (4) Escribe cada distancia en km en notación científica y cada tiempo redondeado a 2 cifras significativas. (5) Las distancias están redondeadas al millón de km: da las cotas inferior y superior de Marte en km, y el tiempo de luz más corto y más largo posible para Marte. (6) Escribe tres frases explicando por qué los astrónomos prefieren la notación científica y por qué tus tiempos no deben darse con 6 cifras significativas."
+  }
+ }
+}
