@@ -1,0 +1,1262 @@
+{
+ "skill": "M7.G5",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Area and perimeter of composite shapes: rectangles, triangles, trapezoids and circles together",
+  "fr": "Aire et périmètre de figures composées : rectangles, triangles, trapèzes et disques ensemble",
+  "ht": "Sifas ak pewimèt fòm konpoze: rektang, triyang, trapèz ak sèk ansanm",
+  "es": "Área y perímetro de figuras compuestas: rectángulos, triángulos, trapecios y círculos juntos"
+ },
+ "goals": {
+  "en": [
+   "Split a composite shape into rectangles, triangles, trapezoids, semicircles and quarter circles and ADD their areas, or SUBTRACT a cut-out (frames, paths, holes, rings), finding missing lengths from the other sides",
+   "Find the perimeter of a composite shape using only its outside edges (a semicircle's curved edge is πd ÷ 2), and find areas on a coordinate grid by splitting or by the surrounding-rectangle method",
+   "Convert area units (1 m² = 10 000 cm²), work backwards from a total area to a missing length, solve cost problems (tiles, paint, turf) and check every answer with an estimate"
+  ],
+  "fr": [
+   "Découper une figure composée en rectangles, triangles, trapèzes, demi-disques et quarts de disque et ADDITIONNER leurs aires, ou SOUSTRAIRE une partie enlevée (cadres, allées, trous, couronnes), en trouvant les longueurs manquantes à partir des autres côtés",
+   "Calculer le périmètre d’une figure composée en n’utilisant que ses bords extérieurs (le bord courbe d’un demi-disque mesure πd ÷ 2), et calculer des aires dans un repère en découpant ou par la méthode du rectangle englobant",
+   "Convertir des unités d’aire (1 m² = 10 000 cm²), remonter d’une aire totale à une longueur manquante, résoudre des problèmes de coût (carreaux, peinture, gazon) et vérifier chaque réponse par une estimation"
+  ],
+  "ht": [
+   "Koupe yon fòm konpoze an rektang, triyang, trapèz, demi-sèk ak ka sèk epi ADISYONE sifas yo, oswa RETIRE yon moso ki koupe soti (ankadreman, ale, twou, bag), epi jwenn longè ki manke yo avèk lòt bò yo",
+   "Kalkile pewimèt yon fòm konpoze avèk sèlman bò deyò li yo (bò koube yon demi-sèk mezire πd ÷ 2), epi kalkile sifas sou yon kadriyaj kowòdone lè w koupe fòm nan oswa avèk metòd rektang ki antoure l la",
+   "Konvèti inite sifas (1 m² = 10 000 cm²), soti nan yon sifas total pou jwenn yon longè ki manke, rezoud pwoblèm pri (kawo, penti, gazon) epi verifye chak repons avèk yon estimasyon"
+  ],
+  "es": [
+   "Dividir una figura compuesta en rectángulos, triángulos, trapecios, semicírculos y cuartos de círculo y SUMAR sus áreas, o RESTAR una parte recortada (marcos, caminos, agujeros, coronas), hallando las longitudes que faltan a partir de los otros lados",
+   "Hallar el perímetro de una figura compuesta usando solo sus bordes exteriores (el borde curvo de un semicírculo mide πd ÷ 2), y hallar áreas en una cuadrícula de coordenadas dividiendo o con el método del rectángulo que la rodea",
+   "Convertir unidades de área (1 m² = 10 000 cm²), trabajar hacia atrás desde un área total hasta una longitud que falta, resolver problemas de costo (baldosas, pintura, césped) y comprobar cada respuesta con una estimación"
+  ]
+ },
+ "explain": {
+  "en": [
+   "TWO FOCUS ROUNDS. Round 1 (about 25 minutes): read paragraphs 1–4 and the first worked example, then do the practice on splitting and adding, subtracting cut-outs, circle parts inside composite shapes and perimeter. Round 2 (about 25 minutes): read paragraphs 5–7 and the other two examples, then do the practice on coordinates, unit conversion, cost, working backwards and estimation. Take a short break in between.",
+   "SPLIT AND ADD. A composite shape is made of simple shapes stuck together: rectangles, triangles, trapezoids, semicircles, quarter circles. In grade 6 you learned each formula (rectangle l × w, triangle b × h ÷ 2, trapezoid (a + b) ÷ 2 × h); now you combine them. Step 1: imagine lines that cut the shape into pieces you know. Step 2: find every length you need. Step 3: find each area. Step 4: add. Example: an L-shaped floor whose outside edges, going round from the bottom-left corner, are: up 4 m, right 7 m, up 5 m, right 5 m, down 9 m, left 12 m. A vertical cut gives a rectangle 7 m by 4 m (28 m²) and a rectangle 5 m by 9 m (45 m²): total 73 m². A horizontal cut gives 12 m by 4 m (48 m²) plus 5 m by 5 m (25 m²): again 73 m². Two different cuts, the same answer — a good check.",
+   "MISSING LENGTHS. Often a plan does not give every side; you find the missing ones from the others. In a shape with only right angles, all the edges going right add up to all the edges going left, and all the edges going up add up to all the edges going down. In the L-shape above, if the 7 m edge were not given, you would find it from the bottom: 12 − 5 = 7 m. If the step of 5 m were missing, you would find it from the sides: 9 − 4 = 5 m. Write each missing length before you start computing areas, and never guess a length by how a shape 'looks'.",
+   "SUBTRACT A CUT-OUT. Sometimes it is easier to take the big shape and remove a piece. A picture 40 cm by 30 cm in a frame 5 cm wide all round: the outside of the frame is 40 + 5 + 5 = 50 cm by 30 + 5 + 5 = 40 cm, so the frame's area is 50 × 40 − 40 × 30 = 2000 − 1200 = 800 cm². (Common mistake: adding the width only once — the frame sticks out on BOTH sides.) The same idea works for a path round a lawn, a rectangular metal plate with a round hole (rectangle − πr²), and a washer or ring (big circle − small circle = πR² − πr²). With π ≈ 3.14, a ring of outer radius 5 cm and inner radius 2 cm has area 3.14 × 25 − 3.14 × 4 = 78.5 − 12.56 = 65.94 cm².",
+   "CIRCLE PARTS IN COMPOSITE SHAPES. A semicircle is half a circle: area πr² ÷ 2. A quarter circle is a quarter: area πr² ÷ 4. Read carefully whether the problem gives the radius or the diameter: a semicircle 'on the 6 m side' of a rectangle has diameter 6 m, so its radius is 3 m and its area is 3.14 × 3² ÷ 2 = 14.13 m². The most common mistake is to put the diameter into πr² (3.14 × 6² ÷ 2 = 56.52 m², four times too big). Another is to forget to halve a triangle: a triangle with base 8 m and height 2 m has area 8 × 2 ÷ 2 = 8 m², not 16 m².",
+   "PERIMETER OF A COMPOSITE SHAPE. The perimeter is the length of the OUTSIDE edge only — imagine walking all the way round the shape, or a fence round it. Edges where two pieces touch are inside the shape and are NOT part of the perimeter. A rectangle 10 m by 6 m with a semicircle on one 6 m side: the outside edge is 10 + 6 + 10 (three sides of the rectangle) plus the curved edge, half a circumference: πd ÷ 2 = 3.14 × 6 ÷ 2 = 9.42 m. Perimeter = 26 + 9.42 = 35.42 m — the 6 m side under the semicircle is not counted. Useful fact: an L-shape with only right angles has the same perimeter as the rectangle round it, because each step in the corner just moves an edge, it does not change the total length going across or up.",
+   "AREA ON A COORDINATE GRID. When the corners (vertices) are given as coordinates, find lengths by subtracting: from (1, 1) to (7, 1) is 7 − 1 = 6 units across; from (4, 1) up to (4, 6) is 5 units. A triangle with vertices (1, 1), (7, 1) and (4, 6) has base 6 and height 5, so area 6 × 5 ÷ 2 = 15 square units. When no side is horizontal or vertical, use the SURROUNDING-RECTANGLE method: put the smallest rectangle with horizontal and vertical sides round the shape, find its area, then subtract the right triangles (and any rectangles) in its corners that are outside the shape. A kite or a rhombus is a special case: its area is half the product of its diagonals, d1 × d2 ÷ 2, because it is half of the rectangle d1 by d2 round it.",
+   "UNITS, COST, WORKING BACKWARDS AND ESTIMATION. All lengths must be in the SAME unit before you multiply: 2 m by 80 cm is 2 m by 0.8 m = 1.6 m², not 160. Areas convert with the square of the length factor: 1 m = 100 cm, so 1 m² = 100 cm × 100 cm = 10 000 cm², and 3.5 m² = 35 000 cm². Cost = area × price per m², and number of tiles = floor area ÷ area of one tile (a 50 cm by 50 cm tile covers 0.25 m², so 4 tiles per m²). To work backwards, write the total area as a sum with one unknown and undo the steps: a 6 m square plus a rectangle 6 m long make 66 m², so the rectangle is 66 − 36 = 30 m² and its width is 30 ÷ 6 = 5 m. Finally, ESTIMATE: round each length, compute roughly, and compare. If your exact answer is 10 times bigger or smaller than the estimate, look for a decimal point, a unit or a diameter-for-radius mistake."
+  ],
+  "fr": [
+   "DEUX TEMPS DE CONCENTRATION. Temps 1 (environ 25 minutes) : lis les paragraphes 1 à 4 et le premier exemple, puis fais les exercices sur le découpage et l’addition, la soustraction des parties enlevées, les parties de disque dans les figures composées et le périmètre. Temps 2 (environ 25 minutes) : lis les paragraphes 5 à 7 et les deux autres exemples, puis fais les exercices sur les coordonnées, les conversions d’unités, les coûts, les calculs à rebours et l’estimation. Fais une courte pause entre les deux.",
+   "DÉCOUPER ET ADDITIONNER. Une figure composée est faite de figures simples collées ensemble : rectangles, triangles, trapèzes, demi-disques, quarts de disque. En 6e année, tu as appris chaque formule (rectangle L × l, triangle b × h ÷ 2, trapèze (a + b) ÷ 2 × h) ; maintenant tu les combines. Étape 1 : imagine des traits qui coupent la figure en morceaux connus. Étape 2 : trouve toutes les longueurs utiles. Étape 3 : calcule l’aire de chaque morceau. Étape 4 : additionne. Exemple : un sol en forme de L dont les bords extérieurs, en partant du coin en bas à gauche, sont : monter de 4 m, aller à droite de 7 m, monter de 5 m, aller à droite de 5 m, descendre de 9 m, aller à gauche de 12 m. Un découpage vertical donne un rectangle de 7 m sur 4 m (28 m²) et un rectangle de 5 m sur 9 m (45 m²) : au total 73 m². Un découpage horizontal donne 12 m sur 4 m (48 m²) plus 5 m sur 5 m (25 m²) : encore 73 m². Deux découpages différents, la même réponse : c’est une bonne vérification.",
+   "LONGUEURS MANQUANTES. Souvent, un plan ne donne pas tous les côtés ; on trouve ceux qui manquent à partir des autres. Dans une figure qui n’a que des angles droits, la somme des bords qui vont vers la droite est égale à la somme des bords qui vont vers la gauche, et la somme des bords qui montent est égale à la somme des bords qui descendent. Dans le L ci-dessus, si le bord de 7 m n’était pas donné, on le trouverait avec le bas : 12 − 5 = 7 m. Si la marche de 5 m manquait, on la trouverait avec les côtés : 9 − 4 = 5 m. Écris chaque longueur manquante avant de calculer les aires, et ne devine jamais une longueur d’après « l’air » de la figure.",
+   "SOUSTRAIRE UNE PARTIE ENLEVÉE. Parfois, il est plus simple de prendre la grande figure et d’enlever un morceau. Un tableau de 40 cm sur 30 cm dans un cadre de 5 cm de large tout autour : l’extérieur du cadre mesure 40 + 5 + 5 = 50 cm sur 30 + 5 + 5 = 40 cm, donc l’aire du cadre est 50 × 40 − 40 × 30 = 2000 − 1200 = 800 cm². (Erreur fréquente : n’ajouter la largeur qu’une fois — le cadre dépasse des DEUX côtés.) La même idée marche pour une allée autour d’une pelouse, une plaque de métal rectangulaire percée d’un trou rond (rectangle − πr²) et une rondelle ou couronne (grand disque − petit disque = πR² − πr²). Avec π ≈ 3,14, une couronne de rayon extérieur 5 cm et de rayon intérieur 2 cm a une aire de 3,14 × 25 − 3,14 × 4 = 78,5 − 12,56 = 65,94 cm².",
+   "DES PARTIES DE DISQUE DANS LES FIGURES COMPOSÉES. Un demi-disque est la moitié d’un disque : aire πr² ÷ 2. Un quart de disque en est le quart : aire πr² ÷ 4. Lis bien si l’énoncé donne le rayon ou le diamètre : un demi-disque posé « sur le côté de 6 m » d’un rectangle a un diamètre de 6 m, donc un rayon de 3 m et une aire de 3,14 × 3² ÷ 2 = 14,13 m². L’erreur la plus fréquente est de mettre le diamètre dans πr² (3,14 × 6² ÷ 2 = 56,52 m², quatre fois trop). Une autre est d’oublier de diviser l’aire d’un triangle par 2 : un triangle de base 8 m et de hauteur 2 m a une aire de 8 × 2 ÷ 2 = 8 m², pas 16 m².",
+   "PÉRIMÈTRE D’UNE FIGURE COMPOSÉE. Le périmètre est la longueur du bord EXTÉRIEUR seulement — imagine que tu fais tout le tour de la figure en marchant, ou que tu poses une clôture autour. Les bords où deux morceaux se touchent sont à l’intérieur de la figure et ne font PAS partie du périmètre. Un rectangle de 10 m sur 6 m avec un demi-disque sur un côté de 6 m : le bord extérieur est 10 + 6 + 10 (trois côtés du rectangle) plus le bord courbe, la moitié d’un périmètre de cercle : πd ÷ 2 = 3,14 × 6 ÷ 2 = 9,42 m. Périmètre = 26 + 9,42 = 35,42 m — le côté de 6 m sous le demi-disque n’est pas compté. Fait utile : une figure en L qui n’a que des angles droits a le même périmètre que le rectangle qui l’entoure, car chaque marche du coin déplace seulement un bord, sans changer la longueur totale en largeur ni en hauteur.",
+   "AIRE DANS UN REPÈRE. Quand les sommets sont donnés par leurs coordonnées, on trouve les longueurs par soustraction : de (1 ; 1) à (7 ; 1), il y a 7 − 1 = 6 unités en largeur ; de (4 ; 1) à (4 ; 6), il y a 5 unités en hauteur. Un triangle de sommets (1 ; 1), (7 ; 1) et (4 ; 6) a une base de 6 et une hauteur de 5, donc une aire de 6 × 5 ÷ 2 = 15 unités d’aire. Quand aucun côté n’est horizontal ou vertical, utilise la méthode du RECTANGLE ENGLOBANT : place autour de la figure le plus petit rectangle à côtés horizontaux et verticaux, calcule son aire, puis soustrais les triangles rectangles (et les éventuels rectangles) de ses coins qui sont hors de la figure. Le cerf-volant et le losange sont un cas particulier : leur aire est la moitié du produit des diagonales, d1 × d2 ÷ 2, car ils sont la moitié du rectangle d1 sur d2 qui les entoure.",
+   "UNITÉS, COÛT, CALCUL À REBOURS ET ESTIMATION. Toutes les longueurs doivent être dans la MÊME unité avant de multiplier : 2 m sur 80 cm, c’est 2 m sur 0,8 m = 1,6 m², pas 160. Les aires se convertissent avec le carré du facteur des longueurs : 1 m = 100 cm, donc 1 m² = 100 cm × 100 cm = 10 000 cm², et 3,5 m² = 35 000 cm². Coût = aire × prix au m², et nombre de carreaux = aire du sol ÷ aire d’un carreau (un carreau de 50 cm sur 50 cm couvre 0,25 m², donc 4 carreaux par m²). Pour calculer à rebours, écris l’aire totale comme une somme avec une seule inconnue et défais les étapes : un carré de 6 m et un rectangle de 6 m de long font 66 m², donc le rectangle fait 66 − 36 = 30 m² et sa largeur est 30 ÷ 6 = 5 m. Enfin, ESTIME : arrondis chaque longueur, calcule à peu près et compare. Si ta réponse exacte est 10 fois plus grande ou plus petite que l’estimation, cherche une erreur de virgule, d’unité ou un diamètre pris pour un rayon."
+  ],
+  "ht": [
+   "DE WONN KONSANTRASYON. Wonn 1 (anviwon 25 minit): li paragraf 1 rive 4 ak premye egzanp lan, epi fè egzèsis sou koupe ak adisyone, retire moso ki koupe soti, pati sèk anndan fòm konpoze ak pewimèt. Wonn 2 (anviwon 25 minit): li paragraf 5 rive 7 ak de lòt egzanp yo, epi fè egzèsis sou kowòdone, konvèsyon inite, pri, kalkil ann awiyè ak estimasyon. Pran yon ti poz ant de wonn yo.",
+   "KOUPE EPI ADISYONE. Yon fòm konpoze fèt ak fòm senp ki kole ansanm: rektang, triyang, trapèz, demi-sèk, ka sèk. Nan 6yèm ane ou te aprann chak fòmil (rektang L × l, triyang b × h ÷ 2, trapèz (a + b) ÷ 2 × h); kounye a ou mete yo ansanm. Etap 1: imajine liy ki koupe fòm nan an moso ou konnen. Etap 2: jwenn tout longè ou bezwen. Etap 3: kalkile sifas chak moso. Etap 4: adisyone. Egzanp: yon atè an fòm L, bò deyò li yo, si w pati nan kwen anba agoch la, se: monte 4 m, ale adwat 7 m, monte 5 m, ale adwat 5 m, desann 9 m, ale agoch 12 m. Yon koupe vètikal bay yon rektang 7 m sou 4 m (28 m²) ak yon rektang 5 m sou 9 m (45 m²): total 73 m². Yon koupe orizontal bay 12 m sou 4 m (48 m²) plis 5 m sou 5 m (25 m²): ankò 73 m². De koupe diferan, menm repons lan — se yon bon verifikasyon.",
+   "LONGÈ KI MANKE. Souvan yon plan pa bay tout bò yo; ou jwenn sa ki manke yo avèk lòt yo. Nan yon fòm ki gen sèlman ang dwat, tout bò ki ale adwat yo fè menm total ak tout bò ki ale agoch yo, epi tout bò ki monte yo fè menm total ak tout bò ki desann yo. Nan L ki anwo a, si yo pa t bay bò 7 m nan, ou ta jwenn li avèk bò anba a: 12 − 5 = 7 m. Si mach 5 m nan te manke, ou ta jwenn li avèk kote yo: 9 − 4 = 5 m. Ekri chak longè ki manke anvan ou kòmanse kalkile sifas yo, epi pa janm devine yon longè dapre jan fòm nan « sanble ».",
+   "RETIRE YON MOSO KI KOUPE SOTI. Pafwa li pi fasil pou pran gwo fòm nan epi retire yon moso. Yon foto 40 cm sou 30 cm nan yon ankadreman 5 cm lajè toutotou: deyò ankadreman an mezire 40 + 5 + 5 = 50 cm sou 30 + 5 + 5 = 40 cm, kidonk sifas ankadreman an se 50 × 40 − 40 × 30 = 2000 − 1200 = 800 cm². (Erè ki fèt souvan: ajoute lajè a yon sèl fwa — ankadreman an depase sou TOU DE bò yo.) Menm lide a mache pou yon ale toutotou yon gazon, yon plak metal rektangilè ki gen yon twou won (rektang − πr²), ak yon wondèl oswa yon bag (gwo sèk − ti sèk = πR² − πr²). Avèk π ≈ 3.14, yon bag ki gen reyon deyò 5 cm ak reyon anndan 2 cm gen yon sifas 3.14 × 25 − 3.14 × 4 = 78.5 − 12.56 = 65.94 cm².",
+   "PATI SÈK NAN FÒM KONPOZE. Yon demi-sèk se mwatye yon sèk: sifas πr² ÷ 2. Yon ka sèk se yon ka: sifas πr² ÷ 4. Li byen pou wè si pwoblèm nan bay reyon an oswa dyamèt la: yon demi-sèk ki chita « sou bò 6 m » yon rektang gen yon dyamèt 6 m, kidonk reyon li se 3 m e sifas li se 3.14 × 3² ÷ 2 = 14.13 m². Erè ki fèt pi souvan se mete dyamèt la nan πr² (3.14 × 6² ÷ 2 = 56.52 m², kat fwa twòp). Yon lòt se bliye divize sifas yon triyang pa 2: yon triyang ki gen baz 8 m ak wotè 2 m gen yon sifas 8 × 2 ÷ 2 = 8 m², pa 16 m².",
+   "PEWIMÈT YON FÒM KONPOZE. Pewimèt la se longè bò DEYÒ a sèlman — imajine w ap mache fè tout wonn fòm nan, oswa w ap mete yon kloti toutotou l. Bò kote de moso manyen youn ak lòt yo anndan fòm nan, yo PA fè pati pewimèt la. Yon rektang 10 m sou 6 m ak yon demi-sèk sou youn nan bò 6 m yo: bò deyò a se 10 + 6 + 10 (twa bò rektang lan) plis bò koube a, mwatye yon sikonferans: πd ÷ 2 = 3.14 × 6 ÷ 2 = 9.42 m. Pewimèt = 26 + 9.42 = 35.42 m — bò 6 m ki anba demi-sèk la pa konte. Yon bagay ki itil: yon fòm L ki gen sèlman ang dwat gen menm pewimèt ak rektang ki antoure l la, paske chak mach nan kwen an sèlman deplase yon bò, li pa chanje longè total la nan lajè ni nan wotè.",
+   "SIFAS SOU YON KADRIYAJ KOWÒDONE. Lè yo bay kwen yo (somè yo) an kowòdone, ou jwenn longè yo lè w fè soustraksyon: soti (1, 1) rive (7, 1) gen 7 − 1 = 6 inite an lajè; soti (4, 1) monte rive (4, 6) gen 5 inite. Yon triyang ki gen somè (1, 1), (7, 1) ak (4, 6) gen baz 6 ak wotè 5, kidonk sifas li se 6 × 5 ÷ 2 = 15 inite kare. Lè okenn bò pa orizontal ni vètikal, sèvi ak metòd REKTANG KI ANTOURE L la: mete pi piti rektang ki gen bò orizontal ak vètikal toutotou fòm nan, kalkile sifas li, epi retire triyang rektang yo (ak rektang yo si genyen) ki nan kwen l yo e ki deyò fòm nan. Yon sèvolan oswa yon lozanj se yon ka espesyal: sifas li se mwatye pwodwi dyagonal li yo, d1 × d2 ÷ 2, paske li se mwatye rektang d1 sou d2 ki antoure l la.",
+   "INITE, PRI, KALKIL ANN AWIYÈ AK ESTIMASYON. Tout longè yo dwe nan MENM inite a anvan ou miltipliye: 2 m sou 80 cm, se 2 m sou 0.8 m = 1.6 m², pa 160. Sifas yo konvèti avèk kare faktè longè a: 1 m = 100 cm, kidonk 1 m² = 100 cm × 100 cm = 10 000 cm², e 3.5 m² = 35 000 cm². Pri = sifas × pri pou chak m², e kantite kawo = sifas atè a ÷ sifas yon kawo (yon kawo 50 cm sou 50 cm kouvri 0.25 m², kidonk 4 kawo pou chak m²). Pou kalkile ann awiyè, ekri sifas total la kòm yon sòm ki gen yon sèl enkoni epi defèt etap yo: yon kare 6 m plis yon rektang 6 m longè fè 66 m², kidonk rektang lan fè 66 − 36 = 30 m² e lajè li se 30 ÷ 6 = 5 m. Pou fini, ESTIME: awondi chak longè, kalkile apeprè epi konpare. Si repons egzak ou a 10 fwa pi gwo oswa pi piti pase estimasyon an, chèche yon erè vigil, yon erè inite oswa yon dyamèt ou te pran pou yon reyon."
+  ],
+  "es": [
+   "DOS RONDAS DE CONCENTRACIÓN. Ronda 1 (unos 25 minutos): lee los párrafos 1 a 4 y el primer ejemplo, y luego haz la práctica sobre dividir y sumar, restar partes recortadas, partes de círculo dentro de figuras compuestas y perímetro. Ronda 2 (unos 25 minutos): lee los párrafos 5 a 7 y los otros dos ejemplos, y luego haz la práctica sobre coordenadas, conversión de unidades, costos, trabajar hacia atrás y estimación. Toma un descanso corto entre las dos.",
+   "DIVIDIR Y SUMAR. Una figura compuesta está hecha de figuras simples unidas: rectángulos, triángulos, trapecios, semicírculos, cuartos de círculo. En 6.º grado aprendiste cada fórmula (rectángulo l × a, triángulo b × h ÷ 2, trapecio (a + b) ÷ 2 × h); ahora las combinas. Paso 1: imagina líneas que corten la figura en piezas que conoces. Paso 2: halla todas las longitudes que necesitas. Paso 3: halla el área de cada pieza. Paso 4: suma. Ejemplo: un piso en forma de L cuyos bordes exteriores, recorridos desde la esquina inferior izquierda, son: subir 4 m, ir a la derecha 7 m, subir 5 m, ir a la derecha 5 m, bajar 9 m, ir a la izquierda 12 m. Un corte vertical da un rectángulo de 7 m por 4 m (28 m²) y un rectángulo de 5 m por 9 m (45 m²): en total 73 m². Un corte horizontal da 12 m por 4 m (48 m²) más 5 m por 5 m (25 m²): otra vez 73 m². Dos cortes distintos, la misma respuesta: es una buena comprobación.",
+   "LONGITUDES QUE FALTAN. A menudo un plano no da todos los lados; los que faltan se hallan a partir de los demás. En una figura que solo tiene ángulos rectos, los bordes que van hacia la derecha suman lo mismo que los que van hacia la izquierda, y los bordes que suben suman lo mismo que los que bajan. En la L de arriba, si no te dieran el borde de 7 m, lo hallarías con el borde de abajo: 12 − 5 = 7 m. Si faltara el escalón de 5 m, lo hallarías con los lados: 9 − 4 = 5 m. Escribe cada longitud que falta antes de calcular las áreas, y nunca adivines una longitud por cómo «parece» la figura.",
+   "RESTAR UNA PARTE RECORTADA. A veces es más fácil tomar la figura grande y quitarle un trozo. Un cuadro de 40 cm por 30 cm con un marco de 5 cm de ancho alrededor: el exterior del marco mide 40 + 5 + 5 = 50 cm por 30 + 5 + 5 = 40 cm, así que el área del marco es 50 × 40 − 40 × 30 = 2000 − 1200 = 800 cm². (Error frecuente: sumar el ancho una sola vez; el marco sobresale por LOS DOS lados.) La misma idea sirve para un camino alrededor de un césped, una placa de metal rectangular con un agujero redondo (rectángulo − πr²) y una arandela o corona circular (círculo grande − círculo pequeño = πR² − πr²). Con π ≈ 3,14, una corona de radio exterior 5 cm y radio interior 2 cm tiene un área de 3,14 × 25 − 3,14 × 4 = 78,5 − 12,56 = 65,94 cm².",
+   "PARTES DE CÍRCULO EN FIGURAS COMPUESTAS. Un semicírculo es medio círculo: área πr² ÷ 2. Un cuarto de círculo es la cuarta parte: área πr² ÷ 4. Lee con cuidado si el problema da el radio o el diámetro: un semicírculo «sobre el lado de 6 m» de un rectángulo tiene 6 m de diámetro, así que su radio es 3 m y su área es 3,14 × 3² ÷ 2 = 14,13 m². El error más frecuente es poner el diámetro en πr² (3,14 × 6² ÷ 2 = 56,52 m², cuatro veces demasiado). Otro es olvidar dividir entre 2 el área de un triángulo: un triángulo de base 8 m y altura 2 m tiene un área de 8 × 2 ÷ 2 = 8 m², no 16 m².",
+   "PERÍMETRO DE UNA FIGURA COMPUESTA. El perímetro es la longitud del borde EXTERIOR solamente: imagina que caminas alrededor de toda la figura o que pones una cerca a su alrededor. Los bordes donde se tocan dos piezas están dentro de la figura y NO forman parte del perímetro. Un rectángulo de 10 m por 6 m con un semicírculo sobre uno de los lados de 6 m: el borde exterior es 10 + 6 + 10 (tres lados del rectángulo) más el borde curvo, media circunferencia: πd ÷ 2 = 3,14 × 6 ÷ 2 = 9,42 m. Perímetro = 26 + 9,42 = 35,42 m; el lado de 6 m bajo el semicírculo no se cuenta. Dato útil: una figura en L con solo ángulos rectos tiene el mismo perímetro que el rectángulo que la rodea, porque cada escalón de la esquina solo desplaza un borde, sin cambiar la longitud total a lo ancho ni a lo alto.",
+   "ÁREA EN UNA CUADRÍCULA DE COORDENADAS. Cuando los vértices se dan con coordenadas, las longitudes se hallan restando: de (1, 1) a (7, 1) hay 7 − 1 = 6 unidades a lo ancho; de (4, 1) hasta (4, 6) hay 5 unidades hacia arriba. Un triángulo con vértices (1, 1), (7, 1) y (4, 6) tiene base 6 y altura 5, así que su área es 6 × 5 ÷ 2 = 15 unidades cuadradas. Cuando ningún lado es horizontal ni vertical, usa el método del RECTÁNGULO QUE LA RODEA: pon alrededor de la figura el rectángulo más pequeño con lados horizontales y verticales, halla su área y resta los triángulos rectángulos (y los rectángulos, si los hay) de sus esquinas que quedan fuera de la figura. La cometa (deltoide) y el rombo son un caso especial: su área es la mitad del producto de sus diagonales, d1 × d2 ÷ 2, porque son la mitad del rectángulo d1 por d2 que los rodea.",
+   "UNIDADES, COSTO, TRABAJAR HACIA ATRÁS Y ESTIMACIÓN. Todas las longitudes deben estar en la MISMA unidad antes de multiplicar: 2 m por 80 cm es 2 m por 0,8 m = 1,6 m², no 160. Las áreas se convierten con el cuadrado del factor de longitud: 1 m = 100 cm, así que 1 m² = 100 cm × 100 cm = 10 000 cm², y 3,5 m² = 35 000 cm². Costo = área × precio por m², y número de baldosas = área del piso ÷ área de una baldosa (una baldosa de 50 cm por 50 cm cubre 0,25 m², o sea 4 baldosas por m²). Para trabajar hacia atrás, escribe el área total como una suma con una sola incógnita y deshaz los pasos: un cuadrado de 6 m y un rectángulo de 6 m de largo suman 66 m², así que el rectángulo mide 66 − 36 = 30 m² y su ancho es 30 ÷ 6 = 5 m. Por último, ESTIMA: redondea cada longitud, calcula aproximadamente y compara. Si tu respuesta exacta es 10 veces mayor o menor que la estimación, busca un error de coma decimal, de unidad o un diámetro usado como radio."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A made-up stage is a rectangle 10 m long and 6 m wide with a semicircle on one of its 6 m sides. Using π ≈ 3.14, find its area and its perimeter.",
+    "fr": "Une scène (exemple inventé) est un rectangle de 10 m de long et 6 m de large avec un demi-disque sur l’un de ses côtés de 6 m. Avec π ≈ 3,14, calcule son aire et son périmètre.",
+    "ht": "Yon sèn (egzanp envante) se yon rektang 10 m longè ak 6 m lajè ki gen yon demi-sèk sou youn nan bò 6 m li yo. Avèk π ≈ 3.14, kalkile sifas li ak pewimèt li.",
+    "es": "Un escenario (ejemplo inventado) es un rectángulo de 10 m de largo y 6 m de ancho con un semicírculo sobre uno de sus lados de 6 m. Con π ≈ 3,14, halla su área y su perímetro."
+   },
+   "steps": {
+    "en": [
+     "Split: a rectangle 10 m by 6 m and a semicircle of diameter 6 m, so radius 3 m.",
+     "Rectangle: 10 × 6 = 60 m². Semicircle: 3.14 × 3² ÷ 2 = 3.14 × 9 ÷ 2 = 14.13 m². Area = 60 + 14.13 = 74.13 m².",
+     "Perimeter, outside edges only: 10 + 6 + 10 = 26 m of straight edges (the 6 m side under the semicircle is inside, so it is not counted).",
+     "Curved edge = half the circumference: 3.14 × 6 ÷ 2 = 9.42 m. Perimeter = 26 + 9.42 = 35.42 m.",
+     "Estimate: the rectangle alone is 60 m², and the semicircle adds a bit less than a quarter of that, so about 75 m² — reasonable."
+    ],
+    "fr": [
+     "Découpe : un rectangle de 10 m sur 6 m et un demi-disque de diamètre 6 m, donc de rayon 3 m.",
+     "Rectangle : 10 × 6 = 60 m². Demi-disque : 3,14 × 3² ÷ 2 = 3,14 × 9 ÷ 2 = 14,13 m². Aire = 60 + 14,13 = 74,13 m².",
+     "Périmètre, bords extérieurs seulement : 10 + 6 + 10 = 26 m de bords droits (le côté de 6 m sous le demi-disque est à l’intérieur, on ne le compte pas).",
+     "Bord courbe = la moitié du périmètre du cercle : 3,14 × 6 ÷ 2 = 9,42 m. Périmètre = 26 + 9,42 = 35,42 m.",
+     "Estimation : le rectangle seul fait 60 m², et le demi-disque ajoute un peu moins du quart, donc environ 75 m² — c’est raisonnable."
+    ],
+    "ht": [
+     "Koupe: yon rektang 10 m sou 6 m ak yon demi-sèk ki gen dyamèt 6 m, kidonk reyon 3 m.",
+     "Rektang: 10 × 6 = 60 m². Demi-sèk: 3.14 × 3² ÷ 2 = 3.14 × 9 ÷ 2 = 14.13 m². Sifas = 60 + 14.13 = 74.13 m².",
+     "Pewimèt, bò deyò sèlman: 10 + 6 + 10 = 26 m bò dwat (bò 6 m ki anba demi-sèk la anndan, kidonk li pa konte).",
+     "Bò koube = mwatye sikonferans lan: 3.14 × 6 ÷ 2 = 9.42 m. Pewimèt = 26 + 9.42 = 35.42 m.",
+     "Estimasyon: rektang lan pou kont li fè 60 m², e demi-sèk la ajoute yon ti kras mwens pase yon ka sa a, kidonk anviwon 75 m² — sa rezonab."
+    ],
+    "es": [
+     "Divide: un rectángulo de 10 m por 6 m y un semicírculo de 6 m de diámetro, o sea de radio 3 m.",
+     "Rectángulo: 10 × 6 = 60 m². Semicírculo: 3,14 × 3² ÷ 2 = 3,14 × 9 ÷ 2 = 14,13 m². Área = 60 + 14,13 = 74,13 m².",
+     "Perímetro, solo bordes exteriores: 10 + 6 + 10 = 26 m de bordes rectos (el lado de 6 m bajo el semicírculo queda dentro, así que no se cuenta).",
+     "Borde curvo = media circunferencia: 3,14 × 6 ÷ 2 = 9,42 m. Perímetro = 26 + 9,42 = 35,42 m.",
+     "Estimación: el rectángulo solo mide 60 m², y el semicírculo añade un poco menos de la cuarta parte, así que unos 75 m²: es razonable."
+    ]
+   },
+   "answer": {
+    "en": "Area 74.13 m²; perimeter 35.42 m",
+    "fr": "Aire 74,13 m² ; périmètre 35,42 m",
+    "ht": "Sifas 74.13 m²; pewimèt 35.42 m",
+    "es": "Área 74,13 m²; perímetro 35,42 m"
+   }
+  },
+  {
+   "q": {
+    "en": "A field on a coordinate grid (units in metres) has vertices A(1, 1), B(9, 2), C(7, 7) and D(1, 5). Find its area with the surrounding-rectangle method.",
+    "fr": "Un champ dans un repère (unités en mètres) a pour sommets A(1 ; 1), B(9 ; 2), C(7 ; 7) et D(1 ; 5). Calcule son aire par la méthode du rectangle englobant.",
+    "ht": "Yon jaden sou yon kadriyaj kowòdone (inite yo an mèt) gen somè A(1, 1), B(9, 2), C(7, 7) ak D(1, 5). Kalkile sifas li avèk metòd rektang ki antoure l la.",
+    "es": "Un campo en una cuadrícula de coordenadas (unidades en metros) tiene vértices A(1, 1), B(9, 2), C(7, 7) y D(1, 5). Halla su área con el método del rectángulo que lo rodea."
+   },
+   "steps": {
+    "en": [
+     "The x-coordinates go from 1 to 9 and the y-coordinates from 1 to 7, so the surrounding rectangle is 8 m by 6 m: 48 m².",
+     "Below AB: a right triangle with corners (1, 1), (9, 1), (9, 2), legs 8 and 1: area 8 × 1 ÷ 2 = 4 m².",
+     "Right of BC: corners (9, 2), (9, 7), (7, 7), legs 5 and 2: area 5 m². Above CD: corners (7, 7), (1, 7), (1, 5), legs 6 and 2: area 6 m².",
+     "DA lies on the left side of the rectangle, so nothing is outside there. Area = 48 − 4 − 5 − 6 = 33 m²."
+    ],
+    "fr": [
+     "Les abscisses vont de 1 à 9 et les ordonnées de 1 à 7, donc le rectangle englobant mesure 8 m sur 6 m : 48 m².",
+     "Sous AB : un triangle rectangle de sommets (1 ; 1), (9 ; 1), (9 ; 2), de côtés de l’angle droit 8 et 1 : aire 8 × 1 ÷ 2 = 4 m².",
+     "À droite de BC : sommets (9 ; 2), (9 ; 7), (7 ; 7), côtés 5 et 2 : aire 5 m². Au-dessus de CD : sommets (7 ; 7), (1 ; 7), (1 ; 5), côtés 6 et 2 : aire 6 m².",
+     "DA est sur le côté gauche du rectangle, donc rien n’est à l’extérieur de ce côté. Aire = 48 − 4 − 5 − 6 = 33 m²."
+    ],
+    "ht": [
+     "Kowòdone x yo ale soti 1 rive 9 e kowòdone y yo soti 1 rive 7, kidonk rektang ki antoure l la mezire 8 m sou 6 m: 48 m².",
+     "Anba AB: yon triyang rektang ki gen kwen (1, 1), (9, 1), (9, 2), bò ang dwat yo 8 ak 1: sifas 8 × 1 ÷ 2 = 4 m².",
+     "Adwat BC: kwen (9, 2), (9, 7), (7, 7), bò 5 ak 2: sifas 5 m². Anwo CD: kwen (7, 7), (1, 7), (1, 5), bò 6 ak 2: sifas 6 m².",
+     "DA chita sou bò agoch rektang lan, kidonk pa gen anyen deyò bò sa a. Sifas = 48 − 4 − 5 − 6 = 33 m²."
+    ],
+    "es": [
+     "Las coordenadas x van de 1 a 9 y las y de 1 a 7, así que el rectángulo que lo rodea mide 8 m por 6 m: 48 m².",
+     "Debajo de AB: un triángulo rectángulo con esquinas (1, 1), (9, 1), (9, 2), catetos 8 y 1: área 8 × 1 ÷ 2 = 4 m².",
+     "A la derecha de BC: esquinas (9, 2), (9, 7), (7, 7), catetos 5 y 2: área 5 m². Encima de CD: esquinas (7, 7), (1, 7), (1, 5), catetos 6 y 2: área 6 m².",
+     "DA está sobre el lado izquierdo del rectángulo, así que ahí no queda nada fuera. Área = 48 − 4 − 5 − 6 = 33 m²."
+    ]
+   },
+   "answer": {
+    "en": "33 m²",
+    "fr": "33 m²",
+    "ht": "33 m²",
+    "es": "33 m²"
+   }
+  },
+  {
+   "q": {
+    "en": "A made-up room in Cap-Haïtien is a rectangle 6 m by 5 m, but a 2 m by 1.5 m corner holds the stairs and is not tiled. Square tiles of 40 cm by 40 cm cost a made-up 75 gourdes each. How many tiles are needed and what do they cost?",
+    "fr": "Une pièce (exemple inventé) au Cap-Haïtien est un rectangle de 6 m sur 5 m, mais un coin de 2 m sur 1,5 m est occupé par l’escalier et n’est pas carrelé. Des carreaux carrés de 40 cm sur 40 cm coûtent 75 gourdes pièce (prix inventé). Combien de carreaux faut-il et combien coûtent-ils ?",
+    "ht": "Yon chanm (egzanp envante) nan Okap se yon rektang 6 m sou 5 m, men yon kwen 2 m sou 1.5 m gen eskalye a ladan l e yo pa mete kawo la. Kawo kare 40 cm sou 40 cm koute 75 goud chak (pri envante). Konbyen kawo ki nesesè e konbyen yo koute?",
+    "es": "Una habitación (ejemplo inventado) en Cap-Haïtien es un rectángulo de 6 m por 5 m, pero una esquina de 2 m por 1,5 m tiene la escalera y no lleva baldosas. Las baldosas cuadradas de 40 cm por 40 cm cuestan 75 gourdes cada una (precio inventado). ¿Cuántas baldosas se necesitan y cuánto cuestan?"
+   },
+   "steps": {
+    "en": [
+     "Floor area: 6 × 5 − 2 × 1.5 = 30 − 3 = 27 m².",
+     "Same units: 40 cm = 0.4 m, so one tile covers 0.4 × 0.4 = 0.16 m² (or 1600 cm², and 27 m² = 270 000 cm²).",
+     "Tiles: 27 ÷ 0.16 = 168.75, so 169 whole tiles (builders often buy a few extra for cutting and breakage).",
+     "Cost: 169 × 75 = 12 675 gourdes. Check: about 6 tiles per m² × about 30 m² ≈ 180 tiles — close, so reasonable."
+    ],
+    "fr": [
+     "Aire du sol : 6 × 5 − 2 × 1,5 = 30 − 3 = 27 m².",
+     "Mêmes unités : 40 cm = 0,4 m, donc un carreau couvre 0,4 × 0,4 = 0,16 m² (ou 1600 cm², et 27 m² = 270 000 cm²).",
+     "Carreaux : 27 ÷ 0,16 = 168,75, donc 169 carreaux entiers (les maçons en achètent souvent quelques-uns de plus pour les coupes et la casse).",
+     "Coût : 169 × 75 = 12 675 gourdes. Vérification : environ 6 carreaux par m² × environ 30 m² ≈ 180 carreaux — c’est proche, donc raisonnable."
+    ],
+    "ht": [
+     "Sifas atè a: 6 × 5 − 2 × 1.5 = 30 − 3 = 27 m².",
+     "Menm inite: 40 cm = 0.4 m, kidonk yon kawo kouvri 0.4 × 0.4 = 0.16 m² (oswa 1600 cm², e 27 m² = 270 000 cm²).",
+     "Kawo: 27 ÷ 0.16 = 168.75, kidonk 169 kawo antye (bòs mason yo souvan achte kèk anplis pou koupe ak sa ki kase).",
+     "Pri: 169 × 75 = 12 675 goud. Verifikasyon: anviwon 6 kawo pou chak m² × anviwon 30 m² ≈ 180 kawo — sa pre, kidonk li rezonab."
+    ],
+    "es": [
+     "Área del piso: 6 × 5 − 2 × 1,5 = 30 − 3 = 27 m².",
+     "Mismas unidades: 40 cm = 0,4 m, así que una baldosa cubre 0,4 × 0,4 = 0,16 m² (o 1600 cm², y 27 m² = 270 000 cm²).",
+     "Baldosas: 27 ÷ 0,16 = 168,75, así que 169 baldosas enteras (los albañiles suelen comprar algunas de más para cortes y roturas).",
+     "Costo: 169 × 75 = 12 675 gourdes. Comprobación: unas 6 baldosas por m² × unos 30 m² ≈ 180 baldosas; está cerca, así que es razonable."
+    ]
+   },
+   "answer": {
+    "en": "27 m²; 169 tiles; 12 675 gourdes",
+    "fr": "27 m² ; 169 carreaux ; 12 675 gourdes",
+    "ht": "27 m²; 169 kawo; 12 675 goud",
+    "es": "27 m²; 169 baldosas; 12 675 gourdes"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Split and add: L-shapes and other right-angled shapes, missing lengths found from the other sides, two different cuts as a check",
+    "fr": "Découper et additionner : figures en L et autres figures à angles droits, longueurs manquantes trouvées avec les autres côtés, deux découpages différents pour vérifier",
+    "ht": "Koupe epi adisyone: fòm L ak lòt fòm ki gen ang dwat, longè ki manke jwenn avèk lòt bò yo, de koupe diferan pou verifye",
+    "es": "Dividir y sumar: figuras en L y otras figuras con ángulos rectos, longitudes que faltan halladas con los otros lados, dos cortes distintos para comprobar"
+   },
+   "world": {
+    "en": "In Haiti many families share a lakou, a courtyard with several houses built round it, and its outline is often not a simple rectangle. Caribbean house plans, from Jacmel to Kingston, are often L-shaped too, with a porch (galri) along one side. To know the area of such a courtyard or floor, you cut it into rectangles and add.",
+    "fr": "En Haïti, beaucoup de familles partagent un lakou, une cour entourée de plusieurs maisons, et son contour n’est souvent pas un simple rectangle. Les plans de maisons des Caraïbes, de Jacmel à Kingston, sont souvent en L eux aussi, avec une galerie le long d’un côté. Pour connaître l’aire d’une telle cour ou d’un tel sol, on le découpe en rectangles et on additionne.",
+    "ht": "Ann Ayiti, anpil fanmi pataje yon lakou, yon espas ki gen plizyè kay bati toutotou l, e fòm li souvan pa yon senp rektang. Plan kay nan Karayib la, soti Jakmèl rive Kingston, souvan an fòm L tou, avèk yon galri sou yon bò. Pou konnen sifas yon lakou oswa yon atè konsa, ou koupe l an rektang epi ou adisyone.",
+    "es": "En Haití muchas familias comparten un lakou, un patio con varias casas construidas a su alrededor, y su contorno a menudo no es un simple rectángulo. Los planos de casas del Caribe, de Jacmel a Kingston, también suelen tener forma de L, con un porche (galri) a lo largo de un lado. Para saber el área de un patio o un piso así, se divide en rectángulos y se suma."
+   }
+  },
+  {
+   "focus": {
+    "en": "Subtract a cut-out: frames, paths round a lawn, a rectangle with a round hole, rings and washers (πR² − πr²)",
+    "fr": "Soustraire une partie enlevée : cadres, allées autour d’une pelouse, rectangle percé d’un trou rond, couronnes et rondelles (πR² − πr²)",
+    "ht": "Retire yon moso ki koupe soti: ankadreman, ale toutotou yon gazon, yon rektang ki gen yon twou won, bag ak wondèl (πR² − πr²)",
+    "es": "Restar una parte recortada: marcos, caminos alrededor de un césped, un rectángulo con un agujero redondo, coronas y arandelas (πR² − πr²)"
+   },
+   "world": {
+    "en": "Many traditional houses in Morocco, often called riads, and old houses in Andalusia in Spain are built round an inner courtyard, usually paved with tiles and sometimes with a round fountain in the middle. The tiled area is the courtyard minus the fountain: a subtraction. The same idea gives the area of a picture frame, of a path round a school lawn, or of a metal washer from a hardware shop.",
+    "fr": "Beaucoup de maisons traditionnelles du Maroc, souvent appelées riads, et de vieilles maisons d’Andalousie en Espagne sont construites autour d’une cour intérieure, généralement carrelée et parfois avec une fontaine ronde au milieu. L’aire carrelée est celle de la cour moins celle de la fontaine : une soustraction. La même idée donne l’aire d’un cadre de tableau, d’une allée autour de la pelouse d’une école ou d’une rondelle de métal de quincaillerie.",
+    "ht": "Anpil kay tradisyonèl nan Mawòk, yo souvan rele yo riad, ak vye kay nan Andalouzi an Espay, bati toutotou yon lakou anndan, ki gen kawo atè anjeneral e pafwa yon basen won nan mitan l. Sifas ki gen kawo a se lakou a mwens basen an: yon soustraksyon. Menm lide a bay sifas yon ankadreman foto, yon ale toutotou gazon yon lekòl, oswa yon wondèl metal nan yon kenkayri.",
+    "es": "Muchas casas tradicionales de Marruecos, a menudo llamadas riads, y casas antiguas de Andalucía en España se construyen alrededor de un patio interior, normalmente cubierto de baldosas y a veces con una fuente redonda en el centro. El área con baldosas es el patio menos la fuente: una resta. La misma idea da el área de un marco de cuadro, de un camino alrededor del césped de una escuela o de una arandela de metal de ferretería."
+   }
+  },
+  {
+   "focus": {
+    "en": "Semicircles and quarter circles in composite shapes, radius versus diameter, and the perimeter of a composite shape (outside edges only, arc = πd ÷ 2)",
+    "fr": "Demi-disques et quarts de disque dans les figures composées, rayon ou diamètre, et périmètre d’une figure composée (bords extérieurs seulement, arc = πd ÷ 2)",
+    "ht": "Demi-sèk ak ka sèk nan fòm konpoze, reyon oswa dyamèt, ak pewimèt yon fòm konpoze (bò deyò sèlman, ark = πd ÷ 2)",
+    "es": "Semicírculos y cuartos de círculo en figuras compuestas, radio o diámetro, y perímetro de una figura compuesta (solo bordes exteriores, arco = πd ÷ 2)"
+   },
+   "world": {
+    "en": "A football pitch is full of composite shapes. The laws of the game make the penalty area about 16.5 m by 40.3 m, and the arc just outside it is part of a circle of radius 9.15 m round the penalty mark. Whether on a school field in Gonaïves or in a big stadium, the people who mark the lines need lengths of straight edges and arcs: that is perimeter work.",
+    "fr": "Un terrain de football est rempli de figures composées. Les lois du jeu donnent à la surface de réparation environ 16,5 m sur 40,3 m, et l’arc juste à l’extérieur fait partie d’un cercle de 9,15 m de rayon autour du point de penalty. Sur un terrain d’école aux Gonaïves comme dans un grand stade, ceux qui marquent les lignes ont besoin des longueurs des bords droits et des arcs : c’est un travail de périmètre.",
+    "ht": "Yon teren foutbòl plen fòm konpoze. Règ jwèt la bay sifas reparasyon an anviwon 16.5 m sou 40.3 m, e ark ki jis deyò l la se yon moso sèk ki gen reyon 9.15 m toutotou pwen penalti a. Kit se sou teren yon lekòl nan Gonayiv, kit se nan yon gwo estad, moun ki make liy yo bezwen longè bò dwat yo ak ark yo: se travay pewimèt.",
+    "es": "Un campo de fútbol está lleno de figuras compuestas. Las reglas del juego dan al área de penal unos 16,5 m por 40,3 m, y el arco justo fuera de ella es parte de un círculo de 9,15 m de radio alrededor del punto penal. Tanto en un campo escolar de Gonaïves como en un gran estadio, quienes marcan las líneas necesitan las longitudes de los bordes rectos y de los arcos: eso es trabajo de perímetro."
+   }
+  },
+  {
+   "focus": {
+    "en": "Area on a coordinate grid: lengths by subtracting coordinates, splitting, the surrounding-rectangle method, kites and rhombuses (d1 × d2 ÷ 2)",
+    "fr": "Aire dans un repère : longueurs par soustraction des coordonnées, découpage, méthode du rectangle englobant, cerfs-volants et losanges (d1 × d2 ÷ 2)",
+    "ht": "Sifas sou yon kadriyaj kowòdone: longè lè w retire kowòdone yo, koupe, metòd rektang ki antoure l la, sèvolan ak lozanj (d1 × d2 ÷ 2)",
+    "es": "Área en una cuadrícula de coordenadas: longitudes restando coordenadas, dividir, el método del rectángulo que rodea, cometas y rombos (d1 × d2 ÷ 2)"
+   },
+   "world": {
+    "en": "Rice terraces in the hills of the Philippines, Indonesia and China follow the shape of the slope, so the fields are rarely rectangles. Surveyors, in those countries as in Haiti, usually measure the corners of a plot and work out its area by splitting it into triangles and trapezoids — the coordinate methods of today's lesson.",
+    "fr": "Les rizières en terrasses des collines des Philippines, d’Indonésie et de Chine suivent la forme de la pente, donc les champs sont rarement des rectangles. Les arpenteurs, dans ces pays comme en Haïti, mesurent en général les coins d’un terrain et calculent son aire en le découpant en triangles et en trapèzes — les méthodes du repère de la leçon d’aujourd’hui.",
+    "ht": "Teras diri sou ti mòn yo nan Filipin, Endonezi ak Lachin swiv fòm pant lan, kidonk jaden yo raman se rektang. Apantè yo, nan peyi sa yo tankou ann Ayiti, anjeneral mezire kwen yon teren epi kalkile sifas li lè yo koupe l an triyang ak trapèz — metòd kowòdone leson jodi a.",
+    "es": "Las terrazas de arroz en las colinas de Filipinas, Indonesia y China siguen la forma de la pendiente, así que los campos rara vez son rectángulos. Los agrimensores, en esos países como en Haití, suelen medir las esquinas de un terreno y calcular su área dividiéndolo en triángulos y trapecios: los métodos de coordenadas de la lección de hoy."
+   }
+  },
+  {
+   "focus": {
+    "en": "Units (1 m² = 10 000 cm²), cost of tiles, paint and turf, working backwards to a missing length, estimation and reasonableness checks",
+    "fr": "Unités (1 m² = 10 000 cm²), coût de carreaux, de peinture et de gazon, calcul à rebours d’une longueur manquante, estimation et vérification du caractère raisonnable",
+    "ht": "Inite (1 m² = 10 000 cm²), pri kawo, penti ak gazon, kalkil ann awiyè pou jwenn yon longè ki manke, estimasyon ak verifikasyon si repons lan rezonab",
+    "es": "Unidades (1 m² = 10 000 cm²), costo de baldosas, pintura y césped, trabajar hacia atrás hasta una longitud que falta, estimación y comprobación de que la respuesta es razonable"
+   },
+   "world": {
+    "en": "Many houses in Haiti have floor tiles and corrugated tin roofs, and a family buying tiles in Cap-Haïtien or roof sheets in Les Cayes pays by the square metre or by the piece. A stall holder in a West African market, in Dakar or Accra, may plan a stall with a counter and a shaded area in the same way. (All prices in the practice are made-up examples.)",
+    "fr": "Beaucoup de maisons en Haïti ont des carreaux au sol et des toits en tôle ondulée, et une famille qui achète des carreaux au Cap-Haïtien ou des tôles aux Cayes paie au mètre carré ou à la pièce. Une marchande d’un marché d’Afrique de l’Ouest, à Dakar ou à Accra, peut prévoir son étal, avec un comptoir et une partie à l’ombre, de la même façon. (Tous les prix des exercices sont des exemples inventés.)",
+    "ht": "Anpil kay ann Ayiti gen kawo atè ak do kay an tòl, e yon fanmi k ap achte kawo Okap oswa tòl Okay peye pa mèt kare oswa pa moso. Yon machann nan yon mache nan Afrik de Lwès, Dakar oswa Akra, ka planifye yon stan ki gen yon kontwa ak yon pati nan lonbraj menm jan an. (Tout pri nan egzèsis yo se egzanp envante.)",
+    "es": "Muchas casas en Haití tienen baldosas en el piso y techos de chapa ondulada, y una familia que compra baldosas en Cap-Haïtien o láminas de techo en Les Cayes paga por metro cuadrado o por pieza. Una vendedora de un mercado de África occidental, en Dakar o Acra, puede planear su puesto con un mostrador y una parte a la sombra de la misma manera. (Todos los precios de la práctica son ejemplos inventados.)"
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A made-up window is a rectangle 1.2 m wide and 1.5 m tall with a semicircle on top (its diameter is the 1.2 m top side). Using π ≈ 3.14, find the area of glass in m² and in cm², and the length of the frame round the outside edge only. Type each step of your working.",
+   "fr": "Une fenêtre (exemple inventé) est un rectangle de 1,2 m de large et 1,5 m de haut surmonté d’un demi-disque (son diamètre est le côté du haut, 1,2 m). Avec π ≈ 3,14, calcule l’aire de la vitre en m² et en cm², et la longueur du cadre sur le bord extérieur seulement. Tape chaque étape de ton calcul.",
+   "ht": "Yon fenèt (egzanp envante) se yon rektang 1.2 m lajè ak 1.5 m wotè ki gen yon demi-sèk anwo l (dyamèt li se bò anwo a, 1.2 m). Avèk π ≈ 3.14, kalkile sifas vit la an m² ak an cm², ak longè ankadreman an sou bò deyò a sèlman. Tape chak etap kalkil ou.",
+   "es": "Una ventana (ejemplo inventado) es un rectángulo de 1,2 m de ancho y 1,5 m de alto con un semicírculo encima (su diámetro es el lado de arriba, 1,2 m). Con π ≈ 3,14, halla el área del vidrio en m² y en cm², y la longitud del marco solo por el borde exterior. Escribe cada paso de tu cálculo."
+  },
+  {
+   "en": "A field has vertices (0, 0), (8, 0), (9, 5), (4, 9) and (−1, 4), in metres. Find its area with the surrounding-rectangle method, then check it with a second method: split the field into three triangles that all start at the vertex (0, 0), and find each triangle's area with its own surrounding rectangle. Type each step of your working and both answers.",
+   "fr": "Un champ a pour sommets (0 ; 0), (8 ; 0), (9 ; 5), (4 ; 9) et (−1 ; 4), en mètres. Calcule son aire par la méthode du rectangle englobant, puis vérifie-la par une deuxième méthode : découpe le champ en trois triangles qui partent tous du sommet (0 ; 0), et calcule l’aire de chaque triangle avec son propre rectangle englobant. Tape chaque étape de ton calcul et les deux réponses.",
+   "ht": "Yon jaden gen somè (0, 0), (8, 0), (9, 5), (4, 9) ak (−1, 4), an mèt. Kalkile sifas li avèk metòd rektang ki antoure l la, epi verifye l avèk yon dezyèm metòd: koupe jaden an an twa triyang ki tout pati nan somè (0, 0), epi kalkile sifas chak triyang avèk pwòp rektang ki antoure l. Tape chak etap kalkil ou ak de repons yo.",
+   "es": "Un campo tiene vértices (0, 0), (8, 0), (9, 5), (4, 9) y (−1, 4), en metros. Halla su área con el método del rectángulo que lo rodea y luego compruébala con un segundo método: divide el campo en tres triángulos que salen todos del vértice (0, 0) y halla el área de cada triángulo con su propio rectángulo que lo rodea. Escribe cada paso de tu cálculo y las dos respuestas."
+  },
+  {
+   "en": "A made-up school lawn is 15 m by 10 m. A path of the same width goes all round the outside of it, and the path's area is 54 m². Find the width of the path by trying values (for example 0.5 m, 1 m, 1.5 m) and checking each one with outer rectangle − lawn. Type each try and explain how you knew when to stop.",
+   "fr": "La pelouse d’une école (exemple inventé) mesure 15 m sur 10 m. Une allée de largeur constante en fait tout le tour, à l’extérieur, et l’aire de l’allée est de 54 m². Trouve la largeur de l’allée en essayant des valeurs (par exemple 0,5 m, 1 m, 1,5 m) et en vérifiant chacune avec rectangle extérieur − pelouse. Tape chaque essai et explique comment tu as su quand t’arrêter.",
+   "ht": "Gazon yon lekòl (egzanp envante) mezire 15 m sou 10 m. Yon ale ki gen menm lajè toupatou fè tout wonn li pa deyò, e sifas ale a se 54 m². Jwenn lajè ale a lè w eseye kèk valè (pa egzanp 0.5 m, 1 m, 1.5 m) epi verifye chak avèk rektang deyò a − gazon an. Tape chak esè epi esplike kijan ou te konnen lè pou w te kanpe.",
+   "es": "El césped de una escuela (ejemplo inventado) mide 15 m por 10 m. Un camino del mismo ancho lo rodea por fuera, y el área del camino es de 54 m². Halla el ancho del camino probando valores (por ejemplo 0,5 m, 1 m, 1,5 m) y comprobando cada uno con rectángulo exterior − césped. Escribe cada intento y explica cómo supiste cuándo parar."
+  },
+  {
+   "en": "Explain in 4–6 typed sentences why an L-shaped room with only right angles has the same perimeter as the rectangle round it but a smaller area. Use your own example with numbers, and say which edges you counted.",
+   "fr": "Explique en 4 à 6 phrases tapées pourquoi une pièce en L qui n’a que des angles droits a le même périmètre que le rectangle qui l’entoure, mais une aire plus petite. Utilise ton propre exemple avec des nombres et dis quels bords tu as comptés.",
+   "ht": "Esplike nan 4 rive 6 fraz ou tape poukisa yon chanm an fòm L ki gen sèlman ang dwat gen menm pewimèt ak rektang ki antoure l la, men yon sifas ki pi piti. Sèvi ak pwòp egzanp pa w avèk chif, epi di ki bò ou te konte.",
+   "es": "Explica en 4 a 6 oraciones escritas por qué una habitación en L con solo ángulos rectos tiene el mismo perímetro que el rectángulo que la rodea pero un área menor. Usa tu propio ejemplo con números y di qué bordes contaste."
+  }
+ ],
+ "task": {
+  "en": "House-plan calculator in the built-in sheet (🛠). A made-up floor plan has five pieces. (1) Row 1, main room: type 6 in A1 and 5 in B1, and in C1 type =A1*B1. (2) Row 2, alcove added on: 2 in A2, 1.5 in B2, and in C2 =A2*B2. (3) Row 3, triangular porch: base 4 in A3, height 2 in B3, and in C3 =A3*B3/2. (4) Row 4, semicircular step: radius 1 in A4, and in C4 =3.14*A4*A4/2. (5) Row 5, a square pillar that is NOT tiled: 0.5 in A5 and 0.5 in B5, and in C5 =A5*B5. (6) In C6 type =C1+C2+C3+C4-C5 (a minus sign for the pillar, because we subtract it): the total area in m². (7) In A7 type a made-up price per m², for example 600 gourdes, and in C7 type =C6*A7: the cost. (8) In A8 type the area of one tile in m² (0.16 for a 40 cm tile), and in C8 type =C6/A8: the number of tiles. (9) In your journal, type an estimate of the total area made with rounded numbers, compare it with C6, and explain which edges of this plan would count in its perimeter and which would not. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Calculateur de plan de maison dans le tableur intégré (🛠). Un plan de sol inventé a cinq morceaux. (1) Ligne 1, pièce principale : tape 6 dans A1 et 5 dans B1, et dans C1 tape =A1*B1. (2) Ligne 2, alcôve ajoutée : 2 dans A2, 1.5 dans B2, et dans C2 =A2*B2. (3) Ligne 3, galerie triangulaire : base 4 dans A3, hauteur 2 dans B3, et dans C3 =A3*B3/2. (4) Ligne 4, marche en demi-disque : rayon 1 dans A4, et dans C4 =3.14*A4*A4/2. (5) Ligne 5, un pilier carré NON carrelé : 0.5 dans A5 et 0.5 dans B5, et dans C5 =A5*B5. (6) Dans C6, tape =C1+C2+C3+C4-C5 (un signe moins pour le pilier, car on l’enlève) : l’aire totale en m². (7) Dans A7, tape un prix au m² inventé, par exemple 600 gourdes, et dans C7 tape =C6*A7 : le coût. (8) Dans A8, tape l’aire d’un carreau en m² (0.16 pour un carreau de 40 cm), et dans C8 tape =C6/A8 : le nombre de carreaux. (9) Dans ton journal, tape une estimation de l’aire totale faite avec des nombres arrondis, compare-la avec C6, et explique quels bords de ce plan compteraient dans son périmètre et lesquels ne compteraient pas. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Kalkilatè plan kay nan fèy kalkil entegre a (🛠). Yon plan atè envante gen senk moso. (1) Liy 1, chanm prensipal: tape 6 nan A1 ak 5 nan B1, epi nan C1 tape =A1*B1. (2) Liy 2, ti kwen ki ajoute: 2 nan A2, 1.5 nan B2, epi nan C2 =A2*B2. (3) Liy 3, galri an triyang: baz 4 nan A3, wotè 2 nan B3, epi nan C3 =A3*B3/2. (4) Liy 4, mach an demi-sèk: reyon 1 nan A4, epi nan C4 =3.14*A4*A4/2. (5) Liy 5, yon poto kare ki PA gen kawo: 0.5 nan A5 ak 0.5 nan B5, epi nan C5 =A5*B5. (6) Nan C6 tape =C1+C2+C3+C4-C5 (yon siy mwens pou poto a, paske nou retire l): sifas total la an m². (7) Nan A7 tape yon pri envante pou chak m², pa egzanp 600 goud, epi nan C7 tape =C6*A7: pri a. (8) Nan A8 tape sifas yon kawo an m² (0.16 pou yon kawo 40 cm), epi nan C8 tape =C6/A8: kantite kawo yo. (9) Nan jounal ou, tape yon estimasyon sifas total la ou fè avèk chif awondi, konpare l ak C6, epi esplike ki bò nan plan sa a ki ta konte nan pewimèt li e ki bò ki pa ta konte. Pa gen sit entènèt deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Calculadora de plano de casa en la hoja de cálculo integrada (🛠). Un plano de piso inventado tiene cinco piezas. (1) Fila 1, habitación principal: escribe 6 en A1 y 5 en B1, y en C1 escribe =A1*B1. (2) Fila 2, nicho añadido: 2 en A2, 1.5 en B2, y en C2 =A2*B2. (3) Fila 3, porche triangular: base 4 en A3, altura 2 en B3, y en C3 =A3*B3/2. (4) Fila 4, escalón semicircular: radio 1 en A4, y en C4 =3.14*A4*A4/2. (5) Fila 5, una columna cuadrada que NO lleva baldosas: 0.5 en A5 y 0.5 en B5, y en C5 =A5*B5. (6) En C6 escribe =C1+C2+C3+C4-C5 (un signo menos para la columna, porque la restamos): el área total en m². (7) En A7 escribe un precio inventado por m², por ejemplo 600 gourdes, y en C7 escribe =C6*A7: el costo. (8) En A8 escribe el área de una baldosa en m² (0.16 para una baldosa de 40 cm), y en C8 escribe =C6/A8: el número de baldosas. (9) En tu diario, escribe una estimación del área total hecha con números redondeados, compárala con C6 y explica qué bordes de este plano contarían en su perímetro y cuáles no. Sin sitios web externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.G1 — Area of triangles, parallelograms, trapezoids and polygons): A trapezoid has parallel sides of 7 cm and 13 cm, and the distance between them (the height) is 6 cm. What is its area, in cm²?",
+    "fr": "Révision (M6.G1 — Aire des triangles, parallélogrammes, trapèzes et polygones) : Un trapèze a des côtés parallèles de 7 cm et 13 cm, et la distance entre eux (la hauteur) est de 6 cm. Quelle est son aire, en cm² ?",
+    "ht": "Revizyon (M6.G1 — Sifas triyang, paralelogram, trapèz ak poligòn): Yon trapèz gen bò paralèl 7 cm ak 13 cm, e distans ant yo (wotè a) se 6 cm. Ki sifas li, an cm²?",
+    "es": "Repaso (M6.G1 — Área de triángulos, paralelogramos, trapecios y polígonos): Un trapecio tiene lados paralelos de 7 cm y 13 cm, y la distancia entre ellos (la altura) es de 6 cm. ¿Cuál es su área, en cm²?"
+   },
+   "a": "60",
+   "calc": "(7+13)*6/2",
+   "why": {
+    "en": "Area = (a + b) ÷ 2 × h = (7 + 13) ÷ 2 × 6 = 10 × 6 = 60 cm². Trapezoids are one of the building blocks you will cut composite shapes into today.",
+    "fr": "Aire = (a + b) ÷ 2 × h = (7 + 13) ÷ 2 × 6 = 10 × 6 = 60 cm². Le trapèze est l’une des pièces dans lesquelles tu découperas les figures composées aujourd’hui.",
+    "ht": "Sifas = (a + b) ÷ 2 × h = (7 + 13) ÷ 2 × 6 = 10 × 6 = 60 cm². Trapèz se youn nan moso ou pral koupe fòm konpoze yo ladan yo jodi a.",
+    "es": "Área = (a + b) ÷ 2 × h = (7 + 13) ÷ 2 × 6 = 10 × 6 = 60 cm². El trapecio es una de las piezas en que hoy dividirás las figuras compuestas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.G4 — Circles: circumference and area): A circle has a diameter of 12 cm. Using π ≈ 3.14, what is its area, in cm²?",
+    "fr": "Révision (M7.G4 — Cercles : périmètre et aire) : Un disque a un diamètre de 12 cm. Avec π ≈ 3,14, quelle est son aire, en cm² ?",
+    "ht": "Revizyon (M7.G4 — Sèk: sikonferans ak sifas): Yon sèk gen yon dyamèt 12 cm. Avèk π ≈ 3.14, ki sifas li, an cm²?",
+    "es": "Repaso (M7.G4 — Círculos: longitud de la circunferencia y área): Un círculo tiene 12 cm de diámetro. Con π ≈ 3,14, ¿cuál es su área, en cm²?"
+   },
+   "a": "113.04",
+   "calc": "3.14*36",
+   "why": {
+    "en": "Radius first: r = 12 ÷ 2 = 6 cm. A = πr² = 3.14 × 36 = 113.04 cm². In composite shapes you will often take half or a quarter of a circle like this one.",
+    "fr": "D’abord le rayon : r = 12 ÷ 2 = 6 cm. A = πr² = 3,14 × 36 = 113,04 cm². Dans les figures composées, tu prendras souvent la moitié ou le quart d’un disque comme celui-ci.",
+    "ht": "Reyon an anvan: r = 12 ÷ 2 = 6 cm. A = πr² = 3.14 × 36 = 113.04 cm². Nan fòm konpoze, ou pral souvan pran mwatye oswa yon ka yon sèk tankou sa a.",
+    "es": "Primero el radio: r = 12 ÷ 2 = 6 cm. A = πr² = 3,14 × 36 = 113,04 cm². En las figuras compuestas a menudo tomarás la mitad o la cuarta parte de un círculo como este."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.NS4 — Rounding, significant figures, estimation, standard form): A composite area works out to 153.86 m². Round it to the nearest whole square metre.",
+    "fr": "Révision (M7.NS4 — Arrondis, chiffres significatifs, estimation, écriture scientifique) : Une aire composée donne 153,86 m². Arrondis-la au mètre carré près.",
+    "ht": "Revizyon (M7.NS4 — Awondi, chif enpòtan, estimasyon, fòm estanda): Yon sifas konpoze bay 153.86 m². Awondi l nan mèt kare ki pi pre a.",
+    "es": "Repaso (M7.NS4 — Redondeo, cifras significativas, estimación y notación científica): Un área compuesta da 153,86 m². Redondéala al metro cuadrado entero más cercano."
+   },
+   "a": "154",
+   "calc": "150+4",
+   "why": {
+    "en": "The tenths digit is 8 (5 or more), so 153 goes up to 154. Answers with π have long decimals, and a rounded value is what you use for an estimate or a shopping list.",
+    "fr": "Le chiffre des dixièmes est 8 (5 ou plus), donc 153 devient 154. Les réponses avec π ont beaucoup de décimales, et c’est une valeur arrondie qu’on utilise pour une estimation ou une liste d’achats.",
+    "ht": "Chif dizyèm lan se 8 (5 oswa plis), kidonk 153 monte 154. Repons ki gen π gen anpil chif apre vigil la, e se yon valè awondi ou itilize pou yon estimasyon oswa yon lis acha.",
+    "es": "La cifra de las décimas es 8 (5 o más), así que 153 sube a 154. Las respuestas con π tienen muchos decimales, y para una estimación o una lista de compras se usa un valor redondeado."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up floor is a rectangle 10 m by 8 m with a rectangle 4 m wide and 3 m deep cut out of one corner (an L-shape). What is the area of the floor, in m²?",
+    "fr": "Un sol (exemple inventé) est un rectangle de 10 m sur 8 m auquel on a enlevé, dans un coin, un rectangle de 4 m de large et 3 m de profondeur (une figure en L). Quelle est l’aire du sol, en m² ?",
+    "ht": "Yon atè (egzanp envante) se yon rektang 10 m sou 8 m yo koupe yon rektang 4 m lajè ak 3 m fon soti nan youn nan kwen li (yon fòm L). Ki sifas atè a, an m²?",
+    "es": "Un piso (ejemplo inventado) es un rectángulo de 10 m por 8 m al que se le quitó, en una esquina, un rectángulo de 4 m de ancho y 3 m de fondo (una figura en L). ¿Cuál es el área del piso, en m²?"
+   },
+   "a": "68",
+   "calc": "10*5+6*3",
+   "why": {
+    "en": "Subtract: 10 × 8 − 4 × 3 = 80 − 12 = 68 m². Check by splitting: a strip 10 m by 5 m (50 m²) plus a piece 6 m by 3 m (18 m²) = 68 m².",
+    "fr": "Soustraction : 10 × 8 − 4 × 3 = 80 − 12 = 68 m². Vérification par découpage : une bande de 10 m sur 5 m (50 m²) plus un morceau de 6 m sur 3 m (18 m²) = 68 m².",
+    "ht": "Soustraksyon: 10 × 8 − 4 × 3 = 80 − 12 = 68 m². Verifikasyon lè w koupe: yon bann 10 m sou 5 m (50 m²) plis yon moso 6 m sou 3 m (18 m²) = 68 m².",
+    "es": "Resta: 10 × 8 − 4 × 3 = 80 − 12 = 68 m². Comprobación dividiendo: una franja de 10 m por 5 m (50 m²) más una pieza de 6 m por 3 m (18 m²) = 68 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same L-shaped floor (a 10 m by 8 m rectangle with a 4 m by 3 m corner cut out). What is its perimeter, in metres?",
+    "fr": "Le même sol en L (un rectangle de 10 m sur 8 m avec un coin de 4 m sur 3 m enlevé). Quel est son périmètre, en mètres ?",
+    "ht": "Menm atè an fòm L la (yon rektang 10 m sou 8 m ki gen yon kwen 4 m sou 3 m yo koupe). Ki pewimèt li, an mèt?",
+    "es": "El mismo piso en L (un rectángulo de 10 m por 8 m con una esquina de 4 m por 3 m quitada). ¿Cuál es su perímetro, en metros?"
+   },
+   "a": "36",
+   "calc": "2*(10+8)",
+   "why": {
+    "en": "Going round: 10 + 5 + 4 + 3 + 6 + 8 = 36 m (5 = 8 − 3 and 6 = 10 − 4). It equals the rectangle's perimeter 2 × (10 + 8) = 36 m: the cut corner only moves two edges inwards.",
+    "fr": "En faisant le tour : 10 + 5 + 4 + 3 + 6 + 8 = 36 m (5 = 8 − 3 et 6 = 10 − 4). C’est le périmètre du rectangle, 2 × (10 + 8) = 36 m : le coin enlevé déplace seulement deux bords vers l’intérieur.",
+    "ht": "Lè w fè wonn lan: 10 + 5 + 4 + 3 + 6 + 8 = 36 m (5 = 8 − 3 ak 6 = 10 − 4). Se menm pewimèt ak rektang lan, 2 × (10 + 8) = 36 m: kwen yo koupe a sèlman deplase de bò vin anndan.",
+    "es": "Recorriendo el borde: 10 + 5 + 4 + 3 + 6 + 8 = 36 m (5 = 8 − 3 y 6 = 10 − 4). Es el perímetro del rectángulo, 2 × (10 + 8) = 36 m: la esquina quitada solo mueve dos bordes hacia dentro."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up lakou (courtyard) has only right angles. Going round its edge from the bottom-left corner: up 4 m, right x m, up 5 m, right 5 m, down 9 m, left 12 m back to the start. What is the missing length x, in metres?",
+    "fr": "Un lakou (cour, exemple inventé) n’a que des angles droits. En faisant le tour de son bord depuis le coin en bas à gauche : monter de 4 m, à droite de x m, monter de 5 m, à droite de 5 m, descendre de 9 m, à gauche de 12 m jusqu’au départ. Quelle est la longueur manquante x, en mètres ?",
+    "ht": "Yon lakou (egzanp envante) gen sèlman ang dwat. Lè w fè wonn bò li soti nan kwen anba agoch la: monte 4 m, adwat x m, monte 5 m, adwat 5 m, desann 9 m, agoch 12 m tounen kote w te pati a. Ki longè x ki manke a, an mèt?",
+    "es": "Un lakou (patio, ejemplo inventado) solo tiene ángulos rectos. Recorriendo su borde desde la esquina inferior izquierda: subir 4 m, a la derecha x m, subir 5 m, a la derecha 5 m, bajar 9 m, a la izquierda 12 m hasta el punto de partida. ¿Cuál es la longitud x que falta, en metros?"
+   },
+   "a": "7",
+   "calc": "12-5",
+   "why": {
+    "en": "The edges going right must add up to the edge going left: x + 5 = 12, so x = 12 − 5 = 7 m. (Check up and down too: 4 + 5 = 9 ✓.)",
+    "fr": "Les bords vers la droite doivent faire autant que le bord vers la gauche : x + 5 = 12, donc x = 12 − 5 = 7 m. (Vérifie aussi en hauteur : 4 + 5 = 9 ✓.)",
+    "ht": "Bò ki ale adwat yo dwe fè menm total ak bò ki ale agoch la: x + 5 = 12, kidonk x = 12 − 5 = 7 m. (Verifye wotè a tou: 4 + 5 = 9 ✓.)",
+    "es": "Los bordes hacia la derecha deben sumar lo mismo que el borde hacia la izquierda: x + 5 = 12, así que x = 12 − 5 = 7 m. (Comprueba también la altura: 4 + 5 = 9 ✓.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up lakou (courtyard) has only right angles. Going round its edge from the bottom-left corner: up 4 m, right x m, up 5 m, right 5 m, down 9 m, left 12 m back to the start. What is the area of the lakou, in m²?",
+    "fr": "Un lakou (cour, exemple inventé) n’a que des angles droits. En faisant le tour de son bord depuis le coin en bas à gauche : monter de 4 m, à droite de x m, monter de 5 m, à droite de 5 m, descendre de 9 m, à gauche de 12 m jusqu’au départ. Quelle est l’aire du lakou, en m² ?",
+    "ht": "Yon lakou (egzanp envante) gen sèlman ang dwat. Lè w fè wonn bò li soti nan kwen anba agoch la: monte 4 m, adwat x m, monte 5 m, adwat 5 m, desann 9 m, agoch 12 m tounen kote w te pati a. Ki sifas lakou a, an m²?",
+    "es": "Un lakou (patio, ejemplo inventado) solo tiene ángulos rectos. Recorriendo su borde desde la esquina inferior izquierda: subir 4 m, a la derecha x m, subir 5 m, a la derecha 5 m, bajar 9 m, a la izquierda 12 m hasta el punto de partida. ¿Cuál es el área del lakou, en m²?"
+   },
+   "a": "73",
+   "calc": "12*9-7*5",
+   "why": {
+    "en": "Cut vertically: 7 × 4 = 28 m² plus 5 × 9 = 45 m², total 73 m². Or subtract: the 12 m by 9 m rectangle round it (108 m²) minus the empty corner 7 m by 5 m (35 m²) = 73 m².",
+    "fr": "Découpage vertical : 7 × 4 = 28 m² plus 5 × 9 = 45 m², total 73 m². Ou soustraction : le rectangle englobant de 12 m sur 9 m (108 m²) moins le coin vide de 7 m sur 5 m (35 m²) = 73 m².",
+    "ht": "Koupe vètikal: 7 × 4 = 28 m² plis 5 × 9 = 45 m², total 73 m². Oswa soustraksyon: rektang 12 m sou 9 m ki antoure l la (108 m²) mwens kwen vid 7 m sou 5 m nan (35 m²) = 73 m².",
+    "es": "Corte vertical: 7 × 4 = 28 m² más 5 × 9 = 45 m², total 73 m². O resta: el rectángulo de 12 m por 9 m que lo rodea (108 m²) menos la esquina vacía de 7 m por 5 m (35 m²) = 73 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up stage is a rectangle 6 m long and 4 m wide with a semicircle on one of its 4 m sides. Using π ≈ 3.14, what is its total area, in m²?",
+    "fr": "Une estrade (exemple inventé) est un rectangle de 6 m de long et 4 m de large avec un demi-disque sur l’un de ses côtés de 4 m. Avec π ≈ 3,14, quelle est son aire totale, en m² ?",
+    "ht": "Yon estrad (egzanp envante) se yon rektang 6 m longè ak 4 m lajè ki gen yon demi-sèk sou youn nan bò 4 m li yo. Avèk π ≈ 3.14, ki sifas total li, an m²?",
+    "es": "Una tarima (ejemplo inventado) es un rectángulo de 6 m de largo y 4 m de ancho con un semicírculo sobre uno de sus lados de 4 m. Con π ≈ 3,14, ¿cuál es su área total, en m²?"
+   },
+   "a": "30.28",
+   "calc": "6*4+3.14*2^2/2",
+   "why": {
+    "en": "Rectangle: 6 × 4 = 24 m². The semicircle has diameter 4 m, so radius 2 m: 3.14 × 2² ÷ 2 = 6.28 m². Total 24 + 6.28 = 30.28 m².",
+    "fr": "Rectangle : 6 × 4 = 24 m². Le demi-disque a un diamètre de 4 m, donc un rayon de 2 m : 3,14 × 2² ÷ 2 = 6,28 m². Total 24 + 6,28 = 30,28 m².",
+    "ht": "Rektang: 6 × 4 = 24 m². Demi-sèk la gen dyamèt 4 m, kidonk reyon 2 m: 3.14 × 2² ÷ 2 = 6.28 m². Total 24 + 6.28 = 30.28 m².",
+    "es": "Rectángulo: 6 × 4 = 24 m². El semicírculo tiene 4 m de diámetro, así que radio 2 m: 3,14 × 2² ÷ 2 = 6,28 m². Total 24 + 6,28 = 30,28 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same stage (rectangle 6 m by 4 m with a semicircle on one 4 m side). Using π ≈ 3.14, what is its perimeter, in metres?",
+    "fr": "La même estrade (rectangle de 6 m sur 4 m avec un demi-disque sur un côté de 4 m). Avec π ≈ 3,14, quel est son périmètre, en mètres ?",
+    "ht": "Menm estrad la (rektang 6 m sou 4 m ki gen yon demi-sèk sou yon bò 4 m). Avèk π ≈ 3.14, ki pewimèt li, an mèt?",
+    "es": "La misma tarima (rectángulo de 6 m por 4 m con un semicírculo sobre un lado de 4 m). Con π ≈ 3,14, ¿cuál es su perímetro, en metros?"
+   },
+   "a": "22.28",
+   "calc": "2*6+4+3.14*4/2",
+   "why": {
+    "en": "Outside edges only: 6 + 4 + 6 = 16 m of straight edges, plus the curved edge 3.14 × 4 ÷ 2 = 6.28 m. Perimeter 22.28 m. The 4 m side under the semicircle is inside the shape.",
+    "fr": "Bords extérieurs seulement : 6 + 4 + 6 = 16 m de bords droits, plus le bord courbe 3,14 × 4 ÷ 2 = 6,28 m. Périmètre 22,28 m. Le côté de 4 m sous le demi-disque est à l’intérieur de la figure.",
+    "ht": "Bò deyò sèlman: 6 + 4 + 6 = 16 m bò dwat, plis bò koube a 3.14 × 4 ÷ 2 = 6.28 m. Pewimèt 22.28 m. Bò 4 m ki anba demi-sèk la anndan fòm nan.",
+    "es": "Solo bordes exteriores: 6 + 4 + 6 = 16 m de bordes rectos, más el borde curvo 3,14 × 4 ÷ 2 = 6,28 m. Perímetro 22,28 m. El lado de 4 m bajo el semicírculo queda dentro de la figura."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "For that stage, a student adds 6 + 4 + 6 + 4 + 6.28 = 26.28 m. What went wrong?",
+    "fr": "Pour cette estrade, un élève calcule 6 + 4 + 6 + 4 + 6,28 = 26,28 m. Quelle est l’erreur ?",
+    "ht": "Pou estrad sa a, yon elèv kalkile 6 + 4 + 6 + 4 + 6.28 = 26.28 m. Ki sa ki mal?",
+    "es": "Para esa tarima, un estudiante calcula 6 + 4 + 6 + 4 + 6,28 = 26,28 m. ¿Qué salió mal?"
+   },
+   "o": {
+    "en": [
+     "He used the diameter instead of the radius",
+     "He counted the 4 m edge under the semicircle, which is inside the shape",
+     "He forgot to halve the circle",
+     "Nothing: 26.28 m is right"
+    ],
+    "fr": [
+     "Il a pris le diamètre au lieu du rayon",
+     "Il a compté le côté de 4 m sous le demi-disque, qui est à l’intérieur de la figure",
+     "Il a oublié de prendre la moitié du cercle",
+     "Rien : 26,28 m est juste"
+    ],
+    "ht": [
+     "Li sèvi ak dyamèt la olye de reyon an",
+     "Li konte bò 4 m ki anba demi-sèk la, ki anndan fòm nan",
+     "Li bliye pran mwatye sèk la",
+     "Anyen: 26.28 m kòrèk"
+    ],
+    "es": [
+     "Usó el diámetro en lugar del radio",
+     "Contó el lado de 4 m bajo el semicírculo, que está dentro de la figura",
+     "Olvidó tomar la mitad del círculo",
+     "Nada: 26,28 m es correcto"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The edge shared by the rectangle and the semicircle is inside the shape, so a fence would not go there. The correct perimeter is 22.28 m. His arc 6.28 m is right, so the circle part is not the problem.",
+    "fr": "Le bord commun au rectangle et au demi-disque est à l’intérieur de la figure : une clôture n’y passerait pas. Le bon périmètre est 22,28 m. Son arc de 6,28 m est juste, donc le problème ne vient pas du cercle.",
+    "ht": "Bò rektang lan ak demi-sèk la pataje a anndan fòm nan: yon kloti pa ta pase la. Bon pewimèt la se 22.28 m. Ark 6.28 m li a kòrèk, kidonk pwoblèm nan pa nan sèk la.",
+    "es": "El borde que comparten el rectángulo y el semicírculo está dentro de la figura: una cerca no pasaría por ahí. El perímetro correcto es 22,28 m. Su arco de 6,28 m está bien, así que el problema no es el círculo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A picture 40 cm by 30 cm has a wooden frame 5 cm wide all round it. What is the area of the frame alone, in cm²?",
+    "fr": "Un tableau de 40 cm sur 30 cm a un cadre en bois de 5 cm de large tout autour. Quelle est l’aire du cadre seul, en cm² ?",
+    "ht": "Yon foto 40 cm sou 30 cm gen yon ankadreman an bwa 5 cm lajè toutotou l. Ki sifas ankadreman an sèlman, an cm²?",
+    "es": "Un cuadro de 40 cm por 30 cm tiene un marco de madera de 5 cm de ancho alrededor. ¿Cuál es el área del marco solo, en cm²?"
+   },
+   "a": "800",
+   "calc": "2*(50*5)+2*(30*5)",
+   "why": {
+    "en": "Outside: (40 + 10) by (30 + 10) = 50 cm by 40 cm = 2000 cm². Picture: 40 × 30 = 1200 cm². Frame: 2000 − 1200 = 800 cm². Adding 5 cm only once would give 45 × 35 − 1200 = 375 cm², which is wrong.",
+    "fr": "Extérieur : (40 + 10) sur (30 + 10) = 50 cm sur 40 cm = 2000 cm². Tableau : 40 × 30 = 1200 cm². Cadre : 2000 − 1200 = 800 cm². Ajouter 5 cm une seule fois donnerait 45 × 35 − 1200 = 375 cm², ce qui est faux.",
+    "ht": "Deyò: (40 + 10) sou (30 + 10) = 50 cm sou 40 cm = 2000 cm². Foto: 40 × 30 = 1200 cm². Ankadreman: 2000 − 1200 = 800 cm². Si w ajoute 5 cm yon sèl fwa ou ta jwenn 45 × 35 − 1200 = 375 cm², sa pa bon.",
+    "es": "Exterior: (40 + 10) por (30 + 10) = 50 cm por 40 cm = 2000 cm². Cuadro: 40 × 30 = 1200 cm². Marco: 2000 − 1200 = 800 cm². Sumar 5 cm una sola vez daría 45 × 35 − 1200 = 375 cm², que es incorrecto."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangular lawn is 20 m by 12 m. A path 1.5 m wide goes all round the outside of it. What is the area of the path, in m²?",
+    "fr": "Une pelouse rectangulaire mesure 20 m sur 12 m. Une allée de 1,5 m de large en fait le tour, à l’extérieur. Quelle est l’aire de l’allée, en m² ?",
+    "ht": "Yon gazon rektangilè mezire 20 m sou 12 m. Yon ale 1.5 m lajè fè tout wonn li pa deyò. Ki sifas ale a, an m²?",
+    "es": "Un césped rectangular mide 20 m por 12 m. Un camino de 1,5 m de ancho lo rodea por fuera. ¿Cuál es el área del camino, en m²?"
+   },
+   "a": "105",
+   "calc": "2*20*1.5+2*15*1.5",
+   "why": {
+    "en": "Outer rectangle: (20 + 3) by (12 + 3) = 23 × 15 = 345 m². Lawn: 20 × 12 = 240 m². Path: 345 − 240 = 105 m².",
+    "fr": "Rectangle extérieur : (20 + 3) sur (12 + 3) = 23 × 15 = 345 m². Pelouse : 20 × 12 = 240 m². Allée : 345 − 240 = 105 m².",
+    "ht": "Rektang deyò a: (20 + 3) sou (12 + 3) = 23 × 15 = 345 m². Gazon: 20 × 12 = 240 m². Ale: 345 − 240 = 105 m².",
+    "es": "Rectángulo exterior: (20 + 3) por (12 + 3) = 23 × 15 = 345 m². Césped: 20 × 12 = 240 m². Camino: 345 − 240 = 105 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangular metal plate 30 cm by 20 cm has a round hole of radius 5 cm cut out of it. Using π ≈ 3.14, what area of metal is left, in cm²?",
+    "fr": "Une plaque de métal rectangulaire de 30 cm sur 20 cm est percée d’un trou rond de 5 cm de rayon. Avec π ≈ 3,14, quelle aire de métal reste-t-il, en cm² ?",
+    "ht": "Yon plak metal rektangilè 30 cm sou 20 cm gen yon twou won ki gen reyon 5 cm. Avèk π ≈ 3.14, ki sifas metal ki rete, an cm²?",
+    "es": "Una placa de metal rectangular de 30 cm por 20 cm tiene un agujero redondo de 5 cm de radio. Con π ≈ 3,14, ¿qué área de metal queda, en cm²?"
+   },
+   "a": "521.5",
+   "calc": "600-3.14*25",
+   "why": {
+    "en": "Rectangle: 30 × 20 = 600 cm². Hole: 3.14 × 5² = 78.5 cm². Metal left: 600 − 78.5 = 521.5 cm².",
+    "fr": "Rectangle : 30 × 20 = 600 cm². Trou : 3,14 × 5² = 78,5 cm². Métal restant : 600 − 78,5 = 521,5 cm².",
+    "ht": "Rektang: 30 × 20 = 600 cm². Twou: 3.14 × 5² = 78.5 cm². Metal ki rete: 600 − 78.5 = 521.5 cm².",
+    "es": "Rectángulo: 30 × 20 = 600 cm². Agujero: 3,14 × 5² = 78,5 cm². Metal que queda: 600 − 78,5 = 521,5 cm²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A flat metal washer is a disc of diameter 10 cm with a round hole of diameter 4 cm in the middle. Using π ≈ 3.14, what is the area of the washer, in cm²?",
+    "fr": "Une rondelle plate en métal est un disque de 10 cm de diamètre avec un trou rond de 4 cm de diamètre au milieu. Avec π ≈ 3,14, quelle est l’aire de la rondelle, en cm² ?",
+    "ht": "Yon wondèl metal plat se yon sèk ki gen dyamèt 10 cm ak yon twou won ki gen dyamèt 4 cm nan mitan l. Avèk π ≈ 3.14, ki sifas wondèl la, an cm²?",
+    "es": "Una arandela de metal plana es un disco de 10 cm de diámetro con un agujero redondo de 4 cm de diámetro en el centro. Con π ≈ 3,14, ¿cuál es el área de la arandela, en cm²?"
+   },
+   "a": "65.94",
+   "calc": "3.14*21",
+   "why": {
+    "en": "Radii 5 cm and 2 cm. Big disc 3.14 × 25 = 78.5 cm², hole 3.14 × 4 = 12.56 cm². Washer 78.5 − 12.56 = 65.94 cm². Using the diameters in πr² would make each circle 4 times too big.",
+    "fr": "Rayons 5 cm et 2 cm. Grand disque 3,14 × 25 = 78,5 cm², trou 3,14 × 4 = 12,56 cm². Rondelle 78,5 − 12,56 = 65,94 cm². Mettre les diamètres dans πr² rendrait chaque disque 4 fois trop grand.",
+    "ht": "Reyon 5 cm ak 2 cm. Gwo sèk 3.14 × 25 = 78.5 cm², twou 3.14 × 4 = 12.56 cm². Wondèl 78.5 − 12.56 = 65.94 cm². Si w mete dyamèt yo nan πr² chak sèk ta 4 fwa twò gwo.",
+    "es": "Radios 5 cm y 2 cm. Disco grande 3,14 × 25 = 78,5 cm², agujero 3,14 × 4 = 12,56 cm². Arandela 78,5 − 12,56 = 65,94 cm². Poner los diámetros en πr² haría cada círculo 4 veces demasiado grande."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A garden bed is a square of side 10 m with a quarter circle of radius 10 m attached along one side (one straight edge of the quarter circle lies along a side of the square). Using π ≈ 3.14, what is the total area, in m²?",
+    "fr": "Un massif est un carré de 10 m de côté auquel on a accolé un quart de disque de 10 m de rayon (un bord droit du quart de disque est posé le long d’un côté du carré). Avec π ≈ 3,14, quelle est l’aire totale, en m² ?",
+    "ht": "Yon jaden flè se yon kare 10 m bò ki gen yon ka sèk ki gen reyon 10 m kole sou youn nan bò li (yon bò dwat ka sèk la chita sou yon bò kare a). Avèk π ≈ 3.14, ki sifas total la, an m²?",
+    "es": "Un cantero es un cuadrado de 10 m de lado con un cuarto de círculo de 10 m de radio unido a uno de sus lados (un borde recto del cuarto de círculo está a lo largo de un lado del cuadrado). Con π ≈ 3,14, ¿cuál es el área total, en m²?"
+   },
+   "a": "178.5",
+   "calc": "10^2+3.14*100/4",
+   "why": {
+    "en": "Square: 10 × 10 = 100 m². Quarter circle: 3.14 × 10² ÷ 4 = 314 ÷ 4 = 78.5 m². Total 178.5 m².",
+    "fr": "Carré : 10 × 10 = 100 m². Quart de disque : 3,14 × 10² ÷ 4 = 314 ÷ 4 = 78,5 m². Total 178,5 m².",
+    "ht": "Kare: 10 × 10 = 100 m². Ka sèk: 3.14 × 10² ÷ 4 = 314 ÷ 4 = 78.5 m². Total 178.5 m².",
+    "es": "Cuadrado: 10 × 10 = 100 m². Cuarto de círculo: 3,14 × 10² ÷ 4 = 314 ÷ 4 = 78,5 m². Total 178,5 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The front wall of a made-up house is a rectangle 8 m wide and 3 m tall with a triangular gable on top (base 8 m, height 2 m). The door, 1 m by 2 m, is not painted. What area is painted, in m²?",
+    "fr": "Le mur de façade d’une maison (exemple inventé) est un rectangle de 8 m de large et 3 m de haut surmonté d’un pignon triangulaire (base 8 m, hauteur 2 m). La porte, de 1 m sur 2 m, n’est pas peinte. Quelle aire est peinte, en m² ?",
+    "ht": "Mi devan yon kay (egzanp envante) se yon rektang 8 m lajè ak 3 m wotè ki gen yon pinyon an triyang anwo l (baz 8 m, wotè 2 m). Pòt la, 1 m sou 2 m, pa pentire. Ki sifas ki pentire, an m²?",
+    "es": "La pared frontal de una casa (ejemplo inventado) es un rectángulo de 8 m de ancho y 3 m de alto con un hastial triangular encima (base 8 m, altura 2 m). La puerta, de 1 m por 2 m, no se pinta. ¿Qué área se pinta, en m²?"
+   },
+   "a": "30",
+   "calc": "24+8-2",
+   "why": {
+    "en": "Rectangle 8 × 3 = 24 m², triangle 8 × 2 ÷ 2 = 8 m² (do not forget ÷ 2), door 1 × 2 = 2 m². Painted: 24 + 8 − 2 = 30 m².",
+    "fr": "Rectangle 8 × 3 = 24 m², triangle 8 × 2 ÷ 2 = 8 m² (n’oublie pas ÷ 2), porte 1 × 2 = 2 m². Peint : 24 + 8 − 2 = 30 m².",
+    "ht": "Rektang 8 × 3 = 24 m², triyang 8 × 2 ÷ 2 = 8 m² (pa bliye ÷ 2), pòt 1 × 2 = 2 m². Pentire: 24 + 8 − 2 = 30 m².",
+    "es": "Rectángulo 8 × 3 = 24 m², triángulo 8 × 2 ÷ 2 = 8 m² (no olvides ÷ 2), puerta 1 × 2 = 2 m². Pintado: 24 + 8 − 2 = 30 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up room is a rectangle 5 m by 4 m with an alcove 2 m by 1.5 m added on one side. Made-up price: tiles cost 600 gourdes per m². What do the tiles for the whole floor cost, in gourdes?",
+    "fr": "Une pièce (exemple inventé) est un rectangle de 5 m sur 4 m avec une alcôve de 2 m sur 1,5 m ajoutée sur un côté. Prix inventé : les carreaux coûtent 600 gourdes le m². Combien coûtent les carreaux pour tout le sol, en gourdes ?",
+    "ht": "Yon chanm (egzanp envante) se yon rektang 5 m sou 4 m ki gen yon ti kwen 2 m sou 1.5 m ajoute sou yon bò. Pri envante: kawo yo koute 600 goud pou chak m². Konbyen kawo pou tout atè a koute, an goud?",
+    "es": "Una habitación (ejemplo inventado) es un rectángulo de 5 m por 4 m con un nicho de 2 m por 1,5 m añadido en un lado. Precio inventado: las baldosas cuestan 600 gourdes por m². ¿Cuánto cuestan las baldosas para todo el piso, en gourdes?"
+   },
+   "a": "13800",
+   "calc": "600*20+600*3",
+   "why": {
+    "en": "Area 5 × 4 + 2 × 1.5 = 20 + 3 = 23 m². Cost 23 × 600 = 13 800 gourdes. Estimate: about 25 m² × 600 = 15 000, close.",
+    "fr": "Aire 5 × 4 + 2 × 1,5 = 20 + 3 = 23 m². Coût 23 × 600 = 13 800 gourdes. Estimation : environ 25 m² × 600 = 15 000, c’est proche.",
+    "ht": "Sifas 5 × 4 + 2 × 1.5 = 20 + 3 = 23 m². Pri 23 × 600 = 13 800 goud. Estimasyon: anviwon 25 m² × 600 = 15 000, sa pre.",
+    "es": "Área 5 × 4 + 2 × 1,5 = 20 + 3 = 23 m². Costo 23 × 600 = 13 800 gourdes. Estimación: unos 25 m² × 600 = 15 000, está cerca."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Convert 3.5 m² to cm².",
+    "fr": "Convertis 3,5 m² en cm².",
+    "ht": "Konvèti 3.5 m² an cm².",
+    "es": "Convierte 3,5 m² a cm²."
+   },
+   "a": "35000",
+   "calc": "3.5*100*100",
+   "why": {
+    "en": "1 m² = 100 cm × 100 cm = 10 000 cm², so 3.5 m² = 3.5 × 10 000 = 35 000 cm². Multiplying by 100 only (350) is the classic mistake.",
+    "fr": "1 m² = 100 cm × 100 cm = 10 000 cm², donc 3,5 m² = 3,5 × 10 000 = 35 000 cm². Multiplier seulement par 100 (350) est l’erreur classique.",
+    "ht": "1 m² = 100 cm × 100 cm = 10 000 cm², kidonk 3.5 m² = 3.5 × 10 000 = 35 000 cm². Miltipliye pa 100 sèlman (350) se erè klasik la.",
+    "es": "1 m² = 100 cm × 100 cm = 10 000 cm², así que 3,5 m² = 3,5 × 10 000 = 35 000 cm². Multiplicar solo por 100 (350) es el error clásico."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Why is 1 m² equal to 10 000 cm² and not 100 cm²?",
+    "fr": "Pourquoi 1 m² vaut-il 10 000 cm² et non 100 cm² ?",
+    "ht": "Poukisa 1 m² vo 10 000 cm² e pa 100 cm²?",
+    "es": "¿Por qué 1 m² es igual a 10 000 cm² y no a 100 cm²?"
+   },
+   "o": {
+    "en": [
+     "Because a square metre is 100 cm long AND 100 cm wide, so it holds 100 × 100 small squares",
+     "Because there are 10 000 cm in a metre",
+     "Because areas are always 100 times bigger than lengths",
+     "It is a rule to learn; there is no reason"
+    ],
+    "fr": [
+     "Parce qu’un mètre carré mesure 100 cm de long ET 100 cm de large, donc il contient 100 × 100 petits carrés",
+     "Parce qu’il y a 10 000 cm dans un mètre",
+     "Parce que les aires sont toujours 100 fois plus grandes que les longueurs",
+     "C’est une règle à apprendre ; il n’y a pas de raison"
+    ],
+    "ht": [
+     "Paske yon mèt kare gen 100 cm longè AK 100 cm lajè, kidonk li gen 100 × 100 ti kare ladan l",
+     "Paske gen 10 000 cm nan yon mèt",
+     "Paske sifas toujou 100 fwa pi gwo pase longè",
+     "Se yon règ pou aprann; pa gen rezon"
+    ],
+    "es": [
+     "Porque un metro cuadrado mide 100 cm de largo Y 100 cm de ancho, así que contiene 100 × 100 cuadraditos",
+     "Porque hay 10 000 cm en un metro",
+     "Porque las áreas siempre son 100 veces mayores que las longitudes",
+     "Es una regla que hay que aprender; no hay razón"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A 1 m by 1 m square holds 100 rows of 100 squares of 1 cm², that is 10 000 cm². A metre is only 100 cm, and there is always a reason in mathematics.",
+    "fr": "Un carré de 1 m sur 1 m contient 100 rangées de 100 carrés de 1 cm², soit 10 000 cm². Un mètre ne fait que 100 cm, et en mathématiques il y a toujours une raison.",
+    "ht": "Yon kare 1 m sou 1 m gen 100 ranje 100 kare 1 cm², sa fè 10 000 cm². Yon mèt se 100 cm sèlman, e nan matematik toujou gen yon rezon.",
+    "es": "Un cuadrado de 1 m por 1 m contiene 100 filas de 100 cuadrados de 1 cm², o sea 10 000 cm². Un metro tiene solo 100 cm, y en matemáticas siempre hay una razón."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up rug is 2 m long and 80 cm wide. What is its area, in m²?",
+    "fr": "Un tapis (exemple inventé) mesure 2 m de long et 80 cm de large. Quelle est son aire, en m² ?",
+    "ht": "Yon tapi (egzanp envante) mezire 2 m longè ak 80 cm lajè. Ki sifas li, an m²?",
+    "es": "Una alfombra (ejemplo inventado) mide 2 m de largo y 80 cm de ancho. ¿Cuál es su área, en m²?"
+   },
+   "a": "1.6",
+   "calc": "200*80/10000",
+   "why": {
+    "en": "Same units first: 80 cm = 0.8 m, so 2 × 0.8 = 1.6 m². Multiplying 2 × 80 = 160 mixes metres and centimetres and is meaningless. (In cm: 200 × 80 = 16 000 cm² = 1.6 m².)",
+    "fr": "D’abord les mêmes unités : 80 cm = 0,8 m, donc 2 × 0,8 = 1,6 m². Calculer 2 × 80 = 160 mélange mètres et centimètres et n’a pas de sens. (En cm : 200 × 80 = 16 000 cm² = 1,6 m².)",
+    "ht": "Menm inite anvan: 80 cm = 0.8 m, kidonk 2 × 0.8 = 1.6 m². Si w fè 2 × 80 = 160 ou melanje mèt ak santimèt, sa pa vle di anyen. (An cm: 200 × 80 = 16 000 cm² = 1.6 m².)",
+    "es": "Primero las mismas unidades: 80 cm = 0,8 m, así que 2 × 0,8 = 1,6 m². Calcular 2 × 80 = 160 mezcla metros y centímetros y no tiene sentido. (En cm: 200 × 80 = 16 000 cm² = 1,6 m².)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A triangle on a coordinate grid has vertices (1, 1), (7, 1) and (4, 6). What is its area, in square units?",
+    "fr": "Un triangle dans un repère a pour sommets (1 ; 1), (7 ; 1) et (4 ; 6). Quelle est son aire, en unités d’aire ?",
+    "ht": "Yon triyang sou yon kadriyaj kowòdone gen somè (1, 1), (7, 1) ak (4, 6). Ki sifas li, an inite kare?",
+    "es": "Un triángulo en una cuadrícula de coordenadas tiene vértices (1, 1), (7, 1) y (4, 6). ¿Cuál es su área, en unidades cuadradas?"
+   },
+   "a": "15",
+   "calc": "(7-1)*(6-1)/2",
+   "why": {
+    "en": "The base from (1, 1) to (7, 1) is horizontal: 7 − 1 = 6. The height is from y = 1 up to y = 6: 5. Area 6 × 5 ÷ 2 = 15 square units.",
+    "fr": "La base de (1 ; 1) à (7 ; 1) est horizontale : 7 − 1 = 6. La hauteur va de y = 1 à y = 6 : 5. Aire 6 × 5 ÷ 2 = 15 unités d’aire.",
+    "ht": "Baz la soti (1, 1) rive (7, 1) orizontal: 7 − 1 = 6. Wotè a soti y = 1 monte y = 6: 5. Sifas 6 × 5 ÷ 2 = 15 inite kare.",
+    "es": "La base de (1, 1) a (7, 1) es horizontal: 7 − 1 = 6. La altura va de y = 1 a y = 6: 5. Área 6 × 5 ÷ 2 = 15 unidades cuadradas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A triangle has vertices A(0, 0), B(6, 2) and C(2, 5). Use the surrounding-rectangle method: what is its area, in square units?",
+    "fr": "Un triangle a pour sommets A(0 ; 0), B(6 ; 2) et C(2 ; 5). Utilise la méthode du rectangle englobant : quelle est son aire, en unités d’aire ?",
+    "ht": "Yon triyang gen somè A(0, 0), B(6, 2) ak C(2, 5). Sèvi ak metòd rektang ki antoure l la: ki sifas li, an inite kare?",
+    "es": "Un triángulo tiene vértices A(0, 0), B(6, 2) y C(2, 5). Usa el método del rectángulo que lo rodea: ¿cuál es su área, en unidades cuadradas?"
+   },
+   "a": "13",
+   "calc": "6*5-6-6-5",
+   "why": {
+    "en": "Surrounding rectangle: x from 0 to 6, y from 0 to 5: 6 × 5 = 30. Outside triangles: below AB 6 × 2 ÷ 2 = 6; right of BC 4 × 3 ÷ 2 = 6; left of CA 2 × 5 ÷ 2 = 5. Area 30 − 6 − 6 − 5 = 13.",
+    "fr": "Rectangle englobant : x de 0 à 6, y de 0 à 5 : 6 × 5 = 30. Triangles extérieurs : sous AB 6 × 2 ÷ 2 = 6 ; à droite de BC 4 × 3 ÷ 2 = 6 ; à gauche de CA 2 × 5 ÷ 2 = 5. Aire 30 − 6 − 6 − 5 = 13.",
+    "ht": "Rektang ki antoure l la: x soti 0 rive 6, y soti 0 rive 5: 6 × 5 = 30. Triyang deyò yo: anba AB 6 × 2 ÷ 2 = 6; adwat BC 4 × 3 ÷ 2 = 6; agoch CA 2 × 5 ÷ 2 = 5. Sifas 30 − 6 − 6 − 5 = 13.",
+    "es": "Rectángulo que lo rodea: x de 0 a 6, y de 0 a 5: 6 × 5 = 30. Triángulos exteriores: debajo de AB 6 × 2 ÷ 2 = 6; a la derecha de BC 4 × 3 ÷ 2 = 6; a la izquierda de CA 2 × 5 ÷ 2 = 5. Área 30 − 6 − 6 − 5 = 13."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A quadrilateral has vertices (−2, −1), (4, −1), (4, 3) and (0, 3). What is its area, in square units?",
+    "fr": "Un quadrilatère a pour sommets (−2 ; −1), (4 ; −1), (4 ; 3) et (0 ; 3). Quelle est son aire, en unités d’aire ?",
+    "ht": "Yon katkote gen somè (−2, −1), (4, −1), (4, 3) ak (0, 3). Ki sifas li, an inite kare?",
+    "es": "Un cuadrilátero tiene vértices (−2, −1), (4, −1), (4, 3) y (0, 3). ¿Cuál es su área, en unidades cuadradas?"
+   },
+   "a": "20",
+   "calc": "4*6-2*4/2",
+   "why": {
+    "en": "It is a trapezoid: the bottom side is 4 − (−2) = 6 long, the top side 4 − 0 = 4, and they are 3 − (−1) = 4 apart. Area (6 + 4) ÷ 2 × 4 = 20. Or: rectangle 6 × 4 = 24 minus the corner triangle 2 × 4 ÷ 2 = 4.",
+    "fr": "C’est un trapèze : le côté du bas mesure 4 − (−2) = 6, celui du haut 4 − 0 = 4, et ils sont à 3 − (−1) = 4 l’un de l’autre. Aire (6 + 4) ÷ 2 × 4 = 20. Ou : rectangle 6 × 4 = 24 moins le triangle du coin 2 × 4 ÷ 2 = 4.",
+    "ht": "Se yon trapèz: bò anba a mezire 4 − (−2) = 6, bò anwo a 4 − 0 = 4, e distans ant yo se 3 − (−1) = 4. Sifas (6 + 4) ÷ 2 × 4 = 20. Oswa: rektang 6 × 4 = 24 mwens triyang nan kwen an 2 × 4 ÷ 2 = 4.",
+    "es": "Es un trapecio: el lado de abajo mide 4 − (−2) = 6, el de arriba 4 − 0 = 4, y están a 3 − (−1) = 4 de distancia. Área (6 + 4) ÷ 2 × 4 = 20. O bien: rectángulo 6 × 4 = 24 menos el triángulo de la esquina 2 × 4 ÷ 2 = 4."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A kite has diagonals of 12 cm and 9 cm. What is its area, in cm²?",
+    "fr": "Un cerf-volant (quadrilatère) a des diagonales de 12 cm et 9 cm. Quelle est son aire, en cm² ?",
+    "ht": "Yon sèvolan (katkote) gen dyagonal 12 cm ak 9 cm. Ki sifas li, an cm²?",
+    "es": "Una cometa (deltoide) tiene diagonales de 12 cm y 9 cm. ¿Cuál es su área, en cm²?"
+   },
+   "a": "54",
+   "calc": "108/2",
+   "why": {
+    "en": "Area = d1 × d2 ÷ 2 = 12 × 9 ÷ 2 = 54 cm²: the kite is half of the 12 cm by 9 cm rectangle round it.",
+    "fr": "Aire = d1 × d2 ÷ 2 = 12 × 9 ÷ 2 = 54 cm² : le cerf-volant est la moitié du rectangle de 12 cm sur 9 cm qui l’entoure.",
+    "ht": "Sifas = d1 × d2 ÷ 2 = 12 × 9 ÷ 2 = 54 cm²: sèvolan an se mwatye rektang 12 cm sou 9 cm ki antoure l la.",
+    "es": "Área = d1 × d2 ÷ 2 = 12 × 9 ÷ 2 = 54 cm²: la cometa es la mitad del rectángulo de 12 cm por 9 cm que la rodea."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A shape is a square of side 6 m with a rectangle 6 m long joined to one side. The total area is 66 m². How wide is the rectangle, in metres?",
+    "fr": "Une figure est un carré de 6 m de côté avec un rectangle de 6 m de long accolé à un côté. L’aire totale est 66 m². Quelle est la largeur du rectangle, en mètres ?",
+    "ht": "Yon fòm se yon kare 6 m bò ak yon rektang 6 m longè kole sou yon bò. Sifas total la se 66 m². Ki lajè rektang lan, an mèt?",
+    "es": "Una figura es un cuadrado de 6 m de lado con un rectángulo de 6 m de largo unido a un lado. El área total es 66 m². ¿Cuál es el ancho del rectángulo, en metros?"
+   },
+   "a": "5",
+   "calc": "(66-36)/6",
+   "why": {
+    "en": "Square 6 × 6 = 36 m², so the rectangle is 66 − 36 = 30 m², and its width is 30 ÷ 6 = 5 m. Check: 36 + 6 × 5 = 66 ✓.",
+    "fr": "Carré 6 × 6 = 36 m², donc le rectangle fait 66 − 36 = 30 m², et sa largeur est 30 ÷ 6 = 5 m. Vérification : 36 + 6 × 5 = 66 ✓.",
+    "ht": "Kare 6 × 6 = 36 m², kidonk rektang lan fè 66 − 36 = 30 m², e lajè li se 30 ÷ 6 = 5 m. Verifikasyon: 36 + 6 × 5 = 66 ✓.",
+    "es": "Cuadrado 6 × 6 = 36 m², así que el rectángulo mide 66 − 36 = 30 m², y su ancho es 30 ÷ 6 = 5 m. Comprobación: 36 + 6 × 5 = 66 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A field shaped like a trapezoid has parallel sides of 30 m and 50 m and an area of 1200 m². What is the distance between the parallel sides (the height), in metres?",
+    "fr": "Un champ en forme de trapèze a des côtés parallèles de 30 m et 50 m et une aire de 1200 m². Quelle est la distance entre les côtés parallèles (la hauteur), en mètres ?",
+    "ht": "Yon jaden an fòm trapèz gen bò paralèl 30 m ak 50 m e sifas li se 1200 m². Ki distans ant bò paralèl yo (wotè a), an mèt?",
+    "es": "Un campo en forma de trapecio tiene lados paralelos de 30 m y 50 m y un área de 1200 m². ¿Cuál es la distancia entre los lados paralelos (la altura), en metros?"
+   },
+   "a": "30",
+   "calc": "2*1200/(30+50)",
+   "why": {
+    "en": "(30 + 50) ÷ 2 × h = 1200, so 40 × h = 1200 and h = 1200 ÷ 40 = 30 m. Check: 40 × 30 = 1200 ✓.",
+    "fr": "(30 + 50) ÷ 2 × h = 1200, donc 40 × h = 1200 et h = 1200 ÷ 40 = 30 m. Vérification : 40 × 30 = 1200 ✓.",
+    "ht": "(30 + 50) ÷ 2 × h = 1200, kidonk 40 × h = 1200 e h = 1200 ÷ 40 = 30 m. Verifikasyon: 40 × 30 = 1200 ✓.",
+    "es": "(30 + 50) ÷ 2 × h = 1200, así que 40 × h = 1200 y h = 1200 ÷ 40 = 30 m. Comprobación: 40 × 30 = 1200 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangle is 12 cm long and 8 cm tall. A triangle inside it has the whole top side (12 cm) as its base and its third corner at the midpoint of the bottom side. The parts of the rectangle outside the triangle are shaded. What is the shaded area, in cm²?",
+    "fr": "Un rectangle mesure 12 cm de long et 8 cm de haut. Un triangle à l’intérieur a pour base tout le côté du haut (12 cm) et son troisième sommet au milieu du côté du bas. Les parties du rectangle hors du triangle sont grisées. Quelle est l’aire grisée, en cm² ?",
+    "ht": "Yon rektang mezire 12 cm longè ak 8 cm wotè. Yon triyang anndan l gen tout bò anwo a (12 cm) kòm baz, e twazyèm kwen li nan mitan bò anba a. Pati rektang lan ki deyò triyang lan kolorye. Ki sifas ki kolorye a, an cm²?",
+    "es": "Un rectángulo mide 12 cm de largo y 8 cm de alto. Un triángulo dentro de él tiene como base todo el lado de arriba (12 cm) y su tercer vértice en el punto medio del lado de abajo. Las partes del rectángulo fuera del triángulo están sombreadas. ¿Cuál es el área sombreada, en cm²?"
+   },
+   "a": "48",
+   "calc": "2*(6*8/2)",
+   "why": {
+    "en": "Rectangle 12 × 8 = 96 cm². Triangle 12 × 8 ÷ 2 = 48 cm² (its height is the full 8 cm). Shaded: 96 − 48 = 48 cm² — two corner triangles of 6 × 8 ÷ 2 = 24 cm² each.",
+    "fr": "Rectangle 12 × 8 = 96 cm². Triangle 12 × 8 ÷ 2 = 48 cm² (sa hauteur est les 8 cm entiers). Grisé : 96 − 48 = 48 cm² — deux triangles de coin de 6 × 8 ÷ 2 = 24 cm² chacun.",
+    "ht": "Rektang 12 × 8 = 96 cm². Triyang 12 × 8 ÷ 2 = 48 cm² (wotè li se tout 8 cm nan). Koloye: 96 − 48 = 48 cm² — de triyang nan kwen yo, 6 × 8 ÷ 2 = 24 cm² chak.",
+    "es": "Rectángulo 12 × 8 = 96 cm². Triángulo 12 × 8 ÷ 2 = 48 cm² (su altura son los 8 cm completos). Sombreado: 96 − 48 = 48 cm²: dos triángulos de esquina de 6 × 8 ÷ 2 = 24 cm² cada uno."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The laws of the game make a football penalty area about 16.5 m by 40.3 m. Using these values, what is its area, in m²?",
+    "fr": "Les lois du jeu donnent à la surface de réparation d’un terrain de football environ 16,5 m sur 40,3 m. Avec ces valeurs, quelle est son aire, en m² ?",
+    "ht": "Règ jwèt la bay sifas reparasyon yon teren foutbòl anviwon 16.5 m sou 40.3 m. Avèk valè sa yo, ki sifas li, an m²?",
+    "es": "Las reglas del juego dan al área de penal de un campo de fútbol unos 16,5 m por 40,3 m. Con estos valores, ¿cuál es su área, en m²?"
+   },
+   "a": "664.95",
+   "calc": "40*16.5+0.3*16.5",
+   "why": {
+    "en": "16.5 × 40.3 = 664.95 m². Estimate: 16 × 40 = 640, close, so about 665 m².",
+    "fr": "16,5 × 40,3 = 664,95 m². Estimation : 16 × 40 = 640, c’est proche, donc environ 665 m².",
+    "ht": "16.5 × 40.3 = 664.95 m². Estimasyon: 16 × 40 = 640, sa pre, kidonk anviwon 665 m².",
+    "es": "16,5 × 40,3 = 664,95 m². Estimación: 16 × 40 = 640, está cerca, así que unos 665 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A flower bed is a quarter circle of radius 4 m. Using π ≈ 3.14, what is its perimeter (the curved edge plus the two straight edges), in metres?",
+    "fr": "Un massif de fleurs est un quart de disque de 4 m de rayon. Avec π ≈ 3,14, quel est son périmètre (le bord courbe plus les deux bords droits), en mètres ?",
+    "ht": "Yon jaden flè se yon ka sèk ki gen reyon 4 m. Avèk π ≈ 3.14, ki pewimèt li (bò koube a plis de bò dwat yo), an mèt?",
+    "es": "Un cantero de flores es un cuarto de círculo de 4 m de radio. Con π ≈ 3,14, ¿cuál es su perímetro (el borde curvo más los dos bordes rectos), en metros?"
+   },
+   "a": "14.28",
+   "calc": "3.14*2+8",
+   "why": {
+    "en": "Curved edge: a quarter of the circumference, 2 × 3.14 × 4 ÷ 4 = 6.28 m. Straight edges: two radii, 4 + 4 = 8 m. Perimeter 6.28 + 8 = 14.28 m.",
+    "fr": "Bord courbe : le quart du périmètre du cercle, 2 × 3,14 × 4 ÷ 4 = 6,28 m. Bords droits : deux rayons, 4 + 4 = 8 m. Périmètre 6,28 + 8 = 14,28 m.",
+    "ht": "Bò koube: yon ka sikonferans lan, 2 × 3.14 × 4 ÷ 4 = 6.28 m. Bò dwat: de reyon, 4 + 4 = 8 m. Pewimèt 6.28 + 8 = 14.28 m.",
+    "es": "Borde curvo: la cuarta parte de la circunferencia, 2 × 3,14 × 4 ÷ 4 = 6,28 m. Bordes rectos: dos radios, 4 + 4 = 8 m. Perímetro 6,28 + 8 = 14,28 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up tiled courtyard is a square of side 12 m. A round fountain of radius 1.5 m in the middle is not tiled. Using π ≈ 3.14, what area is tiled, in m²?",
+    "fr": "Une cour carrelée (exemple inventé) est un carré de 12 m de côté. Une fontaine ronde de 1,5 m de rayon, au milieu, n’est pas carrelée. Avec π ≈ 3,14, quelle aire est carrelée, en m² ?",
+    "ht": "Yon lakou ki gen kawo (egzanp envante) se yon kare 12 m bò. Yon basen won ki gen reyon 1.5 m nan mitan an pa gen kawo. Avèk π ≈ 3.14, ki sifas ki gen kawo, an m²?",
+    "es": "Un patio con baldosas (ejemplo inventado) es un cuadrado de 12 m de lado. Una fuente redonda de 1,5 m de radio en el centro no lleva baldosas. Con π ≈ 3,14, ¿qué área lleva baldosas, en m²?"
+   },
+   "a": "136.935",
+   "calc": "144-3.14*2.25",
+   "why": {
+    "en": "Square 12 × 12 = 144 m². Fountain 3.14 × 1.5² = 3.14 × 2.25 = 7.065 m². Tiled: 144 − 7.065 = 136.935 m² (about 137 m²).",
+    "fr": "Carré 12 × 12 = 144 m². Fontaine 3,14 × 1,5² = 3,14 × 2,25 = 7,065 m². Carrelé : 144 − 7,065 = 136,935 m² (environ 137 m²).",
+    "ht": "Kare 12 × 12 = 144 m². Basen 3.14 × 1.5² = 3.14 × 2.25 = 7.065 m². Ak kawo: 144 − 7.065 = 136.935 m² (anviwon 137 m²).",
+    "es": "Cuadrado 12 × 12 = 144 m². Fuente 3,14 × 1,5² = 3,14 × 2,25 = 7,065 m². Con baldosas: 144 − 7,065 = 136,935 m² (unos 137 m²)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A rectangle 9.8 m by 6.1 m has a semicircle of diameter 6.1 m on one end. A student says the total area is about 750 m². Is that reasonable?",
+    "fr": "Un rectangle de 9,8 m sur 6,1 m a un demi-disque de 6,1 m de diamètre à une extrémité. Un élève dit que l’aire totale est d’environ 750 m². Est-ce raisonnable ?",
+    "ht": "Yon rektang 9.8 m sou 6.1 m gen yon demi-sèk ki gen dyamèt 6.1 m nan yon bout. Yon elèv di sifas total la anviwon 750 m². Èske sa rezonab?",
+    "es": "Un rectángulo de 9,8 m por 6,1 m tiene un semicírculo de 6,1 m de diámetro en un extremo. Un estudiante dice que el área total es de unos 750 m². ¿Es razonable?"
+   },
+   "o": {
+    "en": [
+     "Yes, it is about right",
+     "No: it should be about 7.5 m²",
+     "No: an estimate gives about 60 + 15 = 75 m², so 750 is 10 times too big",
+     "No: it should be about 7500 m²"
+    ],
+    "fr": [
+     "Oui, c’est à peu près juste",
+     "Non : ce devrait être environ 7,5 m²",
+     "Non : une estimation donne environ 60 + 15 = 75 m², donc 750 est 10 fois trop grand",
+     "Non : ce devrait être environ 7500 m²"
+    ],
+    "ht": [
+     "Wi, li apeprè kòrèk",
+     "Non: li ta dwe anviwon 7.5 m²",
+     "Non: yon estimasyon bay anviwon 60 + 15 = 75 m², kidonk 750 10 fwa twò gwo",
+     "Non: li ta dwe anviwon 7500 m²"
+    ],
+    "es": [
+     "Sí, es más o menos correcto",
+     "No: debería ser unos 7,5 m²",
+     "No: una estimación da unos 60 + 15 = 75 m², así que 750 es 10 veces demasiado",
+     "No: debería ser unos 7500 m²"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Round: 10 × 6 = 60 m² for the rectangle, and the semicircle (radius about 3) is about 3 × 9 ÷ 2 ≈ 14 m². About 75 m² in total (exactly 59.78 + 14.6… ≈ 74.4 m²), so 750 has a decimal point in the wrong place.",
+    "fr": "Arrondis : 10 × 6 = 60 m² pour le rectangle, et le demi-disque (rayon environ 3) fait environ 3 × 9 ÷ 2 ≈ 14 m². Environ 75 m² au total (exactement 59,78 + 14,6… ≈ 74,4 m²), donc dans 750 la virgule est mal placée.",
+    "ht": "Awondi: 10 × 6 = 60 m² pou rektang lan, e demi-sèk la (reyon anviwon 3) fè anviwon 3 × 9 ÷ 2 ≈ 14 m². Anviwon 75 m² an total (egzakteman 59.78 + 14.6… ≈ 74.4 m²), kidonk nan 750 vigil la pa kote l dwe ye.",
+    "es": "Redondea: 10 × 6 = 60 m² para el rectángulo, y el semicírculo (radio de unos 3) mide unos 3 × 9 ÷ 2 ≈ 14 m². Unos 75 m² en total (exactamente 59,78 + 14,6… ≈ 74,4 m²), así que en 750 la coma decimal está mal puesta."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A shape is a rectangle 7 m by 4 m with a triangle (base 4 m, height 3 m) joined to one 4 m side. Which calculation gives its area?",
+    "fr": "Une figure est un rectangle de 7 m sur 4 m avec un triangle (base 4 m, hauteur 3 m) accolé à un côté de 4 m. Quel calcul donne son aire ?",
+    "ht": "Yon fòm se yon rektang 7 m sou 4 m ak yon triyang (baz 4 m, wotè 3 m) kole sou yon bò 4 m. Ki kalkil ki bay sifas li?",
+    "es": "Una figura es un rectángulo de 7 m por 4 m con un triángulo (base 4 m, altura 3 m) unido a un lado de 4 m. ¿Qué cálculo da su área?"
+   },
+   "o": {
+    "en": [
+     "7 × 4 + 4 × 3",
+     "7 × 4 + 4 × 3 ÷ 2",
+     "(7 + 3) × 4",
+     "7 × 4 × 3 ÷ 2"
+    ],
+    "fr": [
+     "7 × 4 + 4 × 3",
+     "7 × 4 + 4 × 3 ÷ 2",
+     "(7 + 3) × 4",
+     "7 × 4 × 3 ÷ 2"
+    ],
+    "ht": [
+     "7 × 4 + 4 × 3",
+     "7 × 4 + 4 × 3 ÷ 2",
+     "(7 + 3) × 4",
+     "7 × 4 × 3 ÷ 2"
+    ],
+    "es": [
+     "7 × 4 + 4 × 3",
+     "7 × 4 + 4 × 3 ÷ 2",
+     "(7 + 3) × 4",
+     "7 × 4 × 3 ÷ 2"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Rectangle 7 × 4 = 28 m² plus triangle 4 × 3 ÷ 2 = 6 m²: 34 m². Without ÷ 2 the triangle counts as a whole rectangle; (7 + 3) × 4 treats the shape as one big rectangle; multiplying three lengths is not an area.",
+    "fr": "Rectangle 7 × 4 = 28 m² plus triangle 4 × 3 ÷ 2 = 6 m² : 34 m². Sans ÷ 2, le triangle compte comme un rectangle entier ; (7 + 3) × 4 traite la figure comme un seul grand rectangle ; multiplier trois longueurs ne donne pas une aire.",
+    "ht": "Rektang 7 × 4 = 28 m² plis triyang 4 × 3 ÷ 2 = 6 m²: 34 m². San ÷ 2, triyang lan konte tankou yon rektang antye; (7 + 3) × 4 trete fòm nan tankou yon sèl gwo rektang; miltipliye twa longè pa bay yon sifas.",
+    "es": "Rectángulo 7 × 4 = 28 m² más triángulo 4 × 3 ÷ 2 = 6 m²: 34 m². Sin ÷ 2 el triángulo cuenta como un rectángulo entero; (7 + 3) × 4 trata la figura como un solo rectángulo grande; multiplicar tres longitudes no da un área."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A circle of diameter 8 cm is cut out of a square card of side 8 cm. What area of card is left, in terms of π?",
+    "fr": "On découpe un disque de 8 cm de diamètre dans un carton carré de 8 cm de côté. Quelle aire de carton reste-t-il, en fonction de π ?",
+    "ht": "Yo koupe yon sèk ki gen dyamèt 8 cm nan yon katon kare 8 cm bò. Ki sifas katon ki rete, an fonksyon π?",
+    "es": "Se recorta un círculo de 8 cm de diámetro de una cartulina cuadrada de 8 cm de lado. ¿Qué área de cartulina queda, en función de π?"
+   },
+   "o": {
+    "en": [
+     "64 − 64π cm²",
+     "64 − 8π cm²",
+     "32 − 16π cm²",
+     "64 − 16π cm²"
+    ],
+    "fr": [
+     "64 − 64π cm²",
+     "64 − 8π cm²",
+     "32 − 16π cm²",
+     "64 − 16π cm²"
+    ],
+    "ht": [
+     "64 − 64π cm²",
+     "64 − 8π cm²",
+     "32 − 16π cm²",
+     "64 − 16π cm²"
+    ],
+    "es": [
+     "64 − 64π cm²",
+     "64 − 8π cm²",
+     "32 − 16π cm²",
+     "64 − 16π cm²"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "Square 8² = 64 cm². The circle's radius is 4 cm, so its area is π × 4² = 16π cm². Left: 64 − 16π cm² (about 13.76 cm²). 64π comes from using the diameter in πr²; 8π is the circumference, a length.",
+    "fr": "Carré 8² = 64 cm². Le rayon du disque est 4 cm, donc son aire est π × 4² = 16π cm². Reste : 64 − 16π cm² (environ 13,76 cm²). 64π vient du diamètre mis dans πr² ; 8π est le périmètre du cercle, une longueur.",
+    "ht": "Kare 8² = 64 cm². Reyon sèk la se 4 cm, kidonk sifas li se π × 4² = 16π cm². Rès: 64 − 16π cm² (anviwon 13.76 cm²). 64π soti nan dyamèt ou mete nan πr²; 8π se sikonferans lan, yon longè.",
+    "es": "Cuadrado 8² = 64 cm². El radio del círculo es 4 cm, así que su área es π × 4² = 16π cm². Queda: 64 − 16π cm² (unos 13,76 cm²). 64π viene de poner el diámetro en πr²; 8π es la longitud de la circunferencia, una longitud."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "THE SHOELACE FORMULA AND PICK'S THEOREM (grade 8). For any polygon whose vertices (x1, y1), (x2, y2), …, (xn, yn) are listed in order round the shape, the area is half the absolute value of the sum of the 'cross products' x1·y2 − x2·y1 + x2·y3 − x3·y2 + … + xn·y1 − x1·yn. Write the coordinates in two columns, repeat the first vertex at the bottom, multiply across diagonally both ways and subtract — the crossing pattern looks like a laced shoe. For the triangle (0, 0), (6, 2), (2, 5): 0·2 − 6·0 = 0, 6·5 − 2·2 = 26, 2·0 − 0·5 = 0, so the area is 26 ÷ 2 = 13, the same as the surrounding-rectangle method. Pick's theorem is a surprising extension: for a polygon whose vertices are on grid points, area = I + B ÷ 2 − 1, where I is the number of grid points strictly inside and B the number on the boundary.",
+    "SHADED REGIONS WITH CIRCLES, PERCENTAGES AND SCALE. Many hard problems are 'big shape minus small shapes'. A circle fitting exactly inside a square of side 2r covers πr² ÷ 4r² = π ÷ 4 ≈ 78.5% of the square, whatever its size; the four corners take the other 21.5%. A big semicircle with two smaller semicircles taken out of it (the old 'shoemaker's knife' shape, the arbelos) still has a perimeter made only of arcs. When a plan is at scale 1 : k, every length is multiplied by k and every area by k²: a room of 12 cm² on a 1 : 200 plan is 12 × 200² cm² = 480 000 cm² = 48 m² in real life.",
+    "OPTIMISATION WITH WHOLE NUMBERS. With a fixed amount of fencing, different rectangles have different areas. Make a table: with 24 m of fence, sides 1 by 11 give 11 m², 3 by 9 give 27 m², 5 by 7 give 35 m², 6 by 6 give 36 m² — the square wins. Against a wall (only three sides fenced) with 20 m of fence, sides x, 20 − 2x, x give x(20 − 2x): 4 → 48, 5 → 50, 6 → 48, so 5 m by 10 m is best. A table of whole-number tries is a powerful method before you learn algebra for it."
+   ],
+   "fr": [
+    "LA FORMULE DU LACET ET LE THÉORÈME DE PICK (niveau 8e année). Pour tout polygone dont les sommets (x1 ; y1), (x2 ; y2), …, (xn ; yn) sont donnés dans l’ordre du tour, l’aire est la moitié de la valeur absolue de la somme des « produits en croix » x1·y2 − x2·y1 + x2·y3 − x3·y2 + … + xn·y1 − x1·yn. Écris les coordonnées en deux colonnes, recopie le premier sommet en bas, multiplie en diagonale dans les deux sens et soustrais — la forme des croisements ressemble à un lacet de chaussure. Pour le triangle (0 ; 0), (6 ; 2), (2 ; 5) : 0·2 − 6·0 = 0, 6·5 − 2·2 = 26, 2·0 − 0·5 = 0, donc l’aire est 26 ÷ 2 = 13, comme avec la méthode du rectangle englobant. Le théorème de Pick est un prolongement étonnant : pour un polygone dont les sommets sont sur des points du quadrillage, aire = I + B ÷ 2 − 1, où I est le nombre de points du quadrillage strictement à l’intérieur et B le nombre de points sur le bord.",
+    "RÉGIONS GRISÉES AVEC DES DISQUES, POURCENTAGES ET ÉCHELLE. Beaucoup de problèmes difficiles sont du type « grande figure moins petites figures ». Un disque qui tient exactement dans un carré de côté 2r couvre πr² ÷ 4r² = π ÷ 4 ≈ 78,5 % du carré, quelle que soit sa taille ; les quatre coins prennent les 21,5 % restants. Un grand demi-disque auquel on enlève deux demi-disques plus petits (l’ancienne figure du « tranchet du cordonnier », l’arbelos) a un périmètre fait seulement d’arcs. Quand un plan est à l’échelle 1 : k, chaque longueur est multipliée par k et chaque aire par k² : une pièce de 12 cm² sur un plan au 1 : 200 mesure en réalité 12 × 200² cm² = 480 000 cm² = 48 m².",
+    "OPTIMISATION AVEC DES NOMBRES ENTIERS. Avec une longueur de clôture fixée, des rectangles différents ont des aires différentes. Fais un tableau : avec 24 m de clôture, des côtés de 1 sur 11 donnent 11 m², 3 sur 9 donnent 27 m², 5 sur 7 donnent 35 m², 6 sur 6 donnent 36 m² — le carré gagne. Contre un mur (seulement trois côtés clôturés) avec 20 m de clôture, les côtés x, 20 − 2x, x donnent x(20 − 2x) : 4 → 48, 5 → 50, 6 → 48, donc 5 m sur 10 m est le meilleur choix. Un tableau d’essais avec des nombres entiers est une méthode puissante avant d’apprendre l’algèbre qui va avec."
+   ],
+   "ht": [
+    "FÒMIL LASÈ A AK TEYOREM PICK (nivo 8yèm ane). Pou nenpòt poligòn ki gen somè (x1, y1), (x2, y2), …, (xn, yn) yo bay nan lòd toutotou fòm nan, sifas la se mwatye valè absoli sòm « pwodwi kwaze » yo x1·y2 − x2·y1 + x2·y3 − x3·y2 + … + xn·y1 − x1·yn. Ekri kowòdone yo nan de kolòn, rekopye premye somè a anba, miltipliye an dyagonal nan de sans yo epi retire — fason liy yo kwaze a sanble ak lasèt yon soulye. Pou triyang (0, 0), (6, 2), (2, 5): 0·2 − 6·0 = 0, 6·5 − 2·2 = 26, 2·0 − 0·5 = 0, kidonk sifas la se 26 ÷ 2 = 13, menm jan ak metòd rektang ki antoure l la. Teyorem Pick se yon pwolongman ki etonan: pou yon poligòn ki gen somè li sou pwen kadriyaj yo, sifas = I + B ÷ 2 − 1, kote I se kantite pwen kadriyaj ki strikteman anndan e B kantite ki sou bò a.",
+    "ZÒN KOLOYE AK SÈK, POUSANTAJ AK ECHÈL. Anpil pwoblèm difisil se « gwo fòm mwens ti fòm ». Yon sèk ki antre egzakteman nan yon kare ki gen bò 2r kouvri πr² ÷ 4r² = π ÷ 4 ≈ 78.5% kare a, kèlkeswa gwosè l; kat kwen yo pran lòt 21.5% la. Yon gwo demi-sèk yo retire de pi piti demi-sèk ladan l (ansyen fòm « kouto kòdonye » a, arbelos la) gen yon pewimèt ki fèt sèlman ak ark. Lè yon plan a echèl 1 : k, chak longè miltipliye pa k e chak sifas pa k²: yon chanm 12 cm² sou yon plan 1 : 200 mezire an reyalite 12 × 200² cm² = 480 000 cm² = 48 m².",
+    "OPTIMIZASYON AVÈK NONM ANTYE. Avèk yon longè kloti fiks, diferan rektang gen diferan sifas. Fè yon tablo: avèk 24 m kloti, bò 1 sou 11 bay 11 m², 3 sou 9 bay 27 m², 5 sou 7 bay 35 m², 6 sou 6 bay 36 m² — kare a genyen. Kont yon mi (sèlman twa bò ki gen kloti) avèk 20 m kloti, bò x, 20 − 2x, x bay x(20 − 2x): 4 → 48, 5 → 50, 6 → 48, kidonk 5 m sou 10 m pi bon. Yon tablo esè avèk nonm antye se yon metòd ki gen fòs anvan ou aprann aljèb pou sa."
+   ],
+   "es": [
+    "LA FÓRMULA DEL CORDÓN Y EL TEOREMA DE PICK (nivel de 8.º grado). Para cualquier polígono cuyos vértices (x1, y1), (x2, y2), …, (xn, yn) se dan en orden alrededor de la figura, el área es la mitad del valor absoluto de la suma de los «productos cruzados» x1·y2 − x2·y1 + x2·y3 − x3·y2 + … + xn·y1 − x1·yn. Escribe las coordenadas en dos columnas, repite el primer vértice abajo, multiplica en diagonal en los dos sentidos y resta: el patrón de cruces parece el cordón de un zapato. Para el triángulo (0, 0), (6, 2), (2, 5): 0·2 − 6·0 = 0, 6·5 − 2·2 = 26, 2·0 − 0·5 = 0, así que el área es 26 ÷ 2 = 13, igual que con el método del rectángulo que lo rodea. El teorema de Pick es una extensión sorprendente: para un polígono con los vértices en puntos de la cuadrícula, área = I + B ÷ 2 − 1, donde I es el número de puntos de la cuadrícula estrictamente dentro y B el número sobre el borde.",
+    "REGIONES SOMBREADAS CON CÍRCULOS, PORCENTAJES Y ESCALA. Muchos problemas difíciles son «figura grande menos figuras pequeñas». Un círculo que cabe justo dentro de un cuadrado de lado 2r cubre πr² ÷ 4r² = π ÷ 4 ≈ 78,5 % del cuadrado, sea cual sea su tamaño; las cuatro esquinas ocupan el 21,5 % restante. Un semicírculo grande al que se le quitan dos semicírculos más pequeños (la antigua figura del «cuchillo del zapatero», el arbelos) tiene un perímetro formado solo por arcos. Cuando un plano está a escala 1 : k, cada longitud se multiplica por k y cada área por k²: una habitación de 12 cm² en un plano a 1 : 200 mide en la realidad 12 × 200² cm² = 480 000 cm² = 48 m².",
+    "OPTIMIZACIÓN CON NÚMEROS ENTEROS. Con una longitud de cerca fija, rectángulos distintos tienen áreas distintas. Haz una tabla: con 24 m de cerca, lados de 1 por 11 dan 11 m², 3 por 9 dan 27 m², 5 por 7 dan 35 m², 6 por 6 dan 36 m²: gana el cuadrado. Contra un muro (solo tres lados con cerca) con 20 m de cerca, los lados x, 20 − 2x, x dan x(20 − 2x): 4 → 48, 5 → 50, 6 → 48, así que 5 m por 10 m es lo mejor. Una tabla de intentos con números enteros es un método poderoso antes de aprender el álgebra correspondiente."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Use the shoelace formula: a pentagon has vertices (0, 0), (8, 0), (9, 5), (4, 9) and (−1, 4), in that order. What is its area, in square units?",
+     "fr": "Utilise la formule du lacet : un pentagone a pour sommets (0 ; 0), (8 ; 0), (9 ; 5), (4 ; 9) et (−1 ; 4), dans cet ordre. Quelle est son aire, en unités d’aire ?",
+     "ht": "Sèvi ak fòmil lasèt la: yon pentagòn gen somè (0, 0), (8, 0), (9, 5), (4, 9) ak (−1, 4), nan lòd sa a. Ki sifas li, an inite kare?",
+     "es": "Usa la fórmula del cordón: un pentágono tiene vértices (0, 0), (8, 0), (9, 5), (4, 9) y (−1, 4), en ese orden. ¿Cuál es su área, en unidades cuadradas?"
+    },
+    "a": "63",
+    "calc": "10*9-2-2.5-10-12.5",
+    "why": {
+     "en": "Cross products: 0·0 − 8·0 = 0; 8·5 − 9·0 = 40; 9·9 − 4·5 = 61; 4·4 − (−1)·9 = 25; (−1)·0 − 0·4 = 0. Sum 126, area 126 ÷ 2 = 63. Check: surrounding rectangle 10 × 9 = 90 minus corner triangles 2 + 2.5 + 10 + 12.5 = 27 gives 63 ✓.",
+     "fr": "Produits en croix : 0·0 − 8·0 = 0 ; 8·5 − 9·0 = 40 ; 9·9 − 4·5 = 61 ; 4·4 − (−1)·9 = 25 ; (−1)·0 − 0·4 = 0. Somme 126, aire 126 ÷ 2 = 63. Vérification : rectangle englobant 10 × 9 = 90 moins les triangles des coins 2 + 2,5 + 10 + 12,5 = 27 donne 63 ✓.",
+     "ht": "Pwodwi kwaze: 0·0 − 8·0 = 0; 8·5 − 9·0 = 40; 9·9 − 4·5 = 61; 4·4 − (−1)·9 = 25; (−1)·0 − 0·4 = 0. Sòm 126, sifas 126 ÷ 2 = 63. Verifikasyon: rektang ki antoure l la 10 × 9 = 90 mwens triyang kwen yo 2 + 2.5 + 10 + 12.5 = 27 bay 63 ✓.",
+     "es": "Productos cruzados: 0·0 − 8·0 = 0; 8·5 − 9·0 = 40; 9·9 − 4·5 = 61; 4·4 − (−1)·9 = 25; (−1)·0 − 0·4 = 0. Suma 126, área 126 ÷ 2 = 63. Comprobación: rectángulo que lo rodea 10 × 9 = 90 menos los triángulos de las esquinas 2 + 2,5 + 10 + 12,5 = 27 da 63 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A circle fits exactly inside a square (it touches all four sides). Using π ≈ 3.14, what percentage of the square does the circle cover? Type the number only.",
+     "fr": "Un disque tient exactement dans un carré (il touche les quatre côtés). Avec π ≈ 3,14, quel pourcentage du carré le disque couvre-t-il ? Tape seulement le nombre.",
+     "ht": "Yon sèk antre egzakteman nan yon kare (li manyen kat bò yo). Avèk π ≈ 3.14, ki pousantaj kare a sèk la kouvri? Tape nonm nan sèlman.",
+     "es": "Un círculo cabe justo dentro de un cuadrado (toca los cuatro lados). Con π ≈ 3,14, ¿qué porcentaje del cuadrado cubre el círculo? Escribe solo el número."
+    },
+    "a": "78.5",
+    "calc": "3.14/4*100",
+    "why": {
+     "en": "Side 2r: square 4r², circle πr². Fraction πr² ÷ 4r² = π ÷ 4 = 3.14 ÷ 4 = 0.785 = 78.5%, for every size of square.",
+     "fr": "Côté 2r : carré 4r², disque πr². Fraction πr² ÷ 4r² = π ÷ 4 = 3,14 ÷ 4 = 0,785 = 78,5 %, pour toutes les tailles de carré.",
+     "ht": "Bò 2r: kare 4r², sèk πr². Fraksyon πr² ÷ 4r² = π ÷ 4 = 3.14 ÷ 4 = 0.785 = 78.5%, pou tout gwosè kare.",
+     "es": "Lado 2r: cuadrado 4r², círculo πr². Fracción πr² ÷ 4r² = π ÷ 4 = 3,14 ÷ 4 = 0,785 = 78,5 %, para cualquier tamaño de cuadrado."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A square has side 14 cm and a circle fits exactly inside it. Using π ≈ 22/7, what is the total area of the four corner regions outside the circle, in cm²?",
+     "fr": "Un carré a 14 cm de côté et un disque tient exactement à l’intérieur. Avec π ≈ 22/7, quelle est l’aire totale des quatre coins hors du disque, en cm² ?",
+     "ht": "Yon kare gen bò 14 cm e yon sèk antre egzakteman ladan l. Avèk π ≈ 22/7, ki sifas total kat kwen ki deyò sèk la, an cm²?",
+     "es": "Un cuadrado tiene 14 cm de lado y un círculo cabe justo dentro. Con π ≈ 22/7, ¿cuál es el área total de las cuatro esquinas fuera del círculo, en cm²?"
+    },
+    "a": "42",
+    "calc": "14*14-22*7",
+    "why": {
+     "en": "Square 14² = 196 cm². Circle radius 7: 22/7 × 49 = 154 cm². Corners 196 − 154 = 42 cm² (about 21.4% of the square).",
+     "fr": "Carré 14² = 196 cm². Disque de rayon 7 : 22/7 × 49 = 154 cm². Coins 196 − 154 = 42 cm² (environ 21,4 % du carré).",
+     "ht": "Kare 14² = 196 cm². Sèk reyon 7: 22/7 × 49 = 154 cm². Kwen yo 196 − 154 = 42 cm² (anviwon 21.4% kare a).",
+     "es": "Cuadrado 14² = 196 cm². Círculo de radio 7: 22/7 × 49 = 154 cm². Esquinas 196 − 154 = 42 cm² (cerca del 21,4 % del cuadrado)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "On a plan at scale 1 : 200, a room has an area of 12 cm². What is the real area of the room, in m²?",
+     "fr": "Sur un plan à l’échelle 1 : 200, une pièce a une aire de 12 cm². Quelle est l’aire réelle de la pièce, en m² ?",
+     "ht": "Sou yon plan a echèl 1 : 200, yon chanm gen yon sifas 12 cm². Ki sifas reyèl chanm nan, an m²?",
+     "es": "En un plano a escala 1 : 200, una habitación tiene un área de 12 cm². ¿Cuál es el área real de la habitación, en m²?"
+    },
+    "a": "48",
+    "calc": "12*4",
+    "why": {
+     "en": "Areas scale by 200² = 40 000: 12 × 40 000 = 480 000 cm², and 480 000 ÷ 10 000 = 48 m². (Each plan cm is 2 m, so each plan cm² is 2 m × 2 m = 4 m²: 12 × 4 = 48 ✓.)",
+     "fr": "Les aires sont multipliées par 200² = 40 000 : 12 × 40 000 = 480 000 cm², et 480 000 ÷ 10 000 = 48 m². (Chaque cm du plan vaut 2 m, donc chaque cm² du plan vaut 2 m × 2 m = 4 m² : 12 × 4 = 48 ✓.)",
+     "ht": "Sifas yo miltipliye pa 200² = 40 000: 12 × 40 000 = 480 000 cm², e 480 000 ÷ 10 000 = 48 m². (Chak cm sou plan an vo 2 m, kidonk chak cm² sou plan an vo 2 m × 2 m = 4 m²: 12 × 4 = 48 ✓.)",
+     "es": "Las áreas se multiplican por 200² = 40 000: 12 × 40 000 = 480 000 cm², y 480 000 ÷ 10 000 = 48 m². (Cada cm del plano son 2 m, así que cada cm² del plano son 2 m × 2 m = 4 m²: 12 × 4 = 48 ✓.)"
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A polygon with its vertices on grid points has 10 grid points strictly inside it and 8 grid points on its boundary. Using Pick's theorem, what is its area, in square units?",
+     "fr": "Un polygone dont les sommets sont sur des points du quadrillage a 10 points du quadrillage strictement à l’intérieur et 8 points sur son bord. Avec le théorème de Pick, quelle est son aire, en unités d’aire ?",
+     "ht": "Yon poligòn ki gen somè li sou pwen kadriyaj gen 10 pwen kadriyaj strikteman anndan l ak 8 pwen sou bò li. Avèk teyorem Pick, ki sifas li, an inite kare?",
+     "es": "Un polígono con los vértices en puntos de la cuadrícula tiene 10 puntos de la cuadrícula estrictamente dentro y 8 puntos sobre su borde. Con el teorema de Pick, ¿cuál es su área, en unidades cuadradas?"
+    },
+    "a": "13",
+    "calc": "10+8/2-1",
+    "why": {
+     "en": "Area = I + B ÷ 2 − 1 = 10 + 4 − 1 = 13 square units.",
+     "fr": "Aire = I + B ÷ 2 − 1 = 10 + 4 − 1 = 13 unités d’aire.",
+     "ht": "Sifas = I + B ÷ 2 − 1 = 10 + 4 − 1 = 13 inite kare.",
+     "es": "Área = I + B ÷ 2 − 1 = 10 + 4 − 1 = 13 unidades cuadradas."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up farmer has 20 m of fence to make a rectangular pen against a long wall, so only three sides need fence. Using whole-number side lengths in metres, what is the largest area she can enclose, in m²?",
+     "fr": "Une agricultrice (exemple inventé) a 20 m de clôture pour faire un enclos rectangulaire contre un long mur, donc seuls trois côtés ont besoin de clôture. Avec des côtés en nombres entiers de mètres, quelle est la plus grande aire qu’elle peut enclore, en m² ?",
+     "ht": "Yon fanm kiltivatè (egzanp envante) gen 20 m kloti pou fè yon pak rektangilè kont yon long mi, kidonk se sèlman twa bò ki bezwen kloti. Avèk bò ki se nonm antye an mèt, ki pi gwo sifas li ka fèmen, an m²?",
+     "es": "Una agricultora (ejemplo inventado) tiene 20 m de cerca para hacer un corral rectangular contra un muro largo, así que solo tres lados necesitan cerca. Con lados de números enteros de metros, ¿cuál es el área más grande que puede encerrar, en m²?"
+    },
+    "a": "50",
+    "calc": "5*10",
+    "why": {
+     "en": "Sides x, 20 − 2x, x. Try: x = 3 → 3 × 14 = 42; x = 4 → 4 × 12 = 48; x = 5 → 5 × 10 = 50; x = 6 → 6 × 8 = 48. The best is 5 m by 10 m: 50 m².",
+     "fr": "Côtés x, 20 − 2x, x. Essais : x = 3 → 3 × 14 = 42 ; x = 4 → 4 × 12 = 48 ; x = 5 → 5 × 10 = 50 ; x = 6 → 6 × 8 = 48. Le meilleur est 5 m sur 10 m : 50 m².",
+     "ht": "Bò x, 20 − 2x, x. Esè: x = 3 → 3 × 14 = 42; x = 4 → 4 × 12 = 48; x = 5 → 5 × 10 = 50; x = 6 → 6 × 8 = 48. Pi bon an se 5 m sou 10 m: 50 m².",
+     "es": "Lados x, 20 − 2x, x. Intentos: x = 3 → 3 × 14 = 42; x = 4 → 4 × 12 = 48; x = 5 → 5 × 10 = 50; x = 6 → 6 × 8 = 48. Lo mejor es 5 m por 10 m: 50 m²."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A right triangle has legs of 6 cm and 8 cm, so its longest side is 10 cm. A semicircle is placed outside the triangle on that 10 cm side (as its diameter). Using π ≈ 3.14, what is the total area of the shape, in cm²?",
+     "fr": "Un triangle rectangle a des côtés de l’angle droit de 6 cm et 8 cm, donc son plus grand côté mesure 10 cm. Un demi-disque est posé à l’extérieur du triangle sur ce côté de 10 cm (qui est son diamètre). Avec π ≈ 3,14, quelle est l’aire totale de la figure, en cm² ?",
+     "ht": "Yon triyang rektang gen bò ang dwat 6 cm ak 8 cm, kidonk pi long bò li mezire 10 cm. Yo mete yon demi-sèk deyò triyang lan sou bò 10 cm sa a (se dyamèt li). Avèk π ≈ 3.14, ki sifas total fòm nan, an cm²?",
+     "es": "Un triángulo rectángulo tiene catetos de 6 cm y 8 cm, así que su lado más largo mide 10 cm. Un semicírculo se coloca fuera del triángulo sobre ese lado de 10 cm (que es su diámetro). Con π ≈ 3,14, ¿cuál es el área total de la figura, en cm²?"
+    },
+    "a": "63.25",
+    "calc": "6*8/2+3.14*5^2/2",
+    "why": {
+     "en": "Triangle 6 × 8 ÷ 2 = 24 cm². Semicircle radius 5: 3.14 × 25 ÷ 2 = 39.25 cm². Total 63.25 cm².",
+     "fr": "Triangle 6 × 8 ÷ 2 = 24 cm². Demi-disque de rayon 5 : 3,14 × 25 ÷ 2 = 39,25 cm². Total 63,25 cm².",
+     "ht": "Triyang 6 × 8 ÷ 2 = 24 cm². Demi-sèk reyon 5: 3.14 × 25 ÷ 2 = 39.25 cm². Total 63.25 cm².",
+     "es": "Triángulo 6 × 8 ÷ 2 = 24 cm². Semicírculo de radio 5: 3,14 × 25 ÷ 2 = 39,25 cm². Total 63,25 cm²."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An arbelos: from a semicircle of diameter 12 cm, two semicircles of diameter 6 cm each are removed (they sit side by side on the same 12 cm diameter, on the same side). Using π ≈ 3.14, what area is left, in cm²?",
+     "fr": "Un arbelos : d’un demi-disque de 12 cm de diamètre, on enlève deux demi-disques de 6 cm de diamètre chacun (ils sont côte à côte sur le même diamètre de 12 cm, du même côté). Avec π ≈ 3,14, quelle aire reste-t-il, en cm² ?",
+     "ht": "Yon arbelos: nan yon demi-sèk ki gen dyamèt 12 cm, yo retire de demi-sèk ki gen dyamèt 6 cm chak (yo youn akote lòt sou menm dyamèt 12 cm nan, menm bò a). Avèk π ≈ 3.14, ki sifas ki rete, an cm²?",
+     "es": "Un arbelos: de un semicírculo de 12 cm de diámetro se quitan dos semicírculos de 6 cm de diámetro cada uno (están uno al lado del otro sobre el mismo diámetro de 12 cm, del mismo lado). Con π ≈ 3,14, ¿qué área queda, en cm²?"
+    },
+    "a": "28.26",
+    "calc": "3.14*9",
+    "why": {
+     "en": "Big semicircle: 3.14 × 6² ÷ 2 = 56.52 cm². Each small one: 3.14 × 3² ÷ 2 = 14.13 cm², two make 28.26 cm². Left: 56.52 − 28.26 = 28.26 cm² (that is 9π, exactly half).",
+     "fr": "Grand demi-disque : 3,14 × 6² ÷ 2 = 56,52 cm². Chaque petit : 3,14 × 3² ÷ 2 = 14,13 cm², les deux font 28,26 cm². Reste : 56,52 − 28,26 = 28,26 cm² (soit 9π, exactement la moitié).",
+     "ht": "Gwo demi-sèk: 3.14 × 6² ÷ 2 = 56.52 cm². Chak ti demi-sèk: 3.14 × 3² ÷ 2 = 14.13 cm², de yo fè 28.26 cm². Rès: 56.52 − 28.26 = 28.26 cm² (sa vle di 9π, egzakteman mwatye).",
+     "es": "Semicírculo grande: 3,14 × 6² ÷ 2 = 56,52 cm². Cada uno pequeño: 3,14 × 3² ÷ 2 = 14,13 cm², los dos suman 28,26 cm². Queda: 56,52 − 28,26 = 28,26 cm² (o sea 9π, exactamente la mitad)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The same arbelos (semicircle of diameter 12 cm with two semicircles of diameter 6 cm removed). Using π ≈ 3.14, what is the perimeter of the region that is left, in cm?",
+     "fr": "Le même arbelos (demi-disque de 12 cm de diamètre auquel on a enlevé deux demi-disques de 6 cm de diamètre). Avec π ≈ 3,14, quel est le périmètre de la région qui reste, en cm ?",
+     "ht": "Menm arbelos la (demi-sèk dyamèt 12 cm yo retire de demi-sèk dyamèt 6 cm ladan l). Avèk π ≈ 3.14, ki pewimèt zòn ki rete a, an cm?",
+     "es": "El mismo arbelos (semicírculo de 12 cm de diámetro al que se quitaron dos semicírculos de 6 cm de diámetro). Con π ≈ 3,14, ¿cuál es el perímetro de la región que queda, en cm?"
+    },
+    "a": "37.68",
+    "calc": "3.14*12",
+    "why": {
+     "en": "Only arcs: the big arc 3.14 × 12 ÷ 2 = 18.84 cm and two small arcs 3.14 × 6 ÷ 2 = 9.42 cm each. Total 18.84 + 18.84 = 37.68 cm (12π). The straight diameter is not on the boundary.",
+     "fr": "Seulement des arcs : le grand arc 3,14 × 12 ÷ 2 = 18,84 cm et deux petits arcs de 3,14 × 6 ÷ 2 = 9,42 cm chacun. Total 18,84 + 18,84 = 37,68 cm (12π). Le diamètre droit n’est pas sur le bord.",
+     "ht": "Se sèlman ark: gwo ark la 3.14 × 12 ÷ 2 = 18.84 cm ak de ti ark 3.14 × 6 ÷ 2 = 9.42 cm chak. Total 18.84 + 18.84 = 37.68 cm (12π). Dyamèt dwat la pa sou bò a.",
+     "es": "Solo arcos: el arco grande 3,14 × 12 ÷ 2 = 18,84 cm y dos arcos pequeños de 3,14 × 6 ÷ 2 = 9,42 cm cada uno. Total 18,84 + 18,84 = 37,68 cm (12π). El diámetro recto no está en el borde."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Every length of a composite shape is multiplied by 3 (same shape, bigger). By what is its area multiplied?",
+     "fr": "Toutes les longueurs d’une figure composée sont multipliées par 3 (même forme, plus grande). Par combien son aire est-elle multipliée ?",
+     "ht": "Tout longè yon fòm konpoze miltipliye pa 3 (menm fòm, pi gwo). Pa konbyen sifas li miltipliye?",
+     "es": "Todas las longitudes de una figura compuesta se multiplican por 3 (misma forma, más grande). ¿Por cuánto se multiplica su área?"
+    },
+    "o": {
+     "en": [
+      "3",
+      "6",
+      "9",
+      "27"
+     ],
+     "fr": [
+      "3",
+      "6",
+      "9",
+      "27"
+     ],
+     "ht": [
+      "3",
+      "6",
+      "9",
+      "27"
+     ],
+     "es": [
+      "3",
+      "6",
+      "9",
+      "27"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "Each piece's area uses two lengths multiplied together, so it is multiplied by 3 × 3 = 9, and so is the total. 27 = 3³ would be for volumes; the perimeter is multiplied by 3.",
+     "fr": "L’aire de chaque morceau utilise deux longueurs multipliées, donc elle est multipliée par 3 × 3 = 9, et le total aussi. 27 = 3³ serait pour les volumes ; le périmètre est multiplié par 3.",
+     "ht": "Sifas chak moso sèvi ak de longè ki miltipliye, kidonk li miltipliye pa 3 × 3 = 9, e total la tou. 27 = 3³ se ta pou volim; pewimèt la miltipliye pa 3.",
+     "es": "El área de cada pieza usa dos longitudes multiplicadas, así que se multiplica por 3 × 3 = 9, y el total también. 27 = 3³ sería para volúmenes; el perímetro se multiplica por 3."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A square and a circle both have a perimeter of 31.4 cm. Using π ≈ 3.14, which encloses the larger area?",
+     "fr": "Un carré et un cercle ont tous deux un périmètre de 31,4 cm. Avec π ≈ 3,14, lequel entoure la plus grande aire ?",
+     "ht": "Yon kare ak yon sèk tou de gen yon pewimèt 31.4 cm. Avèk π ≈ 3.14, kilès ki fèmen pi gwo sifas la?",
+     "es": "Un cuadrado y una circunferencia tienen ambos un perímetro de 31,4 cm. Con π ≈ 3,14, ¿cuál encierra el área mayor?"
+    },
+    "o": {
+     "en": [
+      "The square",
+      "The circle",
+      "They are equal",
+      "It cannot be known"
+     ],
+     "fr": [
+      "Le carré",
+      "Le disque",
+      "Elles sont égales",
+      "On ne peut pas savoir"
+     ],
+     "ht": [
+      "Kare a",
+      "Sèk la",
+      "Yo egal",
+      "Nou pa ka konnen"
+     ],
+     "es": [
+      "El cuadrado",
+      "El círculo",
+      "Son iguales",
+      "No se puede saber"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "Circle: d = 31.4 ÷ 3.14 = 10 cm, r = 5, area 3.14 × 25 = 78.5 cm². Square: side 31.4 ÷ 4 = 7.85 cm, area 7.85² ≈ 61.6 cm². For the same perimeter the circle encloses more.",
+     "fr": "Disque : d = 31,4 ÷ 3,14 = 10 cm, r = 5, aire 3,14 × 25 = 78,5 cm². Carré : côté 31,4 ÷ 4 = 7,85 cm, aire 7,85² ≈ 61,6 cm². Pour le même périmètre, le disque enferme plus.",
+     "ht": "Sèk: d = 31.4 ÷ 3.14 = 10 cm, r = 5, sifas 3.14 × 25 = 78.5 cm². Kare: bò 31.4 ÷ 4 = 7.85 cm, sifas 7.85² ≈ 61.6 cm². Pou menm pewimèt, sèk la fèmen plis.",
+     "es": "Círculo: d = 31,4 ÷ 3,14 = 10 cm, r = 5, área 3,14 × 25 = 78,5 cm². Cuadrado: lado 31,4 ÷ 4 = 7,85 cm, área 7,85² ≈ 61,6 cm². Con el mismo perímetro, el círculo encierra más."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): a shoelace calculator for a made-up field. The field has vertices (0, 0), (8, 0), (9, 5), (4, 9) and (−1, 4), in metres. (1) In the built-in sheet, type the x-coordinates in A1 to A5 and the y-coordinates in B1 to B5, in that order. (2) Repeat the first vertex in row 6: type 0 in A6 and 0 in B6. (3) In C1 type =A1*B2-A2*B1 and copy it down to C5: the five cross products. (4) In C7 type =(C1+C2+C3+C4+C5)/2: the area. (5) Check C7 by hand with the surrounding-rectangle method (rectangle 10 m by 9 m minus four corner triangles) and type both calculations. (6) Change the field: move the vertex (4, 9) to (4, 10) in A4 and B4, read the new area in C7 and explain in two typed sentences why it grew by exactly the amount it did. (7) Finish by typing what happens to C7 if you list the vertices in the opposite order, and why we then take the absolute value.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : une calculatrice « lacet » pour un champ inventé. Le champ a pour sommets (0 ; 0), (8 ; 0), (9 ; 5), (4 ; 9) et (−1 ; 4), en mètres. (1) Dans le tableur intégré, tape les abscisses dans A1 à A5 et les ordonnées dans B1 à B5, dans cet ordre. (2) Recopie le premier sommet à la ligne 6 : tape 0 dans A6 et 0 dans B6. (3) Dans C1, tape =A1*B2-A2*B1 et recopie jusqu’à C5 : les cinq produits en croix. (4) Dans C7, tape =(C1+C2+C3+C4+C5)/2 : l’aire. (5) Vérifie C7 à la main par la méthode du rectangle englobant (rectangle de 10 m sur 9 m moins quatre triangles de coin) et tape les deux calculs. (6) Change le champ : déplace le sommet (4 ; 9) en (4 ; 10) dans A4 et B4, lis la nouvelle aire dans C7 et explique en deux phrases tapées pourquoi elle a augmenté exactement de cette quantité. (7) Termine en tapant ce qui arrive à C7 si tu donnes les sommets dans l’ordre inverse, et pourquoi on prend alors la valeur absolue.",
+   "ht": "Pwojè pou ale pi lwen (20 rive 30 minit, tape nan jounal ou): yon kalkilatè « lasèt » pou yon jaden envante. Jaden an gen somè (0, 0), (8, 0), (9, 5), (4, 9) ak (−1, 4), an mèt. (1) Nan fèy kalkil entegre a, tape kowòdone x yo nan A1 rive A5 ak kowòdone y yo nan B1 rive B5, nan lòd sa a. (2) Rekopye premye somè a nan liy 6: tape 0 nan A6 ak 0 nan B6. (3) Nan C1 tape =A1*B2-A2*B1 epi kopye l desann rive C5: senk pwodwi kwaze yo. (4) Nan C7 tape =(C1+C2+C3+C4+C5)/2: sifas la. (5) Verifye C7 alamen avèk metòd rektang ki antoure l la (rektang 10 m sou 9 m mwens kat triyang nan kwen yo) epi tape de kalkil yo. (6) Chanje jaden an: deplase somè (4, 9) a pou l vin (4, 10) nan A4 ak B4, li nouvo sifas la nan C7 epi esplike nan de fraz ou tape poukisa li grandi egzakteman konsa. (7) Fini lè w tape sa ki rive C7 si w bay somè yo nan lòd envès, e poukisa lè sa a nou pran valè absoli a.",
+   "es": "Proyecto para ir más lejos (20 a 30 minutos, escrito en tu diario): una calculadora «de cordón» para un campo inventado. El campo tiene vértices (0, 0), (8, 0), (9, 5), (4, 9) y (−1, 4), en metros. (1) En la hoja de cálculo integrada, escribe las coordenadas x en A1 a A5 y las coordenadas y en B1 a B5, en ese orden. (2) Repite el primer vértice en la fila 6: escribe 0 en A6 y 0 en B6. (3) En C1 escribe =A1*B2-A2*B1 y cópialo hasta C5: los cinco productos cruzados. (4) En C7 escribe =(C1+C2+C3+C4+C5)/2: el área. (5) Comprueba C7 a mano con el método del rectángulo que lo rodea (rectángulo de 10 m por 9 m menos cuatro triángulos de esquina) y escribe los dos cálculos. (6) Cambia el campo: mueve el vértice (4, 9) a (4, 10) en A4 y B4, lee la nueva área en C7 y explica en dos oraciones escritas por qué creció exactamente esa cantidad. (7) Termina escribiendo qué le pasa a C7 si das los vértices en el orden inverso, y por qué entonces se toma el valor absoluto."
+  }
+ }
+}
