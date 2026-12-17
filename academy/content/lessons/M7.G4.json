@@ -1,0 +1,1362 @@
+{
+ "skill": "M7.G4",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Circles: circumference and area",
+  "fr": "Cercles : périmètre et aire",
+  "ht": "Sèk: sikonferans ak sifas",
+  "es": "Círculos: longitud de la circunferencia y área"
+ },
+ "goals": {
+  "en": [
+   "Name the parts of a circle (centre, radius, diameter, chord, arc, sector, semicircle) and explain π as the circumference divided by the diameter, the same for every circle",
+   "Find the circumference (C = πd = 2πr) and the area (A = πr²) with π ≈ 3.14 or 22/7 or in terms of π, with the right units (cm, m for lengths; cm², m² for areas), and explain why A = πr²",
+   "Work backwards from a circumference or an area to the radius or diameter, and solve problems with semicircles, quarter circles, sectors, arcs and wheels"
+  ],
+  "fr": [
+   "Nommer les éléments d’un cercle (centre, rayon, diamètre, corde, arc, secteur, demi-cercle) et expliquer π comme le périmètre divisé par le diamètre, le même pour tous les cercles",
+   "Calculer le périmètre (C = πd = 2πr) et l’aire (A = πr²) avec π ≈ 3,14 ou 22/7 ou en fonction de π, avec les bonnes unités (cm, m pour les longueurs ; cm², m² pour les aires), et expliquer pourquoi A = πr²",
+   "Remonter d’un périmètre ou d’une aire au rayon ou au diamètre, et résoudre des problèmes de demi-disques, quarts de disque, secteurs, arcs et roues"
+  ],
+  "ht": [
+   "Nonmen pati yon sèk (sant, reyon, dyamèt, kòd, ark, sektè, demi-sèk) epi esplike π kòm sikonferans lan divize pa dyamèt la, menm bagay pou tout sèk",
+   "Kalkile sikonferans lan (C = πd = 2πr) ak sifas la (A = πr²) avèk π ≈ 3.14 oswa 22/7 oswa an fonksyon π, ak bon inite yo (cm, m pou longè; cm², m² pou sifas), epi esplike poukisa A = πr²",
+   "Soti nan yon sikonferans oswa yon sifas pou jwenn reyon an oswa dyamèt la, epi rezoud pwoblèm ak demi-sèk, ka sèk, sektè, ark ak wou"
+  ],
+  "es": [
+   "Nombrar las partes de un círculo (centro, radio, diámetro, cuerda, arco, sector, semicírculo) y explicar π como la longitud de la circunferencia dividida entre el diámetro, igual para todos los círculos",
+   "Calcular la longitud de la circunferencia (C = πd = 2πr) y el área (A = πr²) con π ≈ 3,14 o 22/7 o en función de π, con las unidades correctas (cm, m para longitudes; cm², m² para áreas), y explicar por qué A = πr²",
+   "Trabajar hacia atrás desde una longitud o un área hasta el radio o el diámetro, y resolver problemas con semicírculos, cuartos de círculo, sectores, arcos y ruedas"
+  ]
+ },
+ "explain": {
+  "en": [
+   "TWO FOCUS ROUNDS. Round 1 (about 25 minutes): read paragraphs 1–3 and the first worked example, then do the practice on parts of a circle and circumference. Round 2 (about 25 minutes): read paragraphs 4–6 and the other two examples, then do the practice on area, working backwards, semicircles and sectors. Take a short break in between.",
+   "PARTS OF A CIRCLE. A circle is all the points at the same distance from one point, the CENTRE. That distance is the RADIUS r. A DIAMETER d is a straight line through the centre from edge to edge, so d = 2r and r = d ÷ 2. A CHORD joins any two points of the circle (the diameter is the longest chord). An ARC is a piece of the curved edge. A SECTOR is a 'slice' between two radii, like a slice of cake; half a circle is a SEMICIRCLE and a quarter is a QUARTER CIRCLE. The length all the way round is the CIRCUMFERENCE C.",
+   "WHAT IS π? Wrap a string round a round tin, a cup or a kwi (calabash bowl), measure the string with a ruler, then measure the diameter straight across. Divide circumference by diameter: you always get a little more than 3, whatever the size of the circle. This number is called π (pi): π = C ÷ d ≈ 3.14159… Its decimals never end and never repeat (π is irrational), so we use π ≈ 3.14 or π ≈ 22/7, or we leave the answer 'in terms of π' (for example 10π cm). Archimedes, more than 2,000 years ago, is usually credited with showing that π lies between 223/71 and 22/7.",
+   "CIRCUMFERENCE. Since π = C ÷ d, C = π × d = πd, and since d = 2r, C = 2πr. A circle of diameter 10 cm: C = 3.14 × 10 = 31.4 cm. A circle of radius 7 cm with π ≈ 22/7: C = 2 × 22/7 × 7 = 44 cm. A circumference is a length: its unit is cm or m. One turn of a wheel moves it forward one circumference, so distance = number of turns × circumference.",
+   "AREA, AND WHY A = πr². Cut a circle into many thin sectors and lay them side by side, points up and points down. They make a shape close to a parallelogram (almost a rectangle): its height is the radius r and its base is half the circumference, πr. Area = base × height = πr × r = πr². A circle of radius 10 cm: A = 3.14 × 10² = 3.14 × 100 = 314 cm². Square the radius FIRST (r² means r × r), then multiply by π. An area is in square units: cm², m². Common mistakes: using the diameter instead of the radius in πr², or computing 2r instead of r².",
+   "WORKING BACKWARDS AND PARTS OF CIRCLES. From a circumference: d = C ÷ π (62.8 ÷ 3.14 = 20 cm). From an area: r² = A ÷ π, then take the square root (78.5 ÷ 3.14 = 25, √25 = 5 cm). In terms of π: r = 6 cm gives A = 36π cm² and C = 12π cm. A semicircle has half the area of the circle, but its perimeter is half the circumference PLUS the diameter (the straight edge). A sector of angle a° is the fraction a/360 of the circle: its area is a/360 × πr² and its arc length is a/360 × 2πr. Doubling the radius doubles the circumference but multiplies the area by 4."
+  ],
+  "fr": [
+   "DEUX TEMPS DE CONCENTRATION. Temps 1 (environ 25 minutes) : lis les paragraphes 1 à 3 et le premier exemple, puis fais les exercices sur les éléments du cercle et le périmètre. Temps 2 (environ 25 minutes) : lis les paragraphes 4 à 6 et les deux autres exemples, puis fais les exercices sur l’aire, les calculs à rebours, les demi-disques et les secteurs. Fais une courte pause entre les deux.",
+   "LES ÉLÉMENTS D’UN CERCLE. Un cercle est l’ensemble des points situés à la même distance d’un point, le CENTRE. Cette distance est le RAYON r. Un DIAMÈTRE d est un segment qui passe par le centre d’un bord à l’autre, donc d = 2r et r = d ÷ 2. Une CORDE relie deux points quelconques du cercle (le diamètre est la plus longue corde). Un ARC est un morceau du bord courbe. Un SECTEUR est une « part » entre deux rayons, comme une part de gâteau ; la moitié d’un disque est un DEMI-DISQUE et le quart un QUART DE DISQUE. La longueur du tour complet est le PÉRIMÈTRE du cercle (sa CIRCONFÉRENCE) C.",
+   "QU’EST-CE QUE π ? Enroule une ficelle autour d’une boîte ronde, d’une tasse ou d’un kwi (bol en calebasse), mesure la ficelle avec une règle, puis mesure le diamètre tout droit. Divise le périmètre par le diamètre : tu obtiens toujours un peu plus de 3, quelle que soit la taille du cercle. Ce nombre s’appelle π (pi) : π = C ÷ d ≈ 3,14159… Ses décimales ne s’arrêtent jamais et ne se répètent jamais (π est irrationnel), donc on utilise π ≈ 3,14 ou π ≈ 22/7, ou on laisse la réponse « en fonction de π » (par exemple 10π cm). On attribue généralement à Archimède, il y a plus de 2 000 ans, la preuve que π est compris entre 223/71 et 22/7.",
+   "LE PÉRIMÈTRE. Comme π = C ÷ d, on a C = π × d = πd, et comme d = 2r, C = 2πr. Un cercle de diamètre 10 cm : C = 3,14 × 10 = 31,4 cm. Un cercle de rayon 7 cm avec π ≈ 22/7 : C = 2 × 22/7 × 7 = 44 cm. Un périmètre est une longueur : son unité est le cm ou le m. Un tour de roue la fait avancer d’un périmètre, donc distance = nombre de tours × périmètre.",
+   "L’AIRE, ET POURQUOI A = πr². Découpe un disque en beaucoup de secteurs fins et place-les côte à côte, pointe en haut et pointe en bas. Ils forment une figure proche d’un parallélogramme (presque un rectangle) : sa hauteur est le rayon r et sa base est la moitié du périmètre, πr. Aire = base × hauteur = πr × r = πr². Un disque de rayon 10 cm : A = 3,14 × 10² = 3,14 × 100 = 314 cm². Mets d’abord le rayon AU CARRÉ (r² veut dire r × r), puis multiplie par π. Une aire est en unités carrées : cm², m². Erreurs fréquentes : utiliser le diamètre au lieu du rayon dans πr², ou calculer 2r au lieu de r².",
+   "CALCULS À REBOURS ET PARTIES DE DISQUE. À partir du périmètre : d = C ÷ π (62,8 ÷ 3,14 = 20 cm). À partir de l’aire : r² = A ÷ π, puis on prend la racine carrée (78,5 ÷ 3,14 = 25, √25 = 5 cm). En fonction de π : r = 6 cm donne A = 36π cm² et C = 12π cm. Un demi-disque a la moitié de l’aire du disque, mais son périmètre est la moitié du périmètre du cercle PLUS le diamètre (le bord droit). Un secteur d’angle a° est la fraction a/360 du disque : son aire est a/360 × πr² et la longueur de son arc a/360 × 2πr. Doubler le rayon double le périmètre mais multiplie l’aire par 4."
+  ],
+  "ht": [
+   "DE WONN KONSANTRASYON. Wonn 1 (anviwon 25 minit): li paragraf 1 rive 3 ak premye egzanp lan, epi fè egzèsis sou pati sèk la ak sikonferans lan. Wonn 2 (anviwon 25 minit): li paragraf 4 rive 6 ak de lòt egzanp yo, epi fè egzèsis sou sifas, kalkil ann awiyè, demi-sèk ak sektè. Pran yon ti poz ant de wonn yo.",
+   "PATI YON SÈK. Yon sèk se tout pwen ki a menm distans ak yon pwen, SANT lan. Distans sa a se REYON r. Yon DYAMÈT d se yon liy dwat ki pase nan sant lan soti yon bò rive lòt bò, kidonk d = 2r e r = d ÷ 2. Yon KÒD mare de pwen nenpòt sou sèk la (dyamèt la se pi long kòd la). Yon ARK se yon moso nan bò ki koube a. Yon SEKTÈ se yon « tranch » ant de reyon, tankou yon tranch gato; mwatye yon sèk se yon DEMI-SÈK e yon ka se yon KA SÈK. Longè tout wonn lan se SIKONFERANS C.",
+   "KISA π YE? Vlope yon fil toutotou yon bwat won, yon tas oswa yon kwi, mezire fil la ak yon règ, epi mezire dyamèt la tou dwat. Divize sikonferans lan pa dyamèt la: ou toujou jwenn yon ti kras plis pase 3, kèlkeswa gwosè sèk la. Nonb sa a rele π (pi): π = C ÷ d ≈ 3.14159… Desimal li yo pa janm fini e yo pa janm repete (π se yon nonb irasyonèl), kidonk nou itilize π ≈ 3.14 oswa π ≈ 22/7, oswa nou kite repons lan « an fonksyon π » (pa egzanp 10π cm). Anjeneral yo bay Achimèd, gen plis pase 2 000 an, kredi paske li te montre π chita ant 223/71 ak 22/7.",
+   "SIKONFERANS. Piske π = C ÷ d, C = π × d = πd, e piske d = 2r, C = 2πr. Yon sèk ki gen dyamèt 10 cm: C = 3.14 × 10 = 31.4 cm. Yon sèk ki gen reyon 7 cm avèk π ≈ 22/7: C = 2 × 22/7 × 7 = 44 cm. Yon sikonferans se yon longè: inite li se cm oswa m. Yon tou wou fè l avanse yon sikonferans, kidonk distans = kantite tou × sikonferans.",
+   "SIFAS, AK POUKISA A = πr². Koupe yon sèk an anpil ti sektè fen epi mete yo kòt a kòt, pwent anlè, pwent anba. Yo fè yon fòm ki prèske yon paralelogram (prèske yon rektang): wotè li se reyon r e baz li se mwatye sikonferans lan, πr. Sifas = baz × wotè = πr × r = πr². Yon sèk ki gen reyon 10 cm: A = 3.14 × 10² = 3.14 × 100 = 314 cm². Mete reyon an AN KARE AVAN (r² vle di r × r), apre sa miltipliye pa π. Yon sifas an inite kare: cm², m². Erè moun fè souvan: sèvi ak dyamèt la olye reyon an nan πr², oswa kalkile 2r olye r².",
+   "KALKIL ANN AWIYÈ AK MOSO SÈK. Apati yon sikonferans: d = C ÷ π (62.8 ÷ 3.14 = 20 cm). Apati yon sifas: r² = A ÷ π, epi pran rasin kare a (78.5 ÷ 3.14 = 25, √25 = 5 cm). An fonksyon π: r = 6 cm bay A = 36π cm² ak C = 12π cm. Yon demi-sèk gen mwatye sifas sèk la, men perimèt li se mwatye sikonferans lan PLIS dyamèt la (bò dwat la). Yon sektè ki gen ang a° se fraksyon a/360 sèk la: sifas li se a/360 × πr² e longè ark li a/360 × 2πr. Lè ou double reyon an, sikonferans lan double men sifas la miltipliye pa 4."
+  ],
+  "es": [
+   "DOS RONDAS DE CONCENTRACIÓN. Ronda 1 (unos 25 minutos): lee los párrafos 1 a 3 y el primer ejemplo, y luego haz la práctica sobre las partes del círculo y la longitud de la circunferencia. Ronda 2 (unos 25 minutos): lee los párrafos 4 a 6 y los otros dos ejemplos, y luego haz la práctica sobre el área, el trabajo hacia atrás, los semicírculos y los sectores. Descansa un poco entre las dos.",
+   "PARTES DE UN CÍRCULO. Una circunferencia es el conjunto de puntos a la misma distancia de un punto, el CENTRO. Esa distancia es el RADIO r. Un DIÁMETRO d es un segmento que pasa por el centro de borde a borde, así que d = 2r y r = d ÷ 2. Una CUERDA une dos puntos cualesquiera de la circunferencia (el diámetro es la cuerda más larga). Un ARCO es un trozo del borde curvo. Un SECTOR es una «porción» entre dos radios, como un trozo de pastel; la mitad de un círculo es un SEMICÍRCULO y la cuarta parte un CUARTO DE CÍRCULO. La longitud de la vuelta completa es la LONGITUD DE LA CIRCUNFERENCIA C.",
+   "¿QUÉ ES π? Rodea con un hilo una lata redonda, una taza o un kwi (cuenco de calabaza), mide el hilo con una regla y luego mide el diámetro en línea recta. Divide la longitud entre el diámetro: siempre sale un poco más de 3, sea cual sea el tamaño del círculo. Ese número se llama π (pi): π = C ÷ d ≈ 3,14159… Sus decimales nunca terminan ni se repiten (π es irracional), así que usamos π ≈ 3,14 o π ≈ 22/7, o dejamos la respuesta «en función de π» (por ejemplo 10π cm). A Arquímedes, hace más de 2000 años, se le suele atribuir haber demostrado que π está entre 223/71 y 22/7.",
+   "LONGITUD DE LA CIRCUNFERENCIA. Como π = C ÷ d, C = π × d = πd, y como d = 2r, C = 2πr. Un círculo de 10 cm de diámetro: C = 3,14 × 10 = 31,4 cm. Un círculo de 7 cm de radio con π ≈ 22/7: C = 2 × 22/7 × 7 = 44 cm. Una longitud se mide en cm o m. Una vuelta de rueda la hace avanzar una circunferencia, así que distancia = número de vueltas × longitud de la circunferencia.",
+   "EL ÁREA, Y POR QUÉ A = πr². Corta un círculo en muchos sectores finos y ponlos uno al lado del otro, con la punta hacia arriba y hacia abajo. Forman una figura parecida a un paralelogramo (casi un rectángulo): su altura es el radio r y su base es la mitad de la circunferencia, πr. Área = base × altura = πr × r = πr². Un círculo de 10 cm de radio: A = 3,14 × 10² = 3,14 × 100 = 314 cm². Eleva PRIMERO el radio al cuadrado (r² significa r × r) y luego multiplica por π. Un área se mide en unidades cuadradas: cm², m². Errores comunes: usar el diámetro en vez del radio en πr², o calcular 2r en vez de r².",
+   "TRABAJAR HACIA ATRÁS Y PARTES DE CÍRCULOS. Desde la longitud: d = C ÷ π (62,8 ÷ 3,14 = 20 cm). Desde el área: r² = A ÷ π y luego la raíz cuadrada (78,5 ÷ 3,14 = 25, √25 = 5 cm). En función de π: r = 6 cm da A = 36π cm² y C = 12π cm. Un semicírculo tiene la mitad del área del círculo, pero su perímetro es la mitad de la circunferencia MÁS el diámetro (el borde recto). Un sector de ángulo a° es la fracción a/360 del círculo: su área es a/360 × πr² y la longitud de su arco a/360 × 2πr. Duplicar el radio duplica la longitud de la circunferencia pero multiplica el área por 4."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A bicycle wheel has a diameter of 70 cm. Using π ≈ 22/7, how far does the bicycle move in one turn of the wheel, and in 50 turns?",
+    "fr": "Une roue de vélo a un diamètre de 70 cm. Avec π ≈ 22/7, de combien le vélo avance-t-il en un tour de roue, et en 50 tours ?",
+    "ht": "Yon wou bisiklèt gen yon dyamèt 70 cm. Avèk π ≈ 22/7, konbyen bisiklèt la avanse nan yon tou wou, e nan 50 tou?",
+    "es": "Una rueda de bicicleta tiene 70 cm de diámetro. Con π ≈ 22/7, ¿cuánto avanza la bicicleta en una vuelta de la rueda, y en 50 vueltas?"
+   },
+   "steps": {
+    "en": [
+     "One turn moves the bicycle one circumference: C = πd.",
+     "C = 22/7 × 70 = 22 × 10 = 220 cm = 2.2 m.",
+     "50 turns: 50 × 220 = 11 000 cm = 110 m."
+    ],
+    "fr": [
+     "Un tour fait avancer le vélo d’un périmètre : C = πd.",
+     "C = 22/7 × 70 = 22 × 10 = 220 cm = 2,2 m.",
+     "50 tours : 50 × 220 = 11 000 cm = 110 m."
+    ],
+    "ht": [
+     "Yon tou fè bisiklèt la avanse yon sikonferans: C = πd.",
+     "C = 22/7 × 70 = 22 × 10 = 220 cm = 2.2 m.",
+     "50 tou: 50 × 220 = 11 000 cm = 110 m."
+    ],
+    "es": [
+     "Una vuelta hace avanzar la bicicleta una circunferencia: C = πd.",
+     "C = 22/7 × 70 = 22 × 10 = 220 cm = 2,2 m.",
+     "50 vueltas: 50 × 220 = 11 000 cm = 110 m."
+    ]
+   },
+   "answer": {
+    "en": "220 cm per turn; 110 m in 50 turns",
+    "fr": "220 cm par tour ; 110 m en 50 tours",
+    "ht": "220 cm pa tou; 110 m nan 50 tou",
+    "es": "220 cm por vuelta; 110 m en 50 vueltas"
+   }
+  },
+  {
+   "q": {
+    "en": "A round table top has a diameter of 1.2 m. Find its area with π ≈ 3.14.",
+    "fr": "Un dessus de table rond a un diamètre de 1,2 m. Calcule son aire avec π ≈ 3,14.",
+    "ht": "Yon tab won gen yon dyamèt 1.2 m. Kalkile sifas li avèk π ≈ 3.14.",
+    "es": "Una mesa redonda tiene 1,2 m de diámetro. Calcula su área con π ≈ 3,14."
+   },
+   "steps": {
+    "en": [
+     "The formula needs the radius: r = 1.2 ÷ 2 = 0.6 m.",
+     "Square the radius first: 0.6² = 0.36.",
+     "Multiply by π: 3.14 × 0.36 = 1.1304 m²."
+    ],
+    "fr": [
+     "La formule demande le rayon : r = 1,2 ÷ 2 = 0,6 m.",
+     "On met d’abord le rayon au carré : 0,6² = 0,36.",
+     "On multiplie par π : 3,14 × 0,36 = 1,1304 m²."
+    ],
+    "ht": [
+     "Fòmil la bezwen reyon an: r = 1.2 ÷ 2 = 0.6 m.",
+     "Mete reyon an an kare avan: 0.6² = 0.36.",
+     "Miltipliye pa π: 3.14 × 0.36 = 1.1304 m²."
+    ],
+    "es": [
+     "La fórmula necesita el radio: r = 1,2 ÷ 2 = 0,6 m.",
+     "Primero eleva el radio al cuadrado: 0,6² = 0,36.",
+     "Multiplica por π: 3,14 × 0,36 = 1,1304 m²."
+    ]
+   },
+   "answer": {
+    "en": "1.1304 m² (about 1.13 m²)",
+    "fr": "1,1304 m² (environ 1,13 m²)",
+    "ht": "1.1304 m² (anviwon 1.13 m²)",
+    "es": "1,1304 m² (unos 1,13 m²)"
+   }
+  },
+  {
+   "q": {
+    "en": "A round garden bed has an area of 113.04 m². Using π ≈ 3.14, find its radius and its circumference.",
+    "fr": "Un massif de jardin rond a une aire de 113,04 m². Avec π ≈ 3,14, trouve son rayon et son périmètre.",
+    "ht": "Yon kawo jaden won gen yon sifas 113.04 m². Avèk π ≈ 3.14, jwenn reyon li ak sikonferans li.",
+    "es": "Un cantero redondo tiene un área de 113,04 m². Con π ≈ 3,14, halla su radio y la longitud de su circunferencia."
+   },
+   "steps": {
+    "en": [
+     "Undo × π: r² = 113.04 ÷ 3.14 = 36.",
+     "Undo the square: r = √36 = 6 m.",
+     "Circumference: C = 2 × 3.14 × 6 = 37.68 m."
+    ],
+    "fr": [
+     "On défait × π : r² = 113,04 ÷ 3,14 = 36.",
+     "On défait le carré : r = √36 = 6 m.",
+     "Périmètre : C = 2 × 3,14 × 6 = 37,68 m."
+    ],
+    "ht": [
+     "Defèt × π: r² = 113.04 ÷ 3.14 = 36.",
+     "Defèt kare a: r = √36 = 6 m.",
+     "Sikonferans: C = 2 × 3.14 × 6 = 37.68 m."
+    ],
+    "es": [
+     "Deshaz × π: r² = 113,04 ÷ 3,14 = 36.",
+     "Deshaz el cuadrado: r = √36 = 6 m.",
+     "Circunferencia: C = 2 × 3,14 × 6 = 37,68 m."
+    ]
+   },
+   "answer": {
+    "en": "r = 6 m; C = 37.68 m",
+    "fr": "r = 6 m ; C = 37,68 m",
+    "ht": "r = 6 m; C = 37.68 m",
+    "es": "r = 6 m; C = 37,68 m"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Parts of a circle (centre, radius, diameter, chord, arc, sector) and π as circumference ÷ diameter, measured with string and a ruler",
+    "fr": "Les éléments du cercle (centre, rayon, diamètre, corde, arc, secteur) et π comme périmètre ÷ diamètre, mesuré avec une ficelle et une règle",
+    "ht": "Pati yon sèk (sant, reyon, dyamèt, kòd, ark, sektè) ak π kòm sikonferans ÷ dyamèt, mezire ak yon fil ak yon règ",
+    "es": "Partes del círculo (centro, radio, diámetro, cuerda, arco, sector) y π como longitud ÷ diámetro, medido con un hilo y una regla"
+   },
+   "world": {
+    "en": "In Haiti many homes have a kwi, a bowl cut from a calabash, and round baskets are sold at every market. Wrap a string round one, measure it, then measure straight across: in Port-au-Prince, in Dakar or in Lima the answer is the same, a little more than 3 times the diameter.",
+    "fr": "En Haïti, beaucoup de maisons ont un kwi, un bol taillé dans une calebasse, et on vend des paniers ronds sur tous les marchés. Enroule une ficelle autour, mesure-la, puis mesure tout droit d’un bord à l’autre : à Port-au-Prince, à Dakar ou à Lima, la réponse est la même, un peu plus de 3 fois le diamètre.",
+    "ht": "Ann Ayiti, anpil kay gen yon kwi, e yo vann panye won nan tout mache. Vlope yon fil toutotou youn, mezire l, epi mezire tou dwat soti yon bò rive lòt bò: Pòtoprens, Dakar oswa Lima, repons lan menm, yon ti kras plis pase 3 fwa dyamèt la.",
+    "es": "En Haití muchas casas tienen un kwi, un cuenco hecho de calabaza, y en todos los mercados se venden cestas redondas. Rodea una con un hilo, mídelo y luego mide de borde a borde en línea recta: en Puerto Príncipe, en Dakar o en Lima la respuesta es la misma, un poco más de 3 veces el diámetro."
+   }
+  },
+  {
+   "focus": {
+    "en": "Circumference: C = πd = 2πr with π ≈ 3.14 and 22/7; wheels and distance (turns × circumference)",
+    "fr": "Le périmètre : C = πd = 2πr avec π ≈ 3,14 et 22/7 ; roues et distances (tours × périmètre)",
+    "ht": "Sikonferans: C = πd = 2πr avèk π ≈ 3.14 ak 22/7; wou ak distans (tou × sikonferans)",
+    "es": "Longitud de la circunferencia: C = πd = 2πr con π ≈ 3,14 y 22/7; ruedas y distancias (vueltas × circunferencia)"
+   },
+   "world": {
+    "en": "Bicycles and moto-taxis carry people and goods through Port-au-Prince, Dakar and Kampala. Each turn of a wheel moves the vehicle forward one circumference, which is how a bicycle computer or a vehicle's distance counter works out the distance: it counts turns and multiplies by the wheel's circumference.",
+    "fr": "Vélos et motos-taxis transportent gens et marchandises à Port-au-Prince, Dakar ou Kampala. Chaque tour de roue fait avancer le véhicule d’un périmètre : c’est ainsi qu’un compteur de vélo ou de véhicule calcule la distance, en comptant les tours et en les multipliant par le périmètre de la roue.",
+    "ht": "Bisiklèt ak moto-taksi pote moun ak machandiz nan Pòtoprens, Dakar ak Kampala. Chak tou wou fè machin nan avanse yon sikonferans: se konsa yon kontè bisiklèt oswa machin kalkile distans lan, li konte tou yo epi miltipliye yo pa sikonferans wou a.",
+    "es": "Bicicletas y mototaxis llevan gente y mercancías por Puerto Príncipe, Dakar o Kampala. Cada vuelta de rueda hace avanzar el vehículo una circunferencia: así calcula la distancia el cuentakilómetros de una bicicleta o de un vehículo, cuenta las vueltas y las multiplica por la circunferencia de la rueda."
+   }
+  },
+  {
+   "focus": {
+    "en": "Area: A = πr², why it works (sectors rearranged into a near-parallelogram), square the radius first, square units",
+    "fr": "L’aire : A = πr², pourquoi (secteurs réarrangés en presque-parallélogramme), le rayon au carré d’abord, unités carrées",
+    "ht": "Sifas: A = πr², poukisa li mache (sektè ranje an prèske-paralelogram), mete reyon an an kare avan, inite kare",
+    "es": "Área: A = πr², por qué funciona (sectores reordenados en un casi paralelogramo), primero el radio al cuadrado, unidades cuadradas"
+   },
+   "world": {
+    "en": "Round houses with thatched roofs, often called rondavels, are common in parts of southern Africa, and round huts are built in many other places too. A builder who knows the radius of the floor can find its area with πr² — for example to know how much clay or how many floor tiles are needed.",
+    "fr": "Les maisons rondes au toit de chaume, souvent appelées rondavels, sont courantes dans certaines régions d’Afrique australe, et on construit des cases rondes dans bien d’autres endroits. Un bâtisseur qui connaît le rayon du sol peut en trouver l’aire avec πr² — par exemple pour savoir combien d’argile ou de carreaux il faut.",
+    "ht": "Kay won ak do kay pay, yo souvan rele yo rondavèl, kouran nan kèk zòn nan sid Afrik, e yo bati kay won nan anpil lòt kote tou. Yon bòs ki konnen reyon atè a ka jwenn sifas li ak πr² — pa egzanp pou l konnen konbyen ajil oswa konbyen kawo li bezwen.",
+    "es": "Las casas redondas con techo de paja, a menudo llamadas rondavels, son comunes en partes del sur de África, y en muchos otros lugares también se construyen chozas redondas. Un constructor que conoce el radio del suelo puede hallar su área con πr², por ejemplo para saber cuánta arcilla o cuántas baldosas necesita."
+   }
+  },
+  {
+   "focus": {
+    "en": "Working backwards (radius from circumference, from area with √), answers in terms of π, and what happens when the radius doubles",
+    "fr": "Calculs à rebours (rayon à partir du périmètre, de l’aire avec √), réponses en fonction de π, et ce qui se passe quand le rayon double",
+    "ht": "Kalkil ann awiyè (reyon apati sikonferans, apati sifas ak √), repons an fonksyon π, ak sa k rive lè reyon an double",
+    "es": "Trabajar hacia atrás (radio desde la longitud, desde el área con √), respuestas en función de π, y qué pasa al duplicar el radio"
+   },
+   "world": {
+    "en": "Every football pitch, from a school field in Les Cayes to a stadium in Brazil or Ghana, has a centre circle; the laws of the game give it a radius of 9.15 m. Groundskeepers marking a pitch only need that radius to find how long the painted line is and how much grass is inside it.",
+    "fr": "Chaque terrain de football, d’un terrain d’école aux Cayes à un stade au Brésil ou au Ghana, a un rond central ; les lois du jeu lui donnent un rayon de 9,15 m. Ceux qui tracent les lignes n’ont besoin que de ce rayon pour connaître la longueur de la ligne peinte et l’aire de gazon à l’intérieur.",
+    "ht": "Chak teren foutbòl, depi teren lekòl nan Okay rive nan yon estad nan Brezil oswa nan Gana, gen yon sèk nan mitan; règ jwèt la ba li yon reyon 9.15 m. Moun k ap make teren an bezwen reyon sa a sèlman pou yo konnen longè liy penti a ak konbyen gazon ki anndan l.",
+    "es": "Todo campo de fútbol, desde una cancha escolar en Les Cayes hasta un estadio en Brasil o en Ghana, tiene un círculo central; las reglas del juego le dan un radio de 9,15 m. Quien marca el campo solo necesita ese radio para saber cuánto mide la línea pintada y cuánto césped hay dentro."
+   }
+  },
+  {
+   "focus": {
+    "en": "Semicircles, quarter circles, sectors and arcs: fractions of 360°, perimeter = curved part + straight edges",
+    "fr": "Demi-disques, quarts de disque, secteurs et arcs : fractions de 360°, périmètre = partie courbe + bords droits",
+    "ht": "Demi-sèk, ka sèk, sektè ak ark: fraksyon 360°, perimèt = pati koube + bò dwat yo",
+    "es": "Semicírculos, cuartos de círculo, sectores y arcos: fracciones de 360°, perímetro = parte curva + bordes rectos"
+   },
+   "world": {
+    "en": "Kasav, the round cassava bread of Haiti, and round flatbreads from Ethiopia to Mexico are often cut into equal sectors to share. Round water tanks on roofs in the Caribbean are another everyday circle: the area of the lid and the circumference of the tank are both questions about circles. (Sizes in the practice are made-up examples.)",
+    "fr": "La kasav, le pain rond de manioc d’Haïti, et les galettes rondes de l’Éthiopie au Mexique sont souvent coupées en secteurs égaux pour être partagées. Les réservoirs d’eau ronds sur les toits de la Caraïbe sont un autre cercle de tous les jours : l’aire du couvercle et le périmètre du réservoir sont deux questions de cercle. (Les tailles des exercices sont des exemples inventés.)",
+    "ht": "Kasav, pen won manyòk Ayiti a, ak lòt pen plat won depi Letiopi rive Meksik souvan koupe an sektè egal pou separe. Tank dlo won sou do kay nan Karayib la se yon lòt sèk chak jou: sifas kouvèti a ak sikonferans tank lan se de kesyon sou sèk. (Gwosè ki nan egzèsis yo se egzanp envante.)",
+    "es": "El casabe (kasav), el pan redondo de yuca de Haití, y los panes planos redondos de Etiopía a México se cortan a menudo en sectores iguales para compartir. Los tanques de agua redondos en los techos del Caribe son otro círculo cotidiano: el área de la tapa y la longitud alrededor del tanque son preguntas sobre círculos. (Los tamaños de la práctica son ejemplos inventados.)"
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A circle has a circumference of 50.24 cm (π ≈ 3.14). Find its diameter, its radius and its area, and type each step of your working.",
+   "fr": "Un cercle a un périmètre de 50,24 cm (π ≈ 3,14). Trouve son diamètre, son rayon et son aire, et tape chaque étape de ton calcul.",
+   "ht": "Yon sèk gen yon sikonferans 50.24 cm (π ≈ 3.14). Jwenn dyamèt li, reyon li ak sifas li, epi tape chak etap kalkil ou.",
+   "es": "Una circunferencia mide 50,24 cm (π ≈ 3,14). Halla su diámetro, su radio y el área del círculo, y escribe cada paso de tu cálculo."
+  },
+  {
+   "en": "Explain in 4–6 typed sentences why the area of a circle is πr²: describe cutting the circle into thin sectors, what shape they make when you lay them side by side, and what the base and the height of that shape are.",
+   "fr": "Explique en 4 à 6 phrases tapées pourquoi l’aire d’un disque est πr² : décris le découpage en secteurs fins, la figure qu’ils forment côte à côte, et ce que sont la base et la hauteur de cette figure.",
+   "ht": "Esplike nan 4 a 6 fraz ou tape poukisa sifas yon sèk se πr²: dekri jan ou koupe sèk la an ti sektè fen, ki fòm yo fè lè ou mete yo kòt a kòt, ak kisa baz ak wotè fòm sa a ye.",
+   "es": "Explica en 4 a 6 frases escritas por qué el área de un círculo es πr²: describe cómo se corta en sectores finos, qué figura forman puestos uno al lado del otro y cuáles son la base y la altura de esa figura."
+  },
+  {
+   "en": "A made-up pizza shop sells a round pizza of diameter 20 cm for 300 gourdes and one of diameter 30 cm for 600 gourdes. Using π ≈ 3.14, find the area of each and the price per 100 cm². Which is better value? Type your working and your answer.",
+   "fr": "Une pizzeria inventée vend une pizza ronde de 20 cm de diamètre à 300 gourdes et une de 30 cm à 600 gourdes. Avec π ≈ 3,14, trouve l’aire de chacune et le prix pour 100 cm². Laquelle est la plus avantageuse ? Tape ton calcul et ta réponse.",
+   "ht": "Yon pizzerya envante vann yon pitza won ki gen 20 cm dyamèt pou 300 goud ak youn ki gen 30 cm pou 600 goud. Avèk π ≈ 3.14, jwenn sifas chak epi pri pou 100 cm². Kiyès ki pi bon afè? Tape kalkil ou ak repons ou.",
+   "es": "Una pizzería inventada vende una pizza redonda de 20 cm de diámetro a 300 gourdes y una de 30 cm a 600 gourdes. Con π ≈ 3,14, halla el área de cada una y el precio por 100 cm². ¿Cuál conviene más? Escribe tu cálculo y tu respuesta."
+  }
+ ],
+ "task": {
+  "en": "Circle table in the built-in sheet (🛠). (1) In A1 to A5 type the radii 1, 2, 5, 7 and 10 (cm). (2) In B1 type =2*3.14*A1 and copy it down to B5: the circumferences. (3) In C1 type =3.14*A1*A1 and copy it down to C5: the areas. (4) In A7 type =B5/B1 and in B7 type =C5/C1. (5) Find three round objects at home (a cup, a tin, a plate or a kwi). Measure round each one with a string and a ruler and type the circumferences in A8, A9 and A10; measure the diameters straight across and type them in B8, B9 and B10; in C8 type =A8/B8 and copy it down to C10. (6) In your journal, type what A7 and B7 show (radius 10 times bigger: circumference 10 times, area 100 times) and how close column C comes to π. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Tableau des cercles dans le tableur intégré (🛠). (1) Dans A1 à A5, tape les rayons 1, 2, 5, 7 et 10 (cm). (2) Dans B1, tape =2*3.14*A1 et recopie jusqu’à B5 : les périmètres. (3) Dans C1, tape =3.14*A1*A1 et recopie jusqu’à C5 : les aires. (4) Dans A7, tape =B5/B1 et dans B7 =C5/C1. (5) Trouve trois objets ronds à la maison (une tasse, une boîte, une assiette ou un kwi). Mesure le tour de chacun avec une ficelle et une règle et tape les périmètres dans A8, A9 et A10 ; mesure les diamètres tout droit et tape-les dans B8, B9 et B10 ; dans C8, tape =A8/B8 et recopie jusqu’à C10. (6) Dans ton journal, tape ce que montrent A7 et B7 (rayon 10 fois plus grand : périmètre 10 fois, aire 100 fois) et à quel point la colonne C est proche de π. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Tablo sèk nan fèy kalkil entegre a (🛠). (1) Nan A1 rive A5 tape reyon 1, 2, 5, 7 ak 10 (cm). (2) Nan B1 tape =2*3.14*A1 epi kopye l desann rive B5: sikonferans yo. (3) Nan C1 tape =3.14*A1*A1 epi kopye l desann rive C5: sifas yo. (4) Nan A7 tape =B5/B1 e nan B7 tape =C5/C1. (5) Jwenn twa bagay won lakay ou (yon tas, yon bwat, yon asyèt oswa yon kwi). Mezire toutotou chak ak yon fil ak yon règ epi tape sikonferans yo nan A8, A9 ak A10; mezire dyamèt yo tou dwat epi tape yo nan B8, B9 ak B10; nan C8 tape =A8/B8 epi kopye l desann rive C10. (6) Nan jounal ou, tape sa A7 ak B7 montre (reyon 10 fwa pi gwo: sikonferans 10 fwa, sifas 100 fwa) ak konbyen kolòn C pre π. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Tabla de círculos en la hoja de cálculo integrada (🛠). (1) En A1 a A5 escribe los radios 1, 2, 5, 7 y 10 (cm). (2) En B1 escribe =2*3.14*A1 y cópialo hasta B5: las longitudes de las circunferencias. (3) En C1 escribe =3.14*A1*A1 y cópialo hasta C5: las áreas. (4) En A7 escribe =B5/B1 y en B7 =C5/C1. (5) Busca tres objetos redondos en casa (una taza, una lata, un plato o un kwi). Mide la vuelta de cada uno con un hilo y una regla y escribe las longitudes en A8, A9 y A10; mide los diámetros en línea recta y escríbelos en B8, B9 y B10; en C8 escribe =A8/B8 y cópialo hasta C10. (6) En tu diario, escribe lo que muestran A7 y B7 (radio 10 veces mayor: circunferencia 10 veces, área 100 veces) y cuánto se acerca la columna C a π. Sin sitios externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.G1 — Area of triangles, parallelograms, trapezoids and polygons): A parallelogram has a base of 12 cm and a height of 5 cm. What is its area, in cm²?",
+    "fr": "Révision (M6.G1 — Aire des triangles, parallélogrammes, trapèzes et polygones) : Un parallélogramme a une base de 12 cm et une hauteur de 5 cm. Quelle est son aire, en cm² ?",
+    "ht": "Revizyon (M6.G1 — Sifas triyang, paralelogram, trapèz ak poligòn): Yon paralelogram gen yon baz 12 cm ak yon wotè 5 cm. Ki sifas li, an cm²?",
+    "es": "Repaso (M6.G1 — Área de triángulos, paralelogramos, trapecios y polígonos): Un paralelogramo tiene 12 cm de base y 5 cm de altura. ¿Cuál es su área, en cm²?"
+   },
+   "a": "60",
+   "calc": "5*12",
+   "why": {
+    "en": "Area of a parallelogram = base × height = 12 × 5 = 60 cm². This is the shape a circle's sectors make, which is why the area of a circle is πr × r.",
+    "fr": "Aire d’un parallélogramme = base × hauteur = 12 × 5 = 60 cm². C’est la figure que forment les secteurs d’un disque : voilà pourquoi l’aire du disque est πr × r.",
+    "ht": "Sifas yon paralelogram = baz × wotè = 12 × 5 = 60 cm². Se fòm sa a sektè yon sèk fè, se pou sa sifas sèk la se πr × r.",
+    "es": "Área del paralelogramo = base × altura = 12 × 5 = 60 cm². Es la figura que forman los sectores de un círculo; por eso el área del círculo es πr × r."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.EE1 — Whole-number exponents and square numbers): Which whole number, squared, gives 81? Type it.",
+    "fr": "Révision (M6.EE1 — Puissances entières et carrés) : Quel nombre entier, élevé au carré, donne 81 ? Tape-le.",
+    "ht": "Revizyon (M6.EE1 — Ekspozan nonm antye ak nonm kare): Ki nonm antye, lè ou mete l an kare, bay 81? Tape l.",
+    "es": "Repaso (M6.EE1 — Exponentes naturales y números cuadrados): ¿Qué número natural, elevado al cuadrado, da 81? Escríbelo."
+   },
+   "a": "9",
+   "calc": "81^0.5",
+   "why": {
+    "en": "9² = 9 × 9 = 81, so the number is 9. You need this when you find a radius from an area: r² = 81 gives r = 9.",
+    "fr": "9² = 9 × 9 = 81, donc le nombre est 9. On en a besoin pour trouver un rayon à partir d’une aire : r² = 81 donne r = 9.",
+    "ht": "9² = 9 × 9 = 81, kidonk nonm lan se 9. Ou bezwen sa lè w ap chache reyon apati sifas: r² = 81 bay r = 9.",
+    "es": "9² = 9 × 9 = 81, así que el número es 9. Lo necesitas para hallar un radio desde un área: r² = 81 da r = 9."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.NS4 — Rounding, significant figures, estimation, standard form): Round 28.274 to 1 decimal place.",
+    "fr": "Révision (M7.NS4 — Arrondis, chiffres significatifs, estimation, écriture scientifique) : Arrondis 28,274 au dixième (1 chiffre après la virgule).",
+    "ht": "Revizyon (M7.NS4 — Awondi, chif enpòtan, estimasyon, fòm estanda): Awondi 28.274 a 1 chif apre vigil la.",
+    "es": "Repaso (M7.NS4 — Redondeo, cifras significativas, estimación y notación científica): Redondea 28,274 a 1 cifra decimal."
+   },
+   "a": "28.3",
+   "calc": "283/10",
+   "why": {
+    "en": "The digit after the tenths is 7 (5 or more), so the 2 tenths become 3: 28.3. Circle answers often have long decimals (3.14 × 9 = 28.26), so you round them.",
+    "fr": "Le chiffre après les dixièmes est 7 (5 ou plus), donc les 2 dixièmes deviennent 3 : 28,3. Les réponses sur les cercles ont souvent beaucoup de décimales (3,14 × 9 = 28,26), donc on arrondit.",
+    "ht": "Chif apre dizyèm lan se 7 (5 oswa plis), kidonk 2 dizyèm yo tounen 3: 28.3. Repons sou sèk souvan gen anpil desimal (3.14 × 9 = 28.26), se pou sa nou awondi.",
+    "es": "La cifra después de las décimas es 7 (5 o más), así que las 2 décimas pasan a 3: 28,3. Las respuestas con círculos suelen tener muchos decimales (3,14 × 9 = 28,26), por eso se redondea."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The distance from the centre of a circle to its edge is called the…",
+    "fr": "La distance du centre d’un cercle à son bord s’appelle le…",
+    "ht": "Distans soti nan sant yon sèk rive nan bò li rele…",
+    "es": "La distancia del centro de un círculo a su borde se llama…"
+   },
+   "o": {
+    "en": [
+     "diameter",
+     "chord",
+     "radius",
+     "circumference"
+    ],
+    "fr": [
+     "diamètre",
+     "corde",
+     "rayon",
+     "périmètre"
+    ],
+    "ht": [
+     "dyamèt",
+     "kòd",
+     "reyon",
+     "sikonferans"
+    ],
+    "es": [
+     "diámetro",
+     "cuerda",
+     "radio",
+     "longitud de la circunferencia"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "The radius goes from the centre to the edge. The diameter goes right across through the centre (2 radii), a chord joins any two points of the circle, and the circumference is the distance all the way round.",
+    "fr": "Le rayon va du centre au bord. Le diamètre traverse tout le cercle en passant par le centre (2 rayons), une corde relie deux points du cercle, et le périmètre est la longueur du tour complet.",
+    "ht": "Reyon an soti nan sant lan rive nan bò a. Dyamèt la travèse tout sèk la pa sant lan (2 reyon), yon kòd mare de pwen sou sèk la, e sikonferans lan se longè tout wonn lan.",
+    "es": "El radio va del centro al borde. El diámetro cruza todo el círculo por el centro (2 radios), una cuerda une dos puntos de la circunferencia y la longitud de la circunferencia es la vuelta completa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A circle has a radius of 6.5 cm. What is its diameter, in cm?",
+    "fr": "Un cercle a un rayon de 6,5 cm. Quel est son diamètre, en cm ?",
+    "ht": "Yon sèk gen yon reyon 6.5 cm. Ki dyamèt li, an cm?",
+    "es": "Un círculo tiene 6,5 cm de radio. ¿Cuál es su diámetro, en cm?"
+   },
+   "a": "13",
+   "calc": "2*6.5",
+   "why": {
+    "en": "The diameter is two radii: d = 2r = 2 × 6.5 = 13 cm.",
+    "fr": "Le diamètre vaut deux rayons : d = 2r = 2 × 6,5 = 13 cm.",
+    "ht": "Dyamèt la se de reyon: d = 2r = 2 × 6.5 = 13 cm.",
+    "es": "El diámetro son dos radios: d = 2r = 2 × 6,5 = 13 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A round water tank has a diameter of 1.8 m. What is its radius, in metres?",
+    "fr": "Un réservoir d’eau rond a un diamètre de 1,8 m. Quel est son rayon, en mètres ?",
+    "ht": "Yon tank dlo won gen yon dyamèt 1.8 m. Ki reyon li, an mèt?",
+    "es": "Un tanque de agua redondo tiene 1,8 m de diámetro. ¿Cuál es su radio, en metros?"
+   },
+   "a": "0.9",
+   "calc": "1.8/2",
+   "why": {
+    "en": "The radius is half the diameter: r = d ÷ 2 = 1.8 ÷ 2 = 0.9 m.",
+    "fr": "Le rayon est la moitié du diamètre : r = d ÷ 2 = 1,8 ÷ 2 = 0,9 m.",
+    "ht": "Reyon an se mwatye dyamèt la: r = d ÷ 2 = 1.8 ÷ 2 = 0.9 m.",
+    "es": "El radio es la mitad del diámetro: r = d ÷ 2 = 1,8 ÷ 2 = 0,9 m."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A straight segment joins two points of a circle but does NOT pass through the centre. It is a…",
+    "fr": "Un segment relie deux points d’un cercle mais ne passe PAS par le centre. C’est une…",
+    "ht": "Yon segman mare de pwen sou yon sèk men li PA pase nan sant lan. Se yon…",
+    "es": "Un segmento une dos puntos de una circunferencia pero NO pasa por el centro. Es una…"
+   },
+   "o": {
+    "en": [
+     "chord",
+     "diameter",
+     "radius",
+     "sector"
+    ],
+    "fr": [
+     "corde",
+     "diamètre",
+     "rayon",
+     "secteur"
+    ],
+    "ht": [
+     "kòd",
+     "dyamèt",
+     "reyon",
+     "sektè"
+    ],
+    "es": [
+     "cuerda",
+     "diámetro",
+     "radio",
+     "sector"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Any segment joining two points of the circle is a chord. Only the chord through the centre is a diameter; a radius has one end at the centre; a sector is a region (a slice), not a segment.",
+    "fr": "Tout segment qui relie deux points du cercle est une corde. Seule la corde qui passe par le centre est un diamètre ; un rayon a une extrémité au centre ; un secteur est une surface (une part), pas un segment.",
+    "ht": "Tout segman ki mare de pwen sou sèk la se yon kòd. Se sèlman kòd ki pase nan sant lan ki se yon dyamèt; yon reyon gen yon pwent nan sant lan; yon sektè se yon sifas (yon tranch), se pa yon segman.",
+    "es": "Todo segmento que une dos puntos de la circunferencia es una cuerda. Solo la cuerda que pasa por el centro es un diámetro; un radio tiene un extremo en el centro; un sector es una región (una porción), no un segmento."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A string wrapped once round a round tin measures 31.4 cm. Straight across, the tin measures 10 cm. What is circumference ÷ diameter? Type the result.",
+    "fr": "Une ficelle enroulée une fois autour d’une boîte ronde mesure 31,4 cm. Tout droit, la boîte mesure 10 cm. Combien fait périmètre ÷ diamètre ? Tape le résultat.",
+    "ht": "Yon fil vlope yon fwa toutotou yon bwat won mezire 31.4 cm. Tou dwat, bwat la mezire 10 cm. Konbyen sikonferans ÷ dyamèt bay? Tape rezilta a.",
+    "es": "Un hilo que da una vuelta a una lata redonda mide 31,4 cm. En línea recta, la lata mide 10 cm. ¿Cuánto da longitud ÷ diámetro? Escribe el resultado."
+   },
+   "a": "3.14",
+   "calc": "31.4/10",
+   "why": {
+    "en": "31.4 ÷ 10 = 3.14. For every circle, circumference ÷ diameter is the same number, π ≈ 3.14.",
+    "fr": "31,4 ÷ 10 = 3,14. Pour tous les cercles, périmètre ÷ diamètre donne le même nombre, π ≈ 3,14.",
+    "ht": "31.4 ÷ 10 = 3.14. Pou tout sèk, sikonferans ÷ dyamèt bay menm nonm lan, π ≈ 3.14.",
+    "es": "31,4 ÷ 10 = 3,14. En toda circunferencia, longitud ÷ diámetro da el mismo número, π ≈ 3,14."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which statement about π is true?",
+    "fr": "Quelle affirmation sur π est vraie ?",
+    "ht": "Ki deklarasyon sou π ki vre?",
+    "es": "¿Qué afirmación sobre π es verdadera?"
+   },
+   "o": {
+    "en": [
+     "π is exactly 3.14",
+     "π is bigger for bigger circles",
+     "π is exactly 22/7",
+     "π is circumference ÷ diameter, the same for every circle, and its decimals never end or repeat"
+    ],
+    "fr": [
+     "π vaut exactement 3,14",
+     "π est plus grand pour les grands cercles",
+     "π vaut exactement 22/7",
+     "π est périmètre ÷ diamètre, le même pour tous les cercles, et ses décimales ne s’arrêtent ni ne se répètent jamais"
+    ],
+    "ht": [
+     "π egal egzakteman 3.14",
+     "π pi gwo pou sèk ki pi gwo",
+     "π egal egzakteman 22/7",
+     "π se sikonferans ÷ dyamèt, menm bagay pou tout sèk, e desimal li yo pa janm fini ni repete"
+    ],
+    "es": [
+     "π es exactamente 3,14",
+     "π es mayor en los círculos grandes",
+     "π es exactamente 22/7",
+     "π es longitud ÷ diámetro, igual para todos los círculos, y sus decimales nunca terminan ni se repiten"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "π = C ÷ d for every circle, whatever its size. It is irrational (3.14159…), so 3.14 and 22/7 (= 3.142857…) are only approximations.",
+    "fr": "π = C ÷ d pour tous les cercles, quelle que soit leur taille. Il est irrationnel (3,14159…), donc 3,14 et 22/7 (= 3,142857…) ne sont que des approximations.",
+    "ht": "π = C ÷ d pou tout sèk, kèlkeswa gwosè yo. Li irasyonèl (3.14159…), kidonk 3.14 ak 22/7 (= 3.142857…) se sèlman apwoksimasyon.",
+    "es": "π = C ÷ d en todo círculo, sea cual sea su tamaño. Es irracional (3,14159…), así que 3,14 y 22/7 (= 3,142857…) son solo aproximaciones."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A circle has a diameter of 12 cm. Using π ≈ 3.14, what is its circumference, in cm?",
+    "fr": "Un cercle a un diamètre de 12 cm. Avec π ≈ 3,14, quel est son périmètre, en cm ?",
+    "ht": "Yon sèk gen yon dyamèt 12 cm. Avèk π ≈ 3.14, ki sikonferans li, an cm?",
+    "es": "Un círculo tiene 12 cm de diámetro. Con π ≈ 3,14, ¿cuánto mide su circunferencia, en cm?"
+   },
+   "a": "37.68",
+   "calc": "2*3.14*6",
+   "why": {
+    "en": "C = πd = 3.14 × 12 = 37.68 cm.",
+    "fr": "C = πd = 3,14 × 12 = 37,68 cm.",
+    "ht": "C = πd = 3.14 × 12 = 37.68 cm.",
+    "es": "C = πd = 3,14 × 12 = 37,68 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A circle has a radius of 4 cm. Using π ≈ 3.14, what is its circumference, in cm?",
+    "fr": "Un cercle a un rayon de 4 cm. Avec π ≈ 3,14, quel est son périmètre, en cm ?",
+    "ht": "Yon sèk gen yon reyon 4 cm. Avèk π ≈ 3.14, ki sikonferans li, an cm?",
+    "es": "Un círculo tiene 4 cm de radio. Con π ≈ 3,14, ¿cuánto mide su circunferencia, en cm?"
+   },
+   "a": "25.12",
+   "calc": "3.14*8",
+   "why": {
+    "en": "C = 2πr = 2 × 3.14 × 4 = 25.12 cm (the same as π × the diameter 8 cm).",
+    "fr": "C = 2πr = 2 × 3,14 × 4 = 25,12 cm (la même chose que π × le diamètre 8 cm).",
+    "ht": "C = 2πr = 2 × 3.14 × 4 = 25.12 cm (menm bagay ak π × dyamèt 8 cm lan).",
+    "es": "C = 2πr = 2 × 3,14 × 4 = 25,12 cm (lo mismo que π × el diámetro de 8 cm)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A circle has a radius of 7 cm. Using π ≈ 22/7, what is its circumference, in cm?",
+    "fr": "Un cercle a un rayon de 7 cm. Avec π ≈ 22/7, quel est son périmètre, en cm ?",
+    "ht": "Yon sèk gen yon reyon 7 cm. Avèk π ≈ 22/7, ki sikonferans li, an cm?",
+    "es": "Un círculo tiene 7 cm de radio. Con π ≈ 22/7, ¿cuánto mide su circunferencia, en cm?"
+   },
+   "a": "44",
+   "calc": "22/7*14",
+   "why": {
+    "en": "C = 2πr = 2 × 22/7 × 7 = 2 × 22 = 44 cm. 22/7 is handy when the radius or diameter is a multiple of 7.",
+    "fr": "C = 2πr = 2 × 22/7 × 7 = 2 × 22 = 44 cm. 22/7 est pratique quand le rayon ou le diamètre est un multiple de 7.",
+    "ht": "C = 2πr = 2 × 22/7 × 7 = 2 × 22 = 44 cm. 22/7 pratik lè reyon an oswa dyamèt la se yon miltip 7.",
+    "es": "C = 2πr = 2 × 22/7 × 7 = 2 × 22 = 44 cm. 22/7 es práctico cuando el radio o el diámetro es múltiplo de 7."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A circle has a radius of 10 cm. Using π ≈ 3.14, what is its area, in cm²?",
+    "fr": "Un disque a un rayon de 10 cm. Avec π ≈ 3,14, quelle est son aire, en cm² ?",
+    "ht": "Yon sèk gen yon reyon 10 cm. Avèk π ≈ 3.14, ki sifas li, an cm²?",
+    "es": "Un círculo tiene 10 cm de radio. Con π ≈ 3,14, ¿cuál es su área, en cm²?"
+   },
+   "a": "314",
+   "calc": "3.14*10*10",
+   "why": {
+    "en": "A = πr² = 3.14 × 10² = 3.14 × 100 = 314 cm².",
+    "fr": "A = πr² = 3,14 × 10² = 3,14 × 100 = 314 cm².",
+    "ht": "A = πr² = 3.14 × 10² = 3.14 × 100 = 314 cm².",
+    "es": "A = πr² = 3,14 × 10² = 3,14 × 100 = 314 cm²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A round mat has a radius of 3 m. Using π ≈ 3.14, what is its area, in m²?",
+    "fr": "Un tapis rond a un rayon de 3 m. Avec π ≈ 3,14, quelle est son aire, en m² ?",
+    "ht": "Yon tapi won gen yon reyon 3 m. Avèk π ≈ 3.14, ki sifas li, an m²?",
+    "es": "Una alfombra redonda tiene 3 m de radio. Con π ≈ 3,14, ¿cuál es su área, en m²?"
+   },
+   "a": "28.26",
+   "calc": "3.14*3^2",
+   "why": {
+    "en": "Square the radius first: 3² = 9. Then A = 3.14 × 9 = 28.26 m².",
+    "fr": "On met d’abord le rayon au carré : 3² = 9. Puis A = 3,14 × 9 = 28,26 m².",
+    "ht": "Mete reyon an an kare avan: 3² = 9. Apre sa A = 3.14 × 9 = 28.26 m².",
+    "es": "Primero el radio al cuadrado: 3² = 9. Luego A = 3,14 × 9 = 28,26 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A round tray has a diameter of 14 cm. Using π ≈ 22/7, what is its area, in cm²?",
+    "fr": "Un plateau rond a un diamètre de 14 cm. Avec π ≈ 22/7, quelle est son aire, en cm² ?",
+    "ht": "Yon plato won gen yon dyamèt 14 cm. Avèk π ≈ 22/7, ki sifas li, an cm²?",
+    "es": "Una bandeja redonda tiene 14 cm de diámetro. Con π ≈ 22/7, ¿cuál es su área, en cm²?"
+   },
+   "a": "154",
+   "calc": "22*49/7",
+   "why": {
+    "en": "The formula uses the radius: r = 14 ÷ 2 = 7 cm. A = 22/7 × 7² = 22/7 × 49 = 22 × 7 = 154 cm².",
+    "fr": "La formule utilise le rayon : r = 14 ÷ 2 = 7 cm. A = 22/7 × 7² = 22/7 × 49 = 22 × 7 = 154 cm².",
+    "ht": "Fòmil la sèvi ak reyon an: r = 14 ÷ 2 = 7 cm. A = 22/7 × 7² = 22/7 × 49 = 22 × 7 = 154 cm².",
+    "es": "La fórmula usa el radio: r = 14 ÷ 2 = 7 cm. A = 22/7 × 7² = 22/7 × 49 = 22 × 7 = 154 cm²."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "For a circle of radius 4 cm, a student calculates 3.14 × 8 = 25.12 and calls it the area. What has the student actually found?",
+    "fr": "Pour un disque de rayon 4 cm, un élève calcule 3,14 × 8 = 25,12 et dit que c’est l’aire. Qu’a-t-il trouvé en réalité ?",
+    "ht": "Pou yon sèk ki gen reyon 4 cm, yon elèv kalkile 3.14 × 8 = 25.12 epi li di se sifas la. Kisa li jwenn an reyalite?",
+    "es": "Para un círculo de 4 cm de radio, un alumno calcula 3,14 × 8 = 25,12 y dice que es el área. ¿Qué ha hallado en realidad?"
+   },
+   "o": {
+    "en": [
+     "the area, correctly",
+     "the circumference (in cm), not the area",
+     "the diameter",
+     "half the area"
+    ],
+    "fr": [
+     "l’aire, correctement",
+     "le périmètre (en cm), pas l’aire",
+     "le diamètre",
+     "la moitié de l’aire"
+    ],
+    "ht": [
+     "sifas la, kòrèkteman",
+     "sikonferans lan (an cm), pa sifas la",
+     "dyamèt la",
+     "mwatye sifas la"
+    ],
+    "es": [
+     "el área, correctamente",
+     "la longitud de la circunferencia (en cm), no el área",
+     "el diámetro",
+     "la mitad del área"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "π × 8 is π × diameter = the circumference, 25.12 cm. The area is πr² = 3.14 × 16 = 50.24 cm²: the radius must be squared, not doubled.",
+    "fr": "π × 8, c’est π × diamètre = le périmètre, 25,12 cm. L’aire est πr² = 3,14 × 16 = 50,24 cm² : il faut mettre le rayon au carré, pas le doubler.",
+    "ht": "π × 8 se π × dyamèt = sikonferans lan, 25.12 cm. Sifas la se πr² = 3.14 × 16 = 50.24 cm²: fòk ou mete reyon an an kare, pa double l.",
+    "es": "π × 8 es π × diámetro = la longitud de la circunferencia, 25,12 cm. El área es πr² = 3,14 × 16 = 50,24 cm²: hay que elevar el radio al cuadrado, no duplicarlo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In which unit can the AREA of a round table top be given?",
+    "fr": "Dans quelle unité peut-on donner l’AIRE d’un dessus de table rond ?",
+    "ht": "Nan ki inite ou ka bay SIFAS yon tab won?",
+    "es": "¿En qué unidad se puede dar el ÁREA de una mesa redonda?"
+   },
+   "o": {
+    "en": [
+     "m",
+     "m³",
+     "degrees",
+     "m²"
+    ],
+    "fr": [
+     "m",
+     "m³",
+     "degrés",
+     "m²"
+    ],
+    "ht": [
+     "m",
+     "m³",
+     "degre",
+     "m²"
+    ],
+    "es": [
+     "m",
+     "m³",
+     "grados",
+     "m²"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "An area counts squares, so it is in square units such as m² or cm². Metres measure lengths (like the circumference), m³ measures volume and degrees measure angles.",
+    "fr": "Une aire compte des carrés, donc elle s’exprime en unités carrées comme m² ou cm². Les mètres mesurent des longueurs (comme le périmètre), m³ un volume et les degrés des angles.",
+    "ht": "Yon sifas konte kare, kidonk li an inite kare tankou m² oswa cm². Mèt mezire longè (tankou sikonferans lan), m³ mezire volim e degre mezire ang.",
+    "es": "Un área cuenta cuadrados, así que se da en unidades cuadradas como m² o cm². Los metros miden longitudes (como la circunferencia), m³ volúmenes y los grados ángulos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A circle has a circumference of 62.8 cm. Using π ≈ 3.14, what is its diameter, in cm?",
+    "fr": "Un cercle a un périmètre de 62,8 cm. Avec π ≈ 3,14, quel est son diamètre, en cm ?",
+    "ht": "Yon sèk gen yon sikonferans 62.8 cm. Avèk π ≈ 3.14, ki dyamèt li, an cm?",
+    "es": "Una circunferencia mide 62,8 cm. Con π ≈ 3,14, ¿cuál es su diámetro, en cm?"
+   },
+   "a": "20",
+   "calc": "62.8/3.14",
+   "why": {
+    "en": "C = πd, so d = C ÷ π = 62.8 ÷ 3.14 = 20 cm. Check: 3.14 × 20 = 62.8 ✓.",
+    "fr": "C = πd, donc d = C ÷ π = 62,8 ÷ 3,14 = 20 cm. Vérification : 3,14 × 20 = 62,8 ✓.",
+    "ht": "C = πd, kidonk d = C ÷ π = 62.8 ÷ 3.14 = 20 cm. Verifikasyon: 3.14 × 20 = 62.8 ✓.",
+    "es": "C = πd, así que d = C ÷ π = 62,8 ÷ 3,14 = 20 cm. Comprobación: 3,14 × 20 = 62,8 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A circle has a circumference of 88 m. Using π ≈ 22/7, what is its radius, in metres?",
+    "fr": "Un cercle a un périmètre de 88 m. Avec π ≈ 22/7, quel est son rayon, en mètres ?",
+    "ht": "Yon sèk gen yon sikonferans 88 m. Avèk π ≈ 22/7, ki reyon li, an mèt?",
+    "es": "Una circunferencia mide 88 m. Con π ≈ 22/7, ¿cuál es su radio, en metros?"
+   },
+   "a": "14",
+   "calc": "88*7/44",
+   "why": {
+    "en": "d = C ÷ π = 88 ÷ 22/7 = 88 × 7/22 = 28 m, so r = 28 ÷ 2 = 14 m. Check: 2 × 22/7 × 14 = 88 ✓.",
+    "fr": "d = C ÷ π = 88 ÷ 22/7 = 88 × 7/22 = 28 m, donc r = 28 ÷ 2 = 14 m. Vérification : 2 × 22/7 × 14 = 88 ✓.",
+    "ht": "d = C ÷ π = 88 ÷ 22/7 = 88 × 7/22 = 28 m, kidonk r = 28 ÷ 2 = 14 m. Verifikasyon: 2 × 22/7 × 14 = 88 ✓.",
+    "es": "d = C ÷ π = 88 ÷ 22/7 = 88 × 7/22 = 28 m, así que r = 28 ÷ 2 = 14 m. Comprobación: 2 × 22/7 × 14 = 88 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A circle has an area of 78.5 cm². Using π ≈ 3.14, what is its radius, in cm?",
+    "fr": "Un disque a une aire de 78,5 cm². Avec π ≈ 3,14, quel est son rayon, en cm ?",
+    "ht": "Yon sèk gen yon sifas 78.5 cm². Avèk π ≈ 3.14, ki reyon li, an cm?",
+    "es": "Un círculo tiene un área de 78,5 cm². Con π ≈ 3,14, ¿cuál es su radio, en cm?"
+   },
+   "a": "5",
+   "calc": "(78.5/3.14)^0.5",
+   "why": {
+    "en": "r² = A ÷ π = 78.5 ÷ 3.14 = 25, so r = √25 = 5 cm. Check: 3.14 × 5² = 78.5 ✓.",
+    "fr": "r² = A ÷ π = 78,5 ÷ 3,14 = 25, donc r = √25 = 5 cm. Vérification : 3,14 × 5² = 78,5 ✓.",
+    "ht": "r² = A ÷ π = 78.5 ÷ 3.14 = 25, kidonk r = √25 = 5 cm. Verifikasyon: 3.14 × 5² = 78.5 ✓.",
+    "es": "r² = A ÷ π = 78,5 ÷ 3,14 = 25, así que r = √25 = 5 cm. Comprobación: 3,14 × 5² = 78,5 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A round floor has an area of 154 m². Using π ≈ 22/7, what is its radius, in metres?",
+    "fr": "Un sol rond a une aire de 154 m². Avec π ≈ 22/7, quel est son rayon, en mètres ?",
+    "ht": "Yon atè won gen yon sifas 154 m². Avèk π ≈ 22/7, ki reyon li, an mèt?",
+    "es": "Un suelo redondo tiene un área de 154 m². Con π ≈ 22/7, ¿cuál es su radio, en metros?"
+   },
+   "a": "7",
+   "calc": "(154*7/22)^0.5",
+   "why": {
+    "en": "r² = 154 ÷ 22/7 = 154 × 7/22 = 49, so r = √49 = 7 m.",
+    "fr": "r² = 154 ÷ 22/7 = 154 × 7/22 = 49, donc r = √49 = 7 m.",
+    "ht": "r² = 154 ÷ 22/7 = 154 × 7/22 = 49, kidonk r = √49 = 7 m.",
+    "es": "r² = 154 ÷ 22/7 = 154 × 7/22 = 49, así que r = √49 = 7 m."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A circle has a radius of 6 cm. What is its area in terms of π?",
+    "fr": "Un disque a un rayon de 6 cm. Quelle est son aire en fonction de π ?",
+    "ht": "Yon sèk gen yon reyon 6 cm. Ki sifas li an fonksyon π?",
+    "es": "Un círculo tiene 6 cm de radio. ¿Cuál es su área en función de π?"
+   },
+   "o": {
+    "en": [
+     "12π cm²",
+     "36π cm²",
+     "6π cm²",
+     "18π cm²"
+    ],
+    "fr": [
+     "12π cm²",
+     "36π cm²",
+     "6π cm²",
+     "18π cm²"
+    ],
+    "ht": [
+     "12π cm²",
+     "36π cm²",
+     "6π cm²",
+     "18π cm²"
+    ],
+    "es": [
+     "12π cm²",
+     "36π cm²",
+     "6π cm²",
+     "18π cm²"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "A = πr² = π × 6² = 36π cm². 12π would be the circumference (2πr) in cm; 18π comes from halving 36 by mistake.",
+    "fr": "A = πr² = π × 6² = 36π cm². 12π serait le périmètre (2πr) en cm ; 18π vient d’une division par 2 par erreur.",
+    "ht": "A = πr² = π × 6² = 36π cm². 12π t ap sikonferans lan (2πr) an cm; 18π soti nan divize 36 pa 2 pa erè.",
+    "es": "A = πr² = π × 6² = 36π cm². 12π sería la longitud de la circunferencia (2πr) en cm; 18π sale de dividir 36 entre 2 por error."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A circle has a diameter of 9 cm. What is its circumference in terms of π?",
+    "fr": "Un cercle a un diamètre de 9 cm. Quel est son périmètre en fonction de π ?",
+    "ht": "Yon sèk gen yon dyamèt 9 cm. Ki sikonferans li an fonksyon π?",
+    "es": "Un círculo tiene 9 cm de diámetro. ¿Cuál es la longitud de su circunferencia en función de π?"
+   },
+   "o": {
+    "en": [
+     "18π cm",
+     "81π cm",
+     "9π cm",
+     "4.5π cm"
+    ],
+    "fr": [
+     "18π cm",
+     "81π cm",
+     "9π cm",
+     "4,5π cm"
+    ],
+    "ht": [
+     "18π cm",
+     "81π cm",
+     "9π cm",
+     "4.5π cm"
+    ],
+    "es": [
+     "18π cm",
+     "81π cm",
+     "9π cm",
+     "4,5π cm"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "C = πd = π × 9 = 9π cm. 18π doubles the diameter (2r is already the diameter), and 81π squares it as if for an area.",
+    "fr": "C = πd = π × 9 = 9π cm. 18π double le diamètre (2r est déjà le diamètre), et 81π le met au carré comme pour une aire.",
+    "ht": "C = πd = π × 9 = 9π cm. 18π double dyamèt la (2r deja se dyamèt la), e 81π mete l an kare kòm si se pou yon sifas.",
+    "es": "C = πd = π × 9 = 9π cm. 18π duplica el diámetro (2r ya es el diámetro) y 81π lo eleva al cuadrado como si fuera un área."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A semicircle has a diameter of 20 cm. Using π ≈ 3.14, what is its area, in cm²?",
+    "fr": "Un demi-disque a un diamètre de 20 cm. Avec π ≈ 3,14, quelle est son aire, en cm² ?",
+    "ht": "Yon demi-sèk gen yon dyamèt 20 cm. Avèk π ≈ 3.14, ki sifas li, an cm²?",
+    "es": "Un semicírculo tiene 20 cm de diámetro. Con π ≈ 3,14, ¿cuál es su área, en cm²?"
+   },
+   "a": "157",
+   "calc": "314/2",
+   "why": {
+    "en": "r = 10 cm. Full circle: 3.14 × 10² = 314 cm². Half of it: 314 ÷ 2 = 157 cm².",
+    "fr": "r = 10 cm. Disque entier : 3,14 × 10² = 314 cm². La moitié : 314 ÷ 2 = 157 cm².",
+    "ht": "r = 10 cm. Tout sèk la: 3.14 × 10² = 314 cm². Mwatye: 314 ÷ 2 = 157 cm².",
+    "es": "r = 10 cm. Círculo entero: 3,14 × 10² = 314 cm². La mitad: 314 ÷ 2 = 157 cm²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same semicircle (diameter 20 cm). Using π ≈ 3.14, what is its PERIMETER (curved edge and straight edge), in cm?",
+    "fr": "Le même demi-disque (diamètre 20 cm). Avec π ≈ 3,14, quel est son PÉRIMÈTRE (bord courbe et bord droit), en cm ?",
+    "ht": "Menm demi-sèk la (dyamèt 20 cm). Avèk π ≈ 3.14, ki PERIMÈT li (bò koube ak bò dwat), an cm?",
+    "es": "El mismo semicírculo (20 cm de diámetro). Con π ≈ 3,14, ¿cuál es su PERÍMETRO (borde curvo y borde recto), en cm?"
+   },
+   "a": "51.4",
+   "calc": "62.8/2+20",
+   "why": {
+    "en": "Curved edge: half the circumference = 3.14 × 20 ÷ 2 = 31.4 cm. Add the straight edge, the diameter 20 cm: 31.4 + 20 = 51.4 cm.",
+    "fr": "Bord courbe : la moitié du périmètre = 3,14 × 20 ÷ 2 = 31,4 cm. On ajoute le bord droit, le diamètre 20 cm : 31,4 + 20 = 51,4 cm.",
+    "ht": "Bò koube: mwatye sikonferans lan = 3.14 × 20 ÷ 2 = 31.4 cm. Ajoute bò dwat la, dyamèt 20 cm lan: 31.4 + 20 = 51.4 cm.",
+    "es": "Borde curvo: la mitad de la circunferencia = 3,14 × 20 ÷ 2 = 31,4 cm. Suma el borde recto, el diámetro de 20 cm: 31,4 + 20 = 51,4 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A quarter circle has a radius of 10 m. Using π ≈ 3.14, what is its area, in m²?",
+    "fr": "Un quart de disque a un rayon de 10 m. Avec π ≈ 3,14, quelle est son aire, en m² ?",
+    "ht": "Yon ka sèk gen yon reyon 10 m. Avèk π ≈ 3.14, ki sifas li, an m²?",
+    "es": "Un cuarto de círculo tiene 10 m de radio. Con π ≈ 3,14, ¿cuál es su área, en m²?"
+   },
+   "a": "78.5",
+   "calc": "314/4",
+   "why": {
+    "en": "Whole circle: 3.14 × 10² = 314 m². A quarter: 314 ÷ 4 = 78.5 m².",
+    "fr": "Disque entier : 3,14 × 10² = 314 m². Un quart : 314 ÷ 4 = 78,5 m².",
+    "ht": "Tout sèk la: 3.14 × 10² = 314 m². Yon ka: 314 ÷ 4 = 78.5 m².",
+    "es": "Círculo entero: 3,14 × 10² = 314 m². Un cuarto: 314 ÷ 4 = 78,5 m²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up moto wheel has a diameter of 0.7 m. Using π ≈ 22/7, how many metres does the moto travel in 100 turns of the wheel?",
+    "fr": "Une roue de moto (exemple inventé) a un diamètre de 0,7 m. Avec π ≈ 22/7, combien de mètres la moto parcourt-elle en 100 tours de roue ?",
+    "ht": "Yon wou moto (egzanp envante) gen yon dyamèt 0.7 m. Avèk π ≈ 22/7, konbyen mèt moto a fè nan 100 tou wou?",
+    "es": "Una rueda de moto (ejemplo inventado) tiene 0,7 m de diámetro. Con π ≈ 22/7, ¿cuántos metros recorre la moto en 100 vueltas de la rueda?"
+   },
+   "a": "220",
+   "calc": "2.2*100",
+   "why": {
+    "en": "One turn = one circumference: 22/7 × 0.7 = 2.2 m. 100 turns: 100 × 2.2 = 220 m.",
+    "fr": "Un tour = un périmètre : 22/7 × 0,7 = 2,2 m. 100 tours : 100 × 2,2 = 220 m.",
+    "ht": "Yon tou = yon sikonferans: 22/7 × 0.7 = 2.2 m. 100 tou: 100 × 2.2 = 220 m.",
+    "es": "Una vuelta = una circunferencia: 22/7 × 0,7 = 2,2 m. 100 vueltas: 100 × 2,2 = 220 m."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A child's bicycle wheel has a diameter of 0.5 m. Using π ≈ 3.14, how many turns does the wheel make to travel 157 m?",
+    "fr": "Une roue de vélo d’enfant a un diamètre de 0,5 m. Avec π ≈ 3,14, combien de tours fait la roue pour parcourir 157 m ?",
+    "ht": "Yon wou bisiklèt timoun gen yon dyamèt 0.5 m. Avèk π ≈ 3.14, konbyen tou wou a fè pou l fè 157 m?",
+    "es": "Una rueda de bicicleta infantil tiene 0,5 m de diámetro. Con π ≈ 3,14, ¿cuántas vueltas da la rueda para recorrer 157 m?"
+   },
+   "a": "100",
+   "calc": "157/1.57",
+   "why": {
+    "en": "One turn = 3.14 × 0.5 = 1.57 m. Number of turns = distance ÷ circumference = 157 ÷ 1.57 = 100.",
+    "fr": "Un tour = 3,14 × 0,5 = 1,57 m. Nombre de tours = distance ÷ périmètre = 157 ÷ 1,57 = 100.",
+    "ht": "Yon tou = 3.14 × 0.5 = 1.57 m. Kantite tou = distans ÷ sikonferans = 157 ÷ 1.57 = 100.",
+    "es": "Una vuelta = 3,14 × 0,5 = 1,57 m. Número de vueltas = distancia ÷ circunferencia = 157 ÷ 1,57 = 100."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The laws of the game give a football pitch's centre circle a radius of 9.15 m. Using π ≈ 3.14, how long is the painted circle, in metres?",
+    "fr": "Les lois du jeu donnent au rond central d’un terrain de football un rayon de 9,15 m. Avec π ≈ 3,14, quelle est la longueur du cercle peint, en mètres ?",
+    "ht": "Règ jwèt la bay sèk nan mitan teren foutbòl la yon reyon 9.15 m. Avèk π ≈ 3.14, ki longè sèk ki penti a, an mèt?",
+    "es": "Las reglas del juego dan al círculo central de un campo de fútbol un radio de 9,15 m. Con π ≈ 3,14, ¿cuánto mide la línea pintada del círculo, en metros?"
+   },
+   "a": "57.462",
+   "calc": "3.14*18.3",
+   "why": {
+    "en": "C = 2πr = 2 × 3.14 × 9.15 = 3.14 × 18.3 = 57.462 m (about 57.5 m).",
+    "fr": "C = 2πr = 2 × 3,14 × 9,15 = 3,14 × 18,3 = 57,462 m (environ 57,5 m).",
+    "ht": "C = 2πr = 2 × 3.14 × 9.15 = 3.14 × 18.3 = 57.462 m (anviwon 57.5 m).",
+    "es": "C = 2πr = 2 × 3,14 × 9,15 = 3,14 × 18,3 = 57,462 m (unos 57,5 m)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "The radius of a circle is doubled. What happens to its area?",
+    "fr": "On double le rayon d’un disque. Que devient son aire ?",
+    "ht": "Yo double reyon yon sèk. Kisa k rive sifas li?",
+    "es": "Se duplica el radio de un círculo. ¿Qué le pasa a su área?"
+   },
+   "o": {
+    "en": [
+     "It doubles",
+     "It is multiplied by 4",
+     "It stays the same",
+     "It is multiplied by π"
+    ],
+    "fr": [
+     "Elle double",
+     "Elle est multipliée par 4",
+     "Elle ne change pas",
+     "Elle est multipliée par π"
+    ],
+    "ht": [
+     "Li double",
+     "Li miltipliye pa 4",
+     "Li pa chanje",
+     "Li miltipliye pa π"
+    ],
+    "es": [
+     "Se duplica",
+     "Se multiplica por 4",
+     "No cambia",
+     "Se multiplica por π"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "A = πr². With 2r instead of r: π(2r)² = π × 4r² = 4πr². The circumference only doubles (2π × 2r), but the area is multiplied by 2² = 4.",
+    "fr": "A = πr². Avec 2r au lieu de r : π(2r)² = π × 4r² = 4πr². Le périmètre double seulement (2π × 2r), mais l’aire est multipliée par 2² = 4.",
+    "ht": "A = πr². Avèk 2r olye r: π(2r)² = π × 4r² = 4πr². Sikonferans lan double sèlman (2π × 2r), men sifas la miltipliye pa 2² = 4.",
+    "es": "A = πr². Con 2r en vez de r: π(2r)² = π × 4r² = 4πr². La circunferencia solo se duplica (2π × 2r), pero el área se multiplica por 2² = 4."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A sector has an angle of 120° and a radius of 6 cm. Using π ≈ 3.14, what is its area, in cm²?",
+    "fr": "Un secteur a un angle de 120° et un rayon de 6 cm. Avec π ≈ 3,14, quelle est son aire, en cm² ?",
+    "ht": "Yon sektè gen yon ang 120° ak yon reyon 6 cm. Avèk π ≈ 3.14, ki sifas li, an cm²?",
+    "es": "Un sector tiene un ángulo de 120° y 6 cm de radio. Con π ≈ 3,14, ¿cuál es su área, en cm²?"
+   },
+   "a": "37.68",
+   "calc": "3.14*36/3",
+   "why": {
+    "en": "120° is 120/360 = 1/3 of the circle. Whole circle: 3.14 × 6² = 113.04 cm². One third: 113.04 ÷ 3 = 37.68 cm².",
+    "fr": "120° représente 120/360 = 1/3 du disque. Disque entier : 3,14 × 6² = 113,04 cm². Un tiers : 113,04 ÷ 3 = 37,68 cm².",
+    "ht": "120° se 120/360 = 1/3 sèk la. Tout sèk la: 3.14 × 6² = 113.04 cm². Yon tyè: 113.04 ÷ 3 = 37.68 cm².",
+    "es": "120° es 120/360 = 1/3 del círculo. Círculo entero: 3,14 × 6² = 113,04 cm². Un tercio: 113,04 ÷ 3 = 37,68 cm²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An arc of a circle of radius 12 cm has an angle of 60° at the centre. Using π ≈ 3.14, how long is the arc, in cm?",
+    "fr": "Un arc d’un cercle de rayon 12 cm a un angle au centre de 60°. Avec π ≈ 3,14, quelle est la longueur de l’arc, en cm ?",
+    "ht": "Yon ark nan yon sèk ki gen reyon 12 cm gen yon ang 60° nan sant lan. Avèk π ≈ 3.14, ki longè ark la, an cm?",
+    "es": "Un arco de una circunferencia de 12 cm de radio tiene un ángulo central de 60°. Con π ≈ 3,14, ¿cuánto mide el arco, en cm?"
+   },
+   "a": "12.56",
+   "calc": "3.14*4",
+   "why": {
+    "en": "60° is 60/360 = 1/6 of the circle. Whole circumference: 2 × 3.14 × 12 = 75.36 cm. One sixth: 75.36 ÷ 6 = 12.56 cm.",
+    "fr": "60° représente 60/360 = 1/6 du cercle. Périmètre entier : 2 × 3,14 × 12 = 75,36 cm. Un sixième : 75,36 ÷ 6 = 12,56 cm.",
+    "ht": "60° se 60/360 = 1/6 sèk la. Tout sikonferans lan: 2 × 3.14 × 12 = 75.36 cm. Yon sizyèm: 75.36 ÷ 6 = 12.56 cm.",
+    "es": "60° es 60/360 = 1/6 de la circunferencia. Circunferencia entera: 2 × 3,14 × 12 = 75,36 cm. Un sexto: 75,36 ÷ 6 = 12,56 cm."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up kasav (round cassava bread) has a diameter of 30 cm and is cut into 6 equal sectors. Using π ≈ 3.14, what is the area of one sector, in cm²?",
+    "fr": "Une kasav inventée (pain rond de manioc) a un diamètre de 30 cm et est coupée en 6 secteurs égaux. Avec π ≈ 3,14, quelle est l’aire d’un secteur, en cm² ?",
+    "ht": "Yon kasav envante gen yon dyamèt 30 cm e yo koupe l an 6 sektè egal. Avèk π ≈ 3.14, ki sifas yon sektè, an cm²?",
+    "es": "Un casabe (kasav) inventado tiene 30 cm de diámetro y se corta en 6 sectores iguales. Con π ≈ 3,14, ¿cuál es el área de un sector, en cm²?"
+   },
+   "a": "117.75",
+   "calc": "706.5/6",
+   "why": {
+    "en": "r = 15 cm. Whole kasav: 3.14 × 15² = 3.14 × 225 = 706.5 cm². One of 6 equal sectors: 706.5 ÷ 6 = 117.75 cm².",
+    "fr": "r = 15 cm. Kasav entière : 3,14 × 15² = 3,14 × 225 = 706,5 cm². Un des 6 secteurs égaux : 706,5 ÷ 6 = 117,75 cm².",
+    "ht": "r = 15 cm. Tout kasav la: 3.14 × 15² = 3.14 × 225 = 706.5 cm². Youn nan 6 sektè egal yo: 706.5 ÷ 6 = 117.75 cm².",
+    "es": "r = 15 cm. Casabe entero: 3,14 × 15² = 3,14 × 225 = 706,5 cm². Uno de 6 sectores iguales: 706,5 ÷ 6 = 117,75 cm²."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which fraction is the approximation of π often used when the radius is a multiple of 7?",
+    "fr": "Quelle fraction sert souvent d’approximation de π quand le rayon est un multiple de 7 ?",
+    "ht": "Ki fraksyon yo souvan itilize kòm apwoksimasyon π lè reyon an se yon miltip 7?",
+    "es": "¿Qué fracción se usa a menudo como aproximación de π cuando el radio es múltiplo de 7?"
+   },
+   "o": {
+    "en": [
+     "22/7",
+     "7/22",
+     "3/1",
+     "14/7"
+    ],
+    "fr": [
+     "22/7",
+     "7/22",
+     "3/1",
+     "14/7"
+    ],
+    "ht": [
+     "22/7",
+     "7/22",
+     "3/1",
+     "14/7"
+    ],
+    "es": [
+     "22/7",
+     "7/22",
+     "3/1",
+     "14/7"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "22/7 = 3.142857…, very close to π = 3.14159… The 7 in the denominator cancels with a radius such as 7 or 14. 7/22 is less than 1, 3/1 is too small and 14/7 = 2.",
+    "fr": "22/7 = 3,142857…, très proche de π = 3,14159… Le 7 du dénominateur se simplifie avec un rayon comme 7 ou 14. 7/22 est inférieur à 1, 3/1 est trop petit et 14/7 = 2.",
+    "ht": "22/7 = 3.142857…, trè pre π = 3.14159… 7 ki nan denominatè a senplifye ak yon reyon tankou 7 oswa 14. 7/22 pi piti pase 1, 3/1 twò piti e 14/7 = 2.",
+    "es": "22/7 = 3,142857…, muy cerca de π = 3,14159… El 7 del denominador se simplifica con un radio como 7 o 14. 7/22 es menor que 1, 3/1 es demasiado pequeño y 14/7 = 2."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "RINGS, COMPOSITE SHAPES AND RATES (grade 8). A ring (an ANNULUS) is a big circle with a smaller circle cut out of the middle, sharing the same centre: its area is πR² − πr² = π(R² − r²). Careful: it is NOT π(R − r)². Many real shapes are circles and rectangles put together — a running track is a rectangle with a semicircle at each end, so its perimeter is two straights plus one whole circle, and its area is the rectangle plus one whole circle. A circle inside a square of side 2r leaves (2r)² − πr² of the square uncovered, which is about 21.5% of the square for every size.",
+    "SECTORS BACKWARDS, SCALING AND ARCHIMEDES. If you know an arc length L and the radius r, the angle is a = L ÷ (2πr) × 360. Multiplying the radius by k multiplies every length (circumference, arc) by k and every area by k². Archimedes, more than 2,000 years ago, is usually credited with trapping π between the perimeters of polygons with 96 sides placed inside and outside a circle, which gave 223/71 < π < 22/7, that is 3.1408… < π < 3.1428…"
+   ],
+   "fr": [
+    "ANNEAUX, FIGURES COMPOSÉES ET COMPARAISONS (niveau 4e/3e). Un anneau (une COURONNE) est un grand disque dont on a enlevé au milieu un disque plus petit de même centre : son aire est πR² − πr² = π(R² − r²). Attention : ce n’est PAS π(R − r)². Beaucoup de formes réelles assemblent des disques et des rectangles — une piste de course est un rectangle avec un demi-disque à chaque bout : son périmètre vaut deux lignes droites plus un cercle entier, et son aire le rectangle plus un disque entier. Un disque dans un carré de côté 2r laisse (2r)² − πr² du carré non couvert, soit environ 21,5 % du carré quelle que soit la taille.",
+    "SECTEURS À REBOURS, AGRANDISSEMENTS ET ARCHIMÈDE. Si l’on connaît la longueur d’un arc L et le rayon r, l’angle est a = L ÷ (2πr) × 360. Multiplier le rayon par k multiplie toutes les longueurs (périmètre, arc) par k et toutes les aires par k². On attribue généralement à Archimède, il y a plus de 2 000 ans, d’avoir encadré π entre les périmètres de polygones à 96 côtés placés à l’intérieur et à l’extérieur d’un cercle, ce qui donne 223/71 < π < 22/7, soit 3,1408… < π < 3,1428…"
+   ],
+   "ht": [
+    "BAG, FÒM KONPOZE AK KONPAREZON (nivo 8yèm ane). Yon bag (yon ANO) se yon gwo sèk yo retire yon pi piti sèk nan mitan l, ak menm sant: sifas li se πR² − πr² = π(R² − r²). Atansyon: se PA π(R − r)². Anpil fòm nan lavi reyèl mete sèk ak rektang ansanm — yon pis kous se yon rektang ak yon demi-sèk nan chak bout: perimèt li se de liy dwat plis yon sèk antye, e sifas li se rektang lan plis yon sèk antye. Yon sèk anndan yon kare ki gen kote 2r kite (2r)² − πr² nan kare a dekouvri, sa vle di anviwon 21.5% kare a pou tout gwosè.",
+    "SEKTÈ ANN AWIYÈ, AGRANDISMAN AK ACHIMÈD. Si ou konnen longè yon ark L ak reyon r, ang lan se a = L ÷ (2πr) × 360. Lè ou miltipliye reyon an pa k, tout longè (sikonferans, ark) miltipliye pa k e tout sifas miltipliye pa k². Anjeneral yo bay Achimèd, gen plis pase 2 000 an, kredi paske li te fèmen π ant perimèt poligòn 96 kote anndan ak deyò yon sèk, sa ki bay 223/71 < π < 22/7, sa vle di 3.1408… < π < 3.1428…"
+   ],
+   "es": [
+    "ANILLOS, FIGURAS COMPUESTAS Y COMPARACIONES (nivel de 8.º). Un anillo (una CORONA CIRCULAR) es un círculo grande al que se le quita en el medio un círculo más pequeño con el mismo centro: su área es πR² − πr² = π(R² − r²). Cuidado: NO es π(R − r)². Muchas formas reales combinan círculos y rectángulos: una pista de atletismo es un rectángulo con un semicírculo en cada extremo, así que su perímetro son dos rectas más una circunferencia entera y su área el rectángulo más un círculo entero. Un círculo dentro de un cuadrado de lado 2r deja sin cubrir (2r)² − πr² del cuadrado, cerca del 21,5 % del cuadrado para cualquier tamaño.",
+    "SECTORES HACIA ATRÁS, AMPLIACIONES Y ARQUÍMEDES. Si conoces la longitud de un arco L y el radio r, el ángulo es a = L ÷ (2πr) × 360. Multiplicar el radio por k multiplica todas las longitudes (circunferencia, arco) por k y todas las áreas por k². A Arquímedes, hace más de 2000 años, se le suele atribuir haber encerrado π entre los perímetros de polígonos de 96 lados dentro y fuera de un círculo, lo que da 223/71 < π < 22/7, es decir 3,1408… < π < 3,1428…"
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "A ring has an outer radius of 10 cm and an inner radius of 6 cm. Using π ≈ 3.14, what is the area of the ring, in cm²?",
+     "fr": "Une couronne a un rayon extérieur de 10 cm et un rayon intérieur de 6 cm. Avec π ≈ 3,14, quelle est l’aire de la couronne, en cm² ?",
+     "ht": "Yon bag gen yon reyon deyò 10 cm ak yon reyon anndan 6 cm. Avèk π ≈ 3.14, ki sifas bag la, an cm²?",
+     "es": "Una corona circular tiene radio exterior 10 cm e interior 6 cm. Con π ≈ 3,14, ¿cuál es el área de la corona, en cm²?"
+    },
+    "a": "200.96",
+    "calc": "3.14*(10-6)*(10+6)",
+    "why": {
+     "en": "π(R² − r²) = 3.14 × (100 − 36) = 3.14 × 64 = 200.96 cm². Not π(10 − 6)² = 3.14 × 16.",
+     "fr": "π(R² − r²) = 3,14 × (100 − 36) = 3,14 × 64 = 200,96 cm². Pas π(10 − 6)² = 3,14 × 16.",
+     "ht": "π(R² − r²) = 3.14 × (100 − 36) = 3.14 × 64 = 200.96 cm². Se pa π(10 − 6)² = 3.14 × 16.",
+     "es": "π(R² − r²) = 3,14 × (100 − 36) = 3,14 × 64 = 200,96 cm². No π(10 − 6)² = 3,14 × 16."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A round tank lid has a diameter of 1.4 m. Using π ≈ 22/7, what is its area, in m²?",
+     "fr": "Le couvercle rond d’un réservoir a un diamètre de 1,4 m. Avec π ≈ 22/7, quelle est son aire, en m² ?",
+     "ht": "Kouvèti won yon tank gen yon dyamèt 1.4 m. Avèk π ≈ 22/7, ki sifas li, an m²?",
+     "es": "La tapa redonda de un tanque tiene 1,4 m de diámetro. Con π ≈ 22/7, ¿cuál es su área, en m²?"
+    },
+    "a": "1.54",
+    "calc": "22*0.07",
+    "why": {
+     "en": "r = 0.7 m, r² = 0.49. A = 22/7 × 0.49 = 22 × 0.07 = 1.54 m².",
+     "fr": "r = 0,7 m, r² = 0,49. A = 22/7 × 0,49 = 22 × 0,07 = 1,54 m².",
+     "ht": "r = 0.7 m, r² = 0.49. A = 22/7 × 0.49 = 22 × 0.07 = 1.54 m².",
+     "es": "r = 0,7 m, r² = 0,49. A = 22/7 × 0,49 = 22 × 0,07 = 1,54 m²."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up running track is two straights of 100 m joined by a semicircle of diameter 60 m at each end. Using π ≈ 3.14, what is the perimeter of the inside edge, in metres?",
+     "fr": "Une piste inventée est formée de deux lignes droites de 100 m reliées par un demi-cercle de diamètre 60 m à chaque bout. Avec π ≈ 3,14, quel est le périmètre du bord intérieur, en mètres ?",
+     "ht": "Yon pis kous envante fèt ak de liy dwat 100 m ki mare ak yon demi-sèk dyamèt 60 m nan chak bout. Avèk π ≈ 3.14, ki perimèt bò anndan an, an mèt?",
+     "es": "Una pista inventada tiene dos rectas de 100 m unidas por un semicírculo de 60 m de diámetro en cada extremo. Con π ≈ 3,14, ¿cuál es el perímetro del borde interior, en metros?"
+    },
+    "a": "388.4",
+    "calc": "2*100+2*(3.14*60/2)",
+    "why": {
+     "en": "Two semicircles make one whole circle: 3.14 × 60 = 188.4 m. Add the two straights: 188.4 + 200 = 388.4 m.",
+     "fr": "Deux demi-cercles font un cercle entier : 3,14 × 60 = 188,4 m. On ajoute les deux lignes droites : 188,4 + 200 = 388,4 m.",
+     "ht": "De demi-sèk fè yon sèk antye: 3.14 × 60 = 188.4 m. Ajoute de liy dwat yo: 188.4 + 200 = 388.4 m.",
+     "es": "Dos semicírculos forman una circunferencia entera: 3,14 × 60 = 188,4 m. Suma las dos rectas: 188,4 + 200 = 388,4 m."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The same track: what area does it enclose (the rectangle 100 m by 60 m plus the two semicircles), in m²? Use π ≈ 3.14.",
+     "fr": "La même piste : quelle aire entoure-t-elle (le rectangle de 100 m sur 60 m plus les deux demi-disques), en m² ? Utilise π ≈ 3,14.",
+     "ht": "Menm pis la: ki sifas li fèmen (rektang 100 m sou 60 m lan plis de demi-sèk yo), an m²? Sèvi ak π ≈ 3.14.",
+     "es": "La misma pista: ¿qué área encierra (el rectángulo de 100 m por 60 m más los dos semicírculos), en m²? Usa π ≈ 3,14."
+    },
+    "a": "8826",
+    "calc": "6000+2826",
+    "why": {
+     "en": "Rectangle: 100 × 60 = 6000 m². Two semicircles = one circle of radius 30 m: 3.14 × 900 = 2826 m². Total 8826 m².",
+     "fr": "Rectangle : 100 × 60 = 6000 m². Deux demi-disques = un disque de rayon 30 m : 3,14 × 900 = 2826 m². Total 8826 m².",
+     "ht": "Rektang: 100 × 60 = 6000 m². De demi-sèk = yon sèk reyon 30 m: 3.14 × 900 = 2826 m². Total 8826 m².",
+     "es": "Rectángulo: 100 × 60 = 6000 m². Dos semicírculos = un círculo de 30 m de radio: 3,14 × 900 = 2826 m². Total 8826 m²."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A circle of radius 10 cm is cut from a square piece of card of side 20 cm. Using π ≈ 3.14, how much card is left over, in cm²?",
+     "fr": "On découpe un disque de rayon 10 cm dans un carré de carton de 20 cm de côté. Avec π ≈ 3,14, combien de carton reste-t-il, en cm² ?",
+     "ht": "Yo koupe yon sèk reyon 10 cm nan yon moso katon kare ki gen 20 cm kote. Avèk π ≈ 3.14, konbyen katon ki rete, an cm²?",
+     "es": "Se recorta un círculo de 10 cm de radio de un cartón cuadrado de 20 cm de lado. Con π ≈ 3,14, ¿cuánto cartón sobra, en cm²?"
+    },
+    "a": "86",
+    "calc": "400*(1-0.785)",
+    "why": {
+     "en": "Square: 20² = 400 cm². Circle: 3.14 × 10² = 314 cm². Left over: 400 − 314 = 86 cm² (21.5% of the square).",
+     "fr": "Carré : 20² = 400 cm². Disque : 3,14 × 10² = 314 cm². Reste : 400 − 314 = 86 cm² (21,5 % du carré).",
+     "ht": "Kare: 20² = 400 cm². Sèk: 3.14 × 10² = 314 cm². Rès: 400 − 314 = 86 cm² (21.5% kare a).",
+     "es": "Cuadrado: 20² = 400 cm². Círculo: 3,14 × 10² = 314 cm². Sobra: 400 − 314 = 86 cm² (el 21,5 % del cuadrado)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A wheel has a diameter of 0.7 m. Using π ≈ 22/7, how many turns does it make in 4.4 km?",
+     "fr": "Une roue a un diamètre de 0,7 m. Avec π ≈ 22/7, combien de tours fait-elle sur 4,4 km ?",
+     "ht": "Yon wou gen yon dyamèt 0.7 m. Avèk π ≈ 22/7, konbyen tou li fè sou 4.4 km?",
+     "es": "Una rueda tiene 0,7 m de diámetro. Con π ≈ 22/7, ¿cuántas vueltas da en 4,4 km?"
+    },
+    "a": "2000",
+    "calc": "4400/2.2",
+    "why": {
+     "en": "One turn = 22/7 × 0.7 = 2.2 m. 4.4 km = 4400 m. Turns = 4400 ÷ 2.2 = 2000.",
+     "fr": "Un tour = 22/7 × 0,7 = 2,2 m. 4,4 km = 4400 m. Tours = 4400 ÷ 2,2 = 2000.",
+     "ht": "Yon tou = 22/7 × 0.7 = 2.2 m. 4.4 km = 4400 m. Tou = 4400 ÷ 2.2 = 2000.",
+     "es": "Una vuelta = 22/7 × 0,7 = 2,2 m. 4,4 km = 4400 m. Vueltas = 4400 ÷ 2,2 = 2000."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An arc of a circle of radius 10 cm is 15.7 cm long. Using π ≈ 3.14, what is the angle at the centre, in degrees?",
+     "fr": "Un arc d’un cercle de rayon 10 cm mesure 15,7 cm. Avec π ≈ 3,14, quel est l’angle au centre, en degrés ?",
+     "ht": "Yon ark nan yon sèk reyon 10 cm mezire 15.7 cm. Avèk π ≈ 3.14, ki ang nan sant lan, an degre?",
+     "es": "Un arco de una circunferencia de 10 cm de radio mide 15,7 cm. Con π ≈ 3,14, ¿cuál es el ángulo central, en grados?"
+    },
+    "a": "90",
+    "calc": "360/4",
+    "why": {
+     "en": "Whole circumference: 2 × 3.14 × 10 = 62.8 cm. 15.7 ÷ 62.8 = 1/4 of the circle, and 1/4 of 360° = 90°.",
+     "fr": "Périmètre entier : 2 × 3,14 × 10 = 62,8 cm. 15,7 ÷ 62,8 = 1/4 du cercle, et 1/4 de 360° = 90°.",
+     "ht": "Tout sikonferans lan: 2 × 3.14 × 10 = 62.8 cm. 15.7 ÷ 62.8 = 1/4 sèk la, e 1/4 360° = 90°.",
+     "es": "Circunferencia entera: 2 × 3,14 × 10 = 62,8 cm. 15,7 ÷ 62,8 = 1/4 de la circunferencia, y 1/4 de 360° = 90°."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A sector has an angle of 45° and a radius of 8 cm. Using π ≈ 3.14, what is its PERIMETER (arc plus two radii), in cm?",
+     "fr": "Un secteur a un angle de 45° et un rayon de 8 cm. Avec π ≈ 3,14, quel est son PÉRIMÈTRE (arc plus deux rayons), en cm ?",
+     "ht": "Yon sektè gen yon ang 45° ak yon reyon 8 cm. Avèk π ≈ 3.14, ki PERIMÈT li (ark plis de reyon), an cm?",
+     "es": "Un sector tiene un ángulo de 45° y 8 cm de radio. Con π ≈ 3,14, ¿cuál es su PERÍMETRO (arco más dos radios), en cm?"
+    },
+    "a": "22.28",
+    "calc": "6.28+16",
+    "why": {
+     "en": "45° = 1/8 of the circle. Arc = 2 × 3.14 × 8 ÷ 8 = 6.28 cm. Add the two radii: 6.28 + 8 + 8 = 22.28 cm.",
+     "fr": "45° = 1/8 du cercle. Arc = 2 × 3,14 × 8 ÷ 8 = 6,28 cm. On ajoute les deux rayons : 6,28 + 8 + 8 = 22,28 cm.",
+     "ht": "45° = 1/8 sèk la. Ark = 2 × 3.14 × 8 ÷ 8 = 6.28 cm. Ajoute de reyon yo: 6.28 + 8 + 8 = 22.28 cm.",
+     "es": "45° = 1/8 del círculo. Arco = 2 × 3,14 × 8 ÷ 8 = 6,28 cm. Suma los dos radios: 6,28 + 8 + 8 = 22,28 cm."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The radius of a circle is multiplied by 3. By what number is its area multiplied?",
+     "fr": "On multiplie le rayon d’un disque par 3. Par quel nombre son aire est-elle multipliée ?",
+     "ht": "Yo miltipliye reyon yon sèk pa 3. Pa ki nonm sifas li miltipliye?",
+     "es": "Se multiplica por 3 el radio de un círculo. ¿Por qué número se multiplica su área?"
+    },
+    "a": "9",
+    "calc": "3*3",
+    "why": {
+     "en": "π(3r)² = 9πr²: areas scale by the square of the factor, 3² = 9 (the circumference only by 3).",
+     "fr": "π(3r)² = 9πr² : les aires sont multipliées par le carré du facteur, 3² = 9 (le périmètre seulement par 3).",
+     "ht": "π(3r)² = 9πr²: sifas yo miltipliye pa kare faktè a, 3² = 9 (sikonferans lan sèlman pa 3).",
+     "es": "π(3r)² = 9πr²: las áreas se multiplican por el cuadrado del factor, 3² = 9 (la circunferencia solo por 3)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Archimedes is usually credited with showing 223/71 < π < 22/7. Which number lies between these two bounds?",
+     "fr": "On attribue généralement à Archimède la preuve que 223/71 < π < 22/7. Quel nombre est compris entre ces deux bornes ?",
+     "ht": "Anjeneral yo bay Achimèd kredi paske li montre 223/71 < π < 22/7. Ki nonm ki chita ant de limit sa yo?",
+     "es": "A Arquímedes se le suele atribuir haber demostrado que 223/71 < π < 22/7. ¿Qué número está entre esos dos límites?"
+    },
+    "o": {
+     "en": [
+      "3.13",
+      "3.15",
+      "3.141",
+      "3.2"
+     ],
+     "fr": [
+      "3,13",
+      "3,15",
+      "3,141",
+      "3,2"
+     ],
+     "ht": [
+      "3.13",
+      "3.15",
+      "3.141",
+      "3.2"
+     ],
+     "es": [
+      "3,13",
+      "3,15",
+      "3,141",
+      "3,2"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "223/71 = 3.1408… and 22/7 = 3.1428…, so only 3.141 lies between them. 3.13 is too small; 3.15 and 3.2 are too big.",
+     "fr": "223/71 = 3,1408… et 22/7 = 3,1428…, donc seul 3,141 est entre les deux. 3,13 est trop petit ; 3,15 et 3,2 sont trop grands.",
+     "ht": "223/71 = 3.1408… e 22/7 = 3.1428…, kidonk se sèlman 3.141 ki chita ant yo. 3.13 twò piti; 3.15 ak 3.2 twò gwo.",
+     "es": "223/71 = 3,1408… y 22/7 = 3,1428…, así que solo 3,141 está entre ellos. 3,13 es demasiado pequeño; 3,15 y 3,2 son demasiado grandes."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Made-up example: one round kasav of diameter 30 cm, or two round kasav of diameter 20 cm each. Which gives more bread?",
+     "fr": "Exemple inventé : une kasav ronde de 30 cm de diamètre, ou deux kasav rondes de 20 cm de diamètre chacune. Laquelle donne le plus de pain ?",
+     "ht": "Egzanp envante: yon kasav won 30 cm dyamèt, oswa de kasav won 20 cm dyamèt chak. Kiyès ki bay plis pen?",
+     "es": "Ejemplo inventado: un casabe redondo de 30 cm de diámetro, o dos casabes redondos de 20 cm de diámetro cada uno. ¿Qué da más pan?"
+    },
+    "o": {
+     "en": [
+      "the two 20 cm kasav",
+      "they are the same",
+      "the one 30 cm kasav",
+      "it depends on π"
+     ],
+     "fr": [
+      "les deux kasav de 20 cm",
+      "c’est pareil",
+      "la kasav unique de 30 cm",
+      "cela dépend de π"
+     ],
+     "ht": [
+      "de kasav 20 cm yo",
+      "se menm bagay",
+      "sèl kasav 30 cm lan",
+      "sa depann de π"
+     ],
+     "es": [
+      "los dos casabes de 20 cm",
+      "es lo mismo",
+      "el único casabe de 30 cm",
+      "depende de π"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "One 30 cm: π × 15² = 225π. Two 20 cm: 2 × π × 10² = 200π. 225π > 200π, so the single big one has more, even though 30 < 20 + 20.",
+     "fr": "Une de 30 cm : π × 15² = 225π. Deux de 20 cm : 2 × π × 10² = 200π. 225π > 200π, donc la grande seule en a plus, même si 30 < 20 + 20.",
+     "ht": "Youn 30 cm: π × 15² = 225π. De 20 cm: 2 × π × 10² = 200π. 225π > 200π, kidonk sèl gwo a gen plis, menm si 30 < 20 + 20.",
+     "es": "Uno de 30 cm: π × 15² = 225π. Dos de 20 cm: 2 × π × 10² = 200π. 225π > 200π, así que el grande tiene más, aunque 30 < 20 + 20."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same made-up kasav: using π ≈ 3.14, how many cm² more bread does the single 30 cm kasav have than the two 20 cm ones together?",
+     "fr": "Même exemple inventé : avec π ≈ 3,14, combien de cm² de pain la kasav unique de 30 cm a-t-elle de plus que les deux de 20 cm ensemble ?",
+     "ht": "Menm egzanp envante a: avèk π ≈ 3.14, konbyen cm² pen anplis sèl kasav 30 cm lan genyen pase de kasav 20 cm yo ansanm?",
+     "es": "Mismo ejemplo inventado: con π ≈ 3,14, ¿cuántos cm² de pan más tiene el único casabe de 30 cm que los dos de 20 cm juntos?"
+    },
+    "a": "78.5",
+    "calc": "3.14*(225-200)",
+    "why": {
+     "en": "706.5 − 2 × 314 = 706.5 − 628 = 78.5 cm² (that is 25π).",
+     "fr": "706,5 − 2 × 314 = 706,5 − 628 = 78,5 cm² (c’est 25π).",
+     "ht": "706.5 − 2 × 314 = 706.5 − 628 = 78.5 cm² (sa se 25π).",
+     "es": "706,5 − 2 × 314 = 706,5 − 628 = 78,5 cm² (es decir 25π)."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): plan a round garden with a path. A made-up school wants a round flower bed of radius 3 m with a path 1 m wide all round it. (1) In A1 to A6 of the built-in sheet type the bed radii 1, 2, 3, 4, 5 and 6 (metres). (2) In B1 type =3.14*A1*A1 and copy it down to B6: the bed areas. (3) In C1 type =3.14*(A1+1)*(A1+1)-B1 and copy it down to C6: the path areas (a ring 1 m wide). (4) In A8 type =2*3.14*(3+1), the length of the outside edge of the path for the 3 m bed. (5) Read your table and type: the bed area and the path area for radius 3 m; which radius gives a path area closest to the bed area; and why the path area grows by about 6.28 m² each time the radius grows by 1 m. (6) Finish with two sentences explaining why the path area is not π × 1² and how you checked one row by hand.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : prévoir un jardin rond avec une allée. Une école inventée veut un massif de fleurs rond de rayon 3 m entouré d’une allée de 1 m de large. (1) Dans A1 à A6 du tableur intégré, tape les rayons du massif 1, 2, 3, 4, 5 et 6 (mètres). (2) Dans B1, tape =3.14*A1*A1 et recopie jusqu’à B6 : les aires des massifs. (3) Dans C1, tape =3.14*(A1+1)*(A1+1)-B1 et recopie jusqu’à C6 : les aires de l’allée (une couronne de 1 m de large). (4) Dans A8, tape =2*3.14*(3+1), la longueur du bord extérieur de l’allée pour le massif de 3 m. (5) Lis ton tableau et tape : l’aire du massif et celle de l’allée pour un rayon de 3 m ; quel rayon donne une aire d’allée la plus proche de l’aire du massif ; et pourquoi l’aire de l’allée augmente d’environ 6,28 m² chaque fois que le rayon augmente de 1 m. (6) Termine par deux phrases qui expliquent pourquoi l’aire de l’allée n’est pas π × 1² et comment tu as vérifié une ligne à la main.",
+   "ht": "Pwojè pou ale pi fon (20 a 30 minit, tape nan jounal ou): planifye yon jaden won ak yon ti wout. Yon lekòl envante vle yon kawo flè won ki gen reyon 3 m ak yon ti wout 1 m lajè toutotou l. (1) Nan A1 rive A6 nan fèy kalkil entegre a tape reyon kawo yo 1, 2, 3, 4, 5 ak 6 (mèt). (2) Nan B1 tape =3.14*A1*A1 epi kopye l desann rive B6: sifas kawo yo. (3) Nan C1 tape =3.14*(A1+1)*(A1+1)-B1 epi kopye l desann rive C6: sifas ti wout la (yon bag 1 m lajè). (4) Nan A8 tape =2*3.14*(3+1), longè bò deyò ti wout la pou kawo 3 m lan. (5) Li tablo ou epi tape: sifas kawo a ak sifas ti wout la pou reyon 3 m; ki reyon ki bay yon sifas ti wout ki pi pre sifas kawo a; ak poukisa sifas ti wout la ogmante anviwon 6.28 m² chak fwa reyon an ogmante 1 m. (6) Fini ak de fraz ki esplike poukisa sifas ti wout la se pa π × 1² ak kijan ou verifye yon ranje ak men.",
+   "es": "Proyecto para profundizar (20 a 30 minutos, escrito en tu diario): planifica un jardín redondo con un camino. Una escuela inventada quiere un cantero de flores redondo de 3 m de radio con un camino de 1 m de ancho alrededor. (1) En A1 a A6 de la hoja de cálculo integrada escribe los radios del cantero 1, 2, 3, 4, 5 y 6 (metros). (2) En B1 escribe =3.14*A1*A1 y cópialo hasta B6: las áreas de los canteros. (3) En C1 escribe =3.14*(A1+1)*(A1+1)-B1 y cópialo hasta C6: las áreas del camino (una corona de 1 m de ancho). (4) En A8 escribe =2*3.14*(3+1), la longitud del borde exterior del camino para el cantero de 3 m. (5) Lee tu tabla y escribe: el área del cantero y la del camino para el radio de 3 m; qué radio da un área de camino más cercana al área del cantero; y por qué el área del camino crece unos 6,28 m² cada vez que el radio crece 1 m. (6) Termina con dos frases que expliquen por qué el área del camino no es π × 1² y cómo comprobaste una fila a mano."
+  }
+ }
+}
