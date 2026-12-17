@@ -1,0 +1,1343 @@
+{
+ "skill": "CS8.8",
+ "subject": "computers",
+ "v": 1,
+ "title": {
+  "en": "Algorithms and logic: steps, flowcharts, if–then, loops, debugging",
+  "fr": "Algorithmes et logique : étapes, organigrammes, si–alors, boucles, débogage",
+  "ht": "Algoritm ak lojik: etap, òganigram, si–alò, bouk, debogaj",
+  "es": "Algoritmos y lógica: pasos, diagramas de flujo, si–entonces, bucles, depuración"
+ },
+ "goals": {
+  "en": [
+   "Explain what an algorithm is — precise, ordered, unambiguous steps that finish — and use decomposition, pattern recognition and abstraction to plan one",
+   "Use the three building blocks — sequence, selection (if–then–else) and iteration (count-controlled, condition-controlled and nested loops) — in pseudocode and in flowcharts described in words",
+   "Trace short programs with a trace table, compare linear and binary search, count the comparisons of a bubble sort and work with AND, OR and NOT truth tables",
+   "Find and fix bugs — syntax, logic and runtime errors — and choose normal, boundary and erroneous test data"
+  ],
+  "fr": [
+   "Expliquer ce qu’est un algorithme — des étapes précises, ordonnées, sans ambiguïté et qui se terminent — et utiliser la décomposition, la reconnaissance de motifs et l’abstraction pour en préparer un",
+   "Utiliser les trois briques de base — la séquence, la sélection (si–alors–sinon) et l’itération (boucles à compteur, boucles à condition et boucles imbriquées) — en pseudocode et dans des organigrammes décrits avec des mots",
+   "Suivre de courts programmes avec une table de trace, comparer la recherche linéaire et la recherche dichotomique, compter les comparaisons d’un tri à bulles et utiliser les tables de vérité de ET, OU et NON",
+   "Trouver et corriger des bogues — erreurs de syntaxe, de logique et d’exécution — et choisir des données de test normales, limites et erronées"
+  ],
+  "ht": [
+   "Eksplike sa yon algoritm ye — etap presi, nan lòd, ki pa doub sans epi ki fini — epi sèvi ak dekonpozisyon, rekonesans modèl ak abstraksyon pou prepare youn",
+   "Sèvi ak twa blòk debaz yo — sekans, seleksyon (si–alò–sinon) ak iterasyon (bouk ak kontè, bouk ak kondisyon ak bouk youn anndan lòt) — an pseudokòd ak nan òganigram ou dekri ak mo",
+   "Swiv ti pwogram kout ak yon tablo tras, konpare rechèch lineyè ak rechèch binè, konte konparezon yon triyaj bul epi travay ak tablo verite AND (E), OR (OSWA) ak NOT (PA)",
+   "Jwenn epi korije erè (bug) — erè sentaks, erè lojik ak erè pandan egzekisyon — epi chwazi done tès nòmal, limit ak move done"
+  ],
+  "es": [
+   "Explicar qué es un algoritmo — pasos precisos, ordenados, sin ambigüedad y que terminan — y usar la descomposición, el reconocimiento de patrones y la abstracción para planear uno",
+   "Usar los tres bloques básicos — secuencia, selección (si–entonces–si no) e iteración (bucles con contador, bucles con condición y bucles anidados) — en pseudocódigo y en diagramas de flujo descritos con palabras",
+   "Seguir programas cortos con una tabla de traza, comparar la búsqueda lineal y la búsqueda binaria, contar las comparaciones de un ordenamiento de burbuja y trabajar con tablas de verdad de AND, OR y NOT",
+   "Encontrar y corregir errores — de sintaxis, de lógica y de ejecución — y elegir datos de prueba normales, límite y erróneos"
+  ]
+ },
+ "explain": {
+  "en": [
+   "WHAT IS AN ALGORITHM? An algorithm is a list of steps that solves a problem. A recipe for diri ak pwa, the directions to a friend’s house and the method you learned for long division are all algorithms. A computer can only follow an algorithm if it is: PRECISE (every step says exactly what to do — ‘add some salt’ is not precise, ‘add 1 teaspoon of salt’ is), ORDERED (the steps happen in a fixed order), UNAMBIGUOUS (each step can only be understood one way) and FINITE (it finishes after a number of steps). A computer is very fast but has no common sense: it does exactly what the steps say, even when the steps are wrong. A PROGRAM is an algorithm written in a programming language such as Python, so that a computer can run it.",
+   "THINKING LIKE A COMPUTER SCIENTIST. Before writing steps, programmers use four habits, often called computational thinking. DECOMPOSITION: break a big problem into smaller ones (a school timetable app = store the classes + check clashes + show the day). PATTERN RECOGNITION: notice what repeats (every class has a subject, a teacher, a room and a time). ABSTRACTION: keep only the details that matter and ignore the rest (a tap-tap route map needs the stops and their order, not the colour of the houses). ALGORITHM DESIGN: write the steps. Programmers often plan with PSEUDOCODE — steps in plain, structured words such as INPUT, OUTPUT, IF … THEN … ELSE, REPEAT … UNTIL — or with a FLOWCHART, a diagram of shapes joined by arrows: an OVAL for start and end, a PARALLELOGRAM for input and output, a RECTANGLE for a process (a calculation or action) and a DIAMOND for a decision with two exits, Yes and No. In this lesson you describe flowcharts in words; you never need to make one by hand.",
+   "THE THREE BUILDING BLOCKS. Every algorithm, however large, is built from three structures. SEQUENCE: steps done one after another, in order. SELECTION: a decision — IF a condition is true THEN do one thing, ELSE do another (IF the mark is 50 or more THEN output ‘pass’ ELSE output ‘try again’). ITERATION (a loop): repeating steps. A COUNT-CONTROLLED loop repeats a fixed number of times (repeat 10 times: do a push-up); in Python, ‘for i in range(10):’. A CONDITION-CONTROLLED loop repeats while (or until) something is true (keep stirring the porridge until it is thick); in Python, ‘while …:’. A loop inside another loop is a NESTED loop: 3 rows of 4 chairs means the inner step runs 3 × 4 = 12 times. A VARIABLE is a named box that stores a value which can change, like ‘total’ or ‘score’; ‘total = total + 5’ means ‘take the old total, add 5, store the result back in total’.",
+   "TRACING AND DEBUGGING. To check an algorithm without a computer, you TRACE it: you follow it step by step and write the value of every variable in a TRACE TABLE, one row per step or per turn of the loop. A mistake in a program is called a BUG, and finding and fixing it is DEBUGGING. There are three kinds of error. A SYNTAX ERROR breaks the rules of the language (a missing bracket or colon) — the program will not run at all. A RUNTIME ERROR happens while the program runs (dividing by zero, or asking for the 10th item of a list of 5) and makes it crash. A LOGIC ERROR is the hardest: the program runs but gives the wrong answer, for example a loop that stops one turn too early (an ‘off-by-one’ error) or a loop that never stops (an ‘infinite loop’). To find bugs, programmers test with three kinds of data: NORMAL data (ordinary values that should work), BOUNDARY data (values at the very edge of what is allowed, and just outside it) and ERRONEOUS data (wrong values, such as letters typed where a number is expected).",
+   "SEARCHING, SORTING AND LOGIC. A LINEAR SEARCH checks items one by one from the start; in the worst case it checks every item, so 1,000 items can take 1,000 comparisons. A BINARY SEARCH only works on a SORTED list: look at the middle item; if it is the target, stop; if the target is smaller, keep only the left half, otherwise the right half; repeat. Each comparison halves the list, so the worst case is the smallest number k with 2 to the power k greater than the number of items: for 1,000 items, 2¹⁰ = 1,024 > 1,000, so at most 10 comparisons. A BUBBLE SORT walks through the list comparing neighbours and swapping them when they are in the wrong order; one pass over n items makes n − 1 comparisons, and if each pass stops one place earlier, a full sort of 5 items makes at most 4 + 3 + 2 + 1 = 10 comparisons. Decisions use BOOLEAN logic, where every condition is True (1) or False (0): A AND B is true only when both are true; A OR B is true when at least one is true; NOT A flips the value. A TRUTH TABLE lists every combination: 2 inputs give 2² = 4 rows, 3 inputs give 2³ = 8 rows.",
+   "WHY IT MATTERS. Algorithms decide which video a phone suggests, how a map app finds the fastest road, how a bank checks a payment and how a weather service turns measurements into a forecast. Knowing how they work helps you use them wisely and, later, write your own. If something in this lesson is hard, ask a parent or a trusted adult to trace an algorithm with you — explaining each step aloud is one of the best ways programmers find their own bugs."
+  ],
+  "fr": [
+   "QU’EST-CE QU’UN ALGORITHME ? Un algorithme est une liste d’étapes qui résout un problème. Une recette de riz aux pois (diri ak pwa), le chemin pour aller chez un ami et la méthode de la division posée sont des algorithmes. Un ordinateur ne peut suivre un algorithme que s’il est : PRÉCIS (chaque étape dit exactement quoi faire — « ajouter un peu de sel » n’est pas précis, « ajouter 1 cuillère à café de sel » l’est), ORDONNÉ (les étapes se suivent dans un ordre fixe), SANS AMBIGUÏTÉ (chaque étape ne se comprend que d’une seule façon) et FINI (il se termine après un nombre d’étapes). Un ordinateur est très rapide mais n’a pas de bon sens : il fait exactement ce que disent les étapes, même quand elles sont fausses. Un PROGRAMME est un algorithme écrit dans un langage de programmation comme Python, pour qu’un ordinateur puisse l’exécuter.",
+   "PENSER COMME UN INFORMATICIEN. Avant d’écrire des étapes, les programmeurs utilisent quatre habitudes, souvent appelées la pensée informatique. La DÉCOMPOSITION : découper un gros problème en petits (une appli d’emploi du temps = enregistrer les cours + vérifier les chevauchements + afficher la journée). La RECONNAISSANCE DE MOTIFS : repérer ce qui se répète (chaque cours a une matière, un professeur, une salle et une heure). L’ABSTRACTION : garder seulement les détails utiles et ignorer le reste (le plan d’une ligne de tap-tap a besoin des arrêts et de leur ordre, pas de la couleur des maisons). La CONCEPTION D’ALGORITHME : écrire les étapes. Les programmeurs préparent souvent avec du PSEUDOCODE — des étapes en mots simples et structurés comme ENTRER, AFFICHER, SI … ALORS … SINON, RÉPÉTER … JUSQU’À — ou avec un ORGANIGRAMME, un schéma de formes reliées par des flèches : un OVALE pour le début et la fin, un PARALLÉLOGRAMME pour l’entrée et la sortie, un RECTANGLE pour un traitement (un calcul ou une action) et un LOSANGE pour une décision à deux sorties, Oui et Non. Dans cette leçon, tu décris les organigrammes avec des mots ; tu n’as jamais besoin d’en faire un à la main.",
+   "LES TROIS BRIQUES DE BASE. Tout algorithme, même très grand, est construit avec trois structures. La SÉQUENCE : des étapes faites l’une après l’autre, dans l’ordre. La SÉLECTION : une décision — SI une condition est vraie ALORS faire une chose, SINON en faire une autre (SI la note est 50 ou plus ALORS afficher « réussi » SINON afficher « réessaie »). L’ITÉRATION (une boucle) : répéter des étapes. Une boucle À COMPTEUR se répète un nombre fixe de fois (répéter 10 fois : faire une pompe) ; en Python, « for i in range(10): ». Une boucle À CONDITION se répète tant qu’une chose est vraie (ou jusqu’à ce qu’elle le devienne) (remuer la bouillie jusqu’à ce qu’elle épaississe) ; en Python, « while …: ». Une boucle dans une autre boucle est une boucle IMBRIQUÉE : 3 rangées de 4 chaises, et l’étape intérieure s’exécute 3 × 4 = 12 fois. Une VARIABLE est une boîte nommée qui garde une valeur qui peut changer, comme « total » ou « score » ; « total = total + 5 » veut dire « prendre l’ancien total, ajouter 5, ranger le résultat dans total ».",
+   "SUIVRE ET DÉBOGUER. Pour vérifier un algorithme sans ordinateur, on le SUIT pas à pas et on note la valeur de chaque variable dans une TABLE DE TRACE, une ligne par étape ou par tour de boucle. Une erreur dans un programme s’appelle un BOGUE (bug), et la trouver puis la corriger, c’est DÉBOGUER. Il y a trois sortes d’erreurs. Une ERREUR DE SYNTAXE enfreint les règles du langage (une parenthèse ou un deux-points manquant) — le programme ne démarre pas du tout. Une ERREUR D’EXÉCUTION arrive pendant que le programme tourne (diviser par zéro, ou demander le 10e élément d’une liste de 5) et le fait planter. Une ERREUR DE LOGIQUE est la plus difficile : le programme tourne mais donne une mauvaise réponse, par exemple une boucle qui s’arrête un tour trop tôt (une erreur « de un ») ou une boucle qui ne s’arrête jamais (une « boucle infinie »). Pour trouver les bogues, les programmeurs testent avec trois sortes de données : des données NORMALES (des valeurs ordinaires qui doivent marcher), des données LIMITES (des valeurs tout au bord de ce qui est permis, et juste à l’extérieur) et des données ERRONÉES (des valeurs fausses, comme des lettres tapées là où on attend un nombre).",
+   "CHERCHER, TRIER ET RAISONNER. Une RECHERCHE LINÉAIRE vérifie les éléments un par un depuis le début ; dans le pire cas elle vérifie tout, donc 1 000 éléments peuvent demander 1 000 comparaisons. Une RECHERCHE DICHOTOMIQUE (binaire) ne marche que sur une liste TRIÉE : regarder l’élément du milieu ; si c’est la cible, s’arrêter ; si la cible est plus petite, garder seulement la moitié gauche, sinon la moitié droite ; recommencer. Chaque comparaison coupe la liste en deux, donc le pire cas est le plus petit nombre k tel que 2 puissance k dépasse le nombre d’éléments : pour 1 000 éléments, 2¹⁰ = 1 024 > 1 000, donc au plus 10 comparaisons. Un TRI À BULLES parcourt la liste en comparant les voisins et en les échangeant s’ils sont dans le mauvais ordre ; un passage sur n éléments fait n − 1 comparaisons, et si chaque passage s’arrête une place plus tôt, trier 5 éléments demande au plus 4 + 3 + 2 + 1 = 10 comparaisons. Les décisions utilisent la logique BOOLÉENNE, où chaque condition est Vraie (1) ou Fausse (0) : A ET B n’est vrai que si les deux sont vrais ; A OU B est vrai si au moins l’un est vrai ; NON A inverse la valeur. Une TABLE DE VÉRITÉ liste toutes les combinaisons : 2 entrées donnent 2² = 4 lignes, 3 entrées donnent 2³ = 8 lignes.",
+   "POURQUOI C’EST IMPORTANT. Des algorithmes décident quelle vidéo un téléphone propose, comment une appli de cartes trouve la route la plus rapide, comment une banque vérifie un paiement et comment un service météo transforme des mesures en prévision. Savoir comment ils marchent aide à les utiliser avec sagesse et, plus tard, à écrire les tiens. Si quelque chose est difficile dans cette leçon, demande à un parent ou à un adulte de confiance de suivre un algorithme avec toi — expliquer chaque étape à voix haute est l’une des meilleures façons pour un programmeur de trouver ses propres bogues."
+  ],
+  "ht": [
+   "KISA YON ALGORITM YE? Yon algoritm se yon lis etap ki rezoud yon pwoblèm. Yon resèt diri ak pwa, chemen pou ale lakay yon zanmi ak metòd pou fè yon gwo divizyon se tout algoritm. Yon òdinatè ka swiv yon algoritm sèlman si li: PRESI (chak etap di egzakteman sa pou fè — « mete yon ti sèl » pa presi, « mete 1 ti kiyè sèl » presi), NAN LÒD (etap yo vini nan yon lòd fiks), PA DOUB SANS (chak etap ka konprann yon sèl fason) epi LI FINI (li rive nan bout apre yon kantite etap). Yon òdinatè rapid anpil men li pa gen bon sans: li fè egzakteman sa etap yo di, menm lè etap yo fo. Yon PWOGRAM se yon algoritm ki ekri nan yon langaj pwogramasyon tankou Python, pou yon òdinatè ka egzekite l.",
+   "PANSE TANKOU YON SYANTIS ENFÒMATIK. Anvan yo ekri etap yo, pwogramè yo sèvi ak kat abitid, yo souvan rele yo panse enfòmatik. DEKONPOZISYON: koupe yon gwo pwoblèm an ti pwoblèm (yon aplikasyon orè lekòl = anrejistre kou yo + tcheke si de kou tonbe an menm tan + montre jounen an). REKONESANS MODÈL: remake sa k ap repete (chak kou gen yon matyè, yon pwofesè, yon sal ak yon lè). ABSTRAKSYON: kenbe sèlman detay ki enpòtan epi kite rès la (kat yon liy tap-tap bezwen arè yo ak lòd yo, pa koulè kay yo). KONSEPSYON ALGORITM: ekri etap yo. Pwogramè yo souvan prepare ak PSEUDOKÒD — etap an mo senp e byen òganize tankou ANTRE, MONTRE, SI … ALÒ … SINON, REPETE … JISKASKE — oswa ak yon ÒGANIGRAM, yon dyagram fòm ki konekte ak flèch: yon OVAL pou kòmansman ak fen, yon PARALELOGRAM pou antre ak sòti, yon REKTANG pou yon tretman (yon kalkil oswa yon aksyon) ak yon LOZANJ pou yon desizyon ki gen de sòti, Wi ak Non. Nan leson sa a, ou dekri òganigram yo ak mo; ou pa janm bezwen fè youn ak men w.",
+   "TWA BLÒK DEBAZ YO. Tout algoritm, kèlkeswa gwosè l, fèt ak twa estrikti. SEKANS: etap youn apre lòt, nan lòd. SELEKSYON: yon desizyon — SI yon kondisyon vre ALÒ fè yon bagay, SINON fè yon lòt (SI nòt la se 50 oswa plis ALÒ montre « pase » SINON montre « eseye ankò »). ITERASYON (yon bouk): repete etap yo. Yon bouk AK KONTÈ repete yon kantite fwa fiks (repete 10 fwa: fè yon pon); an Python, « for i in range(10): ». Yon bouk AK KONDISYON repete toutotan yon bagay vre (oswa jiskaske li vin vre) (kontinye vire labouyi a jiskaske li epè); an Python, « while …: ». Yon bouk anndan yon lòt bouk se yon bouk ANBRIKE: 3 ranje 4 chèz, etap anndan an fèt 3 × 4 = 12 fwa. Yon VARYAB se yon bwat ki gen yon non ki kenbe yon valè ki ka chanje, tankou « total » oswa « score »; « total = total + 5 » vle di « pran ansyen total la, ajoute 5, mete rezilta a tounen nan total ».",
+   "SWIV AK DEBOGE. Pou tcheke yon algoritm san òdinatè, ou SWIV li etap pa etap epi ou ekri valè chak varyab nan yon TABLO TRAS, yon liy pou chak etap oswa pou chak tou bouk la. Yon erè nan yon pwogram rele yon BUG, epi jwenn li ak korije l se DEBOGE. Gen twa kalite erè. Yon ERÈ SENTAKS kraze règ langaj la (yon parantèz oswa yon de pwen ki manke) — pwogram nan pa kòmanse ditou. Yon ERÈ PANDAN EGZEKISYON rive pandan pwogram nan ap mache (divize pa zewo, oswa mande 10yèm eleman yon lis ki gen 5) epi li fè l kraze. Yon ERÈ LOJIK se pi difisil la: pwogram nan mache men li bay move repons, pa egzanp yon bouk ki kanpe yon tou twò bonè (yon erè « pa youn ») oswa yon bouk ki pa janm kanpe (yon « bouk san fen »). Pou jwenn bug yo, pwogramè yo teste ak twa kalite done: done NÒMAL (valè òdinè ki dwe mache), done LIMIT (valè ki sou bò egzak sa ki pèmèt, ak jis deyò l) ak MOVE DONE (valè ki pa bon, tankou lèt ki tape kote yo tann yon nimewo).",
+   "CHÈCHE, TRIYE AK REZONE. Yon RECHÈCH LINEYÈ tcheke eleman yo youn pa youn depi nan kòmansman; nan pi move ka a li tcheke tout, kidonk 1 000 eleman ka mande 1 000 konparezon. Yon RECHÈCH BINÈ mache sèlman sou yon lis ki TRIYE: gade eleman nan mitan an; si se sa w ap chèche a, kanpe; si sa w ap chèche a pi piti, kenbe sèlman mwatye gòch la, sinon mwatye dwat la; rekòmanse. Chak konparezon koupe lis la an de, kidonk pi move ka a se pi piti nimewo k kote 2 pisans k depase kantite eleman yo: pou 1 000 eleman, 2¹⁰ = 1 024 > 1 000, kidonk 10 konparezon pou pi plis. Yon TRIYAJ BUL pase nan lis la, li konpare vwazen yo epi li chanje plas yo lè yo pa nan bon lòd; yon pasaj sou n eleman fè n − 1 konparezon, epi si chak pasaj kanpe yon plas pi bonè, triye 5 eleman mande pou pi plis 4 + 3 + 2 + 1 = 10 konparezon. Desizyon yo sèvi ak lojik BOOLEYEN, kote chak kondisyon Vre (1) oswa Fo (0): A AND B vre sèlman lè tou de vre; A OR B vre lè omwen youn vre; NOT A ranvèse valè a. Yon TABLO VERITE bay tout konbinezon yo: 2 antre bay 2² = 4 liy, 3 antre bay 2³ = 8 liy.",
+   "POUKISA SA ENPÒTAN. Se algoritm ki deside ki videyo yon telefòn pwopoze, ki jan yon aplikasyon kat jwenn wout ki pi rapid la, ki jan yon bank tcheke yon peman ak ki jan yon sèvis meteyo fè mezi yo tounen yon previzyon. Konnen ki jan yo mache ede w sèvi ak yo avèk sajès epi, pita, ekri pa w. Si yon bagay difisil nan leson sa a, mande yon paran oswa yon granmoun ou fè konfyans pou swiv yon algoritm avè w — eksplike chak etap fò se youn nan pi bon fason pwogramè yo jwenn pwòp bug yo."
+  ],
+  "es": [
+   "¿QUÉ ES UN ALGORITMO? Un algoritmo es una lista de pasos que resuelve un problema. Una receta de arroz con frijoles (diri ak pwa), las indicaciones para llegar a casa de un amigo y el método de la división larga son algoritmos. Una computadora solo puede seguir un algoritmo si es: PRECISO (cada paso dice exactamente qué hacer — «añadir un poco de sal» no es preciso, «añadir 1 cucharadita de sal» sí), ORDENADO (los pasos siguen un orden fijo), SIN AMBIGÜEDAD (cada paso se entiende de una sola manera) y FINITO (termina después de un número de pasos). Una computadora es muy rápida pero no tiene sentido común: hace exactamente lo que dicen los pasos, aunque estén mal. Un PROGRAMA es un algoritmo escrito en un lenguaje de programación como Python, para que una computadora lo ejecute.",
+   "PENSAR COMO UN INFORMÁTICO. Antes de escribir los pasos, los programadores usan cuatro hábitos, que se suelen llamar pensamiento computacional. DESCOMPOSICIÓN: dividir un problema grande en otros pequeños (una app de horario escolar = guardar las clases + comprobar choques + mostrar el día). RECONOCIMIENTO DE PATRONES: notar lo que se repite (cada clase tiene una materia, un profesor, un aula y una hora). ABSTRACCIÓN: quedarse solo con los detalles que importan e ignorar el resto (el mapa de una ruta de tap-tap necesita las paradas y su orden, no el color de las casas). DISEÑO DEL ALGORITMO: escribir los pasos. Los programadores suelen planear con PSEUDOCÓDIGO — pasos en palabras sencillas y ordenadas como LEER, MOSTRAR, SI … ENTONCES … SI NO, REPETIR … HASTA — o con un DIAGRAMA DE FLUJO, un esquema de figuras unidas con flechas: un ÓVALO para el inicio y el fin, un PARALELOGRAMO para la entrada y la salida, un RECTÁNGULO para un proceso (un cálculo o una acción) y un ROMBO para una decisión con dos salidas, Sí y No. En esta lección describes los diagramas con palabras; nunca necesitas hacer uno a mano.",
+   "LOS TRES BLOQUES BÁSICOS. Todo algoritmo, por grande que sea, se construye con tres estructuras. SECUENCIA: pasos uno tras otro, en orden. SELECCIÓN: una decisión — SI una condición es verdadera ENTONCES hacer una cosa, SI NO hacer otra (SI la nota es 50 o más ENTONCES mostrar «aprobado» SI NO mostrar «inténtalo de nuevo»). ITERACIÓN (un bucle): repetir pasos. Un bucle CON CONTADOR se repite un número fijo de veces (repetir 10 veces: hacer una flexión); en Python, «for i in range(10):». Un bucle CON CONDICIÓN se repite mientras algo sea verdadero (o hasta que lo sea) (seguir removiendo la papilla hasta que espese); en Python, «while …:». Un bucle dentro de otro es un bucle ANIDADO: 3 filas de 4 sillas, y el paso interior se ejecuta 3 × 4 = 12 veces. Una VARIABLE es una caja con nombre que guarda un valor que puede cambiar, como «total» o «score»; «total = total + 5» significa «toma el total anterior, súmale 5 y guarda el resultado otra vez en total».",
+   "SEGUIR Y DEPURAR. Para comprobar un algoritmo sin computadora, lo SIGUES paso a paso y anotas el valor de cada variable en una TABLA DE TRAZA, una fila por paso o por vuelta del bucle. Un fallo en un programa se llama ERROR o bug, y encontrarlo y corregirlo es DEPURAR. Hay tres tipos de error. Un ERROR DE SINTAXIS rompe las reglas del lenguaje (falta un paréntesis o unos dos puntos) — el programa no arranca. Un ERROR DE EJECUCIÓN ocurre mientras el programa funciona (dividir entre cero, o pedir el elemento 10 de una lista de 5) y lo hace fallar. Un ERROR DE LÓGICA es el más difícil: el programa funciona pero da una respuesta equivocada, por ejemplo un bucle que se detiene una vuelta antes (un error «por uno») o un bucle que nunca termina (un «bucle infinito»). Para encontrar errores, los programadores prueban con tres tipos de datos: datos NORMALES (valores corrientes que deben funcionar), datos LÍMITE (valores justo en el borde de lo permitido, y justo fuera) y datos ERRÓNEOS (valores equivocados, como letras escritas donde se espera un número).",
+   "BUSCAR, ORDENAR Y RAZONAR. Una BÚSQUEDA LINEAL revisa los elementos uno por uno desde el principio; en el peor caso los revisa todos, así que 1000 elementos pueden requerir 1000 comparaciones. Una BÚSQUEDA BINARIA solo funciona en una lista ORDENADA: mira el elemento del medio; si es el buscado, para; si el buscado es menor, quédate solo con la mitad izquierda, si no con la derecha; repite. Cada comparación parte la lista por la mitad, así que el peor caso es el menor número k tal que 2 elevado a k supera el número de elementos: para 1000 elementos, 2¹⁰ = 1024 > 1000, así que como máximo 10 comparaciones. Un ORDENAMIENTO DE BURBUJA recorre la lista comparando vecinos y cambiándolos de lugar cuando están en mal orden; una pasada sobre n elementos hace n − 1 comparaciones, y si cada pasada se detiene un lugar antes, ordenar 5 elementos requiere como máximo 4 + 3 + 2 + 1 = 10 comparaciones. Las decisiones usan lógica BOOLEANA, donde cada condición es Verdadera (1) o Falsa (0): A AND B (y) solo es verdadero si ambos lo son; A OR B (o) es verdadero si al menos uno lo es; NOT A (no) invierte el valor. Una TABLA DE VERDAD enumera todas las combinaciones: 2 entradas dan 2² = 4 filas, 3 entradas dan 2³ = 8 filas.",
+   "POR QUÉ IMPORTA. Los algoritmos deciden qué video sugiere un teléfono, cómo una app de mapas encuentra la ruta más rápida, cómo un banco revisa un pago y cómo un servicio meteorológico convierte mediciones en un pronóstico. Saber cómo funcionan te ayuda a usarlos con sensatez y, más adelante, a escribir los tuyos. Si algo de esta lección te resulta difícil, pide a tu madre, a tu padre o a un adulto de confianza que siga un algoritmo contigo — explicar cada paso en voz alta es una de las mejores formas en que los programadores encuentran sus propios errores."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A market seller in Croix-des-Bossales sells mangoes at 25 gourdes each and gives 10% off when a customer buys 5 or more. Write the algorithm in pseudocode, then trace it for a customer who buys 6 mangoes.",
+    "fr": "Une marchande du marché de la Croix-des-Bossales vend des mangues 25 gourdes pièce et fait 10 % de réduction quand un client en achète 5 ou plus. Écris l’algorithme en pseudocode, puis suis-le pour un client qui achète 6 mangues.",
+    "ht": "Yon machann nan mache Kwadebosal vann mango 25 goud pyès epi li fè 10% rabè lè yon kliyan achte 5 oswa plis. Ekri algoritm nan an pseudokòd, epi swiv li pou yon kliyan ki achte 6 mango.",
+    "es": "Una vendedora del mercado de Croix-des-Bossales vende mangos a 25 gourdes cada uno y hace un 10 % de descuento cuando un cliente compra 5 o más. Escribe el algoritmo en pseudocódigo y luego síguelo para un cliente que compra 6 mangos."
+   },
+   "steps": {
+    "en": [
+     "Decompose: we need the number of mangoes (input), the price before the discount (process), a decision about the discount (selection) and the amount to pay (output).",
+     "Pseudocode: INPUT n · total ← n × 25 · IF n ≥ 5 THEN total ← total × 0.9 · OUTPUT total.",
+     "As a flowchart in words: oval ‘Start’ → parallelogram ‘Input n’ → rectangle ‘total = n × 25’ → diamond ‘n ≥ 5?’ — Yes → rectangle ‘total = total × 0.9’; No → skip it → parallelogram ‘Output total’ → oval ‘End’.",
+     "Trace with n = 6: total = 6 × 25 = 150. Is 6 ≥ 5? Yes, so total = 150 × 0.9 = 135.",
+     "Test the boundary too: n = 5 gives 125 × 0.9 = 112.5 (discount), n = 4 gives 100 (no discount) — the condition must be ‘≥ 5’, not ‘> 5’."
+    ],
+    "fr": [
+     "Décompose : il faut le nombre de mangues (entrée), le prix avant réduction (traitement), une décision sur la réduction (sélection) et la somme à payer (sortie).",
+     "Pseudocode : ENTRER n · total ← n × 25 · SI n ≥ 5 ALORS total ← total × 0,9 · AFFICHER total.",
+     "En organigramme décrit avec des mots : ovale « Début » → parallélogramme « Entrer n » → rectangle « total = n × 25 » → losange « n ≥ 5 ? » — Oui → rectangle « total = total × 0,9 » ; Non → on le saute → parallélogramme « Afficher total » → ovale « Fin ».",
+     "Trace avec n = 6 : total = 6 × 25 = 150. 6 ≥ 5 ? Oui, donc total = 150 × 0,9 = 135.",
+     "Teste aussi la limite : n = 5 donne 125 × 0,9 = 112,5 (réduction), n = 4 donne 100 (pas de réduction) — la condition doit être « ≥ 5 », pas « > 5 »."
+    ],
+    "ht": [
+     "Dekonpoze: nou bezwen kantite mango yo (antre), pri a anvan rabè a (tretman), yon desizyon sou rabè a (seleksyon) ak kòb pou peye a (sòti).",
+     "Pseudokòd: ANTRE n · total ← n × 25 · SI n ≥ 5 ALÒ total ← total × 0,9 · MONTRE total.",
+     "Kòm òganigram dekri ak mo: oval « Kòmansman » → paralelogram « Antre n » → rektang « total = n × 25 » → lozanj « n ≥ 5? » — Wi → rektang « total = total × 0,9 »; Non → sote l → paralelogram « Montre total » → oval « Fen ».",
+     "Tras ak n = 6: total = 6 × 25 = 150. Èske 6 ≥ 5? Wi, kidonk total = 150 × 0,9 = 135.",
+     "Teste limit la tou: n = 5 bay 125 × 0,9 = 112,5 (gen rabè), n = 4 bay 100 (pa gen rabè) — kondisyon an dwe « ≥ 5 », pa « > 5 »."
+    ],
+    "es": [
+     "Descompón: necesitamos el número de mangos (entrada), el precio antes del descuento (proceso), una decisión sobre el descuento (selección) y lo que hay que pagar (salida).",
+     "Pseudocódigo: LEER n · total ← n × 25 · SI n ≥ 5 ENTONCES total ← total × 0,9 · MOSTRAR total.",
+     "Como diagrama de flujo descrito con palabras: óvalo «Inicio» → paralelogramo «Leer n» → rectángulo «total = n × 25» → rombo «¿n ≥ 5?» — Sí → rectángulo «total = total × 0,9»; No → se salta → paralelogramo «Mostrar total» → óvalo «Fin».",
+     "Traza con n = 6: total = 6 × 25 = 150. ¿6 ≥ 5? Sí, así que total = 150 × 0,9 = 135.",
+     "Prueba también el límite: n = 5 da 125 × 0,9 = 112,5 (descuento), n = 4 da 100 (sin descuento) — la condición debe ser «≥ 5», no «> 5»."
+    ]
+   },
+   "answer": {
+    "en": "The customer pays 135 gourdes.",
+    "fr": "Le client paie 135 gourdes.",
+    "ht": "Kliyan an peye 135 goud.",
+    "es": "El cliente paga 135 gourdes."
+   }
+  },
+  {
+   "q": {
+    "en": "Use a binary search to find 37 in the sorted list 3, 8, 15, 22, 37, 41, 56. How many comparisons does it take, and how many would a linear search take?",
+    "fr": "Utilise une recherche dichotomique pour trouver 37 dans la liste triée 3, 8, 15, 22, 37, 41, 56. Combien de comparaisons faut-il, et combien en faudrait-il avec une recherche linéaire ?",
+    "ht": "Sèvi ak yon rechèch binè pou jwenn 37 nan lis triye sa a: 3, 8, 15, 22, 37, 41, 56. Konbyen konparezon sa pran, e konbyen yon rechèch lineyè t ap pran?",
+    "es": "Usa una búsqueda binaria para encontrar 37 en la lista ordenada 3, 8, 15, 22, 37, 41, 56. ¿Cuántas comparaciones hacen falta y cuántas haría una búsqueda lineal?"
+   },
+   "steps": {
+    "en": [
+     "The list is sorted, so binary search may be used. There are 7 items; the middle one is the 4th: 22.",
+     "Comparison 1: 37 > 22, so keep only the right half: 37, 41, 56.",
+     "Comparison 2: the middle of 37, 41, 56 is 41; 37 < 41, so keep the left part: 37.",
+     "Comparison 3: 37 = 37 — found. Binary search: 3 comparisons.",
+     "Linear search checks 3, 8, 15, 22, 37: it finds 37 at the 5th comparison. On 7 items the gap is small, but on 1,000 items binary search needs at most 10 comparisons against up to 1,000."
+    ],
+    "fr": [
+     "La liste est triée, on peut donc utiliser la recherche dichotomique. Il y a 7 éléments ; celui du milieu est le 4e : 22.",
+     "Comparaison 1 : 37 > 22, on garde seulement la moitié droite : 37, 41, 56.",
+     "Comparaison 2 : le milieu de 37, 41, 56 est 41 ; 37 < 41, on garde la partie gauche : 37.",
+     "Comparaison 3 : 37 = 37 — trouvé. Recherche dichotomique : 3 comparaisons.",
+     "La recherche linéaire vérifie 3, 8, 15, 22, 37 : elle trouve 37 à la 5e comparaison. Sur 7 éléments l’écart est petit, mais sur 1 000 éléments la recherche dichotomique demande au plus 10 comparaisons contre jusqu’à 1 000."
+    ],
+    "ht": [
+     "Lis la triye, kidonk nou ka sèvi ak rechèch binè. Gen 7 eleman; sa ki nan mitan an se 4yèm nan: 22.",
+     "Konparezon 1: 37 > 22, kidonk kenbe sèlman mwatye dwat la: 37, 41, 56.",
+     "Konparezon 2: mitan 37, 41, 56 se 41; 37 < 41, kidonk kenbe pati gòch la: 37.",
+     "Konparezon 3: 37 = 37 — jwenn li. Rechèch binè: 3 konparezon.",
+     "Rechèch lineyè tcheke 3, 8, 15, 22, 37: li jwenn 37 nan 5yèm konparezon an. Sou 7 eleman diferans lan piti, men sou 1 000 eleman rechèch binè bezwen pou pi plis 10 konparezon kont jiska 1 000."
+    ],
+    "es": [
+     "La lista está ordenada, así que se puede usar la búsqueda binaria. Hay 7 elementos; el del medio es el 4.º: 22.",
+     "Comparación 1: 37 > 22, así que nos quedamos con la mitad derecha: 37, 41, 56.",
+     "Comparación 2: el medio de 37, 41, 56 es 41; 37 < 41, así que nos quedamos con la parte izquierda: 37.",
+     "Comparación 3: 37 = 37 — encontrado. Búsqueda binaria: 3 comparaciones.",
+     "La búsqueda lineal revisa 3, 8, 15, 22, 37: encuentra 37 en la 5.ª comparación. Con 7 elementos la diferencia es pequeña, pero con 1000 elementos la búsqueda binaria necesita como máximo 10 comparaciones frente a hasta 1000."
+    ]
+   },
+   "answer": {
+    "en": "Binary search: 3 comparisons; linear search: 5.",
+    "fr": "Recherche dichotomique : 3 comparaisons ; recherche linéaire : 5.",
+    "ht": "Rechèch binè: 3 konparezon; rechèch lineyè: 5.",
+    "es": "Búsqueda binaria: 3 comparaciones; búsqueda lineal: 5."
+   }
+  },
+  {
+   "q": {
+    "en": "This program should count 1, 2, 3, 4, 5 and then stop, but it never stops. Trace it, name the kind of error and fix it.",
+    "fr": "Ce programme devrait compter 1, 2, 3, 4, 5 puis s’arrêter, mais il ne s’arrête jamais. Suis-le, nomme le type d’erreur et corrige-le.",
+    "ht": "Pwogram sa a ta dwe konte 1, 2, 3, 4, 5 epi kanpe, men li pa janm kanpe. Swiv li, bay non kalite erè a epi korije l.",
+    "es": "Este programa debería contar 1, 2, 3, 4, 5 y detenerse, pero nunca se detiene. Síguelo, di qué tipo de error es y corrígelo."
+   },
+   "code": "n = 1\nwhile n <= 5:\n    print(n)",
+   "steps": {
+    "en": [
+     "Trace table: before the loop n = 1. Turn 1: is 1 ≤ 5? Yes → show 1. Turn 2: n is still 1 → show 1 again …",
+     "n never changes, so the condition ‘n ≤ 5’ stays true for ever: an infinite loop.",
+     "The program runs and breaks no rule of the language, so it is not a syntax error; it does not crash, so it is not a runtime error. It is a LOGIC error.",
+     "Fix: add the line ‘n = n + 1’ inside the loop (indented under the while), after showing n.",
+     "Trace again: n = 1, 2, 3, 4, 5 are shown; then n becomes 6, ‘6 ≤ 5’ is false and the loop stops. Boundary check: 5 is shown, 6 is not."
+    ],
+    "fr": [
+     "Table de trace : avant la boucle n = 1. Tour 1 : 1 ≤ 5 ? Oui → afficher 1. Tour 2 : n vaut toujours 1 → afficher 1 encore …",
+     "n ne change jamais, donc la condition « n ≤ 5 » reste vraie pour toujours : une boucle infinie.",
+     "Le programme tourne et n’enfreint aucune règle du langage, ce n’est donc pas une erreur de syntaxe ; il ne plante pas, ce n’est donc pas une erreur d’exécution. C’est une erreur de LOGIQUE.",
+     "Correction : ajouter la ligne « n = n + 1 » dans la boucle (en retrait sous le while), après l’affichage de n.",
+     "Nouvelle trace : n = 1, 2, 3, 4, 5 sont affichés ; puis n devient 6, « 6 ≤ 5 » est faux et la boucle s’arrête. Vérification de la limite : 5 est affiché, 6 ne l’est pas."
+    ],
+    "ht": [
+     "Tablo tras: anvan bouk la n = 1. Tou 1: èske 1 ≤ 5? Wi → montre 1. Tou 2: n toujou 1 → montre 1 ankò …",
+     "n pa janm chanje, kidonk kondisyon « n ≤ 5 » rete vre pou tout tan: yon bouk san fen.",
+     "Pwogram nan mache epi li pa kraze okenn règ langaj la, kidonk se pa yon erè sentaks; li pa kraze, kidonk se pa yon erè pandan egzekisyon. Se yon erè LOJIK.",
+     "Koreksyon: ajoute liy « n = n + 1 » anndan bouk la (an retrè anba while la), apre ou fin montre n.",
+     "Swiv li ankò: n = 1, 2, 3, 4, 5 parèt; apre sa n vin 6, « 6 ≤ 5 » fo epi bouk la kanpe. Tchek limit: 5 parèt, 6 pa parèt."
+    ],
+    "es": [
+     "Tabla de traza: antes del bucle n = 1. Vuelta 1: ¿1 ≤ 5? Sí → mostrar 1. Vuelta 2: n sigue valiendo 1 → mostrar 1 otra vez …",
+     "n nunca cambia, así que la condición «n ≤ 5» sigue siendo verdadera para siempre: un bucle infinito.",
+     "El programa funciona y no rompe ninguna regla del lenguaje, así que no es un error de sintaxis; no falla, así que no es un error de ejecución. Es un error de LÓGICA.",
+     "Corrección: añadir la línea «n = n + 1» dentro del bucle (con sangría bajo el while), después de mostrar n.",
+     "Nueva traza: se muestran n = 1, 2, 3, 4, 5; luego n vale 6, «6 ≤ 5» es falso y el bucle se detiene. Comprobación del límite: se muestra 5, no se muestra 6."
+    ]
+   },
+   "answer": {
+    "en": "A logic error (infinite loop); fix: add n = n + 1 inside the loop.",
+    "fr": "Une erreur de logique (boucle infinie) ; correction : ajouter n = n + 1 dans la boucle.",
+    "ht": "Yon erè lojik (bouk san fen); koreksyon: ajoute n = n + 1 anndan bouk la.",
+    "es": "Un error de lógica (bucle infinito); corrección: añadir n = n + 1 dentro del bucle."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "What an algorithm is: precise, ordered, unambiguous, finite steps; sequence; decomposition, pattern recognition and abstraction; writing a recipe as an algorithm",
+    "fr": "Ce qu’est un algorithme : des étapes précises, ordonnées, sans ambiguïté et finies ; la séquence ; décomposition, reconnaissance de motifs et abstraction ; écrire une recette comme un algorithme",
+    "ht": "Sa yon algoritm ye: etap presi, nan lòd, pa doub sans epi ki fini; sekans; dekonpozisyon, rekonesans modèl ak abstraksyon; ekri yon resèt tankou yon algoritm",
+    "es": "Qué es un algoritmo: pasos precisos, ordenados, sin ambigüedad y finitos; la secuencia; descomposición, reconocimiento de patrones y abstracción; escribir una receta como un algoritmo"
+   },
+   "world": {
+    "en": "The word ‘algorithm’ comes from the name of Muhammad ibn Mūsā al-Khwārizmī, a scholar who worked in Baghdad in the 9th century. His book on calculating with the Hindu–Arabic numerals was translated into Latin, where his name became ‘Algoritmi’; the methods became known as ‘algorism’, and later ‘algorithm’.",
+    "fr": "Le mot « algorithme » vient du nom de Muhammad ibn Mūsā al-Khwārizmī, un savant qui travaillait à Bagdad au IXe siècle. Son livre sur le calcul avec les chiffres indo-arabes a été traduit en latin, où son nom est devenu « Algoritmi » ; ses méthodes ont pris le nom d’« algorisme », puis d’« algorithme ».",
+    "ht": "Mo « algoritm » nan soti nan non Muhammad ibn Mūsā al-Khwārizmī, yon savan ki t ap travay Bagdad nan 9yèm syèk la. Yo te tradui liv li sou kalkil ak chif endo-arab yo an laten, kote non l te vin « Algoritmi »; metòd li yo te pran non « algoris », epi pita « algoritm ».",
+    "es": "La palabra «algoritmo» viene del nombre de Muhammad ibn Mūsā al-Juarismi, un sabio que trabajó en Bagdad en el siglo IX. Su libro sobre el cálculo con las cifras indoarábigas se tradujo al latín, donde su nombre se convirtió en «Algoritmi»; sus métodos se llamaron «algorismo» y más tarde «algoritmo»."
+   }
+  },
+  {
+   "focus": {
+    "en": "Selection: if–then–else, conditions and comparisons (=, ≠, <, >, ≤, ≥); flowcharts described in words (oval, parallelogram, rectangle, diamond); Boolean logic AND, OR, NOT and truth tables",
+    "fr": "La sélection : si–alors–sinon, conditions et comparaisons (=, ≠, <, >, ≤, ≥) ; organigrammes décrits avec des mots (ovale, parallélogramme, rectangle, losange) ; logique booléenne ET, OU, NON et tables de vérité",
+    "ht": "Seleksyon: si–alò–sinon, kondisyon ak konparezon (=, ≠, <, >, ≤, ≥); òganigram dekri ak mo (oval, paralelogram, rektang, lozanj); lojik booleyen AND, OR, NOT ak tablo verite",
+    "es": "La selección: si–entonces–si no, condiciones y comparaciones (=, ≠, <, >, ≤, ≥); diagramas de flujo descritos con palabras (óvalo, paralelogramo, rectángulo, rombo); lógica booleana AND, OR, NOT y tablas de verdad"
+   },
+   "world": {
+    "en": "George Boole, a mathematician who taught in Cork, Ireland, published ‘The Laws of Thought’ in 1854, an algebra in which statements are only true or false. Almost a century later, engineers used his ideas to design the switching circuits inside computers — every ‘if’ in a phone app still rests on Boolean logic.",
+    "fr": "George Boole, un mathématicien qui enseignait à Cork, en Irlande, a publié « Les Lois de la pensée » en 1854, une algèbre où les énoncés sont seulement vrais ou faux. Près d’un siècle plus tard, des ingénieurs ont utilisé ses idées pour concevoir les circuits de commutation des ordinateurs — chaque « si » d’une appli de téléphone repose encore sur la logique booléenne.",
+    "ht": "George Boole, yon matematisyen ki t ap anseye Cork, an Irland, te pibliye « Lwa Panse yo » an 1854, yon aljèb kote deklarasyon yo sèlman vre oswa fo. Prèske yon syèk apre, enjenyè yo te sèvi ak lide l yo pou konsevwa sikui komitasyon ki anndan òdinatè yo — chak « si » nan yon aplikasyon telefòn toujou chita sou lojik booleyen.",
+    "es": "George Boole, un matemático que enseñaba en Cork, Irlanda, publicó «Las leyes del pensamiento» en 1854, un álgebra en la que las afirmaciones solo son verdaderas o falsas. Casi un siglo después, los ingenieros usaron sus ideas para diseñar los circuitos de conmutación de las computadoras — cada «si» de una app del teléfono sigue apoyándose en la lógica booleana."
+   }
+  },
+  {
+   "focus": {
+    "en": "Iteration: count-controlled loops (for), condition-controlled loops (while / repeat until), nested loops; variables and counters; trace tables for loops",
+    "fr": "L’itération : boucles à compteur (for), boucles à condition (while / répéter jusqu’à), boucles imbriquées ; variables et compteurs ; tables de trace pour les boucles",
+    "ht": "Iterasyon: bouk ak kontè (for), bouk ak kondisyon (while / repete jiskaske), bouk anbrike; varyab ak kontè; tablo tras pou bouk yo",
+    "es": "La iteración: bucles con contador (for), bucles con condición (while / repetir hasta), bucles anidados; variables y contadores; tablas de traza para bucles"
+   },
+   "world": {
+    "en": "In Lyon, France, Joseph-Marie Jacquard built a loom in the early 1800s that wove patterns from a chain of punched cards — a repeated pattern was simply the same cards used again, like a loop. In 1843 Ada Lovelace published notes on Charles Babbage’s planned Analytical Engine, which was meant to read punched cards too; they include a step-by-step method for calculating Bernoulli numbers with repeated operations, often called the first published computer program.",
+    "fr": "À Lyon, en France, Joseph-Marie Jacquard a construit au début des années 1800 un métier à tisser qui tissait des motifs à partir d’une chaîne de cartes perforées — un motif répété, c’était simplement les mêmes cartes réutilisées, comme une boucle. En 1843, Ada Lovelace a publié des notes sur la Machine analytique prévue par Charles Babbage, qui devait elle aussi lire des cartes perforées ; elles contiennent une méthode pas à pas pour calculer les nombres de Bernoulli avec des opérations répétées, souvent appelée le premier programme informatique publié.",
+    "ht": "Lyon, an Frans, Joseph-Marie Jacquard te konstwi nan kòmansman ane 1800 yo yon machin pou tise ki te tise desen apati yon chenn kat pèfore — yon desen ki repete se te menm kat yo ankò, tankou yon bouk. An 1843, Ada Lovelace te pibliye nòt sou Machin Analitik Charles Babbage te planifye a, ki te dwe li kat pèfore tou; ladan yo gen yon metòd etap pa etap pou kalkile nonm Bernoulli yo ak operasyon ki repete, yo souvan rele l premye pwogram enfòmatik ki te pibliye.",
+    "es": "En Lyon, Francia, Joseph-Marie Jacquard construyó a comienzos del siglo XIX un telar que tejía dibujos a partir de una cadena de tarjetas perforadas — un dibujo repetido era simplemente las mismas tarjetas usadas otra vez, como un bucle. En 1843 Ada Lovelace publicó notas sobre la Máquina Analítica que planeaba Charles Babbage, que también debía leer tarjetas perforadas; incluyen un método paso a paso para calcular los números de Bernoulli con operaciones repetidas, a menudo llamado el primer programa informático publicado."
+   }
+  },
+  {
+   "focus": {
+    "en": "Searching and sorting: linear search, binary search on a sorted list (halving, worst cases), bubble sort (passes, comparisons, swaps); Euclid’s algorithm for the greatest common divisor",
+    "fr": "Chercher et trier : recherche linéaire, recherche dichotomique dans une liste triée (moitiés, pires cas), tri à bulles (passages, comparaisons, échanges) ; l’algorithme d’Euclide pour le plus grand commun diviseur",
+    "ht": "Chèche ak triye: rechèch lineyè, rechèch binè nan yon lis triye (mwatye, pi move ka), triyaj bul (pasaj, konparezon, chanjman plas); algoritm Euclid pou pi gran divizè komen",
+    "es": "Buscar y ordenar: búsqueda lineal, búsqueda binaria en una lista ordenada (mitades, peores casos), ordenamiento de burbuja (pasadas, comparaciones, intercambios); el algoritmo de Euclides para el máximo común divisor"
+   },
+   "world": {
+    "en": "Euclid’s method for the greatest common divisor appears in his ‘Elements’, written in Alexandria, Egypt, about 300 BCE: keep replacing the larger number by the remainder of dividing it by the smaller, until the remainder is 0. It is one of the oldest algorithms still in daily use — computers run it, for example, when they simplify fractions and in some security codes.",
+    "fr": "La méthode d’Euclide pour le plus grand commun diviseur figure dans ses « Éléments », écrits à Alexandrie, en Égypte, vers 300 av. J.-C. : remplacer sans cesse le plus grand nombre par le reste de sa division par le plus petit, jusqu’à ce que le reste soit 0. C’est l’un des plus anciens algorithmes encore utilisés chaque jour — les ordinateurs l’exécutent, par exemple, pour simplifier des fractions et dans certains codes de sécurité.",
+    "ht": "Metòd Euclid pou pi gran divizè komen an parèt nan « Eleman » li yo, li te ekri Aleksandri, ann Ejip, anviwon 300 anvan epòk nou an: toujou ranplase pi gwo nonm nan pa rès divizyon l pa pi piti a, jiskaske rès la vin 0. Se youn nan pi ansyen algoritm yo toujou sèvi chak jou — òdinatè yo egzekite l, pa egzanp, pou senplifye fraksyon ak nan kèk kòd sekirite.",
+    "es": "El método de Euclides para el máximo común divisor aparece en sus «Elementos», escritos en Alejandría, Egipto, hacia el 300 a. C.: sustituir una y otra vez el número mayor por el resto de dividirlo entre el menor, hasta que el resto sea 0. Es uno de los algoritmos más antiguos que se siguen usando a diario — las computadoras lo ejecutan, por ejemplo, para simplificar fracciones y en algunos códigos de seguridad."
+   }
+  },
+  {
+   "focus": {
+    "en": "Debugging: syntax, runtime and logic errors, off-by-one errors and infinite loops; tracing to find bugs; normal, boundary and erroneous test data",
+    "fr": "Déboguer : erreurs de syntaxe, d’exécution et de logique, erreurs « de un » et boucles infinies ; suivre un programme pour trouver les bogues ; données de test normales, limites et erronées",
+    "ht": "Deboge: erè sentaks, erè pandan egzekisyon ak erè lojik, erè « pa youn » ak bouk san fen; swiv yon pwogram pou jwenn bug; done tès nòmal, limit ak move done",
+    "es": "Depurar: errores de sintaxis, de ejecución y de lógica, errores «por uno» y bucles infinitos; seguir un programa para encontrar errores; datos de prueba normales, límite y erróneos"
+   },
+   "world": {
+    "en": "On 9 September 1947, the team working on the Harvard Mark II computer, which included Grace Hopper, found a moth stuck in one of its relays and taped it into the log book with the note ‘first actual case of bug being found’. The word ‘bug’ for a fault was already older — engineers such as Thomas Edison used it in the 1800s — but the story made ‘debugging’ famous.",
+    "fr": "Le 9 septembre 1947, l’équipe de l’ordinateur Harvard Mark II, dont faisait partie Grace Hopper, a trouvé un papillon de nuit coincé dans un de ses relais et l’a collé dans le journal de bord avec la note « premier cas réel de bogue (bug) trouvé ». Le mot « bug » pour une panne était déjà plus ancien — des ingénieurs comme Thomas Edison l’employaient au XIXe siècle — mais cette histoire a rendu célèbre le mot « débogage ».",
+    "ht": "9 septanm 1947, ekip ki t ap travay sou òdinatè Harvard Mark II la, kote Grace Hopper te ye, te jwenn yon papiyon lannwit ki te kole nan youn nan rele li yo epi yo te kole l nan jounal travay la ak nòt « premye vrè ka bug yo jwenn ». Mo « bug » pou yon pàn te pi ansyen deja — enjenyè tankou Thomas Edison te sèvi avè l nan ane 1800 yo — men istwa sa a fè mo « debogaj » vin popilè.",
+    "es": "El 9 de septiembre de 1947, el equipo de la computadora Harvard Mark II, del que formaba parte Grace Hopper, encontró una polilla atrapada en uno de sus relés y la pegó en el cuaderno de registro con la nota «primer caso real de bug encontrado». La palabra «bug» para una falla ya era más antigua — ingenieros como Thomas Edison la usaban en el siglo XIX — pero esta historia hizo famosa la palabra «depuración»."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Write typed pseudocode for a mango stall program that keeps asking for the number of mangoes bought by each customer, gives 10% off for 5 or more, and stops when the seller types 0; at the end it shows the total money taken. Label the parts that are sequence, selection and iteration, and say whether your loop is count-controlled or condition-controlled and why.",
+   "fr": "Écris en pseudocode (tapé) un programme pour un étal de mangues qui demande sans cesse le nombre de mangues achetées par chaque client, fait 10 % de réduction à partir de 5, et s’arrête quand la marchande tape 0 ; à la fin il affiche l’argent total encaissé. Indique les parties qui sont séquence, sélection et itération, et dis si ta boucle est à compteur ou à condition, et pourquoi.",
+   "ht": "Ekri an pseudokòd (tape) yon pwogram pou yon ti komès mango ki toujou mande kantite mango chak kliyan achte, ki fè 10% rabè apati 5, epi ki kanpe lè machann nan tape 0; nan fen an li montre tout kòb li touche. Make pati ki se sekans, seleksyon ak iterasyon, epi di si bouk ou a se ak kontè oswa ak kondisyon, e poukisa.",
+   "es": "Escribe en pseudocódigo (escrito) un programa para un puesto de mangos que pide una y otra vez el número de mangos que compra cada cliente, hace un 10 % de descuento desde 5 y se detiene cuando la vendedora escribe 0; al final muestra el dinero total cobrado. Señala las partes que son secuencia, selección e iteración, y di si tu bucle es con contador o con condición, y por qué."
+  },
+  {
+   "en": "A school has 4,000 sorted student numbers. Work out the worst-case number of comparisons for a linear search and for a binary search (find the smallest k with 2 to the power k greater than 4,000). Then explain in your own words why binary search does not work on an unsorted list, with a short example.",
+   "fr": "Une école a 4 000 numéros d’élèves triés. Calcule le nombre de comparaisons dans le pire cas pour une recherche linéaire et pour une recherche dichotomique (trouve le plus petit k tel que 2 puissance k dépasse 4 000). Explique ensuite avec tes mots pourquoi la recherche dichotomique ne marche pas sur une liste non triée, avec un court exemple.",
+   "ht": "Yon lekòl gen 4 000 nimewo elèv ki triye. Kalkile kantite konparezon nan pi move ka a pou yon rechèch lineyè ak pou yon rechèch binè (jwenn pi piti k kote 2 pisans k depase 4 000). Apre sa eksplike ak pwòp mo w poukisa rechèch binè pa mache sou yon lis ki pa triye, ak yon ti egzanp.",
+   "es": "Una escuela tiene 4000 números de estudiante ordenados. Calcula el número de comparaciones en el peor caso para una búsqueda lineal y para una búsqueda binaria (halla el menor k tal que 2 elevado a k supera 4000). Luego explica con tus palabras por qué la búsqueda binaria no funciona en una lista desordenada, con un ejemplo corto."
+  },
+  {
+   "en": "A rule says: you may go to the football match IF your homework is done AND (it is Saturday OR a parent says yes). Call the three conditions H, S and P. Type the full truth table with all 8 rows (1 = true, 0 = false) and the result for each row. How many rows give ‘yes, you may go’? Explain what would change if the rule used OR instead of AND.",
+   "fr": "Une règle dit : tu peux aller au match de football SI tes devoirs sont faits ET (c’est samedi OU un parent dit oui). Appelle les trois conditions D, S et P. Tape la table de vérité complète avec les 8 lignes (1 = vrai, 0 = faux) et le résultat de chaque ligne. Combien de lignes donnent « oui, tu peux y aller » ? Explique ce qui changerait si la règle utilisait OU au lieu de ET.",
+   "ht": "Yon règ di: ou ka al nan match foutbòl la SI devwa w fini AND (se samdi OR yon paran di wi). Rele twa kondisyon yo D, S ak P. Tape tout tablo verite a ak 8 liy yo (1 = vre, 0 = fo) ak rezilta chak liy. Konbyen liy ki bay « wi, ou ka ale »? Eksplike sa ki t ap chanje si règ la te sèvi ak OR olye AND.",
+   "es": "Una regla dice: puedes ir al partido de fútbol SI tus deberes están hechos AND (es sábado OR un padre o una madre dice que sí). Llama D, S y P a las tres condiciones. Escribe la tabla de verdad completa con las 8 filas (1 = verdadero, 0 = falso) y el resultado de cada fila. ¿Cuántas filas dan «sí, puedes ir»? Explica qué cambiaría si la regla usara OR en vez de AND."
+  }
+ ],
+ "task": {
+  "en": "Algorithm check-up (typed on your phone, about 15 minutes; no outside websites and nothing to install — your work is saved for your parent). (1) Write the algorithm for something you really do at home — making kasav with peanut butter, a cup of tea, or washing a pair of school shoes — as at least 8 numbered steps precise enough for someone who has never done it. Mark one step that is a decision (IF … THEN … ELSE) and one that is a loop (REPEAT … UNTIL). (2) Describe the same algorithm as a flowchart in words: list each shape in order (oval, parallelogram, rectangle, diamond) with the text inside it and where the Yes and No arrows go. (3) Ask a parent to follow your steps exactly as written, or follow them yourself word for word, and type one place where the steps were not precise enough and how you fixed it (that is debugging!). (4) A box on a form accepts a day of the month from 1 to 31: type two normal, four boundary (two allowed, two not allowed) and two erroneous test values. (5) Type one sentence on what you found hardest today.",
+  "fr": "Bilan algorithmes (tapé sur ton téléphone, environ 15 minutes ; aucun site extérieur et rien à installer — ton travail est gardé pour ton parent). (1) Écris l’algorithme de quelque chose que tu fais vraiment à la maison — préparer de la cassave au beurre d’arachide, une tasse de thé, ou laver une paire de chaussures d’école — en au moins 8 étapes numérotées, assez précises pour quelqu’un qui ne l’a jamais fait. Marque une étape qui est une décision (SI … ALORS … SINON) et une qui est une boucle (RÉPÉTER … JUSQU’À). (2) Décris le même algorithme comme un organigramme avec des mots : liste chaque forme dans l’ordre (ovale, parallélogramme, rectangle, losange) avec le texte qu’elle contient et où vont les flèches Oui et Non. (3) Demande à un parent de suivre tes étapes exactement comme elles sont écrites, ou suis-les toi-même mot à mot, et tape un endroit où les étapes n’étaient pas assez précises et comment tu l’as corrigé (c’est du débogage !). (4) Une case d’un formulaire accepte un jour du mois de 1 à 31 : tape deux valeurs de test normales, quatre limites (deux permises, deux non permises) et deux erronées. (5) Tape une phrase sur ce qui t’a paru le plus difficile aujourd’hui.",
+  "ht": "Bilan algoritm (tape sou telefòn ou, anviwon 15 minit; okenn sit deyò epi anyen pou enstale — travay ou sove pou paran w). (1) Ekri algoritm yon bagay ou fè toutbon lakay ou — prepare kasav ak manba, yon tas te, oswa lave yon pè soulye lekòl — an omwen 8 etap ki gen nimewo, ase presi pou yon moun ki pa janm fè l. Make yon etap ki se yon desizyon (SI … ALÒ … SINON) ak youn ki se yon bouk (REPETE … JISKASKE). (2) Dekri menm algoritm nan tankou yon òganigram ak mo: bay chak fòm nan lòd (oval, paralelogram, rektang, lozanj) ak tèks ki anndan l ak ki bò flèch Wi ak Non yo ale. (3) Mande yon paran swiv etap ou yo egzakteman jan yo ekri a, oswa swiv yo ou menm mo pa mo, epi tape yon kote etap yo pa t ase presi ak ki jan ou korije l (sa se debogaj!). (4) Yon bwat nan yon fòmilè aksepte yon jou nan mwa a soti 1 rive 31: tape de valè tès nòmal, kat limit (de ki pèmèt, de ki pa pèmèt) ak de move done. (5) Tape yon fraz sou sa ki te pi difisil pou ou jodi a.",
+  "es": "Revisión de algoritmos (escrita en tu teléfono, unos 15 minutos; ninguna página externa y nada que instalar — tu trabajo se guarda para tu madre o tu padre). (1) Escribe el algoritmo de algo que de verdad haces en casa — preparar casabe con mantequilla de maní, una taza de té o lavar un par de zapatos escolares — en al menos 8 pasos numerados, lo bastante precisos para alguien que nunca lo ha hecho. Marca un paso que sea una decisión (SI … ENTONCES … SI NO) y uno que sea un bucle (REPETIR … HASTA). (2) Describe el mismo algoritmo como un diagrama de flujo con palabras: enumera cada figura en orden (óvalo, paralelogramo, rectángulo, rombo) con el texto que lleva dentro y adónde van las flechas Sí y No. (3) Pide a tu madre o a tu padre que siga tus pasos exactamente como están escritos, o síguelos tú palabra por palabra, y escribe un lugar donde los pasos no eran lo bastante precisos y cómo lo corregiste (¡eso es depurar!). (4) Una casilla de un formulario acepta un día del mes de 1 a 31: escribe dos valores de prueba normales, cuatro límite (dos permitidos, dos no permitidos) y dos erróneos. (5) Escribe una frase sobre lo que te resultó más difícil hoy."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Trace this program. What does it show? Type the number.",
+    "fr": "Suis ce programme. Qu’affiche-t-il ? Tape le nombre.",
+    "ht": "Swiv pwogram sa a. Kisa li montre? Tape nimewo a.",
+    "es": "Sigue este programa. ¿Qué muestra? Escribe el número."
+   },
+   "code": "x = 5\nx = x + 3\nx = x * 2\nprint(x)",
+   "run": "py",
+   "a": "16",
+   "calc": "(5+3)*2",
+   "why": {
+    "en": "Sequence: x starts at 5, then 5 + 3 = 8, then 8 × 2 = 16. Each line uses the value left by the line before.",
+    "fr": "Séquence : x vaut 5, puis 5 + 3 = 8, puis 8 × 2 = 16. Chaque ligne utilise la valeur laissée par la ligne d’avant.",
+    "ht": "Sekans: x kòmanse a 5, apre 5 + 3 = 8, apre 8 × 2 = 16. Chak liy sèvi ak valè liy anvan an kite a.",
+    "es": "Secuencia: x empieza en 5, luego 5 + 3 = 8, luego 8 × 2 = 16. Cada línea usa el valor que dejó la anterior."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What does this Python program show? Type the number.",
+    "fr": "Qu’affiche ce programme Python ? Tape le nombre.",
+    "ht": "Kisa pwogram Python sa a montre? Tape nimewo a.",
+    "es": "¿Qué muestra este programa en Python? Escribe el número."
+   },
+   "code": "total = 0\nfor i in range(4):\n    total = total + 5\nprint(total)",
+   "run": "py",
+   "a": "20",
+   "calc": "4*5",
+   "why": {
+    "en": "range(4) makes the loop run 4 times (i = 0, 1, 2, 3); each time 5 is added: 0 + 5 + 5 + 5 + 5 = 20.",
+    "fr": "range(4) fait tourner la boucle 4 fois (i = 0, 1, 2, 3) ; à chaque fois on ajoute 5 : 0 + 5 + 5 + 5 + 5 = 20.",
+    "ht": "range(4) fè bouk la vire 4 fwa (i = 0, 1, 2, 3); chak fwa yo ajoute 5: 0 + 5 + 5 + 5 + 5 = 20.",
+    "es": "range(4) hace que el bucle dé 4 vueltas (i = 0, 1, 2, 3); cada vez se suma 5: 0 + 5 + 5 + 5 + 5 = 20."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Nested loops: how many times does the inner line run? The program shows the count — type it.",
+    "fr": "Boucles imbriquées : combien de fois la ligne intérieure s’exécute-t-elle ? Le programme affiche le compte — tape-le.",
+    "ht": "Bouk anbrike: konbyen fwa liy anndan an egzekite? Pwogram nan montre kantite a — tape l.",
+    "es": "Bucles anidados: ¿cuántas veces se ejecuta la línea interior? El programa muestra la cuenta — escríbela."
+   },
+   "code": "count = 0\nfor row in range(3):\n    for seat in range(4):\n        count = count + 1\nprint(count)",
+   "run": "py",
+   "a": "12",
+   "calc": "3*4",
+   "why": {
+    "en": "The outer loop runs 3 times and, each time, the inner loop runs 4 times: 3 × 4 = 12.",
+    "fr": "La boucle extérieure tourne 3 fois et, à chaque fois, la boucle intérieure tourne 4 fois : 3 × 4 = 12.",
+    "ht": "Bouk deyò a vire 3 fwa epi, chak fwa, bouk anndan an vire 4 fwa: 3 × 4 = 12.",
+    "es": "El bucle exterior da 3 vueltas y, en cada una, el interior da 4: 3 × 4 = 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Selection: a ticket costs 25 gourdes for under-13s and 50 gourdes otherwise. What does the program show? Type the number.",
+    "fr": "Sélection : un billet coûte 25 gourdes pour les moins de 13 ans et 50 gourdes sinon. Qu’affiche le programme ? Tape le nombre.",
+    "ht": "Seleksyon: yon tikè koute 25 goud pou moun ki poko gen 13 an, 50 goud pou lòt yo. Kisa pwogram nan montre? Tape nimewo a.",
+    "es": "Selección: una entrada cuesta 25 gourdes para menores de 13 años y 50 gourdes si no. ¿Qué muestra el programa? Escribe el número."
+   },
+   "code": "age = 13\nif age < 13:\n    ticket = 25\nelse:\n    ticket = 50\nprint(ticket)",
+   "run": "py",
+   "a": "50",
+   "calc": "50",
+   "why": {
+    "en": "age = 13, and 13 < 13 is false, so the ELSE branch runs: 50. Boundary values like 13 are exactly where ‘<’ and ‘≤’ give different answers.",
+    "fr": "age = 13, et 13 < 13 est faux, donc c’est la branche SINON : 50. Les valeurs limites comme 13 sont justement celles où « < » et « ≤ » donnent des réponses différentes.",
+    "ht": "age = 13, epi 13 < 13 fo, kidonk se branch SINON an ki mache: 50. Valè limit tankou 13 se egzakteman kote « < » ak « ≤ » bay repons diferan.",
+    "es": "age = 13, y 13 < 13 es falso, así que se ejecuta la rama SI NO: 50. Los valores límite como 13 son justo donde «<» y «≤» dan respuestas distintas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A condition-controlled loop halves n (whole-number division) until it is 1. How many turns does the loop make? Type the number the program shows.",
+    "fr": "Une boucle à condition divise n par 2 (division entière) jusqu’à ce qu’il vaille 1. Combien de tours fait la boucle ? Tape le nombre affiché.",
+    "ht": "Yon bouk ak kondisyon divize n pa 2 (divizyon antye) jiskaske li vin 1. Konbyen tou bouk la fè? Tape nimewo pwogram nan montre a.",
+    "es": "Un bucle con condición divide n entre 2 (división entera) hasta que vale 1. ¿Cuántas vueltas da el bucle? Escribe el número que muestra el programa."
+   },
+   "code": "n = 100\nsteps = 0\nwhile n > 1:\n    n = n // 2\n    steps = steps + 1\nprint(steps)",
+   "run": "py",
+   "a": "6",
+   "calc": "6",
+   "why": {
+    "en": "Trace table: 100 → 50 → 25 → 12 → 6 → 3 → 1. That is 6 halvings, so steps = 6; then 1 > 1 is false and the loop stops.",
+    "fr": "Table de trace : 100 → 50 → 25 → 12 → 6 → 3 → 1. Cela fait 6 divisions, donc steps = 6 ; ensuite 1 > 1 est faux et la boucle s’arrête.",
+    "ht": "Tablo tras: 100 → 50 → 25 → 12 → 6 → 3 → 1. Sa fè 6 divizyon, kidonk steps = 6; apre sa 1 > 1 fo epi bouk la kanpe.",
+    "es": "Tabla de traza: 100 → 50 → 25 → 12 → 6 → 3 → 1. Son 6 divisiones, así que steps = 6; después 1 > 1 es falso y el bucle se detiene."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A linear search looks for a name in an unsorted class list of 50 names. In the worst case, how many names does it check?",
+    "fr": "Une recherche linéaire cherche un nom dans une liste de classe non triée de 50 noms. Dans le pire cas, combien de noms vérifie-t-elle ?",
+    "ht": "Yon rechèch lineyè ap chèche yon non nan yon lis klas 50 non ki pa triye. Nan pi move ka a, konbyen non li tcheke?",
+    "es": "Una búsqueda lineal busca un nombre en una lista de clase desordenada de 50 nombres. En el peor caso, ¿cuántos nombres revisa?"
+   },
+   "a": "50",
+   "calc": "50",
+   "why": {
+    "en": "In the worst case the name is last (or missing), so every one of the 50 names is checked.",
+    "fr": "Dans le pire cas le nom est le dernier (ou absent), donc les 50 noms sont tous vérifiés.",
+    "ht": "Nan pi move ka a non an se dènye a (oswa li pa ladan l), kidonk yo tcheke tout 50 non yo.",
+    "es": "En el peor caso el nombre es el último (o no está), así que se revisan los 50 nombres."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A binary search looks for a number in a sorted list of 1,000 numbers. What is the largest number of comparisons it can need? (Find the smallest k with 2 to the power k greater than 1,000.)",
+    "fr": "Une recherche dichotomique cherche un nombre dans une liste triée de 1 000 nombres. Quel est le plus grand nombre de comparaisons dont elle peut avoir besoin ? (Trouve le plus petit k tel que 2 puissance k dépasse 1 000.)",
+    "ht": "Yon rechèch binè ap chèche yon nonm nan yon lis 1 000 nonm ki triye. Ki pi gwo kantite konparezon li ka bezwen? (Jwenn pi piti k kote 2 pisans k depase 1 000.)",
+    "es": "Una búsqueda binaria busca un número en una lista ordenada de 1000 números. ¿Cuál es el mayor número de comparaciones que puede necesitar? (Halla el menor k tal que 2 elevado a k supera 1000.)"
+   },
+   "a": "10",
+   "calc": "10",
+   "why": {
+    "en": "2⁹ = 512 is not enough, 2¹⁰ = 1,024 > 1,000, so at most 10 comparisons — against up to 1,000 for a linear search.",
+    "fr": "2⁹ = 512 ne suffit pas, 2¹⁰ = 1 024 > 1 000, donc au plus 10 comparaisons — contre jusqu’à 1 000 pour une recherche linéaire.",
+    "ht": "2⁹ = 512 pa ase, 2¹⁰ = 1 024 > 1 000, kidonk pou pi plis 10 konparezon — kont jiska 1 000 pou yon rechèch lineyè.",
+    "es": "2⁹ = 512 no alcanza, 2¹⁰ = 1024 > 1000, así que como máximo 10 comparaciones — frente a hasta 1000 en una búsqueda lineal."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Binary search on a sorted list of 100 items: what is the worst-case number of comparisons?",
+    "fr": "Recherche dichotomique dans une liste triée de 100 éléments : quel est le nombre de comparaisons dans le pire cas ?",
+    "ht": "Rechèch binè nan yon lis 100 eleman ki triye: konbyen konparezon nan pi move ka a?",
+    "es": "Búsqueda binaria en una lista ordenada de 100 elementos: ¿cuántas comparaciones en el peor caso?"
+   },
+   "a": "7",
+   "calc": "7",
+   "why": {
+    "en": "2⁶ = 64 is too small and 2⁷ = 128 > 100, so at most 7 comparisons.",
+    "fr": "2⁶ = 64 est trop petit et 2⁷ = 128 > 100, donc au plus 7 comparaisons.",
+    "ht": "2⁶ = 64 twò piti epi 2⁷ = 128 > 100, kidonk pou pi plis 7 konparezon.",
+    "es": "2⁶ = 64 es demasiado poco y 2⁷ = 128 > 100, así que como máximo 7 comparaciones."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Bubble sort: in the first pass over a list of 6 numbers, how many comparisons of neighbours are made?",
+    "fr": "Tri à bulles : au premier passage sur une liste de 6 nombres, combien de comparaisons de voisins fait-on ?",
+    "ht": "Triyaj bul: nan premye pasaj sou yon lis 6 nonm, konbyen konparezon vwazen yo fè?",
+    "es": "Ordenamiento de burbuja: en la primera pasada sobre una lista de 6 números, ¿cuántas comparaciones de vecinos se hacen?"
+   },
+   "a": "5",
+   "calc": "6-1",
+   "why": {
+    "en": "6 items form 5 neighbouring pairs (1st–2nd, 2nd–3rd, … 5th–6th): 6 − 1 = 5 comparisons.",
+    "fr": "6 éléments forment 5 paires de voisins (1er–2e, 2e–3e, … 5e–6e) : 6 − 1 = 5 comparaisons.",
+    "ht": "6 eleman fè 5 pè vwazen (1ye–2yèm, 2yèm–3yèm, … 5yèm–6yèm): 6 − 1 = 5 konparezon.",
+    "es": "6 elementos forman 5 parejas de vecinos (1.º–2.º, 2.º–3.º, … 5.º–6.º): 6 − 1 = 5 comparaciones."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Bubble sort of 5 items where each pass stops one place earlier than the one before: what is the total number of comparisons in the worst case?",
+    "fr": "Tri à bulles de 5 éléments où chaque passage s’arrête une place plus tôt que le précédent : quel est le nombre total de comparaisons dans le pire cas ?",
+    "ht": "Triyaj bul 5 eleman kote chak pasaj kanpe yon plas pi bonè pase sa anvan an: konbyen konparezon antou nan pi move ka a?",
+    "es": "Ordenamiento de burbuja de 5 elementos en el que cada pasada se detiene un lugar antes que la anterior: ¿cuál es el total de comparaciones en el peor caso?"
+   },
+   "a": "10",
+   "calc": "4+3+2+1",
+   "why": {
+    "en": "The passes make 4, then 3, then 2, then 1 comparisons: 4 + 3 + 2 + 1 = 10.",
+    "fr": "Les passages font 4, puis 3, puis 2, puis 1 comparaisons : 4 + 3 + 2 + 1 = 10.",
+    "ht": "Pasaj yo fè 4, apre 3, apre 2, apre 1 konparezon: 4 + 3 + 2 + 1 = 10.",
+    "es": "Las pasadas hacen 4, luego 3, luego 2, luego 1 comparaciones: 4 + 3 + 2 + 1 = 10."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many rows does a truth table need for a condition with 3 inputs (A, B and C)?",
+    "fr": "Combien de lignes faut-il dans une table de vérité pour une condition à 3 entrées (A, B et C) ?",
+    "ht": "Konbyen liy yon tablo verite bezwen pou yon kondisyon ki gen 3 antre (A, B ak C)?",
+    "es": "¿Cuántas filas necesita una tabla de verdad para una condición con 3 entradas (A, B y C)?"
+   },
+   "a": "8",
+   "calc": "2^3",
+   "why": {
+    "en": "Each input can be 0 or 1, so the number of combinations is 2 × 2 × 2 = 2³ = 8.",
+    "fr": "Chaque entrée peut valoir 0 ou 1, donc le nombre de combinaisons est 2 × 2 × 2 = 2³ = 8.",
+    "ht": "Chak antre ka 0 oswa 1, kidonk kantite konbinezon yo se 2 × 2 × 2 = 2³ = 8.",
+    "es": "Cada entrada puede ser 0 o 1, así que el número de combinaciones es 2 × 2 × 2 = 2³ = 8."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A = 1 (true) and B = 0 (false). What is A AND B? Type 1 for true or 0 for false.",
+    "fr": "A = 1 (vrai) et B = 0 (faux). Que vaut A ET B ? Tape 1 pour vrai ou 0 pour faux.",
+    "ht": "A = 1 (vre) epi B = 0 (fo). Konbyen A AND B vo? Tape 1 pou vre oswa 0 pou fo.",
+    "es": "A = 1 (verdadero) y B = 0 (falso). ¿Cuánto vale A AND B? Escribe 1 para verdadero o 0 para falso."
+   },
+   "a": "0",
+   "calc": "1*0",
+   "why": {
+    "en": "AND is true only when BOTH inputs are true; B is false, so A AND B = 0 (with 1s and 0s, AND works like multiplying: 1 × 0 = 0).",
+    "fr": "ET n’est vrai que si les DEUX entrées sont vraies ; B est faux, donc A ET B = 0 (avec des 1 et des 0, ET marche comme une multiplication : 1 × 0 = 0).",
+    "ht": "AND vre sèlman lè TOU DE antre yo vre; B fo, kidonk A AND B = 0 (ak 1 ak 0, AND mache tankou miltiplikasyon: 1 × 0 = 0).",
+    "es": "AND solo es verdadero si LAS DOS entradas lo son; B es falso, así que A AND B = 0 (con unos y ceros, AND funciona como multiplicar: 1 × 0 = 0)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A = 1 and B = 0. What is (NOT A) OR B? Type 1 for true or 0 for false.",
+    "fr": "A = 1 et B = 0. Que vaut (NON A) OU B ? Tape 1 pour vrai ou 0 pour faux.",
+    "ht": "A = 1 epi B = 0. Konbyen (NOT A) OR B vo? Tape 1 pou vre oswa 0 pou fo.",
+    "es": "A = 1 y B = 0. ¿Cuánto vale (NOT A) OR B? Escribe 1 para verdadero o 0 para falso."
+   },
+   "a": "0",
+   "calc": "(1-1)+0",
+   "why": {
+    "en": "NOT A flips 1 to 0. Then 0 OR 0 = 0, because OR needs at least one true input.",
+    "fr": "NON A transforme 1 en 0. Ensuite 0 OU 0 = 0, car OU a besoin d’au moins une entrée vraie.",
+    "ht": "NOT A chanje 1 an 0. Apre sa 0 OR 0 = 0, paske OR bezwen omwen yon antre ki vre.",
+    "es": "NOT A convierte 1 en 0. Luego 0 OR 0 = 0, porque OR necesita al menos una entrada verdadera."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "This is Euclid’s algorithm for the greatest common divisor (% gives the remainder). What does it show? Type the number.",
+    "fr": "Voici l’algorithme d’Euclide pour le plus grand commun diviseur (% donne le reste). Qu’affiche-t-il ? Tape le nombre.",
+    "ht": "Men algoritm Euclid pou pi gran divizè komen an (% bay rès la). Kisa li montre? Tape nimewo a.",
+    "es": "Este es el algoritmo de Euclides para el máximo común divisor (% da el resto). ¿Qué muestra? Escribe el número."
+   },
+   "code": "a = 48\nb = 18\nwhile b != 0:\n    a, b = b, a % b\nprint(a)",
+   "run": "py",
+   "a": "6",
+   "calc": "18-12",
+   "why": {
+    "en": "Trace: (48, 18) → 48 ÷ 18 leaves 12 → (18, 12) → 18 ÷ 12 leaves 6 → (12, 6) → 12 ÷ 6 leaves 0 → (6, 0): b is 0, so the answer is 6.",
+    "fr": "Trace : (48, 18) → 48 ÷ 18 laisse 12 → (18, 12) → 18 ÷ 12 laisse 6 → (12, 6) → 12 ÷ 6 laisse 0 → (6, 0) : b vaut 0, la réponse est 6.",
+    "ht": "Tras: (48, 18) → 48 ÷ 18 kite 12 → (18, 12) → 18 ÷ 12 kite 6 → (12, 6) → 12 ÷ 6 kite 0 → (6, 0): b se 0, kidonk repons lan se 6.",
+    "es": "Traza: (48, 18) → 48 ÷ 18 deja 12 → (18, 12) → 18 ÷ 12 deja 6 → (12, 6) → 12 ÷ 6 deja 0 → (6, 0): b vale 0, así que la respuesta es 6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A sign-up form accepts ages from 5 to 18 inclusive (both 5 and 18 allowed). How many whole-number ages are valid?",
+    "fr": "Un formulaire d’inscription accepte les âges de 5 à 18 inclus (5 et 18 permis). Combien d’âges entiers sont valides ?",
+    "ht": "Yon fòmilè enskripsyon aksepte laj soti 5 rive 18 enklizif (5 ak 18 pèmèt). Konbyen laj antye ki valab?",
+    "es": "Un formulario de inscripción acepta edades de 5 a 18 inclusive (5 y 18 permitidos). ¿Cuántas edades enteras son válidas?"
+   },
+   "a": "14",
+   "calc": "18-5+1",
+   "why": {
+    "en": "From 5 to 18 inclusive: 18 − 5 + 1 = 14. Forgetting the ‘+ 1’ is a classic off-by-one error.",
+    "fr": "De 5 à 18 inclus : 18 − 5 + 1 = 14. Oublier le « + 1 » est une erreur « de un » classique.",
+    "ht": "Soti 5 rive 18 enklizif: 18 − 5 + 1 = 14. Bliye « + 1 » an se yon erè « pa youn » klasik.",
+    "es": "De 5 a 18 inclusive: 18 − 5 + 1 = 14. Olvidar el «+ 1» es un error «por uno» clásico."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Debugging: this program should add the numbers 1 to 5 (answer 15) but has a logic error. What does it actually show? Type the number.",
+    "fr": "Débogage : ce programme devrait additionner les nombres de 1 à 5 (réponse 15) mais contient une erreur de logique. Qu’affiche-t-il en réalité ? Tape le nombre.",
+    "ht": "Debogaj: pwogram sa a ta dwe adisyone nonm 1 rive 5 (repons 15) men li gen yon erè lojik. Kisa li montre toutbon? Tape nimewo a.",
+    "es": "Depuración: este programa debería sumar los números del 1 al 5 (respuesta 15) pero tiene un error de lógica. ¿Qué muestra en realidad? Escribe el número."
+   },
+   "code": "total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)",
+   "run": "py",
+   "a": "10",
+   "calc": "1+2+3+4",
+   "why": {
+    "en": "range(1, 5) stops BEFORE 5, so only 1 + 2 + 3 + 4 = 10 is added — an off-by-one error. The fix is range(1, 6).",
+    "fr": "range(1, 5) s’arrête AVANT 5, donc on n’additionne que 1 + 2 + 3 + 4 = 10 — une erreur « de un ». La correction est range(1, 6).",
+    "ht": "range(1, 5) kanpe ANVAN 5, kidonk se sèlman 1 + 2 + 3 + 4 = 10 yo adisyone — yon erè « pa youn ». Koreksyon an se range(1, 6).",
+    "es": "range(1, 5) se detiene ANTES de 5, así que solo se suma 1 + 2 + 3 + 4 = 10 — un error «por uno». La corrección es range(1, 6)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A tap-tap makes 7 stops; each stop takes 2 minutes and the 6 drives between stops take 3 minutes each. Following the algorithm ‘repeat for each stop: stop, let people off and on; then drive to the next stop’, how many minutes does the route take from the first stop to the last?",
+    "fr": "Un tap-tap fait 7 arrêts ; chaque arrêt dure 2 minutes et les 6 trajets entre les arrêts durent 3 minutes chacun. En suivant l’algorithme « répéter pour chaque arrêt : s’arrêter, faire descendre et monter les gens ; puis rouler jusqu’à l’arrêt suivant », combien de minutes dure le parcours du premier au dernier arrêt ?",
+    "ht": "Yon tap-tap fè 7 arè; chak arè pran 2 minit epi 6 trajè ant arè yo pran 3 minit chak. Si nou swiv algoritm « repete pou chak arè: kanpe, kite moun desann ak moute; apre sa woule rive nan pwochen arè a », konbyen minit wout la pran soti nan premye arè rive nan dènye a?",
+    "es": "Un tap-tap hace 7 paradas; cada parada dura 2 minutos y los 6 trayectos entre paradas duran 3 minutos cada uno. Siguiendo el algoritmo «repetir para cada parada: parar, dejar bajar y subir a la gente; luego ir hasta la siguiente parada», ¿cuántos minutos dura el recorrido de la primera a la última parada?"
+   },
+   "a": "32",
+   "calc": "7*2+6*3",
+   "why": {
+    "en": "The loop body ‘stop’ runs 7 times (7 × 2 = 14) and the drive runs only between stops, 6 times (6 × 3 = 18): 14 + 18 = 32 minutes.",
+    "fr": "Le corps de boucle « arrêt » s’exécute 7 fois (7 × 2 = 14) et le trajet seulement entre les arrêts, 6 fois (6 × 3 = 18) : 14 + 18 = 32 minutes.",
+    "ht": "Kò bouk « arè » a egzekite 7 fwa (7 × 2 = 14) epi trajè a sèlman ant arè yo, 6 fwa (6 × 3 = 18): 14 + 18 = 32 minit.",
+    "es": "El cuerpo del bucle «parada» se ejecuta 7 veces (7 × 2 = 14) y el trayecto solo entre paradas, 6 veces (6 × 3 = 18): 14 + 18 = 32 minutos."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is NOT a property of a good algorithm?",
+    "fr": "Laquelle de ces propriétés n’est PAS celle d’un bon algorithme ?",
+    "ht": "Kilès nan sa yo ki PA yon karakteristik yon bon algoritm?",
+    "es": "¿Cuál de estas NO es una propiedad de un buen algoritmo?"
+   },
+   "o": {
+    "en": [
+     "It can go on for ever without finishing",
+     "Every step says exactly what to do",
+     "The steps are in a fixed order",
+     "Each step can only be understood one way"
+    ],
+    "fr": [
+     "Il peut continuer pour toujours sans se terminer",
+     "Chaque étape dit exactement quoi faire",
+     "Les étapes sont dans un ordre fixe",
+     "Chaque étape ne se comprend que d’une façon"
+    ],
+    "ht": [
+     "Li ka kontinye pou tout tan san li pa fini",
+     "Chak etap di egzakteman sa pou fè",
+     "Etap yo nan yon lòd fiks",
+     "Chak etap ka konprann yon sèl fason"
+    ],
+    "es": [
+     "Puede seguir para siempre sin terminar",
+     "Cada paso dice exactamente qué hacer",
+     "Los pasos están en un orden fijo",
+     "Cada paso se entiende de una sola manera"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A good algorithm is finite: it must finish. Precise, ordered and unambiguous are all properties it needs.",
+    "fr": "Un bon algorithme est fini : il doit se terminer. Précis, ordonné et sans ambiguïté sont des propriétés dont il a besoin.",
+    "ht": "Yon bon algoritm fini: li dwe rive nan bout. Presi, nan lòd ak pa doub sans se tout karakteristik li bezwen.",
+    "es": "Un buen algoritmo es finito: debe terminar. Preciso, ordenado y sin ambigüedad son propiedades que necesita."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In a flowchart, which shape shows a decision with a Yes exit and a No exit?",
+    "fr": "Dans un organigramme, quelle forme montre une décision avec une sortie Oui et une sortie Non ?",
+    "ht": "Nan yon òganigram, ki fòm ki montre yon desizyon ak yon sòti Wi ak yon sòti Non?",
+    "es": "En un diagrama de flujo, ¿qué figura muestra una decisión con una salida Sí y una salida No?"
+   },
+   "o": {
+    "en": [
+     "A diamond",
+     "An oval",
+     "A parallelogram",
+     "A rectangle"
+    ],
+    "fr": [
+     "Un losange",
+     "Un ovale",
+     "Un parallélogramme",
+     "Un rectangle"
+    ],
+    "ht": [
+     "Yon lozanj",
+     "Yon oval",
+     "Yon paralelogram",
+     "Yon rektang"
+    ],
+    "es": [
+     "Un rombo",
+     "Un óvalo",
+     "Un paralelogramo",
+     "Un rectángulo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Diamond = decision. Oval = start/end, parallelogram = input/output, rectangle = a process.",
+    "fr": "Losange = décision. Ovale = début/fin, parallélogramme = entrée/sortie, rectangle = un traitement.",
+    "ht": "Lozanj = desizyon. Oval = kòmansman/fen, paralelogram = antre/sòti, rektang = yon tretman.",
+    "es": "Rombo = decisión. Óvalo = inicio/fin, paralelogramo = entrada/salida, rectángulo = un proceso."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A program will not start because a closing bracket is missing. What kind of error is this?",
+    "fr": "Un programme ne démarre pas parce qu’il manque une parenthèse fermante. Quel type d’erreur est-ce ?",
+    "ht": "Yon pwogram pa kòmanse paske yon parantèz fèmen manke. Ki kalite erè sa ye?",
+    "es": "Un programa no arranca porque falta un paréntesis de cierre. ¿Qué tipo de error es?"
+   },
+   "o": {
+    "en": [
+     "A syntax error",
+     "A logic error",
+     "A runtime error",
+     "Boundary data"
+    ],
+    "fr": [
+     "Une erreur de syntaxe",
+     "Une erreur de logique",
+     "Une erreur d’exécution",
+     "Une donnée limite"
+    ],
+    "ht": [
+     "Yon erè sentaks",
+     "Yon erè lojik",
+     "Yon erè pandan egzekisyon",
+     "Yon done limit"
+    ],
+    "es": [
+     "Un error de sintaxis",
+     "Un error de lógica",
+     "Un error de ejecución",
+     "Un dato límite"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Breaking the grammar rules of the language (brackets, colons, spelling of commands) is a syntax error; the program cannot run at all.",
+    "fr": "Enfreindre les règles de grammaire du langage (parenthèses, deux-points, orthographe des commandes) est une erreur de syntaxe ; le programme ne peut pas s’exécuter du tout.",
+    "ht": "Kraze règ gramè langaj la (parantèz, de pwen, fason pou ekri kòmand yo) se yon erè sentaks; pwogram nan pa ka mache ditou.",
+    "es": "Romper las reglas gramaticales del lenguaje (paréntesis, dos puntos, ortografía de las órdenes) es un error de sintaxis; el programa no puede ejecutarse."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Testing a box that expects a number of mangoes, you type ‘twelve’ in letters. What kind of test data is this?",
+    "fr": "En testant une case qui attend un nombre de mangues, tu tapes « douze » en lettres. Quel type de donnée de test est-ce ?",
+    "ht": "Pandan w ap teste yon bwat ki tann yon kantite mango, ou tape « douz » an lèt. Ki kalite done tès sa ye?",
+    "es": "Al probar una casilla que espera un número de mangos, escribes «doce» en letras. ¿Qué tipo de dato de prueba es?"
+   },
+   "o": {
+    "en": [
+     "Erroneous data",
+     "Normal data",
+     "Boundary data"
+    ],
+    "fr": [
+     "Une donnée erronée",
+     "Une donnée normale",
+     "Une donnée limite"
+    ],
+    "ht": [
+     "Move done",
+     "Done nòmal",
+     "Done limit"
+    ],
+    "es": [
+     "Un dato erróneo",
+     "Un dato normal",
+     "Un dato límite"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Letters where a number is expected are erroneous data: the program should reject them politely instead of crashing.",
+    "fr": "Des lettres là où l’on attend un nombre sont des données erronées : le programme doit les refuser poliment au lieu de planter.",
+    "ht": "Lèt kote yo tann yon nimewo se move done: pwogram nan dwe refize yo ak politès olye li kraze.",
+    "es": "Letras donde se espera un número son datos erróneos: el programa debe rechazarlos con amabilidad en vez de fallar."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "‘Keep stirring the porridge until it is thick.’ What kind of loop is this?",
+    "fr": "« Continuer à remuer la bouillie jusqu’à ce qu’elle épaississe. » Quel type de boucle est-ce ?",
+    "ht": "« Kontinye vire labouyi a jiskaske li epè. » Ki kalite bouk sa ye?",
+    "es": "«Seguir removiendo la papilla hasta que espese.» ¿Qué tipo de bucle es?"
+   },
+   "o": {
+    "en": [
+     "A condition-controlled loop",
+     "A count-controlled loop",
+     "Not a loop: it is a sequence"
+    ],
+    "fr": [
+     "Une boucle à condition",
+     "Une boucle à compteur",
+     "Pas une boucle : c’est une séquence"
+    ],
+    "ht": [
+     "Yon bouk ak kondisyon",
+     "Yon bouk ak kontè",
+     "Se pa yon bouk: se yon sekans"
+    ],
+    "es": [
+     "Un bucle con condición",
+     "Un bucle con contador",
+     "No es un bucle: es una secuencia"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Nobody knows in advance how many stirs it takes; the loop stops when a condition becomes true, so it is condition-controlled.",
+    "fr": "Personne ne sait d’avance combien de tours il faut ; la boucle s’arrête quand une condition devient vraie, c’est donc une boucle à condition.",
+    "ht": "Pèsonn pa konnen davans konbyen fwa pou vire l; bouk la kanpe lè yon kondisyon vin vre, kidonk se yon bouk ak kondisyon.",
+    "es": "Nadie sabe de antemano cuántas vueltas hacen falta; el bucle se detiene cuando una condición se cumple, así que es con condición."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Planning a school timetable app, you split the job into ‘store the classes’, ‘check for clashes’ and ‘show the day’. Which skill is this?",
+    "fr": "Pour préparer une appli d’emploi du temps, tu découpes le travail en « enregistrer les cours », « vérifier les chevauchements » et « afficher la journée ». Quelle compétence est-ce ?",
+    "ht": "Pou planifye yon aplikasyon orè lekòl, ou koupe travay la an « anrejistre kou yo », « tcheke si kou yo tonbe ansanm » ak « montre jounen an ». Ki konpetans sa ye?",
+    "es": "Al planear una app de horario escolar, divides el trabajo en «guardar las clases», «comprobar choques» y «mostrar el día». ¿Qué habilidad es?"
+   },
+   "o": {
+    "en": [
+     "Decomposition",
+     "Abstraction",
+     "Debugging",
+     "Binary search"
+    ],
+    "fr": [
+     "La décomposition",
+     "L’abstraction",
+     "Le débogage",
+     "La recherche dichotomique"
+    ],
+    "ht": [
+     "Dekonpozisyon",
+     "Abstraksyon",
+     "Debogaj",
+     "Rechèch binè"
+    ],
+    "es": [
+     "La descomposición",
+     "La abstracción",
+     "La depuración",
+     "La búsqueda binaria"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Breaking a big problem into smaller parts that can be solved one by one is decomposition.",
+    "fr": "Découper un gros problème en parties plus petites qu’on résout une à une, c’est la décomposition.",
+    "ht": "Koupe yon gwo pwoblèm an ti pati ou ka rezoud youn pa youn se dekonpozisyon.",
+    "es": "Dividir un problema grande en partes más pequeñas que se resuelven una a una es la descomposición."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does this program show?",
+    "fr": "Qu’affiche ce programme ?",
+    "ht": "Kisa pwogram sa a montre?",
+    "es": "¿Qué muestra este programa?"
+   },
+   "code": "mark = 72\nif mark >= 80:\n    print(\"A\")\nelif mark >= 60:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "run": "py",
+   "o": {
+    "en": [
+     "B",
+     "A",
+     "C",
+     "A and B"
+    ],
+    "fr": [
+     "B",
+     "A",
+     "C",
+     "A et B"
+    ],
+    "ht": [
+     "B",
+     "A",
+     "C",
+     "A ak B"
+    ],
+    "es": [
+     "B",
+     "A",
+     "C",
+     "A y B"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "72 ≥ 80 is false, so the first branch is skipped; 72 ≥ 60 is true, so ‘B’ is shown and the rest of the if–elif–else is skipped.",
+    "fr": "72 ≥ 80 est faux, la première branche est sautée ; 72 ≥ 60 est vrai, donc « B » est affiché et le reste du if–elif–else est sauté.",
+    "ht": "72 ≥ 80 fo, kidonk premye branch lan sote; 72 ≥ 60 vre, kidonk « B » parèt epi rès if–elif–else la sote.",
+    "es": "72 ≥ 80 es falso, así que se salta la primera rama; 72 ≥ 60 es verdadero, así que se muestra «B» y se salta el resto del if–elif–else."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What must be true of a list before a binary search can be used on it?",
+    "fr": "Que doit-il être vrai d’une liste avant qu’on puisse y faire une recherche dichotomique ?",
+    "ht": "Kisa ki dwe vre pou yon lis anvan ou ka fè yon rechèch binè ladan l?",
+    "es": "¿Qué debe cumplir una lista antes de poder usar una búsqueda binaria en ella?"
+   },
+   "o": {
+    "en": [
+     "It must be sorted",
+     "It must contain only even numbers",
+     "It must have fewer than 100 items"
+    ],
+    "fr": [
+     "Elle doit être triée",
+     "Elle ne doit contenir que des nombres pairs",
+     "Elle doit avoir moins de 100 éléments"
+    ],
+    "ht": [
+     "Li dwe triye",
+     "Li dwe gen sèlman nonm pè",
+     "Li dwe gen mwens pase 100 eleman"
+    ],
+    "es": [
+     "Debe estar ordenada",
+     "Debe tener solo números pares",
+     "Debe tener menos de 100 elementos"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Binary search throws away half the list after each comparison; that only works if smaller items are on one side and larger ones on the other — a sorted list.",
+    "fr": "La recherche dichotomique élimine la moitié de la liste après chaque comparaison ; cela ne marche que si les petits éléments sont d’un côté et les grands de l’autre — une liste triée.",
+    "ht": "Rechèch binè jete mwatye lis la apre chak konparezon; sa mache sèlman si ti eleman yo sou yon bò ak gwo yo sou lòt bò a — yon lis ki triye.",
+    "es": "La búsqueda binaria descarta la mitad de la lista tras cada comparación; eso solo funciona si los pequeños están a un lado y los grandes al otro — una lista ordenada."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.2 — binary): what is the binary number 1011 in our usual decimal numbers?",
+    "fr": "Révision (CS8.2 — binaire) : combien vaut le nombre binaire 1011 en nombres décimaux habituels ?",
+    "ht": "Revizyon (CS8.2 — binè): konbyen nonm binè 1011 vo nan nonm desimal nou abitye yo?",
+    "es": "Repaso (CS8.2 — binario): ¿cuánto vale el número binario 1011 en nuestros números decimales de siempre?"
+   },
+   "a": "11",
+   "calc": "8+2+1",
+   "why": {
+    "en": "The place values are 8, 4, 2, 1: 1×8 + 0×4 + 1×2 + 1×1 = 11.",
+    "fr": "Les valeurs des positions sont 8, 4, 2, 1 : 1×8 + 0×4 + 1×2 + 1×1 = 11.",
+    "ht": "Valè pozisyon yo se 8, 4, 2, 1: 1×8 + 0×4 + 1×2 + 1×1 = 11.",
+    "es": "Los valores de posición son 8, 4, 2, 1: 1×8 + 0×4 + 1×2 + 1×1 = 11."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Review (CS8.4 — the internet): what does the DNS do?",
+    "fr": "Révision (CS8.4 — Internet) : à quoi sert le DNS ?",
+    "ht": "Revizyon (CS8.4 — entènèt): kisa DNS la fè?",
+    "es": "Repaso (CS8.4 — internet): ¿qué hace el DNS?"
+   },
+   "o": {
+    "en": [
+     "It turns a domain name into the IP address of a server",
+     "It makes the battery last longer",
+     "It sorts your photos by date"
+    ],
+    "fr": [
+     "Il transforme un nom de domaine en adresse IP d’un serveur",
+     "Il fait durer la batterie plus longtemps",
+     "Il trie tes photos par date"
+    ],
+    "ht": [
+     "Li chanje yon non domèn an adrès IP yon sèvè",
+     "Li fè batri a dire pi lontan",
+     "Li triye foto w yo pa dat"
+    ],
+    "es": [
+     "Convierte un nombre de dominio en la dirección IP de un servidor",
+     "Hace que la batería dure más",
+     "Ordena tus fotos por fecha"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Computers find each other by IP address; the Domain Name System looks up the number that belongs to a name people can remember — like a phone’s contact list.",
+    "fr": "Les ordinateurs se trouvent par adresse IP ; le système de noms de domaine cherche le numéro qui correspond à un nom facile à retenir — comme le répertoire d’un téléphone.",
+    "ht": "Òdinatè yo jwenn youn lòt pa adrès IP; sistèm non domèn nan chèche nimewo ki koresponn ak yon non moun ka sonje — tankou lis kontak yon telefòn.",
+    "es": "Las computadoras se encuentran por dirección IP; el sistema de nombres de dominio busca el número que corresponde a un nombre fácil de recordar — como la agenda de un teléfono."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Review (CS8.6 — online safety): which of these is the strongest password?",
+    "fr": "Révision (CS8.6 — sécurité en ligne) : lequel de ces mots de passe est le plus solide ?",
+    "ht": "Revizyon (CS8.6 — sekirite sou entènèt): kilès nan modpas sa yo ki pi solid?",
+    "es": "Repaso (CS8.6 — seguridad en línea): ¿cuál de estas contraseñas es la más segura?"
+   },
+   "o": {
+    "en": [
+     "A long passphrase of four unrelated words with a number, used only for this account",
+     "123456",
+     "Your first name and birth year",
+     "The same password you use everywhere"
+    ],
+    "fr": [
+     "Une longue phrase de passe de quatre mots sans lien avec un nombre, utilisée seulement pour ce compte",
+     "123456",
+     "Ton prénom et ton année de naissance",
+     "Le même mot de passe que tu utilises partout"
+    ],
+    "ht": [
+     "Yon fraz modpas long ak kat mo ki pa gen rapò ak yon nimewo, ou sèvi sèlman pou kont sa a",
+     "123456",
+     "Non w ak ane ou fèt",
+     "Menm modpas ou sèvi toupatou"
+    ],
+    "es": [
+     "Una frase de contraseña larga de cuatro palabras sin relación con un número, usada solo para esta cuenta",
+     "123456",
+     "Tu nombre y tu año de nacimiento",
+     "La misma contraseña que usas en todas partes"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Length and unpredictability make a password strong, and a different one for each account stops one leak from opening all of them.",
+    "fr": "La longueur et l’imprévisibilité rendent un mot de passe solide, et un mot de passe différent par compte empêche qu’une fuite les ouvre tous.",
+    "ht": "Longè ak sa moun pa ka devine fè yon modpas solid, epi yon modpas diferan pou chak kont anpeche yon sèl fuit louvri tout kont yo.",
+    "es": "La longitud y lo impredecible hacen fuerte una contraseña, y una distinta para cada cuenta evita que una filtración las abra todas."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "EFFICIENCY AND GROWTH. Computer scientists compare algorithms by how the work GROWS when the input grows. A linear search on n items needs up to n comparisons: double the list, double the work. A binary search needs only the smallest k with 2ᵏ > n: double the list and you add just ONE comparison, so a million sorted items need at most 20 (2²⁰ = 1,048,576). A simple bubble sort compares about n × (n − 1) ÷ 2 pairs: 10 items → 45 comparisons, 100 items → 4,950, 1,000 items → 499,500 — the work grows roughly with the square of n, which is why big systems use faster sorts such as merge sort, which splits the list in halves, sorts each half and merges them. Choosing the right algorithm can matter more than buying a faster phone.",
+    "LOGIC, FUNCTIONS AND PROOF. Boolean expressions can be combined and simplified: NOT (A AND B) has the same truth table as (NOT A) OR (NOT B) — one of De Morgan’s laws, named after the 19th-century mathematician Augustus De Morgan. XOR (‘exclusive or’) is true when exactly one input is true. Programmers also package steps into FUNCTIONS — named, reusable blocks with inputs and an output (for example a function gcd(a, b) using Euclid’s method) — which is decomposition and abstraction in code. Finally, testing can show bugs but never prove there are none: programmers also reason about why a loop must stop (for example, Euclid’s remainder gets smaller every turn, so it must reach 0), and for some loops, such as the famous Collatz rule (halve an even number, otherwise multiply by 3 and add 1), nobody has yet proved that they always stop."
+   ],
+   "fr": [
+    "EFFICACITÉ ET CROISSANCE. Les informaticiens comparent les algorithmes selon la façon dont le travail AUGMENTE quand l’entrée grandit. Une recherche linéaire sur n éléments demande jusqu’à n comparaisons : double la liste, et le travail double. Une recherche dichotomique ne demande que le plus petit k tel que 2ᵏ > n : double la liste et tu ajoutes UNE seule comparaison, donc un million d’éléments triés demandent au plus 20 comparaisons (2²⁰ = 1 048 576). Un tri à bulles simple compare environ n × (n − 1) ÷ 2 paires : 10 éléments → 45 comparaisons, 100 éléments → 4 950, 1 000 éléments → 499 500 — le travail grandit à peu près comme le carré de n, c’est pourquoi les grands systèmes utilisent des tris plus rapides comme le tri fusion, qui coupe la liste en moitiés, trie chaque moitié et les fusionne. Choisir le bon algorithme peut compter plus qu’acheter un téléphone plus rapide.",
+    "LOGIQUE, FONCTIONS ET PREUVE. Les expressions booléennes se combinent et se simplifient : NON (A ET B) a la même table de vérité que (NON A) OU (NON B) — une des lois de De Morgan, du nom du mathématicien du XIXe siècle Augustus De Morgan. Le OU EXCLUSIF (XOR) est vrai quand exactement une entrée est vraie. Les programmeurs regroupent aussi des étapes dans des FONCTIONS — des blocs nommés et réutilisables avec des entrées et une sortie (par exemple une fonction pgcd(a, b) avec la méthode d’Euclide) — c’est la décomposition et l’abstraction dans le code. Enfin, les tests peuvent montrer des bogues mais jamais prouver qu’il n’y en a aucun : les programmeurs raisonnent aussi sur la raison pour laquelle une boucle doit s’arrêter (par exemple, le reste d’Euclide diminue à chaque tour, il doit donc atteindre 0), et pour certaines boucles, comme la célèbre règle de Collatz (diviser un nombre pair par 2, sinon le multiplier par 3 et ajouter 1), personne n’a encore prouvé qu’elles s’arrêtent toujours."
+   ],
+   "ht": [
+    "EFIKASITE AK KWASANS. Syantis enfòmatik yo konpare algoritm yo dapre jan travay la OGMANTE lè antre a vin pi gwo. Yon rechèch lineyè sou n eleman mande jiska n konparezon: double lis la, travay la double. Yon rechèch binè mande sèlman pi piti k kote 2ᵏ > n: double lis la epi ou ajoute YON sèl konparezon, kidonk yon milyon eleman triye mande pou pi plis 20 (2²⁰ = 1 048 576). Yon triyaj bul senp konpare anviwon n × (n − 1) ÷ 2 pè: 10 eleman → 45 konparezon, 100 eleman → 4 950, 1 000 eleman → 499 500 — travay la grandi apeprè tankou kare n, se poutèt sa gwo sistèm yo sèvi ak triyaj ki pi rapid tankou triyaj fizyon, ki koupe lis la an mwatye, triye chak mwatye epi mete yo ansanm. Chwazi bon algoritm nan ka pi enpòtan pase achte yon telefòn ki pi rapid.",
+    "LOJIK, FONKSYON AK PREV. Ekspresyon booleyen yo ka konbine ak senplifye: NOT (A AND B) gen menm tablo verite ak (NOT A) OR (NOT B) — youn nan lwa De Morgan yo, ki pote non matematisyen 19yèm syèk la Augustus De Morgan. XOR (« oswa eksklizif ») vre lè egzakteman yon sèl antre vre. Pwogramè yo mete etap yo tou nan FONKSYON — blòk ki gen non, ou ka reitilize, ki gen antre ak yon sòti (pa egzanp yon fonksyon gcd(a, b) ak metòd Euclid) — sa se dekonpozisyon ak abstraksyon nan kòd. Finalman, tès yo ka montre bug men yo pa janm ka pwouve pa gen okenn: pwogramè yo rezone tou sou poukisa yon bouk dwe kanpe (pa egzanp, rès Euclid la vin pi piti chak tou, kidonk li dwe rive nan 0), epi pou kèk bouk, tankou fameuz règ Collatz la (divize yon nonm pè pa 2, sinon miltipliye l pa 3 epi ajoute 1), pèsonn poko pwouve yo toujou kanpe."
+   ],
+   "es": [
+    "EFICIENCIA Y CRECIMIENTO. Los informáticos comparan algoritmos según cómo CRECE el trabajo cuando crece la entrada. Una búsqueda lineal sobre n elementos necesita hasta n comparaciones: duplica la lista y se duplica el trabajo. Una búsqueda binaria necesita solo el menor k tal que 2ᵏ > n: duplica la lista y añades UNA sola comparación, así que un millón de elementos ordenados necesitan como máximo 20 (2²⁰ = 1 048 576). Un ordenamiento de burbuja sencillo compara unos n × (n − 1) ÷ 2 pares: 10 elementos → 45 comparaciones, 100 elementos → 4950, 1000 elementos → 499 500 — el trabajo crece más o menos como el cuadrado de n, y por eso los grandes sistemas usan ordenamientos más rápidos como el ordenamiento por mezcla, que parte la lista en mitades, ordena cada mitad y las mezcla. Elegir el algoritmo correcto puede importar más que comprar un teléfono más rápido.",
+    "LÓGICA, FUNCIONES Y DEMOSTRACIÓN. Las expresiones booleanas se combinan y se simplifican: NOT (A AND B) tiene la misma tabla de verdad que (NOT A) OR (NOT B) — una de las leyes de De Morgan, que llevan el nombre del matemático del siglo XIX Augustus De Morgan. XOR («o exclusivo») es verdadero cuando exactamente una entrada lo es. Los programadores también agrupan pasos en FUNCIONES — bloques con nombre y reutilizables, con entradas y una salida (por ejemplo una función mcd(a, b) con el método de Euclides) — que es descomposición y abstracción en el código. Por último, las pruebas pueden mostrar errores pero nunca demostrar que no hay ninguno: los programadores también razonan por qué un bucle debe terminar (por ejemplo, el resto de Euclides se hace más pequeño en cada vuelta, así que debe llegar a 0), y para algunos bucles, como la famosa regla de Collatz (dividir un número par entre 2, si no multiplicarlo por 3 y sumar 1), nadie ha demostrado todavía que siempre terminen."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Binary search on a sorted list of 1,000,000 items: what is the worst-case number of comparisons?",
+     "fr": "Recherche dichotomique dans une liste triée de 1 000 000 d’éléments : nombre de comparaisons dans le pire cas ?",
+     "ht": "Rechèch binè nan yon lis 1 000 000 eleman ki triye: konbyen konparezon nan pi move ka a?",
+     "es": "Búsqueda binaria en una lista ordenada de 1 000 000 de elementos: ¿cuántas comparaciones en el peor caso?"
+    },
+    "a": "20",
+    "calc": "20",
+    "why": {
+     "en": "2¹⁹ = 524,288 is too small; 2²⁰ = 1,048,576 > 1,000,000, so at most 20 comparisons.",
+     "fr": "2¹⁹ = 524 288 est trop petit ; 2²⁰ = 1 048 576 > 1 000 000, donc au plus 20 comparaisons.",
+     "ht": "2¹⁹ = 524 288 twò piti; 2²⁰ = 1 048 576 > 1 000 000, kidonk pou pi plis 20 konparezon.",
+     "es": "2¹⁹ = 524 288 es demasiado poco; 2²⁰ = 1 048 576 > 1 000 000, así que como máximo 20 comparaciones."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A simple bubble sort of 10 items whose passes get one place shorter each time (9, 8, 7, … 1 comparisons): what is the total number of comparisons?",
+     "fr": "Un tri à bulles simple de 10 éléments dont les passages raccourcissent d’une place à chaque fois (9, 8, 7, … 1 comparaisons) : nombre total de comparaisons ?",
+     "ht": "Yon triyaj bul senp 10 eleman kote pasaj yo vin pi kout yon plas chak fwa (9, 8, 7, … 1 konparezon): konbyen konparezon antou?",
+     "es": "Un ordenamiento de burbuja sencillo de 10 elementos cuyas pasadas se acortan un lugar cada vez (9, 8, 7, … 1 comparaciones): ¿total de comparaciones?"
+    },
+    "a": "45",
+    "calc": "10*9/2",
+    "why": {
+     "en": "9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45, which is also n × (n − 1) ÷ 2 = 10 × 9 ÷ 2.",
+     "fr": "9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45, soit aussi n × (n − 1) ÷ 2 = 10 × 9 ÷ 2.",
+     "ht": "9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45, sa se tou n × (n − 1) ÷ 2 = 10 × 9 ÷ 2.",
+     "es": "9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45, que es también n × (n − 1) ÷ 2 = 10 × 9 ÷ 2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The inner loop depends on the outer one. What does the program show? Type the number.",
+     "fr": "La boucle intérieure dépend de l’extérieure. Qu’affiche le programme ? Tape le nombre.",
+     "ht": "Bouk anndan an depann de bouk deyò a. Kisa pwogram nan montre? Tape nimewo a.",
+     "es": "El bucle interior depende del exterior. ¿Qué muestra el programa? Escribe el número."
+    },
+    "code": "count = 0\nfor i in range(1, 6):\n    for j in range(i):\n        count = count + 1\nprint(count)",
+    "run": "py",
+    "a": "15",
+    "calc": "5*6/2",
+    "why": {
+     "en": "For i = 1, 2, 3, 4, 5 the inner loop runs i times: 1 + 2 + 3 + 4 + 5 = 15 = 5 × 6 ÷ 2.",
+     "fr": "Pour i = 1, 2, 3, 4, 5 la boucle intérieure tourne i fois : 1 + 2 + 3 + 4 + 5 = 15 = 5 × 6 ÷ 2.",
+     "ht": "Pou i = 1, 2, 3, 4, 5 bouk anndan an vire i fwa: 1 + 2 + 3 + 4 + 5 = 15 = 5 × 6 ÷ 2.",
+     "es": "Para i = 1, 2, 3, 4, 5 el bucle interior da i vueltas: 1 + 2 + 3 + 4 + 5 = 15 = 5 × 6 ÷ 2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "The Collatz rule: halve an even number, otherwise multiply by 3 and add 1, until you reach 1. Starting from 6, how many steps does the loop make? Type the number the program shows.",
+     "fr": "La règle de Collatz : diviser un nombre pair par 2, sinon le multiplier par 3 et ajouter 1, jusqu’à arriver à 1. En partant de 6, combien d’étapes fait la boucle ? Tape le nombre affiché.",
+     "ht": "Règ Collatz la: divize yon nonm pè pa 2, sinon miltipliye l pa 3 epi ajoute 1, jiskaske ou rive nan 1. Si ou kòmanse ak 6, konbyen etap bouk la fè? Tape nimewo pwogram nan montre a.",
+     "es": "La regla de Collatz: dividir un número par entre 2, si no multiplicarlo por 3 y sumar 1, hasta llegar a 1. Empezando en 6, ¿cuántos pasos da el bucle? Escribe el número que muestra el programa."
+    },
+    "code": "n = 6\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps = steps + 1\nprint(steps)",
+    "run": "py",
+    "a": "8",
+    "calc": "8",
+    "why": {
+     "en": "Trace: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1: eight changes, so steps = 8.",
+     "fr": "Trace : 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 : huit changements, donc steps = 8.",
+     "ht": "Tras: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1: uit chanjman, kidonk steps = 8.",
+     "es": "Traza: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1: ocho cambios, así que steps = 8."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A = 1, B = 0, C = 1. What is (A AND B) OR (NOT C)? Type 1 for true or 0 for false.",
+     "fr": "A = 1, B = 0, C = 1. Que vaut (A ET B) OU (NON C) ? Tape 1 pour vrai ou 0 pour faux.",
+     "ht": "A = 1, B = 0, C = 1. Konbyen (A AND B) OR (NOT C) vo? Tape 1 pou vre oswa 0 pou fo.",
+     "es": "A = 1, B = 0, C = 1. ¿Cuánto vale (A AND B) OR (NOT C)? Escribe 1 para verdadero o 0 para falso."
+    },
+    "a": "0",
+    "calc": "1*0+(1-1)",
+    "why": {
+     "en": "A AND B = 1 AND 0 = 0; NOT C = NOT 1 = 0; then 0 OR 0 = 0.",
+     "fr": "A ET B = 1 ET 0 = 0 ; NON C = NON 1 = 0 ; puis 0 OU 0 = 0.",
+     "ht": "A AND B = 1 AND 0 = 0; NOT C = NOT 1 = 0; apre sa 0 OR 0 = 0.",
+     "es": "A AND B = 1 AND 0 = 0; NOT C = NOT 1 = 0; luego 0 OR 0 = 0."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "In the truth table of A XOR B (true when exactly one input is true), how many of the 4 rows give 1?",
+     "fr": "Dans la table de vérité de A XOR B (vrai quand exactement une entrée est vraie), combien des 4 lignes donnent 1 ?",
+     "ht": "Nan tablo verite A XOR B (vre lè egzakteman yon sèl antre vre), konbyen nan 4 liy yo ki bay 1?",
+     "es": "En la tabla de verdad de A XOR B (verdadero cuando exactamente una entrada es verdadera), ¿cuántas de las 4 filas dan 1?"
+    },
+    "a": "2",
+    "calc": "4-2",
+    "why": {
+     "en": "Rows 00 → 0, 01 → 1, 10 → 1, 11 → 0: two rows give 1 (00 and 11 give 0).",
+     "fr": "Lignes 00 → 0, 01 → 1, 10 → 1, 11 → 0 : deux lignes donnent 1 (00 et 11 donnent 0).",
+     "ht": "Liy 00 → 0, 01 → 1, 10 → 1, 11 → 0: de liy bay 1 (00 ak 11 bay 0).",
+     "es": "Filas 00 → 0, 01 → 1, 10 → 1, 11 → 0: dos filas dan 1 (00 y 11 dan 0)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A function using Euclid’s algorithm. What does the program show? Type the number.",
+     "fr": "Une fonction qui utilise l’algorithme d’Euclide. Qu’affiche le programme ? Tape le nombre.",
+     "ht": "Yon fonksyon ki sèvi ak algoritm Euclid. Kisa pwogram nan montre? Tape nimewo a.",
+     "es": "Una función que usa el algoritmo de Euclides. ¿Qué muestra el programa? Escribe el número."
+    },
+    "code": "def gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nprint(gcd(252, 105))",
+    "run": "py",
+    "a": "21",
+    "calc": "105-84",
+    "why": {
+     "en": "(252, 105) → remainder 42 → (105, 42) → remainder 21 → (42, 21) → remainder 0 → (21, 0): the GCD is 21 (252 = 12 × 21, 105 = 5 × 21).",
+     "fr": "(252, 105) → reste 42 → (105, 42) → reste 21 → (42, 21) → reste 0 → (21, 0) : le PGCD est 21 (252 = 12 × 21, 105 = 5 × 21).",
+     "ht": "(252, 105) → rès 42 → (105, 42) → rès 21 → (42, 21) → rès 0 → (21, 0): PGDK a se 21 (252 = 12 × 21, 105 = 5 × 21).",
+     "es": "(252, 105) → resto 42 → (105, 42) → resto 21 → (42, 21) → resto 0 → (21, 0): el MCD es 21 (252 = 12 × 21, 105 = 5 × 21)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "How many times does the loop body run for gcd(252, 105)? The program counts them — type the number.",
+     "fr": "Combien de fois le corps de la boucle s’exécute-t-il pour pgcd(252, 105) ? Le programme les compte — tape le nombre.",
+     "ht": "Konbyen fwa kò bouk la egzekite pou gcd(252, 105)? Pwogram nan konte yo — tape nimewo a.",
+     "es": "¿Cuántas veces se ejecuta el cuerpo del bucle para mcd(252, 105)? El programa las cuenta — escribe el número."
+    },
+    "code": "a = 252\nb = 105\nturns = 0\nwhile b != 0:\n    a, b = b, a % b\n    turns = turns + 1\nprint(turns)",
+    "run": "py",
+    "a": "3",
+    "calc": "3",
+    "why": {
+     "en": "Three remainders are computed: 252 % 105 = 42, 105 % 42 = 21, 42 % 21 = 0; then b = 0 and the loop stops.",
+     "fr": "On calcule trois restes : 252 % 105 = 42, 105 % 42 = 21, 42 % 21 = 0 ; ensuite b = 0 et la boucle s’arrête.",
+     "ht": "Yo kalkile twa rès: 252 % 105 = 42, 105 % 42 = 21, 42 % 21 = 0; apre sa b = 0 epi bouk la kanpe.",
+     "es": "Se calculan tres restos: 252 % 105 = 42, 105 % 42 = 21, 42 % 21 = 0; después b = 0 y el bucle se detiene."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A linear search over 100 items, where the target is equally likely to be at any position: what is the average number of comparisons? (Average of 1, 2, … 100.)",
+     "fr": "Une recherche linéaire sur 100 éléments, la cible ayant autant de chances d’être à chaque position : nombre moyen de comparaisons ? (Moyenne de 1, 2, … 100.)",
+     "ht": "Yon rechèch lineyè sou 100 eleman, kote sa w ap chèche a gen menm chans pou l nan nenpòt pozisyon: konbyen konparezon an mwayèn? (Mwayèn 1, 2, … 100.)",
+     "es": "Una búsqueda lineal sobre 100 elementos, con el objetivo igual de probable en cualquier posición: ¿número medio de comparaciones? (Media de 1, 2, … 100.)"
+    },
+    "a": "50.5",
+    "calc": "(1+100)/2",
+    "why": {
+     "en": "The average of 1 to 100 is (first + last) ÷ 2 = (1 + 100) ÷ 2 = 50.5 — about half the list.",
+     "fr": "La moyenne de 1 à 100 est (premier + dernier) ÷ 2 = (1 + 100) ÷ 2 = 50,5 — à peu près la moitié de la liste.",
+     "ht": "Mwayèn 1 rive 100 se (premye + dènye) ÷ 2 = (1 + 100) ÷ 2 = 50,5 — apeprè mwatye lis la.",
+     "es": "La media de 1 a 100 es (primero + último) ÷ 2 = (1 + 100) ÷ 2 = 50,5 — más o menos la mitad de la lista."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "This program finds the highest price at a market stall. What does it show? Type the number.",
+     "fr": "Ce programme trouve le prix le plus élevé d’un étal du marché. Qu’affiche-t-il ? Tape le nombre.",
+     "ht": "Pwogram sa a jwenn pi gwo pri nan yon ti komès nan mache. Kisa li montre? Tape nimewo a.",
+     "es": "Este programa encuentra el precio más alto de un puesto del mercado. ¿Qué muestra? Escribe el número."
+    },
+    "code": "prices = [35, 20, 50, 15, 40]\nbest = prices[0]\nfor p in prices:\n    if p > best:\n        best = p\nprint(best)",
+    "run": "py",
+    "a": "50",
+    "calc": "50",
+    "why": {
+     "en": "best starts at 35; 20 is not bigger; 50 is, so best = 50; 15 and 40 are not bigger: 50.",
+     "fr": "best vaut d’abord 35 ; 20 n’est pas plus grand ; 50 l’est, donc best = 50 ; 15 et 40 ne sont pas plus grands : 50.",
+     "ht": "best kòmanse a 35; 20 pa pi gwo; 50 pi gwo, kidonk best = 50; 15 ak 40 pa pi gwo: 50.",
+     "es": "best empieza en 35; 20 no es mayor; 50 sí, así que best = 50; 15 y 40 no son mayores: 50."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A sorted list grows from 500 items to 1,000 items. By how many comparisons does the worst case of a binary search increase?",
+     "fr": "Une liste triée passe de 500 à 1 000 éléments. De combien de comparaisons le pire cas d’une recherche dichotomique augmente-t-il ?",
+     "ht": "Yon lis triye pase soti 500 eleman rive 1 000 eleman. Konbyen konparezon pi move ka rechèch binè a ogmante?",
+     "es": "Una lista ordenada pasa de 500 a 1000 elementos. ¿En cuántas comparaciones aumenta el peor caso de una búsqueda binaria?"
+    },
+    "a": "1",
+    "calc": "10-9",
+    "why": {
+     "en": "For 500: 2⁹ = 512 > 500, so 9. For 1,000: 2¹⁰ = 1,024 > 1,000, so 10. Doubling the list adds one comparison: 10 − 9 = 1.",
+     "fr": "Pour 500 : 2⁹ = 512 > 500, donc 9. Pour 1 000 : 2¹⁰ = 1 024 > 1 000, donc 10. Doubler la liste ajoute une comparaison : 10 − 9 = 1.",
+     "ht": "Pou 500: 2⁹ = 512 > 500, kidonk 9. Pou 1 000: 2¹⁰ = 1 024 > 1 000, kidonk 10. Double lis la ajoute yon konparezon: 10 − 9 = 1.",
+     "es": "Para 500: 2⁹ = 512 > 500, así que 9. Para 1000: 2¹⁰ = 1024 > 1000, así que 10. Duplicar la lista añade una comparación: 10 − 9 = 1."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A form accepts ages from 5 to 18 inclusive. Which set of test values checks the boundaries best?",
+     "fr": "Un formulaire accepte les âges de 5 à 18 inclus. Quelle série de valeurs de test vérifie le mieux les limites ?",
+     "ht": "Yon fòmilè aksepte laj soti 5 rive 18 enklizif. Ki seri valè tès ki tcheke limit yo pi byen?",
+     "es": "Un formulario acepta edades de 5 a 18 inclusive. ¿Qué conjunto de valores de prueba comprueba mejor los límites?"
+    },
+    "o": {
+     "en": [
+      "4, 5, 18 and 19",
+      "10 and 12",
+      "‘ten’ and ‘abc’",
+      "0 and 100"
+     ],
+     "fr": [
+      "4, 5, 18 et 19",
+      "10 et 12",
+      "« dix » et « abc »",
+      "0 et 100"
+     ],
+     "ht": [
+      "4, 5, 18 ak 19",
+      "10 ak 12",
+      "« dis » ak « abc »",
+      "0 ak 100"
+     ],
+     "es": [
+      "4, 5, 18 y 19",
+      "10 y 12",
+      "«diez» y «abc»",
+      "0 y 100"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Boundary testing uses the last allowed values (5, 18) and the first values just outside them (4, 19) — that is where ‘<’ versus ‘≤’ bugs hide.",
+     "fr": "Les tests de limites utilisent les dernières valeurs permises (5, 18) et les premières juste à l’extérieur (4, 19) — c’est là que se cachent les bogues « < » au lieu de « ≤ ».",
+     "ht": "Tès limit yo sèvi ak dènye valè ki pèmèt (5, 18) ak premye valè jis deyò yo (4, 19) — se la bug « < » olye « ≤ » yo kache.",
+     "es": "Las pruebas de límite usan los últimos valores permitidos (5, 18) y los primeros justo fuera (4, 19) — ahí se esconden los errores de «<» en lugar de «≤»."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A loop builds a new word letter by letter. What does this program show?",
+     "fr": "Une boucle construit un nouveau mot lettre par lettre. Qu’affiche ce programme ?",
+     "ht": "Yon bouk ap konstwi yon nouvo mo lèt pa lèt. Kisa pwogram sa a montre?",
+     "es": "Un bucle construye una palabra nueva letra por letra. ¿Qué muestra este programa?"
+    },
+    "code": "word = \"AYITI\"\nout = \"\"\nfor c in word:\n    out = c + out\nprint(out)",
+    "run": "py",
+    "o": {
+     "en": [
+      "ITIYA",
+      "AYITI",
+      "IYATI",
+      "A"
+     ],
+     "fr": [
+      "ITIYA",
+      "AYITI",
+      "IYATI",
+      "A"
+     ],
+     "ht": [
+      "ITIYA",
+      "AYITI",
+      "IYATI",
+      "A"
+     ],
+     "es": [
+      "ITIYA",
+      "AYITI",
+      "IYATI",
+      "A"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "Each letter is put in FRONT of what is already in out: A, YA, IYA, TIYA, ITIYA — the loop reverses the word.",
+     "fr": "Chaque lettre est placée DEVANT ce qu’il y a déjà dans out : A, YA, IYA, TIYA, ITIYA — la boucle retourne le mot.",
+     "ht": "Chak lèt mete DEVAN sa ki deja nan out: A, YA, IYA, TIYA, ITIYA — bouk la ranvèse mo a.",
+     "es": "Cada letra se pone DELANTE de lo que ya hay en out: A, YA, IYA, TIYA, ITIYA — el bucle invierte la palabra."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed; no outside websites, nothing to install). Be an algorithm analyst. (1) In the built-in sheet, type Items in A1, Linear in B1 and Binary in C1. In A2 to A7 type 10, 100, 1000, 10000, 100000 and 1000000. (2) In B2 type =A2 (the worst case of a linear search is every item) and do the same for rows 3 to 7. (3) In C2 to C7 type the worst case of a binary search for each size — the smallest k with 2 to the power k greater than the number of items (for 10 it is 4, because 2⁴ = 16 > 10). Work each one out by doubling 2, 4, 8, 16 … on your phone’s calculator or in your head. (4) Look at the two columns and write 4–5 typed sentences: how does each column grow when the list becomes 10 times bigger? Which search would you choose for a school with 1,000 students, and for a national register of millions of people? What does binary search need first? (5) Write, in typed pseudocode, an algorithm that a market seller could follow to put 6 baskets in order of weight using bubble sort, and count how many comparisons your version makes. Your work is saved for your parent.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé ; aucun site extérieur, rien à installer). Deviens analyste d’algorithmes. (1) Dans le tableur intégré, tape Éléments en A1, Linéaire en B1 et Dichotomique en C1. De A2 à A7, tape 10, 100, 1000, 10000, 100000 et 1000000. (2) En B2, tape =A2 (le pire cas d’une recherche linéaire, c’est tous les éléments) et fais de même pour les lignes 3 à 7. (3) De C2 à C7, tape le pire cas d’une recherche dichotomique pour chaque taille — le plus petit k tel que 2 puissance k dépasse le nombre d’éléments (pour 10 c’est 4, car 2⁴ = 16 > 10). Trouve chacun en doublant 2, 4, 8, 16 … avec la calculatrice de ton téléphone ou de tête. (4) Observe les deux colonnes et écris 4 à 5 phrases tapées : comment chaque colonne grandit-elle quand la liste devient 10 fois plus grande ? Quelle recherche choisirais-tu pour une école de 1 000 élèves, et pour un registre national de millions de personnes ? De quoi la recherche dichotomique a-t-elle besoin d’abord ? (5) Écris en pseudocode tapé un algorithme qu’une marchande pourrait suivre pour ranger 6 paniers par ordre de poids avec le tri à bulles, et compte combien de comparaisons fait ta version. Ton travail est gardé pour ton parent.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape; okenn sit deyò, anyen pou enstale). Vin yon analis algoritm. (1) Nan tablo entegre a, tape Eleman nan A1, Lineyè nan B1 ak Binè nan C1. Soti A2 rive A7, tape 10, 100, 1000, 10000, 100000 ak 1000000. (2) Nan B2 tape =A2 (pi move ka yon rechèch lineyè se tout eleman yo) epi fè menm bagay la pou liy 3 rive 7. (3) Soti C2 rive C7, tape pi move ka yon rechèch binè pou chak gwosè — pi piti k kote 2 pisans k depase kantite eleman yo (pou 10 se 4, paske 2⁴ = 16 > 10). Jwenn chak youn lè w double 2, 4, 8, 16 … ak kalkilatris telefòn ou oswa nan tèt ou. (4) Gade de kolòn yo epi ekri 4 a 5 fraz tape: ki jan chak kolòn grandi lè lis la vin 10 fwa pi gwo? Ki rechèch ou t ap chwazi pou yon lekòl 1 000 elèv, e pou yon rejis nasyonal plizyè milyon moun? Kisa rechèch binè bezwen anvan? (5) Ekri an pseudokòd tape yon algoritm yon machann ta ka swiv pou mete 6 panye nan lòd pwa ak triyaj bul, epi konte konbyen konparezon vèsyon pa w la fè. Travay ou sove pou paran w.",
+   "es": "Proyecto para ir más allá (20 a 30 minutos, escrito; ninguna página externa, nada que instalar). Conviértete en analista de algoritmos. (1) En la hoja de cálculo integrada, escribe Elementos en A1, Lineal en B1 y Binaria en C1. De A2 a A7 escribe 10, 100, 1000, 10000, 100000 y 1000000. (2) En B2 escribe =A2 (el peor caso de una búsqueda lineal son todos los elementos) y haz lo mismo con las filas 3 a 7. (3) De C2 a C7 escribe el peor caso de una búsqueda binaria para cada tamaño — el menor k tal que 2 elevado a k supera el número de elementos (para 10 es 4, porque 2⁴ = 16 > 10). Calcula cada uno duplicando 2, 4, 8, 16 … con la calculadora del teléfono o de cabeza. (4) Mira las dos columnas y escribe 4 o 5 frases: ¿cómo crece cada columna cuando la lista se hace 10 veces más grande? ¿Qué búsqueda elegirías para una escuela de 1000 estudiantes y para un registro nacional de millones de personas? ¿Qué necesita primero la búsqueda binaria? (5) Escribe en pseudocódigo un algoritmo que una vendedora del mercado podría seguir para ordenar 6 cestas por peso con el ordenamiento de burbuja, y cuenta cuántas comparaciones hace tu versión. Tu trabajo se guarda para tu madre o tu padre."
+  }
+ }
+}
