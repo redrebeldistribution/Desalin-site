@@ -1,0 +1,1291 @@
+{
+ "skill": "CS8.9",
+ "subject": "computers",
+ "v": 1,
+ "title": {
+  "en": "Spreadsheets and documents: cells, formulas, sorting, a simple chart; writing a clear document",
+  "fr": "Tableurs et documents : cellules, formules, tri, un graphique simple ; rédiger un document clair",
+  "ht": "Fèy kalkil ak dokiman: selil, fòmil, triye, yon grafik senp; ekri yon dokiman klè",
+  "es": "Hojas de cálculo y documentos: celdas, fórmulas, ordenar, un gráfico sencillo; escribir un documento claro"
+ },
+ "goals": {
+  "en": [
+   "Name cells by column letter and row number, count the cells in a range such as B2:B6 and tell text data from number data",
+   "Write formulas that start with =, follow the order of operations and use SUM, AVERAGE, MAX, MIN, COUNT and IF — and work out by hand what each one shows",
+   "Copy formulas with relative and absolute references ($B$1), sort ascending and descending, filter rows, recognise #DIV/0! and #NAME? and choose a bar, line or pie chart that fits the data",
+   "Write a clear document — a title, headings, short paragraphs, lists, a readable font, a clear file name and a final proofread — and use it to present a budget in gourdes"
+  ],
+  "fr": [
+   "Nommer les cellules par la lettre de colonne et le numéro de ligne, compter les cellules d’une plage comme B2:B6 et distinguer les données texte des données nombre",
+   "Écrire des formules qui commencent par =, respectent l’ordre des opérations et utilisent SUM, AVERAGE, MAX, MIN, COUNT et IF — et calculer à la main ce que chacune affiche",
+   "Recopier des formules avec des références relatives et absolues ($B$1), trier par ordre croissant et décroissant, filtrer des lignes, reconnaître #DIV/0! et #NAME? et choisir un graphique en barres, en courbe ou en secteurs adapté aux données",
+   "Rédiger un document clair — un titre, des intertitres, des paragraphes courts, des listes, une police lisible, un nom de fichier clair et une relecture finale — et s’en servir pour présenter un budget en gourdes"
+  ],
+  "ht": [
+   "Nonmen selil yo ak lèt kolòn nan ak nimewo ranje a, konte selil ki nan yon plaj tankou B2:B6 epi fè diferans ant done tèks ak done chif",
+   "Ekri fòmil ki kòmanse ak =, ki respekte lòd operasyon yo epi ki sèvi ak SUM, AVERAGE, MAX, MIN, COUNT ak IF — epi kalkile alamen sa chak fòmil montre",
+   "Kopye fòmil ak referans relatif ak referans absoli ($B$1), triye an lòd k ap monte ak lòd k ap desann, filtre ranje, rekonèt #DIV/0! ak #NAME? epi chwazi yon grafik ba, grafik liy oswa grafik sektè ki mache ak done yo",
+   "Ekri yon dokiman klè — yon tit, sou-tit, ti paragraf kout, lis, yon lèt ki fasil pou li, yon non fichye klè ak yon dènye relekti — epi sèvi avè l pou prezante yon bidjè an goud"
+  ],
+  "es": [
+   "Nombrar las celdas por la letra de la columna y el número de la fila, contar las celdas de un rango como B2:B6 y distinguir los datos de texto de los datos numéricos",
+   "Escribir fórmulas que empiezan con =, siguen el orden de las operaciones y usan SUM, AVERAGE, MAX, MIN, COUNT e IF — y calcular a mano lo que muestra cada una",
+   "Copiar fórmulas con referencias relativas y absolutas ($B$1), ordenar de forma ascendente y descendente, filtrar filas, reconocer #DIV/0! y #NAME? y elegir un gráfico de barras, de líneas o circular adecuado a los datos",
+   "Escribir un documento claro — un título, subtítulos, párrafos cortos, listas, una letra fácil de leer, un nombre de archivo claro y una revisión final — y usarlo para presentar un presupuesto en gourdes"
+  ]
+ },
+ "explain": {
+  "en": [
+   "CELLS, ADDRESSES AND RANGES. A spreadsheet is a grid of boxes called cells. Columns are named by letters (A, B, C …) and rows by numbers (1, 2, 3 …), so every cell has an address: B3 is column B, row 3. A range is a block of cells written with a colon: B2:B6 means B2, B3, B4, B5 and B6 — 5 cells (6 − 2 + 1). A rectangular range such as A1:C4 has 3 columns × 4 rows = 12 cells. A cell can hold text (a label such as “Rice”), a number (250) or a formula. Numbers can be added; text cannot — if you type “12 kg” the sheet usually stores it as text, so put the unit in the column heading (“Mass (kg)”) and only the number in the cell.",
+   "FORMULAS AND THE ORDER OF OPERATIONS. A formula always starts with =. It can use numbers, cell addresses and the operators + − * (multiply) and / (divide). The sheet follows the same order of operations as in maths: brackets first, then * and /, then + and −. So =2+3*4 shows 14 (3 × 4 = 12, then 2 + 12), while =(2+3)*4 shows 20. When a cell that a formula uses changes, the answer updates by itself — that is the great power of a spreadsheet: change one price and every total is recalculated.",
+   "FUNCTIONS. A function is a ready-made formula with a name and brackets. =SUM(B2:B6) adds the range; =AVERAGE(B2:B6) adds it and divides by how many numbers there are; =MAX finds the largest value and =MIN the smallest; =COUNT(A1:A5) counts how many cells contain NUMBERS (text cells are not counted). =IF(condition, value if true, value if false) makes a decision: =IF(B2>=50, B2*0.9, B2) gives 10% off when B2 is 50 or more — exactly like an if–then–else in an algorithm (CS8.8). In this lesson you work out by hand what each formula shows, the way a careful accountant checks a computer. In some French or Spanish versions the names are translated (SOMME/SUMA, MOYENNE/PROMEDIO, SI) and the separator is ; instead of , — the ideas are the same.",
+   "COPYING, SORTING, FILTERING AND ERRORS. When you copy a formula down a column, its addresses move with it: =B2*C2 in row 2 becomes =B3*C3 in row 3. These are relative references. To keep one cell fixed — for example a tax rate in B1 — write it as $B$1 (an absolute reference): =B2*$B$1 copied down becomes =B3*$B$1. Sorting puts rows in order, ascending (smallest to largest, A to Z) or descending (largest to smallest); always select the whole table so each row stays together. A filter hides the rows that do not match a rule (for example “only food”) without deleting them. Common error messages: #DIV/0! means the formula divides by zero or by an empty cell; #NAME? means the sheet does not recognise a name, usually a typing mistake such as =SUMM(B2:B6).",
+   "CHARTS. A chart turns numbers into a picture. Use a bar (column) chart to compare separate categories — sales on Monday, Tuesday and Wednesday, or rice, beans and oil. Use a line chart to show how one quantity changes over time — temperature or rainfall month by month. Use a pie chart only for the parts of ONE whole that add up to 100% — how a budget is shared out. A good chart has a title, labelled axes with units and a scale that starts at zero for bars. Reading a chart means turning it back into numbers: if the Tuesday bar reaches 45 and the Wednesday bar 25, Tuesday is 20 higher.",
+   "WRITING A CLEAR DOCUMENT. A document is read by someone who is busy, so make it easy: a title that says what it is; headings that split it into parts; short paragraphs with one idea each; bulleted lists for items and numbered lists for steps; a plain, readable font at a comfortable size; and a table when you compare numbers (you can copy a small table from your sheet). Save it with a clear name — for example 2027-06-01_family-budget_v1 — in the right folder, with a backup (CS8.3). Then proofread: read it once for meaning, once for numbers (do the totals match the sheet?) and once for spelling. Ask a trusted adult or a classmate to read it too: a fresh reader finds what you no longer see. In this Academy you practise on your phone with the built-in sheet (columns A–C, rows 1–10, + − * / and SUM) — nothing to install and no outside website."
+  ],
+  "fr": [
+   "CELLULES, ADRESSES ET PLAGES. Un tableur est une grille de cases appelées cellules. Les colonnes sont nommées par des lettres (A, B, C …) et les lignes par des nombres (1, 2, 3 …) ; chaque cellule a donc une adresse : B3, c’est la colonne B, ligne 3. Une plage est un bloc de cellules écrit avec deux-points : B2:B6 veut dire B2, B3, B4, B5 et B6 — 5 cellules (6 − 2 + 1). Une plage rectangulaire comme A1:C4 a 3 colonnes × 4 lignes = 12 cellules. Une cellule peut contenir du texte (une étiquette comme « Riz »), un nombre (250) ou une formule. Les nombres s’additionnent ; le texte non — si tu tapes « 12 kg », le tableur le garde en général comme du texte : mets l’unité dans l’en-tête de colonne (« Masse (kg) ») et seulement le nombre dans la cellule.",
+   "FORMULES ET ORDRE DES OPÉRATIONS. Une formule commence toujours par =. Elle peut utiliser des nombres, des adresses de cellules et les opérateurs + − * (multiplier) et / (diviser). Le tableur suit le même ordre des opérations qu’en mathématiques : d’abord les parenthèses, puis * et /, puis + et −. Ainsi =2+3*4 affiche 14 (3 × 4 = 12, puis 2 + 12), alors que =(2+3)*4 affiche 20. Quand une cellule utilisée par une formule change, le résultat se met à jour tout seul — c’est la grande force du tableur : change un prix et tous les totaux sont recalculés.",
+   "FONCTIONS. Une fonction est une formule toute faite avec un nom et des parenthèses. =SUM(B2:B6) additionne la plage ; =AVERAGE(B2:B6) l’additionne et divise par le nombre de valeurs ; =MAX trouve la plus grande valeur et =MIN la plus petite ; =COUNT(A1:A5) compte combien de cellules contiennent des NOMBRES (les cellules de texte ne comptent pas). =IF(condition, valeur si vrai, valeur si faux) prend une décision : =IF(B2>=50, B2*0.9, B2) fait 10 % de réduction quand B2 vaut 50 ou plus — exactement comme un si–alors–sinon dans un algorithme (CS8.8). Dans cette leçon, tu calcules à la main ce que montre chaque formule, comme un comptable attentif qui vérifie l’ordinateur. Dans certaines versions françaises ou espagnoles, les noms sont traduits (SOMME/SUMA, MOYENNE/PROMEDIO, SI) et le séparateur est ; au lieu de , — les idées sont les mêmes.",
+   "RECOPIER, TRIER, FILTRER ET ERREURS. Quand on recopie une formule vers le bas, ses adresses se déplacent avec elle : =B2*C2 à la ligne 2 devient =B3*C3 à la ligne 3. Ce sont des références relatives. Pour garder une cellule fixe — par exemple un taux de taxe en B1 — on écrit $B$1 (une référence absolue) : =B2*$B$1 recopiée vers le bas devient =B3*$B$1. Trier met les lignes en ordre, croissant (du plus petit au plus grand, de A à Z) ou décroissant (du plus grand au plus petit) ; sélectionne toujours tout le tableau pour que chaque ligne reste entière. Un filtre cache les lignes qui ne respectent pas une règle (par exemple « seulement la nourriture ») sans les effacer. Messages d’erreur courants : #DIV/0! veut dire que la formule divise par zéro ou par une cellule vide ; #NAME? veut dire que le tableur ne reconnaît pas un nom, en général une faute de frappe comme =SUMM(B2:B6).",
+   "GRAPHIQUES. Un graphique transforme des nombres en image. Prends un graphique en barres (histogramme) pour comparer des catégories séparées — les ventes du lundi, du mardi et du mercredi, ou le riz, les haricots et l’huile. Prends un graphique en courbe pour montrer comment une grandeur change dans le temps — la température ou la pluie mois après mois. Prends un graphique en secteurs (« camembert ») seulement pour les parts d’UN tout qui font 100 % — comment un budget est réparti. Un bon graphique a un titre, des axes légendés avec les unités et une échelle qui commence à zéro pour les barres. Lire un graphique, c’est le retransformer en nombres : si la barre du mardi monte à 45 et celle du mercredi à 25, le mardi a 20 de plus.",
+   "RÉDIGER UN DOCUMENT CLAIR. Un document est lu par quelqu’un d’occupé, alors rends-le facile : un titre qui dit ce que c’est ; des intertitres qui le découpent en parties ; des paragraphes courts avec une idée chacun ; des listes à puces pour des éléments et des listes numérotées pour des étapes ; une police simple et lisible à une taille confortable ; et un tableau quand tu compares des nombres (tu peux recopier un petit tableau de ton tableur). Enregistre-le avec un nom clair — par exemple 2027-06-01_budget-famille_v1 — dans le bon dossier, avec une sauvegarde (CS8.3). Puis relis : une fois pour le sens, une fois pour les nombres (les totaux correspondent-ils au tableur ?) et une fois pour l’orthographe. Demande aussi à un adulte de confiance ou à un camarade de le lire : un regard neuf voit ce que tu ne vois plus. Dans cette Académie, tu t’entraînes sur ton téléphone avec le tableur intégré (colonnes A–C, lignes 1–10, + − * / et SUM) — rien à installer et aucun site extérieur."
+  ],
+  "ht": [
+   "SELIL, ADRÈS AK PLAJ. Yon fèy kalkil se yon kadriyaj ti bwat yo rele selil. Kolòn yo gen non ak lèt (A, B, C …) epi ranje yo gen non ak nimewo (1, 2, 3 …), kidonk chak selil gen yon adrès: B3 se kolòn B, ranje 3. Yon plaj se yon blòk selil yo ekri ak de pwen: B2:B6 vle di B2, B3, B4, B5 ak B6 — 5 selil (6 − 2 + 1). Yon plaj rektang tankou A1:C4 gen 3 kolòn × 4 ranje = 12 selil. Yon selil ka gen tèks (yon etikèt tankou « Diri »), yon chif (250) oswa yon fòmil. Ou ka adisyone chif; tèks, non — si ou tape « 12 kg », fèy la konn sere l tankou tèks, kidonk mete inite a nan tit kolòn nan (« Mas (kg) ») epi mete sèlman chif la nan selil la.",
+   "FÒMIL AK LÒD OPERASYON YO. Yon fòmil toujou kòmanse ak =. Li ka sèvi ak chif, adrès selil ak operatè + − * (miltipliye) ak / (divize). Fèy la swiv menm lòd operasyon ak nan matematik: parantèz anvan, apre sa * ak /, apre sa + ak −. Kidonk =2+3*4 montre 14 (3 × 4 = 12, apre 2 + 12), men =(2+3)*4 montre 20. Lè yon selil yon fòmil sèvi chanje, repons lan chanje poukont li — se gwo fòs fèy kalkil la: chanje yon pri epi tout total yo rekalkile.",
+   "FONKSYON. Yon fonksyon se yon fòmil ki tou fèt, ak yon non ak parantèz. =SUM(B2:B6) adisyone plaj la; =AVERAGE(B2:B6) adisyone l epi divize pa kantite chif yo; =MAX jwenn pi gwo valè a epi =MIN pi piti a; =COUNT(A1:A5) konte konbyen selil ki gen CHIF (selil tèks pa konte). =IF(kondisyon, valè si se vre, valè si se pa vre) pran yon desizyon: =IF(B2>=50, B2*0.9, B2) bay 10% rabè lè B2 se 50 oswa plis — egzakteman tankou yon si–alò–sinon nan yon algoritm (CS8.8). Nan leson sa a, ou kalkile alamen sa chak fòmil montre, tankou yon kontab serye k ap verifye òdinatè a. Nan kèk vèsyon an franse oswa an panyòl, non yo tradui (SOMME/SUMA, MOYENNE/PROMEDIO, SI) epi separatè a se ; olye de , — ide yo se menm.",
+   "KOPYE, TRIYE, FILTRE AK ERÈ. Lè ou kopye yon fòmil desann nan yon kolòn, adrès li yo deplase avè l: =B2*C2 nan ranje 2 vin =B3*C3 nan ranje 3. Sa yo se referans relatif. Pou kenbe yon selil fiks — pa egzanp yon to taks nan B1 — ekri l $B$1 (yon referans absoli): =B2*$B$1 kopye desann vin =B3*$B$1. Triye mete ranje yo an lòd, lòd k ap monte (pi piti rive pi gwo, A rive Z) oswa lòd k ap desann (pi gwo rive pi piti); toujou chwazi tout tablo a pou chak ranje rete ansanm. Yon filtè kache ranje ki pa respekte yon règ (pa egzanp « manje sèlman ») san li pa efase yo. Mesaj erè ou wè souvan: #DIV/0! vle di fòmil la divize pa zewo oswa pa yon selil vid; #NAME? vle di fèy la pa rekonèt yon non, souvan yon fot frap tankou =SUMM(B2:B6).",
+   "GRAFIK. Yon grafik fè chif yo tounen yon imaj. Sèvi ak yon grafik ba pou konpare kategori ki separe — lavant lendi, madi ak mèkredi, oswa diri, pwa ak lwil. Sèvi ak yon grafik liy pou montre kijan yon kantite chanje avèk tan — tanperati oswa lapli mwa apre mwa. Sèvi ak yon grafik sektè (« pat ») sèlman pou pati YON sèl tout ki fè 100% — kijan yo separe yon bidjè. Yon bon grafik gen yon tit, aks ki gen etikèt ak inite yo epi yon echèl ki kòmanse a zewo pou ba yo. Li yon grafik vle di fè l tounen chif ankò: si ba madi a rive 45 epi ba mèkredi a 25, madi gen 20 plis.",
+   "EKRI YON DOKIMAN KLÈ. Se yon moun ki okipe ki li yon dokiman, kidonk fè l fasil: yon tit ki di sa l ye; sou-tit ki koupe l an pati; ti paragraf kout ak yon sèl ide chak; lis ak pwen pou eleman ak lis nimewote pou etap; yon lèt senp ki fasil pou li nan yon gwosè ki konfòtab; ak yon tablo lè w ap konpare chif (ou ka kopye yon ti tablo nan fèy kalkil ou). Sove l ak yon non klè — pa egzanp 2027-06-01_bidje-fanmi_v1 — nan bon dosye a, ak yon kopi sekou (CS8.3). Apre sa, reli l: yon fwa pou sans lan, yon fwa pou chif yo (èske total yo menm ak fèy la?) epi yon fwa pou òtograf. Mande yon granmoun ou fè konfyans oswa yon kamarad li l tou: yon je ki fre wè sa ou pa wè ankò. Nan Akademi sa a, ou pratike sou telefòn ou ak fèy kalkil entegre a (kolòn A–C, ranje 1–10, + − * / ak SUM) — anyen pou enstale epi okenn sit deyò."
+  ],
+  "es": [
+   "CELDAS, DIRECCIONES Y RANGOS. Una hoja de cálculo es una cuadrícula de casillas llamadas celdas. Las columnas se nombran con letras (A, B, C …) y las filas con números (1, 2, 3 …), así que cada celda tiene una dirección: B3 es la columna B, fila 3. Un rango es un bloque de celdas que se escribe con dos puntos: B2:B6 significa B2, B3, B4, B5 y B6 — 5 celdas (6 − 2 + 1). Un rango rectangular como A1:C4 tiene 3 columnas × 4 filas = 12 celdas. Una celda puede contener texto (una etiqueta como «Arroz»), un número (250) o una fórmula. Los números se pueden sumar; el texto no — si escribes «12 kg», la hoja normalmente lo guarda como texto, así que pon la unidad en el encabezado de la columna («Masa (kg)») y solo el número en la celda.",
+   "FÓRMULAS Y ORDEN DE LAS OPERACIONES. Una fórmula siempre empieza con =. Puede usar números, direcciones de celdas y los operadores + − * (multiplicar) y / (dividir). La hoja sigue el mismo orden de las operaciones que en matemáticas: primero los paréntesis, luego * y /, luego + y −. Así, =2+3*4 muestra 14 (3 × 4 = 12, luego 2 + 12), mientras que =(2+3)*4 muestra 20. Cuando cambia una celda que usa una fórmula, el resultado se actualiza solo — ese es el gran poder de una hoja de cálculo: cambia un precio y todos los totales se recalculan.",
+   "FUNCIONES. Una función es una fórmula ya hecha con un nombre y paréntesis. =SUM(B2:B6) suma el rango; =AVERAGE(B2:B6) lo suma y lo divide entre la cantidad de números; =MAX encuentra el valor mayor y =MIN el menor; =COUNT(A1:A5) cuenta cuántas celdas contienen NÚMEROS (las celdas de texto no cuentan). =IF(condición, valor si es verdadero, valor si es falso) toma una decisión: =IF(B2>=50, B2*0.9, B2) da un 10 % de descuento cuando B2 es 50 o más — igual que un si–entonces–si no en un algoritmo (CS8.8). En esta lección calculas a mano lo que muestra cada fórmula, como un contador cuidadoso que revisa a la computadora. En algunas versiones en francés o en español los nombres están traducidos (SOMME/SUMA, MOYENNE/PROMEDIO, SI) y el separador es ; en lugar de , — las ideas son las mismas.",
+   "COPIAR, ORDENAR, FILTRAR Y ERRORES. Cuando copias una fórmula hacia abajo, sus direcciones se mueven con ella: =B2*C2 en la fila 2 se convierte en =B3*C3 en la fila 3. Son referencias relativas. Para dejar fija una celda — por ejemplo una tasa de impuesto en B1 — escríbela $B$1 (una referencia absoluta): =B2*$B$1 copiada hacia abajo se convierte en =B3*$B$1. Ordenar pone las filas en orden, ascendente (de menor a mayor, de la A a la Z) o descendente (de mayor a menor); selecciona siempre toda la tabla para que cada fila se mantenga junta. Un filtro oculta las filas que no cumplen una regla (por ejemplo «solo comida») sin borrarlas. Mensajes de error frecuentes: #DIV/0! significa que la fórmula divide entre cero o entre una celda vacía; #NAME? significa que la hoja no reconoce un nombre, casi siempre por un error al escribir, como =SUMM(B2:B6).",
+   "GRÁFICOS. Un gráfico convierte números en una imagen. Usa un gráfico de barras (columnas) para comparar categorías separadas — las ventas del lunes, el martes y el miércoles, o el arroz, los frijoles y el aceite. Usa un gráfico de líneas para mostrar cómo cambia una cantidad con el tiempo — la temperatura o la lluvia mes a mes. Usa un gráfico circular solo para las partes de UN todo que suman el 100 % — cómo se reparte un presupuesto. Un buen gráfico tiene título, ejes rotulados con sus unidades y una escala que empieza en cero para las barras. Leer un gráfico es volver a convertirlo en números: si la barra del martes llega a 45 y la del miércoles a 25, el martes tiene 20 más.",
+   "ESCRIBIR UN DOCUMENTO CLARO. Un documento lo lee alguien ocupado, así que ponlo fácil: un título que diga qué es; subtítulos que lo dividan en partes; párrafos cortos con una idea cada uno; listas con viñetas para elementos y listas numeradas para pasos; una letra sencilla y legible de un tamaño cómodo; y una tabla cuando comparas números (puedes copiar una tablita de tu hoja). Guárdalo con un nombre claro — por ejemplo 2027-06-01_presupuesto-familia_v1 — en la carpeta correcta, con una copia de seguridad (CS8.3). Luego revísalo: una vez por el sentido, una vez por los números (¿coinciden los totales con la hoja?) y una vez por la ortografía. Pide también a un adulto de confianza o a un compañero que lo lea: unos ojos nuevos ven lo que tú ya no ves. En esta Academia practicas en tu teléfono con la hoja integrada (columnas A–C, filas 1–10, + − * / y SUM) — nada que instalar y ninguna página externa."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A fruit seller at a market in Port-au-Prince types her sales (made-up numbers, in gourdes) in B2:B6: Monday 120, Tuesday 85, Wednesday 200, Thursday 45, Friday 150. What do =SUM(B2:B6), =AVERAGE(B2:B6), =MAX(B2:B6) and =MIN(B2:B6) show?",
+    "fr": "Une marchande de fruits d’un marché de Port-au-Prince tape ses ventes (nombres inventés, en gourdes) en B2:B6 : lundi 120, mardi 85, mercredi 200, jeudi 45, vendredi 150. Qu’affichent =SUM(B2:B6), =AVERAGE(B2:B6), =MAX(B2:B6) et =MIN(B2:B6) ?",
+    "ht": "Yon machann fwi nan yon mache Pòtoprens tape lavant li (chif envante, an goud) nan B2:B6: lendi 120, madi 85, mèkredi 200, jedi 45, vandredi 150. Kisa =SUM(B2:B6), =AVERAGE(B2:B6), =MAX(B2:B6) ak =MIN(B2:B6) montre?",
+    "es": "Una vendedora de frutas de un mercado de Puerto Príncipe escribe sus ventas (números inventados, en gourdes) en B2:B6: lunes 120, martes 85, miércoles 200, jueves 45, viernes 150. ¿Qué muestran =SUM(B2:B6), =AVERAGE(B2:B6), =MAX(B2:B6) y =MIN(B2:B6)?"
+   },
+   "steps": {
+    "en": [
+     "Count the range first: B2:B6 is 6 − 2 + 1 = 5 cells, one per day.",
+     "SUM: 120 + 85 + 200 + 45 + 150 = 600.",
+     "AVERAGE: the sum divided by how many numbers: 600 ÷ 5 = 120.",
+     "MAX is the largest value, 200 (Wednesday); MIN is the smallest, 45 (Thursday).",
+     "Check like an accountant: the average (120) lies between the MIN (45) and the MAX (200), so it is believable."
+    ],
+    "fr": [
+     "Compte d’abord la plage : B2:B6, c’est 6 − 2 + 1 = 5 cellules, une par jour.",
+     "SUM : 120 + 85 + 200 + 45 + 150 = 600.",
+     "AVERAGE : la somme divisée par le nombre de valeurs : 600 ÷ 5 = 120.",
+     "MAX est la plus grande valeur, 200 (mercredi) ; MIN est la plus petite, 45 (jeudi).",
+     "Vérifie comme un comptable : la moyenne (120) est entre le MIN (45) et le MAX (200), elle est donc vraisemblable."
+    ],
+    "ht": [
+     "Konte plaj la anvan: B2:B6 se 6 − 2 + 1 = 5 selil, youn pou chak jou.",
+     "SUM: 120 + 85 + 200 + 45 + 150 = 600.",
+     "AVERAGE: total la divize pa kantite chif yo: 600 ÷ 5 = 120.",
+     "MAX se pi gwo valè a, 200 (mèkredi); MIN se pi piti a, 45 (jedi).",
+     "Verifye tankou yon kontab: mwayèn nan (120) chita ant MIN (45) ak MAX (200), kidonk li fè sans."
+    ],
+    "es": [
+     "Cuenta primero el rango: B2:B6 son 6 − 2 + 1 = 5 celdas, una por día.",
+     "SUM: 120 + 85 + 200 + 45 + 150 = 600.",
+     "AVERAGE: la suma dividida entre la cantidad de números: 600 ÷ 5 = 120.",
+     "MAX es el valor mayor, 200 (miércoles); MIN es el menor, 45 (jueves).",
+     "Comprueba como un contador: el promedio (120) está entre el MIN (45) y el MAX (200), así que es creíble."
+    ]
+   },
+   "answer": {
+    "en": "SUM 600, AVERAGE 120, MAX 200, MIN 45 (gourdes).",
+    "fr": "SUM 600, AVERAGE 120, MAX 200, MIN 45 (gourdes).",
+    "ht": "SUM 600, AVERAGE 120, MAX 200, MIN 45 (goud).",
+    "es": "SUM 600, AVERAGE 120, MAX 200, MIN 45 (gourdes)."
+   }
+  },
+  {
+   "q": {
+    "en": "A shop sheet has Quantity in column B and Price in column C. In D2 the owner types =IF(B2>=10, B2*C2*0.9, B2*C2) (10% off for 10 or more) and copies it down. Row 2: 12 notebooks at 25 gourdes; row 3: 4 notebooks at 25 gourdes. What formula is in D3, and what do D2 and D3 show?",
+    "fr": "Une feuille de boutique a la Quantité en colonne B et le Prix en colonne C. En D2, la patronne tape =IF(B2>=10, B2*C2*0.9, B2*C2) (10 % de réduction à partir de 10) et la recopie vers le bas. Ligne 2 : 12 cahiers à 25 gourdes ; ligne 3 : 4 cahiers à 25 gourdes. Quelle formule y a-t-il en D3, et qu’affichent D2 et D3 ?",
+    "ht": "Yon fèy boutik gen Kantite nan kolòn B ak Pri nan kolòn C. Nan D2, mèt boutik la tape =IF(B2>=10, B2*C2*0.9, B2*C2) (10% rabè apati 10) epi li kopye l desann. Ranje 2: 12 kaye a 25 goud; ranje 3: 4 kaye a 25 goud. Ki fòmil ki nan D3, epi kisa D2 ak D3 montre?",
+    "es": "Una hoja de una tienda tiene la Cantidad en la columna B y el Precio en la columna C. En D2 la dueña escribe =IF(B2>=10, B2*C2*0.9, B2*C2) (10 % de descuento desde 10) y la copia hacia abajo. Fila 2: 12 cuadernos a 25 gourdes; fila 3: 4 cuadernos a 25 gourdes. ¿Qué fórmula hay en D3 y qué muestran D2 y D3?"
+   },
+   "steps": {
+    "en": [
+     "Relative references move with the copy: every 2 becomes 3, so D3 holds =IF(B3>=10, B3*C3*0.9, B3*C3).",
+     "D2: is 12 ≥ 10? Yes, so the “true” part runs: 12 × 25 × 0.9 = 300 × 0.9 = 270.",
+     "D3: is 4 ≥ 10? No, so the “false” part runs: 4 × 25 = 100.",
+     "Test the boundary: with exactly 10 notebooks the condition 10 ≥ 10 is true, so the discount applies (10 × 25 × 0.9 = 225).",
+     "This is selection from CS8.8 written as a formula: a condition, a value if true, a value if false."
+    ],
+    "fr": [
+     "Les références relatives bougent avec la recopie : chaque 2 devient 3, donc D3 contient =IF(B3>=10, B3*C3*0.9, B3*C3).",
+     "D2 : 12 ≥ 10 ? Oui, donc la partie « vrai » s’applique : 12 × 25 × 0,9 = 300 × 0,9 = 270.",
+     "D3 : 4 ≥ 10 ? Non, donc la partie « faux » s’applique : 4 × 25 = 100.",
+     "Teste la limite : avec exactement 10 cahiers, la condition 10 ≥ 10 est vraie, la réduction s’applique (10 × 25 × 0,9 = 225).",
+     "C’est la sélection de CS8.8 écrite comme une formule : une condition, une valeur si vrai, une valeur si faux."
+    ],
+    "ht": [
+     "Referans relatif yo deplase avèk kopi a: chak 2 vin 3, kidonk D3 gen =IF(B3>=10, B3*C3*0.9, B3*C3).",
+     "D2: èske 12 ≥ 10? Wi, kidonk pati « vre » a mache: 12 × 25 × 0,9 = 300 × 0,9 = 270.",
+     "D3: èske 4 ≥ 10? Non, kidonk pati « pa vre » a mache: 4 × 25 = 100.",
+     "Teste limit la: ak egzakteman 10 kaye, kondisyon 10 ≥ 10 la vre, kidonk rabè a aplike (10 × 25 × 0,9 = 225).",
+     "Sa se seleksyon CS8.8 a ekri tankou yon fòmil: yon kondisyon, yon valè si se vre, yon valè si se pa vre."
+    ],
+    "es": [
+     "Las referencias relativas se mueven con la copia: cada 2 pasa a 3, así que D3 contiene =IF(B3>=10, B3*C3*0.9, B3*C3).",
+     "D2: ¿12 ≥ 10? Sí, así que se usa la parte «verdadero»: 12 × 25 × 0,9 = 300 × 0,9 = 270.",
+     "D3: ¿4 ≥ 10? No, así que se usa la parte «falso»: 4 × 25 = 100.",
+     "Prueba el límite: con exactamente 10 cuadernos la condición 10 ≥ 10 es verdadera, así que se aplica el descuento (10 × 25 × 0,9 = 225).",
+     "Es la selección de CS8.8 escrita como fórmula: una condición, un valor si es verdadero, un valor si es falso."
+    ]
+   },
+   "answer": {
+    "en": "D3 = =IF(B3>=10, B3*C3*0.9, B3*C3); D2 shows 270 and D3 shows 100 gourdes.",
+    "fr": "D3 = =IF(B3>=10, B3*C3*0.9, B3*C3) ; D2 affiche 270 et D3 affiche 100 gourdes.",
+    "ht": "D3 = =IF(B3>=10, B3*C3*0.9, B3*C3); D2 montre 270 epi D3 montre 100 goud.",
+    "es": "D3 = =IF(B3>=10, B3*C3*0.9, B3*C3); D2 muestra 270 y D3 muestra 100 gourdes."
+   }
+  },
+  {
+   "q": {
+    "en": "Turn these messy notes into a clear one-page budget document: “money for june 15000 rent 5000 food is 6000 we pay bus 1500 school 2000 whats left??” (made-up amounts in gourdes).",
+    "fr": "Transforme ces notes en désordre en un document budget clair d’une page : « argent pour juin 15000 loyer 5000 nourriture c’est 6000 on paie le bus 1500 école 2000 il reste combien ?? » (montants inventés en gourdes).",
+    "ht": "Fè nòt dezòd sa yo tounen yon dokiman bidjè klè sou yon paj: « kòb pou jen 15000 lwaye 5000 manje se 6000 nou peye bis 1500 lekòl 2000 konbyen ki rete ?? » (kantite envante an goud).",
+    "es": "Convierte estas notas desordenadas en un documento claro de presupuesto de una página: «dinero para junio 15000 alquiler 5000 comida es 6000 pagamos bus 1500 escuela 2000 cuánto queda??» (cantidades inventadas en gourdes)."
+   },
+   "steps": {
+    "en": [
+     "Title that says what it is: “Family budget — June (amounts in gourdes, example figures)”.",
+     "Heading “Money in”: one line, 15,000. Heading “Money out”: a bulleted list or a small table — Rent 5,000 · Food 6,000 · Transport 1,500 · School 2,000.",
+     "Do the numbers in the sheet: total out =SUM of the four costs = 5,000 + 6,000 + 1,500 + 2,000 = 14,500; left = 15,000 − 14,500 = 500.",
+     "Heading “Summary”: one short paragraph — “We spend 14,500 and keep 500. Food is the biggest cost (6,000 of 15,000 = 40%).”",
+     "Save as 2027-06-01_family-budget_v1, then proofread three times: meaning, numbers (do they match the sheet?), spelling."
+    ],
+    "fr": [
+     "Un titre qui dit ce que c’est : « Budget familial — juin (montants en gourdes, chiffres d’exemple) ».",
+     "Intertitre « Entrées » : une ligne, 15 000. Intertitre « Dépenses » : une liste à puces ou un petit tableau — Loyer 5 000 · Nourriture 6 000 · Transport 1 500 · École 2 000.",
+     "Fais les calculs dans le tableur : total des dépenses = SUM des quatre coûts = 5 000 + 6 000 + 1 500 + 2 000 = 14 500 ; reste = 15 000 − 14 500 = 500.",
+     "Intertitre « Résumé » : un paragraphe court — « Nous dépensons 14 500 et gardons 500. La nourriture est la plus grosse dépense (6 000 sur 15 000 = 40 %). »",
+     "Enregistre sous 2027-06-01_budget-famille_v1, puis relis trois fois : le sens, les nombres (correspondent-ils au tableur ?), l’orthographe."
+    ],
+    "ht": [
+     "Yon tit ki di sa l ye: « Bidjè fanmi — jen (kantite an goud, chif egzanp) ».",
+     "Sou-tit « Kòb ki antre »: yon liy, 15 000. Sou-tit « Kòb ki soti »: yon lis ak pwen oswa yon ti tablo — Lwaye 5 000 · Manje 6 000 · Transpò 1 500 · Lekòl 2 000.",
+     "Fè kalkil yo nan fèy la: total ki soti = SUM kat depans yo = 5 000 + 6 000 + 1 500 + 2 000 = 14 500; sa ki rete = 15 000 − 14 500 = 500.",
+     "Sou-tit « Rezime »: yon ti paragraf kout — « Nou depanse 14 500 epi nou kenbe 500. Manje se pi gwo depans lan (6 000 sou 15 000 = 40%). »",
+     "Sove l sou non 2027-06-01_bidje-fanmi_v1, apre sa reli l twa fwa: sans lan, chif yo (èske yo menm ak fèy la?), òtograf."
+    ],
+    "es": [
+     "Un título que diga qué es: «Presupuesto familiar — junio (cantidades en gourdes, cifras de ejemplo)».",
+     "Subtítulo «Ingresos»: una línea, 15 000. Subtítulo «Gastos»: una lista con viñetas o una tablita — Alquiler 5 000 · Comida 6 000 · Transporte 1 500 · Escuela 2 000.",
+     "Haz las cuentas en la hoja: total de gastos = SUM de los cuatro costos = 5 000 + 6 000 + 1 500 + 2 000 = 14 500; queda = 15 000 − 14 500 = 500.",
+     "Subtítulo «Resumen»: un párrafo corto — «Gastamos 14 500 y guardamos 500. La comida es el gasto mayor (6 000 de 15 000 = 40 %).»",
+     "Guárdalo como 2027-06-01_presupuesto-familia_v1 y revísalo tres veces: el sentido, los números (¿coinciden con la hoja?), la ortografía."
+    ]
+   },
+   "answer": {
+    "en": "A titled document with headings, a list of costs, a summary: total out 14,500, left 500 gourdes.",
+    "fr": "Un document avec titre, intertitres, une liste des dépenses et un résumé : dépenses 14 500, reste 500 gourdes.",
+    "ht": "Yon dokiman ak tit, sou-tit, yon lis depans ak yon rezime: depans 14 500, rete 500 goud.",
+    "es": "Un documento con título, subtítulos, una lista de gastos y un resumen: gastos 14 500, quedan 500 gourdes."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Cells, addresses and ranges; text and number data; why units go in the heading",
+    "fr": "Cellules, adresses et plages ; données texte et nombre ; pourquoi l’unité va dans l’en-tête",
+    "ht": "Selil, adrès ak plaj; done tèks ak done chif; poukisa inite a ale nan tit kolòn nan",
+    "es": "Celdas, direcciones y rangos; datos de texto y numéricos; por qué la unidad va en el encabezado"
+   },
+   "world": {
+    "en": "VisiCalc, released in 1979 by Dan Bricklin and Bob Frankston, is usually described as the first spreadsheet program for personal computers; the word “spreadsheet” comes from the paper ledgers accountants spread across two facing pages.",
+    "fr": "VisiCalc, sorti en 1979, de Dan Bricklin et Bob Frankston, est en général présenté comme le premier tableur pour ordinateurs personnels ; le mot anglais « spreadsheet » vient des grands livres de comptes que les comptables étalaient sur deux pages.",
+    "ht": "VisiCalc, ki te soti an 1979, Dan Bricklin ak Bob Frankston te fè l, se li yo konn di ki te premye pwogram fèy kalkil pou òdinatè pèsonèl; mo angle « spreadsheet » la soti nan gwo kaye kontab yo te konn louvri sou de paj.",
+    "es": "VisiCalc, lanzado en 1979 por Dan Bricklin y Bob Frankston, suele describirse como el primer programa de hoja de cálculo para computadoras personales; la palabra inglesa «spreadsheet» viene de los libros de cuentas que los contadores extendían sobre dos páginas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Formulas with =, the order of operations and the functions SUM, AVERAGE, MAX, MIN, COUNT and IF",
+    "fr": "Les formules avec =, l’ordre des opérations et les fonctions SUM, AVERAGE, MAX, MIN, COUNT et IF",
+    "ht": "Fòmil ak =, lòd operasyon yo ak fonksyon SUM, AVERAGE, MAX, MIN, COUNT ak IF",
+    "es": "Fórmulas con =, el orden de las operaciones y las funciones SUM, AVERAGE, MAX, MIN, COUNT e IF"
+   },
+   "world": {
+    "en": "Market sellers across Haiti and West Africa keep careful accounts, often in a notebook; many savings groups — the sòl in Haiti, the susu in Ghana and the Caribbean — record who has paid and whose turn it is, a job a spreadsheet does well.",
+    "fr": "Les marchandes d’Haïti et d’Afrique de l’Ouest tiennent des comptes soigneux, souvent dans un cahier ; beaucoup de groupes d’épargne — le sòl en Haïti, le susu au Ghana et dans la Caraïbe — notent qui a payé et à qui c’est le tour, un travail que le tableur fait bien.",
+    "ht": "Machann an Ayiti ak nan Lafrik de Lwès kenbe kont yo byen, souvan nan yon kaye; anpil gwoup epay — sòl an Ayiti, susu nan Gana ak nan Karayib la — ekri kiyès ki peye ak tou kiyès li ye, yon travay fèy kalkil fè byen.",
+    "es": "Las vendedoras de Haití y de África occidental llevan cuentas cuidadosas, a menudo en un cuaderno; muchos grupos de ahorro — el sòl en Haití, el susu en Ghana y el Caribe — anotan quién ha pagado y a quién le toca, un trabajo que una hoja de cálculo hace bien."
+   }
+  },
+  {
+   "focus": {
+    "en": "Copying formulas: relative and absolute ($B$1) references; sorting, filtering and error messages",
+    "fr": "Recopier des formules : références relatives et absolues ($B$1) ; tri, filtres et messages d’erreur",
+    "ht": "Kopye fòmil: referans relatif ak absoli ($B$1); triye, filtre ak mesaj erè",
+    "es": "Copiar fórmulas: referencias relativas y absolutas ($B$1); ordenar, filtrar y mensajes de error"
+   },
+   "world": {
+    "en": "Football league tables around the world — from the Ligue Haïtienne to the leagues of Europe, Africa and the Americas — are sorted by points, then by goal difference: a sort on several columns.",
+    "fr": "Les classements de football dans le monde — du championnat haïtien aux ligues d’Europe, d’Afrique et des Amériques — sont triés par points, puis par différence de buts : un tri sur plusieurs colonnes.",
+    "ht": "Klasman foutbòl atravè lemonn — soti nan chanpyona ayisyen an rive nan lig Ewòp, Lafrik ak Amerik yo — triye pa pwen, apre sa pa diferans gòl: yon triyaj sou plizyè kolòn.",
+    "es": "Las tablas de las ligas de fútbol del mundo — del campeonato haitiano a las ligas de Europa, África y América — se ordenan por puntos y luego por diferencia de goles: un orden con varias columnas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Charts: bar for categories, line for change over time, pie for parts of one whole; reading a chart back into numbers",
+    "fr": "Graphiques : barres pour des catégories, courbe pour un changement dans le temps, secteurs pour les parts d’un tout ; relire un graphique en nombres",
+    "ht": "Grafik: ba pou kategori, liy pou chanjman avèk tan, sektè pou pati yon sèl tout; li yon grafik pou fè l tounen chif",
+    "es": "Gráficos: barras para categorías, líneas para el cambio en el tiempo, circular para las partes de un todo; volver a leer un gráfico en números"
+   },
+   "world": {
+    "en": "In the 1850s the nurse Florence Nightingale used diagrams of soldiers’ deaths to persuade the British government to improve hospital hygiene; today weather services show rainfall month by month as line or bar charts — in much of Haiti they show two rainier seasons a year.",
+    "fr": "Dans les années 1850, l’infirmière Florence Nightingale a utilisé des diagrammes des décès de soldats pour convaincre le gouvernement britannique d’améliorer l’hygiène des hôpitaux ; aujourd’hui, les services météo montrent la pluie mois par mois en courbes ou en barres — dans une grande partie d’Haïti, on y voit deux saisons plus pluvieuses par an.",
+    "ht": "Nan ane 1850 yo, enfimyè Florence Nightingale te sèvi ak dyagram sou lanmò sòlda pou konvenk gouvènman britanik la amelyore lijyèn lopital yo; jodi a, sèvis meteyo montre lapli mwa pa mwa ak grafik liy oswa ba — nan yon gwo pati Ayiti, yo montre de sezon ki gen plis lapli chak ane.",
+    "es": "En la década de 1850 la enfermera Florence Nightingale usó diagramas de las muertes de soldados para convencer al gobierno británico de mejorar la higiene de los hospitales; hoy los servicios meteorológicos muestran la lluvia mes a mes con gráficos de líneas o de barras — en gran parte de Haití se ven dos temporadas más lluviosas al año."
+   }
+  },
+  {
+   "focus": {
+    "en": "Writing a clear document: title, headings, short paragraphs, lists, a readable font, a table from the sheet, a clear file name and proofreading",
+    "fr": "Rédiger un document clair : titre, intertitres, paragraphes courts, listes, police lisible, un tableau venu du tableur, un nom de fichier clair et la relecture",
+    "ht": "Ekri yon dokiman klè: tit, sou-tit, ti paragraf kout, lis, yon lèt ki fasil pou li, yon tablo ki soti nan fèy la, yon non fichye klè ak relekti",
+    "es": "Escribir un documento claro: título, subtítulos, párrafos cortos, listas, una letra legible, una tabla de la hoja, un nombre de archivo claro y la revisión"
+   },
+   "world": {
+    "en": "The United Nations works in six official languages — Arabic, Chinese, English, French, Russian and Spanish — and its reports use numbered headings and short summaries so readers everywhere can find what they need quickly.",
+    "fr": "L’ONU travaille dans six langues officielles — l’anglais, l’arabe, le chinois, l’espagnol, le français et le russe — et ses rapports utilisent des intertitres numérotés et des résumés courts pour que les lecteurs du monde entier trouvent vite ce qu’ils cherchent.",
+    "ht": "Nasyonzini travay nan sis lang ofisyèl — arab, chinwa, angle, franse, ris ak panyòl — epi rapò li yo sèvi ak sou-tit nimewote ak rezime kout pou moun toupatou jwenn sa yo bezwen vit.",
+    "es": "Las Naciones Unidas trabajan en seis idiomas oficiales — árabe, chino, español, francés, inglés y ruso — y sus informes usan subtítulos numerados y resúmenes cortos para que lectores de todo el mundo encuentren pronto lo que necesitan."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "A school canteen sells three meals. Plan a sheet in words for the built-in sheet (A1–C10): which labels go in row 1, where the quantities and prices go, the exact formula for each meal’s takings and the SUM for the day. Then explain in two sentences what changes automatically if the price of one meal goes up.",
+   "fr": "Une cantine scolaire vend trois repas. Décris en mots une feuille pour le tableur intégré (A1–C10) : quelles étiquettes en ligne 1, où vont les quantités et les prix, la formule exacte des recettes de chaque repas et le SUM de la journée. Explique ensuite en deux phrases ce qui change tout seul si le prix d’un repas augmente.",
+   "ht": "Yon kantin lekòl vann twa plat. Dekri ak mo yon fèy pou fèy kalkil entegre a (A1–C10): ki etikèt ki nan ranje 1, ki kote kantite ak pri yo ale, fòmil egzak lavant chak plat ak SUM jounen an. Apre sa, eksplike nan de fraz kisa ki chanje poukont li si pri yon plat monte.",
+   "es": "Un comedor escolar vende tres comidas. Describe con palabras una hoja para la hoja integrada (A1–C10): qué etiquetas van en la fila 1, dónde van las cantidades y los precios, la fórmula exacta de lo que deja cada comida y el SUM del día. Luego explica en dos frases qué cambia solo si sube el precio de una comida."
+  },
+  {
+   "en": "Your class recorded the rainfall of five months and the number of students who walk to school each day of one week. Say which chart you would choose for each data set (bar, line or pie) and why, what title and axis labels you would write, and one way each chart could mislead a reader.",
+   "fr": "Ta classe a noté la pluie de cinq mois et le nombre d’élèves qui viennent à pied chaque jour d’une semaine. Dis quel graphique tu choisirais pour chaque série (barres, courbe ou secteurs) et pourquoi, quel titre et quelles légendes d’axes tu écrirais, et une façon dont chaque graphique pourrait tromper un lecteur.",
+   "ht": "Klas ou a ekri lapli senk mwa ak kantite elèv ki vin lekòl a pye chak jou pandan yon semèn. Di ki grafik ou ta chwazi pou chak seri done (ba, liy oswa sektè) ak poukisa, ki tit ak ki etikèt aks ou ta ekri, ak yon fason chak grafik ta ka twonpe yon lektè.",
+   "es": "Tu clase anotó la lluvia de cinco meses y el número de estudiantes que van a pie a la escuela cada día de una semana. Di qué gráfico elegirías para cada conjunto (barras, líneas o circular) y por qué, qué título y rótulos de ejes escribirías, y una forma en que cada gráfico podría engañar a un lector."
+  },
+  {
+   "en": "Rewrite a long paragraph of instructions (for example how to plant beans or how to charge a phone safely) as a clear document: a title, two headings, a numbered list of steps and a short “Be careful” list. Then explain which choices make it easier to read on a small phone screen.",
+   "fr": "Réécris un long paragraphe d’instructions (par exemple comment planter des haricots ou comment charger un téléphone en sécurité) en document clair : un titre, deux intertitres, une liste numérotée des étapes et une courte liste « Attention ». Explique ensuite quels choix le rendent plus facile à lire sur un petit écran de téléphone.",
+   "ht": "Reekri yon long paragraf enstriksyon (pa egzanp kijan pou plante pwa oswa kijan pou chaje yon telefòn san danje) tankou yon dokiman klè: yon tit, de sou-tit, yon lis nimewote etap yo ak yon ti lis « Fè atansyon ». Apre sa, eksplike ki chwa ki fè l pi fasil pou li sou ti ekran yon telefòn.",
+   "es": "Reescribe un párrafo largo de instrucciones (por ejemplo cómo sembrar frijoles o cómo cargar un teléfono de forma segura) como un documento claro: un título, dos subtítulos, una lista numerada de pasos y una breve lista «Cuidado». Luego explica qué decisiones lo hacen más fácil de leer en la pantalla pequeña de un teléfono."
+  }
+ ],
+ "task": {
+  "en": "Spreadsheet and document check-up (typed on your phone, about 15 minutes; nothing to install and no outside websites — your work is saved for your parent). (1) In the built-in sheet, type Item in A1, Cost in B1 and Note in C1. In A2 to A6 type five things a family or a small stall spends money on in a month, and in B2 to B6 a made-up cost in gourdes for each. In A7 type Total and in B7 type =SUM(B2:B6). In A8 type Money and in B8 a made-up monthly amount; in A9 type Left and in B9 type =B8-B7. Tap “Put in my answer”. (2) Write a short document from your sheet: a title, the headings “Money in”, “Money out” and “Summary”, a bulleted list of the costs and a summary paragraph of 2–3 sentences naming the biggest cost. (3) Type the file name you would save it under (date, topic, version) and one thing you corrected when you proofread.",
+  "fr": "Bilan tableur et document (tapé sur ton téléphone, environ 15 minutes ; rien à installer et aucun site extérieur — ton travail est gardé pour ton parent). (1) Dans le tableur intégré, tape Élément en A1, Coût en B1 et Note en C1. De A2 à A6, tape cinq choses pour lesquelles une famille ou un petit commerce dépense de l’argent en un mois, et de B2 à B6 un coût inventé en gourdes pour chacune. En A7 tape Total et en B7 tape =SUM(B2:B6). En A8 tape Argent et en B8 un montant mensuel inventé ; en A9 tape Reste et en B9 tape =B8-B7. Appuie sur « Mettre dans ma réponse ». (2) Rédige un court document à partir de ta feuille : un titre, les intertitres « Entrées », « Dépenses » et « Résumé », une liste à puces des coûts et un paragraphe de résumé de 2–3 phrases qui nomme la plus grosse dépense. (3) Tape le nom de fichier sous lequel tu l’enregistrerais (date, sujet, version) et une chose que tu as corrigée en relisant.",
+  "ht": "Bilan fèy kalkil ak dokiman (tape sou telefòn ou, anviwon 15 minit; anyen pou enstale epi okenn sit deyò — travay ou sove pou paran w). (1) Nan fèy kalkil entegre a, tape Eleman nan A1, Pri nan B1 ak Nòt nan C1. Soti A2 rive A6, tape senk bagay yon fanmi oswa yon ti komès depanse kòb pou yo nan yon mwa, epi soti B2 rive B6 yon pri envante an goud pou chak. Nan A7 tape Total epi nan B7 tape =SUM(B2:B6). Nan A8 tape Kòb epi nan B8 yon kantite envante pou mwa a; nan A9 tape Rete epi nan B9 tape =B8-B7. Peze « Mete l nan repons mwen ». (2) Ekri yon ti dokiman apati fèy ou a: yon tit, sou-tit « Kòb ki antre », « Kòb ki soti » ak « Rezime », yon lis ak pwen depans yo ak yon paragraf rezime 2–3 fraz ki nonmen pi gwo depans lan. (3) Tape non fichye ou ta sove l (dat, sijè, vèsyon) ak yon bagay ou korije lè ou t ap reli.",
+  "es": "Revisión de hoja de cálculo y documento (escrita en tu teléfono, unos 15 minutos; nada que instalar y ninguna página externa — tu trabajo se guarda para tu madre o tu padre). (1) En la hoja integrada, escribe Elemento en A1, Costo en B1 y Nota en C1. De A2 a A6 escribe cinco cosas en las que una familia o un pequeño puesto gasta dinero en un mes, y de B2 a B6 un costo inventado en gourdes para cada una. En A7 escribe Total y en B7 escribe =SUM(B2:B6). En A8 escribe Dinero y en B8 una cantidad mensual inventada; en A9 escribe Queda y en B9 escribe =B8-B7. Pulsa «Poner en mi respuesta». (2) Escribe un documento corto a partir de tu hoja: un título, los subtítulos «Ingresos», «Gastos» y «Resumen», una lista con viñetas de los costos y un párrafo de resumen de 2–3 frases que nombre el gasto mayor. (3) Escribe el nombre de archivo con el que lo guardarías (fecha, tema, versión) y una cosa que corregiste al revisar."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "How many cells are in the range B2:B6? Type the number.",
+    "fr": "Combien de cellules y a-t-il dans la plage B2:B6 ? Tape le nombre.",
+    "ht": "Konbyen selil ki nan plaj B2:B6? Tape nimewo a.",
+    "es": "¿Cuántas celdas hay en el rango B2:B6? Escribe el número."
+   },
+   "a": "5",
+   "calc": "6-2+1",
+   "why": {
+    "en": "Same column B, rows 2 to 6: B2, B3, B4, B5, B6 → 6 − 2 + 1 = 5 cells (don’t forget the first one).",
+    "fr": "Même colonne B, lignes 2 à 6 : B2, B3, B4, B5, B6 → 6 − 2 + 1 = 5 cellules (n’oublie pas la première).",
+    "ht": "Menm kolòn B, ranje 2 rive 6: B2, B3, B4, B5, B6 → 6 − 2 + 1 = 5 selil (pa bliye premye a).",
+    "es": "Misma columna B, filas 2 a 6: B2, B3, B4, B5, B6 → 6 − 2 + 1 = 5 celdas (no olvides la primera)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "How many cells are in the range A1:C4? Type the number.",
+    "fr": "Combien de cellules y a-t-il dans la plage A1:C4 ? Tape le nombre.",
+    "ht": "Konbyen selil ki nan plaj A1:C4? Tape nimewo a.",
+    "es": "¿Cuántas celdas hay en el rango A1:C4? Escribe el número."
+   },
+   "a": "12",
+   "calc": "3*4",
+   "why": {
+    "en": "Columns A, B, C = 3 columns; rows 1 to 4 = 4 rows; a rectangle of 3 × 4 = 12 cells.",
+    "fr": "Colonnes A, B, C = 3 colonnes ; lignes 1 à 4 = 4 lignes ; un rectangle de 3 × 4 = 12 cellules.",
+    "ht": "Kolòn A, B, C = 3 kolòn; ranje 1 rive 4 = 4 ranje; yon rektang 3 × 4 = 12 selil.",
+    "es": "Columnas A, B, C = 3 columnas; filas 1 a 4 = 4 filas; un rectángulo de 3 × 4 = 12 celdas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What does the formula =2+3*4 show? Type the number.",
+    "fr": "Qu’affiche la formule =2+3*4 ? Tape le nombre.",
+    "ht": "Kisa fòmil =2+3*4 montre? Tape nimewo a.",
+    "es": "¿Qué muestra la fórmula =2+3*4? Escribe el número."
+   },
+   "a": "14",
+   "calc": "2+(3*4)",
+   "why": {
+    "en": "Multiplication comes before addition: 3 × 4 = 12, then 2 + 12 = 14 (not 5 × 4 = 20).",
+    "fr": "La multiplication passe avant l’addition : 3 × 4 = 12, puis 2 + 12 = 14 (et non 5 × 4 = 20).",
+    "ht": "Miltiplikasyon pase anvan adisyon: 3 × 4 = 12, apre 2 + 12 = 14 (pa 5 × 4 = 20).",
+    "es": "La multiplicación va antes que la suma: 3 × 4 = 12, luego 2 + 12 = 14 (no 5 × 4 = 20)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "What does the formula =(2+3)*4 show? Type the number.",
+    "fr": "Qu’affiche la formule =(2+3)*4 ? Tape le nombre.",
+    "ht": "Kisa fòmil =(2+3)*4 montre? Tape nimewo a.",
+    "es": "¿Qué muestra la fórmula =(2+3)*4? Escribe el número."
+   },
+   "a": "20",
+   "calc": "5*4",
+   "why": {
+    "en": "Brackets first: 2 + 3 = 5, then 5 × 4 = 20. Brackets change the order of operations.",
+    "fr": "D’abord les parenthèses : 2 + 3 = 5, puis 5 × 4 = 20. Les parenthèses changent l’ordre des opérations.",
+    "ht": "Parantèz anvan: 2 + 3 = 5, apre 5 × 4 = 20. Parantèz chanje lòd operasyon yo.",
+    "es": "Primero los paréntesis: 2 + 3 = 5, luego 5 × 4 = 20. Los paréntesis cambian el orden de las operaciones."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "B2:B6 hold a seller’s sales in gourdes (made-up): 120, 85, 200, 45, 150. What does =SUM(B2:B6) show?",
+    "fr": "B2:B6 contiennent les ventes d’une marchande en gourdes (inventées) : 120, 85, 200, 45, 150. Qu’affiche =SUM(B2:B6) ?",
+    "ht": "B2:B6 gen lavant yon machann an goud (envante): 120, 85, 200, 45, 150. Kisa =SUM(B2:B6) montre?",
+    "es": "B2:B6 contienen las ventas de una vendedora en gourdes (inventadas): 120, 85, 200, 45, 150. ¿Qué muestra =SUM(B2:B6)?"
+   },
+   "a": "600",
+   "calc": "120+85+200+45+150",
+   "why": {
+    "en": "SUM adds every number in the range: 120 + 85 + 200 + 45 + 150 = 600.",
+    "fr": "SUM additionne tous les nombres de la plage : 120 + 85 + 200 + 45 + 150 = 600.",
+    "ht": "SUM adisyone tout chif ki nan plaj la: 120 + 85 + 200 + 45 + 150 = 600.",
+    "es": "SUM suma todos los números del rango: 120 + 85 + 200 + 45 + 150 = 600."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "B2:B6 hold a seller’s sales in gourdes (made-up): 120, 85, 200, 45, 150. What does =AVERAGE(B2:B6) show?",
+    "fr": "B2:B6 contiennent les ventes d’une marchande en gourdes (inventées) : 120, 85, 200, 45, 150. Qu’affiche =AVERAGE(B2:B6) ?",
+    "ht": "B2:B6 gen lavant yon machann an goud (envante): 120, 85, 200, 45, 150. Kisa =AVERAGE(B2:B6) montre?",
+    "es": "B2:B6 contienen las ventas de una vendedora en gourdes (inventadas): 120, 85, 200, 45, 150. ¿Qué muestra =AVERAGE(B2:B6)?"
+   },
+   "a": "120",
+   "calc": "(120+85+200+45+150)/5",
+   "why": {
+    "en": "AVERAGE = sum ÷ how many numbers: 600 ÷ 5 = 120.",
+    "fr": "AVERAGE = somme ÷ nombre de valeurs : 600 ÷ 5 = 120.",
+    "ht": "AVERAGE = total ÷ kantite chif: 600 ÷ 5 = 120.",
+    "es": "AVERAGE = suma ÷ cantidad de números: 600 ÷ 5 = 120."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "B2:B6 hold a seller’s sales in gourdes (made-up): 120, 85, 200, 45, 150. What does =MAX(B2:B6) show?",
+    "fr": "B2:B6 contiennent les ventes d’une marchande en gourdes (inventées) : 120, 85, 200, 45, 150. Qu’affiche =MAX(B2:B6) ?",
+    "ht": "B2:B6 gen lavant yon machann an goud (envante): 120, 85, 200, 45, 150. Kisa =MAX(B2:B6) montre?",
+    "es": "B2:B6 contienen las ventas de una vendedora en gourdes (inventadas): 120, 85, 200, 45, 150. ¿Qué muestra =MAX(B2:B6)?"
+   },
+   "a": "200",
+   "calc": "200",
+   "why": {
+    "en": "MAX gives the largest value in the range: 200 is bigger than 150, 120, 85 and 45.",
+    "fr": "MAX donne la plus grande valeur de la plage : 200 est plus grand que 150, 120, 85 et 45.",
+    "ht": "MAX bay pi gwo valè nan plaj la: 200 pi gwo pase 150, 120, 85 ak 45.",
+    "es": "MAX da el valor mayor del rango: 200 es mayor que 150, 120, 85 y 45."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "B2:B6 hold a seller’s sales in gourdes (made-up): 120, 85, 200, 45, 150. What does =MAX(B2:B6)-MIN(B2:B6) show (the range of the data)?",
+    "fr": "B2:B6 contiennent les ventes d’une marchande en gourdes (inventées) : 120, 85, 200, 45, 150. Qu’affiche =MAX(B2:B6)-MIN(B2:B6) (l’étendue des données) ?",
+    "ht": "B2:B6 gen lavant yon machann an goud (envante): 120, 85, 200, 45, 150. Kisa =MAX(B2:B6)-MIN(B2:B6) montre (etandi done yo)?",
+    "es": "B2:B6 contienen las ventas de una vendedora en gourdes (inventadas): 120, 85, 200, 45, 150. ¿Qué muestra =MAX(B2:B6)-MIN(B2:B6) (el recorrido de los datos)?"
+   },
+   "a": "155",
+   "calc": "200-45",
+   "why": {
+    "en": "MAX is 200 and MIN is 45 (the smallest), so 200 − 45 = 155.",
+    "fr": "MAX vaut 200 et MIN vaut 45 (la plus petite), donc 200 − 45 = 155.",
+    "ht": "MAX se 200 epi MIN se 45 (pi piti a), kidonk 200 − 45 = 155.",
+    "es": "MAX es 200 y MIN es 45 (el menor), así que 200 − 45 = 155."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A1 to A5 contain: Rice, 12, 7, beans, 3. What does =COUNT(A1:A5) show?",
+    "fr": "A1 à A5 contiennent : Riz, 12, 7, haricots, 3. Qu’affiche =COUNT(A1:A5) ?",
+    "ht": "A1 rive A5 gen: Diri, 12, 7, pwa, 3. Kisa =COUNT(A1:A5) montre?",
+    "es": "A1 a A5 contienen: Arroz, 12, 7, frijoles, 3. ¿Qué muestra =COUNT(A1:A5)?"
+   },
+   "a": "3",
+   "calc": "5-2",
+   "why": {
+    "en": "COUNT counts only the cells that hold numbers: 12, 7 and 3. The two text cells (5 − 2) are not counted.",
+    "fr": "COUNT ne compte que les cellules qui contiennent des nombres : 12, 7 et 3. Les deux cellules de texte (5 − 2) ne comptent pas.",
+    "ht": "COUNT konte sèlman selil ki gen chif: 12, 7 ak 3. De selil tèks yo (5 − 2) pa konte.",
+    "es": "COUNT cuenta solo las celdas que contienen números: 12, 7 y 3. Las dos celdas de texto (5 − 2) no cuentan."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "B2 contains 80. What does =IF(B2>=50, B2*0.9, B2) show?",
+    "fr": "B2 contient 80. Qu’affiche =IF(B2>=50, B2*0.9, B2) ?",
+    "ht": "B2 gen 80. Kisa =IF(B2>=50, B2*0.9, B2) montre?",
+    "es": "B2 contiene 80. ¿Qué muestra =IF(B2>=50, B2*0.9, B2)?"
+   },
+   "a": "72",
+   "calc": "80-80/10",
+   "why": {
+    "en": "80 ≥ 50 is true, so the “true” part runs: 80 × 0.9 = 72 (10% off).",
+    "fr": "80 ≥ 50 est vrai, donc la partie « vrai » s’applique : 80 × 0,9 = 72 (10 % de réduction).",
+    "ht": "80 ≥ 50 vre, kidonk pati « vre » a mache: 80 × 0,9 = 72 (10% rabè).",
+    "es": "80 ≥ 50 es verdadero, así que se usa la parte «verdadero»: 80 × 0,9 = 72 (10 % de descuento)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "B3 contains 40. What does =IF(B3>100, B3-10, B3*2) show?",
+    "fr": "B3 contient 40. Qu’affiche =IF(B3>100, B3-10, B3*2) ?",
+    "ht": "B3 gen 40. Kisa =IF(B3>100, B3-10, B3*2) montre?",
+    "es": "B3 contiene 40. ¿Qué muestra =IF(B3>100, B3-10, B3*2)?"
+   },
+   "a": "80",
+   "calc": "40+40",
+   "why": {
+    "en": "40 > 100 is false, so the “false” part runs: 40 × 2 = 80.",
+    "fr": "40 > 100 est faux, donc la partie « faux » s’applique : 40 × 2 = 80.",
+    "ht": "40 > 100 pa vre, kidonk pati « pa vre » a mache: 40 × 2 = 80.",
+    "es": "40 > 100 es falso, así que se usa la parte «falso»: 40 × 2 = 80."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A1 to A5 contain 34, 12, 58, 7, 21. You sort them ascending (smallest first). Which number is now in A2?",
+    "fr": "A1 à A5 contiennent 34, 12, 58, 7, 21. Tu les tries par ordre croissant (le plus petit d’abord). Quel nombre est maintenant en A2 ?",
+    "ht": "A1 rive A5 gen 34, 12, 58, 7, 21. Ou triye yo an lòd k ap monte (pi piti a anvan). Ki nimewo ki nan A2 kounye a?",
+    "es": "A1 a A5 contienen 34, 12, 58, 7, 21. Los ordenas de forma ascendente (el menor primero). ¿Qué número está ahora en A2?"
+   },
+   "a": "12",
+   "calc": "12",
+   "why": {
+    "en": "Ascending order: 7, 12, 21, 34, 58. A1 = 7, so A2 = 12.",
+    "fr": "Ordre croissant : 7, 12, 21, 34, 58. A1 = 7, donc A2 = 12.",
+    "ht": "Lòd k ap monte: 7, 12, 21, 34, 58. A1 = 7, kidonk A2 = 12.",
+    "es": "Orden ascendente: 7, 12, 21, 34, 58. A1 = 7, así que A2 = 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The same numbers 34, 12, 58, 7, 21 are sorted descending (largest first) in A1 to A5. Which number is now in A4?",
+    "fr": "Les mêmes nombres 34, 12, 58, 7, 21 sont triés par ordre décroissant (le plus grand d’abord) de A1 à A5. Quel nombre est maintenant en A4 ?",
+    "ht": "Menm nimewo 34, 12, 58, 7, 21 yo triye an lòd k ap desann (pi gwo a anvan) soti A1 rive A5. Ki nimewo ki nan A4 kounye a?",
+    "es": "Los mismos números 34, 12, 58, 7, 21 se ordenan de forma descendente (el mayor primero) de A1 a A5. ¿Qué número está ahora en A4?"
+   },
+   "a": "12",
+   "calc": "12",
+   "why": {
+    "en": "Descending order: 58, 34, 21, 12, 7. Count down: A1 = 58, A2 = 34, A3 = 21, A4 = 12.",
+    "fr": "Ordre décroissant : 58, 34, 21, 12, 7. Compte : A1 = 58, A2 = 34, A3 = 21, A4 = 12.",
+    "ht": "Lòd k ap desann: 58, 34, 21, 12, 7. Konte: A1 = 58, A2 = 34, A3 = 21, A4 = 12.",
+    "es": "Orden descendente: 58, 34, 21, 12, 7. Cuenta: A1 = 58, A2 = 34, A3 = 21, A4 = 12."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "D2 contains =B2*C2. You copy it down to D3. What formula is in D3?",
+    "fr": "D2 contient =B2*C2. Tu la recopies vers le bas en D3. Quelle formule y a-t-il en D3 ?",
+    "ht": "D2 gen =B2*C2. Ou kopye l desann nan D3. Ki fòmil ki nan D3?",
+    "es": "D2 contiene =B2*C2. La copias hacia abajo a D3. ¿Qué fórmula hay en D3?"
+   },
+   "o": {
+    "en": [
+     "=B2*C2",
+     "=B3*C3",
+     "=C3*D3",
+     "=B3*C2"
+    ],
+    "fr": [
+     "=B2*C2",
+     "=B3*C3",
+     "=C3*D3",
+     "=B3*C2"
+    ],
+    "ht": [
+     "=B2*C2",
+     "=B3*C3",
+     "=C3*D3",
+     "=B3*C2"
+    ],
+    "es": [
+     "=B2*C2",
+     "=B3*C3",
+     "=C3*D3",
+     "=B3*C2"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Relative references move with the formula: one row down, so every row number goes up by 1 and the columns stay the same.",
+    "fr": "Les références relatives bougent avec la formule : une ligne plus bas, donc chaque numéro de ligne augmente de 1 et les colonnes restent les mêmes.",
+    "ht": "Referans relatif yo deplase avèk fòmil la: yon ranje pi ba, kidonk chak nimewo ranje monte 1 epi kolòn yo rete menm.",
+    "es": "Las referencias relativas se mueven con la fórmula: una fila más abajo, así que cada número de fila sube 1 y las columnas no cambian."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A tax rate is in B1. Why write =B2*$B$1 instead of =B2*B1 before copying the formula down?",
+    "fr": "Un taux de taxe est en B1. Pourquoi écrire =B2*$B$1 au lieu de =B2*B1 avant de recopier la formule vers le bas ?",
+    "ht": "Yon to taks nan B1. Poukisa pou ekri =B2*$B$1 olye de =B2*B1 anvan ou kopye fòmil la desann?",
+    "es": "Una tasa de impuesto está en B1. ¿Por qué escribir =B2*$B$1 en lugar de =B2*B1 antes de copiar la fórmula hacia abajo?"
+   },
+   "o": {
+    "en": [
+     "So every copy keeps using B1, the one tax rate",
+     "To make the formula show dollars",
+     "Because $ makes the sheet calculate faster",
+     "To hide the tax rate from other people"
+    ],
+    "fr": [
+     "Pour que chaque copie utilise toujours B1, le seul taux de taxe",
+     "Pour que la formule affiche des dollars",
+     "Parce que $ fait calculer le tableur plus vite",
+     "Pour cacher le taux de taxe aux autres"
+    ],
+    "ht": [
+     "Pou chak kopi toujou sèvi ak B1, sèl to taks la",
+     "Pou fòmil la montre dola",
+     "Paske $ fè fèy la kalkile pi vit",
+     "Pou kache to taks la pou lòt moun"
+    ],
+    "es": [
+     "Para que cada copia siga usando B1, la única tasa de impuesto",
+     "Para que la fórmula muestre dólares",
+     "Porque $ hace que la hoja calcule más rápido",
+     "Para ocultar la tasa de impuesto a otras personas"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "$B$1 is an absolute reference: it does not move when copied. Without the $, the copy in row 3 would use B2, then B3 … the wrong cells.",
+    "fr": "$B$1 est une référence absolue : elle ne bouge pas quand on recopie. Sans le $, la copie de la ligne 3 utiliserait B2, puis B3 … les mauvaises cellules.",
+    "ht": "$B$1 se yon referans absoli: li pa deplase lè ou kopye. San $ la, kopi nan ranje 3 ta sèvi ak B2, apre B3 … move selil yo.",
+    "es": "$B$1 es una referencia absoluta: no se mueve al copiar. Sin el $, la copia de la fila 3 usaría B2, luego B3 … las celdas equivocadas."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which chart is best to show how the temperature changed month by month over a year?",
+    "fr": "Quel graphique est le meilleur pour montrer comment la température a changé mois par mois pendant un an ?",
+    "ht": "Ki grafik ki pi bon pou montre kijan tanperati a chanje mwa pa mwa pandan yon ane?",
+    "es": "¿Qué gráfico es mejor para mostrar cómo cambió la temperatura mes a mes durante un año?"
+   },
+   "o": {
+    "en": [
+     "A pie chart",
+     "A line chart",
+     "No chart — only a list of words"
+    ],
+    "fr": [
+     "Un graphique en secteurs",
+     "Un graphique en courbe",
+     "Aucun graphique — seulement une liste de mots"
+    ],
+    "ht": [
+     "Yon grafik sektè",
+     "Yon grafik liy",
+     "Okenn grafik — sèlman yon lis mo"
+    ],
+    "es": [
+     "Un gráfico circular",
+     "Un gráfico de líneas",
+     "Ningún gráfico — solo una lista de palabras"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "A line chart joins points in time order, so the rises and falls over the months are easy to see. A pie chart is for parts of one whole.",
+    "fr": "Une courbe relie les points dans l’ordre du temps : on voit bien les hausses et les baisses au fil des mois. Les secteurs servent pour les parts d’un tout.",
+    "ht": "Yon grafik liy mete pwen yo ansanm nan lòd tan an, kidonk ou wè fasil kote l monte ak kote l desann pandan mwa yo. Grafik sektè se pou pati yon sèl tout.",
+    "es": "Un gráfico de líneas une los puntos en orden de tiempo, así que se ven bien las subidas y bajadas a lo largo de los meses. El circular es para las partes de un todo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A family wants to show how its monthly budget is shared between rent, food, transport and school (all parts add up to the whole budget). Which chart fits best?",
+    "fr": "Une famille veut montrer comment son budget mensuel se répartit entre loyer, nourriture, transport et école (toutes les parts font le budget entier). Quel graphique convient le mieux ?",
+    "ht": "Yon fanmi vle montre kijan bidjè mwa li separe ant lwaye, manje, transpò ak lekòl (tout pati yo fè tout bidjè a). Ki grafik ki pi bon?",
+    "es": "Una familia quiere mostrar cómo se reparte su presupuesto mensual entre alquiler, comida, transporte y escuela (todas las partes forman el presupuesto entero). ¿Qué gráfico encaja mejor?"
+   },
+   "o": {
+    "en": [
+     "A line chart",
+     "A pie chart",
+     "A chart with no title"
+    ],
+    "fr": [
+     "Un graphique en courbe",
+     "Un graphique en secteurs",
+     "Un graphique sans titre"
+    ],
+    "ht": [
+     "Yon grafik liy",
+     "Yon grafik sektè",
+     "Yon grafik san tit"
+    ],
+    "es": [
+     "Un gráfico de líneas",
+     "Un gráfico circular",
+     "Un gráfico sin título"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "A pie chart shows the parts of ONE whole that add up to 100% — exactly a budget shared out. A line chart is for change over time.",
+    "fr": "Les secteurs montrent les parts d’UN tout qui font 100 % — exactement un budget réparti. La courbe sert pour un changement dans le temps.",
+    "ht": "Grafik sektè montre pati YON sèl tout ki fè 100% — egzakteman yon bidjè ki separe. Grafik liy se pou chanjman avèk tan.",
+    "es": "El gráfico circular muestra las partes de UN todo que suman el 100 % — justo un presupuesto repartido. El de líneas es para el cambio en el tiempo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A cell shows #DIV/0!. What is the most likely cause?",
+    "fr": "Une cellule affiche #DIV/0!. Quelle est la cause la plus probable ?",
+    "ht": "Yon selil montre #DIV/0!. Ki rezon ki pi posib?",
+    "es": "Una celda muestra #DIV/0!. ¿Cuál es la causa más probable?"
+   },
+   "o": {
+    "en": [
+     "The formula divides by zero or by an empty cell",
+     "The phone battery is low",
+     "The cell contains too many digits",
+     "The file name is too long"
+    ],
+    "fr": [
+     "La formule divise par zéro ou par une cellule vide",
+     "La batterie du téléphone est faible",
+     "La cellule contient trop de chiffres",
+     "Le nom du fichier est trop long"
+    ],
+    "ht": [
+     "Fòmil la divize pa zewo oswa pa yon selil vid",
+     "Batri telefòn nan ba",
+     "Selil la gen twòp chif",
+     "Non fichye a twò long"
+    ],
+    "es": [
+     "La fórmula divide entre cero o entre una celda vacía",
+     "La batería del teléfono está baja",
+     "La celda tiene demasiados dígitos",
+     "El nombre del archivo es demasiado largo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "#DIV/0! means “division by zero”: an empty cell counts as 0, so =B2/C2 with C2 empty gives this error. Fill C2 or use IF to check it first.",
+    "fr": "#DIV/0! veut dire « division par zéro » : une cellule vide compte comme 0, donc =B2/C2 avec C2 vide donne cette erreur. Remplis C2 ou vérifie-la d’abord avec IF.",
+    "ht": "#DIV/0! vle di « divizyon pa zewo »: yon selil vid konte tankou 0, kidonk =B2/C2 ak C2 vid bay erè sa a. Ranpli C2 oswa verifye l anvan ak IF.",
+    "es": "#DIV/0! significa «división entre cero»: una celda vacía cuenta como 0, así que =B2/C2 con C2 vacía da este error. Llena C2 o compruébala antes con IF."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A student types =SUMM(B2:B6) and the cell shows #NAME?. What went wrong?",
+    "fr": "Un élève tape =SUMM(B2:B6) et la cellule affiche #NAME?. Qu’est-ce qui ne va pas ?",
+    "ht": "Yon elèv tape =SUMM(B2:B6) epi selil la montre #NAME?. Kisa ki mal?",
+    "es": "Un estudiante escribe =SUMM(B2:B6) y la celda muestra #NAME?. ¿Qué salió mal?"
+   },
+   "o": {
+    "en": [
+     "The range is too short",
+     "The numbers are too big",
+     "The function name is misspelled",
+     "The formula needs a $ sign"
+    ],
+    "fr": [
+     "La plage est trop courte",
+     "Les nombres sont trop grands",
+     "Le nom de la fonction est mal écrit",
+     "La formule a besoin d’un signe $"
+    ],
+    "ht": [
+     "Plaj la twò kout",
+     "Chif yo twò gwo",
+     "Non fonksyon an mal ekri",
+     "Fòmil la bezwen yon siy $"
+    ],
+    "es": [
+     "El rango es demasiado corto",
+     "Los números son demasiado grandes",
+     "El nombre de la función está mal escrito",
+     "La fórmula necesita un signo $"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "#NAME? means the sheet does not know a name. SUMM is not a function; SUM is. Check the spelling of function names.",
+    "fr": "#NAME? veut dire que le tableur ne connaît pas un nom. SUMM n’est pas une fonction ; SUM en est une. Vérifie l’orthographe des fonctions.",
+    "ht": "#NAME? vle di fèy la pa konnen yon non. SUMM se pa yon fonksyon; SUM se youn. Verifye kijan non fonksyon yo ekri.",
+    "es": "#NAME? significa que la hoja no conoce un nombre. SUMM no es una función; SUM sí. Revisa cómo se escriben las funciones."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "B2 contains 50, B3 contains the text “12 kg” and B4 contains 30. =SUM(B2:B4) shows 80, not 92. Why?",
+    "fr": "B2 contient 50, B3 contient le texte « 12 kg » et B4 contient 30. =SUM(B2:B4) affiche 80, pas 92. Pourquoi ?",
+    "ht": "B2 gen 50, B3 gen tèks « 12 kg » epi B4 gen 30. =SUM(B2:B4) montre 80, pa 92. Poukisa?",
+    "es": "B2 contiene 50, B3 contiene el texto «12 kg» y B4 contiene 30. =SUM(B2:B4) muestra 80, no 92. ¿Por qué?"
+   },
+   "o": {
+    "en": [
+     "“12 kg” is stored as text, so SUM skips it",
+     "SUM always forgets the middle cell",
+     "The sheet rounds 12 down to 0 on purpose"
+    ],
+    "fr": [
+     "« 12 kg » est gardé comme du texte, donc SUM l’ignore",
+     "SUM oublie toujours la cellule du milieu",
+     "Le tableur arrondit exprès 12 à 0"
+    ],
+    "ht": [
+     "« 12 kg » sere tankou tèks, kidonk SUM sote l",
+     "SUM toujou bliye selil nan mitan an",
+     "Fèy la fè espre awondi 12 a 0"
+    ],
+    "es": [
+     "«12 kg» se guarda como texto, así que SUM lo salta",
+     "SUM siempre olvida la celda del medio",
+     "La hoja redondea 12 a 0 a propósito"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "With the letters “kg” the cell is text, and SUM adds only numbers: 50 + 30 = 80. Put the unit in the heading (“Mass (kg)”) and type only 12.",
+    "fr": "Avec les lettres « kg », la cellule est du texte, et SUM n’additionne que des nombres : 50 + 30 = 80. Mets l’unité dans l’en-tête (« Masse (kg) ») et tape seulement 12.",
+    "ht": "Avèk lèt « kg » yo, selil la se tèks, epi SUM adisyone sèlman chif: 50 + 30 = 80. Mete inite a nan tit kolòn nan (« Mas (kg) ») epi tape 12 sèlman.",
+    "es": "Con las letras «kg» la celda es texto, y SUM solo suma números: 50 + 30 = 80. Pon la unidad en el encabezado («Masa (kg)») y escribe solo 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A bar chart of cold drinks sold is described in words: the Monday bar reaches 30, the Tuesday bar 45 and the Wednesday bar 25. How many more drinks were sold on Tuesday than on Wednesday?",
+    "fr": "Un graphique en barres des boissons fraîches vendues est décrit en mots : la barre du lundi monte à 30, celle du mardi à 45 et celle du mercredi à 25. Combien de boissons de plus ont été vendues le mardi que le mercredi ?",
+    "ht": "Yo dekri yon grafik ba bwason frèt ki vann ak mo: ba lendi a rive 30, ba madi a 45 epi ba mèkredi a 25. Konbyen bwason anplis yo vann madi pase mèkredi?",
+    "es": "Un gráfico de barras de bebidas frías vendidas se describe con palabras: la barra del lunes llega a 30, la del martes a 45 y la del miércoles a 25. ¿Cuántas bebidas más se vendieron el martes que el miércoles?"
+   },
+   "a": "20",
+   "calc": "45-25",
+   "why": {
+    "en": "Read the bars back into numbers and subtract: 45 − 25 = 20.",
+    "fr": "Retransforme les barres en nombres et soustrais : 45 − 25 = 20.",
+    "ht": "Fè ba yo tounen chif epi soustrè: 45 − 25 = 20.",
+    "es": "Vuelve a convertir las barras en números y resta: 45 − 25 = 20."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You apply a filter so that only the rows marked “food” are shown. What happens to the other rows?",
+    "fr": "Tu appliques un filtre pour ne montrer que les lignes marquées « nourriture ». Que deviennent les autres lignes ?",
+    "ht": "Ou mete yon filtè pou montre sèlman ranje ki make « manje ». Kisa ki rive lòt ranje yo?",
+    "es": "Aplicas un filtro para mostrar solo las filas marcadas «comida». ¿Qué pasa con las demás filas?"
+   },
+   "o": {
+    "en": [
+     "They are deleted for ever",
+     "They are hidden, and come back when the filter is removed",
+     "They are moved to a new file"
+    ],
+    "fr": [
+     "Elles sont effacées pour toujours",
+     "Elles sont cachées et reviennent quand on enlève le filtre",
+     "Elles sont déplacées dans un nouveau fichier"
+    ],
+    "ht": [
+     "Yo efase pou toutan",
+     "Yo kache, epi yo retounen lè ou retire filtè a",
+     "Yo deplase nan yon nouvo fichye"
+    ],
+    "es": [
+     "Se borran para siempre",
+     "Se ocultan y vuelven cuando quitas el filtro",
+     "Se mueven a un archivo nuevo"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "A filter only hides what does not match the rule; the data is still there. Deleting would lose it.",
+    "fr": "Un filtre cache seulement ce qui ne respecte pas la règle ; les données sont toujours là. Effacer les ferait perdre.",
+    "ht": "Yon filtè kache sèlman sa ki pa respekte règ la; done yo toujou la. Si ou efase, ou ta pèdi yo.",
+    "es": "Un filtro solo oculta lo que no cumple la regla; los datos siguen ahí. Borrar los haría perder."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which change makes a one-page report easiest to read on a phone?",
+    "fr": "Quel changement rend un rapport d’une page le plus facile à lire sur un téléphone ?",
+    "ht": "Ki chanjman ki fè yon rapò yon paj pi fasil pou li sou yon telefòn?",
+    "es": "¿Qué cambio hace que un informe de una página sea más fácil de leer en un teléfono?"
+   },
+   "o": {
+    "en": [
+     "One long paragraph in capital letters",
+     "A title, headings, short paragraphs and a bulleted list",
+     "Five different decorative fonts",
+     "Very small text so it all fits on one screen"
+    ],
+    "fr": [
+     "Un seul long paragraphe en majuscules",
+     "Un titre, des intertitres, des paragraphes courts et une liste à puces",
+     "Cinq polices décoratives différentes",
+     "Un texte tout petit pour que tout tienne sur un écran"
+    ],
+    "ht": [
+     "Yon sèl long paragraf an lèt majiskil",
+     "Yon tit, sou-tit, ti paragraf kout ak yon lis ak pwen",
+     "Senk diferan lèt dekoratif",
+     "Tèks tou piti pou tout kenbe sou yon ekran"
+    ],
+    "es": [
+     "Un solo párrafo largo en mayúsculas",
+     "Un título, subtítulos, párrafos cortos y una lista con viñetas",
+     "Cinco letras decorativas distintas",
+     "Texto muy pequeño para que todo quepa en una pantalla"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Structure helps a busy reader: the title says what it is, headings let the eye jump to a part, short paragraphs and lists are quick to scan. Capitals, tiny text and fancy fonts slow reading.",
+    "fr": "La structure aide un lecteur occupé : le titre dit ce que c’est, les intertitres permettent de sauter à une partie, les paragraphes courts et les listes se parcourent vite. Les majuscules, le texte minuscule et les polices fantaisie ralentissent la lecture.",
+    "ht": "Estrikti ede yon lektè ki okipe: tit la di sa l ye, sou-tit yo pèmèt je a sote nan yon pati, ti paragraf ak lis yo rapid pou gade. Lèt majiskil, tèks tou piti ak lèt fantezi fè lekti a ralanti.",
+    "es": "La estructura ayuda a un lector ocupado: el título dice qué es, los subtítulos permiten saltar a una parte, los párrafos cortos y las listas se recorren rápido. Las mayúsculas, el texto diminuto y las letras de fantasía hacen la lectura más lenta."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A family budget (made-up amounts in gourdes): money in 15,000; rent 5,000; food 6,000; transport 1,500; school 2,000. In the sheet, Left = money in − SUM of the costs. How many gourdes are left?",
+    "fr": "Un budget familial (montants inventés en gourdes) : entrées 15 000 ; loyer 5 000 ; nourriture 6 000 ; transport 1 500 ; école 2 000. Dans le tableur, Reste = entrées − SUM des dépenses. Combien de gourdes reste-t-il ?",
+    "ht": "Yon bidjè fanmi (kantite envante an goud): kòb ki antre 15 000; lwaye 5 000; manje 6 000; transpò 1 500; lekòl 2 000. Nan fèy la, Rete = kòb ki antre − SUM depans yo. Konbyen goud ki rete?",
+    "es": "Un presupuesto familiar (cantidades inventadas en gourdes): ingresos 15 000; alquiler 5 000; comida 6 000; transporte 1 500; escuela 2 000. En la hoja, Queda = ingresos − SUM de los gastos. ¿Cuántos gourdes quedan?"
+   },
+   "a": "500",
+   "calc": "15000-5000-6000-1500-2000",
+   "why": {
+    "en": "Total costs = 5,000 + 6,000 + 1,500 + 2,000 = 14,500; left = 15,000 − 14,500 = 500.",
+    "fr": "Total des dépenses = 5 000 + 6 000 + 1 500 + 2 000 = 14 500 ; reste = 15 000 − 14 500 = 500.",
+    "ht": "Total depans = 5 000 + 6 000 + 1 500 + 2 000 = 14 500; rete = 15 000 − 14 500 = 500.",
+    "es": "Total de gastos = 5 000 + 6 000 + 1 500 + 2 000 = 14 500; queda = 15 000 − 14 500 = 500."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In the same budget, what percentage of the money in goes on food? (formula =6000/15000*100) Type the number.",
+    "fr": "Dans le même budget, quel pourcentage des entrées va à la nourriture ? (formule =6000/15000*100) Tape le nombre.",
+    "ht": "Nan menm bidjè a, ki pousantaj kòb ki antre a ki ale nan manje? (fòmil =6000/15000*100) Tape nimewo a.",
+    "es": "En el mismo presupuesto, ¿qué porcentaje de los ingresos se va en comida? (fórmula =6000/15000*100) Escribe el número."
+   },
+   "a": "40",
+   "calc": "6/15*100",
+   "why": {
+    "en": "6,000 ÷ 15,000 = 0.4, and 0.4 × 100 = 40%. Food is the biggest share of the budget.",
+    "fr": "6 000 ÷ 15 000 = 0,4, et 0,4 × 100 = 40 %. La nourriture est la plus grosse part du budget.",
+    "ht": "6 000 ÷ 15 000 = 0,4, epi 0,4 × 100 = 40%. Manje se pi gwo pati bidjè a.",
+    "es": "6 000 ÷ 15 000 = 0,4, y 0,4 × 100 = 40 %. La comida es la mayor parte del presupuesto."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A3 contains 6 and B3 contains 4. What does =A3*B3-A3/2 show?",
+    "fr": "A3 contient 6 et B3 contient 4. Qu’affiche =A3*B3-A3/2 ?",
+    "ht": "A3 gen 6 epi B3 gen 4. Kisa =A3*B3-A3/2 montre?",
+    "es": "A3 contiene 6 y B3 contiene 4. ¿Qué muestra =A3*B3-A3/2?"
+   },
+   "a": "21",
+   "calc": "24-3",
+   "why": {
+    "en": "Multiply and divide first: 6 × 4 = 24 and 6 ÷ 2 = 3; then subtract: 24 − 3 = 21.",
+    "fr": "D’abord multiplier et diviser : 6 × 4 = 24 et 6 ÷ 2 = 3 ; puis soustraire : 24 − 3 = 21.",
+    "ht": "Miltipliye ak divize anvan: 6 × 4 = 24 epi 6 ÷ 2 = 3; apre soustrè: 24 − 3 = 21.",
+    "es": "Primero multiplicar y dividir: 6 × 4 = 24 y 6 ÷ 2 = 3; luego restar: 24 − 3 = 21."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.2 — binary and data): what is the binary number 1010 in our usual decimal numbers?",
+    "fr": "Révision (CS8.2 — binaire et données) : combien vaut le nombre binaire 1010 en nombres décimaux habituels ?",
+    "ht": "Revizyon (CS8.2 — binè ak done): konbyen nonm binè 1010 vo nan nonm desimal nou abitye yo?",
+    "es": "Repaso (CS8.2 — binario y datos): ¿cuánto vale el número binario 1010 en nuestros números decimales de siempre?"
+   },
+   "a": "10",
+   "calc": "8+2",
+   "why": {
+    "en": "Place values 8, 4, 2, 1: 1×8 + 0×4 + 1×2 + 0×1 = 10. Inside the computer, every number in a cell is stored in binary like this.",
+    "fr": "Valeurs des positions 8, 4, 2, 1 : 1×8 + 0×4 + 1×2 + 0×1 = 10. Dans l’ordinateur, chaque nombre d’une cellule est gardé en binaire comme ça.",
+    "ht": "Valè pozisyon 8, 4, 2, 1: 1×8 + 0×4 + 1×2 + 0×1 = 10. Anndan òdinatè a, chak chif ki nan yon selil sere an binè konsa.",
+    "es": "Valores de posición 8, 4, 2, 1: 1×8 + 0×4 + 1×2 + 0×1 = 10. Dentro de la computadora, cada número de una celda se guarda en binario así."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Review (CS8.3 — files, folders and the cloud): you finish your budget sheet. Which is the best way to keep it safe?",
+    "fr": "Révision (CS8.3 — fichiers, dossiers et cloud) : tu as fini ta feuille de budget. Quelle est la meilleure façon de la garder en sécurité ?",
+    "ht": "Revizyon (CS8.3 — fichye, dosye ak nwaj la): ou fin fè fèy bidjè ou a. Ki pi bon fason pou kenbe l an sekirite?",
+    "es": "Repaso (CS8.3 — archivos, carpetas y la nube): terminaste tu hoja de presupuesto. ¿Cuál es la mejor forma de mantenerla segura?"
+   },
+   "o": {
+    "en": [
+     "Save it with a clear name in the right folder and keep a backup copy in another place",
+     "Keep it only in an unnamed file called “new (3)”",
+     "Never save it, so nobody can see it"
+    ],
+    "fr": [
+     "L’enregistrer avec un nom clair dans le bon dossier et garder une copie de sauvegarde ailleurs",
+     "La garder seulement dans un fichier sans nom appelé « nouveau (3) »",
+     "Ne jamais l’enregistrer pour que personne ne la voie"
+    ],
+    "ht": [
+     "Sove l ak yon non klè nan bon dosye a epi kenbe yon kopi sekou yon lòt kote",
+     "Kenbe l sèlman nan yon fichye san non ki rele « nouvo (3) »",
+     "Pa janm sove l pou pèsonn pa wè l"
+    ],
+    "es": [
+     "Guardarla con un nombre claro en la carpeta correcta y tener una copia de seguridad en otro lugar",
+     "Tenerla solo en un archivo sin nombre llamado «nuevo (3)»",
+     "No guardarla nunca para que nadie la vea"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A clear name and folder let you find it again; a backup in another place (another device or the cloud) saves it if a phone is lost or broken.",
+    "fr": "Un nom et un dossier clairs permettent de la retrouver ; une sauvegarde ailleurs (un autre appareil ou le cloud) la sauve si un téléphone est perdu ou cassé.",
+    "ht": "Yon non ak yon dosye klè pèmèt ou jwenn li ankò; yon kopi sekou yon lòt kote (yon lòt aparèy oswa nwaj la) sove l si yon telefòn pèdi oswa kraze.",
+    "es": "Un nombre y una carpeta claros te permiten encontrarla; una copia en otro lugar (otro aparato o la nube) la salva si un teléfono se pierde o se rompe."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.8 — algorithms and logic): trace this program. What does it show? Type the number.",
+    "fr": "Révision (CS8.8 — algorithmes et logique) : suis ce programme. Qu’affiche-t-il ? Tape le nombre.",
+    "ht": "Revizyon (CS8.8 — algoritm ak lojik): swiv pwogram sa a. Kisa li montre? Tape nimewo a.",
+    "es": "Repaso (CS8.8 — algoritmos y lógica): sigue este programa. ¿Qué muestra? Escribe el número."
+   },
+   "a": "24",
+   "calc": "3*2*2*2",
+   "why": {
+    "en": "x starts at 3 and the loop doubles it 3 times: 3 → 6 → 12 → 24. A spreadsheet copied down a column does the same kind of repeated step.",
+    "fr": "x vaut 3 et la boucle le double 3 fois : 3 → 6 → 12 → 24. Une formule recopiée le long d’une colonne fait le même genre d’étape répétée.",
+    "ht": "x kòmanse a 3 epi bouk la double l 3 fwa: 3 → 6 → 12 → 24. Yon fòmil yo kopye desann nan yon kolòn fè menm kalite etap repete a.",
+    "es": "x empieza en 3 y el bucle lo duplica 3 veces: 3 → 6 → 12 → 24. Una fórmula copiada a lo largo de una columna hace el mismo tipo de paso repetido."
+   },
+   "code": "x = 3\nfor i in range(3):\n    x = x * 2\nprint(x)",
+   "run": "py"
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "NESTED IF, COUNTIF AND SUMIF. One IF chooses between two answers; an IF inside another IF chooses between three or more. =IF(B2>=90, 3, IF(B2>=70, 2, 1)) gives 3 for 90 or more, 2 for 70 to 89 and 1 below 70 — the sheet tests the conditions in order and stops at the first true one, like an if–else-if chain in an algorithm. COUNTIF counts the cells that meet a rule: =COUNTIF(B2:B7, \">50\") counts the values above 50. SUMIF adds only the matching rows: =SUMIF(A2:A6, \"food\", B2:B6) adds the costs in column B whose label in column A is “food”. AVERAGE ignores empty cells (but counts zeros), so a blank and a 0 are not the same.",
+    "PERCENTAGE CHANGE AND MISLEADING CHARTS. Percentage change = (new − old) ÷ old × 100: from 800 to 1,000 is (1,000 − 800) ÷ 800 × 100 = 25% up; from 1,200 to 900 is −25%. A chart can tell the truth with the numbers and still mislead with the picture. If a bar chart’s axis starts at 90 instead of 0, bars for 100 and 110 are 10 and 20 units tall, so 110 LOOKS twice as big although it is only 10% bigger. Other traps: a pie chart whose slices add up to more than 100%, missing units, uneven gaps between dates on a line chart, and picking only the months that suit your argument. A careful reader always checks the axis, the units and the source."
+   ],
+   "fr": [
+    "IF IMBRIQUÉS, COUNTIF ET SUMIF. Un IF choisit entre deux réponses ; un IF dans un autre IF choisit entre trois ou plus. =IF(B2>=90, 3, IF(B2>=70, 2, 1)) donne 3 pour 90 ou plus, 2 de 70 à 89 et 1 en dessous de 70 — le tableur teste les conditions dans l’ordre et s’arrête à la première vraie, comme une chaîne si–sinon si dans un algorithme. COUNTIF compte les cellules qui respectent une règle : =COUNTIF(B2:B7, \">50\") compte les valeurs supérieures à 50. SUMIF additionne seulement les lignes qui correspondent : =SUMIF(A2:A6, \"food\", B2:B6) additionne les coûts de la colonne B dont l’étiquette en colonne A est « food ». AVERAGE ignore les cellules vides (mais compte les zéros) : une case vide et un 0, ce n’est pas pareil.",
+    "POURCENTAGE D’ÉVOLUTION ET GRAPHIQUES TROMPEURS. Pourcentage d’évolution = (nouveau − ancien) ÷ ancien × 100 : de 800 à 1 000, c’est (1 000 − 800) ÷ 800 × 100 = 25 % de hausse ; de 1 200 à 900, c’est −25 %. Un graphique peut dire vrai avec les nombres et tromper avec l’image. Si l’axe d’un graphique en barres commence à 90 au lieu de 0, les barres de 100 et 110 mesurent 10 et 20 unités : 110 SEMBLE deux fois plus grand alors qu’il n’est que 10 % plus grand. Autres pièges : des secteurs qui font plus de 100 %, des unités absentes, des écarts inégaux entre les dates d’une courbe, et ne choisir que les mois qui arrangent ton argument. Un lecteur attentif vérifie toujours l’axe, les unités et la source."
+   ],
+   "ht": [
+    "IF ANBRIKE, COUNTIF AK SUMIF. Yon IF chwazi ant de repons; yon IF anndan yon lòt IF chwazi ant twa oswa plis. =IF(B2>=90, 3, IF(B2>=70, 2, 1)) bay 3 pou 90 oswa plis, 2 pou 70 rive 89 ak 1 anba 70 — fèy la teste kondisyon yo nan lòd epi li kanpe nan premye ki vre a, tankou yon chèn si–sinon si nan yon algoritm. COUNTIF konte selil ki respekte yon règ: =COUNTIF(B2:B7, \">50\") konte valè ki pi wo pase 50. SUMIF adisyone sèlman ranje ki koresponn: =SUMIF(A2:A6, \"food\", B2:B6) adisyone depans kolòn B yo ki gen etikèt « food » nan kolòn A. AVERAGE pa okipe selil vid (men li konte zewo), kidonk yon kaz vid ak yon 0 pa menm bagay.",
+    "POUSANTAJ CHANJMAN AK GRAFIK KI TWONPE. Pousantaj chanjman = (nouvo − ansyen) ÷ ansyen × 100: soti 800 rive 1 000 se (1 000 − 800) ÷ 800 × 100 = 25% monte; soti 1 200 rive 900 se −25%. Yon grafik ka di laverite ak chif yo epi twonpe ak imaj la. Si aks yon grafik ba kòmanse a 90 olye de 0, ba pou 100 ak 110 gen 10 ak 20 inite wotè, kidonk 110 SANBLE de fwa pi gwo alòske li sèlman 10% pi gwo. Lòt pyèj: yon grafik sektè ki gen pati ki fè plis pase 100%, inite ki manke, espas ki pa egal ant dat yo sou yon grafik liy, ak chwazi sèlman mwa ki arannje agiman ou. Yon lektè serye toujou verifye aks la, inite yo ak sous la."
+   ],
+   "es": [
+    "IF ANIDADOS, COUNTIF Y SUMIF. Un IF elige entre dos respuestas; un IF dentro de otro IF elige entre tres o más. =IF(B2>=90, 3, IF(B2>=70, 2, 1)) da 3 para 90 o más, 2 de 70 a 89 y 1 por debajo de 70 — la hoja prueba las condiciones en orden y se detiene en la primera verdadera, como una cadena si–si no si en un algoritmo. COUNTIF cuenta las celdas que cumplen una regla: =COUNTIF(B2:B7, \">50\") cuenta los valores mayores que 50. SUMIF suma solo las filas que coinciden: =SUMIF(A2:A6, \"food\", B2:B6) suma los costos de la columna B cuya etiqueta en la columna A es «food». AVERAGE ignora las celdas vacías (pero cuenta los ceros), así que una celda vacía y un 0 no son lo mismo.",
+    "CAMBIO PORCENTUAL Y GRÁFICOS ENGAÑOSOS. Cambio porcentual = (nuevo − anterior) ÷ anterior × 100: de 800 a 1 000 es (1 000 − 800) ÷ 800 × 100 = 25 % de subida; de 1 200 a 900 es −25 %. Un gráfico puede decir la verdad con los números y engañar con la imagen. Si el eje de un gráfico de barras empieza en 90 en lugar de 0, las barras de 100 y 110 miden 10 y 20 unidades, así que 110 PARECE el doble aunque solo es un 10 % mayor. Otras trampas: un gráfico circular cuyas partes suman más del 100 %, unidades que faltan, espacios desiguales entre fechas en un gráfico de líneas y elegir solo los meses que convienen a tu argumento. Un lector cuidadoso siempre revisa el eje, las unidades y la fuente."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "B2 contains 75. What does =IF(B2>=90, 3, IF(B2>=70, 2, 1)) show?",
+     "fr": "B2 contient 75. Qu’affiche =IF(B2>=90, 3, IF(B2>=70, 2, 1)) ?",
+     "ht": "B2 gen 75. Kisa =IF(B2>=90, 3, IF(B2>=70, 2, 1)) montre?",
+     "es": "B2 contiene 75. ¿Qué muestra =IF(B2>=90, 3, IF(B2>=70, 2, 1))?"
+    },
+    "a": "2",
+    "calc": "1+1",
+    "why": {
+     "en": "75 ≥ 90 is false, so the inner IF runs; 75 ≥ 70 is true, so the answer is 2.",
+     "fr": "75 ≥ 90 est faux, donc le IF intérieur s’applique ; 75 ≥ 70 est vrai, donc la réponse est 2.",
+     "ht": "75 ≥ 90 pa vre, kidonk IF anndan an mache; 75 ≥ 70 vre, kidonk repons lan se 2.",
+     "es": "75 ≥ 90 es falso, así que se usa el IF interior; 75 ≥ 70 es verdadero, así que la respuesta es 2."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "B2:B7 contain 40, 55, 70, 50, 90, 20. What does =COUNTIF(B2:B7, \">50\") show?",
+     "fr": "B2:B7 contiennent 40, 55, 70, 50, 90, 20. Qu’affiche =COUNTIF(B2:B7, \">50\") ?",
+     "ht": "B2:B7 gen 40, 55, 70, 50, 90, 20. Kisa =COUNTIF(B2:B7, \">50\") montre?",
+     "es": "B2:B7 contienen 40, 55, 70, 50, 90, 20. ¿Qué muestra =COUNTIF(B2:B7, \">50\")?"
+    },
+    "a": "3",
+    "calc": "6-3",
+    "why": {
+     "en": "Above 50 (strictly): 55, 70 and 90 = 3. The 50 itself is not counted, because 50 > 50 is false; 40, 50 and 20 are the 3 left out.",
+     "fr": "Strictement plus que 50 : 55, 70 et 90 = 3. Le 50 lui-même ne compte pas, car 50 > 50 est faux ; 40, 50 et 20 sont les 3 laissés de côté.",
+     "ht": "Pi wo pase 50 (strik): 55, 70 ak 90 = 3. 50 menm pa konte, paske 50 > 50 pa vre; 40, 50 ak 20 se 3 ki rete deyò yo.",
+     "es": "Estrictamente mayores que 50: 55, 70 y 90 = 3. El 50 no cuenta, porque 50 > 50 es falso; 40, 50 y 20 son los 3 que quedan fuera."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Column A has the labels food, transport, food, school, food (A2:A6) and column B the costs 300, 100, 250, 400, 150 gourdes (B2:B6, made-up). What does =SUMIF(A2:A6, \"food\", B2:B6) show?",
+     "fr": "La colonne A a les étiquettes food, transport, food, school, food (A2:A6) et la colonne B les coûts 300, 100, 250, 400, 150 gourdes (B2:B6, inventés). Qu’affiche =SUMIF(A2:A6, \"food\", B2:B6) ?",
+     "ht": "Kolòn A gen etikèt food, transport, food, school, food (A2:A6) epi kolòn B gen pri 300, 100, 250, 400, 150 goud (B2:B6, envante). Kisa =SUMIF(A2:A6, \"food\", B2:B6) montre?",
+     "es": "La columna A tiene las etiquetas food, transport, food, school, food (A2:A6) y la columna B los costos 300, 100, 250, 400, 150 gourdes (B2:B6, inventados). ¿Qué muestra =SUMIF(A2:A6, \"food\", B2:B6)?"
+    },
+    "a": "700",
+    "calc": "300+250+150",
+    "why": {
+     "en": "Only the rows labelled food are added: rows 2, 4 and 6 → 300 + 250 + 150 = 700.",
+     "fr": "Seules les lignes étiquetées food sont additionnées : lignes 2, 4 et 6 → 300 + 250 + 150 = 700.",
+     "ht": "Se sèlman ranje ki gen etikèt food yo ki adisyone: ranje 2, 4 ak 6 → 300 + 250 + 150 = 700.",
+     "es": "Solo se suman las filas con la etiqueta food: filas 2, 4 y 6 → 300 + 250 + 150 = 700."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A stall’s monthly takings rise from 800 to 1,000 gourdes. What is the percentage change? Type the number.",
+     "fr": "Les recettes mensuelles d’un étal passent de 800 à 1 000 gourdes. Quel est le pourcentage d’évolution ? Tape le nombre.",
+     "ht": "Lavant yon ti komès pou mwa a monte soti 800 rive 1 000 goud. Ki pousantaj chanjman an? Tape nimewo a.",
+     "es": "Lo que deja un puesto al mes sube de 800 a 1 000 gourdes. ¿Cuál es el cambio porcentual? Escribe el número."
+    },
+    "a": "25",
+    "calc": "200/800*100",
+    "why": {
+     "en": "(1,000 − 800) ÷ 800 × 100 = 200 ÷ 800 × 100 = 25 (%). Always divide by the OLD value.",
+     "fr": "(1 000 − 800) ÷ 800 × 100 = 200 ÷ 800 × 100 = 25 (%). Divise toujours par l’ANCIENNE valeur.",
+     "ht": "(1 000 − 800) ÷ 800 × 100 = 200 ÷ 800 × 100 = 25 (%). Toujou divize pa ANSYEN valè a.",
+     "es": "(1 000 − 800) ÷ 800 × 100 = 200 ÷ 800 × 100 = 25 (%). Divide siempre entre el valor ANTERIOR."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Sales fall from 1,200 to 900. What is the percentage change? Type the number (a fall is negative).",
+     "fr": "Les ventes passent de 1 200 à 900. Quel est le pourcentage d’évolution ? Tape le nombre (une baisse est négative).",
+     "ht": "Lavant desann soti 1 200 rive 900. Ki pousantaj chanjman an? Tape nimewo a (yon bès negatif).",
+     "es": "Las ventas bajan de 1 200 a 900. ¿Cuál es el cambio porcentual? Escribe el número (una bajada es negativa)."
+    },
+    "a": "-25",
+    "calc": "-300/1200*100",
+    "why": {
+     "en": "(900 − 1,200) ÷ 1,200 × 100 = −300 ÷ 1,200 × 100 = −25 (%).",
+     "fr": "(900 − 1 200) ÷ 1 200 × 100 = −300 ÷ 1 200 × 100 = −25 (%).",
+     "ht": "(900 − 1 200) ÷ 1 200 × 100 = −300 ÷ 1 200 × 100 = −25 (%).",
+     "es": "(900 − 1 200) ÷ 1 200 × 100 = −300 ÷ 1 200 × 100 = −25 (%)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A bar chart’s axis starts at 90 instead of 0. The bars show 100 and 110. How many times taller does the 110 bar LOOK than the 100 bar?",
+     "fr": "L’axe d’un graphique en barres commence à 90 au lieu de 0. Les barres montrent 100 et 110. Combien de fois plus haute la barre de 110 SEMBLE-t-elle par rapport à celle de 100 ?",
+     "ht": "Aks yon grafik ba kòmanse a 90 olye de 0. Ba yo montre 100 ak 110. Konbyen fwa ba 110 la SANBLE pi wo pase ba 100 la?",
+     "es": "El eje de un gráfico de barras empieza en 90 en lugar de 0. Las barras muestran 100 y 110. ¿Cuántas veces más alta PARECE la barra de 110 que la de 100?"
+    },
+    "a": "2",
+    "calc": "(110-90)/(100-90)",
+    "why": {
+     "en": "Drawn heights are 110 − 90 = 20 and 100 − 90 = 10, so it looks 2 times taller — but 110 is really only 1.1 times 100 (10% more). That is a truncated axis.",
+     "fr": "Les hauteurs dessinées sont 110 − 90 = 20 et 100 − 90 = 10 : elle semble 2 fois plus haute — mais 110 n’est en réalité que 1,1 fois 100 (10 % de plus). C’est un axe tronqué.",
+     "ht": "Wotè ba yo se 110 − 90 = 20 ak 100 − 90 = 10, kidonk li sanble 2 fwa pi wo — men an reyalite 110 se sèlman 1,1 fwa 100 (10% plis). Sa se yon aks koupe.",
+     "es": "Las alturas dibujadas son 110 − 90 = 20 y 100 − 90 = 10, así que parece 2 veces más alta — pero 110 es en realidad solo 1,1 veces 100 (un 10 % más). Es un eje truncado."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A tax rate of 0.1 is in B1. C3 contains =B3*$B$1 and B3 contains 2500. What does C3 show?",
+     "fr": "Un taux de taxe de 0,1 est en B1. C3 contient =B3*$B$1 et B3 contient 2500. Qu’affiche C3 ?",
+     "ht": "Yon to taks 0,1 nan B1. C3 gen =B3*$B$1 epi B3 gen 2500. Kisa C3 montre?",
+     "es": "Una tasa de impuesto de 0,1 está en B1. C3 contiene =B3*$B$1 y B3 contiene 2500. ¿Qué muestra C3?"
+    },
+    "a": "250",
+    "calc": "2500/10",
+    "why": {
+     "en": "$B$1 always points to the rate 0.1, so 2,500 × 0.1 = 250.",
+     "fr": "$B$1 désigne toujours le taux 0,1, donc 2 500 × 0,1 = 250.",
+     "ht": "$B$1 toujou montre to 0,1 la, kidonk 2 500 × 0,1 = 250.",
+     "es": "$B$1 siempre apunta a la tasa 0,1, así que 2 500 × 0,1 = 250."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "B2, B3 and B5 contain 10, 20 and 30, and B4 is empty. What does =AVERAGE(B2:B5) show?",
+     "fr": "B2, B3 et B5 contiennent 10, 20 et 30, et B4 est vide. Qu’affiche =AVERAGE(B2:B5) ?",
+     "ht": "B2, B3 ak B5 gen 10, 20 ak 30, epi B4 vid. Kisa =AVERAGE(B2:B5) montre?",
+     "es": "B2, B3 y B5 contienen 10, 20 y 30, y B4 está vacía. ¿Qué muestra =AVERAGE(B2:B5)?"
+    },
+    "a": "20",
+    "calc": "(10+20+30)/3",
+    "why": {
+     "en": "AVERAGE skips empty cells: (10 + 20 + 30) ÷ 3 = 20. If B4 held 0 instead, it would count: 60 ÷ 4 = 15.",
+     "fr": "AVERAGE ignore les cellules vides : (10 + 20 + 30) ÷ 3 = 20. Si B4 contenait 0, il compterait : 60 ÷ 4 = 15.",
+     "ht": "AVERAGE sote selil vid yo: (10 + 20 + 30) ÷ 3 = 20. Si B4 te gen 0, li ta konte: 60 ÷ 4 = 15.",
+     "es": "AVERAGE salta las celdas vacías: (10 + 20 + 30) ÷ 3 = 20. Si B4 tuviera 0, contaría: 60 ÷ 4 = 15."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "An order sheet: row 2 — 4 notebooks at 25 gourdes; row 3 — 2 bags at 100 gourdes; row 4 — 5 pens at 40 gourdes (made-up). Each row total is Quantity × Price, and the grand total is the SUM of the row totals. What is the grand total?",
+     "fr": "Une feuille de commande : ligne 2 — 4 cahiers à 25 gourdes ; ligne 3 — 2 sacs à 100 gourdes ; ligne 4 — 5 stylos à 40 gourdes (inventés). Le total de chaque ligne est Quantité × Prix, et le total général est le SUM des totaux de lignes. Quel est le total général ?",
+     "ht": "Yon fèy kòmand: ranje 2 — 4 kaye a 25 goud; ranje 3 — 2 sak a 100 goud; ranje 4 — 5 plim a 40 goud (envante). Total chak ranje se Kantite × Pri, epi gran total la se SUM total ranje yo. Konbyen gran total la ye?",
+     "es": "Una hoja de pedido: fila 2 — 4 cuadernos a 25 gourdes; fila 3 — 2 bolsos a 100 gourdes; fila 4 — 5 bolígrafos a 40 gourdes (inventados). El total de cada fila es Cantidad × Precio, y el total general es el SUM de los totales de fila. ¿Cuál es el total general?"
+    },
+    "a": "500",
+    "calc": "4*25+2*100+5*40",
+    "why": {
+     "en": "Row totals: 4 × 25 = 100, 2 × 100 = 200, 5 × 40 = 200; SUM = 100 + 200 + 200 = 500.",
+     "fr": "Totaux de lignes : 4 × 25 = 100, 2 × 100 = 200, 5 × 40 = 200 ; SUM = 100 + 200 + 200 = 500.",
+     "ht": "Total ranje yo: 4 × 25 = 100, 2 × 100 = 200, 5 × 40 = 200; SUM = 100 + 200 + 200 = 500.",
+     "es": "Totales de fila: 4 × 25 = 100, 2 × 100 = 200, 5 × 40 = 200; SUM = 100 + 200 + 200 = 500."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A poster shows a pie chart of how students travel to school: walk 50%, bus 40%, car 30%. What is wrong with it?",
+     "fr": "Une affiche montre un graphique en secteurs sur la façon dont les élèves viennent à l’école : à pied 50 %, bus 40 %, voiture 30 %. Qu’est-ce qui ne va pas ?",
+     "ht": "Yon afich montre yon grafik sektè sou kijan elèv yo vin lekòl: a pye 50%, bis 40%, machin 30%. Kisa ki pa bon ladan l?",
+     "es": "Un cartel muestra un gráfico circular de cómo van los estudiantes a la escuela: a pie 50 %, autobús 40 %, carro 30 %. ¿Qué tiene de malo?"
+    },
+    "o": {
+     "en": [
+      "Nothing — it is correct",
+      "The parts add up to 120%, more than one whole",
+      "A pie chart cannot show percentages"
+     ],
+     "fr": [
+      "Rien — il est correct",
+      "Les parts font 120 %, plus qu’un tout",
+      "Un graphique en secteurs ne peut pas montrer des pourcentages"
+     ],
+     "ht": [
+      "Anyen — li kòrèk",
+      "Pati yo fè 120%, plis pase yon sèl tout",
+      "Yon grafik sektè pa ka montre pousantaj"
+     ],
+     "es": [
+      "Nada — es correcto",
+      "Las partes suman el 120 %, más que un todo",
+      "Un gráfico circular no puede mostrar porcentajes"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "50 + 40 + 30 = 120%. The slices of a pie must add up to exactly 100%; maybe students could choose more than one answer, and then a bar chart fits better.",
+     "fr": "50 + 40 + 30 = 120 %. Les parts d’un camembert doivent faire exactement 100 % ; peut-être que les élèves pouvaient choisir plusieurs réponses, et alors un graphique en barres convient mieux.",
+     "ht": "50 + 40 + 30 = 120%. Pati yon grafik sektè dwe fè egzakteman 100%; petèt elèv yo te ka chwazi plis pase yon repons, epi lè sa a yon grafik ba pi bon.",
+     "es": "50 + 40 + 30 = 120 %. Las partes de un gráfico circular deben sumar exactamente el 100 %; quizá los estudiantes podían elegir más de una respuesta, y entonces encaja mejor un gráfico de barras."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Which formula gives “Pass” when B2 is 60 or more and “Retry” otherwise?",
+     "fr": "Quelle formule donne « Pass » quand B2 vaut 60 ou plus et « Retry » sinon ?",
+     "ht": "Ki fòmil ki bay « Pass » lè B2 se 60 oswa plis epi « Retry » si se pa sa?",
+     "es": "¿Qué fórmula da «Pass» cuando B2 es 60 o más y «Retry» en otro caso?"
+    },
+    "o": {
+     "en": [
+      "=IF(B2>60, \"Pass\", \"Retry\")",
+      "=IF(B2>=60, \"Retry\", \"Pass\")",
+      "=IF(B2>=60, \"Pass\", \"Retry\")",
+      "=SUM(B2>=60)"
+     ],
+     "fr": [
+      "=IF(B2>60, \"Pass\", \"Retry\")",
+      "=IF(B2>=60, \"Retry\", \"Pass\")",
+      "=IF(B2>=60, \"Pass\", \"Retry\")",
+      "=SUM(B2>=60)"
+     ],
+     "ht": [
+      "=IF(B2>60, \"Pass\", \"Retry\")",
+      "=IF(B2>=60, \"Retry\", \"Pass\")",
+      "=IF(B2>=60, \"Pass\", \"Retry\")",
+      "=SUM(B2>=60)"
+     ],
+     "es": [
+      "=IF(B2>60, \"Pass\", \"Retry\")",
+      "=IF(B2>=60, \"Retry\", \"Pass\")",
+      "=IF(B2>=60, \"Pass\", \"Retry\")",
+      "=SUM(B2>=60)"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "“60 or more” is >=60, and the value if true comes first: =IF(B2>=60, \"Pass\", \"Retry\"). With >60, a score of exactly 60 would wrongly get “Retry”; swapping the two values reverses the answer.",
+     "fr": "« 60 ou plus », c’est >=60, et la valeur si vrai vient en premier : =IF(B2>=60, \"Pass\", \"Retry\"). Avec >60, une note de 60 pile aurait « Retry » à tort ; inverser les deux valeurs inverse la réponse.",
+     "ht": "« 60 oswa plis » se >=60, epi valè si se vre a vini anvan: =IF(B2>=60, \"Pass\", \"Retry\"). Ak >60, yon nòt egzakteman 60 ta resevwa « Retry » pa erè; si ou chanje plas de valè yo, repons lan vire lanvè.",
+     "es": "«60 o más» es >=60, y el valor si es verdadero va primero: =IF(B2>=60, \"Pass\", \"Retry\"). Con >60, una nota de 60 justo recibiría «Retry» por error; cambiar de lugar los dos valores invierte la respuesta."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed; no outside websites, nothing to install). Run the accounts of a fresko (shaved-ice) stand for one week, with made-up numbers. (1) In the built-in sheet, type Item in A1, Quantity in B1 and Cost in C1. In A2 to A5 type four things you buy (ice, syrup, cups, transport); in B2 to B5 the quantity and in C2 to C5 the cost in gourdes. In A6 type Total cost and in C6 type =SUM(C2:C5). In A7 type Sales and in C7 the money you made; in A8 type Profit and in C8 type =C7-C6; in A9 type Profit % and in C9 type =C8/C6*100. (2) Write the nested IF you would use to label the week “Good” if the profit is 1,000 or more, “OK” if it is above 0 and “Loss” otherwise, and say what it shows for your numbers. (3) Describe in words a bar chart of your four costs that would mislead a reader, then describe the honest version. (4) Write a short report with a title, two headings and a bulleted list, and end with one decision the seller should take next week. Your work is saved for your parent.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé ; aucun site extérieur, rien à installer). Tiens les comptes d’un étal de fresko (glace pilée) pendant une semaine, avec des nombres inventés. (1) Dans le tableur intégré, tape Élément en A1, Quantité en B1 et Coût en C1. De A2 à A5, tape quatre choses que tu achètes (glace, sirop, gobelets, transport) ; de B2 à B5 la quantité et de C2 à C5 le coût en gourdes. En A6 tape Coût total et en C6 tape =SUM(C2:C5). En A7 tape Ventes et en C7 l’argent gagné ; en A8 tape Bénéfice et en C8 tape =C7-C6 ; en A9 tape Bénéfice % et en C9 tape =C8/C6*100. (2) Écris le IF imbriqué que tu utiliserais pour étiqueter la semaine « Bonne » si le bénéfice vaut 1 000 ou plus, « Correcte » s’il est au-dessus de 0 et « Perte » sinon, et dis ce qu’il affiche avec tes nombres. (3) Décris en mots un graphique en barres de tes quatre coûts qui tromperait un lecteur, puis décris la version honnête. (4) Rédige un court rapport avec un titre, deux intertitres et une liste à puces, et termine par une décision que le vendeur devrait prendre la semaine prochaine. Ton travail est gardé pour ton parent.",
+   "ht": "Pwojè pou ale pi lwen (20 a 30 minit, tape; okenn sit deyò, anyen pou enstale). Kenbe kont yon ti komès fresko pandan yon semèn, ak chif envante. (1) Nan fèy kalkil entegre a, tape Eleman nan A1, Kantite nan B1 ak Pri nan C1. Soti A2 rive A5, tape kat bagay ou achte (glas, siwo, gode, transpò); soti B2 rive B5 kantite a epi soti C2 rive C5 pri a an goud. Nan A6 tape Total depans epi nan C6 tape =SUM(C2:C5). Nan A7 tape Lavant epi nan C7 kòb ou fè a; nan A8 tape Benefis epi nan C8 tape =C7-C6; nan A9 tape Benefis % epi nan C9 tape =C8/C6*100. (2) Ekri IF anbrike ou ta sèvi pou make semèn nan « Bon » si benefis la se 1 000 oswa plis, « Pa pi mal » si li pi wo pase 0 ak « Pèt » si se pa sa, epi di sa li montre ak chif ou yo. (3) Dekri ak mo yon grafik ba kat depans ou yo ki ta twonpe yon lektè, apre sa dekri vèsyon onèt la. (4) Ekri yon ti rapò ak yon tit, de sou-tit ak yon lis ak pwen, epi fini ak yon desizyon machann nan ta dwe pran semèn pwochèn. Travay ou sove pou paran w.",
+   "es": "Proyecto para ir más allá (20 a 30 minutos, escrito; ninguna página externa, nada que instalar). Lleva las cuentas de un puesto de fresko (hielo raspado) durante una semana, con números inventados. (1) En la hoja integrada, escribe Elemento en A1, Cantidad en B1 y Costo en C1. De A2 a A5 escribe cuatro cosas que compras (hielo, sirope, vasos, transporte); de B2 a B5 la cantidad y de C2 a C5 el costo en gourdes. En A6 escribe Costo total y en C6 escribe =SUM(C2:C5). En A7 escribe Ventas y en C7 el dinero que ganaste; en A8 escribe Ganancia y en C8 escribe =C7-C6; en A9 escribe Ganancia % y en C9 escribe =C8/C6*100. (2) Escribe el IF anidado que usarías para marcar la semana como «Buena» si la ganancia es 1 000 o más, «Regular» si es mayor que 0 y «Pérdida» en otro caso, y di qué muestra con tus números. (3) Describe con palabras un gráfico de barras de tus cuatro costos que engañaría a un lector, y luego describe la versión honesta. (4) Escribe un informe corto con un título, dos subtítulos y una lista con viñetas, y termina con una decisión que el vendedor debería tomar la semana próxima. Tu trabajo se guarda para tu madre o tu padre."
+  }
+ }
+}
