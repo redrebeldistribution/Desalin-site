@@ -1027,6 +1027,134 @@
     "ht": "Longè ak sa moun pa ka devine fè yon modpas solid, epi yon modpas diferan pou chak kont anpeche yon sèl fuit louvri tout kont yo.",
     "es": "La longitud y lo impredecible hacen fuerte una contraseña, y una distinta para cada cuenta evita que una filtración las abra todas."
    }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Write a function double(n) that returns n times 2. Press ▶ Run and check.",
+    "fr": "Écris une fonction double(n) qui renvoie n fois 2. Appuie sur ▶ pour vérifier.",
+    "ht": "Ekri yon fonksyon double(n) ki retounen n fwa 2. Peze ▶ pou verifye.",
+    "es": "Escribe una función double(n) que devuelva n por 2. Pulsa ▶ para comprobar."
+   },
+   "starter": "function double(n) {\n  // your code here\n}",
+   "solution": "function double(n) {\n  return n * 2;\n}",
+   "tests": [
+    {
+     "expr": "double(4)",
+     "expect": 8
+    },
+    {
+     "expr": "double(0)",
+     "expect": 0
+    },
+    {
+     "expr": "double(-3)",
+     "expect": -6
+    }
+   ],
+   "why": {
+    "en": "Use return to send the answer back: return n * 2;",
+    "fr": "Utilise return pour renvoyer la réponse : return n * 2;",
+    "ht": "Sèvi ak return pou voye repons lan: return n * 2;",
+    "es": "Usa return para devolver la respuesta: return n * 2;"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "If–then: write bigger(a, b) that returns the larger of the two numbers.",
+    "fr": "Si–alors : écris bigger(a, b) qui renvoie le plus grand des deux nombres.",
+    "ht": "Si–lè sa a: ekri bigger(a, b) ki retounen pi gwo nan de nimewo yo.",
+    "es": "Si–entonces: escribe bigger(a, b) que devuelva el mayor de los dos números."
+   },
+   "starter": "function bigger(a, b) {\n  \n}",
+   "solution": "function bigger(a, b) {\n  if (a > b) return a;\n  return b;\n}",
+   "tests": [
+    {
+     "expr": "bigger(3, 9)",
+     "expect": 9
+    },
+    {
+     "expr": "bigger(10, 2)",
+     "expect": 10
+    },
+    {
+     "expr": "bigger(5, 5)",
+     "expect": 5
+    }
+   ],
+   "why": {
+    "en": "Compare with if (a > b) return a; otherwise return b.",
+    "fr": "Compare avec if (a > b) return a; sinon return b.",
+    "ht": "Konpare ak if (a > b) return a; sinon return b.",
+    "es": "Compara con if (a > b) return a; si no, return b."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Loop: write sumTo(n) that adds 1 + 2 + … + n with a for loop.",
+    "fr": "Boucle : écris sumTo(n) qui additionne 1 + 2 + … + n avec une boucle for.",
+    "ht": "Bouk: ekri sumTo(n) ki adisyone 1 + 2 + … + n ak yon bouk for.",
+    "es": "Bucle: escribe sumTo(n) que sume 1 + 2 + … + n con un bucle for."
+   },
+   "starter": "function sumTo(n) {\n  let total = 0;\n  // loop here\n  return total;\n}",
+   "solution": "function sumTo(n) {\n  let total = 0;\n  for (let i = 1; i <= n; i++) total += i;\n  return total;\n}",
+   "tests": [
+    {
+     "expr": "sumTo(4)",
+     "expect": 10
+    },
+    {
+     "expr": "sumTo(10)",
+     "expect": 55
+    },
+    {
+     "expr": "sumTo(1)",
+     "expect": 1
+    }
+   ],
+   "why": {
+    "en": "for (let i = 1; i <= n; i++) total += i; — the loop visits every number from 1 to n.",
+    "fr": "for (let i = 1; i <= n; i++) total += i; — la boucle passe par chaque nombre de 1 à n.",
+    "ht": "for (let i = 1; i <= n; i++) total += i; — bouk la pase sou chak nimewo soti 1 rive n.",
+    "es": "for (let i = 1; i <= n; i++) total += i; — el bucle recorre cada número de 1 a n."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Debugging: this function should count how many numbers in a list are even, but it has a bug. Fix it.",
+    "fr": "Débogage : cette fonction doit compter les nombres pairs d’une liste, mais elle a une erreur. Corrige-la.",
+    "ht": "Debogaj: fonksyon sa a dwe konte konbyen nimewo pè ki nan yon lis, men li gen yon erè. Korije l.",
+    "es": "Depuración: esta función debe contar cuántos números pares hay en una lista, pero tiene un error. Corrígelo."
+   },
+   "starter": "function countEven(list) {\n  let count = 0;\n  for (const x of list) {\n    if (x % 2 === 1) count++;\n  }\n  return count;\n}",
+   "solution": "function countEven(list) {\n  let count = 0;\n  for (const x of list) {\n    if (x % 2 === 0) count++;\n  }\n  return count;\n}",
+   "tests": [
+    {
+     "expr": "countEven([1, 2, 3, 4])",
+     "expect": 2
+    },
+    {
+     "expr": "countEven([2, 4, 6])",
+     "expect": 3
+    },
+    {
+     "expr": "countEven([1, 3])",
+     "expect": 0
+    }
+   ],
+   "why": {
+    "en": "An even number leaves remainder 0 when divided by 2: x % 2 === 0.",
+    "fr": "Un nombre pair donne un reste de 0 divisé par 2 : x % 2 === 0.",
+    "ht": "Yon nimewo pè kite rès 0 lè w divize l pa 2: x % 2 === 0.",
+    "es": "Un número par deja resto 0 al dividirlo entre 2: x % 2 === 0."
+   }
   }
  ],
  "advanced": {

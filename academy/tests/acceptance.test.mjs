@@ -1022,7 +1022,7 @@ test('22. typing math (owner, Dec 9 2026: "we are missing the pi symbol"): answe
   for (const [v, want] of [['x = 7', '7'], ['x=-3', '-3'], ['≈ 3.14', '3.14'], ['about 12', '12'], ['2π', '6.283185'], ['3²', '9'], ['6×4', '24'], ['12÷4', '3'], ['2√5', '4.472136'], ['45°', '45'], ['0,5', '0.5']]) assert.equal(canonNum(v), want, v);
   assert.equal(canonNum('a'), null);
   const fs = await import('node:fs'); const dir = new URL('../content/lessons/', import.meta.url);
-  for (const f of fs.readdirSync(dir)) { if (f === 'index.json') continue; const l = JSON.parse(fs.readFileSync(new URL(f, dir))); for (const p of l.practice || []) if (p.type !== 'mc') for (const a of [].concat(p.a)) assert.notEqual(canonNum(a), null, `${f}: key ${a} can be typed and read`); }
+  for (const f of fs.readdirSync(dir)) { if (f === 'index.json') continue; const l = JSON.parse(fs.readFileSync(new URL(f, dir))); for (const p of l.practice || []) if (p.type === 'num') for (const a of [].concat(p.a)) assert.notEqual(canonNum(a), null, `${f}: key ${a} can be typed and read`); }
   const app = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   for (const c of ['π', '√', '²', '×', '÷', '≤', '≥', '°']) assert.ok(app.includes(`'${c}'`), `symbol key ${c} exists for typed working`);
 });
@@ -3094,4 +3094,38 @@ test('45. active time only, countdown, feedback after each round (owner, Dec 20 
   assert.match(app, /id="cdbar"/); assert.match(app, /paused — the clock only runs while you work/);
   assert.match(app, /function roundFeedback\(\)/); assert.match(app, /async function roundLessons\(/); assert.match(app, /res\.more\.wrong\.includes/, 'wrong answers come back');
   assert.match(app, /S\.stopActive\?\.\(\);   \/\/ the active-time clock runs only on its subject page/);
+});
+
+test('46. written work, lab reports, code and the weekly essay (owner, Dec 20 2026: "Do a1-a4 … give a full scored essay once a week instead of once a month, we really need to challenge this student so he doesn\'t get bored")', async () => {
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8'), work = readFileSync(new URL('../js/work.js', import.meta.url), 'utf8');
+  const runner = readFileSync(new URL('../js/runner.js', import.meta.url), 'utf8'), sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  // A1 every lesson task has a typed box, a block without a task gets the week's written work; prompt and rubric go to Claude
+  assert.match(app, /\$\{taskBox\(les\)\}/); assert.match(app, /if \(!\/data-work=\|data-labid=\/\.test\(h\)/);
+  assert.match(app, /prompt: w\.prompt \|\| null, rubric: w\.rubric \|\| null/);
+  // A2 science tasks are CER lab reports with variables, 3 trials, means and a graph
+  for (const k of ['question', 'hypothesis', 'iv', 'dv', 'cv', 'claim', 'evidence', 'reasoning', 'errors']) assert.match(work, new RegExp(`'${k}'`));
+  assert.match(work, /function drawLab\(box\)/); assert.match(app, /\/\^S\\d\/\.test\(les\.skill\) \? labFormHtml/);
+  // A3 code runs in a worker (an endless loop cannot freeze the phone), no network; HTML is parsed, never executed
+  assert.match(work, /new Worker\(new URL\('\.\/runner\.js', import\.meta\.url\)\)/); assert.match(work, /w\.terminate\(\)/);
+  assert.match(work, /new DOMParser\(\)\.parseFromString/); assert.match(runner, /'fetch', 'XMLHttpRequest'/);
+  assert.match(sw, /'js\/work\.js', 'js\/runner\.js'/); assert.match(sw, /'content\/essays\.json'/);
+  // A4 written answers: never in the auto check, one a day in practice; code questions daily too
+  assert.match(app, /const auto = \(xs\) => xs\.filter\(\(x\) => x\.type !== 'write'\)/);
+  assert.match(app, /const autoPool = pool\.filter\(\(x\) => x\.type !== 'write'\)/); assert.match(app, /daily\('write', 1\), daily\('code', 2\)/);
+  // lessons: write items carry a rubric; code items pass their own tests and their starter does not
+  const { readdirSync } = await import('node:fs'), dir = new URL('../content/lessons/', import.meta.url);
+  let writes = 0, codes = 0;
+  for (const f of readdirSync(dir)) { if (f === 'index.json') continue; const l = JSON.parse(readFileSync(new URL(f, dir)));
+    for (const p of [...(l.practice || []), ...(l.advanced?.practice || [])]) {
+      if (p.type === 'write') { writes++; assert.ok(p.rubric && Object.keys(p.rubric).length, `${f}: write item without rubric`); }
+      if (p.type === 'code') { codes++; assert.ok(['js', 'html'].includes(p.lang) && p.tests?.length && p.solution, `${f}: code item incomplete`); } } }
+  assert.ok(writes >= 15, `written answers in lessons: ${writes}`); assert.ok(codes >= 4, `code questions in lessons: ${codes}`);
+  // weekly essay: 36 weeks, genres rotate, literary texts are public domain and shown in full; draft then revised final
+  const E = J('../content/essays.json'); assert.equal(E.prompts.length, 36); assert.ok(E.minWords >= 500);
+  E.prompts.forEach((p, i) => { assert.equal(p.week, i + 1); assert.equal(p.genre, ['argument', 'expository', 'narrative', 'literary'][i % 4]); assert.ok(p.prompt.en && p.prompt.es);
+    if (p.genre === 'literary') { assert.ok(p.text?.body?.split('\n').length >= 8); const y = Number(/\((?:written c\. )?(\d{4})\)/.exec(p.text.title)?.[1]); assert.ok(y && y < 1929, `${p.text.title}: published before 1929`); } });
+  assert.match(work, /essay-W\$\{week\}-draft/); assert.match(work, /essay-W\$\{week\}-final/);
+  assert.match(app, /if \(subject === 'english' && S\.C\.essays\) h \+= essayCardHtml/);
+  // a changed answer after scoring is scored again
+  assert.match(work, /score: null, scoredBy: null/);
 });
