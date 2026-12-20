@@ -351,11 +351,12 @@ test('7. curated lessons: every lesson passes the answer checks, and outline wee
   const rec = sampleRecord();
   const plan = buildPlan(rec, cur, '2027-02-09');        // week 6, day 2 (a finance day)
   assert.equal(plan.week, 6); assert.equal(plan.day, 2);
-  const want = { math: 'M8.N1', english: 'E8.INFO', science: 'S8.ELE', world: 'W8.IND', finance: 'F8.5', studio: 'AI8.4' };
+  // part B of the Dec 20 2026 audit: week 6's money block also teaches EF8.1 (planning) once its lesson is written
+  const want = { math: 'M8.N1', english: 'E8.INFO', science: 'S8.ELE', world: 'W8.IND', finance: ['F8.5', 'EF8.1'], studio: 'AI8.4' };
   for (const [subj, id] of Object.entries(want)) {
     const b = plan.blocks.find((x) => x.subject === subj);
-    assert.ok(b, `${subj} block planned`); assert.ok(b.curated, `${subj} is curated`); assert.deepEqual(b.skills8, [id]);
-    assert.ok(index.skills[id], `${id} has a written lesson`);
+    assert.ok(b, `${subj} block planned`); assert.ok(b.curated, `${subj} is curated`); assert.deepEqual(b.skills8, [].concat(id));
+    for (const x of [].concat(id)) assert.ok(index.skills[x], `${x} has a written lesson`);
   }
 });
 
@@ -856,13 +857,13 @@ test('20.8th-grade weeks 6–9 (build plan item 0): each outline skill with a wr
   const s8 = buildPlan(sampleRecord(), cur, '2027-02-24').blocks.find((x) => x.subject === 'science');
   assert.ok(s8?.curated, 'week 8 science is taught from its curated lesson'); assert.deepEqual(s8.skills8, ['S8.BIO']);
   // the week-7 money lesson (bookkeeping: ledger and P&L) is taught on the week's money days, with its tasks in every language
-  assert.deepEqual(cur.outline.find((o) => o.week === 7).finance, ['F8.4']);
+  assert.deepEqual(cur.outline.find((o) => o.week === 7).finance, ['F8.4', 'EF8.2']);   // part B (Dec 20 2026): EF8.2 time management joins F8.4 once written
   const bk = J('../content/lessons/F8.4.json');
   for (const w of [/ledger/i, /profit and loss/i, /margin/i, /honest/i]) assert.ok(bk.days.some((d) => w.test(d.focus.en)), `F8.4 day focus ${w}`);
   assert.ok(bk.days.every((d) => d.world?.es) && bk.practice.length >= 15);
   for (const l of ['fr', 'ht', 'es']) assert.ok(bk.task[l]?.length > bk.task.en.length * 0.7, `F8.4 task in ${l}`);
   const fin = buildPlan(sampleRecord(), cur, '2027-02-16').blocks.find((x) => x.subject === 'finance');
-  assert.ok(fin?.curated, 'week 7 money is taught from its curated lesson'); assert.deepEqual(fin.skills8, ['F8.4']);
+  assert.ok(fin?.curated, 'week 7 money is taught from its curated lessons'); assert.deepEqual(fin.skills8, ['F8.4', 'EF8.2']);
   // week 8 world: media literacy — sources, bias, misinformation, images and numbers, checking claims with SIFT (W8.MED)
   assert.deepEqual(cur.outline.find((o) => o.week === 8).world, ['W8.MED']);
   const med = J('../content/lessons/W8.MED.json');
@@ -1931,7 +1932,7 @@ test('30. advanced parts (owner, Dec 11 2026: "he goes through them really fast"
   const { checkLesson } = await import('../../tools/academy/build-lessons.mjs');
   const skillmap = J('../content/skillmap.json'), K = J('../content/k12/skills.json');
   // add each lesson here as its advanced part is written (week 3 first: Jake's next week)
-  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1', 'W8.NOW', 'F8.1', 'W4.2', 'M8.N2', 'S8.GEN', 'W8.ECO', 'W4.3', 'M8.A6', 'S8.EVO', 'W8.HS', 'W4.4', 'M8.G2', 'M8.G4', 'M8.G3', 'M8.PS', 'W4.5', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'W3.1', 'M5.NF2', 'M5.MD1', 'M6.NS2', 'W3.2', 'M6.RP1', 'M6.RP2', 'W3.3', 'M4.OA1', 'M4.OA2', 'M4.NF1', 'W3.4', 'M4.OA3', 'M4.G1', 'W3.5', 'M4.NBT1', 'M4.NF2', 'M4.NF3', 'M3.OA1', 'M3.OA2', 'M4.NF4', 'M4.MD1', 'M4.MD2', 'M3.OA3', 'M3.NBT1', 'M4.G2', 'E4.RL1-es', 'M3.NBT2', 'M3.NF1', 'E4.RL2-es', 'E4.RL3-es', 'M3.NF2', 'M3.MD1', 'E4.RI1-es', 'E4.RI2-es', 'M3.MD2', 'M3.MD3', 'E4.W1-es', 'E4.W2-es', 'M3.DA1', 'S3.LS1', 'E4.L1-es', 'E4.V1-es', 'S3.LS2', 'S3.LS3', 'E4.R1-es', 'E4.RL1', 'S3.PS1', 'S3.ES1', 'E4.RL2', 'E4.RL3', 'M5.NBT2', 'M5.OA2', 'E4.RI1', 'E4.RI2', 'M5.MD2', 'M5.G1', 'E4.W1', 'E4.W2', 'M5.G2', 'M5.DA1', 'E4.L1', 'E4.V1', 'S5.PS1', 'S5.PS2', 'E4.R1', 'E3.FS1', 'S5.LS1', 'S5.LS2', 'E3.FS2', 'E3.RL1', 'S5.ES1', 'S5.ES2', 'E3.RI1', 'E3.W1', 'S5.SP1', 'W5.1', 'E3.W2', 'W5.2', 'W5.3', 'W5.4', 'W5.5', 'E5.RL1', 'E5.RL2', 'E5.RI1', 'E5.RI2', 'E5.W1', 'E5.W2', 'E5.L1', 'E5.V1', 'M6.NS1', 'M6.NS4', 'M6.G2', 'M6.SP2', 'E6.RL1', 'E6.RL2', 'E6.RI1', 'E6.RI2', 'E6.W1', 'E6.W2', 'E6.L1', 'E6.V1', 'E6.SL1', 'BI8.1', 'AR8.1', 'MU8.1', 'HL8.1', 'CS8.1', 'BI8.2', 'AR8.2', 'MU8.2', 'CS8.2', 'BI8.3', 'HL8.2', 'BI8.4', 'AR8.3', 'MU8.3', 'CS8.3', 'BI8.5', 'HL8.3', 'AR8.4', 'MU8.4', 'CS8.4', 'BI8.6', 'AR8.5', 'BI8.7', 'MU8.5', 'HL8.4', 'CS8.5', 'BI8.8', 'AR8.6', 'MU8.6', 'CS8.6', 'BI8.9', 'HL8.5', 'S6.LS1', 'S6.PS1', 'BI8.10', 'AR8.7', 'S6.PS2', 'S6.ES1', 'MU8.7', 'CS8.7', 'S6.ES2', 'S6.SPACE', 'BI8.11', 'HL8.6', 'S6.SP1', 'S6.SP2', 'AR8.8', 'MU8.8', 'W6.1', 'W6.2', 'CS8.8', 'BI8.12', 'W6.3', 'W6.4', 'BI8.13', 'AR8.9', 'W6.5', 'W6.6', 'MU8.9', 'HL8.7', 'M7.RP1', 'M7.RP2', 'CS8.9', 'BI8.14', 'M7.RP3', 'M7.NS1', 'AR8.10', 'MU8.10', 'M7.NS3', 'M7.NS4', 'M7.EE1', 'M7.EE2', 'CS8.10', 'BI8.15', 'HL8.8', 'BI8.16', 'M7.EE3', 'M7.EE4', 'AR8.11', 'MU8.11', 'M7.EE5', 'M7.G1', 'HL8.9', 'AR8.12', 'M7.G2', 'M7.G3', 'MU8.12', 'M7.G4', 'M7.G5', 'M7.G6', 'M7.G7', 'M7.SP1', 'M7.SP2', 'M7.SP3', 'M7.SP4', 'M7.PS', 'E7.RL1', 'E7.RL2', 'E7.RL3', 'E7.RL4', 'E7.RL5', 'E7.RL6', 'E7.RI1', 'E7.RI2', 'E7.RI3', 'E7.RI4', 'E7.RI5', 'E7.RI6', 'E7.V1', 'E7.V2', 'E7.V3', 'E7.V4', 'E7.G1', 'E7.G2', 'E7.G3', 'E7.G4', 'E7.G5', 'E7.W1', 'S7.C1', 'S7.C2', 'S7.GN', 'S7.EC1', 'S7.EC2', 'S7.EV', 'S7.BS', 'S7.PF', 'S7.PE', 'S7.M1'];
+  const WITH_ADVANCED = ['M8.A2', 'E8.ARG', 'M6.EE2', 'M6.EE3', 'S8.MAT', 'W8.EXC', 'F8.2', 'M6.EE4', 'M6.NS3', 'AI8.1', 'AI8.2', 'M8.A1', 'M6.G1', 'M6.EE1', 'E8.LIT', 'E8.CRAFT', 'S8.INQ', 'M6.SP1', 'M6.PR1', 'M8.A3', 'E8.GRAM', 'M7.NS2', 'S8.RXN', 'W8.REV', 'F8.3', 'E3.L1', 'E3.V1', 'M8.A4', 'E8.SPK', 'E8.VOC', 'E3.SL1', 'S8.FOR', 'F8.4', 'AI8.3', 'AI8.4', 'E2.FS1', 'E2.FS2', 'M8.N1', 'E8.INFO', 'S8.ELE', 'E2.RL1', 'E2.RI1', 'W8.IND', 'F8.5', 'E2.W1', 'E2.L1', 'M8.G1', 'E8.RES', 'S8.WAV', 'E2.L2', 'W8.CIV', 'AI8.5', 'S4.PS1', 'S4.PS2', 'M8.A5', 'S8.BIO', 'W8.MED', 'S4.LS1', 'S4.ES1', 'M8.S1', 'M8.S2', 'S8.EAR', 'S4.ES2', 'W8.C20', 'M8.A7', 'S8.ENE', 'W4.1', 'W8.NOW', 'F8.1', 'W4.2', 'M8.N2', 'S8.GEN', 'W8.ECO', 'W4.3', 'M8.A6', 'S8.EVO', 'W8.HS', 'W4.4', 'M8.G2', 'M8.G4', 'M8.G3', 'M8.PS', 'W4.5', 'M5.OA1', 'M5.NBT1', 'M5.NF1', 'W3.1', 'M5.NF2', 'M5.MD1', 'M6.NS2', 'W3.2', 'M6.RP1', 'M6.RP2', 'W3.3', 'M4.OA1', 'M4.OA2', 'M4.NF1', 'W3.4', 'M4.OA3', 'M4.G1', 'W3.5', 'M4.NBT1', 'M4.NF2', 'M4.NF3', 'M3.OA1', 'M3.OA2', 'M4.NF4', 'M4.MD1', 'M4.MD2', 'M3.OA3', 'M3.NBT1', 'M4.G2', 'E4.RL1-es', 'M3.NBT2', 'M3.NF1', 'E4.RL2-es', 'E4.RL3-es', 'M3.NF2', 'M3.MD1', 'E4.RI1-es', 'E4.RI2-es', 'M3.MD2', 'M3.MD3', 'E4.W1-es', 'E4.W2-es', 'M3.DA1', 'S3.LS1', 'E4.L1-es', 'E4.V1-es', 'S3.LS2', 'S3.LS3', 'E4.R1-es', 'E4.RL1', 'S3.PS1', 'S3.ES1', 'E4.RL2', 'E4.RL3', 'M5.NBT2', 'M5.OA2', 'E4.RI1', 'E4.RI2', 'M5.MD2', 'M5.G1', 'E4.W1', 'E4.W2', 'M5.G2', 'M5.DA1', 'E4.L1', 'E4.V1', 'S5.PS1', 'S5.PS2', 'E4.R1', 'E3.FS1', 'S5.LS1', 'S5.LS2', 'E3.FS2', 'E3.RL1', 'S5.ES1', 'S5.ES2', 'E3.RI1', 'E3.W1', 'S5.SP1', 'W5.1', 'E3.W2', 'W5.2', 'W5.3', 'W5.4', 'W5.5', 'E5.RL1', 'E5.RL2', 'E5.RI1', 'E5.RI2', 'E5.W1', 'E5.W2', 'E5.L1', 'E5.V1', 'M6.NS1', 'M6.NS4', 'M6.G2', 'M6.SP2', 'E6.RL1', 'E6.RL2', 'E6.RI1', 'E6.RI2', 'E6.W1', 'E6.W2', 'E6.L1', 'E6.V1', 'E6.SL1', 'BI8.1', 'AR8.1', 'MU8.1', 'HL8.1', 'CS8.1', 'BI8.2', 'AR8.2', 'MU8.2', 'CS8.2', 'BI8.3', 'HL8.2', 'BI8.4', 'AR8.3', 'MU8.3', 'CS8.3', 'BI8.5', 'HL8.3', 'AR8.4', 'MU8.4', 'CS8.4', 'BI8.6', 'AR8.5', 'BI8.7', 'MU8.5', 'HL8.4', 'CS8.5', 'BI8.8', 'AR8.6', 'MU8.6', 'CS8.6', 'BI8.9', 'HL8.5', 'S6.LS1', 'S6.PS1', 'BI8.10', 'AR8.7', 'S6.PS2', 'S6.ES1', 'MU8.7', 'CS8.7', 'S6.ES2', 'S6.SPACE', 'BI8.11', 'HL8.6', 'S6.SP1', 'S6.SP2', 'AR8.8', 'MU8.8', 'W6.1', 'W6.2', 'CS8.8', 'BI8.12', 'W6.3', 'W6.4', 'BI8.13', 'AR8.9', 'W6.5', 'W6.6', 'MU8.9', 'HL8.7', 'M7.RP1', 'M7.RP2', 'CS8.9', 'BI8.14', 'M7.RP3', 'M7.NS1', 'AR8.10', 'MU8.10', 'M7.NS3', 'M7.NS4', 'M7.EE1', 'M7.EE2', 'CS8.10', 'BI8.15', 'HL8.8', 'BI8.16', 'M7.EE3', 'M7.EE4', 'AR8.11', 'MU8.11', 'M7.EE5', 'M7.G1', 'HL8.9', 'AR8.12', 'M7.G2', 'M7.G3', 'MU8.12', 'M7.G4', 'M7.G5', 'M7.G6', 'M7.G7', 'M7.SP1', 'M7.SP2', 'M7.SP3', 'M7.SP4', 'M7.PS', 'E7.RL1', 'E7.RL2', 'E7.RL3', 'E7.RL4', 'E7.RL5', 'E7.RL6', 'E7.RI1', 'E7.RI2', 'E7.RI3', 'E7.RI4', 'E7.RI5', 'E7.RI6', 'E7.V1', 'E7.V2', 'E7.V3', 'E7.V4', 'E7.G1', 'E7.G2', 'E7.G3', 'E7.G4', 'E7.G5', 'E7.W1', 'S7.C1', 'S7.C2', 'S7.GN', 'S7.EC1', 'S7.EC2', 'S7.EV', 'S7.BS', 'S7.PF', 'S7.PE', 'S7.M1', 'EF8.1', 'EF8.2'];
   for (const id of WITH_ADVANCED) {
     const les = J(`../content/lessons/${id}.json`), A = les.advanced;
     assert.ok(A, `${id} has an advanced part`);
@@ -3132,7 +3133,7 @@ test('46. written work, lab reports, code and the weekly essay (owner, Dec 20 20
   assert.match(work, /score: null, scoredBy: null/);
 });
 
-test('47. part B of the audit is planned (owner, Dec 20 2026: "do a complete lessons in B"): every new skill is in the skill map and has a pending slot; needed skills come first', () => {
+test('47. part B of the audit is planned (owner, Dec 20 2026: "do a complete lessons in B"): every new skill is in the skill map and has a pending slot; needed skills come first', async () => {
   const g8 = Object.values(skillmap.grade8).flat(), ids = new Set(g8.map((s) => s.id)), spec = J('../content/curriculum/specials.json');
   const NEW = ['M8.S3', 'M8.A8', 'M8.A9', 'M8.A10', 'M8.A11', 'M8.G5', 'M8.G6', 'M8.G7', 'E8.EXP', 'E8.NAR', 'E8.POE', 'E8.DRA', 'E8.PROC', 'S8.SPA', 'S8.GEO', 'S8.LAB', 'W8.GEO', 'W8.USH',
     'F8.6', 'F8.7', 'F8.8', 'EF8.1', 'EF8.2', 'EF8.3', 'EF8.4', 'EF8.5', 'CS8.11', 'CS8.12', 'CS8.13', 'CS8.14'];
@@ -3143,4 +3144,21 @@ test('47. part B of the audit is planned (owner, Dec 20 2026: "do a complete les
   const firstOut = new Map(); for (const o of cur.outline) for (const v of Object.values(o)) if (Array.isArray(v)) for (const id of v) if (!firstOut.has(id)) firstOut.set(id, o.week);
   const when = (id) => Math.min(firstOut.get(id) ?? 99, planned.get(id) ?? 99);
   for (const s of g8) if (NEW.includes(s.id)) for (const n of s.needs || []) if (when(n) < 99) assert.ok(when(n) <= when(s.id), `${n} before ${s.id}`);
+  // a pending slot moves into the plan only when every skill in it has its lesson; a planned new skill always has one
+  const { existsSync } = await import('node:fs'), lessonOf = (id) => existsSync(new URL(`../content/lessons/${id}.json`, import.meta.url));
+  for (const id of NEW) if (taught.has(id)) assert.ok(lessonOf(id), `${id} is planned, so its lesson is written`);
+  for (const w of slots) assert.ok(Object.values(w).filter(Array.isArray).some((v) => v.some((id) => !lessonOf(id))), `week ${w.week}: a pending slot whose lessons are all written moves into the plan`);
+  assert.deepEqual(cur.outline.find((o) => o.week === 6).finance, ['F8.5', 'EF8.1']); assert.deepEqual(cur.outline.find((o) => o.week === 7).finance, ['F8.4', 'EF8.2']);
+  // challenge rules (owner, Dec 20 2026: "we really need to challenge this student"): every written part-B lesson has an
+  // advanced part, 2–3 named reviews; English, world and life skills 2+ written answers; English and world 50%+ typed or written;
+  // programming 8+ code items; science an item with data
+  for (const id of NEW.filter(lessonOf)) {
+    const L = J(`../content/lessons/${id}.json`), P = L.practice, n = (t) => P.filter((p) => p.type === t).length;
+    assert.ok(L.advanced?.practice?.length >= 8, `${id}: advanced part`);
+    const rev = P.filter((p) => /^Review \([A-Z]+\d\.[A-Z0-9.]+ — [^)]+\): /.test(p.q.en)).length; assert.ok(rev >= 2 && rev <= 3, `${id}: 2–3 named reviews (${rev})`);
+    if (/^(E8|W8|F8|EF8)\./.test(id)) assert.ok(n('write') >= 2, `${id}: 2+ written answers`);
+    if (/^(E8|W8)\./.test(id)) assert.ok(n('num') + n('write') >= P.length / 2, `${id}: 50%+ typed or written`);
+    if (/^CS8\./.test(id)) assert.ok(n('code') >= 8, `${id}: 8+ code items`);
+    if (/^EF8\./.test(id)) assert.ok(n('num') + n('write') >= P.length * 0.6, `${id}: mostly typed or written`);
+  }
 });
