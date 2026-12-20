@@ -45,7 +45,7 @@ export const SPECIALS = ['bible', 'art', 'music', 'health', 'computers'];
 // a new subject appears in the day only when this week's lesson is written (never an empty "being written" card)
 function specialReady(cur, ctx, k, week) {
   const ids = cur.specials?.weeks?.find((w) => w.week === week)?.[k];
-  return !!ids?.length && ids.every((id) => !ctx.lessons || ctx.lessons.skills?.[id]);
+  return !!ids?.length && ids.some((id) => !ctx.lessons || ctx.lessons.skills?.[id]);   // a second lesson that is still being written waits; the first is taught
 }
 const BLOCK_PARTS = [['warmup', 0.12], ['core', 0.38], ['practice', 0.25], ['stretch', 0.13], ['check', 0.12]];
 
@@ -113,7 +113,7 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
     const block = { subject: subj, minutes: mins, level: a.level, format: a.format, parts: [] };
     const src = W && (W[subj === 'studio' ? 'ai' : subj] || null);
     if (SPECIALS.includes(subj)) {   // its curated lesson for this week (content/lessons/<skill>.json); never invented
-      block.skills8 = cur.specials.weeks.find((w) => w.week === week)[subj]; block.curated = true;
+      block.skills8 = cur.specials.weeks.find((w) => w.week === week)[subj].filter((id) => !ctx.lessons || ctx.lessons.skills?.[id]); block.curated = true;
     } else if (subj === 'movement') { block.parts.push({ part: 'core', minutes: mins, text: W?.health?.routine || OL?.health?.routine || '20 minutes of movement' }); plan.blocks.push(block); continue; }
     if (SPECIALS.includes(subj)) { /* lesson set above */ } else if (subj === 'french' || subj === 'spanish') {
       let lvl = subj === 'french' ? frenchTrack(rec) : spanishTrack(rec), unitWeek = week;
@@ -175,7 +175,7 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
 
 export function subjOf(skill) {
   const p = skill.split('.')[0];
-  return { M7: 'math', M8: 'math', E7: 'english', E8: 'english', S7: 'science', S8: 'science', W7: 'world', W8: 'world', FR: 'french', ES: 'spanish', D7: 'studio', F8: 'finance', AI8: 'studio', H8: 'movement', BI8: 'bible', AR8: 'art', MU8: 'music', HL8: 'health', CS8: 'computers' }[p] || 'math';
+  return { M7: 'math', M8: 'math', E7: 'english', E8: 'english', S7: 'science', S8: 'science', W7: 'world', W8: 'world', FR: 'french', ES: 'spanish', D7: 'studio', F8: 'finance', AI8: 'studio', H8: 'movement', BI8: 'bible', AR8: 'art', MU8: 'music', HL8: 'health', CS8: 'computers', EF8: 'finance' }[p] || 'math';
 }
 
 // Spanish: A1 track until the baseline shows A1 or better, then A2 (Spanish A2 units written Dec 8, 2026).
