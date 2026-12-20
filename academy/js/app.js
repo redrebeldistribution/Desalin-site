@@ -48,12 +48,31 @@ async function loadContent() {
   const [skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json', 'content/lessons/index.json', 'content/howto.json'].map(get));
   cur.specials = await get('content/curriculum/specials.json').catch(() => null);   // Bible, Art, Music, Health, Computers
   S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto, idx: lessonIndex(cur) }; S.contentAt = Date.now();
-  setTimeout(() => Object.keys(lessons.skills).forEach((id) => fetch(`content/lessons/${id}.json`).catch(() => null)), 3000);   // warm the offline cache
+  // the offline lesson cache is filled by prefetchLessons() (the student's coming and review lessons, once a day) —
+  // not every lesson on every start, which cost up to 12 MB of data per launch
 }
 
 // ---------- curated lessons (content/lessons/<skill>.json, written and answer-checked ahead of time) ----------
 const Lx = (o) => (o == null ? '' : typeof o === 'string' ? o : lang() === 'es' && o.es != null ? o.es : L([o.en, o.fr, o.ht]));
 const curatedCache = {};
+// Keep the student's lessons on the phone for offline use: the next 10 school days and recent review lessons.
+// Runs at most once a day, only online, one file at a time in the background (the service worker stores them).
+async function prefetchLessons() {
+  try {
+    if (!navigator.onLine || !S.rec || !S.C?.lessons?.skills) return;
+    const key = 'pf-' + S.session?.num, d0 = today();
+    try { if (localStorage.getItem(key) === d0) return; } catch {}
+    const ids = new Set();
+    for (const day of (S.rec.days || []).slice(-30)) for (const b of day.plan?.blocks || []) (b.skills8 || []).forEach((x) => ids.add(x));
+    const ctx = { k12: await k12().catch(() => null), lessons: S.C.lessons };
+    let d = new Date(d0 + 'T12:00:00'), n = 0;
+    while (n < 10) { const iso = d.toISOString().slice(0, 10); const p = buildPlan(S.rec, S.C.cur, iso, ctx);
+      if (p?.blocks?.length) { n++; for (const b of p.blocks) { (b.skills8 || []).forEach((x) => ids.add(x)); if (b.k12?.skill) ids.add(b.k12.skill); } }
+      d.setDate(d.getDate() + 1); if (d - new Date(d0) > 40 * 86400000) break; }
+    for (const id of ids) if (S.C.lessons.skills[id]) { await fetch(`content/lessons/${id}.json`).catch(() => null); }
+    try { localStorage.setItem(key, d0); } catch {}
+  } catch { /* best effort */ }
+}
 async function curated(id) {
   if (!S.C.lessons?.skills?.[id]) return null;
   return (curatedCache[id] ||= fetch(`content/lessons/${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
@@ -318,6 +337,7 @@ async function student() {
   }
   body += progressCard(await k12().catch(() => null));
   app.innerHTML = body;
+  setTimeout(prefetchLessons, 2500);   // keep the coming lessons on the phone for offline use
   bindSeen();
   $$('input[name=fmt]').forEach((x) => x.onchange = async () => { d.choiceMade = x.value; R.adapt[plan.choice.subject].format = x.value; R.adaptLog.push({ date: today(), rule: 'CHOICE', subject: plan.choice.subject, from: '', to: x.value, reason: 'student chose the format' }); await save(); });
   if ($('#chs')) $('#chs').onclick = async () => {
@@ -989,6 +1009,7 @@ async function block(subject) {
     // practice and the rotating daily check draw from every lesson, not only the first one
     pool = pool.concat(interleave(lists));
     if (!b.title) b = { ...b, title: curatedTitle(b) };
+    if (!lessonsHtml && (b.skills8 || []).some((id) => S.C.lessons?.skills?.[id])) lessonsHtml = `<div class="card"><p class="notice">📶 ${L(["You are offline and this lesson is not saved on this phone yet. Connect to Wi-Fi or mobile data once, open the Academy, and your lessons for the next two weeks will download so they work offline.", "Tu es hors ligne et cette leçon n'est pas encore enregistrée sur ce téléphone. Connecte-toi une fois au Wi-Fi ou aux données, ouvre l'Académie, et tes leçons des deux prochaines semaines seront téléchargées pour marcher hors ligne.", 'Ou pa sou entènèt e leson sa a poko sere sou telefòn sa a. Konekte yon fwa sou Wi-Fi oswa done, louvri Akademi an, epi leson ou pou de pwochen semèn yo ap telechaje pou yo mache san entènèt.', 'Estás sin conexión y esta lección aún no está guardada en este teléfono. Conéctate una vez al Wi-Fi o a datos, abre la Academia, y tus lecciones de las próximas dos semanas se descargarán para funcionar sin conexión.'])}</p></div>`;
     if (!lessonsHtml) lessonsHtml = `<div class="card"><p class="mut">${L(['This lesson is not written yet. Use your /learn units and the stretch list, or ask your parent.', 'Cette leçon n\'est pas encore écrite.', 'Leson sa a poko ekri.', 'Esta lección todavía no está escrita.'])}</p></div>`;
   } else if (b.core) {
     for (const ref of b.core) if (ref.startsWith('learn:')) lessonsHtml += await unitHtml(ref, b);
