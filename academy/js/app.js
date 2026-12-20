@@ -11,7 +11,7 @@ import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrac
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
 import { gate, rushed, wordCount } from './engine/effort.js';
-import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundItems, addRound } from './engine/timeontask.js';
+import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundItems, addRound, addActive, ACTIVE_GAP_SEC } from './engine/timeontask.js';
 import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
 import { drillItems, checkForm, recordForm, F0_TOTAL } from './engine/verbs.js';
 import { pickRepairLesson } from './engine/repair.js';
@@ -171,7 +171,7 @@ const watchNotice = () => `<p class="notice small">👁 ${L(['While you work her
 const LEARN = ['student', 'test', 'block', 'lesson', 'discover', 'feedback', 'studio', 'report'];
 // ---------- routes ----------
 async function route() {
-  header(); stopWatch();
+  header(); stopWatch(); S.stopActive?.();   // the active-time clock runs only on its subject page
   const [path, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
   const arg = decodeURIComponent(rest.join('/'));
   if (!LEARN.includes(path) || S.session?.role !== 'student') SW.stop();
@@ -961,6 +961,25 @@ function unfinished(plan, d, except) {
 function dayMinutes(plan, d) {
   return (plan.blocks || []).reduce((a, x) => a + (d.results?.[x.subject]?.check != null ? minutesUsed(d.results[x.subject]) : 0), 0);
 }
+// After each round: what was wrong, the right answer and why (owner, Dec 20 2026: "more detailed materials to help him").
+function roundFeedback() {
+  const R = S.lastRound; S.lastRound = null; if (!R?.fb?.length) return '';
+  const wrong = R.fb.filter((x) => !x.ok);
+  return `<div class="card" style="border-left:6px solid ${wrong.length ? '#ef6c00' : '#2e7d32'}"><h4>${wrong.length ? `📝 ${L(['Check your mistakes before the next round', 'Revois tes erreurs avant la série suivante', 'Gade erè ou yo anvan pwochen wonn nan', 'Revisa tus errores antes de la siguiente ronda'])}` : `✅ ${L(['All right — well done', 'Tout juste — bravo', 'Tout bon — bravo', 'Todo bien — bien hecho'])}`}</h4>
+    ${wrong.map((x) => `<div class="small" style="margin:8px 0"><p><b>${esc(x.q)}</b></p><p>✗ ${L(['Your answer', 'Ta réponse', 'Repons ou', 'Tu respuesta'])}: ${esc(x.v || '—')}</p><p>✓ ${L(['Right answer', 'Bonne réponse', 'Bon repons', 'Respuesta correcta'])}: <b>${esc(String(x.a ?? ''))}</b></p>${x.why ? `<p>💡 ${esc(x.why)}</p>` : ''}</div>`).join('')}</div>`;
+}
+// Questions taken from another lesson (review or ahead) come with that lesson's explanation and worked examples.
+async function roundLessons(items, todays) {
+  const ids = [...new Set(items.map((it) => (/les:([A-Za-z0-9.]+?)(?:-es)?:\d+$/.exec(it.id) || /adv:([A-Za-z0-9.]+?):\d+$/.exec(it.id) || [])[1]).filter((x) => x && !todays.includes(x)))];
+  let h = '';
+  for (const id of ids) {
+    const les = await curated(id); if (!les) continue;
+    const ex = (les.examples || []).slice(0, 2);
+    h += `<details class="card" open><summary>📘 ${L(['Read first', "Lis d'abord", 'Li anvan', 'Lee primero'])}: <b>${esc(Lx(les.title))}</b></summary>${(Lx(les.explain) || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+      ${ex.map((e) => `<div class="small" style="background:#f6f6f6;border-radius:6px;padding:8px;margin:6px 0"><p><b>${L(['Worked example', 'Exemple résolu', 'Egzanp rezoud', 'Ejemplo resuelto'])}:</b> ${esc(Lx(e.q))}</p>${(Lx(e.steps) || []).map((x) => `<p>→ ${esc(x)}</p>`).join('')}${e.answer ? `<p>✓ <b>${esc(Lx(e.answer))}</b></p>` : ''}</div>`).join('')}</details>`;
+  }
+  return h;
+}
 async function block(subject) {
   const d = dayRec(), plan = d.plan || await todayPlan(); let b = plan.blocks?.find((x) => x.subject === subject);
   if (!b) return go('#/student');
@@ -974,6 +993,24 @@ async function block(subject) {
   const res = (d.results[subject] ||= { topic: b.title || b.lesson?.theme || subject });
   if (!(await captureGate())) return;
   res.startedAt ||= new Date().toISOString(); await save(); watchFocus('block:' + subject);
+  // active-time clock (engine/timeontask.js): only time with the student's actions counts; shown as a live countdown
+  if (subject !== 'movement' && !Number.isFinite(res.active)) res.active = minutesUsed(res) * 60;   // a block begun before Dec 20 keeps what it had
+  S.stopActive?.();
+  if (subject !== 'movement') {
+    let last = Date.now();
+    const tick = () => { last = addActive(res, last); };
+    const evs = ['pointerdown', 'keydown', 'input', 'change'];
+    evs.forEach((ev) => document.addEventListener(ev, tick, true)); window.addEventListener('scroll', tick, { passive: true });
+    const draw = () => {
+      const el = document.getElementById('cdbar'); if (!el) return S.stopActive?.();
+      const target = minutesTarget(b.minutes) * 60, left = Math.max(0, Math.round(target - (res.active || 0))), idle = (Date.now() - last) / 1000 > ACTIVE_GAP_SEC;
+      el.className = 'cdbar' + (idle && left ? ' idle' : '') + (left ? '' : ' done');
+      el.innerHTML = left ? `⏱ <b>${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}</b> ${L(['of practice left', 'de pratique restantes', 'pratik ki rete', 'de práctica restantes'])}${idle ? ` · ⏸ ${L(['paused — the clock only runs while you work', 'en pause — le temps compte seulement quand tu travailles', 'an poz — tan an konte sèlman lè w ap travay', 'en pausa — el reloj solo corre mientras trabajas'])}` : ''}` : `✅ ${L(['Practice time done for this subject', 'Temps de pratique atteint pour cette matière', 'Tan pratik fini pou matyè sa a', 'Tiempo de práctica cumplido en esta materia'])}`;
+    };
+    const t1 = setInterval(draw, 1000), t2 = setInterval(() => save(), 20000);
+    S.stopActive = () => { evs.forEach((ev) => document.removeEventListener(ev, tick, true)); window.removeEventListener('scroll', tick); clearInterval(t1); clearInterval(t2); S.stopActive = null; save(); };
+    setTimeout(draw, 50);
+  }
   const W = S.C.cur.weeks.find((w) => w.week === plan.week);
   const src = W?.[subject === 'studio' ? 'ai' : subject];
   let pool = [], lessonsHtml = '', subHtml = '';
@@ -1125,9 +1162,12 @@ async function block(subject) {
     const review = await fromLessons(earlierSkills, 'rv'), ahead = await fromLessons(aheadSkills, 'ah');
     moreItems = extraOrder(res.check, typedFirst(harder), typedFirst(same)).concat(review, ahead).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).slice(0, 240);
     const done = (res.more?.rounds || []).filter((r) => !r.written), k = done.length;
-    moreRound = needsMore(res, b.minutes, subject) ? roundItems(moreItems, k).map((it) => ({ ...it, id: `m${k}-${it.id}` })) : [];
+    let fresh = roundItems(moreItems, k);
+    // when the new material is used up, the questions answered wrong come back until they are right
+    if (!fresh.length && res.more?.wrong?.length) fresh = moreItems.filter((it) => res.more.wrong.includes(it.id)).slice(0, 6);
+    moreRound = needsMore(res, b.minutes, subject) ? fresh.map((it) => ({ ...it, id: `m${k}-${it.id}` })) : [];
     const used = minutesUsed(res), target = minutesTarget(b.minutes), left = minutesLeft(res, b.minutes);
-    const hist = done.length ? `<p class="small">${done.map((r, i) => `${L(['Round', 'Série', 'Wonn', 'Ronda'])} ${i + 1}: <b>${r.right}/${r.of}</b>`).join(' · ')}</p>` : '';
+    const hist = done.length ? `<p class="small">${done.length > 5 ? '… ' : ''}${done.map((r, i) => `${L(['Round', 'Série', 'Wonn', 'Ronda'])} ${i + 1}: <b>${r.right}/${r.of}</b>`).slice(-5).join(' · ')}</p>` : '';
     const strong = res.check >= 80;
     if (!needsMore(res, b.minutes, subject)) {
       deepHtml = `<div class="card c" id="deep"><h3>✅ ${L(['Practice time done', 'Temps de pratique atteint', 'Tan pratik la fini', 'Tiempo de práctica cumplido'])}</h3><p class="small">${used} / ${b.minutes} min</p>${hist}</div>`;
@@ -1135,7 +1175,7 @@ async function block(subject) {
       deepHtml = `<div class="card c" id="deep"><h3>${strong ? '🚀 ' + L(['Go deeper', 'Va plus loin', 'Ale pi fon', 'Profundiza']) : '🔁 ' + L(['More practice', 'Plus de pratique', 'Plis pratik', 'Más práctica'])} · ⏱ ${left} min ${L(['left', 'restantes', 'ki rete', 'restantes'])}</h3>
         <p>${strong ? L([`You finished fast and well. This subject is planned for ${b.minutes} min, so keep going with harder work — round ${k + 1}:`, `Tu as fini vite et bien. Cette matière est prévue pour ${b.minutes} min : continue avec un travail plus difficile — série ${k + 1} :`, `Ou fini vit e byen. Matyè sa a prevwa pou ${b.minutes} min, kidonk kontinye ak travay ki pi difisil — wonn ${k + 1}:`, `Terminaste rápido y bien. Esta materia está prevista para ${b.minutes} min: sigue con trabajo más difícil — ronda ${k + 1}:`])
           : L([`This subject is planned for ${b.minutes} min and you have used ${used}. Practice more until the time is used — round ${k + 1}:`, `Cette matière est prévue pour ${b.minutes} min et tu en as utilisé ${used}. Pratique encore jusqu'à la fin du temps — série ${k + 1} :`, `Matyè sa a prevwa pou ${b.minutes} min e ou itilize ${used}. Pratike plis jiskaske tan an fini — wonn ${k + 1}:`, `Esta materia está prevista para ${b.minutes} min y has usado ${used}. Practica más hasta completar el tiempo — ronda ${k + 1}:`])}</p>
-        ${hist}${strong && k === 0 ? inner : ''}${moreRound.map((it) => itemHtml(it, 'm')).join('')}
+        ${hist}${roundFeedback()}${strong && k === 0 ? inner : ''}${await roundLessons(moreRound, b.skills8 || [])}${moreRound.map((it) => itemHtml(it, 'm')).join('')}
         <button class="btn red" id="mrgo">${L(['Check this round', 'Corriger cette série', 'Korije wonn sa a', 'Corregir esta ronda'])}</button></div>`;
     } else {
       const prevDeep = (S.rec.work || []).find((w) => w.id === `deep-${today()}-${subject}`)?.text || '';
@@ -1152,6 +1192,7 @@ async function block(subject) {
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
     ${repairHtml}${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${repairQs.length ? L(['Questions from your repair lesson above. Check each answer with ✓.', 'Questions de ta leçon de réparation ci-dessus. Vérifie chaque réponse avec ✓.', 'Kesyon sou leson reparasyon ki anwo a. Verifye chak repons ak ✓.', 'Preguntas de tu lección de repaso de arriba. Comprueba cada respuesta con ✓.']) : (revToday && !warm.some((it) => it.tier) ? L(['Quick start: questions from today\'s lesson. Check each answer with ✓.', 'Pour commencer : questions de la leçon du jour. Vérifie chaque réponse avec ✓.', 'Pou kòmanse: kesyon sou leson jodi a. Verifye chak repons ak ✓.', 'Para empezar: preguntas de la lección de hoy. Comprueba cada respuesta con ✓.']) : L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.']))}</p>${warm.some((it) => it.tier) ? `<p class="small">🧠 ${L(['Remembering is what makes learning last: these questions come from lessons you did about a day, a week and a month ago.', 'Se rappeler, c\'est ce qui fait durer l\'apprentissage : ces questions viennent de leçons faites il y a environ un jour, une semaine et un mois.', 'Sonje se sa ki fè sa w aprann rete: kesyon sa yo soti nan leson ou te fè gen anviwon yon jou, yon semèn ak yon mwa.', 'Recordar es lo que hace que lo aprendido dure: estas preguntas vienen de lecciones de hace un día, una semana y un mes.'])}</p>` : ''}${warm.map((it) => (it.tier ? `<p class="small mut">↺ ${{ day: L(['from about a day ago', 'd\'il y a environ un jour', 'sa gen anviwon yon jou', 'de hace un día']), week: L(['from about a week ago', 'd\'il y a environ une semaine', 'sa gen anviwon yon semèn', 'de hace una semana']), month: L(['from about a month ago', 'd\'il y a environ un mois', 'sa gen anviwon yon mwa', 'de hace un mes']) }[it.tier]}</p>` : '') + itemHtml(it, 'p')).join('')}</div>` : ''}
     ${b.minutes && subject !== 'movement' ? `<p class="small mut">⏱ ${L(['Planned time for this subject', 'Temps prévu pour cette matière', 'Tan ki prevwa pou matyè sa a', 'Tiempo previsto para esta materia'])}: <b>${b.minutes} min</b>${focusRounds(b.minutes) > 1 ? ` · ${L([`${focusRounds(b.minutes)} focus rounds of about ${ROUND_MIN} min, with a ${BREAK_MIN}-min stretch break between them`, `${focusRounds(b.minutes)} séances de concentration d'environ ${ROUND_MIN} min, avec ${BREAK_MIN} min de pause entre elles`, `${focusRounds(b.minutes)} wonn konsantrasyon anviwon ${ROUND_MIN} minit, ak ${BREAK_MIN} minit poz ant yo`, `${focusRounds(b.minutes)} rondas de concentración de unos ${ROUND_MIN} min, con ${BREAK_MIN} min de pausa entre ellas`])}` : ''}</p><div id="brk" class="notice" hidden></div>` : ''}
+    ${subject !== 'movement' && b.minutes ? '<div id="cdbar" class="cdbar"></div>' : ''}
     ${watchNotice()}${subHtml}${ptableLink(b)}${lessonsHtml}${verbHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
@@ -1232,8 +1273,12 @@ async function block(subject) {
     S.rec.verbs ||= {}; recordForm(S.rec.verbs, it.id, r, today()); await save();
   });
   if ($('#mrgo')) $('#mrgo').onclick = async () => {
-    let right = 0, answered = 0;
-    for (const it of moreRound) { const v = answerOf(it, 'm'); if (!isBlank(v)) { answered++; if (isRight(it, v)) right++; } }
+    let right = 0, answered = 0; const fb = [];
+    for (const it of moreRound) { const v = answerOf(it, 'm'), ok = !isBlank(v) && isRight(it, v); if (!isBlank(v)) { answered++; if (ok) right++; } fb.push({ q: it.q, v: isBlank(v) ? '' : String(it.type === 'mc' ? it.o?.[Number(v)] ?? v : v), ok, a: it.type === 'mc' ? it.o?.[it.a] : Array.isArray(it.a) ? it.a[0] : it.a, why: it.why }); }
+    S.lastRound = { subject, fb };   // shown above the next round: every wrong answer with the right one and why
+    { const m = (res.more ||= { rounds: [] }), w = new Set(m.wrong || []);
+      moreRound.forEach((it, i) => { const base = it.id.replace(/^m\d+-/, ''); if (fb[i].ok) w.delete(base); else w.add(base); });
+      m.wrong = [...w]; }
     if (!answered) return alert(L(['Answer the questions first.', 'Réponds d\'abord aux questions.', 'Reponn kesyon yo anvan.', 'Responde primero las preguntas.']));
     const r = addRound(res, b.minutes, { right, of: moreRound.length });
     try { logTime(S.rec, { date: today(), subject, startedAt: new Date(new Date(r.to) - r.min * 60000).toISOString(), endedAt: r.to }); } catch {}
