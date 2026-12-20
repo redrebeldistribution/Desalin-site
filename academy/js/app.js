@@ -319,6 +319,9 @@ async function student() {
     if (R.baseline.mainDoneAt && !R.baseline.extraDone) body += extrasCard();
     if (plan.choice) body += `<div class="card c"><h3>🎯 ${t('choice')}</h3><p>${esc(tr(plan.choice.text))}</p>${plan.choice.kind === 'format' ? `<div class="opts">${plan.choice.options.map((o) => `<label class="opt"><input type="radio" name="fmt" value="${esc(o)}" ${d.choiceMade === o ? 'checked' : ''}> ${esc(tr(o))}</label>`).join('')}</div>` : ''}</div>`;
     body += `<h2>${t('plan')} · ${plan.minutes} ${t('minutes')}</h2>`;
+    { const used = dayMinutes(plan, d), pct = plan.minutes ? Math.min(100, Math.round((used / plan.minutes) * 100)) : 0;
+      body += `<div class="card"><p>⏱ ${L(['Today so far', "Aujourd'hui jusqu'ici", 'Jodi a jiskaprezan', 'Hoy hasta ahora'])}: <b>${Math.floor(used / 60)} h ${String(used % 60).padStart(2, '0')}</b> / ${Math.floor(plan.minutes / 60)} h ${String(plan.minutes % 60).padStart(2, '0')}</p><div style="background:#eee;border-radius:6px;height:10px"><div style="width:${pct}%;background:#c62828;height:10px;border-radius:6px"></div></div>
+        <p class="small mut">${L(['A subject is finished when its practice time is used; the next one opens then.', 'Une matière est finie quand son temps de pratique est utilisé ; la suivante s\'ouvre alors.', 'Yon matyè fini lè tan pratik li itilize; pwochen an louvri lè sa a.', 'Una materia termina cuando se usa su tiempo de práctica; entonces se abre la siguiente.'])}</p></div>`; }
     for (const b of plan.blocks) {
       const r = d.results[b.subject];
       body += `<div class="card block"><h3>${esc(subjName(b.subject))} · ${b.minutes} ${t('minutes')} ${r?.check != null ? tag(r.check >= MASTERY_PCT ? 'ok' : r.check >= 70 ? 'warn' : 'bad', `✓ ${r.check}%`) : ''} ${b.level === 'advanced' ? '<span class="tag at">⬆ advanced</span>' : ''}</h3>
@@ -328,6 +331,7 @@ async function student() {
         ${b.repair?.length ? `<p class="small">🧩 ${L(['Warm-up repair', 'Réparation en échauffement'])}: ${b.repair.map((x) => esc(x.skill)).join(', ')}</p>` : ''}${b.reteach ? `<p class="small">🔁 ${L(['Reteach in a new way', 'Réexpliqué autrement'])}: ${esc(b.format)}</p>` : ''}
         <p class="parts">${(b.parts || []).map((p) => `<span>${esc(t(p.part))} ${p.minutes}′</span>`).join('')}${b.breakAfter ? `<span>☕ ${L(['break after', 'pause après'])} ${b.breakAfter}′</span>` : ''}</p>
         ${needsMore(r, b.minutes, b.subject) ? `<p class="small warn">⏱ ${L([`${minutesLeft(r, b.minutes)} min of practice left — not finished yet`, `encore ${minutesLeft(r, b.minutes)} min de pratique — pas encore fini`, `rete ${minutesLeft(r, b.minutes)} min pratik — poko fini`, `quedan ${minutesLeft(r, b.minutes)} min de práctica — aún no terminado`])}</p>` : ''}
+        ${!r?.startedAt && b.subject !== 'movement' && unfinished(plan, d, b.subject) ? `<p class="small mut">🔒 ${L(['Opens when the subject you started is finished', 'S\'ouvre quand la matière commencée est finie', 'Ap louvri lè matyè ou kòmanse a fini', 'Se abre cuando termines la materia empezada'])}</p>` : ''}
         <a class="btn sm${needsMore(r, b.minutes, b.subject) ? ' red' : ''}" href="#/block/${b.subject}">${needsMore(r, b.minutes, b.subject) ? L(['Continue', 'Continuer', 'Kontinye', 'Continuar']) : r?.check != null ? L(['Open', 'Ouvrir', 'Louvri', 'Abrir']) : t('start')}</a></div>`;
     }
     const stretches = await challengeOptions(plan, d);
@@ -948,9 +952,25 @@ async function reviewItems(subject, plan, b) {
   }
   return out.filter(Boolean);
 }
+// Finish in order (owner, Dec 20 2026: "Student is still spending less than two hours to complete all lessons"):
+// a new subject opens only when every subject already started has used its practice time (more rounds of new
+// questions — never idle waiting). Movement is never blocked and never blocks.
+function unfinished(plan, d, except) {
+  return (plan.blocks || []).find((x) => x.subject !== except && x.subject !== 'movement' && needsMore(d.results?.[x.subject], x.minutes, x.subject));
+}
+function dayMinutes(plan, d) {
+  return (plan.blocks || []).reduce((a, x) => a + (d.results?.[x.subject]?.check != null ? minutesUsed(d.results[x.subject]) : 0), 0);
+}
 async function block(subject) {
   const d = dayRec(), plan = d.plan || await todayPlan(); let b = plan.blocks?.find((x) => x.subject === subject);
   if (!b) return go('#/student');
+  const busy = !d.results[subject]?.startedAt && subject !== 'movement' && unfinished(plan, d, subject);
+  if (busy) {
+    app.innerHTML = `<p><a href="#/student">← ${L(['Back', 'Retour', 'Retounen', 'Volver'])}</a></p><div class="card c"><h3>🔒 ${L(['Finish one subject first', "Termine d'abord une matière", 'Fini yon matyè anvan', 'Termina primero una materia'])}</h3>
+      <p>${L([`${subjName(busy.subject)} still has ${minutesLeft(d.results[busy.subject], busy.minutes)} min of practice. Finish it, then this subject opens.`, `${subjName(busy.subject)} a encore ${minutesLeft(d.results[busy.subject], busy.minutes)} min de pratique. Termine-la, puis cette matière s'ouvrira.`, `${subjName(busy.subject)} rete ${minutesLeft(d.results[busy.subject], busy.minutes)} min pratik. Fini l, apre sa matyè sa a ap louvri.`, `A ${subjName(busy.subject)} le quedan ${minutesLeft(d.results[busy.subject], busy.minutes)} min de práctica. Termínala y esta materia se abrirá.`])}</p>
+      <a class="btn red" href="#/block/${busy.subject}">${L(['Continue', 'Continuer', 'Kontinye', 'Continuar'])} ${esc(subjName(busy.subject))}</a></div>`;
+    return;
+  }
   const res = (d.results[subject] ||= { topic: b.title || b.lesson?.theme || subject });
   if (!(await captureGate())) return;
   res.startedAt ||= new Date().toISOString(); await save(); watchFocus('block:' + subject);
