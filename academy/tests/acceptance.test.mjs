@@ -3077,3 +3077,9 @@ test('43. lessons offline (owner, Dec 20 2026: a lesson showed "not written yet"
   assert.ok(!/Object\.keys\(lessons\.skills\)\.forEach\(\(id\) => fetch/.test(app), 'never download every lesson on every start');
   assert.match(app, /You are offline and this lesson is not saved on this phone yet/, 'offline is never called "not written yet"');
 });
+
+test('44. finish subjects in order (owner, Dec 20 2026: "Student is still spending less than two hours to complete all lessons")', () => {
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /function unfinished\(plan, d, except\)/); assert.match(app, /Finish one subject first/, 'a new subject waits until the started one has used its practice time');
+  assert.match(app, /x\.subject !== 'movement' && needsMore/, 'movement never blocks'); assert.match(app, /Today so far/, 'the home page shows the day total');
+});
