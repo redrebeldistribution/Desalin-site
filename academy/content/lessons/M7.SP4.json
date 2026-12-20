@@ -1,0 +1,1484 @@
+{
+ "skill": "M7.SP4",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Compound events: lists, tables, tree diagrams",
+  "fr": "Événements composés : listes, tableaux, arbres",
+  "ht": "Evènman konpoze: lis, tablo, pye bwa",
+  "es": "Sucesos compuestos: listas, tablas, diagramas de árbol"
+ },
+ "goals": {
+  "en": [
+   "List the sample space of two or three events systematically (coins, a coin and a dice, spinners) and use a two-way table for two dice (36 outcomes) to find probabilities of sums, differences and products",
+   "Use the counting (product) principle for outfits, menus, codes and number plates, with and without repeats",
+   "Type a tree diagram as lines, multiply along the branches for 'and' with independent events, and add the results of the paths for 'or'",
+   "Use P(at least one) = 1 − P(none), work out picks without replacement where the second fraction changes, and compare with picks with replacement",
+   "Find expected counts from compound probabilities, read probabilities from two-way tables and frequency trees of survey data, and describe in words a simulation of a compound event"
+  ],
+  "fr": [
+   "Lister de façon méthodique l’univers de deux ou trois épreuves (pièces, une pièce et un dé, roues) et utiliser un tableau à double entrée pour deux dés (36 issues) afin de trouver des probabilités de sommes, de différences et de produits",
+   "Utiliser le principe multiplicatif pour des tenues, des menus, des codes et des plaques d’immatriculation, avec et sans répétition",
+   "Taper un arbre sous forme de lignes, multiplier le long des branches pour le « et » avec des événements indépendants, et additionner les résultats des chemins pour le « ou »",
+   "Utiliser P(au moins un) = 1 − P(aucun), calculer des tirages sans remise où la deuxième fraction change, et comparer avec des tirages avec remise",
+   "Calculer des effectifs attendus à partir de probabilités composées, lire des probabilités dans des tableaux à double entrée et des arbres d’effectifs de données d’enquête, et décrire avec des mots la simulation d’un événement composé"
+  ],
+  "ht": [
+   "Fè lis espas rezilta de oswa twa esè ak metòd (pyès monnen, yon pyès monnen ak yon zo, wou) epi sèvi ak yon tablo de antre pou de zo (36 rezilta) pou jwenn pwobabilite sòm, diferans ak pwodwi",
+   "Sèvi ak prensip miltiplikasyon an pou rad, meni, kòd ak plak machin, ak repetisyon e san repetisyon",
+   "Tape yon pye bwa an liy, miltipliye sou branch yo pou « epi » ak evènman endepandan, epi adisyone rezilta chemen yo pou « oswa »",
+   "Sèvi ak P(omwen youn) = 1 − P(okenn), kalkile tiraj san remete kote dezyèm fraksyon an chanje, epi konpare ak tiraj ak remete",
+   "Jwenn kantite nou atann apati pwobabilite konpoze, li pwobabilite nan tablo de antre ak pye bwa kantite pou done sondaj, epi dekri ak pawòl yon simulasyon pou yon evènman konpoze"
+  ],
+  "es": [
+   "Hacer la lista del espacio muestral de dos o tres experimentos de forma sistemática (monedas, una moneda y un dado, ruletas) y usar una tabla de doble entrada para dos dados (36 resultados) para hallar probabilidades de sumas, diferencias y productos",
+   "Usar el principio multiplicativo para conjuntos de ropa, menús, códigos y placas de matrícula, con y sin repetición",
+   "Escribir un diagrama de árbol como líneas, multiplicar a lo largo de las ramas para la «y» con sucesos independientes y sumar los resultados de los caminos para la «o»",
+   "Usar P(al menos uno) = 1 − P(ninguno), calcular extracciones sin reemplazo en las que la segunda fracción cambia y compararlas con extracciones con reemplazo",
+   "Hallar conteos esperados a partir de probabilidades compuestas, leer probabilidades en tablas de doble entrada y árboles de frecuencias de datos de encuestas, y describir con palabras la simulación de un suceso compuesto"
+  ]
+ },
+ "explain": {
+  "en": [
+   "TWO FOCUS ROUNDS. Round 1 (about 25 minutes): read paragraphs 1–5 and the first worked example, then do the practice on systematic lists, two-way tables (two dice: sums, differences, products), the counting principle, typed tree diagrams and independent events (multiply along the branches, add the paths). Round 2 (about 25 minutes): read paragraphs 6–9 and the other two examples, then do the practice on 'at least one', picking without replacement, expected counts, two-way tables of survey data and simulation. Take a short break in between.",
+   "COMPOUND EVENTS AND SYSTEMATIC LISTS. In the last lesson every question was about ONE trial. A COMPOUND event involves two or more trials together: a coin AND a dice, two dice, three coins, two picks from a bag. The sample space is now a list of PAIRS (or triples). To be sure you miss nothing, list SYSTEMATICALLY: fix the first result, run through every possible second result, then change the first result. A coin (H = heads, T = tails) and a dice: H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6 — 12 equally likely outcomes, so P(heads and a 5) = 1/12. Two coins give HH, HT, TH, TT. Careful: HT (heads on the first coin, tails on the second) and TH are DIFFERENT outcomes — think of one coin as red and the other as blue — so P(one head and one tail) = 2/4 = 1/2, not 1/3. Three coins give 8 outcomes: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT, so P(exactly two heads) = 3/8.",
+   "TWO-WAY TABLES FOR TWO DICE. With two trials, a TWO-WAY TABLE (a sample-space grid) shows every outcome: the first dice down the side, the second along the top. Two ordinary dice give 6 × 6 = 36 equally likely cells. For the SUM of the two scores the six rows are — first dice 1: 2 3 4 5 6 7 | 2: 3 4 5 6 7 8 | 3: 4 5 6 7 8 9 | 4: 5 6 7 8 9 10 | 5: 6 7 8 9 10 11 | 6: 7 8 9 10 11 12. Counting the cells, the sums 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 appear 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 times. So P(sum 7) = 6/36 = 1/6 (the most likely sum), P(sum 2) = 1/36 and P(sum 10 or more) = (3 + 2 + 1)/36 = 6/36 = 1/6. The same grid works for other rules. For the DIFFERENCE (larger − smaller), 0 appears 6 times (the doubles), 1 appears 10 times, 2: 8 times, 3: 6, 4: 4 and 5: 2. For the PRODUCT, the product is odd only when both scores are odd (3 × 3 = 9 cells), so P(odd product) = 9/36 = 1/4 and P(even product) = 27/36 = 3/4. A coin and a dice give a 2 × 6 table (12 cells); a spinner with 3 equal sectors and a spinner with 4 equal sectors give a 3 × 4 table (12 cells).",
+   "THE COUNTING (PRODUCT) PRINCIPLE. If a first choice can be made in m ways and, whatever it was, a second choice in n ways, then the two together can be made in m × n ways — the number of cells in the two-way table. With more stages, keep multiplying. Outfits: 3 shirts, 4 pairs of trousers and 2 pairs of shoes give 3 × 4 × 2 = 24 outfits. Menus: a made-up restaurant with 3 starters, 5 main dishes and 2 drinks offers 3 × 5 × 2 = 30 different meals. Codes: a 4-digit code using the digits 0 to 9 can be made in 10 × 10 × 10 × 10 = 10 000 ways (0000 to 9999), so one random guess is right with probability 1/10 000. A made-up number-plate rule '2 letters from A to Z, then 3 digits' gives 26 × 26 × 10 × 10 × 10 = 676 000 plates. If a symbol may NOT be repeated, each stage has one choice fewer: 3 different letters taken from A, B, C, D, E can be arranged in 5 × 4 × 3 = 60 ways.",
+   "TREE DIAGRAMS, TYPED AS LINES. A TREE DIAGRAM shows the stages one after the other. Here we type it as lines instead of sketching it: each arrow is a branch, its probability is in brackets, and the end of each path is one outcome. Two coins: H (1/2) → H (1/2), T (1/2) and T (1/2) → H (1/2), T (1/2), which gives the four ends HH, HT, TH, TT. The branches leaving any one point always add up to 1. Trees are most useful when the outcomes are NOT equally likely. Made-up weather: the chance of rain is 0.3 on Monday and 0.4 on Tuesday. Monday Rain (0.3) → Tuesday Rain (0.4), Dry (0.6); Monday Dry (0.7) → Tuesday Rain (0.4), Dry (0.6). There are four paths: RR, RD, DR and DD.",
+   "INDEPENDENT EVENTS: MULTIPLY ALONG, ADD THE PATHS. Two events are INDEPENDENT when the result of one does not change the probabilities of the other: two tosses of a coin, a coin and a dice, two rolls, or two picks when the first one is PUT BACK. Then P(A and B) = P(A) × P(B): MULTIPLY along a path. Weather above: P(rain on both days) = 0.3 × 0.4 = 0.12 and P(dry on both days) = 0.7 × 0.6 = 0.42. For 'this path OR that path', ADD the results of the paths — the paths are mutually exclusive, because only one of them really happens: P(rain on exactly one day) = P(RD) + P(DR) = 0.3 × 0.6 + 0.7 × 0.4 = 0.18 + 0.28 = 0.46. Check: the four path results add up to 1 (0.12 + 0.18 + 0.28 + 0.42 = 1). The rule agrees with the table: P(two sixes) = 1/6 × 1/6 = 1/36, exactly one cell out of 36.",
+   "AT LEAST ONE: USE THE COMPLEMENT. 'At least one' means one or more. That can happen in many ways, but its opposite, NONE, is a single path. So P(at least one) = 1 − P(none). Two dice: P(no six) = 5/6 × 5/6 = 25/36, so P(at least one six) = 1 − 25/36 = 11/36. Check in the table: row 6 has 6 cells and column 6 has 5 more, 11 cells. A common mistake is 1/6 + 1/6 = 12/36: that counts the double six twice. Three coins: P(at least one head) = 1 − 1/2 × 1/2 × 1/2 = 1 − 1/8 = 7/8. Weather above: P(rain on at least one day) = 1 − 0.42 = 0.58.",
+   "DEPENDENT EVENTS: PICKING WITHOUT REPLACEMENT. If you take a counter from a bag and do NOT put it back, the bag changes, so the second pick DEPENDS on the first: the second branches have NEW fractions. Made-up bag: 3 red and 2 blue counters (5 in all). First pick Red (3/5) → second pick Red (2/4), Blue (2/4); first pick Blue (2/5) → second pick Red (3/4), Blue (1/4). After a red is taken out, only 4 counters are left and only 2 of them are red. P(red, red) = 3/5 × 2/4 = 6/20 = 3/10; P(blue, blue) = 2/5 × 1/4 = 2/20 = 1/10; P(one of each colour) = 3/5 × 2/4 + 2/5 × 3/4 = 6/20 + 6/20 = 12/20 = 3/5. Check: 3/10 + 1/10 + 6/10 = 1. WITH replacement the fractions stay the same: P(red, red) = 3/5 × 3/5 = 9/25 = 0.36, a little more than 0.3 without replacement. Cards work the same way: P(two aces when two cards are taken without replacement) = 4/52 × 3/51 = 12/2 652 = 1/221.",
+   "EXPECTED COUNTS AND TWO-WAY TABLES OF DATA. As before, the expected number of times = probability × number of trials, now with compound probabilities. Two dice rolled 180 times: expected double sixes = 180 × 1/36 = 5, expected sums of 7 = 180 × 1/6 = 30. Survey data can be sorted the same way. A made-up survey of 200 pupils in a Haitian town: 120 walk to school and 80 ride (tap-tap, moto or bus); 30 of the walkers and 28 of the riders were late at least once last week. As a two-way table — walk: late 30, not late 90 (total 120) | ride: late 28, not late 52 (total 80) | totals: late 58, not late 142, all 200. As a FREQUENCY TREE: 200 → walk 120 → late 30, not late 90; 200 → ride 80 → late 28, not late 52. For a pupil chosen at random: P(walks and was late) = 30/200 = 3/20 and P(late) = 58/200 = 29/100. Looking only at the riders, 28 of the 80 were late, a fraction of 28/80 = 7/20 = 0.35, while among the walkers it is 30/120 = 1/4 = 0.25.",
+   "SIMULATING A COMPOUND EVENT, AND COMMON MISTAKES. A simulation can imitate several stages at once. A made-up player scores about 2 penalties out of 3. To simulate 3 kicks, roll a dice 3 times: 1, 2, 3 or 4 = goal (4/6 = 2/3), 5 or 6 = miss. Repeat this 'round of 3 kicks' 30 times and count the rounds with 3 goals. Theory says P(3 goals) = 2/3 × 2/3 × 2/3 = 8/27 ≈ 0.30, so you expect about 0.30 × 30 ≈ 9 such rounds. Common mistakes: (1) treating HT and TH as one outcome; (2) adding when the question says 'and' (multiply along a path), or multiplying when you should add paths; (3) forgetting to change the second fraction when there is no replacement; (4) finding 'at least one' by adding 1/6 + 1/6 instead of using 1 − P(none); (5) forgetting that the ends of a tree must add up to 1; (6) giving an expected count as if it were certain."
+  ],
+  "fr": [
+   "DEUX SÉANCES DE CONCENTRATION. Séance 1 (environ 25 minutes) : lis les paragraphes 1 à 5 et le premier exemple résolu, puis fais les exercices sur les listes méthodiques, les tableaux à double entrée (deux dés : sommes, différences, produits), le principe multiplicatif, les arbres tapés et les événements indépendants (multiplier le long des branches, additionner les chemins). Séance 2 (environ 25 minutes) : lis les paragraphes 6 à 9 et les deux autres exemples, puis fais les exercices sur « au moins un », les tirages sans remise, les effectifs attendus, les tableaux à double entrée de données d’enquête et la simulation. Fais une courte pause entre les deux.",
+   "ÉVÉNEMENTS COMPOSÉS ET LISTES MÉTHODIQUES. Dans la leçon précédente, chaque question portait sur UNE seule épreuve. Un événement COMPOSÉ fait intervenir deux épreuves ou plus ensemble : une pièce ET un dé, deux dés, trois pièces, deux tirages dans un sac. L’univers devient une liste de COUPLES (ou de triplets). Pour être sûr de ne rien oublier, fais une liste MÉTHODIQUE : fixe le premier résultat, parcours tous les deuxièmes résultats possibles, puis change le premier résultat. Une pièce (F = face, P = pile) et un dé : F1, F2, F3, F4, F5, F6, P1, P2, P3, P4, P5, P6 — 12 issues équiprobables, donc P(face et un 5) = 1/12. Deux pièces donnent FF, FP, PF, PP. Attention : FP (face sur la première pièce, pile sur la deuxième) et PF sont des issues DIFFÉRENTES — imagine une pièce rouge et une pièce bleue — donc P(une face et un pile) = 2/4 = 1/2, et non 1/3. Trois pièces donnent 8 issues : FFF, FFP, FPF, FPP, PFF, PFP, PPF, PPP, donc P(exactement deux faces) = 3/8.",
+   "TABLEAUX À DOUBLE ENTRÉE POUR DEUX DÉS. Avec deux épreuves, un TABLEAU À DOUBLE ENTRÉE montre toutes les issues : le premier dé sur le côté, le deuxième en haut. Deux dés ordinaires donnent 6 × 6 = 36 cases équiprobables. Pour la SOMME des deux résultats, les six lignes sont — premier dé 1 : 2 3 4 5 6 7 | 2 : 3 4 5 6 7 8 | 3 : 4 5 6 7 8 9 | 4 : 5 6 7 8 9 10 | 5 : 6 7 8 9 10 11 | 6 : 7 8 9 10 11 12. En comptant les cases, les sommes 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 apparaissent 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 fois. Donc P(somme 7) = 6/36 = 1/6 (la somme la plus probable), P(somme 2) = 1/36 et P(somme 10 ou plus) = (3 + 2 + 1)/36 = 6/36 = 1/6. Le même tableau sert pour d’autres règles. Pour la DIFFÉRENCE (le plus grand − le plus petit), 0 apparaît 6 fois (les doubles), 1 apparaît 10 fois, 2 : 8 fois, 3 : 6, 4 : 4 et 5 : 2. Pour le PRODUIT, le produit est impair seulement quand les deux résultats sont impairs (3 × 3 = 9 cases), donc P(produit impair) = 9/36 = 1/4 et P(produit pair) = 27/36 = 3/4. Une pièce et un dé donnent un tableau 2 × 6 (12 cases) ; une roue à 3 secteurs égaux et une roue à 4 secteurs égaux donnent un tableau 3 × 4 (12 cases).",
+   "LE PRINCIPE MULTIPLICATIF. Si un premier choix peut se faire de m façons et, quel qu’il soit, un deuxième choix de n façons, alors les deux ensemble peuvent se faire de m × n façons — le nombre de cases du tableau à double entrée. Avec plus d’étapes, on continue de multiplier. Tenues : 3 chemises, 4 pantalons et 2 paires de chaussures donnent 3 × 4 × 2 = 24 tenues. Menus : un restaurant inventé avec 3 entrées, 5 plats principaux et 2 boissons propose 3 × 5 × 2 = 30 repas différents. Codes : un code à 4 chiffres utilisant les chiffres 0 à 9 peut se former de 10 × 10 × 10 × 10 = 10 000 façons (de 0000 à 9999), donc un seul essai au hasard est juste avec une probabilité de 1/10 000. Une règle de plaque inventée « 2 lettres de A à Z, puis 3 chiffres » donne 26 × 26 × 10 × 10 × 10 = 676 000 plaques. Si un symbole ne peut PAS se répéter, chaque étape a un choix de moins : 3 lettres différentes prises parmi A, B, C, D, E peuvent se ranger de 5 × 4 × 3 = 60 façons.",
+   "LES ARBRES, TAPÉS EN LIGNES. Un ARBRE montre les étapes l’une après l’autre. Ici, on le tape en lignes au lieu de le tracer : chaque flèche est une branche, sa probabilité est entre parenthèses, et le bout de chaque chemin est une issue. Deux pièces : F (1/2) → F (1/2), P (1/2) et P (1/2) → F (1/2), P (1/2), ce qui donne les quatre bouts FF, FP, PF, PP. Les branches qui partent d’un même point ont toujours une somme égale à 1. Les arbres sont surtout utiles quand les issues ne sont PAS équiprobables. Météo inventée : la probabilité de pluie est 0,3 lundi et 0,4 mardi. Lundi Pluie (0,3) → mardi Pluie (0,4), Sec (0,6) ; lundi Sec (0,7) → mardi Pluie (0,4), Sec (0,6). Il y a quatre chemins : PP, PS, SP et SS (P = pluie, S = sec).",
+   "ÉVÉNEMENTS INDÉPENDANTS : MULTIPLIER LE LONG, ADDITIONNER LES CHEMINS. Deux événements sont INDÉPENDANTS quand le résultat de l’un ne change pas les probabilités de l’autre : deux lancers d’une pièce, une pièce et un dé, deux lancers de dé, ou deux tirages quand le premier est REMIS. Alors P(A et B) = P(A) × P(B) : on MULTIPLIE le long d’un chemin. Météo ci-dessus : P(pluie les deux jours) = 0,3 × 0,4 = 0,12 et P(sec les deux jours) = 0,7 × 0,6 = 0,42. Pour « ce chemin OU cet autre chemin », on ADDITIONNE les résultats des chemins — les chemins sont incompatibles, car un seul d’entre eux se produit vraiment : P(pluie exactement un jour) = P(PS) + P(SP) = 0,3 × 0,6 + 0,7 × 0,4 = 0,18 + 0,28 = 0,46. Vérification : les résultats des quatre chemins ont une somme de 1 (0,12 + 0,18 + 0,28 + 0,42 = 1). La règle est d’accord avec le tableau : P(deux six) = 1/6 × 1/6 = 1/36, exactement une case sur 36.",
+   "AU MOINS UN : UTILISER LE CONTRAIRE. « Au moins un » veut dire un ou plus. Cela peut arriver de bien des façons, mais son contraire, AUCUN, est un seul chemin. Donc P(au moins un) = 1 − P(aucun). Deux dés : P(aucun six) = 5/6 × 5/6 = 25/36, donc P(au moins un six) = 1 − 25/36 = 11/36. Vérification dans le tableau : la ligne 6 a 6 cases et la colonne 6 en a 5 de plus, soit 11 cases. Une erreur fréquente est 1/6 + 1/6 = 12/36 : cela compte le double six deux fois. Trois pièces : P(au moins une face) = 1 − 1/2 × 1/2 × 1/2 = 1 − 1/8 = 7/8. Météo ci-dessus : P(pluie au moins un jour) = 1 − 0,42 = 0,58.",
+   "ÉVÉNEMENTS DÉPENDANTS : TIRAGES SANS REMISE. Si tu prends un jeton dans un sac et que tu ne le REMETS PAS, le sac change, donc le deuxième tirage DÉPEND du premier : les deuxièmes branches ont de NOUVELLES fractions. Sac inventé : 3 jetons rouges et 2 bleus (5 en tout). Premier tirage Rouge (3/5) → deuxième tirage Rouge (2/4), Bleu (2/4) ; premier tirage Bleu (2/5) → deuxième tirage Rouge (3/4), Bleu (1/4). Après avoir retiré un rouge, il ne reste que 4 jetons, dont seulement 2 rouges. P(rouge, rouge) = 3/5 × 2/4 = 6/20 = 3/10 ; P(bleu, bleu) = 2/5 × 1/4 = 2/20 = 1/10 ; P(un de chaque couleur) = 3/5 × 2/4 + 2/5 × 3/4 = 6/20 + 6/20 = 12/20 = 3/5. Vérification : 3/10 + 1/10 + 6/10 = 1. AVEC remise, les fractions restent les mêmes : P(rouge, rouge) = 3/5 × 3/5 = 9/25 = 0,36, un peu plus que 0,3 sans remise. Les cartes fonctionnent de la même façon : P(deux as quand on prend deux cartes sans remise) = 4/52 × 3/51 = 12/2 652 = 1/221.",
+   "EFFECTIFS ATTENDUS ET TABLEAUX À DOUBLE ENTRÉE DE DONNÉES. Comme avant, le nombre de fois attendu = probabilité × nombre d’essais, maintenant avec des probabilités composées. Deux dés lancés 180 fois : doubles six attendus = 180 × 1/36 = 5, sommes égales à 7 attendues = 180 × 1/6 = 30. Les données d’enquête se rangent de la même façon. Une enquête inventée auprès de 200 élèves d’une ville haïtienne : 120 vont à l’école en marchant et 80 en véhicule (tap-tap, moto ou bus) ; 30 des marcheurs et 28 des autres ont été en retard au moins une fois la semaine dernière. En tableau à double entrée — marche : en retard 30, à l’heure 90 (total 120) | véhicule : en retard 28, à l’heure 52 (total 80) | totaux : en retard 58, à l’heure 142, en tout 200. En ARBRE D’EFFECTIFS : 200 → marche 120 → en retard 30, à l’heure 90 ; 200 → véhicule 80 → en retard 28, à l’heure 52. Pour un élève choisi au hasard : P(marche et a été en retard) = 30/200 = 3/20 et P(en retard) = 58/200 = 29/100. Si on regarde seulement ceux qui viennent en véhicule, 28 sur 80 ont été en retard, une proportion de 28/80 = 7/20 = 0,35, alors que chez les marcheurs elle est de 30/120 = 1/4 = 0,25.",
+   "SIMULER UN ÉVÉNEMENT COMPOSÉ, ET LES ERREURS FRÉQUENTES. Une simulation peut imiter plusieurs étapes à la fois. Une joueuse inventée marque environ 2 penaltys sur 3. Pour simuler 3 tirs, lance un dé 3 fois : 1, 2, 3 ou 4 = but (4/6 = 2/3), 5 ou 6 = raté. Recommence cette « série de 3 tirs » 30 fois et compte les séries avec 3 buts. La théorie dit P(3 buts) = 2/3 × 2/3 × 2/3 = 8/27 ≈ 0,30, donc on attend environ 0,30 × 30 ≈ 9 séries de ce genre. Erreurs fréquentes : (1) traiter FP et PF comme une seule issue ; (2) additionner quand la question dit « et » (on multiplie le long d’un chemin), ou multiplier quand il faut additionner des chemins ; (3) oublier de changer la deuxième fraction quand il n’y a pas de remise ; (4) calculer « au moins un » en additionnant 1/6 + 1/6 au lieu d’utiliser 1 − P(aucun) ; (5) oublier que les bouts d’un arbre ont une somme égale à 1 ; (6) donner un effectif attendu comme s’il était certain."
+  ],
+  "ht": [
+   "DE RON KONSANTRASYON. Ron 1 (anviwon 25 minit): li paragraf 1 rive 5 ak premye egzanp rezoud la, epi fè egzèsis sou lis ak metòd, tablo de antre (de zo: sòm, diferans, pwodwi), prensip miltiplikasyon an, pye bwa ou tape ak evènman endepandan (miltipliye sou branch yo, adisyone chemen yo). Ron 2 (anviwon 25 minit): li paragraf 6 rive 9 ak de lòt egzanp yo, epi fè egzèsis sou « omwen youn », tiraj san remete, kantite nou atann, tablo de antre ak done sondaj ak simulasyon. Pran yon ti poz ant de ron yo.",
+   "EVÈNMAN KONPOZE AK LIS AK METÒD. Nan dènye leson an, chak kesyon te sou YON sèl esè. Yon evènman KONPOZE gen de esè oswa plis ansanm: yon pyès monnen AK yon zo, de zo, twa pyès monnen, de tiraj nan yon sak. Espas rezilta a vin tounen yon lis PÈ (oswa gwoup twa). Pou w sèten ou pa bliye anyen, fè lis la AK METÒD: kenbe premye rezilta a, pase tout dezyèm rezilta ki posib yo, epi chanje premye rezilta a. Yon pyès monnen (T = tèt, P = pil) ak yon zo: T1, T2, T3, T4, T5, T6, P1, P2, P3, P4, P5, P6 — 12 rezilta ki gen menm chans, kidonk P(tèt ak yon 5) = 1/12. De pyès monnen bay TT, TP, PT, PP. Atansyon: TP (tèt sou premye pyès la, pil sou dezyèm lan) ak PT se rezilta DIFERAN — imajine yon pyès wouj ak yon pyès ble — kidonk P(yon tèt ak yon pil) = 2/4 = 1/2, pa 1/3. Twa pyès monnen bay 8 rezilta: TTT, TTP, TPT, TPP, PTT, PTP, PPT, PPP, kidonk P(egzakteman de tèt) = 3/8.",
+   "TABLO DE ANTRE POU DE ZO. Ak de esè, yon TABLO DE ANTRE montre tout rezilta yo: premye zo a sou kote, dezyèm lan anlè. De zo nòmal bay 6 × 6 = 36 kaz ki gen menm chans. Pou SÒM de rezilta yo, sis liy yo se — premye zo 1: 2 3 4 5 6 7 | 2: 3 4 5 6 7 8 | 3: 4 5 6 7 8 9 | 4: 5 6 7 8 9 10 | 5: 6 7 8 9 10 11 | 6: 7 8 9 10 11 12. Lè ou konte kaz yo, sòm 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 parèt 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 fwa. Kidonk P(sòm 7) = 6/36 = 1/6 (sòm ki gen plis chans lan), P(sòm 2) = 1/36 ak P(sòm 10 oswa plis) = (3 + 2 + 1)/36 = 6/36 = 1/6. Menm tablo a mache pou lòt règ. Pou DIFERANS lan (pi gwo a − pi piti a), 0 parèt 6 fwa (doub yo), 1 parèt 10 fwa, 2: 8 fwa, 3: 6, 4: 4 ak 5: 2. Pou PWODWI a, pwodwi a enpè sèlman lè toude rezilta yo enpè (3 × 3 = 9 kaz), kidonk P(pwodwi enpè) = 9/36 = 1/4 ak P(pwodwi pè) = 27/36 = 3/4. Yon pyès monnen ak yon zo bay yon tablo 2 × 6 (12 kaz); yon wou ak 3 sektè egal ak yon wou ak 4 sektè egal bay yon tablo 3 × 4 (12 kaz).",
+   "PRENSIP MILTIPLIKASYON AN. Si ou ka fè yon premye chwa nan m fason e, kèlkeswa li te ye, yon dezyèm chwa nan n fason, alò de chwa yo ansanm ka fèt nan m × n fason — se kantite kaz nan tablo de antre a. Si gen plis etap, kontinye miltipliye. Rad: 3 chemiz, 4 pantalon ak 2 pè soulye bay 3 × 4 × 2 = 24 fason pou abiye. Meni: yon restoran envante ki gen 3 antre, 5 plat prensipal ak 2 bwason ofri 3 × 5 × 2 = 30 manje diferan. Kòd: yon kòd 4 chif ak chif 0 rive 9 ka fèt nan 10 × 10 × 10 × 10 = 10 000 fason (0000 rive 9999), kidonk yon sèl esè o aza bon ak pwobabilite 1/10 000. Yon règ plak machin envante « 2 lèt soti A rive Z, apre 3 chif » bay 26 × 26 × 10 × 10 × 10 = 676 000 plak. Si yon senbòl PA ka repete, chak etap gen yon chwa mwens: 3 lèt diferan yo pran nan A, B, C, D, E ka ranje nan 5 × 4 × 3 = 60 fason.",
+   "PYE BWA, TAPE AN LIY. Yon PYE BWA montre etap yo youn apre lòt. Isit nou tape l an liy olye nou fè l sou papye: chak flèch se yon branch, pwobabilite li nan parantèz, e bout chak chemen se yon rezilta. De pyès monnen: T (1/2) → T (1/2), P (1/2) ak P (1/2) → T (1/2), P (1/2), sa bay kat bout TT, TP, PT, PP. Branch ki soti nan menm pwen an toujou fè 1 lè ou adisyone yo. Pye bwa itil sitou lè rezilta yo PA gen menm chans. Tan envante: chans lapli se 0.3 lendi ak 0.4 madi. Lendi Lapli (0.3) → madi Lapli (0.4), Sèk (0.6); lendi Sèk (0.7) → madi Lapli (0.4), Sèk (0.6). Gen kat chemen: LL, LS, SL ak SS (L = lapli, S = sèk).",
+   "EVÈNMAN ENDEPANDAN: MILTIPLIYE SOU CHEMEN AN, ADISYONE CHEMEN YO. De evènman ENDEPANDAN lè rezilta youn pa chanje pwobabilite lòt la: de kout pyès monnen, yon pyès monnen ak yon zo, de kout zo, oswa de tiraj lè ou REMETE premye a. Lè sa a P(A epi B) = P(A) × P(B): MILTIPLIYE sou yon chemen. Tan ki anwo a: P(lapli toude jou yo) = 0.3 × 0.4 = 0.12 ak P(sèk toude jou yo) = 0.7 × 0.6 = 0.42. Pou « chemen sa a OSWA lòt chemen sa a », ADISYONE rezilta chemen yo — chemen yo pa ka rive ansanm, paske se yon sèl ladan yo ki rive vrèman: P(lapli egzakteman yon jou) = P(LS) + P(SL) = 0.3 × 0.6 + 0.7 × 0.4 = 0.18 + 0.28 = 0.46. Verifikasyon: rezilta kat chemen yo fè 1 (0.12 + 0.18 + 0.28 + 0.42 = 1). Règ la dakò ak tablo a: P(de 6) = 1/6 × 1/6 = 1/36, egzakteman yon kaz sou 36.",
+   "OMWEN YOUN: SÈVI AK KONPLEMAN AN. « Omwen youn » vle di youn oswa plis. Sa ka rive nan anpil fason, men kontrè li, OKENN, se yon sèl chemen. Kidonk P(omwen youn) = 1 − P(okenn). De zo: P(okenn 6) = 5/6 × 5/6 = 25/36, kidonk P(omwen yon 6) = 1 − 25/36 = 11/36. Verifye nan tablo a: liy 6 gen 6 kaz e kolòn 6 gen 5 kaz anplis, sa fè 11 kaz. Yon erè moun fè souvan se 1/6 + 1/6 = 12/36: sa konte doub 6 la de fwa. Twa pyès monnen: P(omwen yon tèt) = 1 − 1/2 × 1/2 × 1/2 = 1 − 1/8 = 7/8. Tan ki anwo a: P(lapli omwen yon jou) = 1 − 0.42 = 0.58.",
+   "EVÈNMAN DEPANDAN: TIRAJ SAN REMETE. Si ou pran yon jeton nan yon sak e ou PA remete l, sak la chanje, kidonk dezyèm tiraj la DEPANN de premye a: dezyèm branch yo gen NOUVO fraksyon. Sak envante: 3 jeton wouj ak 2 ble (5 an tout). Premye tiraj Wouj (3/5) → dezyèm tiraj Wouj (2/4), Ble (2/4); premye tiraj Ble (2/5) → dezyèm tiraj Wouj (3/4), Ble (1/4). Apre yo retire yon wouj, se 4 jeton sèlman ki rete e se 2 sèlman ladan yo ki wouj. P(wouj, wouj) = 3/5 × 2/4 = 6/20 = 3/10; P(ble, ble) = 2/5 × 1/4 = 2/20 = 1/10; P(youn nan chak koulè) = 3/5 × 2/4 + 2/5 × 3/4 = 6/20 + 6/20 = 12/20 = 3/5. Verifikasyon: 3/10 + 1/10 + 6/10 = 1. AK remete, fraksyon yo rete menm jan: P(wouj, wouj) = 3/5 × 3/5 = 9/25 = 0.36, yon ti kras plis pase 0.3 san remete. Kat jwe mache menm jan: P(de las lè yo pran de kat san remete) = 4/52 × 3/51 = 12/2 652 = 1/221.",
+   "KANTITE NOU ATANN AK TABLO DE ANTRE POU DONE. Menm jan ak anvan, kantite fwa nou atann = pwobabilite × kantite esè, men kounye a ak pwobabilite konpoze. De zo yo voye 180 fwa: doub 6 nou atann = 180 × 1/36 = 5, sòm 7 nou atann = 180 × 1/6 = 30. Ou ka ranje done sondaj menm jan an. Yon sondaj envante ak 200 elèv nan yon vil ann Ayiti: 120 mache al lekòl e 80 pran machin (taptap, moto oswa bis); 30 nan sa ki mache yo ak 28 nan sa ki pran machin yo te an reta omwen yon fwa semèn pase. An tablo de antre — mache: an reta 30, alè 90 (total 120) | machin: an reta 28, alè 52 (total 80) | total: an reta 58, alè 142, an tout 200. An PYE BWA KANTITE: 200 → mache 120 → an reta 30, alè 90; 200 → machin 80 → an reta 28, alè 52. Pou yon elèv yo chwazi o aza: P(mache epi te an reta) = 30/200 = 3/20 ak P(an reta) = 58/200 = 29/100. Si ou gade sèlman sa ki pran machin yo, 28 sou 80 te an reta, yon fraksyon 28/80 = 7/20 = 0.35, pandan pami sa ki mache yo li se 30/120 = 1/4 = 0.25.",
+   "SIMILE YON EVÈNMAN KONPOZE, AK ERÈ MOUN FÈ SOUVAN. Yon simulasyon ka imite plizyè etap an menm tan. Yon jwè envante make anviwon 2 penalite sou 3. Pou simile 3 choute, voye yon zo 3 fwa: 1, 2, 3 oswa 4 = gòl (4/6 = 2/3), 5 oswa 6 = rate. Rekòmanse « seri 3 choute » sa a 30 fwa epi konte seri ki gen 3 gòl. Teyori a di P(3 gòl) = 2/3 × 2/3 × 2/3 = 8/27 ≈ 0.30, kidonk ou atann anviwon 0.30 × 30 ≈ 9 seri konsa. Erè moun fè souvan: (1) pran TP ak PT pou yon sèl rezilta; (2) adisyone lè kesyon an di « epi » (miltipliye sou yon chemen), oswa miltipliye lè ou ta dwe adisyone chemen yo; (3) bliye chanje dezyèm fraksyon an lè pa gen remete; (4) jwenn « omwen youn » lè ou adisyone 1/6 + 1/6 olye ou sèvi ak 1 − P(okenn); (5) bliye bout yon pye bwa dwe fè 1 lè ou adisyone yo; (6) bay yon kantite nou atann kòmsi li te sèten."
+  ],
+  "es": [
+   "DOS RONDAS DE CONCENTRACIÓN. Ronda 1 (unos 25 minutos): lee los párrafos 1 a 5 y el primer ejemplo resuelto, y luego haz la práctica sobre listas sistemáticas, tablas de doble entrada (dos dados: sumas, diferencias, productos), el principio multiplicativo, los diagramas de árbol escritos y los sucesos independientes (multiplicar a lo largo de las ramas, sumar los caminos). Ronda 2 (unos 25 minutos): lee los párrafos 6 a 9 y los otros dos ejemplos, y luego haz la práctica sobre «al menos uno», extracciones sin reemplazo, conteos esperados, tablas de doble entrada con datos de encuestas y simulación. Toma un breve descanso entre las dos.",
+   "SUCESOS COMPUESTOS Y LISTAS SISTEMÁTICAS. En la lección anterior cada pregunta trataba de UN solo ensayo. Un suceso COMPUESTO reúne dos o más ensayos: una moneda Y un dado, dos dados, tres monedas, dos extracciones de una bolsa. El espacio muestral pasa a ser una lista de PARES (o de tríos). Para estar seguro de no olvidar nada, haz la lista de forma SISTEMÁTICA: fija el primer resultado, recorre todos los segundos resultados posibles y luego cambia el primer resultado. Una moneda (C = cara, X = cruz) y un dado: C1, C2, C3, C4, C5, C6, X1, X2, X3, X4, X5, X6 — 12 resultados igualmente probables, así que P(cara y un 5) = 1/12. Dos monedas dan CC, CX, XC, XX. Cuidado: CX (cara en la primera moneda, cruz en la segunda) y XC son resultados DISTINTOS — imagina una moneda roja y otra azul —, así que P(una cara y una cruz) = 2/4 = 1/2, no 1/3. Tres monedas dan 8 resultados: CCC, CCX, CXC, CXX, XCC, XCX, XXC, XXX, así que P(exactamente dos caras) = 3/8.",
+   "TABLAS DE DOBLE ENTRADA PARA DOS DADOS. Con dos ensayos, una TABLA DE DOBLE ENTRADA muestra todos los resultados: el primer dado en el lado y el segundo arriba. Dos dados normales dan 6 × 6 = 36 casillas igualmente probables. Para la SUMA de los dos puntos, las seis filas son — primer dado 1: 2 3 4 5 6 7 | 2: 3 4 5 6 7 8 | 3: 4 5 6 7 8 9 | 4: 5 6 7 8 9 10 | 5: 6 7 8 9 10 11 | 6: 7 8 9 10 11 12. Al contar las casillas, las sumas 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 aparecen 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 veces. Así, P(suma 7) = 6/36 = 1/6 (la suma más probable), P(suma 2) = 1/36 y P(suma 10 o más) = (3 + 2 + 1)/36 = 6/36 = 1/6. La misma tabla sirve para otras reglas. Para la DIFERENCIA (mayor − menor), el 0 aparece 6 veces (los dobles), el 1 aparece 10 veces, el 2: 8 veces, el 3: 6, el 4: 4 y el 5: 2. Para el PRODUCTO, el producto es impar solo cuando los dos puntos son impares (3 × 3 = 9 casillas), así que P(producto impar) = 9/36 = 1/4 y P(producto par) = 27/36 = 3/4. Una moneda y un dado dan una tabla de 2 × 6 (12 casillas); una ruleta de 3 sectores iguales y otra de 4 sectores iguales dan una tabla de 3 × 4 (12 casillas).",
+   "EL PRINCIPIO MULTIPLICATIVO. Si una primera elección se puede hacer de m maneras y, sea cual sea, una segunda elección de n maneras, entonces las dos juntas se pueden hacer de m × n maneras: el número de casillas de la tabla de doble entrada. Con más etapas, se sigue multiplicando. Ropa: 3 camisas, 4 pantalones y 2 pares de zapatos dan 3 × 4 × 2 = 24 conjuntos. Menús: un restaurante inventado con 3 entradas, 5 platos principales y 2 bebidas ofrece 3 × 5 × 2 = 30 comidas distintas. Códigos: un código de 4 cifras con los dígitos del 0 al 9 se puede formar de 10 × 10 × 10 × 10 = 10 000 maneras (de 0000 a 9999), así que un solo intento al azar acierta con probabilidad 1/10 000. Una regla de placas inventada «2 letras de la A a la Z y luego 3 cifras» da 26 × 26 × 10 × 10 × 10 = 676 000 placas. Si un símbolo NO se puede repetir, cada etapa tiene una opción menos: 3 letras distintas tomadas de A, B, C, D, E se pueden ordenar de 5 × 4 × 3 = 60 maneras.",
+   "DIAGRAMAS DE ÁRBOL, ESCRITOS EN LÍNEAS. Un DIAGRAMA DE ÁRBOL muestra las etapas una tras otra. Aquí lo escribimos en líneas en vez de trazarlo: cada flecha es una rama, su probabilidad va entre paréntesis y el final de cada camino es un resultado. Dos monedas: C (1/2) → C (1/2), X (1/2) y X (1/2) → C (1/2), X (1/2), lo que da los cuatro finales CC, CX, XC, XX. Las ramas que salen de un mismo punto siempre suman 1. Los árboles son más útiles cuando los resultados NO son igualmente probables. Tiempo inventado: la probabilidad de lluvia es 0,3 el lunes y 0,4 el martes. Lunes Lluvia (0,3) → martes Lluvia (0,4), Seco (0,6); lunes Seco (0,7) → martes Lluvia (0,4), Seco (0,6). Hay cuatro caminos: LL, LS, SL y SS (L = lluvia, S = seco).",
+   "SUCESOS INDEPENDIENTES: MULTIPLICAR A LO LARGO, SUMAR LOS CAMINOS. Dos sucesos son INDEPENDIENTES cuando el resultado de uno no cambia las probabilidades del otro: dos lanzamientos de una moneda, una moneda y un dado, dos lanzamientos de dado, o dos extracciones cuando la primera se DEVUELVE. Entonces P(A y B) = P(A) × P(B): se MULTIPLICA a lo largo de un camino. Tiempo de arriba: P(lluvia los dos días) = 0,3 × 0,4 = 0,12 y P(seco los dos días) = 0,7 × 0,6 = 0,42. Para «este camino O aquel camino», se SUMAN los resultados de los caminos — los caminos son mutuamente excluyentes, porque solo uno de ellos ocurre de verdad: P(lluvia exactamente un día) = P(LS) + P(SL) = 0,3 × 0,6 + 0,7 × 0,4 = 0,18 + 0,28 = 0,46. Comprobación: los resultados de los cuatro caminos suman 1 (0,12 + 0,18 + 0,28 + 0,42 = 1). La regla coincide con la tabla: P(dos seises) = 1/6 × 1/6 = 1/36, exactamente una casilla de 36.",
+   "AL MENOS UNO: USAR EL COMPLEMENTO. «Al menos uno» significa uno o más. Eso puede ocurrir de muchas maneras, pero su contrario, NINGUNO, es un solo camino. Así que P(al menos uno) = 1 − P(ninguno). Dos dados: P(ningún seis) = 5/6 × 5/6 = 25/36, así que P(al menos un seis) = 1 − 25/36 = 11/36. Comprobación en la tabla: la fila 6 tiene 6 casillas y la columna 6 tiene 5 más, 11 casillas. Un error frecuente es 1/6 + 1/6 = 12/36: eso cuenta el doble seis dos veces. Tres monedas: P(al menos una cara) = 1 − 1/2 × 1/2 × 1/2 = 1 − 1/8 = 7/8. Tiempo de arriba: P(lluvia al menos un día) = 1 − 0,42 = 0,58.",
+   "SUCESOS DEPENDIENTES: EXTRACCIONES SIN REEMPLAZO. Si sacas una ficha de una bolsa y NO la devuelves, la bolsa cambia, así que la segunda extracción DEPENDE de la primera: las segundas ramas tienen fracciones NUEVAS. Bolsa inventada: 3 fichas rojas y 2 azules (5 en total). Primera extracción Roja (3/5) → segunda Roja (2/4), Azul (2/4); primera extracción Azul (2/5) → segunda Roja (3/4), Azul (1/4). Después de sacar una roja quedan solo 4 fichas, y solo 2 de ellas son rojas. P(roja, roja) = 3/5 × 2/4 = 6/20 = 3/10; P(azul, azul) = 2/5 × 1/4 = 2/20 = 1/10; P(una de cada color) = 3/5 × 2/4 + 2/5 × 3/4 = 6/20 + 6/20 = 12/20 = 3/5. Comprobación: 3/10 + 1/10 + 6/10 = 1. CON reemplazo las fracciones no cambian: P(roja, roja) = 3/5 × 3/5 = 9/25 = 0,36, un poco más que 0,3 sin reemplazo. Con cartas pasa lo mismo: P(dos ases al sacar dos cartas sin reemplazo) = 4/52 × 3/51 = 12/2652 = 1/221.",
+   "CONTEOS ESPERADOS Y TABLAS DE DOBLE ENTRADA CON DATOS. Como antes, el número esperado de veces = probabilidad × número de ensayos, ahora con probabilidades compuestas. Dos dados lanzados 180 veces: dobles seises esperados = 180 × 1/36 = 5, sumas de 7 esperadas = 180 × 1/6 = 30. Los datos de una encuesta se ordenan igual. Una encuesta inventada a 200 estudiantes de una ciudad haitiana: 120 van a la escuela caminando y 80 en vehículo (tap-tap, moto o autobús); 30 de los que caminan y 28 de los que van en vehículo llegaron tarde al menos una vez la semana pasada. Como tabla de doble entrada — caminando: tarde 30, a tiempo 90 (total 120) | vehículo: tarde 28, a tiempo 52 (total 80) | totales: tarde 58, a tiempo 142, en total 200. Como ÁRBOL DE FRECUENCIAS: 200 → caminando 120 → tarde 30, a tiempo 90; 200 → vehículo 80 → tarde 28, a tiempo 52. Para un estudiante elegido al azar: P(camina y llegó tarde) = 30/200 = 3/20 y P(tarde) = 58/200 = 29/100. Si miramos solo a los que van en vehículo, 28 de 80 llegaron tarde, una fracción de 28/80 = 7/20 = 0,35, mientras que entre los que caminan es 30/120 = 1/4 = 0,25.",
+   "SIMULAR UN SUCESO COMPUESTO Y LOS ERRORES FRECUENTES. Una simulación puede imitar varias etapas a la vez. Una jugadora inventada marca unos 2 penaltis de cada 3. Para simular 3 tiros, lanza un dado 3 veces: 1, 2, 3 o 4 = gol (4/6 = 2/3), 5 o 6 = fallo. Repite esta «serie de 3 tiros» 30 veces y cuenta las series con 3 goles. La teoría dice P(3 goles) = 2/3 × 2/3 × 2/3 = 8/27 ≈ 0,30, así que esperas unas 0,30 × 30 ≈ 9 series así. Errores frecuentes: (1) tratar CX y XC como un solo resultado; (2) sumar cuando la pregunta dice «y» (se multiplica a lo largo de un camino), o multiplicar cuando hay que sumar caminos; (3) olvidar cambiar la segunda fracción cuando no hay reemplazo; (4) hallar «al menos uno» sumando 1/6 + 1/6 en vez de usar 1 − P(ninguno); (5) olvidar que los finales de un árbol deben sumar 1; (6) dar un conteo esperado como si fuera seguro."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Two ordinary dice are rolled together and the two scores are added. (a) How many equally likely outcomes are there? (b) Find P(sum 8). (c) Find P(sum 10 or more). (d) Find P(a double). (e) The two dice are rolled 72 times. About how many times do you expect a sum of 8?",
+    "fr": "On lance ensemble deux dés ordinaires et on additionne les deux résultats. (a) Combien y a-t-il d’issues équiprobables ? (b) Calcule P(somme 8). (c) Calcule P(somme 10 ou plus). (d) Calcule P(un double). (e) On lance les deux dés 72 fois. Environ combien de fois attends-tu une somme de 8 ?",
+    "ht": "Yo voye de zo nòmal ansanm epi yo adisyone de rezilta yo. (a) Konbyen rezilta ki gen menm chans ki genyen? (b) Jwenn P(sòm 8). (c) Jwenn P(sòm 10 oswa plis). (d) Jwenn P(yon doub). (e) Yo voye de zo yo 72 fwa. Anviwon konbyen fwa ou atann yon sòm 8?",
+    "es": "Se lanzan juntos dos dados normales y se suman los dos puntos. (a) ¿Cuántos resultados igualmente probables hay? (b) Halla P(suma 8). (c) Halla P(suma 10 o más). (d) Halla P(un doble). (e) Se lanzan los dos dados 72 veces. ¿Aproximadamente cuántas veces esperas una suma de 8?"
+   },
+   "steps": {
+    "en": [
+     "Counting principle: 6 results for the first dice × 6 for the second = 36 cells in the two-way table, all equally likely.",
+     "Sum 8 cells (first, second): (2,6), (3,5), (4,4), (5,3), (6,2) — 5 cells, so P(sum 8) = 5/36.",
+     "Sum 10: (4,6), (5,5), (6,4); sum 11: (5,6), (6,5); sum 12: (6,6). That is 3 + 2 + 1 = 6 cells: P = 6/36 = 1/6.",
+     "Doubles: (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) — 6 cells on the diagonal: P(double) = 6/36 = 1/6.",
+     "Expected count = probability × trials = 5/36 × 72 = 10 (about 10, not exactly)."
+    ],
+    "fr": [
+     "Principe multiplicatif : 6 résultats pour le premier dé × 6 pour le deuxième = 36 cases dans le tableau à double entrée, toutes équiprobables.",
+     "Cases de somme 8 (premier, deuxième) : (2,6), (3,5), (4,4), (5,3), (6,2) — 5 cases, donc P(somme 8) = 5/36.",
+     "Somme 10 : (4,6), (5,5), (6,4) ; somme 11 : (5,6), (6,5) ; somme 12 : (6,6). Cela fait 3 + 2 + 1 = 6 cases : P = 6/36 = 1/6.",
+     "Doubles : (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) — 6 cases sur la diagonale : P(double) = 6/36 = 1/6.",
+     "Effectif attendu = probabilité × nombre d’essais = 5/36 × 72 = 10 (environ 10, pas exactement)."
+    ],
+    "ht": [
+     "Prensip miltiplikasyon: 6 rezilta pou premye zo a × 6 pou dezyèm lan = 36 kaz nan tablo de antre a, yo tout gen menm chans.",
+     "Kaz ki bay sòm 8 (premye, dezyèm): (2,6), (3,5), (4,4), (5,3), (6,2) — 5 kaz, kidonk P(sòm 8) = 5/36.",
+     "Sòm 10: (4,6), (5,5), (6,4); sòm 11: (5,6), (6,5); sòm 12: (6,6). Sa fè 3 + 2 + 1 = 6 kaz: P = 6/36 = 1/6.",
+     "Doub: (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) — 6 kaz sou dyagonal la: P(doub) = 6/36 = 1/6.",
+     "Kantite nou atann = pwobabilite × kantite esè = 5/36 × 72 = 10 (anviwon 10, pa egzakteman)."
+    ],
+    "es": [
+     "Principio multiplicativo: 6 resultados para el primer dado × 6 para el segundo = 36 casillas en la tabla de doble entrada, todas igualmente probables.",
+     "Casillas con suma 8 (primero, segundo): (2,6), (3,5), (4,4), (5,3), (6,2) — 5 casillas, así que P(suma 8) = 5/36.",
+     "Suma 10: (4,6), (5,5), (6,4); suma 11: (5,6), (6,5); suma 12: (6,6). Son 3 + 2 + 1 = 6 casillas: P = 6/36 = 1/6.",
+     "Dobles: (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) — 6 casillas en la diagonal: P(doble) = 6/36 = 1/6.",
+     "Conteo esperado = probabilidad × ensayos = 5/36 × 72 = 10 (unas 10, no exactamente)."
+    ]
+   },
+   "answer": {
+    "en": "(a) 36; (b) 5/36; (c) 1/6; (d) 1/6; (e) about 10 times",
+    "fr": "(a) 36 ; (b) 5/36 ; (c) 1/6 ; (d) 1/6 ; (e) environ 10 fois",
+    "ht": "(a) 36; (b) 5/36; (c) 1/6; (d) 1/6; (e) anviwon 10 fwa",
+    "es": "(a) 36; (b) 5/36; (c) 1/6; (d) 1/6; (e) unas 10 veces"
+   }
+  },
+  {
+   "q": {
+    "en": "In a made-up penalty shoot-out practice, Ama scores with probability 0.8 and Bela scores with probability 0.7, and each kick does not affect the other. Each takes one penalty. Type the tree, then find (a) P(both score), (b) P(exactly one scores), (c) P(at least one scores).",
+    "fr": "Lors d’un entraînement inventé aux tirs au but, Ama marque avec une probabilité de 0,8 et Bela avec une probabilité de 0,7, et un tir n’influence pas l’autre. Chacune tire un penalty. Tape l’arbre, puis calcule (a) P(les deux marquent), (b) P(exactement une marque), (c) P(au moins une marque).",
+    "ht": "Nan yon antrènman tire penalite envante, Ama make ak pwobabilite 0.8 e Bela make ak pwobabilite 0.7, e yon choute pa gen efè sou lòt la. Chak moun tire yon penalite. Tape pye bwa a, epi jwenn (a) P(toude make), (b) P(egzakteman youn make), (c) P(omwen youn make).",
+    "es": "En un entrenamiento inventado de tanda de penaltis, Ama marca con probabilidad 0,8 y Bela marca con probabilidad 0,7, y un tiro no influye en el otro. Cada una tira un penalti. Escribe el árbol y luego halla (a) P(las dos marcan), (b) P(exactamente una marca), (c) P(al menos una marca)."
+   },
+   "steps": {
+    "en": [
+     "Typed tree: Ama Goal (0.8) → Bela Goal (0.7), Miss (0.3); Ama Miss (0.2) → Bela Goal (0.7), Miss (0.3). Each pair of branches adds up to 1.",
+     "The kicks are independent, so multiply along each path: GG = 0.8 × 0.7 = 0.56; GM = 0.8 × 0.3 = 0.24; MG = 0.2 × 0.7 = 0.14; MM = 0.2 × 0.3 = 0.06.",
+     "(a) Both score is the path GG: 0.56.",
+     "(b) Exactly one: the paths GM or MG, which cannot both happen, so add: 0.24 + 0.14 = 0.38.",
+     "(c) At least one = 1 − P(none) = 1 − 0.06 = 0.94. Check: 0.56 + 0.24 + 0.14 + 0.06 = 1."
+    ],
+    "fr": [
+     "Arbre tapé : Ama But (0,8) → Bela But (0,7), Raté (0,3) ; Ama Raté (0,2) → Bela But (0,7), Raté (0,3). Chaque paire de branches a une somme de 1.",
+     "Les tirs sont indépendants, donc on multiplie le long de chaque chemin : BB = 0,8 × 0,7 = 0,56 ; BR = 0,8 × 0,3 = 0,24 ; RB = 0,2 × 0,7 = 0,14 ; RR = 0,2 × 0,3 = 0,06.",
+     "(a) Les deux marquent, c’est le chemin BB : 0,56.",
+     "(b) Exactement une : les chemins BR ou RB, qui ne peuvent pas se produire ensemble, donc on additionne : 0,24 + 0,14 = 0,38.",
+     "(c) Au moins une = 1 − P(aucune) = 1 − 0,06 = 0,94. Vérification : 0,56 + 0,24 + 0,14 + 0,06 = 1."
+    ],
+    "ht": [
+     "Pye bwa tape: Ama Gòl (0.8) → Bela Gòl (0.7), Rate (0.3); Ama Rate (0.2) → Bela Gòl (0.7), Rate (0.3). Chak pè branch fè 1 lè ou adisyone yo.",
+     "Choute yo endepandan, kidonk miltipliye sou chak chemen: GG = 0.8 × 0.7 = 0.56; GR = 0.8 × 0.3 = 0.24; RG = 0.2 × 0.7 = 0.14; RR = 0.2 × 0.3 = 0.06.",
+     "(a) Toude make se chemen GG: 0.56.",
+     "(b) Egzakteman youn: chemen GR oswa RG, ki pa ka rive ansanm, kidonk adisyone: 0.24 + 0.14 = 0.38.",
+     "(c) Omwen youn = 1 − P(okenn) = 1 − 0.06 = 0.94. Verifikasyon: 0.56 + 0.24 + 0.14 + 0.06 = 1."
+    ],
+    "es": [
+     "Árbol escrito: Ama Gol (0,8) → Bela Gol (0,7), Fallo (0,3); Ama Fallo (0,2) → Bela Gol (0,7), Fallo (0,3). Cada par de ramas suma 1.",
+     "Los tiros son independientes, así que se multiplica a lo largo de cada camino: GG = 0,8 × 0,7 = 0,56; GF = 0,8 × 0,3 = 0,24; FG = 0,2 × 0,7 = 0,14; FF = 0,2 × 0,3 = 0,06.",
+     "(a) Las dos marcan es el camino GG: 0,56.",
+     "(b) Exactamente una: los caminos GF o FG, que no pueden ocurrir a la vez, así que se suman: 0,24 + 0,14 = 0,38.",
+     "(c) Al menos una = 1 − P(ninguna) = 1 − 0,06 = 0,94. Comprobación: 0,56 + 0,24 + 0,14 + 0,06 = 1."
+    ]
+   },
+   "answer": {
+    "en": "(a) 0.56; (b) 0.38; (c) 0.94",
+    "fr": "(a) 0,56 ; (b) 0,38 ; (c) 0,94",
+    "ht": "(a) 0.56; (b) 0.38; (c) 0.94",
+    "es": "(a) 0,56; (b) 0,38; (c) 0,94"
+   }
+  },
+  {
+   "q": {
+    "en": "A made-up bag holds 4 red and 6 green counters. Two counters are taken out one after the other WITHOUT replacement. (a) Type the tree with the correct fractions. (b) Find P(both green). (c) Find P(two different colours). (d) Find P(both green) if the first counter is put back before the second pick, and compare.",
+    "fr": "Un sac inventé contient 4 jetons rouges et 6 verts. On tire deux jetons l’un après l’autre SANS remise. (a) Tape l’arbre avec les bonnes fractions. (b) Calcule P(deux verts). (c) Calcule P(deux couleurs différentes). (d) Calcule P(deux verts) si on remet le premier jeton avant le deuxième tirage, et compare.",
+    "ht": "Yon sak envante gen 4 jeton wouj ak 6 vèt. Yo pran de jeton youn apre lòt SAN REMETE. (a) Tape pye bwa a ak bon fraksyon yo. (b) Jwenn P(de vèt). (c) Jwenn P(de koulè diferan). (d) Jwenn P(de vèt) si yo remete premye jeton an anvan dezyèm tiraj la, epi konpare.",
+    "es": "Una bolsa inventada tiene 4 fichas rojas y 6 verdes. Se sacan dos fichas una tras otra SIN reemplazo. (a) Escribe el árbol con las fracciones correctas. (b) Halla P(dos verdes). (c) Halla P(dos colores distintos). (d) Halla P(dos verdes) si la primera ficha se devuelve antes de la segunda extracción, y compara."
+   },
+   "steps": {
+    "en": [
+     "Typed tree: Red (4/10) → Red (3/9), Green (6/9); Green (6/10) → Red (4/9), Green (5/9). After one counter is out, 9 are left, and the colour taken has one fewer.",
+     "P(green, green) = 6/10 × 5/9 = 30/90 = 1/3.",
+     "Different colours = the path RG or the path GR: 4/10 × 6/9 + 6/10 × 4/9 = 24/90 + 24/90 = 48/90 = 8/15.",
+     "P(red, red) = 4/10 × 3/9 = 12/90. Check: 12/90 + 48/90 + 30/90 = 90/90 = 1.",
+     "With replacement the second pick is the same as the first: P(green, green) = 6/10 × 6/10 = 36/100 = 9/25 = 0.36, a little more than 1/3 ≈ 0.333, because without replacement there is one green fewer for the second pick."
+    ],
+    "fr": [
+     "Arbre tapé : Rouge (4/10) → Rouge (3/9), Vert (6/9) ; Vert (6/10) → Rouge (4/9), Vert (5/9). Une fois un jeton sorti, il en reste 9, et la couleur tirée en a un de moins.",
+     "P(vert, vert) = 6/10 × 5/9 = 30/90 = 1/3.",
+     "Couleurs différentes = le chemin RV ou le chemin VR : 4/10 × 6/9 + 6/10 × 4/9 = 24/90 + 24/90 = 48/90 = 8/15.",
+     "P(rouge, rouge) = 4/10 × 3/9 = 12/90. Vérification : 12/90 + 48/90 + 30/90 = 90/90 = 1.",
+     "Avec remise, le deuxième tirage est pareil au premier : P(vert, vert) = 6/10 × 6/10 = 36/100 = 9/25 = 0,36, un peu plus que 1/3 ≈ 0,333, car sans remise il y a un vert de moins pour le deuxième tirage."
+    ],
+    "ht": [
+     "Pye bwa tape: Wouj (4/10) → Wouj (3/9), Vèt (6/9); Vèt (6/10) → Wouj (4/9), Vèt (5/9). Apre yon jeton soti, 9 rete, e koulè yo pran an gen youn mwens.",
+     "P(vèt, vèt) = 6/10 × 5/9 = 30/90 = 1/3.",
+     "Koulè diferan = chemen WV oswa chemen VW: 4/10 × 6/9 + 6/10 × 4/9 = 24/90 + 24/90 = 48/90 = 8/15.",
+     "P(wouj, wouj) = 4/10 × 3/9 = 12/90. Verifikasyon: 12/90 + 48/90 + 30/90 = 90/90 = 1.",
+     "Ak remete, dezyèm tiraj la menm jan ak premye a: P(vèt, vèt) = 6/10 × 6/10 = 36/100 = 9/25 = 0.36, yon ti kras plis pase 1/3 ≈ 0.333, paske san remete gen yon vèt mwens pou dezyèm tiraj la."
+    ],
+    "es": [
+     "Árbol escrito: Roja (4/10) → Roja (3/9), Verde (6/9); Verde (6/10) → Roja (4/9), Verde (5/9). Después de sacar una ficha quedan 9, y el color sacado tiene una menos.",
+     "P(verde, verde) = 6/10 × 5/9 = 30/90 = 1/3.",
+     "Colores distintos = el camino RV o el camino VR: 4/10 × 6/9 + 6/10 × 4/9 = 24/90 + 24/90 = 48/90 = 8/15.",
+     "P(roja, roja) = 4/10 × 3/9 = 12/90. Comprobación: 12/90 + 48/90 + 30/90 = 90/90 = 1.",
+     "Con reemplazo, la segunda extracción es igual que la primera: P(verde, verde) = 6/10 × 6/10 = 36/100 = 9/25 = 0,36, un poco más que 1/3 ≈ 0,333, porque sin reemplazo hay una verde menos para la segunda extracción."
+    ]
+   },
+   "answer": {
+    "en": "(b) 1/3; (c) 8/15; (d) 9/25 = 0.36 with replacement, a little more than 1/3",
+    "fr": "(b) 1/3 ; (c) 8/15 ; (d) 9/25 = 0,36 avec remise, un peu plus que 1/3",
+    "ht": "(b) 1/3; (c) 8/15; (d) 9/25 = 0.36 ak remete, yon ti kras plis pase 1/3",
+    "es": "(b) 1/3; (c) 8/15; (d) 9/25 = 0,36 con reemplazo, un poco más que 1/3"
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Compound events by systematic lists (two coins, three coins, a coin and a dice) and two-way tables for two dice: sums, differences and products",
+    "fr": "Événements composés par des listes méthodiques (deux pièces, trois pièces, une pièce et un dé) et tableaux à double entrée pour deux dés : sommes, différences et produits",
+    "ht": "Evènman konpoze ak lis ak metòd (de pyès monnen, twa pyès monnen, yon pyès monnen ak yon zo) ak tablo de antre pou de zo: sòm, diferans ak pwodwi",
+    "es": "Sucesos compuestos con listas sistemáticas (dos monedas, tres monedas, una moneda y un dado) y tablas de doble entrada para dos dados: sumas, diferencias y productos"
+   },
+   "world": {
+    "en": "Dominoes are very popular in Haiti and across the Caribbean. A standard double-six set has 28 tiles, and a two-way table explains why. The ends of a tile show the numbers 0 to 6, so a table of 'first end, second end' has 7 × 7 = 49 cells. The 7 doubles (0–0 up to 6–6) are on the diagonal. The other 42 cells come in pairs such as 2–5 and 5–2, which are the same tile turned round, so they give 42 ÷ 2 = 21 tiles. In all, 21 + 7 = 28 tiles. With two dice it is different: (2,5) and (5,2) are two separate outcomes, which is why there are 36 of them.",
+    "fr": "Les dominos sont très populaires en Haïti et dans toute la Caraïbe. Un jeu standard double-six a 28 dominos, et un tableau à double entrée explique pourquoi. Les deux moitiés d’un domino portent les nombres 0 à 6, donc un tableau « première moitié, deuxième moitié » a 7 × 7 = 49 cases. Les 7 doubles (de 0–0 à 6–6) sont sur la diagonale. Les 42 autres cases vont par paires comme 2–5 et 5–2, qui sont le même domino retourné, et donnent donc 42 ÷ 2 = 21 dominos. En tout, 21 + 7 = 28 dominos. Avec deux dés, c’est différent : (2,5) et (5,2) sont deux issues distinctes, et c’est pourquoi il y en a 36.",
+    "ht": "Domino popilè anpil ann Ayiti ak nan tout Karayib la. Yon jwèt domino nòmal doub-sis gen 28 domino, e yon tablo de antre eksplike poukisa. De bout yon domino gen nonb 0 rive 6, kidonk yon tablo « premye bout, dezyèm bout » gen 7 × 7 = 49 kaz. 7 doub yo (0–0 rive 6–6) sou dyagonal la. 42 lòt kaz yo mache de pa de, tankou 2–5 ak 5–2, ki se menm domino a lè ou vire l, kidonk yo bay 42 ÷ 2 = 21 domino. An tout, 21 + 7 = 28 domino. Ak de zo, se pa menm bagay: (2,5) ak (5,2) se de rezilta separe, se poutèt sa genyen 36.",
+    "es": "El dominó es muy popular en Haití y en todo el Caribe. Un juego estándar doble seis tiene 28 fichas, y una tabla de doble entrada explica por qué. Las dos mitades de una ficha llevan los números del 0 al 6, así que una tabla «primera mitad, segunda mitad» tiene 7 × 7 = 49 casillas. Los 7 dobles (del 0–0 al 6–6) están en la diagonal. Las otras 42 casillas van en parejas como 2–5 y 5–2, que son la misma ficha girada, así que dan 42 ÷ 2 = 21 fichas. En total, 21 + 7 = 28 fichas. Con dos dados es distinto: (2,5) y (5,2) son dos resultados separados, y por eso hay 36."
+   }
+  },
+  {
+   "focus": {
+    "en": "The counting (product) principle: outfits, menus, codes and number plates, with and without repeats",
+    "fr": "Le principe multiplicatif : tenues, menus, codes et plaques d’immatriculation, avec et sans répétition",
+    "ht": "Prensip miltiplikasyon an: rad, meni, kòd ak plak machin, ak repetisyon e san repetisyon",
+    "es": "El principio multiplicativo: ropa, menús, códigos y placas de matrícula, con y sin repetición"
+   },
+   "world": {
+    "en": "Many phones can be locked with a 4-digit PIN. With the digits 0 to 9 there are 10 × 10 × 10 × 10 = 10 000 possible codes, so a stranger guessing once at random has a chance of only 1/10 000 — and many phones make you wait after several wrong tries. Restaurants use the same multiplication: a made-up restaurant in Port-au-Prince offers 3 starters (for example akra or pikliz salad), 4 main dishes (diri ak pwa with griyo, legim, poul an sòs or fish) and 2 fresh juices, so 3 × 4 × 2 = 24 different meals (made-up prices from 450 to 700 gourdes). Number plates in many countries mix letters and digits, and each extra symbol multiplies the number of possible plates.",
+    "fr": "Beaucoup de téléphones peuvent être verrouillés par un code PIN à 4 chiffres. Avec les chiffres 0 à 9, il y a 10 × 10 × 10 × 10 = 10 000 codes possibles, donc un inconnu qui essaie une fois au hasard n’a qu’une chance de 1/10 000 — et beaucoup de téléphones font attendre après plusieurs essais faux. Les restaurants utilisent la même multiplication : un restaurant inventé de Port-au-Prince propose 3 entrées (par exemple des akra ou une salade de pikliz), 4 plats principaux (diri ak pwa avec griot, légumes, poulet en sauce ou poisson) et 2 jus frais, donc 3 × 4 × 2 = 24 repas différents (prix inventés de 450 à 700 gourdes). Dans beaucoup de pays, les plaques d’immatriculation mêlent lettres et chiffres, et chaque symbole en plus multiplie le nombre de plaques possibles.",
+    "ht": "Anpil telefòn ka fèmen ak yon kòd PIN 4 chif. Ak chif 0 rive 9, gen 10 × 10 × 10 × 10 = 10 000 kòd posib, kidonk yon moun ki pa konnen kòd la e ki eseye yon fwa o aza gen yon chans 1/10 000 sèlman — e anpil telefòn fè ou tann apre plizyè move esè. Restoran sèvi ak menm miltiplikasyon an: yon restoran envante nan Pòtoprens ofri 3 antre (pa egzanp akra oswa salad pikliz), 4 plat prensipal (diri ak pwa ak griyo, legim, poul an sòs oswa pwason) ak 2 ji fre, kidonk 3 × 4 × 2 = 24 manje diferan (pri envante soti 450 rive 700 goud). Nan anpil peyi, plak machin melanje lèt ak chif, e chak senbòl anplis miltipliye kantite plak ki posib.",
+    "es": "Muchos teléfonos se pueden bloquear con un PIN de 4 cifras. Con los dígitos del 0 al 9 hay 10 × 10 × 10 × 10 = 10 000 códigos posibles, así que un desconocido que prueba una vez al azar tiene solo una probabilidad de 1/10 000, y muchos teléfonos hacen esperar después de varios intentos fallidos. Los restaurantes usan la misma multiplicación: un restaurante inventado de Puerto Príncipe ofrece 3 entradas (por ejemplo akra o ensalada de pikliz), 4 platos principales (diri ak pwa con griot, verduras, pollo en salsa o pescado) y 2 jugos naturales, así que 3 × 4 × 2 = 24 comidas distintas (precios inventados de 450 a 700 gourdes). En muchos países las placas de matrícula mezclan letras y cifras, y cada símbolo de más multiplica el número de placas posibles."
+   }
+  },
+  {
+   "focus": {
+    "en": "Tree diagrams typed as lines; independent events: multiply along the branches, add the results of the paths for 'or'",
+    "fr": "Arbres tapés en lignes ; événements indépendants : multiplier le long des branches, additionner les résultats des chemins pour le « ou »",
+    "ht": "Pye bwa tape an liy; evènman endepandan: miltipliye sou branch yo, adisyone rezilta chemen yo pou « oswa »",
+    "es": "Diagramas de árbol escritos en líneas; sucesos independientes: multiplicar a lo largo de las ramas, sumar los resultados de los caminos para la «o»"
+   },
+   "world": {
+    "en": "In football, when a knockout match is still level after extra time, it usually goes to a penalty shoot-out, which starts with five kicks for each team. Several Africa Cup of Nations finals have been decided this way, for example Senegal's win over Egypt in early 2022. A tree diagram helps a coach think: if a made-up player scores 8 penalties in 10 and the next made-up player 7 in 10, and the kicks are treated as independent, the chance that both score is 0.8 × 0.7 = 0.56. Real players are not dice, so such numbers are only rough estimates from past records.",
+    "fr": "Au football, quand un match à élimination directe est encore à égalité après la prolongation, il se termine en général par une séance de tirs au but, qui commence par cinq tirs pour chaque équipe. Plusieurs finales de la Coupe d’Afrique des nations se sont jouées ainsi, par exemple la victoire du Sénégal sur l’Égypte au début de 2022. Un arbre aide un entraîneur à réfléchir : si une joueuse inventée marque 8 penaltys sur 10 et la suivante 7 sur 10, et qu’on traite les tirs comme indépendants, la probabilité que les deux marquent est 0,8 × 0,7 = 0,56. De vrais joueurs ne sont pas des dés : ces nombres ne sont que des estimations grossières tirées des résultats passés.",
+    "ht": "Nan foutbòl, lè yon match eliminasyon toujou egal apre tan siplemantè, li konn fini ak yon seri tire penalite, ki kòmanse ak senk choute pou chak ekip. Plizyè final Koup Dafrik Nasyon yo fini konsa, pa egzanp lè Senegal te bat Ejip nan kòmansman ane 2022. Yon pye bwa ede yon antrenè reflechi: si yon jwè envante make 8 penalite sou 10 e pwochen jwè envante a 7 sou 10, e nou konsidere choute yo endepandan, chans pou toude make se 0.8 × 0.7 = 0.56. Vrè jwè se pa zo, kidonk nonb sa yo se estimasyon apeprè sèlman apati rezilta ki pase.",
+    "es": "En el fútbol, cuando un partido eliminatorio sigue empatado después de la prórroga, suele decidirse en una tanda de penaltis, que empieza con cinco tiros para cada equipo. Varias finales de la Copa Africana de Naciones se han decidido así, por ejemplo la victoria de Senegal sobre Egipto a comienzos de 2022. Un diagrama de árbol ayuda a un entrenador a pensar: si una jugadora inventada marca 8 penaltis de 10 y la siguiente, también inventada, 7 de 10, y se tratan los tiros como independientes, la probabilidad de que las dos marquen es 0,8 × 0,7 = 0,56. Las jugadoras reales no son dados, así que esos números son solo estimaciones aproximadas a partir de resultados pasados."
+   }
+  },
+  {
+   "focus": {
+    "en": "'At least one' = 1 − P(none); dependent events: picking without replacement, changing fractions, comparing with replacement",
+    "fr": "« Au moins un » = 1 − P(aucun) ; événements dépendants : tirages sans remise, fractions qui changent, comparaison avec remise",
+    "ht": "« Omwen youn » = 1 − P(okenn); evènman depandan: tiraj san remete, fraksyon ki chanje, konpare ak remete",
+    "es": "«Al menos uno» = 1 − P(ninguno); sucesos dependientes: extracciones sin reemplazo, fracciones que cambian, comparación con reemplazo"
+   },
+   "world": {
+    "en": "Ludo comes from Pachisi, an old board game from India, and is played in homes in many countries, from Nigeria and Ghana to Haiti. In many versions a piece can only leave its home on a 6. The chance of getting no 6 in three rolls is 5/6 × 5/6 × 5/6 = 125/216 ≈ 0.58, so the chance of at least one 6 in three rolls is only about 0.42. In France in 1654, the mathematicians Blaise Pascal and Pierre de Fermat wrote letters to each other about dice-game questions of this kind; their work is often described as one of the starting points of probability theory. Lotteries, including borlette, show the other side: every extra number you must match multiplies the number of possible results, so the chance of winning is tiny.",
+    "fr": "Le ludo (jeu des petits chevaux dans certaines versions) vient du Pachisi, un ancien jeu de plateau de l’Inde, et se joue dans les maisons de nombreux pays, du Nigeria et du Ghana jusqu’en Haïti. Dans beaucoup de versions, un pion ne peut sortir de sa maison que sur un 6. La probabilité de n’avoir aucun 6 en trois lancers est 5/6 × 5/6 × 5/6 = 125/216 ≈ 0,58, donc la probabilité d’au moins un 6 en trois lancers n’est que d’environ 0,42. En France, en 1654, les mathématiciens Blaise Pascal et Pierre de Fermat se sont écrit des lettres sur des questions de jeux de dés de ce genre ; leurs travaux sont souvent présentés comme l’un des points de départ de la théorie des probabilités. Les loteries, dont la borlette, montrent l’autre côté : chaque numéro de plus à trouver multiplie le nombre de résultats possibles, donc la chance de gagner est minuscule.",
+    "ht": "Ludo soti nan Pachisi, yon ansyen jwèt tablo nan peyi Lend, e moun jwe l lakay yo nan anpil peyi, soti Nijerya ak Gana rive Ayiti. Nan anpil vèsyon, yon pyon ka soti lakay li sèlman sou yon 6. Chans pou pa jwenn okenn 6 nan twa kout se 5/6 × 5/6 × 5/6 = 125/216 ≈ 0.58, kidonk chans pou jwenn omwen yon 6 nan twa kout se anviwon 0.42 sèlman. An Frans an 1654, matematisyen Blaise Pascal ak Pierre de Fermat te ekri youn lòt lèt sou kesyon jwèt zo konsa; yo souvan prezante travay yo kòm youn nan pwen depa teyori pwobabilite. Lotri, tankou bòlèt, montre lòt bò a: chak nimewo anplis ou dwe jwenn miltipliye kantite rezilta ki posib, kidonk chans pou genyen piti anpil.",
+    "es": "El ludo (parchís en algunas versiones) viene del Pachisi, un antiguo juego de tablero de la India, y se juega en casas de muchos países, desde Nigeria y Ghana hasta Haití. En muchas versiones una ficha solo puede salir de su casa con un 6. La probabilidad de no sacar ningún 6 en tres lanzamientos es 5/6 × 5/6 × 5/6 = 125/216 ≈ 0,58, así que la probabilidad de al menos un 6 en tres lanzamientos es solo de unos 0,42. En Francia, en 1654, los matemáticos Blaise Pascal y Pierre de Fermat se escribieron cartas sobre preguntas de juegos de dados de este tipo; su trabajo suele presentarse como uno de los puntos de partida de la teoría de la probabilidad. Las loterías, incluida la borlette, muestran el otro lado: cada número de más que hay que acertar multiplica el número de resultados posibles, así que la probabilidad de ganar es minúscula."
+   }
+  },
+  {
+   "focus": {
+    "en": "Expected counts from compound probabilities; two-way tables and frequency trees of survey data; simulating a compound event",
+    "fr": "Effectifs attendus à partir de probabilités composées ; tableaux à double entrée et arbres d’effectifs de données d’enquête ; simuler un événement composé",
+    "ht": "Kantite nou atann apati pwobabilite konpoze; tablo de antre ak pye bwa kantite pou done sondaj; simile yon evènman konpoze",
+    "es": "Conteos esperados a partir de probabilidades compuestas; tablas de doble entrada y árboles de frecuencias de datos de encuestas; simular un suceso compuesto"
+   },
+   "world": {
+    "en": "In the 1800s Gregor Mendel crossed pea plants, and in the early 1900s the British geneticist Reginald Punnett made popular the square that now carries his name. A Punnett square IS a two-way table: if each parent plant passes on A or a with equal chance, the table 'from parent 1 / from parent 2' has the four cells AA, Aa, aA and aa, so P(aa) = 1/4 — which fits the roughly 3 : 1 ratio of the dominant to the recessive trait that Mendel is reported to have seen. Health workers and schools in Haiti and elsewhere use two-way tables of survey data in the same way, for example to compare how often two groups of people answer 'yes'.",
+    "fr": "Au XIXe siècle, Gregor Mendel a croisé des plants de pois, et au début du XXe siècle le généticien britannique Reginald Punnett a rendu populaire le tableau qui porte aujourd’hui son nom. Un échiquier de Punnett EST un tableau à double entrée : si chaque plante parent transmet A ou a avec la même probabilité, le tableau « du parent 1 / du parent 2 » a les quatre cases AA, Aa, aA et aa, donc P(aa) = 1/4 — ce qui correspond au rapport d’environ 3 : 1 entre le caractère dominant et le caractère récessif que Mendel aurait observé. Les agents de santé et les écoles, en Haïti et ailleurs, utilisent de la même façon des tableaux à double entrée de données d’enquête, par exemple pour comparer la fréquence des « oui » dans deux groupes de personnes.",
+    "ht": "Nan ane 1800 yo, Gregor Mendel te kwaze pye pwa, e nan kòmansman ane 1900 yo, jenetisyen Britanik Reginald Punnett te fè moun konnen tablo ki pote non li jodi a. Yon kare Punnett SE yon tablo de antre: si chak pye paran bay A oswa a ak menm chans, tablo « nan paran 1 / nan paran 2 » a gen kat kaz AA, Aa, aA ak aa, kidonk P(aa) = 1/4 — sa mache ak rapò anviwon 3 : 1 ant karaktè dominan an ak karaktè resesif la yo di Mendel te wè. Travayè sante ak lekòl ann Ayiti ak lòt kote sèvi ak tablo de antre pou done sondaj menm jan an, pa egzanp pou konpare konbyen fwa de gwoup moun reponn « wi ».",
+    "es": "En el siglo XIX, Gregor Mendel cruzó plantas de guisante, y a comienzos del siglo XX el genetista británico Reginald Punnett hizo popular el cuadro que hoy lleva su nombre. Un cuadro de Punnett ES una tabla de doble entrada: si cada planta progenitora transmite A o a con la misma probabilidad, la tabla «del progenitor 1 / del progenitor 2» tiene las cuatro casillas AA, Aa, aA y aa, así que P(aa) = 1/4, lo que encaja con la razón de más o menos 3 : 1 entre el rasgo dominante y el recesivo que, según se cuenta, observó Mendel. Los trabajadores de salud y las escuelas, en Haití y en otros lugares, usan del mismo modo tablas de doble entrada con datos de encuestas, por ejemplo para comparar con qué frecuencia dos grupos de personas responden «sí»."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Spinner A has 3 equal sectors numbered 1, 2, 3 and spinner B has 4 equal sectors numbered 1, 2, 3, 4. Both are spun and the two numbers are multiplied. (a) Type the two-way table of products as three rows (one row for each number on A). (b) How many equally likely outcomes are there? (c) Find P(the product is even). (d) Find P(the product is greater than 6). (e) About how many times would you expect a product of 6 in 60 spins of both spinners? Type each step of your working.",
+   "fr": "La roue A a 3 secteurs égaux numérotés 1, 2, 3 et la roue B a 4 secteurs égaux numérotés 1, 2, 3, 4. On fait tourner les deux et on multiplie les deux nombres. (a) Tape le tableau à double entrée des produits en trois lignes (une ligne pour chaque nombre de A). (b) Combien y a-t-il d’issues équiprobables ? (c) Calcule P(le produit est pair). (d) Calcule P(le produit est supérieur à 6). (e) Environ combien de fois attends-tu un produit égal à 6 en 60 tours des deux roues ? Tape chaque étape de ton calcul.",
+   "ht": "Wou A gen 3 sektè egal ak nimewo 1, 2, 3 e wou B gen 4 sektè egal ak nimewo 1, 2, 3, 4. Yo fè toude vire epi yo miltipliye de nonb yo. (a) Tape tablo de antre pwodwi yo an twa liy (yon liy pou chak nonb sou A). (b) Konbyen rezilta ki gen menm chans ki genyen? (c) Jwenn P(pwodwi a pè). (d) Jwenn P(pwodwi a pi gwo pase 6). (e) Anviwon konbyen fwa ou ta atann yon pwodwi 6 nan 60 fwa ou fè toude wou yo vire? Tape chak etap kalkil ou.",
+   "es": "La ruleta A tiene 3 sectores iguales numerados 1, 2, 3 y la ruleta B tiene 4 sectores iguales numerados 1, 2, 3, 4. Se giran las dos y se multiplican los dos números. (a) Escribe la tabla de doble entrada de los productos en tres filas (una fila por cada número de A). (b) ¿Cuántos resultados igualmente probables hay? (c) Halla P(el producto es par). (d) Halla P(el producto es mayor que 6). (e) ¿Aproximadamente cuántas veces esperarías un producto de 6 en 60 giros de las dos ruletas? Escribe cada paso de tu cálculo."
+  },
+  {
+   "en": "A made-up restaurant in Cap-Haïtien offers 4 starters, 5 main dishes and 3 drinks; a meal is one of each. (a) How many different meals are there? (b) 2 of the main dishes are vegetarian. How many meals have a vegetarian main dish, and what is the probability that a meal chosen at random has one? (c) The restaurant gives each table a code of 3 different letters taken from A, B, C, D, E. How many codes are possible? (d) How many would there be if letters could repeat? Type each step of your working.",
+   "fr": "Un restaurant inventé du Cap-Haïtien propose 4 entrées, 5 plats principaux et 3 boissons ; un repas comprend un de chaque. (a) Combien y a-t-il de repas différents ? (b) 2 des plats principaux sont végétariens. Combien de repas ont un plat principal végétarien, et quelle est la probabilité qu’un repas choisi au hasard en ait un ? (c) Le restaurant donne à chaque table un code de 3 lettres différentes prises parmi A, B, C, D, E. Combien de codes sont possibles ? (d) Combien y en aurait-il si les lettres pouvaient se répéter ? Tape chaque étape de ton calcul.",
+   "ht": "Yon restoran envante nan Okap ofri 4 antre, 5 plat prensipal ak 3 bwason; yon manje gen youn nan chak. (a) Konbyen manje diferan ki genyen? (b) 2 nan plat prensipal yo vejetaryen. Konbyen manje ki gen yon plat prensipal vejetaryen, e ki pwobabilite pou yon manje yo chwazi o aza genyen youn? (c) Restoran an bay chak tab yon kòd 3 lèt diferan yo pran nan A, B, C, D, E. Konbyen kòd ki posib? (d) Konbyen ki ta genyen si lèt yo te ka repete? Tape chak etap kalkil ou.",
+   "es": "Un restaurante inventado de Cabo Haitiano ofrece 4 entradas, 5 platos principales y 3 bebidas; una comida lleva uno de cada. (a) ¿Cuántas comidas distintas hay? (b) 2 de los platos principales son vegetarianos. ¿Cuántas comidas tienen un plato principal vegetariano y cuál es la probabilidad de que una comida elegida al azar tenga uno? (c) El restaurante da a cada mesa un código de 3 letras distintas tomadas de A, B, C, D, E. ¿Cuántos códigos son posibles? (d) ¿Cuántos habría si las letras se pudieran repetir? Escribe cada paso de tu cálculo."
+  },
+  {
+   "en": "A made-up box holds 12 pens, and 3 of them do not work. Two pens are taken at random, one after the other, without replacement. (a) Type the tree with the correct fractions on all four branches of the second stage. (b) Find P(both pens do not work). (c) Find P(at least one pen does not work) using the complement. (d) Find the same probability if the first pen is put back before the second is taken, and explain why the two answers differ. Type each step of your working.",
+   "fr": "Une boîte inventée contient 12 stylos, dont 3 ne marchent pas. On prend deux stylos au hasard, l’un après l’autre, sans remise. (a) Tape l’arbre avec les bonnes fractions sur les quatre branches de la deuxième étape. (b) Calcule P(les deux stylos ne marchent pas). (c) Calcule P(au moins un stylo ne marche pas) à l’aide du contraire. (d) Calcule la même probabilité si on remet le premier stylo avant de prendre le deuxième, et explique pourquoi les deux réponses sont différentes. Tape chaque étape de ton calcul.",
+   "ht": "Yon bwat envante gen 12 plim, e 3 ladan yo pa mache. Yo pran de plim o aza, youn apre lòt, san remete. (a) Tape pye bwa a ak bon fraksyon yo sou kat branch dezyèm etap la. (b) Jwenn P(toude plim yo pa mache). (c) Jwenn P(omwen yon plim pa mache) ak konpleman an. (d) Jwenn menm pwobabilite a si yo remete premye plim lan anvan yo pran dezyèm lan, epi eksplike poukisa de repons yo diferan. Tape chak etap kalkil ou.",
+   "es": "Una caja inventada tiene 12 bolígrafos, y 3 de ellos no funcionan. Se sacan dos bolígrafos al azar, uno tras otro, sin reemplazo. (a) Escribe el árbol con las fracciones correctas en las cuatro ramas de la segunda etapa. (b) Halla P(los dos bolígrafos no funcionan). (c) Halla P(al menos un bolígrafo no funciona) usando el complemento. (d) Halla la misma probabilidad si el primer bolígrafo se devuelve antes de sacar el segundo, y explica por qué las dos respuestas son distintas. Escribe cada paso de tu cálculo."
+  },
+  {
+   "en": "A made-up survey asked 160 shoppers at a market in Les Cayes whether they bought mangoes. 90 were women and 70 were men; 54 of the women and 28 of the men bought mangoes. (a) Type the two-way table (rows: women, men, total; columns: mangoes, no mangoes, total). (b) Type the frequency tree. (c) Find P(a shopper chosen at random bought mangoes). (d) What fraction of the men bought mangoes, and what fraction of the women? (e) If the pattern stays the same, about how many of 400 shoppers would buy mangoes? Type each step of your working.",
+   "fr": "Une enquête inventée a demandé à 160 clients d’un marché des Cayes s’ils avaient acheté des mangues. 90 étaient des femmes et 70 des hommes ; 54 des femmes et 28 des hommes ont acheté des mangues. (a) Tape le tableau à double entrée (lignes : femmes, hommes, total ; colonnes : mangues, pas de mangues, total). (b) Tape l’arbre d’effectifs. (c) Calcule P(un client choisi au hasard a acheté des mangues). (d) Quelle proportion des hommes a acheté des mangues, et quelle proportion des femmes ? (e) Si la tendance reste la même, environ combien de clients sur 400 achèteraient des mangues ? Tape chaque étape de ton calcul.",
+   "ht": "Yon sondaj envante te mande 160 moun k ap achte nan yon mache Okay si yo te achte mango. 90 te fanm e 70 te gason; 54 nan fanm yo ak 28 nan gason yo te achte mango. (a) Tape tablo de antre a (liy: fanm, gason, total; kolòn: mango, pa mango, total). (b) Tape pye bwa kantite a. (c) Jwenn P(yon moun yo chwazi o aza te achte mango). (d) Ki fraksyon gason yo ki te achte mango, e ki fraksyon fanm yo? (e) Si tandans lan rete menm jan, anviwon konbyen moun sou 400 ki ta achte mango? Tape chak etap kalkil ou.",
+   "es": "Una encuesta inventada preguntó a 160 compradores de un mercado de Les Cayes si habían comprado mangos. 90 eran mujeres y 70 hombres; 54 de las mujeres y 28 de los hombres compraron mangos. (a) Escribe la tabla de doble entrada (filas: mujeres, hombres, total; columnas: mangos, sin mangos, total). (b) Escribe el árbol de frecuencias. (c) Halla P(un comprador elegido al azar compró mangos). (d) ¿Qué fracción de los hombres compró mangos y qué fracción de las mujeres? (e) Si la tendencia se mantiene, ¿aproximadamente cuántos de 400 compradores comprarían mangos? Escribe cada paso de tu cálculo."
+  }
+ ],
+ "task": {
+  "en": "A two-dice investigation in the built-in sheet (🛠). You need two ordinary dice (or one dice rolled twice for each turn). You will roll them 36 times, add the two scores each time and sort the sums into 7 groups. (1) Type these labels in A1 to A7: sum 2-3, sum 4-5, sum 6, sum 7, sum 8, sum 9-10, sum 11-12. (2) Roll the two dice 36 times and keep a tally on paper. Type the count for each group in B1 to B7. (3) In B8 type =SUM(B1:B7): it must show 36. (4) In C1 type =B1/B8, in C2 type =B2/B8, and so on down to C7 =B7/B8: the relative frequency of each group. In C8 type =SUM(C1:C7): it must show 1. (5) Theory from the 36-cell table: the groups have 3, 7, 5, 6, 5, 7 and 3 cells out of 36. In A9 type: theory sum 7. In B9 type =6/36 and in C9 type =C4-B9 (how far your result for a sum of 7 is from 1/6). In A10 type: theory 2-3 or 11-12. In B10 type =6/36 and in C10 type =C1+C7-B10. (6) Press the bar-chart button for column B: the bars should look roughly like a hill with the top at sum 7. (7) In your journal, type: which group came up most often and which least; for each group, your count next to the theoretical count (3, 7, 5, 6, 5, 7, 3); the expected number of sums of 7 in 36 rolls (6) and in 360 rolls (60); and why a group such as 'sum 6' (5 cells) can come up more often than 'sum 7' (6 cells) in only 36 rolls. No outside websites: only this lesson, your family and the built-in tools.",
+  "fr": "Une enquête avec deux dés dans le tableur intégré (🛠). Il te faut deux dés ordinaires (ou un seul dé lancé deux fois à chaque tour). Tu vas les lancer 36 fois, additionner les deux résultats à chaque fois et ranger les sommes en 7 groupes. (1) Tape ces étiquettes dans A1 à A7 : somme 2-3, somme 4-5, somme 6, somme 7, somme 8, somme 9-10, somme 11-12. (2) Lance les deux dés 36 fois et note sur papier avec des bâtons. Tape l’effectif de chaque groupe dans B1 à B7. (3) Dans B8, tape =SUM(B1:B7) : il doit afficher 36. (4) Dans C1, tape =B1/B8, dans C2 tape =B2/B8, et ainsi de suite jusqu’à C7 =B7/B8 : la fréquence de chaque groupe. Dans C8, tape =SUM(C1:C7) : il doit afficher 1. (5) La théorie d’après le tableau de 36 cases : les groupes ont 3, 7, 5, 6, 5, 7 et 3 cases sur 36. Dans A9, tape : théorie somme 7. Dans B9, tape =6/36 et dans C9 tape =C4-B9 (l’écart entre ton résultat pour une somme de 7 et 1/6). Dans A10, tape : théorie 2-3 ou 11-12. Dans B10, tape =6/36 et dans C10 tape =C1+C7-B10. (6) Appuie sur le bouton du diagramme en barres de la colonne B : les barres devraient ressembler à peu près à une colline dont le sommet est à la somme 7. (7) Dans ton journal, tape : quel groupe est sorti le plus souvent et lequel le moins ; pour chaque groupe, ton effectif à côté de l’effectif théorique (3, 7, 5, 6, 5, 7, 3) ; le nombre attendu de sommes égales à 7 en 36 lancers (6) et en 360 lancers (60) ; et pourquoi un groupe comme « somme 6 » (5 cases) peut sortir plus souvent que « somme 7 » (6 cases) en seulement 36 lancers. Pas de sites extérieurs : seulement cette leçon, ta famille et les outils intégrés.",
+  "ht": "Yon ankèt ak de zo nan fèy kalkil entegre a (🛠). Ou bezwen de zo nòmal (oswa yon sèl zo ou voye de fwa pou chak tou). Ou pral voye yo 36 fwa, adisyone de rezilta yo chak fwa epi ranje sòm yo an 7 gwoup. (1) Tape non sa yo nan A1 rive A7: sòm 2-3, sòm 4-5, sòm 6, sòm 7, sòm 8, sòm 9-10, sòm 11-12. (2) Voye de zo yo 36 fwa epi make sou papye ak ti baton. Tape kantite pou chak gwoup nan B1 rive B7. (3) Nan B8 tape =SUM(B1:B7): li dwe montre 36. (4) Nan C1 tape =B1/B8, nan C2 tape =B2/B8, e konsa rive C7 =B7/B8: frekans relatif chak gwoup. Nan C8 tape =SUM(C1:C7): li dwe montre 1. (5) Teyori a dapre tablo 36 kaz la: gwoup yo gen 3, 7, 5, 6, 5, 7 ak 3 kaz sou 36. Nan A9 tape: teyori sòm 7. Nan B9 tape =6/36 e nan C9 tape =C4-B9 (konbyen rezilta ou pou sòm 7 lwen 1/6). Nan A10 tape: teyori 2-3 oswa 11-12. Nan B10 tape =6/36 e nan C10 tape =C1+C7-B10. (6) Peze bouton graf ak ba pou kolòn B: ba yo ta dwe sanble apeprè ak yon ti mòn ki gen tèt li nan sòm 7. (7) Nan jounal ou, tape: ki gwoup ki soti pi souvan ak kilès ki soti mwens; pou chak gwoup, kantite ou bò kote kantite teyorik la (3, 7, 5, 6, 5, 7, 3); kantite sòm 7 nou atann nan 36 kout (6) ak nan 360 kout (60); ak poukisa yon gwoup tankou « sòm 6 » (5 kaz) ka soti pi souvan pase « sòm 7 » (6 kaz) nan sèlman 36 kout. Pa gen sit deyò: sèlman leson sa a, fanmi ou ak zouti entegre yo.",
+  "es": "Una investigación con dos dados en la hoja de cálculo integrada (🛠). Necesitas dos dados normales (o un solo dado lanzado dos veces en cada turno). Los lanzarás 36 veces, sumarás los dos puntos cada vez y ordenarás las sumas en 7 grupos. (1) Escribe estas etiquetas en A1 a A7: suma 2-3, suma 4-5, suma 6, suma 7, suma 8, suma 9-10, suma 11-12. (2) Lanza los dos dados 36 veces y anota en papel con palitos. Escribe el conteo de cada grupo en B1 a B7. (3) En B8 escribe =SUM(B1:B7): debe mostrar 36. (4) En C1 escribe =B1/B8, en C2 escribe =B2/B8, y así hasta C7 =B7/B8: la frecuencia relativa de cada grupo. En C8 escribe =SUM(C1:C7): debe mostrar 1. (5) La teoría según la tabla de 36 casillas: los grupos tienen 3, 7, 5, 6, 5, 7 y 3 casillas de 36. En A9 escribe: teoría suma 7. En B9 escribe =6/36 y en C9 escribe =C4-B9 (qué tan lejos está tu resultado para la suma 7 de 1/6). En A10 escribe: teoría 2-3 o 11-12. En B10 escribe =6/36 y en C10 escribe =C1+C7-B10. (6) Pulsa el botón del diagrama de barras de la columna B: las barras deberían parecerse más o menos a una colina con la cima en la suma 7. (7) En tu diario, escribe qué grupo salió más veces y cuál menos; para cada grupo, tu conteo junto al conteo teórico (3, 7, 5, 6, 5, 7, 3); el número esperado de sumas de 7 en 36 lanzamientos (6) y en 360 lanzamientos (60); y por qué un grupo como «suma 6» (5 casillas) puede salir más veces que «suma 7» (6 casillas) en solo 36 lanzamientos. Sin sitios externos: solo esta lección, tu familia y las herramientas integradas."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M6.PR1 — Simple probability as a fraction): A made-up spinner has 8 equal sectors: 3 are blue and 5 are yellow. It is spun once. What is the probability that it lands on blue? Give a fraction.",
+    "fr": "Révision (M6.PR1 — Probabilité simple sous forme de fraction) : Une roue inventée a 8 secteurs égaux : 3 sont bleus et 5 sont jaunes. On la fait tourner une fois. Quelle est la probabilité qu’elle s’arrête sur le bleu ? Donne une fraction.",
+    "ht": "Revizyon (M6.PR1 — Pwobabilite senp an fraksyon): Yon wou envante gen 8 sektè egal: 3 ble e 5 jòn. Yo fè l vire yon fwa. Ki pwobabilite pou li kanpe sou ble? Bay yon fraksyon.",
+    "es": "Repaso (M6.PR1 — Probabilidad simple como fracción): Una ruleta inventada tiene 8 sectores iguales: 3 son azules y 5 amarillos. Se gira una vez. ¿Cuál es la probabilidad de que caiga en azul? Da una fracción."
+   },
+   "a": "3/8",
+   "calc": "3/(3+5)",
+   "why": {
+    "en": "The 8 sectors are equal, so they are 8 equally likely outcomes, and 3 are blue: P(blue) = 3/8. The bottom is the TOTAL (8), not the number of yellow sectors.",
+    "fr": "Les 8 secteurs sont égaux, ce sont donc 8 issues équiprobables, dont 3 bleues : P(bleu) = 3/8. Le dénominateur est le TOTAL (8), pas le nombre de secteurs jaunes.",
+    "ht": "8 sektè yo egal, kidonk se 8 rezilta ki gen menm chans, e 3 ble: P(ble) = 3/8. Anba a se TOTAL la (8), pa kantite sektè jòn yo.",
+    "es": "Los 8 sectores son iguales, así que son 8 resultados igualmente probables, y 3 son azules: P(azul) = 3/8. El denominador es el TOTAL (8), no el número de sectores amarillos."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M7.SP3 — Probability: theoretical and experimental): A made-up spinner lands on green with probability 0.15. It is spun 240 times. How many greens do you expect?",
+    "fr": "Révision (M7.SP3 — Probabilités théoriques et expérimentales) : Une roue inventée s’arrête sur le vert avec une probabilité de 0,15. On la fait tourner 240 fois. Combien de verts attends-tu ?",
+    "ht": "Revizyon (M7.SP3 — Pwobabilite teyorik ak eksperimantal): Yon wou envante kanpe sou vèt ak pwobabilite 0.15. Yo fè l vire 240 fwa. Konbyen vèt ou atann?",
+    "es": "Repaso (M7.SP3 — Probabilidad teórica y experimental): Una ruleta inventada cae en verde con probabilidad 0,15. Se gira 240 veces. ¿Cuántos verdes esperas?"
+   },
+   "a": "36",
+   "calc": "240*15/100",
+   "why": {
+    "en": "Expected number = probability × trials = 0.15 × 240 = 36. It is what happens on average, so the real count could be a little more or less.",
+    "fr": "Nombre attendu = probabilité × nombre d’essais = 0,15 × 240 = 36. C’est ce qui se passe en moyenne : le vrai nombre peut être un peu plus grand ou plus petit.",
+    "ht": "Kantite nou atann = pwobabilite × kantite esè = 0.15 × 240 = 36. Se sa ki rive an mwayèn, kidonk vrè kantite a ka yon ti kras plis oswa mwens.",
+    "es": "Número esperado = probabilidad × ensayos = 0,15 × 240 = 36. Es lo que pasa en promedio, así que el conteo real podría ser un poco mayor o menor."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M3.OA2 — Times tables to 10 × 10, fluently): A made-up snack stand sells 7 kinds of juice and 8 kinds of pâté or bread roll. A snack is one juice and one pâté or roll. How many different snacks are there?",
+    "fr": "Révision (M3.OA2 — Tables de multiplication jusqu’à 10 × 10, avec aisance) : Un stand inventé vend 7 sortes de jus et 8 sortes de pâtés ou de petits pains. Un goûter, c’est un jus et un pâté ou un petit pain. Combien y a-t-il de goûters différents ?",
+    "ht": "Revizyon (M3.OA2 — Tab miltiplikasyon jiska 10 × 10, fasilman): Yon ti estann envante vann 7 kalite ji ak 8 kalite pate oswa pen. Yon kolasyon se yon ji ak yon pate oswa yon pen. Konbyen kolasyon diferan ki genyen?",
+    "es": "Repaso (M3.OA2 — Tablas de multiplicar hasta 10 × 10, con soltura): Un puesto inventado vende 7 clases de jugo y 8 clases de pastelitos o panecillos. Una merienda es un jugo y un pastelito o panecillo. ¿Cuántas meriendas distintas hay?"
+   },
+   "a": "56",
+   "calc": "8*7",
+   "why": {
+    "en": "Counting principle: each of the 7 juices can go with each of the 8 foods, so 7 × 8 = 56 snacks — the number of cells in a 7 × 8 two-way table.",
+    "fr": "Principe multiplicatif : chacun des 7 jus peut aller avec chacun des 8 aliments, donc 7 × 8 = 56 goûters — le nombre de cases d’un tableau à double entrée 7 × 8.",
+    "ht": "Prensip miltiplikasyon: chak nan 7 ji yo ka mache ak chak nan 8 manje yo, kidonk 7 × 8 = 56 kolasyon — se kantite kaz nan yon tablo de antre 7 × 8.",
+    "es": "Principio multiplicativo: cada uno de los 7 jugos puede ir con cada una de las 8 comidas, así que 7 × 8 = 56 meriendas: el número de casillas de una tabla de doble entrada de 7 × 8."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Two coins are tossed together. Which list is the complete sample space?",
+    "fr": "On lance deux pièces ensemble. Quelle liste est l’univers complet ?",
+    "ht": "Yo voye de pyès monnen ansanm. Ki lis ki espas rezilta konplè a?",
+    "es": "Se lanzan dos monedas juntas. ¿Qué lista es el espacio muestral completo?"
+   },
+   "o": {
+    "en": [
+     "HH, HT, TT",
+     "HH, TT",
+     "HH, HT, TH, TT",
+     "H, T"
+    ],
+    "fr": [
+     "FF, FP, PP",
+     "FF, PP",
+     "FF, FP, PF, PP",
+     "F, P"
+    ],
+    "ht": [
+     "TT, TP, PP",
+     "TT, PP",
+     "TT, TP, PT, PP",
+     "T, P"
+    ],
+    "es": [
+     "CC, CX, XX",
+     "CC, XX",
+     "CC, CX, XC, XX",
+     "C, X"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Fix the first coin and run through the second: H then H or T gives HH, HT; T then H or T gives TH, TT. HT and TH are different outcomes (think of a red coin and a blue coin), so there are 4, not 3.",
+    "fr": "On fixe la première pièce et on parcourt la deuxième : F puis F ou P donne FF, FP ; P puis F ou P donne PF, PP. FP et PF sont des issues différentes (imagine une pièce rouge et une bleue), donc il y en a 4, pas 3.",
+    "ht": "Kenbe premye pyès la epi pase dezyèm lan: T apre T oswa P bay TT, TP; P apre T oswa P bay PT, PP. TP ak PT se rezilta diferan (imajine yon pyès wouj ak yon pyès ble), kidonk genyen 4, pa 3.",
+    "es": "Se fija la primera moneda y se recorre la segunda: C y luego C o X da CC, CX; X y luego C o X da XC, XX. CX y XC son resultados distintos (imagina una moneda roja y otra azul), así que hay 4, no 3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A coin is tossed and an ordinary dice is rolled. How many equally likely outcomes are there?",
+    "fr": "On lance une pièce et un dé ordinaire. Combien y a-t-il d’issues équiprobables ?",
+    "ht": "Yo voye yon pyès monnen ak yon zo nòmal. Konbyen rezilta ki gen menm chans ki genyen?",
+    "es": "Se lanza una moneda y un dado normal. ¿Cuántos resultados igualmente probables hay?"
+   },
+   "a": "12",
+   "calc": "2*6",
+   "why": {
+    "en": "2 results for the coin × 6 for the dice = 12: H1 … H6 and T1 … T6.",
+    "fr": "2 résultats pour la pièce × 6 pour le dé = 12 : F1 … F6 et P1 … P6.",
+    "ht": "2 rezilta pou pyès monnen an × 6 pou zo a = 12: T1 … T6 ak P1 … P6.",
+    "es": "2 resultados para la moneda × 6 para el dado = 12: C1 … C6 y X1 … X6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two fair coins are tossed. What is the probability of getting one head and one tail (in any order)? Give a fraction.",
+    "fr": "On lance deux pièces équilibrées. Quelle est la probabilité d’obtenir une face et un pile (dans n’importe quel ordre) ? Donne une fraction.",
+    "ht": "Yo voye de pyès monnen jis. Ki pwobabilite pou jwenn yon tèt ak yon pil (nan nenpòt lòd)? Bay yon fraksyon.",
+    "es": "Se lanzan dos monedas justas. ¿Cuál es la probabilidad de obtener una cara y una cruz (en cualquier orden)? Da una fracción."
+   },
+   "a": "1/2",
+   "calc": "2/4",
+   "why": {
+    "en": "Sample space HH, HT, TH, TT: 4 equally likely outcomes, and 2 of them (HT and TH) have one of each. P = 2/4 = 1/2, not 1/3.",
+    "fr": "Univers FF, FP, PF, PP : 4 issues équiprobables, dont 2 (FP et PF) ont une de chaque. P = 2/4 = 1/2, pas 1/3.",
+    "ht": "Espas rezilta TT, TP, PT, PP: 4 rezilta ki gen menm chans, e 2 ladan yo (TP ak PT) gen youn nan chak. P = 2/4 = 1/2, pa 1/3.",
+    "es": "Espacio muestral CC, CX, XC, XX: 4 resultados igualmente probables, y 2 de ellos (CX y XC) tienen una de cada. P = 2/4 = 1/2, no 1/3."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Three fair coins are tossed. What is the probability of exactly two heads? Give a fraction.",
+    "fr": "On lance trois pièces équilibrées. Quelle est la probabilité d’obtenir exactement deux faces ? Donne une fraction.",
+    "ht": "Yo voye twa pyès monnen jis. Ki pwobabilite pou jwenn egzakteman de tèt? Bay yon fraksyon.",
+    "es": "Se lanzan tres monedas justas. ¿Cuál es la probabilidad de obtener exactamente dos caras? Da una fracción."
+   },
+   "a": "3/8",
+   "calc": "3/(2*2*2)",
+   "why": {
+    "en": "There are 2 × 2 × 2 = 8 outcomes: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. Exactly two heads: HHT, HTH, THH — 3 of them, so P = 3/8.",
+    "fr": "Il y a 2 × 2 × 2 = 8 issues : FFF, FFP, FPF, FPP, PFF, PFP, PPF, PPP. Exactement deux faces : FFP, FPF, PFF — 3 issues, donc P = 3/8.",
+    "ht": "Gen 2 × 2 × 2 = 8 rezilta: TTT, TTP, TPT, TPP, PTT, PTP, PPT, PPP. Egzakteman de tèt: TTP, TPT, PTT — 3 ladan yo, kidonk P = 3/8.",
+    "es": "Hay 2 × 2 × 2 = 8 resultados: CCC, CCX, CXC, CXX, XCC, XCX, XXC, XXX. Exactamente dos caras: CCX, CXC, XCC — 3 de ellos, así que P = 3/8."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two ordinary dice are rolled and the scores are added. What is P(sum 9)? Give a fraction in its simplest form.",
+    "fr": "On lance deux dés ordinaires et on additionne les résultats. Quelle est P(somme 9) ? Donne une fraction simplifiée.",
+    "ht": "Yo voye de zo nòmal epi yo adisyone rezilta yo. Ki P(sòm 9)? Bay yon fraksyon ki senplifye.",
+    "es": "Se lanzan dos dados normales y se suman los puntos. ¿Cuánto es P(suma 9)? Da una fracción simplificada."
+   },
+   "a": "1/9",
+   "calc": "4/36",
+   "why": {
+    "en": "In the 36-cell table, sum 9 comes from (3,6), (4,5), (5,4), (6,3) — 4 cells. P = 4/36 = 1/9.",
+    "fr": "Dans le tableau de 36 cases, la somme 9 vient de (3,6), (4,5), (5,4), (6,3) — 4 cases. P = 4/36 = 1/9.",
+    "ht": "Nan tablo 36 kaz la, sòm 9 soti nan (3,6), (4,5), (5,4), (6,3) — 4 kaz. P = 4/36 = 1/9.",
+    "es": "En la tabla de 36 casillas, la suma 9 sale de (3,6), (4,5), (5,4), (6,3) — 4 casillas. P = 4/36 = 1/9."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two ordinary dice are rolled and the scores are added. What is P(sum less than 5)? Give a fraction in its simplest form.",
+    "fr": "On lance deux dés ordinaires et on additionne les résultats. Quelle est P(somme inférieure à 5) ? Donne une fraction simplifiée.",
+    "ht": "Yo voye de zo nòmal epi yo adisyone rezilta yo. Ki P(sòm ki pi piti pase 5)? Bay yon fraksyon ki senplifye.",
+    "es": "Se lanzan dos dados normales y se suman los puntos. ¿Cuánto es P(suma menor que 5)? Da una fracción simplificada."
+   },
+   "a": "1/6",
+   "calc": "(1+2+3)/36",
+   "why": {
+    "en": "Sums less than 5 are 2, 3 and 4: sum 2 has 1 cell, sum 3 has 2 cells, sum 4 has 3 cells. 1 + 2 + 3 = 6 cells out of 36: P = 6/36 = 1/6.",
+    "fr": "Les sommes inférieures à 5 sont 2, 3 et 4 : la somme 2 a 1 case, la somme 3 en a 2, la somme 4 en a 3. 1 + 2 + 3 = 6 cases sur 36 : P = 6/36 = 1/6.",
+    "ht": "Sòm ki pi piti pase 5 yo se 2, 3 ak 4: sòm 2 gen 1 kaz, sòm 3 gen 2 kaz, sòm 4 gen 3 kaz. 1 + 2 + 3 = 6 kaz sou 36: P = 6/36 = 1/6.",
+    "es": "Las sumas menores que 5 son 2, 3 y 4: la suma 2 tiene 1 casilla, la suma 3 tiene 2 y la suma 4 tiene 3. 1 + 2 + 3 = 6 casillas de 36: P = 6/36 = 1/6."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Two ordinary dice are rolled and the scores are added. Which sum is the most likely?",
+    "fr": "On lance deux dés ordinaires et on additionne les résultats. Quelle somme est la plus probable ?",
+    "ht": "Yo voye de zo nòmal epi yo adisyone rezilta yo. Ki sòm ki gen plis chans?",
+    "es": "Se lanzan dos dados normales y se suman los puntos. ¿Qué suma es la más probable?"
+   },
+   "o": {
+    "en": [
+     "2",
+     "12",
+     "All the sums are equally likely",
+     "7"
+    ],
+    "fr": [
+     "2",
+     "12",
+     "Toutes les sommes sont équiprobables",
+     "7"
+    ],
+    "ht": [
+     "2",
+     "12",
+     "Tout sòm yo gen menm chans",
+     "7"
+    ],
+    "es": [
+     "2",
+     "12",
+     "Todas las sumas son igualmente probables",
+     "7"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "Sum 7 fills a whole diagonal of the table: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — 6 cells, more than any other sum. Sum 2 and sum 12 have only 1 cell each, so the sums are not equally likely.",
+    "fr": "La somme 7 remplit toute une diagonale du tableau : (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — 6 cases, plus que toute autre somme. Les sommes 2 et 12 n’ont qu’une case chacune, donc les sommes ne sont pas équiprobables.",
+    "ht": "Sòm 7 ranpli tout yon dyagonal nan tablo a: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — 6 kaz, plis pase nenpòt lòt sòm. Sòm 2 ak sòm 12 gen 1 kaz sèlman chak, kidonk sòm yo pa gen menm chans.",
+    "es": "La suma 7 llena toda una diagonal de la tabla: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — 6 casillas, más que cualquier otra suma. Las sumas 2 y 12 tienen solo 1 casilla cada una, así que las sumas no son igualmente probables."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two ordinary dice are rolled. The score is the DIFFERENCE, larger minus smaller (a double gives 0). What is P(difference 2)? Give a fraction in its simplest form.",
+    "fr": "On lance deux dés ordinaires. Le résultat est la DIFFÉRENCE, le plus grand moins le plus petit (un double donne 0). Quelle est P(différence 2) ? Donne une fraction simplifiée.",
+    "ht": "Yo voye de zo nòmal. Rezilta a se DIFERANS lan, pi gwo a mwens pi piti a (yon doub bay 0). Ki P(diferans 2)? Bay yon fraksyon ki senplifye.",
+    "es": "Se lanzan dos dados normales. El resultado es la DIFERENCIA, el mayor menos el menor (un doble da 0). ¿Cuánto es P(diferencia 2)? Da una fracción simplificada."
+   },
+   "a": "2/9",
+   "calc": "(4*2)/36",
+   "why": {
+    "en": "Pairs with difference 2: (1,3), (2,4), (3,5), (4,6) and the same pairs the other way round, (3,1), (4,2), (5,3), (6,4) — 8 cells. P = 8/36 = 2/9.",
+    "fr": "Couples de différence 2 : (1,3), (2,4), (3,5), (4,6) et les mêmes dans l’autre sens, (3,1), (4,2), (5,3), (6,4) — 8 cases. P = 8/36 = 2/9.",
+    "ht": "Pè ki gen diferans 2: (1,3), (2,4), (3,5), (4,6) ak menm pè yo nan lòt sans lan, (3,1), (4,2), (5,3), (6,4) — 8 kaz. P = 8/36 = 2/9.",
+    "es": "Pares con diferencia 2: (1,3), (2,4), (3,5), (4,6) y los mismos al revés, (3,1), (4,2), (5,3), (6,4) — 8 casillas. P = 8/36 = 2/9."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two ordinary dice are rolled and the scores are MULTIPLIED. What is P(the product is odd)? Give a fraction in its simplest form.",
+    "fr": "On lance deux dés ordinaires et on MULTIPLIE les résultats. Quelle est P(le produit est impair) ? Donne une fraction simplifiée.",
+    "ht": "Yo voye de zo nòmal epi yo MILTIPLIYE rezilta yo. Ki P(pwodwi a enpè)? Bay yon fraksyon ki senplifye.",
+    "es": "Se lanzan dos dados normales y se MULTIPLICAN los puntos. ¿Cuánto es P(el producto es impar)? Da una fracción simplificada."
+   },
+   "a": "1/4",
+   "calc": "(3*3)/36",
+   "why": {
+    "en": "A product is odd only when BOTH numbers are odd. Each dice has 3 odd faces (1, 3, 5), so 3 × 3 = 9 cells out of 36: P = 9/36 = 1/4. (Or: 1/2 × 1/2 = 1/4.)",
+    "fr": "Un produit est impair seulement quand les DEUX nombres sont impairs. Chaque dé a 3 faces impaires (1, 3, 5), donc 3 × 3 = 9 cases sur 36 : P = 9/36 = 1/4. (Ou : 1/2 × 1/2 = 1/4.)",
+    "ht": "Yon pwodwi enpè sèlman lè TOUDE nonb yo enpè. Chak zo gen 3 fas enpè (1, 3, 5), kidonk 3 × 3 = 9 kaz sou 36: P = 9/36 = 1/4. (Oswa: 1/2 × 1/2 = 1/4.)",
+    "es": "Un producto es impar solo cuando LOS DOS números son impares. Cada dado tiene 3 caras impares (1, 3, 5), así que 3 × 3 = 9 casillas de 36: P = 9/36 = 1/4. (O bien: 1/2 × 1/2 = 1/4.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two ordinary dice are rolled and the scores are multiplied. What is P(the product is a multiple of 5)? Give a fraction.",
+    "fr": "On lance deux dés ordinaires et on multiplie les résultats. Quelle est P(le produit est un multiple de 5) ? Donne une fraction.",
+    "ht": "Yo voye de zo nòmal epi yo miltipliye rezilta yo. Ki P(pwodwi a se yon miltip 5)? Bay yon fraksyon.",
+    "es": "Se lanzan dos dados normales y se multiplican los puntos. ¿Cuánto es P(el producto es múltiplo de 5)? Da una fracción."
+   },
+   "a": "11/36",
+   "calc": "(6+6-1)/36",
+   "why": {
+    "en": "5 is prime, so the product is a multiple of 5 only when at least one dice shows 5. Row 5 has 6 cells and column 5 has 6 cells, but (5,5) is in both: 6 + 6 − 1 = 11 cells. P = 11/36.",
+    "fr": "5 est premier, donc le produit est un multiple de 5 seulement quand au moins un dé montre 5. La ligne 5 a 6 cases et la colonne 5 a 6 cases, mais (5,5) est dans les deux : 6 + 6 − 1 = 11 cases. P = 11/36.",
+    "ht": "5 se yon nonb premye, kidonk pwodwi a se yon miltip 5 sèlman lè omwen yon zo montre 5. Liy 5 gen 6 kaz e kolòn 5 gen 6 kaz, men (5,5) nan toude: 6 + 6 − 1 = 11 kaz. P = 11/36.",
+    "es": "5 es primo, así que el producto es múltiplo de 5 solo cuando al menos un dado muestra 5. La fila 5 tiene 6 casillas y la columna 5 tiene 6, pero (5,5) está en las dos: 6 + 6 − 1 = 11 casillas. P = 11/36."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A fair coin is tossed and a fair dice is rolled. What is P(heads and an even number)? Give a fraction.",
+    "fr": "On lance une pièce équilibrée et un dé équilibré. Quelle est P(face et un nombre pair) ? Donne une fraction.",
+    "ht": "Yo voye yon pyès monnen jis ak yon zo jis. Ki P(tèt ak yon nonb pè)? Bay yon fraksyon.",
+    "es": "Se lanzan una moneda justa y un dado justo. ¿Cuánto es P(cara y un número par)? Da una fracción."
+   },
+   "a": "1/4",
+   "calc": "(1/2)*(3/6)",
+   "why": {
+    "en": "By listing: H2, H4, H6 are 3 of the 12 outcomes, 3/12 = 1/4. By multiplying (independent events): 1/2 × 3/6 = 1/2 × 1/2 = 1/4.",
+    "fr": "En listant : F2, F4, F6 sont 3 des 12 issues, 3/12 = 1/4. En multipliant (événements indépendants) : 1/2 × 3/6 = 1/2 × 1/2 = 1/4.",
+    "ht": "Ak lis: T2, T4, T6 se 3 nan 12 rezilta yo, 3/12 = 1/4. Ak miltiplikasyon (evènman endepandan): 1/2 × 3/6 = 1/2 × 1/2 = 1/4.",
+    "es": "Con la lista: C2, C4, C6 son 3 de los 12 resultados, 3/12 = 1/4. Multiplicando (sucesos independientes): 1/2 × 3/6 = 1/2 × 1/2 = 1/4."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Ti Jak has 4 shirts, 3 pairs of trousers and 2 pairs of shoes. An outfit is one of each. How many different outfits can he make?",
+    "fr": "Ti Jak a 4 chemises, 3 pantalons et 2 paires de chaussures. Une tenue comprend un de chaque. Combien de tenues différentes peut-il former ?",
+    "ht": "Ti Jak gen 4 chemiz, 3 pantalon ak 2 pè soulye. Yon fason pou abiye gen youn nan chak. Konbyen fason diferan li ka abiye?",
+    "es": "Ti Jak tiene 4 camisas, 3 pantalones y 2 pares de zapatos. Un conjunto lleva uno de cada. ¿Cuántos conjuntos distintos puede formar?"
+   },
+   "a": "24",
+   "calc": "2*3*4",
+   "why": {
+    "en": "Counting principle: 4 choices × 3 choices × 2 choices = 24 outfits. A tree would have 4 branches, then 3 from each, then 2 from each: 24 ends.",
+    "fr": "Principe multiplicatif : 4 choix × 3 choix × 2 choix = 24 tenues. Un arbre aurait 4 branches, puis 3 au bout de chacune, puis 2 : 24 bouts.",
+    "ht": "Prensip miltiplikasyon: 4 chwa × 3 chwa × 2 chwa = 24 fason. Yon pye bwa ta gen 4 branch, apre 3 nan bout chak, apre 2: 24 bout.",
+    "es": "Principio multiplicativo: 4 opciones × 3 opciones × 2 opciones = 24 conjuntos. Un árbol tendría 4 ramas, luego 3 de cada una y luego 2: 24 finales."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up number-plate rule: 1 letter from A to Z (26 letters) followed by 3 digits from 0 to 9. How many different plates are possible?",
+    "fr": "Une règle de plaque inventée : 1 lettre de A à Z (26 lettres) suivie de 3 chiffres de 0 à 9. Combien de plaques différentes sont possibles ?",
+    "ht": "Yon règ plak machin envante: 1 lèt soti A rive Z (26 lèt) epi 3 chif soti 0 rive 9. Konbyen plak diferan ki posib?",
+    "es": "Una regla de placas inventada: 1 letra de la A a la Z (26 letras) seguida de 3 cifras del 0 al 9. ¿Cuántas placas distintas son posibles?"
+   },
+   "a": "26000",
+   "calc": "26*10^3",
+   "why": {
+    "en": "Multiply the choices for each position: 26 × 10 × 10 × 10 = 26 000. The digits may repeat, so each digit position has all 10 choices.",
+    "fr": "On multiplie les choix de chaque position : 26 × 10 × 10 × 10 = 26 000. Les chiffres peuvent se répéter, donc chaque position de chiffre a les 10 choix.",
+    "ht": "Miltipliye chwa pou chak plas: 26 × 10 × 10 × 10 = 26 000. Chif yo ka repete, kidonk chak plas chif gen tout 10 chwa yo.",
+    "es": "Se multiplican las opciones de cada posición: 26 × 10 × 10 × 10 = 26 000. Las cifras se pueden repetir, así que cada posición de cifra tiene las 10 opciones."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up club code uses 3 DIFFERENT letters taken from A, B, C, D, E (order matters, so ABC and CBA are different codes). How many codes are possible?",
+    "fr": "Un code de club inventé utilise 3 lettres DIFFÉRENTES prises parmi A, B, C, D, E (l’ordre compte : ABC et CBA sont des codes différents). Combien de codes sont possibles ?",
+    "ht": "Yon kòd klib envante sèvi ak 3 lèt DIFERAN yo pran nan A, B, C, D, E (lòd la konte, kidonk ABC ak CBA se kòd diferan). Konbyen kòd ki posib?",
+    "es": "Un código de club inventado usa 3 letras DISTINTAS tomadas de A, B, C, D, E (el orden importa, así que ABC y CBA son códigos distintos). ¿Cuántos códigos son posibles?"
+   },
+   "a": "60",
+   "calc": "5*4*3",
+   "why": {
+    "en": "No repeats, so each position has one choice fewer: 5 for the first letter, 4 for the second, 3 for the third: 5 × 4 × 3 = 60. (With repeats allowed it would be 5 × 5 × 5 = 125.)",
+    "fr": "Pas de répétition, donc chaque position a un choix de moins : 5 pour la première lettre, 4 pour la deuxième, 3 pour la troisième : 5 × 4 × 3 = 60. (Avec répétition, ce serait 5 × 5 × 5 = 125.)",
+    "ht": "Pa gen repetisyon, kidonk chak plas gen yon chwa mwens: 5 pou premye lèt la, 4 pou dezyèm lan, 3 pou twazyèm lan: 5 × 4 × 3 = 60. (Si repetisyon te pèmèt, li ta 5 × 5 × 5 = 125.)",
+    "es": "Sin repetición, cada posición tiene una opción menos: 5 para la primera letra, 4 para la segunda, 3 para la tercera: 5 × 4 × 3 = 60. (Con repetición serían 5 × 5 × 5 = 125.)"
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A coin is tossed and then a spinner with three equal sectors (red R, green G, blue B) is spun. Which typed tree is correct?",
+    "fr": "On lance une pièce puis on fait tourner une roue à trois secteurs égaux (rouge R, vert V, bleu B). Quel arbre tapé est correct ?",
+    "ht": "Yo voye yon pyès monnen epi yo fè yon wou ki gen twa sektè egal (wouj W, vèt V, ble B) vire. Ki pye bwa tape ki kòrèk?",
+    "es": "Se lanza una moneda y luego se gira una ruleta de tres sectores iguales (rojo R, verde V, azul A). ¿Qué árbol escrito es correcto?"
+   },
+   "o": {
+    "en": [
+     "H → R, G; T → B (3 ends)",
+     "H → R, G, B; T → R, G, B (6 ends)",
+     "H, T, R, G, B (5 ends)",
+     "H → T → R → G → B (1 end)"
+    ],
+    "fr": [
+     "F → R, V ; P → B (3 bouts)",
+     "F → R, V, B ; P → R, V, B (6 bouts)",
+     "F, P, R, V, B (5 bouts)",
+     "F → P → R → V → B (1 bout)"
+    ],
+    "ht": [
+     "T → W, V; P → B (3 bout)",
+     "T → W, V, B; P → W, V, B (6 bout)",
+     "T, P, W, V, B (5 bout)",
+     "T → P → W → V → B (1 bout)"
+    ],
+    "es": [
+     "C → R, V; X → A (3 finales)",
+     "C → R, V, A; X → R, V, A (6 finales)",
+     "C, X, R, V, A (5 finales)",
+     "C → X → R → V → A (1 final)"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Whatever the coin shows, the spinner can still give any of its 3 colours, so EACH coin branch splits into 3: 2 × 3 = 6 ends (HR, HG, HB, TR, TG, TB), each with probability 1/2 × 1/3 = 1/6.",
+    "fr": "Quel que soit le résultat de la pièce, la roue peut encore donner ses 3 couleurs, donc CHAQUE branche de la pièce se divise en 3 : 2 × 3 = 6 bouts (FR, FV, FB, PR, PV, PB), chacun de probabilité 1/2 × 1/3 = 1/6.",
+    "ht": "Kèlkeswa sa pyès monnen an bay, wou a ka toujou bay nenpòt nan 3 koulè li yo, kidonk CHAK branch pyès monnen an separe an 3: 2 × 3 = 6 bout (TW, TV, TB, PW, PV, PB), chak ak pwobabilite 1/2 × 1/3 = 1/6.",
+    "es": "Salga lo que salga en la moneda, la ruleta puede dar cualquiera de sus 3 colores, así que CADA rama de la moneda se divide en 3: 2 × 3 = 6 finales (CR, CV, CA, XR, XV, XA), cada uno con probabilidad 1/2 × 1/3 = 1/6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A fair coin is tossed and a fair dice is rolled. What is P(heads and a 6)? Give a fraction.",
+    "fr": "On lance une pièce équilibrée et un dé équilibré. Quelle est P(face et un 6) ? Donne une fraction.",
+    "ht": "Yo voye yon pyès monnen jis ak yon zo jis. Ki P(tèt ak yon 6)? Bay yon fraksyon.",
+    "es": "Se lanzan una moneda justa y un dado justo. ¿Cuánto es P(cara y un 6)? Da una fracción."
+   },
+   "a": "1/12",
+   "calc": "(1/2)*(1/6)",
+   "why": {
+    "en": "The coin and the dice are independent, so multiply: 1/2 × 1/6 = 1/12. Check: H6 is 1 of the 12 outcomes.",
+    "fr": "La pièce et le dé sont indépendants, donc on multiplie : 1/2 × 1/6 = 1/12. Vérification : F6 est 1 des 12 issues.",
+    "ht": "Pyès monnen an ak zo a endepandan, kidonk miltipliye: 1/2 × 1/6 = 1/12. Verifikasyon: T6 se 1 nan 12 rezilta yo.",
+    "es": "La moneda y el dado son independientes, así que se multiplica: 1/2 × 1/6 = 1/12. Comprobación: C6 es 1 de los 12 resultados."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Made-up weather: the chance of rain is 0.2 on Saturday and 0.5 on Sunday, independently. What is P(rain on both days)? Give a decimal.",
+    "fr": "Météo inventée : la probabilité de pluie est 0,2 samedi et 0,5 dimanche, de façon indépendante. Quelle est P(pluie les deux jours) ? Donne un nombre décimal.",
+    "ht": "Tan envante: chans lapli se 0.2 samdi ak 0.5 dimanch, endepandan. Ki P(lapli toude jou yo)? Bay yon desimal.",
+    "es": "Tiempo inventado: la probabilidad de lluvia es 0,2 el sábado y 0,5 el domingo, de forma independiente. ¿Cuánto es P(lluvia los dos días)? Da un decimal."
+   },
+   "a": "0.1",
+   "calc": "2/10*5/10",
+   "why": {
+    "en": "'Rain AND rain' is one path of the tree: multiply along it, 0.2 × 0.5 = 0.1.",
+    "fr": "« Pluie ET pluie » est un chemin de l’arbre : on multiplie le long, 0,2 × 0,5 = 0,1.",
+    "ht": "« Lapli EPI lapli » se yon chemen nan pye bwa a: miltipliye sou li, 0.2 × 0.5 = 0.1.",
+    "es": "«Lluvia Y lluvia» es un camino del árbol: se multiplica a lo largo, 0,2 × 0,5 = 0,1."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same weather (rain 0.2 on Saturday, 0.5 on Sunday, independent). What is P(rain on exactly one of the two days)? Give a decimal.",
+    "fr": "Même météo (pluie 0,2 samedi, 0,5 dimanche, indépendants). Quelle est P(pluie exactement un des deux jours) ? Donne un nombre décimal.",
+    "ht": "Menm tan an (lapli 0.2 samdi, 0.5 dimanch, endepandan). Ki P(lapli egzakteman youn nan de jou yo)? Bay yon desimal.",
+    "es": "El mismo tiempo (lluvia 0,2 el sábado, 0,5 el domingo, independientes). ¿Cuánto es P(lluvia exactamente uno de los dos días)? Da un decimal."
+   },
+   "a": "0.5",
+   "calc": "0.2*(1-0.5)+(1-0.2)*0.5",
+   "why": {
+    "en": "Two paths: rain then dry = 0.2 × 0.5 = 0.1, and dry then rain = 0.8 × 0.5 = 0.4. They cannot both happen, so add: 0.1 + 0.4 = 0.5.",
+    "fr": "Deux chemins : pluie puis sec = 0,2 × 0,5 = 0,1, et sec puis pluie = 0,8 × 0,5 = 0,4. Ils ne peuvent pas se produire tous les deux, donc on additionne : 0,1 + 0,4 = 0,5.",
+    "ht": "De chemen: lapli apre sèk = 0.2 × 0.5 = 0.1, ak sèk apre lapli = 0.8 × 0.5 = 0.4. Yo pa ka rive toude, kidonk adisyone: 0.1 + 0.4 = 0.5.",
+    "es": "Dos caminos: lluvia y luego seco = 0,2 × 0,5 = 0,1, y seco y luego lluvia = 0,8 × 0,5 = 0,4. No pueden ocurrir los dos, así que se suman: 0,1 + 0,4 = 0,5."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In the weather question, why do we ADD the results of the paths 'rain then dry' and 'dry then rain'?",
+    "fr": "Dans la question de météo, pourquoi ADDITIONNE-t-on les résultats des chemins « pluie puis sec » et « sec puis pluie » ?",
+    "ht": "Nan kesyon sou tan an, poukisa nou ADISYONE rezilta chemen « lapli apre sèk » ak « sèk apre lapli »?",
+    "es": "En la pregunta del tiempo, ¿por qué SUMAMOS los resultados de los caminos «lluvia y luego seco» y «seco y luego lluvia»?"
+   },
+   "o": {
+    "en": [
+     "Because the two days are dependent",
+     "Because the two paths are mutually exclusive: only one of them can really happen",
+     "Because 'or' always means multiply",
+     "Because the two paths have equal probabilities"
+    ],
+    "fr": [
+     "Parce que les deux jours sont dépendants",
+     "Parce que les deux chemins sont incompatibles : un seul d’entre eux peut vraiment se produire",
+     "Parce que « ou » veut toujours dire multiplier",
+     "Parce que les deux chemins ont des probabilités égales"
+    ],
+    "ht": [
+     "Paske de jou yo depandan",
+     "Paske de chemen yo pa ka rive ansanm: se yon sèl ladan yo ki ka rive vrèman",
+     "Paske « oswa » toujou vle di miltipliye",
+     "Paske de chemen yo gen menm pwobabilite"
+    ],
+    "es": [
+     "Porque los dos días son dependientes",
+     "Porque los dos caminos son mutuamente excluyentes: solo uno de ellos puede ocurrir de verdad",
+     "Porque «o» siempre significa multiplicar",
+     "Porque los dos caminos tienen la misma probabilidad"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Along ONE path we multiply ('and'). Between DIFFERENT paths we add ('or'), and that works because the weekend follows only one path, so the paths never overlap. Here the paths even have different probabilities (0.1 and 0.4).",
+    "fr": "Le long d’UN chemin, on multiplie (« et »). Entre des chemins DIFFÉRENTS, on additionne (« ou »), et cela marche parce que le week-end suit un seul chemin, donc les chemins ne se chevauchent jamais. Ici, les chemins ont même des probabilités différentes (0,1 et 0,4).",
+    "ht": "Sou YON chemen nou miltipliye (« epi »). Ant chemen DIFERAN nou adisyone (« oswa »), e sa mache paske wikenn nan swiv yon sèl chemen, kidonk chemen yo pa janm kwaze. Isit chemen yo menm gen pwobabilite diferan (0.1 ak 0.4).",
+    "es": "A lo largo de UN camino se multiplica («y»). Entre caminos DISTINTOS se suma («o»), y eso funciona porque el fin de semana sigue un solo camino, así que los caminos nunca se solapan. Aquí los caminos incluso tienen probabilidades distintas (0,1 y 0,4)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up player scores a penalty with probability 0.7, and her two kicks are independent. She takes 2 penalties. What is P(she scores at least once)? Give a decimal.",
+    "fr": "Une joueuse inventée marque un penalty avec une probabilité de 0,7, et ses deux tirs sont indépendants. Elle tire 2 penaltys. Quelle est P(elle marque au moins une fois) ? Donne un nombre décimal.",
+    "ht": "Yon jwè envante make yon penalite ak pwobabilite 0.7, e de choute li yo endepandan. Li tire 2 penalite. Ki P(li make omwen yon fwa)? Bay yon desimal.",
+    "es": "Una jugadora inventada marca un penalti con probabilidad 0,7, y sus dos tiros son independientes. Tira 2 penaltis. ¿Cuánto es P(marca al menos una vez)? Da un decimal."
+   },
+   "a": "0.91",
+   "calc": "1-(1-0.7)^2",
+   "why": {
+    "en": "The opposite of 'at least once' is 'misses both': 0.3 × 0.3 = 0.09. So P(at least one goal) = 1 − 0.09 = 0.91.",
+    "fr": "Le contraire de « au moins une fois » est « rate les deux » : 0,3 × 0,3 = 0,09. Donc P(au moins un but) = 1 − 0,09 = 0,91.",
+    "ht": "Kontrè « omwen yon fwa » se « rate toude »: 0.3 × 0.3 = 0.09. Kidonk P(omwen yon gòl) = 1 − 0.09 = 0.91.",
+    "es": "Lo contrario de «al menos una vez» es «falla los dos»: 0,3 × 0,3 = 0,09. Así que P(al menos un gol) = 1 − 0,09 = 0,91."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Three fair coins are tossed. What is P(at least one head)? Give a fraction.",
+    "fr": "On lance trois pièces équilibrées. Quelle est P(au moins une face) ? Donne une fraction.",
+    "ht": "Yo voye twa pyès monnen jis. Ki P(omwen yon tèt)? Bay yon fraksyon.",
+    "es": "Se lanzan tres monedas justas. ¿Cuánto es P(al menos una cara)? Da una fracción."
+   },
+   "a": "7/8",
+   "calc": "1-(1/2)^3",
+   "why": {
+    "en": "None = all tails = 1/2 × 1/2 × 1/2 = 1/8 (just TTT out of 8). So P(at least one head) = 1 − 1/8 = 7/8.",
+    "fr": "Aucune = trois piles = 1/2 × 1/2 × 1/2 = 1/8 (seulement PPP sur 8). Donc P(au moins une face) = 1 − 1/8 = 7/8.",
+    "ht": "Okenn = twa pil = 1/2 × 1/2 × 1/2 = 1/8 (sèlman PPP sou 8). Kidonk P(omwen yon tèt) = 1 − 1/8 = 7/8.",
+    "es": "Ninguna = tres cruces = 1/2 × 1/2 × 1/2 = 1/8 (solo XXX de 8). Así que P(al menos una cara) = 1 − 1/8 = 7/8."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Lina says: 'With two dice, P(at least one six) = 1/6 + 1/6 = 1/3.' What is wrong?",
+    "fr": "Lina dit : « Avec deux dés, P(au moins un six) = 1/6 + 1/6 = 1/3. » Qu’est-ce qui ne va pas ?",
+    "ht": "Lina di: « Ak de zo, P(omwen yon 6) = 1/6 + 1/6 = 1/3. » Kisa ki pa bon?",
+    "es": "Lina dice: «Con dos dados, P(al menos un seis) = 1/6 + 1/6 = 1/3». ¿Qué está mal?"
+   },
+   "o": {
+    "en": [
+     "Nothing: 1/3 is right",
+     "She should multiply: 1/6 × 1/6 = 1/36",
+     "The double six is counted twice; the right answer is 1 − 25/36 = 11/36",
+     "She should use 2/6 × 2/6"
+    ],
+    "fr": [
+     "Rien : 1/3 est juste",
+     "Elle devrait multiplier : 1/6 × 1/6 = 1/36",
+     "Le double six est compté deux fois ; la bonne réponse est 1 − 25/36 = 11/36",
+     "Elle devrait utiliser 2/6 × 2/6"
+    ],
+    "ht": [
+     "Anyen: 1/3 bon",
+     "Li ta dwe miltipliye: 1/6 × 1/6 = 1/36",
+     "Li konte doub 6 la de fwa; bon repons lan se 1 − 25/36 = 11/36",
+     "Li ta dwe sèvi ak 2/6 × 2/6"
+    ],
+    "es": [
+     "Nada: 1/3 es correcto",
+     "Debería multiplicar: 1/6 × 1/6 = 1/36",
+     "El doble seis se cuenta dos veces; la respuesta correcta es 1 − 25/36 = 11/36",
+     "Debería usar 2/6 × 2/6"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "'A six on the first dice' and 'a six on the second' can happen together, so adding counts (6,6) twice: 12/36 instead of 11/36. Use the complement: P(no six) = 5/6 × 5/6 = 25/36, so P(at least one) = 11/36. 1/36 is P(BOTH sixes), a different question.",
+    "fr": "« Un six sur le premier dé » et « un six sur le deuxième » peuvent se produire ensemble, donc additionner compte (6,6) deux fois : 12/36 au lieu de 11/36. Utilise le contraire : P(aucun six) = 5/6 × 5/6 = 25/36, donc P(au moins un) = 11/36. 1/36 est P(DEUX six), une autre question.",
+    "ht": "« Yon 6 sou premye zo a » ak « yon 6 sou dezyèm lan » ka rive ansanm, kidonk lè ou adisyone ou konte (6,6) de fwa: 12/36 olye 11/36. Sèvi ak konpleman an: P(okenn 6) = 5/6 × 5/6 = 25/36, kidonk P(omwen youn) = 11/36. 1/36 se P(DE 6), se yon lòt kesyon.",
+    "es": "«Un seis en el primer dado» y «un seis en el segundo» pueden ocurrir a la vez, así que al sumar se cuenta (6,6) dos veces: 12/36 en vez de 11/36. Usa el complemento: P(ningún seis) = 5/6 × 5/6 = 25/36, así que P(al menos uno) = 11/36. 1/36 es P(DOS seises), otra pregunta."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A made-up bag holds 5 red and 3 blue counters. A red counter is taken out and NOT put back. Which fractions belong on the branches of the second pick?",
+    "fr": "Un sac inventé contient 5 jetons rouges et 3 bleus. On sort un jeton rouge et on ne le remet PAS. Quelles fractions vont sur les branches du deuxième tirage ?",
+    "ht": "Yon sak envante gen 5 jeton wouj ak 3 ble. Yo retire yon jeton wouj e yo PA remete l. Ki fraksyon ki dwe sou branch dezyèm tiraj la?",
+    "es": "Una bolsa inventada tiene 5 fichas rojas y 3 azules. Se saca una ficha roja y NO se devuelve. ¿Qué fracciones van en las ramas de la segunda extracción?"
+   },
+   "o": {
+    "en": [
+     "Red 5/8, Blue 3/8",
+     "Red 4/8, Blue 3/8",
+     "Red 5/7, Blue 2/7",
+     "Red 4/7, Blue 3/7"
+    ],
+    "fr": [
+     "Rouge 5/8, Bleu 3/8",
+     "Rouge 4/8, Bleu 3/8",
+     "Rouge 5/7, Bleu 2/7",
+     "Rouge 4/7, Bleu 3/7"
+    ],
+    "ht": [
+     "Wouj 5/8, Ble 3/8",
+     "Wouj 4/8, Ble 3/8",
+     "Wouj 5/7, Ble 2/7",
+     "Wouj 4/7, Ble 3/7"
+    ],
+    "es": [
+     "Roja 5/8, Azul 3/8",
+     "Roja 4/8, Azul 3/8",
+     "Roja 5/7, Azul 2/7",
+     "Roja 4/7, Azul 3/7"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "After one red is out, the bag holds 7 counters: 4 red and 3 blue. So the second branches are 4/7 and 3/7, which add up to 1. 5/8 and 3/8 would be right only WITH replacement.",
+    "fr": "Après la sortie d’un rouge, le sac contient 7 jetons : 4 rouges et 3 bleus. Les deuxièmes branches sont donc 4/7 et 3/7, de somme 1. 5/8 et 3/8 ne seraient justes qu’AVEC remise.",
+    "ht": "Apre yon wouj soti, sak la gen 7 jeton: 4 wouj ak 3 ble. Kidonk dezyèm branch yo se 4/7 ak 3/7, ki fè 1 ansanm. 5/8 ak 3/8 ta bon sèlman AK remete.",
+    "es": "Después de sacar una roja, la bolsa tiene 7 fichas: 4 rojas y 3 azules. Así que las segundas ramas son 4/7 y 3/7, que suman 1. 5/8 y 3/8 solo serían correctas CON reemplazo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same bag: 5 red and 3 blue counters. Two counters are taken without replacement. What is P(both red)? Give a fraction in its simplest form.",
+    "fr": "Même sac : 5 jetons rouges et 3 bleus. On tire deux jetons sans remise. Quelle est P(deux rouges) ? Donne une fraction simplifiée.",
+    "ht": "Menm sak la: 5 jeton wouj ak 3 ble. Yo pran de jeton san remete. Ki P(de wouj)? Bay yon fraksyon ki senplifye.",
+    "es": "La misma bolsa: 5 fichas rojas y 3 azules. Se sacan dos fichas sin reemplazo. ¿Cuánto es P(dos rojas)? Da una fracción simplificada."
+   },
+   "a": "5/14",
+   "calc": "(5*4)/(8*7)",
+   "why": {
+    "en": "P(red first) = 5/8; then 4 red are left out of 7, so P(red second) = 4/7. Multiply: 5/8 × 4/7 = 20/56 = 5/14.",
+    "fr": "P(rouge d’abord) = 5/8 ; il reste alors 4 rouges sur 7, donc P(rouge ensuite) = 4/7. On multiplie : 5/8 × 4/7 = 20/56 = 5/14.",
+    "ht": "P(wouj an premye) = 5/8; apre sa 4 wouj rete sou 7, kidonk P(wouj apre) = 4/7. Miltipliye: 5/8 × 4/7 = 20/56 = 5/14.",
+    "es": "P(roja primero) = 5/8; luego quedan 4 rojas de 7, así que P(roja después) = 4/7. Se multiplica: 5/8 × 4/7 = 20/56 = 5/14."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same bag (5 red, 3 blue), two counters without replacement. What is P(one counter of each colour)? Give a fraction in its simplest form.",
+    "fr": "Même sac (5 rouges, 3 bleus), deux jetons sans remise. Quelle est P(un jeton de chaque couleur) ? Donne une fraction simplifiée.",
+    "ht": "Menm sak la (5 wouj, 3 ble), de jeton san remete. Ki P(yon jeton nan chak koulè)? Bay yon fraksyon ki senplifye.",
+    "es": "La misma bolsa (5 rojas, 3 azules), dos fichas sin reemplazo. ¿Cuánto es P(una ficha de cada color)? Da una fracción simplificada."
+   },
+   "a": "15/28",
+   "calc": "1-(5*4)/(8*7)-(3*2)/(8*7)",
+   "why": {
+    "en": "Two paths: red then blue = 5/8 × 3/7 = 15/56, and blue then red = 3/8 × 5/7 = 15/56. Add: 30/56 = 15/28. Check: P(red, red) = 20/56 and P(blue, blue) = 6/56, and 20 + 6 + 30 = 56.",
+    "fr": "Deux chemins : rouge puis bleu = 5/8 × 3/7 = 15/56, et bleu puis rouge = 3/8 × 5/7 = 15/56. On additionne : 30/56 = 15/28. Vérification : P(rouge, rouge) = 20/56 et P(bleu, bleu) = 6/56, et 20 + 6 + 30 = 56.",
+    "ht": "De chemen: wouj apre ble = 5/8 × 3/7 = 15/56, ak ble apre wouj = 3/8 × 5/7 = 15/56. Adisyone: 30/56 = 15/28. Verifikasyon: P(wouj, wouj) = 20/56 ak P(ble, ble) = 6/56, e 20 + 6 + 30 = 56.",
+    "es": "Dos caminos: roja y luego azul = 5/8 × 3/7 = 15/56, y azul y luego roja = 3/8 × 5/7 = 15/56. Se suman: 30/56 = 15/28. Comprobación: P(roja, roja) = 20/56 y P(azul, azul) = 6/56, y 20 + 6 + 30 = 56."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same bag (5 red, 3 blue), but now the first counter IS put back before the second pick. What is P(both red)? Give a fraction.",
+    "fr": "Même sac (5 rouges, 3 bleus), mais cette fois on REMET le premier jeton avant le deuxième tirage. Quelle est P(deux rouges) ? Donne une fraction.",
+    "ht": "Menm sak la (5 wouj, 3 ble), men fwa sa a yo REMETE premye jeton an anvan dezyèm tiraj la. Ki P(de wouj)? Bay yon fraksyon.",
+    "es": "La misma bolsa (5 rojas, 3 azules), pero ahora la primera ficha SÍ se devuelve antes de la segunda extracción. ¿Cuánto es P(dos rojas)? Da una fracción."
+   },
+   "a": "25/64",
+   "calc": "(5/8)^2",
+   "why": {
+    "en": "With replacement the bag is the same for both picks, so the picks are independent: 5/8 × 5/8 = 25/64 ≈ 0.39, a little more than 5/14 ≈ 0.36 without replacement.",
+    "fr": "Avec remise, le sac est le même pour les deux tirages, donc les tirages sont indépendants : 5/8 × 5/8 = 25/64 ≈ 0,39, un peu plus que 5/14 ≈ 0,36 sans remise.",
+    "ht": "Ak remete, sak la menm jan pou de tiraj yo, kidonk tiraj yo endepandan: 5/8 × 5/8 = 25/64 ≈ 0.39, yon ti kras plis pase 5/14 ≈ 0.36 san remete.",
+    "es": "Con reemplazo, la bolsa es la misma en las dos extracciones, así que son independientes: 5/8 × 5/8 = 25/64 ≈ 0,39, un poco más que 5/14 ≈ 0,36 sin reemplazo."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two cards are taken at random, without replacement, from an ordinary pack of 52 cards (13 of them are hearts). What is P(both are hearts)? Give a fraction in its simplest form.",
+    "fr": "On prend au hasard deux cartes, sans remise, dans un jeu ordinaire de 52 cartes (dont 13 cœurs). Quelle est P(les deux sont des cœurs) ? Donne une fraction simplifiée.",
+    "ht": "Yo pran de kat o aza, san remete, nan yon pakèt nòmal 52 kat (13 ladan yo se kè). Ki P(toude se kè)? Bay yon fraksyon ki senplifye.",
+    "es": "Se toman dos cartas al azar, sin reemplazo, de una baraja normal de 52 cartas (13 son corazones). ¿Cuánto es P(las dos son corazones)? Da una fracción simplificada."
+   },
+   "a": "1/17",
+   "calc": "(13*12)/(52*51)",
+   "why": {
+    "en": "P(heart first) = 13/52 = 1/4. Then 12 hearts are left among 51 cards: 12/51 = 4/17. Multiply: 1/4 × 4/17 = 1/17.",
+    "fr": "P(cœur d’abord) = 13/52 = 1/4. Il reste alors 12 cœurs parmi 51 cartes : 12/51 = 4/17. On multiplie : 1/4 × 4/17 = 1/17.",
+    "ht": "P(kè an premye) = 13/52 = 1/4. Apre sa 12 kè rete pami 51 kat: 12/51 = 4/17. Miltipliye: 1/4 × 4/17 = 1/17.",
+    "es": "P(corazón primero) = 13/52 = 1/4. Luego quedan 12 corazones entre 51 cartas: 12/51 = 4/17. Se multiplica: 1/4 × 4/17 = 1/17."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these pairs of events is DEPENDENT?",
+    "fr": "Laquelle de ces paires d’événements est DÉPENDANTE ?",
+    "ht": "Kilès nan pè evènman sa yo ki DEPANDAN?",
+    "es": "¿Cuál de estos pares de sucesos es DEPENDIENTE?"
+   },
+   "o": {
+    "en": [
+     "Taking two counters from a bag without putting the first back",
+     "Tossing a coin twice",
+     "Rolling a dice and spinning a spinner",
+     "Taking a counter, putting it back, then taking another"
+    ],
+    "fr": [
+     "Tirer deux jetons d’un sac sans remettre le premier",
+     "Lancer une pièce deux fois",
+     "Lancer un dé et faire tourner une roue",
+     "Tirer un jeton, le remettre, puis en tirer un autre"
+    ],
+    "ht": [
+     "Pran de jeton nan yon sak san remete premye a",
+     "Voye yon pyès monnen de fwa",
+     "Voye yon zo epi fè yon wou vire",
+     "Pran yon jeton, remete l, epi pran yon lòt"
+    ],
+    "es": [
+     "Sacar dos fichas de una bolsa sin devolver la primera",
+     "Lanzar una moneda dos veces",
+     "Lanzar un dado y girar una ruleta",
+     "Sacar una ficha, devolverla y luego sacar otra"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Without replacement, the first pick changes what is left in the bag, so it changes the probabilities of the second pick. In the other three, the second result has the same probabilities whatever happened first.",
+    "fr": "Sans remise, le premier tirage change ce qui reste dans le sac, donc il change les probabilités du deuxième tirage. Dans les trois autres cas, le deuxième résultat a les mêmes probabilités quoi qu’il soit arrivé avant.",
+    "ht": "San remete, premye tiraj la chanje sa ki rete nan sak la, kidonk li chanje pwobabilite dezyèm tiraj la. Nan twa lòt ka yo, dezyèm rezilta a gen menm pwobabilite kèlkeswa sa ki te rive anvan.",
+    "es": "Sin reemplazo, la primera extracción cambia lo que queda en la bolsa, así que cambia las probabilidades de la segunda. En los otros tres casos, el segundo resultado tiene las mismas probabilidades pase lo que pase antes."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Two fair dice are rolled 144 times. About how many doubles do you expect?",
+    "fr": "On lance deux dés équilibrés 144 fois. Environ combien de doubles attends-tu ?",
+    "ht": "Yo voye de zo jis 144 fwa. Anviwon konbyen doub ou atann?",
+    "es": "Se lanzan dos dados justos 144 veces. ¿Aproximadamente cuántos dobles esperas?"
+   },
+   "a": "24",
+   "calc": "144*6/36",
+   "why": {
+    "en": "P(double) = 6/36 = 1/6 (the 6 cells on the diagonal). Expected count = 1/6 × 144 = 24.",
+    "fr": "P(double) = 6/36 = 1/6 (les 6 cases de la diagonale). Effectif attendu = 1/6 × 144 = 24.",
+    "ht": "P(doub) = 6/36 = 1/6 (6 kaz sou dyagonal la). Kantite nou atann = 1/6 × 144 = 24.",
+    "es": "P(doble) = 6/36 = 1/6 (las 6 casillas de la diagonal). Conteo esperado = 1/6 × 144 = 24."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up survey of 80 pupils in Jacmel: 45 are girls and 35 are boys; 27 of the girls and 15 of the boys walk to school. One pupil is chosen at random. What is P(the pupil is a boy who walks to school)? Give a fraction in its simplest form.",
+    "fr": "Une enquête inventée auprès de 80 élèves de Jacmel : 45 sont des filles et 35 des garçons ; 27 des filles et 15 des garçons vont à l’école en marchant. On choisit un élève au hasard. Quelle est P(c’est un garçon qui va à l’école en marchant) ? Donne une fraction simplifiée.",
+    "ht": "Yon sondaj envante ak 80 elèv nan Jakmèl: 45 se fi e 35 se gason; 27 nan fi yo ak 15 nan gason yo mache al lekòl. Yo chwazi yon elèv o aza. Ki P(se yon gason ki mache al lekòl)? Bay yon fraksyon ki senplifye.",
+    "es": "Una encuesta inventada a 80 estudiantes de Jacmel: 45 son chicas y 35 chicos; 27 de las chicas y 15 de los chicos van a la escuela caminando. Se elige un estudiante al azar. ¿Cuánto es P(es un chico que va a la escuela caminando)? Da una fracción simplificada."
+   },
+   "a": "3/16",
+   "calc": "15/80",
+   "why": {
+    "en": "In the two-way table the cell 'boy and walks' holds 15 of the 80 pupils: 15/80 = 3/16.",
+    "fr": "Dans le tableau à double entrée, la case « garçon et marche » contient 15 des 80 élèves : 15/80 = 3/16.",
+    "ht": "Nan tablo de antre a, kaz « gason epi mache » gen 15 nan 80 elèv yo: 15/80 = 3/16.",
+    "es": "En la tabla de doble entrada, la casilla «chico y camina» tiene 15 de los 80 estudiantes: 15/80 = 3/16."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same survey (80 pupils; 27 of the 45 girls and 15 of the 35 boys walk). What is P(a pupil chosen at random walks to school)? Give a fraction in its simplest form.",
+    "fr": "Même enquête (80 élèves ; 27 des 45 filles et 15 des 35 garçons marchent). Quelle est P(un élève choisi au hasard va à l’école en marchant) ? Donne une fraction simplifiée.",
+    "ht": "Menm sondaj la (80 elèv; 27 nan 45 fi yo ak 15 nan 35 gason yo mache). Ki P(yon elèv yo chwazi o aza mache al lekòl)? Bay yon fraksyon ki senplifye.",
+    "es": "La misma encuesta (80 estudiantes; caminan 27 de las 45 chicas y 15 de los 35 chicos). ¿Cuánto es P(un estudiante elegido al azar va caminando a la escuela)? Da una fracción simplificada."
+   },
+   "a": "21/40",
+   "calc": "(27+15)/80",
+   "why": {
+    "en": "Walkers in total = 27 + 15 = 42 (the column total). P = 42/80 = 21/40 = 0.525.",
+    "fr": "Marcheurs en tout = 27 + 15 = 42 (le total de la colonne). P = 42/80 = 21/40 = 0,525.",
+    "ht": "Total moun ki mache = 27 + 15 = 42 (total kolòn lan). P = 42/80 = 21/40 = 0.525.",
+    "es": "Total de los que caminan = 27 + 15 = 42 (el total de la columna). P = 42/80 = 21/40 = 0,525."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same survey. Looking ONLY at the 45 girls, what fraction of them walk to school? Give a fraction in its simplest form.",
+    "fr": "Même enquête. En regardant SEULEMENT les 45 filles, quelle proportion d’entre elles va à l’école en marchant ? Donne une fraction simplifiée.",
+    "ht": "Menm sondaj la. Si ou gade SÈLMAN 45 fi yo, ki fraksyon ladan yo ki mache al lekòl? Bay yon fraksyon ki senplifye.",
+    "es": "La misma encuesta. Mirando SOLO a las 45 chicas, ¿qué fracción de ellas va caminando a la escuela? Da una fracción simplificada."
+   },
+   "a": "3/5",
+   "calc": "27/45",
+   "why": {
+    "en": "Now the total is the girls' row, 45, not all 80 pupils: 27/45 = 3/5 = 0.6. (Among the boys it is 15/35 = 3/7 ≈ 0.43.) Always check which total the question is about.",
+    "fr": "Maintenant le total est la ligne des filles, 45, et non les 80 élèves : 27/45 = 3/5 = 0,6. (Chez les garçons, c’est 15/35 = 3/7 ≈ 0,43.) Vérifie toujours de quel total parle la question.",
+    "ht": "Kounye a total la se liy fi yo, 45, pa tout 80 elèv yo: 27/45 = 3/5 = 0.6. (Pami gason yo se 15/35 = 3/7 ≈ 0.43.) Toujou verifye ki total kesyon an ap pale de li.",
+    "es": "Ahora el total es la fila de las chicas, 45, no los 80 estudiantes: 27/45 = 3/5 = 0,6. (Entre los chicos es 15/35 = 3/7 ≈ 0,43.) Comprueba siempre de qué total habla la pregunta."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up frequency tree for 300 mango seedlings: 200 were watered every day and 100 were not. Of the watered ones, 170 survived; of the others, 55 survived. A seedling is chosen at random. What is P(it survived)? Give a decimal.",
+    "fr": "Un arbre d’effectifs inventé pour 300 jeunes plants de manguier : 200 ont été arrosés chaque jour et 100 non. Parmi les arrosés, 170 ont survécu ; parmi les autres, 55. On choisit un plant au hasard. Quelle est P(il a survécu) ? Donne un nombre décimal.",
+    "ht": "Yon pye bwa kantite envante pou 300 ti plan mango: yo te wouze 200 chak jou e 100 pa t wouze. Pami sa yo te wouze yo, 170 te viv; pami lòt yo, 55 te viv. Yo chwazi yon plan o aza. Ki P(li te viv)? Bay yon desimal.",
+    "es": "Un árbol de frecuencias inventado para 300 plantones de mango: 200 se regaron cada día y 100 no. De los regados sobrevivieron 170; de los otros, 55. Se elige un plantón al azar. ¿Cuánto es P(sobrevivió)? Da un decimal."
+   },
+   "a": "0.75",
+   "calc": "(170+55)/300",
+   "why": {
+    "en": "Add the two 'survived' ends of the tree: 170 + 55 = 225 out of 300. P = 225/300 = 3/4 = 0.75.",
+    "fr": "On additionne les deux bouts « a survécu » de l’arbre : 170 + 55 = 225 sur 300. P = 225/300 = 3/4 = 0,75.",
+    "ht": "Adisyone de bout « te viv » nan pye bwa a: 170 + 55 = 225 sou 300. P = 225/300 = 3/4 = 0.75.",
+    "es": "Se suman los dos finales «sobrevivió» del árbol: 170 + 55 = 225 de 300. P = 225/300 = 3/4 = 0,75."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A made-up player scores about 2 penalties out of 3. Which simulation of a round of 3 kicks fits best?",
+    "fr": "Une joueuse inventée marque environ 2 penaltys sur 3. Quelle simulation d’une série de 3 tirs convient le mieux ?",
+    "ht": "Yon jwè envante make anviwon 2 penalite sou 3. Ki simulasyon yon seri 3 choute ki pi bon?",
+    "es": "Una jugadora inventada marca unos 2 penaltis de cada 3. ¿Qué simulación de una serie de 3 tiros es la mejor?"
+   },
+   "o": {
+    "en": [
+     "Toss a coin 3 times: heads = goal",
+     "Roll a dice once: 1 to 4 means three goals",
+     "Roll a dice 3 times: 1, 2, 3 or 4 = goal, 5 or 6 = miss",
+     "Roll a dice 3 times: only a 6 = goal"
+    ],
+    "fr": [
+     "Lancer une pièce 3 fois : face = but",
+     "Lancer un dé une fois : de 1 à 4, cela veut dire trois buts",
+     "Lancer un dé 3 fois : 1, 2, 3 ou 4 = but, 5 ou 6 = raté",
+     "Lancer un dé 3 fois : seulement un 6 = but"
+    ],
+    "ht": [
+     "Voye yon pyès monnen 3 fwa: tèt = gòl",
+     "Voye yon zo yon fwa: 1 rive 4 vle di twa gòl",
+     "Voye yon zo 3 fwa: 1, 2, 3 oswa 4 = gòl, 5 oswa 6 = rate",
+     "Voye yon zo 3 fwa: se sèlman 6 ki gòl"
+    ],
+    "es": [
+     "Lanzar una moneda 3 veces: cara = gol",
+     "Lanzar un dado una vez: del 1 al 4 significa tres goles",
+     "Lanzar un dado 3 veces: 1, 2, 3 o 4 = gol, 5 o 6 = fallo",
+     "Lanzar un dado 3 veces: solo un 6 = gol"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Each kick needs its own trial with P(goal) = 2/3: 4 faces out of 6 = 2/3. A coin gives 1/2 and 'only a 6' gives 1/6, the wrong chances, and one roll for the whole round ignores that the kicks are separate.",
+    "fr": "Chaque tir a besoin de sa propre épreuve avec P(but) = 2/3 : 4 faces sur 6 = 2/3. Une pièce donne 1/2 et « seulement un 6 » donne 1/6, de mauvaises probabilités, et un seul lancer pour toute la série ne tient pas compte du fait que les tirs sont séparés.",
+    "ht": "Chak choute bezwen pwòp esè pa li ak P(gòl) = 2/3: 4 fas sou 6 = 2/3. Yon pyès monnen bay 1/2 e « sèlman 6 » bay 1/6, se move chans, e yon sèl kout zo pou tout seri a pa respekte lefèt choute yo separe.",
+    "es": "Cada tiro necesita su propio ensayo con P(gol) = 2/3: 4 caras de 6 = 2/3. Una moneda da 1/2 y «solo un 6» da 1/6, probabilidades equivocadas, y un solo lanzamiento para toda la serie no tiene en cuenta que los tiros son separados."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Same player (P(goal) = 2/3 for each kick, independent). In theory, what is P(she scores all 3 kicks)? Give a fraction.",
+    "fr": "Même joueuse (P(but) = 2/3 à chaque tir, indépendants). En théorie, quelle est P(elle marque les 3 tirs) ? Donne une fraction.",
+    "ht": "Menm jwè a (P(gòl) = 2/3 pou chak choute, endepandan). An teyori, ki P(li make tout 3 choute yo)? Bay yon fraksyon.",
+    "es": "La misma jugadora (P(gol) = 2/3 en cada tiro, independientes). En teoría, ¿cuánto es P(marca los 3 tiros)? Da una fracción."
+   },
+   "a": "8/27",
+   "calc": "(2/3)^3",
+   "why": {
+    "en": "Multiply along the one path goal–goal–goal: 2/3 × 2/3 × 2/3 = 8/27 ≈ 0.30. In 30 simulated rounds you would expect about 9 rounds with 3 goals.",
+    "fr": "On multiplie le long du chemin but–but–but : 2/3 × 2/3 × 2/3 = 8/27 ≈ 0,30. En 30 séries simulées, on attend environ 9 séries avec 3 buts.",
+    "ht": "Miltipliye sou sèl chemen gòl–gòl–gòl la: 2/3 × 2/3 × 2/3 = 8/27 ≈ 0.30. Nan 30 seri simile, ou ta atann anviwon 9 seri ak 3 gòl.",
+    "es": "Se multiplica a lo largo del camino gol–gol–gol: 2/3 × 2/3 × 2/3 = 8/27 ≈ 0,30. En 30 series simuladas esperarías unas 9 series con 3 goles."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "THREE-STAGE TREES (about grade 8). A tree can have three stages or more; the rules stay the same. A made-up player scores each penalty with probability 0.8, independently, and takes 3 kicks. P(all three) = 0.8 × 0.8 × 0.8 = 0.512. 'Exactly two goals' has THREE paths — GGM, GMG and MGG — each worth 0.8 × 0.8 × 0.2 = 0.128, so P(exactly two) = 3 × 0.128 = 0.384. P(at least one) = 1 − 0.2 × 0.2 × 0.2 = 1 − 0.008 = 0.992. Without replacement the fractions shrink at every stage: from a bag of 4 red and 2 blue counters, P(three reds in three picks) = 4/6 × 3/5 × 2/4 = 24/120 = 1/5.",
+    "CONDITIONAL PROBABILITY FROM TWO-WAY TABLES. 'The probability of B GIVEN A', written P(B | A), means: look only at the cases where A happened, and find the fraction of THOSE in which B also happened. In the made-up survey of 200 pupils (walk: late 30, not late 90; ride: late 28, not late 52), P(late | rides) = 28/80 = 7/20, but P(rides | late) = 28/58 = 14/29 — a different question with a different total. This gives the general rule for DEPENDENT events: P(A and B) = P(A) × P(B | A). It is exactly what a tree without replacement does: the second-stage fractions are conditional probabilities. Two aces from a pack: P(ace, ace) = 4/52 × 3/51 = 1/221, where 3/51 = P(second is an ace | first was an ace).",
+    "'AT LEAST ONE' OVER MANY TRIALS. With many trials, the complement saves a lot of work. P(at least one six in 4 rolls of a dice) = 1 − (5/6)^4 = 1 − 625/1 296 = 671/1 296 ≈ 0.518 — just over a half, a result that dice players in 17th-century France are often said to have argued about. Birthday-type questions work the same way. Three friends each pick a day of the week at random: P(all different) = 7/7 × 6/7 × 5/7 = 30/49, so P(at least two pick the same day) = 1 − 30/49 = 19/49 ≈ 0.39. With five friends, P(all different) = 7 × 6 × 5 × 4 × 3 ÷ 7^5 = 2 520/16 807 ≈ 0.15, so a shared day is now about 85% likely. It is a well-known result that, with 365 possible birthdays, a group of 23 people already has a slightly better than even chance that two of them share a birthday.",
+    "EXPECTED VALUE OF A TWO-STAGE GAME. The expected value is the long-run average result per game: multiply each prize by its probability and add, then subtract the cost. Made-up school-fair game: you pay 10 gourdes, toss a coin and roll a dice. Heads and a 6 (probability 1/2 × 1/6 = 1/12) wins 60 gourdes; tails and a 6 (also 1/12) wins 15 gourdes; anything else wins nothing. Expected winnings = 60 × 1/12 + 15 × 1/12 = 5 + 1.25 = 6.25 gourdes, so the expected gain = 6.25 − 10 = −3.75 gourdes per game: on average a player loses 3.75 gourdes, and over 200 games the school can expect to collect about 200 × 3.75 = 750 gourdes. To make the game FAIR (expected gain 0), the prizes would need to have an expected total of 10 gourdes."
+   ],
+   "fr": [
+    "ARBRES À TROIS ÉTAPES (environ niveau 4e). Un arbre peut avoir trois étapes ou plus ; les règles restent les mêmes. Une joueuse inventée marque chaque penalty avec une probabilité de 0,8, de façon indépendante, et tire 3 fois. P(les trois) = 0,8 × 0,8 × 0,8 = 0,512. « Exactement deux buts » a TROIS chemins — BBR, BRB et RBB — chacun valant 0,8 × 0,8 × 0,2 = 0,128, donc P(exactement deux) = 3 × 0,128 = 0,384. P(au moins un) = 1 − 0,2 × 0,2 × 0,2 = 1 − 0,008 = 0,992. Sans remise, les fractions diminuent à chaque étape : dans un sac de 4 jetons rouges et 2 bleus, P(trois rouges en trois tirages) = 4/6 × 3/5 × 2/4 = 24/120 = 1/5.",
+    "PROBABILITÉ CONDITIONNELLE À PARTIR D’UN TABLEAU À DOUBLE ENTRÉE. « La probabilité de B SACHANT A », notée P(B | A), veut dire : on regarde seulement les cas où A s’est produit, et on cherche la proportion de CEUX-LÀ où B s’est aussi produit. Dans l’enquête inventée auprès de 200 élèves (marche : en retard 30, à l’heure 90 ; véhicule : en retard 28, à l’heure 52), P(en retard | véhicule) = 28/80 = 7/20, mais P(véhicule | en retard) = 28/58 = 14/29 — une autre question, avec un autre total. On obtient la règle générale pour des événements DÉPENDANTS : P(A et B) = P(A) × P(B | A). C’est exactement ce que fait un arbre sans remise : les fractions de la deuxième étape sont des probabilités conditionnelles. Deux as dans un jeu : P(as, as) = 4/52 × 3/51 = 1/221, où 3/51 = P(la deuxième est un as | la première était un as).",
+    "« AU MOINS UN » SUR DE NOMBREUX ESSAIS. Avec beaucoup d’essais, le contraire épargne beaucoup de travail. P(au moins un six en 4 lancers d’un dé) = 1 − (5/6)^4 = 1 − 625/1 296 = 671/1 296 ≈ 0,518 — juste un peu plus d’une chance sur deux, un résultat dont des joueurs de dés de la France du XVIIe siècle auraient, dit-on, débattu. Les questions de type « anniversaire » marchent de la même façon. Trois amis choisissent chacun au hasard un jour de la semaine : P(tous différents) = 7/7 × 6/7 × 5/7 = 30/49, donc P(au moins deux choisissent le même jour) = 1 − 30/49 = 19/49 ≈ 0,39. Avec cinq amis, P(tous différents) = 7 × 6 × 5 × 4 × 3 ÷ 7^5 = 2 520/16 807 ≈ 0,15, donc un jour commun est maintenant probable à environ 85 %. C’est un résultat bien connu : avec 365 anniversaires possibles, un groupe de 23 personnes a déjà un peu plus d’une chance sur deux que deux d’entre elles aient le même anniversaire.",
+    "ESPÉRANCE D’UN JEU À DEUX ÉTAPES. L’espérance est le résultat moyen par partie à la longue : on multiplie chaque gain par sa probabilité, on additionne, puis on soustrait le prix de la partie. Jeu de kermesse inventé : tu paies 10 gourdes, tu lances une pièce et un dé. Face et un 6 (probabilité 1/2 × 1/6 = 1/12) fait gagner 60 gourdes ; pile et un 6 (aussi 1/12) fait gagner 15 gourdes ; tout le reste ne fait rien gagner. Gain brut espéré = 60 × 1/12 + 15 × 1/12 = 5 + 1,25 = 6,25 gourdes, donc le gain espéré = 6,25 − 10 = −3,75 gourdes par partie : en moyenne, un joueur perd 3,75 gourdes, et sur 200 parties l’école peut s’attendre à récolter environ 200 × 3,75 = 750 gourdes. Pour que le jeu soit ÉQUITABLE (gain espéré 0), il faudrait que les gains aient une espérance totale de 10 gourdes."
+   ],
+   "ht": [
+    "PYE BWA AK TWA ETAP (anviwon nivo 8yèm ane). Yon pye bwa ka gen twa etap oswa plis; règ yo rete menm jan. Yon jwè envante make chak penalite ak pwobabilite 0.8, endepandan, e li tire 3 fwa. P(tou le twa) = 0.8 × 0.8 × 0.8 = 0.512. « Egzakteman de gòl » gen TWA chemen — GGR, GRG ak RGG — chak vo 0.8 × 0.8 × 0.2 = 0.128, kidonk P(egzakteman de) = 3 × 0.128 = 0.384. P(omwen youn) = 1 − 0.2 × 0.2 × 0.2 = 1 − 0.008 = 0.992. San remete, fraksyon yo diminye nan chak etap: nan yon sak 4 jeton wouj ak 2 ble, P(twa wouj nan twa tiraj) = 4/6 × 3/5 × 2/4 = 24/120 = 1/5.",
+    "PWOBABILITE KONDISYONÈL APATI YON TABLO DE ANTRE. « Pwobabilite B KONNEN A rive », ekri P(B | A), vle di: gade sèlman ka kote A te rive, epi jwenn ki fraksyon nan KA SA YO kote B te rive tou. Nan sondaj envante ak 200 elèv la (mache: an reta 30, alè 90; machin: an reta 28, alè 52), P(an reta | machin) = 28/80 = 7/20, men P(machin | an reta) = 28/58 = 14/29 — se yon lòt kesyon ak yon lòt total. Sa bay règ jeneral pou evènman DEPANDAN: P(A epi B) = P(A) × P(B | A). Se egzakteman sa yon pye bwa san remete fè: fraksyon dezyèm etap yo se pwobabilite kondisyonèl. De las nan yon pakèt: P(las, las) = 4/52 × 3/51 = 1/221, kote 3/51 = P(dezyèm lan se yon las | premye a te yon las).",
+    "« OMWEN YOUN » SOU ANPIL ESÈ. Ak anpil esè, konpleman an evite anpil travay. P(omwen yon 6 nan 4 kout zo) = 1 − (5/6)^4 = 1 − 625/1 296 = 671/1 296 ≈ 0.518 — jis yon ti kras plis pase mwatye, yon rezilta yo di jwè zo an Frans nan 17yèm syèk la te diskite. Kesyon tip « anivèsè » mache menm jan. Twa zanmi chak chwazi yon jou nan semèn nan o aza: P(tout diferan) = 7/7 × 6/7 × 5/7 = 30/49, kidonk P(omwen de chwazi menm jou a) = 1 − 30/49 = 19/49 ≈ 0.39. Ak senk zanmi, P(tout diferan) = 7 × 6 × 5 × 4 × 3 ÷ 7^5 = 2 520/16 807 ≈ 0.15, kidonk kounye a gen anviwon 85% chans pou de moun gen menm jou. Se yon rezilta tout moun konnen: ak 365 dat anivèsè posib, yon gwoup 23 moun gen deja yon ti kras plis pase yon chans sou de pou de ladan yo gen menm dat anivèsè.",
+    "VALÈ NOU ATANN POU YON JWÈT AK DE ETAP. Valè nou atann lan se rezilta mwayen pou chak pati alalong: miltipliye chak pri ak pwobabilite li, adisyone, epi retire sa jwèt la koute. Jwèt envante nan fèt lekòl: ou peye 10 goud, ou voye yon pyès monnen ak yon zo. Tèt ak yon 6 (pwobabilite 1/2 × 1/6 = 1/12) fè ou genyen 60 goud; pil ak yon 6 (1/12 tou) fè ou genyen 15 goud; tout lòt rezilta pa bay anyen. Sa nou atann pou nou touche = 60 × 1/12 + 15 × 1/12 = 5 + 1.25 = 6.25 goud, kidonk benefis nou atann = 6.25 − 10 = −3.75 goud pou chak pati: an mwayèn yon jwè pèdi 3.75 goud, e sou 200 pati lekòl la ka atann ranmase anviwon 200 × 3.75 = 750 goud. Pou jwèt la JIS (benefis nou atann 0), fòk pri yo te gen yon total nou atann 10 goud."
+   ],
+   "es": [
+    "ÁRBOLES DE TRES ETAPAS (nivel de grado 8, aproximadamente). Un árbol puede tener tres etapas o más; las reglas siguen siendo las mismas. Una jugadora inventada marca cada penalti con probabilidad 0,8, de forma independiente, y tira 3 veces. P(los tres) = 0,8 × 0,8 × 0,8 = 0,512. «Exactamente dos goles» tiene TRES caminos — GGF, GFG y FGG —, cada uno de 0,8 × 0,8 × 0,2 = 0,128, así que P(exactamente dos) = 3 × 0,128 = 0,384. P(al menos uno) = 1 − 0,2 × 0,2 × 0,2 = 1 − 0,008 = 0,992. Sin reemplazo, las fracciones se reducen en cada etapa: de una bolsa con 4 fichas rojas y 2 azules, P(tres rojas en tres extracciones) = 4/6 × 3/5 × 2/4 = 24/120 = 1/5.",
+    "PROBABILIDAD CONDICIONAL A PARTIR DE TABLAS DE DOBLE ENTRADA. «La probabilidad de B DADO A», escrita P(B | A), significa: mirar solo los casos en que ocurrió A y hallar la fracción de ESOS en que también ocurrió B. En la encuesta inventada a 200 estudiantes (caminando: tarde 30, a tiempo 90; vehículo: tarde 28, a tiempo 52), P(tarde | vehículo) = 28/80 = 7/20, pero P(vehículo | tarde) = 28/58 = 14/29: otra pregunta, con otro total. Esto da la regla general para sucesos DEPENDIENTES: P(A y B) = P(A) × P(B | A). Es exactamente lo que hace un árbol sin reemplazo: las fracciones de la segunda etapa son probabilidades condicionales. Dos ases de una baraja: P(as, as) = 4/52 × 3/51 = 1/221, donde 3/51 = P(la segunda es un as | la primera fue un as).",
+    "«AL MENOS UNO» EN MUCHOS ENSAYOS. Con muchos ensayos, el complemento ahorra mucho trabajo. P(al menos un seis en 4 lanzamientos de un dado) = 1 − (5/6)^4 = 1 − 625/1296 = 671/1296 ≈ 0,518, apenas más de la mitad, un resultado sobre el que, según se cuenta, discutían jugadores de dados en la Francia del siglo XVII. Las preguntas de tipo «cumpleaños» funcionan igual. Tres amigos eligen cada uno al azar un día de la semana: P(todos distintos) = 7/7 × 6/7 × 5/7 = 30/49, así que P(al menos dos eligen el mismo día) = 1 − 30/49 = 19/49 ≈ 0,39. Con cinco amigos, P(todos distintos) = 7 × 6 × 5 × 4 × 3 ÷ 7^5 = 2520/16 807 ≈ 0,15, así que ahora un día compartido es probable en un 85 %, aproximadamente. Es un resultado muy conocido que, con 365 cumpleaños posibles, un grupo de 23 personas ya tiene algo más de la mitad de probabilidad de que dos de ellas cumplan años el mismo día.",
+    "VALOR ESPERADO DE UN JUEGO DE DOS ETAPAS. El valor esperado es el resultado medio por partida a la larga: se multiplica cada premio por su probabilidad, se suma y luego se resta lo que cuesta jugar. Juego inventado de feria escolar: pagas 10 gourdes, lanzas una moneda y un dado. Cara y un 6 (probabilidad 1/2 × 1/6 = 1/12) gana 60 gourdes; cruz y un 6 (también 1/12) gana 15 gourdes; cualquier otra cosa no gana nada. Premio esperado = 60 × 1/12 + 15 × 1/12 = 5 + 1,25 = 6,25 gourdes, así que la ganancia esperada = 6,25 − 10 = −3,75 gourdes por partida: en promedio un jugador pierde 3,75 gourdes, y en 200 partidas la escuela puede esperar recaudar unas 200 × 3,75 = 750 gourdes. Para que el juego sea JUSTO (ganancia esperada 0), los premios tendrían que tener un valor esperado total de 10 gourdes."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up player scores each penalty with probability 0.6, independently. She takes 3 penalties. What is P(she scores all three)? Give a decimal.",
+     "fr": "Une joueuse inventée marque chaque penalty avec une probabilité de 0,6, de façon indépendante. Elle tire 3 penaltys. Quelle est P(elle marque les trois) ? Donne un nombre décimal.",
+     "ht": "Yon jwè envante make chak penalite ak pwobabilite 0.6, endepandan. Li tire 3 penalite. Ki P(li make tou le twa)? Bay yon desimal.",
+     "es": "Una jugadora inventada marca cada penalti con probabilidad 0,6, de forma independiente. Tira 3 penaltis. ¿Cuánto es P(marca los tres)? Da un decimal."
+    },
+    "a": "0.216",
+    "calc": "0.6^3",
+    "why": {
+     "en": "One path, goal–goal–goal: 0.6 × 0.6 × 0.6 = 0.216.",
+     "fr": "Un seul chemin, but–but–but : 0,6 × 0,6 × 0,6 = 0,216.",
+     "ht": "Yon sèl chemen, gòl–gòl–gòl: 0.6 × 0.6 × 0.6 = 0.216.",
+     "es": "Un solo camino, gol–gol–gol: 0,6 × 0,6 × 0,6 = 0,216."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same player (0.6 per kick, 3 independent kicks). What is P(exactly two goals)? Give a decimal.",
+     "fr": "Même joueuse (0,6 par tir, 3 tirs indépendants). Quelle est P(exactement deux buts) ? Donne un nombre décimal.",
+     "ht": "Menm jwè a (0.6 pou chak choute, 3 choute endepandan). Ki P(egzakteman de gòl)? Bay yon desimal.",
+     "es": "La misma jugadora (0,6 por tiro, 3 tiros independientes). ¿Cuánto es P(exactamente dos goles)? Da un decimal."
+    },
+    "a": "0.432",
+    "calc": "3*0.6*0.6*(1-0.6)",
+    "why": {
+     "en": "Three paths have exactly two goals: GGM, GMG, MGG. Each is 0.6 × 0.6 × 0.4 = 0.144. Add the three paths: 3 × 0.144 = 0.432.",
+     "fr": "Trois chemins ont exactement deux buts : BBR, BRB, RBB. Chacun vaut 0,6 × 0,6 × 0,4 = 0,144. On additionne les trois chemins : 3 × 0,144 = 0,432.",
+     "ht": "Twa chemen gen egzakteman de gòl: GGR, GRG, RGG. Chak vo 0.6 × 0.6 × 0.4 = 0.144. Adisyone twa chemen yo: 3 × 0.144 = 0.432.",
+     "es": "Tres caminos tienen exactamente dos goles: GGF, GFG, FGG. Cada uno vale 0,6 × 0,6 × 0,4 = 0,144. Se suman los tres caminos: 3 × 0,144 = 0,432."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Made-up weather: the chance of rain is 0.4 on each of three days, independently. What is P(rain on at least one of the three days)? Give a decimal.",
+     "fr": "Météo inventée : la probabilité de pluie est 0,4 chacun des trois jours, de façon indépendante. Quelle est P(pluie au moins un des trois jours) ? Donne un nombre décimal.",
+     "ht": "Tan envante: chans lapli se 0.4 chak jou pandan twa jou, endepandan. Ki P(lapli omwen youn nan twa jou yo)? Bay yon desimal.",
+     "es": "Tiempo inventado: la probabilidad de lluvia es 0,4 cada uno de tres días, de forma independiente. ¿Cuánto es P(lluvia al menos uno de los tres días)? Da un decimal."
+    },
+    "a": "0.784",
+    "calc": "1-0.6*0.6*0.6",
+    "why": {
+     "en": "None = dry, dry, dry = 0.6 × 0.6 × 0.6 = 0.216. At least one = 1 − 0.216 = 0.784.",
+     "fr": "Aucun = sec, sec, sec = 0,6 × 0,6 × 0,6 = 0,216. Au moins un = 1 − 0,216 = 0,784.",
+     "ht": "Okenn = sèk, sèk, sèk = 0.6 × 0.6 × 0.6 = 0.216. Omwen youn = 1 − 0.216 = 0.784.",
+     "es": "Ninguno = seco, seco, seco = 0,6 × 0,6 × 0,6 = 0,216. Al menos uno = 1 − 0,216 = 0,784."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up bag holds 5 red and 3 blue counters. Three counters are taken without replacement. What is P(all three are red)? Give a fraction in its simplest form.",
+     "fr": "Un sac inventé contient 5 jetons rouges et 3 bleus. On tire trois jetons sans remise. Quelle est P(les trois sont rouges) ? Donne une fraction simplifiée.",
+     "ht": "Yon sak envante gen 5 jeton wouj ak 3 ble. Yo pran twa jeton san remete. Ki P(tou le twa wouj)? Bay yon fraksyon ki senplifye.",
+     "es": "Una bolsa inventada tiene 5 fichas rojas y 3 azules. Se sacan tres fichas sin reemplazo. ¿Cuánto es P(las tres son rojas)? Da una fracción simplificada."
+    },
+    "a": "5/28",
+    "calc": "(5*4*3)/(8*7*6)",
+    "why": {
+     "en": "The fractions shrink at each stage: 5/8 × 4/7 × 3/6 = 60/336 = 5/28.",
+     "fr": "Les fractions diminuent à chaque étape : 5/8 × 4/7 × 3/6 = 60/336 = 5/28.",
+     "ht": "Fraksyon yo diminye nan chak etap: 5/8 × 4/7 × 3/6 = 60/336 = 5/28.",
+     "es": "Las fracciones se reducen en cada etapa: 5/8 × 4/7 × 3/6 = 60/336 = 5/28."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up two-way table for 60 pupils: bicycle and plays an instrument 12, bicycle and no instrument 18, no bicycle and instrument 8, no bicycle and no instrument 22. What is P(plays an instrument | has a bicycle)? Give a fraction in its simplest form.",
+     "fr": "Un tableau à double entrée inventé pour 60 élèves : vélo et joue d’un instrument 12, vélo et pas d’instrument 18, pas de vélo et instrument 8, pas de vélo et pas d’instrument 22. Quelle est P(joue d’un instrument | a un vélo) ? Donne une fraction simplifiée.",
+     "ht": "Yon tablo de antre envante pou 60 elèv: bisiklèt epi jwe yon enstriman 12, bisiklèt men pa enstriman 18, pa bisiklèt men enstriman 8, pa bisiklèt ni enstriman 22. Ki P(jwe yon enstriman | gen yon bisiklèt)? Bay yon fraksyon ki senplifye.",
+     "es": "Una tabla de doble entrada inventada para 60 estudiantes: bicicleta y toca un instrumento 12, bicicleta y sin instrumento 18, sin bicicleta e instrumento 8, sin bicicleta y sin instrumento 22. ¿Cuánto es P(toca un instrumento | tiene bicicleta)? Da una fracción simplificada."
+    },
+    "a": "2/5",
+    "calc": "12/(12+18)",
+    "why": {
+     "en": "Given a bicycle, look only at the bicycle row: 12 + 18 = 30 pupils, and 12 of them play. P = 12/30 = 2/5.",
+     "fr": "Sachant qu’il a un vélo, on regarde seulement la ligne vélo : 12 + 18 = 30 élèves, dont 12 jouent. P = 12/30 = 2/5.",
+     "ht": "Konnen li gen bisiklèt, gade sèlman liy bisiklèt la: 12 + 18 = 30 elèv, e 12 ladan yo jwe. P = 12/30 = 2/5.",
+     "es": "Dado que tiene bicicleta, se mira solo la fila de bicicleta: 12 + 18 = 30 estudiantes, y 12 de ellos tocan. P = 12/30 = 2/5."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same table. What is P(has a bicycle | plays an instrument)? Give a fraction in its simplest form.",
+     "fr": "Même tableau. Quelle est P(a un vélo | joue d’un instrument) ? Donne une fraction simplifiée.",
+     "ht": "Menm tablo a. Ki P(gen yon bisiklèt | jwe yon enstriman)? Bay yon fraksyon ki senplifye.",
+     "es": "La misma tabla. ¿Cuánto es P(tiene bicicleta | toca un instrumento)? Da una fracción simplificada."
+    },
+    "a": "3/5",
+    "calc": "12/(12+8)",
+    "why": {
+     "en": "Now look only at the instrument column: 12 + 8 = 20 pupils, and 12 have a bicycle. P = 12/20 = 3/5 — not the same as 2/5, because the total has changed.",
+     "fr": "On regarde maintenant seulement la colonne instrument : 12 + 8 = 20 élèves, dont 12 ont un vélo. P = 12/20 = 3/5 — pas la même chose que 2/5, car le total a changé.",
+     "ht": "Kounye a gade sèlman kolòn enstriman an: 12 + 8 = 20 elèv, e 12 gen bisiklèt. P = 12/20 = 3/5 — se pa menm bagay ak 2/5, paske total la chanje.",
+     "es": "Ahora se mira solo la columna del instrumento: 12 + 8 = 20 estudiantes, y 12 tienen bicicleta. P = 12/20 = 3/5, no lo mismo que 2/5, porque el total cambió."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Two cards are taken at random without replacement from an ordinary pack of 52 (4 aces). What is P(both are aces)? Give a fraction in its simplest form.",
+     "fr": "On prend au hasard deux cartes sans remise dans un jeu ordinaire de 52 (4 as). Quelle est P(les deux sont des as) ? Donne une fraction simplifiée.",
+     "ht": "Yo pran de kat o aza san remete nan yon pakèt nòmal 52 kat (4 las). Ki P(toude se las)? Bay yon fraksyon ki senplifye.",
+     "es": "Se toman dos cartas al azar sin reemplazo de una baraja normal de 52 (4 ases). ¿Cuánto es P(las dos son ases)? Da una fracción simplificada."
+    },
+    "a": "1/221",
+    "calc": "(4/52)*(3/51)",
+    "why": {
+     "en": "P(ace) × P(ace | ace) = 4/52 × 3/51 = 12/2 652 = 1/221.",
+     "fr": "P(as) × P(as | as) = 4/52 × 3/51 = 12/2 652 = 1/221.",
+     "ht": "P(las) × P(las | las) = 4/52 × 3/51 = 12/2 652 = 1/221.",
+     "es": "P(as) × P(as | as) = 4/52 × 3/51 = 12/2652 = 1/221."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A fair dice is rolled 3 times. What is P(at least one six)? Give a fraction.",
+     "fr": "On lance un dé équilibré 3 fois. Quelle est P(au moins un six) ? Donne une fraction.",
+     "ht": "Yo voye yon zo jis 3 fwa. Ki P(omwen yon 6)? Bay yon fraksyon.",
+     "es": "Se lanza un dado justo 3 veces. ¿Cuánto es P(al menos un seis)? Da una fracción."
+    },
+    "a": "91/216",
+    "calc": "1-(5/6)^3",
+    "why": {
+     "en": "P(no six in 3 rolls) = 5/6 × 5/6 × 5/6 = 125/216. P(at least one) = 1 − 125/216 = 91/216 ≈ 0.42.",
+     "fr": "P(aucun six en 3 lancers) = 5/6 × 5/6 × 5/6 = 125/216. P(au moins un) = 1 − 125/216 = 91/216 ≈ 0,42.",
+     "ht": "P(okenn 6 nan 3 kout) = 5/6 × 5/6 × 5/6 = 125/216. P(omwen youn) = 1 − 125/216 = 91/216 ≈ 0.42.",
+     "es": "P(ningún seis en 3 lanzamientos) = 5/6 × 5/6 × 5/6 = 125/216. P(al menos uno) = 1 − 125/216 = 91/216 ≈ 0,42."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Four friends each choose a day of the week at random (7 days, independently). What is P(at least two of them choose the same day)? Give a fraction in its simplest form.",
+     "fr": "Quatre amis choisissent chacun au hasard un jour de la semaine (7 jours, de façon indépendante). Quelle est P(au moins deux d’entre eux choisissent le même jour) ? Donne une fraction simplifiée.",
+     "ht": "Kat zanmi chak chwazi yon jou nan semèn nan o aza (7 jou, endepandan). Ki P(omwen de ladan yo chwazi menm jou a)? Bay yon fraksyon ki senplifye.",
+     "es": "Cuatro amigos eligen cada uno al azar un día de la semana (7 días, de forma independiente). ¿Cuánto es P(al menos dos de ellos eligen el mismo día)? Da una fracción simplificada."
+    },
+    "a": "223/343",
+    "calc": "1-(7*6*5*4)/(7*7*7*7)",
+    "why": {
+     "en": "P(all different) = 7/7 × 6/7 × 5/7 × 4/7 = 840/2 401 = 120/343. P(at least two the same) = 1 − 120/343 = 223/343 ≈ 0.65.",
+     "fr": "P(tous différents) = 7/7 × 6/7 × 5/7 × 4/7 = 840/2 401 = 120/343. P(au moins deux pareils) = 1 − 120/343 = 223/343 ≈ 0,65.",
+     "ht": "P(tout diferan) = 7/7 × 6/7 × 5/7 × 4/7 = 840/2 401 = 120/343. P(omwen de menm jou) = 1 − 120/343 = 223/343 ≈ 0.65.",
+     "es": "P(todos distintos) = 7/7 × 6/7 × 5/7 × 4/7 = 840/2401 = 120/343. P(al menos dos iguales) = 1 − 120/343 = 223/343 ≈ 0,65."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up school-fair game: you pay 20 gourdes and roll two dice. A double wins 90 gourdes; anything else wins nothing. What is the expected gain per game for the player, in gourdes? (A loss is negative.)",
+     "fr": "Jeu de kermesse inventé : tu paies 20 gourdes et tu lances deux dés. Un double fait gagner 90 gourdes ; tout le reste ne fait rien gagner. Quel est le gain espéré par partie pour le joueur, en gourdes ? (Une perte est négative.)",
+     "ht": "Jwèt envante nan fèt lekòl: ou peye 20 goud epi ou voye de zo. Yon doub fè ou genyen 90 goud; tout lòt rezilta pa bay anyen. Ki benefis jwè a atann pou chak pati, an goud? (Yon pèt negatif.)",
+     "es": "Juego inventado de feria: pagas 20 gourdes y lanzas dos dados. Un doble gana 90 gourdes; cualquier otra cosa no gana nada. ¿Cuál es la ganancia esperada por partida para el jugador, en gourdes? (Una pérdida es negativa.)"
+    },
+    "a": "-5",
+    "calc": "90*(6/36)-20",
+    "why": {
+     "en": "P(double) = 6/36 = 1/6. Expected winnings = 90 × 1/6 = 15 gourdes. Expected gain = 15 − 20 = −5 gourdes per game.",
+     "fr": "P(double) = 6/36 = 1/6. Gain brut espéré = 90 × 1/6 = 15 gourdes. Gain espéré = 15 − 20 = −5 gourdes par partie.",
+     "ht": "P(doub) = 6/36 = 1/6. Sa nou atann pou nou touche = 90 × 1/6 = 15 goud. Benefis nou atann = 15 − 20 = −5 goud pou chak pati.",
+     "es": "P(doble) = 6/36 = 1/6. Premio esperado = 90 × 1/6 = 15 gourdes. Ganancia esperada = 15 − 20 = −5 gourdes por partida."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Same game (pay 20 gourdes, a double wins the prize). What prize, in gourdes, would make the game fair (expected gain 0)?",
+     "fr": "Même jeu (on paie 20 gourdes, un double fait gagner le lot). Quel lot, en gourdes, rendrait le jeu équitable (gain espéré 0) ?",
+     "ht": "Menm jwèt la (ou peye 20 goud, yon doub fè ou genyen pri a). Ki pri, an goud, ki ta fè jwèt la jis (benefis nou atann 0)?",
+     "es": "El mismo juego (se pagan 20 gourdes, un doble gana el premio). ¿Qué premio, en gourdes, haría el juego justo (ganancia esperada 0)?"
+    },
+    "a": "120",
+    "calc": "20/(6/36)",
+    "why": {
+     "en": "Fair means prize × 1/6 = 20, so prize = 20 ÷ (1/6) = 20 × 6 = 120 gourdes.",
+     "fr": "Équitable veut dire lot × 1/6 = 20, donc lot = 20 ÷ (1/6) = 20 × 6 = 120 gourdes.",
+     "ht": "Jis vle di pri × 1/6 = 20, kidonk pri = 20 ÷ (1/6) = 20 × 6 = 120 goud.",
+     "es": "Justo significa premio × 1/6 = 20, así que premio = 20 ÷ (1/6) = 20 × 6 = 120 gourdes."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A made-up survey of 200 pupils: walk and late 30, walk and not late 90, ride and late 28, ride and not late 52. What is P(rides | late)?",
+     "fr": "Une enquête inventée auprès de 200 élèves : marche et en retard 30, marche et à l’heure 90, véhicule et en retard 28, véhicule et à l’heure 52. Quelle est P(véhicule | en retard) ?",
+     "ht": "Yon sondaj envante ak 200 elèv: mache epi an reta 30, mache epi alè 90, machin epi an reta 28, machin epi alè 52. Ki P(machin | an reta)?",
+     "es": "Una encuesta inventada a 200 estudiantes: camina y tarde 30, camina y a tiempo 90, vehículo y tarde 28, vehículo y a tiempo 52. ¿Cuánto es P(vehículo | tarde)?"
+    },
+    "o": {
+     "en": [
+      "28/80",
+      "28/200",
+      "58/200",
+      "28/58"
+     ],
+     "fr": [
+      "28/80",
+      "28/200",
+      "58/200",
+      "28/58"
+     ],
+     "ht": [
+      "28/80",
+      "28/200",
+      "58/200",
+      "28/58"
+     ],
+     "es": [
+      "28/80",
+      "28/200",
+      "58/200",
+      "28/58"
+     ]
+    },
+    "a": 3,
+    "why": {
+     "en": "'Given late' means the total is everyone who was late: 30 + 28 = 58. Of those, 28 ride: 28/58 = 14/29. 28/80 is P(late | rides), the reverse question.",
+     "fr": "« Sachant en retard » veut dire que le total est l’ensemble des élèves en retard : 30 + 28 = 58. Parmi eux, 28 viennent en véhicule : 28/58 = 14/29. 28/80 est P(en retard | véhicule), la question inverse.",
+     "ht": "« Konnen li an reta » vle di total la se tout moun ki te an reta: 30 + 28 = 58. Pami yo, 28 pran machin: 28/58 = 14/29. 28/80 se P(an reta | machin), kesyon ki lanvè a.",
+     "es": "«Dado que llegó tarde» significa que el total son todos los que llegaron tarde: 30 + 28 = 58. De ellos, 28 van en vehículo: 28/58 = 14/29. 28/80 es P(tarde | vehículo), la pregunta inversa."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "For two DEPENDENT events A and B, which rule gives P(A and B)?",
+     "fr": "Pour deux événements DÉPENDANTS A et B, quelle règle donne P(A et B) ?",
+     "ht": "Pou de evènman DEPANDAN A ak B, ki règ ki bay P(A epi B)?",
+     "es": "Para dos sucesos DEPENDIENTES A y B, ¿qué regla da P(A y B)?"
+    },
+    "o": {
+     "en": [
+      "P(A) + P(B)",
+      "P(A) × P(B | A)",
+      "P(A) × P(B), always",
+      "1 − P(A) × P(B)"
+     ],
+     "fr": [
+      "P(A) + P(B)",
+      "P(A) × P(B | A)",
+      "P(A) × P(B), toujours",
+      "1 − P(A) × P(B)"
+     ],
+     "ht": [
+      "P(A) + P(B)",
+      "P(A) × P(B | A)",
+      "P(A) × P(B), toujou",
+      "1 − P(A) × P(B)"
+     ],
+     "es": [
+      "P(A) + P(B)",
+      "P(A) × P(B | A)",
+      "P(A) × P(B), siempre",
+      "1 − P(A) × P(B)"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "Multiply the first probability by the probability of B once A has happened — the changed fraction on the second branch. P(A) × P(B) works only when A does not affect B (independent events).",
+     "fr": "On multiplie la première probabilité par la probabilité de B une fois que A s’est produit — la fraction modifiée sur la deuxième branche. P(A) × P(B) ne marche que si A n’influence pas B (événements indépendants).",
+     "ht": "Miltipliye premye pwobabilite a ak pwobabilite B lè A fin rive — fraksyon ki chanje sou dezyèm branch lan. P(A) × P(B) mache sèlman lè A pa gen efè sou B (evènman endepandan).",
+     "es": "Se multiplica la primera probabilidad por la probabilidad de B una vez que A ha ocurrido: la fracción cambiada en la segunda rama. P(A) × P(B) solo funciona cuando A no influye en B (sucesos independientes)."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed in your journal): a famous 'at least one' question. Is it worth betting on at least one six in 4 rolls of a dice? (1) Play 10 'games'. In each game, roll one dice 4 times and count the sixes. Type the number of sixes of game 1 in A1, game 2 in A2, and so on down to game 10 in A10. (2) In B1 to B10 type 1 if that game had at least one six and 0 if it had none. (3) In C1 type =SUM(B1:B10)/10: your relative frequency of 'at least one six'. In C2 type =1-(5/6)*(5/6)*(5/6)*(5/6): the theory, about 0.518. In C3 type =C1-C2. (4) In C4 type =SUM(A1:A10): the total number of sixes in your 40 rolls. In C5 type =C4/40 and compare it with 1/6 ≈ 0.167. In C6 type =40/6: the expected number of sixes. (5) Theory by tree: type the typed tree for 2 rolls (Six 1/6 → Six, Not six; Not six 5/6 → Six, Not six), then explain in words why the 4-roll tree has 16 paths and only ONE path with no six. (6) The old rival bet was 'at least one double six in 24 rolls of two dice': its probability is about 0.491. Type which of the two bets is better and why the difference is too small to notice in only 10 games. (7) Expected value: in a made-up game you pay 10 gourdes and win 25 gourdes if your 4 rolls contain at least one six. Using P ≈ 0.518, type the expected gain per game and say whether the game favours the player or the organiser. Finish with three sentences on why your 10 games may not agree with the theory and how many games you would want to play.",
+   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal) : une célèbre question « au moins un ». Vaut-il la peine de parier sur au moins un six en 4 lancers d’un dé ? (1) Joue 10 « parties ». À chaque partie, lance un dé 4 fois et compte les six. Tape le nombre de six de la partie 1 dans A1, de la partie 2 dans A2, et ainsi de suite jusqu’à la partie 10 dans A10. (2) Dans B1 à B10, tape 1 si la partie a eu au moins un six et 0 si elle n’en a eu aucun. (3) Dans C1, tape =SUM(B1:B10)/10 : ta fréquence de « au moins un six ». Dans C2, tape =1-(5/6)*(5/6)*(5/6)*(5/6) : la théorie, environ 0,518. Dans C3, tape =C1-C2. (4) Dans C4, tape =SUM(A1:A10) : le nombre total de six en 40 lancers. Dans C5, tape =C4/40 et compare avec 1/6 ≈ 0,167. Dans C6, tape =40/6 : le nombre de six attendu. (5) La théorie par un arbre : tape l’arbre pour 2 lancers (Six 1/6 → Six, Pas six ; Pas six 5/6 → Six, Pas six), puis explique avec des mots pourquoi l’arbre à 4 lancers a 16 chemins et un SEUL chemin sans six. (6) L’ancien pari rival était « au moins un double six en 24 lancers de deux dés » : sa probabilité est d’environ 0,491. Tape lequel des deux paris est meilleur et pourquoi la différence est trop petite pour se voir en seulement 10 parties. (7) Espérance : dans un jeu inventé, tu paies 10 gourdes et tu gagnes 25 gourdes si tes 4 lancers contiennent au moins un six. Avec P ≈ 0,518, tape le gain espéré par partie et dis si le jeu favorise le joueur ou l’organisateur. Termine par trois phrases expliquant pourquoi tes 10 parties peuvent ne pas être d’accord avec la théorie et combien de parties tu voudrais jouer.",
+   "ht": "Pwojè pou ale pi lwen (20 rive 30 minit, tape nan jounal ou): yon kesyon « omwen youn » ki gen non. Èske li vo lapenn parye sou omwen yon 6 nan 4 kout zo? (1) Jwe 10 « pati ». Nan chak pati, voye yon zo 4 fwa epi konte konbyen 6 ou jwenn. Tape kantite 6 pati 1 nan A1, pati 2 nan A2, e konsa rive pati 10 nan A10. (2) Nan B1 rive B10 tape 1 si pati a te gen omwen yon 6 e 0 si li pa t gen okenn. (3) Nan C1 tape =SUM(B1:B10)/10: frekans relatif ou pou « omwen yon 6 ». Nan C2 tape =1-(5/6)*(5/6)*(5/6)*(5/6): teyori a, anviwon 0.518. Nan C3 tape =C1-C2. (4) Nan C4 tape =SUM(A1:A10): kantite total 6 nan 40 kout ou yo. Nan C5 tape =C4/40 epi konpare l ak 1/6 ≈ 0.167. Nan C6 tape =40/6: kantite 6 nou atann. (5) Teyori ak pye bwa: tape pye bwa pou 2 kout (Sis 1/6 → Sis, Pa sis; Pa sis 5/6 → Sis, Pa sis), epi eksplike ak pawòl poukisa pye bwa 4 kout la gen 16 chemen e YON SÈL chemen san 6. (6) Ansyen parye konkiran an te « omwen yon doub 6 nan 24 kout de zo »: pwobabilite li anviwon 0.491. Tape kilès nan de parye yo ki pi bon ak poukisa diferans lan twò piti pou w wè l nan sèlman 10 pati. (7) Valè nou atann: nan yon jwèt envante ou peye 10 goud e ou genyen 25 goud si 4 kout ou yo gen omwen yon 6. Avèk P ≈ 0.518, tape benefis nou atann pou chak pati epi di si jwèt la favorize jwè a oswa òganizatè a. Fini ak twa fraz ki eksplike poukisa 10 pati ou yo ka pa dakò ak teyori a e konbyen pati ou ta vle jwe.",
+   "es": "Proyecto para profundizar (20 a 30 minutos, escrito en tu diario): una famosa pregunta de «al menos uno». ¿Vale la pena apostar a sacar al menos un seis en 4 lanzamientos de un dado? (1) Juega 10 «partidas». En cada partida, lanza un dado 4 veces y cuenta los seises. Escribe el número de seises de la partida 1 en A1, de la partida 2 en A2, y así hasta la partida 10 en A10. (2) En B1 a B10 escribe 1 si esa partida tuvo al menos un seis y 0 si no tuvo ninguno. (3) En C1 escribe =SUM(B1:B10)/10: tu frecuencia relativa de «al menos un seis». En C2 escribe =1-(5/6)*(5/6)*(5/6)*(5/6): la teoría, unos 0,518. En C3 escribe =C1-C2. (4) En C4 escribe =SUM(A1:A10): el número total de seises en tus 40 lanzamientos. En C5 escribe =C4/40 y compáralo con 1/6 ≈ 0,167. En C6 escribe =40/6: el número esperado de seises. (5) Teoría con un árbol: escribe el árbol para 2 lanzamientos (Seis 1/6 → Seis, No seis; No seis 5/6 → Seis, No seis) y explica con palabras por qué el árbol de 4 lanzamientos tiene 16 caminos y UN SOLO camino sin seis. (6) La antigua apuesta rival era «al menos un doble seis en 24 lanzamientos de dos dados»: su probabilidad es de unos 0,491. Escribe cuál de las dos apuestas es mejor y por qué la diferencia es demasiado pequeña para notarla en solo 10 partidas. (7) Valor esperado: en un juego inventado pagas 10 gourdes y ganas 25 gourdes si tus 4 lanzamientos contienen al menos un seis. Con P ≈ 0,518, escribe la ganancia esperada por partida y di si el juego favorece al jugador o al organizador. Termina con tres frases sobre por qué tus 10 partidas pueden no coincidir con la teoría y cuántas partidas querrías jugar."
+  }
+ }
+}
