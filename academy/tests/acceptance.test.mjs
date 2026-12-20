@@ -3069,3 +3069,11 @@ test('42. Bible, Art, Music, Health, Computers (owner, Dec 15 2026: "Add all tha
   // movement routine (outline[].health), which made the Health block fail from week 7 on
   assert.match(readFileSync(new URL('../js/app.js', import.meta.url), 'utf8'), /if \(SPECIALS\.includes\(subject\)\) \{[^\n]*\n\s*for \(const id of C\.specials\?\.weeks/, 'specials warm-up reads specials.json');   // typed answers in music and health may carry their unit
 });
+
+test('43. lessons offline (owner, Dec 20 2026: a lesson showed "not written yet" while the phone was offline)', () => {
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8'), sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.match(sw, /const LESSONS = 'academy-lessons'/); assert.match(sw, /k !== V && k !== LESSONS/, 'app updates keep the saved lessons');
+  assert.match(app, /async function prefetchLessons\(\)/); assert.match(app, /setTimeout\(prefetchLessons, 2500\)/);
+  assert.ok(!/Object\.keys\(lessons\.skills\)\.forEach\(\(id\) => fetch/.test(app), 'never download every lesson on every start');
+  assert.match(app, /You are offline and this lesson is not saved on this phone yet/, 'offline is never called "not written yet"');
+});
