@@ -7,7 +7,7 @@ import { langProfile, placementSubjects, englishIsSecond, LANG_NAMES as LANG_FUL
 import { visibleSteps, validateStep, settingsFromAnswers } from './engine/settings.js';
 import { scoreBaseline, scoreItems, canonNum, isBlank, subjectSummary, TIMEUP } from './engine/scoring.js';
 import { buildProfile, SUBJECT_KEYS } from './engine/profile.js';
-import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack, SPECIALS } from './engine/adapt.js';
+import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrack, SPECIALS, subjOf } from './engine/adapt.js';
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
 import { gate, rushed, wordCount } from './engine/effort.js';
@@ -22,6 +22,7 @@ import { ScreenWatch, captureSupported, pruneCaptures, isAndroidApp, shrinkPhoto
 import { graphTool, sheetTool, circuitTool } from './tools.js';
 import { ptableView, ptableSummary } from './ptable.js';
 import { play as playMusic } from './music.js';
+import { initWork, workBoxHtml, labFormHtml, codeItemHtml, writeItemHtml, runPending, saveWritten, essayCardHtml, bindWork, afterRender } from './work.js';
 import { PL_SUBJECTS, PL_LABEL, startLevel, step as placeStep, placementFlags, gradeLabel, parseGrade, localItems } from './engine/placement.js';
 
 const app = $('#app');
@@ -47,7 +48,8 @@ async function loadContent() {
   const get = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
   const [skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto] = await Promise.all(['content/skillmap.json', 'content/onboarding.json', 'content/discovery.json', 'content/hooks.json', 'content/curriculum/weeks.json', 'content/baseline/tests.json', 'content/studio/studio.json', 'content/lessons/index.json', 'content/howto.json'].map(get));
   cur.specials = await get('content/curriculum/specials.json').catch(() => null);   // Bible, Art, Music, Health, Computers
-  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto, idx: lessonIndex(cur) }; S.contentAt = Date.now();
+  const essays = await get('content/essays.json').catch(() => null);   // the weekly essay prompts
+  S.C = { skillmap, onboarding, discovery, hooks, cur, tests, studio, lessons, howto, essays, idx: lessonIndex(cur) }; S.contentAt = Date.now();
   // the offline lesson cache is filled by prefetchLessons() (the student's coming and review lessons, once a day) —
   // not every lesson on every start, which cost up to 12 MB of data per launch
 }
@@ -87,9 +89,16 @@ function seededOrder(n, seed) {
 }
 // round-robin merge of item lists: [a1, b1, a2, b2, …]; a single list comes back unchanged
 function interleave(lists) { const out = [], n = Math.max(0, ...lists.map((l) => l.length)); for (let i = 0; i < n; i++) for (const l of lists) if (i < l.length) out.push(l[i]); return out; }
+// A1/A2: every lesson task is typed in the app and scored by Claude; science tasks as a CER lab report
+function taskBox(les) {
+  const id = `task-${les.skill}`, m = { subject: gradeSubject(subjOf(les.skill)), title: `${Lx(les.title)} — task`, prompt: Lx(les.task), kind: 'task',
+    minWords: /^E8\./.test(les.skill) ? 350 : /^(W8|BI8|S8)\./.test(les.skill) ? 150 : 60,
+    rubric: { 'Does every part of the task': 4, 'Accurate and specific': 4, 'Reasoning and explanation': 4, 'Clear writing': 4 } };
+  return /^S\d/.test(les.skill) ? labFormHtml(id, m) : workBoxHtml(id, m);
+}
 function curatedItems(les) {
   return les.practice.map((p, k) => {
-    const id = `les:${les.skill}${les.lang === 'es' ? '-es' : ''}:${k}`, it = { id, type: p.type, q: Lx(p.q), code: p.code, play: p.play, a: p.a, why: Lx(p.why) };
+    const id = `les:${les.skill}${les.lang === 'es' ? '-es' : ''}:${k}`, it = { id, type: p.type, q: Lx(p.q), code: p.code, play: p.play, a: p.a, why: Lx(p.why), lang: p.lang, starter: p.starter, tests: p.tests, rubric: p.rubric, minWords: p.minWords };
     if (p.type === 'mc') { const o = Lx(p.o), ord = seededOrder(o.length, id); it.o = ord.map((i) => o[i]); it.a = ord.indexOf(p.a); }
     return it;
   });
@@ -101,7 +110,7 @@ function curatedHtml(les, day) {
     ${les.goals ? `<div class="small"><b>${L(['Goals', 'Objectifs', 'Objektif'])}:</b> ${Lx(les.goals).map(esc).join(' · ')}</div>` : ''}
     ${Lx(les.explain).map((p) => `<p>${esc(p)}</p>`).join('')}
     ${(les.examples || []).map((x) => `<div class="ex"><p><b>${L(['Worked example', 'Exemple corrigé', 'Egzanp rezoud'])}:</b> ${esc(Lx(x.q))}</p>${x.code ? `<pre class="codeblk"><code>${esc(x.code)}</code></pre>` : ''}<ol>${Lx(x.steps).map((st) => `<li>${esc(st)}</li>`).join('')}</ol>${x.answer ? `<p><b>${esc(Lx(x.answer))}</b></p>` : ''}</div>`).join('')}
-    ${les.task ? `<div class="notice"><b>${L(['Task', 'Tâche', 'Travay'])}:</b> ${esc(Lx(les.task))}</div>` : ''}</div>`;
+    ${les.task ? `<div class="notice"><b>${L(['Task', 'Tâche', 'Travay'])}:</b> ${esc(Lx(les.task))}</div>${taskBox(les)}` : ''}</div>`;
 }
 
 // ---------- /learn unit loader (reuses desalin.org/learn lesson files) ----------
@@ -386,6 +395,7 @@ function hookFits(b) {
   return false;
 }
 function upsertWork(w) { S.rec.work ||= []; const i = S.rec.work.findIndex((x) => x.id === w.id); if (i >= 0) S.rec.work[i] = { ...S.rec.work[i], ...w }; else S.rec.work.push(w); }
+setTimeout(() => { initWork({ S, save, upsertWork, gradeSubject, txtBox }); bindWork(); }, 0);
 function progressCard(K) {
   const R = S.rec, G = Object.fromEntries(planSubjects(R.settings).map((s) => [s, planGrade(R, s).grade]));
   const allEight = Object.entries(G).every(([s, g]) => s !== 'lengua' && g === PROGRAM_GRADE);
@@ -1090,8 +1100,12 @@ async function block(subject) {
   if (b.curated && b.title && res.topic === subject) res.topic = b.title;
   pool = pool.filter(Boolean); lastPool = pool;
   // 5 check items rotating through the pool by day; the rest are practice
-  const start = ((plan.day - 1) * 3 + (res.rotation || 0) * 5) % Math.max(1, pool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), pool.length) }, (_, k) => pool[(start + k) % pool.length]);
-  const practice = pool.filter((x) => !check.includes(x)).slice(0, 6);
+  // written answers are never in the auto-scored check; every day's practice adds one written answer and up to two
+  // code questions when the lessons have them (owner, Dec 20 2026: challenge him — typed work, not only multiple choice)
+  const autoPool = pool.filter((x) => x.type !== 'write');
+  const start = ((plan.day - 1) * 3 + (res.rotation || 0) * 5) % Math.max(1, autoPool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), autoPool.length) }, (_, k) => autoPool[(start + k) % autoPool.length]);
+  const daily = (type, n) => { const xs = pool.filter((x) => x.type === type && !check.includes(x)); return Array.from({ length: Math.min(n, xs.length) }, (_, k) => xs[(plan.day - 1 + k) % xs.length]); };
+  const practice = pool.filter((x) => !check.includes(x) && x.type !== 'write' && x.type !== 'code').slice(0, 6).concat(daily('write', 1), daily('code', 2));
   // Warm-up (every block): 3 quick review questions from last week's lesson in this subject, else from today's
   // questions that are not in the practice or the check. Instant feedback, not graded.
   // Repair (build plan item 10): on a repair day the warm-up becomes a repair session — the curated lesson of the
@@ -1189,15 +1203,28 @@ async function block(subject) {
     ${hookFits(b) ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
     ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
     ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
-    ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}</div>` : ''}
+    ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}${(subject === 'science' ? labFormHtml : workBoxHtml)(`task-W${plan.week}-${subject}`, { subject: gradeSubject(subject), title: `${subjName(subject)} W${plan.week} — task`, prompt: b.task, kind: 'task', minWords: subject === 'english' ? 350 : 60, rubric: { 'Does every part of the task': 4, 'Accurate and specific': 4, 'Reasoning and explanation': 4, 'Clear writing': 4 } })}</div>` : ''}
     ${repairHtml}${warm.length ? `<div class="card"><h3>🔥 ${t('warmup')} (${warm.length})</h3><p class="small mut">${repairQs.length ? L(['Questions from your repair lesson above. Check each answer with ✓.', 'Questions de ta leçon de réparation ci-dessus. Vérifie chaque réponse avec ✓.', 'Kesyon sou leson reparasyon ki anwo a. Verifye chak repons ak ✓.', 'Preguntas de tu lección de repaso de arriba. Comprueba cada respuesta con ✓.']) : (revToday && !warm.some((it) => it.tier) ? L(['Quick start: questions from today\'s lesson. Check each answer with ✓.', 'Pour commencer : questions de la leçon du jour. Vérifie chaque réponse avec ✓.', 'Pou kòmanse: kesyon sou leson jodi a. Verifye chak repons ak ✓.', 'Para empezar: preguntas de la lección de hoy. Comprueba cada respuesta con ✓.']) : L(['Quick review from your last lessons. Check each answer with ✓.', 'Révision rapide de tes dernières leçons. Vérifie chaque réponse avec ✓.', 'Revizyon rapid sou dènye leson ou yo. Verifye chak repons ak ✓.', 'Repaso rápido de tus últimas lecciones. Comprueba cada respuesta con ✓.']))}</p>${warm.some((it) => it.tier) ? `<p class="small">🧠 ${L(['Remembering is what makes learning last: these questions come from lessons you did about a day, a week and a month ago.', 'Se rappeler, c\'est ce qui fait durer l\'apprentissage : ces questions viennent de leçons faites il y a environ un jour, une semaine et un mois.', 'Sonje se sa ki fè sa w aprann rete: kesyon sa yo soti nan leson ou te fè gen anviwon yon jou, yon semèn ak yon mwa.', 'Recordar es lo que hace que lo aprendido dure: estas preguntas vienen de lecciones de hace un día, una semana y un mes.'])}</p>` : ''}${warm.map((it) => (it.tier ? `<p class="small mut">↺ ${{ day: L(['from about a day ago', 'd\'il y a environ un jour', 'sa gen anviwon yon jou', 'de hace un día']), week: L(['from about a week ago', 'd\'il y a environ une semaine', 'sa gen anviwon yon semèn', 'de hace una semana']), month: L(['from about a month ago', 'd\'il y a environ un mois', 'sa gen anviwon yon mwa', 'de hace un mes']) }[it.tier]}</p>` : '') + itemHtml(it, 'p')).join('')}</div>` : ''}
     ${b.minutes && subject !== 'movement' ? `<p class="small mut">⏱ ${L(['Planned time for this subject', 'Temps prévu pour cette matière', 'Tan ki prevwa pou matyè sa a', 'Tiempo previsto para esta materia'])}: <b>${b.minutes} min</b>${focusRounds(b.minutes) > 1 ? ` · ${L([`${focusRounds(b.minutes)} focus rounds of about ${ROUND_MIN} min, with a ${BREAK_MIN}-min stretch break between them`, `${focusRounds(b.minutes)} séances de concentration d'environ ${ROUND_MIN} min, avec ${BREAK_MIN} min de pause entre elles`, `${focusRounds(b.minutes)} wonn konsantrasyon anviwon ${ROUND_MIN} minit, ak ${BREAK_MIN} minit poz ant yo`, `${focusRounds(b.minutes)} rondas de concentración de unos ${ROUND_MIN} min, con ${BREAK_MIN} min de pausa entre ellas`])}` : ''}</p><div id="brk" class="notice" hidden></div>` : ''}
     ${subject !== 'movement' && b.minutes ? '<div id="cdbar" class="cdbar"></div>' : ''}
     ${watchNotice()}${subHtml}${ptableLink(b)}${lessonsHtml}${verbHtml}${aiLessonSlot(b)}`;
   if (practice.length) h += `<div class="card"><h3>${t('practice')}</h3>${practice.map((it) => itemHtml(it, 'p')).join('')}</div>`;
+  // A1/A2: a block with no lesson task still gets written work: science a CER lab report on the week's topic,
+  // English / world a written response; scored by Claude (owner, Dec 20 2026: "we really need to challenge this student")
+  if (!/data-work=|data-labid=/.test(h) && ['science', 'english', 'world'].includes(subject)) {
+    const topic = b.title || b.focus || subjName(subject), id = `task-W${plan.week}-${subject}`;
+    const m = { subject: gradeSubject(subject), title: `${subjName(subject)} W${plan.week} — ${topic}`, kind: 'task', rubric: { 'Does every part of the task': 4, 'Accurate and specific': 4, 'Reasoning and explanation': 4, 'Clear writing': 4 } };
+    h += subject === 'science'
+      ? `<div class="card"><h3>🧪 ${L(['Investigation of the week', 'Investigation de la semaine', 'Envestigasyon semèn nan', 'Investigación de la semana'])}</h3><p>${L([`Plan and run a small, safe investigation at home about this week’s topic (${esc(topic)}): change one thing, measure another, three trials each. Then write it up below.`, `Prépare et réalise une petite expérience sans danger sur le thème de la semaine (${esc(topic)}) : change une chose, mesure-en une autre, trois essais. Puis rédige ci-dessous.`, `Planifye epi fè yon ti eksperyans san danje sou tèm semèn nan (${esc(topic)}): chanje yon bagay, mezire yon lòt, twa esè. Apre ekri l anba a.`, `Planea y realiza una pequeña investigación segura sobre el tema de la semana (${esc(topic)}): cambia una cosa, mide otra, tres ensayos. Luego escríbelo abajo.`])}</p>${labFormHtml(id, { ...m, prompt: `Investigation on ${topic}` })}</div>`
+      : `<div class="card"><h3>✍️ ${L(['Written response of the week', 'Réponse écrite de la semaine', 'Repons ekri semèn nan', 'Respuesta escrita de la semana'])}</h3><p>${subject === 'world'
+        ? L([`Source analysis on ${esc(topic)}: pick one source from this week (a document, map, chart or account). Who made it, when and why? What does it show, what does it leave out, and how far can you trust it? 150+ words.`, `Analyse de source sur ${esc(topic)} : choisis une source de la semaine. Qui l’a faite, quand et pourquoi ? Que montre-t-elle, qu’omet-elle, quelle confiance lui accorder ? 150+ mots.`, `Analiz sous sou ${esc(topic)}: chwazi yon sous semèn nan. Kiyès ki fè l, kilè, poukisa? Kisa li montre, kisa li kite deyò, konbyen ou ka fè l konfyans? 150+ mo.`, `Análisis de fuente sobre ${esc(topic)}: elige una fuente de la semana. ¿Quién la hizo, cuándo y por qué? ¿Qué muestra, qué omite y cuánto puedes confiar en ella? 150+ palabras.`])
+        : L([`Write a paragraph on ${esc(topic)}: make a clear point, support it with two pieces of evidence from what you read this week, and explain how the evidence proves your point. 150+ words.`, `Écris un paragraphe sur ${esc(topic)} : une idée claire, deux preuves tirées de tes lectures de la semaine, et explique comment elles prouvent ton idée. 150+ mots.`, `Ekri yon paragraf sou ${esc(topic)}: yon pwen klè, de prèv nan sa ou li semèn sa a, epi eksplike kijan prèv yo pwouve pwen ou. 150+ mo.`, `Escribe un párrafo sobre ${esc(topic)}: una idea clara, dos evidencias de tus lecturas de la semana y explica cómo la prueban. 150+ palabras.`])}</p>
+        ${workBoxHtml(id, { ...m, prompt: subject === 'world' ? `Source analysis on ${topic}` : `Evidence paragraph on ${topic}`, minWords: 150 })}</div>`;
+  }
   if (b.stretch) h += `<div class="card c"><h3>🏔 ${t('stretch')}</h3><p>${esc(b.stretch)}</p>${b.stretchExtra ? `<p>⬆ ${esc(b.stretchExtra)}</p>` : ''}${howtoInline(b.stretch + ' ' + (b.stretchExtra || ''))}</div>`;
   if (check.length) h += `<div class="card c" id="ck"><h3>✅ ${t('check')} (${check.length})</h3>${res.check != null ? `<p>${tag(res.check >= MASTERY_PCT ? 'ok' : 'warn', res.check + '%')}</p>${res.rushedCheck ? `<p class="small warn">⚡ ${L(['answered very fast', 'répondu très vite', 'reponn twò vit', 'respondido muy rápido'])}</p>` : ''}` : `<div id="cklock"></div><div id="ckbody" hidden>${check.map((it) => itemHtml(it, 'c')).join('')}<button class="btn red" id="ckgo">${t('submit')}</button></div>`}</div>`;
   else h += `<button class="btn red" id="fin">${t('finish')}</button>`;
+  if (subject === 'english' && S.C.essays) h += essayCardHtml(S.C.essays, plan.week, plan.day);   // a full scored essay every week
   if (subject === 'art') h += `<div class="card c" id="artcard"><h3>🎨 ${L(['Your artwork today', "Ton œuvre d'aujourd'hui", 'Travay atizay ou jodi a', 'Tu obra de hoy'])}</h3>
     <p class="small">${L(['Make today\'s piece on paper (pencil, pen, crayons, paint, collage — whatever you have). Then take a clear photo of it in good light and say what you did.', "Fais l'œuvre du jour sur papier (crayon, stylo, crayons de couleur, peinture, collage — ce que tu as). Puis prends-la en photo, bien éclairée, et explique ce que tu as fait.", 'Fè travay jodi a sou papye (kreyon, plim, kreyon koulè, penti, kolaj — sa ou genyen). Apre sa pran yon bon foto li nan bon limyè epi di sa ou fè.', 'Haz la obra de hoy en papel (lápiz, bolígrafo, colores, pintura, collage: lo que tengas). Luego hazle una foto clara con buena luz y explica lo que hiciste.'])}</p>
     <input type="file" id="artfile" accept="image/*" capture="environment"><div id="artprev"></div>
@@ -1205,7 +1232,7 @@ async function block(subject) {
     ${txtBox(`<textarea id="arttext">${esc((S.rec.work || []).find((w) => w.id === `art-${today()}`)?.text || '')}</textarea>`)}
     <button class="btn red" id="artsave">${L(['Save my artwork', 'Enregistrer mon œuvre', 'Sere travay mwen', 'Guardar mi obra'])}</button> <span id="artmsg"></span></div>`;
   h += deepHtml;
-  app.innerHTML = h;
+  app.innerHTML = h; afterRender();
   if ($('#artsave')) {
     let photo = null;
     $('#artfile').onchange = async () => { const f = $('#artfile').files[0]; if (!f) return; try { photo = await shrinkPhoto(f); $('#artprev').innerHTML = `<img src="${photo}" alt="" style="max-width:100%;border-radius:8px;margin:8px 0">`; } catch { $('#artprev').innerHTML = `<p class="fb no">${L(['That file is not a photo.', "Ce fichier n'est pas une photo.", 'Fichye sa a se pa yon foto.', 'Ese archivo no es una foto.'])}</p>`; } };
@@ -1246,10 +1273,11 @@ async function block(subject) {
       S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check answered too fast to have been read (rapid guessing) — not counted; new questions given` });
       await save(); block(subject); return;
     }
-    let right = 0, answered = 0;
-    for (const it of check) { const v = answerOf(it, 'c'); if (!isBlank(v)) { answered++; if (isRight(it, v)) right++; } }
-    if (answered < check.length && !confirm(L([`${check.length - answered} blank — submit anyway? Blanks count as not correct for today's check.`, `${check.length - answered} vide(s) — envoyer quand même ?`]))) return;
-    res.check = Math.round((right / check.length) * 100); res.items = check.map((x) => x.id); res.endedAt = new Date().toISOString();
+    await runPending(app, check); await saveWritten(app, check.concat(practice), gradeSubject(subject), res.topic || subjName(subject));
+    let right = 0, answered = 0; const ac = auto(check);
+    for (const it of ac) { const v = answerOf(it, 'c'); if (!isBlank(v)) { answered++; if (isRight(it, v)) right++; } }
+    if (answered < ac.length && !confirm(L([`${ac.length - answered} blank — submit anyway? Blanks count as not correct for today's check.`, `${check.length - answered} vide(s) — envoyer quand même ?`]))) return;
+    res.check = ac.length ? Math.round((right / ac.length) * 100) : 100; res.items = check.map((x) => x.id); res.endedAt = new Date().toISOString();
     if (rushed(ckOpenedAt, ansList())) { res.rushedCheck = true; S.rec.flags.push({ date: today(), kind: 'rushed', msg: `${subjName(subject)}: check retaken and again answered very fast (${res.check}%)` }); }
     try { logTime(S.rec, { date: today(), subject, startedAt: res.startedAt, endedAt: res.endedAt }); } catch {}
     addGrade(S.rec, { date: today(), subject: gradeSubject(subject), category: plan.day === 5 ? 'test' : 'daily', title: `${plan.day === 5 ? 'Friday review' : 'Mastery check'} W${plan.week}D${plan.day}: ${res.topic}`, score: right, max: check.length, source: { kind: 'check', ref: { date: today(), subject } } });
@@ -1273,14 +1301,15 @@ async function block(subject) {
     S.rec.verbs ||= {}; recordForm(S.rec.verbs, it.id, r, today()); await save();
   });
   if ($('#mrgo')) $('#mrgo').onclick = async () => {
+    await runPending(app, moreRound); await saveWritten(app, moreRound, gradeSubject(subject), res.topic || subjName(subject));
     let right = 0, answered = 0; const fb = [];
-    for (const it of moreRound) { const v = answerOf(it, 'm'), ok = !isBlank(v) && isRight(it, v); if (!isBlank(v)) { answered++; if (ok) right++; } fb.push({ q: it.q, v: isBlank(v) ? '' : String(it.type === 'mc' ? it.o?.[Number(v)] ?? v : v), ok, a: it.type === 'mc' ? it.o?.[it.a] : Array.isArray(it.a) ? it.a[0] : it.a, why: it.why }); }
+    for (const it of moreRound) { if (it.type === 'write') { if (answerOf(it, 'm')?.trim()) answered++; continue; } const v = answerOf(it, 'm'), ok = !isBlank(v) && isRight(it, v); if (!isBlank(v)) { answered++; if (ok) right++; } fb.push({ q: it.q, v: isBlank(v) ? '' : String(it.type === 'mc' ? it.o?.[Number(v)] ?? v : v), ok, a: it.type === 'mc' ? it.o?.[it.a] : Array.isArray(it.a) ? it.a[0] : it.a, why: it.why }); }
     S.lastRound = { subject, fb };   // shown above the next round: every wrong answer with the right one and why
     { const m = (res.more ||= { rounds: [] }), w = new Set(m.wrong || []);
       moreRound.forEach((it, i) => { const base = it.id.replace(/^m\d+-/, ''); if (fb[i].ok) w.delete(base); else w.add(base); });
       m.wrong = [...w]; }
     if (!answered) return alert(L(['Answer the questions first.', 'Réponds d\'abord aux questions.', 'Reponn kesyon yo anvan.', 'Responde primero las preguntas.']));
-    const r = addRound(res, b.minutes, { right, of: moreRound.length });
+    const r = addRound(res, b.minutes, { right, of: auto(moreRound).length });
     try { logTime(S.rec, { date: today(), subject, startedAt: new Date(new Date(r.to) - r.min * 60000).toISOString(), endedAt: r.to }); } catch {}
     await save(); block(subject);
   };
@@ -1298,10 +1327,13 @@ async function unitHtml(ref, b) {
   return `<div class="card"><h3>📘 ${esc(u.t)}</h3><p class="mut">${esc(u.s)}</p><div class="small"><b>Goals:</b> ${u.goals.map(esc).join(' · ')}</div><div class="body">${u.body}</div><p class="small">💬 ${esc(u.explain)}</p></div>`;   // first-party lesson HTML from /learn (validated by tools/check.js)
 }
 function itemHtml(it, p) {
+  if (it.type === 'code') { (S.codeItems ||= {})[it.id] = it; return codeItemHtml(it, p); }
+  if (it.type === 'write') return writeItemHtml(it, p);
   return `<div class="card" data-item="${esc(it.id)}" data-p="${p}"><p class="q">${esc(it.q)}</p>${it.code ? `<pre class="codeblk"><code>${esc(it.code)}</code></pre>` : ''}${it.play ? `<p><button type="button" class="btn sm" data-play="${esc(it.play)}">▶ ${L(['Play', 'Écouter', 'Jwe', 'Escuchar'])}</button></p>` : ''}${it.type === 'mc' ? `<div class="opts">${it.o.map((o, k) => `<label class="opt"><input type="radio" name="${p}-${esc(it.id)}" value="${k}"> ${esc(o)}</label>`).join('')}</div>` : numBox(`<input type="text" inputmode="decimal" autocomplete="off" name="${p}-${esc(it.id)}" style="max-width:220px">`)}${p === 'p' ? `<button class="btn sm ghost" data-chk>✓</button><span class="fb"></span>` : ''}</div>`;
 }
-const answerOf = (it, p) => it.type === 'mc' ? $(`input[name="${p}-${CSS.escape(it.id)}"]:checked`)?.value : $(`input[name="${p}-${CSS.escape(it.id)}"]`)?.value;
-const isRight = (it, v) => (it.type === 'mc' ? Number(v) === it.a : canonNum(v) !== null && canonNum(v) === canonNum(it.a));
+const answerOf = (it, p) => it.type === 'code' ? $(`[data-item="${CSS.escape(it.id)}"][data-p="${p}"]`)?.dataset.pass : it.type === 'write' ? $(`[data-item="${CSS.escape(it.id)}"][data-p="${p}"] textarea`)?.value : it.type === 'mc' ? $(`input[name="${p}-${CSS.escape(it.id)}"]:checked`)?.value : $(`input[name="${p}-${CSS.escape(it.id)}"]`)?.value;
+const isRight = (it, v) => it.type === 'code' ? v === 'pass' : it.type === 'write' ? false : (it.type === 'mc' ? Number(v) === it.a : canonNum(v) !== null && canonNum(v) === canonNum(it.a));
+const auto = (xs) => xs.filter((x) => x.type !== 'write');   // written answers are scored by Claude, not counted in the auto score
 function bindPractice() {
   $$('[data-chk]').forEach((btn) => btn.onclick = () => {
     const card = btn.closest('[data-item]'), it = { id: card.dataset.item };
@@ -1554,9 +1586,9 @@ function writtenExport(R) {
   return {
     format: 'desalin-written-work/1', student: R.num, grade: R.settings?.grade || null, exportedAt: new Date().toISOString(),
     studentLanguage: ({ en: 'English', fr: 'French', ht: 'Haitian Creole (Kreyòl)', es: 'Spanish' })[R.settings?.uiLang] || 'English',
-    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4. Write a parent note and a feedback message to the student (in studentLanguage, as a kind, honest human teacher, words a child of the student\'s age surely understands) for every item. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"for the parent"},"feedback":{"<id>":"to the student"}}.',
+    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4 (when a work item has a prompt and rubric, judge it against them: 4 = meets every criterion at an advanced level, 3 = solid, 2 = partly, 1 = attempted, 0 = missing or off task; essays are held to a 9th–10th-grade standard). Write a parent note and a feedback message to the student (in studentLanguage, as a kind, honest human teacher, words a child of the student\'s age surely understands) for every item. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"for the parent"},"feedback":{"<id>":"to the student"}}.',
     baseline: writtenItems(R).map((it) => ({ id: it.id, skill: it.skill, skillName: skillName(it.skill), question: it.q, passage: it.passage ? P[it.passage]?.text || null : null, rubric: Object.fromEntries(it.rubric), answer: B.audio?.[it.id] ? null : B.responses[it.id], spoken: !!B.audio?.[it.id], current: B.rubrics?.[it.id] || {} })),
-    work: (R.work || []).map((w) => ({ id: w.id, date: w.date, subject: w.subject, kind: w.kind, title: w.title, text: w.text, scale: '0-4', current: w.score ?? null, scoredBy: w.scoredBy || null })),
+    work: (R.work || []).map((w) => ({ id: w.id, date: w.date, subject: w.subject, kind: w.kind, title: w.title, prompt: w.prompt || null, rubric: w.rubric || null, text: w.text, scale: '0-4', current: w.score ?? null, scoredBy: w.scoredBy || null })),
   };
 }
 function checkScores(R, d) {

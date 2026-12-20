@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 // Checks every curated lesson in academy/content/lessons/ and writes lessons/index.json (key = file name without
 // .json: <skill>, or <skill>-es for a Spanish language-arts lesson).
 //   node tools/academy/build-lessons.mjs        (fails with a list of problems if any lesson is wrong)
@@ -52,7 +53,7 @@ export function checkLesson(les, skillmap, k12 = null) {
     (A.practice || []).forEach((p, i) => { if (p.type === 'num' && p.calc === undefined) E(`advanced practice ${i + 1}: a typed key needs its independent calculation (calc)`); });
   }
   const checkItems = (list, label) => (list || []).forEach((p, i) => {
-    const w = `${label} ${i + 1}`; tri(p.q, w); tri(p.why, w + ' why');
+    const w = `${label} ${i + 1}`; tri(p.q, w); if (p.type !== 'write') tri(p.why, w + ' why');   // a written answer gets Claude's feedback instead
     if (p.play !== undefined && !parsePlay(p.play)) E(`${w}: "play" is not valid notation (see academy/js/music.js)`);
     if (p.type === 'num') {
       const a = canonNum(p.a); if (a === null) E(`${w}: answer "${p.a}" is not a readable number`);
@@ -68,7 +69,26 @@ export function checkLesson(les, skillmap, k12 = null) {
         if (vals[p.a] !== c) E(`${w}: marked option "${p.o.en[p.a]}" ≠ independent calculation ${p.calc}`);
         if (vals.filter((v, k) => k !== p.a && v !== null && v === c).length) E(`${w}: another option is also correct`);
       }
-    } else E(`${w}: type must be num or mc`);
+    } else if (p.type === 'write') {
+      // a written answer, scored by Claude against its rubric (never auto-scored)
+      if (!p.rubric || typeof p.rubric !== 'object' || !Object.keys(p.rubric).length) E(`${w}: a write item needs a rubric { criterion: max }`);
+      if (p.minWords !== undefined && !(Number.isInteger(p.minWords) && p.minWords > 0)) E(`${w}: minWords must be a positive whole number`);
+    } else if (p.type === 'code') {
+      // code written on the phone: the reference solution must pass every test, the starter must not
+      if (!['js', 'html'].includes(p.lang)) E(`${w}: code lang must be js or html`);
+      if (!Array.isArray(p.tests) || !p.tests.length) E(`${w}: code needs tests`);
+      if (typeof p.solution !== 'string') E(`${w}: code needs a reference solution`);
+      else if (p.lang === 'js') {
+        const pass = (src) => { try { const ctx = vm.createContext({ console: { log() {} } }); vm.runInContext(String(src), ctx, { timeout: 2000 });
+          return (p.tests || []).every((t) => JSON.stringify(vm.runInContext(t.expr, ctx, { timeout: 2000 })) === JSON.stringify(t.expect)); } catch { return false; } };
+        if (!pass(p.solution)) E(`${w}: the reference solution does not pass its tests`);
+        if (pass(p.starter || '')) E(`${w}: the starter code already passes — the student would have nothing to do`);
+      } else for (const t of p.tests || []) {
+        const tag = /^[a-z][a-z0-9]*/i.exec(t.selector || '')?.[0];
+        if (!t.selector) E(`${w}: an html test needs a selector`);
+        else if (tag && !new RegExp(`<${tag}[\\s>]`, 'i').test(p.solution)) E(`${w}: the reference solution has no <${tag}> for test "${t.selector}"`);
+      }
+    } else E(`${w}: type must be num, mc, write or code`);
   });
   checkItems(les.practice, 'practice'); checkItems(les.advanced?.practice, 'advanced practice');
   // items with "run": "py" | "js" are executed; what they print must be the answer key
