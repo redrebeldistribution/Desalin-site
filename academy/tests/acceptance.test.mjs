@@ -3077,3 +3077,21 @@ test('43. lessons offline (owner, Dec 20 2026: a lesson showed "not written yet"
   assert.ok(!/Object\.keys\(lessons\.skills\)\.forEach\(\(id\) => fetch/.test(app), 'never download every lesson on every start');
   assert.match(app, /You are offline and this lesson is not saved on this phone yet/, 'offline is never called "not written yet"');
 });
+
+test('44. finish subjects in order (owner, Dec 20 2026: "Student is still spending less than two hours to complete all lessons")', () => {
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /function unfinished\(plan, d, except\)/); assert.match(app, /Finish one subject first/, 'a new subject waits until the started one has used its practice time');
+  assert.match(app, /x\.subject !== 'movement' && needsMore/, 'movement never blocks'); assert.match(app, /Today so far/, 'the home page shows the day total');
+});
+
+test('45. active time only, countdown, feedback after each round (owner, Dec 20 2026: "I don\'t want him to spend time on an open screen without moving forward just passing time so we need both countdown and more detailed materials to help him")', async () => {
+  const T = await import('../js/engine/timeontask.js');
+  const res = { check: 90, startedAt: '2026-12-20T15:00:00Z', endedAt: '2026-12-20T15:05:00Z' }, t0 = Date.parse('2026-12-20T15:00:00Z');
+  let last = t0; last = T.addActive(res, last, t0 + 30000); last = T.addActive(res, last, t0 + 60000);
+  last = T.addActive(res, last, t0 + 60000 + 15 * 60000);   // 15 minutes with nobody working: nothing added
+  assert.equal(Math.round(res.active), 60); assert.equal(T.minutesUsed(res), 1, 'active time decides, not the clock');
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /id="cdbar"/); assert.match(app, /paused — the clock only runs while you work/);
+  assert.match(app, /function roundFeedback\(\)/); assert.match(app, /async function roundLessons\(/); assert.match(app, /res\.more\.wrong\.includes/, 'wrong answers come back');
+  assert.match(app, /S\.stopActive\?\.\(\);   \/\/ the active-time clock runs only on its subject page/);
+});

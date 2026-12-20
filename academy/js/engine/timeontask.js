@@ -11,8 +11,19 @@ export const ROUND_SIZE = 6, ROUND_CAP_MIN = 20, WRITE_CAP_MIN = 15;
 
 const mins = (a, b) => Math.max(0, (new Date(b) - new Date(a)) / 60000);
 
-/** Minutes used on a block today: lesson + check, then every extra round. */
+// Active time only (owner, Dec 20 2026: "I don't want him to spend time on an open screen without moving forward
+// just passing time"): the page adds the seconds between the student's actions (tap, typing, scrolling); a pause
+// longer than ACTIVE_GAP_SEC adds nothing, so an open screen with nobody working does not count.
+export const ACTIVE_GAP_SEC = 90;
+export function addActive(res, last, now = Date.now()) {
+  const gap = (now - last) / 1000;
+  if (gap > 0 && gap <= ACTIVE_GAP_SEC) res.active = (res.active || 0) + gap;
+  return now;
+}
+
+/** Minutes used on a block today: active time when the page measured it (from Dec 20 2026), else lesson + check + rounds. */
 export function minutesUsed(res) {
+  if (Number.isFinite(res?.active)) return Math.floor(res.active / 60);
   if (!res?.startedAt || !res?.endedAt) return 0;
   const base = mins(res.startedAt, res.endedAt);
   return Math.round(base + (res.more?.rounds || []).reduce((a, r) => a + (r.min || 0), 0));
