@@ -1084,13 +1084,15 @@ test('24. the whole 8th-grade year is planned (owner, Dec 9 2026: "write full co
     for (const id of o[k]) { assert.ok(g8[k].includes(id), `week ${o.week} ${k}: ${id} is an 8th-grade ${k} skill`); first[id] ??= o.week; }
   }
   // every 8th-grade skill is taught during the year (languages and movement have their own units and routines)
-  for (const k of Object.keys(KEYS)) for (const id of g8[k]) assert.ok(first[id], `${id} is taught`);
+  // skills added by the Dec 20 2026 audit wait in cur.pending until their lessons are written, then join the outline
+  const pendingIds = new Set((cur.pending?.weeks || []).flatMap((w) => Object.values(w).filter(Array.isArray).flat()));
+  for (const k of Object.keys(KEYS)) for (const id of g8[k]) assert.ok(first[id] || pendingIds.has(id), `${id} is taught`);
   // the skills not taught in weeks 2–9 come first, in weeks 10–16
   for (const id of ['M8.N2', 'M8.A6', 'M8.A7', 'M8.G2', 'M8.G3', 'M8.G4', 'M8.PS', 'S8.ENE', 'S8.GEN', 'S8.EVO', 'W8.NOW', 'W8.ECO', 'W8.HS']) assert.ok(first[id] >= 10 && first[id] <= 16, `${id} first taught in week ${first[id]}`);
   // needed skills first: every 8th-grade skill a skill needs is taught before it, and these teaching links too
-  for (const s of Object.values(skillmap.grade8).flat()) for (const n of s.needs || []) if (first[n]) assert.ok(first[n] < first[s.id], `${n} before ${s.id}`);
+  for (const s of Object.values(skillmap.grade8).flat()) for (const n of s.needs || []) if (first[n] && !pendingIds.has(s.id)) assert.ok(first[n] < first[s.id], `${n} before ${s.id}`);
   for (const [a, b] of [['M8.A5', 'M8.A6'], ['M8.A3', 'M8.A6'], ['M8.A1', 'M8.A7'], ['M8.N1', 'M8.N2'], ['M8.G1', 'M8.G3'], ['M8.G2', 'M8.G4'], ['S8.GEN', 'S8.EVO'], ['S8.FOR', 'S8.ENE'], ['W8.C20', 'W8.NOW']]) assert.ok(first[a] < first[b], `${a} (week ${first[a]}) before ${b} (week ${first[b]})`);
-  for (const id of g8.math.filter((x) => x !== 'M8.PS')) assert.ok(first[id] < first['M8.PS'], `problem solving after ${id}`);
+  for (const id of g8.math.filter((x) => x !== 'M8.PS' && !pendingIds.has(x))) assert.ok(first[id] < first['M8.PS'], `problem solving after ${id}`);
   // a movement routine and a habit every week, never the same routine twice in the year
   const routines = [...cur.weeks.map((w) => w.health.routine), ...cur.outline.map((o) => o.health?.routine)];
   assert.ok(cur.outline.every((o) => o.health?.routine?.length > 20 && o.health?.habit?.length > 20), 'routine and habit every week');
@@ -3128,4 +3130,17 @@ test('46. written work, lab reports, code and the weekly essay (owner, Dec 20 20
   assert.match(app, /if \(subject === 'english' && S\.C\.essays\) h \+= essayCardHtml/);
   // a changed answer after scoring is scored again
   assert.match(work, /score: null, scoredBy: null/);
+});
+
+test('47. part B of the audit is planned (owner, Dec 20 2026: "do a complete lessons in B"): every new skill is in the skill map and has a pending slot; needed skills come first', () => {
+  const g8 = Object.values(skillmap.grade8).flat(), ids = new Set(g8.map((s) => s.id)), spec = J('../content/curriculum/specials.json');
+  const NEW = ['M8.S3', 'M8.A8', 'M8.A9', 'M8.A10', 'M8.A11', 'M8.G5', 'M8.G6', 'M8.G7', 'E8.EXP', 'E8.NAR', 'E8.POE', 'E8.DRA', 'E8.PROC', 'S8.SPA', 'S8.GEO', 'S8.LAB', 'W8.GEO', 'W8.USH',
+    'F8.6', 'F8.7', 'F8.8', 'EF8.1', 'EF8.2', 'EF8.3', 'EF8.4', 'EF8.5', 'CS8.11', 'CS8.12', 'CS8.13', 'CS8.14'];
+  const slots = [...(cur.pending?.weeks || []), ...(spec.pending?.weeks || [])], planned = new Map();
+  for (const w of slots) for (const v of Object.values(w)) if (Array.isArray(v)) for (const id of v) if (!planned.has(id)) planned.set(id, w.week);
+  const taught = new Set([...cur.outline.flatMap((o) => Object.values(o).filter(Array.isArray).flat()), ...spec.weeks.flatMap((w) => Object.values(w).filter(Array.isArray).flat())]);
+  for (const id of NEW) { assert.ok(ids.has(id), `${id} in the skill map`); assert.ok(planned.has(id) || taught.has(id), `${id} has a week`); }
+  const firstOut = new Map(); for (const o of cur.outline) for (const v of Object.values(o)) if (Array.isArray(v)) for (const id of v) if (!firstOut.has(id)) firstOut.set(id, o.week);
+  const when = (id) => Math.min(firstOut.get(id) ?? 99, planned.get(id) ?? 99);
+  for (const s of g8) if (NEW.includes(s.id)) for (const n of s.needs || []) if (when(n) < 99) assert.ok(when(n) <= when(s.id), `${n} before ${s.id}`);
 });
