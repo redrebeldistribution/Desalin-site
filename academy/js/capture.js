@@ -69,11 +69,13 @@ export class ScreenWatch {
 
 // The same encrypted list also holds the student's artwork photos (kind 'art', owner Dec 15 2026): those are kept
 // (the last MAX_ART), not deleted after 30 days like screen captures.
-export const MAX_ART = 40;
+// It also holds the recordings of spoken answers in French and Spanish (kind 'voice', Dec 21 2026): the last MAX_VOICE,
+// deleted after 30 days like screen captures.
+export const MAX_ART = 40, MAX_VOICE = 12;
 export function pruneCaptures(caps, now = Date.now()) {
-  const cutoff = now - CAPTURE_DAYS * 86400000;
-  const art = caps.filter((c) => c.kind === 'art').slice(-MAX_ART);
-  return art.concat(caps.filter((c) => c.kind !== 'art' && new Date(c.at).getTime() >= cutoff).slice(-MAX_CAPTURES)).sort((a, b) => (a.at < b.at ? -1 : 1));
+  const cutoff = now - CAPTURE_DAYS * 86400000, recent = (c) => new Date(c.at).getTime() >= cutoff;
+  const art = caps.filter((c) => c.kind === 'art').slice(-MAX_ART), voice = caps.filter((c) => c.kind === 'voice' && recent(c)).slice(-MAX_VOICE);
+  return art.concat(voice, caps.filter((c) => c.kind !== 'art' && c.kind !== 'voice' && recent(c)).slice(-MAX_CAPTURES)).sort((a, b) => (a.at < b.at ? -1 : 1));
 }
 /** A photo shrunk for storage: longest side 1000 px, JPEG (about 60–150 KB). */
 export function shrinkPhoto(file, max = 1000) {

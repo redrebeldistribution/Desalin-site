@@ -6,6 +6,7 @@
 //  A4 'write' questions: a written answer scored by Claude against a rubric (not auto-scored).
 // Everything is typed on the phone; nothing to install, no outside sites.
 import { esc, L, $, $$, today } from './ui.js';
+import { pruneCaptures } from './capture.js';
 
 let API = null;   // { S, save, upsertWork, gradeSubject, txtBox }
 export function initWork(api) { API = api; }
@@ -139,11 +140,15 @@ export async function runPending(root, items) {
 
 // ---------- A4: written answers scored by Claude ----------
 // item: { type: 'write', q, rubric: { criterion: max }, minWords }
+// mode 'speak' (French and Spanish units, Dec 21 2026): a spoken answer — said aloud, recorded for the parent if the
+// phone allows it (kept encrypted with the student's captures, 30 days), and typed as a transcript that Claude scores
 export function writeItemHtml(it, p) {
-  const w = work('wr-' + it.id);
-  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}" data-write><p class="q">${esc(it.q)}</p>
-    ${API.txtBox(`<textarea data-wans rows="5">${esc(w?.text || '')}</textarea>`)}
-    <p class="small mut">✍️ ${L(['Written answer — scored by Claude', 'Réponse écrite — notée par Claude', 'Repons ekri — Claude ap bay nòt', 'Respuesta escrita — la califica Claude'])}${it.minWords ? ` · ${L(['at least', 'au moins', 'omwen', 'al menos'])} ${it.minWords} ${L(['words', 'mots', 'mo', 'palabras'])}` : ''}${it.rubric ? ` · ${Object.keys(it.rubric).map(esc).join(' · ')}` : ''}</p>${status(w)}</div>`;
+  const w = work('wr-' + it.id), sp = it.mode === 'speak';
+  return `<div class="card" data-item="${esc(it.id)}" data-p="${p}" data-write${sp ? ' data-speak' : ''}>${it.help ? `<p class="small"><b>${esc(it.help)}</b></p>` : ''}<p class="q"${it.lang ? ` lang="${esc(it.lang)}"` : ''}>${esc(it.q)}</p>
+    ${sp ? `<p><button type="button" class="btn sm" data-vrec>🎙 ${L(['Record', 'Enregistrer', 'Anrejistre', 'Grabar'])}</button> <button type="button" class="btn sm ghost" data-vstop disabled>■ ${L(['Stop', 'Arrêter', 'Kanpe', 'Parar'])}</button> <span class="small mut" data-vmsg></span></p><div data-vprev></div>
+    <label class="small">${L(['Transcript: type what you said', 'Transcription : écris ce que tu as dit', 'Transkripsyon: ekri sa ou te di', 'Transcripción: escribe lo que dijiste'])}</label>` : ''}
+    ${API.txtBox(`<textarea data-wans rows="5"${it.lang ? ` lang="${esc(it.lang)}"` : ''}>${esc(w?.text || '')}</textarea>`, it.lang)}
+    <p class="small mut">${sp ? `🗣 ${L(['Spoken answer — the transcript is scored by Claude', 'Réponse orale — la transcription est notée par Claude', 'Repons oral — Claude ap bay transkripsyon an nòt', 'Respuesta oral — Claude califica la transcripción'])}` : `✍️ ${L(['Written answer — scored by Claude', 'Réponse écrite — notée par Claude', 'Repons ekri — Claude ap bay nòt', 'Respuesta escrita — la califica Claude'])}`}${it.minWords ? ` · ${L(['at least', 'au moins', 'omwen', 'al menos'])} ${it.minWords} ${L(['words', 'mots', 'mo', 'palabras'])}` : ''}${it.rubric ? ` · ${Object.keys(it.rubric).map(esc).join(' · ')}` : ''}</p>${status(w)}</div>`;
 }
 /** Save the written answers of a set of items as work for Claude; returns how many were saved. */
 export async function saveWritten(root, items, subject, title) {
@@ -151,7 +156,8 @@ export async function saveWritten(root, items, subject, title) {
   for (const it of items.filter((x) => x.type === 'write')) {
     const t = $(`[data-item="${CSS.escape(it.id)}"] textarea[data-wans]`, root)?.value.trim(); if (!t) continue;
     const id = 'wr-' + it.id, old = work(id);
-    API.upsertWork({ id, kind: 'written answer', category: 'daily', subject, title: `${title} — ${it.q.slice(0, 60)}`, prompt: it.q, rubric: it.rubric || { 'Answers the question': 4 }, text: t, date: today(), ...(old && old.text !== t && old.score != null ? { score: null, scoredBy: null } : {}) });
+    if (it.minWords && words(t) < Math.min(10, it.minWords)) continue;   // a few stray words are not an answer yet
+    API.upsertWork({ id, kind: it.mode === 'speak' ? 'spoken answer' : 'written answer', category: 'daily', subject, title: `${title} — ${it.q.slice(0, 60)}`, prompt: it.prompt || it.q, rubric: it.rubric || { 'Answers the question': 4 }, text: t, date: today(), ...(it.minWords ? { minWords: it.minWords } : {}), ...(old && old.text !== t && old.score != null ? { score: null, scoredBy: null } : {}) });
     n++;
   }
   if (n) await API.save();
@@ -181,6 +187,34 @@ export function essayCardHtml(E, week, day) {
     ${d ? `<details open><summary><b>2. ${L(['Revised final (use the feedback)', 'Version finale (avec les remarques)', 'Vèsyon final (sèvi ak kòmantè yo)', 'Versión final (usa los comentarios)'])}</b>${f ? ' ✓' : ''}</summary>${d.score == null ? `<p class="small mut">${L(['Start revising now, or wait for Claude\'s feedback on your draft.', 'Commence à réviser, ou attends les remarques de Claude.', 'Kòmanse revize, oswa tann kòmantè Claude.', 'Empieza a revisar o espera los comentarios de Claude.'])}</p>` : ''}${workBoxHtml(fid, META[fid])}</details>` : ''}</div>`;
 }
 
+// ---------- spoken answers: a short recording for the parent ----------
+export const MAX_VOICE_SEC = 120;
+const REC = { mr: null };
+async function startVoice(card) {
+  const msg = $('[data-vmsg]', card), rec = $('[data-vrec]', card), stop = $('[data-vstop]', card);
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { msg.textContent = L(['Recording is not available on this device — just type what you said.', "L'enregistrement n'est pas possible sur cet appareil — écris simplement ce que tu as dit.", 'Anrejistreman pa disponib sou aparèy sa a — ekri sa ou te di sèlman.', 'La grabación no está disponible en este dispositivo: escribe lo que dijiste.']); return; }
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { msg.textContent = L(['The microphone was not allowed — just type what you said.', "Le micro n'a pas été autorisé — écris simplement ce que tu as dit.", 'Mikwo a pa t otorize — ekri sa ou te di sèlman.', 'No se permitió el micrófono: escribe lo que dijiste.']); return; }
+  let mr; try { mr = new MediaRecorder(stream, { audioBitsPerSecond: 24000 }); } catch { mr = new MediaRecorder(stream); }
+  const chunks = []; REC.mr = mr;
+  mr.ondataavailable = (e) => chunks.push(e.data);
+  mr.onstop = () => {
+    stream.getTracks().forEach((x) => x.stop()); rec.disabled = false; stop.disabled = true;
+    const fr = new FileReader();
+    fr.onload = async () => {
+      $('[data-vprev]', card).innerHTML = `<audio controls src="${fr.result}"></audio>`;
+      try {
+        const S = API.S, list = pruneCaptures(await S.store.loadCaptures(S.session));
+        list.push({ id: 'voice-' + card.dataset.item + '-' + Date.now().toString(36), kind: 'voice', at: new Date().toISOString(), where: card.dataset.item, audio: fr.result, note: ($('p.q', card)?.textContent || '').slice(0, 300) });
+        await S.store.saveCaptures(S.session, pruneCaptures(list));
+        msg.textContent = '✓ ' + L(['Recording saved for your parent. Now type what you said.', 'Enregistrement gardé pour ton parent. Écris maintenant ce que tu as dit.', 'Anrejistreman an sere pou paran ou. Kounye a ekri sa ou te di.', 'Grabación guardada para tu padre o tu madre. Ahora escribe lo que dijiste.']);
+      } catch { msg.textContent = L(['Could not save the recording — type what you said.', "Impossible de garder l'enregistrement — écris ce que tu as dit.", 'Pa t ka sere anrejistreman an — ekri sa ou te di.', 'No se pudo guardar la grabación: escribe lo que dijiste.']); }
+    };
+    fr.readAsDataURL(new Blob(chunks, { type: mr.mimeType || 'audio/webm' }));
+  };
+  mr.start(); rec.disabled = true; stop.disabled = false; msg.textContent = '🔴 ' + L(['Recording…', 'Enregistrement…', 'Ap anrejistre…', 'Grabando…']);
+  setTimeout(() => mr.state === 'recording' && mr.stop(), MAX_VOICE_SEC * 1000);
+}
+
 // ---------- one delegated binder for every box above ----------
 let bound = false;
 export function bindWork() {
@@ -197,6 +231,8 @@ export function bindWork() {
     if (s) { const id = s.dataset.wsave, ta = document.querySelector(`[data-wtext="${CSS.escape(id)}"]`); const msg = document.querySelector(`[data-wmsg="${CSS.escape(id)}"]`); if (!ta?.value.trim()) return; msg.innerHTML = await saveWork(id, ta.value.trim()); return; }
     const ls = e.target.closest?.('[data-labsave]'); if (ls) { const box = ls.closest('[data-labid]'); $('[data-labmsg]', box).innerHTML = await saveLab(box); return; }
     const ar = e.target.closest?.('[data-addrow]'); if (ar) { const tb = $('table', ar.closest('[data-labid]')), i = $$('tr', tb).length - 1; tb.insertAdjacentHTML('beforeend', `<tr>${[0, 1, 2, 3].map((j) => `<td><input data-cell="${i},${j}" inputmode="decimal" style="width:4.2em"></td>`).join('')}<td data-mean="${i}"></td></tr>`); return; }
+    const vr = e.target.closest?.('[data-vrec]'); if (vr) { await startVoice(vr.closest('[data-speak]')); return; }
+    const vs = e.target.closest?.('[data-vstop]'); if (vs) { REC.mr?.state === 'recording' && REC.mr.stop(); return; }
     const rb = e.target.closest?.('[data-run]'); if (rb) { const card = rb.closest('[data-code]'); await runCard(card, API.S.codeItems?.[card.dataset.item]); }
   });
 }

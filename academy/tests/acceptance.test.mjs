@@ -3240,3 +3240,37 @@ test('47. part B of the audit is planned (owner, Dec 20 2026: "do a complete les
     if (/^EF8\./.test(id)) assert.ok(n('num') + n('write') >= P.length * 0.6, `${id}: mostly typed or written`);
   }
 });
+
+test('51. speaking and writing checks in French and Spanish (build plan, Dec 21 2026: "add speaking and writing checks to the French and Spanish units (a `write` item per unit; a spoken answer recorded or typed as a transcript, scored by Claude)")', async () => {
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8'), work = readFileSync(new URL('../js/work.js', import.meta.url), 'utf8');
+  const merge = readFileSync(new URL('../../tools/academy/languages/merge.mjs', import.meta.url), 'utf8');
+  const WR = ['Does what the task asks', 'Grammar of the unit', 'Vocabulary', 'Spelling and accents'], SR = ['Does what the task asks', 'Grammar of the unit', 'Vocabulary', 'Full sentences, enough said'];
+  let units = 0;
+  for (const lg of ['french', 'spanish']) for (const [track, list] of Object.entries(cur.languages[lg])) {
+    if (!Array.isArray(list)) continue;
+    for (const u of list) {
+      units++;
+      for (const [k, crit] of [['writeTask', WR], ['speakTask', SR]]) {
+        const x = u[k]; assert.ok(x && typeof x.q === 'string' && x.q.length >= 10, `${lg} ${track} ${u.week}: ${k}`);
+        assert.ok(x.minWords >= 10, `${lg} ${track} ${u.week}: ${k} has a length`);
+        assert.deepEqual(Object.keys(x.rubric), crit, `${lg} ${track} ${u.week}: ${k} rubric (criteria are never renamed)`);
+      }
+      assert.ok(u.writeTask.minWords >= ({ F0: 20, A1: 30, A2: 50 })[track], `${lg} ${track} ${u.week}: the written answer is long enough for the level`);
+    }
+  }
+  assert.ok(units >= 150, `units with tasks: ${units}`);
+  assert.match(merge, /no speaking and writing tasks in tasks\.json/);
+  // in the day: both are written answers for Claude (never in the auto check), one of each in every session's practice
+  assert.match(app, /pool = pool\.concat\(langTasks\(subject, b\.track/);
+  assert.match(app, /type: 'write', mode: mode === 'speak' \? 'speak' : undefined/);
+  assert.match(app, /x\.type === type && !x\.mode && !check\.includes\(x\)/);
+  assert.match(app, /daily\('write', 1\), daily\('code', 2\), pool\.filter\(\(x\) => x\.mode === 'speak'\)/);
+  assert.match(app, /'wr-' \+ it\.id\)\?\.text \|\| ''\) >= 10\) S\.onTried\(it\.id\)/, 'a saved answer counts as tried');
+  // spoken: said aloud, optionally recorded for the parent (encrypted captures, 30 days, capped), transcript typed and scored
+  assert.match(work, /kind: it\.mode === 'speak' \? 'spoken answer' : 'written answer'/); assert.match(work, /prompt: it\.prompt \|\| it\.q/);
+  assert.match(work, /new MediaRecorder\(stream/); assert.match(work, /kind: 'voice'/); assert.match(app, /id="voices"/);
+  const { pruneCaptures, MAX_VOICE } = await import('../js/capture.js'), now = Date.parse('2027-01-20');
+  const v = (id, at) => ({ id, kind: 'voice', at, audio: 'data:audio/webm;base64,' });
+  const kept = pruneCaptures([v('old', '2026-12-01T10:00:00Z'), ...Array.from({ length: MAX_VOICE + 3 }, (_, i) => v('v' + i, `2027-01-1${i % 10}T10:0${i % 6}:00Z`)), { id: 'art', kind: 'art', at: '2026-10-01T00:00:00Z', img: '' }], now);
+  assert.equal(kept.filter((c) => c.kind === 'voice').length, MAX_VOICE); assert.ok(!kept.some((c) => c.id === 'old'), 'recordings go after 30 days'); assert.ok(kept.some((c) => c.id === 'art'), 'artwork stays');
+});
