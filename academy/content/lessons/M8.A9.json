@@ -1,0 +1,1559 @@
+{
+ "skill": "M8.A9",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Exponential growth and decay: compound change, half-life, and comparing exponential with linear",
+  "fr": "Croissance et décroissance exponentielles : évolutions successives, demi-vie, et comparaison entre exponentiel et linéaire",
+  "ht": "Kwasans ak diminisyon eksponansyèl: chanjman konpoze, mwatye-lavi (demi-vi), ak konpare eksponansyèl ak lineyè",
+  "es": "Crecimiento y decaimiento exponencial: cambio compuesto, vida media, y comparación entre lo exponencial y lo lineal"
+ },
+ "goals": {
+  "en": [
+   "Turn every percentage change into a multiplier (1 + r for an increase, 1 − r for a decrease), chain multipliers for repeated change, and explain why 20% up then 20% down leaves 96% of the start, not 100%.",
+   "Find an original value from a final value with a reverse percentage (divide by the multiplier, never subtract the percentage of the new amount).",
+   "Use y = a·bˣ for growth (b > 1) and decay (0 < b < 1): read the initial value a and the factor b, compute compound interest once or several times a year, and work with doubling times and half-lives.",
+   "Tell linear from exponential in tables (constant difference versus constant ratio), in graphs (straight line versus curve, a decay curve that never reaches 0) and in formulas, find where an exponential overtakes a linear function, and compute an average rate of change with f(x) notation.",
+   "Build an exponential model from two data points (including points two or three steps apart), solve bˣ = k with powers or trial and improvement, and say when and why a model stops being realistic."
+  ],
+  "fr": [
+   "Transformer chaque évolution en pourcentage en coefficient multiplicateur (1 + r pour une hausse, 1 − r pour une baisse), enchaîner les coefficients pour des évolutions successives, et expliquer pourquoi +20 % puis −20 % laisse 96 % du départ, et non 100 %.",
+   "Retrouver une valeur initiale à partir d’une valeur finale (pourcentage « à l’envers ») : on divise par le coefficient, on ne retire jamais le pourcentage de la nouvelle valeur.",
+   "Utiliser y = a·bˣ pour la croissance (b > 1) et la décroissance (0 < b < 1) : lire la valeur initiale a et le facteur b, calculer des intérêts composés une ou plusieurs fois par an, et travailler avec des temps de doublement et des demi-vies.",
+   "Distinguer linéaire et exponentiel dans un tableau (différence constante ou rapport constant), sur un graphique (droite ou courbe, courbe de décroissance qui n’atteint jamais 0) et dans une formule, trouver quand l’exponentielle dépasse la fonction affine, et calculer un taux de variation moyen avec la notation f(x).",
+   "Construire un modèle exponentiel à partir de deux points (même séparés de deux ou trois pas), résoudre bˣ = k par les puissances ou par essais successifs, et dire quand et pourquoi un modèle cesse d’être réaliste."
+  ],
+  "ht": [
+   "Chanje chak chanjman an pousantaj an yon miltiplikatè (1 + r pou yon ogmantasyon, 1 − r pou yon diminisyon), mete miltiplikatè yo youn dèyè lòt pou chanjman ki repete, epi eksplike poukisa monte 20% apre sa desann 20% kite 96% sa ou te genyen an, pa 100%.",
+   "Jwenn valè orijinal la apati valè final la ak yon pousantaj “alanvè” (divize pa miltiplikatè a, pa janm retire pousantaj nouvo valè a).",
+   "Sèvi ak y = a·bˣ pou kwasans (b > 1) ak diminisyon (0 < b < 1): li valè depa a ak faktè b, kalkile enterè konpoze yon fwa oswa plizyè fwa pa ane, epi travay ak tan pou double ak mwatye-lavi.",
+   "Fè diferans ant lineyè ak eksponansyèl nan tablo (diferans konstan kont rapò konstan), nan grafik (liy dwat kont koub, yon koub diminisyon ki pa janm rive nan 0) ak nan fòmil, jwenn kilè yon eksponansyèl depase yon fonksyon lineyè, epi kalkile yon to chanjman mwayen ak notasyon f(x).",
+   "Bati yon modèl eksponansyèl apati de pwen (menm lè yo separe pa de oswa twa etap), rezoud bˣ = k ak pisans oswa ak eseye-korije, epi di kilè ak poukisa yon modèl sispann reyalis."
+  ],
+  "es": [
+   "Convertir cada cambio porcentual en un multiplicador (1 + r para un aumento, 1 − r para una disminución), encadenar multiplicadores para cambios repetidos y explicar por qué subir 20 % y luego bajar 20 % deja el 96 % del inicio, no el 100 %.",
+   "Hallar un valor original a partir de un valor final con un porcentaje inverso (dividir entre el multiplicador, nunca restar el porcentaje del valor nuevo).",
+   "Usar y = a·bˣ para el crecimiento (b > 1) y el decaimiento (0 < b < 1): leer el valor inicial a y el factor b, calcular interés compuesto una o varias veces al año y trabajar con tiempos de duplicación y vidas medias.",
+   "Distinguir lo lineal de lo exponencial en tablas (diferencia constante frente a razón constante), en gráficas (recta frente a curva, una curva de decaimiento que nunca llega a 0) y en fórmulas, hallar cuándo una exponencial supera a una función lineal y calcular una razón de cambio promedio con la notación f(x).",
+   "Construir un modelo exponencial a partir de dos puntos (incluso separados por dos o tres pasos), resolver bˣ = k con potencias o por tanteo, y decir cuándo y por qué un modelo deja de ser realista."
+  ]
+ },
+ "explain": {
+  "en": [
+   "MULTIPLIERS. Every percentage change can be done in ONE multiplication. An increase of r% keeps the whole amount (100%) and adds r%, so you multiply by 1 + r/100: a 15% increase is × 1.15, a 4% increase is × 1.04, a 100% increase is × 2 (it doubles). A decrease of r% keeps 100% − r%, so you multiply by 1 − r/100: a 20% decrease is × 0.8, a 3% decrease is × 0.97 (not × 0.3, which would be a 70% decrease!). Read a multiplier back the other way: × 1.35 means +35%, × 0.65 means −35%, × 0.9 means −10%. Example: a made-up school bag costs 1800 gourdes and the price rises 15%: 1800 × 1.15 = 2070 gourdes, in one step, instead of finding 15% (270) and adding it. A multiplier bigger than 1 means growth; between 0 and 1 means decay.",
+   "COMPOUND (REPEATED) CHANGE. When a percentage change happens again and again, each change acts on the NEW amount, not the original. So you multiply by the multiplier once per period: a made-up town of 5000 people growing 10% a year has 5000 × 1.1 = 5500 after one year, 5500 × 1.1 = 6050 after two, 6050 × 1.1 = 6655 after three. In one line: 5000 × 1.1³ = 5000 × 1.331 = 6655. After n periods the multiplier is (1 + r)ⁿ. Notice that the town gained 500, then 550, then 605 — the gain itself grows, because 10% of a bigger number is bigger. The overall percentage change over the three years is (1.331 − 1) × 100 = 33.1%, NOT 3 × 10% = 30%. Two different changes chain in the same way: +10% then +20% is × 1.1 × 1.2 = × 1.32, an overall increase of 32%.",
+   "INCREASE THEN DECREASE IS NOT “NO CHANGE”. This is the most common trap of the chapter. A price goes up 20% and then down 20%. The overall multiplier is 1.2 × 0.8 = 0.96, so the price ends at 96% of where it started — 4% LOWER. Why? The 20% decrease is taken from a bigger amount than the 20% increase was. With 500 gourdes: up 20% gives 600, down 20% takes 120 (not 100) and leaves 480 = 0.96 × 500. The order does not matter (0.8 × 1.2 = 0.96 too), but the size does: +50% then −50% gives 1.5 × 0.5 = 0.75, a 25% loss. To undo a 20% increase you need a decrease of only 1/6 (about 16.7%), because 1.2 × (5/6) = 1. Always multiply the multipliers; never add or cancel the percentages.",
+   "REVERSE PERCENTAGES (FINDING THE ORIGINAL). If you know the value AFTER a change, work backwards by dividing by the multiplier. A made-up phone costs 6000 gourdes after a 25% increase: original × 1.25 = 6000, so original = 6000 ÷ 1.25 = 4800 gourdes. The trap is to take 25% of 6000 (1500) and subtract, giving 4500 — wrong, because the 25% was of the ORIGINAL price, not of 6000. Check: 4800 × 1.25 = 6000 ✓. For a decrease: after a 10% sale a shirt costs 360 gourdes, so original = 360 ÷ 0.9 = 400. Over several periods divide by the whole multiplier: a made-up machine worth 25 600 gourdes after three years of 20% depreciation was worth 25 600 ÷ 0.8³ = 25 600 ÷ 0.512 = 50 000 gourdes when new.",
+   "EXPONENTIAL GROWTH y = a·bˣ. Repeated multiplication gives an exponential function y = a·bˣ (or f(x) = a·bˣ), where a is the INITIAL VALUE (the value when x = 0, because b⁰ = 1 — see M8.N1) and b is the GROWTH FACTOR, the number you multiply by for each step of 1 in x. If b > 1 the function grows: b = 2 doubles, b = 3 triples, b = 1.1 means +10% per step. The variable x is in the EXPONENT — that is what “exponential” means — unlike y = 2x (linear) or y = x² (quadratic). DOUBLING TIME is the time it takes to double. If a quantity doubles every 3 years, then after 12 years it has doubled 12 ÷ 3 = 4 times, so it has been multiplied by 2⁴ = 16 — not by 4, and not by 12 × 2 = 24. A made-up culture of 200 cells that doubles every 3 hours has 200 × 2^(t/3) cells after t hours: 200 × 2⁵ = 6400 after 15 hours.",
+   "COMPOUND INTEREST, SEVERAL TIMES A YEAR. A bank that pays compound interest adds the interest to the account, and next time interest is paid on the bigger total. With an annual rate r, after n years the amount is A = P(1 + r)ⁿ, where P is the starting amount (principal). Example: 1000 gourdes at 10% per year for 3 years gives 1000 × 1.1³ = 1331 gourdes; the INTEREST is 1331 − 1000 = 331. Simple interest would pay only 100 each year, 300 in total. If interest is added k times a year, each period uses the rate r ÷ k, and there are k × n periods: 8000 gourdes at 10% per year added twice a year for 1 year is 8000 × 1.05² = 8820, a little more than 8000 × 1.1 = 8800 once a year. The EFFECTIVE rate tells you the true yearly growth: 1.05² = 1.1025, so 10% twice-yearly is effectively 10.25% a year. (All bank rates in this lesson are made-up examples.)",
+   "EXPONENTIAL DECAY AND HALF-LIFE. If 0 < b < 1, y = a·bˣ DECREASES: each step keeps the same fraction of what is left. A made-up car worth 20 000 gourdes that loses 20% of its value each year (depreciation) is worth 20 000 × 0.8² = 12 800 after 2 years. HALF-LIFE is the time for a quantity to fall to half: radioactive atoms decay this way. A made-up sample of 6400 g with a half-life of 3 days has 6400 × (1/2)⁴ = 400 g after 12 days (12 ÷ 3 = 4 half-lives). Backwards: from 80 g to 5 g is a fall to 5/80 = 1/16 = (1/2)⁴, so 4 half-lives passed. Cooling is often modelled approximately the same way: the DIFFERENCE between a hot drink and the room halves in roughly equal times (a model, not an exact law). In the model, decay never reaches exactly 0: half of a small amount is still a positive amount. Each half-life removes half of what is LEFT, not half of the original, so after two half-lives a quarter remains, not nothing.",
+   "LINEAR VERSUS EXPONENTIAL. A linear function adds the SAME AMOUNT each step (constant difference — the slope of M8.A3); an exponential function multiplies by the SAME FACTOR each step (constant ratio). In a table with equal x-steps, look at differences and ratios: 4, 12, 36, 108 has ratios 3, 3, 3 → exponential; 4, 12, 20, 28 has differences 8, 8, 8 → linear. Graphs: a line is straight; y = a·bˣ is a curve that crosses the y-axis at a, rises ever more steeply if b > 1, and for 0 < b < 1 falls more and more slowly towards the x-axis without ever touching it — the x-axis (y = 0) is an ASYMPTOTE. Any exponential growth eventually overtakes any linear growth: f(x) = 100 + 40x starts ahead of g(x) = 5·2ˣ, but g(6) = 320 < f(6) = 340 and g(7) = 640 > f(7) = 380, so g passes f between x = 6 and x = 7. The AVERAGE RATE OF CHANGE of f from x = p to x = q is (f(q) − f(p)) ÷ (q − p); it is constant for a line, but for f(x) = 3·2ˣ it is (48 − 6) ÷ 3 = 14 from x = 1 to x = 4 and bigger on later intervals.",
+   "MODELLING: FINDING a AND b, SOLVING bˣ = k, AND LIMITS. To find y = a·bˣ from two points, DIVIDE (for a line you subtract). Consecutive points (0, 50) and (1, 60): a = 50, b = 60 ÷ 50 = 1.2. Points two steps apart (1, 12) and (3, 108): a·b³ ÷ (a·b¹) = b² = 108 ÷ 12 = 9, so b = 3 (b > 0), and a = 12 ÷ 3 = 4. To decide between models, test the data: constant differences → linear, constant ratios → exponential. To solve bˣ = k, write k as a power of b: 3ˣ = 243 = 3⁵ gives x = 5; 2^(x+1) = 64 = 2⁶ gives x + 1 = 6, x = 5. When k is not an exact power, use trial and improvement: 1.1ˣ > 1.4 first happens at x = 4 (1.1³ = 1.331, 1.1⁴ = 1.4641). Finally, no real growth stays exponential for ever: food, space, money and materials run out, so a population or a technology trend may grow nearly exponentially for a while and then slow down. A model is a tool for a limited range of x, and a good mathematician says what that range is."
+  ],
+  "fr": [
+   "COEFFICIENTS MULTIPLICATEURS. Toute évolution en pourcentage se fait en UNE multiplication. Une hausse de r % garde tout le montant (100 %) et ajoute r %, donc on multiplie par 1 + r/100 : une hausse de 15 %, c’est × 1,15 ; de 4 %, × 1,04 ; de 100 %, × 2 (on double). Une baisse de r % garde 100 % − r %, donc on multiplie par 1 − r/100 : une baisse de 20 %, c’est × 0,8 ; de 3 %, × 0,97 (pas × 0,3, qui serait une baisse de 70 % !). On lit aussi un coefficient à l’envers : × 1,35 veut dire +35 %, × 0,65 veut dire −35 %, × 0,9 veut dire −10 %. Exemple : un sac d’école inventé coûte 1800 gourdes et son prix augmente de 15 % : 1800 × 1,15 = 2070 gourdes, en une seule étape, au lieu de calculer 15 % (270) puis d’ajouter. Un coefficient supérieur à 1 signifie une croissance ; entre 0 et 1, une décroissance.",
+   "ÉVOLUTIONS SUCCESSIVES (COMPOSÉES). Quand une évolution en pourcentage se répète, chaque évolution s’applique à la NOUVELLE valeur, pas à la valeur de départ. On multiplie donc par le coefficient une fois par période : une ville inventée de 5000 habitants qui augmente de 10 % par an a 5000 × 1,1 = 5500 habitants après un an, 5500 × 1,1 = 6050 après deux ans, 6050 × 1,1 = 6655 après trois ans. En une ligne : 5000 × 1,1³ = 5000 × 1,331 = 6655. Après n périodes, le coefficient est (1 + r)ⁿ. Remarque : la ville gagne 500, puis 550, puis 605 — le gain lui-même grandit, car 10 % d’un plus grand nombre est plus grand. L’évolution globale sur trois ans est (1,331 − 1) × 100 = 33,1 %, et NON 3 × 10 % = 30 %. Deux évolutions différentes s’enchaînent de la même façon : +10 % puis +20 %, c’est × 1,1 × 1,2 = × 1,32, une hausse globale de 32 %.",
+   "UNE HAUSSE PUIS UNE BAISSE, CE N’EST PAS « AUCUN CHANGEMENT ». C’est le piège le plus fréquent du chapitre. Un prix augmente de 20 % puis baisse de 20 %. Le coefficient global est 1,2 × 0,8 = 0,96 : le prix finit à 96 % du départ — 4 % PLUS BAS. Pourquoi ? La baisse de 20 % porte sur un montant plus grand que la hausse. Avec 500 gourdes : +20 % donne 600, −20 % enlève 120 (et non 100) et laisse 480 = 0,96 × 500. L’ordre ne compte pas (0,8 × 1,2 = 0,96 aussi), mais la taille, si : +50 % puis −50 % donne 1,5 × 0,5 = 0,75, une perte de 25 %. Pour annuler une hausse de 20 %, il suffit d’une baisse de 1/6 (environ 16,7 %), car 1,2 × (5/6) = 1. Multiplie toujours les coefficients ; n’additionne jamais les pourcentages et ne les « annule » pas.",
+   "POURCENTAGES À L’ENVERS (RETROUVER LA VALEUR INITIALE). Si tu connais la valeur APRÈS l’évolution, remonte en divisant par le coefficient. Un téléphone inventé coûte 6000 gourdes après une hausse de 25 % : initial × 1,25 = 6000, donc initial = 6000 ÷ 1,25 = 4800 gourdes. Le piège est de prendre 25 % de 6000 (1500) et de soustraire, ce qui donne 4500 — faux, car les 25 % portaient sur le prix INITIAL, pas sur 6000. Vérifie : 4800 × 1,25 = 6000 ✓. Pour une baisse : après une remise de 10 %, une chemise coûte 360 gourdes, donc initial = 360 ÷ 0,9 = 400. Sur plusieurs périodes, on divise par le coefficient total : une machine inventée qui vaut 25 600 gourdes après trois ans de dépréciation de 20 % valait 25 600 ÷ 0,8³ = 25 600 ÷ 0,512 = 50 000 gourdes neuve.",
+   "CROISSANCE EXPONENTIELLE y = a·bˣ. Des multiplications répétées donnent une fonction exponentielle y = a·bˣ (ou f(x) = a·bˣ), où a est la VALEUR INITIALE (la valeur pour x = 0, car b⁰ = 1 — voir M8.N1) et b est le FACTEUR DE CROISSANCE, le nombre par lequel on multiplie à chaque pas de 1 en x. Si b > 1, la fonction croît : b = 2 double, b = 3 triple, b = 1,1 veut dire +10 % par pas. La variable x est dans l’EXPOSANT — c’est le sens du mot « exponentiel » — contrairement à y = 2x (affine) ou y = x² (du second degré). Le TEMPS DE DOUBLEMENT est le temps qu’il faut pour doubler. Si une quantité double tous les 3 ans, après 12 ans elle a doublé 12 ÷ 3 = 4 fois, donc elle a été multipliée par 2⁴ = 16 — pas par 4, ni par 12 × 2 = 24. Une culture inventée de 200 cellules qui double toutes les 3 heures compte 200 × 2^(t/3) cellules après t heures : 200 × 2⁵ = 6400 après 15 heures.",
+   "INTÉRÊTS COMPOSÉS, PLUSIEURS FOIS PAR AN. Une banque qui verse des intérêts composés ajoute les intérêts au compte, et la fois suivante les intérêts portent sur le total plus grand. Avec un taux annuel r, après n années le montant est A = P(1 + r)ⁿ, où P est le capital de départ. Exemple : 1000 gourdes à 10 % par an pendant 3 ans donnent 1000 × 1,1³ = 1331 gourdes ; les INTÉRÊTS valent 1331 − 1000 = 331. Des intérêts simples ne verseraient que 100 par an, 300 au total. Si les intérêts sont ajoutés k fois par an, chaque période utilise le taux r ÷ k, et il y a k × n périodes : 8000 gourdes à 10 % par an versés deux fois par an pendant 1 an donnent 8000 × 1,05² = 8820, un peu plus que 8000 × 1,1 = 8800 une fois par an. Le taux EFFECTIF donne la vraie croissance annuelle : 1,05² = 1,1025, donc 10 % versés deux fois par an équivalent à 10,25 % par an. (Tous les taux bancaires de cette leçon sont des exemples inventés.)",
+   "DÉCROISSANCE EXPONENTIELLE ET DEMI-VIE. Si 0 < b < 1, y = a·bˣ DIMINUE : à chaque pas, on garde la même fraction de ce qui reste. Une voiture inventée valant 20 000 gourdes qui perd 20 % de sa valeur chaque année (dépréciation) vaut 20 000 × 0,8² = 12 800 après 2 ans. La DEMI-VIE est le temps pour qu’une quantité diminue de moitié : les atomes radioactifs se désintègrent ainsi. Un échantillon inventé de 6400 g avec une demi-vie de 3 jours contient 6400 × (1/2)⁴ = 400 g après 12 jours (12 ÷ 3 = 4 demi-vies). À l’envers : passer de 80 g à 5 g, c’est diminuer jusqu’à 5/80 = 1/16 = (1/2)⁴, donc 4 demi-vies se sont écoulées. Le refroidissement est souvent modélisé de façon approchée de la même manière : l’ÉCART entre une boisson chaude et la pièce est divisé par deux en des temps à peu près égaux (un modèle, pas une loi exacte). Dans le modèle, la décroissance n’atteint jamais exactement 0 : la moitié d’une petite quantité reste positive. Chaque demi-vie enlève la moitié de ce qui RESTE, pas la moitié du départ : après deux demi-vies, il reste un quart, pas rien.",
+   "LINÉAIRE OU EXPONENTIEL. Une fonction affine ajoute la MÊME QUANTITÉ à chaque pas (différence constante — la pente de M8.A3) ; une fonction exponentielle multiplie par le MÊME FACTEUR à chaque pas (rapport constant). Dans un tableau à pas réguliers en x, regarde les différences et les rapports : 4, 12, 36, 108 a des rapports 3, 3, 3 → exponentiel ; 4, 12, 20, 28 a des différences 8, 8, 8 → linéaire. Graphiques : une fonction affine donne une droite ; y = a·bˣ est une courbe qui coupe l’axe des y en a, monte de plus en plus vite si b > 1, et, pour 0 < b < 1, descend de plus en plus lentement vers l’axe des x sans jamais le toucher — l’axe des x (y = 0) est une ASYMPTOTE. Toute croissance exponentielle finit par dépasser toute croissance linéaire : f(x) = 100 + 40x part devant g(x) = 5·2ˣ, mais g(6) = 320 < f(6) = 340 et g(7) = 640 > f(7) = 380, donc g dépasse f entre x = 6 et x = 7. Le TAUX DE VARIATION MOYEN de f entre x = p et x = q est (f(q) − f(p)) ÷ (q − p) ; il est constant pour une droite, mais pour f(x) = 3·2ˣ il vaut (48 − 6) ÷ 3 = 14 entre x = 1 et x = 4, et plus sur les intervalles suivants.",
+   "MODÉLISER : TROUVER a ET b, RÉSOUDRE bˣ = k, ET LES LIMITES. Pour trouver y = a·bˣ à partir de deux points, on DIVISE (pour une droite, on soustrait). Points consécutifs (0, 50) et (1, 60) : a = 50, b = 60 ÷ 50 = 1,2. Points séparés de deux pas (1, 12) et (3, 108) : a·b³ ÷ (a·b¹) = b² = 108 ÷ 12 = 9, donc b = 3 (b > 0), et a = 12 ÷ 3 = 4. Pour choisir un modèle, teste les données : différences constantes → linéaire, rapports constants → exponentiel. Pour résoudre bˣ = k, écris k comme une puissance de b : 3ˣ = 243 = 3⁵ donne x = 5 ; 2^(x+1) = 64 = 2⁶ donne x + 1 = 6, x = 5. Quand k n’est pas une puissance exacte, procède par essais successifs : 1,1ˣ > 1,4 arrive pour la première fois en x = 4 (1,1³ = 1,331 ; 1,1⁴ = 1,4641). Enfin, aucune croissance réelle ne reste exponentielle pour toujours : la nourriture, l’espace, l’argent et les matériaux s’épuisent, donc une population ou une tendance technologique peut croître presque exponentiellement un moment, puis ralentir. Un modèle est un outil valable sur un intervalle limité de x, et un bon mathématicien dit lequel."
+  ],
+  "ht": [
+   "MILTIPLIKATÈ. Nenpòt chanjman an pousantaj ka fèt ak YON SÈL miltiplikasyon. Yon ogmantasyon r% kenbe tout kantite a (100%) epi ajoute r%, kidonk ou miltipliye pa 1 + r/100: yon ogmantasyon 15% se × 1,15, yon ogmantasyon 4% se × 1,04, yon ogmantasyon 100% se × 2 (li double). Yon diminisyon r% kenbe 100% − r%, kidonk ou miltipliye pa 1 − r/100: yon diminisyon 20% se × 0,8, yon diminisyon 3% se × 0,97 (pa × 0,3, sa ta yon diminisyon 70%!). Li yon miltiplikatè nan lòt sans tou: × 1,35 vle di +35%, × 0,65 vle di −35%, × 0,9 vle di −10%. Egzanp: yon valiz lekòl envante koute 1800 goud epi pri a monte 15%: 1800 × 1,15 = 2070 goud, an yon sèl etap, olye ou kalkile 15% (270) epi ajoute l. Yon miltiplikatè ki pi gran pase 1 vle di kwasans; ant 0 ak 1 vle di diminisyon.",
+   "CHANJMAN KONPOZE (KI REPETE). Lè yon chanjman an pousantaj rive plizyè fwa, chak chanjman aji sou NOUVO kantite a, pa sou kantite orijinal la. Kidonk ou miltipliye pa miltiplikatè a yon fwa pou chak peryòd: yon vil envante ki gen 5000 moun epi ki grandi 10% pa ane gen 5000 × 1,1 = 5500 moun apre yon ane, 5500 × 1,1 = 6050 apre de ane, 6050 × 1,1 = 6655 apre twa ane. Sou yon sèl liy: 5000 × 1,1³ = 5000 × 1,331 = 6655. Apre n peryòd, miltiplikatè a se (1 + r)ⁿ. Remake vil la te genyen 500, apre 550, apre 605 — sa li genyen an ap grandi tou, paske 10% yon pi gwo nonb pi gwo. Chanjman total sou twa ane yo se (1,331 − 1) × 100 = 33,1%, PA 3 × 10% = 30%. De chanjman diferan mache menm jan: +10% apre +20% se × 1,1 × 1,2 = × 1,32, yon ogmantasyon total 32%.",
+   "MONTE APRE DESANN PA VLE DI “ANYEN PA CHANJE”. Sa se pyèj ki pi komen nan chapit la. Yon pri monte 20% epi apre li desann 20%. Miltiplikatè total la se 1,2 × 0,8 = 0,96, kidonk pri a fini nan 96% kote l te kòmanse — 4% PI BA. Poukisa? Diminisyon 20% la pran sou yon kantite ki pi gwo pase ogmantasyon an. Ak 500 goud: monte 20% bay 600, desann 20% retire 120 (pa 100) epi kite 480 = 0,96 × 500. Lòd la pa enpòtan (0,8 × 1,2 = 0,96 tou), men gwosè a enpòtan: +50% apre −50% bay 1,5 × 0,5 = 0,75, yon pèt 25%. Pou anile yon ogmantasyon 20%, ou bezwen yon diminisyon sèlman 1/6 (anviwon 16,7%), paske 1,2 × (5/6) = 1. Toujou miltipliye miltiplikatè yo; pa janm adisyone oswa anile pousantaj yo.",
+   "POUSANTAJ ALANVÈ (JWENN VALÈ ORIJINAL LA). Si ou konnen valè a APRE chanjman an, travay alanvè: divize pa miltiplikatè a. Yon telefòn envante koute 6000 goud apre yon ogmantasyon 25%: orijinal × 1,25 = 6000, kidonk orijinal = 6000 ÷ 1,25 = 4800 goud. Pyèj la se pran 25% nan 6000 (1500) epi retire l, sa bay 4500 — se fo, paske 25% la te sou pri ORIJINAL la, pa sou 6000. Verifye: 4800 × 1,25 = 6000 ✓. Pou yon diminisyon: apre yon rabè 10%, yon chemiz koute 360 goud, kidonk orijinal = 360 ÷ 0,9 = 400. Sou plizyè peryòd, divize pa tout miltiplikatè a: yon machin envante ki vo 25 600 goud apre twa ane depresyasyon 20% te vo 25 600 ÷ 0,8³ = 25 600 ÷ 0,512 = 50 000 goud lè l te nèf.",
+   "KWASANS EKSPONANSYÈL y = a·bˣ. Miltiplikasyon ki repete bay yon fonksyon eksponansyèl y = a·bˣ (oswa f(x) = a·bˣ), kote a se VALÈ DEPA a (valè a lè x = 0, paske b⁰ = 1 — gade M8.N1) epi b se FAKTÈ KWASANS lan, nonb ou miltipliye pa li pou chak etap 1 nan x. Si b > 1 fonksyon an ap grandi: b = 2 double, b = 3 triple, b = 1,1 vle di +10% pou chak etap. Varyab x la nan EKSPOZAN an — se sa “eksponansyèl” vle di — pa tankou y = 2x (lineyè) oswa y = x² (dezyèm degre). TAN POU DOUBLE se tan li pran pou yon kantite double. Si yon kantite double chak 3 ane, apre 12 ane li double 12 ÷ 3 = 4 fwa, kidonk li miltipliye pa 2⁴ = 16 — pa pa 4, ni pa 12 × 2 = 24. Yon kilti envante 200 selil ki double chak 3 èdtan gen 200 × 2^(t/3) selil apre t èdtan: 200 × 2⁵ = 6400 apre 15 èdtan.",
+   "ENTERÈ KONPOZE, PLIZYÈ FWA PA ANE. Yon bank ki peye enterè konpoze ajoute enterè a nan kont lan, epi pwochen fwa a enterè a kalkile sou total ki pi gwo a. Ak yon to anyèl r, apre n ane kantite a se A = P(1 + r)ⁿ, kote P se kòb ou te mete okòmansman (kapital la). Egzanp: 1000 goud a 10% pa ane pandan 3 ane bay 1000 × 1,1³ = 1331 goud; ENTERÈ a se 1331 − 1000 = 331. Enterè senp ta peye sèlman 100 chak ane, 300 an tou. Si yo ajoute enterè a k fwa pa ane, chak peryòd sèvi ak to r ÷ k, epi gen k × n peryòd: 8000 goud a 10% pa ane, ajoute de fwa pa ane pandan 1 ane, bay 8000 × 1,05² = 8820, yon ti kras plis pase 8000 × 1,1 = 8800 yon fwa pa ane. To EFEKTIF la di vrè kwasans pa ane a: 1,05² = 1,1025, kidonk 10% de fwa pa ane vo 10,25% pa ane. (Tout to bank nan leson sa a se egzanp envante.)",
+   "DIMINISYON EKSPONANSYÈL AK MWATYE-LAVI. Si 0 < b < 1, y = a·bˣ AP DIMINYE: chak etap kenbe menm fraksyon nan sa ki rete a. Yon machin envante ki vo 20 000 goud epi ki pèdi 20% nan valè l chak ane (depresyasyon) vo 20 000 × 0,8² = 12 800 apre 2 ane. MWATYE-LAVI (demi-vi) se tan li pran pou yon kantite tonbe nan mwatye: atòm radyoaktif dekonpoze konsa. Yon echantiyon envante 6400 g ki gen yon mwatye-lavi 3 jou gen 6400 × (1/2)⁴ = 400 g apre 12 jou (12 ÷ 3 = 4 mwatye-lavi). Alanvè: soti 80 g rive 5 g se tonbe nan 5/80 = 1/16 = (1/2)⁴, kidonk 4 mwatye-lavi pase. Yo souvan modelize refwadisman apeprè menm jan an: DIFERANS ant yon bwason cho ak tanperati chanm nan diminye de mwatye nan tan ki apeprè egal (se yon modèl, pa yon lwa egzak). Nan modèl la, diminisyon an pa janm rive egzakteman nan 0: mwatye yon ti kantite toujou pozitif. Chak mwatye-lavi retire mwatye sa ki RETE, pa mwatye orijinal la, kidonk apre de mwatye-lavi gen yon ka ki rete, pa anyen.",
+   "LINEYÈ KONT EKSPONANSYÈL. Yon fonksyon lineyè ajoute MENM KANTITE a chak etap (diferans konstan — pant M8.A3 a); yon fonksyon eksponansyèl miltipliye pa MENM FAKTÈ a chak etap (rapò konstan). Nan yon tablo ak etap x ki egal, gade diferans ak rapò yo: 4, 12, 36, 108 gen rapò 3, 3, 3 → eksponansyèl; 4, 12, 20, 28 gen diferans 8, 8, 8 → lineyè. Grafik: yon liy dwat; y = a·bˣ se yon koub ki koupe aks y nan a, ki monte pi rèd toujou si b > 1, epi pou 0 < b < 1 li desann pi dousman toujou vè aks x la san l pa janm touche l — aks x la (y = 0) se yon ASENPTÒT. Nenpòt kwasans eksponansyèl ap toujou fini pa depase nenpòt kwasans lineyè: f(x) = 100 + 40x kòmanse devan g(x) = 5·2ˣ, men g(6) = 320 < f(6) = 340 epi g(7) = 640 > f(7) = 380, kidonk g depase f ant x = 6 ak x = 7. TO CHANJMAN MWAYEN f soti x = p rive x = q se (f(q) − f(p)) ÷ (q − p); li konstan pou yon liy dwat, men pou f(x) = 3·2ˣ li se (48 − 6) ÷ 3 = 14 soti x = 1 rive x = 4, epi li pi gwo sou entèval ki vin apre yo.",
+   "MODELIZE: JWENN a AK b, REZOUD bˣ = k, AK LIMIT YO. Pou jwenn y = a·bˣ apati de pwen, DIVIZE (pou yon liy dwat ou soustrè). Pwen youn apre lòt (0, 50) ak (1, 60): a = 50, b = 60 ÷ 50 = 1,2. Pwen ki separe pa de etap (1, 12) ak (3, 108): a·b³ ÷ (a·b¹) = b² = 108 ÷ 12 = 9, kidonk b = 3 (b > 0), epi a = 12 ÷ 3 = 4. Pou chwazi ant modèl yo, teste done yo: diferans konstan → lineyè, rapò konstan → eksponansyèl. Pou rezoud bˣ = k, ekri k kòm yon pisans b: 3ˣ = 243 = 3⁵ bay x = 5; 2^(x+1) = 64 = 2⁶ bay x + 1 = 6, x = 5. Lè k pa yon pisans egzak, sèvi ak eseye-korije: 1,1ˣ > 1,4 rive premye fwa nan x = 4 (1,1³ = 1,331, 1,1⁴ = 1,4641). Finalman, pa gen okenn kwasans reyèl ki rete eksponansyèl pou tout tan: manje, espas, lajan ak materyo fini, kidonk yon popilasyon oswa yon tandans teknoloji ka grandi prèske eksponansyèlman pou yon tan epi apre li ralanti. Yon modèl se yon zouti pou yon entèval x limite, epi yon bon matematisyen di ki entèval sa a."
+  ],
+  "es": [
+   "MULTIPLICADORES. Todo cambio porcentual se puede hacer con UNA sola multiplicación. Un aumento del r % conserva toda la cantidad (100 %) y añade r %, así que se multiplica por 1 + r/100: un aumento del 15 % es × 1,15; del 4 %, × 1,04; del 100 %, × 2 (se duplica). Una disminución del r % conserva 100 % − r %, así que se multiplica por 1 − r/100: una disminución del 20 % es × 0,8; del 3 %, × 0,97 (no × 0,3, ¡que sería una disminución del 70 %!). Lee también un multiplicador al revés: × 1,35 significa +35 %, × 0,65 significa −35 %, × 0,9 significa −10 %. Ejemplo: una mochila escolar inventada cuesta 1800 gourdes y el precio sube un 15 %: 1800 × 1,15 = 2070 gourdes, en un solo paso, en lugar de calcular el 15 % (270) y sumarlo. Un multiplicador mayor que 1 indica crecimiento; entre 0 y 1, decaimiento.",
+   "CAMBIO COMPUESTO (REPETIDO). Cuando un cambio porcentual se repite, cada cambio actúa sobre la cantidad NUEVA, no sobre la original. Por eso se multiplica por el multiplicador una vez por periodo: un pueblo inventado de 5000 habitantes que crece un 10 % al año tiene 5000 × 1,1 = 5500 después de un año, 5500 × 1,1 = 6050 después de dos, 6050 × 1,1 = 6655 después de tres. En una línea: 5000 × 1,1³ = 5000 × 1,331 = 6655. Después de n periodos el multiplicador es (1 + r)ⁿ. Observa que el pueblo ganó 500, luego 550, luego 605: la ganancia misma crece, porque el 10 % de un número mayor es mayor. El cambio porcentual total en los tres años es (1,331 − 1) × 100 = 33,1 %, NO 3 × 10 % = 30 %. Dos cambios distintos se encadenan igual: +10 % y luego +20 % es × 1,1 × 1,2 = × 1,32, un aumento total del 32 %.",
+   "SUBIR Y LUEGO BAJAR NO ES “SIN CAMBIO”. Es la trampa más común del capítulo. Un precio sube un 20 % y luego baja un 20 %. El multiplicador total es 1,2 × 0,8 = 0,96, así que el precio termina en el 96 % del inicial: un 4 % MÁS BAJO. ¿Por qué? La bajada del 20 % se calcula sobre una cantidad mayor que la subida. Con 500 gourdes: subir 20 % da 600, bajar 20 % quita 120 (no 100) y deja 480 = 0,96 × 500. El orden no importa (0,8 × 1,2 = 0,96 también), pero el tamaño sí: +50 % y luego −50 % da 1,5 × 0,5 = 0,75, una pérdida del 25 %. Para deshacer un aumento del 20 % basta una bajada de 1/6 (cerca del 16,7 %), porque 1,2 × (5/6) = 1. Multiplica siempre los multiplicadores; nunca sumes ni “canceles” los porcentajes.",
+   "PORCENTAJES INVERSOS (HALLAR EL VALOR ORIGINAL). Si conoces el valor DESPUÉS del cambio, trabaja hacia atrás dividiendo entre el multiplicador. Un teléfono inventado cuesta 6000 gourdes después de un aumento del 25 %: original × 1,25 = 6000, así que original = 6000 ÷ 1,25 = 4800 gourdes. La trampa es tomar el 25 % de 6000 (1500) y restarlo, lo que da 4500: incorrecto, porque el 25 % era del precio ORIGINAL, no de 6000. Comprueba: 4800 × 1,25 = 6000 ✓. Para una disminución: tras una rebaja del 10 % una camisa cuesta 360 gourdes, así que original = 360 ÷ 0,9 = 400. Para varios periodos, divide entre el multiplicador completo: una máquina inventada que vale 25 600 gourdes tras tres años de depreciación del 20 % valía 25 600 ÷ 0,8³ = 25 600 ÷ 0,512 = 50 000 gourdes nueva.",
+   "CRECIMIENTO EXPONENCIAL y = a·bˣ. La multiplicación repetida da una función exponencial y = a·bˣ (o f(x) = a·bˣ), donde a es el VALOR INICIAL (el valor cuando x = 0, porque b⁰ = 1; ver M8.N1) y b es el FACTOR DE CRECIMIENTO, el número por el que se multiplica en cada paso de 1 en x. Si b > 1 la función crece: b = 2 duplica, b = 3 triplica, b = 1,1 significa +10 % por paso. La variable x está en el EXPONENTE —eso significa “exponencial”—, a diferencia de y = 2x (lineal) o y = x² (cuadrática). El TIEMPO DE DUPLICACIÓN es el tiempo que tarda en duplicarse. Si una cantidad se duplica cada 3 años, después de 12 años se ha duplicado 12 ÷ 3 = 4 veces, así que se ha multiplicado por 2⁴ = 16, no por 4 ni por 12 × 2 = 24. Un cultivo inventado de 200 células que se duplica cada 3 horas tiene 200 × 2^(t/3) células después de t horas: 200 × 2⁵ = 6400 después de 15 horas.",
+   "INTERÉS COMPUESTO, VARIAS VECES AL AÑO. Un banco que paga interés compuesto suma el interés a la cuenta, y la vez siguiente el interés se calcula sobre el total mayor. Con una tasa anual r, después de n años la cantidad es A = P(1 + r)ⁿ, donde P es la cantidad inicial (el capital). Ejemplo: 1000 gourdes al 10 % anual durante 3 años dan 1000 × 1,1³ = 1331 gourdes; el INTERÉS es 1331 − 1000 = 331. El interés simple pagaría solo 100 cada año, 300 en total. Si el interés se suma k veces al año, cada periodo usa la tasa r ÷ k y hay k × n periodos: 8000 gourdes al 10 % anual sumado dos veces al año durante 1 año dan 8000 × 1,05² = 8820, un poco más que 8000 × 1,1 = 8800 una vez al año. La tasa EFECTIVA indica el verdadero crecimiento anual: 1,05² = 1,1025, así que un 10 % semestral equivale en realidad a un 10,25 % anual. (Todas las tasas bancarias de esta lección son ejemplos inventados).",
+   "DECAIMIENTO EXPONENCIAL Y VIDA MEDIA. Si 0 < b < 1, y = a·bˣ DISMINUYE: cada paso conserva la misma fracción de lo que queda. Un carro inventado que vale 20 000 gourdes y pierde el 20 % de su valor cada año (depreciación) vale 20 000 × 0,8² = 12 800 después de 2 años. La VIDA MEDIA es el tiempo que tarda una cantidad en reducirse a la mitad: así se desintegran los átomos radiactivos. Una muestra inventada de 6400 g con una vida media de 3 días tiene 6400 × (1/2)⁴ = 400 g después de 12 días (12 ÷ 3 = 4 vidas medias). Al revés: pasar de 80 g a 5 g es bajar a 5/80 = 1/16 = (1/2)⁴, así que pasaron 4 vidas medias. El enfriamiento suele modelarse de forma aproximada igual: la DIFERENCIA entre una bebida caliente y la habitación se reduce a la mitad en tiempos más o menos iguales (un modelo, no una ley exacta). En el modelo, el decaimiento nunca llega exactamente a 0: la mitad de una cantidad pequeña sigue siendo positiva. Cada vida media quita la mitad de lo que QUEDA, no la mitad del original, así que después de dos vidas medias queda un cuarto, no nada.",
+   "LINEAL FRENTE A EXPONENCIAL. Una función lineal suma la MISMA CANTIDAD en cada paso (diferencia constante: la pendiente de M8.A3); una función exponencial multiplica por el MISMO FACTOR en cada paso (razón constante). En una tabla con pasos iguales en x, mira las diferencias y las razones: 4, 12, 36, 108 tiene razones 3, 3, 3 → exponencial; 4, 12, 20, 28 tiene diferencias 8, 8, 8 → lineal. Gráficas: una recta es recta; y = a·bˣ es una curva que corta el eje y en a, sube cada vez más rápido si b > 1, y para 0 < b < 1 baja cada vez más despacio hacia el eje x sin tocarlo nunca: el eje x (y = 0) es una ASÍNTOTA. Todo crecimiento exponencial acaba superando a todo crecimiento lineal: f(x) = 100 + 40x empieza por delante de g(x) = 5·2ˣ, pero g(6) = 320 < f(6) = 340 y g(7) = 640 > f(7) = 380, así que g supera a f entre x = 6 y x = 7. La RAZÓN DE CAMBIO PROMEDIO de f de x = p a x = q es (f(q) − f(p)) ÷ (q − p); es constante para una recta, pero para f(x) = 3·2ˣ vale (48 − 6) ÷ 3 = 14 de x = 1 a x = 4, y más en los intervalos siguientes.",
+   "MODELAR: HALLAR a Y b, RESOLVER bˣ = k, Y LOS LÍMITES. Para hallar y = a·bˣ a partir de dos puntos, se DIVIDE (para una recta se resta). Puntos consecutivos (0, 50) y (1, 60): a = 50, b = 60 ÷ 50 = 1,2. Puntos separados por dos pasos (1, 12) y (3, 108): a·b³ ÷ (a·b¹) = b² = 108 ÷ 12 = 9, así que b = 3 (b > 0), y a = 12 ÷ 3 = 4. Para elegir un modelo, prueba los datos: diferencias constantes → lineal, razones constantes → exponencial. Para resolver bˣ = k, escribe k como potencia de b: 3ˣ = 243 = 3⁵ da x = 5; 2^(x+1) = 64 = 2⁶ da x + 1 = 6, x = 5. Cuando k no es una potencia exacta, usa el tanteo: 1,1ˣ > 1,4 ocurre por primera vez en x = 4 (1,1³ = 1,331; 1,1⁴ = 1,4641). Por último, ningún crecimiento real sigue siendo exponencial para siempre: la comida, el espacio, el dinero y los materiales se agotan, así que una población o una tendencia tecnológica puede crecer casi exponencialmente un tiempo y luego frenarse. Un modelo es una herramienta para un rango limitado de x, y un buen matemático dice cuál es ese rango."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "A made-up radio costs 5000 gourdes. Its price rises 20% and then falls 20%. Find the final price and the overall percentage change. Then find the single percentage decrease that would have brought the price straight back from 6000 to 5000.",
+    "fr": "Une radio inventée coûte 5000 gourdes. Son prix augmente de 20 % puis baisse de 20 %. Trouve le prix final et l’évolution globale en pourcentage. Puis trouve la baisse unique en pourcentage qui aurait ramené le prix de 6000 directement à 5000.",
+    "ht": "Yon radyo envante koute 5000 goud. Pri l monte 20% epi apre li desann 20%. Jwenn pri final la ak chanjman total an pousantaj. Apre sa, jwenn sèl diminisyon an pousantaj ki ta remennen pri a dirèkteman soti 6000 rive 5000.",
+    "es": "Una radio inventada cuesta 5000 gourdes. Su precio sube un 20 % y luego baja un 20 %. Halla el precio final y el cambio porcentual total. Luego halla la única disminución porcentual que habría llevado el precio directamente de 6000 a 5000."
+   },
+   "steps": {
+    "en": [
+     "Multipliers: +20% is × 1.2 and −20% is × 0.8.",
+     "Final price = 5000 × 1.2 × 0.8 = 5000 × 0.96 = 4800 gourdes. (Step by step: 5000 × 1.2 = 6000, then 6000 × 0.8 = 4800.)",
+     "Overall multiplier 0.96 means 96% of the start: an overall change of −4%, not 0%. The 20% decrease was taken from 6000, so it removed 1200, more than the 1000 that was added.",
+     "To go from 6000 back to 5000 the multiplier is 5000 ÷ 6000 = 5/6 ≈ 0.8333, a decrease of 1/6 ≈ 16.7%. Undoing an increase needs a SMALLER percentage decrease."
+    ],
+    "fr": [
+     "Coefficients : +20 %, c’est × 1,2 et −20 %, c’est × 0,8.",
+     "Prix final = 5000 × 1,2 × 0,8 = 5000 × 0,96 = 4800 gourdes. (Étape par étape : 5000 × 1,2 = 6000, puis 6000 × 0,8 = 4800.)",
+     "Le coefficient global 0,96 veut dire 96 % du départ : une évolution globale de −4 %, et non 0 %. La baisse de 20 % portait sur 6000, donc elle a enlevé 1200, plus que les 1000 ajoutés.",
+     "Pour passer de 6000 à 5000, le coefficient est 5000 ÷ 6000 = 5/6 ≈ 0,8333, une baisse de 1/6 ≈ 16,7 %. Annuler une hausse demande une baisse en pourcentage PLUS PETITE."
+    ],
+    "ht": [
+     "Miltiplikatè: +20% se × 1,2 epi −20% se × 0,8.",
+     "Pri final = 5000 × 1,2 × 0,8 = 5000 × 0,96 = 4800 goud. (Etap pa etap: 5000 × 1,2 = 6000, apre 6000 × 0,8 = 4800.)",
+     "Miltiplikatè total 0,96 vle di 96% sa ou te kòmanse a: yon chanjman total −4%, pa 0%. Diminisyon 20% la te pran sou 6000, kidonk li retire 1200, plis pase 1000 yo te ajoute a.",
+     "Pou soti 6000 retounen 5000, miltiplikatè a se 5000 ÷ 6000 = 5/6 ≈ 0,8333, yon diminisyon 1/6 ≈ 16,7%. Pou anile yon ogmantasyon ou bezwen yon diminisyon an pousantaj ki PI PITIT."
+    ],
+    "es": [
+     "Multiplicadores: +20 % es × 1,2 y −20 % es × 0,8.",
+     "Precio final = 5000 × 1,2 × 0,8 = 5000 × 0,96 = 4800 gourdes. (Paso a paso: 5000 × 1,2 = 6000, luego 6000 × 0,8 = 4800).",
+     "El multiplicador total 0,96 significa el 96 % del inicio: un cambio total de −4 %, no de 0 %. La bajada del 20 % se calculó sobre 6000, así que quitó 1200, más que los 1000 que se sumaron.",
+     "Para pasar de 6000 a 5000 el multiplicador es 5000 ÷ 6000 = 5/6 ≈ 0,8333, una disminución de 1/6 ≈ 16,7 %. Deshacer un aumento requiere una disminución porcentual MENOR."
+    ]
+   },
+   "answer": {
+    "en": "Final price 4800 gourdes, an overall change of −4%; a single decrease of 1/6 (about 16.7%) takes 6000 back to 5000.",
+    "fr": "Prix final 4800 gourdes, évolution globale −4 % ; une baisse unique de 1/6 (environ 16,7 %) ramène 6000 à 5000.",
+    "ht": "Pri final 4800 goud, chanjman total −4%; yon sèl diminisyon 1/6 (anviwon 16,7%) remennen 6000 nan 5000.",
+    "es": "Precio final 4800 gourdes, cambio total de −4 %; una sola disminución de 1/6 (cerca del 16,7 %) lleva 6000 de vuelta a 5000."
+   }
+  },
+  {
+   "q": {
+    "en": "A made-up savings account pays 10% per year. Compare 2000 gourdes left for 2 years when the interest is added once a year and when it is added twice a year (5% each half-year). How much more does twice a year give, and what is the effective yearly rate?",
+    "fr": "Un compte d’épargne inventé rapporte 10 % par an. Compare 2000 gourdes placées 2 ans quand les intérêts sont ajoutés une fois par an et quand ils sont ajoutés deux fois par an (5 % par semestre). Combien de plus rapporte le versement semestriel, et quel est le taux annuel effectif ?",
+    "ht": "Yon kont epay envante peye 10% pa ane. Konpare 2000 goud ki rete 2 ane lè yo ajoute enterè a yon fwa pa ane ak lè yo ajoute l de fwa pa ane (5% chak mwatye ane). Konbyen plis de fwa pa ane bay, e ki to efektif pa ane a?",
+    "es": "Una cuenta de ahorro inventada paga el 10 % anual. Compara 2000 gourdes durante 2 años cuando el interés se suma una vez al año y cuando se suma dos veces al año (5 % cada semestre). ¿Cuánto más da sumarlo dos veces al año, y cuál es la tasa anual efectiva?"
+   },
+   "steps": {
+    "en": [
+     "Once a year: 2 periods at 10%: 2000 × 1.1² = 2000 × 1.21 = 2420 gourdes.",
+     "Twice a year: the rate per period is 10% ÷ 2 = 5%, and there are 2 × 2 = 4 periods: 2000 × 1.05⁴.",
+     "1.05² = 1.1025 and 1.05⁴ = 1.1025² = 1.21550625, so 2000 × 1.21550625 = 2431.0125 ≈ 2431.01 gourdes.",
+     "Difference: 2431.0125 − 2420 = 11.0125 ≈ 11.01 gourdes more. Effective yearly rate: 1.05² = 1.1025, so 10.25% a year."
+    ],
+    "fr": [
+     "Une fois par an : 2 périodes à 10 % : 2000 × 1,1² = 2000 × 1,21 = 2420 gourdes.",
+     "Deux fois par an : le taux par période est 10 % ÷ 2 = 5 %, et il y a 2 × 2 = 4 périodes : 2000 × 1,05⁴.",
+     "1,05² = 1,1025 et 1,05⁴ = 1,1025² = 1,21550625, donc 2000 × 1,21550625 = 2431,0125 ≈ 2431,01 gourdes.",
+     "Différence : 2431,0125 − 2420 = 11,0125 ≈ 11,01 gourdes de plus. Taux annuel effectif : 1,05² = 1,1025, donc 10,25 % par an."
+    ],
+    "ht": [
+     "Yon fwa pa ane: 2 peryòd a 10%: 2000 × 1,1² = 2000 × 1,21 = 2420 goud.",
+     "De fwa pa ane: to pou chak peryòd se 10% ÷ 2 = 5%, epi gen 2 × 2 = 4 peryòd: 2000 × 1,05⁴.",
+     "1,05² = 1,1025 epi 1,05⁴ = 1,1025² = 1,21550625, kidonk 2000 × 1,21550625 = 2431,0125 ≈ 2431,01 goud.",
+     "Diferans: 2431,0125 − 2420 = 11,0125 ≈ 11,01 goud anplis. To efektif pa ane: 1,05² = 1,1025, kidonk 10,25% pa ane."
+    ],
+    "es": [
+     "Una vez al año: 2 periodos al 10 %: 2000 × 1,1² = 2000 × 1,21 = 2420 gourdes.",
+     "Dos veces al año: la tasa por periodo es 10 % ÷ 2 = 5 %, y hay 2 × 2 = 4 periodos: 2000 × 1,05⁴.",
+     "1,05² = 1,1025 y 1,05⁴ = 1,1025² = 1,21550625, así que 2000 × 1,21550625 = 2431,0125 ≈ 2431,01 gourdes.",
+     "Diferencia: 2431,0125 − 2420 = 11,0125 ≈ 11,01 gourdes más. Tasa anual efectiva: 1,05² = 1,1025, es decir, 10,25 % al año."
+    ]
+   },
+   "answer": {
+    "en": "2420 gourdes once a year, 2431.0125 (about 2431.01) twice a year — about 11.01 gourdes more; effective rate 10.25% a year.",
+    "fr": "2420 gourdes une fois par an, 2431,0125 (environ 2431,01) deux fois par an — environ 11,01 gourdes de plus ; taux effectif 10,25 % par an.",
+    "ht": "2420 goud yon fwa pa ane, 2431,0125 (anviwon 2431,01) de fwa pa ane — anviwon 11,01 goud anplis; to efektif 10,25% pa ane.",
+    "es": "2420 gourdes una vez al año, 2431,0125 (unos 2431,01) dos veces al año: unos 11,01 gourdes más; tasa efectiva 10,25 % anual."
+   }
+  },
+  {
+   "q": {
+    "en": "A made-up radioactive sample has a mass of 960 g and a half-life of 8 hours. Write a formula for the mass after t hours, find the mass after 32 hours, and find how long it takes to fall to 15 g. Does it ever reach 0 g in this model?",
+    "fr": "Un échantillon radioactif inventé a une masse de 960 g et une demi-vie de 8 heures. Écris une formule pour la masse après t heures, trouve la masse après 32 heures, et trouve le temps nécessaire pour descendre à 15 g. Atteint-il un jour 0 g dans ce modèle ?",
+    "ht": "Yon echantiyon radyoaktif envante gen yon mas 960 g ak yon mwatye-lavi 8 èdtan. Ekri yon fòmil pou mas la apre t èdtan, jwenn mas la apre 32 èdtan, epi jwenn konbyen tan li pran pou l tonbe nan 15 g. Èske li janm rive nan 0 g nan modèl sa a?",
+    "es": "Una muestra radiactiva inventada tiene una masa de 960 g y una vida media de 8 horas. Escribe una fórmula para la masa después de t horas, halla la masa después de 32 horas y halla cuánto tarda en bajar a 15 g. ¿Llega alguna vez a 0 g en este modelo?"
+   },
+   "steps": {
+    "en": [
+     "The number of half-lives after t hours is t ÷ 8, so m = 960 × (1/2)^(t/8).",
+     "After 32 hours: 32 ÷ 8 = 4 half-lives, so m = 960 × (1/2)⁴ = 960 ÷ 16 = 60 g. (Check by halving: 960 → 480 → 240 → 120 → 60.)",
+     "To reach 15 g the sample falls to 15/960 = 1/64 = (1/2)⁶ of its mass, so 6 half-lives pass: 6 × 8 = 48 hours.",
+     "Never exactly 0: each half-life leaves half of a positive amount, which is still positive. The graph gets closer and closer to the t-axis (an asymptote) without touching it."
+    ],
+    "fr": [
+     "Le nombre de demi-vies après t heures est t ÷ 8, donc m = 960 × (1/2)^(t/8).",
+     "Après 32 heures : 32 ÷ 8 = 4 demi-vies, donc m = 960 × (1/2)⁴ = 960 ÷ 16 = 60 g. (Vérification en divisant par deux : 960 → 480 → 240 → 120 → 60.)",
+     "Pour arriver à 15 g, l’échantillon descend à 15/960 = 1/64 = (1/2)⁶ de sa masse, donc 6 demi-vies passent : 6 × 8 = 48 heures.",
+     "Jamais exactement 0 : chaque demi-vie laisse la moitié d’une quantité positive, qui reste positive. La courbe se rapproche de plus en plus de l’axe des t (une asymptote) sans le toucher."
+    ],
+    "ht": [
+     "Kantite mwatye-lavi apre t èdtan se t ÷ 8, kidonk m = 960 × (1/2)^(t/8).",
+     "Apre 32 èdtan: 32 ÷ 8 = 4 mwatye-lavi, kidonk m = 960 × (1/2)⁴ = 960 ÷ 16 = 60 g. (Verifye pa divize de mwatye: 960 → 480 → 240 → 120 → 60.)",
+     "Pou rive nan 15 g, echantiyon an tonbe nan 15/960 = 1/64 = (1/2)⁶ mas li, kidonk 6 mwatye-lavi pase: 6 × 8 = 48 èdtan.",
+     "Pa janm egzakteman 0: chak mwatye-lavi kite mwatye yon kantite pozitif, ki toujou pozitif. Grafik la vin pi pre aks t la toujou (yon asenptòt) san l pa touche l."
+    ],
+    "es": [
+     "El número de vidas medias después de t horas es t ÷ 8, así que m = 960 × (1/2)^(t/8).",
+     "Después de 32 horas: 32 ÷ 8 = 4 vidas medias, así que m = 960 × (1/2)⁴ = 960 ÷ 16 = 60 g. (Comprueba dividiendo entre dos: 960 → 480 → 240 → 120 → 60).",
+     "Para llegar a 15 g la muestra baja a 15/960 = 1/64 = (1/2)⁶ de su masa, así que pasan 6 vidas medias: 6 × 8 = 48 horas.",
+     "Nunca exactamente 0: cada vida media deja la mitad de una cantidad positiva, que sigue siendo positiva. La gráfica se acerca cada vez más al eje t (una asíntota) sin tocarlo."
+    ]
+   },
+   "answer": {
+    "en": "m = 960 × (1/2)^(t/8); 60 g after 32 hours; 15 g after 48 hours; in the model it never reaches 0 g.",
+    "fr": "m = 960 × (1/2)^(t/8) ; 60 g après 32 heures ; 15 g après 48 heures ; dans le modèle, la masse n’atteint jamais 0 g.",
+    "ht": "m = 960 × (1/2)^(t/8); 60 g apre 32 èdtan; 15 g apre 48 èdtan; nan modèl la li pa janm rive nan 0 g.",
+    "es": "m = 960 × (1/2)^(t/8); 60 g después de 32 horas; 15 g después de 48 horas; en el modelo nunca llega a 0 g."
+   }
+  },
+  {
+   "q": {
+    "en": "Made-up data: a quantity is 24 when x = 1 and 54 when x = 3. (a) Find the exponential model y = a·bˣ (b > 0). (b) Find the linear model y = mx + c through the same two points. (c) Compare their predictions at x = 5.",
+    "fr": "Données inventées : une quantité vaut 24 pour x = 1 et 54 pour x = 3. (a) Trouve le modèle exponentiel y = a·bˣ (b > 0). (b) Trouve le modèle affine y = mx + c passant par les deux mêmes points. (c) Compare leurs prévisions pour x = 5.",
+    "ht": "Done envante: yon kantite vo 24 lè x = 1 epi 54 lè x = 3. (a) Jwenn modèl eksponansyèl y = a·bˣ (b > 0). (b) Jwenn modèl lineyè y = mx + c ki pase nan menm de pwen yo. (c) Konpare sa yo prevwa pou x = 5.",
+    "es": "Datos inventados: una cantidad vale 24 cuando x = 1 y 54 cuando x = 3. (a) Halla el modelo exponencial y = a·bˣ (b > 0). (b) Halla el modelo lineal y = mx + c que pasa por los mismos dos puntos. (c) Compara sus predicciones en x = 5."
+   },
+   "steps": {
+    "en": [
+     "Exponential: divide the equations: a·b³ ÷ (a·b) = b² = 54 ÷ 24 = 2.25, so b = 1.5 (positive root). Then a·1.5 = 24 gives a = 16. Model y = 16 × 1.5ˣ. Check: 16 × 1.5³ = 16 × 3.375 = 54 ✓.",
+     "Linear: subtract: m = (54 − 24) ÷ (3 − 1) = 15, and 24 = 15 × 1 + c gives c = 9. Model y = 15x + 9.",
+     "At x = 5: exponential 16 × 1.5⁵ = 16 × 7.59375 = 121.5; linear 15 × 5 + 9 = 84.",
+     "The models agree at the two data points but give very different predictions further out; more data (for example a value at x = 2: 36 for the exponential, 39 for the linear) would decide which fits."
+    ],
+    "fr": [
+     "Exponentiel : on divise les équations : a·b³ ÷ (a·b) = b² = 54 ÷ 24 = 2,25, donc b = 1,5 (racine positive). Puis a·1,5 = 24 donne a = 16. Modèle y = 16 × 1,5ˣ. Vérification : 16 × 1,5³ = 16 × 3,375 = 54 ✓.",
+     "Affine : on soustrait : m = (54 − 24) ÷ (3 − 1) = 15, et 24 = 15 × 1 + c donne c = 9. Modèle y = 15x + 9.",
+     "Pour x = 5 : exponentiel 16 × 1,5⁵ = 16 × 7,59375 = 121,5 ; affine 15 × 5 + 9 = 84.",
+     "Les modèles sont d’accord aux deux points mais donnent des prévisions très différentes plus loin ; une donnée de plus (par exemple la valeur en x = 2 : 36 pour l’exponentiel, 39 pour l’affine) permettrait de choisir."
+    ],
+    "ht": [
+     "Eksponansyèl: divize ekwasyon yo: a·b³ ÷ (a·b) = b² = 54 ÷ 24 = 2,25, kidonk b = 1,5 (rasin pozitif la). Apre sa a·1,5 = 24 bay a = 16. Modèl y = 16 × 1,5ˣ. Verifye: 16 × 1,5³ = 16 × 3,375 = 54 ✓.",
+     "Lineyè: soustrè: m = (54 − 24) ÷ (3 − 1) = 15, epi 24 = 15 × 1 + c bay c = 9. Modèl y = 15x + 9.",
+     "Pou x = 5: eksponansyèl 16 × 1,5⁵ = 16 × 7,59375 = 121,5; lineyè 15 × 5 + 9 = 84.",
+     "De modèl yo dakò nan de pwen done yo men yo bay prediksyon ki trè diferan pi lwen; plis done (pa egzanp valè a nan x = 2: 36 pou eksponansyèl la, 39 pou lineyè a) ta montre kilès ki mache."
+    ],
+    "es": [
+     "Exponencial: divide las ecuaciones: a·b³ ÷ (a·b) = b² = 54 ÷ 24 = 2,25, así que b = 1,5 (raíz positiva). Luego a·1,5 = 24 da a = 16. Modelo y = 16 × 1,5ˣ. Comprobación: 16 × 1,5³ = 16 × 3,375 = 54 ✓.",
+     "Lineal: resta: m = (54 − 24) ÷ (3 − 1) = 15, y 24 = 15 × 1 + c da c = 9. Modelo y = 15x + 9.",
+     "En x = 5: exponencial 16 × 1,5⁵ = 16 × 7,59375 = 121,5; lineal 15 × 5 + 9 = 84.",
+     "Los modelos coinciden en los dos puntos pero dan predicciones muy distintas más lejos; un dato más (por ejemplo, el valor en x = 2: 36 para el exponencial, 39 para el lineal) permitiría decidir."
+    ]
+   },
+   "answer": {
+    "en": "y = 16 × 1.5ˣ and y = 15x + 9; at x = 5 they predict 121.5 and 84.",
+    "fr": "y = 16 × 1,5ˣ et y = 15x + 9 ; pour x = 5 ils prévoient 121,5 et 84.",
+    "ht": "y = 16 × 1,5ˣ ak y = 15x + 9; pou x = 5 yo prevwa 121,5 ak 84.",
+    "es": "y = 16 × 1,5ˣ e y = 15x + 9; en x = 5 predicen 121,5 y 84."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Multipliers and compound (repeated) percentage change: 1 + r and 1 − r, why an increase then the same decrease is not “no change”, reverse percentages (the original value), and percentage change over n periods",
+    "fr": "Coefficients multiplicateurs et évolutions successives : 1 + r et 1 − r, pourquoi une hausse puis la même baisse n’est pas « aucun changement », pourcentages à l’envers (valeur initiale), et évolution sur n périodes",
+    "ht": "Miltiplikatè ak chanjman an pousantaj ki repete: 1 + r ak 1 − r, poukisa yon ogmantasyon apre menm diminisyon an pa “anyen pa chanje”, pousantaj alanvè (valè orijinal la), ak chanjman sou n peryòd",
+    "es": "Multiplicadores y cambio porcentual compuesto (repetido): 1 + r y 1 − r, por qué un aumento y luego la misma disminución no es “sin cambio”, porcentajes inversos (el valor original) y cambio porcentual en n periodos"
+   },
+   "world": {
+    "en": "In Haiti, many people save through a rotating savings group, often called a sòl: each member pays the same amount every week or month and members take turns receiving the whole pot. A sòl usually pays no interest, so each member’s money grows by the same amount each period — linear, not compound. Compare a made-up example: 500 gourdes a month in a sòl for 12 months is 6000 gourdes, while a made-up account paying 1% a month on money already saved would add a little more each month, because interest is earned on interest. Many families weigh trust, quick access and the habit of saving as much as the rate, so neither choice is simply “better”.",
+    "fr": "En Haïti, beaucoup de gens épargnent dans un groupe d’épargne rotatif, souvent appelé sòl : chaque membre verse la même somme chaque semaine ou chaque mois, et les membres reçoivent la cagnotte entière à tour de rôle. Un sòl ne verse généralement pas d’intérêts, donc l’argent de chacun augmente de la même somme à chaque période — c’est linéaire, pas composé. Comparons un exemple inventé : 500 gourdes par mois dans un sòl pendant 12 mois font 6000 gourdes, alors qu’un compte inventé qui rapporte 1 % par mois sur l’argent déjà épargné ajouterait un peu plus chaque mois, car les intérêts produisent eux-mêmes des intérêts. Beaucoup de familles tiennent compte de la confiance, de l’accès rapide et de l’habitude d’épargner autant que du taux, donc aucun choix n’est simplement « meilleur ».",
+    "ht": "Ann Ayiti, anpil moun fè epay nan yon gwoup epay ki vire, yo souvan rele l yon sòl: chak manm peye menm kantite lajan chak semèn oswa chak mwa epi manm yo pran tou pa yo pou resevwa tout kòb la. Yon sòl pa souvan peye enterè, kidonk lajan chak manm grandi menm kantite a chak peryòd — se lineyè, pa konpoze. Konpare yon egzanp envante: 500 goud pa mwa nan yon sòl pandan 12 mwa fè 6000 goud, alòske yon kont envante ki peye 1% pa mwa sou lajan ou deja sere a ta ajoute yon ti kras plis chak mwa, paske enterè a fè enterè tou. Anpil fanmi konsidere konfyans, aksè rapid ak abitid sere lajan otan ke to a, kidonk okenn chwa pa senpleman “pi bon”.",
+    "es": "En Haití, mucha gente ahorra en un grupo de ahorro rotativo, a menudo llamado sòl: cada miembro paga la misma cantidad cada semana o cada mes y los miembros se turnan para recibir todo el fondo. Un sòl normalmente no paga interés, así que el dinero de cada miembro crece la misma cantidad en cada periodo: lineal, no compuesto. Compara un ejemplo inventado: 500 gourdes al mes en un sòl durante 12 meses son 6000 gourdes, mientras que una cuenta inventada que paga el 1 % mensual sobre lo ya ahorrado sumaría un poco más cada mes, porque el interés genera interés. Muchas familias valoran la confianza, el acceso rápido y el hábito de ahorrar tanto como la tasa, así que ninguna opción es simplemente “mejor”."
+   }
+  },
+  {
+   "focus": {
+    "en": "Exponential growth y = a·bˣ: the initial value a, the growth factor b > 1, doubling and tripling, doubling time, and compound interest once a year and several times a year (n periods)",
+    "fr": "Croissance exponentielle y = a·bˣ : la valeur initiale a, le facteur de croissance b > 1, doubler et tripler, temps de doublement, et intérêts composés une ou plusieurs fois par an (n périodes)",
+    "ht": "Kwasans eksponansyèl y = a·bˣ: valè depa a, faktè kwasans b > 1, double ak triple, tan pou double, ak enterè konpoze yon fwa oswa plizyè fwa pa ane (n peryòd)",
+    "es": "Crecimiento exponencial y = a·bˣ: el valor inicial a, el factor de crecimiento b > 1, duplicar y triplicar, tiempo de duplicación, e interés compuesto una o varias veces al año (n periodos)"
+   },
+   "world": {
+    "en": "A famous legend, often linked to the invention of chess in India, tells of a wise man who asked a king for one grain of wheat on the first square of a chessboard, two on the second, four on the third, doubling on each of the 64 squares. The story is a legend, but the arithmetic is real: the last square alone would hold 2⁶³ grains, and the whole board 2⁶⁴ − 1 = 18 446 744 073 709 551 615 grains — about 1.8 × 10¹⁹, far more wheat than the world grows in many centuries by common estimates. The first squares look harmless (1, 2, 4, 8 …); that slow start followed by an explosion is the signature of doubling.",
+    "fr": "Une légende célèbre, souvent liée à l’invention des échecs en Inde, raconte qu’un sage demanda à un roi un grain de blé sur la première case d’un échiquier, deux sur la deuxième, quatre sur la troisième, en doublant sur chacune des 64 cases. L’histoire est une légende, mais le calcul est réel : la dernière case contiendrait à elle seule 2⁶³ grains, et l’échiquier entier 2⁶⁴ − 1 = 18 446 744 073 709 551 615 grains — environ 1,8 × 10¹⁹, bien plus de blé que le monde n’en produit en plusieurs siècles selon les estimations courantes. Les premières cases paraissent inoffensives (1, 2, 4, 8…) ; ce départ lent suivi d’une explosion est la signature du doublement.",
+    "ht": "Yon lejann ki popilè, yo souvan lye l ak envansyon jwèt echèk nan peyi Lend, rakonte yon saj ki te mande yon wa yon grenn ble sou premye kare yon damye echèk, de sou dezyèm lan, kat sou twazyèm lan, epi double sou chak nan 64 kare yo. Istwa a se yon lejann, men kalkil la vre: dènye kare a pou kont li ta gen 2⁶³ grenn, epi tout damye a 2⁶⁴ − 1 = 18 446 744 073 709 551 615 grenn — anviwon 1,8 × 10¹⁹, pi plis ble pase sa lemonn pwodui nan plizyè syèk dapre estimasyon kouran yo. Premye kare yo sanble pa danjere (1, 2, 4, 8 …); kòmansman dousman sa a ki swiv pa yon eksplozyon se mak doubleman.",
+    "es": "Una leyenda famosa, a menudo ligada a la invención del ajedrez en la India, cuenta que un sabio pidió a un rey un grano de trigo en la primera casilla de un tablero de ajedrez, dos en la segunda, cuatro en la tercera, duplicando en cada una de las 64 casillas. La historia es una leyenda, pero la aritmética es real: solo la última casilla tendría 2⁶³ granos, y el tablero entero 2⁶⁴ − 1 = 18 446 744 073 709 551 615 granos, unos 1,8 × 10¹⁹, mucho más trigo del que el mundo produce en varios siglos según las estimaciones habituales. Las primeras casillas parecen inofensivas (1, 2, 4, 8…); ese comienzo lento seguido de una explosión es la firma de la duplicación."
+   }
+  },
+  {
+   "focus": {
+    "en": "Exponential decay with 0 < b < 1: depreciation, half-life (radioactive decay, and cooling as an approximate model), the amount after a whole number of half-lives, and the number of half-lives from an amount",
+    "fr": "Décroissance exponentielle avec 0 < b < 1 : dépréciation, demi-vie (désintégration radioactive, et refroidissement comme modèle approché), la quantité après un nombre entier de demi-vies, et le nombre de demi-vies à partir d’une quantité",
+    "ht": "Diminisyon eksponansyèl ak 0 < b < 1: depresyasyon, mwatye-lavi (dekonpozisyon radyoaktif, ak refwadisman kòm yon modèl apeprè), kantite a apre yon nonb antye mwatye-lavi, ak kantite mwatye-lavi apati yon kantite",
+    "es": "Decaimiento exponencial con 0 < b < 1: depreciación, vida media (desintegración radiactiva, y enfriamiento como modelo aproximado), la cantidad tras un número entero de vidas medias, y el número de vidas medias a partir de una cantidad"
+   },
+   "world": {
+    "en": "In the early 1900s the physicist Ernest Rutherford, working on radioactivity, found that the activity of a radioactive substance falls by half in a fixed time, whatever amount you start with; he is usually credited with the idea of the half-life. In the late 1940s the American chemist Willard Libby and his team developed radiocarbon dating, which uses the decay of carbon-14 in once-living things such as wood, bone or cloth; Libby received the Nobel Prize in Chemistry in 1960. The half-life of carbon-14 is about 5,730 years, so a piece of wood with a quarter of its original carbon-14 is roughly 2 × 5,730 ≈ 11,500 years old. Real dating needs corrections and careful calibration, so published ages always come with a range.",
+    "fr": "Au début des années 1900, le physicien Ernest Rutherford, qui étudiait la radioactivité, constata que l’activité d’une substance radioactive diminue de moitié en un temps fixe, quelle que soit la quantité de départ ; on lui attribue généralement l’idée de demi-vie. À la fin des années 1940, le chimiste américain Willard Libby et son équipe mirent au point la datation au carbone 14, qui utilise la désintégration du carbone 14 dans ce qui a été vivant, comme le bois, l’os ou le tissu ; Libby reçut le prix Nobel de chimie en 1960. La demi-vie du carbone 14 est d’environ 5730 ans, donc un morceau de bois qui garde un quart de son carbone 14 a environ 2 × 5730 ≈ 11 500 ans. Une vraie datation demande des corrections et un étalonnage soigneux, donc les âges publiés sont toujours donnés avec une marge.",
+    "ht": "Nan kòmansman ane 1900 yo, fizisyen Ernest Rutherford, ki t ap travay sou radyoaktivite, te jwenn ke aktivite yon sibstans radyoaktif bese de mwatye nan yon tan fiks, kèlkeswa kantite ou kòmanse ak li; yo souvan bay li kredi pou lide mwatye-lavi a. Nan fen ane 1940 yo, chimis ameriken Willard Libby ak ekip li te devlope datasyon ak kabòn 14, ki sèvi ak dekonpozisyon kabòn 14 nan bagay ki te vivan, tankou bwa, zo oswa twal; Libby te resevwa Pri Nobèl chimi an 1960. Mwatye-lavi kabòn 14 se anviwon 5730 ane, kidonk yon moso bwa ki gen yon ka nan kabòn 14 orijinal li gen apeprè 2 × 5730 ≈ 11 500 ane. Vrè datasyon bezwen koreksyon ak kalibrasyon ak anpil swen, kidonk laj yo pibliye toujou vini ak yon entèval.",
+    "es": "A principios de los años 1900, el físico Ernest Rutherford, que estudiaba la radiactividad, observó que la actividad de una sustancia radiactiva baja a la mitad en un tiempo fijo, sea cual sea la cantidad inicial; se le suele atribuir la idea de vida media. A finales de los años 1940, el químico estadounidense Willard Libby y su equipo desarrollaron la datación por radiocarbono, que usa la desintegración del carbono 14 en lo que estuvo vivo, como madera, hueso o tela; Libby recibió el Premio Nobel de Química en 1960. La vida media del carbono 14 es de unos 5730 años, así que un trozo de madera con un cuarto de su carbono 14 original tiene aproximadamente 2 × 5730 ≈ 11 500 años. La datación real necesita correcciones y una calibración cuidadosa, por eso las edades publicadas siempre llevan un margen."
+   }
+  },
+  {
+   "focus": {
+    "en": "Linear versus exponential: constant difference versus constant ratio in tables, graph shapes (the y-intercept, the decay curve that never reaches zero — an asymptote), which model overtakes and when, and the average rate of change over an interval with f(x) notation",
+    "fr": "Linéaire ou exponentiel : différence constante ou rapport constant dans un tableau, allure des courbes (ordonnée à l’origine, courbe de décroissance qui n’atteint jamais zéro — une asymptote), quel modèle dépasse l’autre et quand, et le taux de variation moyen sur un intervalle avec la notation f(x)",
+    "ht": "Lineyè kont eksponansyèl: diferans konstan kont rapò konstan nan tablo, fòm grafik yo (entèsepsyon y, koub diminisyon ki pa janm rive nan zewo — yon asenptòt), ki modèl ki depase lòt la ak kilè, ak to chanjman mwayen sou yon entèval ak notasyon f(x)",
+    "es": "Lineal frente a exponencial: diferencia constante frente a razón constante en tablas, forma de las gráficas (ordenada en el origen, la curva de decaimiento que nunca llega a cero: una asíntota), qué modelo supera al otro y cuándo, y la razón de cambio promedio en un intervalo con la notación f(x)"
+   },
+   "world": {
+    "en": "In 1798 the English writer Thomas Malthus published An Essay on the Principle of Population. He argued that population tends to grow geometrically (1, 2, 4, 8 …, a constant ratio) while food supply grows only arithmetically (1, 2, 3, 4 …, a constant difference), so that hunger would always hold population back. His exact prediction did not come true in the way he described: farming produced far more food than he expected, thanks to new crops, machines, fertilisers and better seeds, and in many countries families later chose to have fewer children. Historians still debate his ideas, but his “geometric versus arithmetic” comparison is exactly today’s lesson: in the long run, a constant ratio beats a constant difference.",
+    "fr": "En 1798, l’écrivain anglais Thomas Malthus publia An Essay on the Principle of Population (Essai sur le principe de population). Il affirmait que la population tend à croître de façon géométrique (1, 2, 4, 8…, un rapport constant) alors que la nourriture ne croît que de façon arithmétique (1, 2, 3, 4…, une différence constante), si bien que la faim freinerait toujours la population. Sa prédiction exacte ne s’est pas réalisée comme il l’avait décrit : l’agriculture a produit bien plus de nourriture qu’il ne le pensait, grâce à de nouvelles cultures, aux machines, aux engrais et à de meilleures semences, et dans beaucoup de pays les familles ont ensuite choisi d’avoir moins d’enfants. Les historiens débattent encore de ses idées, mais sa comparaison « géométrique contre arithmétique » est exactement la leçon du jour : à long terme, un rapport constant l’emporte sur une différence constante.",
+    "ht": "An 1798, ekriven angle Thomas Malthus te pibliye An Essay on the Principle of Population (Esè sou prensip popilasyon). Li te di popilasyon an gen tandans grandi yon fason jeyometrik (1, 2, 4, 8 …, yon rapò konstan) pandan manje grandi sèlman yon fason aritmetik (1, 2, 3, 4 …, yon diferans konstan), kidonk grangou ta toujou anpeche popilasyon an grandi. Prediksyon egzak li a pa t rive jan li te dekri l: agrikilti te pwodui pi plis manje pase sa li te kwè, gras a nouvo kilti, machin, angrè ak pi bon semans, epi nan anpil peyi fanmi yo te vin chwazi fè mwens pitit. Istoryen yo toujou ap diskite lide l yo, men konparezon “jeyometrik kont aritmetik” li a se egzakteman leson jodi a: alontèm, yon rapò konstan bat yon diferans konstan.",
+    "es": "En 1798 el escritor inglés Thomas Malthus publicó An Essay on the Principle of Population (Ensayo sobre el principio de la población). Sostenía que la población tiende a crecer de forma geométrica (1, 2, 4, 8…, una razón constante) mientras que los alimentos crecen solo de forma aritmética (1, 2, 3, 4…, una diferencia constante), de modo que el hambre siempre frenaría a la población. Su predicción exacta no se cumplió como la describió: la agricultura produjo mucha más comida de la que esperaba, gracias a nuevos cultivos, máquinas, fertilizantes y mejores semillas, y en muchos países las familias decidieron después tener menos hijos. Los historiadores aún debaten sus ideas, pero su comparación “geométrica frente a aritmética” es exactamente la lección de hoy: a largo plazo, una razón constante vence a una diferencia constante."
+   }
+  },
+  {
+   "focus": {
+    "en": "Modelling with exponentials: finding a and b from two data points (consecutive or not, e.g. b² from two steps apart), choosing linear or exponential from data, solving bˣ = k by powers or trial and improvement, and the limits of models",
+    "fr": "Modéliser avec des exponentielles : trouver a et b à partir de deux points (consécutifs ou non, par exemple b² pour deux pas d’écart), choisir entre linéaire et exponentiel à partir de données, résoudre bˣ = k par les puissances ou par essais successifs, et les limites des modèles",
+    "ht": "Modelize ak eksponansyèl: jwenn a ak b apati de pwen done (youn apre lòt oswa non, pa egzanp b² lè yo separe pa de etap), chwazi lineyè oswa eksponansyèl apati done, rezoud bˣ = k ak pisans oswa eseye-korije, ak limit modèl yo",
+    "es": "Modelar con exponenciales: hallar a y b a partir de dos puntos (consecutivos o no, por ejemplo b² con dos pasos de separación), elegir lineal o exponencial a partir de datos, resolver bˣ = k con potencias o por tanteo, y los límites de los modelos"
+   },
+   "world": {
+    "en": "In 1965 the engineer Gordon Moore, who later co-founded Intel, noticed that the number of components that could be put on one computer chip had been doubling about every year, and he predicted the trend would continue for a while. In 1975 he revised the estimate to a doubling about every two years, and this “Moore’s law” — an observation, not a law of nature — roughly described the industry for decades. Many engineers say the doubling has slowed in recent years, because parts are now so small that physics and cost get in the way. It is a perfect example of an exponential model that fits real data well for a long time and still cannot continue for ever.",
+    "fr": "En 1965, l’ingénieur Gordon Moore, qui cofonda plus tard Intel, remarqua que le nombre de composants qu’on pouvait placer sur une puce électronique doublait à peu près chaque année, et il prédit que la tendance continuerait pendant un certain temps. En 1975, il révisa son estimation à un doublement environ tous les deux ans, et cette « loi de Moore » — une observation, pas une loi de la nature — a décrit à peu près l’industrie pendant des décennies. Beaucoup d’ingénieurs disent que le doublement a ralenti ces dernières années, car les composants sont maintenant si petits que la physique et le coût posent problème. C’est un exemple parfait de modèle exponentiel qui colle bien aux données réelles pendant longtemps et qui ne peut pourtant pas continuer indéfiniment.",
+    "ht": "An 1965, enjenyè Gordon Moore, ki te vin kofonde Intel pita, te remake ke kantite konpozan yo te ka mete sou yon sèl chip òdinatè t ap double apeprè chak ane, epi li te prevwa tandans lan t ap kontinye pou yon tan. An 1975 li te korije estimasyon an pou yon doubleman apeprè chak de ane, epi “lwa Moore” sa a — yon obsèvasyon, pa yon lwa lanati — te dekri endistri a apeprè pandan plizyè dizèn ane. Anpil enjenyè di doubleman an ralanti nan dènye ane yo, paske pyès yo tèlman piti kounye a ke fizik ak pri a bloke l. Se yon egzanp pafè yon modèl eksponansyèl ki mache byen ak done reyèl pandan lontan epi ki kanmenm pa ka kontinye pou tout tan.",
+    "es": "En 1965 el ingeniero Gordon Moore, que más tarde cofundó Intel, observó que el número de componentes que cabían en un chip de computadora se había duplicado aproximadamente cada año, y predijo que la tendencia continuaría durante un tiempo. En 1975 corrigió la estimación a una duplicación aproximadamente cada dos años, y esta “ley de Moore” —una observación, no una ley de la naturaleza— describió más o menos la industria durante décadas. Muchos ingenieros dicen que la duplicación se ha frenado en los últimos años, porque las piezas son ya tan pequeñas que la física y el costo se interponen. Es un ejemplo perfecto de un modelo exponencial que se ajusta bien a datos reales durante mucho tiempo y aun así no puede continuar para siempre."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "The “rule of 72” says that something growing at r% per period doubles in about 72 ÷ r periods. Test it: compute 1.1⁷ (by repeated multiplication — it is exactly 1.9487171), 1.2⁴ and 1.06¹² ≈ 2.012, and compare each with 2. For which rates does the rule work well, and does it ever give an exact answer? Then explain in your own words why a quantity that doubles every 7 years grows to about 1000 times its size in about 70 years (hint: 2¹⁰ = 1024).",
+   "fr": "La « règle de 72 » dit qu’une quantité qui augmente de r % par période double en environ 72 ÷ r périodes. Teste-la : calcule 1,1⁷ (par multiplications successives — c’est exactement 1,9487171), 1,2⁴ et 1,06¹² ≈ 2,012, et compare chacun à 2. Pour quels taux la règle marche-t-elle bien, et donne-t-elle parfois une réponse exacte ? Puis explique avec tes mots pourquoi une quantité qui double tous les 7 ans devient environ 1000 fois plus grande en environ 70 ans (indice : 2¹⁰ = 1024).",
+   "ht": "“Règ 72” la di yon bagay ki grandi r% pa peryòd double nan anviwon 72 ÷ r peryòd. Teste l: kalkile 1,1⁷ (ak miltiplikasyon ki repete — li egzakteman 1,9487171), 1,2⁴ ak 1,06¹² ≈ 2,012, epi konpare chak ak 2. Pou ki to règ la mache byen, e èske li janm bay yon repons egzak? Apre sa eksplike ak pwòp mo pa w poukisa yon kantite ki double chak 7 ane vin anviwon 1000 fwa pi gwo nan anviwon 70 ane (endis: 2¹⁰ = 1024).",
+   "es": "La “regla del 72” dice que algo que crece un r % por periodo se duplica en unos 72 ÷ r periodos. Pruébala: calcula 1,1⁷ (multiplicando repetidamente: es exactamente 1,9487171), 1,2⁴ y 1,06¹² ≈ 2,012, y compara cada uno con 2. ¿Para qué tasas funciona bien la regla, y da alguna vez una respuesta exacta? Luego explica con tus palabras por qué una cantidad que se duplica cada 7 años llega a ser unas 1000 veces mayor en unos 70 años (pista: 2¹⁰ = 1024)."
+  },
+  {
+   "en": "A made-up rumour: on day 0 one student knows it, and each day every student who knows it tells 2 new students, so the number who know is 3ⁿ after n days. A school has 2000 students. On which day does the model first pass 2000? Why must the real spread slow down before then (think about who is left to tell)? Describe in words what a better graph would look like near the end, and why “exponential at first, then levelling off” fits many real situations, from epidemics in a population of plants to the sales of a new phone.",
+   "fr": "Une rumeur inventée : au jour 0, un élève la connaît, et chaque jour chaque élève qui la connaît la raconte à 2 nouveaux élèves, donc le nombre d’élèves qui la connaissent est 3ⁿ après n jours. Une école compte 2000 élèves. Quel jour le modèle dépasse-t-il 2000 pour la première fois ? Pourquoi la vraie diffusion doit-elle ralentir avant (pense à ceux qui restent à informer) ? Décris avec des mots à quoi ressemblerait une meilleure courbe vers la fin, et pourquoi « exponentiel au début, puis stabilisation » convient à beaucoup de situations réelles, d’une maladie dans une population de plantes aux ventes d’un nouveau téléphone.",
+   "ht": "Yon rimè envante: jou 0, yon elèv konnen l, epi chak jou chak elèv ki konnen l di l bay 2 nouvo elèv, kidonk kantite elèv ki konnen l se 3ⁿ apre n jou. Yon lekòl gen 2000 elèv. Ki jou modèl la depase 2000 pou premye fwa? Poukisa vrè gaye a dwe ralanti anvan sa (panse ak moun ki rete pou di l)? Dekri ak mo kijan yon pi bon grafik ta sanble vè lafen, epi poukisa “eksponansyèl okòmansman, apre sa li estabilize” mache pou anpil sitiyasyon reyèl, soti nan yon maladi nan yon popilasyon plant rive nan lavant yon nouvo telefòn.",
+   "es": "Un rumor inventado: el día 0 lo conoce un estudiante, y cada día cada estudiante que lo conoce se lo cuenta a 2 estudiantes nuevos, así que el número que lo conoce es 3ⁿ después de n días. Una escuela tiene 2000 estudiantes. ¿Qué día supera el modelo 2000 por primera vez? ¿Por qué la difusión real debe frenarse antes (piensa en quién queda por enterarse)? Describe con palabras cómo sería una gráfica mejor hacia el final, y por qué “exponencial al principio, luego se estabiliza” encaja en muchas situaciones reales, desde una enfermedad en una población de plantas hasta las ventas de un teléfono nuevo."
+  }
+ ],
+ "task": {
+  "en": "Two savings plans in the sheet (typed on your phone, about 25 minutes; nothing to install, no outside websites). Two made-up friends in Jacmel each start with 1000 gourdes. Plan B adds 120 gourdes every year (linear). Plan C grows by 10% every year (exponential). (1) In the sheet, type A1 “year”, B1 “Plan B”, C1 “Plan C”. In A2 to A10 type the years 0, 1, 2, …, 8. In B2 and C2 type 1000. In B3 type =B2+120 and in C3 type =C2*1.1, then do the same in rows 4 to 10 (=B3+120 and =C3*1.1, and so on, each row using the row above). (2) Check two cells by hand: C4 should be 1210 and C5 should be 1331 — explain why C5 equals 1000 × 1.1 × 1.1 × 1.1. (3) Below the sheet, answer by typing: In which year does Plan C first have MORE than Plan B? What is the difference C10 − B10 in year 8 (type it exactly)? How much does each plan add during year 8 (B10 − B9 and C10 − C9)? Why does Plan C’s yearly gain keep growing while Plan B’s stays the same? Use the words “constant difference” and “constant ratio”. (4) Change C3 to =C2*1.05 and copy the same change down to row 10 (=C3*1.05 …). Does Plan C now pass Plan B by year 8? Write one sentence about why a smaller rate only delays the overtaking but does not stop it, if the plans continued long enough. (5) Finish with 4–6 sentences: which plan would you choose for 3 years and which for 30 years, and one reason the real world is more complicated (rates can change, inflation, needing the money early). All numbers are made-up; to type formulas, start with =, use * for × and only the cells A1 to C10.",
+  "fr": "Deux plans d’épargne dans le tableur (à taper sur ton téléphone, environ 25 minutes ; rien à installer, pas de sites extérieurs). Deux amis inventés de Jacmel commencent chacun avec 1000 gourdes. Le plan B ajoute 120 gourdes chaque année (linéaire). Le plan C augmente de 10 % chaque année (exponentiel). (1) Dans le tableur, tape A1 « année », B1 « Plan B », C1 « Plan C ». De A2 à A10, tape les années 0, 1, 2, …, 8. En B2 et C2, tape 1000. En B3, tape =B2+120 et en C3 =C2*1.1, puis fais de même dans les lignes 4 à 10 (=B3+120 et =C3*1.1, etc., chaque ligne utilisant celle du dessus). (2) Vérifie deux cases à la main : C4 doit valoir 1210 et C5 doit valoir 1331 — explique pourquoi C5 est égal à 1000 × 1,1 × 1,1 × 1,1. (3) Sous le tableur, réponds en tapant : quelle année le plan C a-t-il pour la première fois PLUS que le plan B ? Quelle est la différence C10 − B10 la 8e année (tape-la exactement) ? Combien chaque plan ajoute-t-il pendant la 8e année (B10 − B9 et C10 − C9) ? Pourquoi le gain annuel du plan C augmente-t-il sans cesse alors que celui du plan B reste le même ? Utilise les expressions « différence constante » et « rapport constant ». (4) Remplace C3 par =C2*1.05 et recopie la même modification jusqu’à la ligne 10 (=C3*1.05 …). Le plan C dépasse-t-il encore le plan B avant la 8e année ? Écris une phrase expliquant pourquoi un taux plus petit retarde seulement le dépassement mais ne l’empêche pas, si les plans continuaient assez longtemps. (5) Termine par 4 à 6 phrases : quel plan choisirais-tu pour 3 ans, et lequel pour 30 ans, et une raison pour laquelle la réalité est plus compliquée (taux qui changent, inflation, besoin de l’argent plus tôt). Tous les nombres sont inventés ; pour taper une formule, commence par =, utilise * pour × et seulement les cases A1 à C10.",
+  "ht": "De plan epay nan fèy kalkil la (pou tape sou telefòn ou, anviwon 25 minit; pa gen anyen pou enstale, pa gen sit deyò). De zanmi envante nan Jakmèl chak kòmanse ak 1000 goud. Plan B ajoute 120 goud chak ane (lineyè). Plan C grandi 10% chak ane (eksponansyèl). (1) Nan fèy la, tape A1 “ane”, B1 “Plan B”, C1 “Plan C”. Nan A2 rive A10 tape ane yo 0, 1, 2, …, 8. Nan B2 ak C2 tape 1000. Nan B3 tape =B2+120 epi nan C3 tape =C2*1.1, apre sa fè menm bagay la nan ranje 4 rive 10 (=B3+120 ak =C3*1.1, elatriye, chak ranje sèvi ak ranje anwo l la). (2) Verifye de selil alamen: C4 dwe bay 1210 epi C5 dwe bay 1331 — eksplike poukisa C5 egal 1000 × 1,1 × 1,1 × 1,1. (3) Anba fèy la, reponn pa tape: Nan ki ane Plan C gen PLIS pase Plan B pou premye fwa? Ki diferans C10 − B10 nan ane 8 (tape l egzakteman)? Konbyen chak plan ajoute pandan ane 8 (B10 − B9 ak C10 − C9)? Poukisa sa Plan C genyen chak ane a kontinye grandi pandan sa Plan B genyen an rete menm? Sèvi ak mo “diferans konstan” ak “rapò konstan”. (4) Chanje C3 an =C2*1.05 epi fè menm chanjman an desann jis nan ranje 10 (=C3*1.05 …). Èske Plan C toujou depase Plan B anvan ane 8? Ekri yon fraz sou poukisa yon to ki pi piti sèlman retade depasman an men li pa anpeche l, si plan yo te kontinye ase lontan. (5) Fini ak 4–6 fraz: ki plan ou ta chwazi pou 3 ane, ki plan pou 30 ane, ak yon rezon ki fè lavi reyèl pi konplike (to ka chanje, enflasyon, bezwen lajan an pi bonè). Tout nonb yo envante; pou tape fòmil, kòmanse ak =, sèvi ak * pou × epi sèlman selil A1 rive C10.",
+  "es": "Dos planes de ahorro en la hoja de cálculo (para escribir en tu teléfono, unos 25 minutos; nada que instalar, sin sitios externos). Dos amigos inventados de Jacmel empiezan cada uno con 1000 gourdes. El plan B suma 120 gourdes cada año (lineal). El plan C crece un 10 % cada año (exponencial). (1) En la hoja, escribe A1 “año”, B1 “Plan B”, C1 “Plan C”. De A2 a A10 escribe los años 0, 1, 2, …, 8. En B2 y C2 escribe 1000. En B3 escribe =B2+120 y en C3 =C2*1.1, y haz lo mismo en las filas 4 a 10 (=B3+120 y =C3*1.1, etc., cada fila usando la de arriba). (2) Comprueba dos celdas a mano: C4 debe dar 1210 y C5 debe dar 1331; explica por qué C5 es igual a 1000 × 1,1 × 1,1 × 1,1. (3) Debajo de la hoja, responde escribiendo: ¿en qué año tiene el plan C por primera vez MÁS que el plan B? ¿Cuál es la diferencia C10 − B10 en el año 8 (escríbela exacta)? ¿Cuánto suma cada plan durante el año 8 (B10 − B9 y C10 − C9)? ¿Por qué la ganancia anual del plan C no deja de crecer mientras que la del plan B sigue igual? Usa las expresiones “diferencia constante” y “razón constante”. (4) Cambia C3 por =C2*1.05 y copia el mismo cambio hasta la fila 10 (=C3*1.05 …). ¿Supera ahora el plan C al plan B antes del año 8? Escribe una oración sobre por qué una tasa menor solo retrasa el adelantamiento pero no lo impide, si los planes continuaran el tiempo suficiente. (5) Termina con 4–6 oraciones: qué plan elegirías para 3 años y cuál para 30 años, y una razón por la que el mundo real es más complicado (las tasas cambian, la inflación, necesitar el dinero antes). Todos los números son inventados; para escribir fórmulas empieza con =, usa * para × y solo las celdas A1 a C10."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "What single number do you multiply by to increase an amount by 15%? Type the multiplier as a decimal.",
+    "fr": "Par quel nombre unique multiplie-t-on pour augmenter une quantité de 15 % ? Tape le coefficient multiplicateur en écriture décimale.",
+    "ht": "Ki sèl nonb ou miltipliye pa li pou ogmante yon kantite 15%? Tape miltiplikatè a kòm nonb desimal.",
+    "es": "¿Por qué número único se multiplica para aumentar una cantidad un 15 %? Escribe el multiplicador como decimal."
+   },
+   "a": "1.15",
+   "calc": "1+15/100",
+   "why": {
+    "en": "An increase keeps 100% and adds 15%: 100% + 15% = 115% = 1.15. So multiply by 1.15.",
+    "fr": "Une hausse garde 100 % et ajoute 15 % : 100 % + 15 % = 115 % = 1,15. On multiplie donc par 1,15.",
+    "ht": "Yon ogmantasyon kenbe 100% epi ajoute 15%: 100% + 15% = 115% = 1,15. Kidonk miltipliye pa 1,15.",
+    "es": "Un aumento conserva el 100 % y añade el 15 %: 100 % + 15 % = 115 % = 1,15. Así que se multiplica por 1,15."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which multiplier gives a 3% DECREASE?",
+    "fr": "Quel coefficient correspond à une BAISSE de 3 % ?",
+    "ht": "Ki miltiplikatè ki bay yon DIMINISYON 3%?",
+    "es": "¿Qué multiplicador da una DISMINUCIÓN del 3 %?"
+   },
+   "o": {
+    "en": [
+     "0.3",
+     "0.97",
+     "1.03",
+     "0.7"
+    ],
+    "fr": [
+     "0,3",
+     "0,97",
+     "1,03",
+     "0,7"
+    ],
+    "ht": [
+     "0,3",
+     "0,97",
+     "1,03",
+     "0,7"
+    ],
+    "es": [
+     "0,3",
+     "0,97",
+     "1,03",
+     "0,7"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "A 3% decrease keeps 100% − 3% = 97% = 0.97. × 0.3 keeps only 30% (a 70% decrease), × 0.7 is a 30% decrease, and × 1.03 is a 3% increase.",
+    "fr": "Une baisse de 3 % garde 100 % − 3 % = 97 % = 0,97. × 0,3 ne garde que 30 % (une baisse de 70 %), × 0,7 est une baisse de 30 %, et × 1,03 une hausse de 3 %.",
+    "ht": "Yon diminisyon 3% kenbe 100% − 3% = 97% = 0,97. × 0,3 kenbe sèlman 30% (yon diminisyon 70%), × 0,7 se yon diminisyon 30%, epi × 1,03 se yon ogmantasyon 3%.",
+    "es": "Una disminución del 3 % conserva 100 % − 3 % = 97 % = 0,97. × 0,3 conserva solo el 30 % (una disminución del 70 %), × 0,7 es una disminución del 30 % y × 1,03 es un aumento del 3 %."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up pair of shoes costs 250 gourdes. The price rises 20%, then the new price falls 20%. What is the final price? Type the number of gourdes.",
+    "fr": "Une paire de chaussures inventée coûte 250 gourdes. Le prix augmente de 20 %, puis le nouveau prix baisse de 20 %. Quel est le prix final ? Tape le nombre de gourdes.",
+    "ht": "Yon pè soulye envante koute 250 goud. Pri a monte 20%, apre sa nouvo pri a desann 20%. Ki pri final la? Tape kantite goud la.",
+    "es": "Un par de zapatos inventado cuesta 250 gourdes. El precio sube un 20 % y luego el nuevo precio baja un 20 %. ¿Cuál es el precio final? Escribe el número de gourdes."
+   },
+   "a": "240",
+   "calc": "250*0.96",
+   "why": {
+    "en": "Multiply the multipliers: 250 × 1.2 × 0.8. Step by step: 250 × 1.2 = 300, and 20% of 300 is 60, so 300 − 60 = 240. The overall multiplier is 0.96, so the price ends 4% lower, not back at 250.",
+    "fr": "Multiplie les coefficients : 250 × 1,2 × 0,8. Étape par étape : 250 × 1,2 = 300, et 20 % de 300 font 60, donc 300 − 60 = 240. Le coefficient global est 0,96 : le prix finit 4 % plus bas, pas à 250.",
+    "ht": "Miltipliye miltiplikatè yo: 250 × 1,2 × 0,8. Etap pa etap: 250 × 1,2 = 300, epi 20% nan 300 se 60, kidonk 300 − 60 = 240. Miltiplikatè total la se 0,96, kidonk pri a fini 4% pi ba, li pa retounen nan 250.",
+    "es": "Multiplica los multiplicadores: 250 × 1,2 × 0,8. Paso a paso: 250 × 1,2 = 300, y el 20 % de 300 es 60, así que 300 − 60 = 240. El multiplicador total es 0,96: el precio termina un 4 % más bajo, no vuelve a 250."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A price goes up 20% and then down 20%. Overall, the price is…",
+    "fr": "Un prix augmente de 20 % puis baisse de 20 %. Au total, le prix est…",
+    "ht": "Yon pri monte 20% epi apre li desann 20%. An total, pri a…",
+    "es": "Un precio sube un 20 % y luego baja un 20 %. En total, el precio está…"
+   },
+   "o": {
+    "en": [
+     "back where it started",
+     "4% lower than at the start",
+     "4% higher than at the start",
+     "2% lower than at the start"
+    ],
+    "fr": [
+     "revenu à sa valeur de départ",
+     "4 % plus bas qu’au départ",
+     "4 % plus haut qu’au départ",
+     "2 % plus bas qu’au départ"
+    ],
+    "ht": [
+     "retounen kote l te kòmanse",
+     "4% pi ba pase okòmansman",
+     "4% pi wo pase okòmansman",
+     "2% pi ba pase okòmansman"
+    ],
+    "es": [
+     "igual que al principio",
+     "un 4 % más bajo que al principio",
+     "un 4 % más alto que al principio",
+     "un 2 % más bajo que al principio"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "1.2 × 0.8 = 0.96, which is 96% of the start: 4% lower. The decrease is 20% of a BIGGER amount than the increase, so it takes away more than was added.",
+    "fr": "1,2 × 0,8 = 0,96, soit 96 % du départ : 4 % plus bas. La baisse représente 20 % d’un montant PLUS GRAND que la hausse, donc elle enlève plus que ce qui a été ajouté.",
+    "ht": "1,2 × 0,8 = 0,96, sa se 96% sa ou te genyen okòmansman: 4% pi ba. Diminisyon an se 20% yon kantite ki PI GWO pase ogmantasyon an, kidonk li retire plis pase sa yo te ajoute.",
+    "es": "1,2 × 0,8 = 0,96, es decir, el 96 % del inicio: un 4 % más bajo. La bajada es el 20 % de una cantidad MAYOR que la subida, así que quita más de lo que se añadió."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "After a 25% increase, a made-up bicycle costs 6000 gourdes. What was the price before the increase? Type the number of gourdes.",
+    "fr": "Après une hausse de 25 %, un vélo inventé coûte 6000 gourdes. Quel était son prix avant la hausse ? Tape le nombre de gourdes.",
+    "ht": "Apre yon ogmantasyon 25%, yon bisiklèt envante koute 6000 goud. Konbyen li te koute anvan ogmantasyon an? Tape kantite goud la.",
+    "es": "Después de un aumento del 25 %, una bicicleta inventada cuesta 6000 gourdes. ¿Cuál era el precio antes del aumento? Escribe el número de gourdes."
+   },
+   "a": "4800",
+   "calc": "6000*4/5",
+   "why": {
+    "en": "Original × 1.25 = 6000, so original = 6000 ÷ 1.25 = 4800. Check: 4800 × 1.25 = 4800 + 1200 = 6000 ✓. Taking 25% of 6000 and subtracting (4500) is wrong, because the 25% was of the original price.",
+    "fr": "Initial × 1,25 = 6000, donc initial = 6000 ÷ 1,25 = 4800. Vérification : 4800 × 1,25 = 4800 + 1200 = 6000 ✓. Prendre 25 % de 6000 et soustraire (4500) est faux, car les 25 % portaient sur le prix initial.",
+    "ht": "Orijinal × 1,25 = 6000, kidonk orijinal = 6000 ÷ 1,25 = 4800. Verifye: 4800 × 1,25 = 4800 + 1200 = 6000 ✓. Pran 25% nan 6000 epi retire l (4500) se fo, paske 25% la te sou pri orijinal la.",
+    "es": "Original × 1,25 = 6000, así que original = 6000 ÷ 1,25 = 4800. Comprobación: 4800 × 1,25 = 4800 + 1200 = 6000 ✓. Tomar el 25 % de 6000 y restarlo (4500) es incorrecto, porque el 25 % era del precio original."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "In a sale, a made-up shirt costs 360 gourdes after a 10% reduction. What was the original price? Type the number of gourdes.",
+    "fr": "En solde, une chemise inventée coûte 360 gourdes après une réduction de 10 %. Quel était le prix initial ? Tape le nombre de gourdes.",
+    "ht": "Nan yon vant rabè, yon chemiz envante koute 360 goud apre yon rabè 10%. Ki pri orijinal la? Tape kantite goud la.",
+    "es": "En rebajas, una camisa inventada cuesta 360 gourdes tras una rebaja del 10 %. ¿Cuál era el precio original? Escribe el número de gourdes."
+   },
+   "a": "400",
+   "calc": "360*10/9",
+   "why": {
+    "en": "After −10% the shirt costs 90% of the original: original × 0.9 = 360, so original = 360 ÷ 0.9 = 400. Check: 10% of 400 is 40, and 400 − 40 = 360 ✓.",
+    "fr": "Après −10 %, la chemise coûte 90 % du prix initial : initial × 0,9 = 360, donc initial = 360 ÷ 0,9 = 400. Vérification : 10 % de 400 font 40, et 400 − 40 = 360 ✓.",
+    "ht": "Apre −10%, chemiz la koute 90% pri orijinal la: orijinal × 0,9 = 360, kidonk orijinal = 360 ÷ 0,9 = 400. Verifye: 10% nan 400 se 40, epi 400 − 40 = 360 ✓.",
+    "es": "Tras −10 %, la camisa cuesta el 90 % del original: original × 0,9 = 360, así que original = 360 ÷ 0,9 = 400. Comprobación: el 10 % de 400 es 40, y 400 − 40 = 360 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The invented town of Bèlvi has 5000 people and grows by 10% every year. How many people live there after 3 years? Type the number.",
+    "fr": "La ville inventée de Bèlvi compte 5000 habitants et augmente de 10 % chaque année. Combien d’habitants a-t-elle après 3 ans ? Tape le nombre.",
+    "ht": "Vil envante Bèlvi gen 5000 moun epi li grandi 10% chak ane. Konbyen moun ki rete la apre 3 ane? Tape nonb lan.",
+    "es": "El pueblo inventado de Bèlvi tiene 5000 habitantes y crece un 10 % cada año. ¿Cuántos habitantes tiene después de 3 años? Escribe el número."
+   },
+   "a": "6655",
+   "calc": "5000+500+550+605",
+   "why": {
+    "en": "Multiply by 1.1 once per year: 5000 × 1.1³ = 5000 × 1.331 = 6655. Year by year: 5500, 6050, 6655 — the town gains 500, then 550, then 605, because each 10% is of a bigger number.",
+    "fr": "On multiplie par 1,1 une fois par an : 5000 × 1,1³ = 5000 × 1,331 = 6655. Année par année : 5500, 6050, 6655 — la ville gagne 500, puis 550, puis 605, car chaque 10 % porte sur un nombre plus grand.",
+    "ht": "Miltipliye pa 1,1 yon fwa chak ane: 5000 × 1,1³ = 5000 × 1,331 = 6655. Ane pa ane: 5500, 6050, 6655 — vil la genyen 500, apre 550, apre 605, paske chak 10% se sou yon nonb ki pi gwo.",
+    "es": "Multiplica por 1,1 una vez por año: 5000 × 1,1³ = 5000 × 1,331 = 6655. Año a año: 5500, 6050, 6655; el pueblo gana 500, luego 550, luego 605, porque cada 10 % es de un número mayor."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A made-up phone plan rises 10% one year and 20% the next. What is the overall percentage increase?",
+    "fr": "Un forfait téléphonique inventé augmente de 10 % une année et de 20 % l’année suivante. Quelle est la hausse globale en pourcentage ?",
+    "ht": "Yon plan telefòn envante monte 10% yon ane epi 20% ane apre a. Ki ogmantasyon total an pousantaj?",
+    "es": "Un plan de teléfono inventado sube un 10 % un año y un 20 % el siguiente. ¿Cuál es el aumento porcentual total?"
+   },
+   "o": {
+    "en": [
+     "30%",
+     "31%",
+     "32%",
+     "2%"
+    ],
+    "fr": [
+     "30%",
+     "31%",
+     "32%",
+     "2%"
+    ],
+    "ht": [
+     "30%",
+     "31%",
+     "32%",
+     "2%"
+    ],
+    "es": [
+     "30%",
+     "31%",
+     "32%",
+     "2%"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Multiply the multipliers: 1.1 × 1.2 = 1.32, so the overall increase is 32%. Adding 10% + 20% = 30% forgets that the 20% is taken of an amount that has already grown.",
+    "fr": "On multiplie les coefficients : 1,1 × 1,2 = 1,32, donc la hausse globale est de 32 %. Additionner 10 % + 20 % = 30 % oublie que les 20 % portent sur un montant qui a déjà augmenté.",
+    "ht": "Miltipliye miltiplikatè yo: 1,1 × 1,2 = 1,32, kidonk ogmantasyon total la se 32%. Adisyone 10% + 20% = 30% bliye ke 20% la pran sou yon kantite ki te deja grandi.",
+    "es": "Multiplica los multiplicadores: 1,1 × 1,2 = 1,32, así que el aumento total es del 32 %. Sumar 10 % + 20 % = 30 % olvida que el 20 % se calcula sobre una cantidad que ya creció."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 3 · 2ˣ. Find f(5). Type the number.",
+    "fr": "f(x) = 3 · 2ˣ. Calcule f(5). Tape le nombre.",
+    "ht": "f(x) = 3 · 2ˣ. Kalkile f(5). Tape nonb lan.",
+    "es": "f(x) = 3 · 2ˣ. Halla f(5). Escribe el número."
+   },
+   "a": "96",
+   "calc": "3*32",
+   "why": {
+    "en": "Power first, then multiply: 2⁵ = 32, so f(5) = 3 × 32 = 96. (Not 6⁵: the 3 is not part of the base.)",
+    "fr": "La puissance d’abord, puis la multiplication : 2⁵ = 32, donc f(5) = 3 × 32 = 96. (Pas 6⁵ : le 3 ne fait pas partie de la base.)",
+    "ht": "Pisans lan an premye, apre sa miltiplikasyon an: 2⁵ = 32, kidonk f(5) = 3 × 32 = 96. (Pa 6⁵: 3 a pa fè pati baz la.)",
+    "es": "Primero la potencia, luego la multiplicación: 2⁵ = 32, así que f(5) = 3 × 32 = 96. (No 6⁵: el 3 no forma parte de la base)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up culture starts with 200 cells and doubles every 3 hours. How many cells are there after 15 hours? Type the number.",
+    "fr": "Une culture inventée commence avec 200 cellules et double toutes les 3 heures. Combien y a-t-il de cellules après 15 heures ? Tape le nombre.",
+    "ht": "Yon kilti envante kòmanse ak 200 selil epi li double chak 3 èdtan. Konbyen selil ki genyen apre 15 èdtan? Tape nonb lan.",
+    "es": "Un cultivo inventado empieza con 200 células y se duplica cada 3 horas. ¿Cuántas células hay después de 15 horas? Escribe el número."
+   },
+   "a": "6400",
+   "calc": "200*2^(15/3)",
+   "why": {
+    "en": "15 ÷ 3 = 5 doublings, so the multiplier is 2⁵ = 32: 200 × 32 = 6400. Halving check: 6400 → 3200 → 1600 → 800 → 400 → 200 is five steps back ✓.",
+    "fr": "15 ÷ 3 = 5 doublements, donc le coefficient est 2⁵ = 32 : 200 × 32 = 6400. Vérification en divisant par deux : 6400 → 3200 → 1600 → 800 → 400 → 200, cinq pas en arrière ✓.",
+    "ht": "15 ÷ 3 = 5 doubleman, kidonk miltiplikatè a se 2⁵ = 32: 200 × 32 = 6400. Verifye pa divize de mwatye: 6400 → 3200 → 1600 → 800 → 400 → 200 se senk etap annaryè ✓.",
+    "es": "15 ÷ 3 = 5 duplicaciones, así que el multiplicador es 2⁵ = 32: 200 × 32 = 6400. Comprobación dividiendo entre dos: 6400 → 3200 → 1600 → 800 → 400 → 200 son cinco pasos atrás ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A quantity doubles every 3 years. After 12 years it has been multiplied by…",
+    "fr": "Une quantité double tous les 3 ans. Après 12 ans, elle a été multipliée par…",
+    "ht": "Yon kantite double chak 3 ane. Apre 12 ane, li miltipliye pa…",
+    "es": "Una cantidad se duplica cada 3 años. Después de 12 años se ha multiplicado por…"
+   },
+   "o": {
+    "en": [
+     "4",
+     "8",
+     "24",
+     "16"
+    ],
+    "fr": [
+     "4",
+     "8",
+     "24",
+     "16"
+    ],
+    "ht": [
+     "4",
+     "8",
+     "24",
+     "16"
+    ],
+    "es": [
+     "4",
+     "8",
+     "24",
+     "16"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "12 ÷ 3 = 4 doublings: 2 × 2 × 2 × 2 = 2⁴ = 16. “4” counts the doublings instead of multiplying them, and 24 is 12 × 2.",
+    "fr": "12 ÷ 3 = 4 doublements : 2 × 2 × 2 × 2 = 2⁴ = 16. « 4 » compte les doublements au lieu de les multiplier, et 24, c’est 12 × 2.",
+    "ht": "12 ÷ 3 = 4 doubleman: 2 × 2 × 2 × 2 = 2⁴ = 16. “4” konte doubleman yo olye l miltipliye yo, epi 24 se 12 × 2.",
+    "es": "12 ÷ 3 = 4 duplicaciones: 2 × 2 × 2 × 2 = 2⁴ = 16. “4” cuenta las duplicaciones en vez de multiplicarlas, y 24 es 12 × 2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "1000 gourdes are saved in a made-up account at 10% compound interest per year. How much is in the account after 3 years? Type the number of gourdes.",
+    "fr": "On place 1000 gourdes sur un compte inventé à 10 % d’intérêts composés par an. Combien y a-t-il sur le compte après 3 ans ? Tape le nombre de gourdes.",
+    "ht": "Yo mete 1000 goud nan yon kont envante a 10% enterè konpoze pa ane. Konbyen kòb ki nan kont lan apre 3 ane? Tape kantite goud la.",
+    "es": "Se ahorran 1000 gourdes en una cuenta inventada al 10 % de interés compuesto anual. ¿Cuánto hay en la cuenta después de 3 años? Escribe el número de gourdes."
+   },
+   "a": "1331",
+   "calc": "1000*1.1^3",
+   "why": {
+    "en": "A = 1000 × 1.1³. Year by year: 1100, 1210, 1331. The interest is 331, more than the 300 that simple interest would give, because interest is earned on interest.",
+    "fr": "A = 1000 × 1,1³. Année par année : 1100, 1210, 1331. Les intérêts valent 331, plus que les 300 que donneraient des intérêts simples, car les intérêts rapportent eux-mêmes des intérêts.",
+    "ht": "A = 1000 × 1,1³. Ane pa ane: 1100, 1210, 1331. Enterè a se 331, plis pase 300 enterè senp ta bay, paske enterè a fè enterè tou.",
+    "es": "A = 1000 × 1,1³. Año a año: 1100, 1210, 1331. El interés es 331, más que los 300 que daría el interés simple, porque el interés genera interés."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "8000 gourdes are saved for 1 year in a made-up account paying 10% per year, with interest added twice a year (5% each half-year). How much is in the account at the end of the year? Type the number of gourdes.",
+    "fr": "On place 8000 gourdes pendant 1 an sur un compte inventé à 10 % par an, avec des intérêts ajoutés deux fois par an (5 % par semestre). Combien y a-t-il sur le compte à la fin de l’année ? Tape le nombre de gourdes.",
+    "ht": "Yo mete 8000 goud pandan 1 ane nan yon kont envante ki peye 10% pa ane, ak enterè yo ajoute de fwa pa ane (5% chak mwatye ane). Konbyen kòb ki nan kont lan nan fen ane a? Tape kantite goud la.",
+    "es": "Se ahorran 8000 gourdes durante 1 año en una cuenta inventada que paga el 10 % anual, con interés sumado dos veces al año (5 % cada semestre). ¿Cuánto hay en la cuenta al final del año? Escribe el número de gourdes."
+   },
+   "a": "8820",
+   "calc": "8000*(1+0.1/2)^2",
+   "why": {
+    "en": "Two half-years at 5%: 8000 × 1.05² = 8000 × 1.1025 = 8820. After the first half-year: 8400; the second 5% is of 8400, which is 420, giving 8820 — 20 gourdes more than 8000 × 1.1 = 8800.",
+    "fr": "Deux semestres à 5 % : 8000 × 1,05² = 8000 × 1,1025 = 8820. Après le premier semestre : 8400 ; les 5 % suivants portent sur 8400, soit 420, ce qui donne 8820 — 20 gourdes de plus que 8000 × 1,1 = 8800.",
+    "ht": "De mwatye ane a 5%: 8000 × 1,05² = 8000 × 1,1025 = 8820. Apre premye mwatye ane a: 8400; dezyèm 5% la se sou 8400, sa fè 420, sa bay 8820 — 20 goud plis pase 8000 × 1,1 = 8800.",
+    "es": "Dos semestres al 5 %: 8000 × 1,05² = 8000 × 1,1025 = 8820. Tras el primer semestre: 8400; el segundo 5 % es de 8400, es decir 420, lo que da 8820: 20 gourdes más que 8000 × 1,1 = 8800."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A table for y = a · bˣ: x = 0, 1, 2 gives y = 5, 15, 45. What is the growth factor b? Type b.",
+    "fr": "Un tableau pour y = a · bˣ : x = 0, 1, 2 donne y = 5, 15, 45. Quel est le facteur de croissance b ? Tape b.",
+    "ht": "Yon tablo pou y = a · bˣ: x = 0, 1, 2 bay y = 5, 15, 45. Ki faktè kwasans b? Tape b.",
+    "es": "Una tabla para y = a · bˣ: x = 0, 1, 2 da y = 5, 15, 45. ¿Cuál es el factor de crecimiento b? Escribe b."
+   },
+   "a": "3",
+   "calc": "15/5",
+   "why": {
+    "en": "Divide consecutive values: 15 ÷ 5 = 3 and 45 ÷ 15 = 3. The constant ratio is b = 3 (and a = 5, the value at x = 0), so y = 5 · 3ˣ.",
+    "fr": "Divise des valeurs consécutives : 15 ÷ 5 = 3 et 45 ÷ 15 = 3. Le rapport constant est b = 3 (et a = 5, la valeur pour x = 0), donc y = 5 · 3ˣ.",
+    "ht": "Divize valè ki youn apre lòt: 15 ÷ 5 = 3 epi 45 ÷ 15 = 3. Rapò konstan an se b = 3 (epi a = 5, valè a lè x = 0), kidonk y = 5 · 3ˣ.",
+    "es": "Divide valores consecutivos: 15 ÷ 5 = 3 y 45 ÷ 15 = 3. La razón constante es b = 3 (y a = 5, el valor en x = 0), así que y = 5 · 3ˣ."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "5000 gourdes are invested for 2 years at 20% per year in a made-up scheme. How many more gourdes does compound interest give than simple interest? Type the number.",
+    "fr": "On place 5000 gourdes pendant 2 ans à 20 % par an dans un placement inventé. Combien de gourdes de plus donnent les intérêts composés par rapport aux intérêts simples ? Tape le nombre.",
+    "ht": "Yo envesti 5000 goud pandan 2 ane a 20% pa ane nan yon plan envante. Konbyen goud anplis enterè konpoze bay konpare ak enterè senp? Tape nonb lan.",
+    "es": "Se invierten 5000 gourdes durante 2 años al 20 % anual en un plan inventado. ¿Cuántos gourdes más da el interés compuesto que el simple? Escribe el número."
+   },
+   "a": "200",
+   "calc": "5000*0.2*0.2",
+   "why": {
+    "en": "Compound: 5000 × 1.2² = 5000 × 1.44 = 7200. Simple: 1000 each year, 5000 + 2000 = 7000. Difference 7200 − 7000 = 200 — exactly the 20% interest earned in year 2 on the first year’s 1000 of interest.",
+    "fr": "Composés : 5000 × 1,2² = 5000 × 1,44 = 7200. Simples : 1000 par an, 5000 + 2000 = 7000. Différence 7200 − 7000 = 200 — exactement les 20 % d’intérêts gagnés la 2e année sur les 1000 d’intérêts de la 1re année.",
+    "ht": "Konpoze: 5000 × 1,2² = 5000 × 1,44 = 7200. Senp: 1000 chak ane, 5000 + 2000 = 7000. Diferans 7200 − 7000 = 200 — egzakteman 20% enterè ane 2 a sou 1000 enterè premye ane a.",
+    "es": "Compuesto: 5000 × 1,2² = 5000 × 1,44 = 7200. Simple: 1000 cada año, 5000 + 2000 = 7000. Diferencia 7200 − 7000 = 200: exactamente el 20 % de interés ganado el año 2 sobre los 1000 de interés del primer año."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is an exponential function?",
+    "fr": "Laquelle de ces fonctions est exponentielle ?",
+    "ht": "Kilès nan fonksyon sa yo ki eksponansyèl?",
+    "es": "¿Cuál de estas es una función exponencial?"
+   },
+   "o": {
+    "en": [
+     "y = 5x + 2",
+     "y = 5x²",
+     "y = 2 · 5ˣ",
+     "y = x/5"
+    ],
+    "fr": [
+     "y = 5x + 2",
+     "y = 5x²",
+     "y = 2 · 5ˣ",
+     "y = x/5"
+    ],
+    "ht": [
+     "y = 5x + 2",
+     "y = 5x²",
+     "y = 2 · 5ˣ",
+     "y = x/5"
+    ],
+    "es": [
+     "y = 5x + 2",
+     "y = 5x²",
+     "y = 2 · 5ˣ",
+     "y = x/5"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "In an exponential function the variable is in the EXPONENT: y = 2 · 5ˣ (a = 2, b = 5). y = 5x + 2 and y = x/5 are linear, and y = 5x² is quadratic — there x is the base, not the exponent.",
+    "fr": "Dans une fonction exponentielle, la variable est dans l’EXPOSANT : y = 2 · 5ˣ (a = 2, b = 5). y = 5x + 2 et y = x/5 sont affines, et y = 5x² est du second degré — là, x est la base, pas l’exposant.",
+    "ht": "Nan yon fonksyon eksponansyèl, varyab la nan EKSPOZAN an: y = 2 · 5ˣ (a = 2, b = 5). y = 5x + 2 ak y = x/5 se lineyè, epi y = 5x² se dezyèm degre — la a x se baz la, pa ekspozan an.",
+    "es": "En una función exponencial la variable está en el EXPONENTE: y = 2 · 5ˣ (a = 2, b = 5). y = 5x + 2 e y = x/5 son lineales, e y = 5x² es cuadrática: ahí x es la base, no el exponente."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up car is worth 20 000 gourdes and loses 20% of its value every year. What is it worth after 2 years? Type the number of gourdes.",
+    "fr": "Une voiture inventée vaut 20 000 gourdes et perd 20 % de sa valeur chaque année. Combien vaut-elle après 2 ans ? Tape le nombre de gourdes.",
+    "ht": "Yon machin envante vo 20 000 goud epi li pèdi 20% nan valè l chak ane. Konbyen li vo apre 2 ane? Tape kantite goud la.",
+    "es": "Un carro inventado vale 20 000 gourdes y pierde el 20 % de su valor cada año. ¿Cuánto vale después de 2 años? Escribe el número de gourdes."
+   },
+   "a": "12800",
+   "calc": "20000*0.8*0.8",
+   "why": {
+    "en": "Each year keeps 80%: 20 000 × 0.8² = 20 000 × 0.64 = 12 800. Year 1: 16 000 (lost 4000); year 2 loses 20% of 16 000 = 3200, leaving 12 800. It is not 20 000 − 2 × 4000 = 12 000.",
+    "fr": "Chaque année garde 80 % : 20 000 × 0,8² = 20 000 × 0,64 = 12 800. 1re année : 16 000 (perte de 4000) ; la 2e année fait perdre 20 % de 16 000 = 3200, il reste 12 800. Ce n’est pas 20 000 − 2 × 4000 = 12 000.",
+    "ht": "Chak ane kenbe 80%: 20 000 × 0,8² = 20 000 × 0,64 = 12 800. Ane 1: 16 000 (pèdi 4000); ane 2 pèdi 20% nan 16 000 = 3200, sa kite 12 800. Se pa 20 000 − 2 × 4000 = 12 000.",
+    "es": "Cada año conserva el 80 %: 20 000 × 0,8² = 20 000 × 0,64 = 12 800. Año 1: 16 000 (pierde 4000); el año 2 pierde el 20 % de 16 000 = 3200 y quedan 12 800. No es 20 000 − 2 × 4000 = 12 000."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up radioactive sample of 6400 g has a half-life of 3 days. How many grams are left after 12 days? Type the number.",
+    "fr": "Un échantillon radioactif inventé de 6400 g a une demi-vie de 3 jours. Combien de grammes reste-t-il après 12 jours ? Tape le nombre.",
+    "ht": "Yon echantiyon radyoaktif envante 6400 g gen yon mwatye-lavi 3 jou. Konbyen gram ki rete apre 12 jou? Tape nonb lan.",
+    "es": "Una muestra radiactiva inventada de 6400 g tiene una vida media de 3 días. ¿Cuántos gramos quedan después de 12 días? Escribe el número."
+   },
+   "a": "400",
+   "calc": "6400*0.5^4",
+   "why": {
+    "en": "12 ÷ 3 = 4 half-lives: 6400 → 3200 → 1600 → 800 → 400. In one line: 6400 × (1/2)⁴ = 6400 ÷ 16 = 400 g.",
+    "fr": "12 ÷ 3 = 4 demi-vies : 6400 → 3200 → 1600 → 800 → 400. En une ligne : 6400 × (1/2)⁴ = 6400 ÷ 16 = 400 g.",
+    "ht": "12 ÷ 3 = 4 mwatye-lavi: 6400 → 3200 → 1600 → 800 → 400. Sou yon liy: 6400 × (1/2)⁴ = 6400 ÷ 16 = 400 g.",
+    "es": "12 ÷ 3 = 4 vidas medias: 6400 → 3200 → 1600 → 800 → 400. En una línea: 6400 × (1/2)⁴ = 6400 ÷ 16 = 400 g."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up sample decays from 80 g to 5 g. How many half-lives have passed? Type the number.",
+    "fr": "Un échantillon inventé passe de 80 g à 5 g. Combien de demi-vies se sont écoulées ? Tape le nombre.",
+    "ht": "Yon echantiyon envante desann soti 80 g rive 5 g. Konbyen mwatye-lavi ki pase? Tape nonb lan.",
+    "es": "Una muestra inventada decae de 80 g a 5 g. ¿Cuántas vidas medias han pasado? Escribe el número."
+   },
+   "a": "4",
+   "calc": "2*2",
+   "why": {
+    "en": "5 ÷ 80 = 1/16 = (1/2)⁴, so 4 half-lives. Halving: 80 → 40 → 20 → 10 → 5 is four steps. (Not 80 ÷ 5 = 16 half-lives: 16 is the factor, 2⁴.)",
+    "fr": "5 ÷ 80 = 1/16 = (1/2)⁴, donc 4 demi-vies. En divisant par deux : 80 → 40 → 20 → 10 → 5, quatre étapes. (Pas 80 ÷ 5 = 16 demi-vies : 16 est le facteur, 2⁴.)",
+    "ht": "5 ÷ 80 = 1/16 = (1/2)⁴, kidonk 4 mwatye-lavi. Divize de mwatye: 80 → 40 → 20 → 10 → 5 se kat etap. (Pa 80 ÷ 5 = 16 mwatye-lavi: 16 se faktè a, 2⁴.)",
+    "es": "5 ÷ 80 = 1/16 = (1/2)⁴, así que 4 vidas medias. Dividiendo entre dos: 80 → 40 → 20 → 10 → 5 son cuatro pasos. (No 80 ÷ 5 = 16 vidas medias: 16 es el factor, 2⁴)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Carbon-14 has a half-life of about 5730 years. Using 5730 years, how old is a piece of wood that has 1/8 of its original carbon-14 left? Type the number of years.",
+    "fr": "Le carbone 14 a une demi-vie d’environ 5730 ans. En utilisant 5730 ans, quel est l’âge d’un morceau de bois qui garde 1/8 de son carbone 14 d’origine ? Tape le nombre d’années.",
+    "ht": "Kabòn 14 gen yon mwatye-lavi anviwon 5730 ane. Sèvi ak 5730 ane: ki laj yon moso bwa ki rete 1/8 nan kabòn 14 orijinal li? Tape kantite ane a.",
+    "es": "El carbono 14 tiene una vida media de unos 5730 años. Usando 5730 años, ¿qué edad tiene un trozo de madera al que le queda 1/8 de su carbono 14 original? Escribe el número de años."
+   },
+   "a": "17190",
+   "calc": "5730+5730+5730",
+   "why": {
+    "en": "1/8 = (1/2)³, so 3 half-lives: 3 × 5730 = 17 190 years. Real dates are given with a margin, because the half-life is only known approximately and the sample needs calibration.",
+    "fr": "1/8 = (1/2)³, donc 3 demi-vies : 3 × 5730 = 17 190 ans. Les vraies dates sont données avec une marge, car la demi-vie n’est connue qu’approximativement et l’échantillon doit être étalonné.",
+    "ht": "1/8 = (1/2)³, kidonk 3 mwatye-lavi: 3 × 5730 = 17 190 ane. Yo bay vrè dat yo ak yon maj, paske yo konnen mwatye-lavi a sèlman apeprè epi echantiyon an bezwen kalibre.",
+    "es": "1/8 = (1/2)³, así que 3 vidas medias: 3 × 5730 = 17 190 años. Las fechas reales se dan con un margen, porque la vida media solo se conoce aproximadamente y la muestra necesita calibración."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A made-up cooling model: a cup of tea is 84 °C in a room at 20 °C, and the DIFFERENCE between the tea and the room halves every 10 minutes. What is the tea’s temperature after 30 minutes? Type the number of °C.",
+    "fr": "Un modèle de refroidissement inventé : une tasse de thé est à 84 °C dans une pièce à 20 °C, et l’ÉCART entre le thé et la pièce est divisé par deux toutes les 10 minutes. Quelle est la température du thé après 30 minutes ? Tape le nombre de °C.",
+    "ht": "Yon modèl refwadisman envante: yon tas te gen 84 °C nan yon chanm ki gen 20 °C, epi DIFERANS ant te a ak chanm nan diminye de mwatye chak 10 minit. Ki tanperati te a apre 30 minit? Tape kantite °C a.",
+    "es": "Un modelo de enfriamiento inventado: una taza de té está a 84 °C en una habitación a 20 °C, y la DIFERENCIA entre el té y la habitación se reduce a la mitad cada 10 minutos. ¿Cuál es la temperatura del té después de 30 minutos? Escribe el número de °C."
+   },
+   "a": "28",
+   "calc": "20+(84-20)/8",
+   "why": {
+    "en": "The difference starts at 84 − 20 = 64 °C. 30 minutes = 3 halvings: 64 → 32 → 16 → 8. The tea is 8 °C above the room: 20 + 8 = 28 °C. Halving the temperature itself (84 → 10.5) would be wrong: it is the gap to the room that decays.",
+    "fr": "L’écart vaut d’abord 84 − 20 = 64 °C. 30 minutes = 3 divisions par deux : 64 → 32 → 16 → 8. Le thé est 8 °C au-dessus de la pièce : 20 + 8 = 28 °C. Diviser la température elle-même (84 → 10,5) serait faux : c’est l’écart avec la pièce qui décroît.",
+    "ht": "Diferans lan kòmanse a 84 − 20 = 64 °C. 30 minit = 3 fwa de mwatye: 64 → 32 → 16 → 8. Te a 8 °C pi cho pase chanm nan: 20 + 8 = 28 °C. Divize tanperati a menm (84 → 10,5) ta fo: se diferans ak chanm nan ki diminye.",
+    "es": "La diferencia empieza en 84 − 20 = 64 °C. 30 minutos = 3 reducciones a la mitad: 64 → 32 → 16 → 8. El té está 8 °C por encima de la habitación: 20 + 8 = 28 °C. Dividir la temperatura misma (84 → 10,5) sería incorrecto: lo que decae es la diferencia con la habitación."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A made-up sample of 100 g has a half-life of 1 day. In the exponential model, which statement is true?",
+    "fr": "Un échantillon inventé de 100 g a une demi-vie de 1 jour. Dans le modèle exponentiel, quelle affirmation est vraie ?",
+    "ht": "Yon echantiyon envante 100 g gen yon mwatye-lavi 1 jou. Nan modèl eksponansyèl la, ki deklarasyon ki vre?",
+    "es": "Una muestra inventada de 100 g tiene una vida media de 1 día. En el modelo exponencial, ¿qué afirmación es verdadera?"
+   },
+   "o": {
+    "en": [
+     "It is all gone after 2 days.",
+     "It loses 50 g every day.",
+     "It halves every day and never reaches exactly 0 g.",
+     "It is all gone after 100 days."
+    ],
+    "fr": [
+     "Il a entièrement disparu après 2 jours.",
+     "Il perd 50 g chaque jour.",
+     "Il est divisé par deux chaque jour et n’atteint jamais exactement 0 g.",
+     "Il a entièrement disparu après 100 jours."
+    ],
+    "ht": [
+     "Li fin disparèt apre 2 jou.",
+     "Li pèdi 50 g chak jou.",
+     "Li diminye de mwatye chak jou epi li pa janm rive egzakteman nan 0 g.",
+     "Li fin disparèt apre 100 jou."
+    ],
+    "es": [
+     "Desaparece por completo después de 2 días.",
+     "Pierde 50 g cada día.",
+     "Se reduce a la mitad cada día y nunca llega exactamente a 0 g.",
+     "Desaparece por completo después de 100 días."
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "Each day removes half of what is LEFT: 100 → 50 → 25 → 12.5 → … After 2 days 25 g remain, not 0. “50 g every day” is a linear model. Half of a positive number is always positive, so the model never reaches 0 (the graph has an asymptote).",
+    "fr": "Chaque jour enlève la moitié de ce qui RESTE : 100 → 50 → 25 → 12,5 → … Après 2 jours il reste 25 g, pas 0. « 50 g par jour » est un modèle linéaire. La moitié d’un nombre positif est toujours positive, donc le modèle n’atteint jamais 0 (la courbe a une asymptote).",
+    "ht": "Chak jou retire mwatye sa ki RETE: 100 → 50 → 25 → 12,5 → … Apre 2 jou gen 25 g ki rete, pa 0. “50 g chak jou” se yon modèl lineyè. Mwatye yon nonb pozitif toujou pozitif, kidonk modèl la pa janm rive nan 0 (grafik la gen yon asenptòt).",
+    "es": "Cada día quita la mitad de lo que QUEDA: 100 → 50 → 25 → 12,5 → … Después de 2 días quedan 25 g, no 0. “50 g cada día” es un modelo lineal. La mitad de un número positivo siempre es positiva, así que el modelo nunca llega a 0 (la gráfica tiene una asíntota)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "g(x) = 500 · 0.9ˣ. Find g(2). Type the number.",
+    "fr": "g(x) = 500 · 0,9ˣ. Calcule g(2). Tape le nombre.",
+    "ht": "g(x) = 500 · 0,9ˣ. Kalkile g(2). Tape nonb lan.",
+    "es": "g(x) = 500 · 0,9ˣ. Halla g(2). Escribe el número."
+   },
+   "a": "405",
+   "calc": "500-50-45",
+   "why": {
+    "en": "0.9² = 0.81, so g(2) = 500 × 0.81 = 405. In words: lose 10% twice: 500 → 450 → 405.",
+    "fr": "0,9² = 0,81, donc g(2) = 500 × 0,81 = 405. En mots : perdre 10 % deux fois : 500 → 450 → 405.",
+    "ht": "0,9² = 0,81, kidonk g(2) = 500 × 0,81 = 405. An mo: pèdi 10% de fwa: 500 → 450 → 405.",
+    "es": "0,9² = 0,81, así que g(2) = 500 × 0,81 = 405. En palabras: perder un 10 % dos veces: 500 → 450 → 405."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A table: x = 0, 1, 2, 3 and y = 4, 12, 36, 108. Which description is correct?",
+    "fr": "Un tableau : x = 0, 1, 2, 3 et y = 4, 12, 36, 108. Quelle description est correcte ?",
+    "ht": "Yon tablo: x = 0, 1, 2, 3 epi y = 4, 12, 36, 108. Ki deskripsyon ki kòrèk?",
+    "es": "Una tabla: x = 0, 1, 2, 3 e y = 4, 12, 36, 108. ¿Qué descripción es correcta?"
+   },
+   "o": {
+    "en": [
+     "Linear, constant difference 8",
+     "Exponential, constant ratio 3",
+     "Linear, constant ratio 3",
+     "Neither linear nor exponential"
+    ],
+    "fr": [
+     "Linéaire, différence constante 8",
+     "Exponentiel, rapport constant 3",
+     "Linéaire, rapport constant 3",
+     "Ni linéaire ni exponentiel"
+    ],
+    "ht": [
+     "Lineyè, diferans konstan 8",
+     "Eksponansyèl, rapò konstan 3",
+     "Lineyè, rapò konstan 3",
+     "Ni lineyè ni eksponansyèl"
+    ],
+    "es": [
+     "Lineal, diferencia constante 8",
+     "Exponencial, razón constante 3",
+     "Lineal, razón constante 3",
+     "Ni lineal ni exponencial"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Differences: 8, 24, 72 — not constant, so not linear. Ratios: 12 ÷ 4 = 3, 36 ÷ 12 = 3, 108 ÷ 36 = 3 — constant, so exponential: y = 4 · 3ˣ. A constant ratio never means linear.",
+    "fr": "Différences : 8, 24, 72 — pas constantes, donc pas linéaire. Rapports : 12 ÷ 4 = 3, 36 ÷ 12 = 3, 108 ÷ 36 = 3 — constants, donc exponentiel : y = 4 · 3ˣ. Un rapport constant ne veut jamais dire linéaire.",
+    "ht": "Diferans: 8, 24, 72 — yo pa konstan, kidonk se pa lineyè. Rapò: 12 ÷ 4 = 3, 36 ÷ 12 = 3, 108 ÷ 36 = 3 — konstan, kidonk eksponansyèl: y = 4 · 3ˣ. Yon rapò konstan pa janm vle di lineyè.",
+    "es": "Diferencias: 8, 24, 72: no son constantes, así que no es lineal. Razones: 12 ÷ 4 = 3, 36 ÷ 12 = 3, 108 ÷ 36 = 3: constantes, así que es exponencial: y = 4 · 3ˣ. Una razón constante nunca significa lineal."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 3 · 2ˣ. Find the average rate of change of f from x = 1 to x = 4, that is (f(4) − f(1)) ÷ (4 − 1). Type the number.",
+    "fr": "f(x) = 3 · 2ˣ. Calcule le taux de variation moyen de f entre x = 1 et x = 4, c’est-à-dire (f(4) − f(1)) ÷ (4 − 1). Tape le nombre.",
+    "ht": "f(x) = 3 · 2ˣ. Kalkile to chanjman mwayen f soti x = 1 rive x = 4, sa vle di (f(4) − f(1)) ÷ (4 − 1). Tape nonb lan.",
+    "es": "f(x) = 3 · 2ˣ. Halla la razón de cambio promedio de f de x = 1 a x = 4, es decir, (f(4) − f(1)) ÷ (4 − 1). Escribe el número."
+   },
+   "a": "14",
+   "calc": "(3*2^4-3*2)/(4-1)",
+   "why": {
+    "en": "f(4) = 3 × 16 = 48 and f(1) = 3 × 2 = 6. Average rate = (48 − 6) ÷ 3 = 42 ÷ 3 = 14. For a line this would be the slope; for an exponential it depends on the interval (from x = 4 to x = 7 it is (384 − 48) ÷ 3 = 112).",
+    "fr": "f(4) = 3 × 16 = 48 et f(1) = 3 × 2 = 6. Taux moyen = (48 − 6) ÷ 3 = 42 ÷ 3 = 14. Pour une droite ce serait la pente ; pour une exponentielle, il dépend de l’intervalle (entre x = 4 et x = 7, il vaut (384 − 48) ÷ 3 = 112).",
+    "ht": "f(4) = 3 × 16 = 48 epi f(1) = 3 × 2 = 6. To mwayen = (48 − 6) ÷ 3 = 42 ÷ 3 = 14. Pou yon liy dwat sa ta pant lan; pou yon eksponansyèl li depann de entèval la (soti x = 4 rive x = 7 li se (384 − 48) ÷ 3 = 112).",
+    "es": "f(4) = 3 × 16 = 48 y f(1) = 3 × 2 = 6. Razón promedio = (48 − 6) ÷ 3 = 42 ÷ 3 = 14. Para una recta sería la pendiente; para una exponencial depende del intervalo (de x = 4 a x = 7 es (384 − 48) ÷ 3 = 112)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 100 + 40x and g(x) = 5 · 2ˣ. What is the first whole number x for which g(x) > f(x)? Type x.",
+    "fr": "f(x) = 100 + 40x et g(x) = 5 · 2ˣ. Quel est le premier nombre entier x pour lequel g(x) > f(x) ? Tape x.",
+    "ht": "f(x) = 100 + 40x ak g(x) = 5 · 2ˣ. Ki premye nonb antye x kote g(x) > f(x)? Tape x.",
+    "es": "f(x) = 100 + 40x y g(x) = 5 · 2ˣ. ¿Cuál es el primer número entero x para el que g(x) > f(x)? Escribe x."
+   },
+   "a": "7",
+   "calc": "(640-380)/260*7",
+   "why": {
+    "en": "Make a table: x = 5: f = 300, g = 160; x = 6: f = 340, g = 320 (still behind); x = 7: f = 380, g = 640. So x = 7. For x = 0 to 4, g is far behind (g(4) = 80 < f(4) = 260).",
+    "fr": "Fais un tableau : x = 5 : f = 300, g = 160 ; x = 6 : f = 340, g = 320 (encore derrière) ; x = 7 : f = 380, g = 640. Donc x = 7. Pour x = 0 à 4, g est loin derrière (g(4) = 80 < f(4) = 260).",
+    "ht": "Fè yon tablo: x = 5: f = 300, g = 160; x = 6: f = 340, g = 320 (toujou dèyè); x = 7: f = 380, g = 640. Kidonk x = 7. Pou x = 0 rive 4, g byen lwen dèyè (g(4) = 80 < f(4) = 260).",
+    "es": "Haz una tabla: x = 5: f = 300, g = 160; x = 6: f = 340, g = 320 (aún detrás); x = 7: f = 380, g = 640. Así que x = 7. Para x = 0 a 4, g va muy atrás (g(4) = 80 < f(4) = 260)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Where does the graph of y = 7 · 3ˣ cross the y-axis? Type the y-value.",
+    "fr": "En quel point la courbe de y = 7 · 3ˣ coupe-t-elle l’axe des y ? Tape la valeur de y.",
+    "ht": "Ki kote grafik y = 7 · 3ˣ koupe aks y la? Tape valè y la.",
+    "es": "¿Dónde corta la gráfica de y = 7 · 3ˣ el eje y? Escribe el valor de y."
+   },
+   "a": "7",
+   "calc": "7*3^0",
+   "why": {
+    "en": "On the y-axis x = 0, and 3⁰ = 1 (M8.N1), so y = 7 × 1 = 7. The initial value a is always the y-intercept of y = a · bˣ — not 3, and not 21.",
+    "fr": "Sur l’axe des y, x = 0, et 3⁰ = 1 (M8.N1), donc y = 7 × 1 = 7. La valeur initiale a est toujours l’ordonnée à l’origine de y = a · bˣ — ni 3, ni 21.",
+    "ht": "Sou aks y la x = 0, epi 3⁰ = 1 (M8.N1), kidonk y = 7 × 1 = 7. Valè depa a se toujou entèsepsyon y pou y = a · bˣ — pa 3, ni 21.",
+    "es": "En el eje y, x = 0, y 3⁰ = 1 (M8.N1), así que y = 7 × 1 = 7. El valor inicial a siempre es la ordenada en el origen de y = a · bˣ: ni 3 ni 21."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Picture the graph of y = 200 · 0.5ˣ for x ≥ 0 (or plot it in the built-in grapher). As x gets larger, the graph…",
+    "fr": "Imagine la courbe de y = 200 · 0,5ˣ pour x ≥ 0 (ou trace-la avec le grapheur intégré). Quand x devient grand, la courbe…",
+    "ht": "Imajine grafik y = 200 · 0,5ˣ pou x ≥ 0 (oswa mete l nan grafè entegre a). Lè x vin pi gwo, grafik la…",
+    "es": "Imagina la gráfica de y = 200 · 0,5ˣ para x ≥ 0 (o represéntala en el graficador integrado). Cuando x crece, la gráfica…"
+   },
+   "o": {
+    "en": [
+     "crosses the x-axis at x = 200",
+     "becomes negative after x = 400",
+     "levels off at y = 100",
+     "gets closer and closer to 0 but never reaches it"
+    ],
+    "fr": [
+     "coupe l’axe des x en x = 200",
+     "devient négative après x = 400",
+     "se stabilise à y = 100",
+     "s’approche de plus en plus de 0 sans jamais l’atteindre"
+    ],
+    "ht": [
+     "koupe aks x la nan x = 200",
+     "vin negatif apre x = 400",
+     "estabilize nan y = 100",
+     "vin pi pre 0 toujou men li pa janm rive ladan l"
+    ],
+    "es": [
+     "corta el eje x en x = 200",
+     "se vuelve negativa después de x = 400",
+     "se estabiliza en y = 100",
+     "se acerca cada vez más a 0 pero nunca lo alcanza"
+    ]
+   },
+   "a": 3,
+   "why": {
+    "en": "Each step of 1 in x halves y: 200, 100, 50, 25, … always positive, always smaller. The x-axis (y = 0) is an asymptote. A line would cross the axis; this curve never does.",
+    "fr": "Chaque pas de 1 en x divise y par deux : 200, 100, 50, 25, … toujours positif, toujours plus petit. L’axe des x (y = 0) est une asymptote. Une droite couperait l’axe ; cette courbe, jamais.",
+    "ht": "Chak etap 1 nan x divize y de mwatye: 200, 100, 50, 25, … toujou pozitif, toujou pi piti. Aks x la (y = 0) se yon asenptòt. Yon liy dwat ta koupe aks la; koub sa a pa janm fè l.",
+    "es": "Cada paso de 1 en x reduce y a la mitad: 200, 100, 50, 25, … siempre positivo, siempre menor. El eje x (y = 0) es una asíntota. Una recta cortaría el eje; esta curva nunca lo hace."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M8.N1 — powers, zero and negative indices): work out 5⁰ + 2⁻². Type the answer as a decimal.",
+    "fr": "Révision (M8.N1 — puissances, exposants nuls et négatifs) : calcule 5⁰ + 2⁻². Tape la réponse en écriture décimale.",
+    "ht": "Revizyon (M8.N1 — pisans, ekspozan zewo ak negatif): kalkile 5⁰ + 2⁻². Tape repons lan kòm nonb desimal.",
+    "es": "Repaso (M8.N1 — potencias, exponentes cero y negativos): calcula 5⁰ + 2⁻². Escribe la respuesta como decimal."
+   },
+   "a": "1.25",
+   "calc": "1+1/4",
+   "why": {
+    "en": "Any non-zero number to the power 0 is 1, so 5⁰ = 1. A negative index means “one over”: 2⁻² = 1/2² = 1/4 = 0.25. Total 1 + 0.25 = 1.25.",
+    "fr": "Tout nombre non nul à la puissance 0 vaut 1, donc 5⁰ = 1. Un exposant négatif veut dire « un sur » : 2⁻² = 1/2² = 1/4 = 0,25. Total 1 + 0,25 = 1,25.",
+    "ht": "Nenpòt nonb ki pa zewo a pisans 0 bay 1, kidonk 5⁰ = 1. Yon ekspozan negatif vle di “1 divize pa”: 2⁻² = 1/2² = 1/4 = 0,25. Total 1 + 0,25 = 1,25.",
+    "es": "Todo número distinto de cero elevado a 0 es 1, así que 5⁰ = 1. Un exponente negativo significa “uno entre”: 2⁻² = 1/2² = 1/4 = 0,25. Total 1 + 0,25 = 1,25."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M8.A3 — functions, slope and y = mx + c): a line passes through (1, 7) and (4, 19). What is its slope? Type the slope.",
+    "fr": "Révision (M8.A3 — fonctions, pente et y = mx + c) : une droite passe par (1, 7) et (4, 19). Quelle est sa pente ? Tape la pente.",
+    "ht": "Revizyon (M8.A3 — fonksyon, pant ak y = mx + c): yon liy dwat pase nan (1, 7) ak (4, 19). Ki pant li? Tape pant lan.",
+    "es": "Repaso (M8.A3 — funciones, pendiente e y = mx + c): una recta pasa por (1, 7) y (4, 19). ¿Cuál es su pendiente? Escribe la pendiente."
+   },
+   "a": "4",
+   "calc": "(19-7)/(4-1)",
+   "why": {
+    "en": "Slope = change in y ÷ change in x = (19 − 7) ÷ (4 − 1) = 12 ÷ 3 = 4. A line adds the same amount (4) for each step of 1 in x — a constant difference, unlike an exponential.",
+    "fr": "Pente = variation de y ÷ variation de x = (19 − 7) ÷ (4 − 1) = 12 ÷ 3 = 4. Une droite ajoute la même quantité (4) à chaque pas de 1 en x — une différence constante, contrairement à une exponentielle.",
+    "ht": "Pant = chanjman y ÷ chanjman x = (19 − 7) ÷ (4 − 1) = 12 ÷ 3 = 4. Yon liy dwat ajoute menm kantite a (4) pou chak etap 1 nan x — yon diferans konstan, pa tankou yon eksponansyèl.",
+    "es": "Pendiente = cambio en y ÷ cambio en x = (19 − 7) ÷ (4 − 1) = 12 ÷ 3 = 4. Una recta suma la misma cantidad (4) por cada paso de 1 en x: una diferencia constante, a diferencia de una exponencial."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M8.A8 — function notation, domain and range): f(x) = 2ˣ and g(x) = x² − 1. Find f(g(3)). Type the number.",
+    "fr": "Révision (M8.A8 — notation f(x), ensemble de définition et ensemble image) : f(x) = 2ˣ et g(x) = x² − 1. Calcule f(g(3)). Tape le nombre.",
+    "ht": "Revizyon (M8.A8 — notasyon f(x), domèn ak ansanm valè): f(x) = 2ˣ ak g(x) = x² − 1. Kalkile f(g(3)). Tape nonb lan.",
+    "es": "Repaso (M8.A8 — notación f(x), dominio y recorrido): f(x) = 2ˣ y g(x) = x² − 1. Halla f(g(3)). Escribe el número."
+   },
+   "a": "256",
+   "calc": "2^(3*3-1)",
+   "why": {
+    "en": "Inside first: g(3) = 9 − 1 = 8. Then f(8) = 2⁸ = 256. (The other order, g(f(3)) = g(8) = 63, is different.)",
+    "fr": "L’intérieur d’abord : g(3) = 9 − 1 = 8. Puis f(8) = 2⁸ = 256. (L’autre ordre, g(f(3)) = g(8) = 63, est différent.)",
+    "ht": "Anndan an premye: g(3) = 9 − 1 = 8. Apre sa f(8) = 2⁸ = 256. (Lòt lòd la, g(f(3)) = g(8) = 63, diferan.)",
+    "es": "Primero lo de dentro: g(3) = 9 − 1 = 8. Luego f(8) = 2⁸ = 256. (El otro orden, g(f(3)) = g(8) = 63, es distinto)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "An exponential model y = a · bˣ passes through (0, 50) and (1, 60). What is b? Type b.",
+    "fr": "Un modèle exponentiel y = a · bˣ passe par (0, 50) et (1, 60). Combien vaut b ? Tape b.",
+    "ht": "Yon modèl eksponansyèl y = a · bˣ pase nan (0, 50) ak (1, 60). Konbyen b vo? Tape b.",
+    "es": "Un modelo exponencial y = a · bˣ pasa por (0, 50) y (1, 60). ¿Cuánto vale b? Escribe b."
+   },
+   "a": "1.2",
+   "calc": "1+10/50",
+   "why": {
+    "en": "At x = 0, y = a, so a = 50. One step later y = 50b = 60, so b = 60 ÷ 50 = 1.2: an increase of 20% per step. (A line through the same points would add 10 each step instead.)",
+    "fr": "Pour x = 0, y = a, donc a = 50. Un pas plus loin, y = 50b = 60, donc b = 60 ÷ 50 = 1,2 : une hausse de 20 % par pas. (Une droite passant par les mêmes points ajouterait plutôt 10 à chaque pas.)",
+    "ht": "Lè x = 0, y = a, kidonk a = 50. Yon etap apre y = 50b = 60, kidonk b = 60 ÷ 50 = 1,2: yon ogmantasyon 20% pou chak etap. (Yon liy dwat ki pase nan menm pwen yo ta ajoute 10 chak etap pito.)",
+    "es": "En x = 0, y = a, así que a = 50. Un paso después y = 50b = 60, así que b = 60 ÷ 50 = 1,2: un aumento del 20 % por paso. (Una recta por los mismos puntos sumaría 10 en cada paso)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "y = a · bˣ (b > 0) passes through (1, 12) and (3, 108). Find a. Type a.",
+    "fr": "y = a · bˣ (b > 0) passe par (1, 12) et (3, 108). Trouve a. Tape a.",
+    "ht": "y = a · bˣ (b > 0) pase nan (1, 12) ak (3, 108). Jwenn a. Tape a.",
+    "es": "y = a · bˣ (b > 0) pasa por (1, 12) y (3, 108). Halla a. Escribe a."
+   },
+   "a": "4",
+   "calc": "12/sqrt(108/12)",
+   "why": {
+    "en": "Divide: a·b³ ÷ (a·b) = b² = 108 ÷ 12 = 9, so b = 3. Then a × 3 = 12, so a = 4. Check: 4 × 3³ = 4 × 27 = 108 ✓.",
+    "fr": "On divise : a·b³ ÷ (a·b) = b² = 108 ÷ 12 = 9, donc b = 3. Puis a × 3 = 12, donc a = 4. Vérification : 4 × 3³ = 4 × 27 = 108 ✓.",
+    "ht": "Divize: a·b³ ÷ (a·b) = b² = 108 ÷ 12 = 9, kidonk b = 3. Apre sa a × 3 = 12, kidonk a = 4. Verifye: 4 × 3³ = 4 × 27 = 108 ✓.",
+    "es": "Divide: a·b³ ÷ (a·b) = b² = 108 ÷ 12 = 9, así que b = 3. Luego a × 3 = 12, así que a = 4. Comprobación: 4 × 3³ = 4 × 27 = 108 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Solve 2ˣ = 128. Type x.",
+    "fr": "Résous 2ˣ = 128. Tape x.",
+    "ht": "Rezoud 2ˣ = 128. Tape x.",
+    "es": "Resuelve 2ˣ = 128. Escribe x."
+   },
+   "a": "7",
+   "calc": "14/2",
+   "why": {
+    "en": "Write 128 as a power of 2: 2, 4, 8, 16, 32, 64, 128 — that is 2⁷. So x = 7. Check: 2⁷ = 128 ✓.",
+    "fr": "Écris 128 comme une puissance de 2 : 2, 4, 8, 16, 32, 64, 128 — c’est 2⁷. Donc x = 7. Vérification : 2⁷ = 128 ✓.",
+    "ht": "Ekri 128 kòm yon pisans 2: 2, 4, 8, 16, 32, 64, 128 — sa se 2⁷. Kidonk x = 7. Verifye: 2⁷ = 128 ✓.",
+    "es": "Escribe 128 como potencia de 2: 2, 4, 8, 16, 32, 64, 128: es 2⁷. Así que x = 7. Comprobación: 2⁷ = 128 ✓."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Made-up data on a town’s mango trees: Year | Trees; 0 | 200; 1 | 220; 2 | 242; 3 | 266.2. Which model fits best?",
+    "fr": "Données inventées sur les manguiers d’une ville : Année | Arbres ; 0 | 200 ; 1 | 220 ; 2 | 242 ; 3 | 266,2. Quel modèle convient le mieux ?",
+    "ht": "Done envante sou pye mango yon vil: Ane | Pye bwa; 0 | 200; 1 | 220; 2 | 242; 3 | 266,2. Ki modèl ki mache pi byen?",
+    "es": "Datos inventados sobre los mangos de un pueblo: Año | Árboles; 0 | 200; 1 | 220; 2 | 242; 3 | 266,2. ¿Qué modelo se ajusta mejor?"
+   },
+   "o": {
+    "en": [
+     "y = 200 · 1.1ˣ",
+     "y = 200 + 20x",
+     "y = 200 · 0.9ˣ",
+     "y = 220x"
+    ],
+    "fr": [
+     "y = 200 · 1,1ˣ",
+     "y = 200 + 20x",
+     "y = 200 · 0,9ˣ",
+     "y = 220x"
+    ],
+    "ht": [
+     "y = 200 · 1,1ˣ",
+     "y = 200 + 20x",
+     "y = 200 · 0,9ˣ",
+     "y = 220x"
+    ],
+    "es": [
+     "y = 200 · 1,1ˣ",
+     "y = 200 + 20x",
+     "y = 200 · 0,9ˣ",
+     "y = 220x"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Differences are 20, 22, 24.2 — growing, so not linear. Ratios are 220 ÷ 200 = 1.1, 242 ÷ 220 = 1.1, 266.2 ÷ 242 = 1.1 — constant, so y = 200 · 1.1ˣ (10% growth a year). 0.9 would be decay.",
+    "fr": "Les différences sont 20 ; 22 ; 24,2 — elles augmentent, donc ce n’est pas linéaire. Les rapports sont 220 ÷ 200 = 1,1 ; 242 ÷ 220 = 1,1 ; 266,2 ÷ 242 = 1,1 — constants, donc y = 200 · 1,1ˣ (10 % de croissance par an). 0,9 serait une décroissance.",
+    "ht": "Diferans yo se 20, 22, 24,2 — y ap grandi, kidonk se pa lineyè. Rapò yo se 220 ÷ 200 = 1,1, 242 ÷ 220 = 1,1, 266,2 ÷ 242 = 1,1 — konstan, kidonk y = 200 · 1,1ˣ (10% kwasans pa ane). 0,9 ta yon diminisyon.",
+    "es": "Las diferencias son 20; 22; 24,2: crecen, así que no es lineal. Las razones son 220 ÷ 200 = 1,1; 242 ÷ 220 = 1,1; 266,2 ÷ 242 = 1,1: constantes, así que y = 200 · 1,1ˣ (10 % de crecimiento anual). 0,9 sería decaimiento."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A made-up model says the invented town of Bèlvi (5000 people) will grow by 10% every year for ever. What is the best criticism?",
+    "fr": "Un modèle inventé dit que la ville inventée de Bèlvi (5000 habitants) augmentera de 10 % par an pour toujours. Quelle est la meilleure critique ?",
+    "ht": "Yon modèl envante di vil envante Bèlvi (5000 moun) ap grandi 10% chak ane pou tout tan. Ki pi bon kritik?",
+    "es": "Un modelo inventado dice que el pueblo inventado de Bèlvi (5000 habitantes) crecerá un 10 % cada año para siempre. ¿Cuál es la mejor crítica?"
+   },
+   "o": {
+    "en": [
+     "10% is too small to matter",
+     "Land, water, food and jobs are limited, so growth must slow down at some point",
+     "Exponential models can only describe decay",
+     "The town will shrink because 1.1 is close to 1"
+    ],
+    "fr": [
+     "10 %, c’est trop peu pour compter",
+     "La terre, l’eau, la nourriture et les emplois sont limités, donc la croissance doit ralentir à un moment",
+     "Les modèles exponentiels ne peuvent décrire que la décroissance",
+     "La ville va diminuer car 1,1 est proche de 1"
+    ],
+    "ht": [
+     "10% twò piti pou l konte",
+     "Tè, dlo, manje ak travay limite, kidonk kwasans lan dwe ralanti yon lè",
+     "Modèl eksponansyèl ka dekri sèlman diminisyon",
+     "Vil la ap vin pi piti paske 1,1 pre 1"
+    ],
+    "es": [
+     "Un 10 % es demasiado poco para importar",
+     "La tierra, el agua, la comida y el empleo son limitados, así que el crecimiento debe frenarse en algún momento",
+     "Los modelos exponenciales solo pueden describir decaimiento",
+     "El pueblo se reducirá porque 1,1 está cerca de 1"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "At 10% a year the town would double roughly every 7 years and pass 5 million people in about 73 years — impossible for a small town. Real growth slows as resources run out. 10% is not small when compounded, exponential models also describe growth, and b = 1.1 > 1 means growth, not shrinking.",
+    "fr": "À 10 % par an, la ville doublerait environ tous les 7 ans et dépasserait 5 millions d’habitants en environ 73 ans — impossible pour une petite ville. La vraie croissance ralentit quand les ressources s’épuisent. 10 % n’est pas peu quand on compose, les modèles exponentiels décrivent aussi la croissance, et b = 1,1 > 1 signifie une croissance, pas une diminution.",
+    "ht": "A 10% pa ane, vil la ta double apeprè chak 7 ane epi li ta depase 5 milyon moun nan anviwon 73 ane — sa pa posib pou yon ti vil. Vrè kwasans ralanti lè resous yo ap fini. 10% pa piti lè l konpoze, modèl eksponansyèl dekri kwasans tou, epi b = 1,1 > 1 vle di kwasans, pa diminisyon.",
+    "es": "Al 10 % anual el pueblo se duplicaría más o menos cada 7 años y superaría los 5 millones de habitantes en unos 73 años: imposible para un pueblo pequeño. El crecimiento real se frena cuando se agotan los recursos. Un 10 % no es poco cuando se compone, los modelos exponenciales también describen crecimiento, y b = 1,1 > 1 significa crecimiento, no reducción."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "EFFECTIVE RATES AND COMPOUNDING k TIMES A YEAR. With an annual rate r added k times a year for n years, A = P(1 + r/k)^(kn). The more often interest is added, the more you get, but the gain shrinks: 10% a year gives × 1.1 once a year, × 1.05² = × 1.1025 twice a year, and × 1.025⁴ = × 1.103812890625 four times a year. The EFFECTIVE annual rate is (1 + r/k)^k − 1: 10.25% for twice a year. Over several years, combine multipliers before converting to a percentage: two years at 10% is 1.1² = 1.21, an effective 21% over the two years, not 20%. A loan works the same way against you: unpaid interest is added to the debt, and the debt grows exponentially.",
+    "NON-CONSECUTIVE POINTS AND FRACTIONAL STEPS. If y = a·bˣ passes through (p, y₁) and (q, y₂), dividing gives b^(q − p) = y₂ ÷ y₁. From (1, 40) and (4, 5): b³ = 5/40 = 1/8, so b = 1/2 and a = 40 ÷ (1/2) = 80. A half-life or doubling time gives b per unit time indirectly: “doubles every 3 hours” means y = a·2^(t/3), so in 1 hour the factor is 2^(1/3) — a number we usually leave in exact power form. When asked for amounts, choose times that are whole multiples of the half-life (or doubling time), so the answer is exact.",
+    "EXPONENTIAL EQUATIONS AND CROSSING POINTS. To solve equations such as 2^(x+1) = 64 or 3^(2x) = 81, write both sides as powers of the same base and equate the exponents: 2^(x+1) = 2⁶ → x = 5; 3^(2x) = 3⁴ → x = 2. When the two sides cannot be written with the same base (for example 1.1ˣ = 1.5, or 50·2ˣ = 500 + 80x), use a table or trial and improvement and give the first whole number that works, or plot both in the built-in grapher and read the crossing. Later (around grade 10) you will meet logarithms, which solve bˣ = k exactly. Remember that 2ˣ beats 1000x eventually (2¹⁴ = 16 384 > 14 000) — exponential growth beats every linear function, even one with a huge slope."
+   ],
+   "fr": [
+    "TAUX EFFECTIFS ET CAPITALISATION k FOIS PAR AN. Avec un taux annuel r ajouté k fois par an pendant n années, A = P(1 + r/k)^(kn). Plus les intérêts sont ajoutés souvent, plus on gagne, mais le gain diminue : 10 % par an donne × 1,1 une fois par an, × 1,05² = × 1,1025 deux fois par an, et × 1,025⁴ = × 1,103812890625 quatre fois par an. Le taux annuel EFFECTIF est (1 + r/k)^k − 1 : 10,25 % pour deux fois par an. Sur plusieurs années, combine les coefficients avant de convertir en pourcentage : deux ans à 10 %, c’est 1,1² = 1,21, soit 21 % effectifs sur les deux ans, et non 20 %. Un prêt fonctionne de la même manière, mais contre toi : les intérêts impayés s’ajoutent à la dette, qui croît de façon exponentielle.",
+    "POINTS NON CONSÉCUTIFS ET PAS FRACTIONNAIRES. Si y = a·bˣ passe par (p, y₁) et (q, y₂), la division donne b^(q − p) = y₂ ÷ y₁. Avec (1, 40) et (4, 5) : b³ = 5/40 = 1/8, donc b = 1/2 et a = 40 ÷ (1/2) = 80. Une demi-vie ou un temps de doublement donne b par unité de temps de façon indirecte : « double toutes les 3 heures » signifie y = a·2^(t/3), donc en 1 heure le facteur est 2^(1/3) — un nombre qu’on laisse en général sous forme de puissance exacte. Quand on demande des quantités, on choisit des durées qui sont des multiples entiers de la demi-vie (ou du temps de doublement), pour que la réponse soit exacte.",
+    "ÉQUATIONS EXPONENTIELLES ET POINTS DE CROISEMENT. Pour résoudre des équations comme 2^(x+1) = 64 ou 3^(2x) = 81, écris les deux membres comme des puissances de la même base et égale les exposants : 2^(x+1) = 2⁶ → x = 5 ; 3^(2x) = 3⁴ → x = 2. Quand on ne peut pas écrire les deux membres avec la même base (par exemple 1,1ˣ = 1,5, ou 50·2ˣ = 500 + 80x), utilise un tableau ou des essais successifs et donne le premier entier qui convient, ou trace les deux courbes avec le grapheur intégré et lis le croisement. Plus tard (vers la seconde), tu rencontreras les logarithmes, qui résolvent bˣ = k exactement. Souviens-toi que 2ˣ finit par battre 1000x (2¹⁴ = 16 384 > 14 000) — la croissance exponentielle bat toute fonction affine, même avec une pente énorme."
+   ],
+   "ht": [
+    "TO EFEKTIF AK KAPITALIZASYON k FWA PA ANE. Ak yon to anyèl r yo ajoute k fwa pa ane pandan n ane, A = P(1 + r/k)^(kn). Plis yo ajoute enterè a souvan, plis ou genyen, men sa ou genyen anplis la ap vin pi piti: 10% pa ane bay × 1,1 yon fwa pa ane, × 1,05² = × 1,1025 de fwa pa ane, epi × 1,025⁴ = × 1,103812890625 kat fwa pa ane. To anyèl EFEKTIF la se (1 + r/k)^k − 1: 10,25% pou de fwa pa ane. Sou plizyè ane, konbine miltiplikatè yo anvan ou konvèti an pousantaj: de ane a 10% se 1,1² = 1,21, yon to efektif 21% sou de ane yo, pa 20%. Yon prè mache menm jan an, men kont ou: enterè ou pa peye ajoute sou dèt la, epi dèt la grandi yon fason eksponansyèl.",
+    "PWEN KI PA YOUN APRE LÒT AK ETAP FRAKSYONÈ. Si y = a·bˣ pase nan (p, y₁) ak (q, y₂), divize bay b^(q − p) = y₂ ÷ y₁. Apati (1, 40) ak (4, 5): b³ = 5/40 = 1/8, kidonk b = 1/2 epi a = 40 ÷ (1/2) = 80. Yon mwatye-lavi oswa yon tan pou double bay b pou chak inite tan yon fason endirèk: “double chak 3 èdtan” vle di y = a·2^(t/3), kidonk nan 1 èdtan faktè a se 2^(1/3) — yon nonb nou konn kite sou fòm pisans egzak. Lè yo mande kantite, chwazi tan ki se miltip antye mwatye-lavi a (oswa tan pou double a), konsa repons lan egzak.",
+    "EKWASYON EKSPONANSYÈL AK PWEN KWAZMAN. Pou rezoud ekwasyon tankou 2^(x+1) = 64 oswa 3^(2x) = 81, ekri de bò yo kòm pisans menm baz la epi mete ekspozan yo egal: 2^(x+1) = 2⁶ → x = 5; 3^(2x) = 3⁴ → x = 2. Lè ou pa ka ekri de bò yo ak menm baz (pa egzanp 1,1ˣ = 1,5, oswa 50·2ˣ = 500 + 80x), sèvi ak yon tablo oswa eseye-korije epi bay premye nonb antye ki mache, oswa mete de koub yo nan grafè entegre a epi li kote yo kwaze. Pita (vè klas 10yèm ane) w ap rankontre logaritm, ki rezoud bˣ = k egzakteman. Sonje 2ˣ fini pa bat 1000x (2¹⁴ = 16 384 > 14 000) — kwasans eksponansyèl bat tout fonksyon lineyè, menm youn ki gen yon pant ki gwo anpil."
+   ],
+   "es": [
+    "TASAS EFECTIVAS Y CAPITALIZACIÓN k VECES AL AÑO. Con una tasa anual r sumada k veces al año durante n años, A = P(1 + r/k)^(kn). Cuanto más a menudo se suma el interés, más se gana, pero la ganancia se reduce: el 10 % anual da × 1,1 una vez al año, × 1,05² = × 1,1025 dos veces al año y × 1,025⁴ = × 1,103812890625 cuatro veces al año. La tasa anual EFECTIVA es (1 + r/k)^k − 1: 10,25 % para dos veces al año. Para varios años, combina los multiplicadores antes de pasar a porcentaje: dos años al 10 % es 1,1² = 1,21, un 21 % efectivo en los dos años, no un 20 %. Un préstamo funciona igual pero en tu contra: el interés no pagado se suma a la deuda, y la deuda crece exponencialmente.",
+    "PUNTOS NO CONSECUTIVOS Y PASOS FRACCIONARIOS. Si y = a·bˣ pasa por (p, y₁) y (q, y₂), al dividir se obtiene b^(q − p) = y₂ ÷ y₁. Con (1, 40) y (4, 5): b³ = 5/40 = 1/8, así que b = 1/2 y a = 40 ÷ (1/2) = 80. Una vida media o un tiempo de duplicación da b por unidad de tiempo de forma indirecta: “se duplica cada 3 horas” significa y = a·2^(t/3), así que en 1 hora el factor es 2^(1/3), un número que solemos dejar en forma de potencia exacta. Cuando se piden cantidades, se eligen tiempos que sean múltiplos enteros de la vida media (o del tiempo de duplicación), para que la respuesta sea exacta.",
+    "ECUACIONES EXPONENCIALES Y PUNTOS DE CRUCE. Para resolver ecuaciones como 2^(x+1) = 64 o 3^(2x) = 81, escribe los dos lados como potencias de la misma base e iguala los exponentes: 2^(x+1) = 2⁶ → x = 5; 3^(2x) = 3⁴ → x = 2. Cuando los dos lados no se pueden escribir con la misma base (por ejemplo 1,1ˣ = 1,5, o 50·2ˣ = 500 + 80x), usa una tabla o el tanteo y da el primer número entero que funcione, o representa ambas en el graficador integrado y lee el cruce. Más adelante (hacia el grado 10) conocerás los logaritmos, que resuelven bˣ = k exactamente. Recuerda que 2ˣ acaba superando a 1000x (2¹⁴ = 16 384 > 14 000): el crecimiento exponencial vence a toda función lineal, incluso a una con una pendiente enorme."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "Solve 3ˣ = 243. Type x.",
+     "fr": "Résous 3ˣ = 243. Tape x.",
+     "ht": "Rezoud 3ˣ = 243. Tape x.",
+     "es": "Resuelve 3ˣ = 243. Escribe x."
+    },
+    "a": "5",
+    "calc": "243/81+2",
+    "why": {
+     "en": "Powers of 3: 3, 9, 27, 81, 243, so 243 = 3⁵ and x = 5.",
+     "fr": "Puissances de 3 : 3, 9, 27, 81, 243, donc 243 = 3⁵ et x = 5.",
+     "ht": "Pisans 3: 3, 9, 27, 81, 243, kidonk 243 = 3⁵ epi x = 5.",
+     "es": "Potencias de 3: 3, 9, 27, 81, 243, así que 243 = 3⁵ y x = 5."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Solve 2^(x+1) = 64. Type x.",
+     "fr": "Résous 2^(x+1) = 64. Tape x.",
+     "ht": "Rezoud 2^(x+1) = 64. Tape x.",
+     "es": "Resuelve 2^(x+1) = 64. Escribe x."
+    },
+    "a": "5",
+    "calc": "6-1",
+    "why": {
+     "en": "64 = 2⁶, so x + 1 = 6 and x = 5. Check: 2⁵⁺¹ = 2⁶ = 64 ✓. (Not x = 6: the exponent is x + 1.)",
+     "fr": "64 = 2⁶, donc x + 1 = 6 et x = 5. Vérification : 2⁵⁺¹ = 2⁶ = 64 ✓. (Pas x = 6 : l’exposant est x + 1.)",
+     "ht": "64 = 2⁶, kidonk x + 1 = 6 epi x = 5. Verifye: 2⁵⁺¹ = 2⁶ = 64 ✓. (Pa x = 6: ekspozan an se x + 1.)",
+     "es": "64 = 2⁶, así que x + 1 = 6 y x = 5. Comprobación: 2⁵⁺¹ = 2⁶ = 64 ✓. (No x = 6: el exponente es x + 1)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = 500 + 80x and g(x) = 50 · 2ˣ. What is the first whole number x for which g(x) > f(x)? Type x.",
+     "fr": "f(x) = 500 + 80x et g(x) = 50 · 2ˣ. Quel est le premier nombre entier x pour lequel g(x) > f(x) ? Tape x.",
+     "ht": "f(x) = 500 + 80x ak g(x) = 50 · 2ˣ. Ki premye nonb antye x kote g(x) > f(x)? Tape x.",
+     "es": "f(x) = 500 + 80x y g(x) = 50 · 2ˣ. ¿Cuál es el primer número entero x para el que g(x) > f(x)? Escribe x."
+    },
+    "a": "5",
+    "calc": "(1600-900)/140",
+    "why": {
+     "en": "x = 3: f = 740, g = 400. x = 4: f = 820, g = 800 (just behind). x = 5: f = 900, g = 1600. So x = 5.",
+     "fr": "x = 3 : f = 740, g = 400. x = 4 : f = 820, g = 800 (juste derrière). x = 5 : f = 900, g = 1600. Donc x = 5.",
+     "ht": "x = 3: f = 740, g = 400. x = 4: f = 820, g = 800 (jis dèyè). x = 5: f = 900, g = 1600. Kidonk x = 5.",
+     "es": "x = 3: f = 740, g = 400. x = 4: f = 820, g = 800 (justo detrás). x = 5: f = 900, g = 1600. Así que x = 5."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = 1000x and g(x) = 2ˣ. What is the first whole number x ≥ 1 for which g(x) > f(x)? Type x.",
+     "fr": "f(x) = 1000x et g(x) = 2ˣ. Quel est le premier nombre entier x ≥ 1 pour lequel g(x) > f(x) ? Tape x.",
+     "ht": "f(x) = 1000x ak g(x) = 2ˣ. Ki premye nonb antye x ≥ 1 kote g(x) > f(x)? Tape x.",
+     "es": "f(x) = 1000x y g(x) = 2ˣ. ¿Cuál es el primer número entero x ≥ 1 para el que g(x) > f(x)? Escribe x."
+    },
+    "a": "14",
+    "calc": "2*7",
+    "why": {
+     "en": "Use 2¹⁰ = 1024. x = 13: 2¹³ = 8192 < 13 000. x = 14: 2¹⁴ = 16 384 > 14 000. So x = 14 — a huge slope only delays the overtaking.",
+     "fr": "Utilise 2¹⁰ = 1024. x = 13 : 2¹³ = 8192 < 13 000. x = 14 : 2¹⁴ = 16 384 > 14 000. Donc x = 14 — une pente énorme ne fait que retarder le dépassement.",
+     "ht": "Sèvi ak 2¹⁰ = 1024. x = 13: 2¹³ = 8192 < 13 000. x = 14: 2¹⁴ = 16 384 > 14 000. Kidonk x = 14 — yon pant ki gwo anpil sèlman retade depasman an.",
+     "es": "Usa 2¹⁰ = 1024. x = 13: 2¹³ = 8192 < 13 000. x = 14: 2¹⁴ = 16 384 > 14 000. Así que x = 14: una pendiente enorme solo retrasa el adelantamiento."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "10 000 gourdes are saved for 6 months in a made-up account paying 8% per year, with interest added 4 times a year (every 3 months). How much is in the account after 6 months? Type the number of gourdes.",
+     "fr": "On place 10 000 gourdes pendant 6 mois sur un compte inventé à 8 % par an, avec des intérêts ajoutés 4 fois par an (tous les 3 mois). Combien y a-t-il sur le compte après 6 mois ? Tape le nombre de gourdes.",
+     "ht": "Yo mete 10 000 goud pandan 6 mwa nan yon kont envante ki peye 8% pa ane, ak enterè yo ajoute 4 fwa pa ane (chak 3 mwa). Konbyen kòb ki nan kont lan apre 6 mwa? Tape kantite goud la.",
+     "es": "Se ahorran 10 000 gourdes durante 6 meses en una cuenta inventada que paga el 8 % anual, con interés sumado 4 veces al año (cada 3 meses). ¿Cuánto hay en la cuenta después de 6 meses? Escribe el número de gourdes."
+    },
+    "a": "10404",
+    "calc": "10000*(1+0.08/4)^2",
+    "why": {
+     "en": "Rate per quarter: 8% ÷ 4 = 2%. 6 months = 2 quarters: 10 000 × 1.02² = 10 000 × 1.0404 = 10 404. (After 3 months 10 200; then 2% of 10 200 = 204.)",
+     "fr": "Taux par trimestre : 8 % ÷ 4 = 2 %. 6 mois = 2 trimestres : 10 000 × 1,02² = 10 000 × 1,0404 = 10 404. (Après 3 mois, 10 200 ; puis 2 % de 10 200 = 204.)",
+     "ht": "To pou chak trimès: 8% ÷ 4 = 2%. 6 mwa = 2 trimès: 10 000 × 1,02² = 10 000 × 1,0404 = 10 404. (Apre 3 mwa 10 200; apre sa 2% nan 10 200 = 204.)",
+     "es": "Tasa por trimestre: 8 % ÷ 4 = 2 %. 6 meses = 2 trimestres: 10 000 × 1,02² = 10 000 × 1,0404 = 10 404. (Tras 3 meses, 10 200; luego el 2 % de 10 200 = 204)."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "5000 gourdes are saved for 2 years in a made-up account paying 20% per year, with interest added twice a year. How much is in the account after 2 years? Type the exact number of gourdes.",
+     "fr": "On place 5000 gourdes pendant 2 ans sur un compte inventé à 20 % par an, avec des intérêts ajoutés deux fois par an. Combien y a-t-il sur le compte après 2 ans ? Tape le nombre exact de gourdes.",
+     "ht": "Yo mete 5000 goud pandan 2 ane nan yon kont envante ki peye 20% pa ane, ak enterè yo ajoute de fwa pa ane. Konbyen kòb ki nan kont lan apre 2 ane? Tape kantite goud egzak la.",
+     "es": "Se ahorran 5000 gourdes durante 2 años en una cuenta inventada que paga el 20 % anual, con interés sumado dos veces al año. ¿Cuánto hay en la cuenta después de 2 años? Escribe el número exacto de gourdes."
+    },
+    "a": "7320.5",
+    "calc": "5000*1.21*1.21",
+    "why": {
+     "en": "10% per half-year, 4 half-years: 5000 × 1.1⁴ = 5000 × 1.4641 = 7320.5. Once a year would give 5000 × 1.2² = 7200.",
+     "fr": "10 % par semestre, 4 semestres : 5000 × 1,1⁴ = 5000 × 1,4641 = 7320,5. Une fois par an donnerait 5000 × 1,2² = 7200.",
+     "ht": "10% chak mwatye ane, 4 mwatye ane: 5000 × 1,1⁴ = 5000 × 1,4641 = 7320,5. Yon fwa pa ane ta bay 5000 × 1,2² = 7200.",
+     "es": "10 % por semestre, 4 semestres: 5000 × 1,1⁴ = 5000 × 1,4641 = 7320,5. Una vez al año daría 5000 × 1,2² = 7200."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up investment grows 10% in the first year and 10% in the second year. What is the effective percentage growth over the two years? Type the percentage (without the % sign).",
+     "fr": "Un placement inventé augmente de 10 % la première année et de 10 % la deuxième. Quelle est l’évolution effective en pourcentage sur les deux ans ? Tape le pourcentage (sans le signe %).",
+     "ht": "Yon envestisman envante grandi 10% premye ane a ak 10% dezyèm ane a. Ki kwasans efektif an pousantaj sou de ane yo? Tape pousantaj la (san siy %).",
+     "es": "Una inversión inventada crece un 10 % el primer año y un 10 % el segundo. ¿Cuál es el crecimiento porcentual efectivo en los dos años? Escribe el porcentaje (sin el signo %)."
+    },
+    "a": "21",
+    "calc": "10+10+10*10/100",
+    "why": {
+     "en": "1.1 × 1.1 = 1.21, so the growth is 21% over the two years, not 20%: the extra 1% is 10% interest on the first year’s 10%.",
+     "fr": "1,1 × 1,1 = 1,21, donc la croissance est de 21 % sur deux ans, pas 20 % : le 1 % en plus, ce sont les 10 % d’intérêts sur les 10 % de la première année.",
+     "ht": "1,1 × 1,1 = 1,21, kidonk kwasans lan se 21% sou de ane yo, pa 20%: 1% anplis la se 10% enterè sou 10% premye ane a.",
+     "es": "1,1 × 1,1 = 1,21, así que el crecimiento es del 21 % en los dos años, no del 20 %: el 1 % extra es el 10 % de interés sobre el 10 % del primer año."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A price rises 50% and then falls 40%. What is the overall percentage change? Type it as a number (negative for a decrease).",
+     "fr": "Un prix augmente de 50 % puis baisse de 40 %. Quelle est l’évolution globale en pourcentage ? Tape-la sous forme de nombre (négatif pour une baisse).",
+     "ht": "Yon pri monte 50% epi apre li desann 40%. Ki chanjman total an pousantaj? Tape l kòm yon nonb (negatif pou yon diminisyon).",
+     "es": "Un precio sube un 50 % y luego baja un 40 %. ¿Cuál es el cambio porcentual total? Escríbelo como número (negativo si es una disminución)."
+    },
+    "a": "-10",
+    "calc": "50-40-50*40/100",
+    "why": {
+     "en": "1.5 × 0.6 = 0.9, which is 90% of the start: an overall change of −10%. Not +10% (50 − 40): the 40% is taken of the bigger amount.",
+     "fr": "1,5 × 0,6 = 0,9, soit 90 % du départ : une évolution globale de −10 %. Pas +10 % (50 − 40) : les 40 % portent sur le montant plus grand.",
+     "ht": "1,5 × 0,6 = 0,9, sa se 90% sa ou te kòmanse a: yon chanjman total −10%. Pa +10% (50 − 40): 40% la pran sou kantite ki pi gwo a.",
+     "es": "1,5 × 0,6 = 0,9, es decir, el 90 % del inicio: un cambio total de −10 %. No +10 % (50 − 40): el 40 % se calcula sobre la cantidad mayor."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "After three years of 20% depreciation per year, a made-up machine is worth 25 600 gourdes. What was it worth when new? Type the number of gourdes.",
+     "fr": "Après trois ans de dépréciation de 20 % par an, une machine inventée vaut 25 600 gourdes. Combien valait-elle neuve ? Tape le nombre de gourdes.",
+     "ht": "Apre twa ane depresyasyon 20% pa ane, yon machin envante vo 25 600 goud. Konbyen li te vo lè l te nèf? Tape kantite goud la.",
+     "es": "Tras tres años de depreciación del 20 % anual, una máquina inventada vale 25 600 gourdes. ¿Cuánto valía nueva? Escribe el número de gourdes."
+    },
+    "a": "50000",
+    "calc": "25600*1.25*1.25*1.25",
+    "why": {
+     "en": "New value × 0.8³ = 25 600, and 0.8³ = 0.512, so new value = 25 600 ÷ 0.512 = 50 000. Check forwards: 50 000 → 40 000 → 32 000 → 25 600 ✓.",
+     "fr": "Valeur neuve × 0,8³ = 25 600, et 0,8³ = 0,512, donc valeur neuve = 25 600 ÷ 0,512 = 50 000. Vérification : 50 000 → 40 000 → 32 000 → 25 600 ✓.",
+     "ht": "Valè nèf × 0,8³ = 25 600, epi 0,8³ = 0,512, kidonk valè nèf = 25 600 ÷ 0,512 = 50 000. Verifye: 50 000 → 40 000 → 32 000 → 25 600 ✓.",
+     "es": "Valor nueva × 0,8³ = 25 600, y 0,8³ = 0,512, así que valor nueva = 25 600 ÷ 0,512 = 50 000. Comprobación: 50 000 → 40 000 → 32 000 → 25 600 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "y = a · bˣ passes through (1, 40) and (4, 5). Find a. Type a.",
+     "fr": "y = a · bˣ passe par (1, 40) et (4, 5). Trouve a. Tape a.",
+     "ht": "y = a · bˣ pase nan (1, 40) ak (4, 5). Jwenn a. Tape a.",
+     "es": "y = a · bˣ pasa por (1, 40) y (4, 5). Halla a. Escribe a."
+    },
+    "a": "80",
+    "calc": "40*2",
+    "why": {
+     "en": "b³ = 5 ÷ 40 = 1/8, so b = 1/2. Then a × 1/2 = 40, so a = 80. Check: 80 × (1/2)⁴ = 80 ÷ 16 = 5 ✓.",
+     "fr": "b³ = 5 ÷ 40 = 1/8, donc b = 1/2. Puis a × 1/2 = 40, donc a = 80. Vérification : 80 × (1/2)⁴ = 80 ÷ 16 = 5 ✓.",
+     "ht": "b³ = 5 ÷ 40 = 1/8, kidonk b = 1/2. Apre sa a × 1/2 = 40, kidonk a = 80. Verifye: 80 × (1/2)⁴ = 80 ÷ 16 = 5 ✓.",
+     "es": "b³ = 5 ÷ 40 = 1/8, así que b = 1/2. Luego a × 1/2 = 40, así que a = 80. Comprobación: 80 × (1/2)⁴ = 80 ÷ 16 = 5 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "y = a · bˣ (b > 0) passes through (2, 20) and (4, 45). Find b. Type b.",
+     "fr": "y = a · bˣ (b > 0) passe par (2, 20) et (4, 45). Trouve b. Tape b.",
+     "ht": "y = a · bˣ (b > 0) pase nan (2, 20) ak (4, 45). Jwenn b. Tape b.",
+     "es": "y = a · bˣ (b > 0) pasa por (2, 20) y (4, 45). Halla b. Escribe b."
+    },
+    "a": "1.5",
+    "calc": "sqrt(45/20)",
+    "why": {
+     "en": "The points are two steps apart: b² = 45 ÷ 20 = 2.25, so b = 1.5 (positive). Check: 20 × 1.5² = 20 × 2.25 = 45 ✓.",
+     "fr": "Les points sont séparés de deux pas : b² = 45 ÷ 20 = 2,25, donc b = 1,5 (positif). Vérification : 20 × 1,5² = 20 × 2,25 = 45 ✓.",
+     "ht": "Pwen yo separe pa de etap: b² = 45 ÷ 20 = 2,25, kidonk b = 1,5 (pozitif). Verifye: 20 × 1,5² = 20 × 2,25 = 45 ✓.",
+     "es": "Los puntos están separados por dos pasos: b² = 45 ÷ 20 = 2,25, así que b = 1,5 (positivo). Comprobación: 20 × 1,5² = 20 × 2,25 = 45 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A made-up isotope has a half-life of 5 hours. After 15 hours, 3 g are left. How many grams were there at the start? Type the number.",
+     "fr": "Un isotope inventé a une demi-vie de 5 heures. Après 15 heures, il en reste 3 g. Combien de grammes y avait-il au départ ? Tape le nombre.",
+     "ht": "Yon izotòp envante gen yon mwatye-lavi 5 èdtan. Apre 15 èdtan, gen 3 g ki rete. Konbyen gram ki te genyen okòmansman? Tape nonb lan.",
+     "es": "Un isótopo inventado tiene una vida media de 5 horas. Después de 15 horas quedan 3 g. ¿Cuántos gramos había al principio? Escribe el número."
+    },
+    "a": "24",
+    "calc": "3*2^(15/5)",
+    "why": {
+     "en": "15 ÷ 5 = 3 half-lives, so the start was halved 3 times: start × 1/8 = 3, so start = 24. Forwards: 24 → 12 → 6 → 3 ✓.",
+     "fr": "15 ÷ 5 = 3 demi-vies : la quantité de départ a été divisée par deux 3 fois : départ × 1/8 = 3, donc départ = 24. Vérification : 24 → 12 → 6 → 3 ✓.",
+     "ht": "15 ÷ 5 = 3 mwatye-lavi, kidonk kantite depa a te divize de mwatye 3 fwa: depa × 1/8 = 3, kidonk depa = 24. Verifye: 24 → 12 → 6 → 3 ✓.",
+     "es": "15 ÷ 5 = 3 vidas medias, así que la cantidad inicial se redujo a la mitad 3 veces: inicial × 1/8 = 3, así que inicial = 24. Comprobación: 24 → 12 → 6 → 3 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "After 40 years, 1/32 of a made-up radioactive sample is left. What is the half-life? Type the number of years.",
+     "fr": "Après 40 ans, il reste 1/32 d’un échantillon radioactif inventé. Quelle est la demi-vie ? Tape le nombre d’années.",
+     "ht": "Apre 40 ane, gen 1/32 nan yon echantiyon radyoaktif envante ki rete. Ki mwatye-lavi a? Tape kantite ane a.",
+     "es": "Después de 40 años queda 1/32 de una muestra radiactiva inventada. ¿Cuál es la vida media? Escribe el número de años."
+    },
+    "a": "8",
+    "calc": "40/5",
+    "why": {
+     "en": "1/32 = (1/2)⁵, so 5 half-lives fit in 40 years: half-life = 40 ÷ 5 = 8 years.",
+     "fr": "1/32 = (1/2)⁵, donc 5 demi-vies tiennent en 40 ans : demi-vie = 40 ÷ 5 = 8 ans.",
+     "ht": "1/32 = (1/2)⁵, kidonk 5 mwatye-lavi antre nan 40 ane: mwatye-lavi = 40 ÷ 5 = 8 ane.",
+     "es": "1/32 = (1/2)⁵, así que caben 5 vidas medias en 40 años: vida media = 40 ÷ 5 = 8 años."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "1000 gourdes are saved at 10% compound interest per year in a made-up account. After how many whole years is the amount first more than 1400 gourdes? Type the number of years.",
+     "fr": "On place 1000 gourdes à 10 % d’intérêts composés par an sur un compte inventé. Après combien d’années entières le montant dépasse-t-il 1400 gourdes pour la première fois ? Tape le nombre d’années.",
+     "ht": "Yo mete 1000 goud a 10% enterè konpoze pa ane nan yon kont envante. Apre konbyen ane antye kantite a depase 1400 goud pou premye fwa? Tape kantite ane a.",
+     "es": "Se ahorran 1000 gourdes al 10 % de interés compuesto anual en una cuenta inventada. ¿Después de cuántos años enteros supera la cantidad 1400 gourdes por primera vez? Escribe el número de años."
+    },
+    "a": "4",
+    "calc": "2+2",
+    "why": {
+     "en": "Trial and improvement: 1100, 1210, 1331 (3 years, not yet), 1464.1 (4 years). So 4 years.",
+     "fr": "Essais successifs : 1100, 1210, 1331 (3 ans, pas encore), 1464,1 (4 ans). Donc 4 ans.",
+     "ht": "Eseye-korije: 1100, 1210, 1331 (3 ane, poko), 1464,1 (4 ane). Kidonk 4 ane.",
+     "es": "Tanteo: 1100, 1210, 1331 (3 años, aún no), 1464,1 (4 años). Así que 4 años."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "How does the graph of y = 3 · 2^(x+2) compare with the graph of y = 3 · 2ˣ?",
+     "fr": "Comment la courbe de y = 3 · 2^(x+2) se compare-t-elle à celle de y = 3 · 2ˣ ?",
+     "ht": "Kijan grafik y = 3 · 2^(x+2) konpare ak grafik y = 3 · 2ˣ?",
+     "es": "¿Cómo se compara la gráfica de y = 3 · 2^(x+2) con la de y = 3 · 2ˣ?"
+    },
+    "o": {
+     "en": [
+      "Every y-value is 2 more",
+      "Every y-value is 4 times as big",
+      "Every y-value is doubled",
+      "Every y-value is 6 times as big"
+     ],
+     "fr": [
+      "Chaque valeur de y est augmentée de 2",
+      "Chaque valeur de y est 4 fois plus grande",
+      "Chaque valeur de y est doublée",
+      "Chaque valeur de y est 6 fois plus grande"
+     ],
+     "ht": [
+      "Chak valè y gen 2 anplis",
+      "Chak valè y 4 fwa pi gwo",
+      "Chak valè y double",
+      "Chak valè y 6 fwa pi gwo"
+     ],
+     "es": [
+      "Cada valor de y es 2 más",
+      "Cada valor de y es 4 veces mayor",
+      "Cada valor de y se duplica",
+      "Cada valor de y es 6 veces mayor"
+     ]
+    },
+    "a": 1,
+    "why": {
+     "en": "2^(x+2) = 2ˣ · 2² = 4 · 2ˣ, so y = 12 · 2ˣ: every value is multiplied by 4 (for example x = 0 gives 12 instead of 3). Adding to the exponent multiplies the output.",
+     "fr": "2^(x+2) = 2ˣ · 2² = 4 · 2ˣ, donc y = 12 · 2ˣ : chaque valeur est multipliée par 4 (par exemple x = 0 donne 12 au lieu de 3). Ajouter à l’exposant multiplie la sortie.",
+     "ht": "2^(x+2) = 2ˣ · 2² = 4 · 2ˣ, kidonk y = 12 · 2ˣ: chak valè miltipliye pa 4 (pa egzanp x = 0 bay 12 olye 3). Ajoute nan ekspozan an miltipliye rezilta a.",
+     "es": "2^(x+2) = 2ˣ · 2² = 4 · 2ˣ, así que y = 12 · 2ˣ: cada valor se multiplica por 4 (por ejemplo, x = 0 da 12 en lugar de 3). Sumar en el exponente multiplica la salida."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "A made-up bank offers 12% a year. Which way of adding the interest gives the MOST money after one year?",
+     "fr": "Une banque inventée propose 12 % par an. Quelle façon d’ajouter les intérêts donne le PLUS d’argent après un an ?",
+     "ht": "Yon bank envante ofri 12% pa ane. Ki fason pou ajoute enterè a ki bay PLIS lajan apre yon ane?",
+     "es": "Un banco inventado ofrece el 12 % anual. ¿Qué forma de sumar el interés da MÁS dinero después de un año?"
+    },
+    "o": {
+     "en": [
+      "12% once a year",
+      "6% twice a year",
+      "3% four times a year",
+      "All three give the same"
+     ],
+     "fr": [
+      "12 % une fois par an",
+      "6 % deux fois par an",
+      "3 % quatre fois par an",
+      "Les trois donnent la même chose"
+     ],
+     "ht": [
+      "12% yon fwa pa ane",
+      "6% de fwa pa ane",
+      "3% kat fwa pa ane",
+      "Tou le twa bay menm bagay"
+     ],
+     "es": [
+      "12 % una vez al año",
+      "6 % dos veces al año",
+      "3 % cuatro veces al año",
+      "Las tres dan lo mismo"
+     ]
+    },
+    "a": 2,
+    "why": {
+     "en": "Compare multipliers: 1.12; 1.06² = 1.1236; 1.03⁴ = 1.12550881. Four times a year is the biggest, because interest starts earning interest sooner.",
+     "fr": "Compare les coefficients : 1,12 ; 1,06² = 1,1236 ; 1,03⁴ = 1,12550881. Quatre fois par an donne le plus, car les intérêts commencent plus tôt à rapporter des intérêts.",
+     "ht": "Konpare miltiplikatè yo: 1,12; 1,06² = 1,1236; 1,03⁴ = 1,12550881. Kat fwa pa ane bay plis, paske enterè a kòmanse fè enterè pi bonè.",
+     "es": "Compara los multiplicadores: 1,12; 1,06² = 1,1236; 1,03⁴ = 1,12550881. Cuatro veces al año da más, porque el interés empieza antes a generar interés."
+    }
+   }
+  ],
+  "project": {
+   "en": "Project: a half-life model against a straight-line model (typed on your phone, about 25–30 minutes; nothing to install, no outside websites). A made-up sample of 6400 g has a half-life of 2 days. A classmate claims instead that it “loses 800 g every 2 days”. (1) In the sheet, type A1 “half-lives”, B1 “exponential (g)”, C1 “linear claim (g)”. In A2 to A10 type 0, 1, 2, …, 8. In B2 and C2 type 6400. In B3 type =B2/2 and in C3 type =C2-800, and do the same in rows 4 to 10 (=B3/2, =C3-800, and so on). (2) Check by hand that B6 is 400 and B10 is 25, and write each as 6400 × (1/2)ⁿ. (3) Answer in sentences: after how many days does the linear claim reach 0 g, and how much does the exponential model say is left at that time? Can the exponential model ever reach 0? Explain using the idea of an asymptote. Why is the linear claim impossible after 16 days (what would the next row give if you continued it)? (4) Compute the average rate of change of each model over the first 2 days and over days 8 to 10 (in g per day). Which model loses mass fastest at the start, and which at the end? (5) Use powers to answer exactly: after how many days are 100 g left? After how many days is 1/1024 of the sample left (hint: 2¹⁰ = 1024)? (6) Radiocarbon: using a half-life of 5730 years, how old is a made-up bone with 1/16 of its carbon-14 left? Write two reasons, in your own words, why real dates are given with a margin. (7) Finish with 6–8 sentences comparing the two models: what “constant difference” and “constant ratio” mean here, which situations in real life (savings, prices, populations, cooling) behave more like each, and one limit of each model.",
+   "fr": "Projet : un modèle de demi-vie contre un modèle linéaire (à taper sur ton téléphone, environ 25 à 30 minutes ; rien à installer, pas de sites extérieurs). Un échantillon inventé de 6400 g a une demi-vie de 2 jours. Un camarade affirme plutôt qu’il « perd 800 g tous les 2 jours ». (1) Dans le tableur, tape A1 « demi-vies », B1 « exponentiel (g) », C1 « affirmation linéaire (g) ». De A2 à A10, tape 0, 1, 2, …, 8. En B2 et C2, tape 6400. En B3, tape =B2/2 et en C3 =C2-800, puis fais de même dans les lignes 4 à 10 (=B3/2, =C3-800, etc.). (2) Vérifie à la main que B6 vaut 400 et B10 vaut 25, et écris chacun sous la forme 6400 × (1/2)ⁿ. (3) Réponds par des phrases : après combien de jours l’affirmation linéaire atteint-elle 0 g, et combien reste-t-il à ce moment-là selon le modèle exponentiel ? Le modèle exponentiel peut-il atteindre 0 ? Explique avec l’idée d’asymptote. Pourquoi l’affirmation linéaire est-elle impossible après 16 jours (que donnerait la ligne suivante si tu continuais) ? (4) Calcule le taux de variation moyen de chaque modèle sur les 2 premiers jours et entre les jours 8 et 10 (en g par jour). Quel modèle perd de la masse le plus vite au début, et lequel à la fin ? (5) Utilise les puissances pour répondre exactement : après combien de jours reste-t-il 100 g ? Après combien de jours reste-t-il 1/1024 de l’échantillon (indice : 2¹⁰ = 1024) ? (6) Carbone 14 : avec une demi-vie de 5730 ans, quel est l’âge d’un os inventé qui garde 1/16 de son carbone 14 ? Donne deux raisons, avec tes mots, pour lesquelles les vraies dates sont données avec une marge. (7) Termine par 6 à 8 phrases comparant les deux modèles : ce que veulent dire ici « différence constante » et « rapport constant », quelles situations réelles (épargne, prix, populations, refroidissement) ressemblent plus à chacun, et une limite de chaque modèle.",
+   "ht": "Pwojè: yon modèl mwatye-lavi kont yon modèl liy dwat (pou tape sou telefòn ou, anviwon 25–30 minit; pa gen anyen pou enstale, pa gen sit deyò). Yon echantiyon envante 6400 g gen yon mwatye-lavi 2 jou. Yon kanmarad di pito li “pèdi 800 g chak 2 jou”. (1) Nan fèy la, tape A1 “mwatye-lavi”, B1 “eksponansyèl (g)”, C1 “lineyè (g)”. Nan A2 rive A10 tape 0, 1, 2, …, 8. Nan B2 ak C2 tape 6400. Nan B3 tape =B2/2 epi nan C3 tape =C2-800, epi fè menm bagay la nan ranje 4 rive 10 (=B3/2, =C3-800, elatriye). (2) Verifye alamen ke B6 se 400 epi B10 se 25, epi ekri chak kòm 6400 × (1/2)ⁿ. (3) Reponn ak fraz: apre konbyen jou modèl lineyè a rive nan 0 g, e konbyen modèl eksponansyèl la di ki rete lè sa a? Èske modèl eksponansyèl la ka janm rive nan 0? Eksplike ak lide asenptòt la. Poukisa modèl lineyè a pa posib apre 16 jou (kisa ranje ki ta vin apre a ta bay si ou kontinye)? (4) Kalkile to chanjman mwayen chak modèl pandan 2 premye jou yo ak ant jou 8 ak jou 10 (an g pa jou). Ki modèl ki pèdi mas pi vit okòmansman, e kilès nan fen? (5) Sèvi ak pisans pou reponn egzakteman: apre konbyen jou gen 100 g ki rete? Apre konbyen jou gen 1/1024 echantiyon an ki rete (endis: 2¹⁰ = 1024)? (6) Kabòn 14: ak yon mwatye-lavi 5730 ane, ki laj yon zo envante ki rete 1/16 nan kabòn 14 li? Bay de rezon, ak pwòp mo pa w, poukisa yo bay vrè dat yo ak yon maj. (7) Fini ak 6–8 fraz ki konpare de modèl yo: sa “diferans konstan” ak “rapò konstan” vle di la a, ki sitiyasyon nan lavi reyèl (epay, pri, popilasyon, refwadisman) ki sanble plis ak chak, ak yon limit pou chak modèl.",
+   "es": "Proyecto: un modelo de vida media frente a un modelo lineal (para escribir en tu teléfono, unos 25–30 minutos; nada que instalar, sin sitios externos). Una muestra inventada de 6400 g tiene una vida media de 2 días. Un compañero afirma en cambio que “pierde 800 g cada 2 días”. (1) En la hoja, escribe A1 “vidas medias”, B1 “exponencial (g)”, C1 “afirmación lineal (g)”. De A2 a A10 escribe 0, 1, 2, …, 8. En B2 y C2 escribe 6400. En B3 escribe =B2/2 y en C3 =C2-800, y haz lo mismo en las filas 4 a 10 (=B3/2, =C3-800, etc.). (2) Comprueba a mano que B6 es 400 y B10 es 25, y escribe cada uno como 6400 × (1/2)ⁿ. (3) Responde con oraciones: ¿después de cuántos días llega la afirmación lineal a 0 g, y cuánto queda en ese momento según el modelo exponencial? ¿Puede el modelo exponencial llegar alguna vez a 0? Explícalo con la idea de asíntota. ¿Por qué la afirmación lineal es imposible después de 16 días (qué daría la fila siguiente si continuaras)? (4) Calcula la razón de cambio promedio de cada modelo en los 2 primeros días y entre los días 8 y 10 (en g por día). ¿Qué modelo pierde masa más rápido al principio, y cuál al final? (5) Usa potencias para responder exactamente: ¿después de cuántos días quedan 100 g? ¿Después de cuántos días queda 1/1024 de la muestra (pista: 2¹⁰ = 1024)? (6) Radiocarbono: con una vida media de 5730 años, ¿qué edad tiene un hueso inventado al que le queda 1/16 de su carbono 14? Da dos razones, con tus palabras, por las que las fechas reales se dan con un margen. (7) Termina con 6–8 oraciones que comparen los dos modelos: qué significan aquí “diferencia constante” y “razón constante”, qué situaciones reales (ahorro, precios, poblaciones, enfriamiento) se parecen más a cada uno, y un límite de cada modelo."
+  }
+ }
+}
