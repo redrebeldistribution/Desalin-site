@@ -22,6 +22,21 @@ for (const lg of ['french', 'spanish']) for (const [track, weeks] of Object.entr
   }
   list.sort((a, b) => a.week - b.week);
 }
+// Speaking and writing checks (Dec 21 2026): every unit gets writeTask and speakTask from tasks.json — a written answer and
+// a spoken answer (said aloud, typed as a transcript), each with a minimum length and a rubric, scored by Claude
+const TK = JSON.parse(fs.readFileSync(new URL('./tasks.json', import.meta.url), 'utf8'));
+for (const lg of ['french', 'spanish']) for (const [track, list] of Object.entries(cur.languages[lg])) {
+  if (!Array.isArray(list)) continue;
+  for (const u of list) {
+    const t = TK[lg]?.[track]?.[u.week];
+    if (!t) throw new Error(`${lg} ${track} week ${u.week}: no speaking and writing tasks in tasks.json (run make-tasks.mjs)`);
+    for (const k of ['write', 'speak']) {
+      const x = t[k];
+      if (!x || typeof x.q !== 'string' || x.q.length < 10 || !(x.minWords >= 10) || !x.rubric || !Object.keys(x.rubric).length || !Object.values(x.rubric).every((v) => Number.isInteger(v) && v > 0)) throw new Error(`${lg} ${track} week ${u.week}: bad ${k} task`);
+    }
+    u.writeTask = t.write; u.speakTask = t.speak;
+  }
+}
 cur.languages.spanish.about = 'Three sessions a week. Track from the baseline: A1 track if below A1, A2 track if A1 or above. Each unit: explanation, table, examples, a focus for each day, practice, a 5-question check, a stretch and a read-aloud listening text.';
 fs.writeFileSync(W, JSON.stringify(cur, null, 1) + '\n');
 console.log(`merged ${n} language units`);

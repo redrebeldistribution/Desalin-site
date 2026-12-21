@@ -937,6 +937,17 @@ document.addEventListener('click', (e) => {
   inp.dispatchEvent(new Event('input', { bubbles: true }));
 });
 // ---------- a subject block: lesson, practice, stretch, mastery check ----------
+// The written and spoken task of a French or Spanish unit (weeks.json writeTask / speakTask, made by
+// tools/academy/languages/make-tasks.mjs): 'write' items, so they are scored by Claude and never in the auto check.
+// The spoken one (mode 'speak') is said aloud — recorded for the parent if the phone allows — and typed as a transcript.
+function langTasks(subject, track, n, U) {
+  const tl = subject === 'spanish' ? 'es' : 'fr', name = subject === 'spanish' ? ['Spanish', 'espagnol', 'panyòl', 'español'] : ['French', 'français', 'franse', 'francés'];
+  const mk = (x, mode) => x && { id: `${subject}-${track}-u${n}-${mode}`, type: 'write', mode: mode === 'speak' ? 'speak' : undefined, lang: tl, q: x.q, minWords: x.minWords, rubric: x.rubric,
+    help: mode === 'speak' ? L([`🗣 Say it out loud in ${name[0]} (record yourself if you can), then type exactly what you said.`, `🗣 Dis-le à voix haute en ${name[1]} (enregistre-toi si tu peux), puis écris exactement ce que tu as dit.`, `🗣 Di l fò an ${name[2]} (anrejistre tèt ou si ou kapab), apre sa ekri egzakteman sa ou te di.`, `🗣 Dilo en voz alta en ${name[3]} (grábate si puedes) y luego escribe exactamente lo que dijiste.`])
+      : L([`✍️ Write it in ${name[0]}, using this unit's grammar.`, `✍️ Écris-le en ${name[1]}, avec la grammaire de l'unité.`, `✍️ Ekri l an ${name[2]}, ak gramè inite a.`, `✍️ Escríbelo en ${name[3]}, con la gramática de la unidad.`]),
+    prompt: `${mode === 'speak' ? 'SPOKEN ANSWER (the student said it aloud and typed this transcript; judge what was said — content, grammar and vocabulary — not spelling)' : 'WRITTEN ANSWER'} in ${name[0]} (${track} unit ${n}${U.theme ? ': ' + U.theme : ''}). Task: ${x.q} Grammar of the unit: ${U.grammar || '—'}` };
+  return [mk(U.writeTask, 'write'), mk(U.speakTask, 'speak')].filter(Boolean);
+}
 function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, [opts], idx]; language checks: [q, [opts], idx]
   if (p[0] === 'num') return { id: k, type: 'num', q: p[1], a: p[2] };
   if (p[0] === 'mc') return { id: k, type: 'mc', q: p[1], o: p[2], a: p[3] };
@@ -1046,6 +1057,9 @@ async function block(subject) {
     if (Ls) {
       const sl = subject === 'spanish' ? 'es-ES' : 'fr-FR', say = (w, cls = 'btn sm ghost') => `<button type="button" class="${cls}" data-say="${esc(w)}" data-sayl="${sl}" style="margin:2px">${esc(w)}</button>`;
       pool = Ls.check.map((p, k) => normItem(p, `${subject}-w${plan.week}-${k}`)).concat((Ls.practice || []).map((p, k) => normItem(p, `${subject}-w${plan.week}-p${k}`)));
+      // speaking and writing checks (Dec 21 2026): one written and one spoken answer per unit, scored by Claude, every
+      // session until saved (a saved answer counts as done; the same box keeps it)
+      pool = pool.concat(langTasks(subject, b.track, b.track === 'F0' ? b.unit : plan.week, Ls));
       if (Ls.stretch && !b.stretch) b = { ...b, stretch: Ls.stretch };
       if (!b.title && Ls.theme) b = { ...b, title: Ls.theme };   // the page title names the unit, not just the language
       if (Ls.days?.[plan.day - 1] && !b.focus) b = { ...b, focus: Ls.days[plan.day - 1] };
@@ -1104,8 +1118,8 @@ async function block(subject) {
   // code questions when the lessons have them (owner, Dec 20 2026: challenge him — typed work, not only multiple choice)
   const autoPool = pool.filter((x) => x.type !== 'write');
   const start = ((plan.day - 1) * 3 + (res.rotation || 0) * 5) % Math.max(1, autoPool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), autoPool.length) }, (_, k) => autoPool[(start + k) % autoPool.length]);
-  const daily = (type, n) => { const xs = pool.filter((x) => x.type === type && !check.includes(x)); return Array.from({ length: Math.min(n, xs.length) }, (_, k) => xs[(plan.day - 1 + k) % xs.length]); };
-  const practice = pool.filter((x) => !check.includes(x) && x.type !== 'write' && x.type !== 'code').slice(0, 6).concat(daily('write', 1), daily('code', 2));
+  const daily = (type, n) => { const xs = pool.filter((x) => x.type === type && !x.mode && !check.includes(x)); return Array.from({ length: Math.min(n, xs.length) }, (_, k) => xs[(plan.day - 1 + k) % xs.length]); };
+  const practice = pool.filter((x) => !check.includes(x) && x.type !== 'write' && x.type !== 'code').slice(0, 6).concat(daily('write', 1), daily('code', 2), pool.filter((x) => x.mode === 'speak'));
   // Warm-up (every block): 3 quick review questions from last week's lesson in this subject, else from today's
   // questions that are not in the practice or the check. Instant feedback, not graded.
   // Repair (build plan item 10): on a repair day the warm-up becomes a repair session — the curated lesson of the
@@ -1160,7 +1174,7 @@ async function block(subject) {
       curatedItems(chLes).forEach((it) => harder.push({ ...it, id: 'deep-' + it.id }));
     }
     // more of the same: today's questions not yet used, then the practice and check again, then review
-    const same = pool.filter((x) => !check.includes(x) && !practice.includes(x)).concat(practice, check, rev.filter((x) => !pool.includes(x)));
+    const same = pool.filter((x) => !check.includes(x) && !practice.includes(x)).concat(practice, check, rev.filter((x) => !pool.includes(x))).filter((x) => !x.mode);   // a spoken answer is given once, not again in each extra round
     // so the material never runs out before the planned time (owner, Dec 16 2026: "Student is still going through
     // material faster than expected"): then his earlier lessons in this subject (spaced review, advanced parts too),
     // then the lessons ahead — curated, answer-checked items only
@@ -1264,6 +1278,8 @@ async function block(subject) {
     $('#cklock').innerHTML = `<p class="notice">🔒 ${L(['The check opens when you have tried every practice question above with ✓', "La vérification s'ouvre quand tu as essayé chaque question d'entraînement ci-dessus avec ✓", 'Verifikasyon an ap louvri lè ou fin eseye chak kesyon pratik ki anwo yo ak ✓', 'La comprobación se abre cuando hayas intentado cada pregunta de práctica de arriba con ✓'])} (${pIds.length - g.practiceLeft}/${pIds.length}).</p>`;
   };
   S.onTried = async (id) => { if (!pIds.includes(id) || (res.tried ||= []).includes(id)) return; res.tried.push(id); updateGate(); await save(); };
+  // a written or spoken answer already saved (an earlier session of the same unit) counts as tried
+  for (const it of practice) if (it.type === 'write' && wordCount((S.rec.work || []).find((w) => w.id === 'wr-' + it.id)?.text || '') >= 10) S.onTried(it.id);
   updateGate();
   if ($('#ckbody')) ['change', 'input'].forEach((ev) => $('#ckbody').addEventListener(ev, (e) => { const id = e.target.closest('[data-item]')?.dataset.item; if (id && !ansAt[id]) ansAt[id] = Date.now(); }));
   if ($('#ckgo')) $('#ckgo').onclick = async () => {
@@ -1586,9 +1602,9 @@ function writtenExport(R) {
   return {
     format: 'desalin-written-work/1', student: R.num, grade: R.settings?.grade || null, exportedAt: new Date().toISOString(),
     studentLanguage: ({ en: 'English', fr: 'French', ht: 'Haitian Creole (Kreyòl)', es: 'Spanish' })[R.settings?.uiLang] || 'English',
-    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4 (when a work item has a prompt and rubric, judge it against them: 4 = meets every criterion at an advanced level, 3 = solid, 2 = partly, 1 = attempted, 0 = missing or off task; essays are held to a 9th–10th-grade standard). Write a parent note and a feedback message to the student (in studentLanguage, as a kind, honest human teacher, words a child of the student\'s age surely understands) for every item. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"for the parent"},"feedback":{"<id>":"to the student"}}.',
+    instructions: 'Score each baseline answer on every rubric criterion (whole numbers from 0 to the max) and each work item from 0 to 4 (when a work item has a prompt and rubric, judge it against them: 4 = meets every criterion at an advanced level, 3 = solid, 2 = partly, 1 = attempted, 0 = missing or off task; essays are held to a 9th–10th-grade standard; a "spoken answer" is the student\'s own typed transcript of what they said aloud in French or Spanish: judge content, grammar and vocabulary against the unit, not spelling; minWords, when given, is the length asked). Write a parent note and a feedback message to the student (in studentLanguage, as a kind, honest human teacher, words a child of the student\'s age surely understands) for every item. Reply with desalin-scores/1 JSON: {"format":"desalin-scores/1","baseline":{"<id>":{"<criterion>":n}},"work":{"<id>":n},"notes":{"<id>":"for the parent"},"feedback":{"<id>":"to the student"}}.',
     baseline: writtenItems(R).map((it) => ({ id: it.id, skill: it.skill, skillName: skillName(it.skill), question: it.q, passage: it.passage ? P[it.passage]?.text || null : null, rubric: Object.fromEntries(it.rubric), answer: B.audio?.[it.id] ? null : B.responses[it.id], spoken: !!B.audio?.[it.id], current: B.rubrics?.[it.id] || {} })),
-    work: (R.work || []).map((w) => ({ id: w.id, date: w.date, subject: w.subject, kind: w.kind, title: w.title, prompt: w.prompt || null, rubric: w.rubric || null, text: w.text, scale: '0-4', current: w.score ?? null, scoredBy: w.scoredBy || null })),
+    work: (R.work || []).map((w) => ({ id: w.id, date: w.date, subject: w.subject, kind: w.kind, title: w.title, prompt: w.prompt || null, rubric: w.rubric || null, ...(w.minWords ? { minWords: w.minWords } : {}), text: w.text, scale: '0-4', current: w.score ?? null, scoredBy: w.scoredBy || null })),
   };
 }
 function checkScores(R, d) {
@@ -1854,6 +1870,7 @@ async function parent(tab = 'overview') {
     h += `<div class="card"><h2>${L(['Attendance & hours', 'Présence & heures'])}</h2><p>${L(['School days with logged work', 'Jours avec travail enregistré'])}: <b>${R.attendance.length}</b> · ${L(['Total hours', 'Heures totales'])}: <b>${Math.round(tot * 10) / 10}</b></p><table>${Object.entries(hrs).map(([s, x]) => `<tr><td>${esc(s)}</td><td>${x} h</td></tr>`).join('')}</table>
       <h3>${L(['Time away from learning pages', 'Temps hors des pages'])}</h3>${(R.focusLog || []).length ? `<table><tr><th>Date</th><th>${L(['Where', 'Où'])}</th><th>${L(['Seconds away', 'Secondes'])}</th></tr>${R.focusLog.slice(-50).reverse().map((f) => `<tr><td class="small">${esc(new Date(f.at).toLocaleString())}</td><td>${esc(f.where)}${f.event ? ' · ' + esc(f.event) : ''}</td><td>${f.event ? '' : f.seconds}${f.captures ? ` · 📷 ${f.captures}` : ''}</td></tr>`).join('')}</table>` : '<p class="mut">—</p>'}
       <h3>📷 ${L(['Screen captures (taken only while the student was away from learning; deleted after 30 days)', 'Captures d\'écran (seulement quand l\'élève a quitté son travail ; effacées après 30 jours)', 'Kaptir ekran (sèlman lè elèv la te kite travay li ; efase apre 30 jou)'])}</h3><div id="caps" class="grid"><p class="mut">…</p></div>
+      <h3>🎙 ${L(['Spoken answers in French and Spanish (recordings; deleted after 30 days)', 'Réponses orales en français et en espagnol (enregistrements ; effacés après 30 jours)', 'Repons oral an franse ak panyòl (anrejistreman; efase apre 30 jou)', 'Respuestas orales en francés y español (grabaciones; se borran a los 30 días)'])}</h3><div id="voices"><p class="mut">…</p></div>
       <h3>${L(['Add offline work (parent-attested)', 'Ajouter un travail hors ligne (attesté)'])}</h3><input type="date" id="od" value="${today()}" style="max-width:180px"> <select id="os" style="max-width:180px">${['math', 'english', 'science', 'world', 'french', 'spanish', 'ai', 'finance', 'movement'].map((s) => `<option>${s}</option>`).join('')}</select> <input type="number" id="om" placeholder="min" style="max-width:100px"><input type="text" id="odesc" placeholder="${L(['What was done (required)', 'Ce qui a été fait (obligatoire)'])}"><br><button class="btn sm" id="oadd">+</button><div id="msg"></div></div>`;
   }
   if (tab === 'ledger') {
@@ -1974,7 +1991,8 @@ async function parent(tab = 'overview') {
     $('#artport').innerHTML = art.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${art.map((c) => `<figure class="card" style="margin:0"><img src="${c.img}" alt="artwork" style="width:100%;border-radius:6px"><figcaption>${esc(new Date(c.at).toLocaleDateString())}<br>${esc(c.note || '')}</figcaption></figure>`).join('')}</div>` : L(['No artwork photos yet.', "Pas encore de photo d'œuvre.", 'Poko gen foto travay atizay.', 'Aún no hay fotos de obras.']);
   })();
   if ($('#caps')) (async () => {
-    const all = pruneCaptures(await S.store.loadCaptures(S.session)), list = all.filter((c) => c.kind !== 'art');
+    const all = pruneCaptures(await S.store.loadCaptures(S.session)), list = all.filter((c) => c.kind !== 'art' && c.kind !== 'voice'), voices = all.filter((c) => c.kind === 'voice').reverse();
+    if ($('#voices')) $('#voices').innerHTML = voices.length ? voices.map((c) => `<div class="card"><p class="small">${esc(new Date(c.at).toLocaleString())} · ${esc(c.note || c.where)}</p><audio controls src="${c.audio}"></audio></div>`).join('') : '<p class="mut">—</p>';
     $('#caps').innerHTML = list.length ? list.slice().reverse().map((c) => `<figure class="card" style="margin:0"><img src="${c.img}" alt="screen capture" style="width:100%;border-radius:8px"><figcaption class="small">${esc(new Date(c.at).toLocaleString())} · ${esc(c.where)} <button class="btn sm ghost" data-del="${esc(c.id)}" aria-label="delete">🗑</button></figcaption></figure>`).join('') : '<p class="mut">—</p>';
     $$('[data-del]').forEach((b) => b.onclick = async () => { await S.store.saveCaptures(S.session, all.filter((c) => c.id !== b.dataset.del)); parent('records'); });
   })();
