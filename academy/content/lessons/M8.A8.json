@@ -1,0 +1,1356 @@
+{
+ "skill": "M8.A8",
+ "subject": "math",
+ "v": 1,
+ "title": {
+  "en": "Function notation f(x), domain and range, and evaluating and composing functions",
+  "fr": "La notation f(x), ensemble de définition et ensemble image, calcul d’images et composition de fonctions",
+  "ht": "Notasyon f(x), domèn ak ansanm valè, kalkile ak konpoze fonksyon",
+  "es": "La notación f(x), dominio y recorrido, evaluar y componer funciones"
+ },
+ "goals": {
+  "en": [
+   "Use function notation with confidence: read f(a) as an output, evaluate f at negatives, fractions and expressions such as f(a + 1) and f(2x), and combine outputs such as f(3) + f(−1), 2f(5) and f(5) ÷ f(1) — knowing why f(x + 2) is not f(x) + 2.",
+   "Solve f(x) = k to find the input from an output (linear and simple quadratic functions, with two answers when there are two) and find where two functions are equal.",
+   "Find the domain and range of a function given as pairs, a mapping, a table, a graph described in words, a formula or a real situation, using natural restrictions (dividing by zero, square roots of negatives) and context restrictions (whole numbers, time limits), and write them as inequalities and intervals.",
+   "Build and evaluate composite functions f(g(x)) = (f ∘ g)(x) — “g first, then f” — find their expressions, see that the order matters, and use them in real conversions such as dollars → gourdes → minus a fee.",
+   "Undo a function with its inverse f⁻¹: reverse the steps, find f⁻¹(k), check that f(f⁻¹(x)) = x, and recognise a function that has no inverse because two inputs share an output."
+  ],
+  "fr": [
+   "Utiliser la notation fonctionnelle avec assurance : lire f(a) comme une image (une sortie), calculer f en des nombres négatifs, des fractions et des expressions comme f(a + 1) et f(2x), et combiner des images comme f(3) + f(−1), 2f(5) et f(5) ÷ f(1) — en sachant pourquoi f(x + 2) n’est pas f(x) + 2.",
+   "Résoudre f(x) = k pour retrouver l’antécédent à partir de l’image (fonctions affines et second degré simple, avec deux réponses quand il y en a deux) et trouver où deux fonctions sont égales.",
+   "Trouver l’ensemble de définition et l’ensemble image d’une fonction donnée par des couples, un diagramme sagittal, un tableau, une courbe décrite en mots, une formule ou une situation réelle, avec les restrictions naturelles (division par zéro, racine carrée d’un négatif) et celles du contexte (nombres entiers, durée limitée), et les écrire avec des inégalités et des intervalles.",
+   "Construire et calculer des fonctions composées f(g(x)) = (f ∘ g)(x) — « d’abord g, puis f » —, trouver leur expression, voir que l’ordre compte, et s’en servir dans de vraies conversions comme dollars → gourdes → moins des frais.",
+   "Défaire une fonction avec sa réciproque f⁻¹ : inverser les étapes, trouver f⁻¹(k), vérifier que f(f⁻¹(x)) = x, et reconnaître une fonction sans réciproque parce que deux antécédents ont la même image."
+  ],
+  "ht": [
+   "Sèvi ak notasyon fonksyon san pè: li f(a) tankou yon rezilta (yon sòti), kalkile f pou nonb negatif, fraksyon ak ekspresyon tankou f(a + 1) ak f(2x), epi konbine rezilta tankou f(3) + f(−1), 2f(5) ak f(5) ÷ f(1) — epi konnen poukisa f(x + 2) pa f(x) + 2.",
+   "Rezoud f(x) = k pou jwenn antre a apati rezilta a (fonksyon lineyè ak fonksyon dezyèm degre ki senp, ak de repons lè gen de) epi jwenn kote de fonksyon egal.",
+   "Jwenn domèn ak ansanm valè yon fonksyon yo bay ak koup, yon dyagram flèch, yon tablo, yon grafik yo dekri ak mo, yon fòmil oswa yon sitiyasyon reyèl, ak restriksyon natirèl yo (divize pa zewo, rasin kare yon nonb negatif) ak restriksyon kontèks la (nonb antye, tan limite), epi ekri yo ak inegalite ak entèval.",
+   "Konstwi epi kalkile fonksyon konpoze f(g(x)) = (f ∘ g)(x) — « g an premye, apre f » —, jwenn ekspresyon yo, wè lòd la enpòtan, epi sèvi ak yo nan vrè konvèsyon tankou dola → goud → mwens yon frè.",
+   "Defèt yon fonksyon ak envès li f⁻¹: ranvèse etap yo, jwenn f⁻¹(k), verifye f(f⁻¹(x)) = x, epi rekonèt yon fonksyon ki pa gen envès paske de antre bay menm rezilta."
+  ],
+  "es": [
+   "Usar la notación de funciones con seguridad: leer f(a) como una salida, evaluar f en negativos, fracciones y expresiones como f(a + 1) y f(2x), y combinar salidas como f(3) + f(−1), 2f(5) y f(5) ÷ f(1), sabiendo por qué f(x + 2) no es f(x) + 2.",
+   "Resolver f(x) = k para hallar la entrada a partir de la salida (funciones lineales y cuadráticas sencillas, con dos respuestas cuando hay dos) y hallar dónde dos funciones son iguales.",
+   "Hallar el dominio y el recorrido de una función dada por pares, un diagrama de flechas, una tabla, una gráfica descrita con palabras, una fórmula o una situación real, con las restricciones naturales (dividir entre cero, raíz cuadrada de un negativo) y las del contexto (números enteros, tiempo limitado), y escribirlos con desigualdades e intervalos.",
+   "Construir y evaluar funciones compuestas f(g(x)) = (f ∘ g)(x) —«primero g, después f»—, hallar su expresión, ver que el orden importa y usarlas en conversiones reales como dólares → gourdes → menos una comisión.",
+   "Deshacer una función con su inversa f⁻¹: invertir los pasos, hallar f⁻¹(k), comprobar que f(f⁻¹(x)) = x y reconocer una función sin inversa porque dos entradas comparten la misma salida."
+  ]
+ },
+ "explain": {
+  "en": [
+   "FUNCTION NOTATION. In the lesson on straight lines (M8.A3) you met the key idea: a function gives exactly one output for each input, and f(4) means “the output of f when the input is 4”. Now we use the notation as a working tool. A function can have any name — f, g, h, or a letter that reminds you of the situation, such as C for a cost or T for a temperature — and its input letter can be anything too: f(x) = 3x − 5, g(t) = 20 + 4t and h(n) = n² − 1 are all functions. The input letter is only a placeholder, a box: f(x) = 3x − 5 and f(u) = 3u − 5 are the same function. To evaluate, take the letter out and put the number in, ALWAYS inside brackets. With f(x) = x² − 3x: f(−2) = (−2)² − 3 × (−2) = 4 + 6 = 10 (square first, and (−2)² is +4). With h(x) = 6x − 1: h(2/3) = 6 × 2/3 − 1 = 4 − 1 = 3. f(a) is a NUMBER (an output), not f times a; the function itself is the rule, f.",
+   "INPUTS THAT ARE EXPRESSIONS, AND COMBINING OUTPUTS. The input can be an expression: replace EVERY x by the whole expression in brackets. With f(x) = x² − 3x: f(a + 1) = (a + 1)² − 3(a + 1) = a² + 2a + 1 − 3a − 3 = a² − a − 2, and f(2x) = (2x)² − 3(2x) = 4x² − 6x. Outputs are ordinary numbers, so you can add, multiply or divide them: if g(x) = 3x + 1, then g(3) + g(−1) = 10 + (−2) = 8, 2g(5) = 2 × 16 = 32, and g(5) ÷ g(1) = 16 ÷ 4 = 4. Three classic mistakes: (1) f(x + 2) is NOT f(x) + 2. f(x + 2) changes the INPUT (go 2 further along), f(x) + 2 changes the OUTPUT (add 2 at the end). With f(x) = x² − 3x and x = 4: f(6) = 36 − 18 = 18, but f(4) + 2 = 4 + 2 = 6. (2) f(2x) is not 2f(x): above, f(2x) = 4x² − 6x but 2f(x) = 2x² − 6x. (3) g(5) ÷ g(1) is not 5 ÷ 1 — you cannot “cancel” the g. These shortcuts work only for special functions (for example, f(x + 2) = f(x) + 2 for every x only if f(x) = x + c), so in general, substitute and calculate.",
+   "SOLVING f(x) = k: FROM THE OUTPUT BACK TO THE INPUT. Evaluating goes input → output. Often the question goes the other way: “for which x is f(x) = 27?” Write the equation and solve it as in M8.A1. f(x) = 5x − 8 and f(x) = 27: 5x − 8 = 27, 5x = 35, x = 7; check f(7) = 35 − 8 = 27 ✓. A quadratic can give TWO inputs for one output, because the parabola is symmetric (M8.A6): f(x) = x² − 6 and f(x) = 43 give x² = 49, so x = 7 or x = −7. If the right side is not 0, first move everything to one side and factorise: f(x) = x² − 5x and f(x) = 14 give x² − 5x − 14 = 0, (x − 7)(x + 2) = 0, x = 7 or x = −2. When you type such an answer, the question will ask for one number, such as “the positive solution” or “the sum of the solutions” (here 7 + (−2) = 5). Where are two functions equal? Solve f(x) = g(x). With f(x) = 3x − 4 and g(x) = x + 10: 3x − 4 = x + 10, so x = 7, and both outputs are 17 — the graphs cross at (7, 17). Some equations f(x) = k have NO solution: x² + 1 = 0 has none, because x² + 1 is never less than 1.",
+   "DOMAIN AND RANGE. The domain of a function is the set of all inputs it is allowed to take; the range is the set of all outputs it actually produces. From a list of pairs {(1, 4), (2, 7), (3, 4), (5, 9)}: the domain is {1, 2, 3, 5} and the range is {4, 7, 9} — write the repeated 4 only once, so the range has 3 values. A mapping (arrows from inputs to outputs) and a table work the same way: the inputs are the domain, the outputs that are actually hit are the range. Remember the function test: each input has exactly one output, but two inputs may share an output (1 and 3 both go to 4 — fine). From a graph described in words, read the domain along the horizontal axis and the range along the vertical one: “a line segment from (−2, 1) to (4, 13), endpoints included” has domain −2 ≤ x ≤ 4 and range 1 ≤ y ≤ 13. There are two ways to write such a set. As an inequality: 2 ≤ x ≤ 7. As an interval: [2, 7], where a square bracket means the endpoint is included and a round bracket means it is not, so 2 < x ≤ 7 is (2, 7], and x ≥ 2 is [2, ∞) — infinity always gets a round bracket. (In France and Haiti, intervals are often written [2 ; 7] and ]2 ; 7], with the bracket turned outward for an excluded endpoint.) “All real numbers” is written ℝ or (−∞, ∞).",
+   "NATURAL RESTRICTIONS FROM A FORMULA. When a function is just a formula, its domain is every number for which the formula makes sense. Two things go wrong in real numbers. (1) Division by zero: in f(x) = 1/(x − 3) the denominator is 0 when x = 3, so the domain is all real numbers except 3 (x ≠ 3). For 5/(2x − 9), solve 2x − 9 = 0: x = 4.5 is not allowed. (2) The square root of a negative number: in g(x) = √(x − 2) we need x − 2 ≥ 0, so the domain is x ≥ 2, that is [2, ∞). For √(3x − 12) we need 3x − 12 ≥ 0, so x ≥ 4. Note the difference: √0 = 0 is fine, so 2 IS in the domain of √(x − 2), but 3 is NOT in the domain of 1/(x − 3). Polynomials such as 4x − 3 or x² + 1 have no restriction: their domain is ℝ. The range needs thought about what the outputs can be: √(x − 2) is never negative, so its range is y ≥ 0; x² is never negative, so x² + 1 ≥ 1 and the range of x² + 1 is y ≥ 1, i.e. [1, ∞); 1/(x − 3) can be any number except 0 (a fraction with numerator 1 is never 0).",
+   "CONTEXT RESTRICTIONS, AND RANGE ON A RESTRICTED DOMAIN. In a real situation, the situation decides the domain. A school sells concert tickets at 150 gourdes each and has 40 seats: the income is R(n) = 150n, but n must be a WHOLE number from 0 to 40. That domain {0, 1, 2, …, 40} has 41 values and is DISCRETE (separate points; the graph is a row of dots), and the range is {0, 150, 300, …, 6000}. A stone falling for 0 to 10 seconds has time 0 ≤ t ≤ 10, which is CONTINUOUS (every value in between, including 2.75 s; the graph is an unbroken curve). For a linear function on an interval, the range runs between the outputs at the two ends: f(x) = 3x + 1 on 2 ≤ x ≤ 7 has range 7 ≤ y ≤ 22, i.e. [7, 22]; if the slope is negative, the ends swap (g(x) = 10 − 2x on [1, 4] has range [2, 8]). For a quadratic, check whether the vertex lies inside the interval: h(x) = x² − 4 on −1 ≤ x ≤ 3 has ends h(−1) = −3 and h(3) = 5, but the vertex x = 0 is inside, and h(0) = −4 is smaller than both. So the range is −4 ≤ y ≤ 5, not −3 ≤ y ≤ 5. Always ask: is the lowest or highest output in the middle?",
+   "COMPOSITE FUNCTIONS: ONE MACHINE AFTER ANOTHER. Feed the output of one function into another and you get a composite function. f(g(x)) — also written (f ∘ g)(x), read “f of g of x” or “f after g” — means: do g FIRST, then apply f to the result. Work from the inside out. With f(x) = 2x + 5 and g(x) = x²: f(g(3)) = f(9) = 23, but g(f(3)) = g(11) = 121. The order matters: f(g(x)) and g(f(x)) are usually different. To find the composite expression, put the whole of g(x) in place of x in f: with f(x) = 2x + 1 and g(x) = x + 3, f(g(x)) = 2(x + 3) + 1 = 2x + 7, while g(f(x)) = (2x + 1) + 3 = 2x + 4. A function can be composed with itself: if f(x) = x² − 5, then f(f(2)) = f(−1) = −4. Composites appear whenever one change follows another: dollars → gourdes, then minus a transfer fee; Celsius → kelvin, then something else. With the example rate g(d) = 130d (gourdes for d dollars) and fee f(G) = G − 250, the amount received is f(g(d)) = 130d − 250, so 150 dollars give 19 500 − 250 = 19 250 gourdes. One caution: the input of f(g(x)) must first be allowed in g, and g’s output must then be allowed in f.",
+   "INVERSE FUNCTIONS: THE UNDO BUTTON. The inverse of f, written f⁻¹, takes each output of f back to its input: if f(4) = 7, then f⁻¹(7) = 4. For a function built from steps, reverse the steps AND their order, using the opposite operation each time — like taking off shoes before socks. f(x) = 4x − 9 means “× 4, then − 9”; the inverse is “+ 9, then ÷ 4”: f⁻¹(x) = (x + 9)/4, so f⁻¹(11) = 20 ÷ 4 = 5, and indeed f(5) = 11. Algebraically, this is changing the subject (M8.A1): write y = 4x − 9, make x the subject, x = (y + 9)/4, then rename the letter. Doing a function and then its inverse brings you back where you started: f(f⁻¹(x)) = x and f⁻¹(f(x)) = x. Careful: the −1 is NOT a power here; f⁻¹(x) is not 1/f(x). And not every function has an inverse. For f(x) = x² on all real numbers, f(3) = 9 and f(−3) = 9: given the output 9, the “undo” cannot know whether to answer 3 or −3, so no inverse function exists. A function has an inverse only if no two inputs share an output (each output comes from exactly one input). In the advanced part you will see how restricting the domain (for example to x ≥ 0) can fix this.",
+   "MODELLING WITH FUNCTIONS AND CHECKING YOUR WORK. In real problems, first name the functions in words, with units: “T(d) = the tap-tap fare in gourdes for d kilometres”. Then decide the domain from the situation, write the formula, and only then calculate. Use each tool for what it does best: evaluating answers “what output for this input?”; solving f(x) = k answers “what input gives this output?”; the range answers “which outputs are possible at all?”; a composite chains two steps; and the inverse answers the reverse question for every output at once. Check in two ways. Substitute: if you found x = 7 for f(x) = 27, compute f(7). Use the built-in tools: in the sheet, a column of inputs and a column with a formula such as =2*A2−3 gives a whole table of outputs at once, and the built-in grapher shows the graph of y = (2x − 3)^2 + 1, so you can see its lowest point and whether two inputs share an output. Nothing has to be done by hand on paper — type, calculate, check."
+  ],
+  "fr": [
+   "LA NOTATION FONCTIONNELLE. Dans la leçon sur les droites (M8.A3), tu as vu l’idée clé : une fonction associe à chaque entrée exactement une sortie, et f(4) signifie « la sortie de f quand l’entrée vaut 4 ». Maintenant, la notation devient un outil de travail. Une fonction peut porter n’importe quel nom — f, g, h, ou une lettre qui rappelle la situation, comme C pour un coût ou T pour une température — et sa lettre d’entrée aussi : f(x) = 3x − 5, g(t) = 20 + 4t et h(n) = n² − 1 sont toutes des fonctions. La lettre d’entrée n’est qu’une case vide : f(x) = 3x − 5 et f(u) = 3u − 5 sont la même fonction. Pour calculer une image, enlève la lettre et mets le nombre, TOUJOURS entre parenthèses. Avec f(x) = x² − 3x : f(−2) = (−2)² − 3 × (−2) = 4 + 6 = 10 (le carré d’abord, et (−2)² vaut +4). Avec h(x) = 6x − 1 : h(2/3) = 6 × 2/3 − 1 = 4 − 1 = 3. f(a) est un NOMBRE (une image), pas f fois a ; la fonction elle-même, c’est la règle f.",
+   "DES ENTRÉES QUI SONT DES EXPRESSIONS, ET DES IMAGES QU’ON COMBINE. L’entrée peut être une expression : remplace CHAQUE x par toute l’expression entre parenthèses. Avec f(x) = x² − 3x : f(a + 1) = (a + 1)² − 3(a + 1) = a² + 2a + 1 − 3a − 3 = a² − a − 2, et f(2x) = (2x)² − 3(2x) = 4x² − 6x. Les images sont des nombres ordinaires, on peut donc les additionner, les multiplier ou les diviser : si g(x) = 3x + 1, alors g(3) + g(−1) = 10 + (−2) = 8, 2g(5) = 2 × 16 = 32 et g(5) ÷ g(1) = 16 ÷ 4 = 4. Trois erreurs classiques : (1) f(x + 2) n’est PAS f(x) + 2. f(x + 2) change l’ENTRÉE (on avance de 2), f(x) + 2 change la SORTIE (on ajoute 2 à la fin). Avec f(x) = x² − 3x et x = 4 : f(6) = 36 − 18 = 18, mais f(4) + 2 = 4 + 2 = 6. (2) f(2x) n’est pas 2f(x) : plus haut, f(2x) = 4x² − 6x mais 2f(x) = 2x² − 6x. (3) g(5) ÷ g(1) n’est pas 5 ÷ 1 : on ne « simplifie » pas par g. Ces raccourcis ne marchent que pour des fonctions particulières (par exemple, f(x + 2) = f(x) + 2 pour tout x seulement si f(x) = x + c) ; en général, on remplace et on calcule.",
+   "RÉSOUDRE f(x) = k : DE L’IMAGE VERS L’ANTÉCÉDENT. Calculer une image va de l’entrée vers la sortie. Souvent, la question va dans l’autre sens : « pour quel x a-t-on f(x) = 27 ? » Écris l’équation et résous-la comme en M8.A1. f(x) = 5x − 8 et f(x) = 27 : 5x − 8 = 27, 5x = 35, x = 7 ; vérifie : f(7) = 35 − 8 = 27 ✓. Une fonction du second degré peut donner DEUX antécédents pour une même image, car la parabole est symétrique (M8.A6) : f(x) = x² − 6 et f(x) = 43 donnent x² = 49, donc x = 7 ou x = −7. Si le second membre n’est pas 0, ramène tout d’un côté puis factorise : f(x) = x² − 5x et f(x) = 14 donnent x² − 5x − 14 = 0, (x − 7)(x + 2) = 0, x = 7 ou x = −2. Quand tu dois taper une telle réponse, la question demande un seul nombre, comme « la solution positive » ou « la somme des solutions » (ici 7 + (−2) = 5). Où deux fonctions sont-elles égales ? Résous f(x) = g(x). Avec f(x) = 3x − 4 et g(x) = x + 10 : 3x − 4 = x + 10, donc x = 7, et les deux images valent 17 — les courbes se coupent en (7, 17). Certaines équations f(x) = k n’ont AUCUNE solution : x² + 1 = 0 n’en a pas, car x² + 1 n’est jamais inférieur à 1.",
+   "ENSEMBLE DE DÉFINITION ET ENSEMBLE IMAGE. L’ensemble de définition (ou domaine) d’une fonction est l’ensemble de toutes les entrées permises ; l’ensemble image est l’ensemble de toutes les sorties réellement obtenues. À partir d’une liste de couples {(1, 4), (2, 7), (3, 4), (5, 9)} : le domaine est {1, 2, 3, 5} et l’ensemble image est {4, 7, 9} — on n’écrit le 4 répété qu’une fois, donc l’ensemble image a 3 valeurs. Un diagramme sagittal (des flèches des entrées vers les sorties) et un tableau fonctionnent de la même façon : les entrées forment le domaine, les sorties effectivement atteintes forment l’ensemble image. Rappel du test : chaque entrée a exactement une sortie, mais deux entrées peuvent partager une sortie (1 et 3 vont toutes deux vers 4 — c’est permis). Pour une courbe décrite en mots, lis le domaine sur l’axe horizontal et l’ensemble image sur l’axe vertical : « un segment de (−2, 1) à (4, 13), extrémités comprises » a pour domaine −2 ≤ x ≤ 4 et pour ensemble image 1 ≤ y ≤ 13. Il y a deux façons d’écrire un tel ensemble. Avec une inégalité : 2 ≤ x ≤ 7. Avec un intervalle : en France et en Haïti, on écrit [2 ; 7], le crochet tourné vers l’intérieur quand l’extrémité est comprise et vers l’extérieur quand elle ne l’est pas, donc 2 < x ≤ 7 s’écrit ]2 ; 7] et x ≥ 2 s’écrit [2 ; +∞[ — l’infini est toujours exclu. (Dans beaucoup de pays, on écrit [2, 7], (2, 7] et [2, ∞) : une parenthèse ronde à la place du crochet tourné vers l’extérieur.) « Tous les nombres réels » s’écrit ℝ ou ]−∞ ; +∞[.",
+   "LES RESTRICTIONS NATURELLES D’UNE FORMULE. Quand une fonction n’est donnée que par une formule, son domaine est l’ensemble des nombres pour lesquels la formule a un sens. Deux choses posent problème dans les réels. (1) La division par zéro : dans f(x) = 1/(x − 3), le dénominateur vaut 0 quand x = 3, donc le domaine est l’ensemble des réels sauf 3 (x ≠ 3). Pour 5/(2x − 9), résous 2x − 9 = 0 : x = 4,5 est interdit. (2) La racine carrée d’un nombre négatif : dans g(x) = √(x − 2), il faut x − 2 ≥ 0, donc le domaine est x ≥ 2, c’est-à-dire [2 ; +∞[. Pour √(3x − 12), il faut 3x − 12 ≥ 0, donc x ≥ 4. Attention à la différence : √0 = 0 existe, donc 2 EST dans le domaine de √(x − 2), mais 3 N’EST PAS dans le domaine de 1/(x − 3). Les polynômes comme 4x − 3 ou x² + 1 n’ont aucune restriction : leur domaine est ℝ. Pour l’ensemble image, il faut réfléchir aux sorties possibles : √(x − 2) n’est jamais négatif, donc son ensemble image est y ≥ 0 ; x² n’est jamais négatif, donc x² + 1 ≥ 1 et l’ensemble image de x² + 1 est y ≥ 1, soit [1 ; +∞[ ; 1/(x − 3) peut valoir n’importe quel nombre sauf 0 (une fraction de numérateur 1 n’est jamais nulle).",
+   "LES RESTRICTIONS DU CONTEXTE, ET L’IMAGE SUR UN DOMAINE RESTREINT. Dans une situation réelle, c’est la situation qui fixe le domaine. Une école vend des billets de concert à 150 gourdes et dispose de 40 places : la recette est R(n) = 150n, mais n doit être un nombre ENTIER de 0 à 40. Ce domaine {0, 1, 2, …, 40} compte 41 valeurs et il est DISCRET (des points séparés ; la courbe est une rangée de points), et l’ensemble image est {0, 150, 300, …, 6000}. Une pierre qui tombe pendant 0 à 10 secondes a un temps 0 ≤ t ≤ 10, qui est CONTINU (toutes les valeurs intermédiaires, y compris 2,75 s ; la courbe est d’un seul trait). Pour une fonction affine sur un intervalle, l’ensemble image va de l’image d’une extrémité à celle de l’autre : f(x) = 3x + 1 sur 2 ≤ x ≤ 7 a pour ensemble image 7 ≤ y ≤ 22, soit [7 ; 22] ; si la pente est négative, les extrémités s’inversent (g(x) = 10 − 2x sur [1 ; 4] a pour ensemble image [2 ; 8]). Pour une fonction du second degré, regarde si le sommet est dans l’intervalle : h(x) = x² − 4 sur −1 ≤ x ≤ 3 a pour extrémités h(−1) = −3 et h(3) = 5, mais le sommet x = 0 est à l’intérieur, et h(0) = −4 est plus petit que les deux. L’ensemble image est donc −4 ≤ y ≤ 5, et non −3 ≤ y ≤ 5. Demande-toi toujours : la plus petite ou la plus grande sortie est-elle au milieu ?",
+   "LES FONCTIONS COMPOSÉES : UNE MACHINE APRÈS L’AUTRE. Si l’on envoie la sortie d’une fonction dans une autre, on obtient une fonction composée. f(g(x)) — qu’on écrit aussi (f ∘ g)(x) et qu’on lit « f rond g de x » — signifie : appliquer g D’ABORD, puis f au résultat. On travaille de l’intérieur vers l’extérieur. Avec f(x) = 2x + 5 et g(x) = x² : f(g(3)) = f(9) = 23, mais g(f(3)) = g(11) = 121. L’ordre compte : f(g(x)) et g(f(x)) sont en général différentes. Pour trouver l’expression de la composée, mets tout g(x) à la place de x dans f : avec f(x) = 2x + 1 et g(x) = x + 3, f(g(x)) = 2(x + 3) + 1 = 2x + 7, tandis que g(f(x)) = (2x + 1) + 3 = 2x + 4. Une fonction peut se composer avec elle-même : si f(x) = x² − 5, alors f(f(2)) = f(−1) = −4. Les composées apparaissent chaque fois qu’un changement en suit un autre : dollars → gourdes, puis moins des frais de transfert ; degrés Celsius → kelvins, puis autre chose. Avec le taux d’exemple g(d) = 130d (gourdes pour d dollars) et les frais f(G) = G − 250, la somme reçue est f(g(d)) = 130d − 250 : 150 dollars donnent 19 500 − 250 = 19 250 gourdes. Une précaution : l’entrée de f(g(x)) doit d’abord être permise pour g, puis la sortie de g doit être permise pour f.",
+   "LA FONCTION RÉCIPROQUE : LE BOUTON « ANNULER ». La réciproque de f, notée f⁻¹, ramène chaque image de f à son antécédent : si f(4) = 7, alors f⁻¹(7) = 4. Pour une fonction faite d’étapes, inverse les étapes ET leur ordre, avec l’opération contraire à chaque fois — comme on enlève les chaussures avant les chaussettes. f(x) = 4x − 9 signifie « × 4, puis − 9 » ; la réciproque est « + 9, puis ÷ 4 » : f⁻¹(x) = (x + 9)/4, donc f⁻¹(11) = 20 ÷ 4 = 5, et on a bien f(5) = 11. Algébriquement, c’est transformer une formule (M8.A1) : écris y = 4x − 9, isole x, x = (y + 9)/4, puis renomme la lettre. Appliquer une fonction puis sa réciproque ramène au point de départ : f(f⁻¹(x)) = x et f⁻¹(f(x)) = x. Attention : le −1 n’est PAS un exposant ici ; f⁻¹(x) n’est pas 1/f(x). Et toutes les fonctions n’ont pas de réciproque. Pour f(x) = x² sur tous les réels, f(3) = 9 et f(−3) = 9 : devant la sortie 9, le « retour » ne peut pas savoir s’il faut répondre 3 ou −3, donc il n’existe pas de fonction réciproque. Une fonction n’a de réciproque que si deux entrées différentes n’ont jamais la même sortie (chaque image vient d’un seul antécédent). Dans la partie avancée, tu verras comment restreindre le domaine (par exemple à x ≥ 0) règle ce problème.",
+   "MODÉLISER AVEC DES FONCTIONS ET VÉRIFIER SON TRAVAIL. Dans un vrai problème, nomme d’abord les fonctions en mots, avec les unités : « T(d) = le prix du tap-tap en gourdes pour d kilomètres ». Puis fixe le domaine d’après la situation, écris la formule, et seulement ensuite calcule. Utilise chaque outil pour ce qu’il fait le mieux : calculer une image répond à « quelle sortie pour cette entrée ? » ; résoudre f(x) = k répond à « quelle entrée donne cette sortie ? » ; l’ensemble image répond à « quelles sorties sont possibles ? » ; une composée enchaîne deux étapes ; et la réciproque répond à la question inverse pour toutes les sorties à la fois. Vérifie de deux façons. Remplace : si tu as trouvé x = 7 pour f(x) = 27, calcule f(7). Utilise les outils intégrés : dans le tableur, une colonne d’entrées et une colonne avec une formule comme =2*A2−3 donnent tout un tableau de valeurs d’un coup, et le traceur intégré montre la courbe de y = (2x − 3)^2 + 1, pour voir son point le plus bas et si deux entrées ont la même sortie. Rien ne doit être fait à la main sur papier : tape, calcule, vérifie."
+  ],
+  "ht": [
+   "NOTASYON FONKSYON. Nan leson sou dwat yo (M8.A3), ou te wè lide prensipal la: yon fonksyon bay egzakteman yon sèl rezilta pou chak antre, epi f(4) vle di « rezilta f lè antre a se 4 ». Kounye a, notasyon an tounen yon zouti travay. Yon fonksyon ka gen nenpòt non — f, g, h, oswa yon lèt ki fè w sonje sitiyasyon an, tankou C pou yon pri oswa T pou yon tanperati — e lèt antre a ka nenpòt lèt tou: f(x) = 3x − 5, g(t) = 20 + 4t ak h(n) = n² − 1 se tout fonksyon. Lèt antre a se sèlman yon bwat vid: f(x) = 3x − 5 ak f(u) = 3u − 5 se menm fonksyon an. Pou kalkile, retire lèt la epi mete nonb lan, TOUJOU nan parantèz. Ak f(x) = x² − 3x: f(−2) = (−2)² − 3 × (−2) = 4 + 6 = 10 (kare a an premye, e (−2)² se +4). Ak h(x) = 6x − 1: h(2/3) = 6 × 2/3 − 1 = 4 − 1 = 3. f(a) se yon NONB (yon rezilta), se pa f fwa a; fonksyon an limenm, se règ f la.",
+   "ANTRE KI SE EKSPRESYON, AK KONBINE REZILTA. Antre a ka yon ekspresyon: ranplase CHAK x pa tout ekspresyon an nan parantèz. Ak f(x) = x² − 3x: f(a + 1) = (a + 1)² − 3(a + 1) = a² + 2a + 1 − 3a − 3 = a² − a − 2, epi f(2x) = (2x)² − 3(2x) = 4x² − 6x. Rezilta yo se nonb òdinè, kidonk ou ka adisyone, miltipliye oswa divize yo: si g(x) = 3x + 1, alò g(3) + g(−1) = 10 + (−2) = 8, 2g(5) = 2 × 16 = 32, epi g(5) ÷ g(1) = 16 ÷ 4 = 4. Twa erè klasik: (1) f(x + 2) PA f(x) + 2. f(x + 2) chanje ANTRE a (ale 2 pi lwen), f(x) + 2 chanje REZILTA a (ajoute 2 nan fen). Ak f(x) = x² − 3x ak x = 4: f(6) = 36 − 18 = 18, men f(4) + 2 = 4 + 2 = 6. (2) f(2x) pa 2f(x): pi wo a, f(2x) = 4x² − 6x men 2f(x) = 2x² − 6x. (3) g(5) ÷ g(1) pa 5 ÷ 1 — ou pa ka « senplifye » g la. Rakousi sa yo mache sèlman pou kèk fonksyon espesyal (pa egzanp, f(x + 2) = f(x) + 2 pou tout x sèlman si f(x) = x + c); an jeneral, ranplase epi kalkile.",
+   "REZOUD f(x) = k: SOTI NAN REZILTA A POU RETOUNEN NAN ANTRE A. Kalkile ale de antre → rezilta. Souvan, kesyon an ale nan lòt sans lan: « pou ki x f(x) = 27? » Ekri ekwasyon an epi rezoud li tankou nan M8.A1. f(x) = 5x − 8 ak f(x) = 27: 5x − 8 = 27, 5x = 35, x = 7; verifye f(7) = 35 − 8 = 27 ✓. Yon fonksyon dezyèm degre ka bay DE antre pou yon sèl rezilta, paske parabòl la simetrik (M8.A6): f(x) = x² − 6 ak f(x) = 43 bay x² = 49, kidonk x = 7 oswa x = −7. Si bò dwat la pa 0, mete tout bagay sou yon bò epi faktorize: f(x) = x² − 5x ak f(x) = 14 bay x² − 5x − 14 = 0, (x − 7)(x + 2) = 0, x = 7 oswa x = −2. Lè ou dwe tape yon repons konsa, kesyon an ap mande yon sèl nonb, tankou « solisyon pozitif la » oswa « sòm solisyon yo » (isit la 7 + (−2) = 5). Ki kote de fonksyon egal? Rezoud f(x) = g(x). Ak f(x) = 3x − 4 ak g(x) = x + 10: 3x − 4 = x + 10, kidonk x = 7, e de rezilta yo se 17 — grafik yo kwaze nan (7, 17). Gen ekwasyon f(x) = k ki pa gen OKENN solisyon: x² + 1 = 0 pa genyen, paske x² + 1 pa janm pi piti pase 1.",
+   "DOMÈN AK ANSANM VALÈ. Domèn yon fonksyon se ansanm tout antre li gen dwa pran; ansanm valè a (yo rele l « imaj » tou) se ansanm tout rezilta li bay vre. Apati yon lis koup {(1, 4), (2, 7), (3, 4), (5, 9)}: domèn nan se {1, 2, 3, 5} e ansanm valè a se {4, 7, 9} — ekri 4 ki repete a yon sèl fwa, kidonk ansanm valè a gen 3 valè. Yon dyagram flèch (flèch ki soti nan antre yo al nan rezilta yo) ak yon tablo mache menm jan an: antre yo fòme domèn nan, rezilta yo rive jwenn vre fòme ansanm valè a. Sonje tès la: chak antre gen egzakteman yon rezilta, men de antre ka pataje yon rezilta (1 ak 3 tou de ale nan 4 — sa bon). Pou yon grafik yo dekri ak mo, li domèn nan sou aks orizontal la e ansanm valè a sou aks vètikal la: « yon segman soti nan (−2, 1) rive nan (4, 13), bout yo ladan » gen domèn −2 ≤ x ≤ 4 ak ansanm valè 1 ≤ y ≤ 13. Gen de fason pou ekri yon ansanm konsa. Ak yon inegalite: 2 ≤ x ≤ 7. Ak yon entèval: [2, 7], kote yon kwochè kare vle di bout la ladan e yon parantèz won vle di li pa ladan, kidonk 2 < x ≤ 7 se (2, 7], e x ≥ 2 se [2, ∞) — enfini toujou gen yon parantèz won. (An Frans ak an Ayiti, yo souvan ekri [2 ; 7] ak ]2 ; 7], ak kwochè a vire deyò pou yon bout ki pa ladan.) « Tout nonb reyèl » ekri ℝ oswa (−∞, ∞).",
+   "RESTRIKSYON NATIRÈL YON FÒMIL. Lè yo bay yon fonksyon sèlman ak yon fòmil, domèn li se tout nonb kote fòmil la gen sans. De bagay pa mache nan nonb reyèl yo. (1) Divize pa zewo: nan f(x) = 1/(x − 3), denominatè a vin 0 lè x = 3, kidonk domèn nan se tout nonb reyèl eksepte 3 (x ≠ 3). Pou 5/(2x − 9), rezoud 2x − 9 = 0: x = 4.5 pa gen dwa. (2) Rasin kare yon nonb negatif: nan g(x) = √(x − 2) nou bezwen x − 2 ≥ 0, kidonk domèn nan se x ≥ 2, sa vle di [2, ∞). Pou √(3x − 12) nou bezwen 3x − 12 ≥ 0, kidonk x ≥ 4. Gade diferans lan: √0 = 0 egziste, kidonk 2 NAN domèn √(x − 2), men 3 PA nan domèn 1/(x − 3). Polinòm tankou 4x − 3 oswa x² + 1 pa gen okenn restriksyon: domèn yo se ℝ. Pou ansanm valè a, reflechi sou ki rezilta ki posib: √(x − 2) pa janm negatif, kidonk ansanm valè li se y ≥ 0; x² pa janm negatif, kidonk x² + 1 ≥ 1 e ansanm valè x² + 1 se y ≥ 1, sa vle di [1, ∞); 1/(x − 3) ka bay nenpòt nonb eksepte 0 (yon fraksyon ak 1 anwo pa janm 0).",
+   "RESTRIKSYON KONTÈKS LA, AK ANSANM VALÈ SOU YON DOMÈN LIMITE. Nan yon sitiyasyon reyèl, se sitiyasyon an ki deside domèn nan. Yon lekòl vann tikè konsè a 150 goud chak e li gen 40 plas: lajan ki antre a se R(n) = 150n, men n dwe yon nonb ANTYE soti 0 rive 40. Domèn sa a {0, 1, 2, …, 40} gen 41 valè e li DISKRÈ (pwen separe; grafik la se yon ranje pwen), e ansanm valè a se {0, 150, 300, …, 6000}. Yon wòch k ap tonbe pandan 0 rive 10 segonn gen tan 0 ≤ t ≤ 10, ki KONTINI (tout valè ki nan mitan, menm 2.75 s; grafik la se yon liy san koupi). Pou yon fonksyon lineyè sou yon entèval, ansanm valè a ale de rezilta yon bout rive nan rezilta lòt bout la: f(x) = 3x + 1 sou 2 ≤ x ≤ 7 gen ansanm valè 7 ≤ y ≤ 22, sa vle di [7, 22]; si pant lan negatif, bout yo chanje plas (g(x) = 10 − 2x sou [1, 4] gen ansanm valè [2, 8]). Pou yon fonksyon dezyèm degre, gade si somè a anndan entèval la: h(x) = x² − 4 sou −1 ≤ x ≤ 3 gen bout h(−1) = −3 ak h(3) = 5, men somè x = 0 anndan, e h(0) = −4 pi piti pase tou de. Kidonk ansanm valè a se −4 ≤ y ≤ 5, pa −3 ≤ y ≤ 5. Toujou mande tèt ou: èske pi piti oswa pi gwo rezilta a nan mitan an?",
+   "FONKSYON KONPOZE: YON MACHIN APRE YON LÒT. Si ou voye rezilta yon fonksyon nan yon lòt, ou jwenn yon fonksyon konpoze. f(g(x)) — yo ekri l tou (f ∘ g)(x), e yo li l « f de g de x » oswa « f apre g » — vle di: fè g AN PREMYE, apre sa aplike f sou rezilta a. Travay soti anndan pou ale deyò. Ak f(x) = 2x + 5 ak g(x) = x²: f(g(3)) = f(9) = 23, men g(f(3)) = g(11) = 121. Lòd la enpòtan: f(g(x)) ak g(f(x)) pi souvan diferan. Pou jwenn ekspresyon konpoze a, mete tout g(x) nan plas x nan f: ak f(x) = 2x + 1 ak g(x) = x + 3, f(g(x)) = 2(x + 3) + 1 = 2x + 7, alòske g(f(x)) = (2x + 1) + 3 = 2x + 4. Yon fonksyon ka konpoze ak tèt li: si f(x) = x² − 5, alò f(f(2)) = f(−1) = −4. Fonksyon konpoze parèt chak fwa yon chanjman swiv yon lòt: dola → goud, apre sa mwens yon frè transfè; Celsius → kelvin, apre sa yon lòt bagay. Ak to egzanp g(d) = 130d (goud pou d dola) ak frè f(G) = G − 250, kòb moun nan resevwa se f(g(d)) = 130d − 250, kidonk 150 dola bay 19 500 − 250 = 19 250 goud. Yon prekosyon: antre f(g(x)) dwe gen dwa antre nan g an premye, epi rezilta g dwe gen dwa antre nan f.",
+   "FONKSYON ENVÈS: BOUTON « DEFÈT » LA. Envès f, yo ekri l f⁻¹, mennen chak rezilta f tounen nan antre li: si f(4) = 7, alò f⁻¹(7) = 4. Pou yon fonksyon ki fèt ak etap, ranvèse etap yo AK lòd yo, ak operasyon opoze a chak fwa — tankou ou retire soulye anvan chosèt. f(x) = 4x − 9 vle di « × 4, apre − 9 »; envès la se « + 9, apre ÷ 4 »: f⁻¹(x) = (x + 9)/4, kidonk f⁻¹(11) = 20 ÷ 4 = 5, e vre f(5) = 11. An aljèb, se chanje sijè yon fòmil (M8.A1): ekri y = 4x − 9, izole x, x = (y + 9)/4, epi chanje non lèt la. Fè yon fonksyon epi envès li mennen w tounen kote ou te kòmanse: f(f⁻¹(x)) = x ak f⁻¹(f(x)) = x. Atansyon: −1 la PA yon pisans isit la; f⁻¹(x) pa 1/f(x). Epi se pa tout fonksyon ki gen envès. Pou f(x) = x² sou tout nonb reyèl, f(3) = 9 ak f(−3) = 9: devan rezilta 9, « defèt » la pa ka konnen si pou l reponn 3 oswa −3, kidonk pa gen fonksyon envès. Yon fonksyon gen envès sèlman si de antre diferan pa janm bay menm rezilta (chak rezilta soti nan yon sèl antre). Nan pati avanse a, w ap wè kijan limite domèn nan (pa egzanp a x ≥ 0) ka rezoud pwoblèm sa a.",
+   "MODELIZE AK FONKSYON E VERIFYE TRAVAY OU. Nan yon vrè pwoblèm, premye bagay, bay fonksyon yo non ak mo, ak inite yo: « T(d) = pri tap-tap la an goud pou d kilomèt ». Apre sa, deside domèn nan dapre sitiyasyon an, ekri fòmil la, epi se sèlman lè sa a pou w kalkile. Sèvi ak chak zouti pou sa li fè pi byen: kalkile reponn « ki rezilta pou antre sa a? »; rezoud f(x) = k reponn « ki antre ki bay rezilta sa a? »; ansanm valè a reponn « ki rezilta ki posib menm? »; yon konpoze mete de etap youn dèyè lòt; e envès la reponn kesyon ranvèse a pou tout rezilta an menm tan. Verifye de fason. Ranplase: si ou jwenn x = 7 pou f(x) = 27, kalkile f(7). Sèvi ak zouti entegre yo: nan fèy kalkil la, yon kolòn antre ak yon kolòn ak yon fòmil tankou =2*A2−3 ba ou tout yon tablo rezilta yon sèl kou, e grafè entegre a montre grafik y = (2x − 3)^2 + 1, pou w wè pwen ki pi ba a ak si de antre bay menm rezilta. Pa gen anyen pou fè ak men sou papye — tape, kalkile, verifye."
+  ],
+  "es": [
+   "LA NOTACIÓN DE FUNCIONES. En la lección sobre rectas (M8.A3) viste la idea clave: una función da exactamente una salida para cada entrada, y f(4) significa «la salida de f cuando la entrada es 4». Ahora usamos la notación como herramienta de trabajo. Una función puede tener cualquier nombre —f, g, h, o una letra que recuerde la situación, como C para un costo o T para una temperatura— y su letra de entrada también: f(x) = 3x − 5, g(t) = 20 + 4t y h(n) = n² − 1 son todas funciones. La letra de entrada es solo una casilla vacía: f(x) = 3x − 5 y f(u) = 3u − 5 son la misma función. Para evaluar, quita la letra y pon el número, SIEMPRE entre paréntesis. Con f(x) = x² − 3x: f(−2) = (−2)² − 3 × (−2) = 4 + 6 = 10 (primero el cuadrado, y (−2)² es +4). Con h(x) = 6x − 1: h(2/3) = 6 × 2/3 − 1 = 4 − 1 = 3. f(a) es un NÚMERO (una salida), no f por a; la función en sí es la regla f.",
+   "ENTRADAS QUE SON EXPRESIONES Y SALIDAS QUE SE COMBINAN. La entrada puede ser una expresión: sustituye CADA x por toda la expresión entre paréntesis. Con f(x) = x² − 3x: f(a + 1) = (a + 1)² − 3(a + 1) = a² + 2a + 1 − 3a − 3 = a² − a − 2, y f(2x) = (2x)² − 3(2x) = 4x² − 6x. Las salidas son números normales, así que se pueden sumar, multiplicar o dividir: si g(x) = 3x + 1, entonces g(3) + g(−1) = 10 + (−2) = 8, 2g(5) = 2 × 16 = 32 y g(5) ÷ g(1) = 16 ÷ 4 = 4. Tres errores clásicos: (1) f(x + 2) NO es f(x) + 2. f(x + 2) cambia la ENTRADA (avanzar 2), f(x) + 2 cambia la SALIDA (sumar 2 al final). Con f(x) = x² − 3x y x = 4: f(6) = 36 − 18 = 18, pero f(4) + 2 = 4 + 2 = 6. (2) f(2x) no es 2f(x): arriba, f(2x) = 4x² − 6x pero 2f(x) = 2x² − 6x. (3) g(5) ÷ g(1) no es 5 ÷ 1: la g no se «simplifica». Estos atajos solo funcionan con funciones especiales (por ejemplo, f(x + 2) = f(x) + 2 para todo x solo si f(x) = x + c); en general, sustituye y calcula.",
+   "RESOLVER f(x) = k: DE LA SALIDA A LA ENTRADA. Evaluar va de la entrada a la salida. A menudo la pregunta va al revés: «¿para qué x es f(x) = 27?». Escribe la ecuación y resuélvela como en M8.A1. f(x) = 5x − 8 y f(x) = 27: 5x − 8 = 27, 5x = 35, x = 7; comprueba: f(7) = 35 − 8 = 27 ✓. Una cuadrática puede dar DOS entradas para una salida, porque la parábola es simétrica (M8.A6): f(x) = x² − 6 y f(x) = 43 dan x² = 49, así que x = 7 o x = −7. Si el lado derecho no es 0, primero pasa todo a un lado y factoriza: f(x) = x² − 5x y f(x) = 14 dan x² − 5x − 14 = 0, (x − 7)(x + 2) = 0, x = 7 o x = −2. Cuando tengas que escribir una respuesta así, la pregunta pedirá un solo número, como «la solución positiva» o «la suma de las soluciones» (aquí 7 + (−2) = 5). ¿Dónde son iguales dos funciones? Resuelve f(x) = g(x). Con f(x) = 3x − 4 y g(x) = x + 10: 3x − 4 = x + 10, así que x = 7, y las dos salidas valen 17: las gráficas se cortan en (7, 17). Algunas ecuaciones f(x) = k NO tienen solución: x² + 1 = 0 no tiene ninguna, porque x² + 1 nunca es menor que 1.",
+   "DOMINIO Y RECORRIDO. El dominio de una función es el conjunto de todas las entradas permitidas; el recorrido (también llamado rango o imagen) es el conjunto de todas las salidas que realmente produce. A partir de una lista de pares {(1, 4), (2, 7), (3, 4), (5, 9)}: el dominio es {1, 2, 3, 5} y el recorrido es {4, 7, 9}; el 4 repetido se escribe una sola vez, así que el recorrido tiene 3 valores. Un diagrama de flechas (de las entradas a las salidas) y una tabla funcionan igual: las entradas forman el dominio y las salidas que realmente se alcanzan forman el recorrido. Recuerda la prueba: cada entrada tiene exactamente una salida, pero dos entradas pueden compartir una salida (1 y 3 van ambas a 4, y está permitido). En una gráfica descrita con palabras, lee el dominio en el eje horizontal y el recorrido en el vertical: «un segmento de (−2, 1) a (4, 13), con los extremos incluidos» tiene dominio −2 ≤ x ≤ 4 y recorrido 1 ≤ y ≤ 13. Hay dos maneras de escribir un conjunto así. Con una desigualdad: 2 ≤ x ≤ 7. Con un intervalo: [2, 7], donde el corchete significa que el extremo está incluido y el paréntesis que no lo está, así que 2 < x ≤ 7 es (2, 7] y x ≥ 2 es [2, ∞); el infinito siempre lleva paréntesis. (En Francia y en Haití se escribe a menudo [2 ; 7] y ]2 ; 7], con el corchete hacia fuera para un extremo excluido). «Todos los números reales» se escribe ℝ o (−∞, ∞).",
+   "RESTRICCIONES NATURALES DE UNA FÓRMULA. Cuando una función se da solo con una fórmula, su dominio son todos los números para los que la fórmula tiene sentido. En los números reales fallan dos cosas. (1) La división entre cero: en f(x) = 1/(x − 3) el denominador vale 0 cuando x = 3, así que el dominio son todos los reales excepto 3 (x ≠ 3). Para 5/(2x − 9), resuelve 2x − 9 = 0: x = 4,5 no está permitido. (2) La raíz cuadrada de un número negativo: en g(x) = √(x − 2) necesitamos x − 2 ≥ 0, así que el dominio es x ≥ 2, es decir, [2, ∞). Para √(3x − 12) necesitamos 3x − 12 ≥ 0, así que x ≥ 4. Fíjate en la diferencia: √0 = 0 existe, así que 2 SÍ está en el dominio de √(x − 2), pero 3 NO está en el dominio de 1/(x − 3). Los polinomios como 4x − 3 o x² + 1 no tienen restricción: su dominio es ℝ. Para el recorrido hay que pensar qué salidas son posibles: √(x − 2) nunca es negativa, así que su recorrido es y ≥ 0; x² nunca es negativo, así que x² + 1 ≥ 1 y el recorrido de x² + 1 es y ≥ 1, es decir, [1, ∞); 1/(x − 3) puede valer cualquier número excepto 0 (una fracción con numerador 1 nunca es 0).",
+   "RESTRICCIONES DEL CONTEXTO Y RECORRIDO EN UN DOMINIO RESTRINGIDO. En una situación real, la situación decide el dominio. Una escuela vende entradas de concierto a 150 gourdes cada una y tiene 40 asientos: el ingreso es R(n) = 150n, pero n debe ser un número ENTERO de 0 a 40. Ese dominio {0, 1, 2, …, 40} tiene 41 valores y es DISCRETO (puntos separados; la gráfica es una fila de puntos), y el recorrido es {0, 150, 300, …, 6000}. Una piedra que cae durante 0 a 10 segundos tiene un tiempo 0 ≤ t ≤ 10, que es CONTINUO (todos los valores intermedios, incluso 2,75 s; la gráfica es una curva sin cortes). Para una función lineal en un intervalo, el recorrido va de la salida de un extremo a la del otro: f(x) = 3x + 1 en 2 ≤ x ≤ 7 tiene recorrido 7 ≤ y ≤ 22, es decir, [7, 22]; si la pendiente es negativa, los extremos se intercambian (g(x) = 10 − 2x en [1, 4] tiene recorrido [2, 8]). Para una cuadrática, mira si el vértice está dentro del intervalo: h(x) = x² − 4 en −1 ≤ x ≤ 3 tiene extremos h(−1) = −3 y h(3) = 5, pero el vértice x = 0 está dentro, y h(0) = −4 es menor que ambos. Así que el recorrido es −4 ≤ y ≤ 5, no −3 ≤ y ≤ 5. Pregúntate siempre: ¿la salida más baja o más alta está en el medio?",
+   "FUNCIONES COMPUESTAS: UNA MÁQUINA DESPUÉS DE OTRA. Si metes la salida de una función en otra, obtienes una función compuesta. f(g(x)) —también escrita (f ∘ g)(x) y leída «f de g de x» o «f compuesta con g»— significa: aplicar g PRIMERO y después f al resultado. Se trabaja de dentro hacia fuera. Con f(x) = 2x + 5 y g(x) = x²: f(g(3)) = f(9) = 23, pero g(f(3)) = g(11) = 121. El orden importa: f(g(x)) y g(f(x)) suelen ser distintas. Para hallar la expresión compuesta, pon todo g(x) en lugar de x en f: con f(x) = 2x + 1 y g(x) = x + 3, f(g(x)) = 2(x + 3) + 1 = 2x + 7, mientras que g(f(x)) = (2x + 1) + 3 = 2x + 4. Una función se puede componer consigo misma: si f(x) = x² − 5, entonces f(f(2)) = f(−1) = −4. Las compuestas aparecen siempre que un cambio sigue a otro: dólares → gourdes y luego menos una comisión de envío; grados Celsius → kelvin y luego otra cosa. Con la tasa de ejemplo g(d) = 130d (gourdes por d dólares) y la comisión f(G) = G − 250, lo que se recibe es f(g(d)) = 130d − 250, así que 150 dólares dan 19 500 − 250 = 19 250 gourdes. Una precaución: la entrada de f(g(x)) debe estar permitida primero en g, y luego la salida de g debe estar permitida en f.",
+   "FUNCIONES INVERSAS: EL BOTÓN DE DESHACER. La inversa de f, escrita f⁻¹, lleva cada salida de f de vuelta a su entrada: si f(4) = 7, entonces f⁻¹(7) = 4. Para una función hecha de pasos, invierte los pasos Y su orden, con la operación contraria cada vez, como quitarse los zapatos antes que los calcetines. f(x) = 4x − 9 significa «× 4, luego − 9»; la inversa es «+ 9, luego ÷ 4»: f⁻¹(x) = (x + 9)/4, así que f⁻¹(11) = 20 ÷ 4 = 5, y en efecto f(5) = 11. En álgebra, es despejar una variable (M8.A1): escribe y = 4x − 9, despeja x, x = (y + 9)/4, y cambia el nombre de la letra. Aplicar una función y luego su inversa te devuelve al punto de partida: f(f⁻¹(x)) = x y f⁻¹(f(x)) = x. Cuidado: el −1 NO es un exponente aquí; f⁻¹(x) no es 1/f(x). Y no todas las funciones tienen inversa. Para f(x) = x² en todos los reales, f(3) = 9 y f(−3) = 9: ante la salida 9, el «deshacer» no puede saber si responder 3 o −3, así que no existe función inversa. Una función tiene inversa solo si dos entradas distintas nunca comparten salida (cada salida viene de una sola entrada). En la parte avanzada verás cómo restringir el dominio (por ejemplo a x ≥ 0) resuelve este problema.",
+   "MODELIZAR CON FUNCIONES Y COMPROBAR TU TRABAJO. En problemas reales, primero nombra las funciones con palabras y unidades: «T(d) = la tarifa del tap-tap en gourdes para d kilómetros». Luego decide el dominio según la situación, escribe la fórmula y solo entonces calcula. Usa cada herramienta para lo que mejor hace: evaluar responde «¿qué salida para esta entrada?»; resolver f(x) = k responde «¿qué entrada da esta salida?»; el recorrido responde «¿qué salidas son posibles?»; una compuesta encadena dos pasos; y la inversa responde la pregunta al revés para todas las salidas a la vez. Comprueba de dos maneras. Sustituye: si hallaste x = 7 para f(x) = 27, calcula f(7). Usa las herramientas integradas: en la hoja de cálculo, una columna de entradas y otra con una fórmula como =2*A2−3 dan toda una tabla de salidas de una vez, y el graficador integrado muestra la gráfica de y = (2x − 3)^2 + 1, para ver su punto más bajo y si dos entradas comparten salida. No hay que hacer nada a mano en papel: escribe, calcula, comprueba."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "f(x) = 2x² − 3x. Find f(−2) and f(a + 1), and show with x = 3 that f(x + 2) ≠ f(x) + 2.",
+    "fr": "f(x) = 2x² − 3x. Calcule f(−2) et f(a + 1), et montre avec x = 3 que f(x + 2) ≠ f(x) + 2.",
+    "ht": "f(x) = 2x² − 3x. Kalkile f(−2) ak f(a + 1), epi montre ak x = 3 ke f(x + 2) ≠ f(x) + 2.",
+    "es": "f(x) = 2x² − 3x. Halla f(−2) y f(a + 1), y muestra con x = 3 que f(x + 2) ≠ f(x) + 2."
+   },
+   "steps": {
+    "en": [
+     "Put −2 in brackets everywhere x appears: f(−2) = 2 × (−2)² − 3 × (−2). Square first: (−2)² = 4, so f(−2) = 8 + 6 = 14.",
+     "Put the whole expression a + 1 in brackets: f(a + 1) = 2(a + 1)² − 3(a + 1) = 2(a² + 2a + 1) − 3a − 3 = 2a² + 4a + 2 − 3a − 3 = 2a² + a − 1.",
+     "Check the expression with a number: a = 1 gives 2 + 1 − 1 = 2, and f(2) = 8 − 6 = 2 ✓.",
+     "With x = 3: f(3 + 2) = f(5) = 50 − 15 = 35, while f(3) + 2 = (18 − 9) + 2 = 11. 35 ≠ 11, so f(x + 2) ≠ f(x) + 2: changing the input is not the same as changing the output."
+    ],
+    "fr": [
+     "Mets −2 entre parenthèses partout où il y a x : f(−2) = 2 × (−2)² − 3 × (−2). Le carré d’abord : (−2)² = 4, donc f(−2) = 8 + 6 = 14.",
+     "Mets toute l’expression a + 1 entre parenthèses : f(a + 1) = 2(a + 1)² − 3(a + 1) = 2(a² + 2a + 1) − 3a − 3 = 2a² + 4a + 2 − 3a − 3 = 2a² + a − 1.",
+     "Vérifie l’expression avec un nombre : a = 1 donne 2 + 1 − 1 = 2, et f(2) = 8 − 6 = 2 ✓.",
+     "Avec x = 3 : f(3 + 2) = f(5) = 50 − 15 = 35, alors que f(3) + 2 = (18 − 9) + 2 = 11. 35 ≠ 11, donc f(x + 2) ≠ f(x) + 2 : changer l’entrée n’est pas la même chose que changer la sortie."
+    ],
+    "ht": [
+     "Mete −2 nan parantèz tout kote ki gen x: f(−2) = 2 × (−2)² − 3 × (−2). Kare a an premye: (−2)² = 4, kidonk f(−2) = 8 + 6 = 14.",
+     "Mete tout ekspresyon a + 1 nan parantèz: f(a + 1) = 2(a + 1)² − 3(a + 1) = 2(a² + 2a + 1) − 3a − 3 = 2a² + 4a + 2 − 3a − 3 = 2a² + a − 1.",
+     "Verifye ekspresyon an ak yon nonb: a = 1 bay 2 + 1 − 1 = 2, e f(2) = 8 − 6 = 2 ✓.",
+     "Ak x = 3: f(3 + 2) = f(5) = 50 − 15 = 35, alòske f(3) + 2 = (18 − 9) + 2 = 11. 35 ≠ 11, kidonk f(x + 2) ≠ f(x) + 2: chanje antre a pa menm bagay ak chanje rezilta a."
+    ],
+    "es": [
+     "Pon −2 entre paréntesis en cada lugar donde aparece x: f(−2) = 2 × (−2)² − 3 × (−2). Primero el cuadrado: (−2)² = 4, así que f(−2) = 8 + 6 = 14.",
+     "Pon toda la expresión a + 1 entre paréntesis: f(a + 1) = 2(a + 1)² − 3(a + 1) = 2(a² + 2a + 1) − 3a − 3 = 2a² + 4a + 2 − 3a − 3 = 2a² + a − 1.",
+     "Comprueba la expresión con un número: a = 1 da 2 + 1 − 1 = 2, y f(2) = 8 − 6 = 2 ✓.",
+     "Con x = 3: f(3 + 2) = f(5) = 50 − 15 = 35, mientras que f(3) + 2 = (18 − 9) + 2 = 11. 35 ≠ 11, así que f(x + 2) ≠ f(x) + 2: cambiar la entrada no es lo mismo que cambiar la salida."
+    ]
+   },
+   "answer": {
+    "en": "f(−2) = 14; f(a + 1) = 2a² + a − 1; f(5) = 35 but f(3) + 2 = 11.",
+    "fr": "f(−2) = 14 ; f(a + 1) = 2a² + a − 1 ; f(5) = 35 mais f(3) + 2 = 11.",
+    "ht": "f(−2) = 14; f(a + 1) = 2a² + a − 1; f(5) = 35 men f(3) + 2 = 11.",
+    "es": "f(−2) = 14; f(a + 1) = 2a² + a − 1; f(5) = 35 pero f(3) + 2 = 11."
+   }
+  },
+  {
+   "q": {
+    "en": "Find the domain and range of (a) f(x) = √(x − 2), (b) g(x) = 4x − 3 on the domain 2 ≤ x ≤ 7, (c) the number of minibus seats sold, N, if a minibus has 14 seats, with the income I(N) = 75N gourdes (an example fare).",
+    "fr": "Trouve l’ensemble de définition et l’ensemble image de (a) f(x) = √(x − 2), (b) g(x) = 4x − 3 sur le domaine 2 ≤ x ≤ 7, (c) la recette I(N) = 75N gourdes d’un minibus de 14 places, N étant le nombre de places vendues (un tarif d’exemple).",
+    "ht": "Jwenn domèn ak ansanm valè (a) f(x) = √(x − 2), (b) g(x) = 4x − 3 sou domèn 2 ≤ x ≤ 7, (c) lajan I(N) = 75N goud yon minibis 14 plas fè, kote N se kantite plas yo vann (yon pri egzanp).",
+    "es": "Halla el dominio y el recorrido de (a) f(x) = √(x − 2), (b) g(x) = 4x − 3 en el dominio 2 ≤ x ≤ 7, (c) el ingreso I(N) = 75N gourdes de un minibús de 14 asientos, donde N es el número de asientos vendidos (una tarifa de ejemplo)."
+   },
+   "steps": {
+    "en": [
+     "(a) A square root needs a number that is not negative: x − 2 ≥ 0, so x ≥ 2. Domain: x ≥ 2, i.e. [2, ∞). The root itself is never negative and √0 = 0 happens at x = 2, so the range is y ≥ 0, i.e. [0, ∞).",
+     "(b) The slope 4 is positive, so the smallest output is at the left end and the largest at the right end: g(2) = 8 − 3 = 5 and g(7) = 28 − 3 = 25. Range: 5 ≤ y ≤ 25, i.e. [5, 25].",
+     "(c) Seats are counted, so N is a whole number from 0 to 14: domain {0, 1, 2, …, 14}, which has 15 values and is discrete.",
+     "The outputs are 75 × 0 = 0 up to 75 × 14 = 1050 in steps of 75: range {0, 75, 150, …, 1050} gourdes — 15 values. Writing 0 ≤ I ≤ 1050 would be wrong, because 100 gourdes, for example, can never happen."
+    ],
+    "fr": [
+     "(a) Une racine carrée demande un nombre qui n’est pas négatif : x − 2 ≥ 0, donc x ≥ 2. Domaine : x ≥ 2, soit [2 ; +∞[. La racine elle-même n’est jamais négative et √0 = 0 est atteint en x = 2, donc l’ensemble image est y ≥ 0, soit [0 ; +∞[.",
+     "(b) La pente 4 est positive, donc la plus petite image est à l’extrémité gauche et la plus grande à droite : g(2) = 8 − 3 = 5 et g(7) = 28 − 3 = 25. Ensemble image : 5 ≤ y ≤ 25, soit [5 ; 25].",
+     "(c) On compte des places, donc N est un nombre entier de 0 à 14 : domaine {0, 1, 2, …, 14}, qui a 15 valeurs et qui est discret.",
+     "Les images vont de 75 × 0 = 0 à 75 × 14 = 1050 par pas de 75 : ensemble image {0, 75, 150, …, 1050} gourdes — 15 valeurs. Écrire 0 ≤ I ≤ 1050 serait faux, car 100 gourdes, par exemple, n’arrive jamais."
+    ],
+    "ht": [
+     "(a) Yon rasin kare bezwen yon nonb ki pa negatif: x − 2 ≥ 0, kidonk x ≥ 2. Domèn: x ≥ 2, sa vle di [2, ∞). Rasin nan limenm pa janm negatif e √0 = 0 rive lè x = 2, kidonk ansanm valè a se y ≥ 0, sa vle di [0, ∞).",
+     "(b) Pant 4 la pozitif, kidonk pi piti rezilta a nan bout goch la e pi gwo a nan bout dwat la: g(2) = 8 − 3 = 5 ak g(7) = 28 − 3 = 25. Ansanm valè: 5 ≤ y ≤ 25, sa vle di [5, 25].",
+     "(c) Plas yo konte, kidonk N se yon nonb antye soti 0 rive 14: domèn {0, 1, 2, …, 14}, ki gen 15 valè e ki diskrè.",
+     "Rezilta yo soti 75 × 0 = 0 rive 75 × 14 = 1050, 75 pa 75: ansanm valè {0, 75, 150, …, 1050} goud — 15 valè. Ekri 0 ≤ I ≤ 1050 ta fo, paske 100 goud, pa egzanp, pa janm ka rive."
+    ],
+    "es": [
+     "(a) Una raíz cuadrada necesita un número que no sea negativo: x − 2 ≥ 0, así que x ≥ 2. Dominio: x ≥ 2, es decir, [2, ∞). La raíz nunca es negativa y √0 = 0 se alcanza en x = 2, así que el recorrido es y ≥ 0, es decir, [0, ∞).",
+     "(b) La pendiente 4 es positiva, así que la salida más pequeña está en el extremo izquierdo y la más grande en el derecho: g(2) = 8 − 3 = 5 y g(7) = 28 − 3 = 25. Recorrido: 5 ≤ y ≤ 25, es decir, [5, 25].",
+     "(c) Los asientos se cuentan, así que N es un número entero de 0 a 14: dominio {0, 1, 2, …, 14}, que tiene 15 valores y es discreto.",
+     "Las salidas van de 75 × 0 = 0 a 75 × 14 = 1050 de 75 en 75: recorrido {0, 75, 150, …, 1050} gourdes, 15 valores. Escribir 0 ≤ I ≤ 1050 estaría mal, porque 100 gourdes, por ejemplo, nunca puede ocurrir."
+    ]
+   },
+   "answer": {
+    "en": "(a) domain [2, ∞), range [0, ∞); (b) range [5, 25]; (c) domain {0, 1, …, 14}, range {0, 75, …, 1050} gourdes.",
+    "fr": "(a) domaine [2 ; +∞[, image [0 ; +∞[ ; (b) image [5 ; 25] ; (c) domaine {0, 1, …, 14}, image {0, 75, …, 1050} gourdes.",
+    "ht": "(a) domèn [2, ∞), ansanm valè [0, ∞); (b) ansanm valè [5, 25]; (c) domèn {0, 1, …, 14}, ansanm valè {0, 75, …, 1050} goud.",
+    "es": "(a) dominio [2, ∞), recorrido [0, ∞); (b) recorrido [5, 25]; (c) dominio {0, 1, …, 14}, recorrido {0, 75, …, 1050} gourdes."
+   }
+  },
+  {
+   "q": {
+    "en": "Example rates only: a money-transfer office converts d US dollars into gourdes with g(d) = 130d and then takes a fee with f(G) = G − 250. (a) How many gourdes does a family in Les Cayes receive when a cousin in Montreal sends 150 dollars? (b) Write the composite. (c) How many dollars must be sent for the family to receive 25 750 gourdes?",
+    "fr": "Taux d’exemple seulement : un bureau de transfert convertit d dollars américains en gourdes avec g(d) = 130d, puis prend des frais avec f(G) = G − 250. (a) Combien de gourdes reçoit une famille des Cayes quand un cousin à Montréal envoie 150 dollars ? (b) Écris la composée. (c) Combien de dollars faut-il envoyer pour que la famille reçoive 25 750 gourdes ?",
+    "ht": "To egzanp sèlman: yon biwo transfè chanje d dola ameriken an goud ak g(d) = 130d, apre sa li pran yon frè ak f(G) = G − 250. (a) Konbyen goud yon fanmi Okay resevwa lè yon kouzen Monreyal voye 150 dola? (b) Ekri fonksyon konpoze a. (c) Konbyen dola pou yo voye pou fanmi an resevwa 25 750 goud?",
+    "es": "Solo tasas de ejemplo: una oficina de envíos convierte d dólares estadounidenses en gourdes con g(d) = 130d y luego cobra una comisión con f(G) = G − 250. (a) ¿Cuántas gourdes recibe una familia de Les Cayes cuando un primo en Montreal envía 150 dólares? (b) Escribe la compuesta. (c) ¿Cuántos dólares hay que enviar para que la familia reciba 25 750 gourdes?"
+   },
+   "steps": {
+    "en": [
+     "(a) Inside first: g(150) = 130 × 150 = 19 500 gourdes. Then the fee: f(19 500) = 19 500 − 250 = 19 250 gourdes.",
+     "(b) Put g(d) into f: f(g(d)) = 130d − 250. Check with d = 150: 19 500 − 250 = 19 250 ✓. The order matters: g(f(d)) = 130(d − 250) would mean taking a fee of 250 DOLLARS first — a different rule.",
+     "(c) Undo the steps in reverse order: add back the fee, then divide by the rate. (25 750 + 250) ÷ 130 = 26 000 ÷ 130 = 200 dollars.",
+     "Check: f(g(200)) = 130 × 200 − 250 = 26 000 − 250 = 25 750 ✓. The inverse of the composite is d = (G + 250)/130."
+    ],
+    "fr": [
+     "(a) L’intérieur d’abord : g(150) = 130 × 150 = 19 500 gourdes. Puis les frais : f(19 500) = 19 500 − 250 = 19 250 gourdes.",
+     "(b) Mets g(d) dans f : f(g(d)) = 130d − 250. Vérification avec d = 150 : 19 500 − 250 = 19 250 ✓. L’ordre compte : g(f(d)) = 130(d − 250) voudrait dire prendre d’abord des frais de 250 DOLLARS — une autre règle.",
+     "(c) Défais les étapes dans l’ordre inverse : rajoute les frais, puis divise par le taux. (25 750 + 250) ÷ 130 = 26 000 ÷ 130 = 200 dollars.",
+     "Vérification : f(g(200)) = 130 × 200 − 250 = 26 000 − 250 = 25 750 ✓. La réciproque de la composée est d = (G + 250)/130."
+    ],
+    "ht": [
+     "(a) Anndan an premye: g(150) = 130 × 150 = 19 500 goud. Apre sa frè a: f(19 500) = 19 500 − 250 = 19 250 goud.",
+     "(b) Mete g(d) nan f: f(g(d)) = 130d − 250. Verifye ak d = 150: 19 500 − 250 = 19 250 ✓. Lòd la enpòtan: g(f(d)) = 130(d − 250) ta vle di pran yon frè 250 DOLA an premye — yon lòt règ.",
+     "(c) Defèt etap yo nan lòd ranvèse: remete frè a, apre sa divize pa to a. (25 750 + 250) ÷ 130 = 26 000 ÷ 130 = 200 dola.",
+     "Verifye: f(g(200)) = 130 × 200 − 250 = 26 000 − 250 = 25 750 ✓. Envès fonksyon konpoze a se d = (G + 250)/130."
+    ],
+    "es": [
+     "(a) Primero lo de dentro: g(150) = 130 × 150 = 19 500 gourdes. Luego la comisión: f(19 500) = 19 500 − 250 = 19 250 gourdes.",
+     "(b) Pon g(d) dentro de f: f(g(d)) = 130d − 250. Comprobación con d = 150: 19 500 − 250 = 19 250 ✓. El orden importa: g(f(d)) = 130(d − 250) significaría cobrar primero una comisión de 250 DÓLARES, otra regla.",
+     "(c) Deshaz los pasos en orden inverso: vuelve a sumar la comisión y luego divide entre la tasa. (25 750 + 250) ÷ 130 = 26 000 ÷ 130 = 200 dólares.",
+     "Comprobación: f(g(200)) = 130 × 200 − 250 = 26 000 − 250 = 25 750 ✓. La inversa de la compuesta es d = (G + 250)/130."
+    ]
+   },
+   "answer": {
+    "en": "(a) 19 250 gourdes; (b) f(g(d)) = 130d − 250; (c) 200 dollars.",
+    "fr": "(a) 19 250 gourdes ; (b) f(g(d)) = 130d − 250 ; (c) 200 dollars.",
+    "ht": "(a) 19 250 goud; (b) f(g(d)) = 130d − 250; (c) 200 dola.",
+    "es": "(a) 19 250 gourdes; (b) f(g(d)) = 130d − 250; (c) 200 dólares."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "Function notation and evaluating: f(x), g(t), h(n); outputs at negatives, fractions and expressions such as f(a + 1) and f(2x); combining outputs; why f(x + 2) ≠ f(x) + 2",
+    "fr": "La notation fonctionnelle et le calcul d’images : f(x), g(t), h(n) ; images de nombres négatifs, de fractions et d’expressions comme f(a + 1) et f(2x) ; combiner des images ; pourquoi f(x + 2) ≠ f(x) + 2",
+    "ht": "Notasyon fonksyon ak kalkile: f(x), g(t), h(n); rezilta pou nonb negatif, fraksyon ak ekspresyon tankou f(a + 1) ak f(2x); konbine rezilta; poukisa f(x + 2) ≠ f(x) + 2",
+    "es": "Notación de funciones y evaluación: f(x), g(t), h(n); salidas en negativos, fracciones y expresiones como f(a + 1) y f(2x); combinar salidas; por qué f(x + 2) ≠ f(x) + 2"
+   },
+   "world": {
+    "en": "The word “function” goes back to Gottfried Leibniz in the late 1600s, and the Swiss mathematician Leonhard Euler is usually credited with introducing the notation f(x) in the 1730s. Today the same idea runs every spreadsheet and computer program: in a spreadsheet, SUM(B2:B6) is a function — the cells are the input and one number comes out — and programmers in Port-au-Prince, Lagos or Bangalore write functions that take inputs and return exactly one result. A market seller in Pétion-Ville who charges a fixed price per bunch of bananas is using a function too: the number of bunches goes in, the price comes out.",
+    "fr": "Le mot « fonction » remonte à Gottfried Leibniz, à la fin des années 1600, et on attribue en général au mathématicien suisse Leonhard Euler l’introduction de la notation f(x) dans les années 1730. Aujourd’hui, la même idée fait tourner chaque tableur et chaque programme : dans un tableur, SUM(B2:B6) est une fonction — les cellules sont l’entrée et un seul nombre sort — et des programmeurs à Port-au-Prince, Lagos ou Bangalore écrivent des fonctions qui prennent des entrées et renvoient exactement un résultat. Une marchande de Pétion-Ville qui vend chaque régime de bananes à prix fixe utilise elle aussi une fonction : le nombre de régimes entre, le prix sort.",
+    "ht": "Mo « fonksyon » an soti nan Gottfried Leibniz, nan fen ane 1600 yo, e yo konn di se matematisyen swis Leonhard Euler ki te prezante notasyon f(x) a nan ane 1730 yo. Jodi a, menm lide sa a fè chak fèy kalkil ak chak pwogram òdinatè mache: nan yon fèy kalkil, SUM(B2:B6) se yon fonksyon — selil yo se antre a e yon sèl nonb soti — e pwogramè nan Pòtoprens, Lagos oswa Bangalore ekri fonksyon ki pran antre epi ki bay egzakteman yon rezilta. Yon machann Petyonvil ki vann chak rejim bannann a yon pri fiks ap sèvi ak yon fonksyon tou: kantite rejim yo antre, pri a soti.",
+    "es": "La palabra «función» se remonta a Gottfried Leibniz a finales del siglo XVII, y al matemático suizo Leonhard Euler se le suele atribuir la notación f(x), en la década de 1730. Hoy la misma idea hace funcionar cada hoja de cálculo y cada programa: en una hoja de cálculo, SUM(B2:B6) es una función —las celdas son la entrada y sale un solo número— y programadores en Puerto Príncipe, Lagos o Bangalore escriben funciones que reciben entradas y devuelven exactamente un resultado. Una vendedora de Pétion-Ville que cobra un precio fijo por racimo de plátanos también usa una función: entra el número de racimos y sale el precio."
+   }
+  },
+  {
+   "focus": {
+    "en": "Solving f(x) = k: from the output back to the input (linear, and quadratics with two answers); where two functions are equal; comparing functions",
+    "fr": "Résoudre f(x) = k : de l’image vers l’antécédent (fonctions affines, et second degré avec deux réponses) ; où deux fonctions sont égales ; comparer des fonctions",
+    "ht": "Rezoud f(x) = k: soti nan rezilta a pou retounen nan antre a (lineyè, ak dezyèm degre ak de repons); kote de fonksyon egal; konpare fonksyon",
+    "es": "Resolver f(x) = k: de la salida a la entrada (lineales, y cuadráticas con dos respuestas); dónde dos funciones son iguales; comparar funciones"
+   },
+   "world": {
+    "en": "Many fares are functions of distance: a taxi meter in cities such as Mexico City, Nairobi or Paris usually starts at a fixed amount and adds a price per kilometre, and some tap-tap and moto-taxi drivers in Haiti use a similar rule of thumb for longer trips (exact fares vary and are often negotiated). Solving f(x) = k is the everyday question “how far can I go for 145 gourdes?”. Comparing two functions is the question every shopper asks between two phone plans or two bus companies: where are the costs equal, and which one is cheaper after that point?",
+    "fr": "Beaucoup de tarifs sont des fonctions de la distance : le compteur d’un taxi dans des villes comme Mexico, Nairobi ou Paris part en général d’un montant fixe et ajoute un prix par kilomètre, et certains chauffeurs de tap-tap ou de moto-taxi en Haïti suivent une règle semblable pour les longs trajets (les prix exacts varient et se négocient souvent). Résoudre f(x) = k, c’est la question de tous les jours : « jusqu’où puis-je aller avec 145 gourdes ? ». Comparer deux fonctions, c’est la question de tout acheteur devant deux forfaits de téléphone ou deux compagnies de bus : où les coûts sont-ils égaux, et lequel est le moins cher après ce point ?",
+    "ht": "Anpil pri se fonksyon distans lan: kontè yon taksi nan vil tankou Meksiko, Nairobi oswa Pari konn kòmanse ak yon montan fiks epi ajoute yon pri pa kilomèt, e kèk chofè tap-tap oswa moto-taksi ann Ayiti sèvi ak yon règ ki sanble pou vwayaj ki long (pri egzak yo varye e yo souvan negosye yo). Rezoud f(x) = k se kesyon chak jou a: « ki distans mwen ka fè ak 145 goud? ». Konpare de fonksyon se kesyon chak moun k ap achte poze devan de plan telefòn oswa de konpayi bis: ki kote pri yo egal, e kilès ki pi bon mache apre pwen sa a?",
+    "es": "Muchas tarifas son funciones de la distancia: el taxímetro en ciudades como Ciudad de México, Nairobi o París suele empezar con una cantidad fija y sumar un precio por kilómetro, y algunos conductores de tap-tap o mototaxi en Haití siguen una regla parecida para los trayectos largos (las tarifas exactas varían y a menudo se negocian). Resolver f(x) = k es la pregunta de cada día: «¿hasta dónde puedo ir con 145 gourdes?». Comparar dos funciones es la pregunta de todo comprador ante dos planes de teléfono o dos compañías de autobuses: ¿dónde cuestan lo mismo y cuál es más barato a partir de ese punto?"
+   }
+  },
+  {
+   "focus": {
+    "en": "Domain and range: from pairs, mappings, tables, graphs described in words and formulas; natural restrictions (dividing by zero, square roots); context restrictions (discrete and continuous); range on a restricted domain; inequality and interval notation",
+    "fr": "Ensemble de définition et ensemble image : à partir de couples, de diagrammes sagittaux, de tableaux, de courbes décrites en mots et de formules ; restrictions naturelles (division par zéro, racines carrées) ; restrictions du contexte (discret et continu) ; image sur un domaine restreint ; notation par inégalités et par intervalles",
+    "ht": "Domèn ak ansanm valè: apati koup, dyagram flèch, tablo, grafik yo dekri ak mo ak fòmil; restriksyon natirèl (divize pa zewo, rasin kare); restriksyon kontèks (diskrè ak kontini); ansanm valè sou yon domèn limite; notasyon ak inegalite ak entèval",
+    "es": "Dominio y recorrido: a partir de pares, diagramas de flechas, tablas, gráficas descritas con palabras y fórmulas; restricciones naturales (división entre cero, raíces cuadradas); restricciones del contexto (discreto y continuo); recorrido en un dominio restringido; notación con desigualdades e intervalos"
+   },
+   "world": {
+    "en": "In the 1830s the German mathematician Peter Gustav Lejeune Dirichlet helped spread a very general idea of a function: any rule that gives each allowed input exactly one output, even with no formula at all. That makes the DOMAIN part of the definition. A phone keypad is a good example: under the standard layout, each letter goes to one key (A, B, C → 2; P, Q, R, S → 7; W, X, Y, Z → 9). Letter → digit is a function with 26 inputs, and its range is only the 8 digits 2 to 9. Real situations set domains too: a lift in a Port-au-Prince office building may be limited to a certain number of people (a whole number), while the temperature in Gonaïves over a day changes continuously.",
+    "fr": "Dans les années 1830, le mathématicien allemand Peter Gustav Lejeune Dirichlet a contribué à répandre une idée très générale de la fonction : toute règle qui associe à chaque entrée permise exactement une sortie, même sans aucune formule. L’ENSEMBLE DE DÉFINITION fait alors partie de la définition. Le clavier d’un téléphone en est un bon exemple : avec la disposition standard, chaque lettre va sur une touche (A, B, C → 2 ; P, Q, R, S → 7 ; W, X, Y, Z → 9). Lettre → chiffre est une fonction à 26 entrées, et son ensemble image ne contient que les 8 chiffres de 2 à 9. Les situations réelles fixent aussi des domaines : l’ascenseur d’un immeuble de bureaux de Port-au-Prince peut être limité à un certain nombre de personnes (un nombre entier), alors que la température à Gonaïves varie de façon continue au cours de la journée.",
+    "ht": "Nan ane 1830 yo, matematisyen alman Peter Gustav Lejeune Dirichlet te ede gaye yon lide trè jeneral sou fonksyon: nenpòt règ ki bay chak antre ki gen dwa egzakteman yon rezilta, menm san okenn fòmil. Sa fè DOMÈN nan fè pati definisyon an. Klavye yon telefòn se yon bon egzanp: ak dispozisyon estanda a, chak lèt ale sou yon touch (A, B, C → 2; P, Q, R, S → 7; W, X, Y, Z → 9). Lèt → chif se yon fonksyon ak 26 antre, e ansanm valè li se sèlman 8 chif 2 rive 9 yo. Sitiyasyon reyèl fikse domèn tou: asansè yon bilding biwo nan Pòtoprens ka limite a yon kantite moun (yon nonb antye), alòske tanperati a Gonayiv chanje san rete pandan jounen an.",
+    "es": "En la década de 1830, el matemático alemán Peter Gustav Lejeune Dirichlet ayudó a difundir una idea muy general de función: cualquier regla que da a cada entrada permitida exactamente una salida, aunque no haya ninguna fórmula. Así, el DOMINIO forma parte de la definición. El teclado de un teléfono es un buen ejemplo: con la distribución estándar, cada letra va a una tecla (A, B, C → 2; P, Q, R, S → 7; W, X, Y, Z → 9). Letra → dígito es una función con 26 entradas, y su recorrido son solo los 8 dígitos del 2 al 9. Las situaciones reales también fijan dominios: el ascensor de un edificio de oficinas de Puerto Príncipe puede estar limitado a cierto número de personas (un número entero), mientras que la temperatura en Gonaïves cambia de forma continua a lo largo del día."
+   }
+  },
+  {
+   "focus": {
+    "en": "Composite functions: f(g(x)) = (f ∘ g)(x), “g first, then f”; evaluating f(g(3)) and g(f(3)); order matters; finding the composite expression; self-composition f(f(2)); composites in context",
+    "fr": "Les fonctions composées : f(g(x)) = (f ∘ g)(x), « d’abord g, puis f » ; calculer f(g(3)) et g(f(3)) ; l’ordre compte ; trouver l’expression de la composée ; composer une fonction avec elle-même, f(f(2)) ; des composées en contexte",
+    "ht": "Fonksyon konpoze: f(g(x)) = (f ∘ g)(x), « g an premye, apre f »; kalkile f(g(3)) ak g(f(3)); lòd la enpòtan; jwenn ekspresyon konpoze a; konpoze yon fonksyon ak tèt li, f(f(2)); fonksyon konpoze nan kontèks",
+    "es": "Funciones compuestas: f(g(x)) = (f ∘ g)(x), «primero g, luego f»; evaluar f(g(3)) y g(f(3)); el orden importa; hallar la expresión compuesta; componer una función consigo misma, f(f(2)); compuestas en contexto"
+   },
+   "world": {
+    "en": "Remittances from the diaspora are a large part of Haiti’s economy, and every transfer is a chain of functions: dollars, euros or Canadian dollars are converted into gourdes, and then a fee is taken — or the fee first and the conversion second, which can give a different amount. In West Africa, the CFA franc used by several countries has had a fixed rate since 1999 of 655.957 CFA francs to one euro, so converting US dollars to CFA francs is a composite: dollars → euros (a rate that changes daily) → CFA francs (the fixed rate). Temperatures chain the same way: kelvin = degrees Celsius + 273.15, and the degrees Fahrenheit still used in the United States are 1.8 × degrees Celsius + 32 — so kelvin → Celsius → Fahrenheit is a composite of two simple functions.",
+    "fr": "Les transferts d’argent de la diaspora pèsent lourd dans l’économie haïtienne, et chaque transfert est une chaîne de fonctions : des dollars, des euros ou des dollars canadiens sont convertis en gourdes, puis des frais sont retenus — ou les frais d’abord et la conversion ensuite, ce qui peut donner une autre somme. En Afrique de l’Ouest, le franc CFA utilisé par plusieurs pays a un taux fixe depuis 1999 : 655,957 francs CFA pour un euro ; convertir des dollars américains en francs CFA est donc une composée : dollars → euros (un taux qui change chaque jour) → francs CFA (le taux fixe). Les températures s’enchaînent de la même façon : kelvins = degrés Celsius + 273,15, et les degrés Fahrenheit encore utilisés aux États-Unis valent 1,8 × degrés Celsius + 32 — donc kelvins → Celsius → Fahrenheit est la composée de deux fonctions simples.",
+    "ht": "Lajan dyaspora a voye se yon gwo pati nan ekonomi Ayiti, e chak transfè se yon chèn fonksyon: yo chanje dola, ewo oswa dola kanadyen an goud, apre sa yo retire yon frè — oswa frè a an premye e chanjman an apre, sa ki ka bay yon lòt montan. Nan Lafrik de Lwès, fran CFA plizyè peyi itilize gen yon to fiks depi 1999: 655.957 fran CFA pou yon ewo, kidonk chanje dola ameriken an fran CFA se yon fonksyon konpoze: dola → ewo (yon to ki chanje chak jou) → fran CFA (to fiks la). Tanperati yo mache menm jan an: kelvin = degre Celsius + 273.15, e degre Fahrenheit yo toujou itilize Ozetazini yo se 1.8 × degre Celsius + 32 — kidonk kelvin → Celsius → Fahrenheit se konpoze de fonksyon ki senp.",
+    "es": "Las remesas de la diáspora son una parte importante de la economía de Haití, y cada envío es una cadena de funciones: los dólares, euros o dólares canadienses se convierten en gourdes y luego se cobra una comisión, o primero la comisión y después la conversión, lo que puede dar otra cantidad. En África occidental, el franco CFA que usan varios países tiene desde 1999 una tasa fija de 655,957 francos CFA por euro, así que convertir dólares estadounidenses en francos CFA es una compuesta: dólares → euros (una tasa que cambia cada día) → francos CFA (la tasa fija). Las temperaturas se encadenan igual: kelvin = grados Celsius + 273,15, y los grados Fahrenheit que aún se usan en Estados Unidos son 1,8 × grados Celsius + 32, así que kelvin → Celsius → Fahrenheit es la compuesta de dos funciones sencillas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Inverse functions as an “undo” and modelling with functions: reversing the steps, f⁻¹(k) as a number, f(f⁻¹(x)) = x, functions with no inverse (two inputs, one output), and a real situation modelled with functions",
+    "fr": "La réciproque comme « annuler » et la modélisation par des fonctions : inverser les étapes, f⁻¹(k) comme nombre, f(f⁻¹(x)) = x, fonctions sans réciproque (deux entrées, une sortie), et une situation réelle modélisée par des fonctions",
+    "ht": "Fonksyon envès kòm « defèt » ak modelize ak fonksyon: ranvèse etap yo, f⁻¹(k) kòm yon nonb, f(f⁻¹(x)) = x, fonksyon ki pa gen envès (de antre, yon rezilta), ak yon sitiyasyon reyèl yo modelize ak fonksyon",
+    "es": "Funciones inversas como «deshacer» y modelizar con funciones: invertir los pasos, f⁻¹(k) como número, f(f⁻¹(x)) = x, funciones sin inversa (dos entradas, una salida) y una situación real modelizada con funciones"
+   },
+   "world": {
+    "en": "Codes are functions with inverses. According to the Roman writer Suetonius, Julius Caesar wrote secret letters by shifting each letter three places along the alphabet; the reader undoes it by shifting three places back — the inverse function. Modern encryption on phones and bank cards follows the same principle with far harder functions: easy to apply, and to undo only with the key. Inverses also answer everyday questions: a currency counter at the Dominican border or in Miami turns “how many gourdes for 50 dollars?” into “how many dollars for 10 000 gourdes?”, and a family topping up phone credit in Jacmel asks “how much credit can I get for 500 gourdes?”. Your phone keypad, by contrast, has no inverse: the key 2 cannot tell you whether you meant A, B or C, which is why phones needed predictive text.",
+    "fr": "Les codes sont des fonctions qui ont une réciproque. D’après l’auteur romain Suétone, Jules César écrivait des lettres secrètes en décalant chaque lettre de trois rangs dans l’alphabet ; le lecteur annule le codage en décalant de trois rangs en arrière — c’est la fonction réciproque. Le chiffrement moderne des téléphones et des cartes bancaires suit le même principe avec des fonctions bien plus difficiles : faciles à appliquer, et à défaire seulement avec la clé. Les réciproques répondent aussi à des questions de tous les jours : un bureau de change à la frontière dominicaine ou à Miami transforme « combien de gourdes pour 50 dollars ? » en « combien de dollars pour 10 000 gourdes ? », et une famille qui recharge du crédit téléphonique à Jacmel demande « combien de crédit puis-je avoir pour 500 gourdes ? ». Le clavier de ton téléphone, lui, n’a pas de réciproque : la touche 2 ne peut pas dire si tu voulais A, B ou C — c’est pourquoi les téléphones ont eu besoin de la saisie prédictive.",
+    "ht": "Kòd yo se fonksyon ki gen envès. Dapre ekriven women Suetonius, Jil Seza te ekri lèt sekrè lè li deplase chak lèt twa plas nan alfabè a; moun k ap li a defèt sa lè li deplase twa plas tounen — se fonksyon envès la. Chifreman modèn sou telefòn ak kat bank swiv menm prensip la ak fonksyon ki pi difisil anpil: fasil pou aplike, e ou ka defèt yo sèlman ak kle a. Envès yo reponn kesyon chak jou tou: yon biwo chanj sou fwontyè dominiken an oswa Miyami chanje « konbyen goud pou 50 dola? » an « konbyen dola pou 10 000 goud? », e yon fanmi k ap rechaje kredi telefòn Jakmèl mande « konbyen kredi m ka jwenn pou 500 goud? ». Klavye telefòn ou, okontrè, pa gen envès: touch 2 a pa ka di w si ou te vle A, B oswa C — se pou sa telefòn yo te bezwen tèks prediktif.",
+    "es": "Los códigos son funciones con inversa. Según el escritor romano Suetonio, Julio César escribía cartas secretas desplazando cada letra tres lugares en el alfabeto; el lector lo deshace desplazando tres lugares hacia atrás: la función inversa. El cifrado moderno de los teléfonos y las tarjetas bancarias sigue el mismo principio con funciones mucho más difíciles: fáciles de aplicar y, sin la clave, muy difíciles de deshacer. Las inversas también responden preguntas cotidianas: una casa de cambio en la frontera dominicana o en Miami convierte «¿cuántas gourdes por 50 dólares?» en «¿cuántos dólares por 10 000 gourdes?», y una familia que recarga saldo de teléfono en Jacmel pregunta «¿cuánto saldo me dan por 500 gourdes?». El teclado de tu teléfono, en cambio, no tiene inversa: la tecla 2 no puede decir si querías A, B o C, y por eso los teléfonos necesitaron el texto predictivo."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Let f(x) = 2x + 3. Find all linear functions g(x) = ax + b for which f(g(x)) = g(f(x)) for every x. Show that g(x) = x and g(x) = 2x + 3 both work, find a relation between a and b that must hold, and give two more examples. What does it mean, in words, that f and g “commute”?",
+   "fr": "Soit f(x) = 2x + 3. Trouve toutes les fonctions affines g(x) = ax + b telles que f(g(x)) = g(f(x)) pour tout x. Montre que g(x) = x et g(x) = 2x + 3 conviennent, trouve la relation entre a et b qui doit être vraie, et donne deux autres exemples. Que veut dire, en mots, que f et g « commutent » ?",
+   "ht": "Kite f(x) = 2x + 3. Jwenn tout fonksyon lineyè g(x) = ax + b kote f(g(x)) = g(f(x)) pou tout x. Montre ke g(x) = x ak g(x) = 2x + 3 tou de mache, jwenn relasyon ant a ak b ki dwe vre, epi bay de lòt egzanp. Kisa sa vle di, ak mo, ke f ak g « komite »?",
+   "es": "Sea f(x) = 2x + 3. Halla todas las funciones lineales g(x) = ax + b tales que f(g(x)) = g(f(x)) para todo x. Muestra que g(x) = x y g(x) = 2x + 3 funcionan, halla la relación entre a y b que debe cumplirse y da dos ejemplos más. ¿Qué significa, con palabras, que f y g «conmutan»?"
+  },
+  {
+   "en": "For which linear functions f(x) = mx + c is it true that f(x + 2) = f(x) + 2 for every x? And for which is f(2x) = 2f(x) for every x? Prove your answers by expanding both sides, then find a non-linear function for which f(x + 2) = f(x) + 2 is true for at least one value of x but not for all values.",
+   "fr": "Pour quelles fonctions affines f(x) = mx + c a-t-on f(x + 2) = f(x) + 2 pour tout x ? Et pour lesquelles a-t-on f(2x) = 2f(x) pour tout x ? Prouve tes réponses en développant les deux membres, puis trouve une fonction non affine pour laquelle f(x + 2) = f(x) + 2 est vrai pour au moins une valeur de x, mais pas pour toutes.",
+   "ht": "Pou ki fonksyon lineyè f(x) = mx + c li vre ke f(x + 2) = f(x) + 2 pou tout x? E pou kilès f(2x) = 2f(x) pou tout x? Pwouve repons ou lè ou devlope de bò yo, apre sa jwenn yon fonksyon ki pa lineyè kote f(x + 2) = f(x) + 2 vre pou omwen yon valè x, men pa pou tout valè.",
+   "es": "¿Para qué funciones lineales f(x) = mx + c se cumple f(x + 2) = f(x) + 2 para todo x? ¿Y para cuáles se cumple f(2x) = 2f(x) para todo x? Demuestra tus respuestas desarrollando los dos lados y luego halla una función no lineal para la que f(x + 2) = f(x) + 2 sea cierto para al menos un valor de x, pero no para todos."
+  },
+  {
+   "en": "On a standard phone keypad, letters map to digits (A, B, C → 2; D, E, F → 3; G, H, I → 4; J, K, L → 5; M, N, O → 6; P, Q, R, S → 7; T, U, V → 8; W, X, Y, Z → 9). Give the domain and range of this function and explain why it has no inverse. Then the word “KAY” (house in Kreyòl) is typed as 5-2-9: list how many three-letter strings give the same digits. Finally, invent a coding function on the 26 letters that DOES have an inverse, explain how to undo it, and code a short word of your choice.",
+   "fr": "Sur un clavier de téléphone standard, les lettres vont vers des chiffres (A, B, C → 2 ; D, E, F → 3 ; G, H, I → 4 ; J, K, L → 5 ; M, N, O → 6 ; P, Q, R, S → 7 ; T, U, V → 8 ; W, X, Y, Z → 9). Donne l’ensemble de définition et l’ensemble image de cette fonction et explique pourquoi elle n’a pas de réciproque. Le mot « KAY » (maison en créole) se tape 5-2-9 : combien de suites de trois lettres donnent les mêmes chiffres ? Enfin, invente une fonction de codage sur les 26 lettres qui A une réciproque, explique comment la défaire et code un petit mot de ton choix.",
+   "ht": "Sou yon klavye telefòn estanda, lèt yo ale nan chif (A, B, C → 2; D, E, F → 3; G, H, I → 4; J, K, L → 5; M, N, O → 6; P, Q, R, S → 7; T, U, V → 8; W, X, Y, Z → 9). Bay domèn ak ansanm valè fonksyon sa a epi eksplike poukisa li pa gen envès. Mo « KAY » la tape 5-2-9: konbyen chèn twa lèt ki bay menm chif yo? Finalman, envante yon fonksyon kòd sou 26 lèt yo ki GEN yon envès, eksplike kijan pou defèt li, epi kode yon ti mo ou chwazi.",
+   "es": "En un teclado de teléfono estándar, las letras van a dígitos (A, B, C → 2; D, E, F → 3; G, H, I → 4; J, K, L → 5; M, N, O → 6; P, Q, R, S → 7; T, U, V → 8; W, X, Y, Z → 9). Da el dominio y el recorrido de esta función y explica por qué no tiene inversa. La palabra «KAY» (casa en criollo haitiano) se escribe 5-2-9: ¿cuántas cadenas de tres letras dan los mismos dígitos? Por último, inventa una función de codificación sobre las 26 letras que SÍ tenga inversa, explica cómo deshacerla y codifica una palabra corta que elijas."
+  }
+ ],
+ "task": {
+  "en": "Function machines in the sheet (typed on your phone, about 20 minutes; nothing to install, no outside websites). Use g(x) = 2x − 3 and f(x) = x² + 1. (1) In the sheet, type A1 “x”, B1 “g(x)”, C1 “f(g(x))”. In A2 to A8 type the inputs −2, −1, 0, 1, 2, 3, 4. In B2 type =2*A2−3 and in C2 type =B2*B2+1, then do the same in rows 3 to 8 (=2*A3−3 and =B3*B3+1, and so on). (2) In A9 type “Total”, in B9 =SUM(B2:B8) and in C9 =SUM(C2:C8). In A10 type “g(f(2))” and in B10 the formula =2*(2*2+1)−3; compare it with f(g(2)) in C6. (3) Below the sheet, answer in sentences: Which pairs of inputs in your table give the same value of f(g(x)) (there are three pairs)? Why does that mean f(g(x)) has no inverse on these inputs? What is the smallest value in column C, and could a non-whole input such as x = 1.5 give an even smaller output (try it in A8 if you like, or check y = (2x − 3)^2 + 1 in the built-in grapher)? Write the expression for f(g(x)) and for g(f(x)) and explain why they are different. (4) Context: a tap-tap from Port-au-Prince to Pétion-Ville charges, as an example, P(n) = 50n gourdes for n passengers, and holds at most 16 passengers. In 4–6 sentences, give the domain and range of P (whole numbers or continuous? how many values? smallest and largest output?) and explain why a fare of 120 gourdes is not in the range. To type results in the sheet: a formula starts with =, use * for × and / for ÷, and only cells A1 to C10.",
+  "fr": "Des machines à fonctions dans le tableur (à taper sur ton téléphone, environ 20 minutes ; rien à installer, aucun site extérieur). Utilise g(x) = 2x − 3 et f(x) = x² + 1. (1) Dans le tableur, tape A1 « x », B1 « g(x) », C1 « f(g(x)) ». De A2 à A8, tape les entrées −2, −1, 0, 1, 2, 3, 4. En B2 tape =2*A2−3 et en C2 tape =B2*B2+1, puis fais de même aux lignes 3 à 8 (=2*A3−3 et =B3*B3+1, et ainsi de suite). (2) En A9 tape « Total », en B9 =SUM(B2:B8) et en C9 =SUM(C2:C8). En A10 tape « g(f(2)) » et en B10 la formule =2*(2*2+1)−3 ; compare-la avec f(g(2)) en C6. (3) Sous le tableur, réponds par des phrases : quelles paires d’entrées de ton tableau donnent la même valeur de f(g(x)) (il y a trois paires) ? Pourquoi cela veut-il dire que f(g(x)) n’a pas de réciproque sur ces entrées ? Quelle est la plus petite valeur de la colonne C, et une entrée non entière comme x = 1,5 pourrait-elle donner une sortie encore plus petite (essaie en A8 si tu veux, ou regarde y = (2x − 3)^2 + 1 dans le traceur intégré) ? Écris l’expression de f(g(x)) et celle de g(f(x)) et explique pourquoi elles sont différentes. (4) Contexte : un tap-tap de Port-au-Prince à Pétion-Ville fait payer, par exemple, P(n) = 50n gourdes pour n passagers, et transporte au plus 16 passagers. En 4 à 6 phrases, donne l’ensemble de définition et l’ensemble image de P (nombres entiers ou continu ? combien de valeurs ? plus petite et plus grande sortie ?) et explique pourquoi une recette de 120 gourdes n’est pas dans l’ensemble image. Pour taper dans le tableur : une formule commence par =, utilise * pour × et / pour ÷, et seulement les cellules A1 à C10.",
+  "ht": "Machin fonksyon nan fèy kalkil la (tape sou telefòn ou, anviwon 20 minit; pa gen anyen pou enstale, pa gen sit deyò). Sèvi ak g(x) = 2x − 3 ak f(x) = x² + 1. (1) Nan fèy kalkil la, tape A1 « x », B1 « g(x) », C1 « f(g(x)) ». Nan A2 rive A8, tape antre yo −2, −1, 0, 1, 2, 3, 4. Nan B2 tape =2*A2−3 e nan C2 tape =B2*B2+1, apre sa fè menm bagay la nan ranje 3 rive 8 (=2*A3−3 ak =B3*B3+1, elatriye). (2) Nan A9 tape « Total », nan B9 =SUM(B2:B8) e nan C9 =SUM(C2:C8). Nan A10 tape « g(f(2)) » e nan B10 fòmil =2*(2*2+1)−3; konpare l ak f(g(2)) ki nan C6. (3) Anba fèy la, reponn ak fraz: ki pè antre nan tablo ou a ki bay menm valè f(g(x)) (gen twa pè)? Poukisa sa vle di f(g(x)) pa gen envès sou antre sa yo? Ki pi piti valè nan kolòn C, e èske yon antre ki pa antye tankou x = 1.5 ta ka bay yon rezilta ki pi piti toujou (eseye l nan A8 si ou vle, oswa gade y = (2x − 3)^2 + 1 nan grafè entegre a)? Ekri ekspresyon f(g(x)) ak g(f(x)) epi eksplike poukisa yo diferan. (4) Kontèks: yon tap-tap soti Pòtoprens rive Petyonvil fè peye, kòm egzanp, P(n) = 50n goud pou n pasaje, e li pa pran plis pase 16 pasaje. Nan 4 a 6 fraz, bay domèn ak ansanm valè P (nonb antye oswa kontini? konbyen valè? pi piti ak pi gwo rezilta?) epi eksplike poukisa 120 goud pa nan ansanm valè a. Pou tape nan fèy la: yon fòmil kòmanse ak =, sèvi ak * pou × ak / pou ÷, e sèlman selil A1 rive C10.",
+  "es": "Máquinas de funciones en la hoja de cálculo (escrito en tu teléfono, unos 20 minutos; nada que instalar, ningún sitio externo). Usa g(x) = 2x − 3 y f(x) = x² + 1. (1) En la hoja, escribe A1 «x», B1 «g(x)», C1 «f(g(x))». De A2 a A8 escribe las entradas −2, −1, 0, 1, 2, 3, 4. En B2 escribe =2*A2−3 y en C2 =B2*B2+1, y haz lo mismo en las filas 3 a 8 (=2*A3−3 y =B3*B3+1, y así sucesivamente). (2) En A9 escribe «Total», en B9 =SUM(B2:B8) y en C9 =SUM(C2:C8). En A10 escribe «g(f(2))» y en B10 la fórmula =2*(2*2+1)−3; compárala con f(g(2)) en C6. (3) Debajo de la hoja, responde con frases: ¿qué pares de entradas de tu tabla dan el mismo valor de f(g(x)) (hay tres pares)? ¿Por qué eso significa que f(g(x)) no tiene inversa en esas entradas? ¿Cuál es el valor más pequeño de la columna C, y podría una entrada no entera como x = 1,5 dar una salida aún menor (pruébalo en A8 si quieres, o mira y = (2x − 3)^2 + 1 en el graficador integrado)? Escribe la expresión de f(g(x)) y la de g(f(x)) y explica por qué son distintas. (4) Contexto: un tap-tap de Puerto Príncipe a Pétion-Ville cobra, como ejemplo, P(n) = 50n gourdes por n pasajeros, y lleva como máximo 16 pasajeros. En 4 a 6 frases, da el dominio y el recorrido de P (¿números enteros o continuo? ¿cuántos valores? ¿salida más pequeña y más grande?) y explica por qué 120 gourdes no está en el recorrido. Para escribir en la hoja: una fórmula empieza con =, usa * para × y / para ÷, y solo las celdas A1 a C10."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 3x − 7. What is f(−4)?",
+    "fr": "f(x) = 3x − 7. Combien vaut f(−4) ?",
+    "ht": "f(x) = 3x − 7. Konbyen f(−4) fè?",
+    "es": "f(x) = 3x − 7. ¿Cuánto vale f(−4)?"
+   },
+   "a": "-19",
+   "calc": "3*(-4)-7",
+   "why": {
+    "en": "Replace x by (−4): f(−4) = 3 × (−4) − 7 = −12 − 7 = −19.",
+    "fr": "Remplace x par (−4) : f(−4) = 3 × (−4) − 7 = −12 − 7 = −19.",
+    "ht": "Ranplase x pa (−4): f(−4) = 3 × (−4) − 7 = −12 − 7 = −19.",
+    "es": "Sustituye x por (−4): f(−4) = 3 × (−4) − 7 = −12 − 7 = −19."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "g(t) = t² − 2t + 5. What is g(−3)?",
+    "fr": "g(t) = t² − 2t + 5. Combien vaut g(−3) ?",
+    "ht": "g(t) = t² − 2t + 5. Konbyen g(−3) fè?",
+    "es": "g(t) = t² − 2t + 5. ¿Cuánto vale g(−3)?"
+   },
+   "a": "20",
+   "calc": "(-3)^2-2*(-3)+5",
+   "why": {
+    "en": "g(−3) = (−3)² − 2 × (−3) + 5 = 9 + 6 + 5 = 20. The bracket matters: (−3)² = +9, and −2 × (−3) = +6.",
+    "fr": "g(−3) = (−3)² − 2 × (−3) + 5 = 9 + 6 + 5 = 20. La parenthèse compte : (−3)² = +9, et −2 × (−3) = +6.",
+    "ht": "g(−3) = (−3)² − 2 × (−3) + 5 = 9 + 6 + 5 = 20. Parantèz la enpòtan: (−3)² = +9, e −2 × (−3) = +6.",
+    "es": "g(−3) = (−3)² − 2 × (−3) + 5 = 9 + 6 + 5 = 20. El paréntesis importa: (−3)² = +9, y −2 × (−3) = +6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "h(n) = 9n + 4. What is h(−2/3)?",
+    "fr": "h(n) = 9n + 4. Combien vaut h(−2/3) ?",
+    "ht": "h(n) = 9n + 4. Konbyen h(−2/3) fè?",
+    "es": "h(n) = 9n + 4. ¿Cuánto vale h(−2/3)?"
+   },
+   "a": "-2",
+   "calc": "9*(-2)/3+4",
+   "why": {
+    "en": "h(−2/3) = 9 × (−2/3) + 4. 9 × (−2/3) = −18/3 = −6, so h(−2/3) = −6 + 4 = −2.",
+    "fr": "h(−2/3) = 9 × (−2/3) + 4. 9 × (−2/3) = −18/3 = −6, donc h(−2/3) = −6 + 4 = −2.",
+    "ht": "h(−2/3) = 9 × (−2/3) + 4. 9 × (−2/3) = −18/3 = −6, kidonk h(−2/3) = −6 + 4 = −2.",
+    "es": "h(−2/3) = 9 × (−2/3) + 4. 9 × (−2/3) = −18/3 = −6, así que h(−2/3) = −6 + 4 = −2."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 2x² − 3. What is f(3) + f(−1)?",
+    "fr": "f(x) = 2x² − 3. Combien vaut f(3) + f(−1) ?",
+    "ht": "f(x) = 2x² − 3. Konbyen f(3) + f(−1) fè?",
+    "es": "f(x) = 2x² − 3. ¿Cuánto vale f(3) + f(−1)?"
+   },
+   "a": "14",
+   "calc": "(2*3^2-3)+(2*(-1)^2-3)",
+   "why": {
+    "en": "Two separate outputs, then add: f(3) = 2 × 9 − 3 = 15 and f(−1) = 2 × 1 − 3 = −1. f(3) + f(−1) = 15 + (−1) = 14. (It is not f(2) = 5: you cannot add the inputs first.)",
+    "fr": "Deux images séparées, puis on additionne : f(3) = 2 × 9 − 3 = 15 et f(−1) = 2 × 1 − 3 = −1. f(3) + f(−1) = 15 + (−1) = 14. (Ce n’est pas f(2) = 5 : on ne peut pas additionner les entrées d’abord.)",
+    "ht": "De rezilta separe, apre sa adisyone: f(3) = 2 × 9 − 3 = 15 ak f(−1) = 2 × 1 − 3 = −1. f(3) + f(−1) = 15 + (−1) = 14. (Se pa f(2) = 5: ou pa ka adisyone antre yo an premye.)",
+    "es": "Dos salidas por separado y luego se suman: f(3) = 2 × 9 − 3 = 15 y f(−1) = 2 × 1 − 3 = −1. f(3) + f(−1) = 15 + (−1) = 14. (No es f(2) = 5: no se pueden sumar primero las entradas)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 4x − 2. What is 2f(5) + f(5) ÷ f(1)?",
+    "fr": "f(x) = 4x − 2. Combien vaut 2f(5) + f(5) ÷ f(1) ?",
+    "ht": "f(x) = 4x − 2. Konbyen 2f(5) + f(5) ÷ f(1) fè?",
+    "es": "f(x) = 4x − 2. ¿Cuánto vale 2f(5) + f(5) ÷ f(1)?"
+   },
+   "a": "45",
+   "calc": "2*(4*5-2)+(4*5-2)/(4*1-2)",
+   "why": {
+    "en": "f(5) = 20 − 2 = 18 and f(1) = 4 − 2 = 2. So 2f(5) = 36 and f(5) ÷ f(1) = 18 ÷ 2 = 9 (not 5 ÷ 1 = 5: the f does not cancel). Total 36 + 9 = 45.",
+    "fr": "f(5) = 20 − 2 = 18 et f(1) = 4 − 2 = 2. Donc 2f(5) = 36 et f(5) ÷ f(1) = 18 ÷ 2 = 9 (et non 5 ÷ 1 = 5 : le f ne se simplifie pas). Total 36 + 9 = 45.",
+    "ht": "f(5) = 20 − 2 = 18 ak f(1) = 4 − 2 = 2. Kidonk 2f(5) = 36 ak f(5) ÷ f(1) = 18 ÷ 2 = 9 (pa 5 ÷ 1 = 5: f la pa senplifye). Total 36 + 9 = 45.",
+    "es": "f(5) = 20 − 2 = 18 y f(1) = 4 − 2 = 2. Así 2f(5) = 36 y f(5) ÷ f(1) = 18 ÷ 2 = 9 (no 5 ÷ 1 = 5: la f no se simplifica). Total 36 + 9 = 45."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = x² + x. Nadège claims that f(x + 2) = f(x) + 2. Test her claim at x = 3: what is f(3 + 2) minus (f(3) + 2)?",
+    "fr": "f(x) = x² + x. Nadège affirme que f(x + 2) = f(x) + 2. Teste son affirmation en x = 3 : combien vaut f(3 + 2) moins (f(3) + 2) ?",
+    "ht": "f(x) = x² + x. Nadège di ke f(x + 2) = f(x) + 2. Teste sa li di a pou x = 3: konbyen f(3 + 2) mwens (f(3) + 2) fè?",
+    "es": "f(x) = x² + x. Nadège afirma que f(x + 2) = f(x) + 2. Pon a prueba su afirmación en x = 3: ¿cuánto es f(3 + 2) menos (f(3) + 2)?"
+   },
+   "a": "16",
+   "calc": "((3+2)^2+(3+2))-((3^2+3)+2)",
+   "why": {
+    "en": "f(3 + 2) = f(5) = 25 + 5 = 30. f(3) + 2 = (9 + 3) + 2 = 14. Difference 30 − 14 = 16, not 0, so the claim is false: f(x + 2) changes the input, f(x) + 2 only adds 2 to the output.",
+    "fr": "f(3 + 2) = f(5) = 25 + 5 = 30. f(3) + 2 = (9 + 3) + 2 = 14. Différence 30 − 14 = 16, pas 0, donc l’affirmation est fausse : f(x + 2) change l’entrée, f(x) + 2 ajoute seulement 2 à la sortie.",
+    "ht": "f(3 + 2) = f(5) = 25 + 5 = 30. f(3) + 2 = (9 + 3) + 2 = 14. Diferans 30 − 14 = 16, pa 0, kidonk sa li di a fo: f(x + 2) chanje antre a, f(x) + 2 sèlman ajoute 2 nan rezilta a.",
+    "es": "f(3 + 2) = f(5) = 25 + 5 = 30. f(3) + 2 = (9 + 3) + 2 = 14. Diferencia 30 − 14 = 16, no 0, así que la afirmación es falsa: f(x + 2) cambia la entrada, f(x) + 2 solo suma 2 a la salida."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "f(x) = 3x − 1. Which expression is f(2x)?",
+    "fr": "f(x) = 3x − 1. Quelle expression est égale à f(2x) ?",
+    "ht": "f(x) = 3x − 1. Ki ekspresyon ki se f(2x)?",
+    "es": "f(x) = 3x − 1. ¿Qué expresión es f(2x)?"
+   },
+   "o": {
+    "en": [
+     "6x − 1",
+     "6x − 2",
+     "3x − 2",
+     "6x² − 2x"
+    ],
+    "fr": [
+     "6x − 1",
+     "6x − 2",
+     "3x − 2",
+     "6x² − 2x"
+    ],
+    "ht": [
+     "6x − 1",
+     "6x − 2",
+     "3x − 2",
+     "6x² − 2x"
+    ],
+    "es": [
+     "6x − 1",
+     "6x − 2",
+     "3x − 2",
+     "6x² − 2x"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Replace x by (2x): f(2x) = 3(2x) − 1 = 6x − 1. 6x − 2 is 2f(x) = 2(3x − 1), which doubles the output instead of the input; 6x² − 2x is 2x × f(x).",
+    "fr": "Remplace x par (2x) : f(2x) = 3(2x) − 1 = 6x − 1. 6x − 2, c’est 2f(x) = 2(3x − 1), qui double la sortie au lieu de l’entrée ; 6x² − 2x, c’est 2x × f(x).",
+    "ht": "Ranplase x pa (2x): f(2x) = 3(2x) − 1 = 6x − 1. 6x − 2 se 2f(x) = 2(3x − 1), ki double rezilta a olye antre a; 6x² − 2x se 2x × f(x).",
+    "es": "Sustituye x por (2x): f(2x) = 3(2x) − 1 = 6x − 1. 6x − 2 es 2f(x) = 2(3x − 1), que duplica la salida en vez de la entrada; 6x² − 2x es 2x × f(x)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "f(x) = x² + 2x. Which expression is f(a + 1)?",
+    "fr": "f(x) = x² + 2x. Quelle expression est égale à f(a + 1) ?",
+    "ht": "f(x) = x² + 2x. Ki ekspresyon ki se f(a + 1)?",
+    "es": "f(x) = x² + 2x. ¿Qué expresión es f(a + 1)?"
+   },
+   "o": {
+    "en": [
+     "a² + 4a + 3",
+     "a² + 2a + 3",
+     "a² + 2a + 2",
+     "a² + 4a + 1"
+    ],
+    "fr": [
+     "a² + 4a + 3",
+     "a² + 2a + 3",
+     "a² + 2a + 2",
+     "a² + 4a + 1"
+    ],
+    "ht": [
+     "a² + 4a + 3",
+     "a² + 2a + 3",
+     "a² + 2a + 2",
+     "a² + 4a + 1"
+    ],
+    "es": [
+     "a² + 4a + 3",
+     "a² + 2a + 3",
+     "a² + 2a + 2",
+     "a² + 4a + 1"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "f(a + 1) = (a + 1)² + 2(a + 1) = a² + 2a + 1 + 2a + 2 = a² + 4a + 3. Check with a = 1: f(2) = 4 + 4 = 8 and 1 + 4 + 3 = 8 ✓. Forgetting to expand (a + 1)² fully, or replacing only one of the x’s, gives the wrong options.",
+    "fr": "f(a + 1) = (a + 1)² + 2(a + 1) = a² + 2a + 1 + 2a + 2 = a² + 4a + 3. Vérifie avec a = 1 : f(2) = 4 + 4 = 8 et 1 + 4 + 3 = 8 ✓. Oublier de développer complètement (a + 1)², ou ne remplacer qu’un seul des x, donne les mauvaises réponses.",
+    "ht": "f(a + 1) = (a + 1)² + 2(a + 1) = a² + 2a + 1 + 2a + 2 = a² + 4a + 3. Verifye ak a = 1: f(2) = 4 + 4 = 8 e 1 + 4 + 3 = 8 ✓. Bliye devlope (a + 1)² nèt, oswa ranplase yon sèl nan x yo, bay move repons yo.",
+    "es": "f(a + 1) = (a + 1)² + 2(a + 1) = a² + 2a + 1 + 2a + 2 = a² + 4a + 3. Comprueba con a = 1: f(2) = 4 + 4 = 8 y 1 + 4 + 3 = 8 ✓. Olvidar desarrollar del todo (a + 1)², o sustituir solo una de las x, da las respuestas incorrectas."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 7x + 12. Solve f(x) = −16. x = ?",
+    "fr": "f(x) = 7x + 12. Résous f(x) = −16. x = ?",
+    "ht": "f(x) = 7x + 12. Rezoud f(x) = −16. x = ?",
+    "es": "f(x) = 7x + 12. Resuelve f(x) = −16. x = ?"
+   },
+   "a": "-4",
+   "calc": "(-16-12)/7",
+   "why": {
+    "en": "7x + 12 = −16 → 7x = −28 → x = −4. Check: f(−4) = −28 + 12 = −16 ✓.",
+    "fr": "7x + 12 = −16 → 7x = −28 → x = −4. Vérification : f(−4) = −28 + 12 = −16 ✓.",
+    "ht": "7x + 12 = −16 → 7x = −28 → x = −4. Verifye: f(−4) = −28 + 12 = −16 ✓.",
+    "es": "7x + 12 = −16 → 7x = −28 → x = −4. Comprobación: f(−4) = −28 + 12 = −16 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "g(x) = 2x² − 5. Solve g(x) = 67 and type the positive solution.",
+    "fr": "g(x) = 2x² − 5. Résous g(x) = 67 et tape la solution positive.",
+    "ht": "g(x) = 2x² − 5. Rezoud g(x) = 67 epi tape solisyon pozitif la.",
+    "es": "g(x) = 2x² − 5. Resuelve g(x) = 67 y escribe la solución positiva."
+   },
+   "a": "6",
+   "calc": "sqrt((67+5)/2)",
+   "why": {
+    "en": "2x² − 5 = 67 → 2x² = 72 → x² = 36 → x = 6 or x = −6. Two inputs give the output 67; the positive one is 6. Check: 2 × 36 − 5 = 67 ✓.",
+    "fr": "2x² − 5 = 67 → 2x² = 72 → x² = 36 → x = 6 ou x = −6. Deux antécédents ont l’image 67 ; le positif est 6. Vérification : 2 × 36 − 5 = 67 ✓.",
+    "ht": "2x² − 5 = 67 → 2x² = 72 → x² = 36 → x = 6 oswa x = −6. De antre bay rezilta 67; sa ki pozitif la se 6. Verifye: 2 × 36 − 5 = 67 ✓.",
+    "es": "2x² − 5 = 67 → 2x² = 72 → x² = 36 → x = 6 o x = −6. Dos entradas dan la salida 67; la positiva es 6. Comprobación: 2 × 36 − 5 = 67 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = x² + 3x. Solve f(x) = 28 and type the sum of the two solutions.",
+    "fr": "f(x) = x² + 3x. Résous f(x) = 28 et tape la somme des deux solutions.",
+    "ht": "f(x) = x² + 3x. Rezoud f(x) = 28 epi tape sòm de solisyon yo.",
+    "es": "f(x) = x² + 3x. Resuelve f(x) = 28 y escribe la suma de las dos soluciones."
+   },
+   "a": "-3",
+   "calc": "4+(-7)",
+   "why": {
+    "en": "Make one side 0: x² + 3x − 28 = 0. Factorise: (x + 7)(x − 4) = 0, so x = −7 or x = 4. Sum: −7 + 4 = −3. Check: f(4) = 16 + 12 = 28 ✓ and f(−7) = 49 − 21 = 28 ✓.",
+    "fr": "Ramène un membre à 0 : x² + 3x − 28 = 0. Factorise : (x + 7)(x − 4) = 0, donc x = −7 ou x = 4. Somme : −7 + 4 = −3. Vérification : f(4) = 16 + 12 = 28 ✓ et f(−7) = 49 − 21 = 28 ✓.",
+    "ht": "Mete yon bò a 0: x² + 3x − 28 = 0. Faktorize: (x + 7)(x − 4) = 0, kidonk x = −7 oswa x = 4. Sòm: −7 + 4 = −3. Verifye: f(4) = 16 + 12 = 28 ✓ ak f(−7) = 49 − 21 = 28 ✓.",
+    "es": "Deja un lado en 0: x² + 3x − 28 = 0. Factoriza: (x + 7)(x − 4) = 0, así que x = −7 o x = 4. Suma: −7 + 4 = −3. Comprobación: f(4) = 16 + 12 = 28 ✓ y f(−7) = 49 − 21 = 28 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 5x − 9 and g(x) = 2x + 12. For one input the two functions give the same output. Type that common output.",
+    "fr": "f(x) = 5x − 9 et g(x) = 2x + 12. Pour une entrée, les deux fonctions donnent la même sortie. Tape cette sortie commune.",
+    "ht": "f(x) = 5x − 9 ak g(x) = 2x + 12. Pou yon antre, de fonksyon yo bay menm rezilta. Tape rezilta komen sa a.",
+    "es": "f(x) = 5x − 9 y g(x) = 2x + 12. Para una entrada, las dos funciones dan la misma salida. Escribe esa salida común."
+   },
+   "a": "26",
+   "calc": "5*((12+9)/3)-9",
+   "why": {
+    "en": "Solve f(x) = g(x): 5x − 9 = 2x + 12 → 3x = 21 → x = 7. The question asks for the OUTPUT: f(7) = 35 − 9 = 26 and g(7) = 14 + 12 = 26 ✓. The lines cross at (7, 26).",
+    "fr": "Résous f(x) = g(x) : 5x − 9 = 2x + 12 → 3x = 21 → x = 7. La question demande la SORTIE : f(7) = 35 − 9 = 26 et g(7) = 14 + 12 = 26 ✓. Les droites se coupent en (7, 26).",
+    "ht": "Rezoud f(x) = g(x): 5x − 9 = 2x + 12 → 3x = 21 → x = 7. Kesyon an mande REZILTA a: f(7) = 35 − 9 = 26 ak g(7) = 14 + 12 = 26 ✓. Dwat yo kwaze nan (7, 26).",
+    "es": "Resuelve f(x) = g(x): 5x − 9 = 2x + 12 → 3x = 21 → x = 7. La pregunta pide la SALIDA: f(7) = 35 − 9 = 26 y g(7) = 14 + 12 = 26 ✓. Las rectas se cortan en (7, 26)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Example fare: a moto-taxi in Cap-Haïtien charges F(d) = 25 + 15d gourdes for a trip of d km. Ti Jean pays 145 gourdes. Solve F(d) = 145: how many km was the trip?",
+    "fr": "Tarif d’exemple : un moto-taxi au Cap-Haïtien fait payer F(d) = 25 + 15d gourdes pour un trajet de d km. Ti Jean paie 145 gourdes. Résous F(d) = 145 : combien de km a fait le trajet ?",
+    "ht": "Pri egzanp: yon moto-taksi Okap fè peye F(d) = 25 + 15d goud pou yon vwayaj d km. Ti Jean peye 145 goud. Rezoud F(d) = 145: konbyen km vwayaj la te fè?",
+    "es": "Tarifa de ejemplo: un mototaxi en Cap-Haïtien cobra F(d) = 25 + 15d gourdes por un viaje de d km. Ti Jean paga 145 gourdes. Resuelve F(d) = 145: ¿cuántos km tuvo el viaje?"
+   },
+   "a": "8 km",
+   "calc": "(145-25)/15",
+   "why": {
+    "en": "25 + 15d = 145 → 15d = 120 → d = 8 km. Check: F(8) = 25 + 120 = 145 ✓. Solving F(d) = k answers “how far for this price?”.",
+    "fr": "25 + 15d = 145 → 15d = 120 → d = 8 km. Vérification : F(8) = 25 + 120 = 145 ✓. Résoudre F(d) = k répond à « quelle distance pour ce prix ? ».",
+    "ht": "25 + 15d = 145 → 15d = 120 → d = 8 km. Verifye: F(8) = 25 + 120 = 145 ✓. Rezoud F(d) = k reponn « ki distans pou pri sa a? ».",
+    "es": "25 + 15d = 145 → 15d = 120 → d = 8 km. Comprobación: F(8) = 25 + 120 = 145 ✓. Resolver F(d) = k responde «¿qué distancia por este precio?»."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M8.A3 — functions, slope and y = mx + c): f is a linear function whose graph passes through (2, 5) and (6, 17). Find the slope and the intercept, then type f(10).",
+    "fr": "Révision (M8.A3 — fonctions, pente et y = mx + c) : f est une fonction affine dont la droite passe par (2, 5) et (6, 17). Trouve la pente et l’ordonnée à l’origine, puis tape f(10).",
+    "ht": "Revizyon (M8.A3 — fonksyon, pant ak y = mx + c): f se yon fonksyon lineyè ki gen grafik ki pase nan (2, 5) ak (6, 17). Jwenn pant lan ak entèsepsyon an, apre sa tape f(10).",
+    "es": "Repaso (M8.A3 — funciones, pendiente e y = mx + c): f es una función lineal cuya gráfica pasa por (2, 5) y (6, 17). Halla la pendiente y la ordenada en el origen, y luego escribe f(10)."
+   },
+   "a": "29",
+   "calc": "((17-5)/(6-2))*10+(5-2*(17-5)/(6-2))",
+   "why": {
+    "en": "m = (17 − 5) ÷ (6 − 2) = 12 ÷ 4 = 3. From (2, 5): 5 = 3 × 2 + c, so c = −1 and f(x) = 3x − 1. f(10) = 30 − 1 = 29. Check with (6, 17): 18 − 1 = 17 ✓.",
+    "fr": "m = (17 − 5) ÷ (6 − 2) = 12 ÷ 4 = 3. Avec (2, 5) : 5 = 3 × 2 + c, donc c = −1 et f(x) = 3x − 1. f(10) = 30 − 1 = 29. Vérification avec (6, 17) : 18 − 1 = 17 ✓.",
+    "ht": "m = (17 − 5) ÷ (6 − 2) = 12 ÷ 4 = 3. Ak (2, 5): 5 = 3 × 2 + c, kidonk c = −1 e f(x) = 3x − 1. f(10) = 30 − 1 = 29. Verifye ak (6, 17): 18 − 1 = 17 ✓.",
+    "es": "m = (17 − 5) ÷ (6 − 2) = 12 ÷ 4 = 3. Con (2, 5): 5 = 3 × 2 + c, así que c = −1 y f(x) = 3x − 1. f(10) = 30 − 1 = 29. Comprobación con (6, 17): 18 − 1 = 17 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M8.A6 — quadratic graphs and solving by factorising): the graph of f(x) = x² − x − 12 crosses the x-axis twice. Type the positive x-intercept (root).",
+    "fr": "Révision (M8.A6 — paraboles et résolution par factorisation) : la courbe de f(x) = x² − x − 12 coupe l’axe des x deux fois. Tape l’abscisse positive du point d’intersection (la racine positive).",
+    "ht": "Revizyon (M8.A6 — graf dezyèm degre ak rezoud pa faktorizasyon): grafik f(x) = x² − x − 12 koupe aks x la de fwa. Tape rasin pozitif la (kote li koupe aks x).",
+    "es": "Repaso (M8.A6 — gráficas cuadráticas y resolución por factorización): la gráfica de f(x) = x² − x − 12 corta el eje x dos veces. Escribe la raíz positiva (el corte positivo con el eje x)."
+   },
+   "a": "4",
+   "calc": "(1+7)/2",
+   "why": {
+    "en": "Roots: solve f(x) = 0. x² − x − 12 = (x − 4)(x + 3) = 0, so x = 4 or x = −3. The positive root is 4. Check: 16 − 4 − 12 = 0 ✓.",
+    "fr": "Les racines : résous f(x) = 0. x² − x − 12 = (x − 4)(x + 3) = 0, donc x = 4 ou x = −3. La racine positive est 4. Vérification : 16 − 4 − 12 = 0 ✓.",
+    "ht": "Rasin yo: rezoud f(x) = 0. x² − x − 12 = (x − 4)(x + 3) = 0, kidonk x = 4 oswa x = −3. Rasin pozitif la se 4. Verifye: 16 − 4 − 12 = 0 ✓.",
+    "es": "Raíces: resuelve f(x) = 0. x² − x − 12 = (x − 4)(x + 3) = 0, así que x = 4 o x = −3. La raíz positiva es 4. Comprobación: 16 − 4 − 12 = 0 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (M8.A1 — linear equations and changing the subject): make x the subject of y = (x + 4)/3, then find x when y = 6.",
+    "fr": "Révision (M8.A1 — équations et transformation de formules) : exprime x en fonction de y dans y = (x + 4)/3, puis trouve x quand y = 6.",
+    "ht": "Revizyon (M8.A1 — ekwasyon lineyè ak chanje sijè yon fòmil): fè x sijè y = (x + 4)/3, apre sa jwenn x lè y = 6.",
+    "es": "Repaso (M8.A1 — ecuaciones lineales y despejar una variable): despeja x en y = (x + 4)/3 y luego halla x cuando y = 6."
+   },
+   "a": "14",
+   "calc": "3*6-4",
+   "why": {
+    "en": "Undo the steps in reverse: × 3 gives 3y = x + 4, then − 4 gives x = 3y − 4. With y = 6: x = 18 − 4 = 14. Check: (14 + 4)/3 = 6 ✓. Changing the subject is exactly how you find an inverse function.",
+    "fr": "Défais les étapes dans l’ordre inverse : × 3 donne 3y = x + 4, puis − 4 donne x = 3y − 4. Avec y = 6 : x = 18 − 4 = 14. Vérification : (14 + 4)/3 = 6 ✓. Transformer une formule, c’est exactement trouver une fonction réciproque.",
+    "ht": "Defèt etap yo nan lòd ranvèse: × 3 bay 3y = x + 4, apre sa − 4 bay x = 3y − 4. Ak y = 6: x = 18 − 4 = 14. Verifye: (14 + 4)/3 = 6 ✓. Chanje sijè yon fòmil se egzakteman jan ou jwenn yon fonksyon envès.",
+    "es": "Deshaz los pasos en orden inverso: × 3 da 3y = x + 4, luego − 4 da x = 3y − 4. Con y = 6: x = 18 − 4 = 14. Comprobación: (14 + 4)/3 = 6 ✓. Despejar es exactamente cómo se halla una función inversa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 7/(3x + 12). Exactly one real number is not allowed in the domain. Type it.",
+    "fr": "f(x) = 7/(3x + 12). Un seul nombre réel est interdit dans l’ensemble de définition. Tape-le.",
+    "ht": "f(x) = 7/(3x + 12). Gen yon sèl nonb reyèl ki pa gen dwa nan domèn nan. Tape l.",
+    "es": "f(x) = 7/(3x + 12). Exactamente un número real no está permitido en el dominio. Escríbelo."
+   },
+   "a": "-4",
+   "calc": "-12/3",
+   "why": {
+    "en": "A denominator cannot be 0: 3x + 12 = 0 → 3x = −12 → x = −4. The domain is all real numbers except −4.",
+    "fr": "Un dénominateur ne peut pas valoir 0 : 3x + 12 = 0 → 3x = −12 → x = −4. L’ensemble de définition est ℝ privé de −4.",
+    "ht": "Yon denominatè pa ka 0: 3x + 12 = 0 → 3x = −12 → x = −4. Domèn nan se tout nonb reyèl eksepte −4.",
+    "es": "Un denominador no puede valer 0: 3x + 12 = 0 → 3x = −12 → x = −4. El dominio son todos los reales excepto −4."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "g(x) = √(2x + 9). What is the smallest number in the domain of g?",
+    "fr": "g(x) = √(2x + 9). Quel est le plus petit nombre de l’ensemble de définition de g ?",
+    "ht": "g(x) = √(2x + 9). Ki pi piti nonb nan domèn g?",
+    "es": "g(x) = √(2x + 9). ¿Cuál es el número más pequeño del dominio de g?"
+   },
+   "a": "-4.5",
+   "calc": "-9/2",
+   "why": {
+    "en": "Inside a square root we need 2x + 9 ≥ 0 → 2x ≥ −9 → x ≥ −4.5. At x = −4.5, g = √0 = 0, which is allowed, so the smallest input is −4.5. Domain: x ≥ −4.5, i.e. [−4.5, ∞).",
+    "fr": "Sous une racine carrée, il faut 2x + 9 ≥ 0 → 2x ≥ −9 → x ≥ −4,5. En x = −4,5, g = √0 = 0, ce qui est permis, donc la plus petite entrée est −4,5. Domaine : x ≥ −4,5, soit [−4,5 ; +∞[.",
+    "ht": "Anba yon rasin kare nou bezwen 2x + 9 ≥ 0 → 2x ≥ −9 → x ≥ −4.5. Lè x = −4.5, g = √0 = 0, sa gen dwa, kidonk pi piti antre a se −4.5. Domèn: x ≥ −4.5, sa vle di [−4.5, ∞).",
+    "es": "Dentro de una raíz cuadrada necesitamos 2x + 9 ≥ 0 → 2x ≥ −9 → x ≥ −4,5. En x = −4,5, g = √0 = 0, que está permitido, así que la entrada más pequeña es −4,5. Dominio: x ≥ −4,5, es decir, [−4,5, ∞)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A function is given by the pairs (−2, 3), (−1, 0), (0, −1), (1, 0), (2, 3). How many values are in its range?",
+    "fr": "Une fonction est donnée par les couples (−2, 3), (−1, 0), (0, −1), (1, 0), (2, 3). Combien de valeurs contient son ensemble image ?",
+    "ht": "Yo bay yon fonksyon ak koup (−2, 3), (−1, 0), (0, −1), (1, 0), (2, 3). Konbyen valè ki nan ansanm valè li?",
+    "es": "Una función está dada por los pares (−2, 3), (−1, 0), (0, −1), (1, 0), (2, 3). ¿Cuántos valores tiene su recorrido?"
+   },
+   "a": "3",
+   "calc": "5-2",
+   "why": {
+    "en": "The outputs are 3, 0, −1, 0, 3. Each value counts once: the range is {−1, 0, 3}, so 3 values (5 outputs minus 2 repeats). The domain {−2, −1, 0, 1, 2} has 5 values. It is still a function: each input has one output, even though two inputs share an output.",
+    "fr": "Les sorties sont 3, 0, −1, 0, 3. Chaque valeur compte une seule fois : l’ensemble image est {−1, 0, 3}, donc 3 valeurs (5 sorties moins 2 répétitions). Le domaine {−2, −1, 0, 1, 2} a 5 valeurs. C’est bien une fonction : chaque entrée a une seule sortie, même si deux entrées partagent une sortie.",
+    "ht": "Rezilta yo se 3, 0, −1, 0, 3. Chak valè konte yon sèl fwa: ansanm valè a se {−1, 0, 3}, kidonk 3 valè (5 rezilta mwens 2 repetisyon). Domèn {−2, −1, 0, 1, 2} gen 5 valè. Se toujou yon fonksyon: chak antre gen yon sèl rezilta, menm si de antre pataje yon rezilta.",
+    "es": "Las salidas son 3, 0, −1, 0, 3. Cada valor cuenta una vez: el recorrido es {−1, 0, 3}, así que 3 valores (5 salidas menos 2 repeticiones). El dominio {−2, −1, 0, 1, 2} tiene 5 valores. Sigue siendo una función: cada entrada tiene una salida, aunque dos entradas compartan salida."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "k(x) = x² − 6x on the domain 1 ≤ x ≤ 7. Find the largest and smallest values in the range, and type largest minus smallest.",
+    "fr": "k(x) = x² − 6x sur le domaine 1 ≤ x ≤ 7. Trouve la plus grande et la plus petite valeur de l’ensemble image, et tape la plus grande moins la plus petite.",
+    "ht": "k(x) = x² − 6x sou domèn 1 ≤ x ≤ 7. Jwenn pi gwo ak pi piti valè nan ansanm valè a, epi tape pi gwo a mwens pi piti a.",
+    "es": "k(x) = x² − 6x en el dominio 1 ≤ x ≤ 7. Halla el valor más grande y el más pequeño del recorrido, y escribe el más grande menos el más pequeño."
+   },
+   "a": "16",
+   "calc": "(7^2-6*7)-(3^2-6*3)",
+   "why": {
+    "en": "Ends: k(1) = 1 − 6 = −5 and k(7) = 49 − 42 = 7. But the vertex x = −(−6)/(2 × 1) = 3 is inside the domain: k(3) = 9 − 18 = −9, smaller than both ends. Range: −9 ≤ y ≤ 7; 7 − (−9) = 16. Using only the ends would give the wrong range −5 ≤ y ≤ 7.",
+    "fr": "Extrémités : k(1) = 1 − 6 = −5 et k(7) = 49 − 42 = 7. Mais le sommet x = −(−6)/(2 × 1) = 3 est dans le domaine : k(3) = 9 − 18 = −9, plus petit que les deux extrémités. Ensemble image : −9 ≤ y ≤ 7 ; 7 − (−9) = 16. Avec les extrémités seules, on trouverait à tort −5 ≤ y ≤ 7.",
+    "ht": "Bout yo: k(1) = 1 − 6 = −5 ak k(7) = 49 − 42 = 7. Men somè x = −(−6)/(2 × 1) = 3 anndan domèn nan: k(3) = 9 − 18 = −9, pi piti pase de bout yo. Ansanm valè: −9 ≤ y ≤ 7; 7 − (−9) = 16. Si ou sèvi ak bout yo sèlman, ou ta jwenn −5 ≤ y ≤ 7, ki fo.",
+    "es": "Extremos: k(1) = 1 − 6 = −5 y k(7) = 49 − 42 = 7. Pero el vértice x = −(−6)/(2 × 1) = 3 está dentro del dominio: k(3) = 9 − 18 = −9, menor que ambos extremos. Recorrido: −9 ≤ y ≤ 7; 7 − (−9) = 16. Usando solo los extremos se obtendría el recorrido erróneo −5 ≤ y ≤ 7."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A community theatre in Cap-Haïtien has 120 seats and sells tickets at 200 gourdes each (an example price). The income is R(n) = 200n for n tickets sold. How many different values are in the range of R?",
+    "fr": "Un théâtre de quartier au Cap-Haïtien a 120 places et vend les billets 200 gourdes chacun (prix d’exemple). La recette est R(n) = 200n pour n billets vendus. Combien de valeurs différentes contient l’ensemble image de R ?",
+    "ht": "Yon teyat katye Okap gen 120 plas e li vann tikè 200 goud chak (yon pri egzanp). Lajan ki antre a se R(n) = 200n pou n tikè yo vann. Konbyen valè diferan ki nan ansanm valè R?",
+    "es": "Un teatro comunitario de Cap-Haïtien tiene 120 asientos y vende las entradas a 200 gourdes cada una (precio de ejemplo). El ingreso es R(n) = 200n por n entradas vendidas. ¿Cuántos valores distintos tiene el recorrido de R?"
+   },
+   "a": "121",
+   "calc": "120-0+1",
+   "why": {
+    "en": "n is a whole number from 0 to 120, so the domain has 120 − 0 + 1 = 121 values (do not forget 0). Different inputs give different incomes (0, 200, 400, …, 24 000 gourdes), so the range also has 121 values. It is discrete: 24 100 gourdes, for example, is impossible.",
+    "fr": "n est un nombre entier de 0 à 120, donc le domaine a 120 − 0 + 1 = 121 valeurs (n’oublie pas 0). Des entrées différentes donnent des recettes différentes (0, 200, 400, …, 24 000 gourdes), donc l’ensemble image a aussi 121 valeurs. Il est discret : 24 100 gourdes, par exemple, est impossible.",
+    "ht": "n se yon nonb antye soti 0 rive 120, kidonk domèn nan gen 120 − 0 + 1 = 121 valè (pa bliye 0). Antre diferan bay lajan diferan (0, 200, 400, …, 24 000 goud), kidonk ansanm valè a gen 121 valè tou. Li diskrè: 24 100 goud, pa egzanp, pa posib.",
+    "es": "n es un número entero de 0 a 120, así que el dominio tiene 120 − 0 + 1 = 121 valores (no olvides el 0). Entradas distintas dan ingresos distintos (0, 200, 400, …, 24 000 gourdes), así que el recorrido también tiene 121 valores. Es discreto: 24 100 gourdes, por ejemplo, es imposible."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 12 − 3x on the domain −2 ≤ x ≤ 3. What is the smallest value in the range?",
+    "fr": "f(x) = 12 − 3x sur le domaine −2 ≤ x ≤ 3. Quelle est la plus petite valeur de l’ensemble image ?",
+    "ht": "f(x) = 12 − 3x sou domèn −2 ≤ x ≤ 3. Ki pi piti valè nan ansanm valè a?",
+    "es": "f(x) = 12 − 3x en el dominio −2 ≤ x ≤ 3. ¿Cuál es el valor más pequeño del recorrido?"
+   },
+   "a": "3",
+   "calc": "12-3*3",
+   "why": {
+    "en": "The slope −3 is negative, so the function decreases: the smallest output is at the RIGHT end. f(3) = 12 − 9 = 3 and f(−2) = 12 + 6 = 18. Range: 3 ≤ y ≤ 18, i.e. [3, 18]; the smallest value is 3.",
+    "fr": "La pente −3 est négative, donc la fonction décroît : la plus petite sortie est à l’extrémité DROITE. f(3) = 12 − 9 = 3 et f(−2) = 12 + 6 = 18. Ensemble image : 3 ≤ y ≤ 18, soit [3 ; 18] ; la plus petite valeur est 3.",
+    "ht": "Pant −3 la negatif, kidonk fonksyon an ap desann: pi piti rezilta a nan bout DWAT la. f(3) = 12 − 9 = 3 ak f(−2) = 12 + 6 = 18. Ansanm valè: 3 ≤ y ≤ 18, sa vle di [3, 18]; pi piti valè a se 3.",
+    "es": "La pendiente −3 es negativa, así que la función decrece: la salida más pequeña está en el extremo DERECHO. f(3) = 12 − 9 = 3 y f(−2) = 12 + 6 = 18. Recorrido: 3 ≤ y ≤ 18, es decir, [3, 18]; el valor más pequeño es 3."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is the domain of f(x) = √(x − 5)?",
+    "fr": "Quel est l’ensemble de définition de f(x) = √(x − 5) ?",
+    "ht": "Ki domèn f(x) = √(x − 5)?",
+    "es": "¿Cuál es el dominio de f(x) = √(x − 5)?"
+   },
+   "o": {
+    "en": [
+     "x ≥ 5, that is [5, ∞)",
+     "x > 5, that is (5, ∞)",
+     "x ≥ 0, that is [0, ∞)",
+     "all real numbers except 5"
+    ],
+    "fr": [
+     "x ≥ 5, c’est-à-dire [5 ; +∞[",
+     "x > 5, c’est-à-dire ]5 ; +∞[",
+     "x ≥ 0, c’est-à-dire [0 ; +∞[",
+     "tous les réels sauf 5"
+    ],
+    "ht": [
+     "x ≥ 5, sa vle di [5, ∞)",
+     "x > 5, sa vle di (5, ∞)",
+     "x ≥ 0, sa vle di [0, ∞)",
+     "tout nonb reyèl eksepte 5"
+    ],
+    "es": [
+     "x ≥ 5, es decir, [5, ∞)",
+     "x > 5, es decir, (5, ∞)",
+     "x ≥ 0, es decir, [0, ∞)",
+     "todos los reales excepto 5"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "We need x − 5 ≥ 0, so x ≥ 5. 5 itself is allowed because √0 = 0, so the endpoint is included (square bracket). “Except 5” is the rule for a denominator such as 1/(x − 5), not for a square root.",
+    "fr": "Il faut x − 5 ≥ 0, donc x ≥ 5. 5 lui-même est permis car √0 = 0, donc l’extrémité est comprise (crochet fermé). « Sauf 5 » est la règle pour un dénominateur comme 1/(x − 5), pas pour une racine carrée.",
+    "ht": "Nou bezwen x − 5 ≥ 0, kidonk x ≥ 5. 5 limenm gen dwa paske √0 = 0, kidonk bout la ladan (kwochè kare). « Eksepte 5 » se règ pou yon denominatè tankou 1/(x − 5), pa pou yon rasin kare.",
+    "es": "Necesitamos x − 5 ≥ 0, así que x ≥ 5. El 5 está permitido porque √0 = 0, así que el extremo está incluido (corchete). «Excepto 5» es la regla para un denominador como 1/(x − 5), no para una raíz cuadrada."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "f(x) = 2x + 1 on the domain 1 ≤ x ≤ 6. What is its range?",
+    "fr": "f(x) = 2x + 1 sur le domaine 1 ≤ x ≤ 6. Quel est son ensemble image ?",
+    "ht": "f(x) = 2x + 1 sou domèn 1 ≤ x ≤ 6. Ki ansanm valè li?",
+    "es": "f(x) = 2x + 1 en el dominio 1 ≤ x ≤ 6. ¿Cuál es su recorrido?"
+   },
+   "o": {
+    "en": [
+     "3 ≤ y ≤ 13, that is [3, 13]",
+     "1 ≤ y ≤ 6, that is [1, 6]",
+     "3 < y < 13, that is (3, 13)",
+     "y ≥ 3, that is [3, ∞)"
+    ],
+    "fr": [
+     "3 ≤ y ≤ 13, c’est-à-dire [3 ; 13]",
+     "1 ≤ y ≤ 6, c’est-à-dire [1 ; 6]",
+     "3 < y < 13, c’est-à-dire ]3 ; 13[",
+     "y ≥ 3, c’est-à-dire [3 ; +∞["
+    ],
+    "ht": [
+     "3 ≤ y ≤ 13, sa vle di [3, 13]",
+     "1 ≤ y ≤ 6, sa vle di [1, 6]",
+     "3 < y < 13, sa vle di (3, 13)",
+     "y ≥ 3, sa vle di [3, ∞)"
+    ],
+    "es": [
+     "3 ≤ y ≤ 13, es decir, [3, 13]",
+     "1 ≤ y ≤ 6, es decir, [1, 6]",
+     "3 < y < 13, es decir, (3, 13)",
+     "y ≥ 3, es decir, [3, ∞)"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The slope is positive, so the outputs run from f(1) = 3 to f(6) = 13, both included because 1 and 6 are in the domain. [1, 6] is the domain, not the range; the open interval wrongly leaves out 3 and 13; y ≥ 3 forgets that x stops at 6.",
+    "fr": "La pente est positive, donc les sorties vont de f(1) = 3 à f(6) = 13, toutes deux comprises car 1 et 6 sont dans le domaine. [1 ; 6] est le domaine, pas l’ensemble image ; l’intervalle ouvert exclut à tort 3 et 13 ; y ≥ 3 oublie que x s’arrête à 6.",
+    "ht": "Pant lan pozitif, kidonk rezilta yo ale de f(1) = 3 rive f(6) = 13, tou de ladan paske 1 ak 6 nan domèn nan. [1, 6] se domèn nan, pa ansanm valè a; entèval ouvè a retire 3 ak 13 san rezon; y ≥ 3 bliye x kanpe nan 6.",
+    "es": "La pendiente es positiva, así que las salidas van de f(1) = 3 a f(6) = 13, ambas incluidas porque 1 y 6 están en el dominio. [1, 6] es el dominio, no el recorrido; el intervalo abierto deja fuera 3 y 13 sin razón; y ≥ 3 olvida que x termina en 6."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these functions has a CONTINUOUS domain (every value in an interval), not a discrete one?",
+    "fr": "Laquelle de ces fonctions a un ensemble de définition CONTINU (toutes les valeurs d’un intervalle), et non discret ?",
+    "ht": "Kilès nan fonksyon sa yo ki gen yon domèn KONTINI (tout valè nan yon entèval), pa yon domèn diskrè?",
+    "es": "¿Cuál de estas funciones tiene un dominio CONTINUO (todos los valores de un intervalo) y no discreto?"
+   },
+   "o": {
+    "en": [
+     "The depth of water in a tank as a function of time during the first 10 minutes of filling",
+     "The fare collected as a function of the number of passengers in a tap-tap",
+     "The cost as a function of the number of mangoes bought at the Croix-des-Bossales market",
+     "The points scored as a function of the number of goals in a football match"
+    ],
+    "fr": [
+     "La profondeur d’eau dans une citerne en fonction du temps pendant les 10 premières minutes de remplissage",
+     "La recette en fonction du nombre de passagers dans un tap-tap",
+     "Le prix en fonction du nombre de mangues achetées au marché de la Croix-des-Bossales",
+     "Les points marqués en fonction du nombre de buts dans un match de football"
+    ],
+    "ht": [
+     "Pwofondè dlo nan yon sitèn an fonksyon tan pandan 10 premye minit yo ap ranpli l",
+     "Kòb yo ranmase an fonksyon kantite pasaje nan yon tap-tap",
+     "Pri a an fonksyon kantite mango yo achte nan mache Kwadebosal",
+     "Pwen yo make an fonksyon kantite gòl nan yon match foutbòl"
+    ],
+    "es": [
+     "La profundidad del agua en un tanque en función del tiempo durante los primeros 10 minutos de llenado",
+     "Lo recaudado en función del número de pasajeros en un tap-tap",
+     "El precio en función del número de mangos comprados en el mercado de Croix-des-Bossales",
+     "Los puntos marcados en función del número de goles en un partido de fútbol"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Time can take every value from 0 to 10 minutes (0 ≤ t ≤ 10, including 3.7 min), so that domain is continuous. Passengers, mangoes and goals are counted in whole numbers, so those domains are discrete sets such as {0, 1, 2, …}.",
+    "fr": "Le temps peut prendre toutes les valeurs de 0 à 10 minutes (0 ≤ t ≤ 10, y compris 3,7 min), donc ce domaine est continu. Les passagers, les mangues et les buts se comptent en nombres entiers, donc ces domaines sont des ensembles discrets comme {0, 1, 2, …}.",
+    "ht": "Tan ka pran tout valè soti 0 rive 10 minit (0 ≤ t ≤ 10, menm 3.7 min), kidonk domèn sa a kontini. Pasaje, mango ak gòl konte an nonb antye, kidonk domèn sa yo se ansanm diskrè tankou {0, 1, 2, …}.",
+    "es": "El tiempo puede tomar todos los valores de 0 a 10 minutos (0 ≤ t ≤ 10, incluido 3,7 min), así que ese dominio es continuo. Los pasajeros, los mangos y los goles se cuentan con números enteros, así que esos dominios son conjuntos discretos como {0, 1, 2, …}."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 2x + 5 and g(x) = x². Work out g(f(−4)) and f(g(−4)), then type g(f(−4)) − f(g(−4)).",
+    "fr": "f(x) = 2x + 5 et g(x) = x². Calcule g(f(−4)) et f(g(−4)), puis tape g(f(−4)) − f(g(−4)).",
+    "ht": "f(x) = 2x + 5 ak g(x) = x². Kalkile g(f(−4)) ak f(g(−4)), apre sa tape g(f(−4)) − f(g(−4)).",
+    "es": "f(x) = 2x + 5 y g(x) = x². Calcula g(f(−4)) y f(g(−4)), y luego escribe g(f(−4)) − f(g(−4))."
+   },
+   "a": "-28",
+   "calc": "(2*(-4)+5)^2-(2*(-4)^2+5)",
+   "why": {
+    "en": "Inside first. g(f(−4)): f(−4) = −8 + 5 = −3, then g(−3) = 9. f(g(−4)): g(−4) = 16, then f(16) = 32 + 5 = 37. 9 − 37 = −28. Different answers: the order of composition matters.",
+    "fr": "L’intérieur d’abord. g(f(−4)) : f(−4) = −8 + 5 = −3, puis g(−3) = 9. f(g(−4)) : g(−4) = 16, puis f(16) = 32 + 5 = 37. 9 − 37 = −28. Les résultats diffèrent : l’ordre de composition compte.",
+    "ht": "Anndan an premye. g(f(−4)): f(−4) = −8 + 5 = −3, apre sa g(−3) = 9. f(g(−4)): g(−4) = 16, apre sa f(16) = 32 + 5 = 37. 9 − 37 = −28. Repons yo diferan: lòd konpozisyon an enpòtan.",
+    "es": "Primero lo de dentro. g(f(−4)): f(−4) = −8 + 5 = −3, luego g(−3) = 9. f(g(−4)): g(−4) = 16, luego f(16) = 32 + 5 = 37. 9 − 37 = −28. Resultados distintos: el orden de la composición importa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 2x² − 7. What is f(f(2))?",
+    "fr": "f(x) = 2x² − 7. Combien vaut f(f(2)) ?",
+    "ht": "f(x) = 2x² − 7. Konbyen f(f(2)) fè?",
+    "es": "f(x) = 2x² − 7. ¿Cuánto vale f(f(2))?"
+   },
+   "a": "-5",
+   "calc": "2*(2*2^2-7)^2-7",
+   "why": {
+    "en": "Inside: f(2) = 2 × 4 − 7 = 1. Then f(1) = 2 × 1 − 7 = −5. f(f(2)) means apply f twice, not square f(2) and not 2 × f(2).",
+    "fr": "Intérieur : f(2) = 2 × 4 − 7 = 1. Puis f(1) = 2 × 1 − 7 = −5. f(f(2)) veut dire appliquer f deux fois, pas élever f(2) au carré ni calculer 2 × f(2).",
+    "ht": "Anndan: f(2) = 2 × 4 − 7 = 1. Apre sa f(1) = 2 × 1 − 7 = −5. f(f(2)) vle di aplike f de fwa, pa mete f(2) o kare ni fè 2 × f(2).",
+    "es": "Dentro: f(2) = 2 × 4 − 7 = 1. Luego f(1) = 2 × 1 − 7 = −5. f(f(2)) significa aplicar f dos veces, no elevar f(2) al cuadrado ni calcular 2 × f(2)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Example rates only: a transfer office changes d US dollars into gourdes with g(d) = 132d and then keeps a fee with f(G) = G − 300. Rose-Marie in Boston sends 200 dollars to her mother in Jacmel. How many gourdes does her mother receive, f(g(200))?",
+    "fr": "Taux d’exemple seulement : un bureau de transfert change d dollars américains en gourdes avec g(d) = 132d, puis garde des frais avec f(G) = G − 300. Rose-Marie, à Boston, envoie 200 dollars à sa mère à Jacmel. Combien de gourdes sa mère reçoit-elle, f(g(200)) ?",
+    "ht": "To egzanp sèlman: yon biwo transfè chanje d dola ameriken an goud ak g(d) = 132d, apre sa li kenbe yon frè ak f(G) = G − 300. Rose-Marie, Boston, voye 200 dola bay manman l Jakmèl. Konbyen goud manman l resevwa, f(g(200))?",
+    "es": "Solo tasas de ejemplo: una oficina de envíos cambia d dólares estadounidenses en gourdes con g(d) = 132d y luego se queda una comisión con f(G) = G − 300. Rose-Marie, en Boston, envía 200 dólares a su madre en Jacmel. ¿Cuántas gourdes recibe su madre, f(g(200))?"
+   },
+   "a": "26100 gourdes",
+   "calc": "200*132-300",
+   "why": {
+    "en": "g first: g(200) = 132 × 200 = 26 400 gourdes. Then f: f(26 400) = 26 400 − 300 = 26 100 gourdes. The composite is f(g(d)) = 132d − 300.",
+    "fr": "D’abord g : g(200) = 132 × 200 = 26 400 gourdes. Puis f : f(26 400) = 26 400 − 300 = 26 100 gourdes. La composée est f(g(d)) = 132d − 300.",
+    "ht": "g an premye: g(200) = 132 × 200 = 26 400 goud. Apre sa f: f(26 400) = 26 400 − 300 = 26 100 goud. Fonksyon konpoze a se f(g(d)) = 132d − 300.",
+    "es": "Primero g: g(200) = 132 × 200 = 26 400 gourdes. Luego f: f(26 400) = 26 400 − 300 = 26 100 gourdes. La compuesta es f(g(d)) = 132d − 300."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "f(x) = 3x − 2 and g(x) = x + 4. Which expression is f(g(x))?",
+    "fr": "f(x) = 3x − 2 et g(x) = x + 4. Quelle expression est égale à f(g(x)) ?",
+    "ht": "f(x) = 3x − 2 ak g(x) = x + 4. Ki ekspresyon ki se f(g(x))?",
+    "es": "f(x) = 3x − 2 y g(x) = x + 4. ¿Qué expresión es f(g(x))?"
+   },
+   "o": {
+    "en": [
+     "3x + 10",
+     "3x + 2",
+     "3x + 4",
+     "3x² + 10x − 8"
+    ],
+    "fr": [
+     "3x + 10",
+     "3x + 2",
+     "3x + 4",
+     "3x² + 10x − 8"
+    ],
+    "ht": [
+     "3x + 10",
+     "3x + 2",
+     "3x + 4",
+     "3x² + 10x − 8"
+    ],
+    "es": [
+     "3x + 10",
+     "3x + 2",
+     "3x + 4",
+     "3x² + 10x − 8"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "g first, then f: f(g(x)) = 3(x + 4) − 2 = 3x + 12 − 2 = 3x + 10. 3x + 2 is g(f(x)) = (3x − 2) + 4, the other order; 3x² + 10x − 8 is the product f(x) × g(x), which is not a composite. Check with x = 1: g(1) = 5, f(5) = 13 = 3 + 10 ✓.",
+    "fr": "D’abord g, puis f : f(g(x)) = 3(x + 4) − 2 = 3x + 12 − 2 = 3x + 10. 3x + 2, c’est g(f(x)) = (3x − 2) + 4, l’autre ordre ; 3x² + 10x − 8 est le produit f(x) × g(x), qui n’est pas une composée. Vérifie avec x = 1 : g(1) = 5, f(5) = 13 = 3 + 10 ✓.",
+    "ht": "g an premye, apre f: f(g(x)) = 3(x + 4) − 2 = 3x + 12 − 2 = 3x + 10. 3x + 2 se g(f(x)) = (3x − 2) + 4, lòt lòd la; 3x² + 10x − 8 se pwodui f(x) × g(x), ki pa yon konpoze. Verifye ak x = 1: g(1) = 5, f(5) = 13 = 3 + 10 ✓.",
+    "es": "Primero g, luego f: f(g(x)) = 3(x + 4) − 2 = 3x + 12 − 2 = 3x + 10. 3x + 2 es g(f(x)) = (3x − 2) + 4, el otro orden; 3x² + 10x − 8 es el producto f(x) × g(x), que no es una compuesta. Comprueba con x = 1: g(1) = 5, f(5) = 13 = 3 + 10 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = 6x + 15. Find f⁻¹(51), the input that f sends to 51.",
+    "fr": "f(x) = 6x + 15. Trouve f⁻¹(51), l’antécédent que f envoie sur 51.",
+    "ht": "f(x) = 6x + 15. Jwenn f⁻¹(51), antre f voye sou 51 an.",
+    "es": "f(x) = 6x + 15. Halla f⁻¹(51), la entrada que f envía a 51."
+   },
+   "a": "6",
+   "calc": "(51-15)/6",
+   "why": {
+    "en": "f is “× 6, then + 15”, so f⁻¹ is “− 15, then ÷ 6”: f⁻¹(x) = (x − 15)/6. f⁻¹(51) = (51 − 15)/6 = 36/6 = 6. Check: f(6) = 36 + 15 = 51 ✓.",
+    "fr": "f, c’est « × 6, puis + 15 », donc f⁻¹ est « − 15, puis ÷ 6 » : f⁻¹(x) = (x − 15)/6. f⁻¹(51) = (51 − 15)/6 = 36/6 = 6. Vérification : f(6) = 36 + 15 = 51 ✓.",
+    "ht": "f se « × 6, apre + 15 », kidonk f⁻¹ se « − 15, apre ÷ 6 »: f⁻¹(x) = (x − 15)/6. f⁻¹(51) = (51 − 15)/6 = 36/6 = 6. Verifye: f(6) = 36 + 15 = 51 ✓.",
+    "es": "f es «× 6, luego + 15», así que f⁻¹ es «− 15, luego ÷ 6»: f⁻¹(x) = (x − 15)/6. f⁻¹(51) = (51 − 15)/6 = 36/6 = 6. Comprobación: f(6) = 36 + 15 = 51 ✓."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "f(x) = x/4 + 3. Reverse the steps to find f⁻¹(10).",
+    "fr": "f(x) = x/4 + 3. Inverse les étapes pour trouver f⁻¹(10).",
+    "ht": "f(x) = x/4 + 3. Ranvèse etap yo pou jwenn f⁻¹(10).",
+    "es": "f(x) = x/4 + 3. Invierte los pasos para hallar f⁻¹(10)."
+   },
+   "a": "28",
+   "calc": "(10-3)*4",
+   "why": {
+    "en": "f is “÷ 4, then + 3”. Undo in reverse order: − 3, then × 4. f⁻¹(10) = (10 − 3) × 4 = 28. Check: f(28) = 7 + 3 = 10 ✓, so f(f⁻¹(10)) = 10.",
+    "fr": "f, c’est « ÷ 4, puis + 3 ». On défait dans l’ordre inverse : − 3, puis × 4. f⁻¹(10) = (10 − 3) × 4 = 28. Vérification : f(28) = 7 + 3 = 10 ✓, donc f(f⁻¹(10)) = 10.",
+    "ht": "f se « ÷ 4, apre + 3 ». Defèt nan lòd ranvèse: − 3, apre × 4. f⁻¹(10) = (10 − 3) × 4 = 28. Verifye: f(28) = 7 + 3 = 10 ✓, kidonk f(f⁻¹(10)) = 10.",
+    "es": "f es «÷ 4, luego + 3». Se deshace en orden inverso: − 3, luego × 4. f⁻¹(10) = (10 − 3) × 4 = 28. Comprobación: f(28) = 7 + 3 = 10 ✓, así que f(f⁻¹(10)) = 10."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these functions, defined for all real numbers, has NO inverse function?",
+    "fr": "Laquelle de ces fonctions, définies pour tous les réels, n’a PAS de fonction réciproque ?",
+    "ht": "Kilès nan fonksyon sa yo, defini pou tout nonb reyèl, ki PA gen fonksyon envès?",
+    "es": "¿Cuál de estas funciones, definidas para todos los números reales, NO tiene función inversa?"
+   },
+   "o": {
+    "en": [
+     "f(x) = x² + 4",
+     "f(x) = 2x + 4",
+     "f(x) = x − 4",
+     "f(x) = x/4"
+    ],
+    "fr": [
+     "f(x) = x² + 4",
+     "f(x) = 2x + 4",
+     "f(x) = x − 4",
+     "f(x) = x/4"
+    ],
+    "ht": [
+     "f(x) = x² + 4",
+     "f(x) = 2x + 4",
+     "f(x) = x − 4",
+     "f(x) = x/4"
+    ],
+    "es": [
+     "f(x) = x² + 4",
+     "f(x) = 2x + 4",
+     "f(x) = x − 4",
+     "f(x) = x/4"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "x² + 4 gives the same output for two inputs: f(2) = 8 and f(−2) = 8, so “undo 8” has two possible answers and no inverse function exists. The three linear functions never repeat an output, and each can be undone: (x − 4)/2, x + 4 and 4x.",
+    "fr": "x² + 4 donne la même sortie pour deux entrées : f(2) = 8 et f(−2) = 8, donc « défaire 8 » a deux réponses possibles et il n’existe pas de réciproque. Les trois fonctions affines ne répètent jamais une sortie, et chacune se défait : (x − 4)/2, x + 4 et 4x.",
+    "ht": "x² + 4 bay menm rezilta pou de antre: f(2) = 8 ak f(−2) = 8, kidonk « defèt 8 » gen de repons posib e pa gen fonksyon envès. Twa fonksyon lineyè yo pa janm repete yon rezilta, e chak ka defèt: (x − 4)/2, x + 4 ak 4x.",
+    "es": "x² + 4 da la misma salida para dos entradas: f(2) = 8 y f(−2) = 8, así que «deshacer 8» tiene dos respuestas posibles y no existe función inversa. Las tres funciones lineales nunca repiten una salida, y cada una se puede deshacer: (x − 4)/2, x + 4 y 4x."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "INVERSES PROPERLY, AND RATIONAL FUNCTIONS. To find f⁻¹ algebraically: (1) write y = f(x); (2) make x the subject; (3) swap the names, writing f⁻¹(x). For f(x) = (2x + 3)/5: y = (2x + 3)/5 → 5y = 2x + 3 → x = (5y − 3)/2, so f⁻¹(x) = (5x − 3)/2 and f⁻¹(7) = 32/2 = 16. Always check one value: f(16) = 35/5 = 7 ✓, so f(f⁻¹(7)) = 7. For a rational function such as f(x) = 6/(x − 2), x ≠ 2: y = 6/(x − 2) → x − 2 = 6/y → x = 6/y + 2, so f⁻¹(x) = 6/x + 2, with x ≠ 0. Notice the swap: the number excluded from the DOMAIN of f (2) is the number missing from the RANGE of f⁻¹, and the value f can never reach (0) is excluded from the domain of f⁻¹. In general, the domain of f⁻¹ is the range of f, and the range of f⁻¹ is the domain of f. When x appears twice, collect and factorise, as in M8.A1: for f(x) = (x + 1)/(x − 3), y(x − 3) = x + 1 → yx − x = 3y + 1 → x(y − 1) = 3y + 1 → f⁻¹(x) = (3x + 1)/(x − 1). Graphically, the graph of f⁻¹ is the mirror image of the graph of f in the line y = x — you can check this in the built-in grapher.",
+    "INVERSE OF A COMPOSITE, AND DOMAINS OF COMPOSITES. If you put on socks and then shoes, you take off the shoes first. In the same way, (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹: to undo “g then f”, undo f first, then g. With f(x) = 2x + 1 and g(x) = x − 4, f(g(x)) = 2x − 7 and (f ∘ g)⁻¹(15) = g⁻¹(f⁻¹(15)) = g⁻¹(7) = 11; check f(g(11)) = f(7) = 15 ✓. The domain of a composite needs TWO checks: x must be allowed in g, and g(x) must be allowed in f. With f(x) = √(x − 4) and g(x) = 3x + 1, f(g(x)) = √(3x + 1 − 4) = √(3x − 3), so we need 3x − 3 ≥ 0, x ≥ 1 — even though g alone accepts every number. To give a function an inverse, you can RESTRICT its domain so that no output repeats: f(x) = (x − 3)² has no inverse on ℝ, but on x ≥ 3 it does: f⁻¹(x) = 3 + √x, x ≥ 0. Solving f(g(x)) = k works from the outside in: f(x) = x², g(x) = 2x − 3 and f(g(x)) = 49 give (2x − 3)² = 49, so 2x − 3 = 7 or 2x − 3 = −7, x = 5 or x = −2.",
+    "PIECEWISE FUNCTIONS. Many real prices use different rules on different parts of the domain. Example tariff (invented): a mobile data bundle costs 150 gourdes for any amount up to 2 GB, and 70 gourdes for each extra GB after that: C(m) = 150 for 0 < m ≤ 2, and C(m) = 150 + 70(m − 2) for m > 2. To evaluate, first decide which piece the input belongs to: C(1.5) = 150, C(5.5) = 150 + 70 × 3.5 = 395 gourdes. To invert (“how many GB for 500 gourdes?”), first decide which piece the OUTPUT comes from: 500 > 150, so it is the second piece: 150 + 70(m − 2) = 500 → m − 2 = 5 → m = 7 GB. The range of this C is y ≥ 150 for m > 0, and C has no inverse on the whole domain, because every m from 0 to 2 gives 150; it does on m ≥ 2. Taxes, electricity tariffs and parcel postage are often piecewise too. Modelling well means stating each piece with its own domain, checking that the pieces join where they should (here both give 150 at m = 2), and saying clearly which questions the model can and cannot answer."
+   ],
+   "fr": [
+    "LA RÉCIPROQUE EN DÉTAIL, ET LES FONCTIONS RATIONNELLES. Pour trouver f⁻¹ par le calcul : (1) écris y = f(x) ; (2) exprime x en fonction de y ; (3) échange les noms et écris f⁻¹(x). Pour f(x) = (2x + 3)/5 : y = (2x + 3)/5 → 5y = 2x + 3 → x = (5y − 3)/2, donc f⁻¹(x) = (5x − 3)/2 et f⁻¹(7) = 32/2 = 16. Vérifie toujours une valeur : f(16) = 35/5 = 7 ✓, donc f(f⁻¹(7)) = 7. Pour une fonction rationnelle comme f(x) = 6/(x − 2), x ≠ 2 : y = 6/(x − 2) → x − 2 = 6/y → x = 6/y + 2, donc f⁻¹(x) = 6/x + 2, avec x ≠ 0. Remarque l’échange : le nombre exclu du DOMAINE de f (2) est le nombre qui manque dans l’ENSEMBLE IMAGE de f⁻¹, et la valeur que f n’atteint jamais (0) est exclue du domaine de f⁻¹. En général, le domaine de f⁻¹ est l’ensemble image de f, et l’ensemble image de f⁻¹ est le domaine de f. Quand x apparaît deux fois, regroupe et factorise, comme en M8.A1 : pour f(x) = (x + 1)/(x − 3), y(x − 3) = x + 1 → yx − x = 3y + 1 → x(y − 1) = 3y + 1 → f⁻¹(x) = (3x + 1)/(x − 1). Graphiquement, la courbe de f⁻¹ est le symétrique de celle de f par rapport à la droite y = x — tu peux le vérifier dans le traceur intégré.",
+    "RÉCIPROQUE D’UNE COMPOSÉE, ET DOMAINE D’UNE COMPOSÉE. Si tu mets tes chaussettes puis tes chaussures, tu enlèves d’abord les chaussures. De même, (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹ : pour défaire « g puis f », on défait d’abord f, puis g. Avec f(x) = 2x + 1 et g(x) = x − 4, f(g(x)) = 2x − 7 et (f ∘ g)⁻¹(15) = g⁻¹(f⁻¹(15)) = g⁻¹(7) = 11 ; vérification : f(g(11)) = f(7) = 15 ✓. Le domaine d’une composée demande DEUX vérifications : x doit être permis pour g, et g(x) doit être permis pour f. Avec f(x) = √(x − 4) et g(x) = 3x + 1, f(g(x)) = √(3x + 1 − 4) = √(3x − 3), donc il faut 3x − 3 ≥ 0, x ≥ 1 — alors que g seule accepte tous les nombres. Pour donner une réciproque à une fonction, on peut RESTREINDRE son domaine pour qu’aucune sortie ne se répète : f(x) = (x − 3)² n’a pas de réciproque sur ℝ, mais sur x ≥ 3 elle en a une : f⁻¹(x) = 3 + √x, x ≥ 0. Résoudre f(g(x)) = k se fait de l’extérieur vers l’intérieur : f(x) = x², g(x) = 2x − 3 et f(g(x)) = 49 donnent (2x − 3)² = 49, donc 2x − 3 = 7 ou 2x − 3 = −7, x = 5 ou x = −2.",
+    "LES FONCTIONS DÉFINIES PAR MORCEAUX. Beaucoup de prix réels suivent des règles différentes selon la partie du domaine. Tarif d’exemple (inventé) : un forfait de données mobiles coûte 150 gourdes pour toute quantité jusqu’à 2 Go, puis 70 gourdes par Go supplémentaire : C(m) = 150 pour 0 < m ≤ 2, et C(m) = 150 + 70(m − 2) pour m > 2. Pour calculer, décide d’abord dans quel morceau se trouve l’entrée : C(1,5) = 150, C(5,5) = 150 + 70 × 3,5 = 395 gourdes. Pour inverser (« combien de Go pour 500 gourdes ? »), décide d’abord de quel morceau vient la SORTIE : 500 > 150, donc c’est le second morceau : 150 + 70(m − 2) = 500 → m − 2 = 5 → m = 7 Go. L’ensemble image de C est y ≥ 150 pour m > 0, et C n’a pas de réciproque sur tout son domaine, car tous les m de 0 à 2 donnent 150 ; elle en a une sur m ≥ 2. Les impôts, les tarifs d’électricité et les frais de colis sont souvent définis par morceaux. Bien modéliser, c’est donner chaque morceau avec son propre domaine, vérifier que les morceaux se raccordent là où il faut (ici les deux donnent 150 en m = 2), et dire clairement à quelles questions le modèle peut répondre, et à quelles questions non."
+   ],
+   "ht": [
+    "ENVÈS AN DETAY, AK FONKSYON RASYONÈL. Pou jwenn f⁻¹ ak kalkil: (1) ekri y = f(x); (2) fè x sijè a; (3) chanje non yo epi ekri f⁻¹(x). Pou f(x) = (2x + 3)/5: y = (2x + 3)/5 → 5y = 2x + 3 → x = (5y − 3)/2, kidonk f⁻¹(x) = (5x − 3)/2 e f⁻¹(7) = 32/2 = 16. Toujou verifye yon valè: f(16) = 35/5 = 7 ✓, kidonk f(f⁻¹(7)) = 7. Pou yon fonksyon rasyonèl tankou f(x) = 6/(x − 2), x ≠ 2: y = 6/(x − 2) → x − 2 = 6/y → x = 6/y + 2, kidonk f⁻¹(x) = 6/x + 2, ak x ≠ 0. Remake echanj lan: nonb ki pa nan DOMÈN f (2) se nonb ki manke nan ANSANM VALÈ f⁻¹, e valè f pa janm rive jwenn (0) pa nan domèn f⁻¹. An jeneral, domèn f⁻¹ se ansanm valè f, e ansanm valè f⁻¹ se domèn f. Lè x parèt de fwa, rasanble epi faktorize, tankou nan M8.A1: pou f(x) = (x + 1)/(x − 3), y(x − 3) = x + 1 → yx − x = 3y + 1 → x(y − 1) = 3y + 1 → f⁻¹(x) = (3x + 1)/(x − 1). Sou grafik, grafik f⁻¹ se imaj grafik f nan yon glas ki sou dwat y = x — ou ka verifye sa nan grafè entegre a.",
+    "ENVÈS YON FONKSYON KONPOZE, AK DOMÈN FONKSYON KONPOZE. Si ou mete chosèt epi soulye, ou retire soulye yo an premye. Menm jan an, (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹: pou defèt « g apre f », defèt f an premye, apre g. Ak f(x) = 2x + 1 ak g(x) = x − 4, f(g(x)) = 2x − 7 e (f ∘ g)⁻¹(15) = g⁻¹(f⁻¹(15)) = g⁻¹(7) = 11; verifye f(g(11)) = f(7) = 15 ✓. Domèn yon fonksyon konpoze bezwen DE verifikasyon: x dwe gen dwa nan g, e g(x) dwe gen dwa nan f. Ak f(x) = √(x − 4) ak g(x) = 3x + 1, f(g(x)) = √(3x + 1 − 4) = √(3x − 3), kidonk nou bezwen 3x − 3 ≥ 0, x ≥ 1 — menm si g pou kont li aksepte tout nonb. Pou bay yon fonksyon yon envès, ou ka LIMITE domèn li pou okenn rezilta pa repete: f(x) = (x − 3)² pa gen envès sou ℝ, men sou x ≥ 3 li genyen: f⁻¹(x) = 3 + √x, x ≥ 0. Rezoud f(g(x)) = k fèt soti deyò pou antre anndan: f(x) = x², g(x) = 2x − 3 ak f(g(x)) = 49 bay (2x − 3)² = 49, kidonk 2x − 3 = 7 oswa 2x − 3 = −7, x = 5 oswa x = −2.",
+    "FONKSYON PA MOSO. Anpil pri reyèl sèvi ak règ diferan sou diferan pati domèn nan. Tarif egzanp (envante): yon pakè done mobil koute 150 goud pou nenpòt kantite jiska 2 GB, epi 70 goud pou chak GB anplis apre sa: C(m) = 150 pou 0 < m ≤ 2, e C(m) = 150 + 70(m − 2) pou m > 2. Pou kalkile, deside an premye nan ki moso antre a ye: C(1.5) = 150, C(5.5) = 150 + 70 × 3.5 = 395 goud. Pou ranvèse (« konbyen GB pou 500 goud? »), deside an premye nan ki moso REZILTA a soti: 500 > 150, kidonk se dezyèm moso a: 150 + 70(m − 2) = 500 → m − 2 = 5 → m = 7 GB. Ansanm valè C se y ≥ 150 pou m > 0, e C pa gen envès sou tout domèn li, paske tout m soti 0 rive 2 bay 150; li genyen sou m ≥ 2. Taks, tarif kouran ak frè koli souvan fèt pa moso tou. Modelize byen vle di bay chak moso ak domèn pa li, verifye moso yo kole kote yo dwe kole (isit la tou de bay 150 lè m = 2), epi di klè ki kesyon modèl la ka reponn ak ki kesyon li pa ka reponn."
+   ],
+   "es": [
+    "LA INVERSA EN DETALLE Y LAS FUNCIONES RACIONALES. Para hallar f⁻¹ con álgebra: (1) escribe y = f(x); (2) despeja x; (3) intercambia los nombres y escribe f⁻¹(x). Para f(x) = (2x + 3)/5: y = (2x + 3)/5 → 5y = 2x + 3 → x = (5y − 3)/2, así que f⁻¹(x) = (5x − 3)/2 y f⁻¹(7) = 32/2 = 16. Comprueba siempre un valor: f(16) = 35/5 = 7 ✓, así que f(f⁻¹(7)) = 7. Para una función racional como f(x) = 6/(x − 2), x ≠ 2: y = 6/(x − 2) → x − 2 = 6/y → x = 6/y + 2, así que f⁻¹(x) = 6/x + 2, con x ≠ 0. Observa el intercambio: el número excluido del DOMINIO de f (2) es el que falta en el RECORRIDO de f⁻¹, y el valor que f nunca alcanza (0) queda excluido del dominio de f⁻¹. En general, el dominio de f⁻¹ es el recorrido de f, y el recorrido de f⁻¹ es el dominio de f. Cuando x aparece dos veces, agrupa y factoriza, como en M8.A1: para f(x) = (x + 1)/(x − 3), y(x − 3) = x + 1 → yx − x = 3y + 1 → x(y − 1) = 3y + 1 → f⁻¹(x) = (3x + 1)/(x − 1). En la gráfica, la de f⁻¹ es el reflejo de la de f respecto de la recta y = x; puedes comprobarlo en el graficador integrado.",
+    "INVERSA DE UNA COMPUESTA Y DOMINIO DE UNA COMPUESTA. Si te pones los calcetines y luego los zapatos, primero te quitas los zapatos. Del mismo modo, (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹: para deshacer «g y luego f», primero se deshace f y después g. Con f(x) = 2x + 1 y g(x) = x − 4, f(g(x)) = 2x − 7 y (f ∘ g)⁻¹(15) = g⁻¹(f⁻¹(15)) = g⁻¹(7) = 11; comprobación: f(g(11)) = f(7) = 15 ✓. El dominio de una compuesta necesita DOS comprobaciones: x debe estar permitido en g, y g(x) debe estar permitido en f. Con f(x) = √(x − 4) y g(x) = 3x + 1, f(g(x)) = √(3x + 1 − 4) = √(3x − 3), así que necesitamos 3x − 3 ≥ 0, x ≥ 1, aunque g sola acepte cualquier número. Para que una función tenga inversa, se puede RESTRINGIR su dominio para que ninguna salida se repita: f(x) = (x − 3)² no tiene inversa en ℝ, pero en x ≥ 3 sí: f⁻¹(x) = 3 + √x, x ≥ 0. Resolver f(g(x)) = k se hace de fuera hacia dentro: f(x) = x², g(x) = 2x − 3 y f(g(x)) = 49 dan (2x − 3)² = 49, así que 2x − 3 = 7 o 2x − 3 = −7, x = 5 o x = −2.",
+    "FUNCIONES DEFINIDAS A TROZOS. Muchos precios reales usan reglas distintas en distintas partes del dominio. Tarifa de ejemplo (inventada): un paquete de datos móviles cuesta 150 gourdes por cualquier cantidad hasta 2 GB, y 70 gourdes por cada GB adicional: C(m) = 150 para 0 < m ≤ 2, y C(m) = 150 + 70(m − 2) para m > 2. Para evaluar, decide primero a qué trozo pertenece la entrada: C(1,5) = 150, C(5,5) = 150 + 70 × 3,5 = 395 gourdes. Para invertir («¿cuántos GB por 500 gourdes?»), decide primero de qué trozo viene la SALIDA: 500 > 150, así que es el segundo trozo: 150 + 70(m − 2) = 500 → m − 2 = 5 → m = 7 GB. El recorrido de C es y ≥ 150 para m > 0, y C no tiene inversa en todo su dominio, porque todos los m de 0 a 2 dan 150; sí la tiene en m ≥ 2. Los impuestos, las tarifas eléctricas y el envío de paquetes también suelen ser a trozos. Modelizar bien significa dar cada trozo con su propio dominio, comprobar que los trozos se unen donde deben (aquí ambos dan 150 en m = 2) y decir con claridad qué preguntas puede responder el modelo y cuáles no."
+   ]
+  },
+  "practice": [
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = (3x − 4)/2. Find f⁻¹(10), then check that f(f⁻¹(10)) = 10. Type f⁻¹(10).",
+     "fr": "f(x) = (3x − 4)/2. Trouve f⁻¹(10), puis vérifie que f(f⁻¹(10)) = 10. Tape f⁻¹(10).",
+     "ht": "f(x) = (3x − 4)/2. Jwenn f⁻¹(10), apre sa verifye f(f⁻¹(10)) = 10. Tape f⁻¹(10).",
+     "es": "f(x) = (3x − 4)/2. Halla f⁻¹(10) y luego comprueba que f(f⁻¹(10)) = 10. Escribe f⁻¹(10)."
+    },
+    "a": "8",
+    "calc": "(2*10+4)/3",
+    "why": {
+     "en": "y = (3x − 4)/2 → 2y = 3x − 4 → x = (2y + 4)/3, so f⁻¹(x) = (2x + 4)/3 and f⁻¹(10) = 24/3 = 8. Check: f(8) = (24 − 4)/2 = 10 ✓.",
+     "fr": "y = (3x − 4)/2 → 2y = 3x − 4 → x = (2y + 4)/3, donc f⁻¹(x) = (2x + 4)/3 et f⁻¹(10) = 24/3 = 8. Vérification : f(8) = (24 − 4)/2 = 10 ✓.",
+     "ht": "y = (3x − 4)/2 → 2y = 3x − 4 → x = (2y + 4)/3, kidonk f⁻¹(x) = (2x + 4)/3 e f⁻¹(10) = 24/3 = 8. Verifye: f(8) = (24 − 4)/2 = 10 ✓.",
+     "es": "y = (3x − 4)/2 → 2y = 3x − 4 → x = (2y + 4)/3, así que f⁻¹(x) = (2x + 4)/3 y f⁻¹(10) = 24/3 = 8. Comprobación: f(8) = (24 − 4)/2 = 10 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = 12/(x − 1), x ≠ 1. Find f⁻¹(3).",
+     "fr": "f(x) = 12/(x − 1), x ≠ 1. Trouve f⁻¹(3).",
+     "ht": "f(x) = 12/(x − 1), x ≠ 1. Jwenn f⁻¹(3).",
+     "es": "f(x) = 12/(x − 1), x ≠ 1. Halla f⁻¹(3)."
+    },
+    "a": "5",
+    "calc": "12/3+1",
+    "why": {
+     "en": "y = 12/(x − 1) → x − 1 = 12/y → x = 12/y + 1, so f⁻¹(x) = 12/x + 1 (x ≠ 0). f⁻¹(3) = 4 + 1 = 5. Check: f(5) = 12/4 = 3 ✓.",
+     "fr": "y = 12/(x − 1) → x − 1 = 12/y → x = 12/y + 1, donc f⁻¹(x) = 12/x + 1 (x ≠ 0). f⁻¹(3) = 4 + 1 = 5. Vérification : f(5) = 12/4 = 3 ✓.",
+     "ht": "y = 12/(x − 1) → x − 1 = 12/y → x = 12/y + 1, kidonk f⁻¹(x) = 12/x + 1 (x ≠ 0). f⁻¹(3) = 4 + 1 = 5. Verifye: f(5) = 12/4 = 3 ✓.",
+     "es": "y = 12/(x − 1) → x − 1 = 12/y → x = 12/y + 1, así que f⁻¹(x) = 12/x + 1 (x ≠ 0). f⁻¹(3) = 4 + 1 = 5. Comprobación: f(5) = 12/4 = 3 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = (x + 1)/(x − 3), x ≠ 3. Solve f(x) = 5 to find f⁻¹(5).",
+     "fr": "f(x) = (x + 1)/(x − 3), x ≠ 3. Résous f(x) = 5 pour trouver f⁻¹(5).",
+     "ht": "f(x) = (x + 1)/(x − 3), x ≠ 3. Rezoud f(x) = 5 pou jwenn f⁻¹(5).",
+     "es": "f(x) = (x + 1)/(x − 3), x ≠ 3. Resuelve f(x) = 5 para hallar f⁻¹(5)."
+    },
+    "a": "4",
+    "calc": "(3*5+1)/(5-1)",
+    "why": {
+     "en": "(x + 1)/(x − 3) = 5 → x + 1 = 5x − 15 → 16 = 4x → x = 4. The general inverse f⁻¹(x) = (3x + 1)/(x − 1) gives the same: 16/4 = 4. Check: f(4) = 5/1 = 5 ✓.",
+     "fr": "(x + 1)/(x − 3) = 5 → x + 1 = 5x − 15 → 16 = 4x → x = 4. La réciproque générale f⁻¹(x) = (3x + 1)/(x − 1) donne la même chose : 16/4 = 4. Vérification : f(4) = 5/1 = 5 ✓.",
+     "ht": "(x + 1)/(x − 3) = 5 → x + 1 = 5x − 15 → 16 = 4x → x = 4. Envès jeneral la f⁻¹(x) = (3x + 1)/(x − 1) bay menm bagay: 16/4 = 4. Verifye: f(4) = 5/1 = 5 ✓.",
+     "es": "(x + 1)/(x − 3) = 5 → x + 1 = 5x − 15 → 16 = 4x → x = 4. La inversa general f⁻¹(x) = (3x + 1)/(x − 1) da lo mismo: 16/4 = 4. Comprobación: f(4) = 5/1 = 5 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = 3x + 2 and g(x) = x − 5. Using (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹, find (f ∘ g)⁻¹(26).",
+     "fr": "f(x) = 3x + 2 et g(x) = x − 5. Avec (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹, trouve (f ∘ g)⁻¹(26).",
+     "ht": "f(x) = 3x + 2 ak g(x) = x − 5. Sèvi ak (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹ pou jwenn (f ∘ g)⁻¹(26).",
+     "es": "f(x) = 3x + 2 y g(x) = x − 5. Usando (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹, halla (f ∘ g)⁻¹(26)."
+    },
+    "a": "13",
+    "calc": "(26-2)/3+5",
+    "why": {
+     "en": "Undo f first: f⁻¹(26) = (26 − 2)/3 = 8. Then undo g: g⁻¹(8) = 8 + 5 = 13. Check: g(13) = 8 and f(8) = 26 ✓. Directly: f(g(x)) = 3(x − 5) + 2 = 3x − 13 = 26 gives x = 13.",
+     "fr": "Défais f d’abord : f⁻¹(26) = (26 − 2)/3 = 8. Puis défais g : g⁻¹(8) = 8 + 5 = 13. Vérification : g(13) = 8 et f(8) = 26 ✓. Directement : f(g(x)) = 3(x − 5) + 2 = 3x − 13 = 26 donne x = 13.",
+     "ht": "Defèt f an premye: f⁻¹(26) = (26 − 2)/3 = 8. Apre sa defèt g: g⁻¹(8) = 8 + 5 = 13. Verifye: g(13) = 8 ak f(8) = 26 ✓. Dirèkteman: f(g(x)) = 3(x − 5) + 2 = 3x − 13 = 26 bay x = 13.",
+     "es": "Deshaz f primero: f⁻¹(26) = (26 − 2)/3 = 8. Luego deshaz g: g⁻¹(8) = 8 + 5 = 13. Comprobación: g(13) = 8 y f(8) = 26 ✓. Directamente: f(g(x)) = 3(x − 5) + 2 = 3x − 13 = 26 da x = 13."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "f and g both have inverses. Which is the inverse of the composite f ∘ g (do g, then f)?",
+     "fr": "f et g ont toutes deux une réciproque. Quelle est la réciproque de la composée f ∘ g (g, puis f) ?",
+     "ht": "f ak g tou de gen envès. Kilès ki envès fonksyon konpoze f ∘ g (g, apre f)?",
+     "es": "f y g tienen inversa. ¿Cuál es la inversa de la compuesta f ∘ g (primero g, luego f)?"
+    },
+    "o": {
+     "en": [
+      "g⁻¹ ∘ f⁻¹ (undo f first, then g)",
+      "f⁻¹ ∘ g⁻¹ (undo g first, then f)",
+      "f ∘ g⁻¹",
+      "1 ÷ (f ∘ g)"
+     ],
+     "fr": [
+      "g⁻¹ ∘ f⁻¹ (défaire f d’abord, puis g)",
+      "f⁻¹ ∘ g⁻¹ (défaire g d’abord, puis f)",
+      "f ∘ g⁻¹",
+      "1 ÷ (f ∘ g)"
+     ],
+     "ht": [
+      "g⁻¹ ∘ f⁻¹ (defèt f an premye, apre g)",
+      "f⁻¹ ∘ g⁻¹ (defèt g an premye, apre f)",
+      "f ∘ g⁻¹",
+      "1 ÷ (f ∘ g)"
+     ],
+     "es": [
+      "g⁻¹ ∘ f⁻¹ (deshacer f primero, luego g)",
+      "f⁻¹ ∘ g⁻¹ (deshacer g primero, luego f)",
+      "f ∘ g⁻¹",
+      "1 ÷ (f ∘ g)"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "f was done last, so it must be undone first — socks and shoes. With f(x) = 2x and g(x) = x + 1: f(g(3)) = 8; g⁻¹(f⁻¹(8)) = g⁻¹(4) = 3 ✓, but f⁻¹(g⁻¹(8)) = f⁻¹(7) = 3.5 ✗. And the −1 is not a power, so 1 ÷ (f ∘ g) is wrong.",
+     "fr": "f a été fait en dernier, donc on le défait en premier — chaussettes et chaussures. Avec f(x) = 2x et g(x) = x + 1 : f(g(3)) = 8 ; g⁻¹(f⁻¹(8)) = g⁻¹(4) = 3 ✓, mais f⁻¹(g⁻¹(8)) = f⁻¹(7) = 3,5 ✗. Et le −1 n’est pas un exposant, donc 1 ÷ (f ∘ g) est faux.",
+     "ht": "Yo fè f an dènye, kidonk se li pou defèt an premye — chosèt ak soulye. Ak f(x) = 2x ak g(x) = x + 1: f(g(3)) = 8; g⁻¹(f⁻¹(8)) = g⁻¹(4) = 3 ✓, men f⁻¹(g⁻¹(8)) = f⁻¹(7) = 3.5 ✗. E −1 la pa yon pisans, kidonk 1 ÷ (f ∘ g) fo.",
+     "es": "f se hizo al final, así que se deshace primero: calcetines y zapatos. Con f(x) = 2x y g(x) = x + 1: f(g(3)) = 8; g⁻¹(f⁻¹(8)) = g⁻¹(4) = 3 ✓, pero f⁻¹(g⁻¹(8)) = f⁻¹(7) = 3,5 ✗. Y el −1 no es un exponente, así que 1 ÷ (f ∘ g) es incorrecto."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = √(x − 4) and g(x) = 3x + 1. What is the smallest number in the domain of f(g(x))?",
+     "fr": "f(x) = √(x − 4) et g(x) = 3x + 1. Quel est le plus petit nombre de l’ensemble de définition de f(g(x)) ?",
+     "ht": "f(x) = √(x − 4) ak g(x) = 3x + 1. Ki pi piti nonb nan domèn f(g(x))?",
+     "es": "f(x) = √(x − 4) y g(x) = 3x + 1. ¿Cuál es el número más pequeño del dominio de f(g(x))?"
+    },
+    "a": "1",
+    "calc": "(4-1)/3",
+    "why": {
+     "en": "f(g(x)) = √(3x + 1 − 4) = √(3x − 3). We need 3x − 3 ≥ 0, so x ≥ 1. (Equivalently, g(x) must be at least 4: 3x + 1 ≥ 4.) g accepts every number, but f does not accept every output of g.",
+     "fr": "f(g(x)) = √(3x + 1 − 4) = √(3x − 3). Il faut 3x − 3 ≥ 0, donc x ≥ 1. (Autrement dit, g(x) doit valoir au moins 4 : 3x + 1 ≥ 4.) g accepte tous les nombres, mais f n’accepte pas toutes les sorties de g.",
+     "ht": "f(g(x)) = √(3x + 1 − 4) = √(3x − 3). Nou bezwen 3x − 3 ≥ 0, kidonk x ≥ 1. (Sa vle di tou g(x) dwe omwen 4: 3x + 1 ≥ 4.) g aksepte tout nonb, men f pa aksepte tout rezilta g.",
+     "es": "f(g(x)) = √(3x + 1 − 4) = √(3x − 3). Necesitamos 3x − 3 ≥ 0, así que x ≥ 1. (Dicho de otro modo, g(x) debe valer al menos 4: 3x + 1 ≥ 4). g acepta cualquier número, pero f no acepta todas las salidas de g."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Example tariff (invented): a mobile data bundle costs C(m) = 150 gourdes for 0 < m ≤ 2 GB, and C(m) = 150 + 70(m − 2) gourdes for m > 2 GB. What does 5.5 GB cost?",
+     "fr": "Tarif d’exemple (inventé) : un forfait de données mobiles coûte C(m) = 150 gourdes pour 0 < m ≤ 2 Go, et C(m) = 150 + 70(m − 2) gourdes pour m > 2 Go. Combien coûtent 5,5 Go ?",
+     "ht": "Tarif egzanp (envante): yon pakè done mobil koute C(m) = 150 goud pou 0 < m ≤ 2 GB, e C(m) = 150 + 70(m − 2) goud pou m > 2 GB. Konbyen 5.5 GB koute?",
+     "es": "Tarifa de ejemplo (inventada): un paquete de datos móviles cuesta C(m) = 150 gourdes para 0 < m ≤ 2 GB, y C(m) = 150 + 70(m − 2) gourdes para m > 2 GB. ¿Cuánto cuestan 5,5 GB?"
+    },
+    "a": "395 gourdes",
+    "calc": "150+70*(5.5-2)",
+    "why": {
+     "en": "5.5 > 2, so use the second piece: C(5.5) = 150 + 70 × (5.5 − 2) = 150 + 70 × 3.5 = 150 + 245 = 395 gourdes.",
+     "fr": "5,5 > 2, donc on prend le second morceau : C(5,5) = 150 + 70 × (5,5 − 2) = 150 + 70 × 3,5 = 150 + 245 = 395 gourdes.",
+     "ht": "5.5 > 2, kidonk sèvi ak dezyèm moso a: C(5.5) = 150 + 70 × (5.5 − 2) = 150 + 70 × 3.5 = 150 + 245 = 395 goud.",
+     "es": "5,5 > 2, así que se usa el segundo trozo: C(5,5) = 150 + 70 × (5,5 − 2) = 150 + 70 × 3,5 = 150 + 245 = 395 gourdes."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Example tariff (invented): C(m) = 150 gourdes for 0 < m ≤ 2 GB of mobile data, and C(m) = 150 + 70(m − 2) gourdes for m > 2 GB. Jake has 500 gourdes. What is the largest amount of data, in GB, he can buy?",
+     "fr": "Tarif d’exemple (inventé) : C(m) = 150 gourdes pour 0 < m ≤ 2 Go de données mobiles, et C(m) = 150 + 70(m − 2) gourdes pour m > 2 Go. Jake a 500 gourdes. Quelle est la plus grande quantité de données, en Go, qu’il peut acheter ?",
+     "ht": "Tarif egzanp (envante): C(m) = 150 goud pou 0 < m ≤ 2 GB done mobil, e C(m) = 150 + 70(m − 2) goud pou m > 2 GB. Jake gen 500 goud. Ki pi gwo kantite done, an GB, li ka achte?",
+     "es": "Tarifa de ejemplo (inventada): C(m) = 150 gourdes para 0 < m ≤ 2 GB de datos móviles, y C(m) = 150 + 70(m − 2) gourdes para m > 2 GB. Jake tiene 500 gourdes. ¿Cuál es la mayor cantidad de datos, en GB, que puede comprar?"
+    },
+    "a": "7",
+    "calc": "2+(500-150)/70",
+    "why": {
+     "en": "500 is more than 150, so the output comes from the second piece. Invert it: 150 + 70(m − 2) = 500 → 70(m − 2) = 350 → m − 2 = 5 → m = 7 GB. Check: C(7) = 150 + 350 = 500 ✓.",
+     "fr": "500 est plus que 150, donc la sortie vient du second morceau. On l’inverse : 150 + 70(m − 2) = 500 → 70(m − 2) = 350 → m − 2 = 5 → m = 7 Go. Vérification : C(7) = 150 + 350 = 500 ✓.",
+     "ht": "500 plis pase 150, kidonk rezilta a soti nan dezyèm moso a. Ranvèse l: 150 + 70(m − 2) = 500 → 70(m − 2) = 350 → m − 2 = 5 → m = 7 GB. Verifye: C(7) = 150 + 350 = 500 ✓.",
+     "es": "500 es más que 150, así que la salida viene del segundo trozo. Se invierte: 150 + 70(m − 2) = 500 → 70(m − 2) = 350 → m − 2 = 5 → m = 7 GB. Comprobación: C(7) = 150 + 350 = 500 ✓."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = x² − 4x + 1 on the domain 0 ≤ x ≤ 5. The range is an interval. How many whole numbers does it contain?",
+     "fr": "f(x) = x² − 4x + 1 sur le domaine 0 ≤ x ≤ 5. L’ensemble image est un intervalle. Combien de nombres entiers contient-il ?",
+     "ht": "f(x) = x² − 4x + 1 sou domèn 0 ≤ x ≤ 5. Ansanm valè a se yon entèval. Konbyen nonb antye li genyen?",
+     "es": "f(x) = x² − 4x + 1 en el dominio 0 ≤ x ≤ 5. El recorrido es un intervalo. ¿Cuántos números enteros contiene?"
+    },
+    "a": "10",
+    "calc": "(5^2-4*5+1)-(2^2-4*2+1)+1",
+    "why": {
+     "en": "Vertex at x = 4/2 = 2, inside the domain: f(2) = 4 − 8 + 1 = −3 (the minimum). Ends: f(0) = 1 and f(5) = 25 − 20 + 1 = 6 (the maximum). Range: −3 ≤ y ≤ 6. Whole numbers from −3 to 6: 6 − (−3) + 1 = 10.",
+     "fr": "Sommet en x = 4/2 = 2, dans le domaine : f(2) = 4 − 8 + 1 = −3 (le minimum). Extrémités : f(0) = 1 et f(5) = 25 − 20 + 1 = 6 (le maximum). Ensemble image : −3 ≤ y ≤ 6. Entiers de −3 à 6 : 6 − (−3) + 1 = 10.",
+     "ht": "Somè nan x = 4/2 = 2, anndan domèn nan: f(2) = 4 − 8 + 1 = −3 (minimòm nan). Bout yo: f(0) = 1 ak f(5) = 25 − 20 + 1 = 6 (maksimòm nan). Ansanm valè: −3 ≤ y ≤ 6. Nonb antye soti −3 rive 6: 6 − (−3) + 1 = 10.",
+     "es": "Vértice en x = 4/2 = 2, dentro del dominio: f(2) = 4 − 8 + 1 = −3 (el mínimo). Extremos: f(0) = 1 y f(5) = 25 − 20 + 1 = 6 (el máximo). Recorrido: −3 ≤ y ≤ 6. Enteros de −3 a 6: 6 − (−3) + 1 = 10."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = x² and g(x) = 2x − 3. Solve f(g(x)) = 49 and type the sum of the two solutions.",
+     "fr": "f(x) = x² et g(x) = 2x − 3. Résous f(g(x)) = 49 et tape la somme des deux solutions.",
+     "ht": "f(x) = x² ak g(x) = 2x − 3. Rezoud f(g(x)) = 49 epi tape sòm de solisyon yo.",
+     "es": "f(x) = x² y g(x) = 2x − 3. Resuelve f(g(x)) = 49 y escribe la suma de las dos soluciones."
+    },
+    "a": "3",
+    "calc": "(7+3)/2+(-7+3)/2",
+    "why": {
+     "en": "From the outside in: (2x − 3)² = 49 means 2x − 3 = 7 or 2x − 3 = −7. So x = 5 or x = −2, and the sum is 3. Check: g(5) = 7, 7² = 49 ✓; g(−2) = −7, (−7)² = 49 ✓.",
+     "fr": "De l’extérieur vers l’intérieur : (2x − 3)² = 49 veut dire 2x − 3 = 7 ou 2x − 3 = −7. Donc x = 5 ou x = −2, et la somme vaut 3. Vérification : g(5) = 7, 7² = 49 ✓ ; g(−2) = −7, (−7)² = 49 ✓.",
+     "ht": "Soti deyò pou antre anndan: (2x − 3)² = 49 vle di 2x − 3 = 7 oswa 2x − 3 = −7. Kidonk x = 5 oswa x = −2, e sòm nan se 3. Verifye: g(5) = 7, 7² = 49 ✓; g(−2) = −7, (−7)² = 49 ✓.",
+     "es": "De fuera hacia dentro: (2x − 3)² = 49 significa 2x − 3 = 7 o 2x − 3 = −7. Así que x = 5 o x = −2, y la suma es 3. Comprobación: g(5) = 7, 7² = 49 ✓; g(−2) = −7, (−7)² = 49 ✓."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "f(x) = 1/(x − 2) and g(x) = x + 3. What is the domain of f(g(x))?",
+     "fr": "f(x) = 1/(x − 2) et g(x) = x + 3. Quel est l’ensemble de définition de f(g(x)) ?",
+     "ht": "f(x) = 1/(x − 2) ak g(x) = x + 3. Ki domèn f(g(x))?",
+     "es": "f(x) = 1/(x − 2) y g(x) = x + 3. ¿Cuál es el dominio de f(g(x))?"
+    },
+    "o": {
+     "en": [
+      "all real numbers except x = −1",
+      "all real numbers except x = 2",
+      "all real numbers except x = −3",
+      "x > −1, that is (−1, ∞)"
+     ],
+     "fr": [
+      "tous les réels sauf x = −1",
+      "tous les réels sauf x = 2",
+      "tous les réels sauf x = −3",
+      "x > −1, c’est-à-dire ]−1 ; +∞["
+     ],
+     "ht": [
+      "tout nonb reyèl eksepte x = −1",
+      "tout nonb reyèl eksepte x = 2",
+      "tout nonb reyèl eksepte x = −3",
+      "x > −1, sa vle di (−1, ∞)"
+     ],
+     "es": [
+      "todos los reales excepto x = −1",
+      "todos los reales excepto x = 2",
+      "todos los reales excepto x = −3",
+      "x > −1, es decir, (−1, ∞)"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "f(g(x)) = 1/((x + 3) − 2) = 1/(x + 1). The denominator is 0 when x = −1 (then g(−1) = 2, the number f refuses). x = 2 is the restriction of f alone, not of the composite; numbers below −1 are fine.",
+     "fr": "f(g(x)) = 1/((x + 3) − 2) = 1/(x + 1). Le dénominateur s’annule pour x = −1 (alors g(−1) = 2, le nombre que f refuse). x = 2 est la restriction de f seule, pas de la composée ; les nombres inférieurs à −1 conviennent.",
+     "ht": "f(g(x)) = 1/((x + 3) − 2) = 1/(x + 1). Denominatè a vin 0 lè x = −1 (lè sa a g(−1) = 2, nonb f refize a). x = 2 se restriksyon f pou kont li, pa pou fonksyon konpoze a; nonb ki pi piti pase −1 bon.",
+     "es": "f(g(x)) = 1/((x + 3) − 2) = 1/(x + 1). El denominador vale 0 cuando x = −1 (entonces g(−1) = 2, el número que f rechaza). x = 2 es la restricción de f sola, no de la compuesta; los números menores que −1 sirven."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "f(x) = (x − 3)² has no inverse on all real numbers. On which domain does it have an inverse?",
+     "fr": "f(x) = (x − 3)² n’a pas de réciproque sur tous les réels. Sur quel domaine en a-t-elle une ?",
+     "ht": "f(x) = (x − 3)² pa gen envès sou tout nonb reyèl. Sou ki domèn li genyen youn?",
+     "es": "f(x) = (x − 3)² no tiene inversa en todos los reales. ¿En qué dominio sí la tiene?"
+    },
+    "o": {
+     "en": [
+      "x ≥ 3",
+      "x ≥ 0",
+      "−1 ≤ x ≤ 5",
+      "all real numbers except 3"
+     ],
+     "fr": [
+      "x ≥ 3",
+      "x ≥ 0",
+      "−1 ≤ x ≤ 5",
+      "tous les réels sauf 3"
+     ],
+     "ht": [
+      "x ≥ 3",
+      "x ≥ 0",
+      "−1 ≤ x ≤ 5",
+      "tout nonb reyèl eksepte 3"
+     ],
+     "es": [
+      "x ≥ 3",
+      "x ≥ 0",
+      "−1 ≤ x ≤ 5",
+      "todos los reales excepto 3"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "The vertex is at x = 3 and the parabola is symmetric about it, so f(1) = f(5) = 4. On x ≥ 3 the function only increases, no output repeats, and the inverse is f⁻¹(x) = 3 + √x. The other three domains all contain both 1 and 5 (on either side of the vertex), so the output 4 still comes from two inputs.",
+     "fr": "Le sommet est en x = 3 et la parabole est symétrique par rapport à lui, donc f(1) = f(5) = 4. Sur x ≥ 3, la fonction ne fait que croître, aucune sortie ne se répète, et la réciproque est f⁻¹(x) = 3 + √x. Les trois autres domaines contiennent tous 1 et 5 (de part et d’autre du sommet), donc la sortie 4 vient encore de deux entrées.",
+     "ht": "Somè a nan x = 3 e parabòl la simetrik bò kote l, kidonk f(1) = f(5) = 4. Sou x ≥ 3 fonksyon an toujou ap monte, okenn rezilta pa repete, e envès la se f⁻¹(x) = 3 + √x. Twa lòt domèn yo genyen 1 ak 5 tou de (youn chak bò somè a), kidonk rezilta 4 la toujou soti nan de antre.",
+     "es": "El vértice está en x = 3 y la parábola es simétrica respecto de él, así que f(1) = f(5) = 4. En x ≥ 3 la función solo crece, ninguna salida se repite y la inversa es f⁻¹(x) = 3 + √x. Los otros tres dominios contienen tanto 1 como 5 (a cada lado del vértice), así que la salida 4 sigue viniendo de dos entradas."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "f(x) = (x − 3)² + 1 with the domain x ≥ 3, so that f has an inverse. Find f⁻¹(26).",
+     "fr": "f(x) = (x − 3)² + 1 avec le domaine x ≥ 3, pour que f ait une réciproque. Trouve f⁻¹(26).",
+     "ht": "f(x) = (x − 3)² + 1 ak domèn x ≥ 3, pou f ka gen yon envès. Jwenn f⁻¹(26).",
+     "es": "f(x) = (x − 3)² + 1 con el dominio x ≥ 3, para que f tenga inversa. Halla f⁻¹(26)."
+    },
+    "a": "8",
+    "calc": "3+sqrt(26-1)",
+    "why": {
+     "en": "Solve (x − 3)² + 1 = 26: (x − 3)² = 25, so x − 3 = 5 or x − 3 = −5, giving x = 8 or x = −2. Only x = 8 is in the domain x ≥ 3, so f⁻¹(26) = 8; in general f⁻¹(x) = 3 + √(x − 1). Check: f(8) = 25 + 1 = 26 ✓.",
+     "fr": "Résous (x − 3)² + 1 = 26 : (x − 3)² = 25, donc x − 3 = 5 ou x − 3 = −5, soit x = 8 ou x = −2. Seul x = 8 est dans le domaine x ≥ 3, donc f⁻¹(26) = 8 ; en général f⁻¹(x) = 3 + √(x − 1). Vérification : f(8) = 25 + 1 = 26 ✓.",
+     "ht": "Rezoud (x − 3)² + 1 = 26: (x − 3)² = 25, kidonk x − 3 = 5 oswa x − 3 = −5, sa bay x = 8 oswa x = −2. Se sèlman x = 8 ki nan domèn x ≥ 3, kidonk f⁻¹(26) = 8; an jeneral f⁻¹(x) = 3 + √(x − 1). Verifye: f(8) = 25 + 1 = 26 ✓.",
+     "es": "Resuelve (x − 3)² + 1 = 26: (x − 3)² = 25, así que x − 3 = 5 o x − 3 = −5, es decir, x = 8 o x = −2. Solo x = 8 está en el dominio x ≥ 3, así que f⁻¹(26) = 8; en general f⁻¹(x) = 3 + √(x − 1). Comprobación: f(8) = 25 + 1 = 26 ✓."
+    }
+   }
+  ],
+  "project": {
+   "en": "Project: model a remittance and a phone top-up with functions (typed on your phone, about 25–30 minutes; nothing to install, no outside websites). All rates here are examples — if your family knows real ones, you may use them, but say so. (1) Define the functions in words and symbols: g(d) = 132d changes d US dollars into gourdes; f(G) = G − 300 takes a 300-gourde transfer fee; and the data tariff C(m) = 150 gourdes for 0 < m ≤ 2 GB, C(m) = 150 + 70(m − 2) for m > 2 GB. (2) In the sheet, type A1 “dollars d”, B1 “g(d)”, C1 “f(g(d))”. In A2 to A7 type 20, 50, 100, 150, 200, 300; in B2 type =132*A2 and in C2 =B2−300, and the same in rows 3 to 7. In A8 type “check 200”, and in B8 the composite formula =132*200−300, which must match C6. (3) Domain and range in context: can d be any real number? (Think: negative amounts, cents, the smallest transfer for which the family receives anything, and any maximum an office might set.) Write the domain and range of f(g(d)) as inequalities and in interval notation, and say whether they are discrete or continuous. (4) Invert: write the inverse of f(g(d)) by reversing the steps, and use it to find how many dollars must be sent for the family to receive 5000 gourdes. In A9 type “dollars for 5000” and in B9 =(5000+300)/132; explain how you would round it (up or down?) and why. (5) Now the phone: invert the data tariff to answer “how much data can I buy with 500 gourdes?” and also with 120 gourdes — explain why 120 gourdes buys nothing under this tariff (which values are in the range of C?). In A10 type “GB for 500” and in B10 =2+(500−150)/70. (6) Composite question: if the cousin sends 20 dollars and the family spends everything left after the fee on data, how many GB can they buy? Show each function you apply, in order. (7) Finish with 6–8 sentences: what each function does, why the order of g and f matters (what would g(f(d)) mean?), which questions your model answers well, and one way the real world is more complicated (rates that change daily, fees that depend on the amount, rounding).",
+   "fr": "Projet : modéliser un transfert d’argent et une recharge de téléphone avec des fonctions (à taper sur ton téléphone, environ 25 à 30 minutes ; rien à installer, aucun site extérieur). Tous les taux sont des exemples — si ta famille en connaît de vrais, tu peux les utiliser, mais dis-le. (1) Définis les fonctions en mots et en symboles : g(d) = 132d change d dollars américains en gourdes ; f(G) = G − 300 retient des frais de transfert de 300 gourdes ; et le tarif de données C(m) = 150 gourdes pour 0 < m ≤ 2 Go, C(m) = 150 + 70(m − 2) pour m > 2 Go. (2) Dans le tableur, tape A1 « dollars d », B1 « g(d) », C1 « f(g(d)) ». De A2 à A7, tape 20, 50, 100, 150, 200, 300 ; en B2 tape =132*A2 et en C2 =B2−300, et de même aux lignes 3 à 7. En A8 tape « vérif 200 » et en B8 la formule de la composée =132*200−300, qui doit être égale à C6. (3) Domaine et image dans le contexte : d peut-il être n’importe quel réel ? (Pense aux montants négatifs, aux centimes, au plus petit envoi pour lequel la famille reçoit quelque chose, et à un éventuel maximum fixé par un bureau.) Écris l’ensemble de définition et l’ensemble image de f(g(d)) avec des inégalités et avec des intervalles, et dis s’ils sont discrets ou continus. (4) Inverse : écris la réciproque de f(g(d)) en inversant les étapes, et sers-t’en pour trouver combien de dollars il faut envoyer pour que la famille reçoive 5000 gourdes. En A9 tape « dollars pour 5000 » et en B9 =(5000+300)/132 ; explique comment tu l’arrondirais (au-dessus ou au-dessous ?) et pourquoi. (5) Maintenant le téléphone : inverse le tarif de données pour répondre à « combien de données puis-je acheter avec 500 gourdes ? », puis avec 120 gourdes — explique pourquoi 120 gourdes n’achètent rien avec ce tarif (quelles valeurs sont dans l’ensemble image de C ?). En A10 tape « Go pour 500 » et en B10 =2+(500−150)/70. (6) Question de composée : si le cousin envoie 20 dollars et que la famille dépense tout ce qui reste après les frais en données, combien de Go peut-elle acheter ? Montre chaque fonction appliquée, dans l’ordre. (7) Termine par 6 à 8 phrases : ce que fait chaque fonction, pourquoi l’ordre de g et f compte (que voudrait dire g(f(d)) ?), à quelles questions ton modèle répond bien, et une façon dont la réalité est plus compliquée (taux qui changent chaque jour, frais qui dépendent du montant, arrondis).",
+   "ht": "Pwojè: modelize yon transfè lajan ak yon rechaj telefòn ak fonksyon (tape sou telefòn ou, anviwon 25 a 30 minit; pa gen anyen pou enstale, pa gen sit deyò). Tout to yo se egzanp — si fanmi ou konnen vrè to yo, ou ka sèvi ak yo, men di sa. (1) Defini fonksyon yo ak mo ak senbòl: g(d) = 132d chanje d dola ameriken an goud; f(G) = G − 300 retire yon frè transfè 300 goud; ak tarif done a C(m) = 150 goud pou 0 < m ≤ 2 GB, C(m) = 150 + 70(m − 2) pou m > 2 GB. (2) Nan fèy kalkil la, tape A1 « dola d », B1 « g(d) », C1 « f(g(d)) ». Nan A2 rive A7 tape 20, 50, 100, 150, 200, 300; nan B2 tape =132*A2 e nan C2 =B2−300, epi menm bagay la nan ranje 3 rive 7. Nan A8 tape « tcheke 200 », e nan B8 fòmil konpoze a =132*200−300, ki dwe menm ak C6. (3) Domèn ak ansanm valè nan kontèks la: èske d ka nenpòt nonb reyèl? (Panse ak montan negatif, santim, pi piti transfè kote fanmi an resevwa kichòy, ak yon maksimòm yon biwo ta ka mete.) Ekri domèn ak ansanm valè f(g(d)) ak inegalite ak entèval, epi di si yo diskrè oswa kontini. (4) Ranvèse: ekri envès f(g(d)) lè ou ranvèse etap yo, epi sèvi ak li pou jwenn konbyen dola pou voye pou fanmi an resevwa 5000 goud. Nan A9 tape « dola pou 5000 » e nan B9 =(5000+300)/132; eksplike kijan ou ta awondi l (monte oswa desann?) ak poukisa. (5) Kounye a telefòn nan: ranvèse tarif done a pou reponn « konbyen done mwen ka achte ak 500 goud? » epi ak 120 goud tou — eksplike poukisa 120 goud pa achte anyen ak tarif sa a (ki valè ki nan ansanm valè C?). Nan A10 tape « GB pou 500 » e nan B10 =2+(500−150)/70. (6) Kesyon konpoze: si kouzen an voye 20 dola e fanmi an depanse tout sa ki rete apre frè a nan done, konbyen GB yo ka achte? Montre chak fonksyon ou aplike, nan lòd. (7) Fini ak 6 a 8 fraz: kisa chak fonksyon fè, poukisa lòd g ak f enpòtan (kisa g(f(d)) ta vle di?), ki kesyon modèl ou a reponn byen, ak yon fason reyalite a pi konplike (to ki chanje chak jou, frè ki depann de montan an, awondi).",
+   "es": "Proyecto: modelizar una remesa y una recarga de teléfono con funciones (escrito en tu teléfono, unos 25 a 30 minutos; nada que instalar, ningún sitio externo). Todas las tasas son ejemplos; si tu familia conoce las reales, puedes usarlas, pero dilo. (1) Define las funciones con palabras y símbolos: g(d) = 132d cambia d dólares estadounidenses en gourdes; f(G) = G − 300 cobra una comisión de envío de 300 gourdes; y la tarifa de datos C(m) = 150 gourdes para 0 < m ≤ 2 GB, C(m) = 150 + 70(m − 2) para m > 2 GB. (2) En la hoja, escribe A1 «dólares d», B1 «g(d)», C1 «f(g(d))». De A2 a A7 escribe 20, 50, 100, 150, 200, 300; en B2 escribe =132*A2 y en C2 =B2−300, y lo mismo en las filas 3 a 7. En A8 escribe «comprobar 200» y en B8 la fórmula de la compuesta =132*200−300, que debe coincidir con C6. (3) Dominio y recorrido en el contexto: ¿puede d ser cualquier número real? (Piensa en cantidades negativas, en centavos, en el envío más pequeño con el que la familia recibe algo y en un posible máximo de la oficina). Escribe el dominio y el recorrido de f(g(d)) con desigualdades y con intervalos, y di si son discretos o continuos. (4) Invierte: escribe la inversa de f(g(d)) invirtiendo los pasos y úsala para hallar cuántos dólares hay que enviar para que la familia reciba 5000 gourdes. En A9 escribe «dólares para 5000» y en B9 =(5000+300)/132; explica cómo lo redondearías (¿hacia arriba o hacia abajo?) y por qué. (5) Ahora el teléfono: invierte la tarifa de datos para responder «¿cuántos datos puedo comprar con 500 gourdes?» y también con 120 gourdes; explica por qué 120 gourdes no compran nada con esta tarifa (¿qué valores están en el recorrido de C?). En A10 escribe «GB por 500» y en B10 =2+(500−150)/70. (6) Pregunta de compuesta: si el primo envía 20 dólares y la familia gasta en datos todo lo que queda después de la comisión, ¿cuántos GB puede comprar? Muestra cada función que aplicas, en orden. (7) Termina con 6 a 8 frases: qué hace cada función, por qué importa el orden de g y f (¿qué significaría g(f(d))?), qué preguntas responde bien tu modelo y una forma en que la realidad es más complicada (tasas que cambian cada día, comisiones que dependen de la cantidad, redondeos)."
+  }
+ }
+}
