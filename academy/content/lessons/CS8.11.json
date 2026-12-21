@@ -1,0 +1,2018 @@
+{
+ "skill": "CS8.11",
+ "subject": "computers",
+ "v": 1,
+ "title": {
+  "en": "Programming 1: variables, values, expressions and functions in JavaScript",
+  "fr": "Programmation 1 : variables, valeurs, expressions et fonctions en JavaScript",
+  "ht": "Pwogramasyon 1: varyab, valè, ekspresyon ak fonksyon an JavaScript",
+  "es": "Programación 1: variables, valores, expresiones y funciones en JavaScript"
+ },
+ "goals": {
+  "en": [
+   "Explain what a program is, why JavaScript runs in every phone browser, and how statements run one after another from top to bottom",
+   "Store values in variables with let and const, name them well (camelCase), update them (x = x + 1, +=) and tell number, string and boolean values apart with typeof",
+   "Work out JavaScript expressions with the right order of operations, including %, **, Math.round, Math.floor, Math.ceil, Math.max, Math.min and Math.abs, and turn 135 minutes into 2 h 15 min",
+   "Build strings with + and template literals, measure them with .length, and change text such as \"5\" into a number with Number()",
+   "Write, call and test functions with parameters and return, make one function call another, trace a program with a trace table and fix errors such as ReferenceError and TypeError"
+  ],
+  "fr": [
+   "Expliquer ce qu’est un programme, pourquoi JavaScript tourne dans le navigateur de tout téléphone, et comment les instructions s’exécutent l’une après l’autre, de haut en bas",
+   "Ranger des valeurs dans des variables avec let et const, bien les nommer (camelCase), les mettre à jour (x = x + 1, +=) et distinguer les valeurs nombre, chaîne et booléen avec typeof",
+   "Calculer des expressions JavaScript dans le bon ordre des opérations, y compris %, **, Math.round, Math.floor, Math.ceil, Math.max, Math.min et Math.abs, et transformer 135 minutes en 2 h 15 min",
+   "Construire des chaînes avec + et les gabarits (template literals), les mesurer avec .length, et changer un texte comme \"5\" en nombre avec Number()",
+   "Écrire, appeler et tester des fonctions avec des paramètres et return, faire appeler une fonction par une autre, suivre un programme avec une table de trace et corriger des erreurs comme ReferenceError et TypeError"
+  ],
+  "ht": [
+   "Eksplike sa yon pwogram ye, poukisa JavaScript mache nan navigatè tout telefòn, ak kijan enstriksyon yo egzekite youn apre lòt, depi anwo rive anba",
+   "Mete valè nan varyab ak let ak const, ba yo bon non (camelCase), mete yo ajou (x = x + 1, +=) epi distenge valè nonb, chèn karaktè ak booleyen ak typeof",
+   "Kalkile ekspresyon JavaScript nan bon lòd operasyon yo, ansanm ak %, **, Math.round, Math.floor, Math.ceil, Math.max, Math.min ak Math.abs, epi chanje 135 minit an 2 h 15 min",
+   "Konstwi chèn karaktè ak + ak chèn modèl (template literals), mezire yo ak .length, epi chanje yon tèks tankou \"5\" an nonb ak Number()",
+   "Ekri, rele epi teste fonksyon ki gen paramèt ak return, fè yon fonksyon rele yon lòt, swiv yon pwogram ak yon tablo tras epi korije erè tankou ReferenceError ak TypeError"
+  ],
+  "es": [
+   "Explicar qué es un programa, por qué JavaScript funciona en el navegador de cualquier teléfono y cómo las instrucciones se ejecutan una tras otra, de arriba abajo",
+   "Guardar valores en variables con let y const, darles buenos nombres (camelCase), actualizarlas (x = x + 1, +=) y distinguir valores número, cadena y booleano con typeof",
+   "Calcular expresiones de JavaScript en el orden correcto de las operaciones, incluidos %, **, Math.round, Math.floor, Math.ceil, Math.max, Math.min y Math.abs, y convertir 135 minutos en 2 h 15 min",
+   "Construir cadenas con + y con plantillas (template literals), medirlas con .length y convertir un texto como \"5\" en número con Number()",
+   "Escribir, llamar y probar funciones con parámetros y return, hacer que una función llame a otra, seguir un programa con una tabla de traza y corregir errores como ReferenceError y TypeError"
+  ]
+ },
+ "explain": {
+  "en": [
+   "WHAT IS A PROGRAM? In CS8.8 you wrote algorithms in pseudocode. A PROGRAM is an algorithm written in a programming language, so exactly that a computer can run it. In this lesson the language is JavaScript, the language built into every web browser — the one on your phone too. That is why you can type code in the box under a question, press ▶ Run and see the result at once, with nothing to install. A program is a list of STATEMENTS (instructions). The computer runs them one after another, from the top line to the bottom line, and each line uses whatever the lines before it left behind. A statement often ends with a semicolon ; and a line that starts with // is a COMMENT: a note for humans that the computer skips. console.log(…) shows a value in the output area, which is handy for checking your work. The checks under each code question work differently: they CALL your function with test inputs and compare what it RETURNS with the expected answer, so a function that only shows its answer with console.log fails the checks.",
+   "VARIABLES: LABELLED BOXES. A VARIABLE is a named box that holds a value. let price = 50; makes a box called price and puts 50 in it. The = sign means ‘store’, not ‘is equal to’: price = price + 10; means ‘take the value in price, add 10, store the result back in price’, so price now holds 60. The short form price += 10; does the same, and -=, *= and /= work the same way. Use let for a box whose value will change and const (constant) for one that must never change, such as const busFare = 75;. Trying to change a const stops the program with an error. Naming rules: a name may use letters, digits, _ and $, but cannot start with a digit, cannot contain a space and cannot be a word JavaScript already uses, such as let, const or function. Names are case-sensitive: total and Total are two different boxes. Programmers join words in camelCase — the first word in small letters, each next word starting with a capital: totalPrice, numberOfStudents, phoneDataLeft. Good names say what the box holds; x is fine in maths, but marksOutOf20 explains itself.",
+   "VALUES AND TYPES. Every value has a TYPE. A NUMBER can be whole or decimal (15, 2.5, -3); JavaScript uses one number type for both. A STRING is text between quotes: \"Bonjou\", 'lekòl' or `Ayiti` (backticks). A BOOLEAN is true or false — you will use these a lot with conditions in CS8.12. The operator typeof tells you the type: typeof 42 gives \"number\", typeof \"42\" gives \"string\", typeof true gives \"boolean\". The type changes what operators do. 5 + 3 gives 8, but \"5\" + 3 gives \"53\": when one side of + is a string, + JOINS the two as text (this is called concatenation). The other operators turn text into numbers when they can, so \"5\" * 3 gives 15 and \"5\" - 2 gives 3 — confusing, so never rely on it. Text typed into a box on a web page always arrives as a string, so programs convert it first with Number(\"5\"), which gives the number 5. If the text is not a number, Number(\"senk\") gives NaN, short for ‘Not a Number’ — strangely, typeof NaN is \"number\". A variable created with let but given no value, and a function that returns nothing, give the special value undefined.",
+   "EXPRESSIONS AND THE ORDER OF OPERATIONS. An EXPRESSION is anything that works out to a value: 7, price * 3, (a + b) / 2. JavaScript has + (add), - (subtract), * (multiply), / (divide), ** (power: 2 ** 3 is 8) and % (remainder: 17 % 5 is 2, because 17 = 3 × 5 + 2). It follows the order you know from maths (BODMAS, PEMDAS — and the same as a spreadsheet, CS8.9): brackets first, then **, then *, / and % from left to right, then + and - from left to right. So 2 + 3 * 4 is 14 but (2 + 3) * 4 is 20, and 20 - 6 - 4 is 10, because the subtractions go left to right. The built-in Math tools help: Math.round(2.6) is 3 (to the nearest whole number), Math.floor(2.6) is 2 (always down), Math.ceil(2.1) is 3 (always up), Math.max(4, 9, 2) is 9, Math.min(4, 9, 2) is 2 and Math.abs(-7) is 7 (the distance from 0). Math.floor and % together do WHOLE-NUMBER DIVISION: 135 minutes is Math.floor(135 / 60) = 2 hours and 135 % 60 = 15 minutes left over, so 2 h 15 min. The same trick splits gourdes into notes, eggs into boxes of 6 and days into weeks.",
+   "STRINGS. A string can use double quotes, single quotes or backticks — just open and close it with the same kind. + joins strings: \"Bon\" + \"jou\" gives \"Bonjou\", and \"Total: \" + 250 + \" HTG\" gives \"Total: 250 HTG\" (spaces are characters too, so you must type them). A TEMPLATE LITERAL is a string between backticks that can hold expressions inside ${ }: with let name = \"Jake\"; and let age = 13;, the template `${name} will be ${age + 1} next year` gives \"Jake will be 14 next year\". This is usually clearer than many + signs. .length gives the number of characters in a string, counting spaces and punctuation: \"Bonjou, Jake!\".length is 13. Computers store every character as a number code (CS8.2), and JavaScript strings use UNICODE, the standard that gives a code to the letters of almost every writing system. That is why a program can store Kreyòl, French and Spanish words correctly: as phone keyboards normally type them, the letters è and ò each count as ONE character, so \"lekòl\".length is 5 and \"Kreyòl\".length is 6.",
+   "FUNCTIONS. A FUNCTION is a named block of code that does one job and can be used again and again — decomposition from CS8.8, written in code. function area(w, h) { return w * h; } defines a function named area with two PARAMETERS, w and h, the boxes that receive the inputs. Calling it, area(3, 4), passes the ARGUMENTS 3 and 4: inside, w holds 3 and h holds 4, and return w * h sends the answer 12 back to the place where the function was called, so let floor = area(3, 4); stores 12. return also ENDS the function at once. Do not confuse return with console.log: console.log only shows a value on the screen and gives nothing back, so a function without return gives undefined. One function can call another: function paintCost(w, h, pricePerSquareMetre) { return area(w, h) * pricePerSquareMetre; } reuses area instead of repeating it. Each function should be tested with several inputs, including ‘edge’ cases such as 0, a negative number, a decimal or an empty string \"\", because many bugs only appear at the edges — just like boundary data in CS8.8.",
+   "TRACING AND DEBUGGING. To predict what a program does, TRACE it: make a trace table with one column per variable and one row per line, and write the new value each time a line changes a box. For let x = 4; x = x * 3; x -= 2; the column for x reads 4, 12, 10. When something goes wrong, read the error message — it names the problem and usually the line. ReferenceError: total is not defined means you used a name that does not exist, very often a typing slip (Total instead of total) or a box used before its let line. TypeError: Assignment to constant variable means you tried to change a const; use let if the value must change. SyntaxError means the code breaks the rules of the language, such as a missing ) or }. The exact words depend on the browser: Chrome says ‘is not defined’, while Safari says ‘Can’t find variable’. The hardest bugs give no message at all — LOGIC ERRORS: forgetting return, writing a + b / 2 when you meant (a + b) / 2, or adding text \"5\" + 3. To find them: trace by hand, show middle values with console.log, test with small numbers you can check in your head, and change one thing at a time.",
+   "WHY IT MATTERS, AND WHAT COMES NEXT. Every app on a phone is built from these pieces: a mobile-money app keeps balances in variables, and a function works out each fee; a game keeps the score in a variable and adds to it with +=; a shop’s till multiplies prices by quantities and works out change with Math.floor and %. Professional programmers spend a large part of their time reading, tracing and testing code, not only typing it. In this lesson the code you write has no decisions or repetition yet — every line runs exactly once, in order. The next lessons add conditions (if … else) and loops (CS8.12), and then lists (arrays) and objects (CS8.13). Typing code on a phone is slow, so keep code short, and use the starter code that the box already contains. If a check keeps failing, read the test line — it shows what your function returned and what was expected — and try explaining your code aloud to a parent or a trusted adult: explaining it is one of the best ways programmers find their own bugs."
+  ],
+  "fr": [
+   "QU’EST-CE QU’UN PROGRAMME ? En CS8.8, tu as écrit des algorithmes en pseudocode. Un PROGRAMME est un algorithme écrit dans un langage de programmation, assez exactement pour qu’un ordinateur puisse l’exécuter. Dans cette leçon, le langage est JavaScript, le langage intégré à tous les navigateurs web — celui de ton téléphone aussi. C’est pourquoi tu peux taper du code dans la case sous une question, appuyer sur ▶ et voir le résultat tout de suite, sans rien installer. Un programme est une liste d’INSTRUCTIONS. L’ordinateur les exécute l’une après l’autre, de la première ligne à la dernière, et chaque ligne utilise ce que les lignes précédentes ont laissé. Une instruction finit souvent par un point-virgule ; et une ligne qui commence par // est un COMMENTAIRE : une note pour les humains que l’ordinateur saute. console.log(…) affiche une valeur dans la zone de sortie, pratique pour vérifier ton travail. Les vérifications sous chaque question de code marchent autrement : elles APPELLENT ta fonction avec des entrées de test et comparent ce qu’elle RENVOIE à la réponse attendue ; une fonction qui se contente d’afficher sa réponse avec console.log échoue donc aux vérifications.",
+   "LES VARIABLES : DES BOÎTES ÉTIQUETÉES. Une VARIABLE est une boîte nommée qui contient une valeur. let price = 50; crée une boîte appelée price et y met 50. Le signe = veut dire « range », pas « est égal à » : price = price + 10; veut dire « prends la valeur de price, ajoute 10, range le résultat dans price », donc price contient maintenant 60. La forme courte price += 10; fait la même chose, et -=, *= et /= marchent de la même façon. Utilise let pour une boîte dont la valeur va changer et const (constante) pour une boîte qui ne doit jamais changer, comme const busFare = 75;. Essayer de changer une const arrête le programme avec une erreur. Règles de nommage : un nom peut contenir des lettres, des chiffres, _ et $, mais ne peut pas commencer par un chiffre, ne peut pas contenir d’espace et ne peut pas être un mot que JavaScript utilise déjà, comme let, const ou function. Les noms distinguent majuscules et minuscules : total et Total sont deux boîtes différentes. Les programmeurs collent les mots en camelCase — le premier mot en minuscules, chaque mot suivant avec une majuscule : totalPrice, numberOfStudents, phoneDataLeft. Un bon nom dit ce que contient la boîte ; x va bien en maths, mais marksOutOf20 s’explique tout seul.",
+   "VALEURS ET TYPES. Chaque valeur a un TYPE. Un NOMBRE peut être entier ou décimal (15, 2.5, -3) ; JavaScript utilise un seul type de nombre pour les deux (attention : en code, la virgule décimale s’écrit avec un point). Une CHAÎNE est du texte entre guillemets : \"Bonjou\", 'lekòl' ou `Ayiti` (accents graves). Un BOOLÉEN vaut true ou false — tu t’en serviras beaucoup avec les conditions en CS8.12. L’opérateur typeof donne le type : typeof 42 donne \"number\", typeof \"42\" donne \"string\", typeof true donne \"boolean\". Le type change ce que font les opérateurs. 5 + 3 donne 8, mais \"5\" + 3 donne \"53\" : quand un côté du + est une chaîne, + COLLE les deux comme du texte (on appelle cela la concaténation). Les autres opérateurs changent le texte en nombre quand ils le peuvent, donc \"5\" * 3 donne 15 et \"5\" - 2 donne 3 — c’est déroutant, alors ne compte jamais là-dessus. Le texte tapé dans une case d’une page web arrive toujours sous forme de chaîne ; les programmes le convertissent d’abord avec Number(\"5\"), qui donne le nombre 5. Si le texte n’est pas un nombre, Number(\"senk\") donne NaN, pour « Not a Number » (pas un nombre) — bizarrement, typeof NaN vaut \"number\". Une variable créée avec let sans valeur, et une fonction qui ne renvoie rien, donnent la valeur spéciale undefined.",
+   "EXPRESSIONS ET ORDRE DES OPÉRATIONS. Une EXPRESSION est tout ce qui se calcule en une valeur : 7, price * 3, (a + b) / 2. JavaScript a + (addition), - (soustraction), * (multiplication), / (division), ** (puissance : 2 ** 3 vaut 8) et % (reste : 17 % 5 vaut 2, car 17 = 3 × 5 + 2). Il suit l’ordre que tu connais en maths (les priorités opératoires — le même que dans un tableur, CS8.9) : d’abord les parenthèses, puis **, puis *, / et % de gauche à droite, puis + et - de gauche à droite. Donc 2 + 3 * 4 vaut 14 mais (2 + 3) * 4 vaut 20, et 20 - 6 - 4 vaut 10, car les soustractions se font de gauche à droite. Les outils Math aident : Math.round(2.6) vaut 3 (à l’entier le plus proche), Math.floor(2.6) vaut 2 (toujours vers le bas), Math.ceil(2.1) vaut 3 (toujours vers le haut), Math.max(4, 9, 2) vaut 9, Math.min(4, 9, 2) vaut 2 et Math.abs(-7) vaut 7 (la distance à 0). Math.floor et % ensemble font la DIVISION ENTIÈRE : 135 minutes, c’est Math.floor(135 / 60) = 2 heures et 135 % 60 = 15 minutes de reste, donc 2 h 15 min. La même astuce répartit des gourdes en billets, des œufs en boîtes de 6 et des jours en semaines.",
+   "LES CHAÎNES. Une chaîne peut utiliser des guillemets doubles, simples ou des accents graves — il suffit de l’ouvrir et de la fermer avec le même signe. + colle les chaînes : \"Bon\" + \"jou\" donne \"Bonjou\", et \"Total: \" + 250 + \" HTG\" donne \"Total: 250 HTG\" (les espaces sont aussi des caractères, il faut donc les taper). Un GABARIT (template literal) est une chaîne entre accents graves qui peut contenir des expressions dans ${ } : avec let name = \"Jake\"; et let age = 13;, le gabarit `${name} will be ${age + 1} next year` donne \"Jake will be 14 next year\". C’est souvent plus clair que plein de signes +. .length donne le nombre de caractères d’une chaîne, espaces et ponctuation compris : \"Bonjou, Jake!\".length vaut 13. Les ordinateurs rangent chaque caractère sous forme de code numérique (CS8.2), et les chaînes JavaScript utilisent UNICODE, la norme qui donne un code aux lettres de presque toutes les écritures du monde. C’est pourquoi un programme peut ranger correctement des mots créoles, français et espagnols : tapées comme le font normalement les claviers de téléphone, les lettres è et ò comptent chacune pour UN caractère, donc \"lekòl\".length vaut 5 et \"Kreyòl\".length vaut 6.",
+   "LES FONCTIONS. Une FONCTION est un bloc de code nommé qui fait une tâche et peut servir encore et encore — la décomposition de CS8.8, écrite en code. function area(w, h) { return w * h; } définit une fonction nommée area avec deux PARAMÈTRES, w et h, les boîtes qui reçoivent les entrées. L’appeler, area(3, 4), lui passe les ARGUMENTS 3 et 4 : à l’intérieur, w contient 3 et h contient 4, et return w * h renvoie la réponse 12 à l’endroit où la fonction a été appelée, donc let floor = area(3, 4); range 12. return TERMINE aussi la fonction tout de suite. Ne confonds pas return et console.log : console.log ne fait qu’afficher une valeur à l’écran et ne renvoie rien, donc une fonction sans return donne undefined. Une fonction peut en appeler une autre : function paintCost(w, h, pricePerSquareMetre) { return area(w, h) * pricePerSquareMetre; } réutilise area au lieu de la répéter. Chaque fonction doit être testée avec plusieurs entrées, y compris des cas « limites » comme 0, un nombre négatif, un décimal ou une chaîne vide \"\", car beaucoup de bogues n’apparaissent qu’aux limites — comme les données limites de CS8.8.",
+   "SUIVRE ET DÉBOGUER. Pour prévoir ce que fait un programme, SUIS-LE : fais une table de trace avec une colonne par variable et une ligne par instruction, et note la nouvelle valeur chaque fois qu’une ligne change une boîte. Pour let x = 4; x = x * 3; x -= 2; la colonne de x donne 4, 12, 10. Quand quelque chose ne va pas, lis le message d’erreur — il nomme le problème et souvent la ligne. ReferenceError: total is not defined veut dire que tu as utilisé un nom qui n’existe pas, très souvent une faute de frappe (Total au lieu de total) ou une boîte utilisée avant sa ligne let. TypeError: Assignment to constant variable veut dire que tu as essayé de changer une const ; utilise let si la valeur doit changer. SyntaxError veut dire que le code enfreint les règles du langage, par exemple une ) ou une } qui manque. Les mots exacts dépendent du navigateur : Chrome dit « is not defined », Safari dit « Can’t find variable ». Les bogues les plus durs ne donnent aucun message — les ERREURS DE LOGIQUE : oublier return, écrire a + b / 2 au lieu de (a + b) / 2, ou additionner du texte \"5\" + 3. Pour les trouver : suis le code à la main, affiche les valeurs intermédiaires avec console.log, teste avec de petits nombres que tu peux vérifier de tête, et change une seule chose à la fois.",
+   "POURQUOI C’EST IMPORTANT, ET LA SUITE. Chaque appli d’un téléphone est faite de ces pièces : une appli de monnaie mobile garde les soldes dans des variables, et une fonction calcule chaque frais ; un jeu garde le score dans une variable et l’augmente avec += ; la caisse d’une boutique multiplie les prix par les quantités et calcule la monnaie avec Math.floor et %. Les programmeurs professionnels passent une grande partie de leur temps à lire, suivre et tester du code, pas seulement à le taper. Dans cette leçon, ton code n’a encore ni décision ni répétition — chaque ligne s’exécute une seule fois, dans l’ordre. Les prochaines leçons ajoutent les conditions (if … else) et les boucles (CS8.12), puis les listes (tableaux) et les objets (CS8.13). Taper du code sur un téléphone est lent, alors garde un code court et sers-toi du code de départ déjà dans la case. Si une vérification échoue encore et encore, lis la ligne du test — elle montre ce que ta fonction a renvoyé et ce qui était attendu — et essaie d’expliquer ton code à voix haute à un parent ou à un adulte de confiance : l’expliquer est l’une des meilleures façons pour un programmeur de trouver ses propres bogues."
+  ],
+  "ht": [
+   "KISA YON PWOGRAM YE? Nan CS8.8 ou te ekri algoritm an pseudokòd. Yon PWOGRAM se yon algoritm ki ekri nan yon langaj pwogramasyon, egzak ase pou yon òdinatè ka egzekite l. Nan leson sa a, langaj la se JavaScript, langaj ki bati anndan tout navigatè entènèt — sa ki nan telefòn ou a tou. Se poutèt sa ou ka tape kòd nan bwat ki anba yon kesyon, peze ▶ epi wè rezilta a touswit, san enstale anyen. Yon pwogram se yon lis ENSTRIKSYON. Òdinatè a egzekite yo youn apre lòt, depi premye liy lan rive nan dènye a, epi chak liy sèvi ak sa liy anvan yo kite. Yon enstriksyon souvan fini ak yon pwen-vigil ; epi yon liy ki kòmanse ak // se yon KÒMANTÈ: yon nòt pou moun, òdinatè a sote l. console.log(…) montre yon valè nan zòn rezilta a, sa itil pou tcheke travay ou. Tcheke ki anba chak kesyon kòd yo mache yon lòt jan: yo RELE fonksyon ou ak antre tès epi yo konpare sa li RETOUNEN ak repons yo tann nan; kidonk yon fonksyon ki sèlman montre repons li ak console.log pa pase tcheke yo.",
+   "VARYAB: BWAT AK ETIKÈT. Yon VARYAB se yon bwat ki gen yon non epi ki kenbe yon valè. let price = 50; kreye yon bwat ki rele price epi li mete 50 ladan l. Siy = vle di « mete », li pa vle di « egal »: price = price + 10; vle di « pran valè ki nan price, ajoute 10, mete rezilta a tounen nan price », kidonk kounye a price kenbe 60. Fòm kout la price += 10; fè menm bagay la, epi -=, *= ak /= mache menm jan. Sèvi ak let pou yon bwat ki pral chanje valè ak const (konstant) pou yon bwat ki pa dwe janm chanje, tankou const busFare = 75;. Si ou eseye chanje yon const, pwogram nan kanpe ak yon erè. Règ pou non yo: yon non ka gen lèt, chif, _ ak $, men li pa ka kòmanse ak yon chif, li pa ka gen espas epi li pa ka yon mo JavaScript deja itilize, tankou let, const oswa function. Non yo fè diferans ant majiskil ak miniskil: total ak Total se de bwat diferan. Pwogramè yo kole mo yo an camelCase — premye mo a an miniskil, chak lòt mo kòmanse ak yon majiskil: totalPrice, numberOfStudents, phoneDataLeft. Yon bon non di sa ki nan bwat la; x bon nan matematik, men marksOutOf20 eksplike tèt li.",
+   "VALÈ AK TIP. Chak valè gen yon TIP. Yon NONB ka antye oswa desimal (15, 2.5, -3); JavaScript sèvi ak yon sèl tip nonb pou toude (atansyon: nan kòd, vigil desimal la ekri ak yon pwen). Yon CHÈN KARAKTÈ (string) se tèks ant gimè: \"Bonjou\", 'lekòl' oswa `Ayiti` (aksan grav). Yon BOOLEYEN se true (vre) oswa false (fo) — w ap sèvi ak yo anpil ak kondisyon nan CS8.12. Operatè typeof di w tip la: typeof 42 bay \"number\", typeof \"42\" bay \"string\", typeof true bay \"boolean\". Tip la chanje sa operatè yo fè. 5 + 3 bay 8, men \"5\" + 3 bay \"53\": lè yon bò + la se yon chèn, + KOLE de bò yo tankou tèks (yo rele sa konkatenasyon). Lòt operatè yo chanje tèks an nonb lè yo kapab, kidonk \"5\" * 3 bay 15 epi \"5\" - 2 bay 3 — sa twouble moun, donk pa janm konte sou li. Tèks yo tape nan yon bwat sou yon paj entènèt toujou rive tankou yon chèn, kidonk pwogram yo konvèti l anvan ak Number(\"5\"), ki bay nonb 5. Si tèks la pa yon nonb, Number(\"senk\") bay NaN, kout pou « Not a Number » (se pa yon nonb) — etranj, typeof NaN se \"number\". Yon varyab yo kreye ak let san valè, ak yon fonksyon ki pa retounen anyen, bay valè espesyal undefined.",
+   "EKSPRESYON AK LÒD OPERASYON YO. Yon EKSPRESYON se nenpòt bagay ki kalkile pou bay yon valè: 7, price * 3, (a + b) / 2. JavaScript gen + (adisyon), - (soustraksyon), * (miltiplikasyon), / (divizyon), ** (pisans: 2 ** 3 se 8) ak % (rès: 17 % 5 se 2, paske 17 = 3 × 5 + 2). Li swiv lòd ou konnen nan matematik (priyorite operasyon yo — menm jan ak yon tablè, CS8.9): parantèz anvan, apre **, apre *, / ak % de goch a dwat, apre + ak - de goch a dwat. Kidonk 2 + 3 * 4 se 14 men (2 + 3) * 4 se 20, epi 20 - 6 - 4 se 10, paske soustraksyon yo fèt de goch a dwat. Zouti Math yo ede: Math.round(2.6) se 3 (nonb antye ki pi pre a), Math.floor(2.6) se 2 (toujou desann), Math.ceil(2.1) se 3 (toujou monte), Math.max(4, 9, 2) se 9, Math.min(4, 9, 2) se 2 epi Math.abs(-7) se 7 (distans ak 0). Math.floor ak % ansanm fè DIVIZYON ANTYE: 135 minit se Math.floor(135 / 60) = 2 èdtan ak 135 % 60 = 15 minit ki rete, kidonk 2 h 15 min. Menm teknik la separe goud an biyè, ze an bwat 6 ak jou an semèn.",
+   "CHÈN KARAKTÈ. Yon chèn ka sèvi ak gimè doub, gimè senp oswa aksan grav — jis louvri l epi fèmen l ak menm siy lan. + kole chèn yo: \"Bon\" + \"jou\" bay \"Bonjou\", epi \"Total: \" + 250 + \" HTG\" bay \"Total: 250 HTG\" (espas yo se karaktè tou, kidonk fòk ou tape yo). Yon CHÈN MODÈL (template literal) se yon chèn ant aksan grav ki ka gen ekspresyon anndan ${ }: avèk let name = \"Jake\"; ak let age = 13;, modèl `${name} will be ${age + 1} next year` bay \"Jake will be 14 next year\". Sa souvan pi klè pase anpil siy +. .length bay kantite karaktè ki nan yon chèn, ansanm ak espas ak ponktyasyon: \"Bonjou, Jake!\".length se 13. Òdinatè yo sere chak karaktè tankou yon kòd nimerik (CS8.2), epi chèn JavaScript yo sèvi ak UNICODE, estanda ki bay yon kòd pou lèt prèske tout sistèm ekriti nan monn nan. Se poutèt sa yon pwogram ka sere mo kreyòl, franse ak panyòl kòrèkteman: jan klavye telefòn yo nòmalman tape yo, lèt è ak ò konte chak pou YON karaktè, kidonk \"lekòl\".length se 5 epi \"Kreyòl\".length se 6.",
+   "FONKSYON. Yon FONKSYON se yon blòk kòd ki gen yon non, ki fè yon travay epi ki ka sèvi plizyè fwa — dekonpozisyon CS8.8 la, ekri an kòd. function area(w, h) { return w * h; } defini yon fonksyon ki rele area ak de PARAMÈT, w ak h, bwat ki resevwa antre yo. Lè ou rele l, area(3, 4), ou ba l AGIMAN 3 ak 4: anndan l, w kenbe 3 epi h kenbe 4, epi return w * h voye repons 12 la tounen kote yo te rele fonksyon an, kidonk let floor = area(3, 4); sere 12. return FINI fonksyon an touswit tou. Pa konfonn return ak console.log: console.log sèlman montre yon valè sou ekran an epi li pa retounen anyen, kidonk yon fonksyon san return bay undefined. Yon fonksyon ka rele yon lòt: function paintCost(w, h, pricePerSquareMetre) { return area(w, h) * pricePerSquareMetre; } reyitilize area olye li repete l. Chak fonksyon dwe teste ak plizyè antre, ansanm ak ka « limit » tankou 0, yon nonb negatif, yon desimal oswa yon chèn vid \"\", paske anpil bug parèt sèlman sou limit yo — tankou done limit nan CS8.8.",
+   "SWIV AK DEBOGE. Pou prevwa sa yon pwogram ap fè, SWIV li: fè yon tablo tras ak yon kolòn pou chak varyab ak yon liy pou chak enstriksyon, epi ekri nouvo valè a chak fwa yon liy chanje yon bwat. Pou let x = 4; x = x * 3; x -= 2; kolòn x la bay 4, 12, 10. Lè yon bagay pa mache, li mesaj erè a — li bay non pwoblèm nan epi souvan liy lan. ReferenceError: total is not defined vle di ou sèvi ak yon non ki pa egziste, trè souvan yon ti erè frap (Total olye total) oswa yon bwat ou itilize anvan liy let li. TypeError: Assignment to constant variable vle di ou eseye chanje yon const; sèvi ak let si valè a dwe chanje. SyntaxError vle di kòd la kraze règ langaj la, tankou yon ) oswa yon } ki manke. Mo egzak yo depann de navigatè a: Chrome di « is not defined », Safari di « Can’t find variable ». Bug ki pi difisil yo pa bay okenn mesaj — ERÈ LOJIK: bliye return, ekri a + b / 2 olye (a + b) / 2, oswa adisyone tèks \"5\" + 3. Pou jwenn yo: swiv kòd la ak men, montre valè nan mitan yo ak console.log, teste ak ti nonb ou ka tcheke nan tèt ou, epi chanje yon sèl bagay alafwa.",
+   "POUKISA SA ENPÒTAN, AK SA KI VINI APRE. Chak aplikasyon nan yon telefòn fèt ak moso sa yo: yon aplikasyon lajan mobil kenbe balans yo nan varyab, epi yon fonksyon kalkile chak frè; yon jwèt kenbe pwen yo nan yon varyab epi li ogmante l ak +=; kès yon boutik miltipliye pri yo pa kantite yo epi li kalkile monnen ak Math.floor ak %. Pwogramè pwofesyonèl yo pase yon gwo pati nan tan yo ap li, swiv ak teste kòd, se pa sèlman tape l. Nan leson sa a, kòd ou ekri a poko gen desizyon ni repetisyon — chak liy egzekite yon sèl fwa, nan lòd. Pwochen leson yo ajoute kondisyon (if … else) ak bouk (CS8.12), apre lis (tablo) ak objè (CS8.13). Tape kòd sou yon telefòn dousman, kidonk kenbe kòd ou kout epi sèvi ak kòd depa ki deja nan bwat la. Si yon tcheke kontinye echwe, li liy tès la — li montre sa fonksyon ou retounen ak sa yo te tann — epi eseye eksplike kòd ou awotvwa bay yon paran oswa yon granmoun ou fè konfyans: eksplike l se youn nan pi bon fason pwogramè yo jwenn pwòp bug yo."
+  ],
+  "es": [
+   "¿QUÉ ES UN PROGRAMA? En CS8.8 escribiste algoritmos en pseudocódigo. Un PROGRAMA es un algoritmo escrito en un lenguaje de programación, con tanta exactitud que una computadora puede ejecutarlo. En esta lección el lenguaje es JavaScript, el lenguaje incorporado en todos los navegadores web — también el de tu teléfono. Por eso puedes escribir código en el recuadro bajo una pregunta, pulsar ▶ y ver el resultado enseguida, sin instalar nada. Un programa es una lista de INSTRUCCIONES. La computadora las ejecuta una tras otra, de la primera línea a la última, y cada línea usa lo que dejaron las anteriores. Una instrucción suele terminar con punto y coma ; y una línea que empieza con // es un COMENTARIO: una nota para personas que la computadora se salta. console.log(…) muestra un valor en la zona de salida, algo útil para revisar tu trabajo. Las comprobaciones bajo cada pregunta de código funcionan de otra forma: LLAMAN a tu función con entradas de prueba y comparan lo que DEVUELVE con la respuesta esperada, así que una función que solo muestra su respuesta con console.log no pasa las comprobaciones.",
+   "VARIABLES: CAJAS CON ETIQUETA. Una VARIABLE es una caja con nombre que guarda un valor. let price = 50; crea una caja llamada price y pone 50 dentro. El signo = significa «guarda», no «es igual a»: price = price + 10; significa «toma el valor de price, suma 10 y guarda el resultado otra vez en price», así que ahora price guarda 60. La forma corta price += 10; hace lo mismo, y -=, *= y /= funcionan igual. Usa let para una caja cuyo valor va a cambiar y const (constante) para una que nunca debe cambiar, como const busFare = 75;. Intentar cambiar una const detiene el programa con un error. Reglas para los nombres: un nombre puede llevar letras, cifras, _ y $, pero no puede empezar por una cifra, no puede tener espacios y no puede ser una palabra que JavaScript ya usa, como let, const o function. Los nombres distinguen mayúsculas y minúsculas: total y Total son dos cajas distintas. Los programadores unen las palabras en camelCase — la primera palabra en minúsculas y cada palabra siguiente con mayúscula: totalPrice, numberOfStudents, phoneDataLeft. Un buen nombre dice qué guarda la caja; x sirve en matemáticas, pero marksOutOf20 se explica solo.",
+   "VALORES Y TIPOS. Cada valor tiene un TIPO. Un NÚMERO puede ser entero o decimal (15, 2.5, -3); JavaScript usa un solo tipo de número para ambos (ojo: en código, la coma decimal se escribe con punto). Una CADENA es texto entre comillas: \"Bonjou\", 'lekòl' o `Ayiti` (acentos graves). Un BOOLEANO es true (verdadero) o false (falso) — los usarás mucho con las condiciones en CS8.12. El operador typeof te dice el tipo: typeof 42 da \"number\", typeof \"42\" da \"string\", typeof true da \"boolean\". El tipo cambia lo que hacen los operadores. 5 + 3 da 8, pero \"5\" + 3 da \"53\": cuando un lado del + es una cadena, + UNE los dos como texto (esto se llama concatenación). Los demás operadores convierten el texto en número cuando pueden, así que \"5\" * 3 da 15 y \"5\" - 2 da 3 — es confuso, así que nunca cuentes con ello. El texto escrito en un recuadro de una página web siempre llega como cadena, por eso los programas lo convierten primero con Number(\"5\"), que da el número 5. Si el texto no es un número, Number(\"senk\") da NaN, abreviatura de «Not a Number» (no es un número) — curiosamente, typeof NaN es \"number\". Una variable creada con let sin valor, y una función que no devuelve nada, dan el valor especial undefined.",
+   "EXPRESIONES Y ORDEN DE LAS OPERACIONES. Una EXPRESIÓN es cualquier cosa que se calcula para dar un valor: 7, price * 3, (a + b) / 2. JavaScript tiene + (suma), - (resta), * (multiplicación), / (división), ** (potencia: 2 ** 3 es 8) y % (resto: 17 % 5 es 2, porque 17 = 3 × 5 + 2). Sigue el orden que conoces de matemáticas (la jerarquía de las operaciones — el mismo que en una hoja de cálculo, CS8.9): primero los paréntesis, luego **, luego *, / y % de izquierda a derecha, y luego + y - de izquierda a derecha. Así, 2 + 3 * 4 es 14 pero (2 + 3) * 4 es 20, y 20 - 6 - 4 es 10, porque las restas van de izquierda a derecha. Las herramientas Math ayudan: Math.round(2.6) es 3 (al entero más cercano), Math.floor(2.6) es 2 (siempre hacia abajo), Math.ceil(2.1) es 3 (siempre hacia arriba), Math.max(4, 9, 2) es 9, Math.min(4, 9, 2) es 2 y Math.abs(-7) es 7 (la distancia a 0). Math.floor y % juntos hacen la DIVISIÓN ENTERA: 135 minutos son Math.floor(135 / 60) = 2 horas y 135 % 60 = 15 minutos de resto, o sea 2 h 15 min. El mismo truco reparte gourdes en billetes, huevos en cajas de 6 y días en semanas.",
+   "CADENAS. Una cadena puede usar comillas dobles, simples o acentos graves — basta con abrirla y cerrarla con el mismo signo. + une cadenas: \"Bon\" + \"jou\" da \"Bonjou\", y \"Total: \" + 250 + \" HTG\" da \"Total: 250 HTG\" (los espacios también son caracteres, así que hay que escribirlos). Una PLANTILLA (template literal) es una cadena entre acentos graves que puede llevar expresiones dentro de ${ }: con let name = \"Jake\"; y let age = 13;, la plantilla `${name} will be ${age + 1} next year` da \"Jake will be 14 next year\". Suele ser más claro que muchos signos +. .length da el número de caracteres de una cadena, contando espacios y puntuación: \"Bonjou, Jake!\".length es 13. Las computadoras guardan cada carácter como un código numérico (CS8.2), y las cadenas de JavaScript usan UNICODE, el estándar que da un código a las letras de casi todos los sistemas de escritura del mundo. Por eso un programa puede guardar bien palabras en criollo, francés y español: tal como las escriben normalmente los teclados de teléfono, las letras è y ò cuentan cada una como UN carácter, así que \"lekòl\".length es 5 y \"Kreyòl\".length es 6.",
+   "FUNCIONES. Una FUNCIÓN es un bloque de código con nombre que hace una tarea y se puede usar una y otra vez — la descomposición de CS8.8, escrita en código. function area(w, h) { return w * h; } define una función llamada area con dos PARÁMETROS, w y h, las cajas que reciben las entradas. Al llamarla, area(3, 4), le pasas los ARGUMENTOS 3 y 4: dentro, w guarda 3 y h guarda 4, y return w * h devuelve la respuesta 12 al lugar donde se llamó la función, así que let floor = area(3, 4); guarda 12. return también TERMINA la función al instante. No confundas return con console.log: console.log solo muestra un valor en la pantalla y no devuelve nada, así que una función sin return da undefined. Una función puede llamar a otra: function paintCost(w, h, pricePerSquareMetre) { return area(w, h) * pricePerSquareMetre; } reutiliza area en vez de repetirla. Cada función debe probarse con varias entradas, incluidos casos «límite» como 0, un número negativo, un decimal o una cadena vacía \"\", porque muchos errores solo aparecen en los límites — igual que los datos límite de CS8.8.",
+   "SEGUIR Y DEPURAR. Para predecir lo que hace un programa, SÍGUELO: haz una tabla de traza con una columna por variable y una fila por instrucción, y anota el nuevo valor cada vez que una línea cambia una caja. Para let x = 4; x = x * 3; x -= 2; la columna de x dice 4, 12, 10. Cuando algo falla, lee el mensaje de error — nombra el problema y casi siempre la línea. ReferenceError: total is not defined significa que usaste un nombre que no existe, muy a menudo un error al teclear (Total en vez de total) o una caja usada antes de su línea let. TypeError: Assignment to constant variable significa que intentaste cambiar una const; usa let si el valor debe cambiar. SyntaxError significa que el código rompe las reglas del lenguaje, por ejemplo falta un ) o una }. Las palabras exactas dependen del navegador: Chrome dice «is not defined» y Safari dice «Can’t find variable». Los errores más difíciles no dan ningún mensaje — los ERRORES DE LÓGICA: olvidar return, escribir a + b / 2 cuando querías (a + b) / 2, o sumar texto \"5\" + 3. Para encontrarlos: sigue el código a mano, muestra valores intermedios con console.log, prueba con números pequeños que puedas comprobar de cabeza y cambia una sola cosa cada vez.",
+   "POR QUÉ IMPORTA Y QUÉ VIENE DESPUÉS. Cada aplicación de un teléfono está hecha con estas piezas: una aplicación de dinero móvil guarda los saldos en variables y una función calcula cada comisión; un juego guarda la puntuación en una variable y la aumenta con +=; la caja de una tienda multiplica precios por cantidades y calcula el cambio con Math.floor y %. Los programadores profesionales pasan gran parte de su tiempo leyendo, siguiendo y probando código, no solo escribiéndolo. En esta lección tu código aún no tiene decisiones ni repeticiones — cada línea se ejecuta una sola vez, en orden. Las próximas lecciones añaden condiciones (if … else) y bucles (CS8.12), y después listas (arrays) y objetos (CS8.13). Escribir código en un teléfono es lento, así que mantén el código corto y usa el código inicial que ya trae el recuadro. Si una comprobación sigue fallando, lee la línea de la prueba — muestra lo que devolvió tu función y lo que se esperaba — e intenta explicar tu código en voz alta a tu madre, tu padre o un adulto de confianza: explicarlo es una de las mejores formas que tienen los programadores de encontrar sus propios errores."
+  ]
+ },
+ "examples": [
+  {
+   "q": {
+    "en": "Tap-tap fares (invented numbers): a ride costs 50 gourdes. Jake rides twice a day for 5 school days, then twice more on Saturday. Trace the program and say what weekCost holds at the end.",
+    "fr": "Tarifs de tap-tap (nombres inventés) : un trajet coûte 50 gourdes. Jake fait deux trajets par jour pendant 5 jours d’école, puis encore deux le samedi. Suis le programme et dis ce que contient weekCost à la fin.",
+    "ht": "Pri tap-tap (nonb envante): yon vwayaj koute 50 goud. Jake pran tap-tap de fwa pa jou pandan 5 jou lekòl, apre de fwa ankò samdi. Swiv pwogram nan epi di sa weekCost kenbe alafen.",
+    "es": "Tarifas de tap-tap (números inventados): un viaje cuesta 50 gourdes. Jake viaja dos veces al día durante 5 días de escuela y luego dos veces más el sábado. Sigue el programa y di qué guarda weekCost al final."
+   },
+   "code": "const fare = 50;\nlet rides = 2 * 5;\nrides += 2;\nlet weekCost = fare * rides;\nconsole.log(weekCost);",
+   "steps": {
+    "en": [
+     "The code: const fare = 50; · let rides = 2 * 5; · rides += 2; · let weekCost = fare * rides; · console.log(weekCost);",
+     "Line 1: fare holds 50. It is a const because the price will not change inside this program.",
+     "Line 2: rides holds 2 * 5 = 10. It is a let because it will change.",
+     "Line 3: rides += 2 means rides = rides + 2, so rides becomes 12. Trace table so far — fare: 50 · rides: 10, then 12.",
+     "Line 4: weekCost = 50 * 12 = 600. Line 5 shows 600. If line 4 came BEFORE line 3, weekCost would be 500 — order matters, because statements run from top to bottom."
+    ],
+    "fr": [
+     "Le code : const fare = 50; · let rides = 2 * 5; · rides += 2; · let weekCost = fare * rides; · console.log(weekCost);",
+     "Ligne 1 : fare contient 50. C’est une const, car le prix ne change pas dans ce programme.",
+     "Ligne 2 : rides contient 2 * 5 = 10. C’est un let, car il va changer.",
+     "Ligne 3 : rides += 2 veut dire rides = rides + 2, donc rides devient 12. Table de trace jusqu’ici — fare : 50 · rides : 10, puis 12.",
+     "Ligne 4 : weekCost = 50 * 12 = 600. La ligne 5 affiche 600. Si la ligne 4 venait AVANT la ligne 3, weekCost vaudrait 500 — l’ordre compte, car les instructions s’exécutent de haut en bas."
+    ],
+    "ht": [
+     "Kòd la: const fare = 50; · let rides = 2 * 5; · rides += 2; · let weekCost = fare * rides; · console.log(weekCost);",
+     "Liy 1: fare kenbe 50. Se yon const paske pri a pa chanje nan pwogram sa a.",
+     "Liy 2: rides kenbe 2 * 5 = 10. Se yon let paske li pral chanje.",
+     "Liy 3: rides += 2 vle di rides = rides + 2, kidonk rides vin 12. Tablo tras jiskaprezan — fare: 50 · rides: 10, apre 12.",
+     "Liy 4: weekCost = 50 * 12 = 600. Liy 5 montre 600. Si liy 4 te vini ANVAN liy 3, weekCost t ap 500 — lòd la konte, paske enstriksyon yo egzekite depi anwo rive anba."
+    ],
+    "es": [
+     "El código: const fare = 50; · let rides = 2 * 5; · rides += 2; · let weekCost = fare * rides; · console.log(weekCost);",
+     "Línea 1: fare guarda 50. Es una const porque el precio no cambia dentro de este programa.",
+     "Línea 2: rides guarda 2 * 5 = 10. Es un let porque va a cambiar.",
+     "Línea 3: rides += 2 significa rides = rides + 2, así que rides pasa a 12. Tabla de traza hasta aquí — fare: 50 · rides: 10, luego 12.",
+     "Línea 4: weekCost = 50 * 12 = 600. La línea 5 muestra 600. Si la línea 4 fuera ANTES de la línea 3, weekCost sería 500 — el orden importa, porque las instrucciones se ejecutan de arriba abajo."
+    ]
+   },
+   "answer": {
+    "en": "weekCost holds 600 (gourdes).",
+    "fr": "weekCost contient 600 (gourdes).",
+    "ht": "weekCost kenbe 600 (goud).",
+    "es": "weekCost guarda 600 (gourdes)."
+   }
+  },
+  {
+   "q": {
+    "en": "Write a function toHoursMinutes(total) that turns a number of minutes into a string such as \"2 h 15 min\", and test it with 135, 60 and 45.",
+    "fr": "Écris une fonction toHoursMinutes(total) qui transforme un nombre de minutes en une chaîne comme \"2 h 15 min\", et teste-la avec 135, 60 et 45.",
+    "ht": "Ekri yon fonksyon toHoursMinutes(total) ki chanje yon kantite minit an yon chèn tankou \"2 h 15 min\", epi teste l ak 135, 60 ak 45.",
+    "es": "Escribe una función toHoursMinutes(total) que convierta un número de minutos en una cadena como \"2 h 15 min\", y pruébala con 135, 60 y 45."
+   },
+   "code": "function toHoursMinutes(total) {\n  const h = Math.floor(total / 60);\n  const m = total % 60;\n  return `${h} h ${m} min`;\n}\n\nconsole.log(toHoursMinutes(135)); // 2 h 15 min",
+   "steps": {
+    "en": [
+     "Plan: hours = how many whole 60s fit into total; minutes = what is left over. That is whole-number division: Math.floor for the hours, % for the rest.",
+     "Code: function toHoursMinutes(total) { const h = Math.floor(total / 60); const m = total % 60; return `${h} h ${m} min`; }",
+     "Test 135: 135 / 60 = 2.25, Math.floor gives 2; 135 % 60 = 15 (because 135 = 2 × 60 + 15). Result \"2 h 15 min\".",
+     "Test 60: Math.floor(1) = 1 and 60 % 60 = 0, so \"1 h 0 min\". Test 45: Math.floor(0.75) = 0 and 45 % 60 = 45, so \"0 h 45 min\" — edge cases work too.",
+     "Common wrong versions: Math.round(135 / 60) also gives 2, but Math.round(100 / 60) gives 2 instead of 1 (100 min is 1 h 40 min) — so Math.round is a bug that only some tests catch."
+    ],
+    "fr": [
+     "Plan : heures = combien de 60 entiers tiennent dans total ; minutes = ce qui reste. C’est la division entière : Math.floor pour les heures, % pour le reste.",
+     "Code : function toHoursMinutes(total) { const h = Math.floor(total / 60); const m = total % 60; return `${h} h ${m} min`; }",
+     "Test 135 : 135 / 60 = 2,25, Math.floor donne 2 ; 135 % 60 = 15 (car 135 = 2 × 60 + 15). Résultat \"2 h 15 min\".",
+     "Test 60 : Math.floor(1) = 1 et 60 % 60 = 0, donc \"1 h 0 min\". Test 45 : Math.floor(0.75) = 0 et 45 % 60 = 45, donc \"0 h 45 min\" — les cas limites marchent aussi.",
+     "Versions fausses courantes : Math.round(135 / 60) donne aussi 2, mais Math.round(100 / 60) donne 2 au lieu de 1 (100 min, c’est 1 h 40 min) — Math.round est donc un bogue que seuls certains tests attrapent."
+    ],
+    "ht": [
+     "Plan: èdtan = konbyen 60 antye ki antre nan total; minit = sa ki rete. Se divizyon antye: Math.floor pou èdtan yo, % pou rès la.",
+     "Kòd: function toHoursMinutes(total) { const h = Math.floor(total / 60); const m = total % 60; return `${h} h ${m} min`; }",
+     "Tès 135: 135 / 60 = 2.25, Math.floor bay 2; 135 % 60 = 15 (paske 135 = 2 × 60 + 15). Rezilta \"2 h 15 min\".",
+     "Tès 60: Math.floor(1) = 1 epi 60 % 60 = 0, kidonk \"1 h 0 min\". Tès 45: Math.floor(0.75) = 0 epi 45 % 60 = 45, kidonk \"0 h 45 min\" — ka limit yo mache tou.",
+     "Move vèsyon ki konn parèt: Math.round(135 / 60) bay 2 tou, men Math.round(100 / 60) bay 2 olye 1 (100 min se 1 h 40 min) — kidonk Math.round se yon bug se sèlman kèk tès ki kenbe l."
+    ],
+    "es": [
+     "Plan: horas = cuántos 60 enteros caben en total; minutos = lo que sobra. Es la división entera: Math.floor para las horas, % para el resto.",
+     "Código: function toHoursMinutes(total) { const h = Math.floor(total / 60); const m = total % 60; return `${h} h ${m} min`; }",
+     "Prueba 135: 135 / 60 = 2.25, Math.floor da 2; 135 % 60 = 15 (porque 135 = 2 × 60 + 15). Resultado \"2 h 15 min\".",
+     "Prueba 60: Math.floor(1) = 1 y 60 % 60 = 0, así que \"1 h 0 min\". Prueba 45: Math.floor(0.75) = 0 y 45 % 60 = 45, así que \"0 h 45 min\" — los casos límite también funcionan.",
+     "Versiones equivocadas frecuentes: Math.round(135 / 60) también da 2, pero Math.round(100 / 60) da 2 en vez de 1 (100 min son 1 h 40 min) — así que Math.round es un error que solo algunas pruebas atrapan."
+    ]
+   },
+   "answer": {
+    "en": "\"2 h 15 min\", \"1 h 0 min\" and \"0 h 45 min\".",
+    "fr": "\"2 h 15 min\", \"1 h 0 min\" et \"0 h 45 min\".",
+    "ht": "\"2 h 15 min\", \"1 h 0 min\" ak \"0 h 45 min\".",
+    "es": "\"2 h 15 min\", \"1 h 0 min\" y \"0 h 45 min\"."
+   }
+  },
+  {
+   "q": {
+    "en": "A form sends two numbers typed by a user, \"5\" and \"3\", and a program adds them with let sum = a + b;. It shows 53. Explain the bug, fix it and check the types with typeof.",
+    "fr": "Un formulaire envoie deux nombres tapés par un utilisateur, \"5\" et \"3\", et un programme les additionne avec let sum = a + b;. Il affiche 53. Explique le bogue, corrige-le et vérifie les types avec typeof.",
+    "ht": "Yon fòmilè voye de nonb yon moun tape, \"5\" ak \"3\", epi yon pwogram adisyone yo ak let sum = a + b;. Li montre 53. Eksplike bug la, korije l epi tcheke tip yo ak typeof.",
+    "es": "Un formulario envía dos números escritos por un usuario, \"5\" y \"3\", y un programa los suma con let sum = a + b;. Muestra 53. Explica el error, corrígelo y comprueba los tipos con typeof."
+   },
+   "code": "let a = \"5\";\nlet b = \"3\";\nconsole.log(typeof a);   // string\nconsole.log(a + b);      // 53  (text joined)\nlet sum = Number(a) + Number(b);\nconsole.log(sum);        // 8\nconsole.log(typeof sum); // number",
+   "steps": {
+    "en": [
+     "typeof a gives \"string\": the values are text, not numbers, because text boxes always send strings.",
+     "With two strings, + joins them: \"5\" + \"3\" is \"53\". No error message appears — it is a LOGIC error.",
+     "Fix: convert first. let sum = Number(a) + Number(b); gives 5 + 3 = 8, and typeof sum is \"number\".",
+     "Check an edge case: Number(\"cinq\") gives NaN, and NaN + 3 is still NaN — a sign that the input was not a number at all.",
+     "Notice: \"5\" * \"3\" gives 15 without Number(), because * has no text meaning. Only + joins text, which is why + is the operator that causes this bug."
+    ],
+    "fr": [
+     "typeof a donne \"string\" : les valeurs sont du texte, pas des nombres, car les cases de texte envoient toujours des chaînes.",
+     "Avec deux chaînes, + les colle : \"5\" + \"3\" donne \"53\". Aucun message d’erreur n’apparaît — c’est une erreur de LOGIQUE.",
+     "Correction : convertir d’abord. let sum = Number(a) + Number(b); donne 5 + 3 = 8, et typeof sum vaut \"number\".",
+     "Vérifie un cas limite : Number(\"cinq\") donne NaN, et NaN + 3 vaut toujours NaN — le signe que l’entrée n’était pas un nombre du tout.",
+     "Remarque : \"5\" * \"3\" donne 15 sans Number(), car * n’a pas de sens pour du texte. Seul + colle du texte, et c’est pourquoi + est l’opérateur qui cause ce bogue."
+    ],
+    "ht": [
+     "typeof a bay \"string\": valè yo se tèks, se pa nonb, paske bwat tèks yo toujou voye chèn.",
+     "Ak de chèn, + kole yo: \"5\" + \"3\" bay \"53\". Okenn mesaj erè pa parèt — se yon erè LOJIK.",
+     "Koreksyon: konvèti anvan. let sum = Number(a) + Number(b); bay 5 + 3 = 8, epi typeof sum se \"number\".",
+     "Tcheke yon ka limit: Number(\"senk\") bay NaN, epi NaN + 3 toujou NaN — yon siy antre a pa t yon nonb ditou.",
+     "Remake: \"5\" * \"3\" bay 15 san Number(), paske * pa gen sans pou tèks. Se sèlman + ki kole tèks, se poutèt sa + se operatè ki lakòz bug sa a."
+    ],
+    "es": [
+     "typeof a da \"string\": los valores son texto, no números, porque los recuadros de texto siempre envían cadenas.",
+     "Con dos cadenas, + las une: \"5\" + \"3\" da \"53\". No aparece ningún mensaje de error — es un error de LÓGICA.",
+     "Corrección: convertir primero. let sum = Number(a) + Number(b); da 5 + 3 = 8, y typeof sum es \"number\".",
+     "Comprueba un caso límite: Number(\"cinco\") da NaN, y NaN + 3 sigue siendo NaN — señal de que la entrada no era un número.",
+     "Fíjate: \"5\" * \"3\" da 15 sin Number(), porque * no tiene sentido para el texto. Solo + une texto, y por eso + es el operador que causa este error."
+    ]
+   },
+   "answer": {
+    "en": "Use Number(a) + Number(b), which gives 8; typeof shows \"string\" before and \"number\" after.",
+    "fr": "Utilise Number(a) + Number(b), qui donne 8 ; typeof affiche \"string\" avant et \"number\" après.",
+    "ht": "Sèvi ak Number(a) + Number(b), ki bay 8; typeof montre \"string\" anvan epi \"number\" apre.",
+    "es": "Usa Number(a) + Number(b), que da 8; typeof muestra \"string\" antes y \"number\" después."
+   }
+  },
+  {
+   "q": {
+    "en": "A market stall in Port-au-Prince (invented prices): avocados cost 25 gourdes each, and the seller gives a percentage discount. Build bill(price, qty, percent) from two smaller functions and trace bill(25, 6, 10).",
+    "fr": "Un étal de marché à Port-au-Prince (prix inventés) : les avocats coûtent 25 gourdes pièce, et la marchande fait une réduction en pourcentage. Construis bill(price, qty, percent) à partir de deux petites fonctions et suis bill(25, 6, 10).",
+    "ht": "Yon ti komès nan mache Pòtoprens (pri envante): zaboka koute 25 goud pyès, epi machann nan fè yon rabè an pousantaj. Konstwi bill(price, qty, percent) ak de ti fonksyon epi swiv bill(25, 6, 10).",
+    "es": "Un puesto de mercado en Puerto Príncipe (precios inventados): los aguacates cuestan 25 gourdes cada uno y la vendedora hace un descuento en porcentaje. Construye bill(price, qty, percent) a partir de dos funciones más pequeñas y sigue bill(25, 6, 10)."
+   },
+   "code": "function subtotal(price, qty) {\n  return price * qty;\n}\nfunction discount(amount, percent) {\n  return amount * percent / 100;\n}\nfunction bill(price, qty, percent) {\n  const before = subtotal(price, qty);\n  return before - discount(before, percent);\n}\n\nconsole.log(bill(25, 6, 10)); // 135",
+   "steps": {
+    "en": [
+     "Decompose: subtotal(price, qty) returns price * qty; discount(amount, percent) returns amount * percent / 100; bill uses both.",
+     "Call bill(25, 6, 10): inside bill, price = 25, qty = 6, percent = 10.",
+     "const before = subtotal(25, 6) → the program jumps into subtotal, which returns 150; before holds 150.",
+     "discount(150, 10) returns 150 * 10 / 100 = 15. Then bill returns 150 - 15 = 135.",
+     "Test more cases: bill(25, 6, 0) = 150 (no discount), bill(40, 5, 50) = 100, bill(30, 1, 100) = 0. Each small function can also be tested on its own — that is why programmers split a job into functions."
+    ],
+    "fr": [
+     "Décompose : subtotal(price, qty) renvoie price * qty ; discount(amount, percent) renvoie amount * percent / 100 ; bill utilise les deux.",
+     "Appel bill(25, 6, 10) : dans bill, price = 25, qty = 6, percent = 10.",
+     "const before = subtotal(25, 6) → le programme saute dans subtotal, qui renvoie 150 ; before contient 150.",
+     "discount(150, 10) renvoie 150 * 10 / 100 = 15. Puis bill renvoie 150 - 15 = 135.",
+     "Teste d’autres cas : bill(25, 6, 0) = 150 (pas de réduction), bill(40, 5, 50) = 100, bill(30, 1, 100) = 0. Chaque petite fonction peut aussi être testée seule — c’est pourquoi les programmeurs découpent une tâche en fonctions."
+    ],
+    "ht": [
+     "Dekonpoze: subtotal(price, qty) retounen price * qty; discount(amount, percent) retounen amount * percent / 100; bill sèvi ak toude.",
+     "Rele bill(25, 6, 10): anndan bill, price = 25, qty = 6, percent = 10.",
+     "const before = subtotal(25, 6) → pwogram nan sote antre nan subtotal, ki retounen 150; before kenbe 150.",
+     "discount(150, 10) retounen 150 * 10 / 100 = 15. Apre bill retounen 150 - 15 = 135.",
+     "Teste lòt ka: bill(25, 6, 0) = 150 (pa gen rabè), bill(40, 5, 50) = 100, bill(30, 1, 100) = 0. Chak ti fonksyon ka teste poukont li tou — se poutèt sa pwogramè yo separe yon travay an fonksyon."
+    ],
+    "es": [
+     "Descompón: subtotal(price, qty) devuelve price * qty; discount(amount, percent) devuelve amount * percent / 100; bill usa las dos.",
+     "Llamada bill(25, 6, 10): dentro de bill, price = 25, qty = 6, percent = 10.",
+     "const before = subtotal(25, 6) → el programa salta a subtotal, que devuelve 150; before guarda 150.",
+     "discount(150, 10) devuelve 150 * 10 / 100 = 15. Luego bill devuelve 150 - 15 = 135.",
+     "Prueba más casos: bill(25, 6, 0) = 150 (sin descuento), bill(40, 5, 50) = 100, bill(30, 1, 100) = 0. Cada función pequeña también se puede probar sola — por eso los programadores dividen una tarea en funciones."
+    ]
+   },
+   "answer": {
+    "en": "bill(25, 6, 10) returns 135 gourdes.",
+    "fr": "bill(25, 6, 10) renvoie 135 gourdes.",
+    "ht": "bill(25, 6, 10) retounen 135 goud.",
+    "es": "bill(25, 6, 10) devuelve 135 gourdes."
+   }
+  },
+  {
+   "q": {
+    "en": "Debugging: this program stops with an error. Read the messages, fix both bugs and say what it shows.  const rate = 20; · let count = 3; · rate = rate + 5; · console.log(Count * rate);",
+    "fr": "Débogage : ce programme s’arrête sur une erreur. Lis les messages, corrige les deux bogues et dis ce qu’il affiche.  const rate = 20; · let count = 3; · rate = rate + 5; · console.log(Count * rate);",
+    "ht": "Debogaj: pwogram sa a kanpe ak yon erè. Li mesaj yo, korije de bug yo epi di sa li montre.  const rate = 20; · let count = 3; · rate = rate + 5; · console.log(Count * rate);",
+    "es": "Depuración: este programa se detiene con un error. Lee los mensajes, corrige los dos errores y di qué muestra.  const rate = 20; · let count = 3; · rate = rate + 5; · console.log(Count * rate);"
+   },
+   "code": "const rate = 20;\nlet count = 3;\nrate = rate + 5;          // TypeError: Assignment to constant variable.\nconsole.log(Count * rate); // ReferenceError: Count is not defined",
+   "steps": {
+    "en": [
+     "Run 1 stops at line 3: TypeError: Assignment to constant variable. rate was made with const, so it cannot change. Fix: let rate = 20;.",
+     "Run 2 stops at line 4: ReferenceError: Count is not defined (Safari: Can’t find variable: Count). The box is called count with a small c. Fix: console.log(count * rate);.",
+     "A program stops at the FIRST error, so you often fix bugs one at a time and run again.",
+     "Trace the fixed program — rate: 20 then 25 · count: 3. It shows 3 * 25 = 75.",
+     "Lesson: read the error’s type (TypeError, ReferenceError, SyntaxError) and the name it mentions — together they usually point straight at the bug."
+    ],
+    "fr": [
+     "Essai 1 : arrêt à la ligne 3 : TypeError: Assignment to constant variable. rate a été créée avec const, elle ne peut pas changer. Correction : let rate = 20;.",
+     "Essai 2 : arrêt à la ligne 4 : ReferenceError: Count is not defined (Safari : Can’t find variable: Count). La boîte s’appelle count avec un petit c. Correction : console.log(count * rate);.",
+     "Un programme s’arrête à la PREMIÈRE erreur, donc on corrige souvent les bogues un par un en relançant à chaque fois.",
+     "Suis le programme corrigé — rate : 20 puis 25 · count : 3. Il affiche 3 * 25 = 75.",
+     "Leçon : lis le type d’erreur (TypeError, ReferenceError, SyntaxError) et le nom qu’il cite — ensemble, ils montrent en général directement le bogue."
+    ],
+    "ht": [
+     "Premye esè a kanpe nan liy 3: TypeError: Assignment to constant variable. Yo te kreye rate ak const, kidonk li pa ka chanje. Koreksyon: let rate = 20;.",
+     "Dezyèm esè a kanpe nan liy 4: ReferenceError: Count is not defined (Safari: Can’t find variable: Count). Bwat la rele count ak yon ti c. Koreksyon: console.log(count * rate);.",
+     "Yon pwogram kanpe sou PREMYE erè a, kidonk souvan ou korije bug yo youn pa youn epi ou relanse chak fwa.",
+     "Swiv pwogram ki korije a — rate: 20 apre 25 · count: 3. Li montre 3 * 25 = 75.",
+     "Leson: li tip erè a (TypeError, ReferenceError, SyntaxError) ak non li site a — ansanm yo souvan montre bug la dirèkteman."
+    ],
+    "es": [
+     "Intento 1: se detiene en la línea 3: TypeError: Assignment to constant variable. rate se creó con const, así que no puede cambiar. Corrección: let rate = 20;.",
+     "Intento 2: se detiene en la línea 4: ReferenceError: Count is not defined (Safari: Can’t find variable: Count). La caja se llama count con c minúscula. Corrección: console.log(count * rate);.",
+     "Un programa se detiene en el PRIMER error, así que a menudo se corrigen los errores uno a uno, ejecutando otra vez cada vez.",
+     "Sigue el programa corregido — rate: 20 luego 25 · count: 3. Muestra 3 * 25 = 75.",
+     "Lección: lee el tipo de error (TypeError, ReferenceError, SyntaxError) y el nombre que menciona — juntos suelen señalar directamente el error."
+    ]
+   },
+   "answer": {
+    "en": "Change const to let and Count to count; the program then shows 75.",
+    "fr": "Change const en let et Count en count ; le programme affiche alors 75.",
+    "ht": "Chanje const an let ak Count an count; apre sa pwogram nan montre 75.",
+    "es": "Cambia const por let y Count por count; entonces el programa muestra 75."
+   }
+  }
+ ],
+ "days": [
+  {
+   "focus": {
+    "en": "What a program is; statements run top to bottom; variables with let and const; naming rules and camelCase; updating a variable (x = x + 1, +=); comments and console.log",
+    "fr": "Ce qu’est un programme ; les instructions s’exécutent de haut en bas ; variables avec let et const ; règles de nommage et camelCase ; mettre à jour une variable (x = x + 1, +=) ; commentaires et console.log",
+    "ht": "Sa yon pwogram ye; enstriksyon yo egzekite depi anwo rive anba; varyab ak let ak const; règ non ak camelCase; mete yon varyab ajou (x = x + 1, +=); kòmantè ak console.log",
+    "es": "Qué es un programa; las instrucciones se ejecutan de arriba abajo; variables con let y const; reglas de nombres y camelCase; actualizar una variable (x = x + 1, +=); comentarios y console.log"
+   },
+   "world": {
+    "en": "In 1843 Ada Lovelace, in London, published long notes on Charles Babbage’s planned Analytical Engine, a mechanical computer that was never finished. One note sets out, step by step, how the machine could calculate Bernoulli numbers, with quantities stored and reused as the work goes on — it is often called the first published computer program. She also suggested that such a machine might one day handle symbols other than numbers, even music: an early idea of what today’s phones do.",
+    "fr": "En 1843, à Londres, Ada Lovelace a publié de longues notes sur la Machine analytique prévue par Charles Babbage, un ordinateur mécanique qui n’a jamais été terminé. Une note expose, étape par étape, comment la machine pourrait calculer les nombres de Bernoulli, avec des quantités rangées et réutilisées au fil du calcul — on l’appelle souvent le premier programme informatique publié. Elle a aussi suggéré qu’une telle machine pourrait un jour traiter d’autres symboles que des nombres, même de la musique : une idée précoce de ce que font les téléphones d’aujourd’hui.",
+    "ht": "An 1843, nan Lond, Ada Lovelace te pibliye nòt long sou Machin analitik Charles Babbage te planifye a, yon òdinatè mekanik yo pa t janm fini. Youn nan nòt yo eksplike, etap pa etap, kijan machin nan ta ka kalkile nonb Bernoulli yo, ak kantite yo sere epi yo reyitilize pandan kalkil la ap fèt — yo souvan rele l premye pwogram enfòmatik yo pibliye. Li te sijere tou yon machin konsa ta ka yon jou travay ak lòt senbòl pase nonb, menm mizik: yon ide bonè sou sa telefòn jodi a fè.",
+    "es": "En 1843, en Londres, Ada Lovelace publicó largas notas sobre la Máquina Analítica que planeaba Charles Babbage, una computadora mecánica que nunca se terminó. Una nota explica, paso a paso, cómo la máquina podría calcular los números de Bernoulli, con cantidades guardadas y reutilizadas durante el cálculo — a menudo se la llama el primer programa informático publicado. También sugirió que una máquina así podría algún día manejar símbolos distintos de los números, incluso música: una idea temprana de lo que hacen los teléfonos de hoy."
+   }
+  },
+  {
+   "focus": {
+    "en": "Values and types: number, string, boolean; typeof; \"5\" + 3 versus 5 + 3; Number(\"5\") and NaN; undefined",
+    "fr": "Valeurs et types : nombre, chaîne, booléen ; typeof ; \"5\" + 3 contre 5 + 3 ; Number(\"5\") et NaN ; undefined",
+    "ht": "Valè ak tip: nonb, chèn karaktè, booleyen; typeof; \"5\" + 3 kont 5 + 3; Number(\"5\") ak NaN; undefined",
+    "es": "Valores y tipos: número, cadena, booleano; typeof; \"5\" + 3 frente a 5 + 3; Number(\"5\") y NaN; undefined"
+   },
+   "world": {
+    "en": "Early character codes such as ASCII (CS8.2) had no room for letters like ò, è or ñ, so Kreyòl, French and Spanish words were often typed without their accents. Unicode, a single standard whose first version appeared in the early 1990s, now gives a code to the characters of almost all the world’s writing systems — from Kreyòl and Arabic to Chinese, Hindi and Amharic in Ethiopia. Because JavaScript strings use Unicode, one program can store \"lekòl\", \"élève\" and \"niño\" side by side, and every phone can show them.",
+    "fr": "Les premiers codes de caractères comme l’ASCII (CS8.2) n’avaient pas de place pour des lettres comme ò, è ou ñ ; les mots créoles, français et espagnols étaient donc souvent tapés sans leurs accents. Unicode, une norme unique dont la première version est parue au début des années 1990, donne aujourd’hui un code aux caractères de presque toutes les écritures du monde — du créole et de l’arabe au chinois, au hindi et à l’amharique d’Éthiopie. Comme les chaînes JavaScript utilisent Unicode, un même programme peut ranger \"lekòl\", \"élève\" et \"niño\" côte à côte, et chaque téléphone peut les afficher.",
+    "ht": "Premye kòd karaktè yo tankou ASCII (CS8.2) pa t gen plas pou lèt tankou ò, è oswa ñ, kidonk moun te souvan tape mo kreyòl, franse ak panyòl san aksan yo. Unicode, yon sèl estanda ki te gen premye vèsyon li nan kòmansman ane 1990 yo, jodi a bay yon kòd pou karaktè prèske tout sistèm ekriti nan monn nan — depi kreyòl ak arab rive nan chinwa, endi ak amarik nan peyi Letiopi. Paske chèn JavaScript yo sèvi ak Unicode, yon sèl pwogram ka sere \"lekòl\", \"élève\" ak \"niño\" bò kote youn lòt, epi tout telefòn ka montre yo.",
+    "es": "Los primeros códigos de caracteres como ASCII (CS8.2) no tenían sitio para letras como ò, è o ñ, así que las palabras en criollo, francés y español a menudo se escribían sin sus acentos. Unicode, un estándar único cuya primera versión apareció a principios de los años 1990, da hoy un código a los caracteres de casi todos los sistemas de escritura del mundo — del criollo y el árabe al chino, el hindi y el amárico de Etiopía. Como las cadenas de JavaScript usan Unicode, un mismo programa puede guardar \"lekòl\", \"élève\" y \"niño\" uno al lado del otro, y cualquier teléfono puede mostrarlos."
+   }
+  },
+  {
+   "focus": {
+    "en": "Expressions and the order of operations: + - * / ** %; Math.round, floor, ceil, max, min, abs; whole-number division (135 minutes → 2 h 15 min)",
+    "fr": "Expressions et ordre des opérations : + - * / ** % ; Math.round, floor, ceil, max, min, abs ; division entière (135 minutes → 2 h 15 min)",
+    "ht": "Ekspresyon ak lòd operasyon yo: + - * / ** %; Math.round, floor, ceil, max, min, abs; divizyon antye (135 minit → 2 h 15 min)",
+    "es": "Expresiones y orden de las operaciones: + - * / ** %; Math.round, floor, ceil, max, min, abs; división entera (135 minutos → 2 h 15 min)"
+   },
+   "world": {
+    "en": "Muhammad ibn Mūsā al-Khwārizmī worked in Baghdad in the 9th century. The word ‘algebra’ comes from ‘al-jabr’ in the title of his book on solving equations, and ‘algorithm’ comes from the Latin form of his name. His step-by-step methods for calculating with the Hindu–Arabic digits, including 0, spread from Asia and North Africa into Europe — and every JavaScript expression you write today still uses those digits and the idea of working out a calculation by fixed rules.",
+    "fr": "Muhammad ibn Mūsā al-Khwārizmī travaillait à Bagdad au IXe siècle. Le mot « algèbre » vient de « al-jabr », dans le titre de son livre sur la résolution d’équations, et « algorithme » vient de la forme latine de son nom. Ses méthodes pas à pas pour calculer avec les chiffres indo-arabes, y compris le 0, se sont répandues d’Asie et d’Afrique du Nord jusqu’en Europe — et chaque expression JavaScript que tu écris aujourd’hui utilise encore ces chiffres et l’idée de faire un calcul selon des règles fixes.",
+    "ht": "Muhammad ibn Mūsā al-Khwārizmī te travay Bagdad nan 9yèm syèk la. Mo « aljèb » soti nan « al-jabr » nan tit liv li sou rezoud ekwasyon, epi « algoritm » soti nan fòm laten non li. Metòd etap pa etap li yo pou kalkile ak chif endo-arab yo, ansanm ak 0, te gaye soti nan Azi ak Afrik di Nò rive an Ewòp — epi chak ekspresyon JavaScript ou ekri jodi a toujou sèvi ak chif sa yo ak ide fè yon kalkil dapre règ fiks.",
+    "es": "Muhammad ibn Mūsā al-Khwārizmī trabajó en Bagdad en el siglo IX. La palabra «álgebra» viene de «al-jabr», en el título de su libro sobre cómo resolver ecuaciones, y «algoritmo» viene de la forma latina de su nombre. Sus métodos paso a paso para calcular con las cifras indoarábigas, incluido el 0, se extendieron desde Asia y el norte de África hasta Europa — y cada expresión de JavaScript que escribes hoy sigue usando esas cifras y la idea de hacer un cálculo con reglas fijas."
+   }
+  },
+  {
+   "focus": {
+    "en": "Strings and functions: quotes, + and template literals with ${ }, .length; function, parameters, arguments, return versus console.log",
+    "fr": "Chaînes et fonctions : guillemets, + et gabarits avec ${ }, .length ; function, paramètres, arguments, return contre console.log",
+    "ht": "Chèn karaktè ak fonksyon: gimè, + ak chèn modèl ak ${ }, .length; function, paramèt, agiman, return kont console.log",
+    "es": "Cadenas y funciones: comillas, + y plantillas con ${ }, .length; function, parámetros, argumentos, return frente a console.log"
+   },
+   "world": {
+    "en": "In the early 1950s Grace Hopper and her team in the United States built A-0, often described as one of the first compilers — a program that turns instructions written by people into the codes a machine runs. She argued that programs should be written in words close to English; her language FLOW-MATIC influenced COBOL (1959), still found in some banks. JavaScript came much later: Brendan Eich created it at Netscape in 1995, in about ten days, as is often quoted. Despite its name it is not related to the language Java.",
+    "fr": "Au début des années 1950, Grace Hopper et son équipe, aux États-Unis, ont construit A-0, souvent décrit comme l’un des premiers compilateurs — un programme qui transforme des instructions écrites par des humains en codes que la machine exécute. Elle défendait l’idée d’écrire les programmes avec des mots proches de l’anglais ; son langage FLOW-MATIC a influencé COBOL (1959), qu’on trouve encore dans certaines banques. JavaScript est venu bien plus tard : Brendan Eich l’a créé chez Netscape en 1995, en une dizaine de jours, comme on le cite souvent. Malgré son nom, il n’a rien à voir avec le langage Java.",
+    "ht": "Nan kòmansman ane 1950 yo, Grace Hopper ak ekip li Ozetazini te bati A-0, yo souvan dekri kòm youn nan premye konpilatè yo — yon pwogram ki chanje enstriksyon moun ekri an kòd machin nan egzekite. Li te defann ide ekri pwogram ak mo ki pre angle; langaj li FLOW-MATIC te enfliyanse COBOL (1959), yo jwenn toujou nan kèk bank. JavaScript vini pi ta anpil: Brendan Eich te kreye l nan Netscape an 1995, nan anviwon dis jou, jan yo souvan di. Malgre non li, li pa gen anyen pou wè ak langaj Java.",
+    "es": "A principios de los años 1950, Grace Hopper y su equipo en Estados Unidos construyeron A-0, a menudo descrito como uno de los primeros compiladores — un programa que convierte instrucciones escritas por personas en los códigos que ejecuta la máquina. Defendía escribir los programas con palabras parecidas al inglés; su lenguaje FLOW-MATIC influyó en COBOL (1959), que todavía se encuentra en algunos bancos. JavaScript llegó mucho después: Brendan Eich lo creó en Netscape en 1995, en unos diez días, como se suele citar. A pesar de su nombre, no tiene relación con el lenguaje Java."
+   }
+  },
+  {
+   "focus": {
+    "en": "A function calling another function; testing with several inputs and edge cases; trace tables; error messages (ReferenceError, TypeError, SyntaxError) and logic errors; debugging habits",
+    "fr": "Une fonction qui en appelle une autre ; tester avec plusieurs entrées et des cas limites ; tables de trace ; messages d’erreur (ReferenceError, TypeError, SyntaxError) et erreurs de logique ; habitudes de débogage",
+    "ht": "Yon fonksyon ki rele yon lòt; teste ak plizyè antre ak ka limit; tablo tras; mesaj erè (ReferenceError, TypeError, SyntaxError) ak erè lojik; abitid debogaj",
+    "es": "Una función que llama a otra; probar con varias entradas y casos límite; tablas de traza; mensajes de error (ReferenceError, TypeError, SyntaxError) y errores de lógica; hábitos de depuración"
+   },
+   "world": {
+    "en": "M-Pesa, launched in Kenya in 2007, lets people send and receive money with a basic mobile phone, and similar mobile-money services now exist in many countries, Haiti included. Behind every transfer, programs keep balances in variables and use functions to work out amounts and fees — and those functions must be tested at the edges (zero, the largest allowed amount), because a small bug repeated over millions of payments would cost real families real money. Imagine writing the same kind of function for a tap-tap fare table or a market price list in gourdes.",
+    "fr": "M-Pesa, lancé au Kenya en 2007, permet d’envoyer et de recevoir de l’argent avec un simple téléphone portable, et des services de monnaie mobile semblables existent aujourd’hui dans beaucoup de pays, dont Haïti. Derrière chaque transfert, des programmes gardent les soldes dans des variables et utilisent des fonctions pour calculer les montants et les frais — et ces fonctions doivent être testées aux limites (zéro, le plus grand montant permis), car un petit bogue répété sur des millions de paiements coûterait de l’argent réel à de vraies familles. Imagine écrire le même genre de fonction pour une grille de tarifs de tap-tap ou une liste de prix de marché en gourdes.",
+    "ht": "M-Pesa, ki te lanse nan peyi Kenya an 2007, pèmèt moun voye ak resevwa lajan ak yon senp telefòn selilè, epi sèvis lajan mobil ki sanble ak li egziste jodi a nan anpil peyi, Ayiti ladan l. Dèyè chak transfè, pwogram kenbe balans yo nan varyab epi yo sèvi ak fonksyon pou kalkile montan ak frè — epi fonksyon sa yo dwe teste sou limit yo (zewo, pi gwo montan ki pèmèt), paske yon ti bug ki repete sou plizyè milyon peman ta koute vrè fanmi vrè lajan. Imajine ou ekri menm kalite fonksyon an pou yon tablo pri tap-tap oswa yon lis pri mache an goud.",
+    "es": "M-Pesa, lanzado en Kenia en 2007, permite enviar y recibir dinero con un teléfono móvil sencillo, y hoy existen servicios de dinero móvil parecidos en muchos países, Haití incluido. Detrás de cada transferencia, unos programas guardan los saldos en variables y usan funciones para calcular importes y comisiones — y esas funciones deben probarse en los límites (cero, el importe máximo permitido), porque un pequeño error repetido en millones de pagos costaría dinero real a familias reales. Imagina escribir el mismo tipo de función para una tabla de tarifas de tap-tap o una lista de precios de mercado en gourdes."
+   }
+  }
+ ],
+ "stretch": [
+  {
+   "en": "Without using if, write larger(a, b) that returns the larger of two numbers using only +, -, / and Math.abs. (Hint: think about (a + b) and the distance between a and b.) Type your function, test it with (3, 9), (9, 3), (5, 5) and (-4, -1), and explain in two or three sentences WHY the formula always works.",
+   "fr": "Sans utiliser if, écris larger(a, b) qui renvoie le plus grand de deux nombres en n’utilisant que +, -, / et Math.abs. (Indice : pense à (a + b) et à la distance entre a et b.) Tape ta fonction, teste-la avec (3, 9), (9, 3), (5, 5) et (-4, -1), et explique en deux ou trois phrases POURQUOI la formule marche toujours.",
+   "ht": "San sèvi ak if, ekri larger(a, b) ki retounen pi gwo nan de nonb, ak sèlman +, -, / ak Math.abs. (Endikasyon: reflechi sou (a + b) ak distans ant a ak b.) Tape fonksyon ou, teste l ak (3, 9), (9, 3), (5, 5) ak (-4, -1), epi eksplike nan de oswa twa fraz POUKISA fòmil la toujou mache.",
+   "es": "Sin usar if, escribe larger(a, b) que devuelva el mayor de dos números usando solo +, -, / y Math.abs. (Pista: piensa en (a + b) y en la distancia entre a y b.) Escribe tu función, pruébala con (3, 9), (9, 3), (5, 5) y (-4, -1), y explica en dos o tres frases POR QUÉ la fórmula siempre funciona."
+  },
+  {
+   "en": "0.1 + 0.2 in JavaScript gives 0.30000000000000004. Using what you learned about binary in CS8.2, explain why a computer cannot store 0.1 exactly. Then suggest two ways a shop program in gourdes could avoid the problem (for example, keeping money in whole centimes, or rounding with Math.round(x * 100) / 100), and test your idea on 0.1 + 0.2 and 1.1 + 2.2.",
+   "fr": "0.1 + 0.2 en JavaScript donne 0.30000000000000004. Avec ce que tu as appris sur le binaire en CS8.2, explique pourquoi un ordinateur ne peut pas ranger 0,1 exactement. Puis propose deux façons pour un programme de boutique en gourdes d’éviter le problème (par exemple, garder l’argent en centimes entiers, ou arrondir avec Math.round(x * 100) / 100), et teste ton idée sur 0.1 + 0.2 et 1.1 + 2.2.",
+   "ht": "0.1 + 0.2 an JavaScript bay 0.30000000000000004. Avèk sa ou te aprann sou binè nan CS8.2, eksplike poukisa yon òdinatè pa ka sere 0.1 egzakteman. Apre sa, pwopoze de fason yon pwogram boutik an goud ta ka evite pwoblèm nan (pa egzanp, kenbe lajan an santim antye, oswa awondi ak Math.round(x * 100) / 100), epi teste ide ou sou 0.1 + 0.2 ak 1.1 + 2.2.",
+   "es": "0.1 + 0.2 en JavaScript da 0.30000000000000004. Con lo que aprendiste sobre el binario en CS8.2, explica por qué una computadora no puede guardar 0,1 exactamente. Luego propón dos formas de que un programa de tienda en gourdes evite el problema (por ejemplo, guardar el dinero en céntimos enteros o redondear con Math.round(x * 100) / 100), y prueba tu idea con 0.1 + 0.2 y 1.1 + 2.2."
+  },
+  {
+   "en": "Write two functions: toWeeksDays(n), which turns a number of days into a string such as \"3 weeks 2 days\", and back(weeks, days), which turns weeks and days back into a number of days. Test that back gives the starting number again for n = 0, 6, 7, 23 and 365. Then explain what goes wrong if someone uses Math.round instead of Math.floor, and find the smallest n where the two give different week counts.",
+   "fr": "Écris deux fonctions : toWeeksDays(n), qui transforme un nombre de jours en une chaîne comme \"3 weeks 2 days\", et back(weeks, days), qui retransforme des semaines et des jours en nombre de jours. Vérifie que back redonne le nombre de départ pour n = 0, 6, 7, 23 et 365. Explique ensuite ce qui ne va pas si quelqu’un utilise Math.round au lieu de Math.floor, et trouve le plus petit n pour lequel les deux donnent un nombre de semaines différent.",
+   "ht": "Ekri de fonksyon: toWeeksDays(n), ki chanje yon kantite jou an yon chèn tankou \"3 weeks 2 days\", ak back(weeks, days), ki chanje semèn ak jou tounen an kantite jou. Tcheke back bay nonb depa a ankò pou n = 0, 6, 7, 23 ak 365. Apre sa, eksplike sa ki pa bon si yon moun sèvi ak Math.round olye Math.floor, epi jwenn pi piti n kote de yo bay kantite semèn diferan.",
+   "es": "Escribe dos funciones: toWeeksDays(n), que convierta un número de días en una cadena como \"3 weeks 2 days\", y back(weeks, days), que vuelva a convertir semanas y días en número de días. Comprueba que back devuelve el número inicial para n = 0, 6, 7, 23 y 365. Luego explica qué falla si alguien usa Math.round en vez de Math.floor, y encuentra el n más pequeño en el que los dos dan un número de semanas distinto."
+  },
+  {
+   "en": "A phone plan (invented numbers) gives 3,000 MB for 30 days. Design a small set of functions — for example mbLeft(used), mbPerDayLeft(used, daysPassed) and daysUntilEmpty(used, daysPassed) at the current speed of use — and decide which functions call which. Type them, choose five test calls including at least two edge cases (nothing used yet; everything used), write the result you expect for each BEFORE running, then run them and explain any surprise.",
+   "fr": "Un forfait téléphonique (nombres inventés) donne 3 000 Mo pour 30 jours. Conçois un petit ensemble de fonctions — par exemple mbLeft(used), mbPerDayLeft(used, daysPassed) et daysUntilEmpty(used, daysPassed) au rythme actuel d’usage — et décide quelles fonctions appellent lesquelles. Tape-les, choisis cinq appels de test dont au moins deux cas limites (rien d’utilisé ; tout utilisé), écris le résultat attendu pour chacun AVANT de lancer, puis lance-les et explique toute surprise.",
+   "ht": "Yon plan telefòn (nonb envante) bay 3,000 MB pou 30 jou. Konsevwa yon ti seri fonksyon — pa egzanp mbLeft(used), mbPerDayLeft(used, daysPassed) ak daysUntilEmpty(used, daysPassed) nan vitès itilizasyon kounye a — epi deside ki fonksyon ki rele ki lòt. Tape yo, chwazi senk apèl tès ladan yo omwen de ka limit (poko itilize anyen; tout fin itilize), ekri rezilta ou tann pou chak ANVAN ou egzekite, apre egzekite yo epi eksplike nenpòt sipriz.",
+   "es": "Un plan de teléfono (números inventados) da 3000 MB para 30 días. Diseña un pequeño conjunto de funciones — por ejemplo mbLeft(used), mbPerDayLeft(used, daysPassed) y daysUntilEmpty(used, daysPassed) al ritmo actual de uso — y decide qué funciones llaman a cuáles. Escríbelas, elige cinco llamadas de prueba con al menos dos casos límite (todavía nada usado; todo usado), escribe el resultado que esperas para cada una ANTES de ejecutar, luego ejecútalas y explica cualquier sorpresa."
+  }
+ ],
+ "task": {
+  "en": "Three-function check-up (typed on your phone, about 20–25 minutes; nothing to install, no outside websites — your work is saved for your parent). Pick ONE real problem: converting a family recipe for more people (for example diri ak pwa for 4 people → for 10), a phone-data budget for a month, or turning school marks into a percentage. (1) In the answer box, type three short JavaScript functions for it, each with parameters and return, and make at least one of them call another (for example percent(mark, outOf) used inside a function that builds a sentence with a template literal). Use at least two of: Math.round, Math.floor, %, a template literal, .length. (2) Type three test calls and, for each, the EXACT result you expect, worked out by hand first — include one edge case such as 0. (3) If you like, copy your functions into the code box of any practice question and run your tests there with console.log to check them. (4) Describe one bug you met — or one you could easily make, such as forgetting return or adding \"5\" + 3 — what the program did, and how you fixed it. (5) Type one sentence on which idea from today felt hardest.",
+  "fr": "Bilan trois fonctions (tapé sur ton téléphone, environ 20–25 minutes ; rien à installer, aucun site extérieur — ton travail est gardé pour ton parent). Choisis UN vrai problème : adapter une recette de famille pour plus de personnes (par exemple diri ak pwa pour 4 personnes → pour 10), un budget de données téléphoniques pour un mois, ou transformer des notes d’école en pourcentage. (1) Dans la case de réponse, tape trois courtes fonctions JavaScript pour ce problème, chacune avec des paramètres et return, et fais en sorte qu’au moins une en appelle une autre (par exemple percent(mark, outOf) utilisée dans une fonction qui construit une phrase avec un gabarit). Utilise au moins deux éléments parmi : Math.round, Math.floor, %, un gabarit, .length. (2) Tape trois appels de test et, pour chacun, le résultat EXACT que tu attends, calculé d’abord à la main — avec un cas limite comme 0. (3) Si tu veux, copie tes fonctions dans la case de code d’une question d’entraînement et lance tes tests avec console.log pour les vérifier. (4) Décris un bogue que tu as rencontré — ou un que tu pourrais facilement faire, comme oublier return ou additionner \"5\" + 3 — ce que le programme a fait, et comment tu l’as corrigé. (5) Tape une phrase sur l’idée d’aujourd’hui qui t’a semblé la plus difficile.",
+  "ht": "Bilan twa fonksyon (tape sou telefòn ou, anviwon 20–25 minit; anyen pou enstale, okenn sit deyò — travay ou sove pou paran w). Chwazi YON vrè pwoblèm: adapte yon resèt fanmi pou plis moun (pa egzanp diri ak pwa pou 4 moun → pou 10), yon bidjè done telefòn pou yon mwa, oswa chanje nòt lekòl an pousantaj. (1) Nan bwat repons lan, tape twa ti fonksyon JavaScript pou pwoblèm nan, chak ak paramèt ak return, epi fè omwen youn rele yon lòt (pa egzanp percent(mark, outOf) ou itilize anndan yon fonksyon ki fè yon fraz ak yon chèn modèl). Sèvi ak omwen de nan: Math.round, Math.floor, %, yon chèn modèl, .length. (2) Tape twa apèl tès epi, pou chak, rezilta EGZAK ou tann, ou kalkile ak men anvan — ak yon ka limit tankou 0. (3) Si ou vle, kopye fonksyon ou yo nan bwat kòd nenpòt kesyon pratik epi egzekite tès ou yo la ak console.log pou tcheke yo. (4) Dekri yon bug ou te rankontre — oswa youn ou ta ka fè fasil, tankou bliye return oswa adisyone \"5\" + 3 — sa pwogram nan te fè, ak kijan ou korije l. (5) Tape yon fraz sou ki ide jodi a ki te sanble pi difisil.",
+  "es": "Revisión de tres funciones (escrita en tu teléfono, unos 20–25 minutos; nada que instalar, ningún sitio externo — tu trabajo se guarda para tu familia). Elige UN problema real: adaptar una receta familiar para más personas (por ejemplo diri ak pwa para 4 personas → para 10), un presupuesto de datos móviles para un mes, o convertir notas escolares en porcentaje. (1) En el recuadro de respuesta, escribe tres funciones cortas de JavaScript para ese problema, cada una con parámetros y return, y haz que al menos una llame a otra (por ejemplo percent(mark, outOf) usada dentro de una función que construye una frase con una plantilla). Usa al menos dos de: Math.round, Math.floor, %, una plantilla, .length. (2) Escribe tres llamadas de prueba y, para cada una, el resultado EXACTO que esperas, calculado antes a mano — con un caso límite como 0. (3) Si quieres, copia tus funciones en el recuadro de código de cualquier pregunta de práctica y ejecuta allí tus pruebas con console.log para comprobarlas. (4) Describe un error que encontraste — o uno que podrías cometer fácilmente, como olvidar return o sumar \"5\" + 3 — qué hizo el programa y cómo lo corregiste. (5) Escribe una frase sobre qué idea de hoy te pareció más difícil."
+ },
+ "practice": [
+  {
+   "type": "num",
+   "q": {
+    "en": "Trace this program line by line (x changes four times). What does it show? Type the number.",
+    "fr": "Suis ce programme ligne par ligne (x change quatre fois). Qu’affiche-t-il ? Tape le nombre.",
+    "ht": "Swiv pwogram sa a liy pa liy (x chanje kat fwa). Kisa li montre? Tape nonb lan.",
+    "es": "Sigue este programa línea por línea (x cambia cuatro veces). ¿Qué muestra? Escribe el número."
+   },
+   "code": "let x = 7;\nx = x * 2;\nx = x - 3;\nx += 10;\nconsole.log(x);",
+   "run": "js",
+   "a": "21",
+   "calc": "(7*2-3)+10",
+   "why": {
+    "en": "Trace table for x: 7 → 7 * 2 = 14 → 14 - 3 = 11 → 11 + 10 = 21. Each line uses the value the line before left in the box; x += 10 is short for x = x + 10.",
+    "fr": "Table de trace de x : 7 → 7 * 2 = 14 → 14 - 3 = 11 → 11 + 10 = 21. Chaque ligne utilise la valeur laissée dans la boîte par la ligne d’avant ; x += 10 est la forme courte de x = x + 10.",
+    "ht": "Tablo tras pou x: 7 → 7 * 2 = 14 → 14 - 3 = 11 → 11 + 10 = 21. Chak liy sèvi ak valè liy anvan an kite nan bwat la; x += 10 se fòm kout x = x + 10.",
+    "es": "Tabla de traza de x: 7 → 7 * 2 = 14 → 14 - 3 = 11 → 11 + 10 = 21. Cada línea usa el valor que la anterior dejó en la caja; x += 10 es la forma corta de x = x + 10."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Order of operations in JavaScript — what does this line show? Type the number.",
+    "fr": "Ordre des opérations en JavaScript — qu’affiche cette ligne ? Tape le nombre.",
+    "ht": "Lòd operasyon an JavaScript — kisa liy sa a montre? Tape nonb lan.",
+    "es": "Orden de las operaciones en JavaScript — ¿qué muestra esta línea? Escribe el número."
+   },
+   "code": "console.log(2 + 3 * 4 ** 2);",
+   "run": "js",
+   "a": "50",
+   "calc": "2+3*4^2",
+   "why": {
+    "en": "** (power) comes first: 4 ** 2 = 16. Then *: 3 * 16 = 48. Then +: 2 + 48 = 50. Working left to right instead would give (2 + 3) * 4 = 20, then 20 ** 2 = 400 — wrong.",
+    "fr": "** (puissance) passe en premier : 4 ** 2 = 16. Puis * : 3 * 16 = 48. Puis + : 2 + 48 = 50. Calculer de gauche à droite donnerait (2 + 3) * 4 = 20, puis 20 ** 2 = 400 — faux.",
+    "ht": "** (pisans) vini anvan: 4 ** 2 = 16. Apre *: 3 * 16 = 48. Apre +: 2 + 48 = 50. Si ou kalkile de goch a dwat ou ta jwenn (2 + 3) * 4 = 20, apre 20 ** 2 = 400 — sa pa bon.",
+    "es": "** (potencia) va primero: 4 ** 2 = 16. Luego *: 3 * 16 = 48. Luego +: 2 + 48 = 50. Calcular de izquierda a derecha daría (2 + 3) * 4 = 20 y luego 20 ** 2 = 400 — incorrecto."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Remainder and whole-number division: what does this program show? Type the number.",
+    "fr": "Reste et division entière : qu’affiche ce programme ? Tape le nombre.",
+    "ht": "Rès ak divizyon antye: kisa pwogram sa a montre? Tape nonb lan.",
+    "es": "Resto y división entera: ¿qué muestra este programa? Escribe el número."
+   },
+   "code": "let n = 50;\nconsole.log(n % 7 + Math.floor(n / 7));",
+   "run": "js",
+   "a": "8",
+   "calc": "1+7",
+   "why": {
+    "en": "50 = 7 × 7 + 1, so 50 % 7 is 1 (the remainder) and Math.floor(50 / 7) = Math.floor(7.14…) = 7 (the whole part). 1 + 7 = 8. % binds as tightly as * and /, so it is worked out before the +.",
+    "fr": "50 = 7 × 7 + 1, donc 50 % 7 vaut 1 (le reste) et Math.floor(50 / 7) = Math.floor(7,14…) = 7 (la partie entière). 1 + 7 = 8. % a la même priorité que * et /, il passe donc avant le +.",
+    "ht": "50 = 7 × 7 + 1, kidonk 50 % 7 se 1 (rès la) epi Math.floor(50 / 7) = Math.floor(7.14…) = 7 (pati antye a). 1 + 7 = 8. % gen menm priyorite ak * ak /, kidonk li fèt anvan +.",
+    "es": "50 = 7 × 7 + 1, así que 50 % 7 es 1 (el resto) y Math.floor(50 / 7) = Math.floor(7,14…) = 7 (la parte entera). 1 + 7 = 8. % tiene la misma prioridad que * y /, así que va antes que el +."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Copying a value: after these lines, what does the program show? Type the number.",
+    "fr": "Copier une valeur : après ces lignes, qu’affiche le programme ? Tape le nombre.",
+    "ht": "Kopye yon valè: apre liy sa yo, kisa pwogram nan montre? Tape nonb lan.",
+    "es": "Copiar un valor: después de estas líneas, ¿qué muestra el programa? Escribe el número."
+   },
+   "code": "let a = 5;\nlet b = a;\na = a + 10;\nconsole.log(b);",
+   "run": "js",
+   "a": "5",
+   "calc": "15-10",
+   "why": {
+    "en": "let b = a; copies the VALUE 5 into box b at that moment. Changing a afterwards (a becomes 15) does not change b, so b is still 5. Trace table — a: 5, 15 · b: 5.",
+    "fr": "let b = a; copie la VALEUR 5 dans la boîte b à ce moment-là. Changer a ensuite (a devient 15) ne change pas b, donc b vaut toujours 5. Table de trace — a : 5, 15 · b : 5.",
+    "ht": "let b = a; kopye VALÈ 5 la nan bwat b nan moman sa a. Chanje a apre (a vin 15) pa chanje b, kidonk b toujou 5. Tablo tras — a: 5, 15 · b: 5.",
+    "es": "let b = a; copia el VALOR 5 en la caja b en ese momento. Cambiar a después (a pasa a 15) no cambia b, así que b sigue siendo 5. Tabla de traza — a: 5, 15 · b: 5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "String length: how many characters does JavaScript count in the Kreyòl word below (typed as a phone keyboard normally types it)? Type the number the program shows.",
+    "fr": "Longueur d’une chaîne : combien de caractères JavaScript compte-t-il dans le mot créole ci-dessous (tapé comme le fait normalement un clavier de téléphone) ? Tape le nombre affiché.",
+    "ht": "Longè yon chèn: konbyen karaktè JavaScript konte nan mo kreyòl ki anba a (tape jan yon klavye telefòn nòmalman tape l)? Tape nonb pwogram nan montre a.",
+    "es": "Longitud de una cadena: ¿cuántos caracteres cuenta JavaScript en la palabra criolla de abajo (escrita como la escribe normalmente un teclado de teléfono)? Escribe el número que muestra el programa."
+   },
+   "code": "let word = \"bon lekòl\";\nconsole.log(word.length);",
+   "run": "js",
+   "a": "9",
+   "calc": "8+1",
+   "why": {
+    "en": "\"bon lekòl\" is b-o-n, a space, then l-e-k-ò-l: 3 + 1 + 5 = 9. The space counts, and ò is ONE character thanks to Unicode.",
+    "fr": "\"bon lekòl\", c’est b-o-n, un espace, puis l-e-k-ò-l : 3 + 1 + 5 = 9. L’espace compte, et ò est UN caractère grâce à Unicode.",
+    "ht": "\"bon lekòl\" se b-o-n, yon espas, apre l-e-k-ò-l: 3 + 1 + 5 = 9. Espas la konte, epi ò se YON karaktè gras a Unicode.",
+    "es": "\"bon lekòl\" es b-o-n, un espacio y luego l-e-k-ò-l: 3 + 1 + 5 = 9. El espacio cuenta, y ò es UN carácter gracias a Unicode."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A function used twice: what does this program show? Type the number.",
+    "fr": "Une fonction utilisée deux fois : qu’affiche ce programme ? Tape le nombre.",
+    "ht": "Yon fonksyon yo itilize de fwa: kisa pwogram sa a montre? Tape nonb lan.",
+    "es": "Una función usada dos veces: ¿qué muestra este programa? Escribe el número."
+   },
+   "code": "function f(n) {\n  return n * n - 1;\n}\nconsole.log(f(f(3)));",
+   "run": "js",
+   "a": "63",
+   "calc": "8*8-1",
+   "why": {
+    "en": "Work from the inside out: f(3) = 3 * 3 - 1 = 8. Then f(8) = 8 * 8 - 1 = 63. The answer of the inner call becomes the argument of the outer call.",
+    "fr": "Travaille de l’intérieur vers l’extérieur : f(3) = 3 * 3 - 1 = 8. Puis f(8) = 8 * 8 - 1 = 63. La réponse de l’appel intérieur devient l’argument de l’appel extérieur.",
+    "ht": "Travay depi anndan rive deyò: f(3) = 3 * 3 - 1 = 8. Apre f(8) = 8 * 8 - 1 = 63. Repons apèl anndan an vin agiman apèl deyò a.",
+    "es": "Trabaja de dentro hacia fuera: f(3) = 3 * 3 - 1 = 8. Luego f(8) = 8 * 8 - 1 = 63. La respuesta de la llamada interior se convierte en el argumento de la exterior."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A film lasts 200 minutes. What does this program show? Type the number.",
+    "fr": "Un film dure 200 minutes. Qu’affiche ce programme ? Tape le nombre.",
+    "ht": "Yon fim dire 200 minit. Kisa pwogram sa a montre? Tape nonb lan.",
+    "es": "Una película dura 200 minutos. ¿Qué muestra este programa? Escribe el número."
+   },
+   "code": "const total = 200;\nconst hours = Math.floor(total / 60);\nconst minutes = total % 60;\nconsole.log(hours * 100 + minutes);",
+   "run": "js",
+   "a": "320",
+   "calc": "3*100+20",
+   "why": {
+    "en": "hours = Math.floor(200 / 60) = Math.floor(3.33…) = 3; minutes = 200 % 60 = 20 (200 = 3 × 60 + 20). The last line works out 3 * 100 + 20 = 320 — a trick that writes 3 h 20 min as one number.",
+    "fr": "hours = Math.floor(200 / 60) = Math.floor(3,33…) = 3 ; minutes = 200 % 60 = 20 (200 = 3 × 60 + 20). La dernière ligne calcule 3 * 100 + 20 = 320 — une astuce qui écrit 3 h 20 min en un seul nombre.",
+    "ht": "hours = Math.floor(200 / 60) = Math.floor(3.33…) = 3; minutes = 200 % 60 = 20 (200 = 3 × 60 + 20). Dènye liy lan kalkile 3 * 100 + 20 = 320 — yon teknik ki ekri 3 h 20 min an yon sèl nonb.",
+    "es": "hours = Math.floor(200 / 60) = Math.floor(3,33…) = 3; minutes = 200 % 60 = 20 (200 = 3 × 60 + 20). La última línea calcula 3 * 100 + 20 = 320 — un truco que escribe 3 h 20 min como un solo número."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Rounding three ways: what does this line show? Type the number.",
+    "fr": "Arrondir de trois façons : qu’affiche cette ligne ? Tape le nombre.",
+    "ht": "Awondi twa fason: kisa liy sa a montre? Tape nonb lan.",
+    "es": "Redondear de tres formas: ¿qué muestra esta línea? Escribe el número."
+   },
+   "code": "console.log(Math.ceil(7 / 2) + Math.floor(7 / 2) + Math.round(3.5));",
+   "run": "js",
+   "a": "11",
+   "calc": "4+3+4",
+   "why": {
+    "en": "Math.ceil(3.5) goes UP to 4, Math.floor(3.5) goes DOWN to 3, and Math.round(3.5) goes to the nearest whole number — a half rounds up here — so 4. 4 + 3 + 4 = 11.",
+    "fr": "Math.ceil(3.5) monte à 4, Math.floor(3.5) descend à 3, et Math.round(3.5) va à l’entier le plus proche — une demie s’arrondit vers le haut ici — donc 4. 4 + 3 + 4 = 11.",
+    "ht": "Math.ceil(3.5) MONTE rive 4, Math.floor(3.5) DESANN rive 3, epi Math.round(3.5) ale nan nonb antye ki pi pre a — yon demi awondi anwo isit la — kidonk 4. 4 + 3 + 4 = 11.",
+    "es": "Math.ceil(3.5) SUBE a 4, Math.floor(3.5) BAJA a 3, y Math.round(3.5) va al entero más cercano — un medio redondea hacia arriba aquí — así que 4. 4 + 3 + 4 = 11."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Text and numbers together: what does this program show? Type the number.",
+    "fr": "Texte et nombres ensemble : qu’affiche ce programme ? Tape le nombre.",
+    "ht": "Tèks ak nonb ansanm: kisa pwogram sa a montre? Tape nonb lan.",
+    "es": "Texto y números juntos: ¿qué muestra este programa? Escribe el número."
+   },
+   "code": "let fromBox = \"12\";\nlet result = Number(fromBox) + 3 * 2;\nconsole.log(result);",
+   "run": "js",
+   "a": "18",
+   "calc": "12+3*2",
+   "why": {
+    "en": "Number(\"12\") turns the text into the number 12, so normal maths applies: 3 * 2 = 6 first, then 12 + 6 = 18. Without Number(), \"12\" + 6 would join to \"126\".",
+    "fr": "Number(\"12\") change le texte en nombre 12, donc les maths normales s’appliquent : 3 * 2 = 6 d’abord, puis 12 + 6 = 18. Sans Number(), \"12\" + 6 se collerait en \"126\".",
+    "ht": "Number(\"12\") chanje tèks la an nonb 12, kidonk matematik nòmal aplike: 3 * 2 = 6 anvan, apre 12 + 6 = 18. San Number(), \"12\" + 6 ta kole fè \"126\".",
+    "es": "Number(\"12\") convierte el texto en el número 12, así que se aplican las matemáticas normales: primero 3 * 2 = 6 y luego 12 + 6 = 18. Sin Number(), \"12\" + 6 se uniría en \"126\"."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does this line show?",
+    "fr": "Qu’affiche cette ligne ?",
+    "ht": "Kisa liy sa a montre?",
+    "es": "¿Qué muestra esta línea?"
+   },
+   "code": "console.log(\"5\" + 3);",
+   "run": "js",
+   "o": {
+    "en": [
+     "53",
+     "8",
+     "5 + 3",
+     "NaN"
+    ],
+    "fr": [
+     "53",
+     "8",
+     "5 + 3",
+     "NaN"
+    ],
+    "ht": [
+     "53",
+     "8",
+     "5 + 3",
+     "NaN"
+    ],
+    "es": [
+     "53",
+     "8",
+     "5 + 3",
+     "NaN"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "\"5\" is a string. When one side of + is a string, + joins the two as text: \"5\" + 3 gives \"53\", shown as 53. To add, convert first: Number(\"5\") + 3 is 8.",
+    "fr": "\"5\" est une chaîne. Quand un côté du + est une chaîne, + colle les deux comme du texte : \"5\" + 3 donne \"53\", affiché 53. Pour additionner, convertis d’abord : Number(\"5\") + 3 vaut 8.",
+    "ht": "\"5\" se yon chèn. Lè yon bò + la se yon chèn, + kole de bò yo tankou tèks: \"5\" + 3 bay \"53\", ki parèt 53. Pou adisyone, konvèti anvan: Number(\"5\") + 3 se 8.",
+    "es": "\"5\" es una cadena. Cuando un lado del + es una cadena, + une los dos como texto: \"5\" + 3 da \"53\", que se muestra como 53. Para sumar, convierte primero: Number(\"5\") + 3 es 8."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What does this program show?",
+    "fr": "Qu’affiche ce programme ?",
+    "ht": "Kisa pwogram sa a montre?",
+    "es": "¿Qué muestra este programa?"
+   },
+   "code": "let age = \"42\";\nconsole.log(typeof age);",
+   "run": "js",
+   "o": {
+    "en": [
+     "string",
+     "number",
+     "boolean",
+     "undefined"
+    ],
+    "fr": [
+     "string",
+     "number",
+     "boolean",
+     "undefined"
+    ],
+    "ht": [
+     "string",
+     "number",
+     "boolean",
+     "undefined"
+    ],
+    "es": [
+     "string",
+     "number",
+     "boolean",
+     "undefined"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The quotes make \"42\" a string, even though it looks like a number. typeof 42 (no quotes) would give number; typeof true gives boolean.",
+    "fr": "Les guillemets font de \"42\" une chaîne, même s’il ressemble à un nombre. typeof 42 (sans guillemets) donnerait number ; typeof true donne boolean.",
+    "ht": "Gimè yo fè \"42\" yon chèn, menm si li sanble yon nonb. typeof 42 (san gimè) ta bay number; typeof true bay boolean.",
+    "es": "Las comillas hacen que \"42\" sea una cadena, aunque parezca un número. typeof 42 (sin comillas) daría number; typeof true da boolean."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is a valid JavaScript variable name that also follows the camelCase habit?",
+    "fr": "Lequel de ces noms est un nom de variable JavaScript valide qui suit aussi l’habitude camelCase ?",
+    "ht": "Kilès nan non sa yo se yon non varyab JavaScript ki valab epi ki swiv abitid camelCase la tou?",
+    "es": "¿Cuál de estos es un nombre de variable válido en JavaScript que además sigue la costumbre camelCase?"
+   },
+   "o": {
+    "en": [
+     "totalPrice",
+     "2ndPrice",
+     "total price",
+     "const"
+    ],
+    "fr": [
+     "totalPrice",
+     "2ndPrice",
+     "total price",
+     "const"
+    ],
+    "ht": [
+     "totalPrice",
+     "2ndPrice",
+     "total price",
+     "const"
+    ],
+    "es": [
+     "totalPrice",
+     "2ndPrice",
+     "total price",
+     "const"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "totalPrice starts with a letter, has no space and uses camelCase. 2ndPrice starts with a digit, \"total price\" contains a space, and const is a word JavaScript already uses — all three are refused.",
+    "fr": "totalPrice commence par une lettre, n’a pas d’espace et suit le camelCase. 2ndPrice commence par un chiffre, \"total price\" contient un espace, et const est un mot que JavaScript utilise déjà — les trois sont refusés.",
+    "ht": "totalPrice kòmanse ak yon lèt, li pa gen espas epi li swiv camelCase. 2ndPrice kòmanse ak yon chif, \"total price\" gen yon espas, epi const se yon mo JavaScript deja itilize — twa sa yo refize.",
+    "es": "totalPrice empieza por una letra, no tiene espacios y sigue camelCase. 2ndPrice empieza por una cifra, \"total price\" tiene un espacio y const es una palabra que JavaScript ya usa — las tres se rechazan."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A program runs const rate = 5; and later rate = 6;. What happens?",
+    "fr": "Un programme exécute const rate = 5; puis plus loin rate = 6;. Que se passe-t-il ?",
+    "ht": "Yon pwogram egzekite const rate = 5; epi pita rate = 6;. Kisa ki rive?",
+    "es": "Un programa ejecuta const rate = 5; y más adelante rate = 6;. ¿Qué pasa?"
+   },
+   "o": {
+    "en": [
+     "It stops with TypeError: Assignment to constant variable.",
+     "rate quietly becomes 6",
+     "It stops with ReferenceError: rate is not defined",
+     "rate becomes 11"
+    ],
+    "fr": [
+     "Il s’arrête avec TypeError: Assignment to constant variable.",
+     "rate devient 6 sans rien dire",
+     "Il s’arrête avec ReferenceError: rate is not defined",
+     "rate devient 11"
+    ],
+    "ht": [
+     "Li kanpe ak TypeError: Assignment to constant variable.",
+     "rate vin 6 san bri",
+     "Li kanpe ak ReferenceError: rate is not defined",
+     "rate vin 11"
+    ],
+    "es": [
+     "Se detiene con TypeError: Assignment to constant variable.",
+     "rate pasa a 6 sin avisar",
+     "Se detiene con ReferenceError: rate is not defined",
+     "rate pasa a 11"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "A const can never be given a new value, so the program stops with a TypeError. The box does exist, so it is not a ReferenceError. Fix: declare it with let if it must change.",
+    "fr": "Une const ne peut jamais recevoir une nouvelle valeur, donc le programme s’arrête avec une TypeError. La boîte existe bien, ce n’est donc pas une ReferenceError. Correction : la déclarer avec let si elle doit changer.",
+    "ht": "Yon const pa ka janm resevwa yon nouvo valè, kidonk pwogram nan kanpe ak yon TypeError. Bwat la egziste, kidonk se pa yon ReferenceError. Koreksyon: deklare l ak let si li dwe chanje.",
+    "es": "A una const nunca se le puede dar un valor nuevo, así que el programa se detiene con un TypeError. La caja sí existe, así que no es un ReferenceError. Corrección: declárala con let si debe cambiar."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "This function forgot something. What does the program show?",
+    "fr": "Il manque quelque chose à cette fonction. Qu’affiche le programme ?",
+    "ht": "Fonksyon sa a bliye yon bagay. Kisa pwogram nan montre?",
+    "es": "A esta función le falta algo. ¿Qué muestra el programa?"
+   },
+   "code": "function half(n) {\n  n / 2;\n}\nlet r = half(10);\nconsole.log(r);",
+   "run": "js",
+   "o": {
+    "en": [
+     "undefined",
+     "5",
+     "10",
+     "NaN"
+    ],
+    "fr": [
+     "undefined",
+     "5",
+     "10",
+     "NaN"
+    ],
+    "ht": [
+     "undefined",
+     "5",
+     "10",
+     "NaN"
+    ],
+    "es": [
+     "undefined",
+     "5",
+     "10",
+     "NaN"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "half works out n / 2 but never RETURNS it, so the call half(10) gives back undefined, and r holds undefined. Fix: return n / 2;.",
+    "fr": "half calcule n / 2 mais ne le RENVOIE jamais, donc l’appel half(10) rend undefined, et r contient undefined. Correction : return n / 2;.",
+    "ht": "half kalkile n / 2 men li pa janm RETOUNEN l, kidonk apèl half(10) bay undefined, epi r kenbe undefined. Koreksyon: return n / 2;.",
+    "es": "half calcula n / 2 pero nunca lo DEVUELVE, así que la llamada half(10) da undefined y r guarda undefined. Corrección: return n / 2;."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A user typed a number in words. What does this program show?",
+    "fr": "Un utilisateur a tapé un nombre en lettres. Qu’affiche ce programme ?",
+    "ht": "Yon moun tape yon nonb an lèt. Kisa pwogram sa a montre?",
+    "es": "Un usuario escribió un número con letras. ¿Qué muestra este programa?"
+   },
+   "code": "console.log(Number(\"dis\"));",
+   "run": "js",
+   "o": {
+    "en": [
+     "NaN",
+     "10",
+     "0",
+     "dis"
+    ],
+    "fr": [
+     "NaN",
+     "10",
+     "0",
+     "dis"
+    ],
+    "ht": [
+     "NaN",
+     "10",
+     "0",
+     "dis"
+    ],
+    "es": [
+     "NaN",
+     "10",
+     "0",
+     "dis"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Number() cannot read \"dis\" (ten in Kreyòl) as digits, so it gives NaN — ‘Not a Number’. Programs check for this before using the value.",
+    "fr": "Number() ne peut pas lire \"dis\" comme des chiffres, donc il donne NaN — « Not a Number » (pas un nombre). Les programmes vérifient cela avant d’utiliser la valeur.",
+    "ht": "Number() pa ka li \"dis\" tankou chif, kidonk li bay NaN — « Not a Number » (se pa yon nonb). Pwogram yo tcheke sa anvan yo sèvi ak valè a.",
+    "es": "Number() no puede leer \"dis\" (diez en criollo) como cifras, así que da NaN — «Not a Number» (no es un número). Los programas lo comprueban antes de usar el valor."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A template literal: what does this program show?",
+    "fr": "Un gabarit : qu’affiche ce programme ?",
+    "ht": "Yon chèn modèl: kisa pwogram sa a montre?",
+    "es": "Una plantilla: ¿qué muestra este programa?"
+   },
+   "code": "let name = \"Wideline\";\nlet age = 13;\nconsole.log(`${name} is ${age + 1} next year`);",
+   "run": "js",
+   "o": {
+    "en": [
+     "Wideline is 14 next year",
+     "Wideline is 131 next year",
+     "${name} is ${age + 1} next year",
+     "name is age + 1 next year"
+    ],
+    "fr": [
+     "Wideline is 14 next year",
+     "Wideline is 131 next year",
+     "${name} is ${age + 1} next year",
+     "name is age + 1 next year"
+    ],
+    "ht": [
+     "Wideline is 14 next year",
+     "Wideline is 131 next year",
+     "${name} is ${age + 1} next year",
+     "name is age + 1 next year"
+    ],
+    "es": [
+     "Wideline is 14 next year",
+     "Wideline is 131 next year",
+     "${name} is ${age + 1} next year",
+     "name is age + 1 next year"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Inside backticks, each ${ } is worked out first: name gives Wideline and age + 1 gives 14, because age holds the NUMBER 13. 131 would only appear if age were the string \"13\".",
+    "fr": "Entre accents graves, chaque ${ } est calculé d’abord : name donne Wideline et age + 1 donne 14, car age contient le NOMBRE 13. 131 n’apparaîtrait que si age était la chaîne \"13\".",
+    "ht": "Ant aksan grav, chak ${ } kalkile anvan: name bay Wideline epi age + 1 bay 14, paske age kenbe NONB 13. 131 ta parèt sèlman si age te chèn \"13\".",
+    "es": "Entre acentos graves, cada ${ } se calcula primero: name da Wideline y age + 1 da 14, porque age guarda el NÚMERO 13. 131 solo aparecería si age fuera la cadena \"13\"."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A program contains let total = 10; and then console.log(Total);. Which message does Chrome show?",
+    "fr": "Un programme contient let total = 10; puis console.log(Total);. Quel message Chrome affiche-t-il ?",
+    "ht": "Yon pwogram gen let total = 10; epi apre console.log(Total);. Ki mesaj Chrome montre?",
+    "es": "Un programa contiene let total = 10; y luego console.log(Total);. ¿Qué mensaje muestra Chrome?"
+   },
+   "o": {
+    "en": [
+     "ReferenceError: Total is not defined",
+     "TypeError: Assignment to constant variable.",
+     "SyntaxError: missing )",
+     "It shows 10"
+    ],
+    "fr": [
+     "ReferenceError: Total is not defined",
+     "TypeError: Assignment to constant variable.",
+     "SyntaxError: missing )",
+     "Il affiche 10"
+    ],
+    "ht": [
+     "ReferenceError: Total is not defined",
+     "TypeError: Assignment to constant variable.",
+     "SyntaxError: missing )",
+     "Li montre 10"
+    ],
+    "es": [
+     "ReferenceError: Total is not defined",
+     "TypeError: Assignment to constant variable.",
+     "SyntaxError: missing )",
+     "Muestra 10"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Names are case-sensitive: Total (capital T) is a different name from total, and no box called Total exists, so JavaScript cannot find it — a ReferenceError (Safari says ‘Can’t find variable: Total’).",
+    "fr": "Les noms distinguent majuscules et minuscules : Total (T majuscule) est un autre nom que total, et aucune boîte Total n’existe, donc JavaScript ne la trouve pas — une ReferenceError (Safari dit « Can’t find variable: Total »).",
+    "ht": "Non yo fè diferans ant majiskil ak miniskil: Total (T majiskil) se yon lòt non pase total, epi pa gen okenn bwat ki rele Total, kidonk JavaScript pa jwenn li — yon ReferenceError (Safari di « Can’t find variable: Total »).",
+    "es": "Los nombres distinguen mayúsculas y minúsculas: Total (T mayúscula) es un nombre distinto de total, y no existe ninguna caja llamada Total, así que JavaScript no la encuentra — un ReferenceError (Safari dice «Can’t find variable: Total»)."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Bug-spotting: the average of 8 and 12 should be 10, but the line let avg = 8 + 12 / 2; gives 14. Which line fixes it?",
+    "fr": "Chasse au bogue : la moyenne de 8 et 12 doit être 10, mais la ligne let avg = 8 + 12 / 2; donne 14. Quelle ligne la corrige ?",
+    "ht": "Chache bug la: mwayèn 8 ak 12 dwe 10, men liy let avg = 8 + 12 / 2; bay 14. Ki liy ki korije l?",
+    "es": "Busca el error: la media de 8 y 12 debería ser 10, pero la línea let avg = 8 + 12 / 2; da 14. ¿Qué línea lo corrige?"
+   },
+   "o": {
+    "en": [
+     "let avg = (8 + 12) / 2;",
+     "let avg = 8 + (12 / 2);",
+     "let avg = 8 / 2 + 12;",
+     "let avg = \"8\" + \"12\" / 2;"
+    ],
+    "fr": [
+     "let avg = (8 + 12) / 2;",
+     "let avg = 8 + (12 / 2);",
+     "let avg = 8 / 2 + 12;",
+     "let avg = \"8\" + \"12\" / 2;"
+    ],
+    "ht": [
+     "let avg = (8 + 12) / 2;",
+     "let avg = 8 + (12 / 2);",
+     "let avg = 8 / 2 + 12;",
+     "let avg = \"8\" + \"12\" / 2;"
+    ],
+    "es": [
+     "let avg = (8 + 12) / 2;",
+     "let avg = 8 + (12 / 2);",
+     "let avg = 8 / 2 + 12;",
+     "let avg = \"8\" + \"12\" / 2;"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "/ is done before +, so 8 + 12 / 2 = 8 + 6 = 14. Brackets make the addition happen first: (8 + 12) / 2 = 20 / 2 = 10. 8 + (12 / 2) only writes out the same mistake.",
+    "fr": "/ passe avant +, donc 8 + 12 / 2 = 8 + 6 = 14. Les parenthèses font passer l’addition en premier : (8 + 12) / 2 = 20 / 2 = 10. 8 + (12 / 2) ne fait qu’écrire la même erreur.",
+    "ht": "/ fèt anvan +, kidonk 8 + 12 / 2 = 8 + 6 = 14. Parantèz yo fè adisyon an fèt anvan: (8 + 12) / 2 = 20 / 2 = 10. 8 + (12 / 2) se menm erè a ki ekri klè.",
+    "es": "/ va antes que +, así que 8 + 12 / 2 = 8 + 6 = 14. Los paréntesis hacen que la suma vaya primero: (8 + 12) / 2 = 20 / 2 = 10. 8 + (12 / 2) solo escribe el mismo error."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.8 — Algorithms and logic): a binary search looks for a price in a sorted list of 500 prices. What is the largest number of comparisons it can need? (Find the smallest k with 2 to the power k greater than 500.) Type the number.",
+    "fr": "Révision (CS8.8 — Algorithmes et logique) : une recherche dichotomique cherche un prix dans une liste triée de 500 prix. Quel est le plus grand nombre de comparaisons dont elle peut avoir besoin ? (Trouve le plus petit k tel que 2 puissance k dépasse 500.) Tape le nombre.",
+    "ht": "Revizyon (CS8.8 — Algoritm ak lojik): yon rechèch binè ap chache yon pri nan yon lis 500 pri ki klase. Ki pi gwo kantite konparezon li ka bezwen? (Jwenn pi piti k kote 2 pisans k pi gran pase 500.) Tape nonb lan.",
+    "es": "Repaso (CS8.8 — Algoritmos y lógica): una búsqueda binaria busca un precio en una lista ordenada de 500 precios. ¿Cuál es el mayor número de comparaciones que puede necesitar? (Busca el menor k tal que 2 elevado a k sea mayor que 500.) Escribe el número."
+   },
+   "a": "9",
+   "calc": "10-1",
+   "why": {
+    "en": "Each comparison halves the list: 2⁸ = 256 is not enough, 2⁹ = 512 > 500, so at most 9 comparisons. In JavaScript you can check it: 2 ** 9 gives 512.",
+    "fr": "Chaque comparaison coupe la liste en deux : 2⁸ = 256 ne suffit pas, 2⁹ = 512 > 500, donc au plus 9 comparaisons. En JavaScript, tu peux vérifier : 2 ** 9 donne 512.",
+    "ht": "Chak konparezon koupe lis la an de: 2⁸ = 256 pa ase, 2⁹ = 512 > 500, kidonk 9 konparezon pi plis. An JavaScript ou ka tcheke: 2 ** 9 bay 512.",
+    "es": "Cada comparación parte la lista por la mitad: 2⁸ = 256 no basta, 2⁹ = 512 > 500, así que como mucho 9 comparaciones. En JavaScript puedes comprobarlo: 2 ** 9 da 512."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.2 — Binary and data): in ASCII and Unicode, capital A has the code 65 and the next letters follow in order. JavaScript can show a character’s code. What does this program show? Type the number.",
+    "fr": "Révision (CS8.2 — Binaire et données) : en ASCII et en Unicode, le A majuscule a le code 65 et les lettres suivantes suivent dans l’ordre. JavaScript peut afficher le code d’un caractère. Qu’affiche ce programme ? Tape le nombre.",
+    "ht": "Revizyon (CS8.2 — Binè ak done): nan ASCII ak Unicode, A majiskil gen kòd 65 epi lèt ki vini apre yo swiv nan lòd. JavaScript ka montre kòd yon karaktè. Kisa pwogram sa a montre? Tape nonb lan.",
+    "es": "Repaso (CS8.2 — Binario y datos): en ASCII y en Unicode, la A mayúscula tiene el código 65 y las letras siguientes van en orden. JavaScript puede mostrar el código de un carácter. ¿Qué muestra este programa? Escribe el número."
+   },
+   "code": "console.log(\"E\".charCodeAt(0));",
+   "run": "js",
+   "a": "69",
+   "calc": "65+4",
+   "why": {
+    "en": "E is 4 letters after A (A, B, C, D, E), so its code is 65 + 4 = 69. charCodeAt(0) gives the code of the character at position 0 — the first one.",
+    "fr": "E est 4 lettres après A (A, B, C, D, E), donc son code est 65 + 4 = 69. charCodeAt(0) donne le code du caractère en position 0 — le premier.",
+    "ht": "E se 4 lèt apre A (A, B, C, D, E), kidonk kòd li se 65 + 4 = 69. charCodeAt(0) bay kòd karaktè ki nan pozisyon 0 a — premye a.",
+    "es": "E está 4 letras después de A (A, B, C, D, E), así que su código es 65 + 4 = 69. charCodeAt(0) da el código del carácter en la posición 0 — el primero."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Review (CS8.9 — Spreadsheets and documents): a sheet cell holds =10+20/5*2. JavaScript follows the same order of operations. What does this line show? Type the number.",
+    "fr": "Révision (CS8.9 — Tableurs et documents) : une cellule contient =10+20/5*2. JavaScript suit le même ordre des opérations. Qu’affiche cette ligne ? Tape le nombre.",
+    "ht": "Revizyon (CS8.9 — Tablè ak dokiman): yon selil gen =10+20/5*2. JavaScript swiv menm lòd operasyon an. Kisa liy sa a montre? Tape nonb lan.",
+    "es": "Repaso (CS8.9 — Hojas de cálculo y documentos): una celda contiene =10+20/5*2. JavaScript sigue el mismo orden de las operaciones. ¿Qué muestra esta línea? Escribe el número."
+   },
+   "code": "console.log(10 + 20 / 5 * 2);",
+   "run": "js",
+   "a": "18",
+   "calc": "10+20/5*2",
+   "why": {
+    "en": "/ and * go first, left to right: 20 / 5 = 4, then 4 * 2 = 8. Then 10 + 8 = 18 — the sheet and JavaScript agree.",
+    "fr": "/ et * passent d’abord, de gauche à droite : 20 / 5 = 4, puis 4 * 2 = 8. Puis 10 + 8 = 18 — le tableur et JavaScript sont d’accord.",
+    "ht": "/ ak * fèt anvan, de goch a dwat: 20 / 5 = 4, apre 4 * 2 = 8. Apre 10 + 8 = 18 — tablè a ak JavaScript dakò.",
+    "es": "/ y * van primero, de izquierda a derecha: 20 / 5 = 4, luego 4 * 2 = 8. Luego 10 + 8 = 18 — la hoja y JavaScript coinciden."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Write perimeter(w, h) that returns the perimeter of a rectangle w metres by h metres (all four sides). Press ▶ Run and check.",
+    "fr": "Écris perimeter(w, h) qui renvoie le périmètre d’un rectangle de w mètres sur h mètres (les quatre côtés). Appuie sur ▶ pour vérifier.",
+    "ht": "Ekri perimeter(w, h) ki retounen perimèt yon rektang w mèt sou h mèt (kat kote yo). Peze ▶ pou verifye.",
+    "es": "Escribe perimeter(w, h) que devuelva el perímetro de un rectángulo de w metros por h metros (los cuatro lados). Pulsa ▶ para comprobar."
+   },
+   "starter": "function perimeter(w, h) {\n  // your code here\n}",
+   "solution": "function perimeter(w, h) {\n  return 2 * (w + h);\n}",
+   "tests": [
+    {
+     "expr": "perimeter(3, 4)",
+     "expect": 14
+    },
+    {
+     "expr": "perimeter(5, 5)",
+     "expect": 20
+    },
+    {
+     "expr": "perimeter(0, 7)",
+     "expect": 14
+    },
+    {
+     "expr": "perimeter(2.5, 1)",
+     "expect": 7
+    }
+   ],
+   "why": {
+    "en": "return 2 * (w + h); — the brackets matter: 2 * w + h would give 10 for (3, 4) instead of 14. w + w + h + h also works.",
+    "fr": "return 2 * (w + h); — les parenthèses comptent : 2 * w + h donnerait 10 pour (3, 4) au lieu de 14. w + w + h + h marche aussi.",
+    "ht": "return 2 * (w + h); — parantèz yo konte: 2 * w + h ta bay 10 pou (3, 4) olye 14. w + w + h + h mache tou.",
+    "es": "return 2 * (w + h); — los paréntesis importan: 2 * w + h daría 10 para (3, 4) en vez de 14. w + w + h + h también funciona."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Variables: a customer buys 3 kg of rice at 60 gourdes per kg (invented price), then asks for 2 kg more. Under the comments, update kg with += and then store the price to pay in a new variable named total.",
+    "fr": "Variables : une cliente achète 3 kg de riz à 60 gourdes le kg (prix inventé), puis demande 2 kg de plus. Sous les commentaires, mets kg à jour avec += puis range le prix à payer dans une nouvelle variable nommée total.",
+    "ht": "Varyab: yon kliyan achte 3 kg diri a 60 goud kilo a (pri envante), apre li mande 2 kg anplis. Anba kòmantè yo, mete kg ajou ak += epi sere pri pou peye a nan yon nouvo varyab ki rele total.",
+    "es": "Variables: una clienta compra 3 kg de arroz a 60 gourdes el kg (precio inventado) y luego pide 2 kg más. Bajo los comentarios, actualiza kg con += y luego guarda el precio a pagar en una nueva variable llamada total."
+   },
+   "starter": "const pricePerKg = 60;\nlet kg = 3;\n// 1) add 2 kg with +=\n\n// 2) let total = ...\n",
+   "solution": "const pricePerKg = 60;\nlet kg = 3;\nkg += 2;\nlet total = pricePerKg * kg;",
+   "tests": [
+    {
+     "expr": "kg",
+     "expect": 5
+    },
+    {
+     "expr": "total",
+     "expect": 300
+    },
+    {
+     "expr": "typeof total",
+     "expect": "number"
+    }
+   ],
+   "why": {
+    "en": "kg += 2; makes kg 5, and only THEN let total = pricePerKg * kg; gives 60 × 5 = 300. If total is worked out before the update, it stays 180 — statements run in order.",
+    "fr": "kg += 2; fait passer kg à 5, et seulement ENSUITE let total = pricePerKg * kg; donne 60 × 5 = 300. Si total est calculé avant la mise à jour, il reste 180 — les instructions s’exécutent dans l’ordre.",
+    "ht": "kg += 2; fè kg vin 5, epi se sèlman APRE sa let total = pricePerKg * kg; bay 60 × 5 = 300. Si ou kalkile total anvan mizajou a, li rete 180 — enstriksyon yo egzekite nan lòd.",
+    "es": "kg += 2; hace que kg pase a 5, y solo DESPUÉS let total = pricePerKg * kg; da 60 × 5 = 300. Si total se calcula antes de la actualización, se queda en 180 — las instrucciones se ejecutan en orden."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Debugging: numbers typed in two boxes arrive as text, such as \"5\" and \"3\". This function returns \"53\" instead of 8. Fix it so it returns the real sum.",
+    "fr": "Débogage : les nombres tapés dans deux cases arrivent en texte, comme \"5\" et \"3\". Cette fonction renvoie \"53\" au lieu de 8. Corrige-la pour qu’elle renvoie la vraie somme.",
+    "ht": "Debogaj: nonb yo tape nan de bwat rive tankou tèks, tankou \"5\" ak \"3\". Fonksyon sa a retounen \"53\" olye 8. Korije l pou li retounen vrè sòm nan.",
+    "es": "Depuración: los números escritos en dos recuadros llegan como texto, por ejemplo \"5\" y \"3\". Esta función devuelve \"53\" en vez de 8. Corrígela para que devuelva la suma real."
+   },
+   "starter": "function sumFromBoxes(a, b) {\n  // a and b are strings like \"5\"\n  return a + b;\n}",
+   "solution": "function sumFromBoxes(a, b) {\n  return Number(a) + Number(b);\n}",
+   "tests": [
+    {
+     "expr": "sumFromBoxes(\"5\", \"3\")",
+     "expect": 8
+    },
+    {
+     "expr": "sumFromBoxes(\"10\", \"20\")",
+     "expect": 30
+    },
+    {
+     "expr": "sumFromBoxes(\"2.5\", \"2\")",
+     "expect": 4.5
+    },
+    {
+     "expr": "sumFromBoxes(\"0\", \"0\")",
+     "expect": 0
+    }
+   ],
+   "why": {
+    "en": "Convert each string first: return Number(a) + Number(b);. With strings, + joins text (\"5\" + \"3\" = \"53\"); after Number() it adds (5 + 3 = 8). Number(a + b) would be wrong: it turns \"53\" into 53.",
+    "fr": "Convertis chaque chaîne d’abord : return Number(a) + Number(b);. Avec des chaînes, + colle le texte (\"5\" + \"3\" = \"53\") ; après Number(), il additionne (5 + 3 = 8). Number(a + b) serait faux : il change \"53\" en 53.",
+    "ht": "Konvèti chak chèn anvan: return Number(a) + Number(b);. Ak chèn, + kole tèks (\"5\" + \"3\" = \"53\"); apre Number(), li adisyone (5 + 3 = 8). Number(a + b) ta fo: li chanje \"53\" an 53.",
+    "es": "Convierte cada cadena primero: return Number(a) + Number(b);. Con cadenas, + une texto (\"5\" + \"3\" = \"53\"); después de Number(), suma (5 + 3 = 8). Number(a + b) estaría mal: convierte \"53\" en 53."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Write toHoursMinutes(total) that turns a number of minutes into a string like \"2 h 15 min\" (use Math.floor and %, and a template literal or +).",
+    "fr": "Écris toHoursMinutes(total) qui transforme un nombre de minutes en une chaîne comme \"2 h 15 min\" (utilise Math.floor et %, et un gabarit ou +).",
+    "ht": "Ekri toHoursMinutes(total) ki chanje yon kantite minit an yon chèn tankou \"2 h 15 min\" (sèvi ak Math.floor ak %, epi yon chèn modèl oswa +).",
+    "es": "Escribe toHoursMinutes(total) que convierta un número de minutos en una cadena como \"2 h 15 min\" (usa Math.floor y %, y una plantilla o +)."
+   },
+   "starter": "function toHoursMinutes(total) {\n  // hours = whole 60s, minutes = what is left\n}",
+   "solution": "function toHoursMinutes(total) {\n  const h = Math.floor(total / 60);\n  const m = total % 60;\n  return `${h} h ${m} min`;\n}",
+   "tests": [
+    {
+     "expr": "toHoursMinutes(135)",
+     "expect": "2 h 15 min"
+    },
+    {
+     "expr": "toHoursMinutes(60)",
+     "expect": "1 h 0 min"
+    },
+    {
+     "expr": "toHoursMinutes(45)",
+     "expect": "0 h 45 min"
+    },
+    {
+     "expr": "toHoursMinutes(100)",
+     "expect": "1 h 40 min"
+    },
+    {
+     "expr": "toHoursMinutes(600)",
+     "expect": "10 h 0 min"
+    }
+   ],
+   "why": {
+    "en": "Math.floor(total / 60) gives the whole hours and total % 60 the minutes left over. Math.round fails the test with 100 (it gives 2 h). Check the spaces: the test wants exactly \"1 h 40 min\".",
+    "fr": "Math.floor(total / 60) donne les heures entières et total % 60 les minutes qui restent. Math.round échoue au test avec 100 (il donne 2 h). Vérifie les espaces : le test veut exactement \"1 h 40 min\".",
+    "ht": "Math.floor(total / 60) bay èdtan antye yo epi total % 60 bay minit ki rete yo. Math.round echwe nan tès ak 100 (li bay 2 h). Tcheke espas yo: tès la vle egzakteman \"1 h 40 min\".",
+    "es": "Math.floor(total / 60) da las horas enteras y total % 60 los minutos que sobran. Math.round falla la prueba con 100 (da 2 h). Revisa los espacios: la prueba quiere exactamente \"1 h 40 min\"."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Write average3(a, b, c) that returns the mean of three numbers.",
+    "fr": "Écris average3(a, b, c) qui renvoie la moyenne de trois nombres.",
+    "ht": "Ekri average3(a, b, c) ki retounen mwayèn twa nonb.",
+    "es": "Escribe average3(a, b, c) que devuelva la media de tres números."
+   },
+   "starter": "function average3(a, b, c) {\n  // your code here\n}",
+   "solution": "function average3(a, b, c) {\n  return (a + b + c) / 3;\n}",
+   "tests": [
+    {
+     "expr": "average3(3, 4, 5)",
+     "expect": 4
+    },
+    {
+     "expr": "average3(10, 0, 5)",
+     "expect": 5
+    },
+    {
+     "expr": "average3(1, 2, 6)",
+     "expect": 3
+    },
+    {
+     "expr": "average3(-3, 0, 3)",
+     "expect": 0
+    }
+   ],
+   "why": {
+    "en": "return (a + b + c) / 3; — without brackets, a + b + c / 3 divides only c, giving 3 + 4 + 1.67 ≈ 8.67 for (3, 4, 5) instead of 4.",
+    "fr": "return (a + b + c) / 3; — sans parenthèses, a + b + c / 3 ne divise que c, ce qui donne 3 + 4 + 1,67 ≈ 8,67 pour (3, 4, 5) au lieu de 4.",
+    "ht": "return (a + b + c) / 3; — san parantèz, a + b + c / 3 divize sèlman c, sa bay 3 + 4 + 1.67 ≈ 8.67 pou (3, 4, 5) olye 4.",
+    "es": "return (a + b + c) / 3; — sin paréntesis, a + b + c / 3 divide solo c, y da 3 + 4 + 1,67 ≈ 8,67 para (3, 4, 5) en vez de 4."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Egg boxes hold perBox eggs. Write fullBoxes(eggs, perBox), the number of FULL boxes, and leftover(eggs, perBox), the eggs that do not fill a box.",
+    "fr": "Des boîtes contiennent perBox œufs. Écris fullBoxes(eggs, perBox), le nombre de boîtes PLEINES, et leftover(eggs, perBox), les œufs qui ne remplissent pas une boîte.",
+    "ht": "Bwat ze kenbe perBox ze. Ekri fullBoxes(eggs, perBox), kantite bwat ki PLEN, ak leftover(eggs, perBox), ze ki pa ka ranpli yon bwat.",
+    "es": "Unas cajas llevan perBox huevos. Escribe fullBoxes(eggs, perBox), el número de cajas LLENAS, y leftover(eggs, perBox), los huevos que no llenan una caja."
+   },
+   "starter": "function fullBoxes(eggs, perBox) {\n  // your code here\n}\n\nfunction leftover(eggs, perBox) {\n  // your code here\n}",
+   "solution": "function fullBoxes(eggs, perBox) {\n  return Math.floor(eggs / perBox);\n}\n\nfunction leftover(eggs, perBox) {\n  return eggs % perBox;\n}",
+   "tests": [
+    {
+     "expr": "fullBoxes(25, 6)",
+     "expect": 4
+    },
+    {
+     "expr": "leftover(25, 6)",
+     "expect": 1
+    },
+    {
+     "expr": "fullBoxes(24, 6)",
+     "expect": 4
+    },
+    {
+     "expr": "leftover(24, 6)",
+     "expect": 0
+    },
+    {
+     "expr": "fullBoxes(5, 6)",
+     "expect": 0
+    }
+   ],
+   "why": {
+    "en": "Whole-number division: Math.floor(eggs / perBox) counts the full boxes (25 / 6 = 4.17 → 4) and eggs % perBox gives the rest (25 = 4 × 6 + 1 → 1). Math.round would wrongly say 1 full box for 5 eggs.",
+    "fr": "Division entière : Math.floor(eggs / perBox) compte les boîtes pleines (25 / 6 = 4,17 → 4) et eggs % perBox donne le reste (25 = 4 × 6 + 1 → 1). Math.round dirait à tort 1 boîte pleine pour 5 œufs.",
+    "ht": "Divizyon antye: Math.floor(eggs / perBox) konte bwat ki plen yo (25 / 6 = 4.17 → 4) epi eggs % perBox bay rès la (25 = 4 × 6 + 1 → 1). Math.round ta di 1 bwat plen pou 5 ze, sa ki fo.",
+    "es": "División entera: Math.floor(eggs / perBox) cuenta las cajas llenas (25 / 6 = 4,17 → 4) y eggs % perBox da el resto (25 = 4 × 6 + 1 → 1). Math.round diría por error 1 caja llena para 5 huevos."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "A school trip: write busesNeeded(students, seats) that returns how many buses are needed so that every student has a seat.",
+    "fr": "Une sortie scolaire : écris busesNeeded(students, seats) qui renvoie le nombre de bus nécessaires pour que chaque élève ait une place.",
+    "ht": "Yon sòti lekòl: ekri busesNeeded(students, seats) ki retounen konbyen bis ki nesesè pou chak elèv gen yon plas.",
+    "es": "Una excursión escolar: escribe busesNeeded(students, seats) que devuelva cuántos autobuses hacen falta para que cada estudiante tenga asiento."
+   },
+   "starter": "function busesNeeded(students, seats) {\n  // your code here\n}",
+   "solution": "function busesNeeded(students, seats) {\n  return Math.ceil(students / seats);\n}",
+   "tests": [
+    {
+     "expr": "busesNeeded(100, 30)",
+     "expect": 4
+    },
+    {
+     "expr": "busesNeeded(90, 30)",
+     "expect": 3
+    },
+    {
+     "expr": "busesNeeded(1, 30)",
+     "expect": 1
+    },
+    {
+     "expr": "busesNeeded(0, 30)",
+     "expect": 0
+    },
+    {
+     "expr": "busesNeeded(61, 30)",
+     "expect": 3
+    }
+   ],
+   "why": {
+    "en": "Always round UP: Math.ceil(100 / 30) = Math.ceil(3.33…) = 4, because the last 10 students still need a bus. Math.round gives 3 (10 students left behind) and Math.floor fails too.",
+    "fr": "Toujours arrondir vers le HAUT : Math.ceil(100 / 30) = Math.ceil(3,33…) = 4, car les 10 derniers élèves ont aussi besoin d’un bus. Math.round donne 3 (10 élèves restent à quai) et Math.floor échoue aussi.",
+    "ht": "Toujou awondi ANWO: Math.ceil(100 / 30) = Math.ceil(3.33…) = 4, paske 10 dènye elèv yo bezwen yon bis tou. Math.round bay 3 (10 elèv rete) epi Math.floor echwe tou.",
+    "es": "Redondea siempre hacia ARRIBA: Math.ceil(100 / 30) = Math.ceil(3,33…) = 4, porque los 10 últimos estudiantes también necesitan autobús. Math.round da 3 (10 estudiantes se quedan) y Math.floor también falla."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Write describe(word) that returns a sentence like \"lekòl has 5 characters\" (use .length).",
+    "fr": "Écris describe(word) qui renvoie une phrase comme \"lekòl has 5 characters\" (utilise .length).",
+    "ht": "Ekri describe(word) ki retounen yon fraz tankou \"lekòl has 5 characters\" (sèvi ak .length).",
+    "es": "Escribe describe(word) que devuelva una frase como \"lekòl has 5 characters\" (usa .length)."
+   },
+   "starter": "function describe(word) {\n  // your code here\n}",
+   "solution": "function describe(word) {\n  return `${word} has ${word.length} characters`;\n}",
+   "tests": [
+    {
+     "expr": "describe(\"lekòl\")",
+     "expect": "lekòl has 5 characters"
+    },
+    {
+     "expr": "describe(\"Ayiti\")",
+     "expect": "Ayiti has 5 characters"
+    },
+    {
+     "expr": "describe(\"bon appétit\")",
+     "expect": "bon appétit has 11 characters"
+    },
+    {
+     "expr": "describe(\"\")",
+     "expect": " has 0 characters"
+    }
+   ],
+   "why": {
+    "en": "return `${word} has ${word.length} characters`; — or word + \" has \" + word.length + \" characters\". The space inside \"bon appétit\" counts, é is one character, and the empty string has length 0.",
+    "fr": "return `${word} has ${word.length} characters`; — ou word + \" has \" + word.length + \" characters\". L’espace dans \"bon appétit\" compte, é est un seul caractère, et la chaîne vide a une longueur de 0.",
+    "ht": "return `${word} has ${word.length} characters`; — oswa word + \" has \" + word.length + \" characters\". Espas ki nan \"bon appétit\" konte, é se yon sèl karaktè, epi chèn vid la gen longè 0.",
+    "es": "return `${word} has ${word.length} characters`; — o word + \" has \" + word.length + \" characters\". El espacio de \"bon appétit\" cuenta, é es un solo carácter y la cadena vacía tiene longitud 0."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Write cube(n) that returns n to the power 3 (use **).",
+    "fr": "Écris cube(n) qui renvoie n à la puissance 3 (utilise **).",
+    "ht": "Ekri cube(n) ki retounen n pisans 3 (sèvi ak **).",
+    "es": "Escribe cube(n) que devuelva n elevado a 3 (usa **)."
+   },
+   "starter": "function cube(n) {\n  // your code here\n}",
+   "solution": "function cube(n) {\n  return n ** 3;\n}",
+   "tests": [
+    {
+     "expr": "cube(2)",
+     "expect": 8
+    },
+    {
+     "expr": "cube(3)",
+     "expect": 27
+    },
+    {
+     "expr": "cube(-2)",
+     "expect": -8
+    },
+    {
+     "expr": "cube(0)",
+     "expect": 0
+    },
+    {
+     "expr": "cube(10)",
+     "expect": 1000
+    }
+   ],
+   "why": {
+    "en": "return n ** 3; (or n * n * n). A common slip is n * 3, which gives 6 for cube(2) instead of 8. A negative number cubed stays negative: (-2) × (-2) × (-2) = -8.",
+    "fr": "return n ** 3; (ou n * n * n). Une erreur courante est n * 3, qui donne 6 pour cube(2) au lieu de 8. Un nombre négatif au cube reste négatif : (-2) × (-2) × (-2) = -8.",
+    "ht": "return n ** 3; (oswa n * n * n). Yon erè ki konn fèt se n * 3, ki bay 6 pou cube(2) olye 8. Yon nonb negatif ki monte pisans 3 rete negatif: (-2) × (-2) × (-2) = -8.",
+    "es": "return n ** 3; (o n * n * n). Un fallo frecuente es n * 3, que da 6 para cube(2) en vez de 8. Un número negativo al cubo sigue siendo negativo: (-2) × (-2) × (-2) = -8."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "A function calling a function: discount(amount, percent) is already written. Write finalPrice(price, qty, percent), the amount to pay for qty items at price gourdes each after the percentage discount — and use discount inside it.",
+    "fr": "Une fonction qui en appelle une autre : discount(amount, percent) est déjà écrite. Écris finalPrice(price, qty, percent), la somme à payer pour qty articles à price gourdes pièce après la réduction en pourcentage — et utilise discount à l’intérieur.",
+    "ht": "Yon fonksyon ki rele yon fonksyon: discount(amount, percent) deja ekri. Ekri finalPrice(price, qty, percent), sa pou peye pou qty atik a price goud chak apre rabè an pousantaj la — epi sèvi ak discount anndan l.",
+    "es": "Una función que llama a otra: discount(amount, percent) ya está escrita. Escribe finalPrice(price, qty, percent), lo que hay que pagar por qty artículos a price gourdes cada uno después del descuento en porcentaje — y usa discount dentro."
+   },
+   "starter": "function discount(amount, percent) {\n  return amount * percent / 100;\n}\n\nfunction finalPrice(price, qty, percent) {\n  // your code here\n}",
+   "solution": "function discount(amount, percent) {\n  return amount * percent / 100;\n}\n\nfunction finalPrice(price, qty, percent) {\n  const before = price * qty;\n  return before - discount(before, percent);\n}",
+   "tests": [
+    {
+     "expr": "finalPrice(25, 6, 10)",
+     "expect": 135
+    },
+    {
+     "expr": "finalPrice(50, 4, 0)",
+     "expect": 200
+    },
+    {
+     "expr": "finalPrice(40, 5, 50)",
+     "expect": 100
+    },
+    {
+     "expr": "finalPrice(30, 1, 100)",
+     "expect": 0
+    },
+    {
+     "expr": "finalPrice(75, 2, 20)",
+     "expect": 120
+    }
+   ],
+   "why": {
+    "en": "First the full amount, price * qty (25 × 6 = 150); then subtract discount(150, 10) = 15, giving 135. Subtracting discount(price, percent) only once (for one item) is a common bug: it gives 147.5.",
+    "fr": "D’abord la somme complète, price * qty (25 × 6 = 150) ; puis on soustrait discount(150, 10) = 15, ce qui donne 135. Soustraire discount(price, percent) une seule fois (pour un article) est un bogue courant : cela donne 147,5.",
+    "ht": "Anvan, kantite total la, price * qty (25 × 6 = 150); apre retire discount(150, 10) = 15, sa bay 135. Retire discount(price, percent) yon sèl fwa (pou yon atik) se yon bug ki konn fèt: sa bay 147.5.",
+    "es": "Primero el importe completo, price * qty (25 × 6 = 150); luego se resta discount(150, 10) = 15, y da 135. Restar discount(price, percent) una sola vez (por un artículo) es un error frecuente: da 147,5."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Debugging: this function should add 5 bonus points, but it stops with TypeError: Assignment to constant variable. Fix it.",
+    "fr": "Débogage : cette fonction doit ajouter 5 points de bonus, mais elle s’arrête avec TypeError: Assignment to constant variable. Corrige-la.",
+    "ht": "Debogaj: fonksyon sa a dwe ajoute 5 pwen bonis, men li kanpe ak TypeError: Assignment to constant variable. Korije l.",
+    "es": "Depuración: esta función debería sumar 5 puntos extra, pero se detiene con TypeError: Assignment to constant variable. Corrígela."
+   },
+   "starter": "function addBonus(points) {\n  const total = points;\n  total = total + 5;\n  return total;\n}",
+   "solution": "function addBonus(points) {\n  let total = points;\n  total = total + 5;\n  return total;\n}",
+   "tests": [
+    {
+     "expr": "addBonus(10)",
+     "expect": 15
+    },
+    {
+     "expr": "addBonus(0)",
+     "expect": 5
+    },
+    {
+     "expr": "addBonus(-5)",
+     "expect": 0
+    },
+    {
+     "expr": "addBonus(2.5)",
+     "expect": 7.5
+    }
+   ],
+   "why": {
+    "en": "total changes on the second line, so it must be declared with let, not const. (return points + 5; in one line also works.)",
+    "fr": "total change à la deuxième ligne, il faut donc le déclarer avec let, pas const. (return points + 5; en une ligne marche aussi.)",
+    "ht": "total chanje nan dezyèm liy lan, kidonk fòk li deklare ak let, pa const. (return points + 5; nan yon sèl liy mache tou.)",
+    "es": "total cambia en la segunda línea, así que debe declararse con let, no con const. (return points + 5; en una sola línea también funciona.)"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Debugging: pricePerPerson should share a restaurant bill plus the tip equally between the people, but it has TWO bugs (order of operations and something missing). Fix them.",
+    "fr": "Débogage : pricePerPerson doit partager une addition de restaurant plus le pourboire à parts égales entre les personnes, mais elle a DEUX bogues (ordre des opérations et quelque chose qui manque). Corrige-les.",
+    "ht": "Debogaj: pricePerPerson dwe separe yon bòdwo restoran plis poubwa a egalman ant moun yo, men li gen DE bug (lòd operasyon ak yon bagay ki manke). Korije yo.",
+    "es": "Depuración: pricePerPerson debería repartir por igual entre las personas la cuenta de un restaurante más la propina, pero tiene DOS errores (orden de las operaciones y algo que falta). Corrígelos."
+   },
+   "starter": "function pricePerPerson(total, people, tip) {\n  let share = total + tip / people;\n  console.log(share);\n}",
+   "solution": "function pricePerPerson(total, people, tip) {\n  let share = (total + tip) / people;\n  return share;\n}",
+   "tests": [
+    {
+     "expr": "pricePerPerson(300, 3, 30)",
+     "expect": 110
+    },
+    {
+     "expr": "pricePerPerson(100, 4, 0)",
+     "expect": 25
+    },
+    {
+     "expr": "pricePerPerson(90, 2, 10)",
+     "expect": 50
+    },
+    {
+     "expr": "pricePerPerson(0, 5, 0)",
+     "expect": 0
+    }
+   ],
+   "why": {
+    "en": "Bug 1: / runs before +, so total + tip / people shares only the tip — add brackets: (total + tip) / people. Bug 2: console.log only shows the value; the function must return share, or the checks get undefined.",
+    "fr": "Bogue 1 : / passe avant +, donc total + tip / people ne partage que le pourboire — ajoute des parenthèses : (total + tip) / people. Bogue 2 : console.log ne fait qu’afficher la valeur ; la fonction doit faire return share, sinon les vérifications reçoivent undefined.",
+    "ht": "Bug 1: / fèt anvan +, kidonk total + tip / people separe sèlman poubwa a — mete parantèz: (total + tip) / people. Bug 2: console.log sèlman montre valè a; fonksyon an dwe return share, sinon tcheke yo resevwa undefined.",
+    "es": "Error 1: / va antes que +, así que total + tip / people reparte solo la propina — pon paréntesis: (total + tip) / people. Error 2: console.log solo muestra el valor; la función debe hacer return share, o las comprobaciones reciben undefined."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "js",
+   "q": {
+    "en": "Debugging: label(w, h) should return a string such as \"3 × 4 = 12\" for a rectangle’s area, but it has a ReferenceError AND a logic error. Fix both.",
+    "fr": "Débogage : label(w, h) doit renvoyer une chaîne comme \"3 × 4 = 12\" pour l’aire d’un rectangle, mais elle a une ReferenceError ET une erreur de logique. Corrige les deux.",
+    "ht": "Debogaj: label(w, h) dwe retounen yon chèn tankou \"3 × 4 = 12\" pou sifas yon rektang, men li gen yon ReferenceError AK yon erè lojik. Korije toude.",
+    "es": "Depuración: label(w, h) debería devolver una cadena como \"3 × 4 = 12\" para el área de un rectángulo, pero tiene un ReferenceError Y un error de lógica. Corrige los dos."
+   },
+   "starter": "function label(w, h) {\n  let area = w + h;\n  return `${w} × ${h} = ${Area}`;\n}",
+   "solution": "function label(w, h) {\n  let area = w * h;\n  return `${w} × ${h} = ${area}`;\n}",
+   "tests": [
+    {
+     "expr": "label(3, 4)",
+     "expect": "3 × 4 = 12"
+    },
+    {
+     "expr": "label(2, 2)",
+     "expect": "2 × 2 = 4"
+    },
+    {
+     "expr": "label(5, 0)",
+     "expect": "5 × 0 = 0"
+    },
+    {
+     "expr": "label(10, 3)",
+     "expect": "10 × 3 = 30"
+    }
+   ],
+   "why": {
+    "en": "Area with a capital A does not exist (ReferenceError) — the box is area. Then w + h must be w * h. Notice that label(2, 2) passes even with +, because 2 + 2 = 2 × 2: one test is never enough.",
+    "fr": "Area avec un A majuscule n’existe pas (ReferenceError) — la boîte s’appelle area. Ensuite, w + h doit devenir w * h. Remarque que label(2, 2) passe même avec +, car 2 + 2 = 2 × 2 : un seul test ne suffit jamais.",
+    "ht": "Area ak yon A majiskil pa egziste (ReferenceError) — bwat la rele area. Apre sa, w + h dwe vin w * h. Remake label(2, 2) pase menm ak +, paske 2 + 2 = 2 × 2: yon sèl tès pa janm ase.",
+    "es": "Area con A mayúscula no existe (ReferenceError) — la caja se llama area. Después, w + h debe ser w * h. Fíjate en que label(2, 2) pasa incluso con +, porque 2 + 2 = 2 × 2: una sola prueba nunca basta."
+   }
+  }
+ ],
+ "advanced": {
+  "explain": {
+   "en": [
+    "NUMBERS ARE STORED IN BINARY. JavaScript keeps every number in 64 bits (CS8.2) in a binary form of scientific notation. Whole numbers up to about 9 million billion are exact, and so are halves, quarters and eighths, but most decimals are not: 0.1 in binary repeats for ever, like 1 ÷ 3 = 0.333… in decimal, so it is cut off and stored slightly wrong. That is why 0.1 + 0.2 gives 0.30000000000000004 and 0.1 + 0.2 === 0.3 is false. Programs that handle money therefore either count in whole units (whole gourdes or whole centimes) or round at the end: Math.round(x * 100) / 100 rounds to 2 decimal places, so Math.round((0.1 + 0.2) * 100) / 100 gives 0.3. Math.round also has a surprise with negatives: it rounds halves UP towards the larger number, so Math.round(2.5) is 3 but Math.round(-2.5) is -2.",
+    "OPERATOR DETAILS THAT CATCH PROGRAMMERS. ** is worked out from RIGHT to left: 2 ** 3 ** 2 means 2 ** (3 ** 2) = 2 ** 9 = 512, not 8 ** 2 = 64. Writing -2 ** 2 is refused with a SyntaxError, because it is unclear whether you mean (-2) ** 2 = 4 or -(2 ** 2) = -4 — so JavaScript makes you add brackets. + is the only arithmetic operator that joins text, and it works left to right, so 1 + 2 + \"3\" gives \"33\" (1 + 2 = 3 first, then 3 joined to \"3\") while \"1\" + 2 + 3 gives \"123\", and \"5\" - 2 + \"1\" gives \"31\" (\"5\" - 2 = 3, then 3 joined to \"1\"). The update operators can be chained in a trace: x *= 2 means x = x * 2, and x %= 7 means x = x % 7. Whole-number tricks with % and Math.floor are everywhere: n % 10 is the last digit of a whole number, Math.floor(n / 10) removes that last digit, and Math.floor(n / 100) % 10 is the hundreds digit.",
+    "STRINGS AND FUNCTIONS, ONE LEVEL DEEPER. A string is a row of characters numbered from 0, so word[0] is the first character and word[word.length - 1] the last; methods such as \"bonjou\".toUpperCase() give \"BONJOU\". JavaScript strings are stored in UTF-16 code units: most letters, including ò and é, use one unit, but many emoji use two, so \"lekòl 😀\".length is 8, not 7. Functions can also be written as ARROW FUNCTIONS: const square = (n) => n * n; means the same as function square(n) { return n * n; }. A variable made with let or const inside a function is LOCAL — it exists only while the function runs and cannot be seen outside, which keeps functions independent. A function whose answer depends only on its arguments, and which changes nothing outside itself, is easy to test: the same inputs always give the same output. Good programmers build programs from many small functions like this — each tested at its edges — and combine them, as in clamp(x, lo, hi) = Math.min(Math.max(x, lo), hi)."
+   ],
+   "fr": [
+    "LES NOMBRES SONT RANGÉS EN BINAIRE. JavaScript garde chaque nombre sur 64 bits (CS8.2), sous une forme binaire de la notation scientifique. Les nombres entiers jusqu’à environ 9 millions de milliards sont exacts, tout comme les moitiés, les quarts et les huitièmes, mais la plupart des décimaux ne le sont pas : 0,1 en binaire se répète à l’infini, comme 1 ÷ 3 = 0,333… en décimal ; il est donc coupé et rangé un tout petit peu faux. C’est pourquoi 0.1 + 0.2 donne 0.30000000000000004 et que 0.1 + 0.2 === 0.3 est false. Les programmes qui gèrent de l’argent comptent donc en unités entières (gourdes ou centimes entiers) ou arrondissent à la fin : Math.round(x * 100) / 100 arrondit à 2 décimales, donc Math.round((0.1 + 0.2) * 100) / 100 donne 0.3. Math.round réserve aussi une surprise avec les négatifs : il arrondit les demies vers le HAUT, vers le plus grand nombre, donc Math.round(2.5) vaut 3 mais Math.round(-2.5) vaut -2.",
+    "DÉTAILS DES OPÉRATEURS QUI PIÈGENT LES PROGRAMMEURS. ** se calcule de DROITE à gauche : 2 ** 3 ** 2 veut dire 2 ** (3 ** 2) = 2 ** 9 = 512, pas 8 ** 2 = 64. Écrire -2 ** 2 est refusé avec une SyntaxError, car on ne sait pas si l’on veut (-2) ** 2 = 4 ou -(2 ** 2) = -4 — JavaScript oblige donc à mettre des parenthèses. + est le seul opérateur de calcul qui colle du texte, et il travaille de gauche à droite : 1 + 2 + \"3\" donne \"33\" (d’abord 1 + 2 = 3, puis 3 collé à \"3\") alors que \"1\" + 2 + 3 donne \"123\", et \"5\" - 2 + \"1\" donne \"31\" (\"5\" - 2 = 3, puis 3 collé à \"1\"). Les opérateurs de mise à jour s’enchaînent dans une trace : x *= 2 veut dire x = x * 2, et x %= 7 veut dire x = x % 7. Les astuces entières avec % et Math.floor sont partout : n % 10 est le dernier chiffre d’un nombre entier, Math.floor(n / 10) enlève ce dernier chiffre, et Math.floor(n / 100) % 10 est le chiffre des centaines.",
+    "CHAÎNES ET FONCTIONS, UN NIVEAU PLUS LOIN. Une chaîne est une rangée de caractères numérotés à partir de 0, donc word[0] est le premier caractère et word[word.length - 1] le dernier ; des méthodes comme \"bonjou\".toUpperCase() donnent \"BONJOU\". Les chaînes JavaScript sont rangées en unités UTF-16 : la plupart des lettres, y compris ò et é, utilisent une unité, mais beaucoup d’emoji en utilisent deux, donc \"lekòl 😀\".length vaut 8, pas 7. Les fonctions peuvent aussi s’écrire en FONCTIONS FLÉCHÉES : const square = (n) => n * n; veut dire la même chose que function square(n) { return n * n; }. Une variable créée avec let ou const dans une fonction est LOCALE — elle n’existe que pendant que la fonction tourne et ne se voit pas de l’extérieur, ce qui garde les fonctions indépendantes. Une fonction dont la réponse ne dépend que de ses arguments, et qui ne change rien à l’extérieur, est facile à tester : les mêmes entrées donnent toujours la même sortie. Les bons programmeurs construisent leurs programmes avec beaucoup de petites fonctions de ce genre — chacune testée à ses limites — et les combinent, comme dans clamp(x, lo, hi) = Math.min(Math.max(x, lo), hi)."
+   ],
+   "ht": [
+    "NONB YO SERE AN BINÈ. JavaScript kenbe chak nonb sou 64 bit (CS8.2), nan yon fòm binè notasyon syantifik. Nonb antye jiska anviwon 9 milya milyon egzak, menm jan ak mwatye, ka ak uityèm, men pifò desimal pa egzak: 0.1 an binè repete san fen, tankou 1 ÷ 3 = 0.333… an desimal, kidonk yo koupe l epi yo sere l yon tikras fo. Se poutèt sa 0.1 + 0.2 bay 0.30000000000000004 epi 0.1 + 0.2 === 0.3 se false. Pwogram ki jere lajan konte an inite antye (goud oswa santim antye) oswa yo awondi alafen: Math.round(x * 100) / 100 awondi a 2 chif apre vigil, kidonk Math.round((0.1 + 0.2) * 100) / 100 bay 0.3. Math.round gen yon sipriz tou ak nonb negatif: li awondi mwatye yo ANWO, nan direksyon pi gwo nonb lan, kidonk Math.round(2.5) se 3 men Math.round(-2.5) se -2.",
+    "DETAY OPERATÈ KI PYEJE PWOGRAMÈ YO. ** kalkile de DWAT a goch: 2 ** 3 ** 2 vle di 2 ** (3 ** 2) = 2 ** 9 = 512, se pa 8 ** 2 = 64. Si ou ekri -2 ** 2, li refize ak yon SyntaxError, paske nou pa konnen si ou vle di (-2) ** 2 = 4 oswa -(2 ** 2) = -4 — kidonk JavaScript fòse w mete parantèz. + se sèl operatè kalkil ki kole tèks, epi li travay de goch a dwat: 1 + 2 + \"3\" bay \"33\" (1 + 2 = 3 anvan, apre 3 kole ak \"3\") pandan \"1\" + 2 + 3 bay \"123\", epi \"5\" - 2 + \"1\" bay \"31\" (\"5\" - 2 = 3, apre 3 kole ak \"1\"). Operatè mizajou yo ka youn apre lòt nan yon tras: x *= 2 vle di x = x * 2, epi x %= 7 vle di x = x % 7. Teknik antye ak % ak Math.floor toupatou: n % 10 se dènye chif yon nonb antye, Math.floor(n / 10) retire dènye chif sa a, epi Math.floor(n / 100) % 10 se chif santèn yo.",
+    "CHÈN AK FONKSYON, YON NIVO PI FON. Yon chèn se yon ranje karaktè ki gen nimewo depi 0, kidonk word[0] se premye karaktè a epi word[word.length - 1] se dènye a; metòd tankou \"bonjou\".toUpperCase() bay \"BONJOU\". Chèn JavaScript yo sere an inite UTF-16: pifò lèt, ansanm ak ò ak é, sèvi ak yon inite, men anpil emoji sèvi ak de, kidonk \"lekòl 😀\".length se 8, se pa 7. Fonksyon yo ka ekri tou kòm FONKSYON FLÈCH: const square = (n) => n * n; vle di menm bagay ak function square(n) { return n * n; }. Yon varyab yo kreye ak let oswa const anndan yon fonksyon se LOKAL — li egziste sèlman pandan fonksyon an ap mache epi yo pa ka wè l deyò, sa ki kenbe fonksyon yo endepandan. Yon fonksyon ki gen repons li depann sèlman de agiman li yo, epi ki pa chanje anyen deyò l, fasil pou teste: menm antre yo toujou bay menm rezilta. Bon pwogramè yo bati pwogram ak anpil ti fonksyon konsa — chak teste sou limit li — epi yo konbine yo, tankou nan clamp(x, lo, hi) = Math.min(Math.max(x, lo), hi)."
+   ],
+   "es": [
+    "LOS NÚMEROS SE GUARDAN EN BINARIO. JavaScript guarda cada número en 64 bits (CS8.2), en una forma binaria de la notación científica. Los números enteros hasta unos 9000 billones son exactos, igual que las mitades, los cuartos y los octavos, pero la mayoría de los decimales no: 0,1 en binario se repite sin fin, como 1 ÷ 3 = 0,333… en decimal, así que se corta y se guarda un poquito mal. Por eso 0.1 + 0.2 da 0.30000000000000004 y 0.1 + 0.2 === 0.3 es false. Los programas que manejan dinero cuentan en unidades enteras (gourdes o céntimos enteros) o redondean al final: Math.round(x * 100) / 100 redondea a 2 decimales, así que Math.round((0.1 + 0.2) * 100) / 100 da 0.3. Math.round también guarda una sorpresa con los negativos: redondea los medios hacia ARRIBA, hacia el número mayor, así que Math.round(2.5) es 3 pero Math.round(-2.5) es -2.",
+    "DETALLES DE LOS OPERADORES QUE ATRAPAN A LOS PROGRAMADORES. ** se calcula de DERECHA a izquierda: 2 ** 3 ** 2 significa 2 ** (3 ** 2) = 2 ** 9 = 512, no 8 ** 2 = 64. Escribir -2 ** 2 se rechaza con un SyntaxError, porque no está claro si quieres (-2) ** 2 = 4 o -(2 ** 2) = -4 — así que JavaScript te obliga a poner paréntesis. + es el único operador aritmético que une texto, y trabaja de izquierda a derecha: 1 + 2 + \"3\" da \"33\" (primero 1 + 2 = 3, luego 3 unido a \"3\") mientras que \"1\" + 2 + 3 da \"123\", y \"5\" - 2 + \"1\" da \"31\" (\"5\" - 2 = 3, luego 3 unido a \"1\"). Los operadores de actualización se encadenan en una traza: x *= 2 significa x = x * 2, y x %= 7 significa x = x % 7. Los trucos enteros con % y Math.floor están por todas partes: n % 10 es la última cifra de un número entero, Math.floor(n / 10) quita esa última cifra y Math.floor(n / 100) % 10 es la cifra de las centenas.",
+    "CADENAS Y FUNCIONES, UN NIVEL MÁS. Una cadena es una fila de caracteres numerados desde 0, así que word[0] es el primer carácter y word[word.length - 1] el último; métodos como \"bonjou\".toUpperCase() dan \"BONJOU\". Las cadenas de JavaScript se guardan en unidades UTF-16: la mayoría de las letras, incluidas ò y é, usan una unidad, pero muchos emoji usan dos, así que \"lekòl 😀\".length es 8, no 7. Las funciones también se pueden escribir como FUNCIONES FLECHA: const square = (n) => n * n; significa lo mismo que function square(n) { return n * n; }. Una variable creada con let o const dentro de una función es LOCAL — solo existe mientras la función se ejecuta y no se ve desde fuera, lo que mantiene las funciones independientes. Una función cuya respuesta depende solo de sus argumentos, y que no cambia nada fuera de ella, es fácil de probar: las mismas entradas dan siempre la misma salida. Los buenos programadores construyen programas con muchas funciones pequeñas así — cada una probada en sus límites — y las combinan, como en clamp(x, lo, hi) = Math.min(Math.max(x, lo), hi)."
+   ]
+  },
+  "practice": [
+   {
+    "type": "code",
+    "lang": "js",
+    "q": {
+     "en": "Change at a stall (an invented rule): the seller gives change only in 100-gourde notes, 25-gourde notes, 5-gourde coins and 1-gourde coins, always using the biggest pieces first. Write makeChange(amount) that returns a string like \"2x100 3x25 2x5 2x1\" for 287.",
+     "fr": "La monnaie à un étal (règle inventée) : la marchande ne rend la monnaie qu’en billets de 100 et de 25 gourdes, en pièces de 5 et de 1 gourde, toujours avec les plus grosses pièces d’abord. Écris makeChange(amount) qui renvoie une chaîne comme \"2x100 3x25 2x5 2x1\" pour 287.",
+     "ht": "Monnen nan yon ti komès (règ envante): machann nan bay monnen sèlman an biyè 100 goud, biyè 25 goud, pyès 5 goud ak pyès 1 goud, toujou ak pi gwo moso yo anvan. Ekri makeChange(amount) ki retounen yon chèn tankou \"2x100 3x25 2x5 2x1\" pou 287.",
+     "es": "El cambio en un puesto (regla inventada): la vendedora da el cambio solo en billetes de 100 y de 25 gourdes y monedas de 5 y de 1 gourde, siempre con las piezas más grandes primero. Escribe makeChange(amount) que devuelva una cadena como \"2x100 3x25 2x5 2x1\" para 287."
+    },
+    "starter": "function makeChange(amount) {\n  // use Math.floor and % for each piece\n}",
+    "solution": "function makeChange(amount) {\n  const h = Math.floor(amount / 100);\n  const r1 = amount % 100;\n  const q = Math.floor(r1 / 25);\n  const r2 = r1 % 25;\n  const f = Math.floor(r2 / 5);\n  const o = r2 % 5;\n  return `${h}x100 ${q}x25 ${f}x5 ${o}x1`;\n}",
+    "tests": [
+     {
+      "expr": "makeChange(287)",
+      "expect": "2x100 3x25 2x5 2x1"
+     },
+     {
+      "expr": "makeChange(0)",
+      "expect": "0x100 0x25 0x5 0x1"
+     },
+     {
+      "expr": "makeChange(100)",
+      "expect": "1x100 0x25 0x5 0x1"
+     },
+     {
+      "expr": "makeChange(99)",
+      "expect": "0x100 3x25 4x5 4x1"
+     },
+     {
+      "expr": "makeChange(1234)",
+      "expect": "12x100 1x25 1x5 4x1"
+     }
+    ],
+    "why": {
+     "en": "Peel off each piece with Math.floor, and keep the remainder with % for the next piece: 287 → 2 hundreds, rest 87 → 3 × 25, rest 12 → 2 × 5, rest 2 → 2 × 1. Using the rest at each step is the key; dividing the original amount each time gives wrong counts.",
+     "fr": "Retire chaque pièce avec Math.floor, et garde le reste avec % pour la pièce suivante : 287 → 2 centaines, reste 87 → 3 × 25, reste 12 → 2 × 5, reste 2 → 2 × 1. Utiliser le reste à chaque étape est la clé ; diviser chaque fois la somme de départ donne de mauvais nombres.",
+     "ht": "Retire chak moso ak Math.floor, epi kenbe rès la ak % pou pwochen moso a: 287 → 2 santèn, rès 87 → 3 × 25, rès 12 → 2 × 5, rès 2 → 2 × 1. Sèvi ak rès la nan chak etap se kle a; divize montan depa a chak fwa bay move kantite.",
+     "es": "Quita cada pieza con Math.floor y guarda el resto con % para la siguiente: 287 → 2 centenas, resto 87 → 3 × 25, resto 12 → 2 × 5, resto 2 → 2 × 1. Usar el resto en cada paso es la clave; dividir cada vez el importe inicial da cantidades equivocadas."
+    }
+   },
+   {
+    "type": "code",
+    "lang": "js",
+    "q": {
+     "en": "Write digitSum3(n) that returns the sum of the digits of a three-digit whole number, using only %, Math.floor and arithmetic (472 → 4 + 7 + 2 = 13).",
+     "fr": "Écris digitSum3(n) qui renvoie la somme des chiffres d’un nombre entier à trois chiffres, en n’utilisant que %, Math.floor et le calcul (472 → 4 + 7 + 2 = 13).",
+     "ht": "Ekri digitSum3(n) ki retounen sòm chif yon nonb antye ki gen twa chif, ak sèlman %, Math.floor ak kalkil (472 → 4 + 7 + 2 = 13).",
+     "es": "Escribe digitSum3(n) que devuelva la suma de las cifras de un número entero de tres cifras, usando solo %, Math.floor y aritmética (472 → 4 + 7 + 2 = 13)."
+    },
+    "starter": "function digitSum3(n) {\n  // hundreds, tens, units\n}",
+    "solution": "function digitSum3(n) {\n  const hundreds = Math.floor(n / 100);\n  const tens = Math.floor(n / 10) % 10;\n  const units = n % 10;\n  return hundreds + tens + units;\n}",
+    "tests": [
+     {
+      "expr": "digitSum3(472)",
+      "expect": 13
+     },
+     {
+      "expr": "digitSum3(100)",
+      "expect": 1
+     },
+     {
+      "expr": "digitSum3(999)",
+      "expect": 27
+     },
+     {
+      "expr": "digitSum3(305)",
+      "expect": 8
+     },
+     {
+      "expr": "digitSum3(560)",
+      "expect": 11
+     }
+    ],
+    "why": {
+     "en": "units = n % 10, tens = Math.floor(n / 10) % 10, hundreds = Math.floor(n / 100). For 305 the tens digit is 0: Math.floor(30.5) = 30, and 30 % 10 = 0. Forgetting % 10 on the tens gives 47 instead of 7 for 472.",
+     "fr": "unités = n % 10, dizaines = Math.floor(n / 10) % 10, centaines = Math.floor(n / 100). Pour 305, le chiffre des dizaines est 0 : Math.floor(30.5) = 30, et 30 % 10 = 0. Oublier % 10 sur les dizaines donne 47 au lieu de 7 pour 472.",
+     "ht": "inite = n % 10, dizèn = Math.floor(n / 10) % 10, santèn = Math.floor(n / 100). Pou 305 chif dizèn nan se 0: Math.floor(30.5) = 30, epi 30 % 10 = 0. Si ou bliye % 10 sou dizèn yo ou jwenn 47 olye 7 pou 472.",
+     "es": "unidades = n % 10, decenas = Math.floor(n / 10) % 10, centenas = Math.floor(n / 100). Para 305 la cifra de las decenas es 0: Math.floor(30.5) = 30 y 30 % 10 = 0. Olvidar % 10 en las decenas da 47 en vez de 7 para 472."
+    }
+   },
+   {
+    "type": "code",
+    "lang": "js",
+    "q": {
+     "en": "Write roundMoney(x) that rounds an amount to 2 decimal places (centimes), so that roundMoney(0.1 + 0.2) gives 0.3.",
+     "fr": "Écris roundMoney(x) qui arrondit une somme à 2 décimales (centimes), de sorte que roundMoney(0.1 + 0.2) donne 0.3.",
+     "ht": "Ekri roundMoney(x) ki awondi yon montan a 2 chif apre vigil (santim), pou roundMoney(0.1 + 0.2) bay 0.3.",
+     "es": "Escribe roundMoney(x) que redondee un importe a 2 decimales (céntimos), de modo que roundMoney(0.1 + 0.2) dé 0.3."
+    },
+    "starter": "function roundMoney(x) {\n  // your code here\n}",
+    "solution": "function roundMoney(x) {\n  return Math.round(x * 100) / 100;\n}",
+    "tests": [
+     {
+      "expr": "roundMoney(0.1 + 0.2)",
+      "expect": 0.3
+     },
+     {
+      "expr": "roundMoney(12.3456)",
+      "expect": 12.35
+     },
+     {
+      "expr": "roundMoney(5)",
+      "expect": 5
+     },
+     {
+      "expr": "roundMoney(19.999)",
+      "expect": 20
+     },
+     {
+      "expr": "roundMoney(7.004)",
+      "expect": 7
+     }
+    ],
+    "why": {
+     "en": "Move the decimal point 2 places (× 100), round to a whole number, move it back (÷ 100): Math.round(1234.56) / 100 = 12.35. Math.round(x) alone loses the centimes; Math.floor would turn 12.3456 into 12.34.",
+     "fr": "Décale la virgule de 2 rangs (× 100), arrondis à l’entier, puis remets-la (÷ 100) : Math.round(1234.56) / 100 = 12.35. Math.round(x) seul perd les centimes ; Math.floor changerait 12.3456 en 12.34.",
+     "ht": "Deplase vigil la 2 plas (× 100), awondi an nonb antye, epi remete l (÷ 100): Math.round(1234.56) / 100 = 12.35. Math.round(x) poukont li pèdi santim yo; Math.floor ta chanje 12.3456 an 12.34.",
+     "es": "Mueve la coma 2 lugares (× 100), redondea a entero y devuélvela (÷ 100): Math.round(1234.56) / 100 = 12.35. Math.round(x) solo pierde los céntimos; Math.floor convertiría 12.3456 en 12.34."
+    }
+   },
+   {
+    "type": "code",
+    "lang": "js",
+    "q": {
+     "en": "Without if, write clamp(x, lo, hi) that keeps x inside the range lo to hi: below lo gives lo, above hi gives hi, otherwise x. Use Math.max and Math.min.",
+     "fr": "Sans if, écris clamp(x, lo, hi) qui garde x dans l’intervalle de lo à hi : en dessous de lo, on obtient lo ; au-dessus de hi, on obtient hi ; sinon x. Utilise Math.max et Math.min.",
+     "ht": "San if, ekri clamp(x, lo, hi) ki kenbe x anndan entèval lo rive hi: anba lo bay lo, pi wo pase hi bay hi, sinon x. Sèvi ak Math.max ak Math.min.",
+     "es": "Sin if, escribe clamp(x, lo, hi) que mantenga x dentro del intervalo de lo a hi: por debajo de lo da lo, por encima de hi da hi y, si no, x. Usa Math.max y Math.min."
+    },
+    "starter": "function clamp(x, lo, hi) {\n  // your code here\n}",
+    "solution": "function clamp(x, lo, hi) {\n  return Math.min(Math.max(x, lo), hi);\n}",
+    "tests": [
+     {
+      "expr": "clamp(15, 0, 10)",
+      "expect": 10
+     },
+     {
+      "expr": "clamp(-3, 0, 10)",
+      "expect": 0
+     },
+     {
+      "expr": "clamp(7, 0, 10)",
+      "expect": 7
+     },
+     {
+      "expr": "clamp(0, 0, 10)",
+      "expect": 0
+     },
+     {
+      "expr": "clamp(10, 0, 10)",
+      "expect": 10
+     },
+     {
+      "expr": "clamp(-20, -5, 5)",
+      "expect": -5
+     }
+    ],
+    "why": {
+     "en": "Math.max(x, lo) lifts anything below lo up to lo; Math.min(…, hi) then pulls anything above hi down to hi. Swapping them (Math.max(Math.min(x, lo), hi)) is a common slip that returns hi almost always.",
+     "fr": "Math.max(x, lo) remonte tout ce qui est sous lo jusqu’à lo ; Math.min(…, hi) ramène ensuite tout ce qui dépasse hi à hi. Les inverser (Math.max(Math.min(x, lo), hi)) est une erreur courante qui renvoie presque toujours hi.",
+     "ht": "Math.max(x, lo) leve tout sa ki anba lo rive lo; apre Math.min(…, hi) desann tout sa ki pi wo pase hi rive hi. Chanje plas yo (Math.max(Math.min(x, lo), hi)) se yon erè ki konn fèt ki retounen hi prèske toujou.",
+     "es": "Math.max(x, lo) sube todo lo que está por debajo de lo hasta lo; luego Math.min(…, hi) baja todo lo que pasa de hi hasta hi. Intercambiarlos (Math.max(Math.min(x, lo), hi)) es un fallo frecuente que devuelve hi casi siempre."
+    }
+   },
+   {
+    "type": "code",
+    "lang": "js",
+    "q": {
+     "en": "A phone-data budget (invented numbers): write dataReport(totalMb, usedMb, days) that returns a string like \"1500 MB left, 150 MB per day\", where the MB per day is the data left shared over the days remaining, rounded DOWN.",
+     "fr": "Un budget de données (nombres inventés) : écris dataReport(totalMb, usedMb, days) qui renvoie une chaîne comme \"1500 MB left, 150 MB per day\", où les Mo par jour sont les données restantes partagées sur les jours restants, arrondies VERS LE BAS.",
+     "ht": "Yon bidjè done telefòn (nonb envante): ekri dataReport(totalMb, usedMb, days) ki retounen yon chèn tankou \"1500 MB left, 150 MB per day\", kote MB pa jou a se done ki rete yo separe sou jou ki rete yo, awondi ANBA.",
+     "es": "Un presupuesto de datos (números inventados): escribe dataReport(totalMb, usedMb, days) que devuelva una cadena como \"1500 MB left, 150 MB per day\", donde los MB por día son los datos que quedan repartidos entre los días que faltan, redondeados HACIA ABAJO."
+    },
+    "starter": "function dataReport(totalMb, usedMb, days) {\n  // your code here\n}",
+    "solution": "function dataReport(totalMb, usedMb, days) {\n  const left = totalMb - usedMb;\n  const perDay = Math.floor(left / days);\n  return `${left} MB left, ${perDay} MB per day`;\n}",
+    "tests": [
+     {
+      "expr": "dataReport(2000, 500, 10)",
+      "expect": "1500 MB left, 150 MB per day"
+     },
+     {
+      "expr": "dataReport(1000, 1000, 5)",
+      "expect": "0 MB left, 0 MB per day"
+     },
+     {
+      "expr": "dataReport(3000, 1250, 7)",
+      "expect": "1750 MB left, 250 MB per day"
+     },
+     {
+      "expr": "dataReport(500, 0, 3)",
+      "expect": "500 MB left, 166 MB per day"
+     }
+    ],
+    "why": {
+     "en": "left = totalMb - usedMb; perDay = Math.floor(left / days). 500 / 3 = 166.67, rounded down to 166 so the data never runs out early. Dividing totalMb instead of left is the classic bug.",
+     "fr": "left = totalMb - usedMb ; perDay = Math.floor(left / days). 500 / 3 = 166,67, arrondi vers le bas à 166 pour que les données ne s’épuisent jamais trop tôt. Diviser totalMb au lieu de left est le bogue classique.",
+     "ht": "left = totalMb - usedMb; perDay = Math.floor(left / days). 500 / 3 = 166.67, awondi anba a 166 pou done yo pa janm fini twò bonè. Divize totalMb olye left se bug klasik la.",
+     "es": "left = totalMb - usedMb; perDay = Math.floor(left / days). 500 / 3 = 166,67, redondeado hacia abajo a 166 para que los datos nunca se acaben antes. Dividir totalMb en vez de left es el error clásico."
+    }
+   },
+   {
+    "type": "code",
+    "lang": "js",
+    "q": {
+     "en": "Clock arithmetic: write clockAfter(h, m, extra) that returns the time extra minutes after h hours m minutes on a 24-hour clock, as a string like \"8 h 15 min\" (23 h 50 min + 20 min is \"0 h 10 min\").",
+     "fr": "Calcul d’horloge : écris clockAfter(h, m, extra) qui renvoie l’heure qu’il sera extra minutes après h heures m minutes sur une horloge de 24 heures, sous forme de chaîne comme \"8 h 15 min\" (23 h 50 min + 20 min donne \"0 h 10 min\").",
+     "ht": "Kalkil revèy: ekri clockAfter(h, m, extra) ki retounen lè l ap ye extra minit apre h èdtan m minit sou yon revèy 24 èdtan, kòm yon chèn tankou \"8 h 15 min\" (23 h 50 min + 20 min bay \"0 h 10 min\").",
+     "es": "Aritmética del reloj: escribe clockAfter(h, m, extra) que devuelva la hora que será extra minutos después de h horas m minutos en un reloj de 24 horas, como una cadena del tipo \"8 h 15 min\" (23 h 50 min + 20 min da \"0 h 10 min\")."
+    },
+    "starter": "function clockAfter(h, m, extra) {\n  // turn everything into minutes first\n}",
+    "solution": "function clockAfter(h, m, extra) {\n  const total = h * 60 + m + extra;\n  const newH = Math.floor(total / 60) % 24;\n  const newM = total % 60;\n  return `${newH} h ${newM} min`;\n}",
+    "tests": [
+     {
+      "expr": "clockAfter(7, 45, 30)",
+      "expect": "8 h 15 min"
+     },
+     {
+      "expr": "clockAfter(23, 50, 20)",
+      "expect": "0 h 10 min"
+     },
+     {
+      "expr": "clockAfter(12, 0, 0)",
+      "expect": "12 h 0 min"
+     },
+     {
+      "expr": "clockAfter(0, 0, 1500)",
+      "expect": "1 h 0 min"
+     },
+     {
+      "expr": "clockAfter(9, 59, 1)",
+      "expect": "10 h 0 min"
+     }
+    ],
+    "why": {
+     "en": "Convert to minutes since midnight (h * 60 + m + extra), split with Math.floor(total / 60) and total % 60, then wrap the hours with % 24. 1500 minutes is 25 hours, and 25 % 24 = 1.",
+     "fr": "Convertis en minutes depuis minuit (h * 60 + m + extra), sépare avec Math.floor(total / 60) et total % 60, puis fais « tourner » les heures avec % 24. 1500 minutes, c’est 25 heures, et 25 % 24 = 1.",
+     "ht": "Konvèti an minit depi minwi (h * 60 + m + extra), separe ak Math.floor(total / 60) ak total % 60, apre fè èdtan yo « vire » ak % 24. 1500 minit se 25 èdtan, epi 25 % 24 = 1.",
+     "es": "Convierte a minutos desde medianoche (h * 60 + m + extra), separa con Math.floor(total / 60) y total % 60, y luego haz «dar la vuelta» a las horas con % 24. 1500 minutos son 25 horas, y 25 % 24 = 1."
+    }
+   },
+   {
+    "type": "code",
+    "lang": "js",
+    "q": {
+     "en": "Debugging: averageText(a, b, c) receives three marks typed as text (\"10\", \"20\", \"30\") and should return their mean, but averageText(\"10\", \"20\", \"30\") returns 34010. Explain why to yourself, then fix it.",
+     "fr": "Débogage : averageText(a, b, c) reçoit trois notes tapées en texte (\"10\", \"20\", \"30\") et doit renvoyer leur moyenne, mais averageText(\"10\", \"20\", \"30\") renvoie 34010. Explique-toi pourquoi, puis corrige.",
+     "ht": "Debogaj: averageText(a, b, c) resevwa twa nòt yo tape an tèks (\"10\", \"20\", \"30\") epi li dwe retounen mwayèn yo, men averageText(\"10\", \"20\", \"30\") retounen 34010. Eksplike tèt ou poukisa, apre korije l.",
+     "es": "Depuración: averageText(a, b, c) recibe tres notas escritas como texto (\"10\", \"20\", \"30\") y debería devolver su media, pero averageText(\"10\", \"20\", \"30\") devuelve 34010. Explícate por qué y luego corrígelo."
+    },
+    "starter": "function averageText(a, b, c) {\n  return (a + b + c) / 3;\n}",
+    "solution": "function averageText(a, b, c) {\n  return (Number(a) + Number(b) + Number(c)) / 3;\n}",
+    "tests": [
+     {
+      "expr": "averageText(\"10\", \"20\", \"30\")",
+      "expect": 20
+     },
+     {
+      "expr": "averageText(\"1\", \"2\", \"3\")",
+      "expect": 2
+     },
+     {
+      "expr": "averageText(\"0\", \"0\", \"9\")",
+      "expect": 3
+     },
+     {
+      "expr": "averageText(\"4.5\", \"4.5\", \"3\")",
+      "expect": 4
+     }
+    ],
+    "why": {
+     "en": "The + signs JOIN the strings into \"102030\"; then / turns that text into the number 102030 and divides: 102030 / 3 = 34010. Convert each value with Number() before adding.",
+     "fr": "Les signes + COLLENT les chaînes en \"102030\" ; puis / change ce texte en nombre 102030 et divise : 102030 / 3 = 34010. Convertis chaque valeur avec Number() avant d’additionner.",
+     "ht": "Siy + yo KOLE chèn yo fè \"102030\"; apre / chanje tèks sa a an nonb 102030 epi li divize: 102030 / 3 = 34010. Konvèti chak valè ak Number() anvan ou adisyone.",
+     "es": "Los signos + UNEN las cadenas en \"102030\"; luego / convierte ese texto en el número 102030 y divide: 102030 / 3 = 34010. Convierte cada valor con Number() antes de sumar."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Text, minus and plus: what does this line show? Type the number.",
+     "fr": "Texte, moins et plus : qu’affiche cette ligne ? Tape le nombre.",
+     "ht": "Tèks, mwens ak plis: kisa liy sa a montre? Tape nonb lan.",
+     "es": "Texto, menos y más: ¿qué muestra esta línea? Escribe el número."
+    },
+    "code": "console.log(\"5\" - 2 + \"1\");",
+    "run": "js",
+    "a": "31",
+    "calc": "30+1",
+    "why": {
+     "en": "Left to right: \"5\" - 2 — minus has no text meaning, so \"5\" becomes 5 and 5 - 2 = 3. Then 3 + \"1\" — one side is a string, so + joins: \"31\".",
+     "fr": "De gauche à droite : \"5\" - 2 — le moins n’a pas de sens pour du texte, donc \"5\" devient 5 et 5 - 2 = 3. Puis 3 + \"1\" — un côté est une chaîne, donc + colle : \"31\".",
+     "ht": "De goch a dwat: \"5\" - 2 — mwens pa gen sans pou tèks, kidonk \"5\" vin 5 epi 5 - 2 = 3. Apre 3 + \"1\" — yon bò se yon chèn, kidonk + kole: \"31\".",
+     "es": "De izquierda a derecha: \"5\" - 2 — el menos no tiene sentido para el texto, así que \"5\" pasa a 5 y 5 - 2 = 3. Luego 3 + \"1\" — un lado es una cadena, así que + une: \"31\"."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Powers from right to left: what does this line show? Type the number.",
+     "fr": "Puissances de droite à gauche : qu’affiche cette ligne ? Tape le nombre.",
+     "ht": "Pisans de dwat a goch: kisa liy sa a montre? Tape nonb lan.",
+     "es": "Potencias de derecha a izquierda: ¿qué muestra esta línea? Escribe el número."
+    },
+    "code": "console.log(2 ** 3 ** 2);",
+    "run": "js",
+    "a": "512",
+    "calc": "2^9",
+    "why": {
+     "en": "** groups from the right: 2 ** 3 ** 2 = 2 ** (3 ** 2) = 2 ** 9 = 512. Grouping from the left would give (2 ** 3) ** 2 = 8 ** 2 = 64.",
+     "fr": "** se regroupe par la droite : 2 ** 3 ** 2 = 2 ** (3 ** 2) = 2 ** 9 = 512. Regrouper par la gauche donnerait (2 ** 3) ** 2 = 8 ** 2 = 64.",
+     "ht": "** gwoupe depi adwat: 2 ** 3 ** 2 = 2 ** (3 ** 2) = 2 ** 9 = 512. Si ou gwoupe depi agoch ou ta jwenn (2 ** 3) ** 2 = 8 ** 2 = 64.",
+     "es": "** se agrupa por la derecha: 2 ** 3 ** 2 = 2 ** (3 ** 2) = 2 ** 9 = 512. Agrupar por la izquierda daría (2 ** 3) ** 2 = 8 ** 2 = 64."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Rounding halves: what does this line show? Type the number.",
+     "fr": "Arrondir des demies : qu’affiche cette ligne ? Tape le nombre.",
+     "ht": "Awondi mwatye: kisa liy sa a montre? Tape nonb lan.",
+     "es": "Redondear medios: ¿qué muestra esta línea? Escribe el número."
+    },
+    "code": "console.log(Math.round(-2.5) + Math.round(2.5));",
+    "run": "js",
+    "a": "1",
+    "calc": "-2+3",
+    "why": {
+     "en": "Math.round sends a half towards the LARGER number: Math.round(2.5) = 3, but Math.round(-2.5) = -2 (because -2 is larger than -3). -2 + 3 = 1, not 0.",
+     "fr": "Math.round envoie une demie vers le nombre le PLUS GRAND : Math.round(2.5) = 3, mais Math.round(-2.5) = -2 (car -2 est plus grand que -3). -2 + 3 = 1, pas 0.",
+     "ht": "Math.round voye yon mwatye nan direksyon nonb ki PI GWO a: Math.round(2.5) = 3, men Math.round(-2.5) = -2 (paske -2 pi gwo pase -3). -2 + 3 = 1, se pa 0.",
+     "es": "Math.round lleva un medio hacia el número MAYOR: Math.round(2.5) = 3, pero Math.round(-2.5) = -2 (porque -2 es mayor que -3). -2 + 3 = 1, no 0."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Digit tricks: what does this program show? Type the number.",
+     "fr": "Astuces de chiffres : qu’affiche ce programme ? Tape le nombre.",
+     "ht": "Teknik chif: kisa pwogram sa a montre? Tape nonb lan.",
+     "es": "Trucos de cifras: ¿qué muestra este programa? Escribe el número."
+    },
+    "code": "let n = 4728;\nconsole.log(Math.floor(n / 100) % 10);",
+    "run": "js",
+    "a": "7",
+    "calc": "47-40",
+    "why": {
+     "en": "Math.floor(4728 / 100) = Math.floor(47.28) = 47, and 47 % 10 = 7 — the hundreds digit of 4728.",
+     "fr": "Math.floor(4728 / 100) = Math.floor(47.28) = 47, et 47 % 10 = 7 — le chiffre des centaines de 4728.",
+     "ht": "Math.floor(4728 / 100) = Math.floor(47.28) = 47, epi 47 % 10 = 7 — chif santèn 4728.",
+     "es": "Math.floor(4728 / 100) = Math.floor(47.28) = 47, y 47 % 10 = 7 — la cifra de las centenas de 4728."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Functions inside functions: what does this program show? Type the number.",
+     "fr": "Des fonctions dans des fonctions : qu’affiche ce programme ? Tape le nombre.",
+     "ht": "Fonksyon anndan fonksyon: kisa pwogram sa a montre? Tape nonb lan.",
+     "es": "Funciones dentro de funciones: ¿qué muestra este programa? Escribe el número."
+    },
+    "code": "function g(x) {\n  return x * 2 + 1;\n}\nfunction h(x) {\n  return g(g(x)) - x;\n}\nconsole.log(h(5));",
+    "run": "js",
+    "a": "18",
+    "calc": "(5*2+1)*2+1-5",
+    "why": {
+     "en": "h(5) calls g(g(5)) - 5. Inner: g(5) = 5 * 2 + 1 = 11. Outer: g(11) = 23. Then 23 - 5 = 18. Inside h, x is 5 the whole time; g’s own x is a separate, local box.",
+     "fr": "h(5) appelle g(g(5)) - 5. Intérieur : g(5) = 5 * 2 + 1 = 11. Extérieur : g(11) = 23. Puis 23 - 5 = 18. Dans h, x vaut 5 tout le temps ; le x de g est une boîte locale séparée.",
+     "ht": "h(5) rele g(g(5)) - 5. Anndan: g(5) = 5 * 2 + 1 = 11. Deyò: g(11) = 23. Apre 23 - 5 = 18. Anndan h, x se 5 tout tan; x pa g la se yon lòt bwat lokal apa.",
+     "es": "h(5) llama a g(g(5)) - 5. Dentro: g(5) = 5 * 2 + 1 = 11. Fuera: g(11) = 23. Luego 23 - 5 = 18. Dentro de h, x vale 5 todo el tiempo; la x de g es otra caja local aparte."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A swap without a third box: trace a and b. The last line shows a * 10 + b. What does it show? Type the number.",
+     "fr": "Un échange sans troisième boîte : suis a et b. La dernière ligne affiche a * 10 + b. Qu’affiche-t-elle ? Tape le nombre.",
+     "ht": "Yon echanj san twazyèm bwat: swiv a ak b. Dènye liy lan montre a * 10 + b. Kisa li montre? Tape nonb lan.",
+     "es": "Un intercambio sin tercera caja: sigue a y b. La última línea muestra a * 10 + b. ¿Qué muestra? Escribe el número."
+    },
+    "code": "let a = 3;\nlet b = 8;\na = a + b;\nb = a - b;\na = a - b;\nconsole.log(a * 10 + b);",
+    "run": "js",
+    "a": "83",
+    "calc": "8*10+3",
+    "why": {
+     "en": "Trace — a: 3, b: 8 → a = 3 + 8 = 11 → b = 11 - 8 = 3 → a = 11 - 3 = 8. The values have swapped: a = 8, b = 3, so 8 * 10 + 3 = 83.",
+     "fr": "Trace — a : 3, b : 8 → a = 3 + 8 = 11 → b = 11 - 8 = 3 → a = 11 - 3 = 8. Les valeurs sont échangées : a = 8, b = 3, donc 8 * 10 + 3 = 83.",
+     "ht": "Tras — a: 3, b: 8 → a = 3 + 8 = 11 → b = 11 - 8 = 3 → a = 11 - 3 = 8. Valè yo chanje plas: a = 8, b = 3, kidonk 8 * 10 + 3 = 83.",
+     "es": "Traza — a: 3, b: 8 → a = 3 + 8 = 11 → b = 11 - 8 = 3 → a = 11 - 3 = 8. Los valores se han intercambiado: a = 8, b = 3, así que 8 * 10 + 3 = 83."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "Emoji and length: what does this program show? Type the number.",
+     "fr": "Emoji et longueur : qu’affiche ce programme ? Tape le nombre.",
+     "ht": "Emoji ak longè: kisa pwogram sa a montre? Tape nonb lan.",
+     "es": "Emoji y longitud: ¿qué muestra este programa? Escribe el número."
+    },
+    "code": "let msg = \"lekòl 😀\";\nconsole.log(msg.length);",
+    "run": "js",
+    "a": "8",
+    "calc": "5+1+2",
+    "why": {
+     "en": "\"lekòl\" is 5 units (ò is one), the space is 1, and this emoji takes 2 UTF-16 units: 5 + 1 + 2 = 8. .length counts storage units, not what your eye sees as one symbol.",
+     "fr": "\"lekòl\" fait 5 unités (ò en est une), l’espace 1, et cet emoji prend 2 unités UTF-16 : 5 + 1 + 2 = 8. .length compte des unités de stockage, pas ce que l’œil voit comme un seul symbole.",
+     "ht": "\"lekòl\" se 5 inite (ò se youn), espas la 1, epi emoji sa a pran 2 inite UTF-16: 5 + 1 + 2 = 8. .length konte inite estokaj, se pa sa je w wè kòm yon sèl senbòl.",
+     "es": "\"lekòl\" son 5 unidades (ò es una), el espacio 1, y este emoji ocupa 2 unidades UTF-16: 5 + 1 + 2 = 8. .length cuenta unidades de almacenamiento, no lo que el ojo ve como un solo símbolo."
+    }
+   },
+   {
+    "type": "num",
+    "q": {
+     "en": "A chain of update operators: trace x. What does the program show? Type the number.",
+     "fr": "Une chaîne d’opérateurs de mise à jour : suis x. Qu’affiche le programme ? Tape le nombre.",
+     "ht": "Yon chèn operatè mizajou: swiv x. Kisa pwogram nan montre? Tape nonb lan.",
+     "es": "Una cadena de operadores de actualización: sigue x. ¿Qué muestra el programa? Escribe el número."
+    },
+    "code": "let x = 10;\nx += 5;\nx *= 2;\nx -= x / 3;\nx %= 7;\nconsole.log(x);",
+    "run": "js",
+    "a": "6",
+    "calc": "20-2*7",
+    "why": {
+     "en": "x: 10 → += 5 gives 15 → *= 2 gives 30 → -= x / 3 gives 30 - 10 = 20 → %= 7 gives 20 % 7 = 6 (20 = 2 × 7 + 6).",
+     "fr": "x : 10 → += 5 donne 15 → *= 2 donne 30 → -= x / 3 donne 30 - 10 = 20 → %= 7 donne 20 % 7 = 6 (20 = 2 × 7 + 6).",
+     "ht": "x: 10 → += 5 bay 15 → *= 2 bay 30 → -= x / 3 bay 30 - 10 = 20 → %= 7 bay 20 % 7 = 6 (20 = 2 × 7 + 6).",
+     "es": "x: 10 → += 5 da 15 → *= 2 da 30 → -= x / 3 da 30 - 10 = 20 → %= 7 da 20 % 7 = 6 (20 = 2 × 7 + 6)."
+    }
+   },
+   {
+    "type": "mc",
+    "q": {
+     "en": "Floating point: what does this line show?",
+     "fr": "Virgule flottante : qu’affiche cette ligne ?",
+     "ht": "Vigil flotan: kisa liy sa a montre?",
+     "es": "Coma flotante: ¿qué muestra esta línea?"
+    },
+    "code": "console.log(0.1 + 0.2 === 0.3);",
+    "run": "js",
+    "o": {
+     "en": [
+      "false",
+      "true",
+      "0.3",
+      "NaN"
+     ],
+     "fr": [
+      "false",
+      "true",
+      "0.3",
+      "NaN"
+     ],
+     "ht": [
+      "false",
+      "true",
+      "0.3",
+      "NaN"
+     ],
+     "es": [
+      "false",
+      "true",
+      "0.3",
+      "NaN"
+     ]
+    },
+    "a": 0,
+    "why": {
+     "en": "=== asks ‘exactly equal?’ and gives a boolean. 0.1 and 0.2 cannot be stored exactly in binary, so 0.1 + 0.2 is 0.30000000000000004, not 0.3 — the answer is false. Round money before comparing.",
+     "fr": "=== demande « exactement égal ? » et donne un booléen. 0,1 et 0,2 ne peuvent pas être rangés exactement en binaire, donc 0.1 + 0.2 vaut 0.30000000000000004, pas 0.3 — la réponse est false. Arrondis l’argent avant de comparer.",
+     "ht": "=== mande « egal egzakteman? » epi li bay yon booleyen. 0.1 ak 0.2 pa ka sere egzakteman an binè, kidonk 0.1 + 0.2 se 0.30000000000000004, se pa 0.3 — repons lan se false. Awondi lajan anvan ou konpare.",
+     "es": "=== pregunta «¿exactamente igual?» y da un booleano. 0,1 y 0,2 no se pueden guardar exactamente en binario, así que 0.1 + 0.2 es 0.30000000000000004, no 0.3 — la respuesta es false. Redondea el dinero antes de comparar."
+    }
+   }
+  ],
+  "project": {
+   "en": "Go-deeper project (20–30 minutes, typed; nothing to install, no outside websites). Build a small library of functions for an imaginary market stall in Cap-Haïtien that sells mangoes, avocados and bags of rice (invent your own prices and label them invented). (1) Write subtotal(price, qty); applyDiscount(amount, percent), rounded to a whole gourde with Math.round; and changeToGive(paid, cost), which returns a string listing how many 100-, 25-, 5- and 1-gourde pieces to give back, using Math.floor and %. (2) Write kgToGrams(kg) and a function receipt(item, price, qty, percent, paid) that CALLS your other functions and returns one sentence built with a template literal, such as \"6 mango: 135 HTG, change 2x100 2x25 3x5 0x1\". (3) BEFORE running anything, type a table of at least six test calls with the exact results you expect, worked out by hand — include edge cases (quantity 0, a 100% discount, paying the exact amount). (4) Test each function in a practice code box with console.log, and mark each test ✓ or ✗. For every ✗, write whether the bug was in your code or in your hand calculation, and how you fixed it. (5) Write 4–5 sentences: which function was hardest to get right, why splitting the job into small functions helped, and one thing a real seller would want that needs if/else (CS8.12) and cannot be done yet. Your work is saved for your parent.",
+   "fr": "Projet pour aller plus loin (20–30 minutes, tapé ; rien à installer, aucun site extérieur). Construis une petite bibliothèque de fonctions pour un étal imaginaire du Cap-Haïtien qui vend des mangues, des avocats et des sacs de riz (invente tes prix et indique qu’ils sont inventés). (1) Écris subtotal(price, qty) ; applyDiscount(amount, percent), arrondi à la gourde entière avec Math.round ; et changeToGive(paid, cost), qui renvoie une chaîne indiquant combien de pièces de 100, 25, 5 et 1 gourde rendre, avec Math.floor et %. (2) Écris kgToGrams(kg) et une fonction receipt(item, price, qty, percent, paid) qui APPELLE tes autres fonctions et renvoie une phrase construite avec un gabarit, comme \"6 mango: 135 HTG, change 2x100 2x25 3x5 0x1\". (3) AVANT de lancer quoi que ce soit, tape un tableau d’au moins six appels de test avec les résultats exacts attendus, calculés à la main — avec des cas limites (quantité 0, réduction de 100 %, paiement de la somme exacte). (4) Teste chaque fonction dans une case de code d’entraînement avec console.log, et marque chaque test ✓ ou ✗. Pour chaque ✗, écris si le bogue était dans ton code ou dans ton calcul à la main, et comment tu l’as corrigé. (5) Écris 4–5 phrases : quelle fonction a été la plus difficile à réussir, pourquoi découper la tâche en petites fonctions a aidé, et une chose qu’une vraie marchande voudrait qui demande if/else (CS8.12) et ne peut pas encore se faire. Ton travail est gardé pour ton parent.",
+   "ht": "Pwojè pou ale pi fon (20–30 minit, tape; anyen pou enstale, okenn sit deyò). Bati yon ti bibliyotèk fonksyon pou yon ti komès imajinè Okap ki vann mango, zaboka ak sak diri (envante pri pa w epi make yo envante). (1) Ekri subtotal(price, qty); applyDiscount(amount, percent), awondi an goud antye ak Math.round; ak changeToGive(paid, cost), ki retounen yon chèn ki di konbyen moso 100, 25, 5 ak 1 goud pou remèt, ak Math.floor ak %. (2) Ekri kgToGrams(kg) ak yon fonksyon receipt(item, price, qty, percent, paid) ki RELE lòt fonksyon ou yo epi ki retounen yon fraz ou fè ak yon chèn modèl, tankou \"6 mango: 135 HTG, change 2x100 2x25 3x5 0x1\". (3) ANVAN ou egzekite anyen, tape yon tablo omwen sis apèl tès ak rezilta egzak ou tann, ou kalkile ak men — ak ka limit (kantite 0, yon rabè 100%, peye montan egzak la). (4) Teste chak fonksyon nan yon bwat kòd pratik ak console.log, epi make chak tès ✓ oswa ✗. Pou chak ✗, ekri si bug la te nan kòd ou oswa nan kalkil ou te fè ak men, ak kijan ou korije l. (5) Ekri 4–5 fraz: ki fonksyon ki te pi difisil pou fè byen, poukisa separe travay la an ti fonksyon te ede, ak yon bagay yon vrè machann ta vle ki bezwen if/else (CS8.12) epi ou poko ka fè. Travay ou sove pou paran w.",
+   "es": "Proyecto para profundizar (20–30 minutos, escrito; nada que instalar, ningún sitio externo). Construye una pequeña biblioteca de funciones para un puesto imaginario de Cabo Haitiano que vende mangos, aguacates y sacos de arroz (inventa tus precios e indica que son inventados). (1) Escribe subtotal(price, qty); applyDiscount(amount, percent), redondeado a la gourde entera con Math.round; y changeToGive(paid, cost), que devuelva una cadena con cuántas piezas de 100, 25, 5 y 1 gourde hay que devolver, usando Math.floor y %. (2) Escribe kgToGrams(kg) y una función receipt(item, price, qty, percent, paid) que LLAME a tus otras funciones y devuelva una frase construida con una plantilla, como \"6 mango: 135 HTG, change 2x100 2x25 3x5 0x1\". (3) ANTES de ejecutar nada, escribe una tabla de al menos seis llamadas de prueba con los resultados exactos que esperas, calculados a mano — con casos límite (cantidad 0, un descuento del 100 %, pagar el importe exacto). (4) Prueba cada función en un recuadro de código de práctica con console.log y marca cada prueba ✓ o ✗. Para cada ✗, escribe si el error estaba en tu código o en tu cálculo a mano y cómo lo corregiste. (5) Escribe 4–5 frases: qué función fue la más difícil de conseguir, por qué ayudó dividir la tarea en funciones pequeñas y una cosa que querría una vendedora real que necesita if/else (CS8.12) y que todavía no se puede hacer. Tu trabajo se guarda para tu familia."
+  }
+ }
+}
