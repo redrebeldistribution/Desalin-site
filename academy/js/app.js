@@ -37,9 +37,9 @@ function syncInto(t, src) {
   }
 }
 async function reloadRecord() { const fresh = await S.store.load(S.session); if (fresh && S.rec) syncInto(S.rec, fresh); }
-async function freshen() {            // other devices' edits + new site content, at most every 20 s / 10 min
+async function freshen() {            // other devices' edits + new site content, at most every 60 s / 10 min
   const now = Date.now();
-  if (S.session && now - (S.pulledAt || 0) > 20000) { S.pulledAt = now; try { await S.store.refresh(S.session); if (S.store.takeChanged()) await reloadRecord(); } catch (e) { console.warn('refresh', e); } }
+  if (S.session && now - (S.pulledAt || 0) > 60000) { S.pulledAt = now; try { await S.store.refresh(S.session); if (S.store.takeChanged()) await reloadRecord(); } catch (e) { console.warn('refresh', e); } }
   if (now - (S.contentAt || now) > 600000) { try { await loadContent(); } catch { /* keep the copy we have */ } }
 }
 const go = (h) => { location.hash = h; };

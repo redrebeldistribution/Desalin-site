@@ -52,7 +52,8 @@ export function blankRecord(num) {
   };
 }
 
-const offline = (e) => !e.remote;              // network failure (not a "wrong code" answer from the server)
+const offline = (e) => !e.remote;              // network failure or server trouble (not a "wrong code" answer from the server)
+const BACKOFF_MS = 60000;                      // after a server error (5xx), work from this device for a minute before trying again
 
 export class Store {
   constructor(kv, { iter = K.ITER, remote = null } = {}) { this.kv = kv; this.iter = iter; this.remote = remote; this.syncState = remote ? 'idle' : 'device-only'; }
@@ -193,7 +194,7 @@ export class Store {
     secret = role === ROLES.PARENT ? String(secret).trim().toUpperCase() : String(secret);
     let blobs = null;
     if (this.remote) {
-      try { blobs = (await this._pull(num, role, secret)).blobs; this.syncState = 'synced'; }
+      try { blobs = (await this._pull(num, role, secret)).blobs; this.syncState = 'synced'; this.backoff = 0; }
       catch (e) { if (!offline(e)) throw e; this.syncState = 'offline'; }       // offline: fall back to this device's copy
     }
     const r = await this.reg(), s = r.students[num];
@@ -247,28 +248,39 @@ export class Store {
   async refresh(session) {
     if (!this.remote || !session?.ver) return;
     try {
-      await this.flush(session);
+      await this.flush(session); if (Date.now() < (this.backoff || 0)) return;
       const d = await this.remote.call('academy_pull', { p_num: session.num, p_role: session.role, p_verifier: session.ver });
       await this._absorbBlobs(session, d.blobs || {});
-    } catch (e) { if (offline(e)) { this.syncState = 'offline'; return; } throw e; }
+    } catch (e) { if (offline(e)) return this._offline(e); throw e; }
   }
   takeChanged() { const c = !!this.changed; this.changed = false; return c; }
   async update(session, fn) { const rec = await this.load(session); const out = await fn(rec); await this.save(session, rec); return out; }
 
   // Push unsynced records. On a conflict (another device saved first): pull, merge, push again.
+  // One push at a time: saves made while one is running go together in the next. A slow or failing server never stops the
+  // student (Dec 22 2026: "academy_pull: 500 … statement timeout" filled the screen): the work stays on this device, marked unsynced.
+  _offline(e) { this.syncState = 'offline'; if (e?.status >= 500) this.backoff = Date.now() + BACKOFF_MS; }
   async flush(session) {
     if (!this.remote || !session?.ver) return;
+    if (Date.now() < (this.backoff || 0)) { this.syncState = 'offline'; return; }
+    if (this._flushing) { this._again = true; return this._flushing; }
+    this._flushing = (async () => { do { this._again = false; await this._flush(session); } while (this._again && Date.now() >= (this.backoff || 0)); })();
+    try { await this._flushing; } finally { this._flushing = null; }
+  }
+  async _flush(session) {
     const dirty = (await this.kv.get('dirty')) || {};
     for (const k of ['v', 'id', 'cap']) {
       const key = `${k}:${session.num}`; if (!dirty[key]) continue;
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
-          const res = await this.remote.call('academy_push', { p_num: session.num, p_role: session.role, p_verifier: session.ver, p_k: k, p_box: await this.kv.get(key), p_rev: await this._rev(key) });
-          await this._setRev(key, res.rev); await this._markDirty(key, false); this.syncState = 'synced'; break;
+          const box = await this.kv.get(key);
+          const res = await this.remote.call('academy_push', { p_num: session.num, p_role: session.role, p_verifier: session.ver, p_k: k, p_box: box, p_rev: await this._rev(key) });
+          await this._setRev(key, res.rev); if ((await this.kv.get(key))?.iv === box?.iv) await this._markDirty(key, false); this.syncState = 'synced'; break;
         } catch (e) {
-          if (offline(e)) { this.syncState = 'offline'; return; }
+          if (offline(e)) return this._offline(e);
           if (e.message !== 'conflict') throw e;
-          const d = await this.remote.call('academy_pull', { p_num: session.num, p_role: session.role, p_verifier: session.ver });
+          let d; try { d = await this.remote.call('academy_pull', { p_num: session.num, p_role: session.role, p_verifier: session.ver }); }
+          catch (e2) { if (offline(e2)) return this._offline(e2); throw e2; }
           await this._absorbBlobs(session, { [k]: d.blobs[k] });
         }
       }
