@@ -216,14 +216,14 @@ function ptableStudentCard() {
   if (g < 6 && !P) return '';
   const last = P?.last;
   return `<div class="card"><h3>🧪 ${L(['Periodic table', 'Tableau périodique', 'Tablo peryodik', 'Tabla periódica'])}</h3>
-    <p class="small">${last ? `${L(['Last check', 'Dernière vérification', 'Dènye verifikasyon', 'Última comprobación'])}: <b>${last.pct}%</b> · ` : ''}${L(['Learn', 'Apprendre', 'Aprann', 'Aprender'])}: ${P?.tourDone || 0}/6 ${L(['steps', 'étapes', 'etap', 'pasos'])}</p>
+    <p class="small">${last ? `${L(['Last check', 'Dernière vérification', 'Dènye verifikasyon', 'Última comprobación'])}: <b>${last.pct}%</b> · ` : ''}${L(['Learn', 'Apprendre', 'Aprann', 'Aprender'])}: ${P?.tourDone || 0}/12 ${L(['steps', 'étapes', 'etap', 'pasos'])}</p>
     <a class="btn sm" href="#/ptable/learn">${L(['Learn the table', 'Apprendre le tableau', 'Aprann tablo a', 'Aprender la tabla'])}</a> <a class="btn ghost sm" href="#/ptable">${L(['Explore', 'Explorer', 'Eksplore', 'Explorar'])}</a> <a class="btn ghost sm" href="#/ptable/check">✅ ${L(['Check', 'Vérifier', 'Verifye', 'Comprobar'])}</a></div>`;
 }
 function ptableParentCard(R) {
   const P = ptableSummary(R);
   const rows = (R.ptable?.checks || []).slice(-5).reverse().map((c) => `<tr><td>${esc(c.date)}</td><td><b>${c.score}/${c.of}</b> (${c.pct}%)</td><td>${c.minutes} min</td></tr>`).join('');
   return `<div class="card"><h3>🧪 ${L(['Periodic table', 'Tableau périodique', 'Tablo peryodik', 'Tabla periódica'])}</h3>
-    ${P ? `<p class="small">${L(['Guided steps done', 'Étapes guidées faites', 'Etap gide fini', 'Pasos guiados hechos'])}: <b>${P.tourDone}/6</b> · ${L(['elements opened', 'éléments ouverts', 'eleman louvri', 'elementos abiertos'])}: ${P.seen}/118${P.best ? ` · ${L(['best check', 'meilleure vérification', 'pi bon verifikasyon', 'mejor comprobación'])}: <b>${P.best}%</b>` : ''}</p>` : `<p class="small mut">${L(['Not opened yet.', 'Pas encore ouvert.', 'Poko louvri.', 'Aún no abierto.'])}</p>`}
+    ${P ? `<p class="small">${L(['Guided steps done', 'Étapes guidées faites', 'Etap gide fini', 'Pasos guiados hechos'])}: <b>${P.tourDone}/12</b> · ${L(['elements opened', 'éléments ouverts', 'eleman louvri', 'elementos abiertos'])}: ${P.seen}/118${P.best ? ` · ${L(['best check', 'meilleure vérification', 'pi bon verifikasyon', 'mejor comprobación'])}: <b>${P.best}%</b>` : ''}</p>` : `<p class="small mut">${L(['Not opened yet.', 'Pas encore ouvert.', 'Poko louvri.', 'Aún no abierto.'])}</p>`}
     ${rows ? `<table class="small"><tr><th>${L(['Date', 'Date', 'Dat', 'Fecha'])}</th><th>${L(['Check', 'Vérification', 'Verifikasyon', 'Comprobación'])}</th><th>${L(['Time', 'Temps', 'Tan', 'Tiempo'])}</th></tr>${rows}</table>` : `<p class="small mut">${L(['No check taken yet.', 'Aucune vérification pour l\'instant.', 'Poko gen verifikasyon.', 'Aún no ha hecho la comprobación.'])}</p>`}
     <a class="btn ghost sm" href="#/ptable">${L(['Look at the table', 'Voir le tableau', 'Gade tablo a', 'Ver la tabla'])}</a></div>`;
 }

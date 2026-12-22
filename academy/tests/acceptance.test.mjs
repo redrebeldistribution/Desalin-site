@@ -2510,7 +2510,7 @@ test('35. periodic table (owner, Dec 13 2026: "Add a periodic table he can tap t
   const cells = P.elements.filter((e) => e.group).map((e) => `${e.period}-${e.group}`); assert.equal(new Set(cells).size, cells.length, 'no two elements in one square');
   assert.deepEqual(by.Ca.shells, [2, 8, 8, 2]); assert.equal(by.Hg.state, 'liquid'); assert.equal(by.Br.state, 'liquid');
   assert.ok(P.elements.filter((e) => e.use).length >= 45, 'real-world examples for the common elements');
-  assert.equal(P.tour.length, 6); P.tour.forEach((s) => assert.ok(P.elements[s.find.n - 1], s.id));
+  assert.equal(P.tour.length, 12); P.tour.forEach((s) => assert.ok(P.elements[s.find.n - 1], s.id));
   // every check answer agrees with the table data
   const tap = Object.fromEntries(P.check.filter((c) => c.kind === 'tap').map((c) => [c.id, c.a]));
   assert.equal(tap.p1, by.O.n); assert.equal(by.Ar.cat, 'noble'); assert.equal(tap.p5, by.Ar.n); assert.equal(tap.p10, by.Li.n);
@@ -3578,4 +3578,22 @@ test('58. the reading is about the subject (owner, Dec 22 2026: "Remove your com
   }
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   for (const w of ['answers checked', 'Planned time for this subject', 'Remembering is what makes', 'You finished fast and well', 'This subject is planned for', 'is still being written and checked. Today']) assert.ok(!app.includes(w), w);
+});
+
+test('59. the periodic table section teaches the whole topic (owner, Dec 22 2026: "Is the section on periodic table enough to teach student?" / "Build what\'s missing"): 12 steps, worked examples, new questions at each check', async () => {
+  const P = J('../content/ptable.json'), by = Object.fromEntries(P.elements.map((e) => [e.sym, e])), q = Object.fromEntries(P.check.map((c) => [c.id, c])), step = Object.fromEntries(P.tour.map((s) => [s.id, s]));
+  for (const id of ['atom', 'shells', 'why', 'ions', 'share', 'predict']) for (const l of ['en', 'fr', 'ht', 'es']) assert.ok(step[id].teach[l].length > 350 && step[id].ex.s[l].length >= 3, `${id} ${l}`);
+  // every typed or tapped answer agrees with the table
+  const shells = (a) => P.elements.find((e) => e.shells?.join() === a).n, neutrons = (A, s) => A - by[s].n, outer = (s) => by[s].group <= 2 ? by[s].group : by[s].group - 10;
+  assert.equal(q.q1.a, neutrons(19, 'F')); assert.equal(q.q2.a, 15 + 16); assert.equal(q.q4.a, neutrons(37, 'Cl')); assert.equal(q.q5.a, by.Si.shells.at(-1)); assert.equal(q.q6.a, shells('2,8,3')); assert.equal(q.q8.a, shells('2,5'));
+  assert.equal(q.q12.a, outer('Ca')); assert.equal(q.q19.a, 8 - outer('O')); assert.equal(q.q21.a, P.elements.find((e) => e.period === 4 && e.group === 17).n); assert.equal(q.q22.a, P.elements.find((e) => e.cat === 'noble' && e.period === 2).n); assert.equal(q.q25.a, outer('Ba')); assert.equal(q.q26.a, by.Cl.n + 1);
+  assert.equal(q.q7.o[q.q7.a].en, by.K.shells.join(', ')); assert.equal(step.atom.find.n, by.Cl.n); assert.equal(step.shells.find.n, shells('2,8,6')); assert.equal(step.why.find.n, by.F.n); assert.equal(step.predict.find.n, by.Ge.n); assert.deepEqual([by.Si.group, by.Si.period + 1], [by.Ge.group, by.Ge.period]);
+  // ionic formulas: the charges add up to zero
+  const ch = { Na: 1, Mg: 2, Ca: 2, O: -2, Cl: -1 }, sub = { '₂': 2, '₃': 3 }, sum = (f) => [...f.matchAll(/([A-Z][a-z]?)([₂₃]?)/g)].reduce((a, m) => a + ch[m[1]] * (sub[m[2]] || 1), 0);
+  for (const id of ['q14', 'q15', 'q16']) q[id].o.forEach((o, i) => assert.equal(sum(o.en) === 0, i === q[id].a, `${id} ${o.en}`));
+  // checks: 15 questions, others next time, missed ones come back, old records work
+  const { pickCheck } = await import('../js/ptable.js'), ids = (c) => pickCheck(P.check, c, P.ask).map((x) => x.id), a = ids([]);
+  assert.equal(new Set(a).size, 15); assert.ok(a.filter((x) => x[0] === 'q').length >= 6, 'basic and new questions from the first check');
+  const b = ids([{ asked: a, missed: a.slice(0, 2) }]); assert.equal(b.filter((x) => a.includes(x)).length, 2); assert.deepEqual(b.slice(0, 2), a.slice(0, 2));
+  assert.ok(ids([{ missed: ['p3'] }]).filter((x) => x[0] === 'p').length === 1, 'a check saved before today asked p1–p15');
 });
