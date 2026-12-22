@@ -1,13 +1,13 @@
 // Move on when understood (owner, Dec 22 2026: "student report they get little learning material but instead gets lots
 // of quizzes when they feel if they understand a material they should move to the next material not get repeated quiz").
 // 8th-grade program, core subjects only (a K–12 map subject keeps its own rule, engine/grades.js):
-//  - a lesson is UNDERSTOOD when its latest check is 80%+ ("strong", as in timeontask.js); from the next school day the
+//  - a lesson is UNDERSTOOD when its latest check is 90%+ (owner, Dec 22 2026: "90% score to move on"); from the next school day the
 //    plan teaches the next lesson of the course instead of the same one again;
 //  - the same day, the time left goes to the next lesson (full explanation, worked examples, a few questions), not to
 //    more questions on the lesson just understood;
 //  - "Mastered" in the gradebook keeps its own stricter rule (records.js: 90%+ on 3 days); warm-ups keep reviewing.
 export const MOVE_SUBJECTS = ['math', 'english', 'science', 'world'];
-export const MOVE_PCT = 80, STAGE_ITEMS = 5, STAGE_TRIES = 2;
+export const MOVE_PCT = 90, STAGE_ITEMS = 5, STAGE_TRIES = 2;
 
 const checks = (rec, id, before) => (rec?.mastery?.[id]?.evidence || []).filter((e) => /^check\b/.test(e.source || '') && (!before || e.date < before));
 export function understood(rec, id, before) { const c = checks(rec, id, before); return !!c.length && c[c.length - 1].pct >= MOVE_PCT; }

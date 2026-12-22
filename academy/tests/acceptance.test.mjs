@@ -3509,10 +3509,11 @@ test('56. move on when understood (owner, Dec 22 2026: "if they understand a mat
   const plan = (rec, d) => buildPlan(rec, cur, d, { k12: K, lessons }), math = (rec, d) => plan(rec, d).blocks.find((b) => b.subject === 'math');
   // week 6 starts Jan 4 2027 (start Nov 30, five school days a week)
   let rec = mk(); assert.deepEqual(math(rec, '2027-01-04').skills8, ['M8.N1']);
-  addEvidence(rec, 'M8.N1', '2027-01-04', 80, 'check 2027-01-04', ['a', 'b', 'c', 'd', 'e']);
+  assert.equal(M.MOVE_PCT, 90, 'owner, Dec 22 2026: 90% to move on');
+  addEvidence(rec, 'M8.N1', '2027-01-04', 100, 'check 2027-01-04', ['a', 'b', 'c', 'd', 'e']);
   assert.deepEqual(math(rec, '2027-01-04').skills8, ['M8.N1'], 'the lesson never changes in the middle of the day');
   let b = math(rec, '2027-01-05'); assert.deepEqual(b.skills8, ['M8.G1'], 'next day: the next lesson'); assert.deepEqual(b.movedOn, ['M8.N1']); assert.equal(b.lessonDay, 1); assert.ok(b.curated);
-  addEvidence(rec, 'M8.G1', '2027-01-05', 60, 'check 2027-01-05', ['f']);
+  addEvidence(rec, 'M8.G1', '2027-01-05', 80, 'check 2027-01-05', ['f']);
   b = math(rec, '2027-01-06'); assert.deepEqual(b.skills8, ['M8.G1'], 'not understood: the lesson stays'); assert.equal(b.lessonDay, 2);
   // written week (2–5): the short unit gives way to the next full lesson
   rec = mk(); addEvidence(rec, 'M8.A1', '2026-12-07', 100, 'check 2026-12-07', ['a']);
@@ -3523,9 +3524,9 @@ test('56. move on when understood (owner, Dec 22 2026: "if they understand a mat
   // the whole course understood: the planned lesson comes back as review, never an empty day
   rec = mk(); for (const id of Object.keys(lessons.skills).filter((x) => /^M8/.test(x))) addEvidence(rec, id, '2026-12-01', 100, 'check 2026-12-01', ['a']);
   assert.deepEqual(math(rec, '2027-01-04').skills8, ['M8.N1']);
-  // same day: 80%+ opens the following lesson; below that one more try with other questions, then on
-  assert.deepEqual(M.stageAt([]), { stage: 0, tries: 0 }); assert.deepEqual(M.stageAt([{ stage: 0, right: 4, of: 5 }]), { stage: 1, tries: 0 });
-  assert.deepEqual(M.stageAt([{ stage: 0, right: 2, of: 5 }]), { stage: 0, tries: 1 }); assert.deepEqual(M.stageAt([{ stage: 0, right: 2, of: 5 }, { stage: 0, right: 3, of: 5 }]), { stage: 1, tries: 0 });
+  // same day: 90%+ opens the following lesson; below that one more try with other questions, then on
+  assert.deepEqual(M.stageAt([]), { stage: 0, tries: 0 }); assert.deepEqual(M.stageAt([{ stage: 0, right: 5, of: 5 }]), { stage: 1, tries: 0 });
+  assert.deepEqual(M.stageAt([{ stage: 0, right: 4, of: 5 }]), { stage: 0, tries: 1 }); assert.deepEqual(M.stageAt([{ stage: 0, right: 2, of: 5 }, { stage: 0, right: 3, of: 5 }]), { stage: 1, tries: 0 });
   const items = Array.from({ length: 16 }, (_, i) => ({ id: 'q' + i, type: i % 2 ? 'num' : 'mc' })), t0 = M.stageItems(items, 0), t1 = M.stageItems(items, 1);
   assert.equal(t0.length, 5); assert.equal(t1.length, 5); assert.ok(!t1.some((x) => t0.includes(x)), 'the second try asks other questions');
   assert.deepEqual([0, 1, 2, 3, 4].map((k) => M.spreadIndex(k, 16)), [0, 3, 6, 9, 12], 'the check covers the whole lesson');

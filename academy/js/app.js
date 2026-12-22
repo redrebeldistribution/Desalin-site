@@ -1162,7 +1162,7 @@ async function block(subject) {
   if (usedMin != null && finishedTooFast(usedMin, b.minutes, res.check) && !res.fast) { res.fast = { usedMin, planned: b.minutes }; await save(); }   // shown to the parent
   if (res.check != null && (needsMore(res, b.minutes, subject) || res.more)) {
     const K = await k12().catch(() => null), harder = [];
-    const strong = res.check >= MOVE_PCT || (moving && !!res.more?.passed);
+    const strong = res.check >= (moving ? MOVE_PCT : 80) || (moving && !!res.more?.passed);
     let inner = '';
     for (const id of b.skills8 || []) {
       const les = await curated(id), A = les?.advanced; if (!A) continue;
@@ -1197,7 +1197,7 @@ async function block(subject) {
         (les.advanced?.practice || []).forEach((p0, k) => { const it = curatedItems({ ...les, practice: [p0] })[0]; if (it) out.push({ ...it, id: `${tag}-adv:${id}:${k}` }); }); }
       return typedFirst(out); };
     const review = await fromLessons(earlierSkills, 'rv'), ahead = await fromLessons(aheadSkills, 'ah');
-    moreItems = extraOrder(res.check, typedFirst(harder), typedFirst(same)).concat(review, ahead).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).slice(0, 240);
+    moreItems = extraOrder(moving ? (strong ? 100 : 0) : res.check, typedFirst(harder), typedFirst(same)).concat(review, ahead).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).slice(0, 240);
     const done = (res.more?.rounds || []).filter((r) => !r.written), k = done.length;
     // understood: the time left goes to the next lessons, taught in full, a few questions each (engine/moveon.js)
     const nextIds = moving && strong ? nextLessons(S.rec, S.C.cur, S.C.lessons, subject, plan.week, today(), b.skills8 || [], 6) : [], at = stageAt(done);
