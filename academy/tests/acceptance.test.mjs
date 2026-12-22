@@ -3501,3 +3501,37 @@ test('51. speaking and writing checks in French and Spanish (build plan, Dec 21 
   const kept = pruneCaptures([v('old', '2026-12-01T10:00:00Z'), ...Array.from({ length: MAX_VOICE + 3 }, (_, i) => v('v' + i, `2027-01-1${i % 10}T10:0${i % 6}:00Z`)), { id: 'art', kind: 'art', at: '2026-10-01T00:00:00Z', img: '' }], now);
   assert.equal(kept.filter((c) => c.kind === 'voice').length, MAX_VOICE); assert.ok(!kept.some((c) => c.id === 'old'), 'recordings go after 30 days'); assert.ok(kept.some((c) => c.id === 'art'), 'artwork stays');
 });
+
+test('56. move on when understood (owner, Dec 22 2026: "if they understand a material they should move to the next material not get repeated quiz"): 8th-grade core subjects', async () => {
+  const M = await import('../js/engine/moveon.js');
+  const lessons = J('../content/lessons/index.json'), K = J('../content/k12/skills.json');
+  const mk = () => ({ settings: settingsFromAnswers({ grade: '8', ageRange: '13', country: 'US', homeLangs: ['en'], uiLang: 'en', days: ['1', '2', '3', '4', '5'], hours: '4.5', devices: ['phone'], learnLangs: ['fr'] }), startDate: '2026-11-30', days: [], adaptLog: [], flags: [], mastery: {}, adapt: newAdaptState() });
+  const plan = (rec, d) => buildPlan(rec, cur, d, { k12: K, lessons }), math = (rec, d) => plan(rec, d).blocks.find((b) => b.subject === 'math');
+  // week 6 starts Jan 4 2027 (start Nov 30, five school days a week)
+  let rec = mk(); assert.deepEqual(math(rec, '2027-01-04').skills8, ['M8.N1']);
+  addEvidence(rec, 'M8.N1', '2027-01-04', 80, 'check 2027-01-04', ['a', 'b', 'c', 'd', 'e']);
+  assert.deepEqual(math(rec, '2027-01-04').skills8, ['M8.N1'], 'the lesson never changes in the middle of the day');
+  let b = math(rec, '2027-01-05'); assert.deepEqual(b.skills8, ['M8.G1'], 'next day: the next lesson'); assert.deepEqual(b.movedOn, ['M8.N1']); assert.equal(b.lessonDay, 1); assert.ok(b.curated);
+  addEvidence(rec, 'M8.G1', '2027-01-05', 60, 'check 2027-01-05', ['f']);
+  b = math(rec, '2027-01-06'); assert.deepEqual(b.skills8, ['M8.G1'], 'not understood: the lesson stays'); assert.equal(b.lessonDay, 2);
+  // written week (2–5): the short unit gives way to the next full lesson
+  rec = mk(); addEvidence(rec, 'M8.A1', '2026-12-07', 100, 'check 2026-12-07', ['a']);
+  b = math(rec, '2026-12-08'); assert.deepEqual(b.skills8, ['M8.A2']); assert.ok(!b.core && !b.title && !b.task && b.curated);
+  // a baseline score is not a check, and a two-lesson day keeps only what is left
+  rec = mk(); addEvidence(rec, 'M8.A1', '2026-12-01', 100, 'baseline stretch'); assert.deepEqual(math(rec, '2026-12-08').skills8, ['M8.A1']);
+  assert.deepEqual(M.moveOn({ mastery: { 'M8.S1': { evidence: [{ date: '2027-01-01', pct: 90, source: 'check x' }] } } }, cur, lessons, 'math', ['M8.S1', 'M8.S2'], 9, '2027-01-02').skills, ['M8.S2']);
+  // the whole course understood: the planned lesson comes back as review, never an empty day
+  rec = mk(); for (const id of Object.keys(lessons.skills).filter((x) => /^M8/.test(x))) addEvidence(rec, id, '2026-12-01', 100, 'check 2026-12-01', ['a']);
+  assert.deepEqual(math(rec, '2027-01-04').skills8, ['M8.N1']);
+  // same day: 80%+ opens the following lesson; below that one more try with other questions, then on
+  assert.deepEqual(M.stageAt([]), { stage: 0, tries: 0 }); assert.deepEqual(M.stageAt([{ stage: 0, right: 4, of: 5 }]), { stage: 1, tries: 0 });
+  assert.deepEqual(M.stageAt([{ stage: 0, right: 2, of: 5 }]), { stage: 0, tries: 1 }); assert.deepEqual(M.stageAt([{ stage: 0, right: 2, of: 5 }, { stage: 0, right: 3, of: 5 }]), { stage: 1, tries: 0 });
+  const items = Array.from({ length: 16 }, (_, i) => ({ id: 'q' + i, type: i % 2 ? 'num' : 'mc' })), t0 = M.stageItems(items, 0), t1 = M.stageItems(items, 1);
+  assert.equal(t0.length, 5); assert.equal(t1.length, 5); assert.ok(!t1.some((x) => t0.includes(x)), 'the second try asks other questions');
+  assert.deepEqual([0, 1, 2, 3, 4].map((k) => M.spreadIndex(k, 16)), [0, 3, 6, 9, 12], 'the check covers the whole lesson');
+  for (const len of [10, 20, 41]) { const ix = [0, 1, 2, 3, 4].map((k) => M.spreadIndex(k, len, 5, 2)); assert.equal(new Set(ix).size, 5); assert.ok(new Set(ix.map((i) => i % 2)).size === 2, 'both lessons are asked'); }
+  const seen = M.seenBefore({ days: [{ date: '2027-01-04', results: { math: { items: ['q0'], tried: ['q1'], more: { seen: ['q2'] } } } }] }, '2027-01-05');
+  assert.deepEqual(M.freshFirst([{ id: 'q0' }, { id: 'q3' }, { id: 'nx-q2' }], seen).map((x) => x.id), ['q3', 'q0', 'nx-q2']);
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /id="iknow"/, 'the student can say "I understand" and go to the check'); assert.match(app, /curatedHtml\(nextLes, 1\)/, 'the next lesson is taught in full');
+});
