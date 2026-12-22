@@ -3597,3 +3597,8 @@ test('59. the periodic table section teaches the whole topic (owner, Dec 22 2026
   const b = ids([{ asked: a, missed: a.slice(0, 2) }]); assert.equal(b.filter((x) => a.includes(x)).length, 2); assert.deepEqual(b.slice(0, 2), a.slice(0, 2));
   assert.ok(ids([{ missed: ['p3'] }]).filter((x) => x[0] === 'p').length === 1, 'a check saved before today asked p1–p15');
 });
+
+test('60. every periodic table step opens (owner, Dec 22 2026: "7-12 in the periodic table doesn\'t open")', () => {
+  const js = readFileSync(new URL('../js/ptable.js', import.meta.url), 'utf8');
+  assert.match(js, /data-step="\$\{k\}"/); assert.match(js, /\$\{tourI < D\.tour\.length - 1 \? '' : 'disabled'\}/, 'the next step is not locked');
+});
