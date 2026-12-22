@@ -234,4 +234,12 @@ ES = {
 'E9.LANG': 'Gramática y estilo: paralelismo, proposiciones, dos puntos y punto y coma',
 'E9.SPK': 'Exposiciones formales y debate',
 'E9.VOC': 'Vocabulario académico avanzado',
+# ---------- Science, grade 9 (Dec 22, 2026) ----------
+'S9.BIO1': 'Bioquímica: las moléculas de la vida y las enzimas',
+'S9.BIO2': 'Biología celular: membranas, transporte, mitosis y meiosis',
+'S9.BIO3': 'Genética molecular: ADN, síntesis de proteínas, herencia',
+'S9.BIO4': 'Evolución y clasificación',
+'S9.BIO5': 'Ecología: poblaciones, ciclos y conservación',
+'S9.BIO6': 'Fisiología humana',
+'S9.INQ': 'Investigaciones en biología con estadística',
 }
