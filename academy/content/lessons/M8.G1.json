@@ -1,7 +1,7 @@
 {
  "skill": "M8.G1",
  "subject": "math",
- "v": 1,
+ "v": 2,
  "title": {
   "en": "Pythagoras' theorem, its converse, and the distance between two points",
   "fr": "Le théorème de Pythagore, sa réciproque et la distance entre deux points",
@@ -9,10 +9,30 @@
   "es": "El teorema de Pitágoras, su recíproco y la distancia entre dos puntos"
  },
  "goals": {
-  "en": ["Name the hypotenuse and the two shorter sides of a right triangle", "Use a² + b² = c² to find a missing side", "Use the converse to test whether a triangle has a right angle", "Find the distance between two points on a coordinate grid"],
-  "fr": ["Reconnaître l'hypoténuse et les deux côtés de l'angle droit", "Utiliser a² + b² = c² pour trouver un côté manquant", "Utiliser la réciproque pour savoir si un triangle a un angle droit", "Calculer la distance entre deux points d'un repère"],
-  "ht": ["Rekonèt ipoteniz la ak de kote ki fè ang dwat la nan yon triyang rektang", "Sèvi ak a² + b² = c² pou jwenn yon kote ki manke", "Sèvi ak resipwòk la pou konnen si yon triyang gen yon ang dwat", "Jwenn distans ant de pwen sou yon kadriyaj kowòdone"],
-  "es": ["Reconocer la hipotenusa y los dos catetos de un triángulo rectángulo", "Usar a² + b² = c² para hallar un lado que falta", "Usar el recíproco para saber si un triángulo tiene un ángulo recto", "Hallar la distancia entre dos puntos en una cuadrícula de coordenadas"]
+  "en": [
+   "Name the hypotenuse and the two shorter sides of a right triangle",
+   "Use a² + b² = c² to find a missing side",
+   "Use the converse to test whether a triangle has a right angle",
+   "Find the distance between two points on a coordinate grid"
+  ],
+  "fr": [
+   "Reconnaître l'hypoténuse et les deux côtés de l'angle droit",
+   "Utiliser a² + b² = c² pour trouver un côté manquant",
+   "Utiliser la réciproque pour savoir si un triangle a un angle droit",
+   "Calculer la distance entre deux points d'un repère"
+  ],
+  "ht": [
+   "Rekonèt ipoteniz la ak de kote ki fè ang dwat la nan yon triyang rektang",
+   "Sèvi ak a² + b² = c² pou jwenn yon kote ki manke",
+   "Sèvi ak resipwòk la pou konnen si yon triyang gen yon ang dwat",
+   "Jwenn distans ant de pwen sou yon kadriyaj kowòdone"
+  ],
+  "es": [
+   "Reconocer la hipotenusa y los dos catetos de un triángulo rectángulo",
+   "Usar a² + b² = c² para hallar un lado que falta",
+   "Usar el recíproco para saber si un triángulo tiene un ángulo recto",
+   "Hallar la distancia entre dos puntos en una cuadrícula de coordenadas"
+  ]
  },
  "explain": {
   "en": [
@@ -20,28 +40,52 @@
    "Pythagoras' theorem: in a right triangle with legs a and b and hypotenuse c, a² + b² = c². In words: the square on the hypotenuse has the same area as the squares on the two legs added together. Example: legs 3 and 4 give 9 + 16 = 25 = 5², so the hypotenuse is 5.",
    "To find the hypotenuse, add the squares and take the square root: c = √(a² + b²). To find a leg, subtract: a = √(c² − b²). Always check that the hypotenuse came out as the longest side. If the answer is not a whole number, give it exactly as a square root (√20) or simplified (2√5). Typing tip: type √20 or sqrt(20); 2√5 also works.",
    "The converse works the other way round: if the two shorter sides of a triangle satisfy a² + b² = c², the triangle has a right angle. If a² + b² is bigger than c², the largest angle is acute (less than 90°); if a² + b² is smaller than c², it is obtuse (more than 90°). Builders use this to check that a corner is square.",
-   "Distance between two points: join them with a slanted line, then make a right triangle under it. The horizontal leg is the difference of the x-coordinates and the vertical leg is the difference of the y-coordinates. From (1, 2) to (4, 6): across 3, up 4, so the distance is √(3² + 4²) = 5. You can plot the points with the built-in grapher to see the triangle; no drawing by hand is needed."
+   "Distance between two points: join them with a slanted line, then make a right triangle under it. The horizontal leg is the difference of the x-coordinates and the vertical leg is the difference of the y-coordinates. From (1, 2) to (4, 6): across 3, up 4, so the distance is √(3² + 4²) = 5. You can plot the points with the built-in grapher to see the triangle; no drawing by hand is needed.",
+   "WHY IT IS TRUE: A PROOF WITH AREAS. Take four identical right triangles with legs a and b and hypotenuse c. Place them in the four corners of a big square whose sides are a + b. The empty space left in the middle is a tilted square with side c, so its area is c². Now slide the same four triangles inside the same big square so that they form two rectangles. The empty space left is now two squares, one with area a² and one with area b². The big square did not change and the four triangles did not change, so the empty space must be equal: a² + b² = c². This works for every right triangle, not just for one with nice numbers.",
+   "A METHOD THAT NEVER FAILS. (1) Find the right angle and point to the side opposite it: that is c. (2) Decide what is missing. Missing c? You will add. Missing a leg? You will subtract. (3) Write the equation with letters, then put in the numbers: 9² + b² = 15². (4) Work out the squares: 81 + b² = 225. (5) Get the square alone: b² = 144. (6) Take the square root: b = 12. (7) Check: is c still the longest side? In word problems, first describe the triangle to yourself: which object is the slanted side? A ladder, a ramp, a diagonal or a cable is usually the hypotenuse.",
+   "FAMOUS TRIPLES. Some right triangles have three whole-number sides, called Pythagorean triples: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25. Multiply all three numbers by the same number and you get another triple: 3, 4, 5 gives 6, 8, 10 and 30, 40, 50. Knowing them saves time: if the legs are 9 and 12, that is 3 × 3 and 3 × 4, so the hypotenuse is 3 × 5 = 15. The idea is much older than Pythagoras, who lived in the 6th century BCE. A clay tablet from Mesopotamia known as Plimpton 322, from about 1800 BCE, lists numbers of this kind, and ancient Indian and Chinese texts also describe the rule.",
+   "ROOTS THAT ARE NOT WHOLE NUMBERS. Most square roots never end as decimals, so an exact answer keeps the root sign. To simplify a root, look for the biggest square number that divides it: √20 = √(4 × 5) = √4 × √5 = 2√5, and √75 = √(25 × 3) = 5√3. To know roughly how long a side is, trap the root between two squares: 20 lies between 16 and 25, so √20 lies between 4 and 5, a little under the middle (about 4.5). Use the exact form when the question says 'exact', and a rounded decimal when you must measure or cut something real.",
+   "WHO USES IT? A mason who wants a square corner uses the 3-4-5 rule: measure 3 m along one wall, 4 m along the other, and check that the slanted distance between the two marks is exactly 5 m. If it is less than 5 m, the angle is smaller than 90°; if it is more, the angle is bigger. No special tool is needed, only a rope or a tape. A carpenter checks a door frame by comparing its two diagonals. Phone and map apps use the distance rule again and again to find the straight-line distance between two places on a flat map, and video games use it to know when two characters touch.",
+   "MISTAKES TO AVOID. ✗ √(9 + 16) = 3 + 4: you must add first, then take the root; √25 = 5, not 7. ✗ Adding when a leg is missing: if the hypotenuse is 13 and one leg is 5, the other is √(169 − 25) = 12, not √(169 + 25). ✗ Stopping at c² and forgetting the root. ✗ Using the theorem in a triangle that has no right angle. ✗ Losing a minus sign on the grid: from x = −2 to x = 4 is 6, not 2. Test yourself: a friend says a triangle with sides 4, 5 and 6 is right-angled. How would you prove him wrong in one line? (16 + 25 = 41, but 6² = 36.)"
   ],
   "fr": [
    "Un triangle rectangle a un angle de 90°. Le côté opposé à l'angle droit est l'hypoténuse : c'est toujours le plus long côté. Les deux côtés qui forment l'angle droit sont les côtés de l'angle droit.",
    "Théorème de Pythagore : dans un triangle rectangle de côtés de l'angle droit a et b et d'hypoténuse c, a² + b² = c². En mots : le carré construit sur l'hypoténuse a la même aire que les carrés construits sur les deux autres côtés réunis. Exemple : des côtés de 3 et 4 donnent 9 + 16 = 25 = 5², donc l'hypoténuse mesure 5.",
    "Pour trouver l'hypoténuse, on additionne les carrés puis on prend la racine carrée : c = √(a² + b²). Pour trouver un autre côté, on soustrait : a = √(c² − b²). Vérifie toujours que l'hypoténuse est bien le plus long côté. Si le résultat n'est pas un nombre entier, donne-le exactement sous forme de racine (√20) ou simplifié (2√5). Astuce de saisie : tape √20 ou sqrt(20) ; 2√5 marche aussi.",
    "La réciproque marche dans l'autre sens : si les deux plus petits côtés d'un triangle vérifient a² + b² = c², le triangle a un angle droit. Si a² + b² est plus grand que c², le plus grand angle est aigu (moins de 90°) ; si a² + b² est plus petit que c², il est obtus (plus de 90°). Les maçons s'en servent pour vérifier qu'un coin est bien d'équerre.",
-   "Distance entre deux points : relie-les par un segment penché, puis forme un triangle rectangle dessous. Le côté horizontal est la différence des abscisses (x) et le côté vertical la différence des ordonnées (y). De (1, 2) à (4, 6) : 3 vers la droite, 4 vers le haut, donc la distance vaut √(3² + 4²) = 5. Tu peux placer les points avec le traceur intégré pour voir le triangle ; inutile de dessiner à la main."
+   "Distance entre deux points : relie-les par un segment penché, puis forme un triangle rectangle dessous. Le côté horizontal est la différence des abscisses (x) et le côté vertical la différence des ordonnées (y). De (1, 2) à (4, 6) : 3 vers la droite, 4 vers le haut, donc la distance vaut √(3² + 4²) = 5. Tu peux placer les points avec le traceur intégré pour voir le triangle ; inutile de dessiner à la main.",
+   "POURQUOI C'EST VRAI : UNE PREUVE PAR LES AIRES. Prends quatre triangles rectangles identiques, de côtés de l'angle droit a et b et d'hypoténuse c. Place-les dans les quatre coins d'un grand carré de côté a + b. L'espace vide au milieu est un carré penché de côté c : son aire est c². Glisse maintenant les mêmes triangles dans le même grand carré pour former deux rectangles. L'espace vide forme alors deux carrés, l'un d'aire a² et l'autre d'aire b². Le grand carré n'a pas changé, les quatre triangles non plus, donc l'espace vide est le même : a² + b² = c². Cela marche pour tout triangle rectangle, pas seulement avec de jolis nombres.",
+   "UNE MÉTHODE SÛRE. (1) Repère l'angle droit et montre le côté opposé : c'est c. (2) Décide ce qui manque. Il manque c ? Tu additionnes. Il manque un autre côté ? Tu soustrais. (3) Écris l'égalité avec les lettres, puis avec les nombres : 9² + b² = 15². (4) Calcule les carrés : 81 + b² = 225. (5) Isole le carré : b² = 144. (6) Prends la racine carrée : b = 12. (7) Vérifie : c est-il toujours le plus long côté ? Dans un problème, décris-toi d'abord le triangle : quel objet est le côté penché ? Une échelle, une rampe, une diagonale ou un câble est en général l'hypoténuse.",
+   "DES TRIPLETS CÉLÈBRES. Certains triangles rectangles ont trois côtés entiers, appelés triplets de Pythagore : 3, 4, 5 ; 5, 12, 13 ; 8, 15, 17 ; 7, 24, 25. Multiplie les trois nombres par un même nombre et tu obtiens un autre triplet : 3, 4, 5 donne 6, 8, 10 et 30, 40, 50. Les connaître fait gagner du temps : si les côtés de l'angle droit sont 9 et 12, c'est 3 × 3 et 3 × 4, donc l'hypoténuse vaut 3 × 5 = 15. L'idée est bien plus ancienne que Pythagore, qui vivait au VIᵉ siècle av. J.-C. Une tablette d'argile de Mésopotamie, Plimpton 322, datant d'environ 1800 av. J.-C., contient des nombres de ce type, et des textes anciens de l'Inde et de la Chine décrivent aussi la règle.",
+   "DES RACINES QUI NE TOMBENT PAS JUSTE. La plupart des racines carrées ont des décimales sans fin : une réponse exacte garde donc le signe racine. Pour simplifier, cherche le plus grand carré qui divise le nombre : √20 = √(4 × 5) = √4 × √5 = 2√5, et √75 = √(25 × 3) = 5√3. Pour savoir à peu près combien mesure un côté, encadre la racine entre deux carrés : 20 est entre 16 et 25, donc √20 est entre 4 et 5, un peu en dessous du milieu (environ 4,5). Utilise la forme exacte quand la question dit « exacte », et un décimal arrondi quand il faut mesurer ou couper quelque chose de réel.",
+   "QUI S'EN SERT ? Un maçon qui veut un coin bien droit utilise la règle 3-4-5 : il mesure 3 m le long d'un mur, 4 m le long de l'autre, et vérifie que la distance en biais entre les deux marques est exactement 5 m. Si elle fait moins de 5 m, l'angle est plus petit que 90° ; si elle fait plus, il est plus grand. Aucun outil spécial : une corde ou un mètre suffit. Un menuisier contrôle un cadre de porte en comparant ses deux diagonales. Les applications de cartes utilisent sans cesse la formule de la distance pour la ligne droite entre deux lieux sur un plan, et les jeux vidéo l'utilisent pour savoir quand deux personnages se touchent.",
+   "ERREURS À ÉVITER. ✗ √(9 + 16) = 3 + 4 : il faut d'abord additionner, puis prendre la racine ; √25 = 5, pas 7. ✗ Additionner quand il manque un côté de l'angle droit : si l'hypoténuse vaut 13 et un côté 5, l'autre vaut √(169 − 25) = 12, pas √(169 + 25). ✗ S'arrêter à c² et oublier la racine. ✗ Utiliser le théorème dans un triangle sans angle droit. ✗ Perdre un signe moins sur le repère : de x = −2 à x = 4, il y a 6, pas 2. Teste-toi : un ami dit qu'un triangle de côtés 4, 5 et 6 est rectangle. Comment lui prouver en une ligne que c'est faux ? (16 + 25 = 41, mais 6² = 36.)"
   ],
   "ht": [
    "Yon triyang rektang gen yon ang 90°. Kote ki anfas ang dwat la se ipoteniz la: se toujou kote ki pi long lan. De kote ki fè ang dwat la rele kote ang dwat yo.",
    "Teyorèm Pitagò: nan yon triyang rektang ki gen kote ang dwat a ak b epi ipoteniz c, a² + b² = c². An mo: kare ki sou ipoteniz la gen menm sifas ak de kare ki sou lòt de kote yo mete ansanm. Egzanp: kote 3 ak 4 bay 9 + 16 = 25 = 5², kidonk ipoteniz la mezire 5.",
    "Pou jwenn ipoteniz la, adisyone kare yo epi pran rasin kare a: c = √(a² + b²). Pou jwenn yon lòt kote, fè soustraksyon: a = √(c² − b²). Toujou verifye ipoteniz la soti kòm kote ki pi long lan. Si repons lan pa yon nonm antye, bay li egzak an rasin kare (√20) oswa senplifye (2√5). Konsèy pou tape: tape √20 oswa sqrt(20); 2√5 mache tou.",
    "Resipwòk la mache nan lòt sans lan: si de pi piti kote yon triyang respekte a² + b² = c², triyang lan gen yon ang dwat. Si a² + b² pi gwo pase c², pi gwo ang lan egi (mwens pase 90°); si a² + b² pi piti pase c², li obtiz (plis pase 90°). Bòs mason sèvi ak sa pou verifye yon kwen byen kare.",
-   "Distans ant de pwen: relye yo ak yon liy panche, epi fè yon triyang rektang anba l. Kote orizontal la se diferans kowòdone x yo, kote vètikal la se diferans kowòdone y yo. Soti (1, 2) rive (4, 6): 3 sou kote, 4 monte, kidonk distans lan se √(3² + 4²) = 5. Ou ka mete pwen yo nan grafè ki nan Akademi an pou wè triyang lan; ou pa bezwen desine ak men."
+   "Distans ant de pwen: relye yo ak yon liy panche, epi fè yon triyang rektang anba l. Kote orizontal la se diferans kowòdone x yo, kote vètikal la se diferans kowòdone y yo. Soti (1, 2) rive (4, 6): 3 sou kote, 4 monte, kidonk distans lan se √(3² + 4²) = 5. Ou ka mete pwen yo nan grafè ki nan Akademi an pou wè triyang lan; ou pa bezwen desine ak men.",
+   "POUKISA SE VRE: YON PRÈV AK SIFAS. Pran kat triyang rektang ki idantik, ak kote ang dwat a ak b epi ipoteniz c. Mete yo nan kat kwen yon gwo kare ki gen kote a + b. Espas vid ki rete nan mitan an se yon kare panche ki gen kote c, kidonk sifas li se c². Kounye a glise menm kat triyang yo nan menm gwo kare a pou yo fòme de rektang. Espas vid ki rete a vin de kare, youn ak sifas a² epi youn ak sifas b². Gwo kare a pa chanje, kat triyang yo pa chanje, kidonk espas vid la dwe menm: a² + b² = c². Sa mache pou tout triyang rektang, pa sèlman pou sa ki gen bèl nonm.",
+   "YON METÒD KI PA JANM RATE. (1) Jwenn ang dwat la epi montre kote ki anfas li a: se c. (2) Deside kisa ki manke. Se c ki manke? Ou pral adisyone. Se yon lòt kote? Ou pral soustrè. (3) Ekri ekwasyon an ak lèt, apre sa mete nonm yo: 9² + b² = 15². (4) Kalkile kare yo: 81 + b² = 225. (5) Kite kare a pou kont li: b² = 144. (6) Pran rasin kare a: b = 12. (7) Verifye: èske c toujou kote ki pi long lan? Nan yon pwoblèm ak mo, dekri triyang lan pou tèt ou anvan: ki objè ki kote panche a? Yon nechèl, yon ranp, yon dyagonal oswa yon kab se nòmalman ipoteniz la.",
+   "TRIPLÈ KI POPILÈ. Kèk triyang rektang gen twa kote ki se nonm antye, yo rele yo triplè Pitagò: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25. Miltipliye twa nonm yo ak menm nonm nan epi ou jwenn yon lòt triplè: 3, 4, 5 bay 6, 8, 10 ak 30, 40, 50. Konnen yo fè w genyen tan: si kote ang dwat yo se 9 ak 12, se 3 × 3 ak 3 × 4, kidonk ipoteniz la se 3 × 5 = 15. Lide a pi ansyen anpil pase Pitagò, ki te viv nan 6yèm syèk anvan Jezi Kri. Yon tablèt ajil ki soti Mezopotami, Plimpton 322, ki date anviwon 1800 anvan Jezi Kri, gen nonm konsa ladan l, epi ansyen tèks peyi End ak Lachin dekri règ la tou.",
+   "RASIN KI PA NONM ANTYE. Pifò rasin kare gen desimal ki pa janm fini, kidonk yon repons egzak kenbe siy rasin nan. Pou senplifye yon rasin, chèche pi gwo kare ki divize l: √20 = √(4 × 5) = √4 × √5 = 2√5, epi √75 = √(25 × 3) = 5√3. Pou konnen apeprè konbyen yon kote mezire, mete rasin nan ant de kare: 20 ant 16 ak 25, kidonk √20 ant 4 ak 5, yon ti kras anba mitan an (anviwon 4.5). Sèvi ak fòm egzak la lè kesyon an di « egzak », epi ak yon desimal awondi lè w dwe mezire oswa koupe yon bagay reyèl.",
+   "KIYÈS KI SÈVI AK SA? Yon bòs mason ki vle yon kwen byen kare sèvi ak règ 3-4-5 la: li mezire 3 m sou yon mi, 4 m sou lòt la, epi li verifye distans panche ant de mak yo se egzakteman 5 m. Si li mwens pase 5 m, ang lan pi piti pase 90°; si li plis, ang lan pi gwo. Li pa bezwen okenn zouti espesyal, yon kòd oswa yon mèt sifi. Yon chapant verifye yon kad pòt lè li konpare de dyagonal yo. Aplikasyon kat sou telefòn sèvi ak règ distans lan tout tan pou jwenn liy dwat ant de kote sou yon plan, epi jwèt videyo sèvi avè l pou konnen kilè de pèsonaj touche.",
+   "ERÈ POU EVITE. ✗ √(9 + 16) = 3 + 4: ou dwe adisyone anvan, apre sa pran rasin nan; √25 = 5, pa 7. ✗ Adisyone lè se yon kote ang dwat ki manke: si ipoteniz la se 13 epi yon kote se 5, lòt la se √(169 − 25) = 12, pa √(169 + 25). ✗ Kanpe sou c² epi bliye rasin nan. ✗ Sèvi ak teyorèm nan nan yon triyang ki pa gen ang dwat. ✗ Pèdi yon siy mwens sou griy lan: soti x = −2 rive x = 4 se 6, pa 2. Teste tèt ou: yon zanmi di yon triyang ak kote 4, 5 ak 6 rektang. Kijan ou ta pwouve nan yon liy li pa gen rezon? (16 + 25 = 41, men 6² = 36.)"
   ],
   "es": [
    "Un triángulo rectángulo tiene un ángulo de 90°. El lado opuesto al ángulo recto es la hipotenusa: siempre es el lado más largo. Los dos lados que forman el ángulo recto se llaman catetos.",
    "Teorema de Pitágoras: en un triángulo rectángulo con catetos a y b e hipotenusa c, a² + b² = c². En palabras: el cuadrado construido sobre la hipotenusa tiene la misma área que los cuadrados de los dos catetos juntos. Ejemplo: catetos de 3 y 4 dan 9 + 16 = 25 = 5², así que la hipotenusa mide 5.",
    "Para hallar la hipotenusa, suma los cuadrados y saca la raíz cuadrada: c = √(a² + b²). Para hallar un cateto, resta: a = √(c² − b²). Comprueba siempre que la hipotenusa salió como el lado más largo. Si el resultado no es un número entero, dalo exacto como raíz (√20) o simplificado (2√5). Consejo para escribir: escribe √20 o sqrt(20); 2√5 también vale.",
    "El recíproco funciona al revés: si los dos lados más cortos de un triángulo cumplen a² + b² = c², el triángulo tiene un ángulo recto. Si a² + b² es mayor que c², el ángulo mayor es agudo (menos de 90°); si a² + b² es menor que c², es obtuso (más de 90°). Los albañiles lo usan para comprobar que una esquina está a escuadra.",
-   "Distancia entre dos puntos: únelos con una línea inclinada y forma un triángulo rectángulo debajo. El cateto horizontal es la diferencia de las coordenadas x y el vertical, la diferencia de las coordenadas y. De (1, 2) a (4, 6): 3 hacia la derecha, 4 hacia arriba, así que la distancia es √(3² + 4²) = 5. Puedes marcar los puntos con el graficador integrado para ver el triángulo; no hace falta dibujar a mano."
+   "Distancia entre dos puntos: únelos con una línea inclinada y forma un triángulo rectángulo debajo. El cateto horizontal es la diferencia de las coordenadas x y el vertical, la diferencia de las coordenadas y. De (1, 2) a (4, 6): 3 hacia la derecha, 4 hacia arriba, así que la distancia es √(3² + 4²) = 5. Puedes marcar los puntos con el graficador integrado para ver el triángulo; no hace falta dibujar a mano.",
+   "POR QUÉ ES CIERTO: UNA PRUEBA CON ÁREAS. Toma cuatro triángulos rectángulos iguales, con catetos a y b e hipotenusa c. Colócalos en las cuatro esquinas de un cuadrado grande de lado a + b. El espacio vacío del centro es un cuadrado inclinado de lado c, así que su área es c². Ahora desliza los mismos triángulos dentro del mismo cuadrado grande para formar dos rectángulos. El espacio vacío son ahora dos cuadrados, uno de área a² y otro de área b². El cuadrado grande no cambió y los triángulos tampoco, así que el espacio vacío es igual: a² + b² = c². Funciona con todo triángulo rectángulo, no solo con números bonitos.",
+   "UN MÉTODO QUE NO FALLA. (1) Busca el ángulo recto y señala el lado opuesto: ese es c. (2) Decide qué falta. ¿Falta c? Vas a sumar. ¿Falta un cateto? Vas a restar. (3) Escribe la ecuación con letras y luego con números: 9² + b² = 15². (4) Calcula los cuadrados: 81 + b² = 225. (5) Deja solo el cuadrado: b² = 144. (6) Saca la raíz cuadrada: b = 12. (7) Comprueba: ¿c sigue siendo el lado más largo? En los problemas con texto, describe primero el triángulo: ¿qué objeto es el lado inclinado? Una escalera, una rampa, una diagonal o un cable suele ser la hipotenusa.",
+   "TERNAS FAMOSAS. Algunos triángulos rectángulos tienen tres lados enteros, llamados ternas pitagóricas: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25. Multiplica los tres números por un mismo número y obtienes otra terna: 3, 4, 5 da 6, 8, 10 y 30, 40, 50. Conocerlas ahorra tiempo: si los catetos son 9 y 12, es decir 3 × 3 y 3 × 4, la hipotenusa es 3 × 5 = 15. La idea es mucho más antigua que Pitágoras, que vivió en el siglo VI a. C. Una tablilla de arcilla de Mesopotamia, Plimpton 322, de alrededor de 1800 a. C., contiene números de este tipo, y textos antiguos de la India y de China también describen la regla.",
+   "RAÍCES QUE NO SON ENTERAS. La mayoría de las raíces cuadradas tienen decimales sin fin, así que una respuesta exacta conserva el signo de raíz. Para simplificar, busca el mayor cuadrado que divide el número: √20 = √(4 × 5) = √4 × √5 = 2√5, y √75 = √(25 × 3) = 5√3. Para saber más o menos cuánto mide un lado, encierra la raíz entre dos cuadrados: 20 está entre 16 y 25, así que √20 está entre 4 y 5, un poco por debajo de la mitad (unos 4.5). Usa la forma exacta cuando la pregunta diga «exacta», y un decimal redondeado cuando tengas que medir o cortar algo real.",
+   "¿QUIÉN LO USA? Un albañil que quiere una esquina bien recta usa la regla 3-4-5: mide 3 m por una pared, 4 m por la otra y comprueba que la distancia inclinada entre las dos marcas sea exactamente 5 m. Si es menos de 5 m, el ángulo es menor de 90°; si es más, es mayor. No hace falta ninguna herramienta especial: basta una cuerda o una cinta métrica. Un carpintero revisa el marco de una puerta comparando sus dos diagonales. Las aplicaciones de mapas usan la regla de la distancia una y otra vez para la línea recta entre dos lugares en un plano, y los videojuegos la usan para saber cuándo se tocan dos personajes.",
+   "ERRORES QUE DEBES EVITAR. ✗ √(9 + 16) = 3 + 4: primero se suma y luego se saca la raíz; √25 = 5, no 7. ✗ Sumar cuando falta un cateto: si la hipotenusa es 13 y un cateto es 5, el otro es √(169 − 25) = 12, no √(169 + 25). ✗ Quedarse en c² y olvidar la raíz. ✗ Usar el teorema en un triángulo sin ángulo recto. ✗ Perder un signo menos en la cuadrícula: de x = −2 a x = 4 hay 6, no 2. Ponte a prueba: un amigo dice que un triángulo de lados 4, 5 y 6 es rectángulo. ¿Cómo le demuestras en una línea que no? (16 + 25 = 41, pero 6² = 36.)"
   ]
  },
  "examples": [
@@ -53,12 +97,37 @@
     "es": "Una escalera de 10 pies está apoyada en una pared. Su pie está a 6 pies de la pared. ¿Hasta qué altura de la pared llega?"
    },
    "steps": {
-    "en": ["The wall, the ground and the ladder make a right triangle. The ladder is opposite the right angle, so it is the hypotenuse: c = 10.", "One leg is the ground: 6. The height h is the other leg.", "h² + 6² = 10², so h² = 100 − 36 = 64.", "h = √64 = 8. Check: 8 is shorter than the ladder, as it must be."],
-    "fr": ["Le mur, le sol et l'échelle forment un triangle rectangle. L'échelle est opposée à l'angle droit : c'est l'hypoténuse, c = 10.", "Un côté de l'angle droit est le sol : 6. La hauteur h est l'autre côté.", "h² + 6² = 10², donc h² = 100 − 36 = 64.", "h = √64 = 8. Vérification : 8 est plus court que l'échelle, comme il se doit."],
-    "ht": ["Mi an, atè a ak nechèl la fè yon triyang rektang. Nechèl la anfas ang dwat la, kidonk se ipoteniz la: c = 10.", "Yon kote ang dwat la se atè a: 6. Wotè h la se lòt kote a.", "h² + 6² = 10², kidonk h² = 100 − 36 = 64.", "h = √64 = 8. Verifikasyon: 8 pi kout pase nechèl la, jan sa dwe ye."],
-    "es": ["La pared, el suelo y la escalera forman un triángulo rectángulo. La escalera está frente al ángulo recto: es la hipotenusa, c = 10.", "Un cateto es el suelo: 6. La altura h es el otro cateto.", "h² + 6² = 10², así que h² = 100 − 36 = 64.", "h = √64 = 8. Comprobación: 8 es más corto que la escalera, como debe ser."]
+    "en": [
+     "The wall, the ground and the ladder make a right triangle. The ladder is opposite the right angle, so it is the hypotenuse: c = 10.",
+     "One leg is the ground: 6. The height h is the other leg.",
+     "h² + 6² = 10², so h² = 100 − 36 = 64.",
+     "h = √64 = 8. Check: 8 is shorter than the ladder, as it must be."
+    ],
+    "fr": [
+     "Le mur, le sol et l'échelle forment un triangle rectangle. L'échelle est opposée à l'angle droit : c'est l'hypoténuse, c = 10.",
+     "Un côté de l'angle droit est le sol : 6. La hauteur h est l'autre côté.",
+     "h² + 6² = 10², donc h² = 100 − 36 = 64.",
+     "h = √64 = 8. Vérification : 8 est plus court que l'échelle, comme il se doit."
+    ],
+    "ht": [
+     "Mi an, atè a ak nechèl la fè yon triyang rektang. Nechèl la anfas ang dwat la, kidonk se ipoteniz la: c = 10.",
+     "Yon kote ang dwat la se atè a: 6. Wotè h la se lòt kote a.",
+     "h² + 6² = 10², kidonk h² = 100 − 36 = 64.",
+     "h = √64 = 8. Verifikasyon: 8 pi kout pase nechèl la, jan sa dwe ye."
+    ],
+    "es": [
+     "La pared, el suelo y la escalera forman un triángulo rectángulo. La escalera está frente al ángulo recto: es la hipotenusa, c = 10.",
+     "Un cateto es el suelo: 6. La altura h es el otro cateto.",
+     "h² + 6² = 10², así que h² = 100 − 36 = 64.",
+     "h = √64 = 8. Comprobación: 8 es más corto que la escalera, como debe ser."
+    ]
    },
-   "answer": {"en": "Answer: 8 ft", "fr": "Réponse : 8 pieds", "ht": "Repons: 8 pye", "es": "Respuesta: 8 pies"}
+   "answer": {
+    "en": "Answer: 8 ft",
+    "fr": "Réponse : 8 pieds",
+    "ht": "Repons: 8 pye",
+    "es": "Respuesta: 8 pies"
+   }
   },
   {
    "q": {
@@ -68,58 +137,613 @@
     "es": "Halla la distancia entre los puntos (−1, 2) y (5, 10)."
    },
    "steps": {
-    "en": ["Across: from x = −1 to x = 5 is 5 − (−1) = 6.", "Up: from y = 2 to y = 10 is 10 − 2 = 8.", "These are the legs of a right triangle whose hypotenuse is the distance d.", "d² = 6² + 8² = 36 + 64 = 100, so d = √100 = 10."],
-    "fr": ["Horizontalement : de x = −1 à x = 5, il y a 5 − (−1) = 6.", "Verticalement : de y = 2 à y = 10, il y a 10 − 2 = 8.", "Ce sont les côtés de l'angle droit d'un triangle rectangle dont l'hypoténuse est la distance d.", "d² = 6² + 8² = 36 + 64 = 100, donc d = √100 = 10."],
-    "ht": ["Sou kote: soti x = −1 rive x = 5 se 5 − (−1) = 6.", "Monte: soti y = 2 rive y = 10 se 10 − 2 = 8.", "Sa yo se kote ang dwat yon triyang rektang ki gen distans d kòm ipoteniz.", "d² = 6² + 8² = 36 + 64 = 100, kidonk d = √100 = 10."],
-    "es": ["Horizontal: de x = −1 a x = 5 hay 5 − (−1) = 6.", "Vertical: de y = 2 a y = 10 hay 10 − 2 = 8.", "Son los catetos de un triángulo rectángulo cuya hipotenusa es la distancia d.", "d² = 6² + 8² = 36 + 64 = 100, así que d = √100 = 10."]
+    "en": [
+     "Across: from x = −1 to x = 5 is 5 − (−1) = 6.",
+     "Up: from y = 2 to y = 10 is 10 − 2 = 8.",
+     "These are the legs of a right triangle whose hypotenuse is the distance d.",
+     "d² = 6² + 8² = 36 + 64 = 100, so d = √100 = 10."
+    ],
+    "fr": [
+     "Horizontalement : de x = −1 à x = 5, il y a 5 − (−1) = 6.",
+     "Verticalement : de y = 2 à y = 10, il y a 10 − 2 = 8.",
+     "Ce sont les côtés de l'angle droit d'un triangle rectangle dont l'hypoténuse est la distance d.",
+     "d² = 6² + 8² = 36 + 64 = 100, donc d = √100 = 10."
+    ],
+    "ht": [
+     "Sou kote: soti x = −1 rive x = 5 se 5 − (−1) = 6.",
+     "Monte: soti y = 2 rive y = 10 se 10 − 2 = 8.",
+     "Sa yo se kote ang dwat yon triyang rektang ki gen distans d kòm ipoteniz.",
+     "d² = 6² + 8² = 36 + 64 = 100, kidonk d = √100 = 10."
+    ],
+    "es": [
+     "Horizontal: de x = −1 a x = 5 hay 5 − (−1) = 6.",
+     "Vertical: de y = 2 a y = 10 hay 10 − 2 = 8.",
+     "Son los catetos de un triángulo rectángulo cuya hipotenusa es la distancia d.",
+     "d² = 6² + 8² = 36 + 64 = 100, así que d = √100 = 10."
+    ]
    },
-   "answer": {"en": "Answer: 10 units", "fr": "Réponse : 10 unités", "ht": "Repons: 10 inite", "es": "Respuesta: 10 unidades"}
+   "answer": {
+    "en": "Answer: 10 units",
+    "fr": "Réponse : 10 unités",
+    "ht": "Repons: 10 inite",
+    "es": "Respuesta: 10 unidades"
+   }
+  },
+  {
+   "q": {
+    "en": "A triangle has sides 5, 6 and 9. Is its largest angle acute, right or obtuse?",
+    "fr": "Un triangle a des côtés de 5, 6 et 9. Son plus grand angle est-il aigu, droit ou obtus ?",
+    "ht": "Yon triyang gen kote 5, 6 ak 9. Èske pi gwo ang li egi, dwat oswa obtiz?",
+    "es": "Un triángulo tiene lados de 5, 6 y 9. ¿Su ángulo mayor es agudo, recto u obtuso?"
+   },
+   "steps": {
+    "en": [
+     "The longest side is 9, so compare with 9² = 81.",
+     "Add the squares of the two shorter sides: 5² + 6² = 25 + 36 = 61.",
+     "61 is smaller than 81, so a² + b² < c².",
+     "The longest side is 'too long' for a right angle, so the angle opposite it has opened wider than 90°."
+    ],
+    "fr": [
+     "Le plus long côté est 9 : on compare avec 9² = 81.",
+     "Additionne les carrés des deux petits côtés : 5² + 6² = 25 + 36 = 61.",
+     "61 est plus petit que 81, donc a² + b² < c².",
+     "Le plus long côté est « trop long » pour un angle droit : l'angle opposé s'est ouvert à plus de 90°."
+    ],
+    "ht": [
+     "Kote ki pi long lan se 9, kidonk konpare ak 9² = 81.",
+     "Adisyone kare de pi piti kote yo: 5² + 6² = 25 + 36 = 61.",
+     "61 pi piti pase 81, kidonk a² + b² < c².",
+     "Kote ki pi long lan « twò long » pou yon ang dwat, kidonk ang ki anfas li a louvri plis pase 90°."
+    ],
+    "es": [
+     "El lado más largo es 9, así que compara con 9² = 81.",
+     "Suma los cuadrados de los dos lados menores: 5² + 6² = 25 + 36 = 61.",
+     "61 es menor que 81, así que a² + b² < c².",
+     "El lado más largo es «demasiado largo» para un ángulo recto, así que el ángulo opuesto se abrió a más de 90°."
+    ]
+   },
+   "answer": {
+    "en": "Answer: obtuse",
+    "fr": "Réponse : obtus",
+    "ht": "Repons: obtiz",
+    "es": "Respuesta: obtuso"
+   }
+  },
+  {
+   "q": {
+    "en": "Two villages are on a map grid where 1 unit is 1 km: A(1, 1) and B(7, 4). A path goes along the grid lines from A to B; a new road goes straight. How much shorter is the road? Give the road exactly, then to 1 decimal place.",
+    "fr": "Deux villages sont sur une carte quadrillée où 1 unité vaut 1 km : A(1, 1) et B(7, 4). Un chemin suit les lignes du quadrillage de A à B ; une nouvelle route va tout droit. De combien la route est-elle plus courte ? Donne la longueur exacte de la route, puis arrondis à 1 décimale.",
+    "ht": "De vilaj sou yon griy kat kote 1 inite se 1 km: A(1, 1) ak B(7, 4). Yon chemen swiv liy griy lan soti A rive B; yon nouvo wout ale tou dwat. Konbyen wout la pi kout? Bay longè egzak wout la, apre sa awondi ak 1 chif apre pwen an.",
+    "es": "Dos pueblos están en un mapa cuadriculado donde 1 unidad es 1 km: A(1, 1) y B(7, 4). Un camino sigue las líneas de la cuadrícula de A a B; una carretera nueva va en línea recta. ¿Cuánto más corta es la carretera? Da la longitud exacta y luego con 1 decimal."
+   },
+   "steps": {
+    "en": [
+     "Across: 7 − 1 = 6 km. Up: 4 − 1 = 3 km.",
+     "The path along the grid is 6 + 3 = 9 km.",
+     "The road is the hypotenuse: d² = 6² + 3² = 36 + 9 = 45.",
+     "Exact length: √45 = √(9 × 5) = 3√5 km. As a decimal, about 6.7 km (6.7² = 44.89).",
+     "Difference: 9 − 6.7 = 2.3 km."
+    ],
+    "fr": [
+     "Horizontalement : 7 − 1 = 6 km. Verticalement : 4 − 1 = 3 km.",
+     "Le chemin sur le quadrillage mesure 6 + 3 = 9 km.",
+     "La route est l'hypoténuse : d² = 6² + 3² = 36 + 9 = 45.",
+     "Longueur exacte : √45 = √(9 × 5) = 3√5 km. En décimal, environ 6,7 km (6,7² = 44,89).",
+     "Différence : 9 − 6,7 = 2,3 km."
+    ],
+    "ht": [
+     "Orizontal: 7 − 1 = 6 km. Vètikal: 4 − 1 = 3 km.",
+     "Chemen sou griy lan se 6 + 3 = 9 km.",
+     "Wout la se ipoteniz la: d² = 6² + 3² = 36 + 9 = 45.",
+     "Longè egzak: √45 = √(9 × 5) = 3√5 km. An desimal, anviwon 6.7 km (6.7² = 44.89).",
+     "Diferans: 9 − 6.7 = 2.3 km."
+    ],
+    "es": [
+     "Horizontal: 7 − 1 = 6 km. Vertical: 4 − 1 = 3 km.",
+     "El camino por la cuadrícula mide 6 + 3 = 9 km.",
+     "La carretera es la hipotenusa: d² = 6² + 3² = 36 + 9 = 45.",
+     "Longitud exacta: √45 = √(9 × 5) = 3√5 km. En decimal, unos 6.7 km (6.7² = 44.89).",
+     "Diferencia: 9 − 6.7 = 2.3 km."
+    ]
+   },
+   "answer": {
+    "en": "Answer: road 3√5 km ≈ 6.7 km, about 2.3 km shorter",
+    "fr": "Réponse : route 3√5 km ≈ 6,7 km, environ 2,3 km de moins",
+    "ht": "Repons: wout 3√5 km ≈ 6.7 km, anviwon 2.3 km pi kout",
+    "es": "Respuesta: carretera 3√5 km ≈ 6.7 km, unos 2.3 km más corta"
+   }
   }
  ],
  "days": [
   {
-   "focus": {"en": "Right triangles and the hypotenuse: a² + b² = c²", "fr": "Triangles rectangles et hypoténuse : a² + b² = c²", "ht": "Triyang rektang ak ipoteniz: a² + b² = c²", "es": "Triángulos rectángulos e hipotenusa: a² + b² = c²"},
-   "world": {"en": "A Babylonian clay tablet known as YBC 7289, about 3,700 years old, shows a square with its diagonal and a very accurate value of √2 — more than 1,000 years before Pythagoras lived.", "fr": "Une tablette d'argile babylonienne appelée YBC 7289, vieille d'environ 3 700 ans, montre un carré avec sa diagonale et une valeur très précise de √2 — plus de 1 000 ans avant Pythagore.", "ht": "Yon tablèt ajil Babilòn ki rele YBC 7289, ki gen anviwon 3 700 lane, montre yon kare ak dyagonal li ak yon valè √2 ki egzak anpil — plis pase 1 000 lane anvan Pitagò te viv.", "es": "Una tablilla de arcilla babilónica llamada YBC 7289, de unos 3 700 años, muestra un cuadrado con su diagonal y un valor muy preciso de √2, más de 1 000 años antes de que viviera Pitágoras."}
+   "focus": {
+    "en": "Right triangles and the hypotenuse: a² + b² = c²",
+    "fr": "Triangles rectangles et hypoténuse : a² + b² = c²",
+    "ht": "Triyang rektang ak ipoteniz: a² + b² = c²",
+    "es": "Triángulos rectángulos e hipotenusa: a² + b² = c²"
+   },
+   "world": {
+    "en": "A Babylonian clay tablet known as YBC 7289, about 3,700 years old, shows a square with its diagonal and a very accurate value of √2 — more than 1,000 years before Pythagoras lived.",
+    "fr": "Une tablette d'argile babylonienne appelée YBC 7289, vieille d'environ 3 700 ans, montre un carré avec sa diagonale et une valeur très précise de √2 — plus de 1 000 ans avant Pythagore.",
+    "ht": "Yon tablèt ajil Babilòn ki rele YBC 7289, ki gen anviwon 3 700 lane, montre yon kare ak dyagonal li ak yon valè √2 ki egzak anpil — plis pase 1 000 lane anvan Pitagò te viv.",
+    "es": "Una tablilla de arcilla babilónica llamada YBC 7289, de unos 3 700 años, muestra un cuadrado con su diagonal y un valor muy preciso de √2, más de 1 000 años antes de que viviera Pitágoras."
+   }
   },
   {
-   "focus": {"en": "Finding a shorter side: ladders, ramps and screens", "fr": "Trouver un côté plus court : échelles, rampes et écrans", "ht": "Jwenn yon kote ki pi kout: nechèl, ranp ak ekran", "es": "Hallar un cateto: escaleras, rampas y pantallas"},
-   "world": {"en": "Builders use the 4-to-1 rule for ladders: for every 4 feet of height, the foot of the ladder goes 1 foot out from the wall.", "fr": "Sur les chantiers, on applique la règle du 4 pour 1 : pour 4 pieds de hauteur, le pied de l'échelle s'écarte d'1 pied du mur.", "ht": "Sou chantye, bòs yo sèvi ak règ 4 pou 1 pou nechèl: pou chak 4 pye wotè, pye nechèl la ale 1 pye lwen mi an.", "es": "En la construcción se usa la regla de 4 a 1 para escaleras: por cada 4 pies de altura, el pie de la escalera se separa 1 pie de la pared."}
+   "focus": {
+    "en": "Finding a shorter side: ladders, ramps and screens",
+    "fr": "Trouver un côté plus court : échelles, rampes et écrans",
+    "ht": "Jwenn yon kote ki pi kout: nechèl, ranp ak ekran",
+    "es": "Hallar un cateto: escaleras, rampas y pantallas"
+   },
+   "world": {
+    "en": "Builders use the 4-to-1 rule for ladders: for every 4 feet of height, the foot of the ladder goes 1 foot out from the wall.",
+    "fr": "Sur les chantiers, on applique la règle du 4 pour 1 : pour 4 pieds de hauteur, le pied de l'échelle s'écarte d'1 pied du mur.",
+    "ht": "Sou chantye, bòs yo sèvi ak règ 4 pou 1 pou nechèl: pou chak 4 pye wotè, pye nechèl la ale 1 pye lwen mi an.",
+    "es": "En la construcción se usa la regla de 4 a 1 para escaleras: por cada 4 pies de altura, el pie de la escalera se separa 1 pie de la pared."
+   }
   },
   {
-   "focus": {"en": "The converse: testing for a right angle (acute, right or obtuse)", "fr": "La réciproque : reconnaître un angle droit (aigu, droit ou obtus)", "ht": "Resipwòk la: teste si gen yon ang dwat (egi, dwat oswa obtiz)", "es": "El recíproco: comprobar si hay un ángulo recto (agudo, recto u obtuso)"},
-   "world": {"en": "Carpenters check that a corner is square with the 3-4-5 rule: measure 3 ft along one side and 4 ft along the other; if the diagonal between the marks is 5 ft, the corner is a right angle.", "fr": "Les menuisiers vérifient qu'un coin est d'équerre avec la règle 3-4-5 : 3 pieds sur un côté, 4 pieds sur l'autre ; si la diagonale entre les deux marques fait 5 pieds, l'angle est droit.", "ht": "Ebenis yo verifye yon kwen byen kare ak règ 3-4-5 la: mezire 3 pye sou yon bò ak 4 pye sou lòt bò a; si dyagonal ant de mak yo fè 5 pye, kwen an se yon ang dwat.", "es": "Los carpinteros comprueban que una esquina está a escuadra con la regla 3-4-5: miden 3 pies en un lado y 4 en el otro; si la diagonal entre las marcas mide 5 pies, el ángulo es recto."}
+   "focus": {
+    "en": "The converse: testing for a right angle (acute, right or obtuse)",
+    "fr": "La réciproque : reconnaître un angle droit (aigu, droit ou obtus)",
+    "ht": "Resipwòk la: teste si gen yon ang dwat (egi, dwat oswa obtiz)",
+    "es": "El recíproco: comprobar si hay un ángulo recto (agudo, recto u obtuso)"
+   },
+   "world": {
+    "en": "Carpenters check that a corner is square with the 3-4-5 rule: measure 3 ft along one side and 4 ft along the other; if the diagonal between the marks is 5 ft, the corner is a right angle.",
+    "fr": "Les menuisiers vérifient qu'un coin est d'équerre avec la règle 3-4-5 : 3 pieds sur un côté, 4 pieds sur l'autre ; si la diagonale entre les deux marques fait 5 pieds, l'angle est droit.",
+    "ht": "Ebenis yo verifye yon kwen byen kare ak règ 3-4-5 la: mezire 3 pye sou yon bò ak 4 pye sou lòt bò a; si dyagonal ant de mak yo fè 5 pye, kwen an se yon ang dwat.",
+    "es": "Los carpinteros comprueban que una esquina está a escuadra con la regla 3-4-5: miden 3 pies en un lado y 4 en el otro; si la diagonal entre las marcas mide 5 pies, el ángulo es recto."
+   }
   },
   {
-   "focus": {"en": "Distance between two points on a coordinate grid (use the built-in grapher)", "fr": "Distance entre deux points d'un repère (avec le traceur intégré)", "ht": "Distans ant de pwen sou yon kadriyaj kowòdone (sèvi ak grafè Akademi an)", "es": "Distancia entre dos puntos en una cuadrícula de coordenadas (con el graficador integrado)"},
-   "world": {"en": "On a city map laid out as a grid, a walker must go along the streets, across and then up; a drone can fly straight. Pythagoras gives the drone's shorter distance.", "fr": "Sur un plan de ville en quadrillage, un piéton suit les rues, d'abord en travers puis vers le haut ; un drone peut voler en ligne droite. Pythagore donne la distance plus courte du drone.", "ht": "Sou yon plan vil ki fèt an kadriyaj, moun k ap mache oblije swiv lari yo, travèse epi monte; yon dwòn ka vole tou dwat. Pitagò bay distans ki pi kout dwòn lan.", "es": "En un plano de ciudad en cuadrícula, quien camina sigue las calles, primero de lado y luego hacia arriba; un dron puede volar en línea recta. Pitágoras da la distancia más corta del dron."}
+   "focus": {
+    "en": "Distance between two points on a coordinate grid (use the built-in grapher)",
+    "fr": "Distance entre deux points d'un repère (avec le traceur intégré)",
+    "ht": "Distans ant de pwen sou yon kadriyaj kowòdone (sèvi ak grafè Akademi an)",
+    "es": "Distancia entre dos puntos en una cuadrícula de coordenadas (con el graficador integrado)"
+   },
+   "world": {
+    "en": "On a city map laid out as a grid, a walker must go along the streets, across and then up; a drone can fly straight. Pythagoras gives the drone's shorter distance.",
+    "fr": "Sur un plan de ville en quadrillage, un piéton suit les rues, d'abord en travers puis vers le haut ; un drone peut voler en ligne droite. Pythagore donne la distance plus courte du drone.",
+    "ht": "Sou yon plan vil ki fèt an kadriyaj, moun k ap mache oblije swiv lari yo, travèse epi monte; yon dwòn ka vole tou dwat. Pitagò bay distans ki pi kout dwòn lan.",
+    "es": "En un plano de ciudad en cuadrícula, quien camina sigue las calles, primero de lado y luego hacia arriba; un dron puede volar en línea recta. Pitágoras da la distancia más corta del dron."
+   }
   },
   {
-   "focus": {"en": "Friday review: mixed problems + explain one proof in words", "fr": "Révision du vendredi : problèmes variés + expliquer une démonstration avec des mots", "ht": "Revizyon vandredi: pwoblèm melanje + eksplike yon demonstrasyon ak mo", "es": "Repaso del viernes: problemas variados + explicar una demostración con palabras"},
-   "world": {"en": "In 1876 James A. Garfield, a member of Congress who later became US president, published his own proof of Pythagoras' theorem using a trapezoid.", "fr": "En 1876, James A. Garfield, membre du Congrès qui devint plus tard président des États-Unis, publia sa propre démonstration du théorème de Pythagore à l'aide d'un trapèze.", "ht": "An 1876, James A. Garfield, yon manm Kongrè a ki te vin prezidan Etazini apre, te pibliye pwòp demonstrasyon pa l pou teyorèm Pitagò ak yon trapèz.", "es": "En 1876, James A. Garfield, congresista que más tarde fue presidente de Estados Unidos, publicó su propia demostración del teorema de Pitágoras usando un trapecio."}
+   "focus": {
+    "en": "Friday review: mixed problems + explain one proof in words",
+    "fr": "Révision du vendredi : problèmes variés + expliquer une démonstration avec des mots",
+    "ht": "Revizyon vandredi: pwoblèm melanje + eksplike yon demonstrasyon ak mo",
+    "es": "Repaso del viernes: problemas variados + explicar una demostración con palabras"
+   },
+   "world": {
+    "en": "In 1876 James A. Garfield, a member of Congress who later became US president, published his own proof of Pythagoras' theorem using a trapezoid.",
+    "fr": "En 1876, James A. Garfield, membre du Congrès qui devint plus tard président des États-Unis, publia sa propre démonstration du théorème de Pythagore à l'aide d'un trapèze.",
+    "ht": "An 1876, James A. Garfield, yon manm Kongrè a ki te vin prezidan Etazini apre, te pibliye pwòp demonstrasyon pa l pou teyorèm Pitagò ak yon trapèz.",
+    "es": "En 1876, James A. Garfield, congresista que más tarde fue presidente de Estados Unidos, publicó su propia demostración del teorema de Pitágoras usando un trapecio."
+   }
   }
  ],
  "practice": [
-  {"type": "num", "q": {"en": "A right triangle has legs 6 cm and 8 cm. How long is the hypotenuse, in cm?", "fr": "Un triangle rectangle a des côtés de l'angle droit de 6 cm et 8 cm. Combien mesure l'hypoténuse, en cm ?", "ht": "Yon triyang rektang gen kote ang dwat 6 cm ak 8 cm. Konbyen ipoteniz la mezire, an cm?", "es": "Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la hipotenusa, en cm?"}, "a": "10", "calc": "sqrt(6^2+8^2)", "why": {"en": "6² + 8² = 36 + 64 = 100, and √100 = 10.", "fr": "6² + 8² = 36 + 64 = 100, et √100 = 10.", "ht": "6² + 8² = 36 + 64 = 100, epi √100 = 10.", "es": "6² + 8² = 36 + 64 = 100, y √100 = 10."}},
-  {"type": "num", "q": {"en": "A right triangle has legs 5 in and 12 in. How long is the hypotenuse, in inches?", "fr": "Un triangle rectangle a des côtés de l'angle droit de 5 pouces et 12 pouces. Combien mesure l'hypoténuse, en pouces ?", "ht": "Yon triyang rektang gen kote ang dwat 5 pous ak 12 pous. Konbyen ipoteniz la mezire, an pous?", "es": "Un triángulo rectángulo tiene catetos de 5 pulgadas y 12 pulgadas. ¿Cuánto mide la hipotenusa, en pulgadas?"}, "a": "13", "calc": "sqrt(5^2+12^2)", "why": {"en": "25 + 144 = 169 = 13².", "fr": "25 + 144 = 169 = 13².", "ht": "25 + 144 = 169 = 13².", "es": "25 + 144 = 169 = 13²."}},
-  {"type": "num", "q": {"en": "The hypotenuse of a right triangle is 25 and one leg is 7. How long is the other leg?", "fr": "L'hypoténuse d'un triangle rectangle mesure 25 et un côté de l'angle droit mesure 7. Combien mesure l'autre côté ?", "ht": "Ipoteniz yon triyang rektang mezire 25 epi yon kote ang dwat mezire 7. Konbyen lòt kote a mezire?", "es": "La hipotenusa de un triángulo rectángulo mide 25 y un cateto mide 7. ¿Cuánto mide el otro cateto?"}, "a": "24", "calc": "sqrt(25^2-7^2)", "why": {"en": "Subtract for a leg: 625 − 49 = 576, and √576 = 24.", "fr": "Pour un côté de l'angle droit, on soustrait : 625 − 49 = 576, et √576 = 24.", "ht": "Pou yon kote ang dwat, fè soustraksyon: 625 − 49 = 576, epi √576 = 24.", "es": "Para un cateto se resta: 625 − 49 = 576, y √576 = 24."}},
-  {"type": "num", "q": {"en": "A 13 ft ladder leans against a wall with its foot 5 ft from the wall. How high up the wall does it reach, in feet?", "fr": "Une échelle de 13 pieds est appuyée contre un mur, son pied à 5 pieds du mur. Jusqu'à quelle hauteur monte-t-elle, en pieds ?", "ht": "Yon nechèl 13 pye apiye sou yon mi, pye l a 5 pye de mi an. Ki wotè li rive sou mi an, an pye?", "es": "Una escalera de 13 pies está apoyada en una pared, con el pie a 5 pies de la pared. ¿Hasta qué altura llega, en pies?"}, "a": "12", "calc": "sqrt(13^2-5^2)", "why": {"en": "The ladder is the hypotenuse: 169 − 25 = 144, and √144 = 12.", "fr": "L'échelle est l'hypoténuse : 169 − 25 = 144, et √144 = 12.", "ht": "Nechèl la se ipoteniz la: 169 − 25 = 144, epi √144 = 12.", "es": "La escalera es la hipotenusa: 169 − 25 = 144, y √144 = 12."}},
-  {"type": "num", "q": {"en": "A rectangle is 9 in wide and 12 in long. How long is its diagonal, in inches?", "fr": "Un rectangle mesure 9 pouces de large et 12 pouces de long. Combien mesure sa diagonale, en pouces ?", "ht": "Yon rektang gen 9 pous lajè ak 12 pous longè. Konbyen dyagonal li mezire, an pous?", "es": "Un rectángulo mide 9 pulgadas de ancho y 12 de largo. ¿Cuánto mide su diagonal, en pulgadas?"}, "a": "15", "calc": "sqrt(9^2+12^2)", "why": {"en": "The diagonal splits the rectangle into two right triangles: 81 + 144 = 225 = 15².", "fr": "La diagonale coupe le rectangle en deux triangles rectangles : 81 + 144 = 225 = 15².", "ht": "Dyagonal la koupe rektang lan an de triyang rektang: 81 + 144 = 225 = 15².", "es": "La diagonal divide el rectángulo en dos triángulos rectángulos: 81 + 144 = 225 = 15²."}},
-  {"type": "num", "q": {"en": "A TV screen is 32 in wide and 24 in tall. Screens are measured along the diagonal. What size is this screen, in inches?", "fr": "Un écran de télé mesure 32 pouces de large et 24 pouces de haut. Les écrans se mesurent en diagonale. Quelle est la taille de cet écran, en pouces ?", "ht": "Yon ekran televizyon gen 32 pous lajè ak 24 pous wotè. Yo mezire ekran sou dyagonal la. Ki gwosè ekran sa a, an pous?", "es": "Una pantalla de televisión mide 32 pulgadas de ancho y 24 de alto. Las pantallas se miden en diagonal. ¿De qué tamaño es esta pantalla, en pulgadas?"}, "a": "40", "calc": "sqrt(32^2+24^2)", "why": {"en": "1024 + 576 = 1600, and √1600 = 40 (it is the 3-4-5 triangle scaled by 8).", "fr": "1024 + 576 = 1600, et √1600 = 40 (c'est le triangle 3-4-5 agrandi 8 fois).", "ht": "1024 + 576 = 1600, epi √1600 = 40 (se triyang 3-4-5 la miltipliye pa 8).", "es": "1024 + 576 = 1600, y √1600 = 40 (es el triángulo 3-4-5 multiplicado por 8)."}},
-  {"type": "num", "q": {"en": "A right triangle has legs 2 and 4. Give the exact length of the hypotenuse (type √20, sqrt(20) or 2√5).", "fr": "Un triangle rectangle a des côtés de l'angle droit de 2 et 4. Donne la longueur exacte de l'hypoténuse (tape √20, sqrt(20) ou 2√5).", "ht": "Yon triyang rektang gen kote ang dwat 2 ak 4. Bay longè egzak ipoteniz la (tape √20, sqrt(20) oswa 2√5).", "es": "Un triángulo rectángulo tiene catetos de 2 y 4. Da la longitud exacta de la hipotenusa (escribe √20, sqrt(20) o 2√5)."}, "a": "√20", "calc": "sqrt(2^2+4^2)", "why": {"en": "4 + 16 = 20, so c = √20 = √4 × √5 = 2√5 (about 4.47).", "fr": "4 + 16 = 20, donc c = √20 = √4 × √5 = 2√5 (environ 4,47).", "ht": "4 + 16 = 20, kidonk c = √20 = √4 × √5 = 2√5 (anviwon 4,47).", "es": "4 + 16 = 20, así que c = √20 = √4 × √5 = 2√5 (unos 4,47)."}},
-  {"type": "num", "q": {"en": "A square has sides of 5 cm. Give the exact length of its diagonal (type 5√2 or sqrt(50)).", "fr": "Un carré a des côtés de 5 cm. Donne la longueur exacte de sa diagonale (tape 5√2 ou sqrt(50)).", "ht": "Yon kare gen kote 5 cm. Bay longè egzak dyagonal li (tape 5√2 oswa sqrt(50)).", "es": "Un cuadrado tiene lados de 5 cm. Da la longitud exacta de su diagonal (escribe 5√2 o sqrt(50))."}, "a": "5√2", "calc": "sqrt(5^2+5^2)", "why": {"en": "25 + 25 = 50, and √50 = √25 × √2 = 5√2.", "fr": "25 + 25 = 50, et √50 = √25 × √2 = 5√2.", "ht": "25 + 25 = 50, epi √50 = √25 × √2 = 5√2.", "es": "25 + 25 = 50, y √50 = √25 × √2 = 5√2."}},
-  {"type": "mc", "q": {"en": "In a right triangle, the hypotenuse is…", "fr": "Dans un triangle rectangle, l'hypoténuse est…", "ht": "Nan yon triyang rektang, ipoteniz la se…", "es": "En un triángulo rectángulo, la hipotenusa es…"}, "o": {"en": ["the side at the bottom", "the longest side, opposite the right angle", "one of the two sides that make the right angle", "the shortest side"], "fr": ["le côté du bas", "le plus long côté, opposé à l'angle droit", "un des deux côtés qui forment l'angle droit", "le plus court côté"], "ht": ["kote ki anba a", "kote ki pi long lan, anfas ang dwat la", "youn nan de kote ki fè ang dwat la", "kote ki pi kout la"], "es": ["el lado de abajo", "el lado más largo, opuesto al ángulo recto", "uno de los dos lados que forman el ángulo recto", "el lado más corto"]}, "a": 1, "why": {"en": "The hypotenuse is always opposite the 90° angle, and it is always the longest side, however the triangle is turned.", "fr": "L'hypoténuse est toujours en face de l'angle de 90°, et c'est toujours le plus long côté, quelle que soit la position du triangle.", "ht": "Ipoteniz la toujou anfas ang 90° la, e se toujou kote ki pi long lan, kèlkeswa jan triyang lan vire.", "es": "La hipotenusa siempre está frente al ángulo de 90° y siempre es el lado más largo, gire como gire el triángulo."}},
-  {"type": "mc", "q": {"en": "Which three lengths make a right triangle?", "fr": "Quelles trois longueurs forment un triangle rectangle ?", "ht": "Ki twa longè ki fè yon triyang rektang?", "es": "¿Qué tres longitudes forman un triángulo rectángulo?"}, "o": {"en": ["4, 5, 6", "5, 12, 13", "6, 7, 8", "3, 5, 7"], "fr": ["4, 5, 6", "5, 12, 13", "6, 7, 8", "3, 5, 7"], "ht": ["4, 5, 6", "5, 12, 13", "6, 7, 8", "3, 5, 7"], "es": ["4, 5, 6", "5, 12, 13", "6, 7, 8", "3, 5, 7"]}, "a": 1, "why": {"en": "Converse: 5² + 12² = 25 + 144 = 169 = 13². For 4, 5, 6: 16 + 25 = 41, not 36.", "fr": "Réciproque : 5² + 12² = 25 + 144 = 169 = 13². Pour 4, 5, 6 : 16 + 25 = 41, et non 36.", "ht": "Resipwòk: 5² + 12² = 25 + 144 = 169 = 13². Pou 4, 5, 6: 16 + 25 = 41, se pa 36.", "es": "Recíproco: 5² + 12² = 25 + 144 = 169 = 13². Para 4, 5, 6: 16 + 25 = 41, no 36."}},
-  {"type": "mc", "q": {"en": "A triangle has sides 7, 24 and 25. Is it a right triangle?", "fr": "Un triangle a des côtés de 7, 24 et 25. Est-il rectangle ?", "ht": "Yon triyang gen kote 7, 24 ak 25. Èske se yon triyang rektang?", "es": "Un triángulo tiene lados de 7, 24 y 25. ¿Es rectángulo?"}, "o": {"en": ["Yes, because 7² + 24² = 25²", "No, because 7 + 24 is not 25", "Yes, because 25 is the longest side", "No, because 25 is an odd number"], "fr": ["Oui, car 7² + 24² = 25²", "Non, car 7 + 24 ne fait pas 25", "Oui, car 25 est le plus long côté", "Non, car 25 est un nombre impair"], "ht": ["Wi, paske 7² + 24² = 25²", "Non, paske 7 + 24 pa bay 25", "Wi, paske 25 se kote ki pi long lan", "Non, paske 25 se yon nonm enpè"], "es": ["Sí, porque 7² + 24² = 25²", "No, porque 7 + 24 no es 25", "Sí, porque 25 es el lado más largo", "No, porque 25 es un número impar"]}, "a": 0, "why": {"en": "49 + 576 = 625 = 25², so by the converse there is a right angle. Every triangle has a longest side, so that alone proves nothing.", "fr": "49 + 576 = 625 = 25², donc d'après la réciproque il y a un angle droit. Tout triangle a un plus long côté : cela seul ne prouve rien.", "ht": "49 + 576 = 625 = 25², kidonk dapre resipwòk la gen yon ang dwat. Tout triyang gen yon kote ki pi long, kidonk sa pou kont li pa pwouve anyen.", "es": "49 + 576 = 625 = 25², así que por el recíproco hay un ángulo recto. Todo triángulo tiene un lado más largo: eso solo no prueba nada."}},
-  {"type": "mc", "q": {"en": "A triangle has sides 6, 8 and 11. What is its largest angle?", "fr": "Un triangle a des côtés de 6, 8 et 11. Comment est son plus grand angle ?", "ht": "Yon triyang gen kote 6, 8 ak 11. Ki jan pi gwo ang li ye?", "es": "Un triángulo tiene lados de 6, 8 y 11. ¿Cómo es su ángulo mayor?"}, "o": {"en": ["acute (less than 90°)", "right (90°)", "obtuse (more than 90°)", "these lengths cannot make a triangle"], "fr": ["aigu (moins de 90°)", "droit (90°)", "obtus (plus de 90°)", "ces longueurs ne forment pas de triangle"], "ht": ["egi (mwens pase 90°)", "dwat (90°)", "obtiz (plis pase 90°)", "longè sa yo pa ka fè yon triyang"], "es": ["agudo (menos de 90°)", "recto (90°)", "obtuso (más de 90°)", "estas longitudes no forman un triángulo"]}, "a": 2, "why": {"en": "6² + 8² = 100, which is less than 11² = 121, so the largest angle is obtuse. (6 + 8 = 14 is more than 11, so it is a real triangle.)", "fr": "6² + 8² = 100, plus petit que 11² = 121, donc le plus grand angle est obtus. (6 + 8 = 14 dépasse 11 : c'est bien un triangle.)", "ht": "6² + 8² = 100, ki pi piti pase 11² = 121, kidonk pi gwo ang lan obtiz. (6 + 8 = 14 pi gwo pase 11, kidonk se yon vrè triyang.)", "es": "6² + 8² = 100, menor que 11² = 121, así que el ángulo mayor es obtuso. (6 + 8 = 14 es mayor que 11: sí es un triángulo.)"}},
-  {"type": "num", "q": {"en": "Find the distance between the points (1, 2) and (4, 6).", "fr": "Calcule la distance entre les points (1, 2) et (4, 6).", "ht": "Jwenn distans ant pwen (1, 2) ak (4, 6).", "es": "Halla la distancia entre los puntos (1, 2) y (4, 6)."}, "a": "5", "calc": "sqrt((4-1)^2+(6-2)^2)", "why": {"en": "Across 3, up 4: √(9 + 16) = √25 = 5.", "fr": "3 en travers, 4 vers le haut : √(9 + 16) = √25 = 5.", "ht": "3 sou kote, 4 monte: √(9 + 16) = √25 = 5.", "es": "3 de lado, 4 hacia arriba: √(9 + 16) = √25 = 5."}},
-  {"type": "num", "q": {"en": "Find the distance between the points (−2, 3) and (4, −5).", "fr": "Calcule la distance entre les points (−2, 3) et (4, −5).", "ht": "Jwenn distans ant pwen (−2, 3) ak (4, −5).", "es": "Halla la distancia entre los puntos (−2, 3) y (4, −5)."}, "a": "10", "calc": "sqrt((4-(-2))^2+(-5-3)^2)", "why": {"en": "Across 4 − (−2) = 6, down 3 − (−5) = 8: √(36 + 64) = √100 = 10. A length is never negative.", "fr": "En travers 4 − (−2) = 6, vers le bas 3 − (−5) = 8 : √(36 + 64) = √100 = 10. Une longueur n'est jamais négative.", "ht": "Sou kote 4 − (−2) = 6, desann 3 − (−5) = 8: √(36 + 64) = √100 = 10. Yon longè pa janm negatif.", "es": "De lado 4 − (−2) = 6, hacia abajo 3 − (−5) = 8: √(36 + 64) = √100 = 10. Una longitud nunca es negativa."}},
-  {"type": "num", "q": {"en": "Find the distance between the points (−3, −1) and (2, 11).", "fr": "Calcule la distance entre les points (−3, −1) et (2, 11).", "ht": "Jwenn distans ant pwen (−3, −1) ak (2, 11).", "es": "Halla la distancia entre los puntos (−3, −1) y (2, 11)."}, "a": "13", "calc": "sqrt((2-(-3))^2+(11-(-1))^2)", "why": {"en": "Across 5, up 12: √(25 + 144) = √169 = 13.", "fr": "5 en travers, 12 vers le haut : √(25 + 144) = √169 = 13.", "ht": "5 sou kote, 12 monte: √(25 + 144) = √169 = 13.", "es": "5 de lado, 12 hacia arriba: √(25 + 144) = √169 = 13."}},
-  {"type": "mc", "q": {"en": "On a baseball field the four bases form a square with sides of 90 ft. About how far is it from home plate straight across to second base (the diagonal)?", "fr": "Sur un terrain de baseball, les quatre bases forment un carré de 90 pieds de côté. Quelle est environ la distance du marbre jusqu'à la deuxième base, en diagonale ?", "ht": "Sou yon teren bezbòl, kat baz yo fè yon kare ki gen kote 90 pye. Anviwon ki distans genyen depi baz lakay rive dezyèm baz, sou dyagonal la?", "es": "En un campo de béisbol las cuatro bases forman un cuadrado de 90 pies de lado. ¿Más o menos qué distancia hay del plato a la segunda base, en diagonal?"}, "o": {"en": ["90 ft", "about 127 ft", "180 ft", "about 156 ft"], "fr": ["90 pieds", "environ 127 pieds", "180 pieds", "environ 156 pieds"], "ht": ["90 pye", "anviwon 127 pye", "180 pye", "anviwon 156 pye"], "es": ["90 pies", "unos 127 pies", "180 pies", "unos 156 pies"]}, "a": 1, "why": {"en": "√(90² + 90²) = √16 200 = 90√2 ≈ 127.3 ft: longer than one side, shorter than two sides.", "fr": "√(90² + 90²) = √16 200 = 90√2 ≈ 127,3 pieds : plus qu'un côté, moins que deux côtés.", "ht": "√(90² + 90²) = √16 200 = 90√2 ≈ 127,3 pye: pi long pase yon kote, pi kout pase de kote.", "es": "√(90² + 90²) = √16 200 = 90√2 ≈ 127,3 pies: más que un lado, menos que dos lados."}}
+  {
+   "type": "num",
+   "q": {
+    "en": "A right triangle has legs 6 cm and 8 cm. How long is the hypotenuse, in cm?",
+    "fr": "Un triangle rectangle a des côtés de l'angle droit de 6 cm et 8 cm. Combien mesure l'hypoténuse, en cm ?",
+    "ht": "Yon triyang rektang gen kote ang dwat 6 cm ak 8 cm. Konbyen ipoteniz la mezire, an cm?",
+    "es": "Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la hipotenusa, en cm?"
+   },
+   "a": "10",
+   "calc": "sqrt(6^2+8^2)",
+   "why": {
+    "en": "6² + 8² = 36 + 64 = 100, and √100 = 10.",
+    "fr": "6² + 8² = 36 + 64 = 100, et √100 = 10.",
+    "ht": "6² + 8² = 36 + 64 = 100, epi √100 = 10.",
+    "es": "6² + 8² = 36 + 64 = 100, y √100 = 10."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A right triangle has legs 5 in and 12 in. How long is the hypotenuse, in inches?",
+    "fr": "Un triangle rectangle a des côtés de l'angle droit de 5 pouces et 12 pouces. Combien mesure l'hypoténuse, en pouces ?",
+    "ht": "Yon triyang rektang gen kote ang dwat 5 pous ak 12 pous. Konbyen ipoteniz la mezire, an pous?",
+    "es": "Un triángulo rectángulo tiene catetos de 5 pulgadas y 12 pulgadas. ¿Cuánto mide la hipotenusa, en pulgadas?"
+   },
+   "a": "13",
+   "calc": "sqrt(5^2+12^2)",
+   "why": {
+    "en": "25 + 144 = 169 = 13².",
+    "fr": "25 + 144 = 169 = 13².",
+    "ht": "25 + 144 = 169 = 13².",
+    "es": "25 + 144 = 169 = 13²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "The hypotenuse of a right triangle is 25 and one leg is 7. How long is the other leg?",
+    "fr": "L'hypoténuse d'un triangle rectangle mesure 25 et un côté de l'angle droit mesure 7. Combien mesure l'autre côté ?",
+    "ht": "Ipoteniz yon triyang rektang mezire 25 epi yon kote ang dwat mezire 7. Konbyen lòt kote a mezire?",
+    "es": "La hipotenusa de un triángulo rectángulo mide 25 y un cateto mide 7. ¿Cuánto mide el otro cateto?"
+   },
+   "a": "24",
+   "calc": "sqrt(25^2-7^2)",
+   "why": {
+    "en": "Subtract for a leg: 625 − 49 = 576, and √576 = 24.",
+    "fr": "Pour un côté de l'angle droit, on soustrait : 625 − 49 = 576, et √576 = 24.",
+    "ht": "Pou yon kote ang dwat, fè soustraksyon: 625 − 49 = 576, epi √576 = 24.",
+    "es": "Para un cateto se resta: 625 − 49 = 576, y √576 = 24."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A 13 ft ladder leans against a wall with its foot 5 ft from the wall. How high up the wall does it reach, in feet?",
+    "fr": "Une échelle de 13 pieds est appuyée contre un mur, son pied à 5 pieds du mur. Jusqu'à quelle hauteur monte-t-elle, en pieds ?",
+    "ht": "Yon nechèl 13 pye apiye sou yon mi, pye l a 5 pye de mi an. Ki wotè li rive sou mi an, an pye?",
+    "es": "Una escalera de 13 pies está apoyada en una pared, con el pie a 5 pies de la pared. ¿Hasta qué altura llega, en pies?"
+   },
+   "a": "12",
+   "calc": "sqrt(13^2-5^2)",
+   "why": {
+    "en": "The ladder is the hypotenuse: 169 − 25 = 144, and √144 = 12.",
+    "fr": "L'échelle est l'hypoténuse : 169 − 25 = 144, et √144 = 12.",
+    "ht": "Nechèl la se ipoteniz la: 169 − 25 = 144, epi √144 = 12.",
+    "es": "La escalera es la hipotenusa: 169 − 25 = 144, y √144 = 12."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A rectangle is 9 in wide and 12 in long. How long is its diagonal, in inches?",
+    "fr": "Un rectangle mesure 9 pouces de large et 12 pouces de long. Combien mesure sa diagonale, en pouces ?",
+    "ht": "Yon rektang gen 9 pous lajè ak 12 pous longè. Konbyen dyagonal li mezire, an pous?",
+    "es": "Un rectángulo mide 9 pulgadas de ancho y 12 de largo. ¿Cuánto mide su diagonal, en pulgadas?"
+   },
+   "a": "15",
+   "calc": "sqrt(9^2+12^2)",
+   "why": {
+    "en": "The diagonal splits the rectangle into two right triangles: 81 + 144 = 225 = 15².",
+    "fr": "La diagonale coupe le rectangle en deux triangles rectangles : 81 + 144 = 225 = 15².",
+    "ht": "Dyagonal la koupe rektang lan an de triyang rektang: 81 + 144 = 225 = 15².",
+    "es": "La diagonal divide el rectángulo en dos triángulos rectángulos: 81 + 144 = 225 = 15²."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A TV screen is 32 in wide and 24 in tall. Screens are measured along the diagonal. What size is this screen, in inches?",
+    "fr": "Un écran de télé mesure 32 pouces de large et 24 pouces de haut. Les écrans se mesurent en diagonale. Quelle est la taille de cet écran, en pouces ?",
+    "ht": "Yon ekran televizyon gen 32 pous lajè ak 24 pous wotè. Yo mezire ekran sou dyagonal la. Ki gwosè ekran sa a, an pous?",
+    "es": "Una pantalla de televisión mide 32 pulgadas de ancho y 24 de alto. Las pantallas se miden en diagonal. ¿De qué tamaño es esta pantalla, en pulgadas?"
+   },
+   "a": "40",
+   "calc": "sqrt(32^2+24^2)",
+   "why": {
+    "en": "1024 + 576 = 1600, and √1600 = 40 (it is the 3-4-5 triangle scaled by 8).",
+    "fr": "1024 + 576 = 1600, et √1600 = 40 (c'est le triangle 3-4-5 agrandi 8 fois).",
+    "ht": "1024 + 576 = 1600, epi √1600 = 40 (se triyang 3-4-5 la miltipliye pa 8).",
+    "es": "1024 + 576 = 1600, y √1600 = 40 (es el triángulo 3-4-5 multiplicado por 8)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A right triangle has legs 2 and 4. Give the exact length of the hypotenuse (type √20, sqrt(20) or 2√5).",
+    "fr": "Un triangle rectangle a des côtés de l'angle droit de 2 et 4. Donne la longueur exacte de l'hypoténuse (tape √20, sqrt(20) ou 2√5).",
+    "ht": "Yon triyang rektang gen kote ang dwat 2 ak 4. Bay longè egzak ipoteniz la (tape √20, sqrt(20) oswa 2√5).",
+    "es": "Un triángulo rectángulo tiene catetos de 2 y 4. Da la longitud exacta de la hipotenusa (escribe √20, sqrt(20) o 2√5)."
+   },
+   "a": "√20",
+   "calc": "sqrt(2^2+4^2)",
+   "why": {
+    "en": "4 + 16 = 20, so c = √20 = √4 × √5 = 2√5 (about 4.47).",
+    "fr": "4 + 16 = 20, donc c = √20 = √4 × √5 = 2√5 (environ 4,47).",
+    "ht": "4 + 16 = 20, kidonk c = √20 = √4 × √5 = 2√5 (anviwon 4,47).",
+    "es": "4 + 16 = 20, así que c = √20 = √4 × √5 = 2√5 (unos 4,47)."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A square has sides of 5 cm. Give the exact length of its diagonal (type 5√2 or sqrt(50)).",
+    "fr": "Un carré a des côtés de 5 cm. Donne la longueur exacte de sa diagonale (tape 5√2 ou sqrt(50)).",
+    "ht": "Yon kare gen kote 5 cm. Bay longè egzak dyagonal li (tape 5√2 oswa sqrt(50)).",
+    "es": "Un cuadrado tiene lados de 5 cm. Da la longitud exacta de su diagonal (escribe 5√2 o sqrt(50))."
+   },
+   "a": "5√2",
+   "calc": "sqrt(5^2+5^2)",
+   "why": {
+    "en": "25 + 25 = 50, and √50 = √25 × √2 = 5√2.",
+    "fr": "25 + 25 = 50, et √50 = √25 × √2 = 5√2.",
+    "ht": "25 + 25 = 50, epi √50 = √25 × √2 = 5√2.",
+    "es": "25 + 25 = 50, y √50 = √25 × √2 = 5√2."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "In a right triangle, the hypotenuse is…",
+    "fr": "Dans un triangle rectangle, l'hypoténuse est…",
+    "ht": "Nan yon triyang rektang, ipoteniz la se…",
+    "es": "En un triángulo rectángulo, la hipotenusa es…"
+   },
+   "o": {
+    "en": [
+     "the side at the bottom",
+     "the longest side, opposite the right angle",
+     "one of the two sides that make the right angle",
+     "the shortest side"
+    ],
+    "fr": [
+     "le côté du bas",
+     "le plus long côté, opposé à l'angle droit",
+     "un des deux côtés qui forment l'angle droit",
+     "le plus court côté"
+    ],
+    "ht": [
+     "kote ki anba a",
+     "kote ki pi long lan, anfas ang dwat la",
+     "youn nan de kote ki fè ang dwat la",
+     "kote ki pi kout la"
+    ],
+    "es": [
+     "el lado de abajo",
+     "el lado más largo, opuesto al ángulo recto",
+     "uno de los dos lados que forman el ángulo recto",
+     "el lado más corto"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "The hypotenuse is always opposite the 90° angle, and it is always the longest side, however the triangle is turned.",
+    "fr": "L'hypoténuse est toujours en face de l'angle de 90°, et c'est toujours le plus long côté, quelle que soit la position du triangle.",
+    "ht": "Ipoteniz la toujou anfas ang 90° la, e se toujou kote ki pi long lan, kèlkeswa jan triyang lan vire.",
+    "es": "La hipotenusa siempre está frente al ángulo de 90° y siempre es el lado más largo, gire como gire el triángulo."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which three lengths make a right triangle?",
+    "fr": "Quelles trois longueurs forment un triangle rectangle ?",
+    "ht": "Ki twa longè ki fè yon triyang rektang?",
+    "es": "¿Qué tres longitudes forman un triángulo rectángulo?"
+   },
+   "o": {
+    "en": [
+     "4, 5, 6",
+     "5, 12, 13",
+     "6, 7, 8",
+     "3, 5, 7"
+    ],
+    "fr": [
+     "4, 5, 6",
+     "5, 12, 13",
+     "6, 7, 8",
+     "3, 5, 7"
+    ],
+    "ht": [
+     "4, 5, 6",
+     "5, 12, 13",
+     "6, 7, 8",
+     "3, 5, 7"
+    ],
+    "es": [
+     "4, 5, 6",
+     "5, 12, 13",
+     "6, 7, 8",
+     "3, 5, 7"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "Converse: 5² + 12² = 25 + 144 = 169 = 13². For 4, 5, 6: 16 + 25 = 41, not 36.",
+    "fr": "Réciproque : 5² + 12² = 25 + 144 = 169 = 13². Pour 4, 5, 6 : 16 + 25 = 41, et non 36.",
+    "ht": "Resipwòk: 5² + 12² = 25 + 144 = 169 = 13². Pou 4, 5, 6: 16 + 25 = 41, se pa 36.",
+    "es": "Recíproco: 5² + 12² = 25 + 144 = 169 = 13². Para 4, 5, 6: 16 + 25 = 41, no 36."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A triangle has sides 7, 24 and 25. Is it a right triangle?",
+    "fr": "Un triangle a des côtés de 7, 24 et 25. Est-il rectangle ?",
+    "ht": "Yon triyang gen kote 7, 24 ak 25. Èske se yon triyang rektang?",
+    "es": "Un triángulo tiene lados de 7, 24 y 25. ¿Es rectángulo?"
+   },
+   "o": {
+    "en": [
+     "Yes, because 7² + 24² = 25²",
+     "No, because 7 + 24 is not 25",
+     "Yes, because 25 is the longest side",
+     "No, because 25 is an odd number"
+    ],
+    "fr": [
+     "Oui, car 7² + 24² = 25²",
+     "Non, car 7 + 24 ne fait pas 25",
+     "Oui, car 25 est le plus long côté",
+     "Non, car 25 est un nombre impair"
+    ],
+    "ht": [
+     "Wi, paske 7² + 24² = 25²",
+     "Non, paske 7 + 24 pa bay 25",
+     "Wi, paske 25 se kote ki pi long lan",
+     "Non, paske 25 se yon nonm enpè"
+    ],
+    "es": [
+     "Sí, porque 7² + 24² = 25²",
+     "No, porque 7 + 24 no es 25",
+     "Sí, porque 25 es el lado más largo",
+     "No, porque 25 es un número impar"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "49 + 576 = 625 = 25², so by the converse there is a right angle. Every triangle has a longest side, so that alone proves nothing.",
+    "fr": "49 + 576 = 625 = 25², donc d'après la réciproque il y a un angle droit. Tout triangle a un plus long côté : cela seul ne prouve rien.",
+    "ht": "49 + 576 = 625 = 25², kidonk dapre resipwòk la gen yon ang dwat. Tout triyang gen yon kote ki pi long, kidonk sa pou kont li pa pwouve anyen.",
+    "es": "49 + 576 = 625 = 25², así que por el recíproco hay un ángulo recto. Todo triángulo tiene un lado más largo: eso solo no prueba nada."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "A triangle has sides 6, 8 and 11. What is its largest angle?",
+    "fr": "Un triangle a des côtés de 6, 8 et 11. Comment est son plus grand angle ?",
+    "ht": "Yon triyang gen kote 6, 8 ak 11. Ki jan pi gwo ang li ye?",
+    "es": "Un triángulo tiene lados de 6, 8 y 11. ¿Cómo es su ángulo mayor?"
+   },
+   "o": {
+    "en": [
+     "acute (less than 90°)",
+     "right (90°)",
+     "obtuse (more than 90°)",
+     "these lengths cannot make a triangle"
+    ],
+    "fr": [
+     "aigu (moins de 90°)",
+     "droit (90°)",
+     "obtus (plus de 90°)",
+     "ces longueurs ne forment pas de triangle"
+    ],
+    "ht": [
+     "egi (mwens pase 90°)",
+     "dwat (90°)",
+     "obtiz (plis pase 90°)",
+     "longè sa yo pa ka fè yon triyang"
+    ],
+    "es": [
+     "agudo (menos de 90°)",
+     "recto (90°)",
+     "obtuso (más de 90°)",
+     "estas longitudes no forman un triángulo"
+    ]
+   },
+   "a": 2,
+   "why": {
+    "en": "6² + 8² = 100, which is less than 11² = 121, so the largest angle is obtuse. (6 + 8 = 14 is more than 11, so it is a real triangle.)",
+    "fr": "6² + 8² = 100, plus petit que 11² = 121, donc le plus grand angle est obtus. (6 + 8 = 14 dépasse 11 : c'est bien un triangle.)",
+    "ht": "6² + 8² = 100, ki pi piti pase 11² = 121, kidonk pi gwo ang lan obtiz. (6 + 8 = 14 pi gwo pase 11, kidonk se yon vrè triyang.)",
+    "es": "6² + 8² = 100, menor que 11² = 121, así que el ángulo mayor es obtuso. (6 + 8 = 14 es mayor que 11: sí es un triángulo.)"
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the distance between the points (1, 2) and (4, 6).",
+    "fr": "Calcule la distance entre les points (1, 2) et (4, 6).",
+    "ht": "Jwenn distans ant pwen (1, 2) ak (4, 6).",
+    "es": "Halla la distancia entre los puntos (1, 2) y (4, 6)."
+   },
+   "a": "5",
+   "calc": "sqrt((4-1)^2+(6-2)^2)",
+   "why": {
+    "en": "Across 3, up 4: √(9 + 16) = √25 = 5.",
+    "fr": "3 en travers, 4 vers le haut : √(9 + 16) = √25 = 5.",
+    "ht": "3 sou kote, 4 monte: √(9 + 16) = √25 = 5.",
+    "es": "3 de lado, 4 hacia arriba: √(9 + 16) = √25 = 5."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the distance between the points (−2, 3) and (4, −5).",
+    "fr": "Calcule la distance entre les points (−2, 3) et (4, −5).",
+    "ht": "Jwenn distans ant pwen (−2, 3) ak (4, −5).",
+    "es": "Halla la distancia entre los puntos (−2, 3) y (4, −5)."
+   },
+   "a": "10",
+   "calc": "sqrt((4-(-2))^2+(-5-3)^2)",
+   "why": {
+    "en": "Across 4 − (−2) = 6, down 3 − (−5) = 8: √(36 + 64) = √100 = 10. A length is never negative.",
+    "fr": "En travers 4 − (−2) = 6, vers le bas 3 − (−5) = 8 : √(36 + 64) = √100 = 10. Une longueur n'est jamais négative.",
+    "ht": "Sou kote 4 − (−2) = 6, desann 3 − (−5) = 8: √(36 + 64) = √100 = 10. Yon longè pa janm negatif.",
+    "es": "De lado 4 − (−2) = 6, hacia abajo 3 − (−5) = 8: √(36 + 64) = √100 = 10. Una longitud nunca es negativa."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Find the distance between the points (−3, −1) and (2, 11).",
+    "fr": "Calcule la distance entre les points (−3, −1) et (2, 11).",
+    "ht": "Jwenn distans ant pwen (−3, −1) ak (2, 11).",
+    "es": "Halla la distancia entre los puntos (−3, −1) y (2, 11)."
+   },
+   "a": "13",
+   "calc": "sqrt((2-(-3))^2+(11-(-1))^2)",
+   "why": {
+    "en": "Across 5, up 12: √(25 + 144) = √169 = 13.",
+    "fr": "5 en travers, 12 vers le haut : √(25 + 144) = √169 = 13.",
+    "ht": "5 sou kote, 12 monte: √(25 + 144) = √169 = 13.",
+    "es": "5 de lado, 12 hacia arriba: √(25 + 144) = √169 = 13."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "On a baseball field the four bases form a square with sides of 90 ft. About how far is it from home plate straight across to second base (the diagonal)?",
+    "fr": "Sur un terrain de baseball, les quatre bases forment un carré de 90 pieds de côté. Quelle est environ la distance du marbre jusqu'à la deuxième base, en diagonale ?",
+    "ht": "Sou yon teren bezbòl, kat baz yo fè yon kare ki gen kote 90 pye. Anviwon ki distans genyen depi baz lakay rive dezyèm baz, sou dyagonal la?",
+    "es": "En un campo de béisbol las cuatro bases forman un cuadrado de 90 pies de lado. ¿Más o menos qué distancia hay del plato a la segunda base, en diagonal?"
+   },
+   "o": {
+    "en": [
+     "90 ft",
+     "about 127 ft",
+     "180 ft",
+     "about 156 ft"
+    ],
+    "fr": [
+     "90 pieds",
+     "environ 127 pieds",
+     "180 pieds",
+     "environ 156 pieds"
+    ],
+    "ht": [
+     "90 pye",
+     "anviwon 127 pye",
+     "180 pye",
+     "anviwon 156 pye"
+    ],
+    "es": [
+     "90 pies",
+     "unos 127 pies",
+     "180 pies",
+     "unos 156 pies"
+    ]
+   },
+   "a": 1,
+   "why": {
+    "en": "√(90² + 90²) = √16 200 = 90√2 ≈ 127.3 ft: longer than one side, shorter than two sides.",
+    "fr": "√(90² + 90²) = √16 200 = 90√2 ≈ 127,3 pieds : plus qu'un côté, moins que deux côtés.",
+    "ht": "√(90² + 90²) = √16 200 = 90√2 ≈ 127,3 pye: pi long pase yon kote, pi kout pase de kote.",
+    "es": "√(90² + 90²) = √16 200 = 90√2 ≈ 127,3 pies: más que un lado, menos que dos lados."
+   }
+  }
  ],
  "stretch": [
-  {"en": "A box is 3 in by 4 in by 12 in. What is the longest straight pencil that fits inside, from one bottom corner to the opposite top corner? (Use Pythagoras twice: first the diagonal of the bottom, then the slanted diagonal.)", "fr": "Une boîte mesure 3 × 4 × 12 pouces. Quel est le plus long crayon droit qui tient dedans, d'un coin du fond au coin opposé du haut ? (Utilise Pythagore deux fois : d'abord la diagonale du fond, puis la diagonale qui monte.)", "ht": "Yon bwat mezire 3 pous sou 4 pous sou 12 pous. Ki kreyon dwat ki pi long ki ka antre ladan l, soti nan yon kwen anba rive nan kwen anfas anwo a? (Sèvi ak Pitagò de fwa: anvan dyagonal anba a, apre dyagonal ki monte a.)", "es": "Una caja mide 3 × 4 × 12 pulgadas. ¿Cuál es el lápiz recto más largo que cabe dentro, de una esquina de abajo a la esquina opuesta de arriba? (Usa Pitágoras dos veces: primero la diagonal del fondo y luego la diagonal que sube.)"},
-  {"en": "Use the built-in sheet to search for Pythagorean triples: put a in one column and b in another, compute a² + b² and its square root, and list every whole-number triple with a hypotenuse up to 30. Which ones are just bigger copies of 3-4-5?", "fr": "Avec le tableur intégré, cherche des triplets de Pythagore : a dans une colonne, b dans une autre, calcule a² + b² et sa racine carrée, et liste tous les triplets entiers dont l'hypoténuse vaut au plus 30. Lesquels sont des agrandissements de 3-4-5 ?", "ht": "Sèvi ak fèy kalkil Akademi an pou chèche triplè Pitagò: mete a nan yon kolòn, b nan yon lòt, kalkile a² + b² ak rasin kare l, epi fè lis tout triplè nonm antye ki gen ipoteniz jiska 30. Kilès ki se 3-4-5 agrandi sèlman?", "es": "Con la hoja de cálculo integrada, busca ternas pitagóricas: pon a en una columna y b en otra, calcula a² + b² y su raíz cuadrada, y anota todas las ternas de números enteros con hipotenusa hasta 30. ¿Cuáles son solo copias más grandes de 3-4-5?"},
-  {"en": "Garfield's proof, in words (no drawing needed): two copies of a right triangle with legs a and b, placed with a third triangle between them, make a trapezoid with parallel sides a and b and height a + b. Write the trapezoid's area in two ways and show, step by step, that the two expressions give a² + b² = c².", "fr": "La démonstration de Garfield, en mots (sans dessin) : deux copies d'un triangle rectangle de côtés a et b, avec un troisième triangle entre elles, forment un trapèze dont les côtés parallèles mesurent a et b et la hauteur a + b. Écris l'aire du trapèze de deux façons et montre, étape par étape, que les deux expressions donnent a² + b² = c².", "ht": "Demonstrasyon Garfield la, an mo (pa bezwen desen): de kopi yon triyang rektang ki gen kote a ak b, ak yon twazyèm triyang ant yo, fè yon trapèz ki gen kote paralèl a ak b ak wotè a + b. Ekri sifas trapèz la de fason epi montre, etap pa etap, de ekspresyon yo bay a² + b² = c².", "es": "La demostración de Garfield, con palabras (sin dibujar): dos copias de un triángulo rectángulo de catetos a y b, con un tercer triángulo entre ellas, forman un trapecio con lados paralelos a y b y altura a + b. Escribe el área del trapecio de dos maneras y muestra, paso a paso, que las dos expresiones dan a² + b² = c²."}
+  {
+   "en": "A box is 3 in by 4 in by 12 in. What is the longest straight pencil that fits inside, from one bottom corner to the opposite top corner? (Use Pythagoras twice: first the diagonal of the bottom, then the slanted diagonal.)",
+   "fr": "Une boîte mesure 3 × 4 × 12 pouces. Quel est le plus long crayon droit qui tient dedans, d'un coin du fond au coin opposé du haut ? (Utilise Pythagore deux fois : d'abord la diagonale du fond, puis la diagonale qui monte.)",
+   "ht": "Yon bwat mezire 3 pous sou 4 pous sou 12 pous. Ki kreyon dwat ki pi long ki ka antre ladan l, soti nan yon kwen anba rive nan kwen anfas anwo a? (Sèvi ak Pitagò de fwa: anvan dyagonal anba a, apre dyagonal ki monte a.)",
+   "es": "Una caja mide 3 × 4 × 12 pulgadas. ¿Cuál es el lápiz recto más largo que cabe dentro, de una esquina de abajo a la esquina opuesta de arriba? (Usa Pitágoras dos veces: primero la diagonal del fondo y luego la diagonal que sube.)"
+  },
+  {
+   "en": "Use the built-in sheet to search for Pythagorean triples: put a in one column and b in another, compute a² + b² and its square root, and list every whole-number triple with a hypotenuse up to 30. Which ones are just bigger copies of 3-4-5?",
+   "fr": "Avec le tableur intégré, cherche des triplets de Pythagore : a dans une colonne, b dans une autre, calcule a² + b² et sa racine carrée, et liste tous les triplets entiers dont l'hypoténuse vaut au plus 30. Lesquels sont des agrandissements de 3-4-5 ?",
+   "ht": "Sèvi ak fèy kalkil Akademi an pou chèche triplè Pitagò: mete a nan yon kolòn, b nan yon lòt, kalkile a² + b² ak rasin kare l, epi fè lis tout triplè nonm antye ki gen ipoteniz jiska 30. Kilès ki se 3-4-5 agrandi sèlman?",
+   "es": "Con la hoja de cálculo integrada, busca ternas pitagóricas: pon a en una columna y b en otra, calcula a² + b² y su raíz cuadrada, y anota todas las ternas de números enteros con hipotenusa hasta 30. ¿Cuáles son solo copias más grandes de 3-4-5?"
+  },
+  {
+   "en": "Garfield's proof, in words (no drawing needed): two copies of a right triangle with legs a and b, placed with a third triangle between them, make a trapezoid with parallel sides a and b and height a + b. Write the trapezoid's area in two ways and show, step by step, that the two expressions give a² + b² = c².",
+   "fr": "La démonstration de Garfield, en mots (sans dessin) : deux copies d'un triangle rectangle de côtés a et b, avec un troisième triangle entre elles, forment un trapèze dont les côtés parallèles mesurent a et b et la hauteur a + b. Écris l'aire du trapèze de deux façons et montre, étape par étape, que les deux expressions donnent a² + b² = c².",
+   "ht": "Demonstrasyon Garfield la, an mo (pa bezwen desen): de kopi yon triyang rektang ki gen kote a ak b, ak yon twazyèm triyang ant yo, fè yon trapèz ki gen kote paralèl a ak b ak wotè a + b. Ekri sifas trapèz la de fason epi montre, etap pa etap, de ekspresyon yo bay a² + b² = c².",
+   "es": "La demostración de Garfield, con palabras (sin dibujar): dos copias de un triángulo rectángulo de catetos a y b, con un tercer triángulo entre ellas, forman un trapecio con lados paralelos a y b y altura a + b. Escribe el área del trapecio de dos maneras y muestra, paso a paso, que las dos expresiones dan a² + b² = c²."
+  }
  ],
  "task": {
   "en": "With a parent and a tape measure, test whether a corner at home is a right angle with the 3-4-5 rule (a table top, a door frame or a rug): measure 3 units along one edge and 4 units along the other, mark both points, then measure between the marks. Type your three measurements and say whether the corner is square. Bigger corners can use 6-8-10.",
@@ -130,22 +754,22 @@
  "advanced": {
   "explain": {
    "en": [
-    "PYTHAGORAS IN THREE DIMENSIONS (one step beyond this lesson). The theorem works inside solids too: use it twice. In a box (a cuboid) 3 cm by 4 cm by 12 cm, the diagonal across the floor is √(3² + 4²) = 5 cm. That floor diagonal and the 12 cm upright edge make a new right triangle standing inside the box, so the longest straight line from one corner to the opposite corner (the space diagonal) is √(5² + 12²) = 13 cm. The two steps join into one rule: d² = a² + b² + c², so d = √(9 + 16 + 144) = √169 = 13. Builders, packers and engineers use it: a suitcase 70 cm by 50 cm by 40 cm has a space diagonal of √(4,900 + 2,500 + 1,600) = √9,000, about 94.9 cm, so a 1 m stick will not fit in it, not even corner to corner.",
+    "PYTHAGORAS IN THREE DIMENSIONS. The theorem works inside solids too: use it twice. In a box (a cuboid) 3 cm by 4 cm by 12 cm, the diagonal across the floor is √(3² + 4²) = 5 cm. That floor diagonal and the 12 cm upright edge make a new right triangle standing inside the box, so the longest straight line from one corner to the opposite corner (the space diagonal) is √(5² + 12²) = 13 cm. The two steps join into one rule: d² = a² + b² + c², so d = √(9 + 16 + 144) = √169 = 13. Builders, packers and engineers use it: a suitcase 70 cm by 50 cm by 40 cm has a space diagonal of √(4,900 + 2,500 + 1,600) = √9,000, about 94.9 cm, so a 1 m stick will not fit in it, not even corner to corner.",
     "EXACT LENGTHS AND TWO SPECIAL TRIANGLES. Mathematicians keep exact answers as surds (square roots). To simplify one, take out a square factor: √50 = √(25 × 2) = 5√2 and √72 = √(36 × 2) = 6√2. Two triangles appear everywhere. Cut a square of side 1 along its diagonal: you get a right triangle with sides 1, 1 and √2 and angles 45°, 45°, 90°. Cut an equilateral triangle of side 2 down the middle: you get sides 1, √3 and 2 and angles 30°, 60°, 90°. So an equilateral triangle of side 6 has height √(6² − 3²) = √27 = 3√3 and area ½ × 6 × 3√3 = 9√3. Whole-number solutions such as 3, 4, 5 are called Pythagorean triples, and any two whole numbers m > n make one: m² − n², 2mn and m² + n² (m = 2, n = 1 gives 3, 4, 5; m = 3, n = 2 gives 5, 12, 13). Euclid's Elements (Alexandria, about 300 BCE) gives a method equivalent to this one, but the rule is far older than Pythagoras: a Babylonian clay tablet called Plimpton 322, from about 1800 BCE, lists numbers that belong to such triangles; the Indian Sulba Sutras (perhaps 800–500 BCE) and the later Chinese Zhoubi Suanjing also state the rule.",
     "COORDINATE GEOMETRY. From (x₁, y₁) to (x₂, y₂) the distance is d = √((x₂ − x₁)² + (y₂ − y₁)²), and the midpoint is the average of the coordinates: ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). A circle with centre (0, 0) and radius r is every point at distance r from the centre, so its equation is x² + y² = r². The point (6, 8) is on the circle x² + y² = 100 because 36 + 64 = 100; the point (7, 7) gives 49 + 49 = 98, less than 100, so it is just inside. You can also find a right angle without a protractor: work out the three squared distances and test the converse. For A (0, 0), B (4, 2) and C (2, 6): AB² = 16 + 4 = 20, BC² = 4 + 16 = 20 and AC² = 4 + 36 = 40. Since 20 + 20 = 40, the angle at B is a right angle. Plot the points in the built-in grapher to see it."
    ],
    "fr": [
-    "PYTHAGORE EN TROIS DIMENSIONS (un pas plus loin que cette leçon). Le théorème marche aussi dans les solides : on l'utilise deux fois. Dans une boîte (un pavé droit) de 3 cm sur 4 cm sur 12 cm, la diagonale du fond mesure √(3² + 4²) = 5 cm. Cette diagonale et l'arête verticale de 12 cm forment un nouveau triangle rectangle debout dans la boîte, donc la plus longue ligne droite d'un coin au coin opposé (la grande diagonale) mesure √(5² + 12²) = 13 cm. Les deux étapes donnent une seule règle : d² = a² + b² + c², donc d = √(9 + 16 + 144) = √169 = 13. Maçons, déménageurs et ingénieurs s'en servent : une valise de 70 cm sur 50 cm sur 40 cm a une grande diagonale de √(4 900 + 2 500 + 1 600) = √9 000, environ 94,9 cm, donc un bâton de 1 m n'y entre pas, même d'un coin à l'autre.",
+    "PYTHAGORE EN TROIS DIMENSIONS. Le théorème marche aussi dans les solides : on l'utilise deux fois. Dans une boîte (un pavé droit) de 3 cm sur 4 cm sur 12 cm, la diagonale du fond mesure √(3² + 4²) = 5 cm. Cette diagonale et l'arête verticale de 12 cm forment un nouveau triangle rectangle debout dans la boîte, donc la plus longue ligne droite d'un coin au coin opposé (la grande diagonale) mesure √(5² + 12²) = 13 cm. Les deux étapes donnent une seule règle : d² = a² + b² + c², donc d = √(9 + 16 + 144) = √169 = 13. Maçons, déménageurs et ingénieurs s'en servent : une valise de 70 cm sur 50 cm sur 40 cm a une grande diagonale de √(4 900 + 2 500 + 1 600) = √9 000, environ 94,9 cm, donc un bâton de 1 m n'y entre pas, même d'un coin à l'autre.",
     "LONGUEURS EXACTES ET DEUX TRIANGLES SPÉCIAUX. Les mathématiciens gardent les réponses exactes sous forme de racines carrées. Pour en simplifier une, on sort un facteur carré : √50 = √(25 × 2) = 5√2 et √72 = √(36 × 2) = 6√2. Deux triangles reviennent partout. Coupe un carré de côté 1 selon sa diagonale : tu obtiens un triangle rectangle de côtés 1, 1 et √2, avec des angles de 45°, 45° et 90°. Coupe un triangle équilatéral de côté 2 par le milieu : tu obtiens les côtés 1, √3 et 2, avec des angles de 30°, 60° et 90°. Ainsi un triangle équilatéral de côté 6 a une hauteur de √(6² − 3²) = √27 = 3√3 et une aire de ½ × 6 × 3√3 = 9√3. Les solutions en nombres entiers comme 3, 4, 5 s'appellent des triplets pythagoriciens, et deux nombres entiers m > n en donnent toujours un : m² − n², 2mn et m² + n² (m = 2, n = 1 donne 3, 4, 5 ; m = 3, n = 2 donne 5, 12, 13). Les Éléments d'Euclide (Alexandrie, vers 300 av. J.-C.) donnent cette méthode, mais la règle est bien plus ancienne que Pythagore : une tablette d'argile babylonienne appelée Plimpton 322, datant d'environ 1800 av. J.-C., donne des nombres qui appartiennent à de tels triangles ; les Sulba Sutras indiens (peut-être 800–500 av. J.-C.) et, plus tard, le texte chinois Zhoubi Suanjing énoncent aussi la règle.",
     "GÉOMÉTRIE DANS UN REPÈRE. De (x₁, y₁) à (x₂, y₂), la distance est d = √((x₂ − x₁)² + (y₂ − y₁)²), et le milieu est la moyenne des coordonnées : ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Un cercle de centre (0, 0) et de rayon r est l'ensemble des points à la distance r du centre, donc son équation est x² + y² = r². Le point (6, 8) est sur le cercle x² + y² = 100 car 36 + 64 = 100 ; le point (7, 7) donne 49 + 49 = 98, moins que 100, donc il est juste à l'intérieur. On peut aussi trouver un angle droit sans rapporteur : calcule les trois distances au carré et applique la réciproque. Pour A (0, 0), B (4, 2) et C (2, 6) : AB² = 16 + 4 = 20, BC² = 4 + 16 = 20 et AC² = 4 + 36 = 40. Comme 20 + 20 = 40, l'angle en B est droit. Place les points dans le grapheur intégré pour le voir."
    ],
    "ht": [
-    "PITAGÒ AN TWA DIMANSYON (yon etap pi lwen pase leson sa a). Teyorèm lan mache anndan bagay solid tou: ou sèvi avè l de fwa. Nan yon bwat (yon pave) 3 cm sou 4 cm sou 12 cm, dyagonal atè a mezire √(3² + 4²) = 5 cm. Dyagonal sa a ak arèt vètikal 12 cm lan fè yon nouvo triyang rektang ki kanpe anndan bwat la, kidonk pi long liy dwat soti nan yon kwen rive nan kwen ki anfas li a (gwo dyagonal la) mezire √(5² + 12²) = 13 cm. De etap yo fè yon sèl règ: d² = a² + b² + c², kidonk d = √(9 + 16 + 144) = √169 = 13. Bòs mason, moun k ap ranje chay ak enjenyè sèvi ak sa: yon valiz 70 cm sou 50 cm sou 40 cm gen yon gwo dyagonal √(4 900 + 2 500 + 1 600) = √9 000, anviwon 94,9 cm, kidonk yon baton 1 m pa ka antre ladan l, menm soti nan yon kwen rive nan lòt la.",
+    "PITAGÒ AN TWA DIMANSYON. Teyorèm lan mache anndan bagay solid tou: ou sèvi avè l de fwa. Nan yon bwat (yon pave) 3 cm sou 4 cm sou 12 cm, dyagonal atè a mezire √(3² + 4²) = 5 cm. Dyagonal sa a ak arèt vètikal 12 cm lan fè yon nouvo triyang rektang ki kanpe anndan bwat la, kidonk pi long liy dwat soti nan yon kwen rive nan kwen ki anfas li a (gwo dyagonal la) mezire √(5² + 12²) = 13 cm. De etap yo fè yon sèl règ: d² = a² + b² + c², kidonk d = √(9 + 16 + 144) = √169 = 13. Bòs mason, moun k ap ranje chay ak enjenyè sèvi ak sa: yon valiz 70 cm sou 50 cm sou 40 cm gen yon gwo dyagonal √(4 900 + 2 500 + 1 600) = √9 000, anviwon 94,9 cm, kidonk yon baton 1 m pa ka antre ladan l, menm soti nan yon kwen rive nan lòt la.",
     "LONGÈ EGZAK AK DE TRIYANG ESPESYAL. Matematisyen yo kenbe repons egzak yo an rasin kare. Pou senplifye youn, rale yon faktè kare deyò: √50 = √(25 × 2) = 5√2 epi √72 = √(36 × 2) = 6√2. De triyang parèt toupatou. Koupe yon kare ki gen kote 1 sou dyagonal li: ou jwenn yon triyang rektang ki gen kote 1, 1 ak √2, ak ang 45°, 45° ak 90°. Koupe yon triyang ekilateral ki gen kote 2 nan mitan: ou jwenn kote 1, √3 ak 2, ak ang 30°, 60° ak 90°. Konsa yon triyang ekilateral ki gen kote 6 gen yon wotè √(6² − 3²) = √27 = 3√3 ak yon sifas ½ × 6 × 3√3 = 9√3. Solisyon an nonm antye tankou 3, 4, 5 rele triplè pitagoryen (triplets pythagoriciens), epi nenpòt de nonm antye m > n bay youn: m² − n², 2mn ak m² + n² (m = 2, n = 1 bay 3, 4, 5; m = 3, n = 2 bay 5, 12, 13). Liv Eleman Euclid la (Aleksandri, anviwon 300 anvan Jezikri) bay metòd sa a, men règ la pi ansyen anpil pase Pitagò: yon tablèt ajil babilonyen yo rele Plimpton 322, ki soti anviwon 1800 anvan Jezikri, bay nonm ki fè pati triyang konsa; Sulba Sutra endyen yo (petèt 800–500 anvan Jezikri) ak, pi ta, tèks chinwa Zhoubi Suanjing lan bay règ la tou.",
     "JEYOMETRI AK KOWÒDONE. Soti (x₁, y₁) rive (x₂, y₂), distans lan se d = √((x₂ − x₁)² + (y₂ − y₁)²), epi pwen mitan an se mwayèn kowòdone yo: ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Yon sèk ki gen sant (0, 0) ak reyon r se tout pwen ki a distans r de sant lan, kidonk ekwasyon li se x² + y² = r². Pwen (6, 8) sou sèk x² + y² = 100 paske 36 + 64 = 100; pwen (7, 7) bay 49 + 49 = 98, mwens pase 100, kidonk li jis anndan. Ou ka jwenn yon ang dwat san rapòtè tou: kalkile twa distans yo o kare epi teste resipwòk la. Pou A (0, 0), B (4, 2) ak C (2, 6): AB² = 16 + 4 = 20, BC² = 4 + 16 = 20 epi AC² = 4 + 36 = 40. Piske 20 + 20 = 40, ang ki nan B a se yon ang dwat. Mete pwen yo nan grafè Akademi an pou wè l."
    ],
    "es": [
-    "PITÁGORAS EN TRES DIMENSIONES (un paso más allá de esta lección). El teorema también funciona dentro de los sólidos: se usa dos veces. En una caja (un prisma rectangular) de 3 cm por 4 cm por 12 cm, la diagonal del fondo mide √(3² + 4²) = 5 cm. Esa diagonal y la arista vertical de 12 cm forman un nuevo triángulo rectángulo de pie dentro de la caja, así que la línea recta más larga de una esquina a la esquina opuesta (la diagonal del espacio) mide √(5² + 12²) = 13 cm. Los dos pasos forman una sola regla: d² = a² + b² + c², así que d = √(9 + 16 + 144) = √169 = 13. Albañiles, empacadores e ingenieros la usan: una maleta de 70 cm por 50 cm por 40 cm tiene una diagonal del espacio de √(4900 + 2500 + 1600) = √9000, unos 94.9 cm, así que un palo de 1 m no cabe, ni siquiera de esquina a esquina.",
+    "PITÁGORAS EN TRES DIMENSIONES. El teorema también funciona dentro de los sólidos: se usa dos veces. En una caja (un prisma rectangular) de 3 cm por 4 cm por 12 cm, la diagonal del fondo mide √(3² + 4²) = 5 cm. Esa diagonal y la arista vertical de 12 cm forman un nuevo triángulo rectángulo de pie dentro de la caja, así que la línea recta más larga de una esquina a la esquina opuesta (la diagonal del espacio) mide √(5² + 12²) = 13 cm. Los dos pasos forman una sola regla: d² = a² + b² + c², así que d = √(9 + 16 + 144) = √169 = 13. Albañiles, empacadores e ingenieros la usan: una maleta de 70 cm por 50 cm por 40 cm tiene una diagonal del espacio de √(4900 + 2500 + 1600) = √9000, unos 94.9 cm, así que un palo de 1 m no cabe, ni siquiera de esquina a esquina.",
     "LONGITUDES EXACTAS Y DOS TRIÁNGULOS ESPECIALES. Los matemáticos guardan las respuestas exactas como raíces cuadradas. Para simplificar una, se saca un factor cuadrado: √50 = √(25 × 2) = 5√2 y √72 = √(36 × 2) = 6√2. Dos triángulos aparecen en todas partes. Corta un cuadrado de lado 1 por su diagonal: obtienes un triángulo rectángulo de lados 1, 1 y √2, con ángulos de 45°, 45° y 90°. Corta un triángulo equilátero de lado 2 por la mitad: obtienes los lados 1, √3 y 2, con ángulos de 30°, 60° y 90°. Así, un triángulo equilátero de lado 6 tiene una altura de √(6² − 3²) = √27 = 3√3 y un área de ½ × 6 × 3√3 = 9√3. Las soluciones con números enteros como 3, 4, 5 se llaman ternas pitagóricas, y dos números enteros cualesquiera m > n dan una: m² − n², 2mn y m² + n² (m = 2, n = 1 da 3, 4, 5; m = 3, n = 2 da 5, 12, 13). Los Elementos de Euclides (Alejandría, hacia el 300 a. C.) dan este método, pero la regla es mucho más antigua que Pitágoras: una tablilla de arcilla babilónica llamada Plimpton 322, de hacia el 1800 a. C., da números que pertenecen a esos triángulos; los Sulba Sutras de la India (quizá 800–500 a. C.) y, más tarde, el texto chino Zhoubi Suanjing también enuncian la regla.",
     "GEOMETRÍA CON COORDENADAS. De (x₁, y₁) a (x₂, y₂), la distancia es d = √((x₂ − x₁)² + (y₂ − y₁)²), y el punto medio es el promedio de las coordenadas: ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Una circunferencia con centro (0, 0) y radio r es el conjunto de puntos a distancia r del centro, así que su ecuación es x² + y² = r². El punto (6, 8) está en la circunferencia x² + y² = 100 porque 36 + 64 = 100; el punto (7, 7) da 49 + 49 = 98, menos de 100, así que está justo dentro. También puedes encontrar un ángulo recto sin transportador: calcula las tres distancias al cuadrado y aplica el recíproco. Para A (0, 0), B (4, 2) y C (2, 6): AB² = 16 + 4 = 20, BC² = 4 + 16 = 20 y AC² = 4 + 36 = 40. Como 20 + 20 = 40, el ángulo en B es recto. Pon los puntos en el graficador integrado para verlo."
    ]
@@ -500,10 +1124,10 @@
    }
   ],
   "project": {
-   "en": "Go-deeper project (20–30 minutes, typed in your journal, with the built-in sheet and grapher). (1) A triple factory. In the sheet, type m in A1 and n in B1 (start with 2 and 1). In A3 type =A1^2-B1^2, in B3 =2*A1*B1 and in C3 =A1^2+B1^2: row 3 shows the three sides. In A5 type the test =A3^2+B3^2-C3^2. Now try the pairs (3, 2), (4, 1), (5, 2), (4, 3) and (7, 4), and type the three sides you get for each. A5 should show 0 every time — explain in one sentence why that proves each triangle has a right angle. Which pair makes a triangle with a side of 24? Find one more pair m, n that gives a triangle with a side of 60. (2) Fit test at home. With a parent and a tape measure, measure a box, a drawer or a cupboard (length, width, height). Type the three measurements, work out the floor diagonal and the space diagonal, then measure the space diagonal with the tape (corner to opposite corner, if you can reach) and compare. Measure a broom too: would it fit inside, lying corner to corner? Show the calculation. (3) Coordinates. In the grapher, plot A (0, 0), B (8, 6) and C (2, 14). Use squared distances to decide whether ABC has a right angle and where; then find the midpoint of the longest side and its distance from each of the three corners. What do you notice, and why does it happen? (Hint: a right triangle fits inside a circle whose diameter is the hypotenuse.) (4) In three sentences, tell a younger student how the 3-4-5 rule lets a builder in Haiti check that a wall corner is square, and why it is about 3,800 years older than our calculators.",
-   "fr": "Projet pour aller plus loin (20 à 30 minutes, tapé dans ton journal, avec le tableur et le grapheur intégrés). (1) Une fabrique de triplets. Dans le tableur, tape m en A1 et n en B1 (commence par 2 et 1). En A3 tape =A1^2-B1^2, en B3 =2*A1*B1 et en C3 =A1^2+B1^2 : la ligne 3 donne les trois côtés. En A5 tape le test =A3^2+B3^2-C3^2. Essaie maintenant les couples (3, 2), (4, 1), (5, 2), (4, 3) et (7, 4), et tape les trois côtés obtenus pour chacun. A5 doit afficher 0 à chaque fois — explique en une phrase pourquoi cela prouve que chaque triangle a un angle droit. Quel couple donne un triangle avec un côté de 24 ? Trouve encore un couple m, n qui donne un triangle avec un côté de 60. (2) Test à la maison. Avec un parent et un mètre ruban, mesure une boîte, un tiroir ou une armoire (longueur, largeur, hauteur). Tape les trois mesures, calcule la diagonale du fond et la grande diagonale, puis mesure la grande diagonale avec le ruban (d'un coin au coin opposé, si tu peux l'atteindre) et compare. Mesure aussi un balai : y entrerait-il, couché d'un coin à l'autre ? Montre le calcul. (3) Repère. Dans le grapheur, place A (0, 0), B (8, 6) et C (2, 14). Utilise les distances au carré pour décider si ABC a un angle droit et où ; puis trouve le milieu du plus grand côté et sa distance à chacun des trois sommets. Que remarques-tu, et pourquoi ? (Indice : un triangle rectangle tient dans un cercle dont le diamètre est l'hypoténuse.) (4) En trois phrases, explique à un élève plus jeune comment la règle 3-4-5 permet à un maçon en Haïti de vérifier qu'un coin de mur est d'équerre, et pourquoi elle a environ 3 800 ans de plus que nos calculatrices.",
-   "ht": "Pwojè pou ale pi fon (20 a 30 minit, tape nan jounal ou, ak tablo kalkil la ak grafè Akademi an). (1) Yon faktori triplè. Nan tablo a, tape m nan A1 ak n nan B1 (kòmanse ak 2 ak 1). Nan A3 tape =A1^2-B1^2, nan B3 =2*A1*B1 epi nan C3 =A1^2+B1^2: liy 3 bay twa kote yo. Nan A5 tape tès la =A3^2+B3^2-C3^2. Kounye a eseye pè (3, 2), (4, 1), (5, 2), (4, 3) ak (7, 4), epi tape twa kote ou jwenn pou chak. A5 dwe montre 0 chak fwa — eksplike nan yon fraz poukisa sa pwouve chak triyang gen yon ang dwat. Ki pè ki bay yon triyang ki gen yon kote 24? Jwenn yon lòt pè m, n ki bay yon triyang ki gen yon kote 60. (2) Tès lakay. Avèk yon paran ak yon mèt riban, mezire yon bwat, yon tiwa oswa yon amwa (longè, lajè, wotè). Tape twa mezi yo, kalkile dyagonal atè a ak gwo dyagonal la, apre sa mezire gwo dyagonal la ak riban an (soti nan yon kwen rive nan kwen ki anfas la, si ou ka rive) epi konpare. Mezire yon bale tou: èske li ta ka antre ladan l, kouche soti nan yon kwen rive nan lòt la? Montre kalkil la. (3) Kowòdone. Nan grafè a, mete A (0, 0), B (8, 6) ak C (2, 14). Sèvi ak distans o kare yo pou deside si ABC gen yon ang dwat epi ki kote; apre sa jwenn pwen mitan pi long kote a ak distans li ak chak nan twa pwent yo. Kisa ou remake, epi poukisa sa rive? (Ti endis: yon triyang rektang antre nan yon sèk ki gen ipoteniz la kòm dyamèt.) (4) Nan twa fraz, eksplike yon elèv ki pi piti kijan règ 3-4-5 la pèmèt yon bòs mason ann Ayiti verifye yon kwen mi byen kare, epi poukisa li gen anviwon 3 800 ane plis pase kalkilatris nou yo.",
-   "es": "Proyecto para profundizar (20 a 30 minutos, escrito en tu diario, con la hoja de cálculo y el graficador integrados). (1) Una fábrica de ternas. En la hoja, escribe m en A1 y n en B1 (empieza con 2 y 1). En A3 escribe =A1^2-B1^2, en B3 =2*A1*B1 y en C3 =A1^2+B1^2: la fila 3 da los tres lados. En A5 escribe la prueba =A3^2+B3^2-C3^2. Ahora prueba los pares (3, 2), (4, 1), (5, 2), (4, 3) y (7, 4), y escribe los tres lados que obtienes con cada uno. A5 debe mostrar 0 cada vez: explica en una oración por qué eso prueba que cada triángulo tiene un ángulo recto. ¿Qué par da un triángulo con un lado de 24? Encuentra otro par m, n que dé un triángulo con un lado de 60. (2) Prueba en casa. Con tu padre o tu madre y una cinta métrica, mide una caja, un cajón o un armario (largo, ancho, alto). Escribe las tres medidas, calcula la diagonal del fondo y la diagonal del espacio, luego mide la diagonal del espacio con la cinta (de una esquina a la opuesta, si llegas) y compara. Mide también una escoba: ¿cabría dentro, acostada de esquina a esquina? Muestra el cálculo. (3) Coordenadas. En el graficador, pon A (0, 0), B (8, 6) y C (2, 14). Usa las distancias al cuadrado para decidir si ABC tiene un ángulo recto y dónde; luego halla el punto medio del lado más largo y su distancia a cada uno de los tres vértices. ¿Qué observas y por qué ocurre? (Pista: un triángulo rectángulo cabe en una circunferencia cuyo diámetro es la hipotenusa.) (4) En tres oraciones, explica a un estudiante más pequeño cómo la regla 3-4-5 permite a un albañil en Haití comprobar que una esquina de pared está en escuadra, y por qué es unos 3800 años más antigua que nuestras calculadoras."
+   "en": "Go-deeper project. (1) A triple factory. In the sheet, type m in A1 and n in B1 (start with 2 and 1). In A3 type =A1^2-B1^2, in B3 =2*A1*B1 and in C3 =A1^2+B1^2: row 3 shows the three sides. In A5 type the test =A3^2+B3^2-C3^2. Now try the pairs (3, 2), (4, 1), (5, 2), (4, 3) and (7, 4), and type the three sides you get for each. A5 should show 0 every time — explain in one sentence why that proves each triangle has a right angle. Which pair makes a triangle with a side of 24? Find one more pair m, n that gives a triangle with a side of 60. (2) Fit test at home. With a parent and a tape measure, measure a box, a drawer or a cupboard (length, width, height). Type the three measurements, work out the floor diagonal and the space diagonal, then measure the space diagonal with the tape (corner to opposite corner, if you can reach) and compare. Measure a broom too: would it fit inside, lying corner to corner? Show the calculation. (3) Coordinates. In the grapher, plot A (0, 0), B (8, 6) and C (2, 14). Use squared distances to decide whether ABC has a right angle and where; then find the midpoint of the longest side and its distance from each of the three corners. What do you notice, and why does it happen? (Hint: a right triangle fits inside a circle whose diameter is the hypotenuse.) (4) In three sentences, tell a younger student how the 3-4-5 rule lets a builder in Haiti check that a wall corner is square, and why it is about 3,800 years older than our calculators.",
+   "fr": "Projet pour aller plus loin. (1) Une fabrique de triplets. Dans le tableur, tape m en A1 et n en B1 (commence par 2 et 1). En A3 tape =A1^2-B1^2, en B3 =2*A1*B1 et en C3 =A1^2+B1^2 : la ligne 3 donne les trois côtés. En A5 tape le test =A3^2+B3^2-C3^2. Essaie maintenant les couples (3, 2), (4, 1), (5, 2), (4, 3) et (7, 4), et tape les trois côtés obtenus pour chacun. A5 doit afficher 0 à chaque fois — explique en une phrase pourquoi cela prouve que chaque triangle a un angle droit. Quel couple donne un triangle avec un côté de 24 ? Trouve encore un couple m, n qui donne un triangle avec un côté de 60. (2) Test à la maison. Avec un parent et un mètre ruban, mesure une boîte, un tiroir ou une armoire (longueur, largeur, hauteur). Tape les trois mesures, calcule la diagonale du fond et la grande diagonale, puis mesure la grande diagonale avec le ruban (d'un coin au coin opposé, si tu peux l'atteindre) et compare. Mesure aussi un balai : y entrerait-il, couché d'un coin à l'autre ? Montre le calcul. (3) Repère. Dans le grapheur, place A (0, 0), B (8, 6) et C (2, 14). Utilise les distances au carré pour décider si ABC a un angle droit et où ; puis trouve le milieu du plus grand côté et sa distance à chacun des trois sommets. Que remarques-tu, et pourquoi ? (Indice : un triangle rectangle tient dans un cercle dont le diamètre est l'hypoténuse.) (4) En trois phrases, explique à un élève plus jeune comment la règle 3-4-5 permet à un maçon en Haïti de vérifier qu'un coin de mur est d'équerre, et pourquoi elle a environ 3 800 ans de plus que nos calculatrices.",
+   "ht": "Pwojè pou ale pi fon. (1) Yon faktori triplè. Nan tablo a, tape m nan A1 ak n nan B1 (kòmanse ak 2 ak 1). Nan A3 tape =A1^2-B1^2, nan B3 =2*A1*B1 epi nan C3 =A1^2+B1^2: liy 3 bay twa kote yo. Nan A5 tape tès la =A3^2+B3^2-C3^2. Kounye a eseye pè (3, 2), (4, 1), (5, 2), (4, 3) ak (7, 4), epi tape twa kote ou jwenn pou chak. A5 dwe montre 0 chak fwa — eksplike nan yon fraz poukisa sa pwouve chak triyang gen yon ang dwat. Ki pè ki bay yon triyang ki gen yon kote 24? Jwenn yon lòt pè m, n ki bay yon triyang ki gen yon kote 60. (2) Tès lakay. Avèk yon paran ak yon mèt riban, mezire yon bwat, yon tiwa oswa yon amwa (longè, lajè, wotè). Tape twa mezi yo, kalkile dyagonal atè a ak gwo dyagonal la, apre sa mezire gwo dyagonal la ak riban an (soti nan yon kwen rive nan kwen ki anfas la, si ou ka rive) epi konpare. Mezire yon bale tou: èske li ta ka antre ladan l, kouche soti nan yon kwen rive nan lòt la? Montre kalkil la. (3) Kowòdone. Nan grafè a, mete A (0, 0), B (8, 6) ak C (2, 14). Sèvi ak distans o kare yo pou deside si ABC gen yon ang dwat epi ki kote; apre sa jwenn pwen mitan pi long kote a ak distans li ak chak nan twa pwent yo. Kisa ou remake, epi poukisa sa rive? (Ti endis: yon triyang rektang antre nan yon sèk ki gen ipoteniz la kòm dyamèt.) (4) Nan twa fraz, eksplike yon elèv ki pi piti kijan règ 3-4-5 la pèmèt yon bòs mason ann Ayiti verifye yon kwen mi byen kare, epi poukisa li gen anviwon 3 800 ane plis pase kalkilatris nou yo.",
+   "es": "Proyecto para profundizar. (1) Una fábrica de ternas. En la hoja, escribe m en A1 y n en B1 (empieza con 2 y 1). En A3 escribe =A1^2-B1^2, en B3 =2*A1*B1 y en C3 =A1^2+B1^2: la fila 3 da los tres lados. En A5 escribe la prueba =A3^2+B3^2-C3^2. Ahora prueba los pares (3, 2), (4, 1), (5, 2), (4, 3) y (7, 4), y escribe los tres lados que obtienes con cada uno. A5 debe mostrar 0 cada vez: explica en una oración por qué eso prueba que cada triángulo tiene un ángulo recto. ¿Qué par da un triángulo con un lado de 24? Encuentra otro par m, n que dé un triángulo con un lado de 60. (2) Prueba en casa. Con tu padre o tu madre y una cinta métrica, mide una caja, un cajón o un armario (largo, ancho, alto). Escribe las tres medidas, calcula la diagonal del fondo y la diagonal del espacio, luego mide la diagonal del espacio con la cinta (de una esquina a la opuesta, si llegas) y compara. Mide también una escoba: ¿cabría dentro, acostada de esquina a esquina? Muestra el cálculo. (3) Coordenadas. En el graficador, pon A (0, 0), B (8, 6) y C (2, 14). Usa las distancias al cuadrado para decidir si ABC tiene un ángulo recto y dónde; luego halla el punto medio del lado más largo y su distancia a cada uno de los tres vértices. ¿Qué observas y por qué ocurre? (Pista: un triángulo rectángulo cabe en una circunferencia cuyo diámetro es la hipotenusa.) (4) En tres oraciones, explica a un estudiante más pequeño cómo la regla 3-4-5 permite a un albañil en Haití comprobar que una esquina de pared está en escuadra, y por qué es unos 3800 años más antigua que nuestras calculadoras."
   }
  }
 }

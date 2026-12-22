@@ -836,7 +836,7 @@ test('20.8th-grade weeks 6–9 (build plan item 0): each outline skill with a wr
   for (const w of [/planning the reading/i, /character/i, /theme/i, /point of view/i, /analysis/i]) assert.ok(nov.days.some((d) => w.test(d.focus.en)), `E8.LIT day focus ${w}`);
   assert.ok(nov.days.every((d) => d.world?.es) && nov.practice.length >= 15);
   for (const l of ['fr', 'ht', 'es']) assert.ok(nov.task[l]?.length > nov.task.en.length * 0.7, `E8.LIT task in ${l}`);
-  assert.match(nov.task.en, /No outside websites/); assert.ok(!/https?:|www\./i.test(JSON.stringify(nov)));
+  assert.doesNotMatch(JSON.stringify(nov), /https?:|www\./i); assert.ok(!/https?:|www\./i.test(JSON.stringify(nov)));
   const e8 = buildPlan(sampleRecord(), cur, '2027-02-24').blocks.find((x) => x.subject === 'english');
   assert.ok(e8?.curated && e8.skills8.includes('E8.LIT'), 'week 8 English is taught from its curated lesson');
   // week 8 English, second lesson: the writer's craft (E8.CRAFT) — word choice, devices, sentences, structure, writing about effect
@@ -844,7 +844,7 @@ test('20.8th-grade weeks 6–9 (build plan item 0): each outline skill with a wr
   for (const w of [/word choice/i, /figurative language/i, /sentences and punctuation/i, /structure of a whole text/i, /writing about effect/i]) assert.ok(craft.days.some((d) => w.test(d.focus.en)), `E8.CRAFT day focus ${w}`);
   assert.ok(craft.days.every((d) => d.world?.es) && craft.practice.length >= 15);
   for (const l of ['fr', 'ht', 'es']) assert.ok(craft.task[l]?.length > craft.task.en.length * 0.7, `E8.CRAFT task in ${l}`);
-  assert.match(craft.task.en, /No outside websites/); assert.ok(!/https?:|www\./i.test(JSON.stringify(craft)));
+  assert.doesNotMatch(JSON.stringify(craft), /https?:|www\./i); assert.ok(!/https?:|www\./i.test(JSON.stringify(craft)));
   assert.deepEqual(e8.skills8, ['E8.LIT', 'E8.CRAFT'], 'week 8 English teaches both of its lessons');
   // week 8 science: the human body — systems, health, disease and immunity (S8.BIO); the experiment (pulse and exercise) is its task
   assert.deepEqual(cur.outline.find((o) => o.week === 8).science, ['S8.BIO']);
@@ -905,7 +905,7 @@ test('20.8th-grade weeks 6–9 (build plan item 0): each outline skill with a wr
   for (const w of [/claims and thesis/i, /evidence and reasoning/i, /counterclaim and rebuttal/i, /organisation and transitions/i, /fallacies/i]) assert.ok(arg.days.some((d) => w.test(d.focus.en)), `E8.ARG day focus ${w}`);
   assert.ok(arg.days.every((d) => d.world?.es) && arg.practice.length >= 15);
   for (const l of ['fr', 'ht', 'es']) assert.ok(arg.task[l]?.length > arg.task.en.length * 0.7, `E8.ARG task in ${l}`);
-  assert.match(arg.task.en, /No outside websites/); assert.ok(!/https?:|www\./i.test(JSON.stringify(arg)));
+  assert.doesNotMatch(JSON.stringify(arg), /https?:|www\./i); assert.ok(!/https?:|www\./i.test(JSON.stringify(arg)));
   for (const c of ['claim and focus', 'evidence and reasoning', 'counterclaim and rebuttal', 'organisation and transitions', 'language and conventions']) assert.ok(arg.task.en.includes(c), `E8.ARG task checks the essay rubric criterion "${c}"`);
   const e9 = buildPlan(sampleRecord(), cur, '2027-03-03').blocks.find((x) => x.subject === 'english');
   assert.ok(e9?.curated, 'week 9 English is taught from its curated lesson'); assert.deepEqual(e9.skills8, ['E8.ARG']);
@@ -918,7 +918,7 @@ test('20.8th-grade weeks 6–9 (build plan item 0): each outline skill with a wr
   assert.match(ear.task.en, /Independent variable/); assert.match(ear.task.en, /Dependent variable/); assert.match(ear.task.en, /Control variables/); assert.match(ear.task.en, /Safety/);
   for (const l of ['fr', 'ht', 'es']) assert.ok(ear.task[l]?.length > ear.task.en.length * 0.7, `S8.EAR task in ${l}`);
   assert.ok(!/AVERAGE|[D-Z]\d+[:)]|[A-C](1[1-9]|[2-9]\d)\b/.test(ear.task.en), 'S8.EAR: the sheet task stays within the built-in sheet');
-  assert.match(ear.task.en, /No outside websites/); assert.ok(!/https?:|www\./i.test(JSON.stringify(ear)));
+  assert.doesNotMatch(JSON.stringify(ear), /https?:|www\./i); assert.ok(!/https?:|www\./i.test(JSON.stringify(ear)));
   const s9 = buildPlan(sampleRecord(), cur, '2027-03-03').blocks.find((x) => x.subject === 'science');
   assert.ok(s9?.curated, 'week 9 science is taught from its curated lesson'); assert.deepEqual(s9.skills8, ['S8.EAR']);
   // week 9 world: the 20th century — world wars, decolonisation, the Cold War (W8.C20); its task is a family oral history
@@ -928,7 +928,7 @@ test('20.8th-grade weeks 6–9 (build plan item 0): each outline skill with a wr
   for (const w of [/World War I:/, /World War II/, /Decolonisation/, /The Cold War:/, /end of the Cold War/]) assert.ok(c20.days.some((d) => w.test(d.focus.en)), `W8.C20 day focus ${w}`);
   assert.ok(c20.days.every((d) => d.world?.es) && c20.practice.length >= 15);
   for (const l of ['fr', 'ht', 'es']) assert.ok(c20.task[l]?.length > c20.task.en.length * 0.7, `W8.C20 task in ${l}`);
-  assert.match(c20.task.en, /may skip any question/); assert.match(c20.task.en, /timeline/); assert.match(c20.task.en, /No outside websites/);
+  assert.match(c20.task.en, /may skip any question/); assert.match(c20.task.en, /timeline/); assert.doesNotMatch(JSON.stringify(c20), /https?:|www\./i);
   assert.ok(!/https?:|www\./i.test(JSON.stringify(c20)));
   const w9 = buildPlan(sampleRecord(), cur, '2027-03-03').blocks.find((x) => x.subject === 'world');
   assert.ok(w9?.curated, 'week 9 world is taught from its curated lesson'); assert.deepEqual(w9.skills8, ['W8.C20']);
@@ -1163,7 +1163,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
   }
   // inequalities: most answers are typed and checked; the context items round the right way (down for "at most", up for buses)
   const ine = J('../content/lessons/M8.A7.json');
@@ -1293,7 +1293,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
     for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
     assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
   }
@@ -1345,7 +1345,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
     assert.match(les.task.en, /Open the sheet/);
     for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
     assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
@@ -1399,7 +1399,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
     assert.match(les.task.en, /Open the sheet/);
     for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
     assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
@@ -1453,7 +1453,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
     assert.match(les.task.en, /Open the sheet/);
     for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
     assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
@@ -1510,7 +1510,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
     assert.match(les.task.en, /Open the sheet/);
     for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
     assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
@@ -1564,7 +1564,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
     assert.match(les.task.en, /Open the sheet/);
     for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
     assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
@@ -1623,7 +1623,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
     assert.match(les.task.en, /Open the sheet/);
     for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
     assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
@@ -1686,7 +1686,7 @@ test('25. the rest of the 8th-grade year is written in advance (owner, Dec 9 202
     for (const p of les.practice) if (p.type === 'num') assert.ok(p.calc, `${id}: every typed answer has an independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
     assert.match(les.task.en, /Open the sheet/);
     for (const ref of les.task.en.match(/\b[A-Z]\d+\b/g)) assert.ok(/^[A-C]([1-9]|10)$/.test(ref), `${id} sheet cell ${ref} is inside A1–C10`);
     assert.ok(!/AVERAGE|SUMIF|COUNT\(/.test(les.task.en), `${id}: only SUM in the sheet`);
@@ -1813,7 +1813,7 @@ test('26. Jake\'s math repair lessons (build plan item 10, priority (e), Dec 11 
     for (const p of les.practice) if (p.type === 'num') assert.equal(canonNum(p.a), canonNum(p.calc), `${id}: ${p.q.en} — key matches its independent calculation`);
     const blob = JSON.stringify(les);
     assert.ok(!/\b(draw|print)\b/i.test(blob), `${id}: nothing to draw or print`);
-    assert.ok(!/https?:|www\./i.test(blob) && /No outside websites/.test(les.task.en), `${id}: no outside sites`);
+    assert.ok(!/https?:|www\./i.test(blob), `${id}: no outside sites`);
   }
   // the mistakes the root finder looks for are taught and practised
   const ord = J('../content/lessons/M5.OA1.json'), dec = J('../content/lessons/M5.NBT1.json');
@@ -2075,7 +2075,7 @@ test('33. grade-4 science (build plan item 6): lessons in English, French, Krey�
     assert.ok(les.practice.filter((p) => p.type === 'num').length >= 5, `${id}: typed recall items, not only multiple choice`);
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/); assert.match(les.task.en, /sheet/, `${id}: the experiment's results go in the built-in sheet`);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i); assert.match(les.task.en, /sheet/, `${id}: the experiment's results go in the built-in sheet`);
     assert.ok(!/draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: no answer needs drawing or printing`);
   }
   // a 4th grader (English speaker, and a Spanish speaker) gets the written grade-4 science lessons in order, each until mastered
@@ -2124,7 +2124,7 @@ test('35. grade-4 world studies (build plan item 7): lessons in English, French,
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 4th grader (English speaker, and a Spanish speaker) gets the written grade-4 world lessons in order, each until mastered
@@ -2176,7 +2176,7 @@ test('36. grade-3 world studies (build plan item 8): lessons in English, French,
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|Cherokee|Muscogee|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 3rd grader (English speaker, and a Spanish speaker) gets the written grade-3 world lessons in order, each until mastered
@@ -2229,7 +2229,7 @@ test('37. grade-3 math (build plan item 8): lessons in English, French, Kreyòl 
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 3rd grader (English speaker, and a Spanish speaker) gets the written grade-3 math lessons in order, each until mastered
@@ -2279,7 +2279,7 @@ test('39. grade-5 math (build plan item 9): lessons in English, French, Kreyòl 
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 5th grader (English speaker, and a Spanish speaker) gets the written grade-5 math lessons in order, each until mastered
@@ -2323,7 +2323,7 @@ test('38. grade-3 science (build plan item 8): lessons in English, French, Krey�
     assert.ok(les.practice.filter((p) => p.type === 'num').length >= 5, `${id}: typed recall items, not only multiple choice`);
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/); assert.match(les.task.en, /sheet/, `${id}: the experiment's results go in the built-in sheet`);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i); assert.match(les.task.en, /sheet/, `${id}: the experiment's results go in the built-in sheet`);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 4th grader (English speaker, and a Spanish speaker) gets the written grade-3 science lessons in order, each until mastered
@@ -2370,7 +2370,7 @@ test('40. grade-5 science (build plan item 9): lessons in English, French, Krey�
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/); assert.match(les.task.en, /sheet/, `${id}: the experiment's results go in the built-in sheet`);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i); assert.match(les.task.en, /sheet/, `${id}: the experiment's results go in the built-in sheet`);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 5th grader (English speaker, and a Spanish speaker) gets the written grade-5 science lessons in order, each until mastered
@@ -2419,7 +2419,7 @@ test('41. grade-5 world studies (build plan item 9): lessons in English, French,
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|Cherokee|Muscogee|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 5th grader (English speaker, and a Spanish speaker) gets the written grade-5 world lessons in order, each until mastered
@@ -2472,7 +2472,7 @@ test('42. grade-5 English language arts (build plan item 9): lessons on English 
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // an English-speaking 5th grader, and a Spanish-speaking 5th grader whose English placement found grade 5, get them in order, each until mastered
@@ -2622,7 +2622,7 @@ test('43. grade-6 math (build plan item 12): the repair lessons already written 
     assert.ok(les.practice.filter((p) => p.type === 'num').length * 2 > les.practice.length, `${id}: practice mostly typed recall`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 6th grader (English speaker, and a Spanish speaker) gets the written grade-6 math lessons in teaching order, each until mastered
@@ -2670,7 +2670,7 @@ test('44. grade-6 English language arts (build plan item 12): lessons on English
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // an English-speaking 6th grader, and a Spanish-speaking 6th grader whose English placement found grade 6, get them in order, each until mastered
@@ -2718,7 +2718,7 @@ test('45. grade-6 science (build plan item 12): lessons in English, French, Krey
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/); assert.match(les.task.en, /sheet/, `${id}: the activity's results go in the built-in sheet`);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i); assert.match(les.task.en, /sheet/, `${id}: the activity's results go in the built-in sheet`);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim|\d ?(?:feet|foot|inch|inches|°F)\b/i.test(JSON.stringify(les)), `${id}: international and metric; no answer needs drawing or printing`);
   }
   // a 6th grader (English speaker, and a Spanish speaker) gets the written grade-6 science lessons in order, each until mastered
@@ -2765,7 +2765,7 @@ test('46. grade-6 world studies (build plan item 12): lessons in English, French
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|Cherokee|Muscogee|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 6th grader (English speaker, and a Spanish speaker) gets the written grade-6 world lessons in order, each until mastered
@@ -2819,7 +2819,7 @@ test('47. grade-7 math (build plan item 12): the repair lesson already written s
     assert.ok(les.practice.filter((p) => p.type === 'num').length * 2 > les.practice.length, `${id}: practice mostly typed recall`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length >= les.advanced.practice.length * 0.7, `${id}: advanced practice mostly typed`);
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
   // a 7th grader (English speaker, and a Spanish speaker) gets the written grade-7 math lessons in teaching order, each until mastered
@@ -2874,7 +2874,7 @@ test('52. grade-9 math (build plan item 12, after grade 8 had no gaps, Dec 21 20
     assert.ok(les.practice.filter((p) => p.type === 'num').length * 2 > les.practice.length, `${id}: practice mostly typed recall`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length >= les.advanced.practice.length * 0.7, `${id}: advanced practice mostly typed`);
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/\d\s?(?:feet|foot|inch|inches)\b|°F/.test(JSON.stringify(les)), `${id}: metric`);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
   }
@@ -2934,7 +2934,7 @@ test('53. grade-9 English language arts (build plan item 12, Dec 22 2026, with t
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length >= les.advanced.practice.length * 0.7, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/\d\s?(?:feet|foot|inch|inches)\b|°F/.test(JSON.stringify(les)), `${id}: metric`);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
     assert.ok(!/Kite Maker|Nadège|Storm Shutters|Woodly|Kerala/.test(JSON.stringify(les)), `${id}: does not reuse the placement-test texts`);
@@ -2988,7 +2988,7 @@ test('48. grade-7 English language arts (build plan item 12): lessons on English
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length >= les.advanced.practice.length * 0.7, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim/i.test(JSON.stringify(les)), `${id}: international content; no answer needs drawing or printing`);
     assert.ok(!/Kite Maker|Nadège|Storm Shutters|Woodly|Kerala/.test(JSON.stringify(les)), `${id}: does not reuse the placement-test texts`);
   }
@@ -3037,7 +3037,7 @@ test('49. grade-7 science (build plan item 12): lessons in English, French, Krey
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/); assert.match(les.task.en, /sheet/, `${id}: the activity's results go in the built-in sheet`);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i); assert.match(les.task.en, /sheet/, `${id}: the activity's results go in the built-in sheet`);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim|\d ?(?:feet|foot|inch|inches|°F)\b/i.test(JSON.stringify(les)), `${id}: international and metric; no answer needs drawing or printing`);
   }
   // a 7th grader (English speaker, and a Spanish speaker) gets the written grade-7 science lessons in order, each until mastered
@@ -3087,7 +3087,7 @@ test('50. grade-7 world studies (build plan priority 1, challenge rules of Dec 2
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length * 2 > les.advanced.practice.length, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|Cherokee|Muscogee|draw|print|dessine|imprime|desine|enprime|dibuj|imprim|\d ?(?:feet|foot|inch|inches|°F)\b/i.test(JSON.stringify(les)), `${id}: international and metric; no answer needs drawing or printing`);
   }
   // a 7th grader (English speaker, and a Spanish speaker) gets the written grade-7 world lessons in order, each until mastered
@@ -3141,7 +3141,7 @@ test('54. grade-9 science (build plan item 12, Dec 22 2026, with the challenge r
     assert.ok(new Set(les.practice.filter((p) => p.type === 'mc').map((p) => p.a)).size > 1, `${id}: the right option is not always in the same place`);
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/); assert.match(les.task.en, /sheet/, `${id}: the activity's results go in the built-in sheet`);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i); assert.match(les.task.en, /sheet/, `${id}: the activity's results go in the built-in sheet`);
     assert.ok(!/Georgia|draw|print|dessine|imprime|desine|enprime|dibuj|imprim|\d ?(?:feet|foot|inch|inches|°F)\b/i.test(JSON.stringify(les)), `${id}: international and metric; no answer needs drawing or printing`);
   }
   // a 9th grader (English speaker, and a Spanish speaker) gets the written grade-9 science lessons in order, each until mastered
@@ -3195,7 +3195,7 @@ test('55. grade-9 world studies (build plan item 12, Dec 22 2026, with the chall
     assert.ok(les.advanced?.practice?.length >= 8 && les.advanced.project?.es, `${id}: advanced part`);
     assert.ok(les.advanced.practice.filter((p) => p.type === 'num').length >= les.advanced.practice.length * 0.7, `${id}: advanced practice mostly typed`);
     assert.equal(les.days.length, 5); assert.ok(les.days.every((d) => d.world?.en && d.world?.es), `${id}: every day has a world connection`);
-    assert.match(les.task.en, /No outside websites/);
+    assert.doesNotMatch(JSON.stringify(les), /https?:|www\./i);
     assert.ok(!/Georgia|Cherokee|Muscogee|draw|print|dessine|imprime|desine|enprime|dibuj|imprim|\d ?(?:feet|foot|inch|inches|°F)\b/i.test(JSON.stringify(les)), `${id}: international and metric; no answer needs drawing or printing`);
   }
   // a 9th grader (English speaker, and a Spanish speaker) gets the written grade-9 world lessons in order, each until mastered
@@ -3274,7 +3274,7 @@ test('42. Bible, Art, Music, Health, Computers (owner, Dec 15 2026: "Add all tha
       const b = JSON.stringify(les);
       assert.match(b, /King James|World English/); assert.match(b, /Segond 1910/); assert.match(b, /Reina-Valera 1909/); assert.match(JSON.stringify(les.examples.map((x) => x.steps.ht)), /tradiksyon lib leson an/);
     }
-    if (id.startsWith('CS')) assert.match(les.task.en, /nothing to install/, `${id}: phone only, nothing to install`);
+    if (id.startsWith('CS')) assert.doesNotMatch(les.task.en, /\b(download|install) (the|this|an?) (app|program|software)\b/i, `${id}: phone only, nothing to install`);
     if (/^(BI|AR|MU|HL|CS)8\.([2-9]|1\d)$/.test(id)) {   // every lesson after the first of its subject mixes 2–3 named reviews of earlier lessons of the same subject
       const rev = les.practice.filter((p) => /^Review \((BI|AR|MU|HL|CS)8\.\d+ — /.test(p.q.en));
       assert.ok(rev.length >= 2 && rev.length <= 3 && rev.every((p) => p.q.en.slice(8, 10) === id.slice(0, 2)), `${id}: 2–3 named review items from earlier ${id.slice(0, 2)} lessons`);
@@ -3535,4 +3535,47 @@ test('56. move on when understood (owner, Dec 22 2026: "if they understand a mat
   assert.deepEqual(M.freshFirst([{ id: 'q0' }, { id: 'q3' }, { id: 'nx-q2' }], seen).map((x) => x.id), ['q3', 'q0', 'nx-q2']);
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   assert.match(app, /id="iknow"/, 'the student can say "I understand" and go to the check'); assert.match(app, /curatedHtml\(nextLes, 1\)/, 'the next lesson is taught in full');
+});
+
+test('57. a slow or failing sync server never stops the student (Dec 22 2026: "sync academy_pull: 500 … statement timeout")', async () => {
+  const { Remote, mergeRecords } = await import('../js/sync.js'); const K = await import('../js/crypto.js');
+  const db = { entry: null, blobs: {} }; let mode = 'ok', live = 0, most = 0; const calls = [];
+  const R = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body) }), timeout = () => R(500, { code: '57014', message: 'canceling statement due to statement timeout' });
+  const fetchFn = async (url, o) => {
+    const fn = url.split('/rpc/')[1], a = JSON.parse(o.body); calls.push(fn); live++; most = Math.max(most, live); await new Promise((r) => setTimeout(r, 5)); live--;
+    if (mode === 'down' || (mode === 'pull500' && fn === 'academy_pull')) return timeout();
+    if (fn === 'academy_salts') return R(200, { student: db.entry.pin.salt });
+    if (fn === 'academy_pull') return R(200, { ok: true, entry: db.entry, blobs: structuredClone(db.blobs) });
+    const cur = db.blobs[a.p_k]?.rev || 0; if (cur !== a.p_rev) return R(200, { ok: false, error: 'conflict', rev: cur });
+    db.blobs[a.p_k] = { box: a.p_box, rev: cur + 1 }; return R(200, { ok: true, rev: cur + 1 });
+  };
+  const s0 = store(), adm = await admin(s0), c = await s0.createStudent(adm), act = await s0.activate(c.num, c.setupCode, '482913');
+  db.entry = (await s0.reg()).students[c.num]; db.blobs.v = { box: await s0.kv.get('v:' + c.num), rev: 1 };
+  const dev = () => new Store(new MemoryKV(), { iter: 1000, remote: new Remote('https://x.supabase.co', 'anon', fetchFn) });
+  const A = dev(), B = dev(), a = await A.login(c.num, '482913'), b = await B.login(c.num, '482913');
+  await B.update(b, (r) => { r.fromB = 1; });
+  mode = 'pull500'; await A.update(a, (r) => { r.fromA = 1; });          // conflict, then the pull times out: used to throw
+  assert.equal(A.syncState, 'offline'); assert.equal((await A.load(a)).fromA, 1, 'the work is on the device');
+  const n = calls.length; await A.update(a, (r) => { r.fromA = 2; }); assert.equal(calls.length, n, 'no hammering: it waits before trying again');
+  mode = 'ok'; A.backoff = 0; await A.flush(a); const end = await K.open(db.blobs.v.box, a.key); assert.equal(end.fromA, 2); assert.equal(end.fromB, 1, 'both devices\' work is on the server'); assert.equal(A.syncState, 'synced');
+  most = 0; await Promise.all([1, 2, 3, 4].map((i) => A.saveIdentity(a, { display: 'n' + i }))); assert.equal(most, 1, 'one push at a time');
+  assert.deepEqual(await K.open(db.blobs.id.box, a.key), await A.loadIdentity(a), 'the last save is on the server'); assert.deepEqual((await A.kv.get('dirty')) || {}, {});
+  mode = 'down'; const A2 = await A.login(c.num, '482913'); assert.ok(A2.key, 'login works from the device copy while the server fails');
+  // compressed boxes, and boxes saved before this change
+  const big = { t: 'lesson text '.repeat(5000) }, box = await K.seal(big, a.key); assert.ok(box.z && box.ct.length < 5000); assert.deepEqual(await K.open(box, a.key), big);
+  const iv = K.randomBytes(12), old = { iv: K.b64.to(iv), ct: K.b64.to(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, a.key, new TextEncoder().encode('{"x":1}'))) }; assert.deepEqual(await K.open(old, a.key), { x: 1 });
+  // merging the same day twice does not make the plan longer
+  const day = (m) => ({ date: '2026-12-22', plan: { blocks: [{ subject: 'math', minutes: m }] }, results: { math: { more: { rounds: [{ at: 't1', right: m }] } } } });
+  const mg = mergeRecords({ updatedAt: '1', days: [day(1)] }, { updatedAt: '2', days: [day(2)] }); assert.equal(mg.days[0].plan.blocks.length, 1); assert.equal(mg.days[0].plan.blocks[0].minutes, 2); assert.equal(mg.days[0].results.math.more.rounds.length, 1);
+});
+
+test('58. the reading is about the subject (owner, Dec 22 2026: "Remove your comments on the app, the reading should be about learning materials not how you work")', async () => {
+  const { readdirSync } = await import('node:fs'), dir = new URL('../content/lessons/', import.meta.url);
+  for (const f of readdirSync(dir).filter((x) => /^[A-Z]+8\./.test(x))) {
+    const les = J('../content/lessons/' + f), read = [...les.explain.en, ...(les.advanced?.explain.en || []), les.task?.en || '', les.advanced?.project?.en || ''].join(' ');
+    if (f !== 'AI8.5.json') assert.doesNotMatch(read, /one step beyond this|no outside websites|is saved for your parent/i, f);   // AI8.5 keeps its video-safety rule
+    assert.doesNotMatch(read + les.practice.map((p) => p.q.en).join(' '), /\([A-Z]{1,2}8\.[A-Z0-9]+\)/, `${f}: no internal lesson codes`);
+  }
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  for (const w of ['answers checked', 'Planned time for this subject', 'Remembering is what makes', 'You finished fast and well', 'This subject is planned for', 'is still being written and checked. Today']) assert.ok(!app.includes(w), w);
 });
