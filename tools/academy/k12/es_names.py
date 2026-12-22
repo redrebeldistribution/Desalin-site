@@ -226,4 +226,12 @@ ES = {
 'M9.A8': 'Funciones exponenciales, crecimiento y decrecimiento, sucesiones geométricas',
 'M9.S1': 'Tablas de doble entrada, desviación típica y regresión lineal',
 'M9.P1': 'Modelizar situaciones reales con funciones',
+# ---------- English, grade 9 ----------
+'E9.LIT': 'Literatura: desarrollo del tema y personajes complejos (incluido Shakespeare)',
+'E9.RHET': 'Análisis retórico de textos de no ficción',
+'E9.ARG': 'Ensayos argumentativos con tesis matizadas',
+'E9.RES': 'Trabajo de investigación con citas formales (MLA, Harvard u otro estilo)',
+'E9.LANG': 'Gramática y estilo: paralelismo, proposiciones, dos puntos y punto y coma',
+'E9.SPK': 'Exposiciones formales y debate',
+'E9.VOC': 'Vocabulario académico avanzado',
 }
