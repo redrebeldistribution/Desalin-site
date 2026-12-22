@@ -6,8 +6,8 @@ export class Remote {
   headers() { return { apikey: this.key, 'Content-Type': 'application/json', ...(this.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + this.key }) }; }
   async rpc(fn, args = {}) {
     const r = await this.fetch(`${this.url}/rest/v1/rpc/${fn}`, { method: 'POST',
-      headers: this.headers(), body: JSON.stringify(args) });
-    if (!r.ok) throw Object.assign(new Error(`sync ${fn}: ${r.status} ${await r.text()}`), { remote: r.status < 500 });
+      headers: this.headers(), body: JSON.stringify(args), ...(globalThis.AbortSignal?.timeout ? { signal: AbortSignal.timeout(25000) } : {}) });
+    if (!r.ok) throw Object.assign(new Error(`sync ${fn}: ${r.status} ${await r.text()}`), { remote: r.status < 500, status: r.status });
     return r.json();
   }
   async call(fn, args) {                     // functions answer {ok:false,error} instead of raising
@@ -31,6 +31,10 @@ export function mergeRecords(x, y, masteryLevel) {
   const [older, newer] = (x.updatedAt || '') <= (y.updatedAt || '') ? [x, y] : [y, x];
   const out = deepMerge(older, newer);
   out.days = byKey(older.days, newer.days, (d) => d.date).sort((a, b) => a.date.localeCompare(b.date));
+  for (const d of out.days) {   // the day's plan is the newer device's, not both lists one after the other; a round is one round
+    const n = newer.days?.find((x) => x.date === d.date); if (n?.plan) d.plan = n.plan;
+    for (const r of Object.values(d.results || {})) if (Array.isArray(r?.more?.rounds)) r.more.rounds = byKey(r.more.rounds, [], (x) => x.at || json(x));
+  }
   out.grades = byKey(older.grades, newer.grades, (g) => g.id);
   out.ledger = byKey(older.ledger, newer.ledger, (e) => e.id);
   out.work = byKey(older.work, newer.work, (w) => w.id);
