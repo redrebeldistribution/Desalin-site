@@ -104,7 +104,7 @@ S('E8.VOC', 8, 'L', ['E7.V1', 'E7.V2', 'E7.V3'], None, 'Vocabulaire savant, éty
 S('E9.LIT', 9, 'RL', ['E8.LIT', 'E8.CRAFT'], 'Literature: theme development and complex characters (incl. Shakespeare)', 'Littérature : développement du thème et personnages complexes (dont Shakespeare)', 'Literati: devlopman tèm ak pèsonaj konplèks (ladan l Shakespeare)'),
 S('E9.RHET', 9, 'RI', ['E8.INFO'], 'Rhetorical analysis of non-fiction', 'Analyse rhétorique de textes non fictionnels', 'Analiz retorik tèks ki pa fiksyon'),
 S('E9.ARG', 9, 'W', ['E8.ARG'], 'Argument essays with nuanced, qualified claims', 'Dissertations argumentatives avec des thèses nuancées', 'Redaksyon agiman ak pozisyon ki gen nyans'),
-S('E9.RES', 9, 'W', ['E8.RES'], 'Research paper with formal citation (MLA)', 'Mémoire de recherche avec citations normalisées (MLA)', 'Papye rechèch ak sitasyon fòmèl (MLA)'),
+S('E9.RES', 9, 'W', ['E8.RES'], 'Research paper with formal citation (MLA, Harvard or another style)', 'Mémoire de recherche avec citations normalisées (MLA, Harvard ou une autre norme)', 'Papye rechèch ak sitasyon fòmèl (MLA, Harvard oswa yon lòt estil)'),
 S('E9.LANG', 9, 'L', ['E8.GRAM'], 'Grammar for style: parallelism, clauses, colons and semicolons', 'Grammaire et style : parallélisme, propositions, deux-points et points-virgules', 'Gramè pou estil: paralelis, pwopozisyon, de pwen ak pwen-vigil'),
 S('E9.SPK', 9, 'SL', ['E8.SPK'], 'Formal presentations and debate', 'Exposés formels et débat', 'Prezantasyon fòmèl ak deba'),
 S('E9.VOC', 9, 'L', ['E8.VOC'], 'Advanced academic vocabulary', 'Vocabulaire académique avancé', 'Vokabilè akademik avanse'),
