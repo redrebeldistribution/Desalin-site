@@ -15,6 +15,7 @@ import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundIt
 import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
 import { drillItems, checkForm, recordForm, F0_TOTAL } from './engine/verbs.js';
 import { pickRepairLesson } from './engine/repair.js';
+import { MOVE_SUBJECTS, MOVE_PCT, nextLessons, stageAt, stageItems, spreadIndex, baseId, freshFirst, seenBefore } from './engine/moveon.js';
 import { addGrade, subjectGrade, addEvidence, masteryLevel, MASTERY_PCT, benchmarks, logTime, hoursBySubject, addLedger, ledgerTotals, attendanceCSV, ledgerCSV, gradesCSV, CATEGORIES } from './engine/records.js';
 import { lessonIndex, parseRef } from './engine/curriculum.js';
 import { PROVIDERS, generateLesson, validateLesson, scoreWithClaude } from './ai.js';
@@ -71,6 +72,8 @@ async function prefetchLessons() {
     while (n < 10) { const iso = d.toISOString().slice(0, 10); const p = buildPlan(S.rec, S.C.cur, iso, ctx);
       if (p?.blocks?.length) { n++; for (const b of p.blocks) { (b.skills8 || []).forEach((x) => ids.add(x)); if (b.k12?.skill) ids.add(b.k12.skill); } }
       d.setDate(d.getDate() + 1); if (d - new Date(d0) > 40 * 86400000) break; }
+    const wk = buildPlan(S.rec, S.C.cur, d0, ctx)?.week || (S.rec.days || []).at(-1)?.plan?.week || 2;
+    if (programGrade(S.rec) >= PROGRAM_GRADE) for (const sub of MOVE_SUBJECTS) nextLessons(S.rec, S.C.cur, S.C.lessons, sub, wk, null, [], 5).forEach((x) => ids.add(x));   // the lessons he may move on to
     for (const id of ids) if (S.C.lessons.skills[id]) { await fetch(`content/lessons/${id}.json`).catch(() => null); }
     try { localStorage.setItem(key, d0); } catch {}
   } catch { /* best effort */ }
@@ -1034,6 +1037,7 @@ async function block(subject) {
   }
   const W = S.C.cur.weeks.find((w) => w.week === plan.week);
   const src = W?.[subject === 'studio' ? 'ai' : subject];
+  const moving = MOVE_SUBJECTS.includes(subject) && !b.k12 && programGrade(S.rec) >= PROGRAM_GRADE;   // engine/moveon.js
   let pool = [], lessonsHtml = '', subHtml = '';
   // Never an empty day (owner, Dec 9 2026): a block with no lesson yet gets a substitute — a curated lesson picked
   // from the student's own results (engine/substitute.js) and a typed substitute challenge on the missing skill.
@@ -1081,7 +1085,7 @@ async function block(subject) {
     const lists = [], withStretch = [];
     for (const id of b.skills8) {
       const les = await curated(id); if (!les) continue;
-      lessonsHtml += curatedHtml(les, plan.day); lists.push(curatedItems(les)); if (les.stretch?.length) withStretch.push(les);
+      lessonsHtml += curatedHtml(les, b.lessonDay || plan.day); lists.push(curatedItems(les)); if (les.stretch?.length) withStretch.push(les);
     }
     // the stretch comes from one lesson a day, taking turns when the block has several (one lesson: as before)
     const sl = withStretch[(plan.day - 1) % (withStretch.length || 1)];
@@ -1097,6 +1101,8 @@ async function block(subject) {
     if (src?.practice) pool = src.practice.map((p, k) => normItem(p, `${subject}-w${plan.week}-p${k}`));
     const u = b.core.find((r) => r.startsWith('learn:')); const unit = u && await learnUnit(u);
     if (unit) pool = pool.concat(unit.quiz.map((q, k) => ({ id: `${u}-q${k}`, type: 'mc', q: q[0], o: q[1], a: q[2], why: q[3] })));
+    // weeks 2–5 used to teach only the short /learn unit: the full lesson of the same skill is taught too (Dec 22 2026)
+    if (moving) for (const id of b.skills8 || []) { const les = await curated(id); if (!les) continue; lessonsHtml += curatedHtml(b.task ? { ...les, task: null } : les, plan.day); pool = pool.concat(curatedItems(les)); }
     // a written week with few questions (AI Studio had only its 5 check questions and no practice): add the
     // answer-checked practice of the week's curated lessons for the same skills
     if (pool.length < 12) for (const id of b.skills8 || []) { const les = await curated(id); if (les) pool = pool.concat(curatedItems(les).slice(0, 8)); if (pool.length >= 16) break; }
@@ -1112,12 +1118,14 @@ async function block(subject) {
   }
   if (b.track === 'F0') lessonsHtml = `<p class="notice">🧱 ${L([`French foundations — unit ${b.unit} of ${F0_TOTAL}. You stay on this unit until you know it (90%+ on 3 days), then the next one opens.`, `Fondations du français — unité ${b.unit} sur ${F0_TOTAL}. Tu restes sur cette unité jusqu'à la maîtriser (90 % ou plus sur 3 jours), puis la suivante s'ouvre.`, `Fondasyon franse — inite ${b.unit} sou ${F0_TOTAL}. Ou rete sou inite sa a jiskaske ou konnen l (90% oswa plis sou 3 jou), apre sa pwochen an louvri.`, `Bases del francés — unidad ${b.unit} de ${F0_TOTAL}. Te quedas en esta unidad hasta dominarla (90 % o más en 3 días); luego se abre la siguiente.`])}</p>` + lessonsHtml;
   if (b.curated && b.title && res.topic === subject) res.topic = b.title;
-  pool = pool.filter(Boolean); lastPool = pool;
+  pool = pool.filter(Boolean);
+  if (moving) pool = freshFirst(pool, seenBefore(S.rec, today()));   // a second day on a lesson asks other questions first
+  lastPool = pool;
   // 5 check items rotating through the pool by day; the rest are practice
   // written answers are never in the auto-scored check; every day's practice adds one written answer and up to two
   // code questions when the lessons have them (owner, Dec 20 2026: challenge him — typed work, not only multiple choice)
   const autoPool = pool.filter((x) => x.type !== 'write');
-  const start = ((plan.day - 1) * 3 + (res.rotation || 0) * 5) % Math.max(1, autoPool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), autoPool.length) }, (_, k) => autoPool[(start + k) % autoPool.length]);
+  const start = ((moving ? 0 : (plan.day - 1) * 3) + (res.rotation || 0) * 5) % Math.max(1, autoPool.length), check = Array.from({ length: Math.min(Math.max(5, FLOORS.checkItems), autoPool.length) }, (_, k) => autoPool[(moving ? spreadIndex(k, autoPool.length, start, b.skills8?.length) : start + k) % autoPool.length]);
   const daily = (type, n) => { const xs = pool.filter((x) => x.type === type && !x.mode && !check.includes(x)); return Array.from({ length: Math.min(n, xs.length) }, (_, k) => xs[(plan.day - 1 + k) % xs.length]); };
   const practice = pool.filter((x) => !check.includes(x) && x.type !== 'write' && x.type !== 'code').slice(0, 6).concat(daily('write', 1), daily('code', 2), pool.filter((x) => x.mode === 'speak'));
   // Warm-up (every block): 3 quick review questions from last week's lesson in this subject, else from today's
@@ -1149,11 +1157,12 @@ async function block(subject) {
   // Time on task (owner, Dec 11 and Dec 15 2026, engine/timeontask.js): after the check, a subject is not finished
   // until about its planned minutes are used. Extra work comes in graded rounds — harder material after a strong
   // check (the lesson's advanced part, then the next or a harder curated lesson), more practice after a weak one.
-  let deepHtml = '', moreItems = [], moreRound = [];
+  let deepHtml = '', moreItems = [], moreRound = [], nextStage = null;
   const usedMin = res.startedAt && res.endedAt ? Math.round((new Date(res.endedAt) - new Date(res.startedAt)) / 60000) : null;
   if (usedMin != null && finishedTooFast(usedMin, b.minutes, res.check) && !res.fast) { res.fast = { usedMin, planned: b.minutes }; await save(); }   // shown to the parent
   if (res.check != null && (needsMore(res, b.minutes, subject) || res.more)) {
     const K = await k12().catch(() => null), harder = [];
+    const strong = res.check >= (moving ? MOVE_PCT : 80) || (moving && !!res.more?.passed);
     let inner = '';
     for (const id of b.skills8 || []) {
       const les = await curated(id), A = les?.advanced; if (!A) continue;
@@ -1174,7 +1183,7 @@ async function block(subject) {
       curatedItems(chLes).forEach((it) => harder.push({ ...it, id: 'deep-' + it.id }));
     }
     // more of the same: today's questions not yet used, then the practice and check again, then review
-    const same = pool.filter((x) => !check.includes(x) && !practice.includes(x)).concat(practice, check, rev.filter((x) => !pool.includes(x))).filter((x) => !x.mode);   // a spoken answer is given once, not again in each extra round
+    const same = pool.filter((x) => !check.includes(x) && !practice.includes(x)).concat(strong && programGrade(S.rec) >= PROGRAM_GRADE && !['french', 'spanish'].includes(subject) ? [] : practice.concat(check), rev.filter((x) => !pool.includes(x))).filter((x) => !x.mode);   // a spoken answer is given once, not again in each extra round
     // so the material never runs out before the planned time (owner, Dec 16 2026: "Student is still going through
     // material faster than expected"): then his earlier lessons in this subject (spaced review, advanced parts too),
     // then the lessons ahead — curated, answer-checked items only
@@ -1188,20 +1197,31 @@ async function block(subject) {
         (les.advanced?.practice || []).forEach((p0, k) => { const it = curatedItems({ ...les, practice: [p0] })[0]; if (it) out.push({ ...it, id: `${tag}-adv:${id}:${k}` }); }); }
       return typedFirst(out); };
     const review = await fromLessons(earlierSkills, 'rv'), ahead = await fromLessons(aheadSkills, 'ah');
-    moreItems = extraOrder(res.check, typedFirst(harder), typedFirst(same)).concat(review, ahead).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).slice(0, 240);
+    moreItems = extraOrder(moving ? (strong ? 100 : 0) : res.check, typedFirst(harder), typedFirst(same)).concat(review, ahead).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).slice(0, 240);
     const done = (res.more?.rounds || []).filter((r) => !r.written), k = done.length;
-    let fresh = roundItems(moreItems, k);
+    // understood: the time left goes to the next lessons, taught in full, a few questions each (engine/moveon.js)
+    const nextIds = moving && strong ? nextLessons(S.rec, S.C.cur, S.C.lessons, subject, plan.week, today(), b.skills8 || [], 6) : [], at = stageAt(done);
+    const nextLes = nextIds[at.stage] ? await curated(nextIds[at.stage]) : null;
+    let fresh = nextLes ? stageItems(curatedItems(nextLes), at.tries).map((it) => ({ ...it, id: 'nx-' + it.id })) : roundItems(moreItems, done.filter((r) => r.stage == null).length);
+    if (nextLes) nextStage = { stage: at.stage, skill: nextIds[at.stage] };
     // when the new material is used up, the questions answered wrong come back until they are right
     if (!fresh.length && res.more?.wrong?.length) fresh = moreItems.filter((it) => res.more.wrong.includes(it.id)).slice(0, 6);
     moreRound = needsMore(res, b.minutes, subject) ? fresh.map((it) => ({ ...it, id: `m${k}-${it.id}` })) : [];
     const used = minutesUsed(res), target = minutesTarget(b.minutes), left = minutesLeft(res, b.minutes);
     const hist = done.length ? `<p class="small">${done.length > 5 ? '… ' : ''}${done.map((r, i) => `${L(['Round', 'Série', 'Wonn', 'Ronda'])} ${i + 1}: <b>${r.right}/${r.of}</b>`).slice(-5).join(' · ')}</p>` : '';
-    const strong = res.check >= 80;
     if (!needsMore(res, b.minutes, subject)) {
       deepHtml = `<div class="card c" id="deep"><h3>✅ ${L(['Practice time done', 'Temps de pratique atteint', 'Tan pratik la fini', 'Tiempo de práctica cumplido'])}</h3><p class="small">${used} / ${b.minutes} min</p>${hist}</div>`;
+    } else if (moreRound.length && nextLes) {
+      deepHtml = `<div class="card c" id="deep"><h3>➡️ ${L(['Next lesson', 'Leçon suivante', 'Pwochen leson', 'Siguiente lección'])}: ${esc(Lx(nextLes.title))} · ⏱ ${left} min</h3>
+        <p>${at.tries ? L(['Look at your mistakes, read the part you missed again, then try these other questions.', 'Regarde tes erreurs, relis la partie manquée, puis essaie ces autres questions.', 'Gade erè ou yo, reli pati ou rate a, apre sa eseye lòt kesyon sa yo.', 'Mira tus errores, relee la parte que fallaste y prueba estas otras preguntas.'])
+          : L(['You understood today\'s lesson, so you move on. Read this new lesson, then answer a few questions.', 'Tu as compris la leçon du jour, alors tu avances. Lis cette nouvelle leçon, puis réponds à quelques questions.', 'Ou konprann leson jodi a, kidonk ou avanse. Li nouvo leson sa a, apre sa reponn kèk kesyon.', 'Entendiste la lección de hoy, así que avanzas. Lee esta nueva lección y luego responde unas preguntas.'])}</p>
+        ${hist}${roundFeedback()}${at.tries ? `<details><summary>📘 ${L(['Read the lesson again', 'Relire la leçon', 'Reli leson an', 'Volver a leer la lección'])}</summary>${curatedHtml({ ...nextLes, task: null }, 1)}</details>` : curatedHtml(nextLes, 1)}
+        ${moreRound.map((it) => itemHtml(it, 'm')).join('')}
+        <button class="btn red" id="mrgo">${L(['Check my answers', 'Corriger mes réponses', 'Korije repons mwen yo', 'Corregir mis respuestas'])}</button></div>`;
     } else if (moreRound.length) {
       deepHtml = `<div class="card c" id="deep"><h3>${strong ? '🚀 ' + L(['Go deeper', 'Va plus loin', 'Ale pi fon', 'Profundiza']) : '🔁 ' + L(['More practice', 'Plus de pratique', 'Plis pratik', 'Más práctica'])} · ⏱ ${left} min ${L(['left', 'restantes', 'ki rete', 'restantes'])}</h3>
         <p>${strong ? L([`You finished fast and well. This subject is planned for ${b.minutes} min, so keep going with harder work — round ${k + 1}:`, `Tu as fini vite et bien. Cette matière est prévue pour ${b.minutes} min : continue avec un travail plus difficile — série ${k + 1} :`, `Ou fini vit e byen. Matyè sa a prevwa pou ${b.minutes} min, kidonk kontinye ak travay ki pi difisil — wonn ${k + 1}:`, `Terminaste rápido y bien. Esta materia está prevista para ${b.minutes} min: sigue con trabajo más difícil — ronda ${k + 1}:`])
+          : moving ? L([`Read the parts you missed again, then try these questions. At ${MOVE_PCT}% the next lesson opens.`, `Relis les parties manquées, puis essaie ces questions. À ${MOVE_PCT} %, la leçon suivante s'ouvre.`, `Reli pati ou rate yo, apre sa eseye kesyon sa yo. A ${MOVE_PCT}%, pwochen leson an louvri.`, `Relee las partes que fallaste y prueba estas preguntas. Con ${MOVE_PCT} % se abre la siguiente lección.`])
           : L([`This subject is planned for ${b.minutes} min and you have used ${used}. Practice more until the time is used — round ${k + 1}:`, `Cette matière est prévue pour ${b.minutes} min et tu en as utilisé ${used}. Pratique encore jusqu'à la fin du temps — série ${k + 1} :`, `Matyè sa a prevwa pou ${b.minutes} min e ou itilize ${used}. Pratike plis jiskaske tan an fini — wonn ${k + 1}:`, `Esta materia está prevista para ${b.minutes} min y has usado ${used}. Practica más hasta completar el tiempo — ronda ${k + 1}:`])}</p>
         ${hist}${roundFeedback()}${strong && k === 0 ? inner : ''}${await roundLessons(moreRound, b.skills8 || [])}${moreRound.map((it) => itemHtml(it, 'm')).join('')}
         <button class="btn red" id="mrgo">${L(['Check this round', 'Corriger cette série', 'Korije wonn sa a', 'Corregir esta ronda'])}</button></div>`;
@@ -1215,6 +1235,7 @@ async function block(subject) {
   }
   let h = `<a href="#/student">← ${t('back')}</a><h2>${esc(subjName(subject))}${b.title ? ' — ' + esc(b.title) : ''}</h2>
     ${hookFits(b) ? `<p class="notice">✨ ${t('hook')}: ${esc(b.hook.text)}</p>` : ''}${b.world ? `<p>🌍 <b>${t('world')}:</b> ${esc(b.world)}</p>` : ''}
+    ${b.movedOn?.length ? `<p class="notice">✅ ${L(['You understood', 'Tu as compris', 'Ou konprann', 'Entendiste'])}: <b>${esc(curatedTitle({ skills8: b.movedOn }))}</b>. ${L(['Today you move on.', "Aujourd'hui tu avances.", 'Jodi a ou avanse.', 'Hoy avanzas.'])}</p>` : ''}
     ${b.focus ? `<p><b>${t('today')}:</b> ${esc(b.focus)}</p>` : ''}${b.reteach ? `<p class="notice">🔁 ${L(['Reteach — this time as', 'Nouvelle explication — cette fois en'])} <b>${esc(b.format)}</b>.</p>` : ''}
     ${b.repair?.length ? `<div class="card"><h3>🧩 ${t('warmup')}: ${L(['repair', 'réparation'])}</h3>${b.repair.map((r) => `<p>${esc(r.skill)} — ${esc(skillName(r.skill))}${r.root && /grade [4-6]/.test(r.root) ? ` <span class="tag warn">${L(['starts at', 'commence en', 'kòmanse nan'])} ${esc(r.root)}</span>` : ''}${r.fixFirst?.length ? `<br><span class="small">🌱 ${L(['start with', 'commence par', 'kòmanse ak'])}: ${r.fixFirst.map((n) => esc(nodeName(n))).join(' → ')}</span>` : ''}</p>`).join('')}</div>` : ''}
     ${subject === 'movement' ? `<div class="card"><p>${esc(b.parts[0].text)}</p></div>` : ''}${b.experiment ? experimentHtml(b.experiment) : ''}${b.task ? `<div class="card"><h3>${L(['Task', 'Tâche'])}</h3><p>${esc(b.task)}</p>${howtoInline(b.task)}${(subject === 'science' ? labFormHtml : workBoxHtml)(`task-W${plan.week}-${subject}`, { subject: gradeSubject(subject), title: `${subjName(subject)} W${plan.week} — task`, prompt: b.task, kind: 'task', minWords: subject === 'english' ? 350 : 60, rubric: { 'Does every part of the task': 4, 'Accurate and specific': 4, 'Reasoning and explanation': 4, 'Clear writing': 4 } })}</div>` : ''}
@@ -1275,7 +1296,8 @@ async function block(subject) {
     if (!g.practiceLeft && !res.practiceOk) { res.practiceOk = true; save(); }
     const redo = res.rushedOnce && res.check == null ? `<p class="notice">⚡ ${L(['Your last check was answered too fast to have read the questions, so it did not count. Here are other questions — read each one before answering.', "Ta dernière vérification a été répondue trop vite pour avoir lu les questions : elle ne compte pas. Voici d'autres questions — lis chacune avant de répondre.", 'Dènye verifikasyon ou te reponn twò vit pou w te li kesyon yo, kidonk li pa konte. Men lòt kesyon — li chak kesyon anvan ou reponn.', 'Tu última comprobación se respondió demasiado rápido para haber leído las preguntas, así que no contó. Aquí tienes otras preguntas: lee cada una antes de responder.'])}</p>` : '';
     if (g.open) { if ($('#ckbody').hidden) { $('#ckbody').hidden = false; ckOpenedAt = Date.now(); } $('#cklock').innerHTML = redo; return; }
-    $('#cklock').innerHTML = `<p class="notice">🔒 ${L(['The check opens when you have tried every practice question above with ✓', "La vérification s'ouvre quand tu as essayé chaque question d'entraînement ci-dessus avec ✓", 'Verifikasyon an ap louvri lè ou fin eseye chak kesyon pratik ki anwo yo ak ✓', 'La comprobación se abre cuando hayas intentado cada pregunta de práctica de arriba con ✓'])} (${pIds.length - g.practiceLeft}/${pIds.length}).</p>`;
+    $('#cklock').innerHTML = `<p class="notice">🔒 ${L(['The check opens when you have tried every practice question above with ✓', "La vérification s'ouvre quand tu as essayé chaque question d'entraînement ci-dessus avec ✓", 'Verifikasyon an ap louvri lè ou fin eseye chak kesyon pratik ki anwo yo ak ✓', 'La comprobación se abre cuando hayas intentado cada pregunta de práctica de arriba con ✓'])} (${pIds.length - g.practiceLeft}/${pIds.length}).</p>${moving ? `<button class="btn" id="iknow">✅ ${L(['I understand this — take me to the check', 'J\'ai compris — aller à la vérification', 'Mwen konprann — mennen m nan verifikasyon an', 'Ya lo entiendo — ir a la comprobación'])}</button>` : ''}`;
+    if ($('#iknow')) $('#iknow').onclick = async () => { res.practiceOk = true; res.skippedPractice = true; await save(); updateGate(); };
   };
   S.onTried = async (id) => { if (!pIds.includes(id) || (res.tried ||= []).includes(id)) return; res.tried.push(id); updateGate(); await save(); };
   // a written or spoken answer already saved (an earlier session of the same unit) counts as tried
@@ -1326,6 +1348,13 @@ async function block(subject) {
       m.wrong = [...w]; }
     if (!answered) return alert(L(['Answer the questions first.', 'Réponds d\'abord aux questions.', 'Reponn kesyon yo anvan.', 'Responde primero las preguntas.']));
     const r = addRound(res, b.minutes, { right, of: auto(moreRound).length });
+    (res.more.seen ||= []).push(...moreRound.map((x) => baseId(x.id)));
+    if (moving && auto(moreRound).length) {   // moving on counts as a real check of that lesson
+      const pct = Math.round(right / auto(moreRound).length * 100), ids = moreRound.map((x) => baseId(x.id));
+      if (nextStage) { res.more.rounds.at(-1).stage = nextStage.stage; res.more.rounds.at(-1).lesson = nextStage.skill; addEvidence(S.rec, nextStage.skill, today(), pct, `check ${today()} (moved on)`, ids); }
+      else if (res.check < MOVE_PCT && !res.more.passed && pct >= MOVE_PCT && ids.every((id) => pool.some((x) => x.id === id))) {
+        res.more.passed = true; for (const sk of b.substitute ? [] : b.skills8 || []) addEvidence(S.rec, sk, today(), pct, `check ${today()} (retry)`, ids); }
+    }
     try { logTime(S.rec, { date: today(), subject, startedAt: new Date(new Date(r.to) - r.min * 60000).toISOString(), endedAt: r.to }); } catch {}
     await save(); block(subject);
   };

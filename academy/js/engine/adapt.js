@@ -1,5 +1,6 @@
 // Module 2 — Today's Plan + feedback + adaptation engine. Every change is logged with its reason.
 import { f0Unit, f0DoneDate, f0Key, struggling } from './verbs.js';
+import { MOVE_SUBJECTS, moveOn, lessonDay } from './moveon.js';
 import { PLAN_SUBJECTS, usesMap, mapBlock, planGrade, programGrade, hasLengua, PROGRAM_GRADE } from './grades.js';
 export const RULES = {
   RETEACH: 'mastery check under 70% → reteach in a new way next day',
@@ -139,6 +140,12 @@ export function buildPlan(rec, cur, dateISO, ctx = {}) {
       if (src.stretch && !light) { const i = (day - 1 + (a.level === 'advanced' ? 1 : 0)) % src.stretch.length; block.stretch = src.stretch[i]; if (a.level === 'advanced' && src.stretch[i + 1]) block.stretchExtra = src.stretch[(i + 1) % src.stretch.length]; }
     } else if (OL?.[subj === 'studio' ? 'ai' : subj]) {
       block.skills8 = OL[subj === 'studio' ? 'ai' : subj]; block.curated = true;   // lesson text comes from content/lessons/<skill>.json
+    }
+    // understood lessons are not taught again: the next lesson of the course takes their place (engine/moveon.js)
+    const mv = MOVE_SUBJECTS.includes(subj) && !young && !block.k12 && ctx.lessons && block.skills8?.length ? moveOn(rec, cur, ctx.lessons, subj, block.skills8, week, dateISO) : null;
+    if (mv) {
+      block.skills8 = mv.skills; block.movedOn = mv.from;
+      if (mv.ahead) { for (const k of ['title', 'core', 'focus', 'world', 'experiment', 'task', 'stretch', 'stretchExtra']) delete block[k]; block.curated = true; block.lessonDay = lessonDay(rec, mv.skills[0], dateISO); }
     }
     // hook from the Learner Profile (rotates daily)
     const hk = prof?.hooks?.[subj === 'french' || subj === 'spanish' ? 'languages' : subj === 'lengua' ? 'english' : subj];
