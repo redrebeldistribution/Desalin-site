@@ -53,15 +53,19 @@ export async function unwrap(wrapped, kek) {
     { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
 }
 
+// Big records are compressed before they are encrypted (Dec 22 2026: an 8th grader's record had grown to 3.3 MB and was
+// sent whole on every save, so the server timed out). z: 1 marks a compressed box; older boxes still open.
+const pipe = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
 export async function seal(obj, key) {
-  const iv = randomBytes(12);
-  const ct = await C.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj)));
-  return { iv: b64.to(iv), ct: b64.to(ct) };
+  const iv = randomBytes(12); let bytes = enc.encode(JSON.stringify(obj)), z = false;
+  if (bytes.length > 2000 && typeof CompressionStream === 'function' && typeof DecompressionStream === 'function') { try { bytes = await pipe(bytes, new CompressionStream('gzip')); z = true; } catch { /* sent uncompressed */ } }
+  const ct = await C.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
+  return { iv: b64.to(iv), ct: b64.to(ct), ...(z ? { z: 1 } : {}) };
 }
 
 export async function open(box, key) {
   const pt = await C.subtle.decrypt({ name: 'AES-GCM', iv: b64.from(box.iv) }, key, b64.from(box.ct));
-  return JSON.parse(dec.decode(pt));
+  return JSON.parse(dec.decode(box.z ? await pipe(new Uint8Array(pt), new DecompressionStream('gzip')) : pt));
 }
 
 // Answer-key check: questions ship with a salted hash of the right answer, never the answer.

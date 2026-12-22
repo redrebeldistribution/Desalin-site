@@ -3536,3 +3536,35 @@ test('56. move on when understood (owner, Dec 22 2026: "if they understand a mat
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   assert.match(app, /id="iknow"/, 'the student can say "I understand" and go to the check'); assert.match(app, /curatedHtml\(nextLes, 1\)/, 'the next lesson is taught in full');
 });
+
+test('57. a slow or failing sync server never stops the student (Dec 22 2026: "sync academy_pull: 500 … statement timeout")', async () => {
+  const { Remote, mergeRecords } = await import('../js/sync.js'); const K = await import('../js/crypto.js');
+  const db = { entry: null, blobs: {} }; let mode = 'ok', live = 0, most = 0; const calls = [];
+  const R = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body) }), timeout = () => R(500, { code: '57014', message: 'canceling statement due to statement timeout' });
+  const fetchFn = async (url, o) => {
+    const fn = url.split('/rpc/')[1], a = JSON.parse(o.body); calls.push(fn); live++; most = Math.max(most, live); await new Promise((r) => setTimeout(r, 5)); live--;
+    if (mode === 'down' || (mode === 'pull500' && fn === 'academy_pull')) return timeout();
+    if (fn === 'academy_salts') return R(200, { student: db.entry.pin.salt });
+    if (fn === 'academy_pull') return R(200, { ok: true, entry: db.entry, blobs: structuredClone(db.blobs) });
+    const cur = db.blobs[a.p_k]?.rev || 0; if (cur !== a.p_rev) return R(200, { ok: false, error: 'conflict', rev: cur });
+    db.blobs[a.p_k] = { box: a.p_box, rev: cur + 1 }; return R(200, { ok: true, rev: cur + 1 });
+  };
+  const s0 = store(), adm = await admin(s0), c = await s0.createStudent(adm), act = await s0.activate(c.num, c.setupCode, '482913');
+  db.entry = (await s0.reg()).students[c.num]; db.blobs.v = { box: await s0.kv.get('v:' + c.num), rev: 1 };
+  const dev = () => new Store(new MemoryKV(), { iter: 1000, remote: new Remote('https://x.supabase.co', 'anon', fetchFn) });
+  const A = dev(), B = dev(), a = await A.login(c.num, '482913'), b = await B.login(c.num, '482913');
+  await B.update(b, (r) => { r.fromB = 1; });
+  mode = 'pull500'; await A.update(a, (r) => { r.fromA = 1; });          // conflict, then the pull times out: used to throw
+  assert.equal(A.syncState, 'offline'); assert.equal((await A.load(a)).fromA, 1, 'the work is on the device');
+  const n = calls.length; await A.update(a, (r) => { r.fromA = 2; }); assert.equal(calls.length, n, 'no hammering: it waits before trying again');
+  mode = 'ok'; A.backoff = 0; await A.flush(a); const end = await K.open(db.blobs.v.box, a.key); assert.equal(end.fromA, 2); assert.equal(end.fromB, 1, 'both devices\' work is on the server'); assert.equal(A.syncState, 'synced');
+  most = 0; await Promise.all([1, 2, 3, 4].map((i) => A.saveIdentity(a, { display: 'n' + i }))); assert.equal(most, 1, 'one push at a time');
+  assert.deepEqual(await K.open(db.blobs.id.box, a.key), await A.loadIdentity(a), 'the last save is on the server'); assert.deepEqual((await A.kv.get('dirty')) || {}, {});
+  mode = 'down'; const A2 = await A.login(c.num, '482913'); assert.ok(A2.key, 'login works from the device copy while the server fails');
+  // compressed boxes, and boxes saved before this change
+  const big = { t: 'lesson text '.repeat(5000) }, box = await K.seal(big, a.key); assert.ok(box.z && box.ct.length < 5000); assert.deepEqual(await K.open(box, a.key), big);
+  const iv = K.randomBytes(12), old = { iv: K.b64.to(iv), ct: K.b64.to(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, a.key, new TextEncoder().encode('{"x":1}'))) }; assert.deepEqual(await K.open(old, a.key), { x: 1 });
+  // merging the same day twice does not make the plan longer
+  const day = (m) => ({ date: '2026-12-22', plan: { blocks: [{ subject: 'math', minutes: m }] }, results: { math: { more: { rounds: [{ at: 't1', right: m }] } } } });
+  const mg = mergeRecords({ updatedAt: '1', days: [day(1)] }, { updatedAt: '2', days: [day(2)] }); assert.equal(mg.days[0].plan.blocks.length, 1); assert.equal(mg.days[0].plan.blocks[0].minutes, 2); assert.equal(mg.days[0].results.math.more.rounds.length, 1);
+});
