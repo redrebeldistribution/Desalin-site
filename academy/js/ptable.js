@@ -6,7 +6,7 @@ import { canonNum } from './engine/scoring.js';
 import { logTime } from './engine/records.js';
 
 let DATA = null;
-export const loadPtable = async () => (DATA ||= await fetch('content/ptable.json').then((r) => r.json()));
+export const loadPtable = async () => (DATA ||= await fetch('content/ptable.json?v=2', { cache: 'no-cache' }).then((r) => r.json()));
 const pick = (o) => (o ? o[lang()] || o.en : '');
 // The questions of one check: up to 4 missed last time, then the ones asked least and longest ago, so a new check brings
 // new questions. A check saved before the bank grew asked p1–p15.
@@ -30,7 +30,8 @@ export function ptableSummary(rec) {
 export async function ptableView(ctx, mode = 'explore') {
   const D = await loadPtable(), R = ctx.rec, P = ctx.canSave ? (R.ptable ||= { tour: [], seen: [], checks: [] }) : (R.ptable || { tour: [], seen: [], checks: [] });
   const byN = Object.fromEntries(D.elements.map((e) => [e.n, e]));
-  let sel = null, hl = null, tourI = Math.min(P.tour.length, D.tour.length - 1), q = null;
+  const firstOpen = D.tour.findIndex((s) => !P.tour.includes(s.id));   // the first step not done yet; every step can be opened (owner, Dec 22 2026: "7-12 in the periodic table doesn't open")
+  let sel = null, hl = null, tourI = firstOpen < 0 ? 0 : firstOpen, q = null;
   const keep = async () => { if (ctx.canSave) await ctx.save(); };
 
   const cell = (e) => {
@@ -61,9 +62,9 @@ export async function ptableView(ctx, mode = 'explore') {
 
   const tourCard = () => {
     const s = D.tour[tourI], done = P.tour.includes(s.id);
-    return `<div class="card pt-tour"><p class="small mut">${L(['Step', 'Étape', 'Etap', 'Paso'])} ${tourI + 1}/${D.tour.length} · ✅ ${P.tour.length}</p><h3>${esc(pick(s.title))}</h3><p>${esc(pick(s.teach))}</p>${s.ex ? `<div class="ex"><p><b>${L(['Worked example', 'Exemple corrigé', 'Egzanp rezoud', 'Ejemplo resuelto'])}:</b> ${esc(pick(s.ex.q))}</p><ol>${pick(s.ex.s).map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}<p class="small">🌍 ${esc(pick(s.real))}</p>
+    return `<div class="card pt-tour"><p class="small mut">${L(['Step', 'Étape', 'Etap', 'Paso'])} ${tourI + 1}/${D.tour.length} · ✅ ${P.tour.length}</p><div class="pt-steps">${D.tour.map((x, k) => `<button data-step="${k}" class="${k === tourI ? 'on' : ''}${P.tour.includes(x.id) ? ' done' : ''}" aria-label="${esc(pick(x.title))}">${k + 1}</button>`).join('')}</div><h3>${esc(pick(s.title))}</h3><p>${esc(pick(s.teach))}</p>${s.ex ? `<div class="ex"><p><b>${L(['Worked example', 'Exemple corrigé', 'Egzanp rezoud', 'Ejemplo resuelto'])}:</b> ${esc(pick(s.ex.q))}</p><ol>${pick(s.ex.s).map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}<p class="small">🌍 ${esc(pick(s.real))}</p>
       <p class="pt-task"><b>🎯 ${esc(pick(s.find.q))}</b></p><div id="ptfb">${done ? `<p class="fb ok">✅ ${L(['Done', 'Fait', 'Fini', 'Hecho'])}</p>` : ''}</div>
-      <p><button class="btn ghost sm" id="ptprev" ${tourI ? '' : 'disabled'}>←</button> <button class="btn sm" id="ptnext" ${done && tourI < D.tour.length - 1 ? '' : 'disabled'}>${L(['Next step', 'Étape suivante', 'Pwochen etap', 'Siguiente paso'])} →</button>${P.tour.length === D.tour.length ? ` <button class="btn red sm" data-mode="check">${L(['Take the check', 'Faire la vérification', 'Fè verifikasyon an', 'Hacer la comprobación'])}</button>` : ''}</p></div>`;
+      <p><button class="btn ghost sm" id="ptprev" ${tourI ? '' : 'disabled'}>←</button> <button class="btn sm" id="ptnext" ${tourI < D.tour.length - 1 ? '' : 'disabled'}>${L(['Next step', 'Étape suivante', 'Pwochen etap', 'Siguiente paso'])} →</button>${P.tour.length === D.tour.length ? ` <button class="btn red sm" data-mode="check">${L(['Take the check', 'Faire la vérification', 'Fè verifikasyon an', 'Hacer la comprobación'])}</button>` : ''}</p></div>`;
   };
 
   const checkCard = () => {
@@ -123,6 +124,7 @@ export async function ptableView(ctx, mode = 'explore') {
       hl = hit; const first = D.elements.find(hit); sel = first?.n || null; redrawTable();
     };
     $$('.pt-c').forEach((b) => b.onclick = () => tap(Number(b.dataset.n)));
+    $$('[data-step]').forEach((b) => b.onclick = () => { tourI = Number(b.dataset.step); sel = null; draw(); });
     if ($('#ptprev')) $('#ptprev').onclick = () => { tourI--; sel = null; draw(); };
     if ($('#ptnext')) $('#ptnext').onclick = () => { tourI++; sel = null; draw(); };
     if ($('#ptstart')) $('#ptstart').onclick = () => { q = { i: 0, items: pickCheck(D.check, P.checks, D.ask), answers: [], started: Date.now() }; sel = null; draw(); };
