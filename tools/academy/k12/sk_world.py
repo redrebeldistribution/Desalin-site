@@ -73,7 +73,7 @@ S('W8.HS', 8, 'HS', ['W7.HS'], None, 'Enquête historique : comparer des sources
 # ---------- 9–12 (IB / AP depth) ----------
 S('W9.WH1', 9, 'H', ['W8.EXC', 'W8.IND'], 'World history 1450–1914 in depth', 'Histoire du monde 1450–1914 approfondie', 'Istwa mond 1450–1914 an pwofondè'),
 S('W9.GEO', 9, 'G', ['W8.NOW'], 'Human geography: population, culture, urbanisation, development', 'Géographie humaine : population, culture, urbanisation, développement', 'Jewografi moun: popilasyon, kilti, ibanizasyon, devlopman'),
-S('W9.CIV', 9, 'C', ['W8.CIV'], 'US government and politics', 'Gouvernement et vie politique des États-Unis', 'Gouvènman ak politik Etazini'),
+S('W9.CIV', 9, 'C', ['W8.CIV'], 'Government and politics compared: constitutions, elections, parties and the rule of law', 'Gouvernements et vie politique comparés : constitutions, élections, partis et État de droit', 'Gouvènman ak politik konpare: konstitisyon, eleksyon, pati ak eta de dwa'),
 S('W9.HAI', 9, 'H', ['W8.REV', 'W5.2'], 'Haitian history and society in depth', 'Histoire et société haïtiennes approfondies', 'Istwa ak sosyete ayisyen an pwofondè'),
 S('W9.HS', 9, 'HS', ['W8.HS'], 'Document-based essays (DBQ)', 'Dissertations à partir de documents (DBQ)', 'Redaksyon apati dokiman (DBQ)'),
 S('W10.WH2', 10, 'H', ['W8.C20', 'W9.WH1'], 'World history 1914 to the present', 'Histoire du monde de 1914 à nos jours', 'Istwa mond depi 1914 rive jodi a'),

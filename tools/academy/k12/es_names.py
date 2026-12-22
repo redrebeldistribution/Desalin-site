@@ -143,6 +143,12 @@ ES = {
 'W7.C1': 'Tipos de gobierno, derechos y ciudadanía',
 'W7.C2': 'Economía: escasez, comercio, especialización, dinero',
 'W7.HS': 'Pensamiento histórico: fuentes, cronología, causas y consecuencias',
+# ---------- World, grade 9 (Dec 22, 2026; W9.CIV renamed to an international framing, STANDARDS rule) ----------
+'W9.WH1': 'Historia del mundo de 1450 a 1914 en profundidad',
+'W9.GEO': 'Geografía humana: población, cultura, urbanización y desarrollo',
+'W9.CIV': 'Gobiernos y vida política comparados: constituciones, elecciones, partidos y Estado de derecho',
+'W9.HAI': 'Historia y sociedad de Haití en profundidad',
+'W9.HS': 'Ensayos a partir de documentos (DBQ)',
 # ---------- Language arts, grade 6 ----------
 'E6.RL1': 'Citar el texto para justificar las inferencias',
 'E6.RL2': 'Estructura de la trama y evolución de los personajes',
