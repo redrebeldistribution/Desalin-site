@@ -2,11 +2,33 @@
  "skill": "F8.5",
  "subject": "finance",
  "v": 1,
- "title": {"en": "Starting a business: idea, customer, price and ethics", "fr": "Créer une entreprise : idée, client, prix et éthique", "ht": "Lanse yon biznis: lide, kliyan, pri ak etik"},
+ "title": {
+  "en": "Starting a business: idea, customer, price and ethics",
+  "fr": "Créer une entreprise : idée, client, prix et éthique",
+  "ht": "Lanse yon biznis: lide, kliyan, pri ak etik"
+ },
  "goals": {
-  "en": ["Turn a real problem into a business idea", "Describe a target customer and a value proposition", "Separate fixed and variable costs and set a price", "Find profit and the break-even point", "Name the ethical promises a business should keep"],
-  "fr": ["Transformer un vrai problème en idée d'entreprise", "Décrire un client cible et une proposition de valeur", "Distinguer coûts fixes et variables et fixer un prix", "Calculer le bénéfice et le seuil de rentabilité", "Nommer les engagements éthiques qu'une entreprise doit tenir"],
-  "ht": ["Fè yon vrè pwoblèm tounen yon lide biznis", "Dekri yon kliyan sib ak yon pwopozisyon valè", "Separe depans fiks ak depans varyab epi fikse yon pri", "Jwenn benefis ak pwen ekilib la", "Nonmen angajman etik yon biznis dwe respekte"]
+  "en": [
+   "Turn a real problem into a business idea",
+   "Describe a target customer and a value proposition",
+   "Separate fixed and variable costs and set a price",
+   "Find profit and the break-even point",
+   "Name the ethical promises a business should keep"
+  ],
+  "fr": [
+   "Transformer un vrai problème en idée d'entreprise",
+   "Décrire un client cible et une proposition de valeur",
+   "Distinguer coûts fixes et variables et fixer un prix",
+   "Calculer le bénéfice et le seuil de rentabilité",
+   "Nommer les engagements éthiques qu'une entreprise doit tenir"
+  ],
+  "ht": [
+   "Fè yon vrè pwoblèm tounen yon lide biznis",
+   "Dekri yon kliyan sib ak yon pwopozisyon valè",
+   "Separe depans fiks ak depans varyab epi fikse yon pri",
+   "Jwenn benefis ak pwen ekilib la",
+   "Nonmen angajman etik yon biznis dwe respekte"
+  ]
  },
  "explain": {
   "en": [
@@ -36,87 +58,474 @@
  },
  "examples": [
   {
-   "q": {"en": "Ana sells bracelets at a weekend market. The stall costs $30 per day. Each bracelet costs her $0.50 in materials and she sells it for $2. How many must she sell to break even, and what is her profit if she sells 50?", "fr": "Ana vend des bracelets au marché du week-end. Le stand coûte 30 $ par jour. Chaque bracelet lui coûte 0,50 $ de matériel et elle le vend 2 $. Combien doit-elle en vendre pour atteindre le seuil de rentabilité, et quel est son bénéfice si elle en vend 50 ?", "ht": "Ana vann braslè nan yon mache wikenn. Tab la koute $30 pa jou. Chak braslè koute l $0.50 an materyèl epi li vann li $2. Konbyen li dwe vann pou l rive nan pwen ekilib, e ki benefis li si li vann 50?"},
-   "steps": {
-    "en": ["Fixed cost: $30. Variable cost: $0.50 per bracelet. Price: $2.", "Each bracelet covers 2 − 0.50 = $1.50 of the fixed cost.", "Break-even: 30 ÷ 1.50 = 20 bracelets.", "Selling 50: revenue = 50 × 2 = $100; costs = 30 + 50 × 0.50 = $55.", "Profit = 100 − 55 = $45. (Check: 30 bracelets past break-even × $1.50 = $45.)"],
-    "fr": ["Coût fixe : 30 $. Coût variable : 0,50 $ par bracelet. Prix : 2 $.", "Chaque bracelet couvre 2 − 0,50 = 1,50 $ du coût fixe.", "Seuil : 30 ÷ 1,50 = 20 bracelets.", "Pour 50 ventes : chiffre d'affaires = 50 × 2 = 100 $ ; coûts = 30 + 50 × 0,50 = 55 $.", "Bénéfice = 100 − 55 = 45 $. (Vérification : 30 bracelets au-delà du seuil × 1,50 $ = 45 $.)"],
-    "ht": ["Depans fiks: $30. Depans varyab: $0.50 pou chak braslè. Pri: $2.", "Chak braslè kouvri 2 − 0.50 = $1.50 nan depans fiks la.", "Pwen ekilib: 30 ÷ 1.50 = 20 braslè.", "Si li vann 50: lavant = 50 × 2 = $100; depans = 30 + 50 × 0.50 = $55.", "Benefis = 100 − 55 = $45. (Verifikasyon: 30 braslè apre pwen ekilib la × $1.50 = $45.)"]
+   "q": {
+    "en": "Ana sells bracelets at a weekend market. The stall costs $30 per day. Each bracelet costs her $0.50 in materials and she sells it for $2. How many must she sell to break even, and what is her profit if she sells 50?",
+    "fr": "Ana vend des bracelets au marché du week-end. Le stand coûte 30 $ par jour. Chaque bracelet lui coûte 0,50 $ de matériel et elle le vend 2 $. Combien doit-elle en vendre pour atteindre le seuil de rentabilité, et quel est son bénéfice si elle en vend 50 ?",
+    "ht": "Ana vann braslè nan yon mache wikenn. Tab la koute $30 pa jou. Chak braslè koute l $0.50 an materyèl epi li vann li $2. Konbyen li dwe vann pou l rive nan pwen ekilib, e ki benefis li si li vann 50?"
    },
-   "answer": {"en": "Answer: 20 bracelets to break even; $45 profit from 50", "fr": "Réponse : 20 bracelets pour le seuil ; 45 $ de bénéfice pour 50", "ht": "Repons: 20 braslè pou pwen ekilib; $45 benefis pou 50"}
+   "steps": {
+    "en": [
+     "Fixed cost: $30. Variable cost: $0.50 per bracelet. Price: $2.",
+     "Each bracelet covers 2 − 0.50 = $1.50 of the fixed cost.",
+     "Break-even: 30 ÷ 1.50 = 20 bracelets.",
+     "Selling 50: revenue = 50 × 2 = $100; costs = 30 + 50 × 0.50 = $55.",
+     "Profit = 100 − 55 = $45. (Check: 30 bracelets past break-even × $1.50 = $45.)"
+    ],
+    "fr": [
+     "Coût fixe : 30 $. Coût variable : 0,50 $ par bracelet. Prix : 2 $.",
+     "Chaque bracelet couvre 2 − 0,50 = 1,50 $ du coût fixe.",
+     "Seuil : 30 ÷ 1,50 = 20 bracelets.",
+     "Pour 50 ventes : chiffre d'affaires = 50 × 2 = 100 $ ; coûts = 30 + 50 × 0,50 = 55 $.",
+     "Bénéfice = 100 − 55 = 45 $. (Vérification : 30 bracelets au-delà du seuil × 1,50 $ = 45 $.)"
+    ],
+    "ht": [
+     "Depans fiks: $30. Depans varyab: $0.50 pou chak braslè. Pri: $2.",
+     "Chak braslè kouvri 2 − 0.50 = $1.50 nan depans fiks la.",
+     "Pwen ekilib: 30 ÷ 1.50 = 20 braslè.",
+     "Si li vann 50: lavant = 50 × 2 = $100; depans = 30 + 50 × 0.50 = $55.",
+     "Benefis = 100 − 55 = $45. (Verifikasyon: 30 braslè apre pwen ekilib la × $1.50 = $45.)"
+    ]
+   },
+   "answer": {
+    "en": "Answer: 20 bracelets to break even; $45 profit from 50",
+    "fr": "Réponse : 20 bracelets pour le seuil ; 45 $ de bénéfice pour 50",
+    "ht": "Repons: 20 braslè pou pwen ekilib; $45 benefis pou 50"
+   }
   }
  ],
  "days": [
-  {"focus": {"en": "From problem to idea: list 10 problems around you", "fr": "Du problème à l'idée : liste 10 problèmes autour de toi", "ht": "Soti nan pwoblèm rive nan lide: fè lis 10 pwoblèm ki bò kote w"},
-   "world": {"en": "Madam C. J. Walker, born to formerly enslaved parents, built a hair-care company in the early 1900s and trained thousands of Black women as sales agents.", "fr": "Madam C. J. Walker, née de parents anciennement esclaves, a créé une entreprise de soins capillaires au début du XXe siècle et formé des milliers de femmes noires comme vendeuses.", "ht": "Madam C. J. Walker, ki te fèt ak paran ki te ansyen esklav, te bati yon konpayi pwodui cheve nan kòmansman ane 1900 yo epi li te fòme plizyè milye fanm nwa kòm machann."}},
-  {"focus": {"en": "Your customer and your value proposition; interview five people", "fr": "Ton client et ta proposition de valeur ; interroge cinq personnes", "ht": "Kliyan w ak pwopozisyon valè w; fè entèvyou ak senk moun"},
-   "world": {"en": "In Haiti, the Madan Sara — women traders who buy from farmers and carry goods to city markets — are the backbone of food distribution.", "fr": "En Haïti, les Madan Sara — des commerçantes qui achètent aux paysans et transportent les produits jusqu'aux marchés des villes — sont la colonne vertébrale de la distribution alimentaire.", "ht": "An Ayiti, Madan Sara yo — fanm komèsan ki achte nan men peyizan epi pote machandiz nan mache lavil — se poto mitan distribisyon manje."}},
-  {"focus": {"en": "Costs and pricing; finding the break-even point", "fr": "Coûts et prix ; trouver le seuil de rentabilité", "ht": "Depans ak pri; jwenn pwen ekilib la"},
-   "world": {"en": "Muhammad Yunus and Grameen Bank (Bangladesh) made very small loans so poor people, mostly women, could start businesses. They shared the Nobel Peace Prize in 2006.", "fr": "Muhammad Yunus et la Grameen Bank (Bangladesh) ont accordé de tout petits prêts pour que des personnes pauvres, surtout des femmes, créent leur activité. Ils ont reçu ensemble le prix Nobel de la paix en 2006.", "ht": "Muhammad Yunus ak Grameen Bank (Bangladèch) te fè ti prè piti piti pou moun pòv, sitou fanm, te ka lanse biznis. Yo te pataje Pri Nobèl Lapè an 2006."}},
-  {"focus": {"en": "Profit, records and ethics: the promises a business keeps", "fr": "Bénéfice, comptes et éthique : les promesses d'une entreprise", "ht": "Benefis, kontablite ak etik: pwomès yon biznis kenbe"},
-   "world": {"en": "The first Fairtrade label (Max Havelaar, Netherlands, 1988) sold coffee from a Mexican farmers' cooperative with a promised fair price.", "fr": "Le premier label équitable (Max Havelaar, Pays-Bas, 1988) vendait le café d'une coopérative de paysans mexicains à un prix juste garanti.", "ht": "Premye etikèt komès ekitab la (Max Havelaar, Peyiba, 1988) te vann kafe yon koperativ peyizan meksiken ak yon pri jis yo te pwomèt."}},
-  {"focus": {"en": "Pitch day: present your one-page plan in two minutes", "fr": "Jour du pitch : présente ton plan d'une page en deux minutes", "ht": "Jou pitch: prezante plan yon paj ou nan de minit"},
-   "world": {"en": "Ask an adult who runs a business: what was the hardest part of their first year?", "fr": "Demande à un adulte qui dirige une entreprise ce qui a été le plus difficile la première année.", "ht": "Mande yon granmoun ki gen biznis: kisa ki te pi difisil nan premye ane l?"}}
+  {
+   "focus": {
+    "en": "From problem to idea: list 10 problems around you",
+    "fr": "Du problème à l'idée : liste 10 problèmes autour de toi",
+    "ht": "Soti nan pwoblèm rive nan lide: fè lis 10 pwoblèm ki bò kote w"
+   },
+   "world": {
+    "en": "Madam C. J. Walker, born to formerly enslaved parents, built a hair-care company in the early 1900s and trained thousands of Black women as sales agents.",
+    "fr": "Madam C. J. Walker, née de parents anciennement esclaves, a créé une entreprise de soins capillaires au début du XXe siècle et formé des milliers de femmes noires comme vendeuses.",
+    "ht": "Madam C. J. Walker, ki te fèt ak paran ki te ansyen esklav, te bati yon konpayi pwodui cheve nan kòmansman ane 1900 yo epi li te fòme plizyè milye fanm nwa kòm machann."
+   }
+  },
+  {
+   "focus": {
+    "en": "Your customer and your value proposition; interview five people",
+    "fr": "Ton client et ta proposition de valeur ; interroge cinq personnes",
+    "ht": "Kliyan w ak pwopozisyon valè w; fè entèvyou ak senk moun"
+   },
+   "world": {
+    "en": "In Haiti, the Madan Sara — women traders who buy from farmers and carry goods to city markets — are the backbone of food distribution.",
+    "fr": "En Haïti, les Madan Sara — des commerçantes qui achètent aux paysans et transportent les produits jusqu'aux marchés des villes — sont la colonne vertébrale de la distribution alimentaire.",
+    "ht": "An Ayiti, Madan Sara yo — fanm komèsan ki achte nan men peyizan epi pote machandiz nan mache lavil — se poto mitan distribisyon manje."
+   }
+  },
+  {
+   "focus": {
+    "en": "Costs and pricing; finding the break-even point",
+    "fr": "Coûts et prix ; trouver le seuil de rentabilité",
+    "ht": "Depans ak pri; jwenn pwen ekilib la"
+   },
+   "world": {
+    "en": "Muhammad Yunus and Grameen Bank (Bangladesh) made very small loans so poor people, mostly women, could start businesses. They shared the Nobel Peace Prize in 2006.",
+    "fr": "Muhammad Yunus et la Grameen Bank (Bangladesh) ont accordé de tout petits prêts pour que des personnes pauvres, surtout des femmes, créent leur activité. Ils ont reçu ensemble le prix Nobel de la paix en 2006.",
+    "ht": "Muhammad Yunus ak Grameen Bank (Bangladèch) te fè ti prè piti piti pou moun pòv, sitou fanm, te ka lanse biznis. Yo te pataje Pri Nobèl Lapè an 2006."
+   }
+  },
+  {
+   "focus": {
+    "en": "Profit, records and ethics: the promises a business keeps",
+    "fr": "Bénéfice, comptes et éthique : les promesses d'une entreprise",
+    "ht": "Benefis, kontablite ak etik: pwomès yon biznis kenbe"
+   },
+   "world": {
+    "en": "The first Fairtrade label (Max Havelaar, Netherlands, 1988) sold coffee from a Mexican farmers' cooperative with a promised fair price.",
+    "fr": "Le premier label équitable (Max Havelaar, Pays-Bas, 1988) vendait le café d'une coopérative de paysans mexicains à un prix juste garanti.",
+    "ht": "Premye etikèt komès ekitab la (Max Havelaar, Peyiba, 1988) te vann kafe yon koperativ peyizan meksiken ak yon pri jis yo te pwomèt."
+   }
+  },
+  {
+   "focus": {
+    "en": "Pitch day: present your one-page plan in two minutes",
+    "fr": "Jour du pitch : présente ton plan d'une page en deux minutes",
+    "ht": "Jou pitch: prezante plan yon paj ou nan de minit"
+   },
+   "world": {
+    "en": "Ask an adult who runs a business: what was the hardest part of their first year?",
+    "fr": "Demande à un adulte qui dirige une entreprise ce qui a été le plus difficile la première année.",
+    "ht": "Mande yon granmoun ki gen biznis: kisa ki te pi difisil nan premye ane l?"
+   }
+  }
  ],
- "task": {"en": "Write a one-page business plan: the problem; the target customer; your value proposition sentence; what five people told you; fixed and variable costs; your price and how you chose it; your break-even quantity; and one ethical promise. Pitch it to a parent in two minutes. Use real prices you checked.", "fr": "Rédige un plan d'entreprise d'une page : le problème ; le client cible ; ta phrase de proposition de valeur ; ce que cinq personnes t'ont dit ; les coûts fixes et variables ; ton prix et comment tu l'as choisi ; ton seuil de rentabilité ; et un engagement éthique. Présente-le à un parent en deux minutes. Utilise de vrais prix que tu as vérifiés.", "ht": "Ekri yon plan biznis yon paj: pwoblèm nan; kliyan sib la; fraz pwopozisyon valè w; sa senk moun te di w; depans fiks ak depans varyab; pri w ak kijan ou chwazi l; pwen ekilib ou; ak yon angajman etik. Prezante l bay yon paran nan de minit. Sèvi ak vrè pri ou te verifye."},
+ "task": {
+  "en": "Write a one-page business plan: the problem; the target customer; your value proposition sentence; what five people told you; fixed and variable costs; your price and how you chose it; your break-even quantity; and one ethical promise. Pitch it to a parent in two minutes. Use real prices you checked.",
+  "fr": "Rédige un plan d'entreprise d'une page : le problème ; le client cible ; ta phrase de proposition de valeur ; ce que cinq personnes t'ont dit ; les coûts fixes et variables ; ton prix et comment tu l'as choisi ; ton seuil de rentabilité ; et un engagement éthique. Présente-le à un parent en deux minutes. Utilise de vrais prix que tu as vérifiés.",
+  "ht": "Ekri yon plan biznis yon paj: pwoblèm nan; kliyan sib la; fraz pwopozisyon valè w; sa senk moun te di w; depans fiks ak depans varyab; pri w ak kijan ou chwazi l; pwen ekilib ou; ak yon angajman etik. Prezante l bay yon paran nan de minit. Sèvi ak vrè pri ou te verifye."
+ },
  "practice": [
-  {"type": "num", "q": {"en": "You sell 40 cups of lemonade at $1.50 each. What is your revenue in dollars?", "fr": "Tu vends 40 verres de limonade à 1,50 $ l'un. Quel est ton chiffre d'affaires en dollars ?", "ht": "Ou vann 40 gode limonad a $1.50 chak. Konbyen lavant ou an dola?"}, "a": "60", "calc": "40*1.5",
-   "why": {"en": "Revenue = price × quantity = 1.50 × 40 = $60.", "fr": "Chiffre d'affaires = prix × quantité = 1,50 × 40 = 60 $.", "ht": "Lavant = pri × kantite = 1.50 × 40 = $60."}},
-  {"type": "num", "q": {"en": "Each cup of lemonade costs $0.40 to make and the table rental is $10. After selling 40 cups at $1.50, what is your profit in dollars?", "fr": "Chaque verre de limonade coûte 0,40 $ à préparer et la location de la table coûte 10 $. Après avoir vendu 40 verres à 1,50 $, quel est ton bénéfice en dollars ?", "ht": "Chak gode limonad koute $0.40 pou fè epi lwaye tab la se $10. Apre ou vann 40 gode a $1.50, konbyen benefis ou an dola?"}, "a": "34", "calc": "40*1.5-40*0.4-10",
-   "why": {"en": "Revenue $60 − ingredients 40 × 0.40 = $16 − table $10 = $34.", "fr": "Chiffre d'affaires 60 $ − ingrédients 40 × 0,40 = 16 $ − table 10 $ = 34 $.", "ht": "Lavant $60 − engredyan 40 × 0.40 = $16 − tab $10 = $34."}},
-  {"type": "num", "q": {"en": "Fixed costs are $30. You sell each item for $2 and each costs $0.50 to make. How many items must you sell to break even?", "fr": "Les coûts fixes sont de 30 $. Tu vends chaque article 2 $ et chacun coûte 0,50 $ à fabriquer. Combien d'articles dois-tu vendre pour atteindre le seuil de rentabilité ?", "ht": "Depans fiks yo se $30. Ou vann chak atik $2 epi chak koute $0.50 pou fè. Konbyen atik ou dwe vann pou rive nan pwen ekilib?"}, "a": "20", "calc": "30/(2-0.5)",
-   "why": {"en": "Each item covers 2 − 0.50 = $1.50, and 30 ÷ 1.50 = 20.", "fr": "Chaque article couvre 2 − 0,50 = 1,50 $, et 30 ÷ 1,50 = 20.", "ht": "Chak atik kouvri 2 − 0.50 = $1.50, epi 30 ÷ 1.50 = 20."}},
-  {"type": "num", "q": {"en": "A notebook costs you $4 to make. You use cost-plus pricing with a 50% markup. What is the price in dollars?", "fr": "Un carnet te coûte 4 $ à fabriquer. Tu utilises le prix coût majoré avec une marge de 50 %. Quel est le prix en dollars ?", "ht": "Yon kaye koute w $4 pou fè. Ou sèvi ak pri sou kou ak yon maj 50%. Ki pri a an dola?"}, "a": "6", "calc": "4*1.5",
-   "why": {"en": "50% of $4 is $2, so the price is 4 + 2 = $6.", "fr": "50 % de 4 $ font 2 $, donc le prix est 4 + 2 = 6 $.", "ht": "50% $4 se $2, kidonk pri a se 4 + 2 = $6."}},
-  {"type": "num", "q": {"en": "You sell a T-shirt for $10 and it costs you $6. What percentage of the price is profit?", "fr": "Tu vends un tee-shirt 10 $ et il te coûte 6 $. Quel pourcentage du prix représente le bénéfice ?", "ht": "Ou vann yon mayo $10 epi li koute w $6. Ki pousantaj pri a ki benefis?"}, "a": "40", "calc": "(10-6)/10*100",
-   "why": {"en": "Profit per shirt = 10 − 6 = $4, and 4 ÷ 10 = 40%.", "fr": "Bénéfice par tee-shirt = 10 − 6 = 4 $, et 4 ÷ 10 = 40 %.", "ht": "Benefis pou chak mayo = 10 − 6 = $4, epi 4 ÷ 10 = 40%."}},
-  {"type": "num", "q": {"en": "At $2 each you sell 100 snacks. You raise the price to $2.50 and sell 90. What is your new revenue in dollars?", "fr": "À 2 $ l'unité, tu vends 100 collations. Tu passes à 2,50 $ et tu en vends 90. Quel est ton nouveau chiffre d'affaires en dollars ?", "ht": "A $2 chak, ou vann 100 ti goute. Ou monte pri a a $2.50 epi ou vann 90. Konbyen nouvo lavant ou an dola?"}, "a": "225", "calc": "2.5*90",
-   "why": {"en": "2.50 × 90 = $225, up from 2 × 100 = $200 — fewer sales, but more revenue.", "fr": "2,50 × 90 = 225 $, contre 2 × 100 = 200 $ avant : moins de ventes, mais plus de chiffre d'affaires.", "ht": "2.50 × 90 = $225, olye 2 × 100 = $200 anvan — mwens lavant, men plis kòb antre."}},
-  {"type": "mc", "q": {"en": "Which of these is a fixed cost for a market stall?", "fr": "Lequel de ces coûts est un coût fixe pour un stand de marché ?", "ht": "Kilès nan depans sa yo ki se yon depans fiks pou yon tab nan mache?"},
-   "o": {"en": ["The daily stall rent", "Ingredients for each item", "A paper bag for each sale", "Labels for each jar"], "fr": ["La location quotidienne du stand", "Les ingrédients de chaque article", "Un sac en papier par vente", "Les étiquettes de chaque pot"], "ht": ["Lwaye tab la chak jou", "Engredyan pou chak atik", "Yon sachè papye pou chak vant", "Etikèt pou chak bokal"]}, "a": 0,
-   "why": {"en": "The rent is the same whether you sell 5 items or 500; the others grow with each sale.", "fr": "La location est la même que tu vendes 5 ou 500 articles ; les autres augmentent à chaque vente.", "ht": "Lwaye a menm kit ou vann 5 atik kit ou vann 500; lòt yo ogmante ak chak vant."}},
-  {"type": "mc", "q": {"en": "Which of these is a variable cost?", "fr": "Lequel de ces coûts est un coût variable ?", "ht": "Kilès nan depans sa yo ki se yon depans varyab?"},
-   "o": {"en": ["Flour for each loaf of bread", "The oven you bought once", "Monthly rent", "A business licence fee"], "fr": ["La farine de chaque pain", "Le four acheté une fois", "Le loyer mensuel", "Les frais de licence"], "ht": ["Farin pou chak pen", "Fou ou te achte yon sèl fwa a", "Lwaye chak mwa", "Frè lisans biznis"]}, "a": 0,
-   "why": {"en": "More loaves need more flour; the oven, rent and licence do not change with each loaf.", "fr": "Plus de pains demandent plus de farine ; le four, le loyer et la licence ne changent pas à chaque pain.", "ht": "Plis pen mande plis farin; fou a, lwaye a ak lisans lan pa chanje ak chak pen."}},
-  {"type": "mc", "q": {"en": "What is the best way to find out whether customers want your product before spending a lot?", "fr": "Quelle est la meilleure façon de savoir si des clients veulent ton produit avant de dépenser beaucoup ?", "ht": "Ki pi bon fason pou konnen si kliyan vle pwodui w la anvan ou depanse anpil?"},
-   "o": {"en": ["Talk to real possible customers and test a small batch", "Ask only your best friend", "Buy a large stock first", "Guess based on what you like"], "fr": ["Parler à de vrais clients possibles et tester une petite série", "Demander seulement à ton meilleur ami", "Acheter d'abord un gros stock", "Deviner selon tes goûts"], "ht": ["Pale ak vrè kliyan ki posib epi teste yon ti kantite", "Mande sèlman pi bon zanmi w", "Achte yon gwo stòk anvan", "Devine dapre sa ou renmen"]}, "a": 0,
-   "why": {"en": "Small, cheap tests with real customers show what people will actually pay for.", "fr": "De petits tests peu coûteux avec de vrais clients montrent ce que les gens paieront vraiment.", "ht": "Ti tès ki pa koute chè ak vrè kliyan montre sa moun ap vrèman peye pou li."}},
-  {"type": "mc", "q": {"en": "What is a target customer?", "fr": "Qu'est-ce qu'un client cible ?", "ht": "Kisa yon kliyan sib ye?"},
-   "o": {"en": ["The specific group most likely to buy your product", "Everyone in the world", "Only your family", "Your competitors"], "fr": ["Le groupe précis le plus susceptible d'acheter ton produit", "Tout le monde sur Terre", "Seulement ta famille", "Tes concurrents"], "ht": ["Gwoup presi ki gen plis chans pou achte pwodui w", "Tout moun sou latè", "Sèlman fanmi w", "Konkiran w yo"]}, "a": 0,
-   "why": {"en": "Aiming at a clear group helps you design the product, price and message.", "fr": "Viser un groupe précis aide à concevoir le produit, le prix et le message.", "ht": "Lè w vize yon gwoup klè, sa ede w fè pwodui a, pri a ak mesaj la."}},
-  {"type": "mc", "q": {"en": "Which sentence is a value proposition?", "fr": "Quelle phrase est une proposition de valeur ?", "ht": "Ki fraz ki se yon pwopozisyon valè?"},
-   "o": {"en": ["For busy parents who need healthy lunches, we deliver ready meals before 8 a.m.", "We are the best company ever.", "Our logo is blue.", "We opened in 2024."], "fr": ["Pour les parents pressés qui ont besoin de repas sains, nous livrons des repas prêts avant 8 h.", "Nous sommes la meilleure entreprise du monde.", "Notre logo est bleu.", "Nous avons ouvert en 2024."], "ht": ["Pou paran ki okipe ki bezwen manje ki an sante, nou livre manje pare anvan 8 è nan maten.", "Nou se pi bon konpayi ki janm egziste.", "Logo nou ble.", "Nou louvri an 2024."]}, "a": 0,
-   "why": {"en": "It names the customer, their need and how you meet it. The others say nothing a customer can use.", "fr": "Elle nomme le client, son besoin et la façon d'y répondre. Les autres ne disent rien d'utile au client.", "ht": "Li nonmen kliyan an, bezwen l ak kijan ou reponn li. Lòt yo pa di anyen kliyan an ka sèvi."}},
-  {"type": "mc", "q": {"en": "Your soap is not fully natural. Is it ethical to label it \"100% natural\" if it sells better?", "fr": "Ton savon n'est pas entièrement naturel. Est-il éthique de l'étiqueter « 100 % naturel » s'il se vend mieux ?", "ht": "Savon ou an pa natirèl nèt. Èske li etik pou ekri « 100% natirèl » sou li si sa fè l vann pi byen?"},
-   "o": {"en": ["No — it is false advertising and breaks customers' trust", "Yes, if sales go up", "Yes, everyone does it", "Only on weekends"], "fr": ["Non : c'est de la publicité mensongère et cela trahit la confiance des clients", "Oui, si les ventes augmentent", "Oui, tout le monde le fait", "Seulement le week-end"], "ht": ["Non — se piblisite manti epi li kraze konfyans kliyan yo", "Wi, si lavant yo monte", "Wi, tout moun fè l", "Sèlman nan wikenn"]}, "a": 0,
-   "why": {"en": "False claims are dishonest and, in many countries, illegal. Customers who feel tricked do not return.", "fr": "Les affirmations fausses sont malhonnêtes et, dans beaucoup de pays, illégales. Les clients trompés ne reviennent pas.", "ht": "Fo deklarasyon pa onèt epi nan anpil peyi yo ilegal. Kliyan ki santi yo twonpe pa tounen."}},
-  {"type": "mc", "q": {"en": "You promised a helper $20 for a day's work, but sales were low. What is the ethical choice?", "fr": "Tu as promis 20 $ à une aide pour une journée de travail, mais les ventes ont été faibles. Quel est le choix éthique ?", "ht": "Ou te pwomèt yon moun $20 pou yon jounen travay, men lavant yo te fèb. Ki chwa ki etik?"},
-   "o": {"en": ["Pay the $20 you promised", "Pay less because sales were low", "Pay nothing and say thank you", "Pay in leftover products without asking"], "fr": ["Payer les 20 $ promis", "Payer moins parce que les ventes ont été faibles", "Ne rien payer et dire merci", "Payer en invendus sans demander"], "ht": ["Peye $20 ou te pwomèt la", "Peye mwens paske lavant yo te fèb", "Pa peye anyen epi di mèsi", "Peye ak machandiz ki rete san mande"]}, "a": 0,
-   "why": {"en": "The risk of low sales belongs to the owner, not the worker. Keeping promises builds a good reputation.", "fr": "Le risque de faibles ventes revient au patron, pas à la personne qui travaille. Tenir ses promesses construit une bonne réputation.", "ht": "Risk lavant fèb se pou mèt biznis la, se pa pou moun k ap travay la. Kenbe pwomès bati yon bon repitasyon."}}
+  {
+   "type": "num",
+   "q": {
+    "en": "You sell 40 cups of lemonade at $1.50 each. What is your revenue in dollars?",
+    "fr": "Tu vends 40 verres de limonade à 1,50 $ l'un. Quel est ton chiffre d'affaires en dollars ?",
+    "ht": "Ou vann 40 gode limonad a $1.50 chak. Konbyen lavant ou an dola?"
+   },
+   "a": "60",
+   "calc": "40*1.5",
+   "why": {
+    "en": "Revenue = price × quantity = 1.50 × 40 = $60.",
+    "fr": "Chiffre d'affaires = prix × quantité = 1,50 × 40 = 60 $.",
+    "ht": "Lavant = pri × kantite = 1.50 × 40 = $60."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Each cup of lemonade costs $0.40 to make and the table rental is $10. After selling 40 cups at $1.50, what is your profit in dollars?",
+    "fr": "Chaque verre de limonade coûte 0,40 $ à préparer et la location de la table coûte 10 $. Après avoir vendu 40 verres à 1,50 $, quel est ton bénéfice en dollars ?",
+    "ht": "Chak gode limonad koute $0.40 pou fè epi lwaye tab la se $10. Apre ou vann 40 gode a $1.50, konbyen benefis ou an dola?"
+   },
+   "a": "34",
+   "calc": "40*1.5-40*0.4-10",
+   "why": {
+    "en": "Revenue $60 − ingredients 40 × 0.40 = $16 − table $10 = $34.",
+    "fr": "Chiffre d'affaires 60 $ − ingrédients 40 × 0,40 = 16 $ − table 10 $ = 34 $.",
+    "ht": "Lavant $60 − engredyan 40 × 0.40 = $16 − tab $10 = $34."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "Fixed costs are $30. You sell each item for $2 and each costs $0.50 to make. How many items must you sell to break even?",
+    "fr": "Les coûts fixes sont de 30 $. Tu vends chaque article 2 $ et chacun coûte 0,50 $ à fabriquer. Combien d'articles dois-tu vendre pour atteindre le seuil de rentabilité ?",
+    "ht": "Depans fiks yo se $30. Ou vann chak atik $2 epi chak koute $0.50 pou fè. Konbyen atik ou dwe vann pou rive nan pwen ekilib?"
+   },
+   "a": "20",
+   "calc": "30/(2-0.5)",
+   "why": {
+    "en": "Each item covers 2 − 0.50 = $1.50, and 30 ÷ 1.50 = 20.",
+    "fr": "Chaque article couvre 2 − 0,50 = 1,50 $, et 30 ÷ 1,50 = 20.",
+    "ht": "Chak atik kouvri 2 − 0.50 = $1.50, epi 30 ÷ 1.50 = 20."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "A notebook costs you $4 to make. You use cost-plus pricing with a 50% markup. What is the price in dollars?",
+    "fr": "Un carnet te coûte 4 $ à fabriquer. Tu utilises le prix coût majoré avec une marge de 50 %. Quel est le prix en dollars ?",
+    "ht": "Yon kaye koute w $4 pou fè. Ou sèvi ak pri sou kou ak yon maj 50%. Ki pri a an dola?"
+   },
+   "a": "6",
+   "calc": "4*1.5",
+   "why": {
+    "en": "50% of $4 is $2, so the price is 4 + 2 = $6.",
+    "fr": "50 % de 4 $ font 2 $, donc le prix est 4 + 2 = 6 $.",
+    "ht": "50% $4 se $2, kidonk pri a se 4 + 2 = $6."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "You sell a T-shirt for $10 and it costs you $6. What percentage of the price is profit?",
+    "fr": "Tu vends un tee-shirt 10 $ et il te coûte 6 $. Quel pourcentage du prix représente le bénéfice ?",
+    "ht": "Ou vann yon mayo $10 epi li koute w $6. Ki pousantaj pri a ki benefis?"
+   },
+   "a": "40",
+   "calc": "(10-6)/10*100",
+   "why": {
+    "en": "Profit per shirt = 10 − 6 = $4, and 4 ÷ 10 = 40%.",
+    "fr": "Bénéfice par tee-shirt = 10 − 6 = 4 $, et 4 ÷ 10 = 40 %.",
+    "ht": "Benefis pou chak mayo = 10 − 6 = $4, epi 4 ÷ 10 = 40%."
+   }
+  },
+  {
+   "type": "num",
+   "q": {
+    "en": "At $2 each you sell 100 snacks. You raise the price to $2.50 and sell 90. What is your new revenue in dollars?",
+    "fr": "À 2 $ l'unité, tu vends 100 collations. Tu passes à 2,50 $ et tu en vends 90. Quel est ton nouveau chiffre d'affaires en dollars ?",
+    "ht": "A $2 chak, ou vann 100 ti goute. Ou monte pri a a $2.50 epi ou vann 90. Konbyen nouvo lavant ou an dola?"
+   },
+   "a": "225",
+   "calc": "2.5*90",
+   "why": {
+    "en": "2.50 × 90 = $225, up from 2 × 100 = $200 — fewer sales, but more revenue.",
+    "fr": "2,50 × 90 = 225 $, contre 2 × 100 = 200 $ avant : moins de ventes, mais plus de chiffre d'affaires.",
+    "ht": "2.50 × 90 = $225, olye 2 × 100 = $200 anvan — mwens lavant, men plis kòb antre."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is a fixed cost for a market stall?",
+    "fr": "Lequel de ces coûts est un coût fixe pour un stand de marché ?",
+    "ht": "Kilès nan depans sa yo ki se yon depans fiks pou yon tab nan mache?"
+   },
+   "o": {
+    "en": [
+     "The daily stall rent",
+     "Ingredients for each item",
+     "A paper bag for each sale",
+     "Labels for each jar"
+    ],
+    "fr": [
+     "La location quotidienne du stand",
+     "Les ingrédients de chaque article",
+     "Un sac en papier par vente",
+     "Les étiquettes de chaque pot"
+    ],
+    "ht": [
+     "Lwaye tab la chak jou",
+     "Engredyan pou chak atik",
+     "Yon sachè papye pou chak vant",
+     "Etikèt pou chak bokal"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The rent is the same whether you sell 5 items or 500; the others grow with each sale.",
+    "fr": "La location est la même que tu vendes 5 ou 500 articles ; les autres augmentent à chaque vente.",
+    "ht": "Lwaye a menm kit ou vann 5 atik kit ou vann 500; lòt yo ogmante ak chak vant."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which of these is a variable cost?",
+    "fr": "Lequel de ces coûts est un coût variable ?",
+    "ht": "Kilès nan depans sa yo ki se yon depans varyab?"
+   },
+   "o": {
+    "en": [
+     "Flour for each loaf of bread",
+     "The oven you bought once",
+     "Monthly rent",
+     "A business licence fee"
+    ],
+    "fr": [
+     "La farine de chaque pain",
+     "Le four acheté une fois",
+     "Le loyer mensuel",
+     "Les frais de licence"
+    ],
+    "ht": [
+     "Farin pou chak pen",
+     "Fou ou te achte yon sèl fwa a",
+     "Lwaye chak mwa",
+     "Frè lisans biznis"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "More loaves need more flour; the oven, rent and licence do not change with each loaf.",
+    "fr": "Plus de pains demandent plus de farine ; le four, le loyer et la licence ne changent pas à chaque pain.",
+    "ht": "Plis pen mande plis farin; fou a, lwaye a ak lisans lan pa chanje ak chak pen."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is the best way to find out whether customers want your product before spending a lot?",
+    "fr": "Quelle est la meilleure façon de savoir si des clients veulent ton produit avant de dépenser beaucoup ?",
+    "ht": "Ki pi bon fason pou konnen si kliyan vle pwodui w la anvan ou depanse anpil?"
+   },
+   "o": {
+    "en": [
+     "Talk to real possible customers and test a small batch",
+     "Ask only your best friend",
+     "Buy a large stock first",
+     "Guess based on what you like"
+    ],
+    "fr": [
+     "Parler à de vrais clients possibles et tester une petite série",
+     "Demander seulement à ton meilleur ami",
+     "Acheter d'abord un gros stock",
+     "Deviner selon tes goûts"
+    ],
+    "ht": [
+     "Pale ak vrè kliyan ki posib epi teste yon ti kantite",
+     "Mande sèlman pi bon zanmi w",
+     "Achte yon gwo stòk anvan",
+     "Devine dapre sa ou renmen"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Small, cheap tests with real customers show what people will actually pay for.",
+    "fr": "De petits tests peu coûteux avec de vrais clients montrent ce que les gens paieront vraiment.",
+    "ht": "Ti tès ki pa koute chè ak vrè kliyan montre sa moun ap vrèman peye pou li."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "What is a target customer?",
+    "fr": "Qu'est-ce qu'un client cible ?",
+    "ht": "Kisa yon kliyan sib ye?"
+   },
+   "o": {
+    "en": [
+     "The specific group most likely to buy your product",
+     "Everyone in the world",
+     "Only your family",
+     "Your competitors"
+    ],
+    "fr": [
+     "Le groupe précis le plus susceptible d'acheter ton produit",
+     "Tout le monde sur Terre",
+     "Seulement ta famille",
+     "Tes concurrents"
+    ],
+    "ht": [
+     "Gwoup presi ki gen plis chans pou achte pwodui w",
+     "Tout moun sou latè",
+     "Sèlman fanmi w",
+     "Konkiran w yo"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "Aiming at a clear group helps you design the product, price and message.",
+    "fr": "Viser un groupe précis aide à concevoir le produit, le prix et le message.",
+    "ht": "Lè w vize yon gwoup klè, sa ede w fè pwodui a, pri a ak mesaj la."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Which sentence is a value proposition?",
+    "fr": "Quelle phrase est une proposition de valeur ?",
+    "ht": "Ki fraz ki se yon pwopozisyon valè?"
+   },
+   "o": {
+    "en": [
+     "For busy parents who need healthy lunches, we deliver ready meals before 8 a.m.",
+     "We are the best company ever.",
+     "Our logo is blue.",
+     "We opened in 2024."
+    ],
+    "fr": [
+     "Pour les parents pressés qui ont besoin de repas sains, nous livrons des repas prêts avant 8 h.",
+     "Nous sommes la meilleure entreprise du monde.",
+     "Notre logo est bleu.",
+     "Nous avons ouvert en 2024."
+    ],
+    "ht": [
+     "Pou paran ki okipe ki bezwen manje ki an sante, nou livre manje pare anvan 8 è nan maten.",
+     "Nou se pi bon konpayi ki janm egziste.",
+     "Logo nou ble.",
+     "Nou louvri an 2024."
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "It names the customer, their need and how you meet it. The others say nothing a customer can use.",
+    "fr": "Elle nomme le client, son besoin et la façon d'y répondre. Les autres ne disent rien d'utile au client.",
+    "ht": "Li nonmen kliyan an, bezwen l ak kijan ou reponn li. Lòt yo pa di anyen kliyan an ka sèvi."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "Your soap is not fully natural. Is it ethical to label it \"100% natural\" if it sells better?",
+    "fr": "Ton savon n'est pas entièrement naturel. Est-il éthique de l'étiqueter « 100 % naturel » s'il se vend mieux ?",
+    "ht": "Savon ou an pa natirèl nèt. Èske li etik pou ekri « 100% natirèl » sou li si sa fè l vann pi byen?"
+   },
+   "o": {
+    "en": [
+     "No — it is false advertising and breaks customers' trust",
+     "Yes, if sales go up",
+     "Yes, everyone does it",
+     "Only on weekends"
+    ],
+    "fr": [
+     "Non : c'est de la publicité mensongère et cela trahit la confiance des clients",
+     "Oui, si les ventes augmentent",
+     "Oui, tout le monde le fait",
+     "Seulement le week-end"
+    ],
+    "ht": [
+     "Non — se piblisite manti epi li kraze konfyans kliyan yo",
+     "Wi, si lavant yo monte",
+     "Wi, tout moun fè l",
+     "Sèlman nan wikenn"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "False claims are dishonest and, in many countries, illegal. Customers who feel tricked do not return.",
+    "fr": "Les affirmations fausses sont malhonnêtes et, dans beaucoup de pays, illégales. Les clients trompés ne reviennent pas.",
+    "ht": "Fo deklarasyon pa onèt epi nan anpil peyi yo ilegal. Kliyan ki santi yo twonpe pa tounen."
+   }
+  },
+  {
+   "type": "mc",
+   "q": {
+    "en": "You promised a helper $20 for a day's work, but sales were low. What is the ethical choice?",
+    "fr": "Tu as promis 20 $ à une aide pour une journée de travail, mais les ventes ont été faibles. Quel est le choix éthique ?",
+    "ht": "Ou te pwomèt yon moun $20 pou yon jounen travay, men lavant yo te fèb. Ki chwa ki etik?"
+   },
+   "o": {
+    "en": [
+     "Pay the $20 you promised",
+     "Pay less because sales were low",
+     "Pay nothing and say thank you",
+     "Pay in leftover products without asking"
+    ],
+    "fr": [
+     "Payer les 20 $ promis",
+     "Payer moins parce que les ventes ont été faibles",
+     "Ne rien payer et dire merci",
+     "Payer en invendus sans demander"
+    ],
+    "ht": [
+     "Peye $20 ou te pwomèt la",
+     "Peye mwens paske lavant yo te fèb",
+     "Pa peye anyen epi di mèsi",
+     "Peye ak machandiz ki rete san mande"
+    ]
+   },
+   "a": 0,
+   "why": {
+    "en": "The risk of low sales belongs to the owner, not the worker. Keeping promises builds a good reputation.",
+    "fr": "Le risque de faibles ventes revient au patron, pas à la personne qui travaille. Tenir ses promesses construit une bonne réputation.",
+    "ht": "Risk lavant fèb se pou mèt biznis la, se pa pou moun k ap travay la. Kenbe pwomès bati yon bon repitasyon."
+   }
+  }
  ],
  "stretch": [
-  {"en": "Your break-even is 20 items at $2. Your competitor charges $1.75. Work out your new break-even at $1.75 (same costs: $30 fixed, $0.50 per item) and decide whether to match their price. Explain.", "fr": "Ton seuil est de 20 articles à 2 $. Ton concurrent demande 1,75 $. Calcule ton nouveau seuil à 1,75 $ (mêmes coûts : 30 $ fixes, 0,50 $ par article) et décide s'il faut t'aligner. Explique.", "ht": "Pwen ekilib ou se 20 atik a $2. Konkiran w mande $1.75. Kalkile nouvo pwen ekilib ou a $1.75 (menm depans: $30 fiks, $0.50 pou chak atik) epi deside si pou w bese pri w. Eksplike."},
-  {"en": "Design a simple record sheet (by hand or in a spreadsheet) for one week of sales: date, items sold, price, revenue, costs, profit. Fill it with an example week and check the totals.", "fr": "Conçois une fiche de suivi simple (à la main ou dans un tableur) pour une semaine de ventes : date, articles vendus, prix, chiffre d'affaires, coûts, bénéfice. Remplis-la avec une semaine d'exemple et vérifie les totaux.", "ht": "Fè yon fèy senp pou swiv yon semèn lavant (ak men oswa nan yon tablo kalkil): dat, atik ou vann, pri, lavant, depans, benefis. Ranpli l ak yon semèn egzanp epi verifye total yo."},
-  {"en": "Interview an adult who runs a business. Ask how they set their prices and one ethical decision they had to make. Write a 150-word profile.", "fr": "Interroge un adulte qui dirige une entreprise. Demande-lui comment il fixe ses prix et quelle décision éthique il a dû prendre. Écris un portrait de 150 mots.", "ht": "Fè entèvyou ak yon granmoun ki gen biznis. Mande l kijan li fikse pri l yo ak yon desizyon etik li te oblije pran. Ekri yon pòtrè 150 mo."}
+  {
+   "en": "Your break-even is 20 items at $2. Your competitor charges $1.75. Work out your new break-even at $1.75 (same costs: $30 fixed, $0.50 per item) and decide whether to match their price. Explain.",
+   "fr": "Ton seuil est de 20 articles à 2 $. Ton concurrent demande 1,75 $. Calcule ton nouveau seuil à 1,75 $ (mêmes coûts : 30 $ fixes, 0,50 $ par article) et décide s'il faut t'aligner. Explique.",
+   "ht": "Pwen ekilib ou se 20 atik a $2. Konkiran w mande $1.75. Kalkile nouvo pwen ekilib ou a $1.75 (menm depans: $30 fiks, $0.50 pou chak atik) epi deside si pou w bese pri w. Eksplike."
+  },
+  {
+   "en": "Design a simple record sheet (by hand or in a spreadsheet) for one week of sales: date, items sold, price, revenue, costs, profit. Fill it with an example week and check the totals.",
+   "fr": "Conçois une fiche de suivi simple (à la main ou dans un tableur) pour une semaine de ventes : date, articles vendus, prix, chiffre d'affaires, coûts, bénéfice. Remplis-la avec une semaine d'exemple et vérifie les totaux.",
+   "ht": "Fè yon fèy senp pou swiv yon semèn lavant (ak men oswa nan yon tablo kalkil): dat, atik ou vann, pri, lavant, depans, benefis. Ranpli l ak yon semèn egzanp epi verifye total yo."
+  },
+  {
+   "en": "Interview an adult who runs a business. Ask how they set their prices and one ethical decision they had to make. Write a 150-word profile.",
+   "fr": "Interroge un adulte qui dirige une entreprise. Demande-lui comment il fixe ses prix et quelle décision éthique il a dû prendre. Écris un portrait de 150 mots.",
+   "ht": "Fè entèvyou ak yon granmoun ki gen biznis. Mande l kijan li fikse pri l yo ak yon desizyon etik li te oblije pran. Ekri yon pòtrè 150 mo."
+  }
  ],
  "advanced": {
   "explain": {
    "en": [
-    "CONTRIBUTION, TARGETS AND MARGINS (one step beyond this lesson). Each item you sell brings in its price minus its variable cost: this is its CONTRIBUTION, because it contributes first to paying the fixed costs and then to profit. Ana's bracelet ($2 price, $0.50 materials) contributes $1.50. Break-even quantity = fixed costs ÷ contribution, and if you want a TARGET PROFIT as well: quantity = (fixed costs + target profit) ÷ contribution. Always round a break-even quantity UP: if the answer is 28.6, selling 28 still leaves a small loss, so you need 29. You can also find break-even in money: the contribution RATIO is contribution ÷ price, and break-even revenue = fixed costs ÷ contribution ratio. Do not mix up MARKUP and MARGIN: markup is the profit on an item as a percentage of its COST; margin is the same profit as a percentage of its PRICE. Buy at $15 and sell at $20: the $5 is a 33.3% markup but a 25% margin. To reach a target margin m, price = cost ÷ (1 − m): for a 40% margin on a $6 cost, price = 6 ÷ 0.6 = $10.",
+    "CONTRIBUTION, TARGETS AND MARGINS. Each item you sell brings in its price minus its variable cost: this is its CONTRIBUTION, because it contributes first to paying the fixed costs and then to profit. Ana's bracelet ($2 price, $0.50 materials) contributes $1.50. Break-even quantity = fixed costs ÷ contribution, and if you want a TARGET PROFIT as well: quantity = (fixed costs + target profit) ÷ contribution. Always round a break-even quantity UP: if the answer is 28.6, selling 28 still leaves a small loss, so you need 29. You can also find break-even in money: the contribution RATIO is contribution ÷ price, and break-even revenue = fixed costs ÷ contribution ratio. Do not mix up MARKUP and MARGIN: markup is the profit on an item as a percentage of its COST; margin is the same profit as a percentage of its PRICE. Buy at $15 and sell at $20: the $5 is a 33.3% markup but a 25% margin. To reach a target margin m, price = cost ÷ (1 − m): for a 40% margin on a $6 cost, price = 6 ÷ 0.6 = $10.",
     "PRICE, DEMAND AND SCALE. A higher price usually means fewer sales, so a price decision is a trade-off. The price that brings in the most REVENUE is not always the one that brings in the most PROFIT, because every extra item sold also costs its variable cost. Example with a $1 variable cost: at $2 you sell 100 (revenue $200, contribution $100); at $2.50, 90 (revenue $225, contribution $135); at $3, 70 (revenue $210, contribution $140); at $3.50, 50 (revenue $175, contribution $125). Revenue is highest at $2.50 but profit is highest at $3 (the fixed costs are the same at every price). Discounts eat contribution fast: 20% off a $10 item that costs $6 cuts its contribution from $4 to $2, so you must sell twice as many just to earn the same. Scale works the other way: the AVERAGE cost of one item = fixed costs ÷ quantity + variable cost, which falls as you make more. That is why bigger producers can often charge less — and why a small business usually wins on quality, service or a special customer rather than on the lowest price.",
     "MONEY TO START, SHARING AND PROMISES. Start-up costs (a blender, a sewing machine, a first stock of materials) are paid before the first sale. The PAYBACK PERIOD = start-up cost ÷ profit per month tells you how long until that money comes back. Money to start can come from savings, a family loan, a partner or a microloan like those pioneered by Grameen Bank in Bangladesh; a loan has to be repaid with interest, so the repayments belong in the plan. Partners should agree IN WRITING before they start how profit is shared — often in proportion to the money each put in — and what happens if one leaves. Ethics reach back along the supply chain: ask where your materials come from and who made them. Child labour has been documented on some cocoa farms in West Africa, for example, which is why buyers ask for proof of origin and why cooperatives and labels such as Fairtrade promise farmers a minimum price. An ethical choice can cost more; an honest business explains its price instead of hiding where its goods come from."
    ],
    "fr": [
-    "CONTRIBUTION, OBJECTIFS ET MARGES (un pas plus loin que cette leçon). Chaque article vendu rapporte son prix moins son coût variable : c'est sa CONTRIBUTION, car il contribue d'abord à payer les coûts fixes, puis au bénéfice. Le bracelet d'Ana (prix 2 $, matériel 0,50 $) contribue pour 1,50 $. Seuil de rentabilité en quantité = coûts fixes ÷ contribution, et si tu veux aussi un BÉNÉFICE VISÉ : quantité = (coûts fixes + bénéfice visé) ÷ contribution. Arrondis toujours un seuil de rentabilité VERS LE HAUT : si tu trouves 28,6, vendre 28 laisse encore une petite perte, il en faut donc 29. On peut aussi trouver le seuil en argent : le TAUX de contribution est contribution ÷ prix, et le chiffre d'affaires d'équilibre = coûts fixes ÷ taux de contribution. Ne confonds pas MAJORATION et MARGE : la majoration est le bénéfice sur un article en pourcentage de son COÛT ; la marge est ce même bénéfice en pourcentage de son PRIX DE VENTE. Achète à 15 $ et vends à 20 $ : les 5 $ font une majoration de 33,3 % mais une marge de 25 %. Pour atteindre une marge visée m, prix = coût ÷ (1 − m) : pour une marge de 40 % sur un coût de 6 $, prix = 6 ÷ 0,6 = 10 $.",
+    "CONTRIBUTION, OBJECTIFS ET MARGES. Chaque article vendu rapporte son prix moins son coût variable : c'est sa CONTRIBUTION, car il contribue d'abord à payer les coûts fixes, puis au bénéfice. Le bracelet d'Ana (prix 2 $, matériel 0,50 $) contribue pour 1,50 $. Seuil de rentabilité en quantité = coûts fixes ÷ contribution, et si tu veux aussi un BÉNÉFICE VISÉ : quantité = (coûts fixes + bénéfice visé) ÷ contribution. Arrondis toujours un seuil de rentabilité VERS LE HAUT : si tu trouves 28,6, vendre 28 laisse encore une petite perte, il en faut donc 29. On peut aussi trouver le seuil en argent : le TAUX de contribution est contribution ÷ prix, et le chiffre d'affaires d'équilibre = coûts fixes ÷ taux de contribution. Ne confonds pas MAJORATION et MARGE : la majoration est le bénéfice sur un article en pourcentage de son COÛT ; la marge est ce même bénéfice en pourcentage de son PRIX DE VENTE. Achète à 15 $ et vends à 20 $ : les 5 $ font une majoration de 33,3 % mais une marge de 25 %. Pour atteindre une marge visée m, prix = coût ÷ (1 − m) : pour une marge de 40 % sur un coût de 6 $, prix = 6 ÷ 0,6 = 10 $.",
     "PRIX, DEMANDE ET ÉCHELLE. Un prix plus élevé signifie en général moins de ventes : choisir un prix est un compromis. Le prix qui rapporte le plus de CHIFFRE D'AFFAIRES n'est pas toujours celui qui rapporte le plus de BÉNÉFICE, car chaque article de plus coûte aussi son coût variable. Exemple avec un coût variable de 1 $ : à 2 $ tu vends 100 (chiffre d'affaires 200 $, contribution 100 $) ; à 2,50 $, 90 (225 $, contribution 135 $) ; à 3 $, 70 (210 $, contribution 140 $) ; à 3,50 $, 50 (175 $, contribution 125 $). Le chiffre d'affaires est le plus haut à 2,50 $ mais le bénéfice est le plus haut à 3 $ (les coûts fixes sont les mêmes à chaque prix). Les remises mangent vite la contribution : 20 % de remise sur un article de 10 $ qui coûte 6 $ fait passer sa contribution de 4 $ à 2 $ ; il faut donc en vendre deux fois plus juste pour gagner autant. L'échelle joue dans l'autre sens : le coût MOYEN d'un article = coûts fixes ÷ quantité + coût variable, qui baisse quand on produit plus. C'est pourquoi les gros producteurs peuvent souvent vendre moins cher — et pourquoi une petite entreprise gagne plutôt par la qualité, le service ou un client particulier que par le prix le plus bas.",
     "L'ARGENT POUR DÉMARRER, LE PARTAGE ET LES PROMESSES. Les coûts de démarrage (un mixeur, une machine à coudre, un premier stock de matériel) se paient avant la première vente. Le DÉLAI DE RÉCUPÉRATION = coût de démarrage ÷ bénéfice par mois indique combien de temps il faut pour récupérer cet argent. L'argent pour démarrer peut venir de l'épargne, d'un prêt familial, d'un associé ou d'un microcrédit comme ceux lancés par la Grameen Bank au Bangladesh ; un prêt se rembourse avec des intérêts, donc les remboursements font partie du plan. Des associés doivent se mettre d'accord PAR ÉCRIT avant de commencer sur le partage du bénéfice — souvent en proportion de l'argent apporté par chacun — et sur ce qui se passe si l'un part. L'éthique remonte toute la chaîne d'approvisionnement : demande d'où viennent tes matériaux et qui les a fabriqués. Le travail des enfants a par exemple été constaté dans certaines plantations de cacao d'Afrique de l'Ouest ; c'est pourquoi les acheteurs demandent des preuves d'origine et pourquoi des coopératives et des labels comme Fairtrade (commerce équitable) promettent aux producteurs un prix minimum. Un choix éthique peut coûter plus cher ; une entreprise honnête explique son prix au lieu de cacher d'où viennent ses produits."
    ],
    "ht": [
-    "KONTRIBISYON, OBJEKTIF AK MAJ (yon etap pi lwen pase leson sa a). Chak atik ou vann pote pri li mwens depans varyab li: se KONTRIBISYON li, paske li kontribye anvan pou peye depans fiks yo, epi pou benefis. Braslè Ana a (pri $2, materyèl $0,50) kontribye $1,50. Kantite pou pwen ekilib = depans fiks ÷ kontribisyon, e si ou vle yon BENEFIS OU VIZE tou: kantite = (depans fiks + benefis ou vize) ÷ kontribisyon. Toujou awondi kantite pwen ekilib la AN WO: si ou jwenn 28,6, vann 28 toujou kite yon ti pèt, kidonk ou bezwen 29. Ou ka jwenn pwen ekilib la an lajan tou: TO kontribisyon an se kontribisyon ÷ pri, e lavant pou pwen ekilib = depans fiks ÷ to kontribisyon. Pa melanje MAJORASYON ak MAJ: majorasyon se benefis sou yon atik an pousantaj KOU li; maj se menm benefis la an pousantaj PRI VANT li. Achte a $15 e vann a $20: $5 la se yon majorasyon 33,3% men yon maj 25%. Pou rive nan yon maj m ou vize, pri = kou ÷ (1 − m): pou yon maj 40% sou yon kou $6, pri = 6 ÷ 0,6 = $10.",
+    "KONTRIBISYON, OBJEKTIF AK MAJ. Chak atik ou vann pote pri li mwens depans varyab li: se KONTRIBISYON li, paske li kontribye anvan pou peye depans fiks yo, epi pou benefis. Braslè Ana a (pri $2, materyèl $0,50) kontribye $1,50. Kantite pou pwen ekilib = depans fiks ÷ kontribisyon, e si ou vle yon BENEFIS OU VIZE tou: kantite = (depans fiks + benefis ou vize) ÷ kontribisyon. Toujou awondi kantite pwen ekilib la AN WO: si ou jwenn 28,6, vann 28 toujou kite yon ti pèt, kidonk ou bezwen 29. Ou ka jwenn pwen ekilib la an lajan tou: TO kontribisyon an se kontribisyon ÷ pri, e lavant pou pwen ekilib = depans fiks ÷ to kontribisyon. Pa melanje MAJORASYON ak MAJ: majorasyon se benefis sou yon atik an pousantaj KOU li; maj se menm benefis la an pousantaj PRI VANT li. Achte a $15 e vann a $20: $5 la se yon majorasyon 33,3% men yon maj 25%. Pou rive nan yon maj m ou vize, pri = kou ÷ (1 − m): pou yon maj 40% sou yon kou $6, pri = 6 ÷ 0,6 = $10.",
     "PRI, DEMANN AK GWOSÈ. Yon pri ki pi wo vle di anjeneral mwens vant, kidonk chwazi yon pri se yon konpwomi. Pri ki bay plis LAVANT pa toujou pri ki bay plis BENEFIS, paske chak atik anplis koute depans varyab li tou. Egzanp ak yon depans varyab $1: a $2 ou vann 100 (lavant $200, kontribisyon $100); a $2,50, 90 (lavant $225, kontribisyon $135); a $3, 70 (lavant $210, kontribisyon $140); a $3,50, 50 (lavant $175, kontribisyon $125). Lavant pi wo a $2,50 men benefis pi wo a $3 (depans fiks yo menm bagay nan chak pri). Rabè manje kontribisyon vit: 20% rabè sou yon atik $10 ki koute $6 fè kontribisyon li tonbe de $4 a $2, kidonk ou dwe vann de fwa plis jis pou w fè menm kòb la. Gwosè a mache nan lòt sans lan: kou MWAYEN yon atik = depans fiks ÷ kantite + depans varyab, e li bese lè ou fè plis. Se poutèt sa gwo pwodiktè ka souvan vann pi bon mache — e se poutèt sa yon ti biznis genyen pito ak kalite, sèvis oswa yon kliyan espesyal pase ak pri ki pi ba a.",
     "LAJAN POU KÒMANSE, PATAJ AK PWOMÈS. Depans pou kòmanse (yon blendè, yon machin a koud, yon premye stòk materyèl) peye anvan premye vant lan. DELE POU REKIPERE = depans pou kòmanse ÷ benefis pa mwa di w konbyen tan pou lajan sa a tounen. Lajan pou kòmanse ka soti nan ekonomi, yon prè fanmi, yon asosye oswa yon mikwokredi tankou sa Grameen Bank te lanse nan Bangladèch; yon prè dwe remèt ak enterè, kidonk ranbousman yo fè pati plan an. Asosye yo dwe dakò PA EKRI anvan yo kòmanse sou kijan pou yo pataje benefis la — souvan dapre lajan chak moun te mete — e sa k ap pase si youn ale. Etik la monte tout chèn apwovizyonman an: mande ki kote materyèl ou yo soti e kiyès ki fè yo. Pa egzanp, yo jwenn travay timoun nan kèk plantasyon kakawo nan Afrik Lwès; se poutèt sa achtè yo mande prèv orijin e se poutèt sa koperativ ak etikèt tankou Fairtrade (komès ekitab) pwomèt pwodiktè yo yon pri minimòm. Yon chwa etik ka koute plis; yon biznis onèt eksplike pri li olye li kache ki kote machandiz li soti."
    ],
    "es": [
-    "CONTRIBUCIÓN, OBJETIVOS Y MÁRGENES (un paso más allá de esta lección). Cada artículo que vendes aporta su precio menos su costo variable: es su CONTRIBUCIÓN, porque contribuye primero a pagar los costos fijos y después a la ganancia. La pulsera de Ana (precio $2, materiales $0.50) aporta $1.50. Cantidad de equilibrio = costos fijos ÷ contribución, y si además quieres una GANANCIA OBJETIVO: cantidad = (costos fijos + ganancia objetivo) ÷ contribución. Redondea siempre la cantidad de equilibrio HACIA ARRIBA: si te sale 28.6, vender 28 aún deja una pequeña pérdida, así que necesitas 29. También puedes hallar el equilibrio en dinero: la RAZÓN de contribución es contribución ÷ precio, y los ingresos de equilibrio = costos fijos ÷ razón de contribución. No confundas RECARGO y MARGEN: el recargo es la ganancia de un artículo como porcentaje de su COSTO; el margen es esa misma ganancia como porcentaje de su PRECIO. Compras a $15 y vendes a $20: los $5 son un recargo del 33.3 % pero un margen del 25 %. Para lograr un margen objetivo m, precio = costo ÷ (1 − m): para un margen del 40 % sobre un costo de $6, precio = 6 ÷ 0.6 = $10.",
+    "CONTRIBUCIÓN, OBJETIVOS Y MÁRGENES. Cada artículo que vendes aporta su precio menos su costo variable: es su CONTRIBUCIÓN, porque contribuye primero a pagar los costos fijos y después a la ganancia. La pulsera de Ana (precio $2, materiales $0.50) aporta $1.50. Cantidad de equilibrio = costos fijos ÷ contribución, y si además quieres una GANANCIA OBJETIVO: cantidad = (costos fijos + ganancia objetivo) ÷ contribución. Redondea siempre la cantidad de equilibrio HACIA ARRIBA: si te sale 28.6, vender 28 aún deja una pequeña pérdida, así que necesitas 29. También puedes hallar el equilibrio en dinero: la RAZÓN de contribución es contribución ÷ precio, y los ingresos de equilibrio = costos fijos ÷ razón de contribución. No confundas RECARGO y MARGEN: el recargo es la ganancia de un artículo como porcentaje de su COSTO; el margen es esa misma ganancia como porcentaje de su PRECIO. Compras a $15 y vendes a $20: los $5 son un recargo del 33.3 % pero un margen del 25 %. Para lograr un margen objetivo m, precio = costo ÷ (1 − m): para un margen del 40 % sobre un costo de $6, precio = 6 ÷ 0.6 = $10.",
     "PRECIO, DEMANDA Y ESCALA. Un precio más alto suele significar menos ventas, así que elegir un precio es un equilibrio. El precio que más INGRESOS da no siempre es el que más GANANCIA da, porque cada artículo extra también cuesta su costo variable. Ejemplo con un costo variable de $1: a $2 vendes 100 (ingresos $200, contribución $100); a $2.50, 90 (ingresos $225, contribución $135); a $3, 70 (ingresos $210, contribución $140); a $3.50, 50 (ingresos $175, contribución $125). Los ingresos son máximos a $2.50, pero la ganancia es máxima a $3 (los costos fijos son iguales con cualquier precio). Los descuentos se comen la contribución muy rápido: un 20 % de descuento en un artículo de $10 que cuesta $6 baja su contribución de $4 a $2, así que debes vender el doble solo para ganar lo mismo. La escala funciona al revés: el costo PROMEDIO de un artículo = costos fijos ÷ cantidad + costo variable, que baja cuando produces más. Por eso los productores grandes a menudo pueden cobrar menos, y por eso un negocio pequeño suele ganar con calidad, servicio o un cliente especial más que con el precio más bajo.",
     "DINERO PARA EMPEZAR, REPARTO Y PROMESAS. Los costos de arranque (una licuadora, una máquina de coser, un primer lote de materiales) se pagan antes de la primera venta. El PLAZO DE RECUPERACIÓN = costo de arranque ÷ ganancia por mes te dice cuánto tarda en volver ese dinero. El dinero para empezar puede venir de ahorros, un préstamo familiar, un socio o un microcrédito como los que impulsó el Grameen Bank en Bangladés; un préstamo se devuelve con intereses, así que los pagos forman parte del plan. Los socios deben acordar POR ESCRITO antes de empezar cómo se reparte la ganancia —a menudo en proporción al dinero que puso cada uno— y qué pasa si uno se va. La ética llega hasta el principio de la cadena de suministro: pregunta de dónde vienen tus materiales y quién los hizo. Por ejemplo, se ha documentado trabajo infantil en algunas fincas de cacao de África occidental; por eso los compradores piden pruebas de origen y por eso cooperativas y sellos como Fairtrade (comercio justo) prometen a los productores un precio mínimo. Una opción ética puede costar más; un negocio honesto explica su precio en vez de esconder de dónde vienen sus productos."
    ]
@@ -437,10 +846,10 @@
    }
   ],
   "project": {
-   "en": "Go-deeper project (20–30 minutes, typed in your journal, using the built-in sheet: 🧰 How to show your work on a phone → Tables and formulas with the sheet → 🛠 Open the sheet). Test your prices before you choose one. Use your own plan from this lesson, or the example: a juice stand with fixed costs of $40 a week (cooler and stall) and a variable cost of $0.60 a cup (example numbers, not real money). (1) In the sheet type Price in A1, Cups in B1 and Profit in C1. In A2 to A6 type five prices you might charge (for example 1, 1.5, 2, 2.5, 3). In B2 to B6 type how many cups you think you would sell each week at each price — fewer at higher prices — based on what the five people you interviewed told you. (2) In C2 type =(A2-0.6)*B2-40, then type the same formula in C3 to C6 with the row number changed (=(A3-0.6)*B3-40 and so on). (3) Type which price gives the most profit and which gives the most revenue (price × cups), and explain in 2–3 sentences why they can be different. (4) For the price you choose, type the break-even number of cups (rounded up) and the number of cups for a target profit of $30 a week, showing each formula. (5) A $120 blender would cut your variable cost from $0.60 to $0.40 a cup. Using your expected cups at your chosen price, work out how much it saves each week and its payback period in weeks, and decide whether to buy it. (6) Type two ethical promises your business will keep and how you will keep them (for example honest labels, clean water and hygiene, fair pay for a helper), and one risk to your plan with what you would do about it. Every real figure must come from prices you checked with a parent; no outside websites.",
-   "fr": "Projet pour aller plus loin (20–30 minutes, tapé dans ton journal, avec le tableur intégré : 🧰 Comment montrer ton travail sur un téléphone → Tableaux et formules avec le tableur → 🛠 Ouvrir le tableur). Teste tes prix avant d'en choisir un. Utilise ton propre plan de cette leçon, ou l'exemple : un stand de jus avec 40 $ de coûts fixes par semaine (glacière et stand) et un coût variable de 0,60 $ par verre (nombres d'exemple, pas de l'argent réel). (1) Dans le tableur, tape Prix en A1, Verres en B1 et Bénéfice en C1. De A2 à A6, tape cinq prix que tu pourrais demander (par exemple 1, 1.5, 2, 2.5, 3). De B2 à B6, tape combien de verres tu penses vendre par semaine à chaque prix — moins quand le prix monte — d'après ce que t'ont dit les cinq personnes interrogées. (2) En C2 tape =(A2-0.6)*B2-40, puis tape la même formule de C3 à C6 en changeant le numéro de ligne (=(A3-0.6)*B3-40, etc.). (3) Tape quel prix donne le plus de bénéfice et lequel donne le plus de chiffre d'affaires (prix × verres), et explique en 2–3 phrases pourquoi ils peuvent être différents. (4) Pour le prix choisi, tape le nombre de verres du seuil de rentabilité (arrondi vers le haut) et le nombre de verres pour un bénéfice visé de 30 $ par semaine, en montrant chaque formule. (5) Un mixeur à 120 $ ferait passer ton coût variable de 0,60 $ à 0,40 $ par verre. Avec les ventes prévues à ton prix, calcule ce qu'il fait économiser chaque semaine et son délai de récupération en semaines, puis décide s'il faut l'acheter. (6) Tape deux promesses éthiques que ton entreprise tiendra et comment (par exemple étiquettes honnêtes, eau propre et hygiène, juste salaire pour un aide), et un risque pour ton plan avec ce que tu ferais. Tout chiffre réel doit venir de prix vérifiés avec un parent ; pas de sites extérieurs.",
-   "ht": "Pwojè pou ale pi fon (20–30 minit, tape nan jounal ou, ak tablo entegre a: 🧰 Kijan pou montre travay ou sou yon telefòn → Tablo ak fòmil ak tablo a → 🛠 Louvri tablo a). Teste pri ou yo anvan ou chwazi youn. Sèvi ak pwòp plan ou nan leson sa a, oswa ak egzanp lan: yon ti kanpe ji ak $40 depans fiks pa semèn (glasyè ak kanpe) e yon depans varyab $0,60 pou chak gode (nonb egzanp, pa vrè lajan). (1) Nan tablo a, tape Pri nan A1, Gode nan B1 ak Benefis nan C1. Soti A2 rive A6, tape senk pri ou ta ka mande (pa egzanp 1, 1.5, 2, 2.5, 3). Soti B2 rive B6, tape konbyen gode ou panse ou ta vann chak semèn nan chak pri — mwens lè pri a pi wo — dapre sa senk moun ou te entèvyouve yo te di w. (2) Nan C2 tape =(A2-0.6)*B2-40, epi tape menm fòmil la soti C3 rive C6 ak nimewo liy lan chanje (=(A3-0.6)*B3-40 elatriye). (3) Tape ki pri ki bay plis benefis ak kilès ki bay plis lavant (pri × gode), e eksplike nan 2–3 fraz poukisa yo ka diferan. (4) Pou pri ou chwazi a, tape kantite gode pou pwen ekilib la (awondi an wo) ak kantite gode pou yon benefis $30 pa semèn, epi montre chak fòmil. (5) Yon blendè $120 ta fè depans varyab ou soti nan $0,60 tonbe a $0,40 pou chak gode. Avèk kantite gode ou prevwa nan pri ou chwazi a, kalkile konbyen li ekonomize chak semèn ak nan konbyen semèn lajan an tounen, epi deside si pou achte l. (6) Tape de pwomès etik biznis ou ap kenbe e kijan (pa egzanp etikèt onèt, dlo pwòp ak ijyèn, bon salè pou yon èd), ak yon risk pou plan ou ak sa ou ta fè. Chak vrè chif dwe soti nan pri ou te verifye ak yon paran; pa gen sit deyò.",
-   "es": "Proyecto para ir más a fondo (20–30 minutos, escrito en tu diario, con la hoja integrada: 🧰 Cómo mostrar tu trabajo en un teléfono → Tablas y fórmulas con la hoja → 🛠 Abrir la hoja). Prueba tus precios antes de elegir uno. Usa tu propio plan de esta lección, o el ejemplo: un puesto de jugos con costos fijos de $40 a la semana (nevera y puesto) y un costo variable de $0.60 por vaso (números de ejemplo, no dinero real). (1) En la hoja escribe Precio en A1, Vasos en B1 y Ganancia en C1. De A2 a A6 escribe cinco precios que podrías cobrar (por ejemplo 1, 1.5, 2, 2.5, 3). De B2 a B6 escribe cuántos vasos crees que venderías cada semana a cada precio —menos cuanto más alto el precio— según lo que te dijeron las cinco personas entrevistadas. (2) En C2 escribe =(A2-0.6)*B2-40 y luego la misma fórmula de C3 a C6 cambiando el número de fila (=(A3-0.6)*B3-40, etc.). (3) Escribe qué precio da más ganancia y cuál da más ingresos (precio × vasos), y explica en 2–3 frases por qué pueden ser distintos. (4) Para el precio que elijas, escribe el número de vasos del punto de equilibrio (redondeado hacia arriba) y el número de vasos para una ganancia objetivo de $30 a la semana, mostrando cada fórmula. (5) Una licuadora de $120 bajaría tu costo variable de $0.60 a $0.40 por vaso. Con los vasos que esperas vender a tu precio, calcula cuánto ahorra cada semana y su plazo de recuperación en semanas, y decide si comprarla. (6) Escribe dos promesas éticas que cumplirá tu negocio y cómo (por ejemplo etiquetas honestas, agua limpia e higiene, pago justo a un ayudante), y un riesgo para tu plan con lo que harías. Toda cifra real debe salir de precios que comprobaste con un padre o una madre; nada de sitios externos."
+   "en": "Go-deeper project. Test your prices before you choose one. Use your own plan from this lesson, or the example: a juice stand with fixed costs of $40 a week (cooler and stall) and a variable cost of $0.60 a cup (example numbers, not real money). (1) In the sheet type Price in A1, Cups in B1 and Profit in C1. In A2 to A6 type five prices you might charge (for example 1, 1.5, 2, 2.5, 3). In B2 to B6 type how many cups you think you would sell each week at each price — fewer at higher prices — based on what the five people you interviewed told you. (2) In C2 type =(A2-0.6)*B2-40, then type the same formula in C3 to C6 with the row number changed (=(A3-0.6)*B3-40 and so on). (3) Type which price gives the most profit and which gives the most revenue (price × cups), and explain in 2–3 sentences why they can be different. (4) For the price you choose, type the break-even number of cups (rounded up) and the number of cups for a target profit of $30 a week, showing each formula. (5) A $120 blender would cut your variable cost from $0.60 to $0.40 a cup. Using your expected cups at your chosen price, work out how much it saves each week and its payback period in weeks, and decide whether to buy it. (6) Type two ethical promises your business will keep and how you will keep them (for example honest labels, clean water and hygiene, fair pay for a helper), and one risk to your plan with what you would do about it. Every real figure must come from prices you checked with a parent.",
+   "fr": "Projet pour aller plus loin. Teste tes prix avant d'en choisir un. Utilise ton propre plan de cette leçon, ou l'exemple : un stand de jus avec 40 $ de coûts fixes par semaine (glacière et stand) et un coût variable de 0,60 $ par verre (nombres d'exemple, pas de l'argent réel). (1) Dans le tableur, tape Prix en A1, Verres en B1 et Bénéfice en C1. De A2 à A6, tape cinq prix que tu pourrais demander (par exemple 1, 1.5, 2, 2.5, 3). De B2 à B6, tape combien de verres tu penses vendre par semaine à chaque prix — moins quand le prix monte — d'après ce que t'ont dit les cinq personnes interrogées. (2) En C2 tape =(A2-0.6)*B2-40, puis tape la même formule de C3 à C6 en changeant le numéro de ligne (=(A3-0.6)*B3-40, etc.). (3) Tape quel prix donne le plus de bénéfice et lequel donne le plus de chiffre d'affaires (prix × verres), et explique en 2–3 phrases pourquoi ils peuvent être différents. (4) Pour le prix choisi, tape le nombre de verres du seuil de rentabilité (arrondi vers le haut) et le nombre de verres pour un bénéfice visé de 30 $ par semaine, en montrant chaque formule. (5) Un mixeur à 120 $ ferait passer ton coût variable de 0,60 $ à 0,40 $ par verre. Avec les ventes prévues à ton prix, calcule ce qu'il fait économiser chaque semaine et son délai de récupération en semaines, puis décide s'il faut l'acheter. (6) Tape deux promesses éthiques que ton entreprise tiendra et comment (par exemple étiquettes honnêtes, eau propre et hygiène, juste salaire pour un aide), et un risque pour ton plan avec ce que tu ferais. Tout chiffre réel doit venir de prix vérifiés avec un parent.",
+   "ht": "Pwojè pou ale pi fon. Teste pri ou yo anvan ou chwazi youn. Sèvi ak pwòp plan ou nan leson sa a, oswa ak egzanp lan: yon ti kanpe ji ak $40 depans fiks pa semèn (glasyè ak kanpe) e yon depans varyab $0,60 pou chak gode (nonb egzanp, pa vrè lajan). (1) Nan tablo a, tape Pri nan A1, Gode nan B1 ak Benefis nan C1. Soti A2 rive A6, tape senk pri ou ta ka mande (pa egzanp 1, 1.5, 2, 2.5, 3). Soti B2 rive B6, tape konbyen gode ou panse ou ta vann chak semèn nan chak pri — mwens lè pri a pi wo — dapre sa senk moun ou te entèvyouve yo te di w. (2) Nan C2 tape =(A2-0.6)*B2-40, epi tape menm fòmil la soti C3 rive C6 ak nimewo liy lan chanje (=(A3-0.6)*B3-40 elatriye). (3) Tape ki pri ki bay plis benefis ak kilès ki bay plis lavant (pri × gode), e eksplike nan 2–3 fraz poukisa yo ka diferan. (4) Pou pri ou chwazi a, tape kantite gode pou pwen ekilib la (awondi an wo) ak kantite gode pou yon benefis $30 pa semèn, epi montre chak fòmil. (5) Yon blendè $120 ta fè depans varyab ou soti nan $0,60 tonbe a $0,40 pou chak gode. Avèk kantite gode ou prevwa nan pri ou chwazi a, kalkile konbyen li ekonomize chak semèn ak nan konbyen semèn lajan an tounen, epi deside si pou achte l. (6) Tape de pwomès etik biznis ou ap kenbe e kijan (pa egzanp etikèt onèt, dlo pwòp ak ijyèn, bon salè pou yon èd), ak yon risk pou plan ou ak sa ou ta fè. Chak vrè chif dwe soti nan pri ou te verifye ak yon paran.",
+   "es": "Proyecto para ir más a fondo. Prueba tus precios antes de elegir uno. Usa tu propio plan de esta lección, o el ejemplo: un puesto de jugos con costos fijos de $40 a la semana (nevera y puesto) y un costo variable de $0.60 por vaso (números de ejemplo, no dinero real). (1) En la hoja escribe Precio en A1, Vasos en B1 y Ganancia en C1. De A2 a A6 escribe cinco precios que podrías cobrar (por ejemplo 1, 1.5, 2, 2.5, 3). De B2 a B6 escribe cuántos vasos crees que venderías cada semana a cada precio —menos cuanto más alto el precio— según lo que te dijeron las cinco personas entrevistadas. (2) En C2 escribe =(A2-0.6)*B2-40 y luego la misma fórmula de C3 a C6 cambiando el número de fila (=(A3-0.6)*B3-40, etc.). (3) Escribe qué precio da más ganancia y cuál da más ingresos (precio × vasos), y explica en 2–3 frases por qué pueden ser distintos. (4) Para el precio que elijas, escribe el número de vasos del punto de equilibrio (redondeado hacia arriba) y el número de vasos para una ganancia objetivo de $30 a la semana, mostrando cada fórmula. (5) Una licuadora de $120 bajaría tu costo variable de $0.60 a $0.40 por vaso. Con los vasos que esperas vender a tu precio, calcula cuánto ahorra cada semana y su plazo de recuperación en semanas, y decide si comprarla. (6) Escribe dos promesas éticas que cumplirá tu negocio y cómo (por ejemplo etiquetas honestas, agua limpia e higiene, pago justo a un ayudante), y un riesgo para tu plan con lo que harías. Toda cifra real debe salir de precios que comprobaste con un padre o una madre."
   }
  }
 }
