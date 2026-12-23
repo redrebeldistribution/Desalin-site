@@ -37,31 +37,51 @@
  "explain": {
   "en": [
    "Expanding means multiplying out the brackets. Every term in the first bracket multiplies every term in the second. (x + 3)(x + 5) = x·x + x·5 + 3·x + 3·5 = x² + 5x + 3x + 15 = x² + 8x + 15. The number in front of x (here 8) is called the coefficient of x; 15 is the constant term. A quick way to keep track: list the four products in a small typed table, one row per term of the first bracket. Watch the signs: (x + 2)(x − 6) = x² − 6x + 2x − 12 = x² − 4x − 12.",
+   "Why expanding works: the area picture. Think of (x + 3)(x + 5) as a rectangle whose sides are x + 3 and x + 5. Split each side into its two parts and the rectangle breaks into four smaller rectangles: x by x (area x²), x by 5 (area 5x), 3 by x (area 3x) and 3 by 5 (area 15). The whole area is the sum of the four pieces, x² + 8x + 15, which is exactly what multiplying every term by every term gives. This is the distributive law, a(b + c) = ab + ac, used twice. The same picture explains why (x + 3)² is not x² + 9: a square of side x + 3 contains two strips of 3 by x (3x + 3x = 6x) besides the x² square and the 9 square. Mathematicians have used this picture for a very long time. About 4,000 years ago, Babylonian scribes solved problems that we would now write as quadratic equations, and around 820 CE al-Khwarizmi in Baghdad explained his methods with squares and rectangles, not with letters; the word algebra comes from the title of his book (al-jabr). For brackets with more terms, such as (x + 2)(x² + 3x + 1), the rule does not change: each of the 2 terms multiplies each of the 3 terms, so you should find 2 × 3 = 6 products before you collect like terms.",
    "Three special products are worth knowing by heart: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; (a + b)(a − b) = a² − b² (the difference of two squares). The most common mistake is (x + 3)² = x² + 9: it forgets the middle term. (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. These products also make mental arithmetic easy: 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.",
    "Factorising is expanding backwards. For x² + bx + c, look for two numbers that MULTIPLY to c and ADD to b. x² + 7x + 12: 3 × 4 = 12 and 3 + 4 = 7, so x² + 7x + 12 = (x + 3)(x + 4). Signs help: if c is positive, both numbers have the sign of b; if c is negative, the numbers have opposite signs (x² − x − 12 = (x − 4)(x + 3)). A difference of two squares factorises at once: x² − 49 = (x + 7)(x − 7). Always take out a common factor first: 2x² + 10x + 12 = 2(x² + 5x + 6) = 2(x + 2)(x + 3). Check every answer by expanding it again.",
    "When the x² term has a number in front (ax² + bx + c with a ≠ 1), multiply a × c, find two numbers that multiply to a × c and add to b, split the middle term with them, then factorise in pairs. 2x² + 7x + 3: a × c = 6, and 6 + 1 = 7, so 2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
-   "Algebraic fractions follow the rules of number fractions. To simplify, factorise the top and the bottom, then cancel a common FACTOR (a whole bracket), never a single term: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, but in (x + 6)/6 the 6 cannot be cancelled, because 6 is not a factor of the whole top. A denominator can never be zero, so (x + 1)/(x − 5) has no value when x = 5. To add or subtract, use a common denominator: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). To multiply, factorise everything first and cancel; to divide, multiply by the reciprocal (flip the second fraction). You can always test your answer by putting a number in for x in the question and in your answer: both must give the same value."
+   "Algebraic fractions follow the rules of number fractions. To simplify, factorise the top and the bottom, then cancel a common FACTOR (a whole bracket), never a single term: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, but in (x + 6)/6 the 6 cannot be cancelled, because 6 is not a factor of the whole top. A denominator can never be zero, so (x + 1)/(x − 5) has no value when x = 5. To add or subtract, use a common denominator: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). To multiply, factorise everything first and cancel; to divide, multiply by the reciprocal (flip the second fraction). You can always test your answer by putting a number in for x in the question and in your answer: both must give the same value.",
+   "A plan for factorising any quadratic expression. Step 1: write the terms in order, the x² term first, then the x term, then the number. Step 2: look for a common factor of every term and take it out (6x² − 9x = 3x(2x − 3)). Step 3: count the terms left in the bracket. Two terms, a square minus a square? Use the difference of two squares, a² − b² = (a + b)(a − b), which also works for 4x² − 25 = (2x + 5)(2x − 5). Step 4: three terms with x² on its own (a = 1)? Find two numbers with product c and sum b. Step 5: three terms with a ≠ 1? Use the a × c method and split the middle term. Step 6: expand your answer to check it. Not every expression factorises with whole numbers. x² + 4, a sum of two squares, does not, and neither does x² + x + 1: no two whole numbers multiply to 1 and add to 1. If a careful search finds no pair, say so; later, completing the square and the quadratic formula deal with these cases.",
+   "Where quadratics appear. Whenever two lengths that depend on the same unknown are multiplied, a quadratic appears. A square garden plot of side x metres with a path 1 metre wide all round covers (x + 2)² = x² + 4x + 4 square metres, so the path alone covers 4x + 4 square metres (worked example below). A farmer in the Artibonite valley or a builder in Kingston with 40 metres of fencing for a rectangle can make the sides x and 20 − x, and the area x(20 − x) = 20x − x² changes as x changes; expanding the bracket is the first step in finding the best shape. In science, the height of a ball thrown straight up at 20 metres per second is about 20t − 5t² metres after t seconds (using 10 m/s² as a rounded value for gravity). Factorising gives 5t(4 − t), which shows at once that the ball is at ground level when t = 0 and when t = 4 seconds. In business, if a higher price means fewer items sold, income = price × number sold becomes a product of two brackets. Arches, bridges and satellite dishes use the curve of a quadratic, the parabola, which you will graph in a later lesson.",
+   "Algebraic fractions in real formulas. Many formulas in science and daily life are algebraic fractions. If one pump fills a tank in a hours and another in b hours, together they fill 1/a + 1/b = (a + b)/(ab) of the tank each hour. Two resistors R₁ and R₂ side by side (in parallel) act like one resistor R with 1/R = 1/R₁ + 1/R₂, so R = R₁R₂/(R₁ + R₂). If you travel the same distance at speed u and come back at speed v, your average speed is 2uv/(u + v), not the number halfway between u and v (worked example below). In each case the method is the one you already use for number fractions: find a common denominator, combine the tops, factorise, cancel whole factors, and remember that a denominator can never be zero.",
+   "Common mistakes, and how to catch them. (1) (x + 3)² = x² + 9: the middle term 6x is missing; remember the area picture. (2) Sign slips: (x − 4)(x − 2) = x² − 6x + 8, because −4 × −2 = +8. (3) A minus in front of a bracket changes every sign inside it: 10 − (x − 3) = 13 − x, not 7 − x. (4) Not taking out a common factor first, which leaves an answer such as (2x + 4)(x + 3) that is not fully factorised: it is 2(x + 2)(x + 3). (5) Writing x² + 9 = (x + 3)(x − 3): that product is x² − 9. (6) Numbers with the right product but the wrong signs: x² + x − 12 = (x + 4)(x − 3), but (x − 4)(x + 3) gives x² − x − 12. (7) Cancelling single terms: (x + 6)/6 is not x + 1, and (x² + 3)/x is not x + 3. (8) Adding fractions by adding the tops and adding the bottoms: 1/x + 1/y is (x + y)/(xy), not 2/(x + y). (9) Dividing without turning the second fraction upside down. (10) Forgetting the values that make a denominator zero. The cure for almost all of these is the same: expand to check a factorisation, and test a fraction answer by putting in a number such as x = 2."
   ],
   "fr": [
    "Développer, c'est supprimer les parenthèses en multipliant. Chaque terme de la première parenthèse multiplie chaque terme de la seconde. (x + 3)(x + 5) = x·x + x·5 + 3·x + 3·5 = x² + 5x + 3x + 15 = x² + 8x + 15. Le nombre devant x (ici 8) s'appelle le coefficient de x ; 15 est le terme constant. Astuce : écris les quatre produits dans un petit tableau tapé, une ligne par terme de la première parenthèse. Attention aux signes : (x + 2)(x − 6) = x² − 6x + 2x − 12 = x² − 4x − 12.",
+   "Pourquoi le développement marche : l'image de l'aire. Vois (x + 3)(x + 5) comme un rectangle de côtés x + 3 et x + 5. Coupe chaque côté en ses deux parties : le rectangle se partage en quatre petits rectangles, x sur x (aire x²), x sur 5 (aire 5x), 3 sur x (aire 3x) et 3 sur 5 (aire 15). L'aire totale est la somme des quatre morceaux, x² + 8x + 15, exactement ce que donne « chaque terme multiplie chaque terme ». C'est la distributivité, a(b + c) = ab + ac, utilisée deux fois. La même image explique pourquoi (x + 3)² n'est pas x² + 9 : un carré de côté x + 3 contient deux bandes de 3 sur x (3x + 3x = 6x) en plus du carré x² et du carré 9. Les mathématiciens utilisent cette image depuis très longtemps. Il y a environ 4 000 ans, des scribes babyloniens résolvaient des problèmes que nous écririons aujourd'hui comme des équations du second degré, et vers 820 de notre ère, al-Khwarizmi, à Bagdad, expliquait ses méthodes avec des carrés et des rectangles, sans lettres ; le mot algèbre vient du titre de son livre (al-jabr). Avec plus de termes, comme (x + 2)(x² + 3x + 1), la règle ne change pas : chacun des 2 termes multiplie chacun des 3 termes, tu dois donc trouver 2 × 3 = 6 produits avant de réduire.",
    "Trois identités remarquables sont à connaître par cœur : (a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b² (la différence de deux carrés). L'erreur la plus fréquente est (x + 3)² = x² + 9 : elle oublie le terme du milieu. (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. Ces identités rendent aussi le calcul mental facile : 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.",
    "Factoriser, c'est développer à l'envers. Pour x² + bx + c, cherche deux nombres dont le PRODUIT vaut c et la SOMME vaut b. x² + 7x + 12 : 3 × 4 = 12 et 3 + 4 = 7, donc x² + 7x + 12 = (x + 3)(x + 4). Les signes aident : si c est positif, les deux nombres ont le signe de b ; si c est négatif, ils sont de signes contraires (x² − x − 12 = (x − 4)(x + 3)). Une différence de deux carrés se factorise tout de suite : x² − 49 = (x + 7)(x − 7). Mets toujours d'abord le facteur commun en évidence : 2x² + 10x + 12 = 2(x² + 5x + 6) = 2(x + 2)(x + 3). Vérifie chaque réponse en la redéveloppant.",
    "Quand le terme en x² a un nombre devant (ax² + bx + c avec a ≠ 1), calcule a × c, cherche deux nombres de produit a × c et de somme b, coupe le terme du milieu avec eux, puis factorise par paires. 2x² + 7x + 3 : a × c = 6, et 6 + 1 = 7, donc 2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
-   "Les fractions algébriques suivent les règles des fractions de nombres. Pour simplifier, factorise le numérateur et le dénominateur, puis simplifie par un FACTEUR commun (une parenthèse entière), jamais par un seul terme : (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, mais dans (x + 6)/6 on ne peut pas simplifier par 6, car 6 n'est pas un facteur de tout le numérateur. Un dénominateur ne peut jamais valoir zéro : (x + 1)/(x − 5) n'a pas de valeur pour x = 5. Pour additionner ou soustraire, prends un dénominateur commun : 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Pour multiplier, factorise tout d'abord puis simplifie ; pour diviser, multiplie par l'inverse (retourne la seconde fraction). Tu peux toujours tester ta réponse en remplaçant x par un nombre dans la question et dans ta réponse : les deux doivent donner la même valeur."
+   "Les fractions algébriques suivent les règles des fractions de nombres. Pour simplifier, factorise le numérateur et le dénominateur, puis simplifie par un FACTEUR commun (une parenthèse entière), jamais par un seul terme : (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, mais dans (x + 6)/6 on ne peut pas simplifier par 6, car 6 n'est pas un facteur de tout le numérateur. Un dénominateur ne peut jamais valoir zéro : (x + 1)/(x − 5) n'a pas de valeur pour x = 5. Pour additionner ou soustraire, prends un dénominateur commun : 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Pour multiplier, factorise tout d'abord puis simplifie ; pour diviser, multiplie par l'inverse (retourne la seconde fraction). Tu peux toujours tester ta réponse en remplaçant x par un nombre dans la question et dans ta réponse : les deux doivent donner la même valeur.",
+   "Un plan pour factoriser n'importe quelle expression du second degré. Étape 1 : range les termes, d'abord le terme en x², puis le terme en x, puis le nombre. Étape 2 : cherche un facteur commun à tous les termes et mets-le en évidence (6x² − 9x = 3x(2x − 3)). Étape 3 : compte les termes qui restent dans la parenthèse. Deux termes, un carré moins un carré ? Utilise la différence de deux carrés, a² − b² = (a + b)(a − b), qui marche aussi pour 4x² − 25 = (2x + 5)(2x − 5). Étape 4 : trois termes avec x² seul (a = 1) ? Cherche deux nombres de produit c et de somme b. Étape 5 : trois termes avec a ≠ 1 ? Utilise la méthode a × c et coupe le terme du milieu. Étape 6 : développe ta réponse pour la vérifier. Toutes les expressions ne se factorisent pas avec des nombres entiers. x² + 4, une somme de deux carrés, ne se factorise pas, ni x² + x + 1 : aucun couple d'entiers n'a pour produit 1 et pour somme 1. Si une recherche soigneuse ne trouve aucun couple, dis-le ; plus tard, la forme canonique et la formule du discriminant traiteront ces cas.",
+   "Où l'on rencontre le second degré. Chaque fois qu'on multiplie deux longueurs qui dépendent de la même inconnue, une expression du second degré apparaît. Un jardin carré de côté x mètres entouré d'une allée de 1 mètre de large couvre (x + 2)² = x² + 4x + 4 mètres carrés, donc l'allée seule couvre 4x + 4 mètres carrés (exemple résolu plus bas). Un agriculteur de la vallée de l'Artibonite ou un maçon de Kingston qui a 40 mètres de clôture pour un rectangle peut faire des côtés x et 20 − x, et l'aire x(20 − x) = 20x − x² change quand x change ; développer la parenthèse est la première étape pour trouver la meilleure forme. En sciences, la hauteur d'une balle lancée tout droit vers le haut à 20 mètres par seconde est d'environ 20t − 5t² mètres après t secondes (avec 10 m/s² comme valeur arrondie de la pesanteur). Factoriser donne 5t(4 − t), ce qui montre tout de suite que la balle est au sol quand t = 0 et quand t = 4 secondes. En commerce, si un prix plus élevé fait vendre moins d'articles, la recette = prix × nombre vendu devient un produit de deux parenthèses. Les arches, les ponts et les antennes paraboliques utilisent la courbe du second degré, la parabole, que tu étudieras dans une prochaine leçon.",
+   "Les fractions algébriques dans de vraies formules. Beaucoup de formules de sciences et de la vie courante sont des fractions algébriques. Si une pompe remplit une citerne en a heures et une autre en b heures, ensemble elles remplissent 1/a + 1/b = (a + b)/(ab) de la citerne par heure. Deux résistances R₁ et R₂ montées côte à côte (en dérivation) agissent comme une seule résistance R avec 1/R = 1/R₁ + 1/R₂, donc R = R₁R₂/(R₁ + R₂). Si tu parcours une distance à la vitesse u et reviens à la vitesse v, ta vitesse moyenne est 2uv/(u + v), et non le nombre à mi-chemin entre u et v (exemple résolu plus bas). Dans chaque cas, la méthode est celle des fractions de nombres : trouver un dénominateur commun, réunir les numérateurs, factoriser, simplifier des facteurs entiers, et se rappeler qu'un dénominateur ne peut jamais être nul.",
+   "Erreurs fréquentes, et comment les repérer. (1) (x + 3)² = x² + 9 : il manque le terme du milieu, 6x ; pense à l'image de l'aire. (2) Erreurs de signe : (x − 4)(x − 2) = x² − 6x + 8, car −4 × −2 = +8. (3) Un moins devant une parenthèse change tous les signes à l'intérieur : 10 − (x − 3) = 13 − x, et non 7 − x. (4) Oublier de mettre d'abord le facteur commun en évidence, ce qui laisse une réponse comme (2x + 4)(x + 3), pas complètement factorisée : c'est 2(x + 2)(x + 3). (5) Écrire x² + 9 = (x + 3)(x − 3) : ce produit vaut x² − 9. (6) Le bon produit mais les mauvais signes : x² + x − 12 = (x + 4)(x − 3), mais (x − 4)(x + 3) donne x² − x − 12. (7) Simplifier des termes isolés : (x + 6)/6 n'est pas x + 1, et (x² + 3)/x n'est pas x + 3. (8) Additionner des fractions en additionnant les numérateurs et les dénominateurs : 1/x + 1/y vaut (x + y)/(xy), pas 2/(x + y). (9) Diviser sans renverser la deuxième fraction. (10) Oublier les valeurs qui annulent un dénominateur. Le remède est presque toujours le même : développe pour vérifier une factorisation, et teste une fraction en remplaçant x par un nombre, par exemple x = 2."
   ],
   "ht": [
    "Devlope vle di retire parantèz yo lè ou miltipliye. Chak tèm nan premye parantèz la miltipliye chak tèm nan dezyèm lan. (x + 3)(x + 5) = x·x + x·5 + 3·x + 3·5 = x² + 5x + 3x + 15 = x² + 8x + 15. Nonm ki devan x la (isit la 8) rele koefisyan x; 15 se tèm konstan an. Yon fason pou pa pèdi anyen: ekri kat pwodui yo nan yon ti tablo ou tape, yon liy pou chak tèm nan premye parantèz la. Fè atansyon ak siy yo: (x + 2)(x − 6) = x² − 6x + 2x − 12 = x² − 4x − 12.",
+   "Poukisa devlope mache: imaj sifas la. Gade (x + 3)(x + 5) tankou yon rektang ki gen kote x + 3 ak x + 5. Koupe chak kote an de pati li yo, rektang lan vin fè kat ti rektang: x sou x (sifas x²), x sou 5 (sifas 5x), 3 sou x (sifas 3x) ak 3 sou 5 (sifas 15). Tout sifas la se sòm kat moso yo, x² + 8x + 15, egzakteman sa ou jwenn lè chak tèm miltipliye chak tèm. Se distribitivite a, a(b + c) = ab + ac, ou itilize de fwa. Menm imaj la montre poukisa (x + 3)² pa x² + 9: yon kare ki gen kote x + 3 gen de bann 3 sou x ladan l (3x + 3x = 6x), anplis kare x² la ak kare 9 la. Matematisyen ap itilize imaj sa a depi lontan. Gen anviwon 4 000 ane, ekriven Babilòn te rezoud pwoblèm nou ta ekri jodi a tankou ekwasyon dezyèm degre, epi vè ane 820, al-Khwarizmi, nan Bagdad, te esplike metòd li yo ak kare ak rektang, san lèt; mo aljèb la soti nan tit liv li a (al-jabr). Lè gen plis tèm, tankou (x + 2)(x² + 3x + 1), règ la pa chanje: chak nan 2 tèm yo miltipliye chak nan 3 tèm yo, kidonk ou dwe jwenn 2 × 3 = 6 pwodui anvan ou ranmase tèm ki sanble yo.",
    "Gen twa idantite remakab pou konnen pa kè: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; (a + b)(a − b) = a² − b² (diferans de kare). Erè ki pi souvan an se (x + 3)² = x² + 9: li bliye tèm nan mitan an. (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. Idantite sa yo fè kalkil nan tèt vin fasil tou: 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.",
    "Faktorize se devlope nan sans kontrè. Pou x² + bx + c, chèche de nonm ki bay c lè ou MILTIPLIYE yo epi ki bay b lè ou ADISYONE yo. x² + 7x + 12: 3 × 4 = 12 epi 3 + 4 = 7, kidonk x² + 7x + 12 = (x + 3)(x + 4). Siy yo ede: si c pozitif, de nonm yo gen menm siy ak b; si c negatif, de nonm yo gen siy kontrè (x² − x − 12 = (x − 4)(x + 3)). Yon diferans de kare faktorize touswit: x² − 49 = (x + 7)(x − 7). Toujou mete faktè komen an deyò anvan: 2x² + 10x + 12 = 2(x² + 5x + 6) = 2(x + 2)(x + 3). Verifye chak repons lè ou devlope l ankò.",
    "Lè tèm x² la gen yon nonm devan l (ax² + bx + c ak a ≠ 1), kalkile a × c, chèche de nonm ki bay a × c lè ou miltipliye yo epi ki bay b lè ou adisyone yo, separe tèm nan mitan an ak yo, epi faktorize de pa de. 2x² + 7x + 3: a × c = 6, epi 6 + 1 = 7, kidonk 2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
-   "Fraksyon aljebrik swiv menm règ ak fraksyon nonm. Pou senplifye, faktorize nimeratè a ak denominatè a, epi anile yon FAKTÈ komen (yon parantèz antye), pa janm yon sèl tèm: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, men nan (x + 6)/6 ou pa ka anile 6 la, paske 6 pa yon faktè tout nimeratè a. Yon denominatè pa ka janm vo zewo, kidonk (x + 1)/(x − 5) pa gen valè lè x = 5. Pou adisyone oswa soustrè, pran yon denominatè komen: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Pou miltipliye, faktorize tout bagay anvan epi anile; pou divize, miltipliye pa envès la (vire dezyèm fraksyon an tèt anba). Ou ka toujou teste repons ou lè ou mete yon nonm pou x nan kesyon an ak nan repons ou: tou de dwe bay menm valè."
+   "Fraksyon aljebrik swiv menm règ ak fraksyon nonm. Pou senplifye, faktorize nimeratè a ak denominatè a, epi anile yon FAKTÈ komen (yon parantèz antye), pa janm yon sèl tèm: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, men nan (x + 6)/6 ou pa ka anile 6 la, paske 6 pa yon faktè tout nimeratè a. Yon denominatè pa ka janm vo zewo, kidonk (x + 1)/(x − 5) pa gen valè lè x = 5. Pou adisyone oswa soustrè, pran yon denominatè komen: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Pou miltipliye, faktorize tout bagay anvan epi anile; pou divize, miltipliye pa envès la (vire dezyèm fraksyon an tèt anba). Ou ka toujou teste repons ou lè ou mete yon nonm pou x nan kesyon an ak nan repons ou: tou de dwe bay menm valè.",
+   "Yon plan pou faktorize nenpòt ekspresyon dezyèm degre. Etap 1: mete tèm yo nan lòd, tèm x² la an premye, apre tèm x la, apre nonm nan. Etap 2: chèche yon faktè ki komen pou tout tèm yo epi mete l deyò (6x² − 9x = 3x(2x − 3)). Etap 3: konte tèm ki rete nan parantèz la. De tèm, yon kare mwens yon kare? Sèvi ak diferans de kare, a² − b² = (a + b)(a − b), ki mache tou pou 4x² − 25 = (2x + 5)(2x − 5). Etap 4: twa tèm ak x² pou kont li (a = 1)? Chèche de nonm ki bay c lè ou miltipliye yo epi b lè ou adisyone yo. Etap 5: twa tèm ak a ≠ 1? Sèvi ak metòd a × c a epi separe tèm nan mitan an. Etap 6: devlope repons ou pou verifye l. Se pa tout ekspresyon ki faktorize ak nonm antye. x² + 4, yon sòm de kare, pa faktorize, ni x² + x + 1: pa gen de nonm antye ki bay 1 lè ou miltipliye yo epi 1 lè ou adisyone yo. Si ou chèche byen epi ou pa jwenn okenn pè, di sa; pita, konplete kare a ak fòmil dezyèm degre a ap regle ka sa yo.",
+   "Ki kote nou jwenn dezyèm degre. Chak fwa ou miltipliye de longè ki depann de menm enkoni an, yon ekspresyon dezyèm degre parèt. Yon jaden kare ki gen kote x mèt, ak yon ti chemen 1 mèt lajè tout otou l, kouvri (x + 2)² = x² + 4x + 4 mèt kare, kidonk chemen an pou kont li kouvri 4x + 4 mèt kare (egzanp rezoud pi ba). Yon kiltivatè nan fon Latibonit oswa yon bòs mason nan Kingston ki gen 40 mèt kloti pou yon rektang ka fè kote x ak 20 − x, epi sifas x(20 − x) = 20x − x² chanje lè x chanje; devlope parantèz la se premye etap pou jwenn pi bon fòm nan. Nan syans, wotè yon boul yo voye tou dwat anlè a 20 mèt pa segonn se anviwon 20t − 5t² mèt apre t segonn (ak 10 m/s² kòm valè awondi gravite a). Lè ou faktorize, ou jwenn 5t(4 − t), ki montre touswit boul la atè lè t = 0 ak lè t = 4 segonn. Nan komès, si yon pri ki pi wo fè moun achte mwens, lajan ki rantre = pri × kantite ki vann vin tounen yon pwodui de parantèz. Ak, pon ak antèn parabolik sèvi ak koub dezyèm degre a, parabòl la, ou pral etidye nan yon lòt leson.",
+   "Fraksyon aljebrik nan vrè fòmil. Anpil fòmil nan syans ak nan lavi chak jou se fraksyon aljebrik. Si yon ponp ranpli yon sitèn nan a èdtan epi yon lòt nan b èdtan, ansanm yo ranpli 1/a + 1/b = (a + b)/(ab) nan sitèn nan chak èdtan. De rezistans R₁ ak R₂ youn bò lòt (an paralèl) aji tankou yon sèl rezistans R ak 1/R = 1/R₁ + 1/R₂, kidonk R = R₁R₂/(R₁ + R₂). Si ou fè yon distans a vitès u epi ou retounen a vitès v, vitès mwayen ou se 2uv/(u + v), pa nonm ki nan mitan u ak v (egzanp rezoud pi ba). Nan chak ka, metòd la se sa ou deja itilize pou fraksyon nonm: jwenn yon denominatè komen, mete nimeratè yo ansanm, faktorize, senplifye faktè antye, epi sonje yon denominatè pa janm ka egal zewo.",
+   "Erè moun fè souvan, ak kijan pou kenbe yo. (1) (x + 3)² = x² + 9: tèm nan mitan an, 6x, manke; sonje imaj sifas la. (2) Erè siy: (x − 4)(x − 2) = x² − 6x + 8, paske −4 × −2 = +8. (3) Yon mwens devan yon parantèz chanje tout siy ki anndan l: 10 − (x − 3) = 13 − x, pa 7 − x. (4) Pa mete faktè komen an deyò anvan, sa ki kite yon repons tankou (2x + 4)(x + 3) ki pa faktorize nèt: se 2(x + 2)(x + 3). (5) Ekri x² + 9 = (x + 3)(x − 3): pwodui sa a bay x² − 9. (6) Bon pwodui men move siy: x² + x − 12 = (x + 4)(x − 3), men (x − 4)(x + 3) bay x² − x − 12. (7) Senplifye tèm pou kont yo: (x + 6)/6 pa x + 1, epi (x² + 3)/x pa x + 3. (8) Adisyone fraksyon lè ou adisyone nimeratè yo ak denominatè yo: 1/x + 1/y se (x + y)/(xy), pa 2/(x + y). (9) Divize san ou pa ranvèse dezyèm fraksyon an. (10) Bliye valè ki fè yon denominatè vin zewo. Remèd la prèske toujou menm bagay la: devlope pou verifye yon faktorizasyon, epi teste yon repons fraksyon lè ou mete yon nonm tankou x = 2."
   ],
   "es": [
    "Desarrollar es quitar los paréntesis multiplicando. Cada término del primer paréntesis multiplica a cada término del segundo. (x + 3)(x + 5) = x·x + x·5 + 3·x + 3·5 = x² + 5x + 3x + 15 = x² + 8x + 15. El número delante de x (aquí 8) se llama coeficiente de x; 15 es el término independiente. Un truco: escribe los cuatro productos en una tablita escrita, una fila por cada término del primer paréntesis. Cuidado con los signos: (x + 2)(x − 6) = x² − 6x + 2x − 12 = x² − 4x − 12.",
+   "Por qué funciona desarrollar: la imagen del área. Piensa en (x + 3)(x + 5) como un rectángulo de lados x + 3 y x + 5. Divide cada lado en sus dos partes y el rectángulo se parte en cuatro rectángulos pequeños: x por x (área x²), x por 5 (área 5x), 3 por x (área 3x) y 3 por 5 (área 15). El área total es la suma de las cuatro piezas, x² + 8x + 15, exactamente lo que da multiplicar cada término por cada término. Es la propiedad distributiva, a(b + c) = ab + ac, usada dos veces. La misma imagen explica por qué (x + 3)² no es x² + 9: un cuadrado de lado x + 3 contiene dos franjas de 3 por x (3x + 3x = 6x) además del cuadrado x² y del cuadrado 9. Los matemáticos usan esta imagen desde hace mucho tiempo. Hace unos 4000 años, escribas babilonios resolvían problemas que hoy escribiríamos como ecuaciones cuadráticas, y hacia el año 820, al-Juarismi, en Bagdad, explicaba sus métodos con cuadrados y rectángulos, sin letras; la palabra álgebra viene del título de su libro (al-jabr). Con más términos, como (x + 2)(x² + 3x + 1), la regla no cambia: cada uno de los 2 términos multiplica a cada uno de los 3, así que debes encontrar 2 × 3 = 6 productos antes de reducir términos semejantes.",
    "Hay tres productos notables que conviene saber de memoria: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; (a + b)(a − b) = a² − b² (la diferencia de cuadrados). El error más común es (x + 3)² = x² + 9: olvida el término del medio. (x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. Estos productos también facilitan el cálculo mental: 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.",
    "Factorizar es desarrollar al revés. Para x² + bx + c, busca dos números cuyo PRODUCTO sea c y cuya SUMA sea b. x² + 7x + 12: 3 × 4 = 12 y 3 + 4 = 7, así que x² + 7x + 12 = (x + 3)(x + 4). Los signos ayudan: si c es positivo, los dos números tienen el signo de b; si c es negativo, tienen signos contrarios (x² − x − 12 = (x − 4)(x + 3)). Una diferencia de cuadrados se factoriza enseguida: x² − 49 = (x + 7)(x − 7). Saca siempre primero el factor común: 2x² + 10x + 12 = 2(x² + 5x + 6) = 2(x + 2)(x + 3). Comprueba cada respuesta desarrollándola otra vez.",
    "Cuando el término en x² tiene un número delante (ax² + bx + c con a ≠ 1), calcula a × c, busca dos números cuyo producto sea a × c y cuya suma sea b, divide el término del medio con ellos y factoriza por parejas. 2x² + 7x + 3: a × c = 6, y 6 + 1 = 7, así que 2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
-   "Las fracciones algebraicas siguen las reglas de las fracciones numéricas. Para simplificar, factoriza el numerador y el denominador y luego cancela un FACTOR común (un paréntesis entero), nunca un solo término: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, pero en (x + 6)/6 no se puede cancelar el 6, porque 6 no es factor de todo el numerador. Un denominador nunca puede valer cero, así que (x + 1)/(x − 5) no tiene valor cuando x = 5. Para sumar o restar, usa un común denominador: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Para multiplicar, factoriza todo primero y cancela; para dividir, multiplica por el inverso (da la vuelta a la segunda fracción). Siempre puedes comprobar tu respuesta sustituyendo x por un número en la pregunta y en tu respuesta: las dos deben dar el mismo valor."
+   "Las fracciones algebraicas siguen las reglas de las fracciones numéricas. Para simplificar, factoriza el numerador y el denominador y luego cancela un FACTOR común (un paréntesis entero), nunca un solo término: (x² − 9)/(x + 3) = (x + 3)(x − 3)/(x + 3) = x − 3, pero en (x + 6)/6 no se puede cancelar el 6, porque 6 no es factor de todo el numerador. Un denominador nunca puede valer cero, así que (x + 1)/(x − 5) no tiene valor cuando x = 5. Para sumar o restar, usa un común denominador: 2/x + 3/(x + 1) = (2(x + 1) + 3x)/(x(x + 1)) = (5x + 2)/(x(x + 1)). Para multiplicar, factoriza todo primero y cancela; para dividir, multiplica por el inverso (da la vuelta a la segunda fracción). Siempre puedes comprobar tu respuesta sustituyendo x por un número en la pregunta y en tu respuesta: las dos deben dar el mismo valor.",
+   "Un plan para factorizar cualquier expresión cuadrática. Paso 1: ordena los términos: primero el de x², luego el de x, luego el número. Paso 2: busca un factor común a todos los términos y sácalo (6x² − 9x = 3x(2x − 3)). Paso 3: cuenta los términos que quedan en el paréntesis. ¿Dos términos, un cuadrado menos un cuadrado? Usa la diferencia de cuadrados, a² − b² = (a + b)(a − b), que también sirve para 4x² − 25 = (2x + 5)(2x − 5). Paso 4: ¿tres términos con x² sola (a = 1)? Busca dos números de producto c y suma b. Paso 5: ¿tres términos con a ≠ 1? Usa el método a × c y separa el término del medio. Paso 6: desarrolla tu respuesta para comprobarla. No toda expresión se factoriza con números enteros. x² + 4, una suma de dos cuadrados, no se factoriza, ni tampoco x² + x + 1: ningún par de enteros tiene producto 1 y suma 1. Si una búsqueda cuidadosa no encuentra ningún par, dilo; más adelante, completar el cuadrado y la fórmula general resolverán estos casos.",
+   "Dónde aparecen las cuadráticas. Cada vez que se multiplican dos longitudes que dependen de la misma incógnita, aparece una cuadrática. Un huerto cuadrado de lado x metros con un sendero de 1 metro de ancho alrededor ocupa (x + 2)² = x² + 4x + 4 metros cuadrados, así que el sendero solo ocupa 4x + 4 metros cuadrados (ejemplo resuelto más abajo). Un agricultor del valle del Artibonito o un albañil de Kingston con 40 metros de cerca para un rectángulo puede hacer los lados x y 20 − x, y el área x(20 − x) = 20x − x² cambia cuando cambia x; desarrollar el paréntesis es el primer paso para encontrar la mejor forma. En ciencias, la altura de una pelota lanzada hacia arriba a 20 metros por segundo es de unos 20t − 5t² metros después de t segundos (usando 10 m/s² como valor redondeado de la gravedad). Factorizar da 5t(4 − t), que muestra enseguida que la pelota está a nivel del suelo cuando t = 0 y cuando t = 4 segundos. En los negocios, si un precio más alto significa vender menos artículos, el ingreso = precio × cantidad vendida se convierte en un producto de dos paréntesis. Los arcos, los puentes y las antenas parabólicas usan la curva de una cuadrática, la parábola, que estudiarás en una lección posterior.",
+   "Fracciones algebraicas en fórmulas reales. Muchas fórmulas de las ciencias y de la vida diaria son fracciones algebraicas. Si una bomba llena un tanque en a horas y otra en b horas, juntas llenan 1/a + 1/b = (a + b)/(ab) del tanque cada hora. Dos resistencias R₁ y R₂ conectadas lado a lado (en paralelo) actúan como una sola resistencia R con 1/R = 1/R₁ + 1/R₂, así que R = R₁R₂/(R₁ + R₂). Si recorres una distancia a velocidad u y vuelves a velocidad v, tu velocidad media es 2uv/(u + v), no el número a mitad de camino entre u y v (ejemplo resuelto más abajo). En cada caso, el método es el de las fracciones numéricas: buscar un denominador común, juntar los numeradores, factorizar, simplificar factores enteros y recordar que un denominador nunca puede ser cero.",
+   "Errores frecuentes y cómo detectarlos. (1) (x + 3)² = x² + 9: falta el término del medio, 6x; recuerda la imagen del área. (2) Despistes de signo: (x − 4)(x − 2) = x² − 6x + 8, porque −4 × −2 = +8. (3) Un menos delante de un paréntesis cambia todos los signos de dentro: 10 − (x − 3) = 13 − x, no 7 − x. (4) No sacar primero el factor común, lo que deja una respuesta como (2x + 4)(x + 3), que no está factorizada del todo: es 2(x + 2)(x + 3). (5) Escribir x² + 9 = (x + 3)(x − 3): ese producto es x² − 9. (6) El producto correcto pero los signos equivocados: x² + x − 12 = (x + 4)(x − 3), pero (x − 4)(x + 3) da x² − x − 12. (7) Simplificar términos sueltos: (x + 6)/6 no es x + 1, y (x² + 3)/x no es x + 3. (8) Sumar fracciones sumando numeradores y denominadores: 1/x + 1/y es (x + y)/(xy), no 2/(x + y). (9) Dividir sin dar la vuelta a la segunda fracción. (10) Olvidar los valores que anulan un denominador. El remedio casi siempre es el mismo: desarrolla para comprobar una factorización y prueba una respuesta fraccionaria sustituyendo x por un número, por ejemplo x = 2."
   ]
  },
  "examples": [
@@ -143,6 +163,178 @@
     "fr": "Réponse : (x − 3)/(x + 2).",
     "ht": "Repons: (x − 3)/(x + 2).",
     "es": "Respuesta: (x − 3)/(x + 2)."
+   }
+  },
+  {
+   "q": {
+    "en": "Expand and simplify (2x − 3)(x + 4).",
+    "fr": "Développe et réduis (2x − 3)(x + 4).",
+    "ht": "Devlope epi senplifye (2x − 3)(x + 4).",
+    "es": "Desarrolla y simplifica (2x − 3)(x + 4)."
+   },
+   "steps": {
+    "en": [
+     "List the four products, each term of the first bracket times each term of the second: 2x × x = 2x², 2x × 4 = 8x, −3 × x = −3x, −3 × 4 = −12.",
+     "Write them together: 2x² + 8x − 3x − 12.",
+     "Collect the like terms: 8x − 3x = 5x, so the result is 2x² + 5x − 12.",
+     "Test with x = 1: the question gives (2 − 3)(1 + 4) = −1 × 5 = −5, and the answer gives 2 + 5 − 12 = −5. Same value ✓"
+    ],
+    "fr": [
+     "Écris les quatre produits, chaque terme de la première parenthèse fois chaque terme de la deuxième : 2x × x = 2x², 2x × 4 = 8x, −3 × x = −3x, −3 × 4 = −12.",
+     "Mets-les ensemble : 2x² + 8x − 3x − 12.",
+     "Réduis les termes semblables : 8x − 3x = 5x, donc le résultat est 2x² + 5x − 12.",
+     "Test avec x = 1 : la question donne (2 − 3)(1 + 4) = −1 × 5 = −5, et la réponse donne 2 + 5 − 12 = −5. Même valeur ✓"
+    ],
+    "ht": [
+     "Ekri kat pwodui yo, chak tèm nan premye parantèz la fwa chak tèm nan dezyèm lan: 2x × x = 2x², 2x × 4 = 8x, −3 × x = −3x, −3 × 4 = −12.",
+     "Mete yo ansanm: 2x² + 8x − 3x − 12.",
+     "Ranmase tèm ki sanble yo: 8x − 3x = 5x, kidonk rezilta a se 2x² + 5x − 12.",
+     "Teste ak x = 1: kesyon an bay (2 − 3)(1 + 4) = −1 × 5 = −5, epi repons lan bay 2 + 5 − 12 = −5. Menm valè ✓"
+    ],
+    "es": [
+     "Escribe los cuatro productos, cada término del primer paréntesis por cada término del segundo: 2x × x = 2x², 2x × 4 = 8x, −3 × x = −3x, −3 × 4 = −12.",
+     "Júntalos: 2x² + 8x − 3x − 12.",
+     "Reduce los términos semejantes: 8x − 3x = 5x, así que el resultado es 2x² + 5x − 12.",
+     "Prueba con x = 1: la pregunta da (2 − 3)(1 + 4) = −1 × 5 = −5, y la respuesta da 2 + 5 − 12 = −5. Mismo valor ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: 2x² + 5x − 12.",
+    "fr": "Réponse : 2x² + 5x − 12.",
+    "ht": "Repons: 2x² + 5x − 12.",
+    "es": "Respuesta: 2x² + 5x − 12."
+   }
+  },
+  {
+   "q": {
+    "en": "Factorise 3x² − 10x − 8.",
+    "fr": "Factorise 3x² − 10x − 8.",
+    "ht": "Faktorize 3x² − 10x − 8.",
+    "es": "Factoriza 3x² − 10x − 8."
+   },
+   "steps": {
+    "en": [
+     "There is no common factor. Here a = 3 and c = −8, so a × c = 3 × (−8) = −24.",
+     "Find two numbers that multiply to −24 and add to −10. The product is negative, so the signs are opposite, and the sum is negative, so the bigger one is negative: −12 and 2 (−12 × 2 = −24, −12 + 2 = −10).",
+     "Split the middle term with them: 3x² − 12x + 2x − 8.",
+     "Factorise in pairs: 3x(x − 4) + 2(x − 4). The bracket (x − 4) is common, so the expression is (3x + 2)(x − 4).",
+     "Check by expanding: 3x² − 12x + 2x − 8 = 3x² − 10x − 8 ✓"
+    ],
+    "fr": [
+     "Il n'y a pas de facteur commun. Ici a = 3 et c = −8, donc a × c = 3 × (−8) = −24.",
+     "Cherche deux nombres de produit −24 et de somme −10. Le produit est négatif, donc les signes sont opposés, et la somme est négative, donc le plus grand en valeur absolue est négatif : −12 et 2 (−12 × 2 = −24, −12 + 2 = −10).",
+     "Coupe le terme du milieu avec eux : 3x² − 12x + 2x − 8.",
+     "Factorise par paires : 3x(x − 4) + 2(x − 4). La parenthèse (x − 4) est commune, donc l'expression vaut (3x + 2)(x − 4).",
+     "Vérifie en développant : 3x² − 12x + 2x − 8 = 3x² − 10x − 8 ✓"
+    ],
+    "ht": [
+     "Pa gen faktè komen. Isit la a = 3 epi c = −8, kidonk a × c = 3 × (−8) = −24.",
+     "Chèche de nonm ki bay −24 lè ou miltipliye yo epi −10 lè ou adisyone yo. Pwodui a negatif, kidonk siy yo opoze, epi sòm nan negatif, kidonk sa ki pi gwo a negatif: −12 ak 2 (−12 × 2 = −24, −12 + 2 = −10).",
+     "Separe tèm nan mitan an ak yo: 3x² − 12x + 2x − 8.",
+     "Faktorize pa pè: 3x(x − 4) + 2(x − 4). Parantèz (x − 4) a komen, kidonk ekspresyon an se (3x + 2)(x − 4).",
+     "Verifye lè ou devlope: 3x² − 12x + 2x − 8 = 3x² − 10x − 8 ✓"
+    ],
+    "es": [
+     "No hay factor común. Aquí a = 3 y c = −8, así que a × c = 3 × (−8) = −24.",
+     "Busca dos números de producto −24 y suma −10. El producto es negativo, así que los signos son opuestos, y la suma es negativa, así que el mayor en valor absoluto es negativo: −12 y 2 (−12 × 2 = −24, −12 + 2 = −10).",
+     "Separa el término del medio con ellos: 3x² − 12x + 2x − 8.",
+     "Factoriza por pares: 3x(x − 4) + 2(x − 4). El paréntesis (x − 4) es común, así que la expresión es (3x + 2)(x − 4).",
+     "Comprueba desarrollando: 3x² − 12x + 2x − 8 = 3x² − 10x − 8 ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: (3x + 2)(x − 4).",
+    "fr": "Réponse : (3x + 2)(x − 4).",
+    "ht": "Repons: (3x + 2)(x − 4).",
+    "es": "Respuesta: (3x + 2)(x − 4)."
+   }
+  },
+  {
+   "q": {
+    "en": "A square garden plot has side x metres. A path 1 m wide goes all the way round it. Write the area of the path as an expression in x, then find it when x = 6.",
+    "fr": "Un jardin carré a un côté de x mètres. Une allée de 1 m de large en fait tout le tour. Écris l'aire de l'allée en fonction de x, puis calcule-la pour x = 6.",
+    "ht": "Yon jaden kare gen kote x mèt. Yon chemen 1 m lajè fè tout tou li. Ekri sifas chemen an kòm yon ekspresyon ak x, epi kalkile l lè x = 6.",
+    "es": "Un huerto cuadrado tiene lado x metros. Un sendero de 1 m de ancho lo rodea por completo. Escribe el área del sendero como una expresión en x y calcúlala cuando x = 6."
+   },
+   "steps": {
+    "en": [
+     "The garden and the path together make a bigger square. The path adds 1 m on each side, so its side is x + 1 + 1 = x + 2.",
+     "Area of the big square: (x + 2)² = x² + 2 × 2 × x + 4 = x² + 4x + 4 (do not forget the middle term).",
+     "Area of the path = big square − garden = x² + 4x + 4 − x² = 4x + 4 square metres.",
+     "When x = 6: 4 × 6 + 4 = 24 + 4 = 28 m².",
+     "Check with numbers: the big square has side 8, so 8² − 6² = 64 − 36 = 28 ✓ (and the difference of two squares gives (8 + 6)(8 − 6) = 14 × 2 = 28 too)."
+    ],
+    "fr": [
+     "Le jardin et l'allée forment ensemble un carré plus grand. L'allée ajoute 1 m de chaque côté, donc son côté est x + 1 + 1 = x + 2.",
+     "Aire du grand carré : (x + 2)² = x² + 2 × 2 × x + 4 = x² + 4x + 4 (n'oublie pas le terme du milieu).",
+     "Aire de l'allée = grand carré − jardin = x² + 4x + 4 − x² = 4x + 4 mètres carrés.",
+     "Pour x = 6 : 4 × 6 + 4 = 24 + 4 = 28 m².",
+     "Vérification avec des nombres : le grand carré a un côté de 8, donc 8² − 6² = 64 − 36 = 28 ✓ (et la différence de deux carrés donne aussi (8 + 6)(8 − 6) = 14 × 2 = 28)."
+    ],
+    "ht": [
+     "Jaden an ak chemen an ansanm fè yon pi gwo kare. Chemen an ajoute 1 m sou chak bò, kidonk kote li se x + 1 + 1 = x + 2.",
+     "Sifas gwo kare a: (x + 2)² = x² + 2 × 2 × x + 4 = x² + 4x + 4 (pa bliye tèm nan mitan an).",
+     "Sifas chemen an = gwo kare − jaden = x² + 4x + 4 − x² = 4x + 4 mèt kare.",
+     "Lè x = 6: 4 × 6 + 4 = 24 + 4 = 28 m².",
+     "Verifye ak nonm: gwo kare a gen kote 8, kidonk 8² − 6² = 64 − 36 = 28 ✓ (epi diferans de kare bay (8 + 6)(8 − 6) = 14 × 2 = 28 tou)."
+    ],
+    "es": [
+     "El huerto y el sendero juntos forman un cuadrado mayor. El sendero añade 1 m por cada lado, así que su lado es x + 1 + 1 = x + 2.",
+     "Área del cuadrado grande: (x + 2)² = x² + 2 × 2 × x + 4 = x² + 4x + 4 (no olvides el término del medio).",
+     "Área del sendero = cuadrado grande − huerto = x² + 4x + 4 − x² = 4x + 4 metros cuadrados.",
+     "Cuando x = 6: 4 × 6 + 4 = 24 + 4 = 28 m².",
+     "Comprobación con números: el cuadrado grande tiene lado 8, así que 8² − 6² = 64 − 36 = 28 ✓ (y la diferencia de cuadrados también da (8 + 6)(8 − 6) = 14 × 2 = 28)."
+    ]
+   },
+   "answer": {
+    "en": "Answer: the path covers 4x + 4 m², which is 28 m² when x = 6.",
+    "fr": "Réponse : l'allée couvre 4x + 4 m², soit 28 m² pour x = 6.",
+    "ht": "Repons: chemen an kouvri 4x + 4 m², sa fè 28 m² lè x = 6.",
+    "es": "Respuesta: el sendero ocupa 4x + 4 m², que son 28 m² cuando x = 6."
+   }
+  },
+  {
+   "q": {
+    "en": "A minibus drives d km from one town to another at 60 km/h and comes back on the same road at 40 km/h. What is its average speed for the whole trip?",
+    "fr": "Un minibus parcourt d km d'une ville à une autre à 60 km/h et revient par la même route à 40 km/h. Quelle est sa vitesse moyenne sur tout le trajet ?",
+    "ht": "Yon minibis fè d km soti nan yon vil ale nan yon lòt a 60 km/h epi li retounen sou menm wout la a 40 km/h. Ki vitès mwayen li pou tout vwayaj la?",
+    "es": "Un minibús recorre d km de un pueblo a otro a 60 km/h y vuelve por la misma carretera a 40 km/h. ¿Cuál es su velocidad media en todo el viaje?"
+   },
+   "steps": {
+    "en": [
+     "Time = distance ÷ speed, so the trip there takes d/60 hours and the trip back takes d/40 hours.",
+     "Total time = d/60 + d/40. The common denominator is 120: 2d/120 + 3d/120 = 5d/120 = d/24 hours.",
+     "Total distance = d + d = 2d km.",
+     "Average speed = total distance ÷ total time = 2d ÷ (d/24) = 2d × 24/d = 48 km/h. The d cancels because it is a factor of the top and of the bottom.",
+     "Check with d = 120: there 2 hours, back 3 hours, so 240 km in 5 hours = 48 km/h ✓. It is not 50 km/h, because the bus spends longer at the slower speed. The formula 2uv/(u + v) gives 2 × 60 × 40/100 = 48 too."
+    ],
+    "fr": [
+     "Temps = distance ÷ vitesse, donc l'aller dure d/60 heure et le retour d/40 heure.",
+     "Temps total = d/60 + d/40. Le dénominateur commun est 120 : 2d/120 + 3d/120 = 5d/120 = d/24 heure.",
+     "Distance totale = d + d = 2d km.",
+     "Vitesse moyenne = distance totale ÷ temps total = 2d ÷ (d/24) = 2d × 24/d = 48 km/h. Le d se simplifie car c'est un facteur du numérateur et du dénominateur.",
+     "Vérification avec d = 120 : aller 2 heures, retour 3 heures, donc 240 km en 5 heures = 48 km/h ✓. Ce n'est pas 50 km/h, car le minibus passe plus de temps à la vitesse la plus lente. La formule 2uv/(u + v) donne aussi 2 × 60 × 40/100 = 48."
+    ],
+    "ht": [
+     "Tan = distans ÷ vitès, kidonk ale a pran d/60 èdtan epi retou a pran d/40 èdtan.",
+     "Tan total = d/60 + d/40. Denominatè komen an se 120: 2d/120 + 3d/120 = 5d/120 = d/24 èdtan.",
+     "Distans total = d + d = 2d km.",
+     "Vitès mwayen = distans total ÷ tan total = 2d ÷ (d/24) = 2d × 24/d = 48 km/h. d la senplifye paske li se yon faktè anlè ak anba.",
+     "Verifye ak d = 120: ale 2 èdtan, retou 3 èdtan, kidonk 240 km nan 5 èdtan = 48 km/h ✓. Se pa 50 km/h, paske minibis la pase plis tan nan vitès ki pi dousman an. Fòmil 2uv/(u + v) a bay 2 × 60 × 40/100 = 48 tou."
+    ],
+    "es": [
+     "Tiempo = distancia ÷ velocidad, así que la ida dura d/60 horas y la vuelta d/40 horas.",
+     "Tiempo total = d/60 + d/40. El denominador común es 120: 2d/120 + 3d/120 = 5d/120 = d/24 horas.",
+     "Distancia total = d + d = 2d km.",
+     "Velocidad media = distancia total ÷ tiempo total = 2d ÷ (d/24) = 2d × 24/d = 48 km/h. La d se simplifica porque es factor del numerador y del denominador.",
+     "Comprobación con d = 120: ida 2 horas, vuelta 3 horas, así que 240 km en 5 horas = 48 km/h ✓. No es 50 km/h, porque el minibús pasa más tiempo a la velocidad más lenta. La fórmula 2uv/(u + v) también da 2 × 60 × 40/100 = 48."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 48 km/h (not 50 km/h).",
+    "fr": "Réponse : 48 km/h (et non 50 km/h).",
+    "ht": "Repons: 48 km/h (pa 50 km/h).",
+    "es": "Respuesta: 48 km/h (no 50 km/h)."
    }
   }
  ],
