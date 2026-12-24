@@ -36,32 +36,52 @@
  },
  "explain": {
   "en": [
-   "An inequality compares two amounts that may not be equal. x < 5 means \"x is less than 5\"; x > 5 means \"greater than 5\"; x ≤ 5 means \"less than or equal to 5\" (at most 5); x ≥ 5 means \"greater than or equal to 5\" (at least 5). An equation usually has one answer, but an inequality has a whole set of answers: x < 5 is true for 4, 4.9, 0, −100 … but not for 5 itself. On a number line we picture x < 5 as an open (empty) dot at 5 with an arrow to the left: the open dot says \"5 is not included\". For x ≥ 5 the dot at 5 is filled (closed) — 5 is included — and the arrow goes right. On a phone you can describe it in words: \"closed dot at 5, arrow to the right\".",
+   "An inequality compares two amounts that may not be equal. x < 5 means \"x is less than 5\"; x > 5 means \"greater than 5\"; x ≤ 5 means \"less than or equal to 5\" (at most 5); x ≥ 5 means \"greater than or equal to 5\" (at least 5). An equation usually has one answer, but an inequality has a whole set of answers: x < 5 is true for 4, 4.9, 0, −100 … but not for 5 itself. On a number line we picture x < 5 as an open (empty) dot at 5 with an arrow to the left: the open dot says \"5 is not included\". For x ≥ 5 the dot at 5 is filled (closed) — 5 is included — and the arrow goes right. In words, x ≥ 5 is \"a closed dot at 5 with an arrow to the right\".",
    "To solve a linear inequality, do the same thing to both sides, exactly as with an equation: 3x + 5 < 20 → 3x < 15 → x < 5. Adding or subtracting any number keeps the sign. Multiplying or dividing by a POSITIVE number keeps the sign. But multiplying or dividing by a NEGATIVE number REVERSES it: −2x > 6 → x < −3. Why? 2 < 5 is true, but −2 > −5: multiplying by −1 flips the order of the numbers on the number line. A safe habit: check one number from your answer and one number outside it in the ORIGINAL inequality. For −2x > 6, x = −4 gives 8 > 6 ✓ and x = 0 gives 0 > 6 ✗, so x < −3 is right.",
+   "Why does the sign flip? \"a < b\" means that b − a is a positive number. Multiply both a and b by a negative number c: the gap becomes cb − ca = c(b − a), a negative times a positive, which is negative. So cb is now SMALLER than ca, and the order has turned around: ca > cb. On the number line, multiplying by −1 is a reflection through 0, and a reflection swaps left and right. If you dislike dividing by a negative, there is a second safe route: move the letter to the side where it stays positive. For −2x > 6, add 2x to both sides and subtract 6: −6 > 2x, so −3 > x, which is the same as x < −3. When the letter is on both sides, collect it first: 5x − 4 > 2x + 11 → 3x − 4 > 11 → 3x > 15 → x > 5. One more rule: never multiply or divide both sides by an expression whose sign you do not know (such as x itself), because you cannot tell whether to flip.",
    "Real problems use words for the signs. \"At least\", \"no less than\", \"a minimum of\" → ≥. \"At most\", \"no more than\", \"a maximum of\", \"up to\" → ≤. \"More than\", \"over\" → >. \"Less than\", \"under\", \"fewer than\" → <. Write what the letter stands for, build the inequality, solve it, then answer the real question. In context the answer often has to be a whole number, and the direction of rounding depends on the question: 6n ≤ 220 gives n ≤ 36.67, so AT MOST 36 people can go (37 would break the budget); but 45b ≥ 200 gives b ≥ 4.44, so you need AT LEAST 5 buses (4 buses leave people behind). Always end with a sentence that answers the question.",
+   "A step-by-step plan for any word problem with a limit. Step 1: say what the letter stands for, with its unit (\"n = number of tickets\"). Step 2: find the limit phrase and choose the sign (at most → ≤, at least → ≥, more than → >, fewer than → <). Step 3: write the inequality with the fixed amount and the amount per item, exactly as in a linear model (fixed cost + rate × n). Step 4: solve, flipping the sign only if you multiply or divide by a negative. Step 5: check the boundary value, one value inside and one outside in the ORIGINAL inequality. Step 6: decide whether the answer must be a whole number and round in the direction the question needs (a maximum rounds down, a minimum rounds up). Step 7: answer in a full sentence with units, and ask whether the size makes sense: 400 buses for one class would mean an error somewhere.",
    "A double inequality puts a quantity between two limits: −3 < 2x + 1 ≤ 9. Solve it by doing the same thing to all THREE parts: subtract 1 → −4 < 2x ≤ 8; divide by 2 → −2 < x ≤ 4. The whole numbers that fit are −1, 0, 1, 2, 3 and 4: six of them (−2 is not included, 4 is). Ranges like this are everywhere: a safe temperature for a fridge, a healthy range for a measurement, a size that fits. When you count whole-number solutions, list them — it is easy to be off by one at an open or closed end.",
-   "Real decisions often have several conditions at once: a budget AND a time limit AND a minimum amount. A plan must satisfy EVERY inequality; one broken condition rules it out. For example, with x + y ≤ 10 and x ≥ 3, the pair (3, 7) works, but (2, 5) breaks x ≥ 3 and (4, 7) breaks x + y ≤ 10. Choosing the best plan among all the allowed ones is called linear programming; it is how airlines, factories and farms plan their work. On a phone, list possible plans in the built-in sheet (one plan per row), test each condition, and compare."
+   "\"And\" and \"or\" are different. A double inequality such as 2 ≤ x < 7 means x ≥ 2 AND x < 7: only the overlap counts. But \"x < −2 OR x > 3\" describes two separate pieces of the number line and can NOT be written as one double inequality — never write 3 < x < −2, which no number satisfies. A tolerance is a common \"and\" range: a bolt meant to be 50 mm long with a tolerance of ±0.2 mm must satisfy 49.8 ≤ L ≤ 50.2. Two special cases are worth recognising. Some inequalities have NO solution: x > 5 and x < 2 cannot both be true, and 2x + 1 > 2x + 3 simplifies to 1 > 3, which is false for every x. Others are true for EVERY number: 2x + 3 > 2x + 1 simplifies to 3 > 1. If the letter disappears while you solve, look at what is left: a true statement means \"all numbers\", a false one means \"no solution\".",
+   "Real decisions often have several conditions at once: a budget AND a time limit AND a minimum amount. A plan must satisfy EVERY inequality; one broken condition rules it out. For example, with x + y ≤ 10 and x ≥ 3, the pair (3, 7) works, but (2, 5) breaks x ≥ 3 and (4, 7) breaks x + y ≤ 10. Choosing the best plan among all the allowed ones is called linear programming; it is how airlines, factories and farms plan their work. A good way to start is a table: one possible plan per row, one column per condition, then compare the plans that pass every test.",
+   "Inequalities have a history and a busy present. The signs < and > were first published in a book by the English mathematician Thomas Harriot, published in 1631, ten years after his death; the signs for \"less than or equal to\" came about a century later, in France. In 1939 the Soviet mathematician Leonid Kantorovich showed how to plan factory production with many inequalities at once, and in 1947 the American George Dantzig published the simplex method, still used to solve such problems; Kantorovich shared the 1975 Nobel Prize in economics for this work. Today inequalities describe a baggage limit on a flight, a speed limit on a road, the maximum number of passengers allowed in a tap-tap or a minibus in Port-au-Prince, Kingston or Nairobi, the minimum score to pass an exam, and the range of sizes a factory part may have. A farmer in Haiti's Artibonite valley who must split limited land, water and money between rice and beans is solving a system of inequalities, even without writing one.",
+   "Common mistakes, and how to avoid them. (1) Forgetting to flip the sign after multiplying or dividing by a negative — check one number. (2) Flipping it when you only ADD or SUBTRACT a negative number: x − 4 > −9 gives x > −5, no flip. (3) Flipping because the ANSWER is negative: 3x < −12 gives x < −4, no flip, since you divided by +3. (4) Mixing up \"at least\" (≥) and \"at most\" (≤). (5) Using < when the words say \"no more than\", which includes the limit itself. (6) Rounding the wrong way in context: a maximum number of people rounds DOWN, a minimum number of buses rounds UP. (7) Giving x < 36.67 as the final answer to \"how many people?\" instead of a whole number in a sentence. (8) In a double inequality, changing only two of the three parts. (9) Counting whole-number solutions wrongly at an open end. (10) Checking only the boundary: the boundary tells you where the change happens, but only a test value tells you which side is the answer."
   ],
   "fr": [
-   "Une inéquation compare deux quantités qui ne sont pas forcément égales. x < 5 se lit « x est inférieur à 5 » ; x > 5 « supérieur à 5 » ; x ≤ 5 « inférieur ou égal à 5 » (au plus 5) ; x ≥ 5 « supérieur ou égal à 5 » (au moins 5). Une équation a en général une seule solution, mais une inéquation en a tout un ensemble : x < 5 est vrai pour 4 ; 4,9 ; 0 ; −100… mais pas pour 5 lui-même. Sur une droite graduée, on se représente x < 5 par un point ouvert (vide) en 5 et une flèche vers la gauche : le point ouvert dit « 5 n'est pas compris ». Pour x ≥ 5, le point en 5 est plein (fermé) — 5 est compris — et la flèche va vers la droite. Sur un téléphone, tu peux le décrire en mots : « point fermé en 5, flèche vers la droite ».",
+   "Une inéquation compare deux quantités qui ne sont pas forcément égales. x < 5 se lit « x est inférieur à 5 » ; x > 5 « supérieur à 5 » ; x ≤ 5 « inférieur ou égal à 5 » (au plus 5) ; x ≥ 5 « supérieur ou égal à 5 » (au moins 5). Une équation a en général une seule solution, mais une inéquation en a tout un ensemble : x < 5 est vrai pour 4 ; 4,9 ; 0 ; −100… mais pas pour 5 lui-même. Sur une droite graduée, on se représente x < 5 par un point ouvert (vide) en 5 et une flèche vers la gauche : le point ouvert dit « 5 n'est pas compris ». Pour x ≥ 5, le point en 5 est plein (fermé) — 5 est compris — et la flèche va vers la droite. En mots, x ≥ 5 se dit « point fermé en 5, flèche vers la droite ».",
    "Pour résoudre une inéquation du premier degré, on fait la même chose des deux côtés, comme pour une équation : 3x + 5 < 20 → 3x < 15 → x < 5. Ajouter ou soustraire n'importe quel nombre garde le signe. Multiplier ou diviser par un nombre POSITIF garde le signe. Mais multiplier ou diviser par un nombre NÉGATIF l'INVERSE : −2x > 6 → x < −3. Pourquoi ? 2 < 5 est vrai, mais −2 > −5 : multiplier par −1 renverse l'ordre des nombres sur la droite graduée. Une bonne habitude : teste un nombre de ta réponse et un nombre en dehors dans l'inéquation DE DÉPART. Pour −2x > 6, x = −4 donne 8 > 6 ✓ et x = 0 donne 0 > 6 ✗, donc x < −3 est juste.",
+   "Pourquoi le signe s'inverse-t-il ? « a < b » signifie que b − a est un nombre positif. Multiplie a et b par un nombre négatif c : l'écart devient cb − ca = c(b − a), un négatif fois un positif, donc un nombre négatif. Ainsi cb est maintenant PLUS PETIT que ca, et l'ordre s'est retourné : ca > cb. Sur la droite graduée, multiplier par −1 est une symétrie par rapport à 0, et une symétrie échange la gauche et la droite. Si tu n'aimes pas diviser par un négatif, il existe une deuxième méthode sûre : fais passer la lettre du côté où elle reste positive. Pour −2x > 6, ajoute 2x aux deux membres et soustrais 6 : −6 > 2x, donc −3 > x, ce qui revient à x < −3. Quand la lettre est des deux côtés, regroupe-la d'abord : 5x − 4 > 2x + 11 → 3x − 4 > 11 → 3x > 15 → x > 5. Encore une règle : ne multiplie ni ne divise jamais les deux membres par une expression dont tu ne connais pas le signe (comme x lui-même), car tu ne peux pas savoir s'il faut inverser.",
    "Les problèmes réels utilisent des mots pour les signes. « Au moins », « pas moins de », « un minimum de » → ≥. « Au plus », « pas plus de », « un maximum de », « jusqu'à » → ≤. « Plus de », « au-dessus de » → >. « Moins de », « en dessous de » → <. Écris ce que représente la lettre, construis l'inéquation, résous-la, puis réponds à la vraie question. En situation, la réponse doit souvent être un nombre entier, et le sens de l'arrondi dépend de la question : 6n ≤ 220 donne n ≤ 36,67, donc AU PLUS 36 personnes peuvent partir (37 dépasserait le budget) ; mais 45b ≥ 200 donne b ≥ 4,44, donc il faut AU MOINS 5 bus (avec 4 bus, des gens restent sur place). Termine toujours par une phrase qui répond à la question.",
+   "Une méthode pas à pas pour tout problème avec une limite. Étape 1 : dis ce que représente la lettre, avec son unité (« n = nombre de billets »). Étape 2 : repère l'expression de limite et choisis le signe (au plus → ≤, au moins → ≥, plus de → >, moins de → <). Étape 3 : écris l'inéquation avec la partie fixe et la partie par article, exactement comme dans un modèle linéaire (coût fixe + taux × n). Étape 4 : résous, en inversant le signe seulement si tu multiplies ou divises par un négatif. Étape 5 : vérifie la valeur limite, une valeur à l'intérieur et une à l'extérieur dans l'inéquation DE DÉPART. Étape 6 : décide si la réponse doit être un nombre entier et arrondis dans le sens que demande la question (un maximum s'arrondit vers le bas, un minimum vers le haut). Étape 7 : réponds par une phrase complète avec les unités, et demande-toi si la taille a du sens : 400 bus pour une seule classe signifierait une erreur quelque part.",
    "Une double inéquation place une quantité entre deux limites : −3 < 2x + 1 ≤ 9. On la résout en faisant la même chose aux TROIS parties : on soustrait 1 → −4 < 2x ≤ 8 ; on divise par 2 → −2 < x ≤ 4. Les nombres entiers qui conviennent sont −1, 0, 1, 2, 3 et 4 : il y en a six (−2 n'est pas compris, 4 l'est). Ces intervalles sont partout : une température sûre pour un réfrigérateur, une plage normale pour une mesure, une taille qui convient. Quand tu comptes des solutions entières, écris-les toutes — il est facile de se tromper d'une unité à un bout ouvert ou fermé.",
-   "Les vraies décisions ont souvent plusieurs conditions à la fois : un budget ET une limite de temps ET une quantité minimale. Un plan doit respecter TOUTES les inéquations ; une seule condition non respectée l'élimine. Par exemple, avec x + y ≤ 10 et x ≥ 3, le couple (3 ; 7) convient, mais (2 ; 5) ne respecte pas x ≥ 3 et (4 ; 7) ne respecte pas x + y ≤ 10. Choisir le meilleur plan parmi tous ceux qui sont permis s'appelle la programmation linéaire ; c'est ainsi que les compagnies aériennes, les usines et les fermes organisent leur travail. Sur un téléphone, liste des plans possibles dans le tableur intégré (un plan par ligne), teste chaque condition et compare."
+   "« Et » et « ou » sont différents. Un encadrement comme 2 ≤ x < 7 signifie x ≥ 2 ET x < 7 : seule la partie commune compte. Mais « x < −2 OU x > 3 » décrit deux morceaux séparés de la droite et ne peut PAS s'écrire comme un seul encadrement — n'écris jamais 3 < x < −2, qu'aucun nombre ne vérifie. Une tolérance est un intervalle « et » courant : un boulon prévu pour mesurer 50 mm avec une tolérance de ±0,2 mm doit vérifier 49,8 ≤ L ≤ 50,2. Deux cas particuliers sont à reconnaître. Certaines inéquations n'ont AUCUNE solution : x > 5 et x < 2 ne peuvent pas être vraies en même temps, et 2x + 1 > 2x + 3 se simplifie en 1 > 3, faux pour tout x. D'autres sont vraies pour TOUS les nombres : 2x + 3 > 2x + 1 se simplifie en 3 > 1. Si la lettre disparaît pendant la résolution, regarde ce qui reste : une affirmation vraie signifie « tous les nombres », une fausse signifie « pas de solution ».",
+   "Les vraies décisions ont souvent plusieurs conditions à la fois : un budget ET une limite de temps ET une quantité minimale. Un plan doit respecter TOUTES les inéquations ; une seule condition non respectée l'élimine. Par exemple, avec x + y ≤ 10 et x ≥ 3, le couple (3 ; 7) convient, mais (2 ; 5) ne respecte pas x ≥ 3 et (4 ; 7) ne respecte pas x + y ≤ 10. Choisir le meilleur plan parmi tous ceux qui sont permis s'appelle la programmation linéaire ; c'est ainsi que les compagnies aériennes, les usines et les fermes organisent leur travail. Une bonne façon de commencer est un tableau : un plan possible par ligne, une colonne par condition, puis on compare les plans qui passent tous les tests.",
+   "Les inéquations ont une histoire et un présent très actif. Les signes < et > sont apparus imprimés pour la première fois dans un livre du mathématicien anglais Thomas Harriot, publié en 1631, dix ans après sa mort ; les signes « inférieur ou égal » sont venus environ un siècle plus tard, en France. En 1939, le mathématicien soviétique Leonid Kantorovitch a montré comment planifier la production d'une usine avec beaucoup d'inéquations à la fois, et en 1947 l'Américain George Dantzig a publié la méthode du simplexe, encore utilisée pour résoudre ces problèmes ; Kantorovitch a partagé le prix Nobel d'économie de 1975 pour ce travail. Aujourd'hui, les inéquations décrivent la limite de bagages en avion, la limitation de vitesse sur une route, le nombre maximum de passagers autorisé dans un tap-tap ou un minibus à Port-au-Prince, Kingston ou Nairobi, la note minimale pour réussir un examen, et l'intervalle de tailles qu'une pièce d'usine peut avoir. Un agriculteur de la vallée de l'Artibonite qui doit partager une terre, une eau et un argent limités entre le riz et les haricots résout un système d'inéquations, même sans en écrire.",
+   "Erreurs fréquentes, et comment les éviter. (1) Oublier d'inverser le signe après avoir multiplié ou divisé par un négatif — vérifie avec un nombre. (2) L'inverser alors qu'on ne fait qu'AJOUTER ou SOUSTRAIRE un nombre négatif : x − 4 > −9 donne x > −5, sans inversion. (3) L'inverser parce que la RÉPONSE est négative : 3x < −12 donne x < −4, sans inversion, car on a divisé par +3. (4) Confondre « au moins » (≥) et « au plus » (≤). (5) Utiliser < quand les mots disent « pas plus de », qui inclut la limite elle-même. (6) Arrondir dans le mauvais sens : un nombre maximum de personnes s'arrondit vers le BAS, un nombre minimum de bus vers le HAUT. (7) Donner x < 36,67 comme réponse finale à « combien de personnes ? » au lieu d'un nombre entier dans une phrase. (8) Dans un encadrement, ne changer que deux des trois parties. (9) Mal compter les solutions entières à une borne ouverte. (10) Ne vérifier que la valeur limite : elle montre où le changement a lieu, mais seule une valeur test montre de quel côté est la réponse."
   ],
   "ht": [
-   "Yon inekwasyon konpare de kantite ki ka pa egal. x < 5 vle di « x pi piti pase 5 »; x > 5 « pi gran pase 5 »; x ≤ 5 « pi piti pase 5 oswa egal a 5 » (pou pi plis 5); x ≥ 5 « pi gran pase 5 oswa egal a 5 » (pou pi piti 5). Yon ekwasyon gen yon sèl repons anjeneral, men yon inekwasyon gen yon ansanm repons: x < 5 vre pou 4, 4,9, 0, −100… men li pa vre pou 5 menm. Sou yon dwat gradye, nou imajine x < 5 kòm yon pwen ouvè (vid) sou 5 ak yon flèch ki ale agòch: pwen ouvè a di « 5 pa ladan l ». Pou x ≥ 5, pwen ki sou 5 a plen (fèmen) — 5 ladan l — epi flèch la ale adwat. Sou yon telefòn, ou ka dekri l ak mo: « pwen fèmen sou 5, flèch adwat ».",
+   "Yon inekwasyon konpare de kantite ki ka pa egal. x < 5 vle di « x pi piti pase 5 »; x > 5 « pi gran pase 5 »; x ≤ 5 « pi piti pase 5 oswa egal a 5 » (pou pi plis 5); x ≥ 5 « pi gran pase 5 oswa egal a 5 » (pou pi piti 5). Yon ekwasyon gen yon sèl repons anjeneral, men yon inekwasyon gen yon ansanm repons: x < 5 vre pou 4, 4,9, 0, −100… men li pa vre pou 5 menm. Sou yon dwat gradye, nou imajine x < 5 kòm yon pwen ouvè (vid) sou 5 ak yon flèch ki ale agòch: pwen ouvè a di « 5 pa ladan l ». Pou x ≥ 5, pwen ki sou 5 a plen (fèmen) — 5 ladan l — epi flèch la ale adwat. Ak mo, x ≥ 5 se « yon pwen fèmen sou 5 ak yon flèch adwat ».",
    "Pou rezoud yon inekwasyon premye degre, fè menm bagay la sou de bò yo, egzakteman tankou yon ekwasyon: 3x + 5 < 20 → 3x < 15 → x < 5. Lè ou ajoute oswa retire nenpòt nonm, siy la rete menm jan. Lè ou miltipliye oswa divize pa yon nonm POZITIF, siy la rete menm jan. Men lè ou miltipliye oswa divize pa yon nonm NEGATIF, siy la CHANJE SANS: −2x > 6 → x < −3. Poukisa? 2 < 5 vre, men −2 > −5: miltipliye pa −1 ranvèse lòd nonm yo sou dwat gradye a. Yon bon abitid: eseye yon nonm ki nan repons ou ak yon nonm ki pa ladan l nan inekwasyon ORIJINAL la. Pou −2x > 6, x = −4 bay 8 > 6 ✓ epi x = 0 bay 0 > 6 ✗, kidonk x < −3 kòrèk.",
+   "Poukisa siy la chanje sans? « a < b » vle di b − a se yon nonm pozitif. Miltipliye a ak b pa yon nonm negatif c: diferans lan vin cb − ca = c(b − a), yon negatif fwa yon pozitif, sa bay yon nonm negatif. Kidonk kounye a cb PI PITI pase ca, e lòd la vire: ca > cb. Sou liy nonm lan, miltipliye pa −1 se yon refleksyon atravè 0, e yon refleksyon chanje bò goch ak bò dwat. Si ou pa renmen divize pa yon negatif, gen yon dezyèm wout ki an sekirite: deplase lèt la sou bò kote li rete pozitif. Pou −2x > 6, ajoute 2x sou de bò yo epi retire 6: −6 > 2x, kidonk −3 > x, sa ki menm bagay ak x < −3. Lè lèt la sou de bò yo, rasanble l anvan: 5x − 4 > 2x + 11 → 3x − 4 > 11 → 3x > 15 → x > 5. Yon lòt règ: pa janm miltipliye ni divize de bò yo pa yon ekspresyon ou pa konnen siy li (tankou x li menm), paske ou pa ka konnen si pou chanje sans siy la.",
    "Pwoblèm lavi reyèl yo sèvi ak mo pou siy yo. « Omwen », « pa mwens pase », « yon minimòm » → ≥. « Pou pi plis », « pa plis pase », « yon maksimòm », « jiska » → ≤. « Plis pase », « anwo » → >. « Mwens pase », « anba » → <. Ekri sa lèt la reprezante, bati inekwasyon an, rezoud li, epi reponn vrè kesyon an. Nan sitiyasyon reyèl, repons lan dwe souvan yon nonm antye, epi sans pou awondi a depann de kesyon an: 6n ≤ 220 bay n ≤ 36,67, kidonk POU PI PLIS 36 moun ka ale (37 ta depase bidjè a); men 45b ≥ 200 bay b ≥ 4,44, kidonk ou bezwen OMWEN 5 bis (ak 4 bis, gen moun ki rete). Toujou fini ak yon fraz ki reponn kesyon an.",
+   "Yon plan etap pa etap pou nenpòt pwoblèm ak yon limit. Etap 1: di sa lèt la reprezante, ak inite li (« n = kantite tikè »). Etap 2: jwenn fraz limit la epi chwazi siy la (pou pi plis → ≤, pou pi piti → ≥, plis pase → >, mwens pase → <). Etap 3: ekri inekwasyon an ak pati fiks la ak pati pou chak atik la, menm jan ak yon modèl lineyè (pri fiks + to × n). Etap 4: rezoud, chanje sans siy la sèlman si ou miltipliye oswa divize pa yon negatif. Etap 5: verifye valè limit la, yon valè anndan ak yon valè deyò nan inekwasyon ORIJINAL la. Etap 6: deside si repons lan dwe yon nonm antye epi awondi nan direksyon kesyon an bezwen (yon maksimòm awondi anba, yon minimòm awondi anwo). Etap 7: reponn ak yon fraz konplè ak inite yo, epi mande tèt ou si gwosè a gen sans: 400 bis pou yon sèl klas ta vle di gen yon erè yon kote.",
    "Yon doub inekwasyon mete yon kantite ant de limit: −3 < 2x + 1 ≤ 9. Rezoud li lè ou fè menm bagay la sou TWA pati yo: retire 1 → −4 < 2x ≤ 8; divize pa 2 → −2 < x ≤ 4. Nonm antye ki bon yo se −1, 0, 1, 2, 3 ak 4: gen sis (−2 pa ladan l, 4 ladan l). Entèval konsa toupatou: yon tanperati ki an sekirite pou yon frijidè, yon nivo nòmal pou yon mezi, yon gwosè ki bon. Lè ou konte solisyon antye yo, ekri yo tout — li fasil pou w twonpe w pa yon sèl nan yon bout ouvè oswa fèmen.",
-   "Desizyon reyèl yo souvan gen plizyè kondisyon an menm tan: yon bidjè AK yon limit tan AK yon kantite minimòm. Yon plan dwe respekte CHAK inekwasyon; yon sèl kondisyon ki pa respekte elimine l. Pa egzanp, ak x + y ≤ 10 ak x ≥ 3, pè (3, 7) a bon, men (2, 5) pa respekte x ≥ 3 epi (4, 7) pa respekte x + y ≤ 10. Chwazi pi bon plan an pami tout sa ki pèmèt yo rele pwogramasyon lineyè; se konsa konpayi avyon, faktori ak fèm òganize travay yo. Sou yon telefòn, ekri plan ki posib yo nan tablo entegre a (yon plan pou chak liy), teste chak kondisyon, epi konpare."
+   "« Epi » ak « oswa » pa menm bagay. Yon inekwasyon doub tankou 2 ≤ x < 7 vle di x ≥ 2 EPI x < 7: se sèlman pati ki komen an ki konte. Men « x < −2 OSWA x > 3 » dekri de moso separe sou liy nonm lan e ou PA ka ekri l kòm yon sèl inekwasyon doub — pa janm ekri 3 < x < −2, okenn nonm pa satisfè l. Yon tolerans se yon entèval « epi » ki kouran: yon boulon ki dwe mezire 50 mm ak yon tolerans ±0,2 mm dwe satisfè 49,8 ≤ L ≤ 50,2. Gen de ka espesyal pou rekonèt. Gen inekwasyon ki PA gen okenn solisyon: x > 5 ak x < 2 pa ka vre an menm tan, e 2x + 1 > 2x + 3 vin 1 > 3, ki fo pou tout x. Gen lòt ki vre pou CHAK nonm: 2x + 3 > 2x + 1 vin 3 > 1. Si lèt la disparèt pandan w ap rezoud, gade sa ki rete: yon deklarasyon ki vre vle di « tout nonm », yon deklarasyon ki fo vle di « pa gen solisyon ».",
+   "Desizyon reyèl yo souvan gen plizyè kondisyon an menm tan: yon bidjè AK yon limit tan AK yon kantite minimòm. Yon plan dwe respekte CHAK inekwasyon; yon sèl kondisyon ki pa respekte elimine l. Pa egzanp, ak x + y ≤ 10 ak x ≥ 3, pè (3, 7) a bon, men (2, 5) pa respekte x ≥ 3 epi (4, 7) pa respekte x + y ≤ 10. Chwazi pi bon plan an pami tout sa ki pèmèt yo rele pwogramasyon lineyè; se konsa konpayi avyon, faktori ak fèm òganize travay yo. Yon bon fason pou kòmanse se yon tablo: yon plan ki posib sou chak liy, yon kolòn pou chak kondisyon, epi konpare plan ki pase tout tès yo.",
+   "Inekwasyon yo gen yon istwa ak yon prezan ki chaje. Siy < ak > yo te parèt enprime pou premye fwa nan yon liv matematisyen angle Thomas Harriot, ki te pibliye an 1631, dis an apre lanmò li; siy « pi piti oswa egal » yo te vini anviwon yon syèk pita, an Frans. An 1939, matematisyen sovyetik Leonid Kantorovich te montre kijan pou planifye pwodiksyon yon faktori ak anpil inekwasyon an menm tan, e an 1947 Ameriken George Dantzig te pibliye metòd simplèks la, yo toujou itilize l pou rezoud pwoblèm sa yo; Kantorovich te pataje pri Nobèl ekonomi 1975 la pou travay sa a. Jodi a, inekwasyon dekri limit bagaj nan avyon, limit vitès sou yon wout, kantite maksimòm pasaje ki gen dwa nan yon taptap oswa yon minibis nan Pòtoprens, Kingston oswa Nairobi, nòt minimòm pou pase yon egzamen, ak entèval gwosè yon pyès faktori ka genyen. Yon kiltivatè nan vale Latibonit ki dwe separe yon tè, yon dlo ak yon lajan ki limite ant diri ak pwa ap rezoud yon sistèm inekwasyon, menm si li pa ekri youn.",
+   "Erè ki fèt souvan, ak kijan pou evite yo. (1) Bliye chanje sans siy la apre ou miltipliye oswa divize pa yon negatif — verifye ak yon nonm. (2) Chanje sans li lè ou sèlman AJOUTE oswa RETIRE yon nonm negatif: x − 4 > −9 bay x > −5, san chanje. (3) Chanje sans li paske REPONS lan negatif: 3x < −12 bay x < −4, san chanje, paske ou te divize pa +3. (4) Melanje « pou pi piti » (≥) ak « pou pi plis » (≤). (5) Sèvi ak < lè mo yo di « pa plis pase », ki mete limit la li menm ladan l. (6) Awondi nan move direksyon: yon kantite maksimòm moun awondi ANBA, yon kantite minimòm bis awondi ANWO. (7) Bay x < 36,67 kòm repons final pou « konbyen moun? » olye yon nonm antye nan yon fraz. (8) Nan yon inekwasyon doub, chanje sèlman de nan twa pati yo. (9) Konte solisyon antye yo mal nan yon bout ki ouvè. (10) Verifye sèlman valè limit la: li montre kote chanjman an fèt, men se sèlman yon valè tès ki montre ki bò ki repons lan."
   ],
   "es": [
-   "Una inecuación compara dos cantidades que pueden no ser iguales. x < 5 significa «x es menor que 5»; x > 5, «mayor que 5»; x ≤ 5, «menor o igual que 5» (como mucho 5); x ≥ 5, «mayor o igual que 5» (por lo menos 5). Una ecuación suele tener una sola solución, pero una inecuación tiene todo un conjunto: x < 5 es verdad para 4; 4.9; 0; −100… pero no para el propio 5. En la recta numérica imaginamos x < 5 como un punto abierto (vacío) en 5 y una flecha hacia la izquierda: el punto abierto dice «5 no está incluido». Para x ≥ 5 el punto en 5 está relleno (cerrado) —5 está incluido— y la flecha va hacia la derecha. En un teléfono puedes describirlo con palabras: «punto cerrado en 5, flecha hacia la derecha».",
+   "Una inecuación compara dos cantidades que pueden no ser iguales. x < 5 significa «x es menor que 5»; x > 5, «mayor que 5»; x ≤ 5, «menor o igual que 5» (como mucho 5); x ≥ 5, «mayor o igual que 5» (por lo menos 5). Una ecuación suele tener una sola solución, pero una inecuación tiene todo un conjunto: x < 5 es verdad para 4; 4.9; 0; −100… pero no para el propio 5. En la recta numérica imaginamos x < 5 como un punto abierto (vacío) en 5 y una flecha hacia la izquierda: el punto abierto dice «5 no está incluido». Para x ≥ 5 el punto en 5 está relleno (cerrado) —5 está incluido— y la flecha va hacia la derecha. Con palabras, x ≥ 5 es «un punto cerrado en 5 con una flecha hacia la derecha».",
    "Para resolver una inecuación lineal, haz lo mismo en los dos lados, igual que con una ecuación: 3x + 5 < 20 → 3x < 15 → x < 5. Sumar o restar cualquier número mantiene el signo. Multiplicar o dividir por un número POSITIVO mantiene el signo. Pero multiplicar o dividir por un número NEGATIVO lo INVIERTE: −2x > 6 → x < −3. ¿Por qué? 2 < 5 es verdad, pero −2 > −5: multiplicar por −1 invierte el orden de los números en la recta. Un buen hábito: prueba un número de tu respuesta y uno de fuera en la inecuación ORIGINAL. Para −2x > 6, x = −4 da 8 > 6 ✓ y x = 0 da 0 > 6 ✗, así que x < −3 es correcto.",
+   "¿Por qué se invierte el signo? «a < b» significa que b − a es un número positivo. Multiplica a y b por un número negativo c: la diferencia pasa a ser cb − ca = c(b − a), un negativo por un positivo, que es negativo. Así, cb es ahora MENOR que ca, y el orden se ha dado la vuelta: ca > cb. En la recta numérica, multiplicar por −1 es una reflexión respecto al 0, y una reflexión intercambia izquierda y derecha. Si no te gusta dividir entre un negativo, hay un segundo camino seguro: pasa la letra al lado donde queda positiva. Para −2x > 6, suma 2x a los dos lados y resta 6: −6 > 2x, así que −3 > x, que es lo mismo que x < −3. Cuando la letra está en los dos lados, agrúpala primero: 5x − 4 > 2x + 11 → 3x − 4 > 11 → 3x > 15 → x > 5. Una regla más: nunca multipliques ni dividas los dos lados por una expresión cuyo signo no conoces (como la propia x), porque no puedes saber si hay que invertir.",
    "Los problemas reales usan palabras en lugar de signos. «Por lo menos», «no menos de», «un mínimo de» → ≥. «Como mucho», «no más de», «un máximo de», «hasta» → ≤. «Más de», «por encima de» → >. «Menos de», «por debajo de» → <. Escribe qué representa la letra, plantea la inecuación, resuélvela y responde a la pregunta real. En contexto, la respuesta muchas veces debe ser un número entero, y el sentido del redondeo depende de la pregunta: 6n ≤ 220 da n ≤ 36.67, así que COMO MUCHO pueden ir 36 personas (37 superaría el presupuesto); pero 45b ≥ 200 da b ≥ 4.44, así que hacen falta POR LO MENOS 5 autobuses (con 4 se queda gente). Termina siempre con una frase que responda a la pregunta.",
+   "Un plan paso a paso para cualquier problema con un límite. Paso 1: di qué representa la letra, con su unidad («n = número de entradas»). Paso 2: busca la expresión de límite y elige el signo (como máximo → ≤, como mínimo → ≥, más de → >, menos de → <). Paso 3: escribe la inecuación con la parte fija y la parte por artículo, exactamente como en un modelo lineal (costo fijo + tasa × n). Paso 4: resuelve, invirtiendo el signo solo si multiplicas o divides por un negativo. Paso 5: comprueba el valor límite, un valor dentro y uno fuera en la inecuación ORIGINAL. Paso 6: decide si la respuesta debe ser un número entero y redondea en la dirección que pide la pregunta (un máximo se redondea hacia abajo, un mínimo hacia arriba). Paso 7: responde con una oración completa con unidades y pregúntate si el tamaño tiene sentido: 400 autobuses para una sola clase indicaría un error en algún sitio.",
    "Una inecuación doble coloca una cantidad entre dos límites: −3 < 2x + 1 ≤ 9. Se resuelve haciendo lo mismo en las TRES partes: resta 1 → −4 < 2x ≤ 8; divide entre 2 → −2 < x ≤ 4. Los números enteros que cumplen son −1, 0, 1, 2, 3 y 4: seis en total (−2 no está incluido, 4 sí). Estos intervalos están en todas partes: una temperatura segura para un refrigerador, un rango normal para una medida, una talla que sirve. Cuando cuentes soluciones enteras, escríbelas todas: es fácil equivocarse en uno en un extremo abierto o cerrado.",
-   "Las decisiones reales suelen tener varias condiciones a la vez: un presupuesto Y un límite de tiempo Y una cantidad mínima. Un plan debe cumplir TODAS las inecuaciones; una sola condición incumplida lo descarta. Por ejemplo, con x + y ≤ 10 y x ≥ 3, el par (3, 7) sirve, pero (2, 5) incumple x ≥ 3 y (4, 7) incumple x + y ≤ 10. Elegir el mejor plan entre todos los permitidos se llama programación lineal; así organizan su trabajo las aerolíneas, las fábricas y las granjas. En el teléfono, haz una lista de planes posibles en la hoja de cálculo integrada (un plan por fila), comprueba cada condición y compara."
+   "«Y» y «o» son distintos. Una inecuación doble como 2 ≤ x < 7 significa x ≥ 2 Y x < 7: solo cuenta la parte común. Pero «x < −2 O x > 3» describe dos trozos separados de la recta y NO se puede escribir como una sola inecuación doble —nunca escribas 3 < x < −2, que ningún número cumple—. Una tolerancia es un rango «y» frecuente: un perno que debe medir 50 mm con una tolerancia de ±0,2 mm debe cumplir 49,8 ≤ L ≤ 50,2. Conviene reconocer dos casos especiales. Algunas inecuaciones NO tienen solución: x > 5 y x < 2 no pueden ser verdad a la vez, y 2x + 1 > 2x + 3 se simplifica a 1 > 3, falso para todo x. Otras son verdaderas para TODOS los números: 2x + 3 > 2x + 1 se simplifica a 3 > 1. Si la letra desaparece al resolver, mira lo que queda: una afirmación verdadera significa «todos los números» y una falsa significa «sin solución».",
+   "Las decisiones reales suelen tener varias condiciones a la vez: un presupuesto Y un límite de tiempo Y una cantidad mínima. Un plan debe cumplir TODAS las inecuaciones; una sola condición incumplida lo descarta. Por ejemplo, con x + y ≤ 10 y x ≥ 3, el par (3, 7) sirve, pero (2, 5) incumple x ≥ 3 y (4, 7) incumple x + y ≤ 10. Elegir el mejor plan entre todos los permitidos se llama programación lineal; así organizan su trabajo las aerolíneas, las fábricas y las granjas. Una buena forma de empezar es una tabla: un plan posible por fila, una columna por condición, y luego se comparan los planes que pasan todas las pruebas.",
+   "Las inecuaciones tienen historia y un presente muy activo. Los signos < y > aparecieron impresos por primera vez en un libro del matemático inglés Thomas Harriot, publicado en 1631, diez años después de su muerte; los signos de «menor o igual» llegaron alrededor de un siglo después, en Francia. En 1939 el matemático soviético Leonid Kantoróvich mostró cómo planificar la producción de una fábrica con muchas inecuaciones a la vez, y en 1947 el estadounidense George Dantzig publicó el método símplex, que todavía se usa para resolver estos problemas; Kantoróvich compartió el Premio Nobel de Economía de 1975 por este trabajo. Hoy las inecuaciones describen el límite de equipaje en un vuelo, el límite de velocidad en una carretera, el número máximo de pasajeros permitido en un tap-tap o un microbús en Puerto Príncipe, Kingston o Nairobi, la nota mínima para aprobar un examen y el rango de medidas que puede tener una pieza de fábrica. Un agricultor del valle del Artibonito que debe repartir tierra, agua y dinero limitados entre el arroz y los frijoles está resolviendo un sistema de inecuaciones, aunque no lo escriba.",
+   "Errores frecuentes y cómo evitarlos. (1) Olvidar invertir el signo después de multiplicar o dividir por un negativo: comprueba con un número. (2) Invertirlo cuando solo SUMAS o RESTAS un número negativo: x − 4 > −9 da x > −5, sin invertir. (3) Invertirlo porque la RESPUESTA es negativa: 3x < −12 da x < −4, sin invertir, porque dividiste entre +3. (4) Confundir «como mínimo» (≥) y «como máximo» (≤). (5) Usar < cuando las palabras dicen «no más de», que incluye el propio límite. (6) Redondear en la dirección equivocada: un número máximo de personas se redondea hacia ABAJO y un número mínimo de autobuses hacia ARRIBA. (7) Dar x < 36,67 como respuesta final a «¿cuántas personas?» en vez de un número entero en una oración. (8) En una inecuación doble, cambiar solo dos de las tres partes. (9) Contar mal las soluciones enteras en un extremo abierto. (10) Comprobar solo el valor límite: muestra dónde ocurre el cambio, pero solo un valor de prueba muestra de qué lado está la respuesta."
   ]
  },
  "examples": [
@@ -143,6 +163,198 @@
     "fr": "Réponse : au plus 36 élèves peuvent partir.",
     "ht": "Repons: pou pi plis 36 elèv ka ale.",
     "es": "Respuesta: como mucho pueden ir 36 estudiantes."
+   }
+  },
+  {
+   "q": {
+    "en": "Solve 4 − 5x ≥ 2x − 17. Give the largest whole number that works and check with three test values.",
+    "fr": "Résous 4 − 5x ≥ 2x − 17. Donne le plus grand nombre entier qui convient et vérifie avec trois valeurs test.",
+    "ht": "Rezoud 4 − 5x ≥ 2x − 17. Bay pi gwo nonm antye ki mache epi verifye ak twa valè tès.",
+    "es": "Resuelve 4 − 5x ≥ 2x − 17. Da el mayor número entero que funciona y comprueba con tres valores de prueba."
+   },
+   "steps": {
+    "en": [
+     "Collect the x terms: subtract 2x from both sides → 4 − 7x ≥ −17.",
+     "Subtract 4 from both sides → −7x ≥ −21.",
+     "Divide both sides by −7. Dividing by a negative reverses the sign → x ≤ 3.",
+     "The largest whole number with x ≤ 3 is 3 (≤ includes it).",
+     "Check the boundary x = 3: left 4 − 15 = −11, right 6 − 17 = −11, and −11 ≥ −11 ✓ (equal, so included).",
+     "Check inside, x = 0: 4 ≥ −17 ✓. Check outside, x = 4: left 4 − 20 = −16, right 8 − 17 = −9, and −16 ≥ −9 ✗. So x ≤ 3 is right."
+    ],
+    "fr": [
+     "Regroupe les termes en x : soustrais 2x aux deux membres → 4 − 7x ≥ −17.",
+     "Soustrais 4 aux deux membres → −7x ≥ −21.",
+     "Divise les deux membres par −7. Diviser par un négatif inverse le signe → x ≤ 3.",
+     "Le plus grand nombre entier tel que x ≤ 3 est 3 (≤ le comprend).",
+     "Vérifie la limite x = 3 : à gauche 4 − 15 = −11, à droite 6 − 17 = −11, et −11 ≥ −11 ✓ (égal, donc compris).",
+     "Vérifie à l'intérieur, x = 0 : 4 ≥ −17 ✓. Vérifie à l'extérieur, x = 4 : à gauche 4 − 20 = −16, à droite 8 − 17 = −9, et −16 ≥ −9 ✗. Donc x ≤ 3 est juste."
+    ],
+    "ht": [
+     "Rasanble tèm x yo: retire 2x sou de bò yo → 4 − 7x ≥ −17.",
+     "Retire 4 sou de bò yo → −7x ≥ −21.",
+     "Divize de bò yo pa −7. Divize pa yon negatif chanje sans siy la → x ≤ 3.",
+     "Pi gwo nonm antye ki gen x ≤ 3 se 3 (≤ mete l ladan l).",
+     "Verifye limit la x = 3: agoch 4 − 15 = −11, adwat 6 − 17 = −11, e −11 ≥ −11 ✓ (egal, kidonk li ladan l).",
+     "Verifye anndan, x = 0: 4 ≥ −17 ✓. Verifye deyò, x = 4: agoch 4 − 20 = −16, adwat 8 − 17 = −9, e −16 ≥ −9 ✗. Kidonk x ≤ 3 kòrèk."
+    ],
+    "es": [
+     "Agrupa los términos en x: resta 2x a los dos lados → 4 − 7x ≥ −17.",
+     "Resta 4 a los dos lados → −7x ≥ −21.",
+     "Divide los dos lados entre −7. Dividir por un negativo invierte el signo → x ≤ 3.",
+     "El mayor número entero con x ≤ 3 es 3 (≤ lo incluye).",
+     "Comprueba el límite x = 3: a la izquierda 4 − 15 = −11, a la derecha 6 − 17 = −11, y −11 ≥ −11 ✓ (igual, así que está incluido).",
+     "Comprueba dentro, x = 0: 4 ≥ −17 ✓. Comprueba fuera, x = 4: a la izquierda 4 − 20 = −16, a la derecha 8 − 17 = −9, y −16 ≥ −9 ✗. Así que x ≤ 3 es correcto."
+    ]
+   },
+   "answer": {
+    "en": "Answer: x ≤ 3; the largest whole number is 3.",
+    "fr": "Réponse : x ≤ 3 ; le plus grand nombre entier est 3.",
+    "ht": "Repons: x ≤ 3; pi gwo nonm antye a se 3.",
+    "es": "Respuesta: x ≤ 3; el mayor número entero es 3."
+   }
+  },
+  {
+   "q": {
+    "en": "A phone plan (made-up prices): 150 gourdes a month plus 25 gourdes per gigabyte (GB) of data. A family wants the monthly bill to be at least 300 and at most 500 gourdes. How many whole gigabytes can they buy?",
+    "fr": "Un forfait de téléphone (prix inventés) : 150 gourdes par mois plus 25 gourdes par gigaoctet (Go) de données. Une famille veut que la facture mensuelle soit d'au moins 300 et d'au plus 500 gourdes. Combien de gigaoctets entiers peut-elle acheter ?",
+    "ht": "Yon plan telefòn (pri envante): 150 goud pa mwa plis 25 goud pou chak gigaoktè (GB) done. Yon fanmi vle bòdwo chak mwa a pou pi piti 300 epi pou pi plis 500 goud. Konbyen gigaoktè antye yo ka achte?",
+    "es": "Un plan de teléfono (precios inventados): 150 gourdes al mes más 25 gourdes por gigabyte (GB) de datos. Una familia quiere que la factura mensual sea de al menos 300 y como máximo 500 gourdes. ¿Cuántos gigabytes enteros puede comprar?"
+   },
+   "steps": {
+    "en": [
+     "Let g = number of gigabytes. The bill is 150 + 25g gourdes.",
+     "\"At least 300 and at most 500\" is a double inequality: 300 ≤ 150 + 25g ≤ 500.",
+     "Subtract 150 from all three parts: 150 ≤ 25g ≤ 350.",
+     "Divide all three parts by 25 (positive, no flip): 6 ≤ g ≤ 14.",
+     "Check the ends: g = 6 gives 150 + 150 = 300 ✓; g = 14 gives 150 + 350 = 500 ✓; g = 15 gives 525, too much.",
+     "Count the whole numbers from 6 to 14 inclusive: 14 − 6 + 1 = 9 choices."
+    ],
+    "fr": [
+     "Soit g le nombre de gigaoctets. La facture est 150 + 25g gourdes.",
+     "« Au moins 300 et au plus 500 » est un encadrement : 300 ≤ 150 + 25g ≤ 500.",
+     "Soustrais 150 aux trois parties : 150 ≤ 25g ≤ 350.",
+     "Divise les trois parties par 25 (positif, pas d'inversion) : 6 ≤ g ≤ 14.",
+     "Vérifie les bornes : g = 6 donne 150 + 150 = 300 ✓ ; g = 14 donne 150 + 350 = 500 ✓ ; g = 15 donne 525, trop cher.",
+     "Compte les nombres entiers de 6 à 14 compris : 14 − 6 + 1 = 9 choix."
+    ],
+    "ht": [
+     "Kite g = kantite gigaoktè. Bòdwo a se 150 + 25g goud.",
+     "« Pou pi piti 300 epi pou pi plis 500 » se yon inekwasyon doub: 300 ≤ 150 + 25g ≤ 500.",
+     "Retire 150 nan tou twa pati yo: 150 ≤ 25g ≤ 350.",
+     "Divize tou twa pati yo pa 25 (pozitif, pa chanje sans): 6 ≤ g ≤ 14.",
+     "Verifye bout yo: g = 6 bay 150 + 150 = 300 ✓; g = 14 bay 150 + 350 = 500 ✓; g = 15 bay 525, twòp.",
+     "Konte nonm antye depi 6 rive 14 ladan yo: 14 − 6 + 1 = 9 chwa."
+    ],
+    "es": [
+     "Sea g el número de gigabytes. La factura es 150 + 25g gourdes.",
+     "«Al menos 300 y como máximo 500» es una inecuación doble: 300 ≤ 150 + 25g ≤ 500.",
+     "Resta 150 a las tres partes: 150 ≤ 25g ≤ 350.",
+     "Divide las tres partes entre 25 (positivo, sin invertir): 6 ≤ g ≤ 14.",
+     "Comprueba los extremos: g = 6 da 150 + 150 = 300 ✓; g = 14 da 150 + 350 = 500 ✓; g = 15 da 525, demasiado.",
+     "Cuenta los enteros de 6 a 14, ambos incluidos: 14 − 6 + 1 = 9 opciones."
+    ]
+   },
+   "answer": {
+    "en": "Answer: from 6 to 14 GB — 9 possible whole numbers of gigabytes.",
+    "fr": "Réponse : de 6 à 14 Go — 9 nombres entiers de gigaoctets possibles.",
+    "ht": "Repons: depi 6 rive 14 GB — 9 kantite gigaoktè antye ki posib.",
+    "es": "Respuesta: de 6 a 14 GB: 9 números enteros de gigabytes posibles."
+   }
+  },
+  {
+   "q": {
+    "en": "A small bakery (made-up numbers) makes x cakes and y loaves a day. Flour: each cake needs 2 kg and each loaf 1 kg, with 20 kg available. Time: each cake or loaf takes 1 hour of oven time, with 14 hours available. Profit: 300 gourdes per cake, 200 per loaf. Which of the plans (0, 14), (6, 8), (10, 0) and (7, 7) are allowed, and which allowed plan earns the most?",
+    "fr": "Une petite boulangerie (nombres inventés) fait x gâteaux et y pains par jour. Farine : chaque gâteau demande 2 kg et chaque pain 1 kg, avec 20 kg disponibles. Temps : chaque gâteau ou pain prend 1 heure de four, avec 14 heures disponibles. Bénéfice : 300 gourdes par gâteau, 200 par pain. Lesquels des plans (0, 14), (6, 8), (10, 0) et (7, 7) sont permis, et quel plan permis rapporte le plus ?",
+    "ht": "Yon ti boulanjri (nonm envante) fè x gato ak y pen pa jou. Farin: chak gato bezwen 2 kg e chak pen 1 kg, e gen 20 kg disponib. Tan: chak gato oswa pen pran 1 èdtan nan fou a, e gen 14 èdtan disponib. Benefis: 300 goud pou chak gato, 200 pou chak pen. Kilès nan plan (0, 14), (6, 8), (10, 0) ak (7, 7) yo ki pèmèt, e ki plan ki pèmèt la ki rapòte plis?",
+    "es": "Una pequeña panadería (números inventados) hace x pasteles e y panes al día. Harina: cada pastel necesita 2 kg y cada pan 1 kg, con 20 kg disponibles. Tiempo: cada pastel o pan tarda 1 hora de horno, con 14 horas disponibles. Ganancia: 300 gourdes por pastel y 200 por pan. ¿Cuáles de los planes (0, 14), (6, 8), (10, 0) y (7, 7) están permitidos y qué plan permitido gana más?"
+   },
+   "steps": {
+    "en": [
+     "Write the conditions: flour 2x + y ≤ 20; time x + y ≤ 14; and x ≥ 0, y ≥ 0 (no negative cakes).",
+     "Test (0, 14): flour 0 + 14 = 14 ≤ 20 ✓; time 14 ≤ 14 ✓. Allowed. Profit 200 × 14 = 2,800.",
+     "Test (6, 8): flour 12 + 8 = 20 ≤ 20 ✓; time 6 + 8 = 14 ≤ 14 ✓. Allowed. Profit 300 × 6 + 200 × 8 = 1,800 + 1,600 = 3,400.",
+     "Test (10, 0): flour 20 ≤ 20 ✓; time 10 ≤ 14 ✓. Allowed. Profit 300 × 10 = 3,000.",
+     "Test (7, 7): flour 14 + 7 = 21 ≤ 20 ✗. Not allowed, even though the time (14) fits: one broken condition rules a plan out.",
+     "Compare the allowed plans: 3,400 > 3,000 > 2,800. In linear programming the best plan is found at a \"corner\" where limits meet — here (6, 8) uses all the flour and all the oven time."
+    ],
+    "fr": [
+     "Écris les conditions : farine 2x + y ≤ 20 ; temps x + y ≤ 14 ; et x ≥ 0, y ≥ 0 (pas de gâteaux négatifs).",
+     "Teste (0, 14) : farine 0 + 14 = 14 ≤ 20 ✓ ; temps 14 ≤ 14 ✓. Permis. Bénéfice 200 × 14 = 2 800.",
+     "Teste (6, 8) : farine 12 + 8 = 20 ≤ 20 ✓ ; temps 6 + 8 = 14 ≤ 14 ✓. Permis. Bénéfice 300 × 6 + 200 × 8 = 1 800 + 1 600 = 3 400.",
+     "Teste (10, 0) : farine 20 ≤ 20 ✓ ; temps 10 ≤ 14 ✓. Permis. Bénéfice 300 × 10 = 3 000.",
+     "Teste (7, 7) : farine 14 + 7 = 21 ≤ 20 ✗. Pas permis, même si le temps (14) convient : une seule condition non respectée exclut un plan.",
+     "Compare les plans permis : 3 400 > 3 000 > 2 800. En programmation linéaire, le meilleur plan se trouve à un « coin » où les limites se rencontrent — ici (6, 8) utilise toute la farine et tout le temps de four."
+    ],
+    "ht": [
+     "Ekri kondisyon yo: farin 2x + y ≤ 20; tan x + y ≤ 14; epi x ≥ 0, y ≥ 0 (pa gen gato negatif).",
+     "Teste (0, 14): farin 0 + 14 = 14 ≤ 20 ✓; tan 14 ≤ 14 ✓. Pèmèt. Benefis 200 × 14 = 2 800.",
+     "Teste (6, 8): farin 12 + 8 = 20 ≤ 20 ✓; tan 6 + 8 = 14 ≤ 14 ✓. Pèmèt. Benefis 300 × 6 + 200 × 8 = 1 800 + 1 600 = 3 400.",
+     "Teste (10, 0): farin 20 ≤ 20 ✓; tan 10 ≤ 14 ✓. Pèmèt. Benefis 300 × 10 = 3 000.",
+     "Teste (7, 7): farin 14 + 7 = 21 ≤ 20 ✗. Pa pèmèt, menm si tan an (14) bon: yon sèl kondisyon ki kase elimine yon plan.",
+     "Konpare plan ki pèmèt yo: 3 400 > 3 000 > 2 800. Nan pwogramasyon lineyè, pi bon plan an nan yon « kwen » kote limit yo kontre — isit la (6, 8) sèvi ak tout farin lan ak tout tan fou a."
+    ],
+    "es": [
+     "Escribe las condiciones: harina 2x + y ≤ 20; tiempo x + y ≤ 14; y x ≥ 0, y ≥ 0 (no hay pasteles negativos).",
+     "Prueba (0, 14): harina 0 + 14 = 14 ≤ 20 ✓; tiempo 14 ≤ 14 ✓. Permitido. Ganancia 200 × 14 = 2.800.",
+     "Prueba (6, 8): harina 12 + 8 = 20 ≤ 20 ✓; tiempo 6 + 8 = 14 ≤ 14 ✓. Permitido. Ganancia 300 × 6 + 200 × 8 = 1.800 + 1.600 = 3.400.",
+     "Prueba (10, 0): harina 20 ≤ 20 ✓; tiempo 10 ≤ 14 ✓. Permitido. Ganancia 300 × 10 = 3.000.",
+     "Prueba (7, 7): harina 14 + 7 = 21 ≤ 20 ✗. No permitido, aunque el tiempo (14) cabe: una sola condición incumplida descarta un plan.",
+     "Compara los planes permitidos: 3.400 > 3.000 > 2.800. En programación lineal el mejor plan está en una «esquina» donde se cruzan los límites; aquí (6, 8) usa toda la harina y todo el tiempo de horno."
+    ]
+   },
+   "answer": {
+    "en": "Answer: (0, 14), (6, 8) and (10, 0) are allowed; (7, 7) is not. The best is 6 cakes and 8 loaves, 3,400 gourdes.",
+    "fr": "Réponse : (0, 14), (6, 8) et (10, 0) sont permis ; (7, 7) ne l'est pas. Le meilleur est 6 gâteaux et 8 pains, 3 400 gourdes.",
+    "ht": "Repons: (0, 14), (6, 8) ak (10, 0) pèmèt; (7, 7) pa pèmèt. Pi bon an se 6 gato ak 8 pen, 3 400 goud.",
+    "es": "Respuesta: (0, 14), (6, 8) y (10, 0) están permitidos; (7, 7) no. El mejor es 6 pasteles y 8 panes, 3.400 gourdes."
+   }
+  },
+  {
+   "q": {
+    "en": "A bolt must be 50 mm long with a tolerance of ±0.2 mm. Write the allowed range as a double inequality and decide which measured bolts pass: 49.75 mm, 49.8 mm, 50.05 mm, 50.21 mm.",
+    "fr": "Un boulon doit mesurer 50 mm avec une tolérance de ±0,2 mm. Écris l'intervalle permis sous forme d'encadrement et décide quels boulons mesurés sont acceptés : 49,75 mm, 49,8 mm, 50,05 mm, 50,21 mm.",
+    "ht": "Yon boulon dwe mezire 50 mm ak yon tolerans ±0,2 mm. Ekri entèval ki pèmèt la kòm yon inekwasyon doub epi deside ki boulon ki mezire yo ki pase: 49,75 mm, 49,8 mm, 50,05 mm, 50,21 mm.",
+    "es": "Un perno debe medir 50 mm con una tolerancia de ±0,2 mm. Escribe el rango permitido como inecuación doble y decide qué pernos medidos pasan: 49,75 mm, 49,8 mm, 50,05 mm, 50,21 mm."
+   },
+   "steps": {
+    "en": [
+     "\"±0.2 mm\" means at most 0.2 mm below and at most 0.2 mm above 50: lowest 50 − 0.2 = 49.8, highest 50 + 0.2 = 50.2.",
+     "The limits are included, so the range is 49.8 ≤ L ≤ 50.2 (both conditions must hold — an \"and\" range).",
+     "49.75: 49.75 < 49.8, too short ✗.",
+     "49.8: equal to the lower limit, and ≤ includes it ✓.",
+     "50.05: 49.8 ≤ 50.05 ≤ 50.2 ✓.",
+     "50.21: 50.21 > 50.2, too long ✗ — only 0.01 mm over, but a limit is a limit."
+    ],
+    "fr": [
+     "« ±0,2 mm » signifie au plus 0,2 mm en dessous et au plus 0,2 mm au-dessus de 50 : minimum 50 − 0,2 = 49,8, maximum 50 + 0,2 = 50,2.",
+     "Les bornes sont comprises, donc l'intervalle est 49,8 ≤ L ≤ 50,2 (les deux conditions doivent être vraies — un intervalle « et »).",
+     "49,75 : 49,75 < 49,8, trop court ✗.",
+     "49,8 : égal à la borne inférieure, et ≤ la comprend ✓.",
+     "50,05 : 49,8 ≤ 50,05 ≤ 50,2 ✓.",
+     "50,21 : 50,21 > 50,2, trop long ✗ — seulement 0,01 mm de trop, mais une limite est une limite."
+    ],
+    "ht": [
+     "« ±0,2 mm » vle di pou pi plis 0,2 mm anba e pou pi plis 0,2 mm anwo 50: pi ba 50 − 0,2 = 49,8, pi wo 50 + 0,2 = 50,2.",
+     "Limit yo ladan l, kidonk entèval la se 49,8 ≤ L ≤ 50,2 (de kondisyon yo dwe vre — yon entèval « epi »).",
+     "49,75: 49,75 < 49,8, twò kout ✗.",
+     "49,8: egal ak limit anba a, e ≤ mete l ladan l ✓.",
+     "50,05: 49,8 ≤ 50,05 ≤ 50,2 ✓.",
+     "50,21: 50,21 > 50,2, twò long ✗ — sèlman 0,01 mm an plis, men yon limit se yon limit."
+    ],
+    "es": [
+     "«±0,2 mm» significa como máximo 0,2 mm por debajo y como máximo 0,2 mm por encima de 50: mínimo 50 − 0,2 = 49,8, máximo 50 + 0,2 = 50,2.",
+     "Los límites están incluidos, así que el rango es 49,8 ≤ L ≤ 50,2 (las dos condiciones deben cumplirse: un rango «y»).",
+     "49,75: 49,75 < 49,8, demasiado corto ✗.",
+     "49,8: igual al límite inferior, y ≤ lo incluye ✓.",
+     "50,05: 49,8 ≤ 50,05 ≤ 50,2 ✓.",
+     "50,21: 50,21 > 50,2, demasiado largo ✗; solo 0,01 mm de más, pero un límite es un límite."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 49.8 ≤ L ≤ 50.2; the 49.8 mm and 50.05 mm bolts pass, the other two fail.",
+    "fr": "Réponse : 49,8 ≤ L ≤ 50,2 ; les boulons de 49,8 mm et 50,05 mm sont acceptés, les deux autres sont refusés.",
+    "ht": "Repons: 49,8 ≤ L ≤ 50,2; boulon 49,8 mm ak 50,05 mm yo pase, de lòt yo pa pase.",
+    "es": "Respuesta: 49,8 ≤ L ≤ 50,2; pasan los pernos de 49,8 mm y 50,05 mm; los otros dos no."
    }
   }
  ],
