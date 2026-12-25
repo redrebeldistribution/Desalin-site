@@ -30,28 +30,64 @@
  },
  "explain": {
   "en": [
-   "A program is a list of exact instructions a computer follows in order. Computers do exactly what you write — not what you meant — so small details like quotes, brackets and spelling matter.",
-   "A variable is a named box that holds a value: price = 4 stores 4 under the name price. You can change it later: price = price * 2 makes it 8.",
-   "Decisions use if/else: if age >= 13 the program does one thing, otherwise (else) another. Loops repeat: for i in range(1, 5) runs with i = 1, 2, 3, 4 (the end number is not included).",
-   "A function is a named, reusable recipe that takes inputs and returns an output: def to_kg(pounds): return pounds * 0.4536. Then to_kg(100) gives 45.36. Good tools are built from small functions you can test one at a time.",
-   "Before coding, plan: what problem does the tool solve, what goes in (inputs), what comes out (outputs), and what are the steps? Then build a little, test a little. Test with normal inputs and strange ones (0, negative numbers, empty text) — that is where bugs hide.",
-   "Where to practise: your parent can set up a code editor, or you can use your browser's console (press F12, then Console) for JavaScript. Ask first: the Academy logs time spent away from the lesson page."
+   "A program is a list of exact instructions that a computer follows, one after another, from top to bottom. The computer does exactly what you wrote — not what you meant. It never guesses. So small details matter: a missing quotation mark, a bracket that is never closed, a capital letter where there should be a small one (Python and JavaScript treat price and Price as two different names). The idea is older than electronic computers. In 1843 Ada Lovelace published a step-by-step method for Charles Babbage's Analytical Engine to calculate a series of numbers. In the 1950s Grace Hopper led work on compilers, programs that turn words close to English into the machine's own code. Python was first released by Guido van Rossum in 1991, with the aim of code that is easy to read. JavaScript was created by Brendan Eich in 1995 so that web pages could react to the reader; today it runs in every web browser. You will meet both, because the ideas are the same and mostly only the spelling changes.",
+   "When a program goes wrong, there are two main kinds of error. A syntax error means the computer cannot even read the line, like a sentence with broken punctuation: print(\"Hello) has an opening quotation mark but no closing one, so Python stops and shows an error message with the line number. A logic error is harder to find because nothing warns you: the program runs, but the answer is wrong — for example you typed + where you meant *. Python also cares about indentation: the lines that belong inside an if, a loop or a function must be moved in by the same number of spaces (usually 4). JavaScript uses curly brackets { } instead to show which lines belong together, and ends each statement with a semicolon ;.",
+   "A variable is a named box that holds a value. price = 4 stores 4 under the name price; price = price * 2 then takes the old value, doubles it, and puts 8 back in the same box. Read the = sign as \"becomes\", not \"equals\". In JavaScript you create a variable with let: let price = 4;. Values have types. Numbers can be whole (integers, like 12) or have a decimal part (floats, like 4.5). Text is called a string and always sits inside quotation marks: \"Jacmel\". True and False (true and false in JavaScript) are called booleans: they are the answers to yes-or-no questions. The type changes what an operation does: 5 + 5 is 10, but \"5\" + \"5\" joins two pieces of text and gives \"55\". Anything a person types with input() in Python arrives as text, so you turn it into a number with int( ) or float( ) before doing maths; in JavaScript you use Number( ).",
+   "The maths operators are + and − , * (times) and / (divide). Python adds // for whole-number division (17 // 5 is 3), and both languages use % for the remainder: 17 % 5 is 2, because 17 = 3 × 5 + 2. The remainder is more useful than it looks: n % 2 == 0 is true exactly when n is even, and minutes % 60 gives the minutes left over after the full hours. The usual order of operations applies: x * 2 + 1 multiplies first, then adds; use brackets when you mean something else. Be careful with = and ==: one = puts a value in a box, two == asks a question (\"are these equal?\"). JavaScript also has ===, which checks that the type is the same as well; use it in JavaScript.",
+   "Decisions use if and else, with elif in Python (else if in JavaScript) for extra cases in between. The computer tests the conditions from top to bottom and runs only the first block whose condition is true. The comparison operators are < (less than), > (greater than), <= (less than or equal to), >= (greater than or equal to), == (equal to) and != (not equal to). You can join conditions with and and or (&& and || in JavaScript). The order of the tests matters: if a grading program first asks \"score >= 50\" and only then \"score >= 90\", a score of 95 stops at the first test and is never called excellent. Put the strictest test first.",
+   "Loops repeat steps so that you do not copy the same line many times. In Python, for i in range(1, 5) runs the block with i = 1, 2, 3 and 4 — the end number is not included. In JavaScript, for (let i = 0; i < 3; i++) starts at 0, keeps going while i < 3, and adds 1 each time (i++), so it runs for 0, 1 and 2. A while loop repeats as long as a condition stays true: while saved < 1000 keeps adding until the goal is reached. If nothing inside the loop ever changes the condition, the loop never stops; this is called an infinite loop, and you stop it by closing the program. A very common pattern is the accumulator: set total = 0 before the loop and add to it inside the loop; at the end, total holds the sum.",
+   "A list (called an array in JavaScript) keeps many values under one name: scores = [4, 8, 15, 16]. Each value has a position called an index, and counting starts at 0: scores[0] is 4 and scores[3] is 16. len(scores) in Python and scores.length in JavaScript give how many values there are (here 4). The last index is always one less than the length, so asking for scores[4] is an error. A for loop can visit each value in turn — for s in scores: — to add them up, find the biggest, or count how many are above 10.",
+   "A function is a named, reusable recipe. It takes inputs, called parameters, and gives back an output with return. In Python: def to_kg(pounds): return pounds * 0.4536. In JavaScript, it is: function toKg(pounds) { return pounds * 0.4536; }. Then to_kg(100) gives 45.36. There is a difference between return and print: print only shows a value on the screen, while return hands the value back so that other code can use it. double(double(3)) works only because the inner double returns 6, which the outer double turns into 12. Good tools are built from small functions that each do one job and can be tested one at a time.",
+   "Python and JavaScript side by side: showing a value is print(x) and console.log(x); a new variable is x = 5 and let x = 5;; a block is shown by indentation in Python and by { } in JavaScript; a decision is if x > 5: and if (x > 5) { … }; yes and no are True/False and true/false; a comment — a note for people that the computer skips — starts with # in Python and // in JavaScript. Python is often chosen for data, science and learning to program; JavaScript runs inside web pages and many phone apps. Once you can read one, the other is mostly new spelling.",
+   "Before writing code, plan the tool in four parts. Problem: what job does it do, and for whom? Inputs: what information goes in? Steps: what happens to the inputs, in order? Outputs: what comes out, and in what form? Write the steps in plain words first — this is called pseudocode — for example: \"ask for the price; ask for the number of items; multiply; if there are 10 items or more, take off 10%; show the total.\" Then build a little and test a little: write a few lines, run them, check them, and only then add the next part. A tool that grows in small, tested steps is much easier to fix than one written all at once.",
+   "Test with three kinds of input. Normal inputs are the values you expect (100 pounds). Boundary inputs sit exactly on the edge of a rule (exactly 10 items, when the discount starts at 10). Unusual inputs are the ones people type by mistake or on purpose: 0, a negative number, a very large number, or empty text. Work out the right answer yourself first, then compare. When a test fails, debug calmly: read the error message and its line number; make a trace table, writing down the value of each variable after every line; add a temporary print( ) to see what the program really holds; explain the code line by line out loud, to a person or to an object on your desk, until you hear the step that is wrong. Programmers still tell the story of 1947, when the team running the Harvard Mark II computer found a moth stuck in a relay and taped it into the logbook as the \"first actual case of bug being found\".",
+   "Small programs do real work everywhere. A market seller can use a few lines to total an order and apply a discount; a family can convert between gourdes and US dollars by typing in today's rate (rates change every day, so a good converter asks for the rate instead of keeping an old one); a club can count votes; a farmers' group can add up harvest weights. The mobile money services used in Haiti, the Caribbean and Africa, the weather models that follow hurricanes across the Atlantic, and the translation tools that now include Haitian Kreyòl all rest on the same building blocks you are learning — variables, decisions, loops and functions — repeated millions of times. Programmers also decide what a tool must refuse: a weight cannot be negative, and a price cannot be a word. Thinking about those cases is part of building something people can trust.",
+   "Common mistakes: (1) forgetting a closing quotation mark or bracket; (2) wrong or mixed indentation in Python; (3) writing = when you mean == in a condition; (4) doing maths on text, so \"7\" + 3 becomes \"73\" in JavaScript (and an error in Python); (5) expecting range(1, 5) to include 5; (6) counting the positions in a list from 1 instead of 0; (7) a while loop whose condition never changes; (8) using print inside a function when the next line needs the value from return; (9) testing only one normal input; (10) typing a whole program before running any of it. Practise by predicting what each short program prints before you run it, then check whether you were right."
   ],
   "fr": [
-   "Un programme est une liste d'instructions précises que l'ordinateur suit dans l'ordre. L'ordinateur fait exactement ce que tu écris — pas ce que tu voulais dire —, donc les petits détails comme les guillemets, les parenthèses et l'orthographe comptent.",
-   "Une variable est une boîte nommée qui contient une valeur : prix = 4 range 4 sous le nom prix. On peut la changer ensuite : prix = prix * 2 la fait passer à 8.",
-   "Les décisions utilisent si/sinon (if/else) : si age >= 13, le programme fait une chose, sinon (else) une autre. Les boucles répètent : for i in range(1, 5) s'exécute avec i = 1, 2, 3, 4 (le nombre de fin n'est pas inclus).",
-   "Une fonction est une recette nommée et réutilisable qui prend des entrées et renvoie une sortie : def en_kg(livres): return livres * 0.4536. Ensuite, en_kg(100) donne 45,36. Les bons outils sont faits de petites fonctions que l'on teste une par une.",
-   "Avant de coder, planifie : quel problème l'outil résout-il, qu'est-ce qui entre (les entrées), qu'est-ce qui sort (les sorties), et quelles sont les étapes ? Puis construis un peu, teste un peu. Teste avec des entrées normales et bizarres (0, nombres négatifs, texte vide) : c'est là que se cachent les bugs.",
-   "Où s'entraîner : ton parent peut installer un éditeur de code, ou tu peux utiliser la console du navigateur (touche F12, puis Console) pour le JavaScript. Demande d'abord : l'Académie enregistre le temps passé hors de la page de leçon."
+   "Un programme est une liste d'instructions exactes que l'ordinateur suit l'une après l'autre, de haut en bas. L'ordinateur fait exactement ce que tu as écrit — pas ce que tu voulais dire. Il ne devine jamais. Les petits détails comptent donc : un guillemet oublié, une parenthèse jamais fermée, une majuscule à la place d'une minuscule (Python et JavaScript considèrent price et Price comme deux noms différents). L'idée est plus ancienne que les ordinateurs électroniques. En 1843, Ada Lovelace publie une méthode pas à pas pour que la machine analytique de Charles Babbage calcule une suite de nombres. Dans les années 1950, Grace Hopper dirige des travaux sur les compilateurs, des programmes qui traduisent des mots proches de l'anglais dans le code propre de la machine. Python a été publié pour la première fois par Guido van Rossum en 1991, avec l'objectif d'un code facile à lire. JavaScript a été créé par Brendan Eich en 1995 pour que les pages web réagissent au lecteur ; aujourd'hui, il fonctionne dans tous les navigateurs. Tu vas rencontrer les deux, car les idées sont les mêmes et c'est surtout l'orthographe qui change.",
+   "Quand un programme se trompe, il y a deux grandes sortes d'erreurs. Une erreur de syntaxe veut dire que l'ordinateur ne peut même pas lire la ligne, comme une phrase mal ponctuée : print(\"Hello) a un guillemet ouvrant mais pas de guillemet fermant, alors Python s'arrête et affiche un message d'erreur avec le numéro de la ligne. Une erreur de logique est plus difficile à trouver, car rien ne te prévient : le programme tourne, mais la réponse est fausse — par exemple tu as tapé + au lieu de *. Python fait aussi attention à l'indentation : les lignes qui appartiennent à un if, à une boucle ou à une fonction doivent être décalées du même nombre d'espaces (souvent 4). JavaScript utilise plutôt les accolades { } pour montrer quelles lignes vont ensemble, et termine chaque instruction par un point-virgule ;.",
+   "Une variable est une boîte qui porte un nom et contient une valeur. price = 4 range 4 sous le nom price ; price = price * 2 prend ensuite l'ancienne valeur, la double et remet 8 dans la même boîte. Lis le signe = comme « devient », pas « égale ». En JavaScript, on crée une variable avec let : let price = 4;. Les valeurs ont des types. Les nombres peuvent être entiers (comme 12) ou avoir une partie décimale (des « float », comme 4.5 — en code, la virgule s'écrit avec un point). Le texte s'appelle une chaîne de caractères et se met toujours entre guillemets : \"Jacmel\". True et False (true et false en JavaScript) sont des booléens : ce sont les réponses aux questions oui-ou-non. Le type change ce que fait une opération : 5 + 5 donne 10, mais \"5\" + \"5\" colle deux morceaux de texte et donne \"55\". Tout ce qu'une personne tape avec input() en Python arrive sous forme de texte ; il faut donc le transformer en nombre avec int( ) ou float( ) avant de calculer ; en JavaScript, on utilise Number( ).",
+   "Les opérateurs de calcul sont + et − , * (fois) et / (divisé par). Python ajoute // pour la division entière (17 // 5 donne 3), et les deux langages utilisent % pour le reste : 17 % 5 donne 2, car 17 = 3 × 5 + 2. Le reste est plus utile qu'il n'y paraît : n % 2 == 0 est vrai exactement quand n est pair, et minutes % 60 donne les minutes qui restent après les heures complètes. L'ordre habituel des opérations s'applique : x * 2 + 1 multiplie d'abord, puis additionne ; mets des parenthèses si tu veux autre chose. Attention à = et == : un seul = met une valeur dans une boîte, deux == posent une question (« sont-ils égaux ? »). JavaScript a aussi ===, qui vérifie en plus que le type est le même ; utilise-le en JavaScript.",
+   "Les décisions utilisent if (si) et else (sinon), avec elif en Python (else if en JavaScript) pour les cas intermédiaires. L'ordinateur teste les conditions de haut en bas et n'exécute que le premier bloc dont la condition est vraie. Les opérateurs de comparaison sont < (inférieur à), > (supérieur à), <= (inférieur ou égal à), >= (supérieur ou égal à), == (égal à) et != (différent de). On peut relier des conditions avec and et or (&& et || en JavaScript). L'ordre des tests compte : si un programme de notes demande d'abord « score >= 50 » et seulement ensuite « score >= 90 », un score de 95 s'arrête au premier test et n'est jamais déclaré excellent. Mets le test le plus exigeant en premier.",
+   "Les boucles répètent des étapes pour que tu n'aies pas à copier la même ligne plusieurs fois. En Python, for i in range(1, 5) exécute le bloc avec i = 1, 2, 3 et 4 — le nombre de fin n'est pas inclus. En JavaScript, for (let i = 0; i < 3; i++) commence à 0, continue tant que i < 3 et ajoute 1 à chaque tour (i++) ; il tourne donc pour 0, 1 et 2. Une boucle while se répète tant qu'une condition reste vraie : while saved < 1000 continue d'ajouter jusqu'à ce que l'objectif soit atteint. Si rien dans la boucle ne change jamais la condition, la boucle ne s'arrête jamais : c'est une boucle infinie, et on l'arrête en fermant le programme. Un modèle très courant est l'accumulateur : on pose total = 0 avant la boucle et on y ajoute dans la boucle ; à la fin, total contient la somme.",
+   "Une liste (appelée tableau, « array », en JavaScript) garde plusieurs valeurs sous un seul nom : scores = [4, 8, 15, 16]. Chaque valeur a une position appelée indice, et on compte à partir de 0 : scores[0] vaut 4 et scores[3] vaut 16. len(scores) en Python et scores.length en JavaScript donnent le nombre de valeurs (ici 4). Le dernier indice est toujours inférieur de 1 à la longueur ; demander scores[4] provoque donc une erreur. Une boucle for peut visiter chaque valeur à tour de rôle — for s in scores: — pour les additionner, trouver la plus grande ou compter combien dépassent 10.",
+   "Une fonction est une recette réutilisable qui porte un nom. Elle reçoit des entrées, appelées paramètres, et rend un résultat avec return. En Python : def to_kg(pounds): return pounds * 0.4536. En JavaScript : function toKg(pounds) { return pounds * 0.4536; }. Alors to_kg(100) donne 45,36. Il y a une différence entre return et print : print affiche seulement une valeur à l'écran, alors que return rend la valeur pour que d'autres lignes de code puissent l'utiliser. double(double(3)) fonctionne seulement parce que le double intérieur rend 6, que le double extérieur transforme en 12. Les bons outils sont faits de petites fonctions qui font chacune un seul travail et qu'on peut tester une par une.",
+   "Python et JavaScript côte à côte : afficher une valeur s'écrit print(x) et console.log(x) ; une nouvelle variable, x = 5 et let x = 5; ; un bloc se montre par l'indentation en Python et par { } en JavaScript ; une décision s'écrit if x > 5: et if (x > 5) { … } ; oui et non sont True/False et true/false ; un commentaire — une note pour les humains que l'ordinateur ignore — commence par # en Python et par // en JavaScript. Python est souvent choisi pour les données, les sciences et pour apprendre à programmer ; JavaScript fonctionne dans les pages web et dans beaucoup d'applications de téléphone. Quand tu sais lire l'un, l'autre est surtout une nouvelle orthographe.",
+   "Avant d'écrire du code, planifie l'outil en quatre parties. Problème : quel travail fait-il, et pour qui ? Entrées : quelles informations entrent ? Étapes : que devient chaque entrée, dans quel ordre ? Sorties : qu'est-ce qui sort, et sous quelle forme ? Écris d'abord les étapes en mots simples — on appelle cela du pseudo-code — par exemple : « demander le prix ; demander le nombre d'articles ; multiplier ; s'il y a 10 articles ou plus, enlever 10 % ; afficher le total. » Ensuite, construis un peu et teste un peu : écris quelques lignes, exécute-les, vérifie-les, et seulement après ajoute la partie suivante. Un outil qui grandit par petites étapes testées est beaucoup plus facile à réparer qu'un outil écrit d'un seul coup.",
+   "Teste avec trois sortes d'entrées. Les entrées normales sont les valeurs attendues (100 livres). Les entrées limites sont exactement au bord d'une règle (exactement 10 articles, quand la réduction commence à 10). Les entrées inhabituelles sont celles qu'on tape par erreur ou exprès : 0, un nombre négatif, un très grand nombre ou un texte vide. Calcule d'abord toi-même la bonne réponse, puis compare. Quand un test échoue, débogue calmement : lis le message d'erreur et son numéro de ligne ; fais un tableau de suivi en notant la valeur de chaque variable après chaque ligne ; ajoute un print( ) provisoire pour voir ce que le programme contient vraiment ; explique le code ligne par ligne à voix haute, à une personne ou à un objet sur ton bureau, jusqu'à entendre l'étape fausse. Les programmeurs racontent encore l'histoire de 1947 : l'équipe de l'ordinateur Harvard Mark II trouva un papillon de nuit coincé dans un relais et le colla dans le journal de bord, en anglais, comme le « premier vrai cas de bug (insecte) trouvé ».",
+   "Les petits programmes font du vrai travail partout. Une marchande peut utiliser quelques lignes pour totaliser une commande et appliquer une réduction ; une famille peut convertir des gourdes en dollars américains en tapant le taux du jour (les taux changent chaque jour, donc un bon convertisseur demande le taux au lieu de garder un ancien) ; un club peut compter des votes ; un groupement de paysans peut additionner le poids des récoltes. Les services d'argent mobile utilisés en Haïti, dans la Caraïbe et en Afrique, les modèles météo qui suivent les ouragans à travers l'Atlantique et les outils de traduction qui incluent maintenant le créole haïtien reposent tous sur les mêmes briques que tu apprends — variables, décisions, boucles et fonctions — répétées des millions de fois. Les programmeurs décident aussi de ce qu'un outil doit refuser : un poids ne peut pas être négatif, un prix ne peut pas être un mot. Penser à ces cas fait partie de la construction d'un outil digne de confiance.",
+   "Erreurs fréquentes : (1) oublier un guillemet ou une parenthèse fermante ; (2) une indentation fausse ou mélangée en Python ; (3) écrire = au lieu de == dans une condition ; (4) calculer avec du texte, si bien que \"7\" + 3 devient \"73\" en JavaScript (et une erreur en Python) ; (5) croire que range(1, 5) inclut 5 ; (6) compter les positions d'une liste à partir de 1 au lieu de 0 ; (7) une boucle while dont la condition ne change jamais ; (8) utiliser print dans une fonction alors que la ligne suivante a besoin de la valeur de return ; (9) tester une seule entrée normale ; (10) taper tout un programme avant d'en exécuter la moindre partie. Entraîne-toi en prédisant ce que chaque petit programme affiche avant de l'exécuter, puis vérifie si tu avais raison."
   ],
   "ht": [
-   "Yon pwogram se yon lis enstriksyon egzat yon òdinatè swiv youn apre lòt. Òdinatè a fè egzakteman sa ou ekri — pa sa ou te vle di — kidonk ti detay tankou gimè, parantèz ak òtograf enpòtan.",
-   "Yon varyab se yon bwat ki gen non ki kenbe yon valè: pri = 4 mete 4 anba non pri. Ou ka chanje l pita: pri = pri * 2 fè l tounen 8.",
-   "Desizyon sèvi ak si/sinon (if/else): si laj >= 13 pwogram nan fè yon bagay, sinon (else) li fè yon lòt. Bouk yo repete: for i in range(1, 5) mache ak i = 1, 2, 3, 4 (dènye nonm nan pa ladan l).",
-   "Yon fonksyon se yon resèt ki gen non ou ka itilize plizyè fwa, li pran done epi li bay yon rezilta: def an_kg(liv): return liv * 0.4536. Apre sa an_kg(100) bay 45.36. Bon zouti fèt ak ti fonksyon ou ka teste youn pa youn.",
-   "Anvan ou kode, fè plan: ki pwoblèm zouti a rezoud, kisa k ap antre (done), kisa k ap soti (rezilta), e ki etap yo? Apre sa bati yon ti kras, teste yon ti kras. Teste ak done nòmal ak done etranj (0, nonm negatif, tèks vid) — se la erè yo kache.",
-   "Ki kote pou pratike: paran w ka enstale yon editè kòd, oswa ou ka sèvi ak konsòl navigatè a (peze F12, apre sa Console) pou JavaScript. Mande anvan: Akademi an anrejistre tan ou pase lwen paj leson an."
+   "Yon pwogram se yon lis enstriksyon egzak òdinatè a swiv youn apre lòt, depi anwo rive anba. Òdinatè a fè egzakteman sa ou ekri a — se pa sa ou te vle di a. Li pa janm devine. Se poutèt sa ti detay yo konte: yon gimè ou bliye, yon parantèz ou pa janm fèmen, yon lèt majiskil kote ki te dwe gen yon miniskil (Python ak JavaScript wè price ak Price tankou de non diferan). Lide a pi ansyen pase òdinatè elektwonik. An 1843, Ada Lovelace te pibliye yon metòd etap pa etap pou Machin Analitik Charles Babbage kalkile yon seri nonm. Nan ane 1950 yo, Grace Hopper te dirije travay sou konpilatè, pwogram ki tradui mo ki sanble ak anglè nan pwòp kòd machin nan. Guido van Rossum te pibliye Python pou premye fwa an 1991, ak objektif pou kòd la fasil pou li. Brendan Eich te kreye JavaScript an 1995 pou paj entènèt yo ka reyaji devan moun k ap li yo; jodi a li mache nan tout navigatè. W ap rankontre tou de, paske lide yo se menm, se sitou fason yo ekri a ki chanje.",
+   "Lè yon pwogram mal mache, gen de gwo kalite erè. Yon erè sentaks vle di òdinatè a pa menm ka li liy lan, tankou yon fraz ki gen move ponktiyasyon: print(\"Hello) gen yon gimè ki louvri men pa gen youn ki fèmen, kidonk Python kanpe epi li montre yon mesaj erè ak nimewo liy lan. Yon erè lojik pi difisil pou jwenn paske anyen pa avèti w: pwogram nan mache, men repons lan fo — pa egzanp ou tape + kote ou te vle mete *. Python fè atansyon ak endantasyon tou: liy ki nan yon if, nan yon bouk oswa nan yon fonksyon dwe deplase menm kantite espas (souvan 4). JavaScript sèvi ak akolad { } pito pou montre ki liy ki mache ansanm, epi li fini chak enstriksyon ak yon pwen vigil ;.",
+   "Yon varyab se yon bwat ki gen yon non epi ki kenbe yon valè. price = 4 mete 4 anba non price; price = price * 2 pran ansyen valè a, double l, epi remete 8 nan menm bwat la. Li siy = a tankou \"vin tounen\", pa \"egal\". Nan JavaScript, ou kreye yon varyab ak let: let price = 4;. Valè yo gen tip. Nonm yo ka antye (tankou 12) oswa gen yon pati desimal (\"float\", tankou 4.5 — nan kòd, ou ekri desimal la ak yon pwen). Tèks rele yon chèn karaktè (\"string\") epi li toujou ant gimè: \"Jacmel\". True ak False (true ak false nan JavaScript) rele booleyen: se repons pou kesyon wi-oswa-non. Tip la chanje sa yon operasyon fè: 5 + 5 bay 10, men \"5\" + \"5\" kole de moso tèks epi li bay \"55\". Tout sa yon moun tape ak input() nan Python rive tankou tèks, kidonk ou dwe chanje l an nonm ak int( ) oswa float( ) anvan ou kalkile; nan JavaScript ou sèvi ak Number( ).",
+   "Operatè kalkil yo se + ak − , * (fwa) ak / (divize). Python ajoute // pou divizyon antye (17 // 5 bay 3), epi tou de lang yo sèvi ak % pou rès la: 17 % 5 bay 2, paske 17 = 3 × 5 + 2. Rès la pi itil pase jan li sanble: n % 2 == 0 vre egzakteman lè n se yon nonm pè, epi minutes % 60 bay minit ki rete apre lè konplè yo. Lòd abityèl operasyon yo aplike: x * 2 + 1 miltipliye anvan, epi li adisyone apre; mete parantèz lè ou vle yon lòt bagay. Fè atansyon ak = ak ==: yon sèl = mete yon valè nan yon bwat, de == poze yon kesyon (\"èske yo egal?\"). JavaScript gen === tou, ki verifye si tip la se menm tou; sèvi avè l nan JavaScript.",
+   "Desizyon yo sèvi ak if (si) ak else (sinon), ak elif nan Python (else if nan JavaScript) pou ka ki nan mitan yo. Òdinatè a teste kondisyon yo depi anwo rive anba epi li egzekite sèlman premye blòk kote kondisyon an vre. Operatè konparezon yo se < (pi piti pase), > (pi gran pase), <= (pi piti oswa egal), >= (pi gran oswa egal), == (egal) ak != (pa egal). Ou ka mare kondisyon ak and ak or (&& ak || nan JavaScript). Lòd tès yo konte: si yon pwogram nòt mande anvan \"score >= 50\" epi apre sèlman \"score >= 90\", yon nòt 95 ap kanpe nan premye tès la epi yo p ap janm di li ekselan. Mete tès ki pi sevè a an premye.",
+   "Bouk yo repete etap pou ou pa oblije kopye menm liy lan plizyè fwa. Nan Python, for i in range(1, 5) egzekite blòk la ak i = 1, 2, 3 ak 4 — nonm final la pa ladan l. Nan JavaScript, for (let i = 0; i < 3; i++) kòmanse a 0, kontinye toutotan i < 3, epi ajoute 1 chak fwa (i++), kidonk li mache pou 0, 1 ak 2. Yon bouk while repete toutotan yon kondisyon rete vre: while saved < 1000 kontinye ajoute jiskaske objektif la rive. Si anyen andedan bouk la pa janm chanje kondisyon an, bouk la p ap janm kanpe; yo rele sa yon bouk enfini, epi ou kanpe l lè ou fèmen pwogram nan. Yon modèl ki trè komen se akimilatè a: ou mete total = 0 anvan bouk la epi ou ajoute ladan l andedan bouk la; nan fen, total kenbe sòm nan.",
+   "Yon lis (yo rele l \"array\" nan JavaScript) kenbe plizyè valè anba yon sèl non: scores = [4, 8, 15, 16]. Chak valè gen yon pozisyon yo rele endis, epi ou kòmanse konte a 0: scores[0] se 4 epi scores[3] se 16. len(scores) nan Python ak scores.length nan JavaScript bay konbyen valè ki genyen (isit la 4). Dènye endis la toujou 1 mwens pase longè a, kidonk si ou mande scores[4] se yon erè. Yon bouk for ka vizite chak valè youn apre lòt — for s in scores: — pou adisyone yo, jwenn pi gwo a, oswa konte konbyen ki pi plis pase 10.",
+   "Yon fonksyon se yon resèt ki gen yon non epi ou ka itilize l plizyè fwa. Li resevwa done, yo rele yo paramèt, epi li remèt yon rezilta ak return. Nan Python: def to_kg(pounds): return pounds * 0.4536. Nan JavaScript, se: function toKg(pounds) { return pounds * 0.4536; }. Lè sa a, to_kg(100) bay 45.36. Gen yon diferans ant return ak print: print sèlman montre yon valè sou ekran an, alòske return remèt valè a pou lòt kòd ka sèvi avè l. double(double(3)) mache sèlman paske double ki anndan an remèt 6, epi double ki deyò a fè l tounen 12. Bon zouti yo fèt ak ti fonksyon ki chak fè yon sèl travay epi ou ka teste yo youn pa youn.",
+   "Python ak JavaScript kote a kote: montre yon valè se print(x) ak console.log(x); yon nouvo varyab se x = 5 ak let x = 5;; yon blòk montre ak endantasyon nan Python ak { } nan JavaScript; yon desizyon se if x > 5: ak if (x > 5) { … }; wi ak non se True/False ak true/false; yon kòmantè — yon nòt pou moun, òdinatè a sote l — kòmanse ak # nan Python ak // nan JavaScript. Yo souvan chwazi Python pou done, syans ak pou aprann pwograme; JavaScript mache andedan paj entènèt ak anpil aplikasyon telefòn. Depi ou konn li youn, lòt la se sitou yon nouvo fason pou ekri.",
+   "Anvan ou ekri kòd, planifye zouti a an kat pati. Pwoblèm: ki travay li fè, e pou ki moun? Done k ap antre: ki enfòmasyon ki antre? Etap: kisa ki rive done yo, nan ki lòd? Rezilta: kisa ki soti, e sou ki fòm? Ekri etap yo an mo senp anvan — yo rele sa pseudo-kòd — pa egzanp: \"mande pri a; mande kantite atik; miltipliye; si gen 10 atik oswa plis, retire 10%; montre total la.\" Apre sa, bati yon ti kras epi teste yon ti kras: ekri kèk liy, egzekite yo, verifye yo, epi se sèlman apre ou ajoute pwochen pati a. Yon zouti ki grandi ak ti etap ou teste pi fasil pou repare pase youn ou ekri yon sèl kou.",
+   "Teste ak twa kalite done. Done nòmal se valè ou atann (100 liv). Done limit chita egzakteman sou bò yon règ (egzakteman 10 atik, lè rabè a kòmanse a 10). Done etranj se sa moun tape pa erè oswa espre: 0, yon nonm negatif, yon nonm ki trè gwo, oswa yon tèks vid. Kalkile bon repons lan ou menm anvan, epi konpare. Lè yon tès echwe, debogue san panik: li mesaj erè a ak nimewo liy li; fè yon tablo swivi kote ou ekri valè chak varyab apre chak liy; ajoute yon print( ) pou yon ti tan pou wè sa pwogram nan kenbe tout bon; esplike kòd la liy pa liy awotvwa, bay yon moun oswa yon objè sou tab ou, jiskaske ou tande etap ki fo a. Pwogramè yo toujou rakonte istwa 1947 la: ekip ki t ap fè òdinatè Harvard Mark II mache a te jwenn yon papiyon lannwit ki te kole nan yon rele, epi yo te kole l nan kaye bò a, an anglè, tankou \"premye vrè ka bug (ensèk) yo jwenn\".",
+   "Ti pwogram fè vrè travay toupatou. Yon machann ka sèvi ak kèk liy pou fè total yon kòmand epi aplike yon rabè; yon fanmi ka konvèti goud an dola ameriken lè yo tape to jodi a (to yo chanje chak jou, kidonk yon bon konvètisè mande to a olye li kenbe yon ansyen); yon klib ka konte vòt; yon gwoupman peyizan ka adisyone pwa rekòt yo. Sèvis lajan sou telefòn yo itilize ann Ayiti, nan Karayib la ak ann Afrik, modèl meteyo ki swiv siklòn yo atravè Atlantik la, ak zouti tradiksyon ki gen kreyòl ayisyen kounye a, tout chita sou menm blòk w ap aprann yo — varyab, desizyon, bouk ak fonksyon — repete plizyè milyon fwa. Pwogramè yo deside tou kisa yon zouti dwe refize: yon pwa pa ka negatif, yon pri pa ka yon mo. Reflechi sou ka sa yo fè pati bati yon bagay moun ka fè konfyans.",
+   "Erè moun fè souvan: (1) bliye yon gimè oswa yon parantèz ki fèmen; (2) move endantasyon oswa endantasyon melanje nan Python; (3) ekri = kote ou vle di == nan yon kondisyon; (4) fè kalkil ak tèks, kidonk \"7\" + 3 tounen \"73\" nan JavaScript (ak yon erè nan Python); (5) kwè range(1, 5) gen 5 ladan l; (6) konte pozisyon nan yon lis depi 1 olye 0; (7) yon bouk while kote kondisyon an pa janm chanje; (8) sèvi ak print andedan yon fonksyon lè liy apre a bezwen valè return lan; (9) teste yon sèl done nòmal; (10) tape tout yon pwogram anvan ou egzekite ti moso ladan l. Pratike lè ou predi sa chak ti pwogram ap montre anvan ou egzekite l, epi verifye si ou te gen rezon."
+  ],
+  "es": [
+   "Un programa es una lista de instrucciones exactas que la computadora sigue una tras otra, de arriba abajo. La computadora hace exactamente lo que escribiste, no lo que querías decir. Nunca adivina. Por eso los detalles pequeños importan: unas comillas olvidadas, un paréntesis que nunca se cierra, una mayúscula donde debía ir una minúscula (Python y JavaScript tratan price y Price como dos nombres distintos). La idea es más antigua que las computadoras electrónicas. En 1843 Ada Lovelace publicó un método paso a paso para que la máquina analítica de Charles Babbage calculara una serie de números. En los años cincuenta, Grace Hopper dirigió el trabajo sobre compiladores, programas que traducen palabras parecidas al inglés al código propio de la máquina. Guido van Rossum publicó Python por primera vez en 1991, con el objetivo de un código fácil de leer. Brendan Eich creó JavaScript en 1995 para que las páginas web reaccionaran ante el lector; hoy funciona en todos los navegadores. Vas a conocer los dos, porque las ideas son las mismas y casi solo cambia la forma de escribirlas.",
+   "Cuando un programa falla, hay dos grandes tipos de error. Un error de sintaxis significa que la computadora ni siquiera puede leer la línea, como una oración mal puntuada: print(\"Hello) tiene comillas que abren pero no comillas que cierran, así que Python se detiene y muestra un mensaje de error con el número de línea. Un error de lógica es más difícil de encontrar porque nada te avisa: el programa funciona, pero la respuesta es incorrecta; por ejemplo, escribiste + donde querías *. Python también presta atención a la sangría: las líneas que pertenecen a un if, a un bucle o a una función deben moverse hacia dentro el mismo número de espacios (normalmente 4). JavaScript usa llaves { } para mostrar qué líneas van juntas y termina cada instrucción con punto y coma ;.",
+   "Una variable es una caja con nombre que guarda un valor. price = 4 guarda 4 con el nombre price; price = price * 2 toma el valor anterior, lo duplica y vuelve a poner 8 en la misma caja. Lee el signo = como «pasa a ser», no como «es igual a». En JavaScript se crea una variable con let: let price = 4;. Los valores tienen tipos. Los números pueden ser enteros (como 12) o tener parte decimal («float», como 4.5; en el código, el decimal se escribe con punto). El texto se llama cadena («string») y siempre va entre comillas: \"Jacmel\". True y False (true y false en JavaScript) se llaman booleanos: son las respuestas a preguntas de sí o no. El tipo cambia lo que hace una operación: 5 + 5 da 10, pero \"5\" + \"5\" une dos trozos de texto y da \"55\". Todo lo que una persona escribe con input() en Python llega como texto, así que hay que convertirlo en número con int( ) o float( ) antes de calcular; en JavaScript se usa Number( ).",
+   "Los operadores matemáticos son + y − , * (por) y / (dividido entre). Python añade // para la división entera (17 // 5 da 3), y los dos lenguajes usan % para el resto: 17 % 5 da 2, porque 17 = 3 × 5 + 2. El resto es más útil de lo que parece: n % 2 == 0 es verdadero exactamente cuando n es par, y minutes % 60 da los minutos que sobran después de las horas completas. Se aplica el orden habitual de las operaciones: x * 2 + 1 primero multiplica y después suma; usa paréntesis si quieres otra cosa. Cuidado con = y ==: un solo = guarda un valor en una caja, dos == hacen una pregunta («¿son iguales?»). JavaScript también tiene ===, que comprueba además que el tipo sea el mismo; úsalo en JavaScript.",
+   "Las decisiones usan if (si) y else (si no), con elif en Python (else if en JavaScript) para los casos intermedios. La computadora prueba las condiciones de arriba abajo y ejecuta solo el primer bloque cuya condición es verdadera. Los operadores de comparación son < (menor que), > (mayor que), <= (menor o igual que), >= (mayor o igual que), == (igual a) y != (distinto de). Puedes unir condiciones con and y or (&& y || en JavaScript). El orden de las pruebas importa: si un programa de notas pregunta primero «score >= 50» y solo después «score >= 90», una nota de 95 se queda en la primera prueba y nunca se llama excelente. Pon primero la prueba más exigente.",
+   "Los bucles repiten pasos para que no tengas que copiar la misma línea muchas veces. En Python, for i in range(1, 5) ejecuta el bloque con i = 1, 2, 3 y 4: el número final no se incluye. En JavaScript, for (let i = 0; i < 3; i++) empieza en 0, sigue mientras i < 3 y suma 1 cada vez (i++), así que se ejecuta para 0, 1 y 2. Un bucle while se repite mientras una condición siga siendo verdadera: while saved < 1000 sigue sumando hasta alcanzar la meta. Si nada dentro del bucle cambia nunca la condición, el bucle no se detiene nunca; se llama bucle infinito, y se detiene cerrando el programa. Un patrón muy común es el acumulador: se pone total = 0 antes del bucle y se le suma dentro del bucle; al final, total contiene la suma.",
+   "Una lista (llamada arreglo, «array», en JavaScript) guarda muchos valores con un solo nombre: scores = [4, 8, 15, 16]. Cada valor tiene una posición llamada índice, y se empieza a contar en 0: scores[0] es 4 y scores[3] es 16. len(scores) en Python y scores.length en JavaScript dan cuántos valores hay (aquí 4). El último índice siempre es uno menos que la longitud, así que pedir scores[4] es un error. Un bucle for puede visitar cada valor por turno —for s in scores:— para sumarlos, encontrar el mayor o contar cuántos pasan de 10.",
+   "Una función es una receta con nombre que se puede volver a usar. Recibe entradas, llamadas parámetros, y devuelve un resultado con return. En Python: def to_kg(pounds): return pounds * 0.4536. En JavaScript, es: function toKg(pounds) { return pounds * 0.4536; }. Entonces to_kg(100) da 45,36. Hay una diferencia entre return y print: print solo muestra un valor en la pantalla, mientras que return devuelve el valor para que otro código pueda usarlo. double(double(3)) funciona solo porque el double de dentro devuelve 6, que el double de fuera convierte en 12. Las buenas herramientas se construyen con funciones pequeñas que hacen un solo trabajo cada una y que se pueden probar de una en una.",
+   "Python y JavaScript lado a lado: mostrar un valor es print(x) y console.log(x); una variable nueva es x = 5 y let x = 5;; un bloque se marca con sangría en Python y con { } en JavaScript; una decisión es if x > 5: e if (x > 5) { … }; sí y no son True/False y true/false; un comentario —una nota para las personas que la computadora salta— empieza con # en Python y con // en JavaScript. Python se elige a menudo para datos, ciencia y para aprender a programar; JavaScript funciona dentro de las páginas web y de muchas aplicaciones de teléfono. Cuando sabes leer uno, el otro es sobre todo una nueva forma de escribir.",
+   "Antes de escribir código, planifica la herramienta en cuatro partes. Problema: ¿qué trabajo hace y para quién? Entradas: ¿qué información entra? Pasos: ¿qué les pasa a las entradas y en qué orden? Salidas: ¿qué sale y de qué forma? Escribe primero los pasos con palabras sencillas —esto se llama pseudocódigo—, por ejemplo: «pedir el precio; pedir el número de artículos; multiplicar; si hay 10 artículos o más, quitar el 10 %; mostrar el total». Después construye un poco y prueba un poco: escribe unas líneas, ejecútalas, compruébalas y solo entonces añade la parte siguiente. Una herramienta que crece en pasos pequeños y probados es mucho más fácil de arreglar que una escrita de una sola vez.",
+   "Prueba con tres tipos de entrada. Las entradas normales son los valores que esperas (100 libras). Las entradas límite están justo en el borde de una regla (exactamente 10 artículos, cuando el descuento empieza en 10). Las entradas inusuales son las que la gente escribe por error o a propósito: 0, un número negativo, un número muy grande o un texto vacío. Calcula tú primero la respuesta correcta y luego compara. Cuando una prueba falla, depura con calma: lee el mensaje de error y su número de línea; haz una tabla de seguimiento anotando el valor de cada variable después de cada línea; añade un print( ) provisional para ver lo que el programa guarda de verdad; explica el código línea por línea en voz alta, a una persona o a un objeto de tu mesa, hasta oír el paso que está mal. Los programadores todavía cuentan la historia de 1947: el equipo de la computadora Harvard Mark II encontró una polilla atrapada en un relé y la pegó en el cuaderno de registro, en inglés, como el «primer caso real de bug (bicho) encontrado».",
+   "Los programas pequeños hacen trabajo real en todas partes. Una vendedora del mercado puede usar unas pocas líneas para sumar un pedido y aplicar un descuento; una familia puede convertir gourdes en dólares estadounidenses escribiendo la tasa del día (las tasas cambian cada día, así que un buen convertidor pide la tasa en lugar de guardar una vieja); un club puede contar votos; un grupo de agricultores puede sumar el peso de las cosechas. Los servicios de dinero móvil que se usan en Haití, el Caribe y África, los modelos del tiempo que siguen los huracanes a través del Atlántico y las herramientas de traducción que ya incluyen el criollo haitiano se basan en los mismos bloques que estás aprendiendo —variables, decisiones, bucles y funciones— repetidos millones de veces. Los programadores también deciden qué debe rechazar una herramienta: un peso no puede ser negativo y un precio no puede ser una palabra. Pensar en esos casos es parte de construir algo en lo que la gente pueda confiar.",
+   "Errores frecuentes: (1) olvidar unas comillas o un paréntesis de cierre; (2) sangría incorrecta o mezclada en Python; (3) escribir = cuando quieres decir == en una condición; (4) calcular con texto, de modo que \"7\" + 3 se convierte en \"73\" en JavaScript (y en un error en Python); (5) esperar que range(1, 5) incluya el 5; (6) contar las posiciones de una lista desde 1 en lugar de 0; (7) un bucle while cuya condición nunca cambia; (8) usar print dentro de una función cuando la línea siguiente necesita el valor de return; (9) probar solo una entrada normal; (10) escribir todo un programa antes de ejecutar alguna parte. Practica prediciendo lo que imprime cada programa corto antes de ejecutarlo, y luego comprueba si acertaste."
   ]
  },
  "examples": [
@@ -59,7 +95,8 @@
    "q": {
     "en": "Plan and write a pounds-to-kilograms converter in Python.",
     "fr": "Planifie et écris un convertisseur de livres en kilogrammes en Python.",
-    "ht": "Planifye epi ekri yon konvètisè liv an kilogram an Python."
+    "ht": "Planifye epi ekri yon konvètisè liv an kilogram an Python.",
+    "es": "Planifica y escribe en Python un convertidor de libras a kilogramos."
    },
    "code": "def to_kg(pounds):\n    return pounds * 0.4536\n\nweight = float(input(\"Weight in pounds: \"))\nif weight < 0:\n    print(\"A weight cannot be negative.\")\nelse:\n    print(weight, \"lb =\", round(to_kg(weight), 1), \"kg\")",
    "steps": {
@@ -86,7 +123,215 @@
      "Fonksyon to_kg la fè kalkil la, kidonk ou ka itilize l ankò epi teste l apa.",
      "if/else la refize pwa negatif — yon done etranj nou kenbe anvan li bay yon repons ki pa gen sans.",
      "Tès: 100 lb → 45.4 kg; 0 lb → 0 kg; −5 → mesaj avètisman an."
+    ],
+    "es": [
+     "Problema: las básculas de Estados Unidos muestran libras, pero la ciencia y la mayoría de los países usan kilogramos.",
+     "Entrada: un peso en libras. Salida: el mismo peso en kilogramos.",
+     "Paso: kilogramos = libras × 0,4536 (1 lb = 0,45359237 kg exactamente).",
+     "La función to_kg hace el cálculo, así que se puede volver a usar y probar por separado.",
+     "El if/else rechaza los pesos negativos: una entrada inusual se detiene antes de dar una respuesta absurda.",
+     "Prueba: 100 lb → 45,4 kg; 0 lb → 0 kg; −5 → el mensaje de aviso."
     ]
+   }
+  },
+  {
+   "q": {
+    "en": "Trace this Python program with a trace table and say what it prints.",
+    "fr": "Suis ce programme Python avec un tableau de suivi et dis ce qu'il affiche.",
+    "ht": "Swiv pwogram Python sa a ak yon tablo swivi epi di sa li montre.",
+    "es": "Sigue este programa de Python con una tabla de seguimiento y di qué imprime."
+   },
+   "code": "total = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        total = total + i\nprint(total)",
+   "steps": {
+    "en": [
+     "range(1, 6) gives i = 1, 2, 3, 4, 5 (6 is not included).",
+     "i = 1: 1 % 2 is 1, not 0, so nothing is added. total = 0.",
+     "i = 2: 2 % 2 is 0, so total = 0 + 2 = 2.",
+     "i = 3: odd, nothing added. total = 2.",
+     "i = 4: 4 % 2 is 0, so total = 2 + 4 = 6.",
+     "i = 5: odd, nothing added. total = 6.",
+     "The print is not indented, so it runs once, after the loop: it prints 6 — the sum of the even numbers from 1 to 5."
+    ],
+    "fr": [
+     "range(1, 6) donne i = 1, 2, 3, 4, 5 (6 n'est pas inclus).",
+     "i = 1 : 1 % 2 vaut 1, pas 0, donc rien n'est ajouté. total = 0.",
+     "i = 2 : 2 % 2 vaut 0, donc total = 0 + 2 = 2.",
+     "i = 3 : impair, rien n'est ajouté. total = 2.",
+     "i = 4 : 4 % 2 vaut 0, donc total = 2 + 4 = 6.",
+     "i = 5 : impair, rien n'est ajouté. total = 6.",
+     "Le print n'est pas indenté, il s'exécute donc une seule fois, après la boucle : il affiche 6 — la somme des nombres pairs de 1 à 5."
+    ],
+    "ht": [
+     "range(1, 6) bay i = 1, 2, 3, 4, 5 (6 pa ladan l).",
+     "i = 1: 1 % 2 bay 1, pa 0, kidonk yo pa ajoute anyen. total = 0.",
+     "i = 2: 2 % 2 bay 0, kidonk total = 0 + 2 = 2.",
+     "i = 3: enpè, yo pa ajoute anyen. total = 2.",
+     "i = 4: 4 % 2 bay 0, kidonk total = 2 + 4 = 6.",
+     "i = 5: enpè, yo pa ajoute anyen. total = 6.",
+     "print la pa gen endantasyon, kidonk li mache yon sèl fwa, apre bouk la: li montre 6 — sòm nonm pè ki soti 1 rive 5 yo."
+    ],
+    "es": [
+     "range(1, 6) da i = 1, 2, 3, 4, 5 (el 6 no se incluye).",
+     "i = 1: 1 % 2 es 1, no 0, así que no se suma nada. total = 0.",
+     "i = 2: 2 % 2 es 0, así que total = 0 + 2 = 2.",
+     "i = 3: impar, no se suma nada. total = 2.",
+     "i = 4: 4 % 2 es 0, así que total = 2 + 4 = 6.",
+     "i = 5: impar, no se suma nada. total = 6.",
+     "El print no tiene sangría, así que se ejecuta una sola vez, después del bucle: imprime 6, la suma de los números pares del 1 al 5."
+    ]
+   },
+   "answer": {
+    "en": "It prints 6.",
+    "fr": "Il affiche 6.",
+    "ht": "Li montre 6.",
+    "es": "Imprime 6."
+   }
+  },
+  {
+   "q": {
+    "en": "A JavaScript tool adds a number typed in a box to 3, but shows 73 instead of 10. Find the bug and fix it.",
+    "fr": "Un outil JavaScript ajoute à 3 un nombre tapé dans une case, mais il affiche 73 au lieu de 10. Trouve le bug et corrige-le.",
+    "ht": "Yon zouti JavaScript ajoute yon nonm yo tape nan yon bwat ak 3, men li montre 73 olye 10. Jwenn bug la epi korije l.",
+    "es": "Una herramienta de JavaScript suma 3 a un número escrito en una casilla, pero muestra 73 en lugar de 10. Encuentra el error y corrígelo."
+   },
+   "code": "let a = \"7\";   // what a person typed: text\nlet b = 3;\nconsole.log(a + b);          // 73\nconsole.log(Number(a) + b);  // 10",
+   "steps": {
+    "en": [
+     "Read the values: a holds \"7\" in quotation marks, so it is text (a string). b holds the number 3.",
+     "When one side of + is text, JavaScript joins instead of adding: \"7\" + 3 becomes the text \"73\". No error appears, so this is a logic error.",
+     "Fix: turn the text into a number first with Number(a), which gives 7.",
+     "Number(a) + b = 7 + 3 = 10. ✅",
+     "Test an unusual input too: Number(\"hello\") gives NaN (\"not a number\"), so a careful tool checks for that and shows a message instead of a wrong total.",
+     "In Python the same mistake, \"7\" + 3, stops with an error message, and the fix is int(\"7\") + 3."
+    ],
+    "fr": [
+     "Lis les valeurs : a contient \"7\" entre guillemets, c'est donc du texte (une chaîne). b contient le nombre 3.",
+     "Quand un côté du + est du texte, JavaScript colle au lieu d'additionner : \"7\" + 3 devient le texte \"73\". Aucune erreur n'apparaît : c'est une erreur de logique.",
+     "Correction : transforme d'abord le texte en nombre avec Number(a), qui donne 7.",
+     "Number(a) + b = 7 + 3 = 10. ✅",
+     "Teste aussi une entrée inhabituelle : Number(\"hello\") donne NaN (« pas un nombre ») ; un outil soigné le vérifie et affiche un message au lieu d'un total faux.",
+     "En Python, la même erreur, \"7\" + 3, s'arrête avec un message d'erreur, et la correction est int(\"7\") + 3."
+    ],
+    "ht": [
+     "Li valè yo: a kenbe \"7\" ant gimè, kidonk se tèks (yon chèn). b kenbe nonm 3.",
+     "Lè yon bò + la se tèks, JavaScript kole olye li adisyone: \"7\" + 3 tounen tèks \"73\". Pa gen erè ki parèt, kidonk se yon erè lojik.",
+     "Koreksyon: chanje tèks la an nonm anvan ak Number(a), ki bay 7.",
+     "Number(a) + b = 7 + 3 = 10. ✅",
+     "Teste yon done etranj tou: Number(\"hello\") bay NaN (\"se pa yon nonm\"), kidonk yon zouti byen fèt verifye sa epi montre yon mesaj olye yon fo total.",
+     "Nan Python, menm erè a, \"7\" + 3, kanpe ak yon mesaj erè, epi koreksyon an se int(\"7\") + 3."
+    ],
+    "es": [
+     "Lee los valores: a guarda \"7\" entre comillas, así que es texto (una cadena). b guarda el número 3.",
+     "Cuando un lado del + es texto, JavaScript une en lugar de sumar: \"7\" + 3 se convierte en el texto \"73\". No aparece ningún error, así que es un error de lógica.",
+     "Corrección: convierte primero el texto en número con Number(a), que da 7.",
+     "Number(a) + b = 7 + 3 = 10. ✅",
+     "Prueba también una entrada inusual: Number(\"hello\") da NaN («no es un número»), así que una herramienta cuidadosa lo comprueba y muestra un mensaje en lugar de un total equivocado.",
+     "En Python, el mismo error, \"7\" + 3, se detiene con un mensaje de error, y la corrección es int(\"7\") + 3."
+    ]
+   },
+   "answer": {
+    "en": "Change a + b to Number(a) + b: it shows 10.",
+    "fr": "Remplace a + b par Number(a) + b : il affiche 10.",
+    "ht": "Chanje a + b an Number(a) + b: li montre 10.",
+    "es": "Cambia a + b por Number(a) + b: muestra 10."
+   }
+  },
+  {
+   "q": {
+    "en": "A market stall sells items at a price each; an order of 10 items or more gets 10% off. Write the function in Python and in JavaScript and test it with a normal, a boundary and a just-below-boundary input (made-up prices in gourdes).",
+    "fr": "Un étal de marché vend des articles à un prix unitaire ; une commande de 10 articles ou plus a 10 % de réduction. Écris la fonction en Python et en JavaScript et teste-la avec une entrée normale, une entrée limite et une entrée juste en dessous de la limite (prix inventés en gourdes).",
+    "ht": "Yon ti machann nan mache vann atik a yon pri chak; yon kòmand 10 atik oswa plis jwenn 10% rabè. Ekri fonksyon an an Python ak an JavaScript epi teste l ak yon done nòmal, yon done limit ak yon done ki jis anba limit la (pri envante an goud).",
+    "es": "Un puesto del mercado vende artículos a un precio por unidad; un pedido de 10 artículos o más tiene un 10 % de descuento. Escribe la función en Python y en JavaScript y pruébala con una entrada normal, una entrada límite y una justo por debajo del límite (precios inventados en gourdes)."
+   },
+   "code": "# Python\ndef stall_total(price, qty):\n    total = price * qty\n    if qty >= 10:\n        total = total * 9 / 10   # 10% off\n    return total\n\nprint(stall_total(25, 12))   # 270.0\nprint(stall_total(25, 10))   # 225.0\nprint(stall_total(25, 9))    # 225\n\n// JavaScript\nfunction stallTotal(price, qty) {\n  let total = price * qty;\n  if (qty >= 10) {\n    total = total * 9 / 10;   // 10% off\n  }\n  return total;\n}",
+   "steps": {
+    "en": [
+     "Plan — inputs: price and qty (quantity). Output: the total. Steps: multiply; if qty is 10 or more, take off 10%; return the total.",
+     "Taking off 10% leaves 90%, so the program multiplies by 9 and divides by 10.",
+     "Normal test, 12 items at 25: 25 × 12 = 300; 12 ≥ 10, so 300 × 9 ÷ 10 = 270. The program prints 270.0 ✅ (Python shows .0 after a division; JavaScript shows 270).",
+     "Boundary test, exactly 10 items: 25 × 10 = 250; 10 ≥ 10 is true, so 250 × 9 ÷ 10 = 225 ✅. If the code had used > instead of >=, this customer would wrongly pay 250.",
+     "Just below, 9 items: 25 × 9 = 225; 9 ≥ 10 is false, so there is no discount: 225 ✅.",
+     "Notice: 9 items and 10 items cost the same, 225 gourdes. The code is right; the test showed something about the rule itself that the seller may want to think about."
+    ],
+    "fr": [
+     "Plan — entrées : price (prix) et qty (quantité). Sortie : le total. Étapes : multiplier ; si qty vaut 10 ou plus, enlever 10 % ; rendre le total.",
+     "Enlever 10 % laisse 90 % : le programme multiplie donc par 9 et divise par 10.",
+     "Test normal, 12 articles à 25 : 25 × 12 = 300 ; 12 ≥ 10, donc 300 × 9 ÷ 10 = 270. Le programme affiche 270.0 ✅ (Python montre .0 après une division ; JavaScript affiche 270).",
+     "Test limite, exactement 10 articles : 25 × 10 = 250 ; 10 ≥ 10 est vrai, donc 250 × 9 ÷ 10 = 225 ✅. Si le code avait utilisé > au lieu de >=, ce client paierait 250 à tort.",
+     "Juste en dessous, 9 articles : 25 × 9 = 225 ; 9 ≥ 10 est faux, donc pas de réduction : 225 ✅.",
+     "Remarque : 9 articles et 10 articles coûtent la même chose, 225 gourdes. Le code est juste ; le test a montré quelque chose sur la règle elle-même, à laquelle la marchande voudra peut-être réfléchir."
+    ],
+    "ht": [
+     "Plan — done k ap antre: price (pri) ak qty (kantite). Rezilta: total la. Etap: miltipliye; si qty se 10 oswa plis, retire 10%; remèt total la.",
+     "Lè ou retire 10%, li rete 90%, kidonk pwogram nan miltipliye pa 9 epi divize pa 10.",
+     "Tès nòmal, 12 atik a 25: 25 × 12 = 300; 12 ≥ 10, kidonk 300 × 9 ÷ 10 = 270. Pwogram nan montre 270.0 ✅ (Python montre .0 apre yon divizyon; JavaScript montre 270).",
+     "Tès limit, egzakteman 10 atik: 25 × 10 = 250; 10 ≥ 10 vre, kidonk 250 × 9 ÷ 10 = 225 ✅. Si kòd la te sèvi ak > olye >=, kliyan sa a ta peye 250 pa erè.",
+     "Jis anba, 9 atik: 25 × 9 = 225; 9 ≥ 10 fo, kidonk pa gen rabè: 225 ✅.",
+     "Remake: 9 atik ak 10 atik koute menm pri a, 225 goud. Kòd la bon; tès la montre yon bagay sou règ la li menm, machann nan ka vle reflechi sou li."
+    ],
+    "es": [
+     "Plan — entradas: price (precio) y qty (cantidad). Salida: el total. Pasos: multiplicar; si qty es 10 o más, quitar el 10 %; devolver el total.",
+     "Quitar el 10 % deja el 90 %, así que el programa multiplica por 9 y divide entre 10.",
+     "Prueba normal, 12 artículos a 25: 25 × 12 = 300; 12 ≥ 10, así que 300 × 9 ÷ 10 = 270. El programa imprime 270.0 ✅ (Python muestra .0 después de una división; JavaScript muestra 270).",
+     "Prueba límite, exactamente 10 artículos: 25 × 10 = 250; 10 ≥ 10 es verdadero, así que 250 × 9 ÷ 10 = 225 ✅. Si el código hubiera usado > en lugar de >=, este cliente pagaría 250 por error.",
+     "Justo por debajo, 9 artículos: 25 × 9 = 225; 9 ≥ 10 es falso, así que no hay descuento: 225 ✅.",
+     "Fíjate: 9 artículos y 10 artículos cuestan lo mismo, 225 gourdes. El código está bien; la prueba mostró algo sobre la propia regla, en lo que la vendedora quizá quiera pensar."
+    ]
+   },
+   "answer": {
+    "en": "12 items → 270, 10 items → 225, 9 items → 225 gourdes.",
+    "fr": "12 articles → 270, 10 articles → 225, 9 articles → 225 gourdes.",
+    "ht": "12 atik → 270, 10 atik → 225, 9 atik → 225 goud.",
+    "es": "12 artículos → 270, 10 artículos → 225, 9 artículos → 225 gourdes."
+   }
+  },
+  {
+   "q": {
+    "en": "Rose saves 150 gourdes a week toward a goal of 1,000 gourdes (made-up numbers). Use a while loop to find how many weeks she needs and how much she will have then.",
+    "fr": "Rose épargne 150 gourdes par semaine pour atteindre un objectif de 1 000 gourdes (nombres inventés). Utilise une boucle while pour trouver combien de semaines il lui faut et combien elle aura alors.",
+    "ht": "Rose ekonomize 150 goud chak semèn pou rive nan yon objektif 1 000 goud (nonm envante). Sèvi ak yon bouk while pou jwenn konbyen semèn li bezwen ak konbyen kòb li ap genyen lè sa a.",
+    "es": "Rose ahorra 150 gourdes por semana para una meta de 1000 gourdes (números inventados). Usa un bucle while para hallar cuántas semanas necesita y cuánto tendrá entonces."
+   },
+   "code": "saved = 0\nweeks = 0\nwhile saved < 1000:\n    saved = saved + 150\n    weeks = weeks + 1\nprint(weeks, saved)",
+   "steps": {
+    "en": [
+     "Before the loop: saved = 0, weeks = 0. The condition 0 < 1000 is true, so the loop starts.",
+     "Each time round, saved grows by 150 and weeks by 1: after week 1, 150; week 2, 300; week 3, 450; week 4, 600; week 5, 750; week 6, 900.",
+     "After week 6, 900 < 1000 is still true, so the loop runs again: week 7, saved = 1,050.",
+     "Now 1,050 < 1000 is false, so the loop stops and the program prints 7 1050.",
+     "Check without the program: 1000 ÷ 150 ≈ 6.67, and part of a week does not count, so she needs 7 weeks; 7 × 150 = 1,050 ✅.",
+     "Bug to avoid: if you forget the line saved = saved + 150, saved stays 0, the condition is always true, and the loop never stops (an infinite loop)."
+    ],
+    "fr": [
+     "Avant la boucle : saved = 0, weeks = 0. La condition 0 < 1000 est vraie, la boucle commence donc.",
+     "À chaque tour, saved augmente de 150 et weeks de 1 : après la semaine 1, 150 ; semaine 2, 300 ; semaine 3, 450 ; semaine 4, 600 ; semaine 5, 750 ; semaine 6, 900.",
+     "Après la semaine 6, 900 < 1000 est encore vrai, la boucle tourne donc encore : semaine 7, saved = 1 050.",
+     "Maintenant 1 050 < 1000 est faux : la boucle s'arrête et le programme affiche 7 1050.",
+     "Vérification sans le programme : 1000 ÷ 150 ≈ 6,67, et une partie de semaine ne compte pas, il lui faut donc 7 semaines ; 7 × 150 = 1 050 ✅.",
+     "Bug à éviter : si tu oublies la ligne saved = saved + 150, saved reste à 0, la condition est toujours vraie et la boucle ne s'arrête jamais (boucle infinie)."
+    ],
+    "ht": [
+     "Anvan bouk la: saved = 0, weeks = 0. Kondisyon 0 < 1000 vre, kidonk bouk la kòmanse.",
+     "Chak tou, saved monte 150 epi weeks monte 1: apre semèn 1, 150; semèn 2, 300; semèn 3, 450; semèn 4, 600; semèn 5, 750; semèn 6, 900.",
+     "Apre semèn 6, 900 < 1000 toujou vre, kidonk bouk la fè yon lòt tou: semèn 7, saved = 1 050.",
+     "Kounye a 1 050 < 1000 fo, kidonk bouk la kanpe epi pwogram nan montre 7 1050.",
+     "Verifye san pwogram nan: 1000 ÷ 150 ≈ 6.67, epi yon moso semèn pa konte, kidonk li bezwen 7 semèn; 7 × 150 = 1 050 ✅.",
+     "Bug pou evite: si ou bliye liy saved = saved + 150 la, saved rete 0, kondisyon an toujou vre, epi bouk la pa janm kanpe (yon bouk enfini)."
+    ],
+    "es": [
+     "Antes del bucle: saved = 0, weeks = 0. La condición 0 < 1000 es verdadera, así que el bucle empieza.",
+     "En cada vuelta, saved aumenta 150 y weeks aumenta 1: tras la semana 1, 150; semana 2, 300; semana 3, 450; semana 4, 600; semana 5, 750; semana 6, 900.",
+     "Tras la semana 6, 900 < 1000 sigue siendo verdadero, así que el bucle da otra vuelta: semana 7, saved = 1050.",
+     "Ahora 1050 < 1000 es falso, así que el bucle se detiene y el programa imprime 7 1050.",
+     "Comprobación sin el programa: 1000 ÷ 150 ≈ 6,67, y una parte de semana no cuenta, así que necesita 7 semanas; 7 × 150 = 1050 ✅.",
+     "Error que hay que evitar: si olvidas la línea saved = saved + 150, saved se queda en 0, la condición siempre es verdadera y el bucle nunca se detiene (un bucle infinito)."
+    ]
+   },
+   "answer": {
+    "en": "7 weeks; she will have 1,050 gourdes.",
+    "fr": "7 semaines ; elle aura 1 050 gourdes.",
+    "ht": "7 semèn; l ap gen 1 050 goud.",
+    "es": "7 semanas; tendrá 1050 gourdes."
    }
   }
  ],
