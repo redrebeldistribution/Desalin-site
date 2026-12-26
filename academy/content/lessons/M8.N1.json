@@ -5,7 +5,8 @@
  "title": {
   "en": "Powers, zero and negative indices, and standard form",
   "fr": "Puissances, exposants nuls et négatifs, écriture scientifique",
-  "ht": "Pisans, ekspozan zewo ak negatif, ak fòm estanda"
+  "ht": "Pisans, ekspozan zewo ak negatif, ak fòm estanda",
+  "es": "Potencias, exponentes cero y negativos, y notación científica"
  },
  "goals": {
   "en": [
@@ -25,6 +26,12 @@
    "Eksplike poukisa a⁰ = 1 epi a⁻ⁿ = 1/aⁿ",
    "Ekri gwo nonm ak ti nonm an fòm estanda",
    "Miltipliye ak divize nonm ki an fòm estanda"
+  ],
+  "es": [
+   "Usar las tres leyes de los exponentes",
+   "Explicar por qué a⁰ = 1 y a⁻ⁿ = 1/aⁿ",
+   "Escribir números muy grandes y muy pequeños en notación científica",
+   "Multiplicar y dividir números en notación científica"
   ]
  },
  "explain": {
@@ -33,39 +40,88 @@
    "Three laws follow from counting the factors. Multiplying: aᵐ × aⁿ = aᵐ⁺ⁿ (2³ × 2⁴ has 3 + 4 = 7 twos). Dividing: aᵐ ÷ aⁿ = aᵐ⁻ⁿ (twos cancel in pairs). Power of a power: (aᵐ)ⁿ = aᵐⁿ ((2³)² is three twos, twice: 6 twos). The laws only work when the bases are the same.",
    "Zero and negative indices keep the pattern going. Each step down divides by the base: 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4. So a⁰ = 1 for any a that is not 0, and a⁻ⁿ = 1/aⁿ. A negative index makes a fraction, not a negative number.",
    "Standard form (scientific notation) writes a number as A × 10ⁿ, where 1 ≤ A < 10 and n is a whole number. 45 000 = 4.5 × 10⁴ and 0.00072 = 7.2 × 10⁻⁴. Big numbers get a positive power of ten, small numbers a negative one.",
-   "To multiply or divide in standard form, deal with the front numbers and the powers of ten separately, then tidy up so the front number is between 1 and 10. Typing tip: use the ^ key, so 3 × 10⁹ is typed 3*10^9 or 3×10^9.",
+   "To multiply or divide in standard form, deal with the front numbers and the powers of ten separately, then tidy up so the front number is between 1 and 10.",
    "WHY THE LAWS WORK. You never have to memorise a law you can rebuild. Write the powers out in full and count. 5² × 5³ is (5 × 5) × (5 × 5 × 5): five fives, so 5⁵. 5⁵ ÷ 5² is five fives on top and two underneath: two pairs cancel and three fives are left, so 5³. (5²)³ is 5² × 5² × 5²: three groups of two fives, so 5⁶. Adding, subtracting or multiplying the indices is only a fast way of counting factors. If you forget a law in a test, try it with small numbers and count.",
+   "LETTERS, BRACKETS AND NEGATIVE BASES. The same laws work when the base is a letter, because a letter stands for a number. With letters, deal with the numbers in front (the coefficients) and the powers separately. 3x² × 4x⁵: multiply the numbers, 3 × 4 = 12, and add the indices, 2 + 5 = 7, so the answer is 12x⁷. 20y⁶ ÷ 5y²: divide the numbers, 20 ÷ 5 = 4, and subtract the indices, 6 − 2 = 4, so 4y⁴. When a whole bracket is raised to a power, every factor inside gets the power: (ab)ⁿ = aⁿbⁿ. So (2x³)⁴ = 2⁴ × (x³)⁴ = 16x¹². The 2 must be raised to the power 4 as well; leaving it as 2x¹² is one of the most common mistakes. A fraction works the same way: (x/3)² = x²/9. Negative bases need care with brackets. (−2)⁴ means (−2) × (−2) × (−2) × (−2) = 16, because an even number of minus signs gives a positive answer. (−2)³ = −8, because an odd number of minus signs gives a negative answer. But −2⁴, with no bracket, means −(2⁴) = −16: the power is done first and the minus sign is applied afterwards. Powers come before multiplication and division in the order of operations, so 3 × 2² = 3 × 4 = 12, not 6² = 36.",
+   "WHY a⁰ = 1: THREE WAYS TO SEE IT. Many students think 5⁰ should be 0, because 'no fives' sounds like nothing. Here are three reasons why it is 1, and each one is worth knowing. (1) The pattern. Going down the list 5³ = 125, 5² = 25, 5¹ = 5, each step divides by 5. One more step down gives 5 ÷ 5 = 1, so 5⁰ = 1. (2) The division law. Any number that is not zero divided by itself is 1, so 5³ ÷ 5³ = 1. But the law says 5³ ÷ 5³ = 5³⁻³ = 5⁰. Both answers must be the same, so 5⁰ = 1. (3) Multiplying by nothing. Think of a power as starting at 1 and multiplying by the base again and again: 5² is 1 × 5 × 5. If you multiply by 5 zero times, you are left with the 1 you started with. The same reasoning explains negative indices. 5⁰ ÷ 5² = 1 ÷ 25 = 1/25, and the law gives 5⁰⁻² = 5⁻². So 5⁻² = 1/25. Mathematicians choose these meanings because they are the only ones that keep every law working; they are not random rules. One base is left out: 0⁰ is usually not given a value in a school course, because the patterns disagree (0¹ = 0, 0² = 0, but 5⁰, 2⁰ and 1⁰ all equal 1).",
    "NEGATIVE INDICES, SLOWLY. The minus sign in an index means 'one over', never 'below zero'. To work out 5⁻³: first put it under 1, giving 1/5³; then work out the power, 5³ = 125; so the answer is 1/125. It is small, but it is still positive. When a negative index sits on a fraction, the fraction turns upside down: (2/3)⁻¹ = 3/2 and (2/3)⁻² = (3/2)² = 9/4. The laws work with negative indices too: 2⁻⁴ × 2⁶ = 2⁻⁴⁺⁶ = 2² = 4, and 3² ÷ 3⁵ = 3²⁻⁵ = 3⁻³ = 1/27.",
    "WRITING A NUMBER IN STANDARD FORM: THREE STEPS. (1) Move the decimal point until exactly one digit that is not zero stands in front of it. (2) Count how many places you moved: that is the size of the power. (3) Choose the sign: if the starting number was 10 or more, the power is positive; if it was less than 1, the power is negative. Example: 6 370 000 → 6.37, moved 6 places, big number, so 6.37 × 10⁶. Example: 0.0058 → 5.8, moved 3 places, small number, so 5.8 × 10⁻³. To go back, do the opposite: for 2.05 × 10⁴ move the point 4 places right (20 500); for 2.05 × 10⁻² move it 2 places left (0.0205).",
+   "TIDYING THE FRONT NUMBER. After you multiply or divide in standard form, the front number is often outside the range 1 to 10, so it has to be tidied. The rule: whatever you do to the front number, do the opposite to the power, so the value does not change. Example: (6 × 10⁴) × (5 × 10³). The front numbers give 6 × 5 = 30 and the powers give 10⁴⁺³ = 10⁷, so the answer is 30 × 10⁷. That is correct, but it is not standard form, because 30 is bigger than 10. Write 30 as 3 × 10¹; then 3 × 10¹ × 10⁷ = 3 × 10⁸. The front number was divided by 10, so the power went up by 1. Now a division: (2 × 10³) ÷ (8 × 10⁵). The front numbers give 2 ÷ 8 = 0.25 and the powers give 10³⁻⁵ = 10⁻². So the answer is 0.25 × 10⁻², but 0.25 is less than 1. Write 0.25 as 2.5 × 10⁻¹; then 2.5 × 10⁻¹ × 10⁻² = 2.5 × 10⁻³. The front number was multiplied by 10, so the power went down by 1. A quick check: 2 000 ÷ 800 000 should be small, and 2.5 × 10⁻³ = 0.0025 is small. Squaring works the same way: (3 × 10⁴)² = 3² × 10⁸ = 9 × 10⁸, and (5 × 10⁻³)² = 25 × 10⁻⁶ = 2.5 × 10⁻⁵.",
    "COMPARING, ADDING AND SUBTRACTING. To compare two numbers in standard form, look at the power of ten first: 2 × 10⁷ is bigger than 9 × 10⁶, even though 9 is bigger than 2. Only when the powers are equal do you compare the front numbers. To add or subtract, the powers of ten must be the same, just as you can only add metres to metres. Rewrite one number first: 5 × 10⁴ + 3 × 10³ = 5 × 10⁴ + 0.3 × 10⁴ = 5.3 × 10⁴. You can always check by writing the ordinary numbers: 50 000 + 3 000 = 53 000.",
+   "POWERS OF TEN IN UNITS. The metric system, created in France in the 1790s and now used for science in almost every country, is built on powers of ten. Each prefix is a power of ten. kilo means 10³ (a kilometre is 10³ m = 1 000 m), mega means 10⁶, and giga means 10⁹. On the small side, milli means 10⁻³ (a millimetre is a thousandth of a metre), micro means 10⁻⁶ and nano means 10⁻⁹. This makes changing units a matter of moving powers. 7 km = 7 × 10³ m. 4 mm = 4 × 10⁻³ m. A bacterium 2 micrometres long is 2 × 10⁻⁶ m. To change 3.5 km into millimetres, go through metres: 3.5 km = 3.5 × 10³ m, and 1 m = 10³ mm, so 3.5 × 10³ × 10³ = 3.5 × 10⁶ mm. To compare the sizes of two prefixes, divide: a kilometre is 10³ ÷ 10⁻³ = 10⁶ times a millimetre, so a million millimetres make a kilometre. Computer memory is also measured with these prefixes: a gigabyte is about 10⁹ bytes. (Strictly, computers often count in powers of two, so the 'kilo' in older memory sizes meant 2¹⁰ = 1 024; this is why a memory card can seem a little smaller than its label.) Notice the pattern: when you change to a smaller unit, the number gets bigger, and when you change to a bigger unit, the number gets smaller. If your answer goes the other way, you have multiplied when you should have divided.",
+   "ESTIMATING AND ROUNDING. Standard form makes rough checks quick. To estimate (3.1 × 10⁴) × (2.9 × 10⁻²), round each front number to one figure: 3 × 3 = 9, and 10⁴ × 10⁻² = 10², so the answer should be about 9 × 10² = 900. The exact answer is 3.1 × 2.9 = 8.99, so 8.99 × 10² = 899. The estimate shows that the exact answer is sensible. Do the estimate before the exact work: if your exact answer is 89.9 or 8 990, the estimate tells you something went wrong with the power. Standard form is also the clearest way to show how accurate a number is. The radius of the Earth is about 6 370 km. Rounded to two significant figures it is 6.4 × 10³ km, and to one significant figure it is 6 × 10³ km. In standard form every figure in the front number counts, so 6.40 × 10³ claims more accuracy than 6.4 × 10³. Scientific calculators and spreadsheets often show standard form with the letter E: 4.5E7 means 4.5 × 10⁷ and 3E-5 means 3 × 10⁻⁵. The number after E is the power of ten, not a number to multiply by. When you write the answer yourself, always change it back to the proper form, A × 10ⁿ.",
+   "A LITTLE HISTORY. People have needed ways to write huge numbers for a long time. In the 3rd century BCE the Greek mathematician Archimedes wrote a short work, The Sand Reckoner, in which he estimated how many grains of sand would fill the whole universe as the Greeks pictured it. Greek numerals had no easy way to go beyond a myriad (10 000), so Archimedes built a new system of 'orders' of numbers, each a myriad myriads beyond the last. In modern standard form his estimate is about 10⁶³ grains. His real point was that any number, however large, can be named and written. The small raised index we use today became common after the French thinker René Descartes used it in La Géométrie (1637), where he wrote a³ for a × a × a. Before that, writers used words or repeated letters. Standard form itself spread with modern science, because astronomers and chemists needed to work with numbers like the distance to the Sun and the mass of an atom without writing rows of zeros. Many countries teach it under different names: 'standard form' in the United Kingdom and Singapore, 'scientific notation' in the United States, 'écriture scientifique' in France and Haiti, 'notación científica' in Spanish-speaking countries. The mathematics is the same everywhere.",
    "WHERE YOU MEET THIS. Scientists and engineers use standard form because it shows the size of a number at a glance. Haiti has roughly 1.2 × 10⁷ people and the world has about 8 × 10⁹, so out of every 700 people on Earth, about one lives in Haiti (8 × 10⁹ ÷ 1.2 × 10⁷ ≈ 670). At the other end of the scale, many bacteria are about 2 × 10⁻⁶ m long: 500 of them in a line would measure only 1 mm. Computers use powers too: with 10 switches that are each on or off, there are 2¹⁰ = 1 024 different patterns.",
-   "MISTAKES TO AVOID. ✗ 2³ = 6: a power is not base times index; 2³ = 2 × 2 × 2 = 8. ✗ 2³ × 3² = 6⁵: the bases are different, so no law applies; work out 8 × 9 = 72. ✗ 2³ + 2⁴ = 2⁷: the laws are for multiplying and dividing, not adding; 8 + 16 = 24. ✗ 4⁻² = −16: it is 1/16. ✗ 12 × 10⁵ is standard form: 12 is not less than 10; write 1.2 × 10⁶. ✗ (3x)² = 3x²: the square applies to everything in the brackets, so it is 9x². Test yourself: can you explain to someone, without looking, why 5⁰ = 1?"
+   "THE SCALE OF THE UNIVERSE. Standard form lets you calculate with distances and sizes that are hard to picture. Light travels at about 3 × 10⁸ metres per second, and the Earth is about 1.5 × 10¹¹ m from the Sun. How long does sunlight take to reach us? Time = distance ÷ speed = (1.5 × 10¹¹) ÷ (3 × 10⁸) = 0.5 × 10³ = 5 × 10² s, which is 500 seconds, a little over 8 minutes. So when you see the Sun rise over the mountains, you see light that left the Sun about 8 minutes earlier. At the other end of the scale, an atom is about 10⁻¹⁰ m across. Comparing the two is just a division of powers: the distance to the Sun is about 1.5 × 10¹¹ ÷ 10⁻¹⁰ = 1.5 × 10²¹ times the width of an atom. Geography uses the same tools. Haiti's area is about 27 750 km², which is 2.775 × 10⁴ km². With about 1.2 × 10⁷ people, there are roughly (1.2 × 10⁷) ÷ (2.775 × 10⁴) ≈ 0.43 × 10³ ≈ 430 people for each square kilometre on average, one of the higher population densities in the Americas. A division of two numbers in standard form turns two facts into a new, useful one.",
+   "POWERS AND GROWTH. Powers appear whenever something is multiplied by the same number again and again. Suppose a made-up colony of bacteria doubles every 20 minutes. In 3 hours there are 9 periods of 20 minutes, so the colony becomes 2⁹ = 512 times as large. After 6 hours it is 2¹⁸ = 262 144 times as large: doubling looks slow at first and then becomes enormous. An old story, told in India, Persia and many other places, makes the same point. A ruler offers a reward, and the inventor of chess asks for 1 grain of rice on the first square of the board, 2 on the second, 4 on the third, and so on, doubling across all 64 squares. The last square alone needs 2⁶³ grains, and the whole board needs 2⁶⁴ − 1 grains, about 1.8 × 10¹⁹: far more rice than the world grows in many centuries. Halving works the other way, with negative powers. If a quantity halves at each step, after n steps a fraction 2⁻ⁿ is left: after 3 halvings, 2⁻³ = 1/8 remains. Scientists use this idea for radioactive substances, which lose half of their atoms in a fixed time called the half-life. Whenever you see 'doubles', 'triples' or 'halves', think of powers.",
+   "MISTAKES TO AVOID. ✗ 2³ = 6: a power is not base times index; 2³ = 2 × 2 × 2 = 8. ✗ 2³ × 3² = 6⁵: the bases are different, so no law applies; work out 8 × 9 = 72. ✗ 2³ + 2⁴ = 2⁷: the laws are for multiplying and dividing, not adding; 8 + 16 = 24. ✗ 4⁻² = −16: it is 1/16. ✗ 12 × 10⁵ is standard form: 12 is not less than 10; write 1.2 × 10⁶. ✗ (3x)² = 3x²: the square applies to everything in the brackets, so it is 9x². Test yourself: can you explain to someone, without looking, why 5⁰ = 1?",
+   "CHECKING YOUR WORK, AND MORE TRAPS. Before you hand in an answer, run three checks. (1) Is it in the right form? The front number must be at least 1 and less than 10, and the power must be a whole number. (2) Is the size sensible? A virus should not come out bigger than a cell, and a country's population should not be smaller than a city's. (3) Go back to ordinary numbers for a small case. Watch for these traps as well. ✗ (5 × 10³) × (2 × 10⁴) = 7 × 10⁷: the front numbers are multiplied, not added, so it is 10 × 10⁷ = 1 × 10⁸. ✗ 10⁻² is smaller than 10⁻³: 10⁻² = 0.01 and 10⁻³ = 0.001, so 10⁻² is the bigger one; with negative powers, the power closer to zero means the bigger number. ✗ 0.0045 = 4.5 × 10³: a number less than 1 needs a negative power, 4.5 × 10⁻³. ✗ (2 × 10³)² = 2 × 10⁶: the 2 must be squared too, giving 4 × 10⁶. ✗ 3⁰ = 0 or 3⁰ = 3: it is 1. ✗ 10⁴ ÷ 10⁻² = 10²: subtracting a negative means adding, so it is 10⁶. If you can say why each of these is wrong, you understand the lesson."
   ],
   "fr": [
    "Une puissance est une façon courte d'écrire une multiplication répétée : 2⁵ veut dire 2 × 2 × 2 × 2 × 2 = 32. Le 2 est la base et le 5 est l'exposant.",
    "Trois règles viennent du comptage des facteurs. Produit : aᵐ × aⁿ = aᵐ⁺ⁿ (2³ × 2⁴ contient 3 + 4 = 7 facteurs 2). Quotient : aᵐ ÷ aⁿ = aᵐ⁻ⁿ (les 2 se simplifient deux à deux). Puissance d'une puissance : (aᵐ)ⁿ = aᵐⁿ ((2³)², c'est trois 2, deux fois : six 2). Ces règles ne marchent que si les bases sont les mêmes.",
    "Les exposants nuls et négatifs continuent la suite. À chaque pas, on divise par la base : 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4. Donc a⁰ = 1 pour tout a non nul, et a⁻ⁿ = 1/aⁿ. Un exposant négatif donne une fraction, pas un nombre négatif.",
    "L'écriture scientifique écrit un nombre sous la forme A × 10ⁿ, avec 1 ≤ A < 10 et n un entier. 45 000 = 4,5 × 10⁴ et 0,00072 = 7,2 × 10⁻⁴. Les grands nombres ont une puissance de dix positive, les petits une puissance négative.",
-   "Pour multiplier ou diviser en écriture scientifique, traite séparément les nombres devant et les puissances de dix, puis ajuste pour que le nombre devant soit entre 1 et 10. Pour taper : utilise la touche ^, donc 3 × 10⁹ s'écrit 3*10^9 ou 3×10^9.",
+   "Pour multiplier ou diviser en écriture scientifique, traite séparément les nombres devant et les puissances de dix, puis ajuste pour que le nombre devant soit entre 1 et 10.",
    "POURQUOI LES RÈGLES MARCHENT. Tu n'as jamais besoin d'apprendre par cœur une règle que tu peux retrouver. Écris les puissances en entier et compte. 5² × 5³, c'est (5 × 5) × (5 × 5 × 5) : cinq facteurs 5, donc 5⁵. 5⁵ ÷ 5², c'est cinq 5 en haut et deux en bas : deux paires se simplifient et il reste trois 5, donc 5³. (5²)³, c'est 5² × 5² × 5² : trois groupes de deux 5, donc 5⁶. Additionner, soustraire ou multiplier les exposants est seulement une façon rapide de compter les facteurs. Si tu oublies une règle, essaie avec de petits nombres et compte.",
+   "LETTRES, PARENTHÈSES ET BASES NÉGATIVES. Les mêmes règles marchent quand la base est une lettre, car une lettre remplace un nombre. Avec des lettres, traite séparément les nombres devant (les coefficients) et les puissances. 3x² × 4x⁵ : multiplie les nombres, 3 × 4 = 12, et additionne les exposants, 2 + 5 = 7 ; la réponse est 12x⁷. 20y⁶ ÷ 5y² : divise les nombres, 20 ÷ 5 = 4, et soustrais les exposants, 6 − 2 = 4 ; donc 4y⁴. Quand toute une parenthèse est élevée à une puissance, chaque facteur à l'intérieur reçoit la puissance : (ab)ⁿ = aⁿbⁿ. Donc (2x³)⁴ = 2⁴ × (x³)⁴ = 16x¹². Le 2 doit aussi être élevé à la puissance 4 ; écrire 2x¹² est l'une des erreurs les plus fréquentes. Une fraction marche de la même façon : (x/3)² = x²/9. Les bases négatives demandent de l'attention aux parenthèses. (−2)⁴ veut dire (−2) × (−2) × (−2) × (−2) = 16, car un nombre pair de signes moins donne un résultat positif. (−2)³ = −8, car un nombre impair de signes moins donne un résultat négatif. Mais −2⁴, sans parenthèse, veut dire −(2⁴) = −16 : on calcule d'abord la puissance, puis on applique le signe moins. Les puissances passent avant la multiplication et la division dans l'ordre des opérations, donc 3 × 2² = 3 × 4 = 12, et non 6² = 36.",
+   "POURQUOI a⁰ = 1 : TROIS FAÇONS DE LE VOIR. Beaucoup d'élèves pensent que 5⁰ devrait valoir 0, car « aucun cinq » ressemble à rien. Voici trois raisons pour lesquelles c'est 1, et chacune mérite d'être connue. (1) La suite. En descendant la liste 5³ = 125, 5² = 25, 5¹ = 5, chaque pas divise par 5. Un pas de plus donne 5 ÷ 5 = 1, donc 5⁰ = 1. (2) La règle de la division. Tout nombre non nul divisé par lui-même donne 1, donc 5³ ÷ 5³ = 1. Mais la règle dit 5³ ÷ 5³ = 5³⁻³ = 5⁰. Les deux réponses doivent être égales, donc 5⁰ = 1. (3) Multiplier zéro fois. Vois une puissance comme un départ à 1 qu'on multiplie par la base encore et encore : 5² vaut 1 × 5 × 5. Si on multiplie par 5 zéro fois, il reste le 1 du départ. Le même raisonnement explique les exposants négatifs. 5⁰ ÷ 5² = 1 ÷ 25 = 1/25, et la règle donne 5⁰⁻² = 5⁻². Donc 5⁻² = 1/25. Les mathématiciens choisissent ces sens parce que ce sont les seuls qui gardent toutes les règles vraies ; ce ne sont pas des règles au hasard. Une base est mise à part : en général, on ne donne pas de valeur à 0⁰ au collège, car les suites ne sont pas d'accord (0¹ = 0, 0² = 0, mais 5⁰, 2⁰ et 1⁰ valent tous 1).",
    "LES EXPOSANTS NÉGATIFS, PAS À PAS. Le signe moins dans un exposant veut dire « un sur », jamais « en dessous de zéro ». Pour calculer 5⁻³ : d'abord place la puissance sous 1, ce qui donne 1/5³ ; puis calcule 5³ = 125 ; la réponse est donc 1/125. C'est petit, mais toujours positif. Quand l'exposant négatif porte sur une fraction, la fraction se retourne : (2/3)⁻¹ = 3/2 et (2/3)⁻² = (3/2)² = 9/4. Les règles marchent aussi avec les exposants négatifs : 2⁻⁴ × 2⁶ = 2⁻⁴⁺⁶ = 2² = 4, et 3² ÷ 3⁵ = 3²⁻⁵ = 3⁻³ = 1/27.",
    "PASSER À L'ÉCRITURE SCIENTIFIQUE EN TROIS ÉTAPES. (1) Déplace la virgule jusqu'à avoir exactement un chiffre non nul devant elle. (2) Compte de combien de rangs tu l'as déplacée : c'est la taille de l'exposant. (3) Choisis le signe : si le nombre de départ était 10 ou plus, l'exposant est positif ; s'il était plus petit que 1, il est négatif. Exemple : 6 370 000 → 6,37, 6 rangs, grand nombre, donc 6,37 × 10⁶. Exemple : 0,0058 → 5,8, 3 rangs, petit nombre, donc 5,8 × 10⁻³. Pour revenir, fais l'inverse : pour 2,05 × 10⁴, déplace la virgule de 4 rangs à droite (20 500) ; pour 2,05 × 10⁻², de 2 rangs à gauche (0,0205).",
+   "AJUSTER LE NOMBRE DEVANT. Après une multiplication ou une division en écriture scientifique, le nombre devant sort souvent de l'intervalle de 1 à 10 ; il faut donc l'ajuster. La règle : ce que tu fais au nombre devant, fais l'inverse à la puissance, pour que la valeur ne change pas. Exemple : (6 × 10⁴) × (5 × 10³). Les nombres devant donnent 6 × 5 = 30 et les puissances 10⁴⁺³ = 10⁷ ; la réponse est 30 × 10⁷. C'est juste, mais ce n'est pas l'écriture scientifique, car 30 dépasse 10. Écris 30 = 3 × 10¹ ; alors 3 × 10¹ × 10⁷ = 3 × 10⁸. Le nombre devant a été divisé par 10, donc la puissance a augmenté de 1. Maintenant une division : (2 × 10³) ÷ (8 × 10⁵). Les nombres devant donnent 2 ÷ 8 = 0,25 et les puissances 10³⁻⁵ = 10⁻². La réponse est donc 0,25 × 10⁻², mais 0,25 est inférieur à 1. Écris 0,25 = 2,5 × 10⁻¹ ; alors 2,5 × 10⁻¹ × 10⁻² = 2,5 × 10⁻³. Le nombre devant a été multiplié par 10, donc la puissance a diminué de 1. Vérification rapide : 2 000 ÷ 800 000 doit être petit, et 2,5 × 10⁻³ = 0,0025 est petit. Le carré marche de la même façon : (3 × 10⁴)² = 3² × 10⁸ = 9 × 10⁸, et (5 × 10⁻³)² = 25 × 10⁻⁶ = 2,5 × 10⁻⁵.",
    "COMPARER, ADDITIONNER ET SOUSTRAIRE. Pour comparer deux nombres en écriture scientifique, regarde d'abord la puissance de dix : 2 × 10⁷ est plus grand que 9 × 10⁶, même si 9 est plus grand que 2. On compare les nombres de devant seulement quand les puissances sont égales. Pour additionner ou soustraire, il faut la même puissance de dix, comme on n'additionne que des mètres avec des mètres. Réécris d'abord un des nombres : 5 × 10⁴ + 3 × 10³ = 5 × 10⁴ + 0,3 × 10⁴ = 5,3 × 10⁴. Vérifie avec les nombres ordinaires : 50 000 + 3 000 = 53 000.",
+   "LES PUISSANCES DE DIX DANS LES UNITÉS. Le système métrique, créé en France dans les années 1790 et aujourd'hui utilisé en sciences dans presque tous les pays, est construit sur les puissances de dix. Chaque préfixe est une puissance de dix. kilo veut dire 10³ (un kilomètre vaut 10³ m = 1 000 m), méga veut dire 10⁶ et giga 10⁹. Du côté des petits nombres, milli veut dire 10⁻³ (un millimètre est un millième de mètre), micro 10⁻⁶ et nano 10⁻⁹. Changer d'unité revient alors à déplacer des puissances. 7 km = 7 × 10³ m. 4 mm = 4 × 10⁻³ m. Une bactérie de 2 micromètres mesure 2 × 10⁻⁶ m. Pour convertir 3,5 km en millimètres, passe par les mètres : 3,5 km = 3,5 × 10³ m, et 1 m = 10³ mm, donc 3,5 × 10³ × 10³ = 3,5 × 10⁶ mm. Pour comparer deux préfixes, divise : un kilomètre vaut 10³ ÷ 10⁻³ = 10⁶ millimètres, donc un million de millimètres font un kilomètre. La mémoire des ordinateurs se mesure aussi avec ces préfixes : un gigaoctet vaut environ 10⁹ octets. (En réalité, les ordinateurs comptent souvent en puissances de deux, et le « kilo » des anciennes tailles de mémoire valait 2¹⁰ = 1 024 ; c'est pourquoi une carte mémoire peut sembler un peu plus petite que son étiquette.) Remarque la régularité : quand on passe à une unité plus petite, le nombre grandit, et quand on passe à une unité plus grande, le nombre diminue. Si ta réponse va dans l'autre sens, tu as multiplié au lieu de diviser.",
+   "ESTIMER ET ARRONDIR. L'écriture scientifique rend les vérifications rapides. Pour estimer (3,1 × 10⁴) × (2,9 × 10⁻²), arrondis chaque nombre devant à un chiffre : 3 × 3 = 9, et 10⁴ × 10⁻² = 10² ; la réponse doit être environ 9 × 10² = 900. La réponse exacte est 3,1 × 2,9 = 8,99, donc 8,99 × 10² = 899. L'estimation montre que la réponse exacte est raisonnable. Fais l'estimation avant le calcul exact : si ta réponse exacte est 89,9 ou 8 990, l'estimation te dit qu'il y a une erreur dans la puissance. L'écriture scientifique est aussi la façon la plus claire de montrer la précision d'un nombre. Le rayon de la Terre est d'environ 6 370 km. Arrondi à deux chiffres significatifs, il vaut 6,4 × 10³ km, et à un chiffre significatif, 6 × 10³ km. En écriture scientifique, chaque chiffre du nombre devant compte, donc 6,40 × 10³ annonce plus de précision que 6,4 × 10³. Les calculatrices scientifiques et les tableurs affichent souvent l'écriture scientifique avec la lettre E : 4.5E7 veut dire 4,5 × 10⁷ et 3E-5 veut dire 3 × 10⁻⁵. Le nombre après E est la puissance de dix, pas un nombre par lequel multiplier. Quand tu écris la réponse toi-même, remets-la toujours sous la bonne forme, A × 10ⁿ.",
+   "UN PEU D'HISTOIRE. Depuis longtemps, les gens ont besoin d'écrire d'énormes nombres. Au IIIᵉ siècle avant notre ère, le mathématicien grec Archimède écrivit un court ouvrage, L'Arénaire, où il estimait combien de grains de sable rempliraient tout l'univers tel que les Grecs se le représentaient. Les chiffres grecs ne permettaient pas facilement de dépasser une myriade (10 000) ; Archimède construisit donc un nouveau système d'« ordres » de nombres, chacun une myriade de myriades au-delà du précédent. En écriture scientifique moderne, son estimation fait environ 10⁶³ grains. Son vrai message était que tout nombre, si grand soit-il, peut être nommé et écrit. Le petit exposant surélevé que nous utilisons aujourd'hui est devenu courant après que le penseur français René Descartes l'a utilisé dans La Géométrie (1637), où il écrivait a³ pour a × a × a. Avant, on utilisait des mots ou des lettres répétées. L'écriture scientifique s'est répandue avec la science moderne, car les astronomes et les chimistes devaient travailler avec des nombres comme la distance au Soleil ou la masse d'un atome sans écrire des rangées de zéros. Beaucoup de pays l'enseignent sous des noms différents : « standard form » au Royaume-Uni et à Singapour, « scientific notation » aux États-Unis, « écriture scientifique » en France et en Haïti, « notación científica » dans les pays hispanophones. Les mathématiques sont les mêmes partout.",
    "OÙ TU RENCONTRES CELA. Les scientifiques et les ingénieurs utilisent l'écriture scientifique parce qu'elle montre tout de suite la taille d'un nombre. Haïti compte environ 1,2 × 10⁷ habitants et le monde environ 8 × 10⁹ : sur 700 personnes sur Terre, environ une vit en Haïti (8 × 10⁹ ÷ 1,2 × 10⁷ ≈ 670). À l'autre bout de l'échelle, beaucoup de bactéries mesurent environ 2 × 10⁻⁶ m : 500 bactéries en ligne ne feraient que 1 mm. Les ordinateurs utilisent aussi les puissances : avec 10 interrupteurs ouverts ou fermés, il y a 2¹⁰ = 1 024 combinaisons.",
-   "ERREURS À ÉVITER. ✗ 2³ = 6 : une puissance n'est pas la base fois l'exposant ; 2³ = 2 × 2 × 2 = 8. ✗ 2³ × 3² = 6⁵ : les bases sont différentes, aucune règle ne s'applique ; calcule 8 × 9 = 72. ✗ 2³ + 2⁴ = 2⁷ : les règles servent à multiplier et à diviser, pas à additionner ; 8 + 16 = 24. ✗ 4⁻² = −16 : c'est 1/16. ✗ 12 × 10⁵ serait une écriture scientifique : 12 n'est pas plus petit que 10 ; écris 1,2 × 10⁶. ✗ (3x)² = 3x² : le carré porte sur toute la parenthèse, donc 9x². Teste-toi : peux-tu expliquer à quelqu'un, sans regarder, pourquoi 5⁰ = 1 ?"
+   "L'ÉCHELLE DE L'UNIVERS. L'écriture scientifique permet de calculer avec des distances et des tailles difficiles à imaginer. La lumière parcourt environ 3 × 10⁸ mètres par seconde, et la Terre est à environ 1,5 × 10¹¹ m du Soleil. Combien de temps la lumière du Soleil met-elle pour nous atteindre ? Temps = distance ÷ vitesse = (1,5 × 10¹¹) ÷ (3 × 10⁸) = 0,5 × 10³ = 5 × 10² s, soit 500 secondes, un peu plus de 8 minutes. Quand tu vois le Soleil se lever sur les montagnes, tu vois donc une lumière partie du Soleil environ 8 minutes plus tôt. À l'autre bout de l'échelle, un atome mesure environ 10⁻¹⁰ m. Comparer les deux n'est qu'une division de puissances : la distance au Soleil vaut environ 1,5 × 10¹¹ ÷ 10⁻¹⁰ = 1,5 × 10²¹ fois la largeur d'un atome. La géographie utilise les mêmes outils. La superficie d'Haïti est d'environ 27 750 km², soit 2,775 × 10⁴ km². Avec environ 1,2 × 10⁷ habitants, il y a à peu près (1,2 × 10⁷) ÷ (2,775 × 10⁴) ≈ 0,43 × 10³ ≈ 430 personnes par kilomètre carré en moyenne, l'une des densités de population les plus élevées des Amériques. Une division de deux nombres en écriture scientifique transforme deux faits en un fait nouveau et utile.",
+   "PUISSANCES ET CROISSANCE. Les puissances apparaissent chaque fois qu'une quantité est multipliée par le même nombre encore et encore. Imagine une colonie de bactéries (inventée) qui double toutes les 20 minutes. En 3 heures, il y a 9 périodes de 20 minutes, donc la colonie devient 2⁹ = 512 fois plus grande. Après 6 heures, elle est 2¹⁸ = 262 144 fois plus grande : le doublement paraît lent au début, puis devient énorme. Une vieille histoire, racontée en Inde, en Perse et dans bien d'autres pays, dit la même chose. Un souverain offre une récompense, et l'inventeur des échecs demande 1 grain de riz sur la première case de l'échiquier, 2 sur la deuxième, 4 sur la troisième, et ainsi de suite, en doublant sur les 64 cases. La dernière case seule demande 2⁶³ grains, et tout l'échiquier 2⁶⁴ − 1 grains, environ 1,8 × 10¹⁹ : bien plus de riz que le monde n'en produit en plusieurs siècles. La division par deux marche dans l'autre sens, avec des puissances négatives. Si une quantité est divisée par deux à chaque étape, après n étapes il en reste la fraction 2⁻ⁿ : après 3 divisions par deux, il reste 2⁻³ = 1/8. Les scientifiques utilisent cette idée pour les substances radioactives, qui perdent la moitié de leurs atomes en un temps fixe appelé demi-vie. Chaque fois que tu lis « double », « triple » ou « divise par deux », pense aux puissances.",
+   "ERREURS À ÉVITER. ✗ 2³ = 6 : une puissance n'est pas la base fois l'exposant ; 2³ = 2 × 2 × 2 = 8. ✗ 2³ × 3² = 6⁵ : les bases sont différentes, aucune règle ne s'applique ; calcule 8 × 9 = 72. ✗ 2³ + 2⁴ = 2⁷ : les règles servent à multiplier et à diviser, pas à additionner ; 8 + 16 = 24. ✗ 4⁻² = −16 : c'est 1/16. ✗ 12 × 10⁵ serait une écriture scientifique : 12 n'est pas plus petit que 10 ; écris 1,2 × 10⁶. ✗ (3x)² = 3x² : le carré porte sur toute la parenthèse, donc 9x². Teste-toi : peux-tu expliquer à quelqu'un, sans regarder, pourquoi 5⁰ = 1 ?",
+   "VÉRIFIER SON TRAVAIL, ET D'AUTRES PIÈGES. Avant de rendre une réponse, fais trois vérifications. (1) Est-elle sous la bonne forme ? Le nombre devant doit être au moins 1 et inférieur à 10, et la puissance doit être un nombre entier. (2) La taille est-elle raisonnable ? Un virus ne doit pas être plus grand qu'une cellule, et la population d'un pays ne doit pas être plus petite que celle d'une ville. (3) Reviens aux nombres ordinaires sur un petit cas. Attention aussi à ces pièges. ✗ (5 × 10³) × (2 × 10⁴) = 7 × 10⁷ : on multiplie les nombres devant, on ne les additionne pas, donc 10 × 10⁷ = 1 × 10⁸. ✗ 10⁻² est plus petit que 10⁻³ : 10⁻² = 0,01 et 10⁻³ = 0,001, donc 10⁻² est le plus grand ; avec des puissances négatives, la puissance la plus proche de zéro donne le plus grand nombre. ✗ 0,0045 = 4,5 × 10³ : un nombre inférieur à 1 demande une puissance négative, 4,5 × 10⁻³. ✗ (2 × 10³)² = 2 × 10⁶ : le 2 doit aussi être mis au carré, ce qui donne 4 × 10⁶. ✗ 3⁰ = 0 ou 3⁰ = 3 : c'est 1. ✗ 10⁴ ÷ 10⁻² = 10² : soustraire un nombre négatif revient à ajouter, donc 10⁶. Si tu sais dire pourquoi chacune de ces lignes est fausse, tu as compris la leçon."
   ],
   "ht": [
    "Yon pisans se yon fason kout pou ekri yon miltiplikasyon ki repete: 2⁵ vle di 2 × 2 × 2 × 2 × 2 = 32. 2 a se baz la, 5 la se ekspozan an.",
    "Twa règ soti lè nou konte faktè yo. Miltiplikasyon: aᵐ × aⁿ = aᵐ⁺ⁿ (2³ × 2⁴ gen 3 + 4 = 7 de). Divizyon: aᵐ ÷ aⁿ = aᵐ⁻ⁿ (de yo anile youn ak lòt). Pisans yon pisans: (aᵐ)ⁿ = aᵐⁿ ((2³)² se twa de, de fwa: sis de). Règ sa yo mache sèlman lè baz yo menm.",
    "Ekspozan zewo ak ekspozan negatif kontinye menm modèl la. Chak etap anba, nou divize pa baz la: 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4. Kidonk a⁰ = 1 pou nenpòt a ki pa 0, epi a⁻ⁿ = 1/aⁿ. Yon ekspozan negatif bay yon fraksyon, li pa bay yon nonm negatif.",
    "Fòm estanda (notasyon syantifik) ekri yon nonm konsa: A × 10ⁿ, kote 1 ≤ A < 10 epi n se yon nonm antye. 45 000 = 4.5 × 10⁴ epi 0.00072 = 7.2 × 10⁻⁴. Gwo nonm yo gen yon pisans dis pozitif, ti nonm yo gen yon pisans negatif.",
-   "Pou miltipliye oswa divize an fòm estanda, travay nonm devan yo apa, epi pisans dis yo apa, apre sa ranje l pou nonm devan an rete ant 1 ak 10. Pou tape: sèvi ak bouton ^, kidonk 3 × 10⁹ tape 3*10^9 oswa 3×10^9.",
+   "Pou miltipliye oswa divize an fòm estanda, travay nonm devan yo apa, epi pisans dis yo apa, apre sa ranje l pou nonm devan an rete ant 1 ak 10.",
    "POUKISA RÈG YO MACHE. Ou pa janm oblije aprann pa kè yon règ ou ka rebati. Ekri pisans yo nèt epi konte. 5² × 5³ se (5 × 5) × (5 × 5 × 5): senk faktè 5, kidonk 5⁵. 5⁵ ÷ 5² se senk 5 anwo ak de anba: de pè anile epi rete twa 5, kidonk 5³. (5²)³ se 5² × 5² × 5²: twa gwoup de 5, kidonk 5⁶. Adisyone, soustrè oswa miltipliye ekspozan yo se jis yon fason rapid pou konte faktè yo. Si w bliye yon règ, eseye l ak ti nonm epi konte.",
+   "LÈT, PARANTÈZ AK BAZ NEGATIF. Menm règ yo mache lè baz la se yon lèt, paske yon lèt ranplase yon nonm. Avèk lèt, travay nonm ki devan yo (koefisyan yo) apa, epi pisans yo apa. 3x² × 4x⁵: miltipliye nonm yo, 3 × 4 = 12, epi adisyone ekspozan yo, 2 + 5 = 7; repons lan se 12x⁷. 20y⁶ ÷ 5y²: divize nonm yo, 20 ÷ 5 = 4, epi soustrè ekspozan yo, 6 − 2 = 4; kidonk 4y⁴. Lè tout yon parantèz monte nan yon pisans, chak faktè anndan l resevwa pisans lan: (ab)ⁿ = aⁿbⁿ. Kidonk (2x³)⁴ = 2⁴ × (x³)⁴ = 16x¹². Fòk 2 a monte nan pisans 4 tou; ekri 2x¹² se youn nan erè ki pi souvan yo. Yon fraksyon mache menm jan: (x/3)² = x²/9. Baz negatif mande atansyon ak parantèz. (−2)⁴ vle di (−2) × (−2) × (−2) × (−2) = 16, paske yon kantite siy mwens ki pè bay yon repons pozitif. (−2)³ = −8, paske yon kantite siy mwens ki enpè bay yon repons negatif. Men −2⁴, san parantèz, vle di −(2⁴) = −16: ou fè pisans lan anvan, epi ou mete siy mwens lan apre. Pisans pase anvan miltiplikasyon ak divizyon nan lòd operasyon yo, kidonk 3 × 2² = 3 × 4 = 12, pa 6² = 36.",
+   "POUKISA a⁰ = 1: TWA FASON POU WÈ L. Anpil elèv panse 5⁰ ta dwe 0, paske « okenn senk » sanble ak anyen. Men twa rezon ki fè se 1, e chak rezon merite konnen. (1) Modèl la. Lè ou desann lis la 5³ = 125, 5² = 25, 5¹ = 5, chak etap divize pa 5. Yon lòt etap ankò bay 5 ÷ 5 = 1, kidonk 5⁰ = 1. (2) Règ divizyon an. Nenpòt nonm ki pa zewo divize pa tèt li bay 1, kidonk 5³ ÷ 5³ = 1. Men règ la di 5³ ÷ 5³ = 5³⁻³ = 5⁰. De repons yo dwe menm, kidonk 5⁰ = 1. (3) Miltipliye zewo fwa. Gade yon pisans tankou yon depa nan 1 ou miltipliye pa baz la plizyè fwa: 5² se 1 × 5 × 5. Si ou miltipliye pa 5 zewo fwa, se 1 ou te kòmanse a ki rete. Menm rezònman an eksplike ekspozan negatif. 5⁰ ÷ 5² = 1 ÷ 25 = 1/25, epi règ la bay 5⁰⁻² = 5⁻². Kidonk 5⁻² = 1/25. Matematisyen chwazi sans sa yo paske se sèl yo ki kenbe tout règ yo vre; se pa règ yo fè o aza. Gen yon baz yo mete apa: anjeneral lekòl pa bay 0⁰ yon valè, paske modèl yo pa dakò (0¹ = 0, 0² = 0, men 5⁰, 2⁰ ak 1⁰ tout vo 1).",
    "EKSPOZAN NEGATIF, DOUSMAN. Siy mwens nan yon ekspozan vle di « youn sou », li pa janm vle di « anba zewo ». Pou kalkile 5⁻³: dabò mete l anba 1, sa bay 1/5³; apre sa kalkile 5³ = 125; kidonk repons lan se 1/125. Li piti, men li toujou pozitif. Lè yon ekspozan negatif sou yon fraksyon, fraksyon an vire tèt anba: (2/3)⁻¹ = 3/2 epi (2/3)⁻² = (3/2)² = 9/4. Règ yo mache ak ekspozan negatif tou: 2⁻⁴ × 2⁶ = 2⁻⁴⁺⁶ = 2² = 4, epi 3² ÷ 3⁵ = 3²⁻⁵ = 3⁻³ = 1/27.",
    "EKRI YON NONM AN FÒM ESTANDA: TWA ETAP. (1) Deplase pwen desimal la jiskaske gen yon sèl chif ki pa zewo devan l. (2) Konte konbyen plas ou deplase l: se gwosè ekspozan an. (3) Chwazi siy lan: si nonm nan te 10 oswa plis, ekspozan an pozitif; si li te pi piti pase 1, li negatif. Egzanp: 6 370 000 → 6.37, 6 plas, gwo nonm, kidonk 6.37 × 10⁶. Egzanp: 0.0058 → 5.8, 3 plas, ti nonm, kidonk 5.8 × 10⁻³. Pou tounen, fè kontrè a: pou 2.05 × 10⁴ deplase pwen an 4 plas adwat (20 500); pou 2.05 × 10⁻² deplase l 2 plas agoch (0.0205).",
+   "RANJE NONM DEVAN AN. Apre ou miltipliye oswa divize an fòm estanda, nonm devan an souvan soti deyò entèval 1 rive 10, kidonk fòk ou ranje l. Règ la: sa ou fè nonm devan an, fè opoze a pisans lan, pou valè a pa chanje. Egzanp: (6 × 10⁴) × (5 × 10³). Nonm devan yo bay 6 × 5 = 30 epi pisans yo bay 10⁴⁺³ = 10⁷; repons lan se 30 × 10⁷. Sa kòrèk, men se pa fòm estanda, paske 30 pi gran pase 10. Ekri 30 = 3 × 10¹; lè sa a 3 × 10¹ × 10⁷ = 3 × 10⁸. Nonm devan an te divize pa 10, kidonk pisans lan monte 1. Kounye a yon divizyon: (2 × 10³) ÷ (8 × 10⁵). Nonm devan yo bay 2 ÷ 8 = 0,25 epi pisans yo bay 10³⁻⁵ = 10⁻². Kidonk repons lan se 0,25 × 10⁻², men 0,25 pi piti pase 1. Ekri 0,25 = 2,5 × 10⁻¹; lè sa a 2,5 × 10⁻¹ × 10⁻² = 2,5 × 10⁻³. Nonm devan an te miltipliye pa 10, kidonk pisans lan desann 1. Yon ti verifikasyon: 2 000 ÷ 800 000 dwe piti, e 2,5 × 10⁻³ = 0,0025 piti. Kare mache menm jan: (3 × 10⁴)² = 3² × 10⁸ = 9 × 10⁸, epi (5 × 10⁻³)² = 25 × 10⁻⁶ = 2,5 × 10⁻⁵.",
    "KONPARE, ADISYONE AK SOUSTRÈ. Pou konpare de nonm an fòm estanda, gade pisans dis la an premye: 2 × 10⁷ pi gwo pase 9 × 10⁶, menmsi 9 pi gwo pase 2. Se sèlman lè pisans yo egal ou konpare nonm ki devan yo. Pou adisyone oswa soustrè, pisans dis yo dwe menm, menm jan ou adisyone mèt ak mèt sèlman. Reekri youn nan nonm yo anvan: 5 × 10⁴ + 3 × 10³ = 5 × 10⁴ + 0.3 × 10⁴ = 5.3 × 10⁴. Ou ka toujou verifye ak nonm òdinè yo: 50 000 + 3 000 = 53 000.",
+   "PISANS DIS NAN INITE YO. Sistèm metrik la, yo te kreye an Frans nan ane 1790 yo e jodi a prèske tout peyi sèvi avè l nan syans, bati sou pisans dis. Chak prefiks se yon pisans dis. kilo vle di 10³ (yon kilomèt se 10³ m = 1 000 m), mega vle di 10⁶, epi giga vle di 10⁹. Bò ti nonm yo, mili vle di 10⁻³ (yon milimèt se yon milyèm mèt), mikwo vle di 10⁻⁶ epi nano vle di 10⁻⁹. Konsa, chanje inite se deplase pisans. 7 km = 7 × 10³ m. 4 mm = 4 × 10⁻³ m. Yon bakteri ki gen 2 mikwomèt longè mezire 2 × 10⁻⁶ m. Pou chanje 3,5 km an milimèt, pase pa mèt: 3,5 km = 3,5 × 10³ m, epi 1 m = 10³ mm, kidonk 3,5 × 10³ × 10³ = 3,5 × 10⁶ mm. Pou konpare de prefiks, divize: yon kilomèt se 10³ ÷ 10⁻³ = 10⁶ milimèt, kidonk yon milyon milimèt fè yon kilomèt. Memwa òdinatè mezire ak prefiks sa yo tou: yon gigaòktè se anviwon 10⁹ òktè. (An reyalite, òdinatè souvan konte an pisans de, e « kilo » nan ansyen gwosè memwa te vle di 2¹⁰ = 1 024; se pou sa yon kat memwa ka sanble yon ti jan pi piti pase etikèt li.) Remake modèl la: lè ou pase nan yon inite ki pi piti, nonm lan vin pi gran, e lè ou pase nan yon inite ki pi gran, nonm lan vin pi piti. Si repons ou ale nan lòt sans lan, ou te miltipliye kote ou te dwe divize.",
+   "ESTIME AK ARONDI. Fòm estanda fè verifikasyon yo rapid. Pou estime (3,1 × 10⁴) × (2,9 × 10⁻²), arondi chak nonm devan nan yon sèl chif: 3 × 3 = 9, epi 10⁴ × 10⁻² = 10²; repons lan ta dwe anviwon 9 × 10² = 900. Repons egzak la se 3,1 × 2,9 = 8,99, kidonk 8,99 × 10² = 899. Estimasyon an montre repons egzak la gen sans. Fè estimasyon an anvan kalkil egzak la: si repons egzak ou se 89,9 oswa 8 990, estimasyon an di ou gen yon bagay ki mal pase ak pisans lan. Fòm estanda se tou fason ki pi klè pou montre jan yon nonm presi. Reyon Latè a se anviwon 6 370 km. Arondi a de chif siyifikatif, li se 6,4 × 10³ km, e a yon chif siyifikatif, li se 6 × 10³ km. Nan fòm estanda, chak chif nan nonm devan an konte, kidonk 6,40 × 10³ pretann plis presizyon pase 6,4 × 10³. Kalkilatris syantifik ak tablo kalkil souvan montre fòm estanda ak lèt E: 4.5E7 vle di 4,5 × 10⁷ epi 3E-5 vle di 3 × 10⁻⁵. Nonm ki apre E a se pisans dis la, se pa yon nonm pou miltipliye. Lè se ou menm ki ekri repons lan, toujou remete l nan bon fòm lan, A × 10ⁿ.",
+   "YON TI ISTWA. Sa gen lontan moun bezwen fason pou ekri nonm ki gwo anpil. Nan 3yèm syèk anvan epòk nou an, matematisyen grèk Achimèd te ekri yon ti liv, Arenè a (Sand Reckoner), kote li te estime konbyen grenn sab ki ta ka ranpli tout linivè jan Grèk yo te imajine l. Chif grèk yo pa t gen yon fason fasil pou depase yon miryad (10 000), kidonk Achimèd te bati yon nouvo sistèm « lòd » nonm, chak lòd yon miryad miryad pi lwen pase sa ki anvan l. Nan fòm estanda jodi a, estimasyon li a se anviwon 10⁶³ grenn. Vrè mesaj li se ke nenpòt nonm, kèlkeswa jan li gwo, ka gen yon non e ka ekri. Ti ekspozan anlè nou itilize jodi a vin komen apre filozòf franse René Descartes te sèvi avè l nan La Géométrie (1637), kote li te ekri a³ pou a × a × a. Anvan sa, moun te sèvi ak mo oswa lèt yo repete. Fòm estanda limenm gaye ak syans modèn, paske astwonòm ak chimis te bezwen travay ak nonm tankou distans rive nan Solèy la ak mas yon atòm san yo pa ekri ranje zewo. Anpil peyi anseye l ak non diferan: « standard form » nan Wayòm Ini ak Singapou, « scientific notation » Ozetazini, « écriture scientifique » an Frans ak an Ayiti, « notación científica » nan peyi ki pale panyòl. Matematik la menm toupatou.",
    "KI KOTE OU JWENN SA. Syantis ak enjenyè sèvi ak fòm estanda paske li montre gwosè yon nonm touswit. Ayiti gen anviwon 1.2 × 10⁷ moun epi mond lan gen anviwon 8 × 10⁹, kidonk sou chak 700 moun sou Tè a, anviwon youn ap viv an Ayiti (8 × 10⁹ ÷ 1.2 × 10⁷ ≈ 670). Nan lòt bout la, anpil bakteri gen anviwon 2 × 10⁻⁶ m longè: 500 bakteri nan yon liy ta fè sèlman 1 mm. Òdinatè yo sèvi ak pisans tou: ak 10 switch ki limen oswa etenn, gen 2¹⁰ = 1 024 konbinezon.",
-   "ERÈ POU EVITE. ✗ 2³ = 6: yon pisans se pa baz la fwa ekspozan an; 2³ = 2 × 2 × 2 = 8. ✗ 2³ × 3² = 6⁵: baz yo diferan, kidonk pa gen règ ki aplike; kalkile 8 × 9 = 72. ✗ 2³ + 2⁴ = 2⁷: règ yo se pou miltipliye ak divize, pa pou adisyone; 8 + 16 = 24. ✗ 4⁻² = −16: se 1/16. ✗ 12 × 10⁵ ta fòm estanda: 12 pa pi piti pase 10; ekri 1.2 × 10⁶. ✗ (3x)² = 3x²: kare a sou tout sa ki nan parantèz la, kidonk se 9x². Teste tèt ou: èske w ka eksplike yon moun, san gade, poukisa 5⁰ = 1?"
+   "GWOSÈ LINIVÈ A. Fòm estanda pèmèt ou kalkile ak distans ak gwosè ki difisil pou imajine. Limyè vwayaje anviwon 3 × 10⁸ mèt pa segonn, e Latè a anviwon 1,5 × 10¹¹ m de Solèy la. Konbyen tan limyè Solèy la pran pou rive jwenn nou? Tan = distans ÷ vitès = (1,5 × 10¹¹) ÷ (3 × 10⁸) = 0,5 × 10³ = 5 × 10² s, sa vle di 500 segonn, yon ti kras plis pase 8 minit. Kidonk lè ou wè Solèy la leve sou mòn yo, ou wè yon limyè ki te kite Solèy la anviwon 8 minit pi bonè. Nan lòt bout echèl la, yon atòm gen anviwon 10⁻¹⁰ m lajè. Konpare de bagay sa yo se jis yon divizyon pisans: distans rive nan Solèy la se anviwon 1,5 × 10¹¹ ÷ 10⁻¹⁰ = 1,5 × 10²¹ fwa lajè yon atòm. Jewografi sèvi ak menm zouti yo. Sipèfisi Ayiti se anviwon 27 750 km², sa vle di 2,775 × 10⁴ km². Ak anviwon 1,2 × 10⁷ moun, gen apeprè (1,2 × 10⁷) ÷ (2,775 × 10⁴) ≈ 0,43 × 10³ ≈ 430 moun pou chak kilomèt kare an mwayèn, youn nan pi gwo dansite popilasyon nan Amerik yo. Yon divizyon de nonm an fòm estanda fè de fè vin yon fè nouvo ki itil.",
+   "PISANS AK KWASANS. Pisans parèt chak fwa yon bagay miltipliye pa menm nonm lan plizyè fwa. Ann sipoze yon koloni bakteri (envante) double chak 20 minit. Nan 3 èdtan gen 9 peryòd 20 minit, kidonk koloni an vin 2⁹ = 512 fwa pi gwo. Apre 6 èdtan, li 2¹⁸ = 262 144 fwa pi gwo: doubleman sanble dousman okòmansman, epi li vin gwo anpil. Yon vye istwa, yo rakonte nan peyi End, Pès ak anpil lòt kote, montre menm bagay la. Yon wa ofri yon rekonpans, e moun ki envante jwèt echèk la mande 1 grenn diri sou premye kare damye a, 2 sou dezyèm lan, 4 sou twazyèm lan, e konsa toujou, an doublan sou tout 64 kare yo. Dènye kare a pou kont li bezwen 2⁶³ grenn, e tout damye a bezwen 2⁶⁴ − 1 grenn, anviwon 1,8 × 10¹⁹: pi plis diri pase sa lemonn pwodui nan plizyè syèk. Divize pa de mache nan lòt sans lan, ak pisans negatif. Si yon kantite divize pa de nan chak etap, apre n etap se fraksyon 2⁻ⁿ ki rete: apre 3 fwa divize pa de, se 2⁻³ = 1/8 ki rete. Syantifik sèvi ak lide sa a pou sibstans radyoaktif, ki pèdi mwatye atòm yo nan yon tan fiks yo rele demi-vi. Chak fwa ou wè « double », « triple » oswa « divize pa de », panse ak pisans.",
+   "ERÈ POU EVITE. ✗ 2³ = 6: yon pisans se pa baz la fwa ekspozan an; 2³ = 2 × 2 × 2 = 8. ✗ 2³ × 3² = 6⁵: baz yo diferan, kidonk pa gen règ ki aplike; kalkile 8 × 9 = 72. ✗ 2³ + 2⁴ = 2⁷: règ yo se pou miltipliye ak divize, pa pou adisyone; 8 + 16 = 24. ✗ 4⁻² = −16: se 1/16. ✗ 12 × 10⁵ ta fòm estanda: 12 pa pi piti pase 10; ekri 1.2 × 10⁶. ✗ (3x)² = 3x²: kare a sou tout sa ki nan parantèz la, kidonk se 9x². Teste tèt ou: èske w ka eksplike yon moun, san gade, poukisa 5⁰ = 1?",
+   "VERIFYE TRAVAY OU, AK LÒT PYÈJ. Anvan ou remèt yon repons, fè twa verifikasyon. (1) Èske l nan bon fòm lan? Nonm devan an dwe omwen 1 e pi piti pase 10, epi pisans lan dwe yon nonm antye. (2) Èske gwosè a gen sans? Yon viris pa ta dwe soti pi gwo pase yon selil, e popilasyon yon peyi pa ta dwe pi piti pase pa yon vil. (3) Retounen nan nonm òdinè pou yon ti ka. Fè atansyon ak pyèj sa yo tou. ✗ (5 × 10³) × (2 × 10⁴) = 7 × 10⁷: ou miltipliye nonm devan yo, ou pa adisyone yo, kidonk se 10 × 10⁷ = 1 × 10⁸. ✗ 10⁻² pi piti pase 10⁻³: 10⁻² = 0,01 epi 10⁻³ = 0,001, kidonk 10⁻² pi gran; ak pisans negatif, pisans ki pi pre zewo a bay pi gwo nonm lan. ✗ 0,0045 = 4,5 × 10³: yon nonm ki pi piti pase 1 bezwen yon pisans negatif, 4,5 × 10⁻³. ✗ (2 × 10³)² = 2 × 10⁶: fòk 2 a monte kare tou, sa bay 4 × 10⁶. ✗ 3⁰ = 0 oswa 3⁰ = 3: se 1. ✗ 10⁴ ÷ 10⁻² = 10²: soustrè yon negatif vle di adisyone, kidonk se 10⁶. Si ou ka di poukisa chak liy sa yo fo, ou konprann leson an."
+  ],
+  "es": [
+   "Una potencia es una forma corta de escribir una multiplicación repetida: 2⁵ significa 2 × 2 × 2 × 2 × 2 = 32. El 2 es la base y el 5 es el exponente.",
+   "Tres leyes salen de contar los factores. Multiplicar: aᵐ × aⁿ = aᵐ⁺ⁿ (2³ × 2⁴ tiene 3 + 4 = 7 doses). Dividir: aᵐ ÷ aⁿ = aᵐ⁻ⁿ (los doses se cancelan de dos en dos). Potencia de una potencia: (aᵐ)ⁿ = aᵐⁿ ((2³)² son tres doses, dos veces: 6 doses). Las leyes solo funcionan cuando las bases son iguales.",
+   "Los exponentes cero y negativos continúan el patrón. Cada paso hacia abajo divide entre la base: 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4. Así, a⁰ = 1 para cualquier a distinto de 0, y a⁻ⁿ = 1/aⁿ. Un exponente negativo da una fracción, no un número negativo.",
+   "La notación científica escribe un número como A × 10ⁿ, donde 1 ≤ A < 10 y n es un número entero. 45 000 = 4,5 × 10⁴ y 0,00072 = 7,2 × 10⁻⁴. Los números grandes llevan una potencia de diez positiva y los pequeños, una negativa.",
+   "Para multiplicar o dividir en notación científica, trabaja por separado los números de delante y las potencias de diez, y después ajusta para que el número de delante quede entre 1 y 10.",
+   "POR QUÉ FUNCIONAN LAS LEYES. Nunca tienes que memorizar una ley que puedes reconstruir. Escribe las potencias completas y cuenta. 5² × 5³ es (5 × 5) × (5 × 5 × 5): cinco cincos, o sea 5⁵. 5⁵ ÷ 5² son cinco cincos arriba y dos abajo: dos parejas se cancelan y quedan tres cincos, o sea 5³. (5²)³ es 5² × 5² × 5²: tres grupos de dos cincos, o sea 5⁶. Sumar, restar o multiplicar los exponentes es solo una forma rápida de contar factores. Si olvidas una ley en un examen, pruébala con números pequeños y cuenta.",
+   "LETRAS, PARÉNTESIS Y BASES NEGATIVAS. Las mismas leyes funcionan cuando la base es una letra, porque una letra representa un número. Con letras, trabaja por separado los números de delante (los coeficientes) y las potencias. 3x² × 4x⁵: multiplica los números, 3 × 4 = 12, y suma los exponentes, 2 + 5 = 7; la respuesta es 12x⁷. 20y⁶ ÷ 5y²: divide los números, 20 ÷ 5 = 4, y resta los exponentes, 6 − 2 = 4; así que 4y⁴. Cuando todo un paréntesis se eleva a una potencia, cada factor de dentro recibe la potencia: (ab)ⁿ = aⁿbⁿ. Así, (2x³)⁴ = 2⁴ × (x³)⁴ = 16x¹². El 2 también debe elevarse a la cuarta; dejarlo como 2x¹² es uno de los errores más comunes. Una fracción funciona igual: (x/3)² = x²/9. Las bases negativas exigen cuidado con los paréntesis. (−2)⁴ significa (−2) × (−2) × (−2) × (−2) = 16, porque un número par de signos menos da un resultado positivo. (−2)³ = −8, porque un número impar de signos menos da un resultado negativo. Pero −2⁴, sin paréntesis, significa −(2⁴) = −16: primero se calcula la potencia y después se aplica el signo menos. Las potencias van antes que la multiplicación y la división en el orden de las operaciones, así que 3 × 2² = 3 × 4 = 12, no 6² = 36.",
+   "POR QUÉ a⁰ = 1: TRES FORMAS DE VERLO. Muchos estudiantes creen que 5⁰ debería ser 0, porque 'ningún cinco' suena a nada. Aquí hay tres razones por las que es 1, y vale la pena conocer cada una. (1) El patrón. Al bajar por la lista 5³ = 125, 5² = 25, 5¹ = 5, cada paso divide entre 5. Un paso más da 5 ÷ 5 = 1, así que 5⁰ = 1. (2) La ley de la división. Cualquier número distinto de cero dividido entre sí mismo da 1, así que 5³ ÷ 5³ = 1. Pero la ley dice 5³ ÷ 5³ = 5³⁻³ = 5⁰. Las dos respuestas deben ser iguales, así que 5⁰ = 1. (3) Multiplicar cero veces. Piensa en una potencia como un 1 inicial que se multiplica por la base una y otra vez: 5² es 1 × 5 × 5. Si multiplicas por 5 cero veces, te queda el 1 del principio. El mismo razonamiento explica los exponentes negativos. 5⁰ ÷ 5² = 1 ÷ 25 = 1/25, y la ley da 5⁰⁻² = 5⁻². Así que 5⁻² = 1/25. Los matemáticos eligen estos significados porque son los únicos que mantienen todas las leyes; no son reglas al azar. Hay una base que se deja aparte: en la escuela normalmente no se le da valor a 0⁰, porque los patrones no coinciden (0¹ = 0, 0² = 0, pero 5⁰, 2⁰ y 1⁰ valen todos 1).",
+   "EXPONENTES NEGATIVOS, DESPACIO. El signo menos en un exponente significa 'uno entre', nunca 'bajo cero'. Para calcular 5⁻³: primero ponlo debajo de 1, lo que da 1/5³; luego calcula la potencia, 5³ = 125; así que la respuesta es 1/125. Es pequeño, pero sigue siendo positivo. Cuando un exponente negativo está sobre una fracción, la fracción se da la vuelta: (2/3)⁻¹ = 3/2 y (2/3)⁻² = (3/2)² = 9/4. Las leyes también funcionan con exponentes negativos: 2⁻⁴ × 2⁶ = 2⁻⁴⁺⁶ = 2² = 4, y 3² ÷ 3⁵ = 3²⁻⁵ = 3⁻³ = 1/27.",
+   "ESCRIBIR UN NÚMERO EN NOTACIÓN CIENTÍFICA: TRES PASOS. (1) Mueve la coma decimal hasta que quede exactamente una cifra distinta de cero delante de ella. (2) Cuenta cuántos lugares la moviste: ese es el tamaño de la potencia. (3) Elige el signo: si el número inicial era 10 o más, la potencia es positiva; si era menor que 1, la potencia es negativa. Ejemplo: 6 370 000 → 6,37, se movió 6 lugares, número grande, así que 6,37 × 10⁶. Ejemplo: 0,0058 → 5,8, se movió 3 lugares, número pequeño, así que 5,8 × 10⁻³. Para volver, haz lo contrario: para 2,05 × 10⁴ mueve la coma 4 lugares a la derecha (20 500); para 2,05 × 10⁻² muévela 2 lugares a la izquierda (0,0205).",
+   "AJUSTAR EL NÚMERO DE DELANTE. Después de multiplicar o dividir en notación científica, el número de delante a menudo queda fuera del intervalo de 1 a 10, así que hay que ajustarlo. La regla: lo que le hagas al número de delante, hazle lo contrario a la potencia, para que el valor no cambie. Ejemplo: (6 × 10⁴) × (5 × 10³). Los números de delante dan 6 × 5 = 30 y las potencias dan 10⁴⁺³ = 10⁷; la respuesta es 30 × 10⁷. Es correcto, pero no es notación científica, porque 30 es mayor que 10. Escribe 30 = 3 × 10¹; entonces 3 × 10¹ × 10⁷ = 3 × 10⁸. El número de delante se dividió entre 10, así que la potencia subió 1. Ahora una división: (2 × 10³) ÷ (8 × 10⁵). Los números de delante dan 2 ÷ 8 = 0,25 y las potencias dan 10³⁻⁵ = 10⁻². La respuesta es 0,25 × 10⁻², pero 0,25 es menor que 1. Escribe 0,25 = 2,5 × 10⁻¹; entonces 2,5 × 10⁻¹ × 10⁻² = 2,5 × 10⁻³. El número de delante se multiplicó por 10, así que la potencia bajó 1. Comprobación rápida: 2 000 ÷ 800 000 debe ser pequeño, y 2,5 × 10⁻³ = 0,0025 es pequeño. Elevar al cuadrado funciona igual: (3 × 10⁴)² = 3² × 10⁸ = 9 × 10⁸, y (5 × 10⁻³)² = 25 × 10⁻⁶ = 2,5 × 10⁻⁵.",
+   "COMPARAR, SUMAR Y RESTAR. Para comparar dos números en notación científica, mira primero la potencia de diez: 2 × 10⁷ es mayor que 9 × 10⁶, aunque 9 sea mayor que 2. Solo cuando las potencias son iguales comparas los números de delante. Para sumar o restar, las potencias de diez deben ser iguales, igual que solo puedes sumar metros con metros. Reescribe primero uno de los números: 5 × 10⁴ + 3 × 10³ = 5 × 10⁴ + 0,3 × 10⁴ = 5,3 × 10⁴. Siempre puedes comprobarlo escribiendo los números normales: 50 000 + 3 000 = 53 000.",
+   "POTENCIAS DE DIEZ EN LAS UNIDADES. El sistema métrico, creado en Francia en la década de 1790 y usado hoy en las ciencias en casi todos los países, está construido sobre potencias de diez. Cada prefijo es una potencia de diez. kilo significa 10³ (un kilómetro es 10³ m = 1 000 m), mega significa 10⁶ y giga significa 10⁹. Del lado pequeño, mili significa 10⁻³ (un milímetro es una milésima de metro), micro significa 10⁻⁶ y nano significa 10⁻⁹. Así, cambiar de unidad es cuestión de mover potencias. 7 km = 7 × 10³ m. 4 mm = 4 × 10⁻³ m. Una bacteria de 2 micrómetros mide 2 × 10⁻⁶ m. Para pasar 3,5 km a milímetros, pasa por los metros: 3,5 km = 3,5 × 10³ m, y 1 m = 10³ mm, así que 3,5 × 10³ × 10³ = 3,5 × 10⁶ mm. Para comparar dos prefijos, divide: un kilómetro es 10³ ÷ 10⁻³ = 10⁶ milímetros, así que un millón de milímetros forman un kilómetro. La memoria de las computadoras también se mide con estos prefijos: un gigabyte es aproximadamente 10⁹ bytes. (En realidad, las computadoras suelen contar en potencias de dos, y el 'kilo' de los tamaños de memoria antiguos significaba 2¹⁰ = 1 024; por eso una tarjeta de memoria puede parecer un poco más pequeña que lo que dice su etiqueta.) Fíjate en el patrón: cuando pasas a una unidad más pequeña, el número crece, y cuando pasas a una unidad más grande, el número disminuye. Si tu respuesta va en sentido contrario, multiplicaste cuando debías dividir.",
+   "ESTIMAR Y REDONDEAR. La notación científica hace rápidas las comprobaciones. Para estimar (3,1 × 10⁴) × (2,9 × 10⁻²), redondea cada número de delante a una cifra: 3 × 3 = 9, y 10⁴ × 10⁻² = 10², así que la respuesta debe ser cerca de 9 × 10² = 900. La respuesta exacta es 3,1 × 2,9 = 8,99, así que 8,99 × 10² = 899. La estimación muestra que la respuesta exacta es razonable. Haz la estimación antes del cálculo exacto: si tu respuesta exacta es 89,9 u 8 990, la estimación te dice que algo salió mal con la potencia. La notación científica es también la forma más clara de mostrar la precisión de un número. El radio de la Tierra es de unos 6 370 km. Redondeado a dos cifras significativas es 6,4 × 10³ km, y a una cifra significativa, 6 × 10³ km. En notación científica cada cifra del número de delante cuenta, así que 6,40 × 10³ afirma más precisión que 6,4 × 10³. Las calculadoras científicas y las hojas de cálculo muestran a menudo la notación científica con la letra E: 4.5E7 significa 4,5 × 10⁷ y 3E-5 significa 3 × 10⁻⁵. El número después de la E es la potencia de diez, no un número por el que multiplicar. Cuando escribas la respuesta tú mismo, vuelve siempre a la forma correcta, A × 10ⁿ.",
+   "UN POCO DE HISTORIA. Desde hace mucho tiempo la gente necesita formas de escribir números enormes. En el siglo III a. C., el matemático griego Arquímedes escribió una obra corta, El contador de arena, en la que estimaba cuántos granos de arena llenarían todo el universo tal como lo imaginaban los griegos. Los numerales griegos no permitían ir fácilmente más allá de una miríada (10 000), así que Arquímedes construyó un nuevo sistema de 'órdenes' de números, cada uno una miríada de miríadas más allá del anterior. En notación científica moderna, su estimación es de unos 10⁶³ granos. Su verdadera idea era que cualquier número, por grande que sea, puede nombrarse y escribirse. El pequeño exponente elevado que usamos hoy se hizo común después de que el pensador francés René Descartes lo usara en La Géométrie (1637), donde escribía a³ para a × a × a. Antes se usaban palabras o letras repetidas. La notación científica se extendió con la ciencia moderna, porque los astrónomos y los químicos necesitaban trabajar con números como la distancia al Sol y la masa de un átomo sin escribir filas de ceros. Muchos países la enseñan con nombres distintos: 'standard form' en el Reino Unido y Singapur, 'scientific notation' en Estados Unidos, 'écriture scientifique' en Francia y Haití, 'notación científica' en los países hispanohablantes. Las matemáticas son las mismas en todas partes.",
+   "DÓNDE LO ENCUENTRAS. Los científicos y los ingenieros usan la notación científica porque muestra el tamaño de un número de un vistazo. Haití tiene aproximadamente 1,2 × 10⁷ habitantes y el mundo unos 8 × 10⁹, así que de cada 700 personas en la Tierra, más o menos una vive en Haití (8 × 10⁹ ÷ 1,2 × 10⁷ ≈ 670). En el otro extremo de la escala, muchas bacterias miden unos 2 × 10⁻⁶ m: 500 de ellas en fila medirían solo 1 mm. Las computadoras también usan potencias: con 10 interruptores que pueden estar encendidos o apagados, hay 2¹⁰ = 1 024 combinaciones distintas.",
+   "LA ESCALA DEL UNIVERSO. La notación científica permite calcular con distancias y tamaños difíciles de imaginar. La luz viaja a unos 3 × 10⁸ metros por segundo, y la Tierra está a unos 1,5 × 10¹¹ m del Sol. ¿Cuánto tarda la luz del Sol en llegar a nosotros? Tiempo = distancia ÷ velocidad = (1,5 × 10¹¹) ÷ (3 × 10⁸) = 0,5 × 10³ = 5 × 10² s, es decir, 500 segundos, un poco más de 8 minutos. Así que cuando ves salir el Sol sobre las montañas, ves luz que salió del Sol unos 8 minutos antes. En el otro extremo de la escala, un átomo mide unos 10⁻¹⁰ m. Comparar los dos es solo una división de potencias: la distancia al Sol es unas 1,5 × 10¹¹ ÷ 10⁻¹⁰ = 1,5 × 10²¹ veces el ancho de un átomo. La geografía usa las mismas herramientas. La superficie de Haití es de unos 27 750 km², es decir, 2,775 × 10⁴ km². Con unos 1,2 × 10⁷ habitantes, hay aproximadamente (1,2 × 10⁷) ÷ (2,775 × 10⁴) ≈ 0,43 × 10³ ≈ 430 personas por kilómetro cuadrado en promedio, una de las densidades de población más altas de las Américas. Una división de dos números en notación científica convierte dos datos en uno nuevo y útil.",
+   "POTENCIAS Y CRECIMIENTO. Las potencias aparecen siempre que algo se multiplica por el mismo número una y otra vez. Supón que una colonia de bacterias (inventada) se duplica cada 20 minutos. En 3 horas hay 9 periodos de 20 minutos, así que la colonia se vuelve 2⁹ = 512 veces más grande. Después de 6 horas es 2¹⁸ = 262 144 veces más grande: duplicar parece lento al principio y luego se vuelve enorme. Una vieja historia, contada en la India, en Persia y en muchos otros lugares, muestra lo mismo. Un rey ofrece una recompensa, y el inventor del ajedrez pide 1 grano de arroz en la primera casilla del tablero, 2 en la segunda, 4 en la tercera, y así sucesivamente, duplicando en las 64 casillas. Solo la última casilla necesita 2⁶³ granos, y todo el tablero necesita 2⁶⁴ − 1 granos, unos 1,8 × 10¹⁹: mucho más arroz del que el mundo produce en varios siglos. Dividir entre dos funciona al revés, con potencias negativas. Si una cantidad se reduce a la mitad en cada paso, después de n pasos queda la fracción 2⁻ⁿ: después de 3 mitades, queda 2⁻³ = 1/8. Los científicos usan esta idea para las sustancias radiactivas, que pierden la mitad de sus átomos en un tiempo fijo llamado vida media. Siempre que veas 'se duplica', 'se triplica' o 'se reduce a la mitad', piensa en potencias.",
+   "ERRORES QUE DEBES EVITAR. ✗ 2³ = 6: una potencia no es la base por el exponente; 2³ = 2 × 2 × 2 = 8. ✗ 2³ × 3² = 6⁵: las bases son distintas, así que no se aplica ninguna ley; calcula 8 × 9 = 72. ✗ 2³ + 2⁴ = 2⁷: las leyes son para multiplicar y dividir, no para sumar; 8 + 16 = 24. ✗ 4⁻² = −16: es 1/16. ✗ 12 × 10⁵ está en notación científica: 12 no es menor que 10; escribe 1,2 × 10⁶. ✗ (3x)² = 3x²: el cuadrado se aplica a todo lo que está dentro del paréntesis, así que es 9x². Ponte a prueba: ¿puedes explicarle a alguien, sin mirar, por qué 5⁰ = 1?",
+   "COMPROBAR TU TRABAJO, Y MÁS TRAMPAS. Antes de entregar una respuesta, haz tres comprobaciones. (1) ¿Está en la forma correcta? El número de delante debe ser al menos 1 y menor que 10, y la potencia debe ser un número entero. (2) ¿Es razonable el tamaño? Un virus no debería salir más grande que una célula, y la población de un país no debería ser menor que la de una ciudad. (3) Vuelve a los números normales en un caso pequeño. Cuidado también con estas trampas. ✗ (5 × 10³) × (2 × 10⁴) = 7 × 10⁷: los números de delante se multiplican, no se suman, así que es 10 × 10⁷ = 1 × 10⁸. ✗ 10⁻² es menor que 10⁻³: 10⁻² = 0,01 y 10⁻³ = 0,001, así que 10⁻² es el mayor; con potencias negativas, la potencia más cercana a cero da el número mayor. ✗ 0,0045 = 4,5 × 10³: un número menor que 1 necesita una potencia negativa, 4,5 × 10⁻³. ✗ (2 × 10³)² = 2 × 10⁶: el 2 también se eleva al cuadrado, lo que da 4 × 10⁶. ✗ 3⁰ = 0 o 3⁰ = 3: es 1. ✗ 10⁴ ÷ 10⁻² = 10²: restar un negativo es sumar, así que es 10⁶. Si puedes decir por qué cada una de estas líneas está mal, entiendes la lección."
   ]
  },
  "examples": [
@@ -73,7 +129,8 @@
    "q": {
     "en": "Work out (4 × 10⁵) × (6 × 10⁻²) and give the answer in standard form.",
     "fr": "Calcule (4 × 10⁵) × (6 × 10⁻²) et donne le résultat en écriture scientifique.",
-    "ht": "Kalkile (4 × 10⁵) × (6 × 10⁻²) epi bay repons lan an fòm estanda."
+    "ht": "Kalkile (4 × 10⁵) × (6 × 10⁻²) epi bay repons lan an fòm estanda.",
+    "es": "Calcula (4 × 10⁵) × (6 × 10⁻²) y da la respuesta en notación científica."
    },
    "steps": {
     "en": [
@@ -93,19 +150,27 @@
      "Miltipliye pisans dis yo lè w adisyone ekspozan yo: 10⁵ × 10⁻² = 10⁵⁺⁽⁻²⁾ = 10³.",
      "Kidonk pwodui a se 24 × 10³.",
      "24 pa ant 1 ak 10: 24 = 2.4 × 10¹, kidonk 24 × 10³ = 2.4 × 10¹ × 10³ = 2.4 × 10⁴."
+    ],
+    "es": [
+     "Multiplica los números de delante: 4 × 6 = 24.",
+     "Multiplica las potencias de diez sumando los exponentes: 10⁵ × 10⁻² = 10⁵⁺⁽⁻²⁾ = 10³.",
+     "Así que el producto es 24 × 10³.",
+     "24 no está entre 1 y 10: 24 = 2,4 × 10¹, así que 24 × 10³ = 2,4 × 10¹ × 10³ = 2,4 × 10⁴."
     ]
    },
    "answer": {
     "en": "Answer: 2.4 × 10⁴ (which is 24 000)",
     "fr": "Réponse : 2,4 × 10⁴ (soit 24 000)",
-    "ht": "Repons: 2.4 × 10⁴ (sa vle di 24 000)"
+    "ht": "Repons: 2.4 × 10⁴ (sa vle di 24 000)",
+    "es": "Respuesta: 2,4 × 10⁴ (que es 24 000)"
    }
   },
   {
    "q": {
     "en": "Simplify 3⁻² and write it as a fraction.",
     "fr": "Simplifie 3⁻² et écris-le sous forme de fraction.",
-    "ht": "Senplifye 3⁻² epi ekri l an fraksyon."
+    "ht": "Senplifye 3⁻² epi ekri l an fraksyon.",
+    "es": "Simplifica 3⁻² y escríbelo como fracción."
    },
    "steps": {
     "en": [
@@ -122,19 +187,26 @@
      "Yon ekspozan negatif vle di « en sou »: 3⁻² = 1/3².",
      "3² = 9.",
      "Kidonk 3⁻² = 1/9. Se yon ti nonm pozitif, se pa −9."
+    ],
+    "es": [
+     "Un exponente negativo significa 'uno entre': 3⁻² = 1/3².",
+     "3² = 9.",
+     "Así que 3⁻² = 1/9. Es un número positivo pequeño, no −9."
     ]
    },
    "answer": {
     "en": "Answer: 1/9",
     "fr": "Réponse : 1/9",
-    "ht": "Repons: 1/9"
+    "ht": "Repons: 1/9",
+    "es": "Respuesta: 1/9"
    }
   },
   {
    "q": {
     "en": "Simplify (2³ × 2⁵) ÷ 2⁶ and give the value.",
     "fr": "Simplifie (2³ × 2⁵) ÷ 2⁶ et donne la valeur.",
-    "ht": "Senplifye (2³ × 2⁵) ÷ 2⁶ epi bay valè a."
+    "ht": "Senplifye (2³ × 2⁵) ÷ 2⁶ epi bay valè a.",
+    "es": "Simplifica (2³ × 2⁵) ÷ 2⁶ y da el valor."
    },
    "steps": {
     "en": [
@@ -157,19 +229,28 @@
      "Divizyon soustrè ekspozan yo: 2⁸ ÷ 2⁶ = 2².",
      "Bay valè a: 2² = 4.",
      "Verifye ak nonm òdinè: 8 × 32 = 256 epi 256 ÷ 64 = 4."
+    ],
+    "es": [
+     "Revisa las bases: todas son 2, así que las leyes se aplican.",
+     "Primero el paréntesis. Multiplicar suma los exponentes: 2³ × 2⁵ = 2⁸.",
+     "Dividir resta los exponentes: 2⁸ ÷ 2⁶ = 2².",
+     "Da el valor: 2² = 4.",
+     "Comprueba con números normales: 8 × 32 = 256 y 256 ÷ 64 = 4."
     ]
    },
    "answer": {
     "en": "Answer: 4",
     "fr": "Réponse : 4",
-    "ht": "Repons: 4"
+    "ht": "Repons: 4",
+    "es": "Respuesta: 4"
    }
   },
   {
    "q": {
     "en": "Work out 3.2 × 10⁵ + 4 × 10⁴ in standard form.",
     "fr": "Calcule 3,2 × 10⁵ + 4 × 10⁴ en écriture scientifique.",
-    "ht": "Kalkile 3.2 × 10⁵ + 4 × 10⁴ an fòm estanda."
+    "ht": "Kalkile 3.2 × 10⁵ + 4 × 10⁴ an fòm estanda.",
+    "es": "Calcula 3,2 × 10⁵ + 4 × 10⁴ en notación científica."
    },
    "steps": {
     "en": [
@@ -192,19 +273,28 @@
      "Adisyone nonm devan yo: 3.2 + 0.4 = 3.6, kidonk sòm nan se 3.6 × 10⁵.",
      "3.6 ant 1 ak 10, kidonk li deja an fòm estanda.",
      "Verifye: 320 000 + 40 000 = 360 000."
+    ],
+    "es": [
+     "Las potencias de diez son distintas (5 y 4), así que todavía no puedes sumar.",
+     "Reescribe el segundo número con 10⁵: 4 × 10⁴ = 0,4 × 10⁵.",
+     "Suma los números de delante: 3,2 + 0,4 = 3,6, así que la suma es 3,6 × 10⁵.",
+     "3,6 está entre 1 y 10, así que ya está en notación científica.",
+     "Comprueba: 320 000 + 40 000 = 360 000."
     ]
    },
    "answer": {
     "en": "Answer: 3.6 × 10⁵",
     "fr": "Réponse : 3,6 × 10⁵",
-    "ht": "Repons: 3.6 × 10⁵"
+    "ht": "Repons: 3.6 × 10⁵",
+    "es": "Respuesta: 3,6 × 10⁵"
    }
   },
   {
    "q": {
     "en": "A human hair is about 8 × 10⁻⁵ m wide. A bacterium is about 2 × 10⁻⁶ m long. How many bacteria, end to end, fit across the hair?",
     "fr": "Un cheveu mesure environ 8 × 10⁻⁵ m de large. Une bactérie mesure environ 2 × 10⁻⁶ m de long. Combien de bactéries, bout à bout, tiennent dans la largeur du cheveu ?",
-    "ht": "Yon cheve gen anviwon 8 × 10⁻⁵ m lajè. Yon bakteri gen anviwon 2 × 10⁻⁶ m longè. Konbyen bakteri, youn dèyè lòt, ki ka antre nan lajè cheve a?"
+    "ht": "Yon cheve gen anviwon 8 × 10⁻⁵ m lajè. Yon bakteri gen anviwon 2 × 10⁻⁶ m longè. Konbyen bakteri, youn dèyè lòt, ki ka antre nan lajè cheve a?",
+    "es": "Un cabello humano mide unos 8 × 10⁻⁵ m de ancho. Una bacteria mide unos 2 × 10⁻⁶ m de largo. ¿Cuántas bacterias, una detrás de otra, caben a lo ancho del cabello?"
    },
    "steps": {
     "en": [
@@ -227,12 +317,196 @@
      "Soustrè ekspozan yo, fè atansyon ak siy yo: −5 − (−6) = −5 + 6 = 1.",
      "Kidonk repons lan se 4 × 10¹ = 40.",
      "Èske sa gen sans? Cheve a pi laj pase bakteri a, kidonk repons lan dwe plis pase 1. Wi."
+    ],
+    "es": [
+     "'Cuántas caben' significa dividir: (8 × 10⁻⁵) ÷ (2 × 10⁻⁶).",
+     "Divide los números de delante: 8 ÷ 2 = 4.",
+     "Resta los exponentes, con cuidado con los signos: −5 − (−6) = −5 + 6 = 1.",
+     "Así que la respuesta es 4 × 10¹ = 40.",
+     "¿Tiene sentido? El cabello es más ancho que la bacteria, así que la respuesta debe ser mayor que 1. Sí."
     ]
    },
    "answer": {
     "en": "Answer: about 40 bacteria",
     "fr": "Réponse : environ 40 bactéries",
-    "ht": "Repons: anviwon 40 bakteri"
+    "ht": "Repons: anviwon 40 bakteri",
+    "es": "Respuesta: unas 40 bacterias"
+   }
+  },
+  {
+   "q": {
+    "en": "Simplify (2x³)⁴ ÷ 4x⁵.",
+    "fr": "Simplifie (2x³)⁴ ÷ 4x⁵.",
+    "ht": "Senplifye (2x³)⁴ ÷ 4x⁵.",
+    "es": "Simplifica (2x³)⁴ ÷ 4x⁵."
+   },
+   "steps": {
+    "en": [
+     "The power 4 applies to everything in the bracket: (2x³)⁴ = 2⁴ × (x³)⁴.",
+     "2⁴ = 16, and power of a power multiplies the indices: (x³)⁴ = x³ˣ⁴ = x¹².",
+     "So (2x³)⁴ = 16x¹².",
+     "Now divide: numbers first, 16 ÷ 4 = 4; then subtract the indices, x¹² ÷ x⁵ = x¹²⁻⁵ = x⁷.",
+     "Check with x = 1: (2)⁴ ÷ 4 = 16 ÷ 4 = 4, and 4 × 1⁷ = 4. ✓"
+    ],
+    "fr": [
+     "La puissance 4 s'applique à tout ce qui est dans la parenthèse : (2x³)⁴ = 2⁴ × (x³)⁴.",
+     "2⁴ = 16, et pour une puissance de puissance on multiplie les exposants : (x³)⁴ = x³ˣ⁴ = x¹².",
+     "Donc (2x³)⁴ = 16x¹².",
+     "Maintenant divise : d'abord les nombres, 16 ÷ 4 = 4 ; puis soustrais les exposants, x¹² ÷ x⁵ = x¹²⁻⁵ = x⁷.",
+     "Vérifie avec x = 1 : (2)⁴ ÷ 4 = 16 ÷ 4 = 4, et 4 × 1⁷ = 4. ✓"
+    ],
+    "ht": [
+     "Pisans 4 la aplike a tout sa ki nan parantèz la: (2x³)⁴ = 2⁴ × (x³)⁴.",
+     "2⁴ = 16, epi pou yon pisans pisans ou miltipliye ekspozan yo: (x³)⁴ = x³ˣ⁴ = x¹².",
+     "Kidonk (2x³)⁴ = 16x¹².",
+     "Kounye a divize: nonm yo anvan, 16 ÷ 4 = 4; apre sa soustrè ekspozan yo, x¹² ÷ x⁵ = x¹²⁻⁵ = x⁷.",
+     "Verifye ak x = 1: (2)⁴ ÷ 4 = 16 ÷ 4 = 4, epi 4 × 1⁷ = 4. ✓"
+    ],
+    "es": [
+     "La potencia 4 se aplica a todo lo que hay en el paréntesis: (2x³)⁴ = 2⁴ × (x³)⁴.",
+     "2⁴ = 16, y en una potencia de una potencia se multiplican los exponentes: (x³)⁴ = x³ˣ⁴ = x¹².",
+     "Así que (2x³)⁴ = 16x¹².",
+     "Ahora divide: primero los números, 16 ÷ 4 = 4; luego resta los exponentes, x¹² ÷ x⁵ = x¹²⁻⁵ = x⁷.",
+     "Comprueba con x = 1: (2)⁴ ÷ 4 = 16 ÷ 4 = 4, y 4 × 1⁷ = 4. ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: 4x⁷",
+    "fr": "Réponse : 4x⁷",
+    "ht": "Repons: 4x⁷",
+    "es": "Respuesta: 4x⁷"
+   }
+  },
+  {
+   "q": {
+    "en": "Light travels at about 3 × 10⁸ m/s. The Sun is about 1.5 × 10¹¹ m from the Earth. How many seconds does sunlight take to reach the Earth?",
+    "fr": "La lumière parcourt environ 3 × 10⁸ m/s. Le Soleil est à environ 1,5 × 10¹¹ m de la Terre. Combien de secondes la lumière du Soleil met-elle pour atteindre la Terre ?",
+    "ht": "Limyè vwayaje anviwon 3 × 10⁸ m/s. Solèy la anviwon 1,5 × 10¹¹ m de Latè. Konbyen segonn limyè Solèy la pran pou rive sou Latè?",
+    "es": "La luz viaja a unos 3 × 10⁸ m/s. El Sol está a unos 1,5 × 10¹¹ m de la Tierra. ¿Cuántos segundos tarda la luz del Sol en llegar a la Tierra?"
+   },
+   "steps": {
+    "en": [
+     "Time = distance ÷ speed = (1.5 × 10¹¹) ÷ (3 × 10⁸).",
+     "Divide the front numbers: 1.5 ÷ 3 = 0.5.",
+     "Subtract the indices: 10¹¹⁻⁸ = 10³.",
+     "So the time is 0.5 × 10³ s. 0.5 is less than 1, so tidy it: 0.5 = 5 × 10⁻¹, giving 5 × 10⁻¹ × 10³ = 5 × 10² s.",
+     "5 × 10² = 500 s. Divide by 60: 500 ÷ 60 ≈ 8.3, so a little over 8 minutes."
+    ],
+    "fr": [
+     "Temps = distance ÷ vitesse = (1,5 × 10¹¹) ÷ (3 × 10⁸).",
+     "Divise les nombres devant : 1,5 ÷ 3 = 0,5.",
+     "Soustrais les exposants : 10¹¹⁻⁸ = 10³.",
+     "Le temps est donc 0,5 × 10³ s. 0,5 est inférieur à 1, donc ajuste : 0,5 = 5 × 10⁻¹, ce qui donne 5 × 10⁻¹ × 10³ = 5 × 10² s.",
+     "5 × 10² = 500 s. Divise par 60 : 500 ÷ 60 ≈ 8,3, soit un peu plus de 8 minutes."
+    ],
+    "ht": [
+     "Tan = distans ÷ vitès = (1,5 × 10¹¹) ÷ (3 × 10⁸).",
+     "Divize nonm devan yo: 1,5 ÷ 3 = 0,5.",
+     "Soustrè ekspozan yo: 10¹¹⁻⁸ = 10³.",
+     "Kidonk tan an se 0,5 × 10³ s. 0,5 pi piti pase 1, kidonk ranje l: 0,5 = 5 × 10⁻¹, sa bay 5 × 10⁻¹ × 10³ = 5 × 10² s.",
+     "5 × 10² = 500 s. Divize pa 60: 500 ÷ 60 ≈ 8,3, sa vle di yon ti kras plis pase 8 minit."
+    ],
+    "es": [
+     "Tiempo = distancia ÷ velocidad = (1,5 × 10¹¹) ÷ (3 × 10⁸).",
+     "Divide los números de delante: 1,5 ÷ 3 = 0,5.",
+     "Resta los exponentes: 10¹¹⁻⁸ = 10³.",
+     "Así que el tiempo es 0,5 × 10³ s. 0,5 es menor que 1, así que ajústalo: 0,5 = 5 × 10⁻¹, lo que da 5 × 10⁻¹ × 10³ = 5 × 10² s.",
+     "5 × 10² = 500 s. Divide entre 60: 500 ÷ 60 ≈ 8,3, o sea un poco más de 8 minutos."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 5 × 10² s = 500 s (about 8 minutes)",
+    "fr": "Réponse : 5 × 10² s = 500 s (environ 8 minutes)",
+    "ht": "Repons: 5 × 10² s = 500 s (anviwon 8 minit)",
+    "es": "Respuesta: 5 × 10² s = 500 s (unos 8 minutos)"
+   }
+  },
+  {
+   "q": {
+    "en": "Put these numbers in order from smallest to largest: 3.2 × 10⁻⁴, 4.1 × 10⁻⁵, 2.9 × 10⁻³, 0.0003.",
+    "fr": "Range ces nombres du plus petit au plus grand : 3,2 × 10⁻⁴ ; 4,1 × 10⁻⁵ ; 2,9 × 10⁻³ ; 0,0003.",
+    "ht": "Ranje nonm sa yo soti nan pi piti rive nan pi gran: 3,2 × 10⁻⁴; 4,1 × 10⁻⁵; 2,9 × 10⁻³; 0,0003.",
+    "es": "Ordena estos números de menor a mayor: 3,2 × 10⁻⁴; 4,1 × 10⁻⁵; 2,9 × 10⁻³; 0,0003."
+   },
+   "steps": {
+    "en": [
+     "Put every number in the same form first: 0.0003 = 3 × 10⁻⁴.",
+     "Compare the powers of ten. With negative powers, the further from zero, the smaller the number: 10⁻⁵ < 10⁻⁴ < 10⁻³.",
+     "So 4.1 × 10⁻⁵ is the smallest and 2.9 × 10⁻³ is the largest.",
+     "Two numbers have 10⁻⁴: compare the front numbers, 3 < 3.2, so 3 × 10⁻⁴ comes before 3.2 × 10⁻⁴.",
+     "Check with ordinary decimals: 0.000041 < 0.0003 < 0.00032 < 0.0029. ✓"
+    ],
+    "fr": [
+     "Mets d'abord tous les nombres sous la même forme : 0,0003 = 3 × 10⁻⁴.",
+     "Compare les puissances de dix. Avec des puissances négatives, plus on s'éloigne de zéro, plus le nombre est petit : 10⁻⁵ < 10⁻⁴ < 10⁻³.",
+     "Donc 4,1 × 10⁻⁵ est le plus petit et 2,9 × 10⁻³ le plus grand.",
+     "Deux nombres ont 10⁻⁴ : compare les nombres devant, 3 < 3,2, donc 3 × 10⁻⁴ vient avant 3,2 × 10⁻⁴.",
+     "Vérifie avec les nombres décimaux : 0,000041 < 0,0003 < 0,00032 < 0,0029. ✓"
+    ],
+    "ht": [
+     "Anvan tout, mete tout nonm yo nan menm fòm: 0,0003 = 3 × 10⁻⁴.",
+     "Konpare pisans dis yo. Ak pisans negatif, plis li lwen zewo, plis nonm lan piti: 10⁻⁵ < 10⁻⁴ < 10⁻³.",
+     "Kidonk 4,1 × 10⁻⁵ se pi piti a epi 2,9 × 10⁻³ se pi gran an.",
+     "De nonm gen 10⁻⁴: konpare nonm devan yo, 3 < 3,2, kidonk 3 × 10⁻⁴ vini anvan 3,2 × 10⁻⁴.",
+     "Verifye ak nonm desimal yo: 0,000041 < 0,0003 < 0,00032 < 0,0029. ✓"
+    ],
+    "es": [
+     "Primero pon todos los números en la misma forma: 0,0003 = 3 × 10⁻⁴.",
+     "Compara las potencias de diez. Con potencias negativas, cuanto más lejos de cero, más pequeño es el número: 10⁻⁵ < 10⁻⁴ < 10⁻³.",
+     "Así que 4,1 × 10⁻⁵ es el menor y 2,9 × 10⁻³ el mayor.",
+     "Dos números tienen 10⁻⁴: compara los números de delante, 3 < 3,2, así que 3 × 10⁻⁴ va antes que 3,2 × 10⁻⁴.",
+     "Comprueba con decimales normales: 0,000041 < 0,0003 < 0,00032 < 0,0029. ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: 4.1 × 10⁻⁵, 0.0003, 3.2 × 10⁻⁴, 2.9 × 10⁻³",
+    "fr": "Réponse : 4,1 × 10⁻⁵ ; 0,0003 ; 3,2 × 10⁻⁴ ; 2,9 × 10⁻³",
+    "ht": "Repons: 4,1 × 10⁻⁵; 0,0003; 3,2 × 10⁻⁴; 2,9 × 10⁻³",
+    "es": "Respuesta: 4,1 × 10⁻⁵; 0,0003; 3,2 × 10⁻⁴; 2,9 × 10⁻³"
+   }
+  },
+  {
+   "q": {
+    "en": "Haiti has about 1.2 × 10⁷ people and an area of about 2.775 × 10⁴ km². About how many people live on each square kilometre on average?",
+    "fr": "Haïti compte environ 1,2 × 10⁷ habitants pour une superficie d'environ 2,775 × 10⁴ km². Combien de personnes vivent en moyenne sur chaque kilomètre carré, à peu près ?",
+    "ht": "Ayiti gen anviwon 1,2 × 10⁷ moun ak yon sipèfisi anviwon 2,775 × 10⁴ km². Apeprè konbyen moun ki viv sou chak kilomèt kare an mwayèn?",
+    "es": "Haití tiene unos 1,2 × 10⁷ habitantes y una superficie de unos 2,775 × 10⁴ km². ¿Aproximadamente cuántas personas viven en cada kilómetro cuadrado en promedio?"
+   },
+   "steps": {
+    "en": [
+     "People per km² means divide: (1.2 × 10⁷) ÷ (2.775 × 10⁴).",
+     "Estimate first: 1.2 ÷ 3 = 0.4 and 10⁷⁻⁴ = 10³, so about 0.4 × 10³ = 400.",
+     "Now the front numbers more exactly: 1.2 ÷ 2.775 ≈ 0.432.",
+     "So the answer is about 0.432 × 10³ = 4.32 × 10² ≈ 432.",
+     "The data are rounded, so give a rounded answer: about 430 people per km², close to the estimate of 400. ✓"
+    ],
+    "fr": [
+     "Des personnes par km² veut dire diviser : (1,2 × 10⁷) ÷ (2,775 × 10⁴).",
+     "Estime d'abord : 1,2 ÷ 3 = 0,4 et 10⁷⁻⁴ = 10³, donc environ 0,4 × 10³ = 400.",
+     "Maintenant les nombres devant plus précisément : 1,2 ÷ 2,775 ≈ 0,432.",
+     "La réponse est donc environ 0,432 × 10³ = 4,32 × 10² ≈ 432.",
+     "Les données sont arrondies, donc donne une réponse arrondie : environ 430 personnes par km², proche de l'estimation de 400. ✓"
+    ],
+    "ht": [
+     "Moun pa km² vle di divize: (1,2 × 10⁷) ÷ (2,775 × 10⁴).",
+     "Estime anvan: 1,2 ÷ 3 = 0,4 epi 10⁷⁻⁴ = 10³, kidonk anviwon 0,4 × 10³ = 400.",
+     "Kounye a nonm devan yo pi egzakteman: 1,2 ÷ 2,775 ≈ 0,432.",
+     "Kidonk repons lan se anviwon 0,432 × 10³ = 4,32 × 10² ≈ 432.",
+     "Done yo arondi, kidonk bay yon repons arondi: anviwon 430 moun pa km², toupre estimasyon 400 an. ✓"
+    ],
+    "es": [
+     "Personas por km² significa dividir: (1,2 × 10⁷) ÷ (2,775 × 10⁴).",
+     "Estima primero: 1,2 ÷ 3 = 0,4 y 10⁷⁻⁴ = 10³, así que unas 0,4 × 10³ = 400.",
+     "Ahora los números de delante con más exactitud: 1,2 ÷ 2,775 ≈ 0,432.",
+     "Así que la respuesta es unas 0,432 × 10³ = 4,32 × 10² ≈ 432.",
+     "Los datos están redondeados, así que da una respuesta redondeada: unas 430 personas por km², cerca de la estimación de 400. ✓"
+    ]
+   },
+   "answer": {
+    "en": "Answer: about 430 people per km²",
+    "fr": "Réponse : environ 430 personnes par km²",
+    "ht": "Repons: anviwon 430 moun pa km²",
+    "es": "Respuesta: unas 430 personas por km²"
    }
   }
  ],
