@@ -5,7 +5,8 @@
  "title": {
   "en": "Electric circuits: current, voltage, resistance and Ohm's law",
   "fr": "Circuits électriques : intensité, tension, résistance et loi d'Ohm",
-  "ht": "Sikui elektrik: kouran, vòltaj, rezistans ak lwa Ohm"
+  "ht": "Sikui elektrik: kouran, vòltaj, rezistans ak lwa Ohm",
+  "es": "Circuitos eléctricos: intensidad, voltaje, resistencia y ley de Ohm"
  },
  "goals": {
   "en": [
@@ -25,6 +26,12 @@
    "Mezire kouran ak yon anpèmèt epi vòltaj ak yon vòltmèt",
    "Sèvi ak lwa Ohm U = R × I",
    "Sèvi ak règ sikui an seri ak an paralèl, ak P = U × I"
+  ],
+  "es": [
+   "Leer esquemas de circuitos en serie y en paralelo con los símbolos normalizados",
+   "Medir la intensidad con un amperímetro y el voltaje con un voltímetro",
+   "Usar la ley de Ohm U = R × I",
+   "Usar las reglas de los circuitos en serie y en paralelo, y P = U × I"
   ]
  },
  "explain": {
@@ -40,7 +47,16 @@
    "HOW TO SOLVE ANY CIRCUIT PROBLEM. (1) List what you know with its unit, and what you want: U = ?, R = ?, I = ?. (2) Decide: series or parallel? Write the rule that fits. (3) If there are several resistors in series, add them first to get the total resistance. (4) Choose the form of Ohm's law with the unknown alone: U = R × I, I = U ÷ R or R = U ÷ I. (5) Put in the numbers, calculate and write the unit. (6) Check with a second rule: do the voltages add up to the battery? Do the branch currents add up to the main current? Watch for milliamperes: 1 A = 1 000 mA, so 250 mA must become 0.25 A before you use it.",
    "WHY ADDING A BRANCH LETS MORE CURRENT FLOW. This surprises many students. Add a second bulb in series and both bulbs get dimmer, because the total resistance grows. Add a second bulb in parallel and both shine normally, but the battery now supplies more current: you have opened a second road. So the total resistance of a parallel circuit is always smaller than the smallest branch. That is why plugging too many devices into one socket is dangerous: each one is another parallel branch, the main current rises, the wire heats up and a fire can start. A fuse or circuit breaker protects the house by opening the circuit when the current gets too high.",
    "ELECTRICITY AROUND YOU. Many homes in Haiti and across the Caribbean use solar panels, a battery and an inverter. The panel charges the battery by day, and the battery feeds lamps and phones at night. The numbers in this lesson help a family choose equipment. Three 10 W LED lamps in parallel on a 12 V battery use 30 W, so the current is I = P ÷ U = 30 ÷ 12 = 2.5 A. An old 60 W bulb alone would need 5 A from the same battery: twice as much current for one lamp instead of three. That is why LED lamps make a battery last much longer.",
-   "MISTAKES TO AVOID. ✗ 'The first bulb uses up some current, so the second gets less': in series the current is the same everywhere. ✗ Connecting an ammeter across a battery: it has almost no resistance, so a huge current flows and breaks it; an ammeter goes in the loop. ✗ Joining the two ends of a battery directly with a wire: this is a short circuit; the wire and battery can get hot enough to burn you. ✗ Forgetting the unit, or mixing mA and A. ✗ Adding voltages in parallel: each branch has the same voltage. Test yourself: explain aloud why the lamps in a house are wired in parallel and not in series. Give two reasons."
+   "CHARGE, ELECTRONS AND WHICH WAY CURRENT FLOWS. Everything is made of atoms, and atoms contain tiny particles called electrons, which carry negative charge. In a metal wire some electrons are free to drift from atom to atom. When the wire is connected to a cell, these free electrons drift through the whole loop at once, a little like a bicycle chain: push one link and every link moves. That is why a lamp lights the instant you close the switch, even though each electron creeps along slowly. Charge is measured in coulombs (C), and one ampere means one coulomb passing a point every second, so charge = current × time, Q = I × t, with the time in seconds. There is a historical twist. In the 1740s Benjamin Franklin named the two kinds of charge 'positive' and 'negative' and imagined current flowing from + to −. Electrons were only identified in 1897, by J. J. Thomson in England, and they turned out to move the other way, from − to +. Scientists kept the old habit: 'conventional current' is shown flowing from the positive terminal, round the circuit, to the negative terminal, and the arrows on circuit diagrams follow that rule. Electron flow is real but goes the opposite way. Both descriptions give the same answers in every calculation in this lesson; just do not mix them in one explanation. In salt water and in the liquid inside a battery the moving charges are ions, not electrons, so 'current' means moving charge of any kind.",
+   "VOLTAGE IS ENERGY FOR EACH COULOMB. The water picture says voltage is a push. A more exact meaning: voltage tells you how much energy each coulomb of charge gains in the battery or gives up in a component. One volt means one joule per coulomb. A 1.5 V cell gives each coulomb 1.5 J; a 12 V battery gives each coulomb 12 J. So energy = voltage × charge, E = U × Q. This explains the series rule: as the charge goes round the loop it gives up its energy part by part in each component, and the parts add up to what the battery supplied. Cells can be combined too. Cells in series, positive to negative, add their voltages: four 1.5 V cells in a torch give 6 V. Turn one cell the wrong way round and it cancels another, so the torch gets only 3 V. A car battery is six cells of about 2 V each joined in series, about 12 V in all. Identical cells in parallel give the same voltage as one cell, but together they can supply current for longer. A common idea is that a battery is 'full of electricity' and slowly empties. In fact the charge was already in the wires; a battery stores chemical energy and turns it into electrical energy while the reactions inside it can continue. When the chemicals are used up, the battery can no longer push the charge, and it is 'flat'. Recharging uses electricity from outside to run the reactions backwards.",
+   "MEASURING RESISTANCE AND READING I–U GRAPHS. To find the resistance of a component, set up a fair test. Connect a cell, a variable resistor, an ammeter and the component in series, and connect a voltmeter across the component only. Change the variable resistor to get five or six different voltages, write each voltage and current in a table, and repeat each reading to check it. Switch off between readings, because a warm component behaves differently. Then work out R = U ÷ I for each row, or make a graph of current against voltage. For an ordinary resistor at a steady temperature the results might be 1.5 V and 0.10 A, 3.0 V and 0.20 A, 4.5 V and 0.30 A: every row gives 15 Ω, and the graph is a straight line through the origin. A component like this is called ohmic: it obeys Ohm's law because its resistance stays the same. A filament lamp is different. As the current grows, the thin metal filament heats up and glows, and hot metal resists more. Readings such as 1 V and 0.20 A (5 Ω) but 6 V and 0.50 A (12 Ω) give a graph that bends over. A diode lets current pass in one direction only and almost none the other way; it protects devices from a battery put in backwards. An LED, a light-emitting diode, is a diode that glows, so it too must be connected the right way round. U = R × I is still true at every single moment; what changes for a lamp is R itself.",
+   "COMPONENTS THAT SENSE AND CONTROL. Some resistors change on purpose. A variable resistor (rheostat) has a slider or knob: turning it changes the length of resistance wire in the circuit, which is how older dimmer switches, fan speed controls and volume knobs worked. A light-dependent resistor (LDR) has a high resistance in the dark and a much lower resistance in bright light. Streetlights and garden solar lamps use this idea to switch themselves on at dusk. A thermistor changes with temperature; in the most common type the resistance falls as it gets hotter. Thermostats in fridges, air conditioners and electric water heaters use thermistors, and so do digital thermometers and some fire alarms. Placed in a circuit with a fixed resistor, an LDR or thermistor makes the voltage across it rise or fall as the light or temperature changes, and a small electronic switch can respond to that voltage. That is the heart of every automatic system: a sensor (input), a decision (processing) and an action such as a lamp, a motor or a buzzer (output). A solar charge controller in a Caribbean home works the same way: it measures the battery's voltage and stops charging when the battery is full, which helps the battery last longer. When you meet a new device, ask three questions: what does it sense, what does it decide, and what does it do?",
+   "CIRCUITS THAT MIX SERIES AND PARALLEL. Real circuits often combine both. The trick is to simplify step by step. Find a group of components that are clearly in parallel with each other and replace them, in your mind, by one equivalent resistor. Two equal resistors in parallel act like half of one of them, because each branch carries the same current, so together they carry twice as much as one alone: two 6 Ω branches act like 3 Ω. For unequal branches, find the branch currents for the voltage across them, add them, and divide, as in the parallel worked example. Now the circuit is a simple series loop: add the resistances, find the main current with I = U ÷ R, then share out the battery voltage with U = R × I for each part. Finally go back inside the parallel group: every branch has the voltage across the group, so each branch current is that voltage divided by the branch resistance. Check at the end with both rules: the voltages round the loop must add up to the battery voltage, and the current flowing into a junction must equal the current flowing out of it. This second rule is Kirchhoff's current law, published by Gustav Kirchhoff in Germany in 1845; it simply says that charge is not created or lost at a junction. Engineers who design the circuit board of a phone use exactly these two laws, only with thousands of components.",
+   "MAINS ELECTRICITY AND STAYING SAFE AT HOME. A battery gives direct current (DC): the charge always flows one way. The mains supply from power stations is alternating current (AC): it changes direction many times a second, and transformers can easily step it up to very high voltages for long power lines and back down for homes. Haiti and the United States use about 110–120 V at 60 cycles a second; most of Europe, Africa and Asia use about 230 V at 50 cycles. In the late 1880s Thomas Edison, who sold DC, and George Westinghouse, who backed Nikola Tesla's AC system, fought a bitter 'war of the currents'. AC won for power grids, but your phone, laptop and solar battery still run on DC, so chargers and inverters change one into the other. A house has several layers of protection. A fuse or circuit breaker cuts the current if it becomes too large for the wire. The earth wire connects metal cases to the ground, so that a fault makes a large current flow and the fuse blows instead of the case becoming live. A residual current device (RCD, called a GFCI in the United States) compares the current going out with the current coming back and switches off in a fraction of a second if some is leaking away, perhaps through a person. Water lowers the resistance of skin, so never touch switches with wet hands or use mains devices near a bath, a sink or a flooded floor. Never touch fallen cables or overhead lines, and never connect wires to them: people are killed this way.",
+   "ENERGY AT HOME: KILOWATT-HOURS, BATTERIES AND SOLAR. Power tells you how fast energy is used; energy is power × time. Electricity companies measure energy in kilowatt-hours (kWh): one kilowatt (1 000 W) used for one hour. A 2 000 W iron used for half an hour uses 1 kWh; so does a 10 W LED lamp left on for 100 hours. One kWh is 3.6 million joules. Batteries are labelled in a similar way. A battery's capacity is often written in ampere-hours (Ah): a 100 Ah battery could in theory give 1 A for 100 hours or 5 A for 20 hours. Multiply by its voltage to get the energy: 12 V × 100 Ah = 1 200 Wh, or 1.2 kWh. Makers usually advise against emptying a battery completely, especially the lead-acid kind, so a family plans to use only part of it. To size a solar system, list each device with its power and the hours it runs each day, add up the watt-hours, and compare the total with what the battery can safely give and with what the panels can collect in a day. Haiti lies in the tropics and gets strong sunshine for much of the year, but cloudy rainy-season days and storms mean a good design keeps some energy in reserve. The same thinking helps anywhere in the world: changing an old 60 W bulb for a 10 W LED gives about the same light for one-sixth of the energy, and a device left on standby still uses a little power all day long.",
+   "HOW PEOPLE DISCOVERED ELECTRICITY. In the 1780s, in Bologna, Luigi Galvani noticed that frogs' legs twitched when touched by two different metals, and he published his work in 1791; he thought the electricity came from the animal. Alessandro Volta disagreed and showed in 1800 that two metals and a salty liquid make electricity on their own: the first battery, a pile of discs. In 1820 Hans Christian Ørsted, in Denmark, saw a compass needle move near a wire carrying a current, the first proof that electricity and magnetism are linked, and André-Marie Ampère in France quickly worked out the forces between currents; the ampere is named after him. Georg Ohm published his law in 1827, and in 1831 Michael Faraday in England found how a moving magnet can make a current, the idea behind the generators in power stations today. In 1879 Thomas Edison's team produced a long-lasting light bulb, and in 1882 Lewis Latimer patented a better way to make its carbon filaments. In 2014 the Nobel Prize in Physics went to Isamu Akasaki, Hiroshi Amano and Shuji Nakamura of Japan for the blue LED, which made bright white LED lamps possible. Notice how science worked here: an observation, a disagreement about what it meant, careful experiments to settle it, and units named after the people who did the work: the volt, the ampere, the ohm, the watt (after James Watt, the Scottish engineer) and the coulomb (after Charles-Augustin de Coulomb of France).",
+   "MISTAKES TO AVOID. ✗ 'The first bulb uses up some current, so the second gets less': in series the current is the same everywhere. ✗ Connecting an ammeter across a battery: it has almost no resistance, so a huge current flows and breaks it; an ammeter goes in the loop. ✗ Joining the two ends of a battery directly with a wire: this is a short circuit; the wire and battery can get hot enough to burn you. ✗ Forgetting the unit, or mixing mA and A. ✗ Adding voltages in parallel: each branch has the same voltage. Test yourself: explain aloud why the lamps in a house are wired in parallel and not in series. Give two reasons.",
+   "MORE MISTAKES TO AVOID. ✗ 'A battery stores charge and the bulb uses it up': the battery stores energy; the charge goes all the way round. ✗ Mixing conventional current and electron flow in the same answer: choose one and say which. ✗ 'Kilowatt-hours measure power': kilowatt-hours measure energy; watts measure power. ✗ Putting a voltmeter in series: it has a very high resistance, so almost no current flows and the circuit seems dead. ✗ Thinking a filament lamp has one fixed resistance: it rises as the lamp heats up. ✗ Connecting an LED or a diode backwards and deciding it is broken. ✗ Forgetting to change minutes into seconds in Q = I × t, or hours into seconds when you need joules. ✗ Choosing a fuse just below the normal current: it melts every time the device is switched on; choose the next size above."
   ],
   "fr": [
    "Le courant électrique ne circule que dans une boucle fermée appelée circuit. Une pile (ou un générateur) fait circuler les charges ; un interrupteur ouvre ou ferme la boucle.",
@@ -54,7 +70,16 @@
    "COMMENT RÉSOUDRE UN PROBLÈME DE CIRCUIT. (1) Note ce que tu sais avec son unité, et ce que tu cherches : U = ?, R = ?, I = ?. (2) Décide : série ou dérivation ? Écris la règle qui convient. (3) S'il y a plusieurs résistances en série, additionne-les d'abord. (4) Choisis la forme de la loi d'Ohm où l'inconnue est seule : U = R × I, I = U ÷ R ou R = U ÷ I. (5) Remplace par les nombres, calcule et écris l'unité. (6) Vérifie avec une deuxième règle : la somme des tensions donne-t-elle celle de la pile ? La somme des intensités des branches donne-t-elle l'intensité principale ? Attention aux milliampères : 1 A = 1 000 mA, donc 250 mA devient 0,25 A avant le calcul.",
    "POURQUOI UNE BRANCHE DE PLUS LAISSE PASSER PLUS DE COURANT. Cela surprend beaucoup d'élèves. Ajoute une deuxième lampe en série : les deux brillent moins, car la résistance totale augmente. Ajoute une deuxième lampe en dérivation : les deux brillent normalement, mais la pile fournit plus de courant, car tu as ouvert une deuxième route. La résistance totale d'un circuit en dérivation est donc toujours plus petite que la plus petite branche. Voilà pourquoi brancher trop d'appareils sur une seule prise est dangereux : chacun est une branche de plus, l'intensité principale augmente, le fil chauffe et un incendie peut commencer. Un fusible ou un disjoncteur protège la maison en ouvrant le circuit quand l'intensité devient trop forte.",
    "L'ÉLECTRICITÉ AUTOUR DE TOI. Beaucoup de maisons en Haïti et dans la Caraïbe utilisent des panneaux solaires, une batterie et un onduleur. Le panneau charge la batterie le jour, et la batterie alimente les lampes et les téléphones la nuit. Les calculs de cette leçon aident une famille à choisir son matériel. Trois lampes LED de 10 W en dérivation sur une batterie de 12 V utilisent 30 W, donc I = P ÷ U = 30 ÷ 12 = 2,5 A. Une seule ancienne ampoule de 60 W demanderait 5 A à la même batterie : deux fois plus de courant pour une lampe au lieu de trois. C'est pourquoi les lampes LED font durer la batterie bien plus longtemps.",
-   "ERREURS À ÉVITER. ✗ « La première lampe consomme du courant, donc la deuxième en reçoit moins » : en série, l'intensité est la même partout. ✗ Brancher un ampèremètre directement aux bornes d'une pile : il n'a presque pas de résistance, un courant énorme passe et l'abîme ; il se place dans la boucle. ✗ Relier directement les deux bornes d'une pile avec un fil : c'est un court-circuit ; le fil et la pile peuvent chauffer au point de te brûler. ✗ Oublier l'unité, ou mélanger mA et A. ✗ Additionner les tensions en dérivation : chaque branche a la même tension. Teste-toi : explique à voix haute pourquoi les lampes d'une maison sont en dérivation et non en série. Donne deux raisons."
+   "LA CHARGE, LES ÉLECTRONS ET LE SENS DU COURANT. Toute matière est faite d'atomes, et les atomes contiennent de minuscules particules appelées électrons, qui portent une charge négative. Dans un fil métallique, certains électrons sont libres de passer d'un atome à l'autre. Quand on relie le fil à une pile, ces électrons libres se déplacent dans toute la boucle en même temps, un peu comme une chaîne de vélo : on pousse un maillon et tous les maillons bougent. C'est pourquoi une lampe s'allume dès qu'on ferme l'interrupteur, alors que chaque électron avance lentement. La charge se mesure en coulombs (C), et un ampère signifie qu'un coulomb passe en un point chaque seconde ; donc charge = intensité × temps, Q = I × t, avec le temps en secondes. L'histoire réserve une surprise. Dans les années 1740, Benjamin Franklin a nommé les deux sortes de charge « positive » et « négative » et a imaginé un courant allant de + vers −. Les électrons n'ont été identifiés qu'en 1897, par J. J. Thomson en Angleterre, et ils se déplacent en sens inverse, de − vers +. Les scientifiques ont gardé l'ancienne habitude : le « sens conventionnel » du courant va de la borne positive, à travers le circuit, jusqu'à la borne négative, et les flèches des schémas suivent cette règle. Le mouvement des électrons est réel mais va dans l'autre sens. Les deux descriptions donnent les mêmes réponses dans tous les calculs de cette leçon ; il ne faut simplement pas les mélanger dans une même explication. Dans l'eau salée et dans le liquide d'une pile, les charges qui bougent sont des ions et non des électrons : le « courant » désigne donc des charges en mouvement, quelles qu'elles soient.",
+   "LA TENSION, C'EST DE L'ÉNERGIE PAR COULOMB. L'image de l'eau présente la tension comme une poussée. Un sens plus précis : la tension indique combien d'énergie chaque coulomb de charge reçoit dans la pile ou cède dans un dipôle. Un volt, c'est un joule par coulomb. Une pile de 1,5 V donne 1,5 J à chaque coulomb ; une batterie de 12 V lui donne 12 J. Donc énergie = tension × charge, E = U × Q. Cela explique la loi des circuits en série : en faisant le tour de la boucle, la charge cède son énergie par morceaux dans chaque dipôle, et les morceaux s'additionnent pour égaler ce que la pile a fourni. On peut aussi associer des piles. Des piles en série, la borne positive de l'une contre la borne négative de l'autre, additionnent leurs tensions : quatre piles de 1,5 V dans une lampe de poche donnent 6 V. Si l'on retourne une pile, elle en annule une autre et la lampe ne reçoit que 3 V. Une batterie de voiture est faite de six éléments d'environ 2 V chacun, reliés en série, soit environ 12 V. Des piles identiques en dérivation donnent la même tension qu'une seule pile, mais ensemble elles fournissent du courant plus longtemps. On croit souvent qu'une pile est « pleine d'électricité » et qu'elle se vide peu à peu. En réalité, la charge se trouvait déjà dans les fils ; une pile stocke de l'énergie chimique et la transforme en énergie électrique tant que les réactions à l'intérieur peuvent continuer. Quand les réactifs sont épuisés, la pile ne peut plus pousser la charge : elle est « à plat ». Recharger, c'est utiliser de l'électricité venue de l'extérieur pour faire marcher les réactions en sens inverse.",
+   "MESURER UNE RÉSISTANCE ET LIRE LES CARACTÉRISTIQUES I–U. Pour trouver la résistance d'un dipôle, on organise une expérience équitable. On branche en série une pile, une résistance variable, un ampèremètre et le dipôle, et on branche un voltmètre aux bornes du dipôle seulement. On règle la résistance variable pour obtenir cinq ou six tensions différentes, on note chaque tension et chaque intensité dans un tableau, et on répète chaque mesure pour la vérifier. On coupe le courant entre deux mesures, car un dipôle chaud se comporte autrement. On calcule ensuite R = U ÷ I pour chaque ligne, ou on fait le graphique de l'intensité en fonction de la tension. Pour une résistance ordinaire à température constante, on pourrait obtenir 1,5 V et 0,10 A, 3,0 V et 0,20 A, 4,5 V et 0,30 A : chaque ligne donne 15 Ω, et le graphique est une droite qui passe par l'origine. Un tel dipôle est dit ohmique : il obéit à la loi d'Ohm parce que sa résistance reste la même. Une lampe à filament est différente. Quand l'intensité augmente, le fin filament métallique chauffe et brille, et un métal chaud résiste davantage. Des mesures comme 1 V et 0,20 A (5 Ω) mais 6 V et 0,50 A (12 Ω) donnent une courbe qui s'infléchit. Une diode laisse passer le courant dans un seul sens et presque pas dans l'autre ; elle protège les appareils contre une pile mise à l'envers. Une DEL (diode électroluminescente, LED en anglais) est une diode qui éclaire : elle aussi doit être branchée dans le bon sens. U = R × I reste vrai à chaque instant ; ce qui change pour une lampe, c'est R elle-même.",
+   "DES COMPOSANTS QUI DÉTECTENT ET COMMANDENT. Certaines résistances changent volontairement. Une résistance variable (rhéostat) a un curseur ou un bouton : en le tournant, on change la longueur de fil résistant dans le circuit ; c'est ainsi que fonctionnaient les anciens variateurs de lumière, les réglages de vitesse des ventilateurs et les boutons de volume. Une photorésistance (LDR) a une grande résistance dans l'obscurité et une résistance bien plus faible en pleine lumière. Les lampadaires et les lampes solaires de jardin utilisent cette idée pour s'allumer seuls à la tombée de la nuit. Une thermistance varie avec la température ; dans le type le plus courant, sa résistance diminue quand elle chauffe. Les thermostats des réfrigérateurs, des climatiseurs et des chauffe-eau électriques utilisent des thermistances, tout comme les thermomètres numériques et certaines alarmes incendie. Placée dans un circuit avec une résistance fixe, une photorésistance ou une thermistance fait monter ou baisser la tension à ses bornes quand la lumière ou la température change, et un petit interrupteur électronique peut réagir à cette tension. C'est le cœur de tout système automatique : un capteur (entrée), une décision (traitement) et une action comme une lampe, un moteur ou un buzzer (sortie). Un régulateur de charge solaire dans une maison des Caraïbes fonctionne de la même façon : il mesure la tension de la batterie et arrête la charge quand elle est pleine, ce qui l'aide à durer plus longtemps. Devant un nouvel appareil, pose trois questions : que détecte-t-il, que décide-t-il, et que fait-il ?",
+   "LES CIRCUITS QUI MÉLANGENT SÉRIE ET DÉRIVATION. Les vrais circuits combinent souvent les deux. L'astuce consiste à simplifier étape par étape. Repère un groupe de dipôles clairement en dérivation les uns avec les autres et remplace-les, en pensée, par une seule résistance équivalente. Deux résistances égales en dérivation se comportent comme la moitié de l'une d'elles, car chaque branche est parcourue par la même intensité, donc ensemble elles en laissent passer deux fois plus qu'une seule : deux branches de 6 Ω équivalent à 3 Ω. Pour des branches inégales, calcule l'intensité de chaque branche pour la tension à leurs bornes, additionne, puis divise, comme dans l'exemple résolu en dérivation. Le circuit devient alors une simple boucle en série : additionne les résistances, trouve l'intensité principale avec I = U ÷ R, puis répartis la tension de la pile avec U = R × I pour chaque partie. Enfin, reviens à l'intérieur du groupe en dérivation : chaque branche a la tension aux bornes du groupe, donc l'intensité de chaque branche est cette tension divisée par la résistance de la branche. Vérifie à la fin avec les deux lois : les tensions le long de la boucle doivent s'additionner pour donner la tension de la pile, et l'intensité qui arrive à un nœud doit égaler l'intensité qui en repart. Cette seconde règle est la loi des nœuds de Kirchhoff, publiée par Gustav Kirchhoff en Allemagne en 1845 ; elle dit simplement que la charge n'est ni créée ni perdue à un nœud. Les ingénieurs qui conçoivent la carte électronique d'un téléphone utilisent exactement ces deux lois, mais avec des milliers de composants.",
+   "LE COURANT DU SECTEUR ET LA SÉCURITÉ À LA MAISON. Une pile fournit du courant continu (CC) : la charge circule toujours dans le même sens. Le secteur, qui vient des centrales électriques, fournit du courant alternatif (CA) : il change de sens de nombreuses fois par seconde, et des transformateurs peuvent facilement l'élever à de très hautes tensions pour les longues lignes, puis l'abaisser pour les maisons. Haïti et les États-Unis utilisent environ 110 à 120 V à 60 cycles par seconde ; la plus grande partie de l'Europe, de l'Afrique et de l'Asie utilise environ 230 V à 50 cycles. À la fin des années 1880, Thomas Edison, qui vendait du courant continu, et George Westinghouse, qui soutenait le système alternatif de Nikola Tesla, se sont livré une rude « guerre des courants ». L'alternatif l'a emporté pour les réseaux, mais ton téléphone, ton ordinateur portable et ta batterie solaire fonctionnent toujours en continu : les chargeurs et les onduleurs transforment l'un en l'autre. Une maison possède plusieurs niveaux de protection. Un fusible ou un disjoncteur coupe le courant s'il devient trop fort pour le fil. Le fil de terre relie les carcasses métalliques au sol : en cas de défaut, un fort courant passe et le fusible fond au lieu que la carcasse devienne dangereuse. Un dispositif différentiel compare le courant qui part et celui qui revient, et coupe en une fraction de seconde si une partie s'échappe, peut-être à travers une personne. L'eau diminue la résistance de la peau : ne touche jamais un interrupteur avec les mains mouillées et n'utilise pas d'appareil branché sur le secteur près d'une baignoire, d'un évier ou d'un sol inondé. Ne touche jamais un câble tombé ni une ligne aérienne, et n'y raccorde jamais de fils : des personnes en meurent.",
+   "L'ÉNERGIE À LA MAISON : KILOWATTHEURES, BATTERIES ET SOLAIRE. La puissance indique à quelle vitesse l'énergie est utilisée ; l'énergie est égale à puissance × temps. Les compagnies d'électricité mesurent l'énergie en kilowattheures (kWh) : un kilowatt (1 000 W) utilisé pendant une heure. Un fer à repasser de 2 000 W utilisé une demi-heure consomme 1 kWh ; une lampe DEL de 10 W allumée pendant 100 heures aussi. Un kWh vaut 3,6 millions de joules. Les batteries sont étiquetées de façon semblable. La capacité d'une batterie est souvent donnée en ampèreheures (Ah) : une batterie de 100 Ah pourrait en théorie fournir 1 A pendant 100 heures ou 5 A pendant 20 heures. On multiplie par sa tension pour obtenir l'énergie : 12 V × 100 Ah = 1 200 Wh, soit 1,2 kWh. Les fabricants déconseillent en général de vider complètement une batterie, surtout celles au plomb, donc une famille prévoit de n'en utiliser qu'une partie. Pour dimensionner une installation solaire, on fait la liste de chaque appareil avec sa puissance et ses heures d'utilisation par jour, on additionne les wattheures, et on compare le total avec ce que la batterie peut fournir sans risque et avec ce que les panneaux peuvent capter en une journée. Haïti est située sous les tropiques et reçoit un fort ensoleillement une grande partie de l'année, mais les jours nuageux de la saison des pluies et les tempêtes obligent une bonne installation à garder de l'énergie en réserve. Le même raisonnement sert partout dans le monde : remplacer une vieille ampoule de 60 W par une DEL de 10 W donne à peu près la même lumière pour un sixième de l'énergie, et un appareil laissé en veille consomme encore un peu de puissance toute la journée.",
+   "COMMENT ON A DÉCOUVERT L'ÉLECTRICITÉ. Dans les années 1780, à Bologne, Luigi Galvani remarque que des pattes de grenouille se contractent quand on les touche avec deux métaux différents ; il publie ses travaux en 1791 et pense que l'électricité vient de l'animal. Alessandro Volta n'est pas d'accord et montre en 1800 que deux métaux et un liquide salé produisent de l'électricité tout seuls : c'est la première pile, un empilement de disques. En 1820, Hans Christian Ørsted, au Danemark, voit l'aiguille d'une boussole bouger près d'un fil parcouru par un courant : première preuve du lien entre électricité et magnétisme. André-Marie Ampère, en France, établit rapidement les forces entre courants ; l'ampère porte son nom. Georg Ohm publie sa loi en 1827 et, en 1831, Michael Faraday, en Angleterre, découvre comment un aimant en mouvement peut produire un courant, l'idée qui fait fonctionner les alternateurs des centrales d'aujourd'hui. En 1879, l'équipe de Thomas Edison met au point une ampoule durable et, en 1882, Lewis Latimer fait breveter une meilleure façon de fabriquer ses filaments de carbone. En 2014, le prix Nobel de physique est attribué aux Japonais Isamu Akasaki, Hiroshi Amano et Shuji Nakamura pour la DEL bleue, qui a rendu possibles les lampes DEL blanches et puissantes. Remarque comment la science a avancé : une observation, un désaccord sur sa signification, des expériences soigneuses pour trancher, et des unités qui portent le nom de ceux qui ont fait le travail : le volt, l'ampère, l'ohm, le watt (d'après James Watt, l'ingénieur écossais) et le coulomb (d'après le Français Charles-Augustin de Coulomb).",
+   "ERREURS À ÉVITER. ✗ « La première lampe consomme du courant, donc la deuxième en reçoit moins » : en série, l'intensité est la même partout. ✗ Brancher un ampèremètre directement aux bornes d'une pile : il n'a presque pas de résistance, un courant énorme passe et l'abîme ; il se place dans la boucle. ✗ Relier directement les deux bornes d'une pile avec un fil : c'est un court-circuit ; le fil et la pile peuvent chauffer au point de te brûler. ✗ Oublier l'unité, ou mélanger mA et A. ✗ Additionner les tensions en dérivation : chaque branche a la même tension. Teste-toi : explique à voix haute pourquoi les lampes d'une maison sont en dérivation et non en série. Donne deux raisons.",
+   "AUTRES ERREURS À ÉVITER. ✗ « Une pile stocke de la charge et l'ampoule l'use » : la pile stocke de l'énergie ; la charge fait tout le tour. ✗ Mélanger le sens conventionnel et le mouvement des électrons dans une même réponse : choisis-en un et dis lequel. ✗ « Les kilowattheures mesurent la puissance » : les kilowattheures mesurent l'énergie ; les watts mesurent la puissance. ✗ Brancher un voltmètre en série : il a une très grande résistance, donc presque aucun courant ne passe et le circuit semble mort. ✗ Croire qu'une lampe à filament a une résistance fixe : elle augmente quand la lampe chauffe. ✗ Brancher une DEL ou une diode à l'envers et conclure qu'elle est cassée. ✗ Oublier de convertir les minutes en secondes dans Q = I × t, ou les heures en secondes quand on veut des joules. ✗ Choisir un fusible juste en dessous de l'intensité normale : il fond à chaque mise en marche de l'appareil ; choisis le calibre juste au-dessus."
   ],
   "ht": [
    "Kouran elektrik pase sèlman nan yon bouk ki fèmen ke yo rele sikui. Yon pil pouse chaj yo fè wonn bouk la; yon entèriptè louvri oswa fèmen bouk la.",
@@ -68,7 +93,39 @@
    "KIJAN POU REZOUD NENPÒT PWOBLÈM SIKUI. (1) Ekri sa ou konnen ak inite li, ak sa w ap chèche: U = ?, R = ?, I = ?. (2) Deside: an seri oswa an paralèl? Ekri règ ki mache a. (3) Si gen plizyè rezistans an seri, adisyone yo an premye. (4) Chwazi fòm lwa Ohm kote sa w ap chèche a pou kont li: U = R × I, I = U ÷ R oswa R = U ÷ I. (5) Mete nonm yo, kalkile epi ekri inite a. (6) Verifye ak yon dezyèm règ: èske vòltaj yo adisyone pou bay vòltaj pil la? Èske kouran branch yo adisyone pou bay kouran prensipal la? Fè atansyon ak milianpè: 1 A = 1 000 mA, kidonk 250 mA dwe tounen 0.25 A anvan ou sèvi avè l.",
    "POUKISA YON BRANCH ANPLIS KITE PLIS KOURAN PASE. Sa sipriz anpil elèv. Ajoute yon dezyèm anpoul an seri: tou de klere pi fèb, paske rezistans total la ogmante. Ajoute yon dezyèm anpoul an paralèl: tou de klere nòmalman, men pil la bay plis kouran, paske ou louvri yon dezyèm wout. Kidonk rezistans total yon sikui an paralèl toujou pi piti pase pi piti branch lan. Se pou sa li danjere pou ploge twòp aparèy nan yon sèl priz: chak aparèy se yon lòt branch, kouran prensipal la monte, fil la chofe epi dife ka pran. Yon fizib oswa yon disjonktè pwoteje kay la lè li louvri sikui a si kouran an vin twò fò.",
    "ELEKTRISITE BÒ KOTE W. Anpil kay an Ayiti ak nan Karayib la sèvi ak panno solè, yon batri ak yon envètè. Panno a chaje batri a lajounen, epi batri a bay lanp ak telefòn kouran lannwit. Kalkil ki nan leson sa a ede yon fanmi chwazi materyèl. Twa lanp LED 10 W an paralèl sou yon batri 12 V sèvi ak 30 W, kidonk I = P ÷ U = 30 ÷ 12 = 2.5 A. Yon sèl ansyen anpoul 60 W ta mande menm batri a 5 A: de fwa plis kouran pou yon lanp olye twa. Se pou sa lanp LED fè batri a dire pi lontan.",
-   "ERÈ POU EVITE. ✗ « Premye anpoul la manje yon pati nan kouran an, kidonk dezyèm nan jwenn mwens »: an seri kouran an menm toupatou. ✗ Konekte yon anpèmèt dirèkteman sou de bout yon pil: li prèske pa gen rezistans, yon gwo kouran pase epi kraze l; yon anpèmèt mete nan bouk la. ✗ Konekte de bout yon pil dirèkteman ak yon fil: sa se yon kou-sikui; fil la ak pil la ka cho ase pou boule w. ✗ Bliye inite a, oswa melanje mA ak A. ✗ Adisyone vòltaj an paralèl: chak branch gen menm vòltaj. Teste tèt ou: eksplike fò poukisa lanp yon kay konekte an paralèl olye an seri. Bay de rezon."
+   "CHAJ, ELEKTWON AK NAN KI SANS KOURAN AN PASE. Tout bagay fèt ak atòm, e atòm yo gen ti patikil piti piti yo rele elektwon, ki pote chaj negatif. Nan yon fil metal, gen kèk elektwon ki lib pou yo pase soti nan yon atòm al nan yon lòt. Lè ou konekte fil la ak yon pil, elektwon lib sa yo deplase nan tout bouk la an menm tan, yon ti jan tankou chèn yon bisiklèt: ou pouse yon mayon, epi tout mayon yo deplase. Se poutèt sa yon lanp limen menm moman ou fèmen entèwiptè a, menmsi chak elektwon avanse dousman. Yo mezire chaj an kouloumb (C), e yon anpè vle di yon kouloumb pase nan yon pwen chak segonn; kidonk chaj = kouran × tan, Q = I × t, ak tan an an segonn. Istwa a gen yon sipriz. Nan ane 1740 yo, Benjamin Franklin te bay de kalite chaj yo non « pozitif » ak « negatif », epi li te imajine kouran an pase soti nan + rive nan −. Se sèlman an 1897 J. J. Thomson, ann Angletè, te idantifye elektwon yo, e yo te vin parèt yo deplase nan lòt sans lan, soti nan − rive nan +. Syantis yo kenbe ansyen abitid la: « kouran konvansyonèl » la pase soti nan bòn pozitif la, fè tou sikui a, rive nan bòn negatif la, e flèch ki sou dyagram sikui yo swiv règ sa a. Mouvman elektwon yo reyèl, men li ale nan sans kontrè a. De fason pou dekri a bay menm repons nan tout kalkil leson sa a; sèlman pa melanje yo nan yon menm eksplikasyon. Nan dlo sale ak nan likid ki anndan yon pil, chaj k ap deplase yo se iyon, se pa elektwon; kidonk « kouran » vle di chaj k ap deplase, kèlkeswa kalite a.",
+   "VÒLTAJ SE ENÈJI POU CHAK KOULOUMB. Imaj dlo a di vòltaj se yon fòs ki pouse. Yon sans ki pi egzat: vòltaj di konbyen enèji chak kouloumb chaj resevwa nan pil la oswa bay nan yon eleman. Yon vòlt vle di yon joul pou chak kouloumb. Yon pil 1,5 V bay chak kouloumb 1,5 J; yon batri 12 V bay chak kouloumb 12 J. Kidonk enèji = vòltaj × chaj, E = U × Q. Sa eksplike règ sikui an seri a: pandan chaj la fè tou bouk la, li bay enèji li moso pa moso nan chak eleman, e moso yo adisyone pou bay sa pil la te bay la. Ou ka mete pil ansanm tou. Pil an seri, pozitif kole ak negatif, adisyone vòltaj yo: kat pil 1,5 V nan yon flach bay 6 V. Si ou vire yon pil lanvè, li anile yon lòt, e flach la jwenn sèlman 3 V. Yon batri machin se sis eleman ki chak bay anviwon 2 V, mare an seri, anviwon 12 V an tou. Pil ki menm jan an paralèl bay menm vòltaj ak yon sèl pil, men ansanm yo ka bay kouran pi lontan. Anpil moun panse yon pil « plen elektrisite » epi li vide tou dousman. An reyalite, chaj la te deja nan fil yo; yon pil sere enèji chimik epi li chanje l an enèji elektrik toutotan reyaksyon anndan l yo ka kontinye. Lè pwodui chimik yo fin itilize, pil la pa ka pouse chaj la ankò: li « bese » nèt. Rechaje se itilize elektrisite ki soti deyò pou fè reyaksyon yo mache lanvè.",
+   "MEZIRE REZISTANS AK LI GRAFIK I–U. Pou jwenn rezistans yon eleman, fè yon tès ki jis. Konekte yon pil, yon rezistans varyab, yon anpèmèt ak eleman an an seri, epi konekte yon vòltmèt sou de bout eleman an sèlman. Chanje rezistans varyab la pou jwenn senk oswa sis vòltaj diferan, ekri chak vòltaj ak chak kouran nan yon tablo, epi refè chak mezi pou verifye l. Koupe kouran an ant de mezi, paske yon eleman ki cho pa aji menm jan. Apre sa, kalkile R = U ÷ I pou chak liy, oswa fè yon grafik kouran an daprè vòltaj la. Pou yon rezistans òdinè ki rete nan menm tanperati, rezilta yo ta ka 1,5 V ak 0,10 A, 3,0 V ak 0,20 A, 4,5 V ak 0,30 A: chak liy bay 15 Ω, e grafik la se yon liy dwat ki pase nan orijin lan. Yo rele yon eleman konsa omik: li obeyi lwa Ohm paske rezistans li rete menm. Yon lanp ak filaman diferan. Lè kouran an ogmante, ti filaman metal la chofe epi li klere, e metal ki cho reziste plis. Mezi tankou 1 V ak 0,20 A (5 Ω) men 6 V ak 0,50 A (12 Ω) bay yon grafik ki koube. Yon dyòd kite kouran pase nan yon sèl sans e prèske pa kite l pase nan lòt sans lan; li pwoteje aparèy yo lè yon moun mete pil la lanvè. Yon LED (dyòd ki bay limyè) se yon dyòd ki klere, kidonk li menm tou fòk li konekte nan bon sans lan. U = R × I toujou vre nan chak moman; sa ki chanje pou yon lanp se R li menm.",
+   "ELEMAN KI DETEKTE AK KI KONTWOLE. Gen kèk rezistans ki chanje esprè. Yon rezistans varyab (reyostat) gen yon ti glisè oswa yon bouton: lè ou vire l, ou chanje longè fil rezistans ki nan sikui a; se konsa ansyen bouton pou bese limyè, bouton vitès vantilatè ak bouton volim te konn mache. Yon rezistans ki depann de limyè (LDR) gen yon gwo rezistans nan fènwa e yon rezistans pi piti anpil nan gwo limyè. Limyè lari ak ti lanp solè pou lakou sèvi ak lide sa a pou yo limen poukont yo lè solèy kouche. Yon tèmistans chanje ak tanperati; nan kalite ki pi komen an, rezistans li bese lè li vin pi cho. Tèmosta frijidè, klimatizè ak chofe-dlo elektrik sèvi ak tèmistans, menm jan ak tèmomèt nimerik ak kèk alam dife. Lè ou mete yon LDR oswa yon tèmistans nan yon sikui ak yon rezistans fiks, vòltaj sou li monte oswa desann lè limyè a oswa tanperati a chanje, e yon ti entèwiptè elektwonik ka reyaji ak vòltaj sa a. Se kè tout sistèm otomatik: yon kaptè (antre), yon desizyon (tretman) ak yon aksyon tankou yon lanp, yon motè oswa yon sonnri (sòti). Yon regilatè chaj solè nan yon kay nan Karayib la mache menm jan an: li mezire vòltaj batri a epi li sispann chaje lè batri a plen, sa ki ede batri a dire pi lontan. Lè ou rankontre yon nouvo aparèy, poze twa kesyon: kisa li detekte, kisa li deside, e kisa li fè?",
+   "SIKUI KI MELANJE AN SERI AK AN PARALÈL. Sikui reyèl yo souvan melanje toude. Trik la se senplifye etap pa etap. Chèche yon gwoup eleman ki klèman an paralèl youn ak lòt, epi nan tèt ou ranplase yo ak yon sèl rezistans ekivalan. De rezistans ki egal an paralèl aji tankou mwatye youn nan yo, paske chak branch pote menm kouran an, kidonk ansanm yo pote de fwa plis pase yon sèl: de branch 6 Ω aji tankou 3 Ω. Pou branch ki pa egal, kalkile kouran chak branch pou vòltaj ki sou yo a, adisyone yo, epi divize, menm jan ak egzanp rezoud an paralèl la. Kounye a sikui a vin yon senp bouk an seri: adisyone rezistans yo, jwenn kouran prensipal la ak I = U ÷ R, epi pataje vòltaj pil la ak U = R × I pou chak pati. Finalman retounen anndan gwoup an paralèl la: chak branch gen vòltaj ki sou gwoup la, kidonk kouran chak branch se vòltaj sa a divize pa rezistans branch lan. Verifye nan fen an ak toulède règ yo: vòltaj yo tout otou bouk la dwe bay vòltaj pil la lè ou adisyone yo, e kouran ki antre nan yon ne dwe egal kouran ki soti ladan l. Dezyèm règ sa a se lwa kouran Kirchhoff, Gustav Kirchhoff te pibliye l an Almay an 1845; li senpleman di chaj pa kreye ni pa pèdi nan yon ne. Enjenyè ki konsevwa kat sikui yon telefòn sèvi egzakteman ak de lwa sa yo, men ak plizyè milye eleman.",
+   "KOURAN SEKTÈ A AK SEKIRITE LAKAY. Yon pil bay kouran kontinyèl (DC): chaj la toujou pase nan yon sèl sans. Kouran sektè a, ki soti nan santral elektrik yo, se kouran altènatif (AC): li chanje sans anpil fwa chak segonn, e transfòmatè ka fasilman monte l rive nan vòltaj ki wo anpil pou liy kouran ki long yo, epi bese l ankò pou kay yo. Ayiti ak Etazini sèvi ak anviwon 110 a 120 V a 60 sik pa segonn; pifò peyi an Ewòp, an Afrik ak an Azi sèvi ak anviwon 230 V a 50 sik. Nan fen ane 1880 yo, Thomas Edison, ki te vann kouran kontinyèl, ak George Westinghouse, ki te soutni sistèm altènatif Nikola Tesla a, te goumen yon rèd « lagè kouran ». Kouran altènatif la genyen pou rezo elektrik yo, men telefòn ou, òdinatè pòtab ou ak batri solè ou toujou mache ak kouran kontinyèl, kidonk chajè ak envètè chanje youn an lòt. Yon kay gen plizyè nivo pwoteksyon. Yon fizib oswa yon disjonktè koupe kouran an si l vin twò fò pou fil la. Fil tè a konekte bwat metal aparèy yo ak tè a, pou lè gen yon pwoblèm, yon gwo kouran pase epi fizib la boule olye bwat la vin gen kouran. Yon aparèy diferansyèl konpare kouran ki soti ak kouran ki retounen, epi li koupe nan yon ti fraksyon segonn si gen ladan l k ap chape, petèt atravè yon moun. Dlo fè rezistans po a bese, kidonk pa janm manyen yon entèwiptè ak men mouye, ni sèvi ak aparèy ki ploge nan sektè a toupre yon basen, yon lavabo oswa yon atè ki inonde. Pa janm manyen fil ki tonbe oswa liy kouran anlè yo, e pa janm konekte fil sou yo: gen moun ki mouri konsa.",
+   "ENÈJI LAKAY: KILOWATÈ, BATRI AK SOLÈ. Pisans di nan ki vitès yo itilize enèji; enèji = pisans × tan. Konpayi elektrisite yo mezire enèji an kilowatè (kWh): yon kilowat (1 000 W) itilize pandan inèdtan. Yon fè pou repase 2 000 W ki itilize pandan yon demi èdtan konsome 1 kWh; yon lanp LED 10 W ki rete limen pandan 100 èdtan konsome menm bagay la. Yon kWh vo 3,6 milyon joul. Yo make batri yo nan yon fason ki sanble. Yo souvan ekri kapasite yon batri an anpè-è (Ah): yon batri 100 Ah ta ka, an teyori, bay 1 A pandan 100 èdtan oswa 5 A pandan 20 èdtan. Miltipliye pa vòltaj li pou jwenn enèji a: 12 V × 100 Ah = 1 200 Wh, sa vle di 1,2 kWh. Fabrikan yo konn konseye pa vide yon batri nèt, sitou batri plon yo, kidonk yon fanmi planifye pou l sèvi ak yon pati ladan l sèlman. Pou chwazi gwosè yon sistèm solè, fè lis chak aparèy ak pisans li ak konbyen èdtan li mache chak jou, adisyone watè yo, epi konpare total la ak sa batri a ka bay san danje ak sa panno yo ka ranmase nan yon jounen. Ayiti nan zòn twopik yo e li jwenn gwo solèy pandan yon bon pati nan ane a, men jou nyaj nan sezon lapli ak tanpèt yo vle di yon bon sistèm dwe kenbe enèji an rezèv. Menm rezonman an itil nenpòt kote sou latè: ranplase yon ansyen anpoul 60 W ak yon LED 10 W bay apeprè menm limyè a pou yon sizyèm enèji a, e yon aparèy ki rete an veye toujou itilize yon ti pisans tout lajounen.",
+   "KIJAN MOUN TE DEKOUVRI ELEKTRISITE. Nan ane 1780 yo, nan vil Bolòy, Luigi Galvani te remake pye krapo te sote lè yo te manyen yo ak de metal diferan; li te pibliye travay li an 1791, e li te panse elektrisite a te soti nan bèt la. Alessandro Volta pa t dakò, e an 1800 li te montre de metal ak yon likid sale bay elektrisite poukont yo: se te premye pil la, yon pil ti plak won. An 1820, Hans Christian Ørsted, nan peyi Dànmak, te wè zegwi yon konpa deplase toupre yon fil ki te gen kouran: premye prèv elektrisite ak mayetis gen lyen. André-Marie Ampère, an Frans, te rapidman jwenn fòs ki genyen ant kouran yo; anpè a pote non l. Georg Ohm te pibliye lwa li an 1827, e an 1831 Michael Faraday, ann Angletè, te dekouvri kijan yon leman k ap deplase ka fè yon kouran, lide ki fè jeneratè santral elektrik yo mache jodi a. An 1879, ekip Thomas Edison te fè yon anpoul ki dire lontan, e an 1882 Lewis Latimer te pran yon patant pou yon pi bon fason pou fè filaman kabòn li yo. An 2014, Pri Nobèl Fizik la te ale bay twa Japonè, Isamu Akasaki, Hiroshi Amano ak Shuji Nakamura, pou LED ble a, ki te pèmèt fè lanp LED blan ki klere anpil. Gade kijan syans lan te avanse: yon obsèvasyon, yon dezakò sou sa l vle di, eksperyans ak anpil swen pou rezoud li, ak inite ki pote non moun ki te fè travay la: vòlt, anpè, òm, wat (apre James Watt, enjenyè Ekosè a) ak kouloumb (apre Charles-Augustin de Coulomb, an Frans).",
+   "ERÈ POU EVITE. ✗ « Premye anpoul la manje yon pati nan kouran an, kidonk dezyèm nan jwenn mwens »: an seri kouran an menm toupatou. ✗ Konekte yon anpèmèt dirèkteman sou de bout yon pil: li prèske pa gen rezistans, yon gwo kouran pase epi kraze l; yon anpèmèt mete nan bouk la. ✗ Konekte de bout yon pil dirèkteman ak yon fil: sa se yon kou-sikui; fil la ak pil la ka cho ase pou boule w. ✗ Bliye inite a, oswa melanje mA ak A. ✗ Adisyone vòltaj an paralèl: chak branch gen menm vòltaj. Teste tèt ou: eksplike fò poukisa lanp yon kay konekte an paralèl olye an seri. Bay de rezon.",
+   "LÒT ERÈ POU EVITE. ✗ « Yon pil sere chaj epi anpoul la itilize l » : pil la sere enèji; chaj la fè tout tou a. ✗ Melanje kouran konvansyonèl ak mouvman elektwon nan menm repons lan: chwazi youn epi di kilès. ✗ « Kilowatè mezire pisans » : kilowatè mezire enèji; wat mezire pisans. ✗ Mete yon vòltmèt an seri: li gen yon rezistans ki wo anpil, kidonk prèske pa gen kouran ki pase e sikui a sanble mouri. ✗ Panse yon lanp ak filaman gen yon sèl rezistans fiks: li monte lè lanp lan chofe. ✗ Konekte yon LED oswa yon dyòd lanvè epi deside li kraze. ✗ Bliye chanje minit an segonn nan Q = I × t, oswa èdtan an segonn lè ou bezwen joul. ✗ Chwazi yon fizib ki jis anba kouran nòmal la: li fonn chak fwa ou limen aparèy la; chwazi gwosè ki jis anwo a."
+  ],
+  "es": [
+   "La electricidad solo circula por un lazo cerrado llamado circuito. Una batería (o pila) empuja la carga a lo largo del lazo; un interruptor abre o cierra el lazo.",
+   "La intensidad de corriente (I) es la cantidad de carga que pasa cada segundo; se mide en amperios (A) con un amperímetro colocado en serie, dentro del propio lazo. El voltaje (U, también escrito V) es el empuje entre dos puntos; se mide en voltios (V) con un voltímetro colocado en paralelo, entre los extremos de la parte que se mide.",
+   "La resistencia (R) indica cuánto se opone un componente a la corriente; se mide en ohmios (Ω). La ley de Ohm relaciona las tres: U = R × I. Despejando: I = U ÷ R y R = U ÷ I. (En Estados Unidos se suele escribir V = IR: es la misma ley.)",
+   "En un circuito en serie hay un solo camino: la intensidad es la misma en todas partes, los voltajes de los componentes suman el voltaje de la batería y las resistencias se suman (R = R₁ + R₂). Si se rompe una bombilla, todo se apaga.",
+   "En un circuito en paralelo hay varias ramas: cada rama recibe todo el voltaje de la batería, y las corrientes de las ramas suman la corriente principal. Si se rompe una rama, las demás siguen funcionando: así están cableadas las casas.",
+   "La potencia indica lo rápido que se usa la energía: P = U × I, en vatios (W). Seguridad: experimenta solo con pilas. La electricidad de la red (120 V en Estados Unidos, entre 100 V y 240 V en otros países) puede matar.",
+   "UNA IMAGEN PARA PENSAR: AGUA EN TUBERÍAS. La electricidad no se ve, así que compárala con agua que da vueltas por un circuito cerrado de tuberías. La batería es la bomba. El voltaje es la fuerza con que empuja la bomba. La intensidad es la cantidad de agua que pasa cada segundo. La resistencia es un tubo estrecho que dificulta el paso. Si se empuja más fuerte (más voltaje), pasa más agua; si el tubo es más estrecho (más resistencia), pasa menos. La imagen también muestra que la corriente no «se gasta»: la misma cantidad de agua vuelve a la bomba. Lo que la bombilla toma de la carga es energía, no la carga misma. Toda comparación tiene límites: un tubo cortado pierde agua, pero un cable cortado simplemente detiene la corriente.",
+   "LEER UN ESQUEMA DE CIRCUITO. Los esquemas usan símbolos para que cualquier persona del mundo pueda leerlos. Una pila es una línea larga y una corta, una al lado de la otra (la línea larga es el lado positivo); varias pilas juntas forman una batería. Una lámpara es un círculo con una cruz. Una resistencia es un rectángulo (o un zigzag en Estados Unidos). Un amperímetro es un círculo con una A, y un voltímetro, un círculo con una V. Para leer un esquema, pon el dedo en el lado positivo de la batería y sigue el cable. Si solo puedes volver a la batería por un camino, los componentes están en serie. Si el cable se divide y tienes que elegir un camino, los componentes de esos caminos están en paralelo. El lugar donde el cable se divide se llama nudo (o nodo).",
+   "CÓMO RESOLVER CUALQUIER PROBLEMA DE CIRCUITOS. (1) Anota lo que sabes con su unidad y lo que buscas: U = ?, R = ?, I = ?. (2) Decide: ¿serie o paralelo? Escribe la regla que corresponde. (3) Si hay varias resistencias en serie, súmalas primero para obtener la resistencia total. (4) Elige la forma de la ley de Ohm con la incógnita sola: U = R × I, I = U ÷ R o R = U ÷ I. (5) Sustituye los números, calcula y escribe la unidad. (6) Comprueba con otra regla: ¿suman los voltajes el voltaje de la batería? ¿Suman las corrientes de las ramas la corriente principal? Cuidado con los miliamperios: 1 A = 1 000 mA, así que 250 mA deben pasar a 0,25 A antes de usarlos.",
+   "POR QUÉ AÑADIR UNA RAMA DEJA PASAR MÁS CORRIENTE. Esto sorprende a muchos estudiantes. Si añades una segunda bombilla en serie, las dos brillan menos, porque la resistencia total aumenta. Si añades una segunda bombilla en paralelo, las dos brillan con normalidad, pero la batería da ahora más corriente: has abierto un segundo camino. Por eso la resistencia total de un circuito en paralelo siempre es menor que la de la rama más pequeña. Por eso es peligroso enchufar demasiados aparatos en un mismo enchufe: cada uno es otra rama en paralelo, la corriente principal sube, el cable se calienta y puede empezar un incendio. Un fusible o un interruptor automático protege la casa abriendo el circuito cuando la corriente es demasiado alta.",
+   "LA ELECTRICIDAD A TU ALREDEDOR. Muchas casas de Haití y de todo el Caribe usan paneles solares, una batería y un inversor. El panel carga la batería de día, y la batería alimenta lámparas y teléfonos de noche. Los números de esta lección ayudan a una familia a elegir el equipo. Tres lámparas LED de 10 W en paralelo con una batería de 12 V usan 30 W, así que la corriente es I = P ÷ U = 30 ÷ 12 = 2,5 A. Una bombilla antigua de 60 W sola necesitaría 5 A de la misma batería: el doble de corriente para una lámpara en lugar de tres. Por eso las lámparas LED hacen que una batería dure mucho más.",
+   "LA CARGA, LOS ELECTRONES Y EL SENTIDO DE LA CORRIENTE. Toda la materia está hecha de átomos, y los átomos contienen partículas diminutas llamadas electrones, que tienen carga negativa. En un cable de metal algunos electrones pueden pasar libremente de un átomo a otro. Cuando el cable se conecta a una pila, esos electrones libres se mueven por todo el circuito a la vez, un poco como la cadena de una bicicleta: empujas un eslabón y se mueven todos. Por eso una lámpara se enciende en el instante en que cierras el interruptor, aunque cada electrón avance despacio. La carga se mide en culombios (C), y un amperio significa que pasa un culombio por un punto cada segundo; por tanto, carga = intensidad × tiempo, Q = I × t, con el tiempo en segundos. La historia guarda una sorpresa. En la década de 1740 Benjamin Franklin llamó a los dos tipos de carga «positiva» y «negativa» e imaginó una corriente que iba de + a −. Los electrones no se identificaron hasta 1897, gracias a J. J. Thomson en Inglaterra, y resultó que se mueven en el otro sentido, de − a +. Los científicos mantuvieron la costumbre antigua: la «corriente convencional» va del borne positivo, a lo largo del circuito, hasta el borne negativo, y las flechas de los esquemas siguen esa regla. El movimiento de los electrones es real, pero va en sentido contrario. Las dos descripciones dan los mismos resultados en todos los cálculos de esta lección; solo hay que no mezclarlas en una misma explicación. En el agua salada y en el líquido de una pila, las cargas que se mueven son iones, no electrones, así que «corriente» significa carga en movimiento de cualquier tipo.",
+   "EL VOLTAJE ES ENERGÍA POR CADA CULOMBIO. La imagen del agua dice que el voltaje es un empuje. Un significado más exacto: el voltaje indica cuánta energía gana cada culombio de carga en la pila o cede en un componente. Un voltio es un julio por culombio. Una pila de 1,5 V da 1,5 J a cada culombio; una batería de 12 V le da 12 J. Por tanto, energía = voltaje × carga, E = U × Q. Esto explica la regla del circuito en serie: al dar la vuelta, la carga cede su energía por partes en cada componente, y las partes suman lo que entregó la batería. También se pueden combinar pilas. Pilas en serie, positivo con negativo, suman sus voltajes: cuatro pilas de 1,5 V en una linterna dan 6 V. Si se pone una pila al revés, anula a otra y la linterna recibe solo 3 V. Una batería de coche está formada por seis celdas de unos 2 V cada una conectadas en serie, unos 12 V en total. Pilas iguales en paralelo dan el mismo voltaje que una sola, pero juntas pueden dar corriente durante más tiempo. Mucha gente cree que una pila está «llena de electricidad» y se vacía poco a poco. En realidad la carga ya estaba en los cables; una pila almacena energía química y la convierte en energía eléctrica mientras las reacciones de su interior puedan continuar. Cuando se agotan las sustancias, la pila ya no puede empujar la carga y queda «descargada». Recargarla es usar electricidad de fuera para hacer que las reacciones vayan al revés.",
+   "MEDIR LA RESISTENCIA Y LEER GRÁFICAS I–U. Para hallar la resistencia de un componente se prepara una prueba justa. Se conectan en serie una pila, una resistencia variable, un amperímetro y el componente, y se conecta un voltímetro solo entre los extremos del componente. Se ajusta la resistencia variable para obtener cinco o seis voltajes distintos, se anotan en una tabla cada voltaje y cada intensidad, y se repite cada medida para comprobarla. Se desconecta entre medidas, porque un componente caliente se comporta de otra manera. Después se calcula R = U ÷ I en cada fila, o se hace una gráfica de la intensidad frente al voltaje. Para una resistencia corriente a temperatura constante los resultados podrían ser 1,5 V y 0,10 A, 3,0 V y 0,20 A, 4,5 V y 0,30 A: cada fila da 15 Ω, y la gráfica es una recta que pasa por el origen. Un componente así se llama óhmico: cumple la ley de Ohm porque su resistencia no cambia. Una lámpara de filamento es distinta. Al aumentar la corriente, el fino filamento de metal se calienta y brilla, y el metal caliente opone más resistencia. Medidas como 1 V y 0,20 A (5 Ω) pero 6 V y 0,50 A (12 Ω) dan una gráfica que se curva. Un diodo deja pasar la corriente en un solo sentido y casi nada en el otro; protege los aparatos cuando alguien pone la pila al revés. Un LED (diodo emisor de luz) es un diodo que brilla, así que también hay que conectarlo en el sentido correcto. U = R × I sigue siendo cierta en cada instante; lo que cambia en una lámpara es la propia R.",
+   "COMPONENTES QUE DETECTAN Y CONTROLAN. Algunas resistencias cambian a propósito. Una resistencia variable (reóstato) tiene un cursor o una perilla: al girarla cambia la longitud del hilo resistente que hay en el circuito; así funcionaban los antiguos reguladores de luz, los controles de velocidad de los ventiladores y las perillas de volumen. Una fotorresistencia (LDR) tiene una resistencia alta en la oscuridad y mucho más baja con luz intensa. Las farolas y las lámparas solares de jardín usan esta idea para encenderse solas al anochecer. Un termistor cambia con la temperatura; en el tipo más común, su resistencia baja al calentarse. Los termostatos de neveras, aires acondicionados y calentadores eléctricos de agua usan termistores, igual que los termómetros digitales y algunas alarmas de incendio. Colocada en un circuito junto a una resistencia fija, una LDR o un termistor hace que el voltaje entre sus extremos suba o baje cuando cambia la luz o la temperatura, y un pequeño interruptor electrónico puede responder a ese voltaje. Ese es el corazón de todo sistema automático: un sensor (entrada), una decisión (procesamiento) y una acción, como una lámpara, un motor o un zumbador (salida). Un regulador de carga solar en una casa del Caribe funciona igual: mide el voltaje de la batería y deja de cargarla cuando está llena, lo que ayuda a que dure más. Ante un aparato nuevo, hazte tres preguntas: ¿qué detecta, qué decide y qué hace?",
+   "CIRCUITOS QUE MEZCLAN SERIE Y PARALELO. Los circuitos reales a menudo combinan ambos. El truco es simplificar paso a paso. Busca un grupo de componentes que estén claramente en paralelo entre sí y reemplázalos, mentalmente, por una sola resistencia equivalente. Dos resistencias iguales en paralelo se comportan como la mitad de una de ellas, porque cada rama lleva la misma corriente, así que juntas llevan el doble que una sola: dos ramas de 6 Ω equivalen a 3 Ω. Para ramas distintas, halla la corriente de cada rama con el voltaje que tienen, súmalas y divide, como en el ejemplo resuelto en paralelo. Ahora el circuito es un simple lazo en serie: suma las resistencias, halla la corriente principal con I = U ÷ R y reparte el voltaje de la batería con U = R × I para cada parte. Por último vuelve al interior del grupo en paralelo: cada rama tiene el voltaje del grupo, así que la corriente de cada rama es ese voltaje dividido entre la resistencia de la rama. Comprueba al final con las dos reglas: los voltajes a lo largo del lazo deben sumar el voltaje de la batería, y la corriente que entra en un nudo debe ser igual a la que sale. Esta segunda regla es la ley de corrientes de Kirchhoff, publicada por Gustav Kirchhoff en Alemania en 1845; dice simplemente que la carga no se crea ni se pierde en un nudo. Los ingenieros que diseñan la placa de circuito de un teléfono usan exactamente estas dos leyes, solo que con miles de componentes.",
+   "LA CORRIENTE DE LA RED Y LA SEGURIDAD EN CASA. Una pila da corriente continua (CC): la carga siempre va en el mismo sentido. La red eléctrica, que viene de las centrales, da corriente alterna (CA): cambia de sentido muchas veces por segundo, y los transformadores pueden elevarla fácilmente a voltajes muy altos para las líneas largas y bajarla de nuevo para las casas. Haití y Estados Unidos usan unos 110–120 V a 60 ciclos por segundo; la mayor parte de Europa, África y Asia usa unos 230 V a 50 ciclos. A finales de la década de 1880, Thomas Edison, que vendía corriente continua, y George Westinghouse, que apoyaba el sistema de corriente alterna de Nikola Tesla, libraron una dura «guerra de las corrientes». La alterna ganó en las redes, pero tu teléfono, tu portátil y tu batería solar siguen funcionando con continua, así que los cargadores y los inversores convierten una en otra. Una casa tiene varias capas de protección. Un fusible o un interruptor automático corta la corriente si se vuelve demasiado grande para el cable. El cable de tierra une las carcasas metálicas con el suelo, de modo que una avería hace pasar una corriente grande y el fusible se funde en lugar de que la carcasa quede con tensión. Un interruptor diferencial compara la corriente que sale con la que vuelve y desconecta en una fracción de segundo si parte se escapa, quizá a través de una persona. El agua reduce la resistencia de la piel: nunca toques interruptores con las manos mojadas ni uses aparatos de la red cerca de una bañera, un fregadero o un suelo inundado. Nunca toques cables caídos ni líneas aéreas, y nunca conectes cables a ellas: hay personas que mueren así.",
+   "LA ENERGÍA EN CASA: KILOVATIOS HORA, BATERÍAS Y ENERGÍA SOLAR. La potencia indica lo rápido que se usa la energía; la energía es potencia × tiempo. Las compañías eléctricas miden la energía en kilovatios hora (kWh): un kilovatio (1 000 W) usado durante una hora. Una plancha de 2 000 W usada media hora consume 1 kWh; también una lámpara LED de 10 W encendida 100 horas. Un kWh son 3,6 millones de julios. Las baterías se etiquetan de forma parecida. La capacidad de una batería se suele dar en amperios hora (Ah): una batería de 100 Ah podría, en teoría, dar 1 A durante 100 horas o 5 A durante 20 horas. Se multiplica por su voltaje para obtener la energía: 12 V × 100 Ah = 1 200 Wh, es decir, 1,2 kWh. Los fabricantes suelen desaconsejar vaciar del todo una batería, sobre todo las de plomo-ácido, así que una familia planea usar solo una parte. Para dimensionar un sistema solar se hace una lista de cada aparato con su potencia y las horas que funciona al día, se suman los vatios hora y se compara el total con lo que la batería puede dar sin riesgo y con lo que los paneles pueden captar en un día. Haití está en los trópicos y recibe mucho sol gran parte del año, pero los días nublados de la temporada de lluvias y las tormentas obligan a un buen diseño a guardar energía de reserva. El mismo razonamiento sirve en cualquier parte del mundo: cambiar una bombilla antigua de 60 W por un LED de 10 W da más o menos la misma luz con un sexto de la energía, y un aparato en espera sigue gastando un poco de potencia todo el día.",
+   "CÓMO SE DESCUBRIÓ LA ELECTRICIDAD. En la década de 1780, en Bolonia, Luigi Galvani notó que las patas de rana se contraían al tocarlas con dos metales distintos; publicó su trabajo en 1791 y pensó que la electricidad venía del animal. Alessandro Volta no estuvo de acuerdo y demostró en 1800 que dos metales y un líquido salado producen electricidad por sí solos: la primera pila, un montón de discos. En 1820 Hans Christian Ørsted, en Dinamarca, vio moverse la aguja de una brújula cerca de un cable con corriente, la primera prueba de que la electricidad y el magnetismo están relacionados, y André-Marie Ampère, en Francia, calculó enseguida las fuerzas entre corrientes; el amperio lleva su nombre. Georg Ohm publicó su ley en 1827, y en 1831 Michael Faraday, en Inglaterra, descubrió cómo un imán en movimiento puede producir corriente, la idea en la que se basan los generadores de las centrales actuales. En 1879 el equipo de Thomas Edison logró una bombilla duradera, y en 1882 Lewis Latimer patentó una forma mejor de fabricar sus filamentos de carbono. En 2014 el Premio Nobel de Física fue para los japoneses Isamu Akasaki, Hiroshi Amano y Shuji Nakamura por el LED azul, que hizo posibles las lámparas LED blancas y brillantes. Fíjate en cómo avanzó la ciencia: una observación, un desacuerdo sobre su significado, experimentos cuidadosos para resolverlo y unidades con el nombre de quienes hicieron el trabajo: el voltio, el amperio, el ohmio, el vatio (por James Watt, el ingeniero escocés) y el culombio (por el francés Charles-Augustin de Coulomb).",
+   "ERRORES QUE EVITAR. ✗ «La primera bombilla gasta algo de corriente, así que la segunda recibe menos»: en serie la intensidad es la misma en todas partes. ✗ Conectar un amperímetro directamente entre los bornes de una batería: casi no tiene resistencia, así que pasa una corriente enorme y lo estropea; el amperímetro va dentro del lazo. ✗ Unir directamente los dos bornes de una batería con un cable: es un cortocircuito; el cable y la batería pueden calentarse tanto que te quemen. ✗ Olvidar la unidad, o mezclar mA y A. ✗ Sumar voltajes en paralelo: cada rama tiene el mismo voltaje. Ponte a prueba: explica en voz alta por qué las lámparas de una casa están en paralelo y no en serie. Da dos razones.",
+   "MÁS ERRORES QUE EVITAR. ✗ «Una pila almacena carga y la bombilla la gasta»: la pila almacena energía; la carga da toda la vuelta. ✗ Mezclar corriente convencional y movimiento de electrones en una misma respuesta: elige uno y di cuál. ✗ «Los kilovatios hora miden potencia»: los kilovatios hora miden energía; los vatios miden potencia. ✗ Conectar un voltímetro en serie: tiene una resistencia muy alta, así que casi no pasa corriente y el circuito parece muerto. ✗ Creer que una lámpara de filamento tiene una resistencia fija: aumenta cuando la lámpara se calienta. ✗ Conectar un LED o un diodo al revés y decidir que está roto. ✗ Olvidar pasar los minutos a segundos en Q = I × t, o las horas a segundos cuando se necesitan julios. ✗ Elegir un fusible justo por debajo de la corriente normal: se funde cada vez que se enciende el aparato; elige el tamaño inmediatamente superior."
   ]
  },
  "examples": [
@@ -76,7 +133,8 @@
    "q": {
     "en": "A 9 V battery is connected to an 18 Ω resistor. What current flows?",
     "fr": "Une pile de 9 V est branchée sur une résistance de 18 Ω. Quelle est l'intensité du courant ?",
-    "ht": "Yon pil 9 V konekte ak yon rezistans 18 Ω. Ki kouran ki pase?"
+    "ht": "Yon pil 9 V konekte ak yon rezistans 18 Ω. Ki kouran ki pase?",
+    "es": "Una batería de 9 V está conectada a una resistencia de 18 Ω. ¿Qué corriente pasa?"
    },
    "steps": {
     "en": [
@@ -96,19 +154,27 @@
      "Chanje lwa Ohm pou jwenn kouran: I = U ÷ R.",
      "I = 9 ÷ 18 = 0.5.",
      "Verifye inite yo: vòlt divize pa ohm bay anpè."
+    ],
+    "es": [
+     "Escribe lo que sabes: U = 9 V, R = 18 Ω, I = ?",
+     "Despeja la intensidad en la ley de Ohm: I = U ÷ R.",
+     "I = 9 ÷ 18 = 0,5.",
+     "Comprueba las unidades: voltios ÷ ohmios dan amperios."
     ]
    },
    "answer": {
     "en": "Answer: 0.5 A",
     "fr": "Réponse : 0,5 A",
-    "ht": "Repons: 0.5 A"
+    "ht": "Repons: 0.5 A",
+    "es": "Respuesta: 0,5 A"
    }
   },
   {
    "q": {
     "en": "A 6 V battery is in series with a 2 Ω and a 4 Ω resistor. Find the current and the voltage across each resistor.",
     "fr": "Une pile de 6 V est en série avec une résistance de 2 Ω et une de 4 Ω. Trouve l'intensité et la tension aux bornes de chaque résistance.",
-    "ht": "Yon pil 6 V an seri ak yon rezistans 2 Ω ak yon rezistans 4 Ω. Jwenn kouran an ak vòltaj sou chak rezistans."
+    "ht": "Yon pil 6 V an seri ak yon rezistans 2 Ω ak yon rezistans 4 Ω. Jwenn kouran an ak vòltaj sou chak rezistans.",
+    "es": "Una batería de 6 V está en serie con una resistencia de 2 Ω y otra de 4 Ω. Halla la corriente y el voltaje en cada resistencia."
    },
    "steps": {
     "en": [
@@ -131,19 +197,28 @@
      "Sou rezistans 2 Ω a: U = R × I = 2 × 1 = 2 V.",
      "Sou rezistans 4 Ω a: U = 4 × 1 = 4 V.",
      "Verifikasyon: 2 V + 4 V = 6 V, vòltaj pil la."
+    ],
+    "es": [
+     "En serie, las resistencias se suman: R = 2 + 4 = 6 Ω.",
+     "I = U ÷ R = 6 ÷ 6 = 1 A, la misma en todo el lazo.",
+     "En la resistencia de 2 Ω: U = R × I = 2 × 1 = 2 V.",
+     "En la resistencia de 4 Ω: U = 4 × 1 = 4 V.",
+     "Comprobación: 2 V + 4 V = 6 V, el voltaje de la batería."
     ]
    },
    "answer": {
     "en": "Answer: 1 A; 2 V and 4 V",
     "fr": "Réponse : 1 A ; 2 V et 4 V",
-    "ht": "Repons: 1 A; 2 V ak 4 V"
+    "ht": "Repons: 1 A; 2 V ak 4 V",
+    "es": "Respuesta: 1 A; 2 V y 4 V"
    }
   },
   {
    "q": {
     "en": "A 12 V battery feeds a 6 Ω and a 4 Ω resistor in parallel. Find the current in each branch, the main current and the total resistance.",
     "fr": "Une batterie de 12 V alimente une résistance de 6 Ω et une de 4 Ω en dérivation. Trouve l'intensité dans chaque branche, l'intensité principale et la résistance totale.",
-    "ht": "Yon batri 12 V bay yon rezistans 6 Ω ak yon rezistans 4 Ω an paralèl kouran. Jwenn kouran nan chak branch, kouran prensipal la ak rezistans total la."
+    "ht": "Yon batri 12 V bay yon rezistans 6 Ω ak yon rezistans 4 Ω an paralèl kouran. Jwenn kouran nan chak branch, kouran prensipal la ak rezistans total la.",
+    "es": "Una batería de 12 V alimenta una resistencia de 6 Ω y otra de 4 Ω en paralelo. Halla la corriente en cada rama, la corriente principal y la resistencia total."
    },
    "steps": {
     "en": [
@@ -169,19 +244,29 @@
      "Kouran branch yo adisyone: kouran prensipal = 2 + 3 = 5 A.",
      "Rezistans total: R = U ÷ I = 12 ÷ 5 = 2.4 Ω.",
      "Verifye: 2.4 Ω pi piti pase pi piti branch lan (4 Ω), jan sa dwe ye."
+    ],
+    "es": [
+     "En paralelo, cada rama recibe los 12 V completos.",
+     "Rama de 6 Ω: I = U ÷ R = 12 ÷ 6 = 2 A.",
+     "Rama de 4 Ω: I = 12 ÷ 4 = 3 A.",
+     "Las corrientes de las ramas se suman: corriente principal = 2 + 3 = 5 A.",
+     "Resistencia total: R = U ÷ I = 12 ÷ 5 = 2,4 Ω.",
+     "Comprobación: 2,4 Ω es menor que la rama más pequeña (4 Ω), como debe ser."
     ]
    },
    "answer": {
     "en": "Answer: 2 A and 3 A; main current 5 A; total resistance 2.4 Ω",
     "fr": "Réponse : 2 A et 3 A ; intensité principale 5 A ; résistance totale 2,4 Ω",
-    "ht": "Repons: 2 A ak 3 A; kouran prensipal 5 A; rezistans total 2.4 Ω"
+    "ht": "Repons: 2 A ak 3 A; kouran prensipal 5 A; rezistans total 2.4 Ω",
+    "es": "Respuesta: 2 A y 3 A; corriente principal 5 A; resistencia total 2,4 Ω"
    }
   },
   {
    "q": {
     "en": "A phone charger gives 5 V and the phone takes 1 500 mA. What is the power?",
     "fr": "Un chargeur de téléphone fournit 5 V et le téléphone prend 1 500 mA. Quelle est la puissance ?",
-    "ht": "Yon chajè telefòn bay 5 V epi telefòn nan pran 1 500 mA. Ki puisans li?"
+    "ht": "Yon chajè telefòn bay 5 V epi telefòn nan pran 1 500 mA. Ki puisans li?",
+    "es": "Un cargador de teléfono da 5 V y el teléfono toma 1 500 mA. ¿Cuál es la potencia?"
    },
    "steps": {
     "en": [
@@ -201,12 +286,263 @@
      "Chanje inite a an premye: 1 500 mA ÷ 1 000 = 1.5 A.",
      "Sèvi ak P = U × I = 5 × 1.5 = 7.5.",
      "Vòlt × anpè bay wat, kidonk P = 7.5 W."
+    ],
+    "es": [
+     "Escribe lo que sabes: U = 5 V, I = 1 500 mA, P = ?",
+     "Cambia primero la unidad: 1 500 mA ÷ 1 000 = 1,5 A.",
+     "Usa P = U × I = 5 × 1,5 = 7,5.",
+     "Voltios × amperios dan vatios, así que P = 7,5 W."
     ]
    },
    "answer": {
     "en": "Answer: 7.5 W",
     "fr": "Réponse : 7,5 W",
-    "ht": "Repons: 7.5 W"
+    "ht": "Repons: 7.5 W",
+    "es": "Respuesta: 7,5 W"
+   }
+  },
+  {
+   "q": {
+    "en": "A torch bulb takes 0.2 A from a 9 V battery for 5 minutes. How much charge passes through it, and how much energy does it receive?",
+    "fr": "L'ampoule d'une lampe de poche reçoit 0,2 A d'une pile de 9 V pendant 5 minutes. Quelle charge la traverse, et quelle énergie reçoit-elle ?",
+    "ht": "Anpoul yon flach pran 0,2 A nan yon pil 9 V pandan 5 minit. Konbyen chaj ki pase ladan l, e konbyen enèji li resevwa?",
+    "es": "La bombilla de una linterna recibe 0,2 A de una pila de 9 V durante 5 minutos. ¿Cuánta carga la atraviesa y cuánta energía recibe?"
+   },
+   "steps": {
+    "en": [
+     "Write what you know: I = 0.2 A, t = 5 min, U = 9 V; Q = ?, E = ?",
+     "Change the time into seconds: 5 × 60 = 300 s.",
+     "Charge: Q = I × t = 0.2 × 300 = 60 C.",
+     "Energy: each coulomb gets 9 J, so E = U × Q = 9 × 60 = 540 J.",
+     "Check another way: P = U × I = 9 × 0.2 = 1.8 W, and 1.8 W × 300 s = 540 J."
+    ],
+    "fr": [
+     "Note ce que tu sais : I = 0,2 A, t = 5 min, U = 9 V ; Q = ?, E = ?",
+     "Convertis le temps en secondes : 5 × 60 = 300 s.",
+     "Charge : Q = I × t = 0,2 × 300 = 60 C.",
+     "Énergie : chaque coulomb reçoit 9 J, donc E = U × Q = 9 × 60 = 540 J.",
+     "Vérifie autrement : P = U × I = 9 × 0,2 = 1,8 W, et 1,8 W × 300 s = 540 J."
+    ],
+    "ht": [
+     "Ekri sa ou konnen: I = 0,2 A, t = 5 min, U = 9 V; Q = ?, E = ?",
+     "Chanje tan an an segonn: 5 × 60 = 300 s.",
+     "Chaj: Q = I × t = 0,2 × 300 = 60 C.",
+     "Enèji: chak kouloumb resevwa 9 J, kidonk E = U × Q = 9 × 60 = 540 J.",
+     "Verifye yon lòt jan: P = U × I = 9 × 0,2 = 1,8 W, e 1,8 W × 300 s = 540 J."
+    ],
+    "es": [
+     "Escribe lo que sabes: I = 0,2 A, t = 5 min, U = 9 V; Q = ?, E = ?",
+     "Pasa el tiempo a segundos: 5 × 60 = 300 s.",
+     "Carga: Q = I × t = 0,2 × 300 = 60 C.",
+     "Energía: cada culombio recibe 9 J, así que E = U × Q = 9 × 60 = 540 J.",
+     "Comprueba de otra forma: P = U × I = 9 × 0,2 = 1,8 W, y 1,8 W × 300 s = 540 J."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 60 C and 540 J",
+    "fr": "Réponse : 60 C et 540 J",
+    "ht": "Repons: 60 C ak 540 J",
+    "es": "Respuesta: 60 C y 540 J"
+   }
+  },
+  {
+   "q": {
+    "en": "A 12 V battery is connected to a 2 Ω resistor in series with two 6 Ω resistors that are in parallel with each other. Find the main current, the voltage across each part and the current in each 6 Ω branch.",
+    "fr": "Une batterie de 12 V est reliée à une résistance de 2 Ω en série avec deux résistances de 6 Ω montées en dérivation entre elles. Trouve l'intensité principale, la tension aux bornes de chaque partie et l'intensité dans chaque branche de 6 Ω.",
+    "ht": "Yon batri 12 V konekte ak yon rezistans 2 Ω an seri ak de rezistans 6 Ω ki an paralèl youn ak lòt. Jwenn kouran prensipal la, vòltaj sou chak pati ak kouran nan chak branch 6 Ω.",
+    "es": "Una batería de 12 V está conectada a una resistencia de 2 Ω en serie con dos resistencias de 6 Ω que están en paralelo entre sí. Halla la corriente principal, el voltaje en cada parte y la corriente en cada rama de 6 Ω."
+   },
+   "steps": {
+    "en": [
+     "Simplify the parallel pair first: two equal 6 Ω branches act like half of one, 6 ÷ 2 = 3 Ω.",
+     "Now it is a series loop: total R = 2 + 3 = 5 Ω.",
+     "Main current: I = U ÷ R = 12 ÷ 5 = 2.4 A.",
+     "Voltage across the 2 Ω resistor: U = 2 × 2.4 = 4.8 V.",
+     "Voltage across the parallel pair: U = 3 × 2.4 = 7.2 V (check: 4.8 + 7.2 = 12 V).",
+     "Each 6 Ω branch has 7.2 V across it: I = 7.2 ÷ 6 = 1.2 A.",
+     "Check at the junction: 1.2 + 1.2 = 2.4 A, the main current."
+    ],
+    "fr": [
+     "Simplifie d'abord la paire en dérivation : deux branches égales de 6 Ω équivalent à la moitié d'une, 6 ÷ 2 = 3 Ω.",
+     "C'est maintenant une boucle en série : R totale = 2 + 3 = 5 Ω.",
+     "Intensité principale : I = U ÷ R = 12 ÷ 5 = 2,4 A.",
+     "Tension aux bornes de la résistance de 2 Ω : U = 2 × 2,4 = 4,8 V.",
+     "Tension aux bornes de la paire en dérivation : U = 3 × 2,4 = 7,2 V (vérification : 4,8 + 7,2 = 12 V).",
+     "Chaque branche de 6 Ω a 7,2 V à ses bornes : I = 7,2 ÷ 6 = 1,2 A.",
+     "Vérification au nœud : 1,2 + 1,2 = 2,4 A, l'intensité principale."
+    ],
+    "ht": [
+     "Senplifye pè an paralèl la anvan: de branch 6 Ω ki egal aji tankou mwatye youn, 6 ÷ 2 = 3 Ω.",
+     "Kounye a se yon bouk an seri: R total = 2 + 3 = 5 Ω.",
+     "Kouran prensipal: I = U ÷ R = 12 ÷ 5 = 2,4 A.",
+     "Vòltaj sou rezistans 2 Ω a: U = 2 × 2,4 = 4,8 V.",
+     "Vòltaj sou pè an paralèl la: U = 3 × 2,4 = 7,2 V (verifye: 4,8 + 7,2 = 12 V).",
+     "Chak branch 6 Ω gen 7,2 V sou li: I = 7,2 ÷ 6 = 1,2 A.",
+     "Verifye nan ne a: 1,2 + 1,2 = 2,4 A, kouran prensipal la."
+    ],
+    "es": [
+     "Simplifica primero la pareja en paralelo: dos ramas iguales de 6 Ω equivalen a la mitad de una, 6 ÷ 2 = 3 Ω.",
+     "Ahora es un lazo en serie: R total = 2 + 3 = 5 Ω.",
+     "Corriente principal: I = U ÷ R = 12 ÷ 5 = 2,4 A.",
+     "Voltaje en la resistencia de 2 Ω: U = 2 × 2,4 = 4,8 V.",
+     "Voltaje en la pareja en paralelo: U = 3 × 2,4 = 7,2 V (comprobación: 4,8 + 7,2 = 12 V).",
+     "Cada rama de 6 Ω tiene 7,2 V: I = 7,2 ÷ 6 = 1,2 A.",
+     "Comprobación en el nudo: 1,2 + 1,2 = 2,4 A, la corriente principal."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 2.4 A; 4.8 V and 7.2 V; 1.2 A in each branch",
+    "fr": "Réponse : 2,4 A ; 4,8 V et 7,2 V ; 1,2 A dans chaque branche",
+    "ht": "Repons: 2,4 A; 4,8 V ak 7,2 V; 1,2 A nan chak branch",
+    "es": "Respuesta: 2,4 A; 4,8 V y 7,2 V; 1,2 A en cada rama"
+   }
+  },
+  {
+   "q": {
+    "en": "A 2 200 W kettle is used on a 230 V supply. Plug fuses come in 3 A, 5 A and 13 A. Which fuse should it have? What current would the same kettle need on a 120 V supply?",
+    "fr": "Une bouilloire de 2 200 W est branchée sur une alimentation de 230 V. Les fusibles de prise existent en 3 A, 5 A et 13 A. Lequel faut-il ? Quelle intensité demanderait la même bouilloire sur une alimentation de 120 V ?",
+    "ht": "Yo itilize yon bouyòt 2 200 W sou yon kouran 230 V. Fizib priz yo egziste an 3 A, 5 A ak 13 A. Ki fizib li ta dwe genyen? Ki kouran menm bouyòt la ta bezwen sou yon kouran 120 V?",
+    "es": "Un hervidor de 2 200 W se usa con una red de 230 V. Los fusibles de enchufe vienen en 3 A, 5 A y 13 A. ¿Qué fusible debe llevar? ¿Qué corriente necesitaría el mismo hervidor con una red de 120 V?"
+   },
+   "steps": {
+    "en": [
+     "Write what you know: P = 2 200 W, U = 230 V, I = ?",
+     "From P = U × I, rearrange: I = P ÷ U = 2 200 ÷ 230 ≈ 9.6 A.",
+     "A 3 A or 5 A fuse is below 9.6 A and would melt at once.",
+     "Choose the next size above the normal current: 13 A.",
+     "On 120 V: I = 2 200 ÷ 120 ≈ 18.3 A, almost twice as much.",
+     "Lower voltage means more current for the same power, so wires and fuses must be chosen for the local supply."
+    ],
+    "fr": [
+     "Note ce que tu sais : P = 2 200 W, U = 230 V, I = ?",
+     "À partir de P = U × I, isole I : I = P ÷ U = 2 200 ÷ 230 ≈ 9,6 A.",
+     "Un fusible de 3 A ou de 5 A est en dessous de 9,6 A et fondrait aussitôt.",
+     "Choisis le calibre juste au-dessus de l'intensité normale : 13 A.",
+     "Sur 120 V : I = 2 200 ÷ 120 ≈ 18,3 A, presque deux fois plus.",
+     "Une tension plus basse demande plus d'intensité pour la même puissance : les fils et les fusibles doivent être adaptés au réseau local."
+    ],
+    "ht": [
+     "Ekri sa ou konnen: P = 2 200 W, U = 230 V, I = ?",
+     "Apati P = U × I, izole I: I = P ÷ U = 2 200 ÷ 230 ≈ 9,6 A.",
+     "Yon fizib 3 A oswa 5 A pi ba pase 9,6 A e li ta fonn touswit.",
+     "Chwazi gwosè ki jis anwo kouran nòmal la: 13 A.",
+     "Sou 120 V: I = 2 200 ÷ 120 ≈ 18,3 A, prèske de fwa plis.",
+     "Yon vòltaj ki pi ba mande plis kouran pou menm pisans lan, kidonk fòk yo chwazi fil ak fizib daprè kouran peyi a."
+    ],
+    "es": [
+     "Escribe lo que sabes: P = 2 200 W, U = 230 V, I = ?",
+     "De P = U × I, despeja: I = P ÷ U = 2 200 ÷ 230 ≈ 9,6 A.",
+     "Un fusible de 3 A o de 5 A está por debajo de 9,6 A y se fundiría enseguida.",
+     "Elige el tamaño inmediatamente superior a la corriente normal: 13 A.",
+     "Con 120 V: I = 2 200 ÷ 120 ≈ 18,3 A, casi el doble.",
+     "Un voltaje más bajo exige más corriente para la misma potencia, así que cables y fusibles se eligen según la red local."
+    ]
+   },
+   "answer": {
+    "en": "Answer: about 9.6 A, so a 13 A fuse; about 18.3 A on 120 V",
+    "fr": "Réponse : environ 9,6 A, donc un fusible de 13 A ; environ 18,3 A sur 120 V",
+    "ht": "Repons: anviwon 9,6 A, kidonk yon fizib 13 A; anviwon 18,3 A sou 120 V",
+    "es": "Respuesta: unos 9,6 A, así que un fusible de 13 A; unos 18,3 A con 120 V"
+   }
+  },
+  {
+   "q": {
+    "en": "A family has a 12 V, 100 Ah solar battery and decides to use only half of its energy each night. Each evening they run three 10 W LED lamps for 5 hours, a 50 W fan for 6 hours and a 7.5 W phone charger for 2 hours. Is the battery big enough, and how much energy is left over?",
+    "fr": "Une famille a une batterie solaire de 12 V et 100 Ah et décide de n'utiliser que la moitié de son énergie chaque nuit. Chaque soir, elle fait marcher trois lampes DEL de 10 W pendant 5 heures, un ventilateur de 50 W pendant 6 heures et un chargeur de téléphone de 7,5 W pendant 2 heures. La batterie suffit-elle, et combien d'énergie reste-t-il ?",
+    "ht": "Yon fanmi gen yon batri solè 12 V, 100 Ah, e li deside itilize sèlman mwatye enèji li chak swa. Chak swa yo limen twa lanp LED 10 W pandan 5 èdtan, yon vantilatè 50 W pandan 6 èdtan ak yon chajè telefòn 7,5 W pandan 2 èdtan. Èske batri a ase gwo, e konbyen enèji ki rete?",
+    "es": "Una familia tiene una batería solar de 12 V y 100 Ah y decide usar solo la mitad de su energía cada noche. Cada noche encienden tres lámparas LED de 10 W durante 5 horas, un ventilador de 50 W durante 6 horas y un cargador de teléfono de 7,5 W durante 2 horas. ¿Es suficiente la batería y cuánta energía sobra?"
+   },
+   "steps": {
+    "en": [
+     "Energy stored: 12 V × 100 Ah = 1 200 Wh.",
+     "Half of it may be used: 1 200 ÷ 2 = 600 Wh.",
+     "Lamps: 3 × 10 W = 30 W, and 30 W × 5 h = 150 Wh.",
+     "Fan: 50 W × 6 h = 300 Wh.",
+     "Charger: 7.5 W × 2 h = 15 Wh.",
+     "Total used: 150 + 300 + 15 = 465 Wh, which is less than 600 Wh.",
+     "Left over: 600 − 465 = 135 Wh."
+    ],
+    "fr": [
+     "Énergie stockée : 12 V × 100 Ah = 1 200 Wh.",
+     "On peut en utiliser la moitié : 1 200 ÷ 2 = 600 Wh.",
+     "Lampes : 3 × 10 W = 30 W, et 30 W × 5 h = 150 Wh.",
+     "Ventilateur : 50 W × 6 h = 300 Wh.",
+     "Chargeur : 7,5 W × 2 h = 15 Wh.",
+     "Total utilisé : 150 + 300 + 15 = 465 Wh, ce qui est moins que 600 Wh.",
+     "Reste : 600 − 465 = 135 Wh."
+    ],
+    "ht": [
+     "Enèji ki sere: 12 V × 100 Ah = 1 200 Wh.",
+     "Yo ka itilize mwatye: 1 200 ÷ 2 = 600 Wh.",
+     "Lanp: 3 × 10 W = 30 W, e 30 W × 5 h = 150 Wh.",
+     "Vantilatè: 50 W × 6 h = 300 Wh.",
+     "Chajè: 7,5 W × 2 h = 15 Wh.",
+     "Total yo itilize: 150 + 300 + 15 = 465 Wh, sa ki mwens pase 600 Wh.",
+     "Sa ki rete: 600 − 465 = 135 Wh."
+    ],
+    "es": [
+     "Energía almacenada: 12 V × 100 Ah = 1 200 Wh.",
+     "Se puede usar la mitad: 1 200 ÷ 2 = 600 Wh.",
+     "Lámparas: 3 × 10 W = 30 W, y 30 W × 5 h = 150 Wh.",
+     "Ventilador: 50 W × 6 h = 300 Wh.",
+     "Cargador: 7,5 W × 2 h = 15 Wh.",
+     "Total usado: 150 + 300 + 15 = 465 Wh, que es menos que 600 Wh.",
+     "Sobra: 600 − 465 = 135 Wh."
+    ]
+   },
+   "answer": {
+    "en": "Answer: yes; 465 Wh are used and 135 Wh are left over",
+    "fr": "Réponse : oui ; 465 Wh sont utilisés et il reste 135 Wh",
+    "ht": "Repons: wi; yo itilize 465 Wh e 135 Wh rete",
+    "es": "Respuesta: sí; se usan 465 Wh y sobran 135 Wh"
+   }
+  },
+  {
+   "q": {
+    "en": "A shop changes a 60 W bulb for a 10 W LED. Each lamp is on 5 hours a day for 30 days. Imagine a price of 25 gourdes per kWh (a made-up price for practice). How much energy and money does the change save in that month?",
+    "fr": "Une boutique remplace une ampoule de 60 W par une DEL de 10 W. Chaque lampe est allumée 5 heures par jour pendant 30 jours. Imagine un prix de 25 gourdes le kWh (un prix inventé pour s'exercer). Combien d'énergie et d'argent ce changement fait-il économiser ce mois-là ?",
+    "ht": "Yon boutik ranplase yon anpoul 60 W ak yon LED 10 W. Chak lanp limen 5 èdtan pa jou pandan 30 jou. Imajine yon pri 25 goud pou chak kWh (yon pri envante pou pratike). Konbyen enèji ak lajan chanjman an fè ekonomize nan mwa sa a?",
+    "es": "Una tienda cambia una bombilla de 60 W por un LED de 10 W. Cada lámpara está encendida 5 horas al día durante 30 días. Imagina un precio de 25 gourdes por kWh (un precio inventado para practicar). ¿Cuánta energía y cuánto dinero ahorra el cambio ese mes?"
+   },
+   "steps": {
+    "en": [
+     "Hours of use: 5 × 30 = 150 h.",
+     "Old bulb: 60 W × 150 h = 9 000 Wh = 9 kWh.",
+     "LED: 10 W × 150 h = 1 500 Wh = 1.5 kWh.",
+     "Energy saved: 9 − 1.5 = 7.5 kWh.",
+     "Money saved: 7.5 × 25 = 187.5 gourdes.",
+     "Check: the LED uses 10 ÷ 60 = one-sixth of the energy, and 9 ÷ 6 = 1.5 kWh."
+    ],
+    "fr": [
+     "Heures d'utilisation : 5 × 30 = 150 h.",
+     "Ancienne ampoule : 60 W × 150 h = 9 000 Wh = 9 kWh.",
+     "DEL : 10 W × 150 h = 1 500 Wh = 1,5 kWh.",
+     "Énergie économisée : 9 − 1,5 = 7,5 kWh.",
+     "Argent économisé : 7,5 × 25 = 187,5 gourdes.",
+     "Vérification : la DEL utilise 10 ÷ 60 = un sixième de l'énergie, et 9 ÷ 6 = 1,5 kWh."
+    ],
+    "ht": [
+     "Kantite èdtan: 5 × 30 = 150 h.",
+     "Ansyen anpoul: 60 W × 150 h = 9 000 Wh = 9 kWh.",
+     "LED: 10 W × 150 h = 1 500 Wh = 1,5 kWh.",
+     "Enèji ekonomize: 9 − 1,5 = 7,5 kWh.",
+     "Lajan ekonomize: 7,5 × 25 = 187,5 goud.",
+     "Verifye: LED la itilize 10 ÷ 60 = yon sizyèm enèji a, e 9 ÷ 6 = 1,5 kWh."
+    ],
+    "es": [
+     "Horas de uso: 5 × 30 = 150 h.",
+     "Bombilla antigua: 60 W × 150 h = 9 000 Wh = 9 kWh.",
+     "LED: 10 W × 150 h = 1 500 Wh = 1,5 kWh.",
+     "Energía ahorrada: 9 − 1,5 = 7,5 kWh.",
+     "Dinero ahorrado: 7,5 × 25 = 187,5 gourdes.",
+     "Comprobación: el LED usa 10 ÷ 60 = un sexto de la energía, y 9 ÷ 6 = 1,5 kWh."
+    ]
+   },
+   "answer": {
+    "en": "Answer: 7.5 kWh and 187.5 gourdes",
+    "fr": "Réponse : 7,5 kWh et 187,5 gourdes",
+    "ht": "Repons: 7,5 kWh ak 187,5 goud",
+    "es": "Respuesta: 7,5 kWh y 187,5 gourdes"
    }
   }
  ],
