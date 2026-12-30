@@ -11,7 +11,7 @@ import { buildPlan, applyDay, checkinPrompts, schoolDayIndex, FLOORS, frenchTrac
 import { planGrade, planSubjects, programGrade, skillStatus, evidenceKey, PROGRAM_GRADE } from './engine/grades.js';
 import { pickSubstitute, challengeText, needsSubstitute, pickChallenge, finishedTooFast } from './engine/substitute.js';
 import { gate, rushed, wordCount } from './engine/effort.js';
-import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundItems, addRound, addActive, ACTIVE_GAP_SEC } from './engine/timeontask.js';
+import { needsMore, minutesUsed, minutesTarget, minutesLeft, extraOrder, roundItems, addRound, addActive, ACTIVE_GAP_SEC, langExtraUnits, locksCheck } from './engine/timeontask.js';
 import { spacedLessons, focusRounds, ROUND_MIN, BREAK_MIN } from './engine/review.js';
 import { drillItems, checkForm, recordForm, F0_TOTAL } from './engine/verbs.js';
 import { pickRepairLesson } from './engine/repair.js';
@@ -949,6 +949,13 @@ function langTasks(subject, track, n, U) {
     prompt: `${mode === 'speak' ? 'SPOKEN ANSWER (the student said it aloud and typed this transcript; judge what was said — content, grammar and vocabulary — not spelling)' : 'WRITTEN ANSWER'} in ${name[0]} (${track} unit ${n}${U.theme ? ': ' + U.theme : ''}). Task: ${x.q} Grammar of the unit: ${U.grammar || '—'}` };
   return [mk(U.writeTask, 'write'), mk(U.speakTask, 'speak')].filter(Boolean);
 }
+// The next language unit, taught before its questions are asked in extra time.
+function langUnitHtml(U) {
+  return `<details class="card" open><summary>📘 ${L(['Read first', "Lis d'abord", 'Li anvan', 'Lee primero'])}: <b>${esc(U.theme || '')}</b></summary>
+    ${U.grammar ? `<p><b>${L(['Grammar', 'Grammaire', 'Gramè', 'Gramática'])}:</b> ${esc(U.grammar)}</p>` : ''}${U.teach ? `<p>${esc(Lx(U.teach))}</p>` : ''}
+    ${U.table ? `<table>${U.table.map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table>` : ''}
+    ${U.examples ? `<p>${U.examples.map((x) => esc(x)).join('<br>')}</p>` : ''}${U.vocab ? `<p><b>${L(['Words', 'Mots', 'Mo', 'Palabras'])}:</b> ${U.vocab.map((w) => esc(w)).join(' · ')}</p>` : ''}</details>`;
+}
 function normItem(p, k) { // weeks.json practice: ["num", q, "ans"] | ["mc", q, [opts], idx]; language checks: [q, [opts], idx]
   if (p[0] === 'num') return { id: k, type: 'num', q: p[1], a: p[2] };
   if (p[0] === 'mc') return { id: k, type: 'mc', q: p[1], o: p[2], a: p[3] };
@@ -1155,7 +1162,7 @@ async function block(subject) {
   // Time on task (owner, Dec 11 and Dec 15 2026, engine/timeontask.js): after the check, a subject is not finished
   // until about its planned minutes are used. Extra work comes in graded rounds — harder material after a strong
   // check (the lesson's advanced part, then the next or a harder curated lesson), more practice after a weak one.
-  let deepHtml = '', moreItems = [], moreRound = [], nextStage = null;
+  let deepHtml = '', moreItems = [], moreRound = [], nextStage = null, langAhead = [];
   const usedMin = res.startedAt && res.endedAt ? Math.round((new Date(res.endedAt) - new Date(res.startedAt)) / 60000) : null;
   if (usedMin != null && finishedTooFast(usedMin, b.minutes, res.check) && !res.fast) { res.fast = { usedMin, planned: b.minutes }; await save(); }   // shown to the parent
   if (res.check != null && (needsMore(res, b.minutes, subject) || res.more)) {
@@ -1195,6 +1202,12 @@ async function block(subject) {
         (les.advanced?.practice || []).forEach((p0, k) => { const it = curatedItems({ ...les, practice: [p0] })[0]; if (it) out.push({ ...it, id: `${tag}-adv:${id}:${k}` }); }); }
       return typedFirst(out); };
     const review = await fromLessons(earlierSkills, 'rv'), ahead = await fromLessons(aheadSkills, 'ah');
+    if (subject === 'french' || subject === 'spanish') {   // a unit has only 13 questions: earlier units, then the next units (taught first)
+      const ex = langExtraUnits(S.C.cur.languages[subject]?.[b.track] || [], b.track === 'F0' ? b.unit : plan.week);
+      const unitItems = (U, tag) => [...(U.check || []), ...(U.practice || [])].map((p, i) => normItem(p, `${tag}-${subject}-${b.track}-u${U.week}-${i}`)).filter(Boolean);
+      review.push(...ex.review.flatMap((U) => unitItems(U, 'rv'))); ahead.push(...ex.ahead.flatMap((U) => unitItems(U, 'ah')));
+      langAhead = ex.ahead;
+    }
     moreItems = extraOrder(moving ? (strong ? 100 : 0) : res.check, typedFirst(harder), typedFirst(same)).concat(review, ahead).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).slice(0, 240);
     const done = (res.more?.rounds || []).filter((r) => !r.written), k = done.length;
     // understood: the time left goes to the next lessons, taught in full, a few questions each (engine/moveon.js)
@@ -1221,7 +1234,7 @@ async function block(subject) {
         <p>${strong ? L(['Keep going with harder questions:', 'Continue avec des questions plus difficiles :', 'Kontinye ak kesyon ki pi difisil:', 'Sigue con preguntas más difíciles:'])
           : moving ? L(['Read the parts you missed again, then try these questions:', 'Relis les parties manquées, puis essaie ces questions :', 'Reli pati ou rate yo, apre sa eseye kesyon sa yo:', 'Relee las partes que fallaste y prueba estas preguntas:'])
           : L(['Practice with these questions:', 'Entraîne-toi avec ces questions :', 'Pratike ak kesyon sa yo:', 'Practica con estas preguntas:'])}</p>
-        ${hist}${roundFeedback()}${strong && k === 0 ? inner : ''}${await roundLessons(moreRound, b.skills8 || [])}${moreRound.map((it) => itemHtml(it, 'm')).join('')}
+        ${hist}${roundFeedback()}${strong && k === 0 ? inner : ''}${await roundLessons(moreRound, b.skills8 || [])}${langAhead.filter((U) => moreRound.some((it) => it.id.includes(`ah-${subject}-${b.track}-u${U.week}-`))).map((U) => langUnitHtml(U)).join('')}${moreRound.map((it) => itemHtml(it, 'm')).join('')}
         <button class="btn red" id="mrgo">${L(['Check this round', 'Corriger cette série', 'Korije wonn sa a', 'Corregir esta ronda'])}</button></div>`;
     } else {
       const prevDeep = (S.rec.work || []).find((w) => w.id === `deep-${today()}-${subject}`)?.text || '';
@@ -1281,7 +1294,7 @@ async function block(subject) {
   }
   bindPractice();
   // Effort gate (engine/effort.js): the check opens once every practice question is tried — no minimum time, no waiting
-  const pIds = practice.map((x) => x.id), ansAt = {};
+  const pIds = practice.filter(locksCheck).map((x) => x.id), ansAt = {};
   // questions already met (earlier checks, practice tried, today's warm-up and practice) are recall, never "too fast"
   const seen = new Set([...pIds, ...rev.map((x) => x.id)]);
   for (const day of S.rec.days || []) for (const r of Object.values(day.results || {})) [...(r.items || []), ...(r.tried || [])].forEach((id) => seen.add(id));
@@ -1355,7 +1368,7 @@ async function block(subject) {
     try { logTime(S.rec, { date: today(), subject, startedAt: new Date(new Date(r.to) - r.min * 60000).toISOString(), endedAt: r.to }); } catch {}
     await save(); block(subject);
   };
-  if ($('#deepsave')) $('#deepsave').addEventListener('click', async () => { if (!$('#deepw').value.trim() || !res.more || res.more.done) return; const r = addRound(res, b.minutes, { written: true, left: 0 }); try { logTime(S.rec, { date: today(), subject, startedAt: new Date(new Date(r.to) - r.min * 60000).toISOString(), endedAt: r.to }); } catch {} await save(); setTimeout(() => block(subject), 400); });
+  if ($('#deepsave')) $('#deepsave').addEventListener('click', async () => { if (!$('#deepw').value.trim() || res.more?.done) return; const r = addRound(res, b.minutes, { written: true, left: 0 }); try { logTime(S.rec, { date: today(), subject, startedAt: new Date(new Date(r.to) - r.min * 60000).toISOString(), endedAt: r.to }); } catch {} await save(); setTimeout(() => block(subject), 400); });
   if ($('#deepsave')) $('#deepsave').onclick = async () => { const tx = $('#deepw').value; if (!tx.trim()) return; upsertWork({ id: `deep-${today()}-${subject}`, kind: 'go deeper', category: 'daily', subject: gradeSubject(subject), title: (b.title || subject) + ' — ' + L(['go deeper', 'aller plus loin', 'ale pi fon', 'profundizar']), text: tx, date: today() }); await save(); $('#deepsave').textContent = '✓'; };
   if ($('#subsave')) $('#subsave').onclick = async () => { const tx = $('#subch').value; if (!tx.trim()) return; upsertWork({ id: `sub-${today()}-${subject}`, kind: 'substitute challenge', category: 'daily', subject: gradeSubject(subject), title: b.substitute?.name || b.title || subject, text: tx, date: today() }); await save(); $('#subsave').textContent = '✓'; };
   if ($('#labsave')) $('#labsave').onclick = async () => { upsertWork({ id: `lab-${today()}-${subject}`, kind: 'lab report', category: 'project', subject: gradeSubject(subject), title: b.experiment.title, text: $('#lab').value, date: today() }); await save(); $('#labsave').textContent = '✓'; };
