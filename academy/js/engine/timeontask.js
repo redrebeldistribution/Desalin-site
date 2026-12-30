@@ -57,3 +57,18 @@ export function addRound(res, planned, { right = 0, of = 0, written = false, now
   if (minutesUsed(res) >= minutesTarget(planned) || (written && left <= 0)) m.done = true;
   return { from, to: now, min };
 }
+
+// Language extra work (owner, Dec 29 2026: "sometimes student is done with nothing to do and time available sometimes
+// it's stuck, last that happen in French module"): a French or Spanish unit has only 13 questions, so after the check
+// the extra rounds ran out within minutes and the block closed with time left. Extra time now also draws on the
+// earlier units of the same track (newest first; the unit just before is already the warm-up review) and teaches the
+// next two units ahead. All curated, answer-checked unit questions.
+export function langExtraUnits(units = [], n, { back = 6, forward = 2 } = {}) {
+  const sorted = [...units].filter((u) => Number.isFinite(u?.week)).sort((a, b) => a.week - b.week);
+  const review = sorted.filter((u) => u.week < n - 1).reverse().slice(0, back);
+  const ahead = sorted.filter((u) => u.week > n).slice(0, forward);
+  return { review, ahead };
+}
+/** Written and spoken language tasks (scored by Claude) stay on the page but never lock the check: a beginner who
+ *  cannot yet write 10 words of French must not be stuck in front of a closed check. */
+export const locksCheck = (it) => !(it?.type === 'write' && it.lang);

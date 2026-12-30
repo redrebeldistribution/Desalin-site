@@ -3602,3 +3602,23 @@ test('60. every periodic table step opens (owner, Dec 22 2026: "7-12 in the peri
   const js = readFileSync(new URL('../js/ptable.js', import.meta.url), 'utf8');
   assert.match(js, /data-step="\$\{k\}"/); assert.match(js, /\$\{tourI < D\.tour\.length - 1 \? '' : 'disabled'\}/, 'the next step is not locked');
 });
+
+test('61. French and Spanish never run out of work or get stuck (owner, Dec 29 2026: "sometimes student is done with nothing to do and time available sometimes it\'s stuck last that happen in French module")', async () => {
+  const T = await import('../js/engine/timeontask.js');
+  const W = JSON.parse(readFileSync(new URL('../content/curriculum/weeks.json', import.meta.url), 'utf8'));
+  const F0 = W.languages.french.F0;
+  // unit 5 of the foundations: extra time reviews units 3, 2, 1 (unit 4 is the warm-up) and teaches units 6 and 7 ahead
+  const x = T.langExtraUnits(F0, 5);
+  assert.deepEqual(x.review.map((u) => u.week), [3, 2, 1]); assert.deepEqual(x.ahead.map((u) => u.week), [6, 7]);
+  // enough questions for the longest language block (F0, about 40 min) at a 6-question round every few minutes
+  const n = (us) => us.reduce((a, u) => a + (u.check?.length || 0) + (u.practice?.length || 0), 0);
+  for (let u = 1; u <= F0.length; u++) { const e = T.langExtraUnits(F0, u); assert.ok(n([...e.review, ...e.ahead]) >= 24, `F0 unit ${u} has extra work`); }
+  for (const [lg, tr] of [['french', 'A1'], ['spanish', 'A1']]) { const e = T.langExtraUnits(W.languages[lg][tr], 2); assert.ok(n(e.ahead) >= 24, `${lg} ${tr} first week has extra work`); }
+  // written and spoken language tasks never lock the check; ordinary questions and other written work still do
+  assert.equal(T.locksCheck({ type: 'write', lang: 'fr', mode: 'speak' }), false); assert.equal(T.locksCheck({ type: 'write', lang: 'es' }), false);
+  assert.equal(T.locksCheck({ type: 'mc' }), true); assert.equal(T.locksCheck({ type: 'write' }), true);
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /practice\.filter\(locksCheck\)/, 'the check gate uses locksCheck');
+  assert.match(app, /langExtraUnits\(/, 'language blocks get extra units after the check');
+  assert.doesNotMatch(app, /!res\.more \|\| res\.more\.done/, 'the last task closes the block even when no extra round was done');
+});
